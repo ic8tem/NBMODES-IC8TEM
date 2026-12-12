@@ -182,6 +182,8 @@
 #include "nbm_ms_txgen.hpp"
 #include "Audio/NbmSdrInput.hpp"
 #include "widgets/NbmWideWatch.hpp"
+#include "widgets/NbmDxccAlert.hpp"      // voce 392: avvisi DXCC anche dalla banda larga
+#include "Audio/NbmSdrCal.hpp"          // voce 392: calibrazione in ppm dell'SDR
 #include <QFormLayout>
 #include "widgets/NbmQsyMsg.hpp"   // IC8TEM-Claude (11/12, voce 260)
 #include <QDoubleSpinBox>
@@ -15076,6 +15078,10 @@ void MainWindow::nbmApplySdrConfig (bool restart)
   c["gainDb"] = m_settings->value ("NBM/Sdr/GainDb", 0.0).toDouble ();
   c["nbSmart"] = m_settings->value ("NBM/Sdr/NbSmart", false).toBool ();          // voce 50: NB-smart sull'I/Q
   c["nbSmartDb"] = m_settings->value ("NBM/Sdr/NbSmartDb", 14.0).toDouble ();
+  // IC8TEM-Claude (12/12, voce 392, IC8TEM: «1 2 3» sulle funzioni di JTSkimmer): correzione del quarzo dell'SDR (F2) e
+  // pausa dei canali SDR durante la propria TX (F20, accesa di serie)
+  c["ppm"] = m_settings->value ("NBM/Sdr/Ppm", 0.0).toDouble ();
+  c["txPause"] = m_settings->value ("NBM/Sdr/TxPause", true).toBool ();
   c["sdrplayLna"] = m_settings->value ("NBM/Sdr/SdrplayLna", 2).toInt ();
   c["angelApi"] = m_settings->value ("NBM/Sdr/AngelApi", "127.0.0.1:8091").toString ();   // popup 9: SDRangel
   c["angelUdp"] = m_settings->value ("NBM/Sdr/AngelUdp", 9998).toInt ();
@@ -15215,7 +15221,73 @@ void MainWindow::nbmSdrDialog ()
   nbs->setChecked (m_settings->value ("NBM/Sdr/NbSmart", false).toBool ());
   nbs->setToolTip (tr ("Removes short pulses (ignition, static crashes) that stand well above the noise floor "
                        "before the audio is derived; the hit stretch is bridged, not zeroed. Strong signals are not touched."));
-  form->addRow (tr ("Noise blanker"), nbs);
+  // IC8TEM-Claude (12/12, voce 392, F4 di JTSkimmer): la soglia del blanker si cambiava solo nel file .ini
+  auto * nbDb = new QDoubleSpinBox;
+  nbDb->setRange (6.0, 30.0);
+  nbDb->setDecimals (0);
+  nbDb->setSingleStep (1.0);
+  nbDb->setSuffix (" dB");
+  nbDb->setValue (m_settings->value ("NBM/Sdr/NbSmartDb", 14.0).toDouble ());
+  nbDb->setToolTip (tr ("How far above the noise floor a pulse must be to be removed. Lower = more pulses removed, "
+                        "but also the peaks of strong signals; 14 dB is the default."));
+  auto * nbRow = new QHBoxLayout;
+  nbRow->addWidget (nbs, 1);
+  nbRow->addWidget (new QLabel {tr ("threshold")});
+  nbRow->addWidget (nbDb);
+  form->addRow (tr ("Noise blanker"), nbRow);
+  // IC8TEM-Claude (12/12, voce 392, F2 di JTSkimmer): correzione del quarzo dell'SDR in ppm, con il calcolo da un segnale noto
+  auto * ppm = new QDoubleSpinBox;
+  ppm->setRange (-500.0, 500.0);
+  ppm->setDecimals (2);
+  ppm->setSingleStep (0.1);
+  ppm->setSuffix (" ppm");
+  ppm->setValue (m_settings->value ("NBM/Sdr/Ppm", 0.0).toDouble ());
+  ppm->setToolTip (tr ("Frequency error of the SDR crystal. Not used with QO-100 (the beacon corrects it), with IC-7610 and TCI "
+                       "(calibrate the radio) and with rtl_tcp when the address already has ppm=."));
+  auto * cal = new QPushButton {tr ("Calibrate…")};
+  cal->setToolTip (tr ("Computes the correction from a signal whose true audio frequency you know"));
+  auto * ppmRow = new QHBoxLayout;
+  ppmRow->addWidget (ppm);
+  ppmRow->addWidget (cal);
+  ppmRow->addStretch ();
+  form->addRow (tr ("Frequency correction"), ppmRow);
+  connect (cal, &QPushButton::clicked, &d, [&d, ppm, this] {
+      QDialog c {&d};
+      c.setWindowTitle (tr ("SDR frequency calibration"));
+      auto * f = new QFormLayout {&c};
+      auto * dial = new QDoubleSpinBox;
+      dial->setDecimals (6);
+      dial->setRange (0.001, 6000.0);
+      dial->setSuffix (" MHz");
+      dial->setValue (double (m_operatingFrequency.rx ()) / 1e6);
+      auto * shown = new QSpinBox;
+      shown->setRange (-5000, 5000);
+      shown->setSuffix (" Hz");
+      shown->setValue (1500);
+      auto * real = new QSpinBox;
+      real->setRange (-5000, 5000);
+      real->setSuffix (" Hz");
+      real->setValue (1500);
+      f->addRow (new QLabel {tr ("Tune a signal whose frequency you know (a beacon, a carrier, a station heard on the radio at the same time).")});
+      f->addRow (tr ("Dial frequency"), dial);
+      f->addRow (tr ("Audio frequency shown by the SDR"), shown);
+      f->addRow (tr ("True audio frequency"), real);
+      auto * bb = new QDialogButtonBox {QDialogButtonBox::Ok | QDialogButtonBox::Cancel};
+      connect (bb, &QDialogButtonBox::accepted, &c, &QDialog::accept);
+      connect (bb, &QDialogButtonBox::rejected, &c, &QDialog::reject);
+      f->addRow (bb);
+      if (c.exec () != QDialog::Accepted) return;
+      double const v = nbm::sdrcal::calibratePpm (ppm->value (), dial->value () * 1e6, shown->value (), real->value ());
+      LOG_INFO ("SDR: calibrazione, dial " << qint64 (dial->value () * 1e6) << " Hz, nota mostrata " << shown->value ()
+                << " Hz, vera " << real->value () << " Hz: " << ppm->value () << " -> " << v << " ppm");
+      ppm->setValue (v);
+    });
+  // IC8TEM-Claude (12/12, voce 392, F20 di JTSkimmer): pausa dei canali SDR in TX (accesa di serie)
+  auto * txPause = new QCheckBox {tr ("Pause wide listening and the second channel while transmitting")};
+  txPause->setChecked (m_settings->value ("NBM/Sdr/TxPause", true).toBool ());
+  txPause->setToolTip (tr ("With the antenna shared with the radio, during your own TX the SDR hears only your signal: those periods "
+                           "are not decoded (less CPU, no false lines). Untick it if the SDR has its own antenna on another band."));
+  form->addRow (txPause);
   auto * lna = new QSpinBox;
   lna->setRange (0, 27);
   lna->setValue (m_settings->value ("NBM/Sdr/SdrplayLna", 2).toInt ());
@@ -15284,6 +15356,9 @@ void MainWindow::nbmSdrDialog ()
   m_settings->setValue ("NBM/Sdr/LoOffsetHz", lo->value () * 1e6);
   m_settings->setValue ("NBM/Sdr/GainDb", gain->value ());
   m_settings->setValue ("NBM/Sdr/NbSmart", nbs->isChecked ());
+  m_settings->setValue ("NBM/Sdr/NbSmartDb", nbDb->value ());       // voce 392
+  m_settings->setValue ("NBM/Sdr/Ppm", ppm->value ());
+  m_settings->setValue ("NBM/Sdr/TxPause", txPause->isChecked ());
   m_settings->setValue ("NBM/Sdr/SdrplayLna", lna->value ());
   m_settings->setValue ("NBM/Sdr/SdrplayGr", gr->value ());
   m_settings->setValue ("NBM/Sdr/SdrplayAgc", agc->isChecked ());
@@ -15568,6 +15643,43 @@ void MainWindow::nbmWideWatch ()
           return name;
         };
       m_nbmWide->dxSummitEnabled = [this] {return m_settings->value ("NBM/DxSummit/Enabled", false).toBool ();};
+      // IC8TEM-Claude (12/12, voce 392, F14 di JTSkimmer): righe per me e Ricercati colorati anche nella banda larga
+      m_nbmWide->myCall = [this] {return m_config.my_callsign ();};
+      m_nbmWide->wanted = [] (QString const& call, QString const& country, QString const& grid) {
+          return nbm::wantedList ().matches (call, country, grid);
+        };
+      m_nbmWide->setAlerts (m_settings->value ("NBM/Wide/Alerts", true).toBool ());
+      connect (m_nbmWide.data (), &nbm::WideWatch::alertsChanged, this, [this] (bool on) {
+          m_settings->setValue ("NBM/Wide/Alerts", on);
+          LOG_INFO ("Ascolto a banda larga: avvisi DXCC e Ricercati " << (on ? "accesi" : "spenti"));
+        });
+      // IC8TEM-Claude (12/12, voce 392, IC8TEM: «1 2 3» sulle funzioni di JTSkimmer): la banda larga fa da sentinella come
+      // JTSkimmer. Prima le sue righe andavano solo a PSK Reporter: un DXCC nuovo o un Ricercato sentiti su un altro
+      // canale non davano nessun avviso. Ora: avviso DXCC del desktop (stesse regole e stesso freno di 10 minuti di
+      // Attivita' di banda, Impostazioni › Notifiche, spente di serie) e, per i Ricercati, la barra di stato e il
+      // registro, al massimo una volta ogni 10 minuti per nominativo e banda. Niente TX: solo avvisi.
+      connect (m_nbmWide.data (), &nbm::WideWatch::spotted, this,
+               [this] (QString utc, double rf, int db, QString message, QString mode) {
+          if (!m_nbmWide || !m_nbmWide->alerts ()) return;
+          static QRegularExpression const unsure {"\\?|\\sa[0-9]+$"};
+          if (unsure.match (message).hasMatch ()) return;
+          auto const band = m_config.bands ()->find (Frequency (qRound64 (rf)));
+          if (band.isEmpty ()) return;
+          DecodedText const d {utc.left (6) + QString::asprintf ("%4d%5.1f%5d ~  ", qBound (-99, db, 99), 0.0, 1500) + message};
+          auto const c = classifyDecode (d, mode, band, m_logBook, &m_config.lotw_users ());
+          if (c.sender.isEmpty () || Radio::base_callsign (c.sender) == Radio::base_callsign (m_config.my_callsign ())) return;
+          nbm::dxccDesktopAlert (c, band, m_logBook, this);
+          auto const& h = c.highlights;
+          if (std::find (h.begin (), h.end (), DecodeHighlightingModel::Highlight::Wanted) == h.end ()) return;
+          static QHash<QString, qint64> said;
+          qint64 const now = QDateTime::currentMSecsSinceEpoch ();
+          auto const key = c.sender + '|' + band;
+          if (now - said.value (key, 0) < 10 * 60000) return;
+          said.insert (key, now);
+          LOG_INFO ("Ascolto a banda larga: Ricercato " << c.sender.toStdString () << " su " << qint64 (rf) << " Hz " << mode.toStdString ()
+                    << ": " << message.toStdString ());
+          showStatusMessage (tr ("Wanted %1 heard on %2 MHz %3 (HF wide listening)").arg (c.sender).arg (rf / 1e6, 0, 'f', 3).arg (mode));
+        });
       m_nbmWide->setPskReporting (m_settings->value ("NBM/Wide/PskReporter", false).toBool ());
       connect (m_nbmWide.data (), &nbm::WideWatch::pskReportingChanged, this, [this] (bool on) {
           m_settings->setValue ("NBM/Wide/PskReporter", on);

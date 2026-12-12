@@ -102,10 +102,13 @@ namespace nbm
         edit_->setText (t.join (", "));
         LOG_INFO ("Ascolto a banda larga: segmento " << g.name << ", " << t.size () << " canali");
       });
-    table_ = new QTableWidget {0, 6, this};
-    table_->setHorizontalHeaderLabels ({tr ("UTC"), tr ("MHz"), tr ("dB"), tr ("Audio Hz"), tr ("Message"), tr ("DXCC")});
+    // IC8TEM-Claude (12/12, voce 392, F14 di JTSkimmer): colonna Modo visibile (prima stava solo nascosta nella colonna UTC),
+    // in fondo per non spostare le colonne che legge rowInfo
+    table_ = new QTableWidget {0, 7, this};
+    table_->setHorizontalHeaderLabels ({tr ("UTC"), tr ("MHz"), tr ("dB"), tr ("Audio Hz"), tr ("Message"), tr ("DXCC"), tr ("Mode")});
     table_->horizontalHeader ()->setSectionResizeMode (4, QHeaderView::Stretch);
-    table_->setToolTip (tr ("Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster"));
+    table_->setToolTip (tr ("Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster · "
+                            "red: a call to me, orange: Wanted, violet: new DXCC"));
     // IC8TEM-Claude (4/12, T2): elenco dei DX sentiti, un rigo per nominativo e banda, il piu' recente in cima
     heard_ = new QTableWidget {0, 9, this};
     heard_->setHorizontalHeaderLabels ({tr ("Call"), tr ("Band"), tr ("Mode"), tr ("MHz"), tr ("dB"), tr ("UTC"), tr ("Count"), tr ("DXCC"), tr ("New")});
@@ -145,9 +148,25 @@ namespace nbm
                           "It also needs \"Enable PSK Reporter Spotting\" in Settings › Reporting. "
                           "Leave it off if the SDR frequency is not exact: the spots would be public and wrong."));
     connect (psk_, &QCheckBox::toggled, this, [this] (bool on) {Q_EMIT pskReportingChanged (on);});
+    // IC8TEM-Claude (12/12, voce 392): avvisi della banda larga e «Pulisci» (JTSkimmer ha tutti e due)
+    alerts_ = new QCheckBox {tr ("Alerts"), this};
+    alerts_->setChecked (true);
+    alerts_->setToolTip (tr ("New DXCC (desktop notification, with the rules of Settings › Notifications) and Wanted stations "
+                             "(status bar) also from these channels; at most once every 10 minutes per station and band"));
+    connect (alerts_, &QCheckBox::toggled, this, [this] (bool on) {Q_EMIT alertsChanged (on);});
+    auto * clear = new QPushButton {tr ("Clear"), this};
+    clear->setToolTip (tr ("Empties both lists"));
+    connect (clear, &QPushButton::clicked, this, [this] {
+        table_->setRowCount (0);
+        heard_->setRowCount (0);
+        decodes_ = 0;
+        status_->setText (tr ("%1 channels, %2").arg (dials_.size ()).arg (modesText ()));
+      });
     auto * bottom = new QHBoxLayout;
     bottom->addWidget (status_, 1);
+    bottom->addWidget (alerts_);
     bottom->addWidget (psk_);
+    bottom->addWidget (clear);
     v->addLayout (bottom);
     connect (apply, &QPushButton::clicked, this, [this] {
         // IC8TEM-Claude (5/12, T3 multimodo): ogni frequenza puo' avere i suoi modi ("14.080 FT4")
@@ -178,6 +197,14 @@ namespace nbm
   }
 
   bool WideWatch::pskReporting () const {return psk_->isChecked ();}
+
+  void WideWatch::setAlerts (bool on)
+  {
+    QSignalBlocker block {alerts_};
+    alerts_->setChecked (on);
+  }
+
+  bool WideWatch::alerts () const {return alerts_->isChecked ();}
 
   void WideWatch::callGridOf (QString const& message, QString& call, QString& grid)
   {
@@ -577,12 +604,31 @@ namespace nbm
     bool newDxcc = false, newBand = false;
     // IC8TEM-Claude (4/12, T2): DXCC e novita' per la banda e il modo di questa finestra (prima: sempre FT8, senza banda)
     QString const country = countryOf && !call.isEmpty () ? countryOf (call, rf + df, mode, &band, &newDxcc, &newBand) : QString {};
+    // IC8TEM-Claude (12/12, voce 392, F14 di JTSkimmer): una chiamata a me (rosso) o un Ricercato (arancio) si vedono
+    // subito anche qui, sopra il viola del DXCC nuovo. Il mio nominativo si confronta senza /P e prefissi (base)
+    bool toMe = false;
+    if (myCall)
+      {
+        auto const strip = [] (QString c) {
+            c.remove ('<').remove ('>');
+            auto const parts = c.split ('/');
+            QString best;
+            for (auto const& p : parts) if (p.size () > best.size ()) best = p;
+            return best;
+          };
+        auto const me = strip (myCall ().trimmed ().toUpper ());
+        // «IC8TEM K1ABC -10»: il primo nominativo e' il destinatario
+        toMe = !me.isEmpty () && w.value (0) != "CQ" && strip (w.value (0)) == me;
+      }
+    bool const isWanted = !call.isEmpty () && wanted && wanted (call, country, grid);
     table_->insertRow (0);
-    QStringList const cols {utc.left (6), QString::number (rf / 1e6, 'f', 3), QString::number (db), QString::number (df), words, country};
+    QStringList const cols {utc.left (6), QString::number (rf / 1e6, 'f', 3), QString::number (db), QString::number (df), words, country, mode};
     for (int c = 0; c < cols.size (); ++c)
       {
         auto * it = new QTableWidgetItem {cols[c]};
-        if (newDxcc) it->setBackground (QColor {0xc0, 0x00, 0xc0, 60});            // DXCC nuovo, come i colori delle decodifiche
+        if (toMe) it->setBackground (QColor {0xff, 0x30, 0x30, 70});
+        else if (isWanted) it->setBackground (QColor {0xff, 0x99, 0x00, 80});
+        else if (newDxcc) it->setBackground (QColor {0xc0, 0x00, 0xc0, 60});       // DXCC nuovo, come i colori delle decodifiche
         if (w.value (0) == "CQ") {QFont f = it->font (); f.setBold (true); it->setFont (f);}
         if (c == 0) it->setData (Qt::UserRole, mode);
         if (c == 1) it->setData (Qt::UserRole, rf);   // la dial esatta (i canali del segmento hanno 4 decimali)

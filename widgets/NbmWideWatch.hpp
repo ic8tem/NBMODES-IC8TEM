@@ -61,6 +61,14 @@ namespace nbm
     // IC8TEM-Claude (4/12, T2): casella "Segnala a PSK Reporter" (spenta di serie, la salva la finestra principale)
     void setPskReporting (bool on);
     bool pskReporting () const;
+    // IC8TEM-Claude (12/12, voce 392, IC8TEM: «1 2 3» sulle funzioni di JTSkimmer): casella «Avvisi» (DXCC nuovi e
+    // Ricercati, accesa di serie; gli avvisi li da' la finestra principale), il mio nominativo e l'elenco dei Ricercati
+    // per colorare le righe come Attivita' di banda
+    void setAlerts (bool on);
+    bool alerts () const;
+    std::function<QString ()> myCall;
+    std::function<bool (QString const& call, QString const& country, QString const& grid)> wanted;
+    Q_SIGNAL void alertsChanged (bool on);
     // IC8TEM-Claude (4/12, T2): nome, locatore (solo se e' un locatore vero) dal testo del messaggio
     static void callGridOf (QString const& message, QString& call, QString& grid);
     Q_SIGNAL void dialsChanged (QList<double> dialsHz, QString mode);
@@ -110,6 +118,7 @@ namespace nbm
     QTableWidget * table_;
     QTableWidget * heard_;
     QCheckBox * psk_;
+    QCheckBox * alerts_ {nullptr};          // voce 392
     QLineEdit * edit_;
     QComboBox * modeBox_;
     QLabel * status_;

@@ -20383,6 +20383,71 @@ Avvio?</translation>
         <source>Enter your callsign in Settings first.</source>
         <translation>Prima inserisci il tuo nominativo nelle Impostazioni.</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>How far above the noise floor a pulse must be to be removed. Lower = more pulses removed, but also the peaks of strong signals; 14 dB is the default.</source>
+        <translation>Quanto un impulso deve stare sopra il fondo per essere tolto. Più bassa = più impulsi tolti, ma anche i picchi dei segnali forti; di serie 14 dB.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>threshold</source>
+        <translation>soglia</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Frequency error of the SDR crystal. Not used with QO-100 (the beacon corrects it), with IC-7610 and TCI (calibrate the radio) and with rtl_tcp when the address already has ppm=.</source>
+        <translation>Errore di frequenza del quarzo dell&apos;SDR. Non si usa col QO-100 (lo corregge il beacon), con IC-7610 e TCI (si calibra la radio) e con rtl_tcp se l&apos;indirizzo ha già ppm=.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Calibrate…</source>
+        <translation>Calibra…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Computes the correction from a signal whose true audio frequency you know</source>
+        <translation>Calcola la correzione da un segnale di cui conosci la nota vera</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Frequency correction</source>
+        <translation>Correzione di frequenza</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SDR frequency calibration</source>
+        <translation>Calibrazione di frequenza dell&apos;SDR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Tune a signal whose frequency you know (a beacon, a carrier, a station heard on the radio at the same time).</source>
+        <translation>Sintonizza un segnale di cui conosci la frequenza (un beacon, una portante, una stazione sentita nello stesso momento con la radio).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Audio frequency shown by the SDR</source>
+        <translation>Nota mostrata dall&apos;SDR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>True audio frequency</source>
+        <translation>Nota vera</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Pause wide listening and the second channel while transmitting</source>
+        <translation>Pausa della banda larga e del secondo canale durante la trasmissione</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With the antenna shared with the radio, during your own TX the SDR hears only your signal: those periods are not decoded (less CPU, no false lines). Untick it if the SDR has its own antenna on another band.</source>
+        <translation>Con l&apos;antenna in comune con la radio, durante la tua TX l&apos;SDR sente solo il tuo segnale: quei periodi non si decodificano (meno CPU, niente righe false). Toglila se l&apos;SDR ha un&apos;antenna sua su un&apos;altra banda.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Wanted %1 heard on %2 MHz %3 (HF wide listening)</source>
+        <translation>Ricercato %1 sentito su %2 MHz %3 (ascolto a banda larga HF)</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
@@ -32135,6 +32200,31 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
         <location filename="../widgets/NbmWideWatch.cpp" line="159"/>
         <source>not understood: %1</source>
         <translation>non capito: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster · red: a call to me, orange: Wanted, violet: new DXCC</source>
+        <translation>Doppio clic: porta la radio lì e mette il nominativo in DX Call · tasto destro: spot al cluster DX · rosso: una chiamata a me, arancio: Ricercato, viola: DXCC nuovo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Alerts</source>
+        <translation>Avvisi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>New DXCC (desktop notification, with the rules of Settings › Notifications) and Wanted stations (status bar) also from these channels; at most once every 10 minutes per station and band</source>
+        <translation>DXCC nuovi (notifica del desktop, con le regole di Impostazioni › Notifiche) e Ricercati (barra di stato) anche da questi canali; al massimo una volta ogni 10 minuti per stazione e banda</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Clear</source>
+        <translation>Pulisci</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Empties both lists</source>
+        <translation>Svuota i due elenchi</translation>
     </message>
 </context>
 <context>
