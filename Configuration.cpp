@@ -1767,6 +1767,35 @@ void Configuration::nbm_set_decode_items (QVariant const& v)
   Q_EMIT decode_highlighting_changed (m_->decode_highlighing_model_);
 }
 
+// IC8TEM-Claude (13/12, IC8TEM: «nei popup di primo avvio fare una previsione di come venga stampato a video il carattere di
+// decodifica, quindi permettere di cambiarlo subito», dopo la mail di IK0CHU: «non danno la possibilita' di ridimensionare i
+// caratteri nelle varie finestre»): stessi passi dell'OK delle Impostazioni (salvataggio, modello dei colori, segnali che
+// ridisegnano finestre e decodifiche), senza dover aprire le Impostazioni
+void Configuration::nbm_set_fonts (QFont const& text, QFont const& decoded)
+{
+  auto& m = *m_;
+  {
+    SettingsGroup g {m.settings_, "Configuration"};
+    m.settings_->setValue ("Font", text.toString ());
+    m.settings_->setValue ("DecodedTextFont", decoded.toString ());
+  }
+  m.next_font_ = text;
+  if (text != m.font_)
+    {
+      m.font_ = text;
+      Q_EMIT text_font_changed (m.font_);
+    }
+  m.next_decoded_text_font_ = decoded;
+  if (decoded != m.decoded_text_font_)
+    {
+      m.decoded_text_font_ = decoded;
+      m.next_decode_highlighing_model_.set_font (decoded);
+      m.decode_highlighing_model_.set_font (decoded);
+      m.ui_->highlighting_list_view->reset ();
+      Q_EMIT decoded_text_font_changed (m.decoded_text_font_);
+    }
+}
+
 void Configuration::apply_nbm_decode_colors (bool dark)
 {
   if (!m_->decode_highlighing_model_.apply_color_preset (DecodeHighlightingModel::nbm_color_preset (dark)))

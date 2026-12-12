@@ -326,6 +326,8 @@ public:
   // NBMODES-IC8TEM: applica e salva i colori delle decodifiche del bozzetto (tema chiaro o scuro)
   // IC8TEM-Claude (7/12): colori delle decodifiche gia' pronti (serie di un tema), salvati e applicati
   void nbm_set_decode_items (QVariant const& items);   // DecodeHighlightingModel::HighlightItems
+  // IC8TEM-Claude (13/12): caratteri dell'interfaccia e delle decodifiche scelti dal primo avvio, salvati e applicati subito
+  void nbm_set_fonts (QFont const& text, QFont const& decoded);
   void apply_nbm_decode_colors (bool dark);
   bool highlight_by_mode () const;
   bool best_sp_new_dxcc () const;

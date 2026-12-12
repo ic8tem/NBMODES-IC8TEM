@@ -81,6 +81,7 @@
 #include <QDialog>
 #include <QFrame>
 #include <QGridLayout>
+#include <QFontDialog>
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QMenu>
@@ -12239,6 +12240,85 @@ void MainWindow::nbmFirstRun ()
   connect (bQLog, &QPushButton::clicked, this, [this] {nbmImportQsosDialog (0);});
   connect (bL4, &QPushButton::clicked, this, [this] {nbmImportQsosDialog (1);});
   connect (bAdif, &QPushButton::clicked, this, [this] {nbmImportQsosDialog (2);});
+
+  // IC8TEM-Claude (13/12, commit urgente, IC8TEM: «nei popup di primo avvio fare una previsione di come venga stampato a
+  // video il carattere di decodifica, quindi permettere di cambiarlo subito», dopo la mail di IK0CHU: «non danno la
+  // possibilita' di ridimensionare i caratteri nelle varie finestre e l'apprendimento risulta molto faticoso»): anteprima
+  // di alcune righe di decodifica col carattere vero e pulsanti A-/A+/Scegli per le decodifiche e per finestre e pulsanti.
+  // Ogni cambio si salva e si applica subito (anche alla finestra principale dietro), come l'OK delle Impostazioni.
+  {
+    auto * box = new QGroupBox {tr ("Text size"), &dlg};
+    auto * g = new QGridLayout {box};
+    auto * preview = new QPlainTextEdit {box};
+    preview->setObjectName (QStringLiteral ("nbmFirstRunFontPreview"));
+    preview->setReadOnly (true);
+    preview->setLineWrapMode (QPlainTextEdit::NoWrap);
+    preview->setPlainText (QStringLiteral ("214215 -12  0.2 1500 ~  CQ IC8TEM JN70\n"
+                                           "214215  -6  0.1  873 ~  IK0NHT IC8TEM -12\n"
+                                           "214230 -18  0.3 2105 ~  CQ DX IW2DNI JN45"));
+    preview->setToolTip (tr ("This is how the decodes will look in Band Activity and Rx Frequency"));
+    auto * decLabel = new QLabel {box};
+    auto * uiLabel = new QLabel {box};
+    auto const refresh = [this, preview, decLabel, uiLabel] {
+        QFont const dec = m_config.decoded_text_font ();
+        QFont const txt = m_config.text_font ();
+        preview->setFont (dec);
+        QFontMetrics const fm {dec};
+        preview->setFixedHeight (fm.lineSpacing () * 3 + 2 * preview->frameWidth ()
+                                 + int (preview->document ()->documentMargin () * 2) + 4);
+        decLabel->setText (tr ("Decodes: %1, %2 pt").arg (dec.family ()).arg (dec.pointSize ()));
+        uiLabel->setText (tr ("Windows and buttons: %1, %2 pt").arg (txt.family ()).arg (txt.pointSize ()));
+      };
+    // decoded = true: carattere delle decodifiche; false: carattere dell'interfaccia. Limiti 7-24 punti
+    auto const apply = [this, refresh] (bool decoded, int step, bool choose) {
+        QFont txt = m_config.text_font ();
+        QFont dec = m_config.decoded_text_font ();
+        QFont& f = decoded ? dec : txt;
+        if (choose)
+          {
+            bool ok {false};
+            QFont const picked = decoded
+              ? QFontDialog::getFont (&ok, f, this, tr ("Decoded text font"), QFontDialog::MonospacedFonts)
+              : QFontDialog::getFont (&ok, f, this, tr ("Font of windows and buttons"));
+            if (!ok) return;
+            f = picked;
+          }
+        else
+          {
+            int const pt = std::max (7, std::min (24, (f.pointSize () > 0 ? f.pointSize () : 10) + step));
+            if (pt == f.pointSize ()) return;
+            f.setPointSize (pt);
+          }
+        m_config.nbm_set_fonts (txt, dec);
+        LOG_INFO ("Primo avvio: carattere " << (decoded ? "delle decodifiche " : "di finestre e pulsanti ")
+                  << f.family ().toStdString () << " " << f.pointSize () << " pt");
+        refresh ();
+      };
+    auto row = [&] (int r, QLabel * label, bool decoded) {
+        auto * minus = new QPushButton {QStringLiteral ("A−"), box};
+        auto * plus = new QPushButton {QStringLiteral ("A+"), box};
+        auto * pick = new QPushButton {tr ("Choose…"), box};
+        minus->setToolTip (tr ("Smaller"));
+        plus->setToolTip (tr ("Larger"));
+        for (auto * b : {minus, plus}) b->setFixedWidth (b->fontMetrics ().horizontalAdvance (QStringLiteral ("A+")) + 24);
+        connect (minus, &QPushButton::clicked, &dlg, [apply, decoded] {apply (decoded, -1, false);});
+        connect (plus, &QPushButton::clicked, &dlg, [apply, decoded] {apply (decoded, +1, false);});
+        connect (pick, &QPushButton::clicked, &dlg, [apply, decoded] {apply (decoded, 0, true);});
+        g->addWidget (label, r, 0);
+        g->addWidget (minus, r, 1);
+        g->addWidget (plus, r, 2);
+        g->addWidget (pick, r, 3);
+      };
+    g->addWidget (preview, 0, 0, 1, 4);
+    row (1, decLabel, true);
+    row (2, uiLabel, false);
+    g->setColumnStretch (0, 1);
+    auto * hint = new QLabel {tr ("You can change them again later in Settings › General › Font."), box};
+    hint->setWordWrap (true);
+    g->addWidget (hint, 3, 0, 1, 4);
+    refresh ();
+    l->addWidget (box);
+  }
 
   // IC8TEM-Claude (4/12, import impostazioni): se sul PC ci sono WSJT-X, JTDX o MSHV si offre anche
   // l'importazione dei parametri (solo copia e lettura, niente cancellato). I valori scelti finiscono
