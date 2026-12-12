@@ -1,5 +1,14 @@
 # NBMODES-IC8TEM – commit mancanti
 
+## Voce 391 (12/12): numeri diversi per LDPC e superldpc in FT8, FT4, MSK144 (studio, una variante FT4 per la 1.10.0)
+
+IC8TEM: «studia se numeri diversi applicati a ldpc o superldpc permettano comunque la decodifica del ft8, del ft4, del msk144: chiaramente se si riesca ad ottenere qualcosa di incrementale, non di decrementale rispetto all'attuale». Poi: «completa la compilazione, non fare exe, e manda alla generale per 1.10.0».
+Ramo `claude/v391-ldpc-parametri-6942c5` (anche `v391-ldpc-parametri`), non unito, niente push. Resoconto e tabelle: `NBMODES-build/memoria/studio-ldpc-parametri.md`; banco fuori dal repository in `NBMODES-build/bench-v391`.
+- **Fatto (0ed1c8e34)**: FT4 `maxosd=3` su tutta la banda (prima 3 solo entro 50 Hz dalla RX): +9 righe vere su 2188 (+0,4%), nessuna persa, nessuna falsa in più (anche su 60 WAV di solo rumore), CPU FT4 +4%. Solo WAV sintetici (nessun WAV FT4 vero in save).
+- **FT8: niente da cambiare.** BP 50 iterazioni: identico. OSD ordine 2 sempre: CPU ×4,5 e una falsa. superldpc preset 4: perde 9 righe vere. superldpc 20 iterazioni: una riga sospetta. Scala LLR 2,50: perde; 3,00 e 3,20: più vere ma anche false nuove. superldpc spento: −42 righe su 2001 (conferma che serve).
+- **MSK144: niente da cambiare.** OSD dopo il BP: +46% sui ritagli sintetici ma 3 decodifiche false su 257 ping veri (il decoder di oggi su quei ping non dà nulla). BP 30 iterazioni: +3 sintetiche, nessuna differenza sui pochi ritagli veri con messaggio, prova delle false sui 599 ping non fatta.
+- Da provare in aria (1.10.0): FT4 in banda affollata, controllare che non compaiano decodifiche strane e che la decodifica resti nel periodo sui PC lenti.
+
 ## Voce 380 (12/12 sera): TCI I/Q a 96 kHz, idee da JTSkimmer di VE3NEA (per la versione dopo la 1.10.0)
 
 IC8TEM: «per trattare il discorso di tci a 96khz: puoi usare jtskimmer come spunto di codifica di compilazione?». Studio con revisione avversaria (4 verifiche), nessun codice scritto.
