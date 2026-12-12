@@ -81,6 +81,7 @@ private Q_SLOTS:
   void call_worked_on_days_uses_every_qso_date ();
   void ft8_activity_cutoff_ignores_earlier_qsos ();
   void log_filter_current_call_and_date ();
+  void queries_match_a_full_scan ();
   void added_qso_carries_its_date ();
   void qmap_contest_views_from_a_history_log ();
   void country_views_survive_loading_and_live_additions ();
@@ -1915,4 +1916,283 @@ void TestWorkedBeforeAdif::log_filter_current_call_and_date ()
   }
   QVERIFY (nbm::setWorkedFilter ({}, {}));
   QVERIFY (!nbm::setWorkedFilter ({}, {}));
+}
+
+// IC8TEM-Claude (12/12, voce 397 D2, IC8TEM: «Meno RAM»): il database ha ora un indice per famiglia (X+modo+banda)
+// invece di due, e niente indice hash. Ogni ricerca pubblica deve dare la stessa risposta di una scansione completa
+// dei QSO scritti nel log: nominativo, locatore, DXCC, WAE, continente, zone CQ e ITU con ogni combinazione di modo
+// e banda (vuoti compresi), prefissi, giorni, conteggi e conferme.
+void TestWorkedBeforeAdif::queries_match_a_full_scan ()
+{
+  using View = AD1CCty::EntityView;
+  using Continent = AD1CCty::Continent;
+  using Kind = WorkedBefore::CountKind;
+  QVERIFY (write_data_file ("cty.dat", QByteArray {
+    "Scotland:14:27:EU:56:4:0:GM\nGM,2M,=G0FBJ;\n"
+    "Shetland Islands:14:27:EU:60:1:0:*GM/s\n=G0FBJ,=2M0BDR;\n"
+    "WAE Only:15:28:EU:42:-21:-1:*Z6\nZ6;\n"
+    "Test Entity:5:8:NA:37:-96:-5:K\nK,W;\n"
+    "Japan:25:45:AS:36:-138:-9:JA\nJA;\n"
+    "Brazil:11:15:SA:-10:53:3:PY\nPY;\n"}));
+  QVERIFY (!configuration_->highlight_only_fields ());
+
+  // VK2ABC is in no entity of this cty.dat; K1AB is a string prefix of K1ABC.
+  QStringList const calls {"K1ABC", "K1AB", "K1ABD", "W2XY", "W2XY/P", "GM3ABC", "2M0BDR", "G0FBJ", "Z61AA",
+                           "JA1XYZ", "PY2AA", "VK2ABC"};
+  QStringList const grids {"FN42", "fn43ab", "IO77", "IO99", "JN61", "PM95", "GG66", ""};
+  QStringList const bands {"20m", "40M", "23cm", "6M"};
+  QStringList const modes {"FT8", "ft4", "CW", "Q65"};
+  QList<QDate> const dates {QDate {2026, 10, 31}, QDate {2026, 11, 1}, QDate {2025, 6, 1}, QDate {2024, 1, 2}};
+
+  struct qso
+  {
+    QString call, grid, band, mode, dxcc, wae;
+    Continent continent;
+    int cq, itu;
+    QDate date;
+    bool confirmed;
+  };
+  QList<qso> qsos;
+  QByteArray adif;
+  auto field = [] (char const * name, QString const& value) {
+    return QString {"<%1:%2>%3"}.arg (name).arg (value.size ()).arg (value).toLatin1 ();
+  };
+  quint32 seed {12345u};
+  auto next = [&seed] (int n) {
+    seed = seed * 1103515245u + 12345u;
+    return static_cast<int> ((seed >> 16) % static_cast<quint32> (n));
+  };
+  QByteArray last;
+  for (int i = 0; i < 300; ++i)
+    {
+      if (i % 10 == 9)   // the same QSO again: one entry, two QSOs
+        {
+          adif += last;
+          auto const again = qsos.last ();
+          qsos.append (again);
+          continue;
+        }
+      qso q;
+      q.call = calls[next (calls.size ())];
+      auto const grid = grids[next (grids.size ())];
+      auto const band = bands[next (bands.size ())];
+      auto const mode = modes[next (modes.size ())];
+      q.grid = grid.left (4).toUpper ();
+      q.band = band.toUpper ();
+      q.mode = mode.toUpper ();
+      q.date = next (4) ? dates[next (dates.size ())] : QDate {};
+      q.confirmed = !next (5);
+      last = field ("CALL", q.call) + field ("BAND", band) + field ("MODE", mode);
+      if (!grid.isEmpty ()) last += field ("GRIDSQUARE", grid);
+      if (q.date.isValid ()) last += field ("QSO_DATE", q.date.toString ("yyyyMMdd"));
+      if (q.confirmed) last += field ("LOTW_QSL_RCVD", "Y");
+      last += "<EOR>\n";
+      adif += last;
+      qsos.append (q);
+    }
+  QVERIFY (write_data_file ("nbmodes_log.adi", adif));
+  WorkedBefore worked {configuration_.get ()};
+  int count {0};
+  QString error;
+  QVERIFY2 (wait_for_load (worked, count, error), qPrintable (error));
+  // One entry for each different call+grid+band+mode (the entity follows from the call): the repeated QSOs
+  // are merged, not stored twice.
+  QSet<QString> entries;
+  for (auto const& q : qsos) entries.insert (q.call + '|' + q.grid + '|' + q.band + '|' + q.mode);
+  QCOMPARE (count, entries.size ());
+  QVERIFY (count < qsos.size ());
+  for (auto& q : qsos)
+    {
+      auto const entity = worked.countries ()->lookup (q.call);
+      q.dxcc = entity.identity (View::DXCC).name;
+      q.wae = entity.identity (View::WAE).name;
+      q.continent = entity.continent;
+      q.cq = entity.CQ_zone;
+      q.itu = entity.ITU_zone;
+    }
+
+  QStringList bad;
+  int yes {0}, no {0};
+  auto check = [&] (bool got, bool want, QString const& what) {
+    (want ? yes : no) += 1;
+    if (got != want) bad << what + (got ? QString {": true instead of false"} : QString {": false instead of true"});
+  };
+  auto any = [&qsos] (auto const& pred) {return std::any_of (qsos.cbegin (), qsos.cend (), pred);};
+  auto fits = [] (qso const& q, QString const& mode, QString const& band) {
+    return (mode.isEmpty () || q.mode == mode.toUpper ()) && (band.isEmpty () || q.band == band.toUpper ());
+  };
+  QStringList const query_modes {{}, "ft8", "FT4", "CW", "Q65", "JT65"};
+  QStringList const query_bands {{}, "20M", "40m", "23cm", "6m", "2m"};
+  QStringList const query_calls = calls + QStringList {"k1abc", "N0NE", "K1A"};
+  QStringList const query_grids = grids + QStringList {"AA00", "fn42xx", "FN"};
+  QStringList const countries {"Scotland", "Shetland Islands", "WAE Only", "Test Entity", "Japan", "Brazil",
+                               "scotland", "Nowhere"};
+  QList<int> const zones {0, 1, 5, 8, 11, 14, 15, 25, 27, 28, 45, 99};
+  QList<Continent> const continents {Continent::UN, Continent::AF, Continent::AN, Continent::AS, Continent::EU,
+                                     Continent::NA, Continent::OC, Continent::SA};
+  QList<QSet<QDate>> const day_sets {{}, {dates[0]}, {dates[0], dates[1]}, {dates[2], dates[3]},
+                                      {QDate {2020, 2, 2}}};
+  for (auto const& mode : query_modes)
+    for (auto const& band : query_bands)
+      {
+        auto const at = QString {" %1 %2"}.arg (mode, band);
+        for (auto const& call : query_calls)
+          {
+            check (worked.call_worked (call, mode, band),
+                   any ([&] (qso const& q) {return q.call == call.toUpper () && fits (q, mode, band);}),
+                   "call_worked " + call + at);
+            for (auto const& days : day_sets)
+              check (worked.call_worked_on_days (call, mode, band, days),
+                     any ([&] (qso const& q) {
+                         return q.call == call.toUpper () && fits (q, mode, band)
+                           && (days.isEmpty () || days.contains (q.date));}),
+                     QString {"call_worked_on_days %1%2 (%3 days)"}.arg (call, at).arg (days.size ()));
+          }
+        for (auto const& grid : query_grids)
+          check (worked.grid_worked (grid, mode, band),
+                 any ([&] (qso const& q) {return q.grid == grid.left (4).toUpper () && fits (q, mode, band);}),
+                 "grid_worked " + grid + at);
+        for (auto view : {View::DXCC, View::WAE})
+          {
+            for (auto const& country : countries)
+              check (worked.country_worked (country, mode, band, view),
+                     any ([&] (qso const& q) {
+                         return (view == View::WAE ? q.wae : q.dxcc) == country && fits (q, mode, band);}),
+                     QString {"country_worked %1%2 view %3"}.arg (country, at).arg (static_cast<int> (view)));
+            check (worked.country_worked ({}, mode, band, view), false, "country_worked (empty)" + at);
+          }
+        for (auto continent : continents)
+          check (worked.continent_worked (continent, mode, band),
+                 any ([&] (qso const& q) {return q.continent == continent && fits (q, mode, band);}),
+                 QString {"continent_worked %1%2"}.arg (QLatin1String {AD1CCty::continent (continent)}).arg (at));
+        for (auto zone : zones)
+          {
+            check (worked.CQ_zone_worked (zone, mode, band),
+                   any ([&] (qso const& q) {return q.cq == zone && fits (q, mode, band);}),
+                   QString {"CQ_zone_worked %1%2"}.arg (zone).arg (at));
+            check (worked.ITU_zone_worked (zone, mode, band),
+                   any ([&] (qso const& q) {return q.itu == zone && fits (q, mode, band);}),
+                   QString {"ITU_zone_worked %1%2"}.arg (zone).arg (at));
+          }
+      }
+
+  // Prefixes: the call must start with the prefix and have it as its WPX prefix.
+  QList<QStringList> const band_lists {{}, {"20m"}, {"40M", "23CM"}, {"2m"}};
+  for (auto const& prefix : {"K1", "k1", "W2", "GM3", "2M0", "G0", "Z61", "JA1", "PY2", "VK2", "K", "N0"})
+    for (auto const& mode : query_modes)
+      for (auto const& list : band_lists)
+        {
+          QString const pfx {prefix};
+          check (worked.prefix_worked (pfx, mode, list),
+                 any ([&] (qso const& q) {
+                     return q.call.startsWith (pfx.toUpper ()) && nbm::wpxPrefix (q.call) == pfx.toUpper ()
+                       && (mode.isEmpty () || q.mode == mode.toUpper ())
+                       && (list.isEmpty () || list.contains (q.band, Qt::CaseInsensitive));}),
+                 QString {"prefix_worked %1 %2 %3"}.arg (pfx, mode, list.join (',')));
+        }
+
+  // Different calls on a band, on chosen days.
+  for (auto const& band : query_bands)
+    for (auto const& days : day_sets)
+      {
+        QSet<QString> want;
+        for (auto const& q : qsos)
+          if ((band.isEmpty () || q.band == band.toUpper ()) && (days.isEmpty () || days.contains (q.date)))
+            want.insert (q.call);
+        auto const got = worked.calls_worked_on_days (band, days);
+        if (got != want.size ())
+          bad << QString {"calls_worked_on_days %1 (%2 days): %3 instead of %4"}
+            .arg (band).arg (days.size ()).arg (got).arg (want.size ());
+      }
+
+  // Counts for the «Locatori e DXCC» window, from every entry of the database.
+  auto column = [] (QString const& mode) {return mode == "FT8" ? 0 : mode == "FT4" ? 1 : 2;};
+  auto want_counts = [&] (auto const& match, bool confirmed_only) {
+    QMap<QString, QVector<int>> out;
+    for (auto const& q : qsos)
+      {
+        if (!match (q)) continue;
+        int const n = confirmed_only ? (q.confirmed ? 1 : 0) : 1;
+        if (!n) continue;
+        auto& row = out[q.band];
+        if (row.isEmpty ()) row = QVector<int> (3, 0);
+        row[column (q.mode)] += n;
+      }
+    return out;
+  };
+  for (bool const confirmed_only : {false, true})
+    {
+      auto const flag = confirmed_only ? QString {" confirmed"} : QString {};
+      for (auto const& grid : query_grids)
+        {
+          auto const wanted = grid.trimmed ().toUpper ();
+          if (worked.counts (Kind::Grid, grid, 0, Continent::UN, confirmed_only)
+              != want_counts ([&] (qso const& q) {return !wanted.isEmpty () && q.grid == wanted.left (4);}, confirmed_only))
+            bad << "counts grid " + grid + flag;
+        }
+      for (auto const& call : query_calls)
+        if (worked.counts (Kind::Call, call, 0, Continent::UN, confirmed_only)
+            != want_counts ([&] (qso const& q) {return q.call == call.toUpper ();}, confirmed_only))
+          bad << "counts call " + call + flag;
+      for (auto const& country : countries)
+        if (worked.counts (Kind::Dxcc, country, 0, Continent::UN, confirmed_only)
+            != want_counts ([&] (qso const& q) {
+                return QString::compare (q.dxcc, country.toUpper (), Qt::CaseInsensitive) == 0;}, confirmed_only))
+          bad << "counts dxcc " + country + flag;
+      for (auto zone : zones)
+        {
+          if (worked.counts (Kind::CQZone, {}, zone, Continent::UN, confirmed_only)
+              != want_counts ([&] (qso const& q) {return zone > 0 && q.cq == zone;}, confirmed_only))
+            bad << QString {"counts CQ zone %1"}.arg (zone) + flag;
+          if (worked.counts (Kind::ITUZone, {}, zone, Continent::UN, confirmed_only)
+              != want_counts ([&] (qso const& q) {return zone > 0 && q.itu == zone;}, confirmed_only))
+            bad << QString {"counts ITU zone %1"}.arg (zone) + flag;
+        }
+      for (auto continent : continents)
+        if (worked.counts (Kind::Continent, {}, 0, continent, confirmed_only)
+            != want_counts ([&] (qso const& q) {return q.continent == continent;}, confirmed_only))
+          bad << QString {"counts continent %1"}.arg (QLatin1String {AD1CCty::continent (continent)}) + flag;
+
+      for (auto kind : {Kind::Grid, Kind::Dxcc, Kind::Call, Kind::CQZone, Kind::ITUZone, Kind::Continent})
+        {
+          QMap<QString, QVector<QSet<QString>>> sets;
+          for (auto const& q : qsos)
+            {
+              if (confirmed_only && !q.confirmed) continue;
+              QString key;
+              switch (kind)
+                {
+                case Kind::Grid: key = q.grid; break;
+                case Kind::Dxcc: key = q.dxcc; break;
+                case Kind::Call: key = q.call; break;
+                case Kind::CQZone: key = q.cq > 0 ? QString::number (q.cq) : QString {}; break;
+                case Kind::ITUZone: key = q.itu > 0 ? QString::number (q.itu) : QString {}; break;
+                case Kind::Continent: key = AD1CCty::continent (q.continent); break;
+                }
+              if (key.isEmpty () || key == "--") continue;
+              for (auto const& b : {q.band, QString {}})
+                {
+                  auto& v = sets[b];
+                  if (v.isEmpty ()) v.resize (4);
+                  v[column (q.mode)].insert (key);
+                  v[3].insert (key);
+                }
+            }
+          QMap<QString, QVector<int>> want;
+          for (auto it = sets.cbegin (); it != sets.cend (); ++it)
+            want[it.key ()] = {it.value ()[0].size (), it.value ()[1].size (), it.value ()[2].size (), it.value ()[3].size ()};
+          if (worked.distinct_counts (kind, confirmed_only) != want)
+            bad << QString {"distinct_counts %1"}.arg (static_cast<int> (kind)) + flag;
+        }
+    }
+
+  QSet<QString> confirmed;
+  for (auto const& q : qsos)
+    if (q.confirmed && !q.dxcc.isEmpty () && q.dxcc != "--") confirmed.insert (q.dxcc.toUpper ());
+  check (worked.has_confirmations (), any ([] (qso const& q) {return q.confirmed;}), "has_confirmations");
+  if (worked.confirmed_dxcc () != confirmed) bad << "confirmed_dxcc";
+
+  QVERIFY2 (bad.isEmpty (), qPrintable (QString {"%1 wrong answers:\n"}.arg (bad.size ()) + bad.mid (0, 25).join ('\n')));
+  // Both answers are exercised, many times.
+  QVERIFY2 (yes > 500 && no > 500, qPrintable (QString {"yes %1, no %2"}.arg (yes).arg (no)));
 }

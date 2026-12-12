@@ -78,6 +78,11 @@ CPlotter::CPlotter(QWidget *parent) :                  //CPlotter Constructor
   setAttribute(Qt::WA_NoSystemBackground, true);
   setMouseTracking(true);
   m_bReplot=false;
+  // IC8TEM-Claude (12/12, voce 397 C9, IC8TEM: «Decodifica più leggera»): il carattere della riga di draw () si
+  // costruiva a ogni riga della cascata; ora si copia (copia condivisa, nessuna allocazione) da qui
+  m_nbmFont12 = QFont {"Arial"};
+  m_nbmFont12.setPointSize (12);
+  m_nbmFont12.setWeight (QFont::Normal);
 
   // contextual pop up menu
 //  setContextMenuPolicy (Qt::CustomContextMenu);
@@ -242,9 +247,82 @@ void CPlotter::draw(float swide[], bool bScroll, bool bRed)
     resizeEvent(NULL);
   }
 
+  static QPoint LineBuf[MAX_SCREENSIZE];
+  static QPoint LineBuf2[MAX_SCREENSIZE];
+  static QPoint LineBuf3[MAX_SCREENSIZE];
+  static QPoint LineBuf4[MAX_SCREENSIZE];
+  // IC8TEM-Claude (12/12, voce 397 C9, IC8TEM: «Decodifica più leggera»): un passo della curva della potenza totale
+  // (dati soltanto), uguale a prima; serve anche a cascata nascosta perche' la curva ricompaia intera. Ritorna quanti
+  // punti disegnare (m_x prima dell'avanzamento, come la vecchia drawPolyline(LineBuf4,m_x)).
+  auto const totalPowerStep = [this] () {
+    if(m_x==m_scale.width()-1) {
+      for (int i=0; i<m_scale.width()-1; i++) {
+        LineBuf4[i].setY(LineBuf4[i+1].y());
+      }
+    }
+    int yy=m_h2 - 0.1*m_vpixperdiv*(m_pdB-20.0);
+    LineBuf4[m_x].setX(m_x);
+    LineBuf4[m_x].setY(yy);
+    if(LineBuf4[m_scale.width()-1].y()==0) LineBuf4[m_scale.width()-1].setY(yy);
+    int const n = m_x;
+    if(m_x < m_scale.width()-1) m_x++;
+    return n;
+  };
+
 //move current data down one line (must do this before attaching a QPainter object)
   int waterfallWidth = m_WaterfallPixmap.width();
   if(waterfallWidth<1) return;
+  // IC8TEM-Claude (12/12, voce 397 C9, IC8TEM: «Decodifica più leggera»): con Monitor acceso la cascata gira sempre,
+  // anche a finestra chiusa o ridotta a icona; sui PC con Windows 7 e 2 core lenti il disegno (QPainter, scroll del
+  // pixmap, copia dello strato nello spettro, flat4_ della curva cumulativa, polilinee) era lavoro buttato. Nascosta:
+  // restano solo i dati che servono a rifare l'immagine (plotsave_, righe JTTY, maschera delle portanti con il suo
+  // apprendimento, contatore m_line dell'ora UTC, curva della potenza totale) e alla ricomparsa (showEvent)
+  // drawSavedWaterfall () rifa' le righe una volta sola. Le scritte UTC del tratto nascosto non si ridisegnano (come
+  // gia' dopo un ridimensionamento). Visibile: nessun cambiamento. Le medie (WideGraph::dataSink2) e i decoder non
+  // passano di qui: decodifiche identiche.
+  if (!m_bReplot) {
+    if (nbmHidden ()) {
+      if (bScroll) {
+        if (m_nbmSkippedRows < m_h1) ++m_nbmSkippedRows;
+        m_jttyRows.prepend ({m_pendingJttyRow,
+            m_pendingJttyRow.reception && m_jttyRowsSinceTimestamp >= fontMetrics ().height ()});
+        if (m_jttyRows.front ().timestamp) m_jttyRowsSinceTimestamp = 0;
+        ++m_jttyRowsSinceTimestamp;
+        m_jttyRows.resize (m_h1);
+        m_pendingJttyRow = {};
+        m_j = 0;
+        int irow = -1;
+        plotsave_ (swide, &waterfallWidth, &m_h1, &irow);
+        int izVisible = XfromFreq (5000.0);
+        if (izVisible > waterfallWidth) izVisible = waterfallWidth;
+        if (izVisible < 0) izVisible = 0;
+        // la maschera impara solo dalle righe nuove: senza questo, alla ricomparsa sarebbe rimasta indietro
+        if (m_nbmMaskOn && swide[0] < 1.e29 && izVisible > 0 && m_mode != "JTTY" && m_mode != "FreqCal"
+            && m_mode != "Echo") {
+          m_swideDisplay.resize (waterfallWidth);
+          std::copy (swide, swide + waterfallWidth, m_swideDisplay.data ());
+          float * swidePlot = m_swideDisplay.data ();
+          flat4_ (swidePlot, &izVisible, &m_Flatten);
+          QElapsedTimer t;
+          t.start ();
+          m_nbmMask.process (swidePlot, izVisible, m_scale.startHz (), m_scale.binsPerPixel () * m_scale.fftBinWidthHz (), true);
+          ++m_nbmMaskLines;
+          m_nbmMaskNs += t.nsecsElapsed ();
+        }
+      }
+      if (drawWaterfall) {          // riga nuova o drawRed: stessi conti di m_line del ramo visibile
+        m_line++;
+        if (swide[0] > 1.0e29) m_line = 0;
+        if (m_mode == "FT4" and m_line == 34) m_line = 0;
+        if (m_bTotalPower and m_pdB > 1.0) totalPowerStep ();
+        m_nbmNeedRebuild = true;
+      }
+      m_bScaleOK = true;
+      return;
+    }
+    // di norma la ricostruzione la fa showEvent; questa e' solo una rete di sicurezza
+    if (m_nbmNeedRebuild) nbmRebuildAfterHidden (false);
+  }
   if(bScroll and !m_bReplot) {
     // IC8TEM-Claude (11/12, voce 180 = T1 #16, piano T1 secondo giro): lo storico e' largo 2048 px (capacita' di
     // plotsave/m_swide) ma se ne mostrano solo m_scale.width () (paintTo). Prima a ogni riga si spostava tutto
@@ -270,9 +348,7 @@ void CPlotter::draw(float swide[], bool bScroll, bool bRed)
   m_mode0=m_mode;
   QPainter painter2D(&m_2DPixmap);
   if(!painter2D.isActive()) return;
-  QFont Font("Arial");
-  Font.setPointSize(12);
-  Font.setWeight(QFont::Normal);
+  QFont Font = m_nbmFont12;   // voce 397 C9: Arial 12 normale (copia condivisa del carattere fatto nel costruttore)
   painter2D.setFont(Font);
 
   if(m_bLinearAvg) {
@@ -282,10 +358,6 @@ void CPlotter::draw(float swide[], bool bScroll, bool bRed)
   } else {
     painter2D.setPen(Qt::green);
   }
-  static QPoint LineBuf[MAX_SCREENSIZE];
-  static QPoint LineBuf2[MAX_SCREENSIZE];
-  static QPoint LineBuf3[MAX_SCREENSIZE];
-  static QPoint LineBuf4[MAX_SCREENSIZE];
   j=0;
   j0=int(m_scale.startHz()/m_scale.fftBinWidthHz() + 0.5);
   int izVisible=XfromFreq(5000.0);
@@ -496,17 +568,8 @@ void CPlotter::draw(float swide[], bool bScroll, bool bRed)
 
   if(m_bTotalPower and m_pdB>1.0) {
     painter2D.setPen(Qt::green);
-    if(m_x==m_scale.width()-1) {
-      for (int i=0; i<m_scale.width()-1; i++) {
-        LineBuf4[i].setY(LineBuf4[i+1].y());
-      }
-    }
-    int yy=m_h2 - 0.1*m_vpixperdiv*(m_pdB-20.0);
-    LineBuf4[m_x].setX(m_x);
-    LineBuf4[m_x].setY(yy);
-    if(LineBuf4[m_scale.width()-1].y()==0) LineBuf4[m_scale.width()-1].setY(yy);
-    painter2D.drawPolyline(LineBuf4,m_x);
-    if(m_x < m_scale.width()-1) m_x++;
+    int const nTotalPower = totalPowerStep ();   // voce 397 C9: stessi passi di prima, raccolti nella lambda
+    painter2D.drawPolyline(LineBuf4,nTotalPower);
   }
 
   refresh ();                                    //trigger a new paintEvent
@@ -528,6 +591,9 @@ void CPlotter::replot()
 void CPlotter::drawSavedWaterfall()
 {
   if(m_bReplot) return;
+  // IC8TEM-Claude (12/12, voce 397 C9, IC8TEM: «Decodifica più leggera»): nascosta (ridimensionamento, cambio di
+  // guadagno o di riferimento a finestra chiusa) non serve rifare ora le righe: si rifanno una volta in showEvent
+  if (nbmHidden ()) {m_nbmNeedRebuild = true; m_nbmFullRebuild = true; return;}
   int waterfallWidth = m_WaterfallPixmap.width();
   if(waterfallWidth<1) return;
   m_replotRow.resize(waterfallWidth);
@@ -546,6 +612,79 @@ void CPlotter::drawSavedWaterfall()
   }
   refresh ();                                    //trigger a new paintEvent
   m_bReplot=false;
+}
+
+// IC8TEM-Claude (12/12, voce 397 C9, IC8TEM: «Decodifica più leggera»): «nascosta» secondo gli eventi di Qt (hideEvent
+// arriva anche quando la finestra si riduce a icona, showEvent quando torna) e confermato dallo stato del widget: se
+// un evento mancasse si disegna come prima, mai una cascata ferma per errore
+bool CPlotter::nbmHidden () const
+{
+  return m_nbmHiddenByEvent && (!isVisible () || window ()->isMinimized ());
+}
+
+void CPlotter::showEvent (QShowEvent * event)
+{
+  QFrame::showEvent (event);
+  m_nbmHiddenByEvent = false;
+  if (m_nbmNeedRebuild) nbmRebuildAfterHidden (true);
+}
+
+void CPlotter::hideEvent (QHideEvent * event)
+{
+  QFrame::hideEvent (event);
+  m_nbmHiddenByEvent = true;
+}
+
+// Rifa' le righe saltate dall'archivio di plotsave (una volta sola). drawSavedWaterfall () conta anche le righe rifatte
+// in m_line e lascia m_j sull'ultima: si rimettono com'erano, cosi' l'ora UTC e la prossima drawRed cadono dove
+// sarebbero cadute senza la pausa. redraw2D: rifa' anche la curva dello spettro sotto la cascata (la ricostruzione
+// la lascia vuota fuori dal Q65, come fa gia' WideGraph::replot dopo replot ()), con la riga piu' recente salvata.
+void CPlotter::nbmRebuildAfterHidden (bool redraw2D)
+{
+  m_nbmNeedRebuild = false;
+  qint32 const line = m_line;
+  qint32 const j = m_j;
+  int const skipped = m_nbmSkippedRows;
+  int const waterfallWidth0 = m_WaterfallPixmap.width ();
+  // IC8TEM-Claude (12/12, voce 397 C9, revisione): rifare TUTTA la cascata cancellava anche le ore UTC disegnate prima
+  // di nasconderla (in replot draw () esce prima delle scritte). Se mancano solo righe nuove la cascata scorre di
+  // quelle righe e si rifanno solo quelle: le ore gia' scritte restano. Tutta la cascata solo se era gia' da rifare
+  // (ridimensionamento, guadagno...: come prima), nel Q65 (righe rosse) e in JTTY (etichette proprie)
+  if (!m_nbmFullRebuild && skipped > 0 && skipped < m_h1 && m_mode != "Q65" && m_mode != "JTTY"
+      && waterfallWidth0 > 0 && !m_bReplot) {
+    m_nbmSkippedRows = 0;
+    m_WaterfallPixmap.scroll (0, skipped, 0, 0, std::min (waterfallWidth0, std::max (1, m_scale.width ())), m_h1);
+    m_replotRow.resize (waterfallWidth0);
+    int width = waterfallWidth0;
+    m_bReplot = true;
+    for (int irow = 0; irow < skipped; ++irow) {
+      m_j = irow;
+      plotsave_ (m_replotRow.data (), &width, &m_h1, &irow);
+      draw (m_replotRow.data (), false, false);
+    }
+    m_bReplot = false;
+    refresh ();
+  } else {
+    m_nbmSkippedRows = 0;
+    m_nbmFullRebuild = false;
+    drawSavedWaterfall ();
+    if (m_nbmNeedRebuild) {                      // ancora nascosta: rimandata di nuovo, tutta
+      m_nbmFullRebuild = true;
+      m_line = line;
+      m_j = j;
+      return;
+    }
+  }
+  m_line = line;
+  m_j = j;
+  if (redraw2D && m_mode != "Q65") {
+    int waterfallWidth = m_WaterfallPixmap.width ();
+    if (waterfallWidth < 1 || m_h1 < 1) return;
+    m_replotRow.resize (waterfallWidth);
+    int irow = 0;
+    plotsave_ (m_replotRow.data (), &waterfallWidth, &m_h1, &irow);
+    draw (m_replotRow.data (), false, false);
+  }
 }
 
 void CPlotter::setJttySpectrum (

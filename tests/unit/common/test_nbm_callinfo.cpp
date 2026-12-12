@@ -111,6 +111,21 @@ namespace
   }
 
   QString item (QUrl const& u, QString const& key) {return QUrlQuery {u}.queryItemValue (key, QUrl::FullyDecoded);}
+
+  // voce 397 D5: tutta la storia in una riga, per confrontare ogni campo mostrato
+  QString dump (History const& h)
+  {
+    return QStringList {QString::number (h.qsos), h.bands.join (','), h.modes.join (','), h.lastDate, h.lastBand,
+                        h.lastMode, h.name}.join ('|');
+  }
+
+  // il vecchio percorso di LogCache (fino alla voce 397): tutto il log in memoria
+  QStringList oldRecords (QString const& path)
+  {
+    QFile f {path};
+    if (!f.open (QIODevice::ReadOnly | QIODevice::Text)) return {};
+    return nbm::logbook::parse (QString::fromUtf8 (f.readAll ())).records;
+  }
 }
 
 class TestNbmCallInfo : public QObject
@@ -191,27 +206,148 @@ private Q_SLOTS:
       f.write (fakeLog.toUtf8 ());
     }
     LogCache cache;
-    auto const first = cache.records (path);
-    QCOMPARE (first, nbm::logbook::parse (fakeLog).records);
+    // voce 397 D5: solo i record del nominativo, nell'ordine del file
+    auto const first = cache.recordsOf (path, "kj4kfj");
+    auto const all = nbm::logbook::parse (fakeLog).records;
+    QCOMPARE (first, (QStringList {all.at (0), all.at (1), all.at (2)}));
     QCOMPARE (cache.cached (), 4);
-    auto const h1 = history ("kj4kfj", cache.records (path));
+    auto const h1 = cache.history (path, "kj4kfj");
+    QCOMPARE (dump (h1), dump (history ("kj4kfj", all)));
     cache.release ();
     QCOMPARE (cache.cached (), 0);
-    QCOMPARE (cache.records (path), first);   // riaperta: stessi record
-    auto const h2 = history ("kj4kfj", cache.records (path));
-    QCOMPARE (h2.qsos, h1.qsos);
-    QCOMPARE (h2.lastDate, h1.lastDate);
-    QCOMPARE (h2.bands, h1.bands);
-    QCOMPARE (h2.name, h1.name);
+    QCOMPARE (cache.indexBytes (), qint64 (0));
+    QCOMPARE (cache.recordsOf (path, "KJ4KFJ"), first);   // riaperta: stessi record
+    auto const h2 = cache.history (path, "kj4kfj");
+    QCOMPARE (dump (h2), dump (h1));
     {
       QFile f {path};
       QVERIFY (f.open (QIODevice::Append));
       f.write ("<CALL:6>KJ4KFJ<BAND:3>17m<MODE:3>FT8<QSO_DATE:8>20261206<TIME_ON:6>101500<EOR>\n");
     }
     QCOMPARE (cache.cached (), 4);
-    QCOMPARE (cache.records (path).size (), 5);   // cambiato (dimensione): riletto
-    QCOMPARE (history ("kj4kfj", cache.records (path)).qsos, h1.qsos + 1);
-    QVERIFY (cache.records (QString {}).isEmpty ());
+    QCOMPARE (cache.recordsOf (path, "KJ4KFJ").size (), 4);   // cambiato (dimensione): riletto
+    QCOMPARE (cache.cached (), 5);
+    QCOMPARE (cache.history (path, "kj4kfj").qsos, h1.qsos + 1);
+    QCOMPARE (cache.history (path, "kj4kfj").lastBand, QStringLiteral ("17m"));
+    QVERIFY (cache.recordsOf (QString {}, "KJ4KFJ").isEmpty ());
+    QVERIFY (cache.recordsOf (path, "").isEmpty ());
+  }
+
+  // IC8TEM-Claude (12/12, voce 397 D5, IC8TEM: «Meno RAM»): l'indice compatto da' la stessa storia del vecchio
+  // percorso (tutto il log in memoria: QFile Text + fromUtf8 + parse) su log finti con tag minuscoli, nominativi
+  // con /P e prefissi, maiuscole miste, record su piu' righe (CRLF, LF, '\r' isolato dentro un valore), record
+  // vuoti, senza CALL, con un «<CALL:» dentro un commento, record finale senza <EOR>, senza <EOH>, <EOR> prima
+  // di <EOH>, e un log di 3.000 QSO piu' grande del blocco di lettura (64 KB)
+  void logIndexSameHistoryAsFullLog ()
+  {
+    QTemporaryDir dir;
+    QVERIFY (dir.isValid ());
+    QByteArray const mixed {
+      "ADIF finto per la voce 397\r\n<ADIF_VER:5>3.1.4\r\n<eoh>\r\n"
+      "<CALL:6>IK0ABC <QSO_DATE:8>20240101 <TIME_ON:6>100000 <BAND:3>20m <MODE:3>FT8 <EOR>\r\n"
+      "<call:8>ik0abc/p <qso_date:8>20240202 <time_on:4>1100 <band:3>40M <mode:3>FT8 <eor>\r\n"
+      "<Call:6>Ik0AbC\r\n<QSO_DATE:8>20250303\r\n<TIME_ON:6>120000\r\n<BAND:2>6m\r\n<MODE:4>MFSK<SUBMODE:3>FT4\r\n"
+      "<COMMENT:12>riga1\r\nriga2\r\n<NAME:6>J\xc3\xbcrgen <EoR>\r\n"
+      "<CALL:8>I/IK0ABC <QSO_DATE:8>20250404 <TIME_ON:6>130000 <BAND:3>20m <MODE:3>FT8 <EOR>\n"
+      "  <CALL:7>IK0ABC  <QSO_DATE:8>20250303 <TIME_ON:6>120000 <BAND:3>17m <MODE:3>FT8 <NAME:4>Gino <EOR>"
+      "<EOR><eor>\r\n"
+      "<QSO_DATE:8>20250505 <BAND:3>20m <EOR>\r\n"
+      "<CALL:5>K1XYZ <QSO_DATE:8>20250101 <NAME:4>A\rBCD <EOR>\r\n"
+      "<COMMENT:16>vedi <CALL:3>XXX <CALL:6>DL1AAA <QSO_DATE:8>20250606 <TIME_ON:6>140000 <BAND:3>30m <MODE:3>FT8 <EOR>\r\n"
+      "<CALL:6>DL1AAA <QSO_DATE:8>20250707 <TIME_ON:6>150000 <BAND:3>30m <MODE:3>FT8 <COMMENT:3>a\rb <NAME:3>Udo <EOR>\r\n"
+      "<CALL:6>dl1aaa <QSO_DATE:8>20250808 <TIME_ON:6>160000 <BAND:3>20M <MODE:3>FT8 <E\r\nOR> <EOR>\r\n"
+      "<CALL:6>DL1AAA <QSO_DATE:8>20250909 <BAND:3>20m <MODE:3>FT8"};
+    QByteArray const noHeader {
+      "intestazione senza fine <CALL:5>K1ABC <QSO_DATE:8>20240101 <BAND:3>20m <MODE:3>FT8 <EOR>\n"
+      "<CALL:5>k1abc <QSO_DATE:8>20240102 <BAND:3>40m <MODE:3>FT8 <EOR>\n"};
+    QByteArray const eorBeforeEoh {
+      "<CALL:5>K1ABC <QSO_DATE:8>20240101 <BAND:3>20m <MODE:3>FT8 <EOR> testo <EOH>\n"
+      "<CALL:5>K1ABC <QSO_DATE:8>20240102 <BAND:3>40m <MODE:3>FT8 <EOR>\n"};
+    // log grande: 3.000 QSO su 7 nominativi (maiuscole miste), generatore fisso
+    QByteArray big {"log grande<EOH>\r\n"};
+    char const * const calls[] = {"IK0ABC", "ik0abc", "IK0ABC/P", "DL1AAA", "EA8/DL1AAA", "W1AW", "w1aw/4"};
+    char const * const bands[] = {"160m", "80m", "40m", "30m", "20m", "17m", "15m", "10m", "6m"};
+    quint32 seed = 397;
+    auto const next = [&seed] (quint32 m) {seed = seed * 1103515245u + 12345u; return (seed >> 16) % m;};
+    for (int i = 0; i < 3000; ++i)
+      {
+        QByteArray const c {calls[next (7)]};
+        QByteArray const b {bands[next (9)]};
+        auto const date = QByteArray::number (20200101 + int (next (28)) + 100 * int (next (12)) + 10000 * int (next (6)));
+        auto const time = QByteArray::number (100000 + int (next (5)) * 10000);
+        big += "<CALL:" + QByteArray::number (c.size ()) + '>' + c + " <QSO_DATE:8>" + date + " <TIME_ON:6>" + time
+          + "\r\n<BAND:" + QByteArray::number (b.size ()) + '>' + b + " <MODE:3>FT8"
+          + (next (3) == 0 ? QByteArray {" <NAME:4>Nome"} : QByteArray {}) + " <EOR>\r\n";
+      }
+    QVERIFY (big.size () > 3 * 64 * 1024);
+    QStringList const queries {"IK0ABC", "ik0abc", " Ik0aBc ", "IK0ABC/P", "ik0abc/p", "I/IK0ABC", "IK0AB", "DL1AAA",
+                               "dl1aaa", "EA8/DL1AAA", "XXX", "W1AW", "W1AW/4", "K1ABC", "K1XYZ", "NESSUNO", ""};
+    int n = 0;
+    for (auto const& content : {mixed, noHeader, eorBeforeEoh, big})
+      {
+        auto const path = dir.filePath (QStringLiteral ("log%1.adi").arg (n++));
+        {
+          QFile f {path};
+          QVERIFY (f.open (QIODevice::WriteOnly));
+          f.write (content);
+        }
+        auto const oldRecs = oldRecords (path);
+        LogCache cache;
+        for (auto const& c : queries)
+          {
+            auto const want = dump (history (c, oldRecs));
+            QVERIFY2 (dump (cache.history (path, c)) == want, qPrintable (path + " " + c + ": " + want));
+          }
+        QCOMPARE (cache.cached (), oldRecs.size ());
+        // il nuovo indice: 16 byte per QSO col nominativo, contro tutto il log in UTF-16
+        QVERIFY (cache.indexBytes () <= qint64 (16) * oldRecs.size ());
+      }
+    // controlli diretti sul log misto (stessi valori del vecchio percorso, scritti a mano)
+    auto const path = dir.filePath ("log0.adi");
+    LogCache cache;
+    auto const ik = cache.history (path, "ik0abc");
+    QCOMPARE (ik.qsos, 3);                           // IK0ABC, Ik0AbC, «IK0ABC » (non /P ne' I/)
+    QCOMPARE (ik.bands, (QStringList {"20m", "6m", "17m"}));
+    QCOMPARE (ik.lastBand, QStringLiteral ("17m"));  // stessa data e ora: vince l'ultimo nel file
+    QCOMPARE (ik.name, QStringLiteral ("Gino"));
+    QCOMPARE (cache.history (path, "IK0ABC/P").qsos, 1);
+    QCOMPARE (cache.history (path, "XXX").qsos, 1);  // il primo «<CALL:» del record, come field ()
+    QCOMPARE (cache.history (path, "DL1AAA").qsos, 2);
+    QCOMPARE (cache.history (path, "K1XYZ").name, QStringLiteral ("ABCD"));   // '\r' tolto come nel modo Text
+  }
+
+  // log riscritto con la stessa dimensione e la stessa data: le posizioni vecchie non finiscono piu' con <EOR>,
+  // l'indice si rifa' da solo e la storia e' quella del log nuovo
+  void logIndexRebuildsOnStaleOffsets ()
+  {
+    QTemporaryDir dir;
+    QVERIFY (dir.isValid ());
+    auto const path = dir.filePath ("log.adi");
+    QByteArray const hdr {"log<EOH>\n"};
+    QByteArray const a {"<CALL:6>KJ4KFJ <BAND:3>20m <EOR>\n"};
+    QByteArray const b {"<CALL:5>I0ABC <BAND:3>40m <EOR>\n"};
+    QByteArray a2 {a};
+    a2.replace ("20m", "17m");
+    {
+      QFile f {path};
+      QVERIFY (f.open (QIODevice::WriteOnly));
+      f.write (hdr + a + b);
+    }
+    LogCache cache;
+    QCOMPARE (cache.history (path, "KJ4KFJ").lastBand, QStringLiteral ("20m"));
+    auto const stamp = QFileInfo {path}.lastModified ();
+    {
+      QFile f {path};
+      QVERIFY (f.open (QIODevice::WriteOnly));
+      f.write (hdr + b + a2);
+      QVERIFY (f.flush ());
+      QVERIFY (f.setFileTime (stamp, QFileDevice::FileModificationTime));
+    }
+    QFileInfo const fi {path};
+    if (fi.lastModified () != stamp || fi.size () != hdr.size () + a.size () + b.size ())
+      QSKIP ("data del file non reimpostabile al millisecondo");
+    QCOMPARE (cache.history (path, "KJ4KFJ").lastBand, QStringLiteral ("17m"));
+    QCOMPARE (cache.history (path, "I0ABC").lastBand, QStringLiteral ("40m"));
   }
   void htmlBoldsWhatIsNew ()
   {

@@ -151,7 +151,9 @@ namespace nbm
         LOG_ERROR ("TCI server: porta " << port << " non disponibile: " << server_->errorString ());
         return false;
       }
-    timer_->start ();
+    // IC8TEM-Claude (12/12, voce 397 C10, IC8TEM: "Timer inutili"): il controllo ogni 300 ms gira solo con almeno un
+    // programma collegato (prima girava sempre e tornava subito senza clienti); parte in onConnection
+    if (!clients_.isEmpty ()) timer_->start ();
     LOG_INFO ("TCI server acceso su 127.0.0.1:" << port);
     return true;
   }
@@ -239,6 +241,7 @@ namespace nbm
       {
         LOG_INFO ("TCI server: collegato " << s->peerAddress ().toString () << ':' << s->peerPort ());
         clients_ << QPointer<QWebSocket> {s};
+        if (!timer_->isActive ()) timer_->start ();   // voce 397 C10
         connect (s, &QWebSocket::textMessageReceived, this, [this, s] (QString const& msg) {
             for (auto const& part : msg.split (';', SkipEmptyParts))
               for (auto const& r : reply (part)) s->sendTextMessage (r);
@@ -246,6 +249,8 @@ namespace nbm
         connect (s, &QWebSocket::disconnected, this, [this, s] {
             LOG_INFO ("TCI server: scollegato");
             clients_.removeAll (QPointer<QWebSocket> {s});
+            clients_.removeAll (QPointer<QWebSocket> {});   // voce 397 C10: anche i gia' distrutti
+            if (clients_.isEmpty ()) timer_->stop ();
             s->deleteLater ();
           });
         for (auto const& r : greeting ()) s->sendTextMessage (r);

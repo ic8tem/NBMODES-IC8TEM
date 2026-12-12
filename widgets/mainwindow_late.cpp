@@ -470,8 +470,20 @@ void MainWindow::nbmLateNoteDecode (QString const& message)
   auto const msg = lateNorm (message);
   if (msg.isEmpty ()) return;
   m_nbmLateSeen[msg] = now;
+  // IC8TEM-Claude (12/12, voce 397 C5, IC8TEM: «Decodifica più leggera»): prima 2 regex nuove per ogni parola
+  // (fino a 12 per riga, e la funzione gira 2 volte per riga); stesso test con un giro sui caratteri: una cifra
+  // 0-9 (come \d di Qt 5 senza UseUnicodePropertiesOption) e una lettera A-Z
   for (auto const& w : msg.split (' '))
-    if (w.size () >= 3 && w.contains (QRegularExpression {"\\d"}) && w.contains (QRegularExpression {"[A-Z]"})) m_nbmLateCalls[w] = now;
+    {
+      if (w.size () < 3) continue;
+      bool digit = false, letter = false;
+      for (auto const c : w)
+        {
+          if (c >= QLatin1Char ('0') && c <= QLatin1Char ('9')) digit = true;
+          else if (c >= QLatin1Char ('A') && c <= QLatin1Char ('Z')) letter = true;
+        }
+      if (digit && letter) m_nbmLateCalls[w] = now;
+    }
   if (m_nbmLateSeen.size () > 4000 || m_nbmLateCalls.size () > 8000)
     {
       for (auto it = m_nbmLateSeen.begin (); it != m_nbmLateSeen.end ();)

@@ -39,6 +39,9 @@ namespace nbm
   // riusato di un processo più vecchio non conta). Restano fuori i programmi aperti con startDetached
   // (browser, powershell...), il cmd di user_hardware e SDRangel: non sono lavoro dei decoder di NBMODES
   QList<ProcessUsage> measureProcesses ();
+  // IC8TEM-Claude (12/12, voce 397 C8): per l'allarme ogni 10 s: fotografia completa al massimo ogni 60 s (o se nel
+  // Job Object entra un processo nuovo), in mezzo solo NBMODES e i figli gia' noti. Stessa forma della lista
+  QList<ProcessUsage> measureProcessesLight ();
   int cpuCount ();
   // IC8TEM-Claude (4/12, risorse): la RAM fisica totale del PC è nbm::totalRamMB () di NbmHostDialogs.hpp
 

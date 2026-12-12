@@ -106,6 +106,66 @@ private slots:
     QVERIFY(history.lookup("...").isEmpty());
   }
 
+  // IC8TEM-Claude (12/12, voce 397 D6, IC8TEM: «Meno RAM»): chi non manda il locatore da piu' di 24 ore viene
+  // dimenticato, chi e' piu' giovane da' lo stesso risultato di prima; tetto di 50000 nominativi
+  void rememberedGridForgetsAfter24Hours()
+  {
+    qint64 const hour = 3600 * 1000LL;
+    qint64 const minute = 60 * 1000LL;
+    qint64 const t0 = 5 * hour;
+    auto cq = [] (QString const& call, QString const& grid) {
+      return DecodedText {"122445 -16  0.3 0719 ~  CQ " + call + " " + grid};
+    };
+    auto exchange = [] (QString const& call, QString const& grid) {
+      return DecodedText {"122445 -16  0.3 0719 ~  <K1ABC> <" + call + "> R 520001 " + grid};
+    };
+    DecodedGridHistory history;
+    history.observe(cq("W1AW", "FN31"), t0);
+    history.observe(exchange("W1AW", "FN31AA"), t0);
+    history.observe(cq("K1ABC", "FN42"), t0 + 1);
+    history.observe(exchange("DL5EAG", "JO62QM"), t0 + 20 * hour);
+    history.observe(cq("K1ABC", "FN42"), t0 + 23 * hour);    // sentito di nuovo: l'eta' riparte
+    history.observe(cq("W1AW", "FN31"), t0 + 24 * hour);     // esattamente 24 ore: il 6 caratteri resta
+    QCOMPARE(history.lookup("W1AW"), QString {"FN31AA"});
+    QCOMPARE(history.size(), 3);
+    history.observe(cq("IZ7NLJ", "JN80"), t0 + 44 * hour + 1);   // pulizia: DL5EAG ha 24 ore e 1 ms, gli altri meno
+    QVERIFY(history.lookup("DL5EAG").isEmpty());
+    QCOMPARE(history.lookup("DL5EAG", "JO62"), QString {"JO62"});
+    QCOMPARE(history.lookup("K1ABC"), QString {"FN42"});        // le voci giovani danno lo stesso risultato di prima
+    QCOMPARE(history.lookup("W1AW"), QString {"FN31AA"});
+    QCOMPARE(history.lookup("IZ7NLJ"), QString {"JN80"});
+    QCOMPARE(history.size(), 3);
+    history.observe(cq("W1AW", "FN31"), t0 + 44 * hour + 2);
+    QCOMPARE(history.lookup("W1AW"), QString {"FN31AA"});       // anche dopo la pulizia il 6 caratteri non si perde
+
+    // voce ferma da piu' di 24 ore ma pulizia non ancora passata (ultima 2 minuti prima): conta come dimenticata
+    DecodedGridHistory stale;
+    stale.observe(exchange("IK0PET", "JN61FV"), t0);
+    stale.observe(cq("DL5EAG", "JO62"), t0 + 24 * hour - minute);   // pulizia: IK0PET ha 24 ore meno 1 minuto, resta
+    QCOMPARE(stale.lookup("IK0PET"), QString {"JN61FV"});
+    stale.observe(cq("IK0PET", "JN61"), t0 + 24 * hour + minute);   // niente pulizia, ma IK0PET ha piu' di 24 ore
+    QCOMPARE(stale.lookup("IK0PET"), QString {"JN61"});
+  }
+
+  void rememberedGridEntryCap()
+  {
+    DecodedGridHistory history;
+    qint64 const t0 = 3600 * 1000LL;
+    auto call = [] (int i) {
+      return QString {"K%1%2%3%4"}.arg(i % 10).arg(QChar('A' + i / 10 % 26)).arg(QChar('A' + i / 260 % 26))
+        .arg(QChar('A' + i / 6760 % 26));
+    };
+    int const n = DecodedGridHistory::maxEntries + 1;
+    for (int i = 0; i < n; ++i)
+      history.observe(DecodedText {"122445 -16  0.3 0719 ~  CQ " + call(i) + " FN31"}, t0 + i);
+    // superato il tetto si torna al 90%, togliendo i piu' vecchi
+    QCOMPARE(history.size(), DecodedGridHistory::maxEntries * 9 / 10);
+    QVERIFY(history.lookup(call(0)).isEmpty());
+    QVERIFY(history.lookup(call(n - DecodedGridHistory::maxEntries * 9 / 10 - 1)).isEmpty());
+    QCOMPARE(history.lookup(call(n - DecodedGridHistory::maxEntries * 9 / 10)), QString {"FN31"});
+    QCOMPARE(history.lookup(call(n - 1)), QString {"FN31"});
+  }
+
   void unresolvedRecipientSelectionStartsContact_data()
   {
     QTest::addColumn<int>("origin");

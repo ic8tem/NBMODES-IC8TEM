@@ -129,6 +129,7 @@ namespace nbm
 
   // IC8TEM-Claude (9/12, voce 89): il dialogo si nasconde e non si chiude: senza questo la copia del log restava
   // in memoria per tutta la sessione. Alla riapertura refresh () la rilegge (dati identici)
+  // (voce 397 D5: ora si libera solo l'indice compatto, circa 16 byte per QSO)
   void CallInfo::hideEvent (QHideEvent * e)
   {
     logCache_.release ();
@@ -175,7 +176,9 @@ namespace nbm
         f.newContinent = haveCty && !contB4;
         f.newCq = haveCty && !cqB4;
         f.newItu = haveCty && !ituB4;
-        f.hist = callinfo::history (call, cache.records (log.path ()));
+        // IC8TEM-Claude (12/12, voce 397 D5, IC8TEM: «Meno RAM»): dal file solo i record di questo nominativo
+        // (indice compatto in LogCache), non piu' tutto il log in memoria; stessa storia di prima
+        f.hist = cache.history (log.path (), call);
       }
     callinfo::setDistance (f, myGrid, haveCty, rec.latitude, rec.longtitude);
     return f;

@@ -208,6 +208,49 @@ namespace nbm
     CloseHandle (snap);
     return out + children;
   }
+
+  // IC8TEM-Claude (12/12, voce 397 C8, IC8TEM: «Timer inutili»): l'allarme delle risorse misurava ogni 10 s con la
+  // fotografia di TUTTI i processi del PC (CreateToolhelp32Snapshot: centinaia di processi e thread, 1-5 ms su un PC
+  // lento). Ora la fotografia completa si fa al massimo ogni 60 s, o subito se nel Job Object dei decoder e' entrato
+  // un processo nuovo; in mezzo si rimisurano solo NBMODES e i figli gia' trovati (un OpenProcess ciascuno). Un
+  // figlio finito sparisce dalla lista; uno nuovo fuori dal Job Object si vede alla fotografia dopo (al massimo
+  // 60 s; l'allarme decide sulla media di 60 s).
+  QList<ProcessUsage> measureProcessesLight ()
+  {
+    static QList<ProcessUsage> cached;
+    static QElapsedTimer full;
+    static quint64 jobTotal = ~quint64 (0);
+    // revisione: senza Job Object (Windows 7 con NBMODES gia' in un job, o creazione fallita) non si sa quando nasce
+    // un decoder nuovo: fotografia completa a ogni misura, come prima
+    JOBOBJECT_BASIC_ACCOUNTING_INFORMATION a {};
+    if (!g_job || g_jobBroken
+        || !QueryInformationJobObject (g_job, JobObjectBasicAccountingInformation, &a, sizeof a, nullptr))
+      {
+        cached.clear ();
+        return measureProcesses ();
+      }
+    quint64 const total = a.TotalProcesses;
+    if (cached.isEmpty () || !full.isValid () || full.elapsed () >= 60 * 1000 || total != jobTotal)
+      {
+        cached = measureProcesses ();
+        full.start ();
+        jobTotal = total;
+        return cached;
+      }
+    QList<ProcessUsage> out;
+    for (auto const& old : cached)
+      {
+        ProcessUsage u;
+        u.pid = old.pid;
+        u.name = old.name;
+        u.threads = old.threads;
+        if (!fill (DWORD (old.pid), u)) continue;    // finito
+        if (old.created && u.created != old.created) continue;   // pid riusato da un altro processo
+        out << u;
+      }
+    if (out.isEmpty ()) {cached = measureProcesses (); full.start (); return cached;}
+    return out;
+  }
 #else
   namespace
   {
@@ -270,5 +313,7 @@ namespace nbm
       }
     return out;
   }
+
+  QList<ProcessUsage> measureProcessesLight () {return measureProcesses ();}
 #endif
 }

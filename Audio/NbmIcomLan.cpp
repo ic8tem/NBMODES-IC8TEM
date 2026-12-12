@@ -410,7 +410,10 @@ namespace nbm
     startedAt_ = now ();
     startStream (0);
     tick_->start (20);
-    txTick_->start (5);
+    // IC8TEM-Claude (12/12, voce 397 C10, IC8TEM: "Timer inutili"): il timer preciso da 5 ms della TX girava anche in
+    // ricezione (txTick torna subito senza PTT). Su Windows un timer preciso cosi' corto alza la risoluzione del
+    // timer di tutto il sistema (piu' risvegli e consumo sui PC vecchi): ora gira solo col PTT (setTxKeyed)
+    if (txKeyed_) txTick_->start (5);
     Q_EMIT status (tr ("Icom LAN: connecting to %1, ports %2/%3/%4")
                    .arg (settings_.host).arg (settings_.controlPort).arg (settings_.civPort).arg (settings_.audioPort)
                    + (attempts_ > 0 ? QString {" (%1)"}.arg (attempts_ + 1) : QString {}), Connecting);
@@ -868,6 +871,7 @@ namespace nbm
         txPrimed_ = false;
         txKeyed_ = true;
         txKeyedFlag_.store (true);
+        if (running_) txTick_->start (5);   // voce 397 C10
         txStatFrames_ = txStatPeak_ = 0;
         txStatSince_ = txStatLast_ = now ();
         Q_EMIT txInfo (QString {"Icom LAN: PTT ON, audio stream "} + (st_[2].ready ? "ready" : "NOT ready"));
@@ -877,6 +881,7 @@ namespace nbm
         if (txKeyed_) txReport (true);
         txKeyed_ = false;
         txKeyedFlag_.store (false);
+        txTick_->stop ();   // voce 397 C10
       }
   }
 

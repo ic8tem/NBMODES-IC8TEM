@@ -137,12 +137,24 @@ protected:
   void mouseMoveEvent(QMouseEvent * event) override;
   void mouseReleaseEvent (QMouseEvent * event) override;
   void mouseDoubleClickEvent (QMouseEvent * event) override;
+  // IC8TEM-Claude (12/12, voce 397 C9, IC8TEM: «Decodifica più leggera»): cascata nascosta o finestra ridotta a icona
+  void showEvent (QShowEvent * event) override;
+  void hideEvent (QHideEvent * event) override;
 
 private:
 
   int XfromFreq(float f);
   float FreqfromX(int x);
   void drawSavedWaterfall();
+  // IC8TEM-Claude (12/12, voce 397 C9, IC8TEM: «Decodifica più leggera»): con la cascata non visibile draw () tiene
+  // solo i dati (plotsave_, maschera, contatori) e salta il disegno; alla ricomparsa la cascata si rifa' una volta
+  bool nbmHidden () const;
+  void nbmRebuildAfterHidden (bool redraw2D);
+  bool m_nbmHiddenByEvent {true};    // ultimo evento ricevuto: hideEvent (o mai mostrato) = true, showEvent = false
+  bool m_nbmNeedRebuild {false};     // righe saltate (o drawSavedWaterfall rimandato) mentre era nascosta
+  int m_nbmSkippedRows {0};          // righe nuove saltate da nascosta (revisione: se ne rifanno solo queste)
+  bool m_nbmFullRebuild {false};     // drawSavedWaterfall rimandato (ridimensionamento, guadagno...): tutta la cascata
+  QFont m_nbmFont12;                 // Arial 12 normale, costruito una volta sola invece che a ogni riga
   void drawJttyLabels (QPainter& painter, bool newestOnly);
 
   QAction * m_set_freq_action;

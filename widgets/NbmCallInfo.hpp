@@ -71,6 +71,7 @@ namespace nbm
     QTextBrowser * qrz_;
     QLabel * onlineHead_;
     // log letto dal file solo se e' cambiato, liberato a finestra chiusa (voce 89)
+    // IC8TEM-Claude (12/12, voce 397 D5, IC8TEM: «Meno RAM»): ora e' un indice (16 byte per QSO), non il log intero
     callinfo::LogCache logCache_;
     // QRZ.com / HamQTH (voce 171)
     callinfo::OnlineClient * online_;
@@ -95,7 +96,7 @@ namespace nbm
                  CacheFn shared = {});
     QString text ();          // testo del fumetto adesso (vuoto = niente fumetto nostro)
     int computed () const {return computed_;}   // prove: quante volte e' stato rifatto il calcolo
-    int cachedRecords () const {return cache_.cached ();}
+    int cachedRecords () const {return cache_.cached ();}   // voce 397 D5: QSO nell'indice (0 = liberato)
     void releaseNow ();       // prove: come allo scadere dei 60 s
   protected:
     bool eventFilter (QObject *, QEvent *) override;
