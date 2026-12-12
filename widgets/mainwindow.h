@@ -2096,6 +2096,8 @@ private:
   QString m_nbmCh2SkipMode;                          // doppio ascolto fermo in questo modo (non gestito), gia' nel registro
   void nbmShowSdrError (QString const& message);
   void nbmRefreshSdrStatusRow ();
+  void nbmEnsurePing2 (QString const& mode);         // crea il display MS del secondo canale (se manca)
+  void nbmOpenPing2 ();                              // menu Vista: riapre il display MS del secondo canale
   // revisione della sera (voce 396): righe dell'SDR in attesa della fine della decodifica della radio
   struct NbmSrPending {QString utc; double t; int db; int df; QString msg;};
   QVector<NbmSrPending> m_nbmSrPending;

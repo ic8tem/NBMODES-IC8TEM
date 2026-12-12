@@ -4849,6 +4849,14 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           }, Qt::QueuedConnection);
         connect (sdr, &nbm::SdrAudioInput::sdrError, this, &MainWindow::nbmShowSdrError, Qt::QueuedConnection);
       }
+    // IC8TEM-Claude (13/12, voce 381): Vista › Display MS, secondo canale (chiuso non si riapriva fino al riavvio)
+    {
+      auto * ms2 = new QAction {tr ("MS display, second channel"), this};
+      ms2->setObjectName (QStringLiteral ("nbmActMsDisplay2"));
+      ms2->setToolTip (tr ("Reopens the meteor scatter display of the SDR second channel (File › SDR receive source)"));
+      connect (ms2, &QAction::triggered, this, [this] {nbmOpenPing2 ();});
+      ui->menuView->addAction (ms2);
+    }
     auto * act = new QAction {tr ("SDR receive source…"), this};
     act->setObjectName (QStringLiteral ("nbmActSdrSource"));   // IC8TEM-Claude (5/12, menu ad albero)
     connect (act, &QAction::triggered, this, [this] {nbmSdrDialog ();});
@@ -16232,40 +16240,73 @@ void MainWindow::nbmSecondChannel (QVector<short> const& x, qint64 utcMs)
   int const cap = int (trs * 12000);
   if (m_nbmCh2Buf.size () > cap) m_nbmCh2Buf.remove (0, m_nbmCh2Buf.size () - cap);
   // secondo display MS (ven 4/12: "due display MS"), con i ping cliccabili del secondo canale
-  if (!m_nbmPing2 && !same && m_settings->value ("NBM/Sdr/Ch2Display", true).toBool ())
-    {
-      m_nbmPing2 = new nbm::PingDisplay {this};
-      m_nbmPing2->setMode ("MSK144");
-      m_nbmPing2->setWindowTitle (tr ("MS display, second channel: %1 MHz %2")
-                                  .arg (m_settings->value ("NBM/Sdr/Ch2DialHz", 144370000.0).toDouble () / 1e6, 0, 'f', 3).arg (mode));
-      if (auto * b = m_nbmPing2->findChild<QPushButton *> ("nbmPingMode_" + QString {mode}.replace ("ISCAT-A", "ISCAT").replace ("ISCAT-B", "ISCAT")))
-        {
-          QSignalBlocker block {m_nbmPing2.data ()};
-          b->setChecked (true);
-        }
-      for (auto * b : m_nbmPing2->findChildren<QPushButton *> ())
-        if (b->objectName ().startsWith ("nbmPingMode_")) b->setEnabled (false);   // il modo si sceglie in Sorgente SDR
-      connect (m_nbmPing2.data (), &nbm::PingDisplay::pick, this, [this] (double t0, double t1, bool wide) {
-          // IC8TEM-Claude (12/12, revisione delle unioni 1.10.0): in FT8/FT4/FT2 MSHV prende l'inizio della finestra
-          // cliccata come inizio del periodo e l'ora del clic come UTC: righe con DT e ora sbagliati (o niente sotto i
-          // 6 s). Questi modi li decodifica gia' la fine del periodo (decodePeriod), il clic non serve
-          if (m_nbmMshv2)
-            {
-              auto const m = m_nbmMshv2->mode ();
-              if (m == "FT8" || m == "FT4" || m == "FT2") return;
-            }
-          if (m_nbmMshv2 && !m_nbmCh2Buf.isEmpty ())
-            m_nbmMshv2->decodePick (m_nbmCh2Buf.constData (), m_nbmCh2Buf.size (), t0, t1, wide,
-                                    QDateTime::currentDateTimeUtc ().toString ("hhmmss"));
-        });
-      auto const g = m_settings->value ("NBM/PingDisplay2Geometry").toByteArray ();
-      if (!g.isEmpty ()) m_nbmPing2->restoreGeometry (g);
-      m_nbmPing2->show ();
-      LOG_INFO ("Doppio ascolto: aperto il display MS del secondo canale");
-    }
+  // IC8TEM-Claude (13/12, voce 381): creazione in nbmEnsurePing2 (anche dal menu Vista, se l'operatore l'ha chiuso)
+  if (!m_nbmPing2 && !same && m_settings->value ("NBM/Sdr/Ch2Display", true).toBool ()) nbmEnsurePing2 (mode);
   if (m_nbmPing2)
     m_nbmPing2->feed (m_nbmCh2Buf.constData (), m_nbmCh2Buf.size (),
                       QDateTime::fromMSecsSinceEpoch (idx * per, Qt::UTC).toString ("hhmmss"), trs);
+}
+
+// IC8TEM-Claude (13/12, voce 381, IC8TEM: «iw2dni è utente sunsdr …»): display MS del secondo canale (ven 4/12: «due
+// display MS»), con i ping cliccabili. Prima la creazione stava in nbmSecondChannel e, chiuso, non si riapriva fino al
+// riavvio: ora la chiama anche la voce Vista › Display MS, secondo canale.
+void MainWindow::nbmEnsurePing2 (QString const& mode)
+{
+  if (m_nbmPing2) return;
+  m_nbmPing2 = new nbm::PingDisplay {this};
+  m_nbmPing2->setMode ("MSK144");
+  m_nbmPing2->setWindowTitle (tr ("MS display, second channel: %1 MHz %2")
+                              .arg (m_settings->value ("NBM/Sdr/Ch2DialHz", 144370000.0).toDouble () / 1e6, 0, 'f', 3).arg (mode));
+  if (auto * b = m_nbmPing2->findChild<QPushButton *> ("nbmPingMode_" + QString {mode}.replace ("ISCAT-A", "ISCAT").replace ("ISCAT-B", "ISCAT")))
+    {
+      QSignalBlocker block {m_nbmPing2.data ()};
+      b->setChecked (true);
+    }
+  for (auto * b : m_nbmPing2->findChildren<QPushButton *> ())
+    if (b->objectName ().startsWith ("nbmPingMode_")) b->setEnabled (false);   // il modo si sceglie in Sorgente SDR
+  connect (m_nbmPing2.data (), &nbm::PingDisplay::pick, this, [this] (double t0, double t1, bool wide) {
+      // IC8TEM-Claude (12/12, revisione delle unioni 1.10.0): in FT8/FT4/FT2 MSHV prende l'inizio della finestra
+      // cliccata come inizio del periodo e l'ora del clic come UTC: righe con DT e ora sbagliati (o niente sotto i
+      // 6 s). Questi modi li decodifica gia' la fine del periodo (decodePeriod), il clic non serve
+      if (m_nbmMshv2)
+        {
+          auto const m = m_nbmMshv2->mode ();
+          if (m == "FT8" || m == "FT4" || m == "FT2") return;
+        }
+      if (m_nbmMshv2 && !m_nbmCh2Buf.isEmpty ())
+        m_nbmMshv2->decodePick (m_nbmCh2Buf.constData (), m_nbmCh2Buf.size (), t0, t1, wide,
+                                QDateTime::currentDateTimeUtc ().toString ("hhmmss"));
+    });
+  auto const g = m_settings->value ("NBM/PingDisplay2Geometry").toByteArray ();
+  if (!g.isEmpty ()) m_nbmPing2->restoreGeometry (g);
+  // voce 381: la posizione si salva quando la finestra si chiude (MainWindow::eventFilter) e all'uscita
+  // (writeSettings); prima NBM/PingDisplay2Geometry era letta ma mai scritta
+  m_nbmPing2->installEventFilter (this);
+  m_nbmPing2->show ();
+  LOG_INFO ("Doppio ascolto: aperto il display MS del secondo canale");
+}
+
+// voce 381: Vista › Display MS, secondo canale. Riapre la finestra chiusa; se non c'e' ancora la crea (anche con la
+// casella del display spenta: l'operatore l'ha chiesta). Col doppio ascolto alla stessa frequenza le righe dell'SDR vanno
+// nel display MS principale, col secondo canale spento non c'e' niente da mostrare: lo si dice.
+void MainWindow::nbmOpenPing2 ()
+{
+  bool const same = m_settings->value ("NBM/Sdr/SameFreq", false).toBool ();
+  bool const ch2 = m_settings->value ("NBM/Sdr/Ch2Enabled", false).toBool ();
+  if (!m_nbmPing2 && (same || !ch2))
+    {
+      LOG_INFO ("Display MS del secondo canale chiesto dal menu: non aperto (" << (same ? "doppio ascolto alla stessa frequenza" : "secondo canale spento") << ")");
+      MessageBox::information_message (this, tr ("MS display, second channel"),
+                                       same ? tr ("With dual listening on the same frequency the SDR lines go to Band Activity, marked « S»: there is no second MS display.")
+                                            : tr ("The second channel is off: turn it on in File › SDR receive source."));
+      return;
+    }
+  if (!m_nbmPing2) nbmEnsurePing2 (m_settings->value ("NBM/Sdr/Ch2Mode", "FSK441").toString ());
+  if (!m_nbmPing2) return;
+  m_nbmPing2->showNormal ();
+  m_nbmPing2->raise ();
+  m_nbmPing2->activateWindow ();
+  LOG_INFO ("Display MS del secondo canale riaperto dal menu");
 }
 
 // G4 popup 7: decodifiche della radio annotate per riconoscere le S+R del secondo canale

@@ -18075,8 +18075,28 @@ Controlla l&apos;antenna</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MS display, second channel</source>
+        <translation>Display MS, secondo canale</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Reopens the meteor scatter display of the SDR second channel (File › SDR receive source)</source>
+        <translation>Riapre il display meteor scatter del secondo canale dell&apos;SDR (File › Sorgente SDR in ricezione)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked « S»: there is no second MS display.</source>
+        <translation>Col doppio ascolto alla stessa frequenza le righe dell&apos;SDR vanno in Attività di Banda, con « S»: non c&apos;è un secondo display MS.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>The second channel is off: turn it on in File › SDR receive source.</source>
+        <translation>Il secondo canale è spento: accendilo in File › Sorgente SDR in ricezione.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Dual listening: the lines heard only by the SDR are marked « S» in Band Activity; the lines heard by both the radio and the SDR (S+R) keep the radio line and are only counted here.</source>
-        <translation>Doppio ascolto: le righe sentite solo dall&apos;SDR hanno « S» in Attività di banda; quelle sentite sia dalla radio sia dall&apos;SDR (S+R) restano come riga della radio e si contano solo qui.</translation>
+        <translation>Doppio ascolto: le righe sentite solo dall&apos;SDR hanno « S» in Attività di Banda; quelle sentite sia dalla radio sia dall&apos;SDR (S+R) restano come riga della radio e si contano solo qui.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13646"/>
