@@ -279,23 +279,6 @@ namespace nbm
     auto& l = lane (s);
     auto& q = queue (s);
     auto const name = serviceName (s);
-    // IC8TEM-Claude (12/12, sottoprofili): Club Log rifiuta (403) un record il cui STATION_CALLSIGN non e' nel suo account
-    // (un /P senza log suo). Non e' un problema di credenziali: quei record vanno da parte con la causa e la coda va avanti
-    if (o == Outcome::CredentialsRefused && s == Service::ClubLog && !q.isEmpty () && callOf (q.first ()) != myCall_)
-      {
-        auto const foreign = callOf (q.first ());
-        int moved = 0;
-        for (int i = 0; i < count && !q.isEmpty () && callOf (q.first ()) == foreign; ++i, ++moved)
-          saveRejected (s, q.takeFirst (), body);
-        saveQueue ();
-        uploadpolicy::apply (l.state, Outcome::Sent, now (), batch, http > 0);   // la coda non e' ferma: si riparte
-        LOG_WARN ("INVIO LOG " << name.toStdString () << ": " << moved << " QSO di " << foreign.toStdString ()
-                  << " non sono nel tuo account, messi da parte in uploads-rifiutati.adi (HTTP " << http << ")");
-        Q_EMIT result (name, false, tr ("%1 QSO(s) of %2 are not in your Club Log account, set aside in uploads-rifiutati.adi")
-                       .arg (moved).arg (foreign));
-        pump ();
-        return;
-      }
     uploadpolicy::apply (l.state, o, now (), batch, http > 0);
     // nel registro non vanno chiavi o password: solo esito e risposta del servizio (senza i campi inviati)
     LOG_INFO ("INVIO LOG " << name.toStdString () << (batch ? " (blocco)" : "") << ": esito " << int (o) << " (HTTP " << http
@@ -330,7 +313,13 @@ namespace nbm
           Q_EMIT result (name, false, tr ("no answer (%1), the queue retries by itself").arg (oneLine (body)));
         break;
       case Outcome::CredentialsRefused:
-        stop (s, true, sentPrint, tr ("credentials refused (HTTP %1: %2)").arg (http).arg (oneLine (body)));
+        // al 403 ci si ferma, mai un nuovo tentativo da solo. Se il record in testa e' di un altro nominativo (un /P senza
+        // log suo in Club Log) lo si dice, cosi' l'operatore capisce e decide lui
+        if (s == Service::ClubLog && !q.isEmpty ())
+          stop (s, true, sentPrint, tr ("Club Log refused the QSOs of %1: check that the callsign is in your account, or the credentials (HTTP %2: %3)")
+                .arg (callOf (q.first ())).arg (http).arg (oneLine (body)));
+        else
+          stop (s, true, sentPrint, tr ("credentials refused (HTTP %1: %2)").arg (http).arg (oneLine (body)));
         break;
       case Outcome::Stop:
         if (l.state.stopped)

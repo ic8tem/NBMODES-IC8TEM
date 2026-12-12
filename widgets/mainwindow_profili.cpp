@@ -13,6 +13,7 @@
 #include "Logger.hpp"
 #include "widgets/NbmStrips.hpp"
 #include "widgets/NbmSubProfiles.hpp"
+#include "widgets/NbmCompactBarFit.hpp"
 #include "widgets/logqso.h"
 #include <QCoreApplication>
 #include <QComboBox>
@@ -174,7 +175,8 @@ void MainWindow::nbmProfRefresh ()
 {
   int const view = nbmProfView ();
   if (m_nbmProfRow) m_nbmProfRow->setVisible (view == 0);
-  if (m_nbmProfCombo) m_nbmProfCombo->setVisible (view == 1);
+  // se la fascia compatta l'ha fatta cedere per mancanza di spazio, resta nascosta (nbm::compactbar::Fitter)
+  if (m_nbmProfCombo) m_nbmProfCombo->setVisible (view == 1 && !nbm::compactbar::Fitter::yielded (m_nbmProfCombo));
   if (m_nbmProfCombo2) m_nbmProfCombo2->setVisible (view == 2);
 }
 
@@ -227,7 +229,10 @@ void MainWindow::nbmProfRebuild ()
       if (!combo) continue;
       QSignalBlocker b {combo.data ()};
       combo->clear ();
-      for (auto const& p : list) combo->addItem (p.call.isEmpty () ? p.name : QString {"%1 · %2"}.arg (p.name, p.call));
+      // nella fascia compatta (piccola) solo il nome; nella barra dei menu nome e nominativo
+      bool const shortText = combo == m_nbmProfCombo;
+      for (auto const& p : list)
+        combo->addItem (shortText || p.call.isEmpty () ? p.name : QString {"%1 · %2"}.arg (p.name, p.call));
       combo->setCurrentIndex (active);
       combo->insertSeparator (list.size ());
       combo->addItem (tr ("New profile…"), -1);
@@ -278,6 +283,7 @@ void MainWindow::nbmProfSetup ()
       return c;
     };
   m_nbmProfCombo = makeCombo ();
+  m_nbmProfCombo->setMaximumWidth (120);   // fascia compatta: poco spazio (voci 104 e 172)
   m_nbmProfCombo2 = makeCombo ();
   nbmProfPlaceCombos ();
   nbmProfRebuild ();

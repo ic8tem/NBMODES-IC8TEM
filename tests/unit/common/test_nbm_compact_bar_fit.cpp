@@ -209,6 +209,27 @@ private Q_SLOTS:
   // carattere di Windows (in offscreen Qt ne sceglie uno piu' largo e le misure sarebbero false)
   void initTestCase () {QApplication::setFont (QFont {QStringLiteral ("Segoe UI"), 9});}
 
+  // sottoprofili (12/12): la tendina dei profili e' il primo pezzo che cede (scalino 1), prima di tutto il resto
+  void planExtraYieldsFirst ()
+  {
+    nbm::compactbar::Widths w;
+    w.full = 900;
+    w.gaps = 12;
+    w.textSave = 80;
+    w.cat = 90;
+    w.extra = 120;
+    auto p = nbm::compactbar::plan (900, w);
+    QCOMPARE (p.step, 0);
+    QVERIFY (!p.hideExtra);
+    p = nbm::compactbar::plan (850, w);   // 900 - 12*6 = 828, e senza tendina 828 - 130 = 698: basta il primo scalino
+    QCOMPARE (p.step, 1);
+    QVERIFY (p.hideExtra);
+    QVERIFY (!p.hideCat);
+    w.extra = 0;   // senza tendina i numeri di sempre
+    QCOMPARE (nbm::compactbar::plan (850, w).step, 1);
+    QVERIFY (!nbm::compactbar::plan (850, w).hideExtra);
+  }
+
   void planOrder ()
   {
     // riga di 900 px con 12 spazi: ogni scalino toglie la sua parte, nell'ordine
