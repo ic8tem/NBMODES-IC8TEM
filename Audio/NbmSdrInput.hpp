@@ -108,7 +108,7 @@ namespace nbm
     // Stato (motore, campionamento, centro in RF e se viene dal server, campioni al secondo, stato della correzione,
     // ms dall'apertura, SDR come ricezione principale). label vuota: SDR chiuso, la riga si nasconde
     Q_SIGNAL void sdrStats (QString label, double rateHz, double centerRfHz, bool centerKnown, qint64 iqPerSec,
-                            int health, int healthDetail, qint64 upMs, bool main) const;
+                            int health, int healthDetail, qint64 upMs, bool main, bool tx) const;
     // voce 381: errore dell'SDR (motore assente, apertura non riuscita). Prima passava da error(), che e' l'errore
     // della scheda audio: «riavvia da sola la scheda audio ogni 5 s» (falso) e la scheda audio vera segnata non valida
     Q_SIGNAL void sdrError (QString message) const;

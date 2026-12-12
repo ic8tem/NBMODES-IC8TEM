@@ -66,6 +66,20 @@ private slots:
     QCOMPARE (level (s), Level::Ok);
   }
 
+  // revisione: in TX (SunSDR: I/Q fermo o a zero) niente rosso, salvo i tentativi finiti
+  void transmitIsNotRed ()
+  {
+    Stats s {"TCI I/Q localhost:40001 RX1", 192000, 14074000, true, 0, 0, -1, 60000, false, true};
+    QCOMPARE (level (s), Level::Wait);
+    s.health = 4;
+    QCOMPARE (level (s), Level::Wait);
+    s.health = 5;
+    QCOMPARE (level (s), Level::Bad);
+    s.tx = false;
+    s.health = 0;
+    QCOMPARE (level (s), Level::Bad);
+  }
+
   void colors ()
   {
     QCOMPARE (QString {nbm::sdrstatus::levelColor (Level::Ok)}, QStringLiteral ("#139650"));

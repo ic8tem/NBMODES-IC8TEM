@@ -253,7 +253,7 @@ void MainWindow::nbmMenuTree ()
                     sub ("nbmMenuWfDraw"), sub ("nbmMenuWorkedBefore")});
   // IC8TEM-Claude (8/12, IC8TEM: «la dicitura grafico veloce va sostituita con display meteor scatter»)
   ui->actionFast_Graph->setText (tr ("Meteor scatter display"));
-  place (ui->menuView, {ui->actionWide_Waterfall, ui->actionFast_Graph, act ("nbmActMsDisplay2"), act ("nbmActSpectrumControls"),   // voce 381 viewQsy->menuAction (), SEP,
+  place (ui->menuView, {ui->actionWide_Waterfall, ui->actionFast_Graph, act ("nbmActMsDisplay2"), act ("nbmActSpectrumControls"), viewQsy->menuAction (), SEP,   // voce 381: nbmActMsDisplay2
                         sub ("nbmMenuArrangement"), act ("nbmActCompact"), act ("nbmActInstanceColor"), ui->actionBand_Buttons, ui->actionVHF_UHF_Buttons,
                         act ("nbmActModeBandButtons"), act ("nbmActTxCallsMe"), SEP,   // voce 99: Chi mi chiama, prima in fondo
                         viewLook->menuAction (), ui->actionSWL_Mode});

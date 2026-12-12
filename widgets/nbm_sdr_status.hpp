@@ -25,6 +25,7 @@ namespace nbm
       int healthDetail {-1};
       qint64 upMs {0};            // ms dall'apertura
       bool main {false};          // l'SDR e' la ricezione principale (non solo secondo canale o banda larga)
+      bool tx {false};            // si sta trasmettendo (revisione: col SunSDR in TX l'I/Q puo' fermarsi o andare a zero)
     };
 
     // primi secondi dopo l'apertura: «non collegato» e «nessun campione» sono normali (connessione TCI in corso)
@@ -37,6 +38,9 @@ namespace nbm
     // senza I/Q dopo l'avvio, ricevitore estraneo, tutto a zero, tentativi finiti: la seconda fonte non si riceve.
     inline Level level (Stats const& s)
     {
+      // revisione: in TX il motore TCI non giudica il flusso (Observer: «in TX non si giudica») e la spia nemmeno,
+      // se no ogni periodo di TX col SunSDR diventava rosso; restano rossi solo i tentativi finiti
+      if (s.tx) return s.health == 5 ? Level::Bad : Level::Wait;
       bool const young = s.upMs < kStartGraceMs;
       if (s.health == 5 || s.health == 3 || s.health == 4) return Level::Bad;
       if (s.health == 1 || s.health == 2) return young ? Level::Wait : Level::Bad;

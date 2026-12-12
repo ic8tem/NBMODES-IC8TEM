@@ -18065,6 +18065,11 @@ Controlla l&apos;antenna</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>transmitting: the stream is not checked</source>
+        <translation>in trasmissione: il flusso non si controlla</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>dual listening paused: the second channel is decoded only in MSK144, FT8 and FT4</source>
         <translation>doppio ascolto fermo: il secondo canale si decodifica solo in MSK144, FT8 e FT4</translation>
     </message>
@@ -18095,8 +18100,8 @@ Controlla l&apos;antenna</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>Dual listening: the lines heard only by the SDR are marked « S» in Band Activity; the lines heard by both the radio and the SDR (S+R) keep the radio line and are only counted here.</source>
-        <translation>Doppio ascolto: le righe sentite solo dall&apos;SDR hanno « S» in Attività di Banda; quelle sentite sia dalla radio sia dall&apos;SDR (S+R) restano come riga della radio e si contano solo qui.</translation>
+        <source>Dual listening: the lines heard only by the SDR are marked « S» in Band Activity; the lines heard by both the radio and the SDR (S+R) keep the radio line and are only counted here (since the program started).</source>
+        <translation>Doppio ascolto: le righe sentite solo dall&apos;SDR hanno « S» in Attività di Banda; quelle sentite sia dalla radio sia dall&apos;SDR (S+R) restano come riga della radio e si contano solo qui (dall&apos;avvio del programma).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13646"/>

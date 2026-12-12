@@ -4836,8 +4836,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         // 2 s nella riga SDR del riquadro Stato (prima solo nella finestra a banda larga); errori dell'SDR a parte, senza
         // invalidare la scheda audio vera ne' promettere il suo riavvio
         connect (sdr, &nbm::SdrAudioInput::sdrStats, this,
-                 [this] (QString label, double rate, double center, bool known, qint64 perSec, int health, int detail, qint64 upMs, bool main) {
-            m_nbmSdrStat = {label, rate, center, known, perSec, health, detail, upMs, main};
+                 [this] (QString label, double rate, double center, bool known, qint64 perSec, int health, int detail, qint64 upMs, bool main, bool tx) {
+            m_nbmSdrStat = {label, rate, center, known, perSec, health, detail, upMs, main, tx};
             if (!label.isEmpty () && !m_nbmSdrError.isEmpty ())
               {
                 m_nbmSdrError.clear ();   // aperto: l'errore di prima non vale piu'
@@ -15524,8 +15524,10 @@ void MainWindow::nbmShowSdrError (QString const& message)
 {
   if (m_splash && m_splash->isVisible ()) m_splash->hide ();
   m_nbmSdrError = message;
-  LOG_WARN ("SDR: errore \"" << message.toStdString () << "\" (la scheda audio non c'entra)");
-  if (!m_automated_test)
+  // revisione: una riga sola nel registro (nbmShowError scrive gia' la sua)
+  if (m_automated_test)
+    LOG_WARN ("SDR: errore \"" << message.toStdString () << "\" (la scheda audio non c'entra)");
+  else
     nbmShowError (tr ("SDR source error"),
                   message + QStringLiteral ("\n") + tr ("Check File › SDR receive source. The sound card is not involved."));
   nbmRefreshSdrStatusRow ();
@@ -15566,7 +15568,8 @@ void MainWindow::nbmRefreshSdrStatusRow ()
       if (!s.centerKnown) center += QLatin1Char (' ') + tr ("(window centre, waiting for the dds from the server)");
       lines << center.toHtmlEscaped ();
       QString flow;
-      switch (s.health)
+      if (s.tx && s.health != 5) flow = tr ("transmitting: the stream is not checked");   // revisione: niente rosso in TX
+      else switch (s.health)
         {
         case 1: flow = young ? tr ("connecting…") : tr ("not connected, reconnecting by itself"); break;
         case 2: flow = young ? tr ("connecting…") : tr ("connected but no I/Q samples, restarting the stream"); break;
@@ -15577,7 +15580,8 @@ void MainWindow::nbmRefreshSdrStatusRow ()
           if (s.iqPerSec <= 0) flow = young ? tr ("starting…") : tr ("no I/Q samples are arriving");
           else
             {
-              flow = tr ("receiving %1 kS/s").arg (double (s.iqPerSec) / 1000.0, 0, 'f', 1);
+              // revisione: kS/s interi, se no il testo cambiava a ogni giro (191,9 / 192,0) e la griglia si rifaceva
+              flow = tr ("receiving %1 kS/s").arg (qRound64 (double (s.iqPerSec) / 1000.0));
               if (s.rateHz > 0 && double (s.iqPerSec) < 0.5 * s.rateHz) flow += QLatin1Char (' ') + tr ("(irregular stream)");
             }
           break;
@@ -15593,7 +15597,7 @@ void MainWindow::nbmRefreshSdrStatusRow ()
           else
             lines << tr ("S+R %1 · S only %2").arg (m_nbmSrBoth).arg (m_nbmSrSdrOnly).toHtmlEscaped ();
           tip += QStringLiteral ("\n") + tr ("Dual listening: the lines heard only by the SDR are marked « S» in Band Activity; "
-                                             "the lines heard by both the radio and the SDR (S+R) keep the radio line and are only counted here.");
+                                             "the lines heard by both the radio and the SDR (S+R) keep the radio line and are only counted here (since the program started).");
         }
     }
   QString const text = lines.join (QStringLiteral ("<br>"));
@@ -15661,6 +15665,16 @@ void MainWindow::nbmApplySdrConfig (bool restart)
     }
   nbmQo100SdrConfig (c);   // IC8TEM-Claude (9/12, QO-100): beacon, correzione dell'LNB, spettro per la vista larga
   QMetaObject::invokeMethod (sdr, "setConfig", Qt::QueuedConnection, Q_ARG (QVariantMap, c));
+  // IC8TEM-Claude (13/12, voce 381, revisione): con una configurazione che non usa piu' l'SDR l'errore di apertura di
+  // prima non vale (la riga rossa restava fino al riavvio). Con l'SDR ancora in uso resta finche' si apre davvero
+  bool const usesSdr = (c["enabled"].toBool () && !m_tci_audio) || c["ch2Enabled"].toBool ()
+    || !c.value ("wideDials").toList ().isEmpty () || (c["iqOut"].toBool () && c["iqOutCenterHz"].toDouble () > 0);
+  m_nbmCh2SkipMode.clear ();   // revisione: dopo una configurazione nuova l'avviso del modo non gestito si riscrive
+  if (!usesSdr && !m_nbmSdrError.isEmpty ())
+    {
+      m_nbmSdrError.clear ();
+      nbmRefreshSdrStatusRow ();
+    }
   // IC8TEM-Claude (12/12, voce 396, registro di IW2DNI): col doppio ascolto (SameFreq) «enabled» e' forzato a false e
   // il registro diceva «configurazione spenta» col secondo canale acceso
   // IC8TEM-Claude (13/12, voce 381, IC8TEM: «iw2dni è utente sunsdr …»): anche col secondo canale a un'altra frequenza,
@@ -16242,7 +16256,9 @@ void MainWindow::nbmSecondChannel (QVector<short> const& x, qint64 utcMs)
   // secondo display MS (ven 4/12: "due display MS"), con i ping cliccabili del secondo canale
   // IC8TEM-Claude (13/12, voce 381): creazione in nbmEnsurePing2 (anche dal menu Vista, se l'operatore l'ha chiuso)
   if (!m_nbmPing2 && !same && m_settings->value ("NBM/Sdr/Ch2Display", true).toBool ()) nbmEnsurePing2 (mode);
-  if (m_nbmPing2)
+  // voce 381, revisione: solo col secondo canale a un'altra frequenza (col doppio ascolto la finestra aveva il titolo
+  // vecchio) e solo a finestra aperta (CPU dei PC vecchi; il periodo resta in m_nbmCh2Buf per il decoder)
+  if (m_nbmPing2 && !same && m_nbmPing2->isVisible ())
     m_nbmPing2->feed (m_nbmCh2Buf.constData (), m_nbmCh2Buf.size (),
                       QDateTime::fromMSecsSinceEpoch (idx * per, Qt::UTC).toString ("hhmmss"), trs);
 }
@@ -16293,7 +16309,9 @@ void MainWindow::nbmOpenPing2 ()
 {
   bool const same = m_settings->value ("NBM/Sdr/SameFreq", false).toBool ();
   bool const ch2 = m_settings->value ("NBM/Sdr/Ch2Enabled", false).toBool ();
-  if (!m_nbmPing2 && (same || !ch2))
+  // revisione: anche se la finestra c'e' gia' (creata prima a un'altra frequenza): col doppio ascolto mostrerebbe
+  // l'audio della radio col titolo vecchio
+  if (same || !ch2)
     {
       LOG_INFO ("Display MS del secondo canale chiesto dal menu: non aperto (" << (same ? "doppio ascolto alla stessa frequenza" : "secondo canale spento") << ")");
       MessageBox::information_message (this, tr ("MS display, second channel"),

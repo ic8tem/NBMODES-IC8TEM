@@ -466,6 +466,7 @@ namespace nbm
     card_->stop ();
     if (downSampleFactor != 4)
       {
+        LOG_ERROR ("SDR: serve il percorso audio a 48 kHz (fattore di decimazione " << downSampleFactor << ")");   // voce 381, revisione
         Q_EMIT sdrError (tr ("SDR input needs the 48 kHz audio path (downsample factor 4)."));   // voce 381: non e' la scheda audio
         return;
       }
@@ -480,6 +481,7 @@ namespace nbm
     backend_ = makeIqBackend (name);
     if (!backend_)
       {
+        LOG_ERROR ("SDR: motore " << name << " non disponibile su questo computer");   // voce 381, revisione: anche senza finestra
         Q_EMIT sdrError (tr ("SDR source \"%1\" is not available on this computer.").arg (name));   // voce 381
         return;
       }
@@ -644,18 +646,24 @@ namespace nbm
       total = iqTotal_;
     }
     qint64 const dt = now - statsMs_;
-    qint64 const perSec = dt > 0 && total >= statsIq_ ? (total - statsIq_) * 1000 / dt : 0;
-    statsIq_ = total;
-    statsMs_ = now;
+    qint64 perSec = 0;
+    // revisione: subito dopo l'apertura (dt di pochi ms) un blocco del motore darebbe un valore assurdo (960 campioni
+    // in 1 ms = «960 kS/s»): sotto mezzo secondo niente misura, si misura al giro dopo
+    if (dt >= 500)
+      {
+        perSec = total >= statsIq_ ? (total - statsIq_) * 1000 / dt : 0;
+        statsIq_ = total;
+        statsMs_ = now;
+      }
     Q_EMIT sdrStats (backend_->label (), backend_->sampleRate (), backend_->centerHz () + lo (), backend_->centerKnown (),
-                     perSec, health_, healthDetail_, now - openMs_, sdrMain_);
+                     perSec, health_, healthDetail_, now - openMs_, sdrMain_, tx_);
   }
 
   void SdrAudioInput::stopSdr ()
   {
     timer_->stop ();
     // voce 381: la riga SDR del riquadro Stato si nasconde (solo se c'era un SDR aperto)
-    if (statsTimer_->isActive ()) Q_EMIT sdrStats (QString {}, 0, 0, false, 0, 0, -1, 0, false);
+    if (statsTimer_->isActive ()) Q_EMIT sdrStats (QString {}, 0, 0, false, 0, 0, -1, 0, false, false);
     statsTimer_->stop ();
     sdrMain_ = false;
     logNoiseBlanker ("chiusura");
