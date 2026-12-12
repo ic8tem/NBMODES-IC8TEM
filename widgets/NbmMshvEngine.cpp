@@ -376,16 +376,24 @@ namespace nbm
     if (!dec_ || mode_.isEmpty ()) return;
     int const a = std::max (0, int (t0 * 12000)), b = std::min (n, int (t1 * 12000));
     if (b - a < 2400) return;
-    buf_ = resample12kTo11025 (x + a, b - a);
+    // IC8TEM-Claude (12/12, voce 390 B5, IC8TEM: «studia se è ancora possibile ottenere ottimizzazioni dell'uso di CPU e
+    // RAM»; scelto «A1 A2 B1 B5»): in MSK144 (e MSKMS) MSHV lavora a 12000 Hz, come in decodePeriod qui sopra. Il clic
+    // e i ping automatici «doppi» o «solo MSHV» arrivavano invece ricampionati a 11025 Hz: frequenze e velocità
+    // sbagliate dell'8,8% (righe (M)/(WM) perse) e un ricampionamento inutile sulla GUI. Lo stesso per FT8/FT4/FT2
+    // (secondo canale, revisione). Gli altri modi MS di MSHV (FSK441, JTMS, ISCAT, JT6M) restano a 11025 Hz
+    bool const at12k = mode_ == QLatin1String ("MSK144") || mode_ == QLatin1String ("MSKMS") || mode_ == QLatin1String ("FT8")
+                       || mode_ == QLatin1String ("FT4") || mode_ == QLatin1String ("FT2");   // stessi modi di decodePeriod
+    if (at12k) buf_.assign (x + a, x + b);
+    else buf_ = resample12kTo11025 (x + a, b - a);
     // voce 148 (revisione): la finestra del clic e' quasi tutta ping: il rumore si misura su tutto il periodo (12 kHz,
     // il ricampionamento a 11025 Hz lo cambia di poco)
     if (mode_ == "JT6M") jt6m::normalize (buf_, jt6m::noiseRms (x, size_t (n)));
     picking_ = true;
-    // Left=1 Right=3, t_istart = inizio della zona in campioni a 11025 Hz
+    // Left=1 Right=3, t_istart = inizio della zona in campioni alla frequenza di MSHV (11025 Hz, 12000 in MSK144)
     // IC8TEM-Claude (5/12, T3): buf_ cambia, una decodifica del periodo in attesa viene sostituita da questa
     ++gen_;
     reqMode_ = mode_;
     reqSerial_ = modeSerial_;
-    startDecode (utc, int (a * 11025.0 / 12000.0), wide ? 3 : 1, 0, gen_);
+    startDecode (utc, at12k ? a : int (a * 11025.0 / 12000.0), wide ? 3 : 1, 0, gen_);
   }
 }

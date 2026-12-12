@@ -482,15 +482,15 @@ bool MainWindow::nbmLatePlausible (QString const& message, QString * why)
         {
           QFile f {path};
           if (!f.open (QIODevice::ReadOnly | QIODevice::Text)) continue;
+          // IC8TEM-Claude (12/12, voce 390 A1): circa 17 byte a riga nel CALL3 di serie (7 in ALLCALL7); la stima evita
+          // le copie del vettore mentre cresce (finish poi restituisce quello che avanza)
+          m_nbmLateDb.reserve (m_nbmLateDb.size () + std::size_t (f.size () / 16));
           while (!f.atEnd ())
-            {
-              auto const l = f.readLine ().trimmed ();
-              if (l.isEmpty () || l.startsWith ("//")) continue;
-              auto const c = QString::fromLatin1 (l.left (l.indexOf (',') < 0 ? l.size () : l.indexOf (','))).toUpper ();
-              if (c.size () >= 3) m_nbmLateDb.insert (c);
-            }
+            m_nbmLateDb.add (nbm::late::callOfLine (f.readLine ()));
         }
-      LOG_INFO ("FASE TARDIVA: database dei nominativi caricato, " << m_nbmLateDb.size () << " nominativi");
+      m_nbmLateDb.finish ();
+      LOG_INFO ("FASE TARDIVA: database dei nominativi caricato, " << m_nbmLateDb.size () << " nominativi, "
+                << m_nbmLateDb.bytes () / 1024 << " KB");
     }
   auto const w = message.split (' ', Qt::SkipEmptyParts);
   if (w.size () < 2) {*why = "messaggio corto"; return false;}
