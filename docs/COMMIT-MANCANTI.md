@@ -1,5 +1,16 @@
 # NBMODES-IC8TEM – commit mancanti
 
+## Voce 381 (12/12 sera): sorgente SDR TCI visibile a chi la usa (IW2DNI, SunSDR), per la versione dopo la 1.10.0
+
+IC8TEM: «iw2dni è utente sunsdr, ed usa protocollo tci: se attiva la sorgente sdr in ricezione, come fa ad accorgersi che sta realmente ricevendo la seconda fonte? c'è uno spettro che può vedere?». Studio sul codice con 2 verifiche avversarie. Nella 1.10.0 corretti solo l'avviso «Nessun audio» (sorgente giusta, «dalla l'SDR») e l'avviso quando «Ricevi dall'SDR» non ha effetto con l'audio TCI. Resta da fare:
+1. Spia del flusso I/Q nel riquadro Stato (riga «SDR»: motore, kS/s, centro dal dds, campioni arrivati, stato della correzione): oggi `sdrStatus` non è collegato e `status` → `showStatusMessage` è commentato (`Audio/NbmSdrInput.cpp:508-509`, `widgets/mainwindow.cpp:992`); `streamHealth` arriva solo alla finestra Ascolto a banda larga HF (`widgets/mainwindow_nbmlayout.cpp:4618-4620`). La riga «SDR TCI I/Q …: centro … MHz» esce prima del dds e mostra il centro della finestra (28 MHz di serie): scriverla di nuovo quando arriva il dds.
+2. Doppio ascolto: il popup 7 promette «S, R o S+R» ma a video c'è solo la « S» (`widgets/mainwindow_nbmlayout.cpp:15336-15338`, 15229-15241): contatore «S+R n · solo S m» visibile, oppure testo del popup corretto (attenzione: cambia la stringa in 19 lingue). L'abbinamento S+R guarda solo il testo entro 2 minuti, non il periodo (nasconde «solo S» vere).
+3. Display MS del secondo canale: se chiuso non si riapre fino al riavvio (manca la voce di menu; `NBM/PingDisplay2Geometry` letto ma mai salvato).
+4. Spettro: in HF nessuno spettro/cascata dell'I/Q né del secondo canale (FT8/FT4 alla stessa frequenza). Valutare una cascata piccola del secondo canale o della banda larga (costo CPU sui PC vecchi!). La vista larga QO-100 resta vuota senza errore con l'audio TCI o col doppio ascolto (`nbmQo100SdrRx` non guarda `m_tci_audio`).
+5. Errore di apertura dell'SDR mostrato come «Errore nell'ingresso audio … riavvia da solo la scheda audio ogni 5 s» (non vero con l'SDR; testo non tradotto in inglese) (`Audio/NbmSdrTci.cpp:33-35`, `widgets/mainwindow_show_messages.cpp:18-19`); il segnale `error` dell'SDR invalida anche la scheda audio vera (`widgets/mainwindow.cpp:991`, `Configuration.cpp:2156-2159`).
+6. Registro: col doppio ascolto scrive «SDR: configurazione spenta» anche se il secondo canale gira; il secondo canale tace senza dirlo nei modi diversi da MSK144/FT8/FT4 (`widgets/mainwindow_nbmlayout.cpp:15213`).
+- Consiglio per IW2DNI già oggi: Strumenti › Ascolto a banda larga HF (SDR) (avvisi gialli sul flusso), « S» in Attività di banda, `localhost:40001#2` per il secondo ricevitore, righe «TCI I/Q: connesso» e «Doppio ascolto: periodo …» nel registro.
+
 ## Voce 380 (12/12 sera): TCI I/Q a 96 kHz, idee da JTSkimmer di VE3NEA (per la versione dopo la 1.10.0)
 
 IC8TEM: «per trattare il discorso di tci a 96khz: puoi usare jtskimmer come spunto di codifica di compilazione?». Studio con revisione avversaria (4 verifiche), nessun codice scritto.

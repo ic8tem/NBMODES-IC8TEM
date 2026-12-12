@@ -6098,7 +6098,12 @@ void MainWindow::nbmRefreshMockup ()
     if (!mk.monitorSince) mk.monitorSince = now;
     qint64 const last = qMax (m_nbmLastRxAudioMs, mk.monitorSince);
     auto * sdrIn = qobject_cast<nbm::SdrAudioInput *> (m_soundInput);
-    bool const sdr = sdrIn && m_settings->value ("NBM/Sdr/Enabled", false).toBool ();
+    // IC8TEM-Claude (12/12, IC8TEM: «iw2dni è utente sunsdr, ed usa protocollo tci: se attiva la sorgente sdr in ricezione, come fa ad accorgersi che sta realmente ricevendo la seconda fonte?»): la sorgente si
+    // decide da quella che gira davvero. Con l'audio TCI la sorgente SDR non parte, e col doppio ascolto (SameFreq)
+    // la ricezione principale resta la radio: prima l'avviso dava la colpa all'«SDR» anche li', e il riavvio
+    // automatico della scheda audio restava spento col doppio ascolto.
+    bool const sdr = sdrIn && !m_tci_audio && m_settings->value ("NBM/Sdr/Enabled", false).toBool ()
+      && !m_settings->value ("NBM/Sdr/SameFreq", false).toBool ();
     // IC8TEM-Claude (9/12, voce 31): la scheda audio (non TCI ne' SDR) si riavvia da sola, subito e poi ogni 5 s
     bool const soundcard = !sdr && !m_tci_audio && !m_config.audio_input_device ().isNull ();
     if (now - last > 10000)
@@ -6112,7 +6117,7 @@ void MainWindow::nbmRefreshMockup ()
               : tr ("sound card «%1»").arg (m_config.audio_input_device ().isNull ()
                                               ? tr ("none chosen") : m_config.audio_input_device ().deviceName ());
             LOG_WARN ("Nessun audio in ricezione da " << (now - last) / 1000 << " s: sorgente "
-                      << (m_tci_audio ? "TCI" : "scheda audio") << ", ingresso \""
+                      << (m_tci_audio ? "TCI" : sdr ? "SDR" : "scheda audio") << ", ingresso \""
                       << m_config.audio_input_device ().deviceName ().toStdString () << "\", Vol RX "
                       << (mk.rxGain ? mk.rxGain->value () : 0) << " dB");
             QString text = tr ("No audio has arrived from %2 for %1 s. Check the input in Settings › Audio and that the radio or the virtual cable is sending audio.").arg ((now - last) / 1000).arg (source);
@@ -6203,7 +6208,9 @@ void MainWindow::nbmReconnectTick ()
   if (m_nbmAudioReconnect.retrying ())
     {
       auto * sdrIn = qobject_cast<nbm::SdrAudioInput *> (m_soundInput);
-      bool const sdr = sdrIn && m_settings->value ("NBM/Sdr/Enabled", false).toBool ();
+      // IC8TEM-Claude (12/12): stessa regola del controllo dei 10 s qui sopra (sorgente che gira davvero)
+      bool const sdr = sdrIn && !m_tci_audio && m_settings->value ("NBM/Sdr/Enabled", false).toBool ()
+        && !m_settings->value ("NBM/Sdr/SameFreq", false).toBool ();
       bool const soundcard = !sdr && !m_tci_audio && !m_config.audio_input_device ().isNull ();
       if (m_nbmAudioReconnect.dataAfterAttempt (m_nbmLastRxAudioMs))
         {
@@ -14964,6 +14971,19 @@ void MainWindow::nbmApplySdrConfig (bool restart)
             << c["backend"].toString () << ", centro " << c["centerHz"].toDouble () << " Hz, LO transverter "
             << c["loOffsetHz"].toDouble () << " Hz");
   if (restart && m_monitoring && !m_tci_audio) startSoundcardInputStream ();
+  // IC8TEM-Claude (12/12, IC8TEM: «iw2dni è utente sunsdr, ed usa protocollo tci: se attiva la sorgente sdr in ricezione, come fa ad accorgersi che sta realmente ricevendo la seconda fonte?»):
+  // con l'audio di ricezione dal TCI la sorgente audio dell'SDR non parte, quindi «Ricevi dall'SDR» (o «Una fonte
+  // sola» nel popup 7) non cambia niente. Prima nessun avviso: col SunSDR l'operatore credeva di ricevere dall'SDR.
+  if (m_tci_audio && c["enabled"].toBool ())
+    {
+      LOG_WARN ("SDR: «Ricevi dall'SDR» senza effetto: l'audio di ricezione arriva dal TCI della radio; per l'I/Q "
+                "servono il doppio ascolto o l'ascolto a banda larga HF");
+      if (restart)
+        nbmShowError (tr ("SDR receive source"),
+                      tr ("The receive audio comes from the radio's TCI audio (Settings › Radio), so «Receive from the SDR» has no effect. "
+                          "To decode the SDR I/Q choose «Enable dual listening», or open Tools › HF wide listening (SDR), "
+                          "or turn off the TCI audio."));
+    }
   // popup 7: ricezione dalla radio via TCI + secondo canale dall'SDR
   // IC8TEM-Claude (11/12, voce 13): anche con la sola banda larga (prima solo col secondo canale: con l'audio TCI e la
   // finestra a banda larga aperta il flusso I/Q non partiva mai). Con l'audio dal TCI la sorgente audio dell'SDR non

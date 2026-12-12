@@ -14159,7 +14159,7 @@ Il comando CAT automatico arriva nella rc4 completa.</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5411"/>
         <source>the radio&apos;s TCI audio</source>
-        <translation>audio TCI della radio</translation>
+        <translation>l&apos;audio TCI della radio</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5412"/>
@@ -14231,8 +14231,13 @@ Il comando CAT automatico arriva nella rc4 completa.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5418"/>
+        <source>The receive audio comes from the radio&apos;s TCI audio (Settings › Radio), so «Receive from the SDR» has no effect. To decode the SDR I/Q choose «Enable dual listening», or open Tools › HF wide listening (SDR), or turn off the TCI audio.</source>
+        <translation>L&apos;audio di ricezione arriva dall&apos;audio TCI della radio (Impostazioni › Radio), quindi «Ricevi dall&apos;SDR» non ha effetto. Per decodificare l&apos;I/Q dell&apos;SDR scegli «Attiva doppio ascolto», oppure apri Strumenti › Ascolto a banda larga HF (SDR), oppure spegni l&apos;audio TCI.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5418"/>
         <source>No audio has arrived from %2 for %1 s. Check the input in Settings › Audio and that the radio or the virtual cable is sending audio.</source>
-        <translation>Da %1 s non arriva audio dalla %2. Controlla in Impostazioni › Audio l&apos;ingresso e che la radio o il cavo virtuale stiano inviando audio.</translation>
+        <translation>Da %1 s non arriva audio (sorgente: %2). Controlla in Impostazioni › Audio l&apos;ingresso e che la radio o il cavo virtuale stiano inviando audio.</translation>
     </message>
     <message>
         <source>MS display from the mockup coming: for now the fast graph opens</source>
