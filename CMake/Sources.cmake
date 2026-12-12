@@ -276,6 +276,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmResources.cpp
   widgets/NbmMshvEngine.cpp
   widgets/NbmWideWatch.cpp
+  widgets/NbmWideFeeds.cpp
   widgets/NbmTropoAlert.cpp
   widgets/NbmRotator.cpp
   widgets/NbmLogUpload.cpp

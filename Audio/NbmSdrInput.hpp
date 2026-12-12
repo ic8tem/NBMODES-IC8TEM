@@ -22,7 +22,8 @@
 
 class QTimer;
 class SoundInput;
-namespace nbm {class IqChannel; class SmartBlanker;}
+namespace nbm {class IqChannel; class IqOut; class SmartBlanker;}
+class QUdpSocket;
 
 namespace nbm
 {
@@ -64,7 +65,9 @@ namespace nbm
     // config: enabled (bool), backend (QString), device (file o DLL), centerHz, rate,
     // loOffsetHz (RF - FI del transverter), gainDb,
     // nbSmart (bool, voce 50: noise blanker «smart» sull'I/Q, spento di serie), nbSmartDb (soglia, 14 dB);
-    // senza la chiave nbSmart vale la variabile d'ambiente NBM_SDR_NBSMART (1 = acceso, oppure la soglia in dB)
+    // senza la chiave nbSmart vale la variabile d'ambiente NBM_SDR_NBSMART (1 = acceso, oppure la soglia in dB);
+    // voce 392: ppm (correzione del quarzo dell'SDR), txPause (bool, di serie acceso: niente banda larga ne' secondo
+    // canale mentre si trasmette)
     Q_SLOT void setConfig (QVariantMap config);
     Q_SLOT void setDial (double rfHz);
     Q_SLOT void setTransmitting (bool on);             // voce 13: la radio trasmette (solo per i motori che si correggono)
@@ -106,6 +109,12 @@ namespace nbm
     void applyNoiseBlanker ();                         // voce 50: accende/spegne/regola il blanker (con mutex_)
     void logNoiseBlanker (char const * when);
     double lo () const;                                // LO del transverter/LNB + correzione del beacon (QO-100)
+    // IC8TEM-Claude (12/12, voce 392, F2 di JTSkimmer): correzione in ppm del quarzo dell'SDR (config ppm). Zero col
+    // QO-100 (corregge gia' il beacon), con IC-7610 e TCI (I/Q della radio) e con rtl_tcp se l'indirizzo ha gia' ppm=
+    double ppmEff () const;
+    bool iqOnlyNeeded () const;                         // voce 394: secondo canale, banda larga o uscita I/Q
+    void sendIqOut (std::vector<std::complex<float>>& iq, bool mute);
+    double ifOf (double rfHz) const;                   // FI del canale per una frequenza RF, con LO e ppm
     void qo100Measure ();                              // spettro e beacon (dal timer, ogni ~250 ms)
     void rebuildForRate ();                            // voce 13: il motore ha cambiato frequenza di campionamento
 
@@ -141,6 +150,21 @@ namespace nbm
     qint64 iqLoggedMs_ {0};
     qint64 failMs_ {0};                                // voce 13: ultima apertura non riuscita (niente doppio errore)
     bool tx_ {false};
+    // IC8TEM-Claude (12/12, voce 392, F20 di JTSkimmer): pausa dei canali SDR durante la propria TX (config txPause)
+    qint64 txEndMs_ {0};                               // fine dell'ultima TX
+    bool txMuted_ {false};                             // pausa in corso (solo per il registro)
+    double widePpm_ {0};                               // ppm con cui sono stati fatti i canali larghi
+    double ppmLogged_ {0};
+    // IC8TEM-Claude (12/12, voce 394, F19 di JTSkimmer): uscita I/Q a 96 kHz per QMAP/MAP65 (Linrad UDP)
+    std::unique_ptr<IqOut> iqOut_;                     // protetto da mutex_
+    std::vector<std::complex<float>> pendingIq_;       // protetto da mutex_
+    QString iqOutKey_;                                 // FI|frequenza di campionamento con cui e' fatto iqOut_
+    double iqOutRf_ {0};
+    double iqOutWarnAt_ {-1};                          // centro dell'SDR per cui si e' gia' avvisato (fuori banda)
+    bool iqHostWarned_ {false};
+    std::vector<std::complex<float>> iqRest_;          // meno di un pacchetto, per il giro dopo (thread di pump)
+    QUdpSocket * iqSock_ {nullptr};
+    quint16 iqBlock_ {0};
     // IC8TEM-Claude (9/12, QO-100)
     std::vector<std::complex<float>> qoRing_;          // ultimi campioni I/Q (protetto da mutex_)
     size_t qoPos_ {0};

@@ -20403,6 +20403,111 @@ Avvio?</translation>
         <source>Enter your callsign in Settings first.</source>
         <translation>Prima inserisci il tuo nominativo nelle Impostazioni.</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>How far above the noise floor a pulse must be to be removed. Lower = more pulses removed, but also the peaks of strong signals; 14 dB is the default.</source>
+        <translation>Quanto un impulso deve stare sopra il fondo per essere tolto. Più bassa = più impulsi tolti, ma anche i picchi dei segnali forti; di serie 14 dB.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>threshold</source>
+        <translation>soglia</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Frequency error of the SDR crystal. Not used with QO-100 (the beacon corrects it), with IC-7610 and TCI (calibrate the radio) and with rtl_tcp when the address already has ppm=.</source>
+        <translation>Errore di frequenza del quarzo dell&apos;SDR. Non si usa col QO-100 (lo corregge il beacon), con IC-7610 e TCI (si calibra la radio) e con rtl_tcp se l&apos;indirizzo ha già ppm=.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Calibrate…</source>
+        <translation>Calibra…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Computes the correction from a signal whose true audio frequency you know</source>
+        <translation>Calcola la correzione da un segnale di cui conosci la nota vera</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Frequency correction</source>
+        <translation>Correzione di frequenza</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SDR frequency calibration</source>
+        <translation>Calibrazione di frequenza dell&apos;SDR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Tune a signal whose frequency you know (a beacon, a carrier, a station heard on the radio at the same time).</source>
+        <translation>Sintonizza un segnale di cui conosci la frequenza (un beacon, una portante, una stazione sentita nello stesso momento con la radio).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Audio frequency shown by the SDR</source>
+        <translation>Nota mostrata dall&apos;SDR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>True audio frequency</source>
+        <translation>Nota vera</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Pause the SDR channels on the radio band while transmitting</source>
+        <translation>Pausa dei canali SDR sulla banda della radio durante la trasmissione</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With the antenna shared with the radio, during your own TX the SDR hears only your signal: those periods are not decoded (less CPU, no false lines). Only the wide channels and the second channel on the band of the radio pause; not with QO-100.</source>
+        <translation>Con l&apos;antenna in comune con la radio, durante la tua TX l&apos;SDR sente solo il tuo segnale: quei periodi non si decodificano (meno CPU, niente righe false). Vanno in pausa solo i canali larghi e il secondo canale sulla banda della radio; mai col QO-100.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Wanted %1 heard on %2 MHz %3 (HF wide listening)</source>
+        <translation>Ricercato %1 sentito su %2 MHz %3 (ascolto a banda larga HF)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With this source the correction is not used: calibrate the radio, or change ppm= in the rtl_tcp address.</source>
+        <translation>Con questa sorgente la correzione non si usa: calibra la radio, oppure cambia ppm= nell&apos;indirizzo di rtl_tcp.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>The result is %1 ppm, a lot for an SDR (%2 Hz at this frequency). Are «shown» and «true» perhaps swapped? Use it anyway?</source>
+        <translation>Il risultato è %1 ppm, tanto per un SDR (%2 Hz a questa frequenza). Hai forse scambiato «mostrata» e «vera»? Lo uso lo stesso?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>DX cluster server not started on port %1: %2</source>
+        <translation>Server cluster DX non avviato sulla porta %1: %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Wide listening to UDP: set the UDP server in Settings › Reporting</source>
+        <translation>Banda larga verso UDP: imposta il server UDP in Impostazioni › Segnalazione</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>I/Q output for QMAP/MAP65, centre (MHz)</source>
+        <translation>Uscita I/Q per QMAP/MAP65, centro (MHz)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Sends 96 kHz of I/Q around this frequency in the Linrad network format: in QMAP or MAP65 choose the network input (port 50004). For Q65 and JT65 in EME without Linrad. The SDR must cover the frequency (with a transverter set its offset in the field above, and leave the frequency offset of QMAP/MAP65 at 0; QMAP at 96000 Hz). At 192 kS/s the centre line of the SDR falls inside the output. CPU: a few percent at 2.4 MS/s, much more at 10 MS/s.</source>
+        <translation>Manda 96 kHz di I/Q attorno a questa frequenza nel formato di rete di Linrad: in QMAP o MAP65 scegli l&apos;ingresso dalla rete (porta 50004). Per Q65 e JT65 in EME senza Linrad. L&apos;SDR deve coprire la frequenza (con un transverter imposta il suo offset nel campo qui sopra e lascia a 0 l&apos;offset di frequenza di QMAP/MAP65; QMAP a 96000 Hz). A 192 kS/s la riga centrale dell&apos;SDR cade dentro l&apos;uscita. CPU: pochi punti percentuali a 2,4 MS/s, molto di più a 10 MS/s.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>IP address of the computer running QMAP/MAP65 (127.0.0.1 = this one)</source>
+        <translation>Indirizzo IP del computer dove gira QMAP/MAP65 (127.0.0.1 = questo)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Centre of the 96 kHz sent to QMAP/MAP65 (e.g. 144.125, or 1296.065 with a transverter)</source>
+        <translation>Centro dei 96 kHz mandati a QMAP/MAP65 (per esempio 144.125, o 1296.065 con un transverter)</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
@@ -32078,8 +32183,8 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="56"/>
-        <source>Comma separated dial frequencies in MHz; all must fall inside the SDR band. A frequency can be followed by its modes, e.g. 14.074, 14.080 FT4, 14.090 FT8+FT4; without a mode it uses the mode chosen on the right</source>
-        <translation>Frequenze di sintonia in MHz separate da virgole; devono cadere tutte nella banda dell&apos;SDR. Dopo una frequenza puoi scrivere i suoi modi, per esempio 14.074, 14.080 FT4, 14.090 FT8+FT4; senza modo usa quello scelto a destra</translation>
+        <source>Comma separated dial frequencies in MHz; all must fall inside the SDR band. A frequency can be followed by its modes, e.g. 14.074, 14.080 FT4, 14.090 FT8+FT4, 50.260 MSK144; without a mode it uses the mode chosen on the right</source>
+        <translation>Frequenze di sintonia in MHz separate da virgole; devono cadere tutte nella banda dell&apos;SDR. Dopo una frequenza puoi scrivere i suoi modi, per esempio 14.074, 14.080 FT4, 14.090 FT8+FT4, 50.260 MSK144; senza modo usa quello scelto a destra</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="62"/>
@@ -32155,6 +32260,76 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
         <location filename="../widgets/NbmWideWatch.cpp" line="159"/>
         <source>not understood: %1</source>
         <translation>non capito: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster · red: a call to me, orange: Wanted, violet: new DXCC</source>
+        <translation>Doppio clic: porta la radio lì e mette il nominativo in DX Call · tasto destro: spot al cluster DX · rosso: una chiamata a me, arancio: Ricercato, viola: DXCC nuovo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Alerts</source>
+        <translation>Avvisi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Clear</source>
+        <translation>Pulisci</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Empties both lists</source>
+        <translation>Svuota i due elenchi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>New DXCC (desktop and Telegram notifications, with the rules of Settings › Notifications: at most once every 10 minutes per country and band, together with Band Activity) and Wanted stations (status bar: once every 10 minutes per station and band) also from these channels</source>
+        <translation>DXCC nuovi (notifiche del desktop e di Telegram, con le regole di Impostazioni › Notifiche: al massimo una volta ogni 10 minuti per paese e banda, insieme ad Attività di banda) e Ricercati (barra di stato: una volta ogni 10 minuti per stazione e banda) anche da questi canali</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Send to other programs:</source>
+        <translation>Invia agli altri programmi:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>UDP</source>
+        <translation>UDP</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Sends these decodes to the UDP server of Settings › Reporting (WSJT-X format, for GridTracker and loggers), as a separate client «… - WIDE» with the channel frequency, so the radio frequency does not seem to change. The client appears with the first wide decode; the extra UDP destinations do not get these lines</source>
+        <translation>Manda queste decodifiche al server UDP di Impostazioni › Segnalazione (formato WSJT-X, per GridTracker e i programmi di log), come client a parte «… - WIDE» con la frequenza del canale, così la frequenza della radio non sembra cambiare. Il client compare con la prima decodifica larga; le destinazioni UDP in più non ricevono queste righe</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>ALL_WIDE file</source>
+        <translation>File ALL_WIDE</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Writes these decodes to ALL_WIDE_yyyymmdd.TXT (one file per day) next to ALL.TXT. With many channels up to 100 MB a day: files older than 30 days are deleted</source>
+        <translation>Scrive queste decodifiche in ALL_WIDE_aaaammgg.TXT (un file al giorno) accanto ad ALL.TXT. Con molti canali fino a 100 MB al giorno: i file più vecchi di 30 giorni si cancellano</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>DX cluster server, port</source>
+        <translation>Server cluster DX, porta</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Telnet DX cluster server: «DX de» spots of the stations decoded here and by the radio, for N1MM+, DXLog, Log4OM… (connect the logger to 127.0.0.1 and this port). The same station on the same band is spotted at most every 5 minutes</source>
+        <translation>Server cluster DX telnet: spot «DX de» delle stazioni decodificate qui e dalla radio, per N1MM+, DXLog, Log4OM… (collega il programma di log a 127.0.0.1 e a questa porta). La stessa stazione sulla stessa banda si annuncia al massimo ogni 5 minuti</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>also from the network</source>
+        <translation>anche dalla rete</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Also other computers of the local network can connect (Windows may ask to allow it in the firewall)</source>
+        <translation>Si possono collegare anche gli altri computer della rete locale (Windows può chiedere di permetterlo nel firewall)</translation>
     </message>
 </context>
 <context>
