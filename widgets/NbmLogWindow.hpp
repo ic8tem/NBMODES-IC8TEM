@@ -41,6 +41,7 @@ namespace nbm
     void exportAdif (bool selectedOnly);
     void exportCabrillo ();
     void exportEdi ();
+    void oqrsExtract ();   // IC8TEM-Claude (12/12, IZ7NLJ): QSO con una stazione per l'OQRS
     void findDuplicates ();
     void showStatistics ();
     void editQso (int record, bool isNew);
