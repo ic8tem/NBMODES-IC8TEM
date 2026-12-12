@@ -64,6 +64,7 @@ namespace
     nbm::compactbar::Fitter * fit {nullptr};
     bool allow {true};
     bool mshv {false};   // voce 172: fascia della vista MSHV
+    int shortenedPx {0};  // voce 390 B1: pixel tolti dal nome dell'istanza accorciato
 
     // withFitter falso: solo spazi e scritta corta, come prima della voce 104
     Bar (Lang const& lang, bool withFitter, bool mshvView = false)
@@ -142,6 +143,7 @@ namespace
           parts.allow = [this] {return allow;};
           // come in mainwindow_nbmlayout.cpp: nella MSHV il livello e' «● NN dB», nella compatta la barretta
           parts.inView = [this] (QWidget const * x) {return mshv ? x != level && x != db : x != audio;};
+          parts.shortened = [this] {return shortenedPx;};
           fit = new nbm::compactbar::Fitter {&w, l, parts};
         }
       else
@@ -318,6 +320,25 @@ private Q_SLOTS:
     QCOMPARE (b.grid->text (), QString::fromUtf8 (german.grid));
     QVERIFY (!b.fit->small ());
     QVERIFY (!b.grid->isHidden () && !b.wp->isHidden ());
+  }
+
+  // IC8TEM-Claude (12/12, voce 390 B1): i pixel tolti dal nome dell'istanza accorciato (fuori dal Fitter) contano come
+  // se ci fossero: gli scalini non tornano indietro per il posto liberato (prima il nome finiva «l…t» e le cifre grandi)
+  void shortenedCountsAsWidth ()
+  {
+    Bar b {italian, true, true};
+    b.showAt (1366);
+    QCOMPARE (b.fit->last ().step, 0);
+    int const need0 = b.fit->last ().need;
+    b.shortenedPx = 3000;
+    b.fit->fit ();
+    QCOMPARE (b.fit->last ().step, nbm::compactbar::lastStep);
+    QVERIFY (b.fit->last ().need > 1366);
+    b.shortenedPx = 0;
+    b.fit->fit ();
+    b.fit->fit ();   // le cifre tornano grandi al giro dopo
+    QVERIFY (b.fit->last ().step < nbm::compactbar::lastStep);
+    QVERIFY (b.fit->last ().need <= 1366 || need0 > 1366);
   }
 
   // allow falso (fascia fuori dalle viste compatta e MSHV; fino alla 1.7.2 anche nella MSHV): niente cede oltre a

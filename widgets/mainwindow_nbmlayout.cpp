@@ -7039,6 +7039,7 @@ void MainWindow::nbmBuildCompact ()
     {
       auto * name = new QLabel {bar};
       name->setToolTip (tr ("Instance started with -r \"%1\"; its color marks this window").arg (inst));
+      name->setProperty ("nbmInstName", inst);   // voce 390 B1: nome intero (quello mostrato puo' essere accorciato)
       l->addWidget (name);
       mk.compactInst = name;
     }
@@ -7052,7 +7053,11 @@ void MainWindow::nbmBuildCompact ()
       bar->setStyleSheet (inst.isEmpty () ? QString {}
                           : QStringLiteral ("QWidget#nbmCompactBar {border-top: 3px solid %1;}").arg (c));
       if (m_nbmMock->compactInst)
-        m_nbmMock->compactInst->setText (QStringLiteral ("<b style='color:%1'>●</b> <b>%2</b>").arg (c, inst.toHtmlEscaped ()));
+        {
+          QString const shown = m_nbmMock->compactInst->property ("nbmInstShown").toString ();
+          m_nbmMock->compactInst->setText (QStringLiteral ("<b style='color:%1'>●</b> <b>%2</b>")
+                                           .arg (c, (shown.isEmpty () ? inst : shown).toHtmlEscaped ()));
+        }
     };
   paint ();
 
@@ -7207,8 +7212,19 @@ void MainWindow::nbmBuildCompact ()
       parts.smallPt = 14;
       parts.setSmall = [freqCss, clockCss, freq = mk.compactFreq, clock = mk.compactClock] (bool small) {
           QString const pt = QString::number (small ? 14 : 18);
-          if (freq) freq->setStyleSheet (freqCss.arg (pt));
-          if (clock) clock->setStyleSheet (clockCss.arg (pt));
+          // voce 390 B1: il minimo (nbmFitCompactDigits) era la misura con l'altro carattere; si rimette dopo
+          if (freq) {freq->setMinimumWidth (0); freq->setStyleSheet (freqCss.arg (pt));}
+          if (clock) {clock->setMinimumWidth (0); clock->setStyleSheet (clockCss.arg (pt));}
+        };
+      parts.shortened = [this] {   // voce 390 B1: quanto e' stato accorciato il nome dell'istanza (nbmFitCompactDigits)
+          auto * nm = m_nbmMock ? m_nbmMock->compactInst.data () : nullptr;
+          if (!nm || nm->isHidden ()) return 0;
+          QString const shown = nm->property ("nbmInstShown").toString ();
+          if (shown.isEmpty ()) return 0;
+          QFont bold = nm->font ();
+          bold.setBold (true);
+          QFontMetrics const fm {bold};
+          return fm.horizontalAdvance (nm->property ("nbmInstName").toString ()) - fm.horizontalAdvance (shown);
         };
       parts.wp = mk.compactWp;
       parts.wpHiddenProperty = nbm::wp::viewHiddenProperty;   // voce 99: la sincronizzazione di W&P non lo rimette
@@ -9680,6 +9696,59 @@ void MainWindow::nbmRefreshCompactBar ()
       QString const tip = tr ("Audio level") + (mk.statusAudio ? QStringLiteral (": ") + QTextDocumentFragment::fromHtml (mk.statusAudio->text ()).toPlainText () : QString {});
       m_nbmPing->setStatusInfo (tx, level, tip);
     }
+  nbmFitCompactDigits ();
+}
+
+// IC8TEM-Claude (12/12, voce 390 B1, sessione generale: vista MSHV a 1024x768 in inglese con FreeType, frequenza della
+// fascia «144,150 00C», l'ultima cifra tagliata; con GDI entrava). Con FreeType le lettere sono un po' piu' larghe: con
+// un'istanza con nome (-r) e il carattere Inter 9,75 la fascia voleva 1061 px in 1014 anche all'ultimo scalino di
+// NbmCompactBarFit, e Qt schiacciava sotto la loro misura frequenza (140 su 154), orologio e «RX: both periods»
+// (LAYOUTDBG «tagliati: QLabel(140<154) ...»). Ora:
+//   - frequenza e orologio hanno come minimo la misura del loro testo col carattere di adesso (sizeHint: metriche del
+//     carattere, 18 o 14 punti, piu' bordo e margini del foglio di stile), non si schiacciano piu';
+//   - se la riga resta piu' larga della fascia, il nome dell'istanza si accorcia nel mezzo («…»; quello intero nel
+//     suggerimento e nel titolo della finestra) quanto basta; torna intero quando c'e' posto.
+// Ogni setMinimumWidth/setText solo se cambia: un LayoutRequest a ogni giro farebbe girare il ridisegno (voce 89).
+void MainWindow::nbmFitCompactDigits ()
+{
+  if (!m_nbmMock || !m_nbmMock->compactBar) return;
+  auto& mk = *m_nbmMock;
+  for (QLabel * d : {mk.compactFreq.data (), mk.compactClock.data ()})
+    if (d)
+      {
+        int const w = d->sizeHint ().width ();
+        if (d->minimumWidth () != w) d->setMinimumWidth (w);
+      }
+  auto * nm = mk.compactInst.data ();
+  auto * bl = mk.compactBar->layout ();
+  if (!nm || !bl || nm->isHidden () || mk.compactBar->width () < 300) return;   // fascia non ancora disposta
+  QString const inst = nm->property ("nbmInstName").toString ();
+  if (inst.isEmpty ()) return;
+  QString const now = nm->property ("nbmInstShown").toString ();
+  QFont bold = nm->font ();
+  bold.setBold (true);
+  QFontMetrics const fm {bold};
+  int const fullW = fm.horizontalAdvance (inst);
+  int const nowW = fm.horizontalAdvance (now.isEmpty () ? inst : now);
+  int const rowFull = bl->sizeHint ().width () - nowW + fullW;   // la riga col nome intero
+  // col Fitter si accorcia solo all'ultimo scalino (cifre piccole, pezzi gia' ceduti) e quanto manca alla sua riga (che
+  // conta il nome intero: parts.shortened)
+  auto const * fit = mk.compactBarFit.data ();
+  int const over = fit ? (fit->last ().step >= nbm::compactbar::lastStep ? fit->last ().need - mk.compactBar->width () : 0)
+                       : rowFull - mk.compactBar->width ();
+  QString shown;   // vuoto = nome intero
+  if (over > 0)
+    {
+      int const room = std::max (fm.horizontalAdvance (QStringLiteral ("…")) * 3, fullW - over - 4);
+      shown = fm.elidedText (inst, Qt::ElideMiddle, room);
+      if (shown == inst) shown.clear ();
+    }
+  if (shown == now) return;
+  nm->setProperty ("nbmInstShown", shown);
+  nm->setText (QStringLiteral ("<b style='color:%1'>●</b> <b>%2</b>")
+               .arg (mk.instColor.name (), (shown.isEmpty () ? inst : shown).toHtmlEscaped ()));
+  LOG_INFO ("LAYOUTDBG fascia: nome dell'istanza " << (shown.isEmpty () ? "intero" : "accorciato a \"" + shown.toStdString () + "\"")
+            << " (riga col nome intero " << rowFull << " px, fascia " << mk.compactBar->width () << ")");
 }
 
 // IC8TEM-Claude (4/12, layout banda a tutta altezza) -------------------------------------------------
