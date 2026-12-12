@@ -168,3 +168,13 @@ target_compile_options (test_ft8_callsign_database PRIVATE
 add_test (NAME test_ft8_callsign_database
   COMMAND test_ft8_callsign_database "${CMAKE_SOURCE_DIR}/ALLCALL7.TXT")
 set_tests_properties (test_ft8_callsign_database PROPERTIES TIMEOUT 30)
+
+# NBMODES-IC8TEM (voce 370, 12/12): noise blanker NB2 comune a FT8, FT4 e Q65 (lib/nbm_blank.f90)
+add_executable (test_nbm_blank
+  test_nbm_blank.f90)
+target_include_directories (test_nbm_blank PRIVATE ${CMAKE_BINARY_DIR})
+wsjt_link_common_fortran (test_nbm_blank)
+target_compile_options (test_nbm_blank PRIVATE
+  $<$<COMPILE_LANG_AND_ID:Fortran,GNU>:-fcheck=bounds>)
+add_test (NAME test_nbm_blank COMMAND test_nbm_blank)
+set_tests_properties (test_nbm_blank PROPERTIES TIMEOUT 60)
