@@ -4579,6 +4579,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     act->setObjectName (QStringLiteral ("nbmActFreeType"));
     act->setCheckable (true);
     act->setChecked (nbm::fontengine::wantFreeType (QStandardPaths::isTestModeEnabled ()));
+    // revisione: con NBM_FONT_ENGINE la scelta la fa la variabile, la voce non cambierebbe niente
+    if (qEnvironmentVariableIsSet ("NBM_FONT_ENGINE")) act->setEnabled (false);
     act->setToolTip (tr ("On: text drawn with FreeType, much less CPU on old PCs (letters a little lighter and wider). "
                          "Off: Windows GDI as in the past. Takes effect at the next start of the program"));
     connect (act, &QAction::toggled, this, [this] (bool on) {

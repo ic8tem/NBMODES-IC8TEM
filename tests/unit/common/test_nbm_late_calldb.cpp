@@ -79,7 +79,7 @@ private Q_SLOTS:
         auto const c = randomCall (g);
         if (in.contains (c)) continue;
         in.insert (c);
-        db.add (c.toLatin1 () + ",JN61");
+        db.add (nbm::late::callOfLine (c.toLatin1 () + ",JN61"));
       }
     db.finish ();
     QCOMPARE (db.size (), std::size_t (in.size ()));

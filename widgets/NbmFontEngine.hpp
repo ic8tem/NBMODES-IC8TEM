@@ -20,7 +20,7 @@ namespace nbm { namespace fontengine {
 
 inline QString settingsFile (bool testMode)
 {
-  auto const base = QString::fromLocal8Bit (qgetenv ("LOCALAPPDATA"));
+  auto const base = qEnvironmentVariable ("LOCALAPPDATA");   // in Unicode anche prima di QCoreApplication
   if (base.isEmpty ()) return {};
   return QDir::fromNativeSeparators (base) + (testMode ? QStringLiteral ("/qttest") : QString {})
     + QStringLiteral ("/NBMODES-IC8TEM/font-engine.ini");

@@ -482,9 +482,9 @@ bool MainWindow::nbmLatePlausible (QString const& message, QString * why)
         {
           QFile f {path};
           if (!f.open (QIODevice::ReadOnly | QIODevice::Text)) continue;
-          // IC8TEM-Claude (12/12, voce 390 A1): circa 95 byte a riga nel CALL3 di serie; la stima evita le copie del
-          // vettore mentre cresce
-          m_nbmLateDb.reserve (m_nbmLateDb.size () + std::size_t (f.size () / 60));
+          // IC8TEM-Claude (12/12, voce 390 A1): circa 17 byte a riga nel CALL3 di serie (7 in ALLCALL7); la stima evita
+          // le copie del vettore mentre cresce (finish poi restituisce quello che avanza)
+          m_nbmLateDb.reserve (m_nbmLateDb.size () + std::size_t (f.size () / 16));
           while (!f.atEnd ())
             m_nbmLateDb.add (nbm::late::callOfLine (f.readLine ()));
         }
