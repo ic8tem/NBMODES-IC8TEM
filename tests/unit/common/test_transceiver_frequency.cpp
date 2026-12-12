@@ -1050,6 +1050,33 @@ private Q_SLOTS:
     QCOMPARE (rig.ptt_on_commands, 1);
   }
 
+  // revisione della sessione generale: PTT con una richiesta RX ancora in attesa (subito dopo un QSY)
+  void transmit_without_split_turns_off_split_with_rx_request_pending ()
+  {
+    Transceiver::logger_type logger;
+    FrequencyRig rig {&logger};
+    rig.start_tx = 14077000;
+    rig.start_split = true;
+    rig.start (1);
+    rig.rx_operation = [] (Radio::Frequency) {};   // la radio non ha ancora riletto la RX
+    int tx_before_ptt = -1;
+    rig.tx_operation = [&] (Radio::Frequency value) {
+      tx_before_ptt = rig.ptt_on_commands;
+      rig.observe_tx (value);
+      rig.report_split (value != 0);
+    };
+    State state;
+    state.online (true);
+    state.frequency (14074100);
+    state.frequency_request ({1, 10, Path::Rx, 14074100});
+    state.ptt (true);
+    rig.set (state, 2);
+    QCOMPARE (rig.tx_commands, 1);
+    QCOMPARE (tx_before_ptt, 0);
+    QVERIFY (!rig.state ().split ());
+    QCOMPARE (rig.ptt_on_commands, 1);
+  }
+
   void transmit_without_split_leaves_a_simplex_rig_alone ()
   {
     Transceiver::logger_type logger;
