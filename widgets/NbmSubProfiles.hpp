@@ -35,10 +35,10 @@ namespace nbm
       return digit && letter;
     }
 
-    // locatore: 4, 6 o 8 caratteri (JN35, JN35ab, JN35ab12); vuoto non va bene
+    // locatore: 4, 6, 8 o 10 caratteri come le Impostazioni (JN35, JN35ab, JN35ab12, JN35ab12cd); vuoto non va bene
     inline bool validGrid (QString const& grid)
     {
-      static QRegularExpression const re {QStringLiteral ("^[A-R]{2}[0-9]{2}([A-X]{2}([0-9]{2})?)?$"), QRegularExpression::CaseInsensitiveOption};
+      static QRegularExpression const re {QStringLiteral ("^[A-R]{2}[0-9]{2}([A-X]{2}([0-9]{2}([A-X]{2})?)?)?$"), QRegularExpression::CaseInsensitiveOption};
       return re.match (grid.trimmed ()).hasMatch ();
     }
 
@@ -47,7 +47,7 @@ namespace nbm
       p.name = p.name.trimmed ();
       p.call = p.call.trimmed ().toUpper ();
       auto g = p.grid.trimmed ();
-      p.grid = g.left (2).toUpper () + g.mid (2, 2) + g.mid (4, 2).toLower () + g.mid (6);   // JN35ab12
+      p.grid = g.left (2).toUpper () + g.mid (2, 2) + g.mid (4, 2).toLower () + g.mid (6, 2) + g.mid (8).toLower ();   // JN35ab12cd
       return p;
     }
 

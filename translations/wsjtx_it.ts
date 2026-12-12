@@ -15393,12 +15393,6 @@ Se altre istanze condividono questo log, perdono anche loro questi contatti.</tr
         </translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15134"/>
-        <source>SDR source</source>
-        <comment>popup 9 tag</comment>
-        <translation>fonte SDR</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3901"/>
         <source>Complete automatic test…</source>
         <translation>Collaudo automatico completo…</translation>
@@ -20562,16 +20556,6 @@ Avvio?</translation>
         <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
         <source>Edit profile</source>
         <translation>Modifica profilo</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
-        <source>Name</source>
-        <translation>Nome</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
-        <source>Callsign</source>
-        <translation>Nominativo</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_profili.cpp" line="1"/>

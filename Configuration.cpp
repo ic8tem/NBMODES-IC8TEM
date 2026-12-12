@@ -2221,6 +2221,8 @@ bool Configuration::valid_n1mm_info () const
   return(!(server_name.trimmed().isEmpty() || port_number == 0));
 }
 
+QString Configuration::my_fixed_grid () const {return m_->my_grid_;}
+
 QString Configuration::my_grid() const
 {
   auto the_grid = m_->my_grid_;

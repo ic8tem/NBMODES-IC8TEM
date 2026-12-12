@@ -8446,7 +8446,7 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
 bool MainWindow::nbmProfSmallView () const
 {
   // vista compatta, JTDX, oppure fasce in colonna a destra (NBM/Layout/Side): li' la riga delle linguette non ci sta
-  return m_nbmMock && (m_nbmMock->compactView || m_nbmMock->jtdxView
+  return m_nbmMock && (m_nbmMock->compactView || m_nbmMock->jtdxView || m_nbmMock->mshvView
                        || (m_settings->value ("NBM/Layout/Side", false).toBool () && !m_nbmMock->mshvView));
 }
 

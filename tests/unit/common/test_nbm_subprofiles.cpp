@@ -28,6 +28,9 @@ private Q_SLOTS:
     QVERIFY (!validGrid ("ZZ35"));
     QVERIFY (!validGrid ("JN35a"));
     QVERIFY (validGrid ("JN35ab12"));
+    QVERIFY (validGrid ("JN35ab12cd"));
+    QVERIFY (!validGrid ("JN35ab12c"));
+    QCOMPARE (normalized ({"x", "IC8TEM", "jn35ab12CD"}).grid, QString {"JN35ab12cd"});
     QCOMPARE (normalized ({"x", "IC8TEM", "jn35ab12"}).grid, QString {"JN35ab12"});
   }
   void normalize ()
