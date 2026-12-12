@@ -227,29 +227,6 @@ namespace nbm
     // ft8/ft4 o altri modi per fare oqrs sui siti diversi da clublog»): i QSO con una stazione, in ogni modo, da copiare
     // nel modulo OQRS del sito della stazione (o del suo QSL manager) o da salvare in ADIF/CSV per caricarli.
 
-    // nominativo senza prefisso o suffisso («EA8/OZ7UV/P» -> OZ7UV). Revisione (sessione generale): la parte piu' lunga
-    // con una cifra sceglieva il prefisso quando era lungo quanto il nominativo (VP2E/W1AW -> VP2E, KH6/K1A -> KH6).
-    // Ora, fra le parti con una cifra: prima quelle che non sembrano un prefisso (la piu' lunga); poi quelle a forma di
-    // prefisso che finiscono con una lettera (nominativi corti come K1A, G4A: la piu' corta, a parita' l'ultima);
-    // per ultime quelle che finiscono con una cifra (KH6, /4)
-    inline QString baseCall (QString const& call)
-    {
-      QString const c = call.trimmed ().toUpper ();
-      static QRegularExpression const prefixLike {QStringLiteral ("^[A-Z0-9]{1,3}[0-9][A-Z]?$")};
-      QString best;
-      int bestTier = 99;
-      for (auto const& p : c.split (QLatin1Char ('/'), Qt::SkipEmptyParts))
-        {
-          if (!std::any_of (p.begin (), p.end (), [] (QChar ch) {return ch.isDigit ();})) continue;
-          int const tier = p.back ().isDigit () ? 2 : (prefixLike.match (p).hasMatch () ? 1 : 0);
-          bool better = tier < bestTier;
-          if (tier == bestTier)
-            better = tier == 0 ? p.size () > best.size () : tier == 1 ? p.size () <= best.size () : p.size () > best.size ();
-          if (better) {best = p; bestTier = tier;}
-        }
-      return best.isEmpty () ? c : best;
-    }
-
     // chiave della stazione per l'estratto: senza /P /M /MM /AM /QRP. Revisione (sessione generale): chi chiede EA8/OZ7UV
     // riceveva anche OZ7UV da casa, un altro DXCC con un altro OQRS. Con un altro prefisso o suffisso la chiave e' il
     // nominativo intero (senza i suffissi di portatile), altrimenti il nominativo da solo
