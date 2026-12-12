@@ -200,10 +200,7 @@ void TransceiverBase::set (TransceiverState const& s,
               if ((s.tx_frequency () != requested_.tx_frequency () // and QSY
                    || (s.mode () != UNK && s.mode () != requested_.mode ())) // or mode change
                   // || s.split () != requested_.split ())) // or split change
-                   || (s.tx_frequency () && ptt_on) // or about to tx split
-                   // IC8TEM-Claude (12/12, registro di IZ8DSX, IC-9700): o in TX senza split con la radio rimasta in
-                   // split (VFO B su 144,277): si spegne lo split prima del PTT, se no la TX esce sul VFO B
-                   || (!s.tx_frequency () && ptt_on && actual_.split ()))
+                   || (s.tx_frequency () && ptt_on)) // or about to tx split
                 {
                   requested_.tx_frequency (s.tx_frequency ());
                   requested_.split (s.tx_frequency () != 0);
@@ -216,6 +213,17 @@ void TransceiverBase::set (TransceiverState const& s,
                 }
             }
           if (prepare_mode) finish_mode_command (sequence_number);
+          // IC8TEM-Claude (12/12, registro di IZ8DSX, IC-9700, Split «None»): TX senza frequenza TX con la radio rimasta
+          // in split (VFO B su 144,277): si spegne lo split prima del PTT, se no la TX esce sul VFO B. Qui e non nei rami
+          // sopra: con una richiesta RX ancora in attesa (subito dopo un QSY) si passa dal ramo frequency_request, dove
+          // senza split non c'e' mai una richiesta TX (revisione della sessione generale)
+          if (ptt_on && !s.tx_frequency () && actual_.split ())
+            {
+              do_tx_frequency (0, s.mode (), true);
+              do_post_tx_frequency (0, s.mode ());
+              requested_.tx_frequency (actual_.tx_frequency ());
+              requested_.split (actual_.split ());
+            }
           if (ptt_on)
             {
               do_ptt (true);
