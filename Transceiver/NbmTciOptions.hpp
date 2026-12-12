@@ -25,6 +25,28 @@ namespace nbm
   {
     inline std::atomic<int> txBufferMs {0};
     inline std::atomic<bool> audio12k {false};
+    // vero se all'SDR e' stato chiesto 12000 e non ancora riportato a 48000. Si salva in NBM/TciAudio12kSent
+    // (Configuration), cosi' anche dopo una chiusura brusca il primo avvio dell'audio riporta l'SDR a 48000.
+    // Revisione della sessione generale (12/12): la spunta vale al riavvio, e prima il 48000 non partiva mai, quindi
+    // ExpertSDR (che tiene la frequenza) restava a 12000 anche con l'opzione spenta.
+    inline std::atomic<bool> sent12k {false};
+
+    // frequenza da chiedere con «audio_samplerate» all'avvio dell'audio: 12000 se scelto, 48000 per riportare
+    // indietro un SDR lasciato a 12000, 0 = non mandare niente (chi non ha mai usato l'opzione non vede comandi nuovi)
+    inline unsigned rateOnStart (std::atomic<bool>& sent, bool want12k)
+    {
+      unsigned const r = want12k ? 12000u : (sent ? 48000u : 0u);
+      if (r) sent = r == 12000u;
+      return r;
+    }
+
+    // alla chiusura normale della radio l'SDR torna a 48000 (pulito anche se il server TCI e' condiviso con JTDX)
+    inline unsigned rateOnStop (std::atomic<bool>& sent)
+    {
+      if (!sent) return 0u;
+      sent = false;
+      return 48000u;
+    }
 
     // quante volte 48000 sta nella frequenza del flusso: 4 a 12000, 1 a 48000, 0 per le altre (si lascia com'era)
     inline unsigned factorFor (quint32 rate)

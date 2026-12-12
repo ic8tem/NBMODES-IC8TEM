@@ -4381,6 +4381,8 @@ Configuration::impl::~impl ()
     transceiver_thread_->quit ();
     transceiver_thread_->wait ();
   }
+  // audio TCI a 12 kHz: dopo la chiusura della radio (do_stop riporta l'SDR a 48000) si salva lo stato vero
+  settings_->setValue ("NBM/TciAudio12kSent", nbm::tciopt::sent12k.load ());
   {
     PerformanceTrace::Phase settings_write {"configuration.settings_write"};
     write_settings ();
@@ -4671,6 +4673,11 @@ void Configuration::impl::initialize_models ()
     {
       nbm::tciopt::audio12k = settings_->value ("NBM/TciAudio12k", false).toBool ();
       tci_audio12k_check_->setChecked (nbm::tciopt::audio12k);
+      // SDR forse lasciato a 12000 da una sessione chiusa male; con l'opzione accesa lo si segna subito (se NBMODES si
+      // chiude male dopo aver chiesto 12000, al prossimo avvio a opzione spenta si manda 48000)
+      nbm::tciopt::sent12k = nbm::tciopt::sent12k || nbm::tciopt::audio12k
+        || settings_->value ("NBM/TciAudio12kSent", false).toBool ();
+      settings_->setValue ("NBM/TciAudio12kSent", nbm::tciopt::sent12k.load ());
     }
   ui_->cbEraseBandActivity->setChecked(erase_BandActivity_);
   ui_->cbRxToTxAfterQSO->setChecked(set_RXtoTX_);
@@ -6817,6 +6824,7 @@ void Configuration::impl::accept ()
     {
       nbm::tciopt::audio12k = tci_audio12k_check_->isChecked ();
       settings_->setValue ("NBM/TciAudio12k", tci_audio12k_check_->isChecked ());
+      if (nbm::tciopt::audio12k) settings_->setValue ("NBM/TciAudio12kSent", true);   // vedi initialize_models
     }
   erase_BandActivity_ = ui_->cbEraseBandActivity->isChecked();
   set_RXtoTX_ = ui_->cbRxToTxAfterQSO->isChecked();

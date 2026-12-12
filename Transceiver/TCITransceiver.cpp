@@ -530,7 +530,6 @@ int TCITransceiver::do_start ()
   swr_ = 0;
   m_bufferPos = 0;
   m_downSampleFactor =4;
-  m_sent12k = false;
   m_ns = 999;
   audio_ = false;
   requested_stream_audio_ = false;
@@ -627,6 +626,10 @@ void TCITransceiver::do_stop ()
   if (tci_Ready && inConnected) rx_gain_restore ();   // voce 91: il guadagno RX torna com'era
   agc_gain_known_ = false;      // alla riapertura si rilegge il valore della radio
   agc_gain_manual_ = false;
+  // IC8TEM-Claude (12/12, revisione della sessione generale): chiudendo la radio l'SDR lasciato a 12000 torna a 48000
+  if (tci_Ready && inConnected)
+    if (auto const rate = nbm::tciopt::rateOnStop (nbm::tciopt::sent12k))
+      sendTextMessage (CmdAudioSR + SmDP + QString::number (rate) + SmTZ);
   if (stream_audio_ && tci_Ready && inConnected && _power_) {
     stream_audio (false);
     mysleep7(500);
@@ -1483,18 +1486,10 @@ void TCITransceiver::stream_audio (bool on)
         sendTextMessage (QStringLiteral ("tx_stream_audio_buffering") + SmDP + QString::number (buf) + SmTZ);
       // IC8TEM-Claude (12/12, JTDX rc8): audio a 12000 Hz solo se scelto; se l'SDR non lo accetta resta a 48000 e
       // RX e TX si regolano da soli sull'intestazione dei pacchetti (NbmTciOptions.hpp)
-      // revisione: togliendo la spunta l'SDR non tornerebbe da solo a 48000, glielo si chiede (solo se gli si era
-      // chiesto 12000 in questa connessione: a chi non ha mai usato l'opzione non si manda niente di nuovo)
-      if (nbm::tciopt::audio12k)
-        {
-          sendTextMessage (CmdAudioSR + SmDP + QStringLiteral ("12000") + SmTZ);
-          m_sent12k = true;
-        }
-      else if (m_sent12k)
-        {
-          sendTextMessage (CmdAudioSR + SmDP + QStringLiteral ("48000") + SmTZ);
-          m_sent12k = false;
-        }
+      // revisione: togliendo la spunta l'SDR non tornerebbe da solo a 48000, glielo si chiede se era rimasto a 12000
+      // (anche da una sessione chiusa male: NBM/TciAudio12kSent); a chi non ha mai usato l'opzione non si manda niente
+      if (auto const rate = nbm::tciopt::rateOnStart (nbm::tciopt::sent12k, nbm::tciopt::audio12k))
+        sendTextMessage (CmdAudioSR + SmDP + QString::number (rate) + SmTZ);
       const QString cmd = CmdAudioStart + SmDP + rx_ + SmTZ;
       sendTextMessage(cmd);
     } else {

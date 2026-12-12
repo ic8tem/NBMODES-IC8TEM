@@ -406,6 +406,30 @@ private slots:
     decimate (w48.data (), 600, 1u, 1u, mono.data ());   // 48000: copia
     QCOMPARE (mono[17], w48[17]);
   }
+
+  // revisione della sessione generale (12/12): togliendo la spunta l'SDR deve tornare a 48000
+  void tciAudio12kBackTo48k ()
+  {
+    using namespace nbm::tciopt;
+    std::atomic<bool> sent {false};
+    QCOMPARE (rateOnStart (sent, false), 0u);        // mai usata: nessun comando nuovo
+    QCOMPARE (rateOnStop (sent), 0u);
+    QCOMPARE (rateOnStart (sent, true), 12000u);     // opzione accesa
+    QVERIFY (sent.load ());
+    QCOMPARE (rateOnStop (sent), 48000u);            // chiusura normale: l'SDR torna a 48000
+    QVERIFY (!sent.load ());
+    QCOMPARE (rateOnStart (sent, false), 0u);        // poi, opzione spenta: niente da riportare
+    // chiusura brusca: NBM/TciAudio12kSent rimasta vera, opzione tolta -> al primo avvio 48000, poi piu' niente
+    std::atomic<bool> fromSettings {true};
+    QCOMPARE (rateOnStart (fromSettings, false), 48000u);
+    QVERIFY (!fromSettings.load ());
+    QCOMPARE (rateOnStart (fromSettings, false), 0u);
+    QCOMPARE (rateOnStop (fromSettings), 0u);
+    // opzione accesa a ogni avvio: 12000 ogni volta (l'SDR puo' essere stato riportato a 48000 da un altro)
+    std::atomic<bool> on {false};
+    QCOMPARE (rateOnStart (on, true), 12000u);
+    QCOMPARE (rateOnStart (on, true), 12000u);
+  }
 };
 
 QTEST_GUILESS_MAIN (TestNbmJtdxRc9)
