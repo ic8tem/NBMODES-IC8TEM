@@ -20782,6 +20782,10 @@ void MainWindow::nbmObserveDecodeTime (QString const& mode, qint64 elapsedMs, do
 {
   if (!m_nbmAdaptLoad || !m_nbmAdaptLoad->isChecked ()) return;
   if (mode != m_mode || !nbm::adapt_mode (mode)) return;   // voce 191: anche Q65
+  // IC8TEM-Claude (12/12, revisione IU1DOF): decodifica partita prima dell'azzeramento all'accensione del motore
+  // sensibile: girava col livello vecchio e senza motore, non dice niente sul livello 0
+  if (m_nbmLoadResetAtMs && QDateTime::currentMSecsSinceEpoch () - elapsedMs < m_nbmLoadResetAtMs) return;
+  m_nbmLoadResetAtMs = 0;
   bool const mtd = nbmUsesFt8Mtd ();
   // IC8TEM-Claude (5/12, D11): gradini dei candidati solo con la riduzione Automatica
   int const thinSteps = nbm::ft8_thin_steps (m_settings->value ("NBM/CandThin", 0).toInt ());

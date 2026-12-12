@@ -3648,7 +3648,14 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
                   // calare, e tornare a cicli e sensibilita' pieni appesantirebbe un PC gia' al limite) e niente
                   // cancelPendingFt8Decode: nbm_sens.cfg si rilegge quando la decodifica parte, una finale rinviata
                   // usa gia' il valore nuovo e cancellarla perderebbe le righe del periodo (revisione del 12/12)
-                  if (on) m_nbmLoad.reset ();
+                  // Revisione (12/12): solo dove il motore c'e' (in Q65 o FT8 a un thread l'azzeramento riportava la
+                  // profondita' piena senza motivo); le decodifiche gia' partite (con nbm_sens.cfg=0 e i parametri
+                  // ridotti) non si misurano col livello azzerato, se no lo sospendevano prima che girasse
+                  if (on && nbmSensWanted ())
+                    {
+                      m_nbmLoad.reset ();
+                      m_nbmLoadResetAtMs = QDateTime::currentMSecsSinceEpoch ();
+                    }
                   nbmWriteDriftConfig ();
                   LOG_INFO ("Menu Decodifica: motore sensibile " << (on ? "acceso" : "spento"));
                 });

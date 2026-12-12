@@ -648,6 +648,10 @@ real*8 function nbm_period_age()
   tsec=mod(tsec+2*86400.d0,86400.d0)
   t0=3600.d0*(nbm_tl_nutc/10000) + 60.d0*mod(nbm_tl_nutc/100,100) + mod(nbm_tl_nutc,100)
   nbm_period_age=mod(tsec-t0+2*86400.d0,86400.d0)
+  ! Revisione (12/12): una finale ha sempre almeno 13,8 s di audio dopo l'inizio del suo periodo. Se il tick della
+  ! GUI arriva dopo il confine (PC lento, tutti i blocchi) nutc e' gia' quello del periodo nuovo e l'eta' vale 0-12:
+  ! in realta' la finale e' in ritardo di altrettanto (come la vecchia guardia tseq<12,5)
+  if(nbm_period_age.lt.12.5d0) nbm_period_age=nbm_period_age+15.d0
 end function nbm_period_age
 
 end module ft8_decode
