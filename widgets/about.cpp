@@ -77,7 +77,7 @@ CAboutDlg::CAboutDlg(QWidget *parent) :
          "(QRA) codes and their decoder by IV3NWV.")
     + br + QCoreApplication::translate ("CAboutDlg", "FST4 and FST4W (2020): K9AN, G4WJS and K1JT; LDPC (240,101) and (240,74) codes and BP+OSD decoder by "
          "K9AN.")
-    + br + QCoreApplication::translate ("CAboutDlg", "MSK144 (2016): K9AN and K1JT (QEX, July/August 2017); LDPC (128,90) code by K9AN, LDPC (32,16) code of "
+    + br + QCoreApplication::translate ("CAboutDlg", "MSK144 (2016): K9AN and K1JT (QEX, September/October 2017); LDPC (128,90) code by K9AN, LDPC (32,16) code of "
          "the short messages (MSK40) by K9AN and K1JT, belief-propagation decoder by K9AN.")
     + br + QCoreApplication::translate ("CAboutDlg", "SuperFox (2024): K1JT and K9AN; Q-ary polar code (127,50) and its decoder by Nico Palermo, IV3NWV.")
     + br + QCoreApplication::translate ("CAboutDlg", "Echo (measurement of your own lunar echoes): K1JT (QEX, September/October 2016); extended in WSJT-X 2.6 "

@@ -476,8 +476,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>MSK144 (2016): K9AN and K1JT (QEX, July/August 2017); LDPC (128,90) code by K9AN, LDPC (32,16) code of the short messages (MSK40) by K9AN and K1JT, belief-propagation decoder by K9AN.</source>
-        <translation>MSK144 (2016): K9AN e K1JT (QEX, luglio/agosto 2017); codice LDPC (128,90) di K9AN, codice LDPC (32,16) dei messaggi brevi (MSK40) di K9AN e K1JT, decoder a belief propagation di K9AN.</translation>
+        <source>MSK144 (2016): K9AN and K1JT (QEX, September/October 2017); LDPC (128,90) code by K9AN, LDPC (32,16) code of the short messages (MSK40) by K9AN and K1JT, belief-propagation decoder by K9AN.</source>
+        <translation>MSK144 (2016): K9AN e K1JT (QEX, settembre/ottobre 2017); codice LDPC (128,90) di K9AN, codice LDPC (32,16) dei messaggi brevi (MSK40) di K9AN e K1JT, decoder a belief propagation di K9AN.</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
