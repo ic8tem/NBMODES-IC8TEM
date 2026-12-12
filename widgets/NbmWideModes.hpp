@@ -209,6 +209,27 @@ namespace nbm
       buf += x;
     }
 
+    // IC8TEM-Claude (12/12, voce 392, revisione): parte del periodo fatta di «silenzio digitale» (tratti di almeno
+    // 10 ms di campioni esattamente zero). Durante la propria TX la sorgente SDR manda zeri al posto del canale (i tempi
+    // del periodo restano giusti): un periodo soprattutto muto non va al decoder. L'audio vero non ha mai 120 zeri di fila.
+    inline double digitalSilence (QVector<short> const& x, int minRun = 120)
+    {
+      if (x.isEmpty ()) return 0.0;
+      qint64 silent = 0;
+      int run = 0;
+      for (short v : x)
+        {
+          if (v == 0) ++run;
+          else
+            {
+              if (run >= minRun) silent += run;
+              run = 0;
+            }
+        }
+      if (run >= minRun) silent += run;
+      return double (silent) / double (x.size ());
+    }
+
     // IC8TEM-Claude (7/12, voce 22, IC8TEM: «con Riempi a passi di 2,8 kHz un segnale … si vede anche nel canale
     // sotto»): due canali vicini si sovrappongono (2,8 kHz di passo, 3 kHz di audio), quindi lo stesso segnale arriva
     // da tutti e due. Una riga e' doppia se nello stesso periodo c'e' gia' lo stesso messaggio a meno di 50 Hz di RF

@@ -685,26 +685,34 @@ namespace nbm
         }
     }
     // IC8TEM-Claude (12/12, voce 392, IC8TEM: «1 2 3» sulle funzioni di JTSkimmer, F20): durante la propria TX (e per
-    // mezzo secondo dopo) l'SDR con l'antenna in comune sente solo il proprio segnale o niente: i campioni della banda
-    // larga e del secondo canale si scartano. Il periodo coperto dalla TX resta sotto l'80% e non va al decoder (CPU
-    // risparmiata sui PC vecchi, niente righe false). JTSkimmer ha la stessa pausa (spenta di serie, ferma tutto):
-    // qui la si puo' spegnere nella finestra Sorgente SDR se l'SDR ha un'antenna sua su un'altra banda.
+    // mezzo secondo dopo) l'SDR con l'antenna in comune sente solo il proprio segnale: i canali della banda larga e il
+    // secondo canale che stanno sulla banda della radio ricevono zeri al posto dell'audio. Zeri e non campioni scartati
+    // (revisione): cosi' i tempi del periodo restano giusti (prima i campioni dopo la pausa si attaccavano a quelli di
+    // prima e il DT diventava falso); WideWatch non decodifica un periodo soprattutto muto (CPU risparmiata, niente
+    // righe false). Niente pausa col QO-100 (si riceve in full duplex). JTSkimmer ha una pausa simile (spenta di serie,
+    // ferma tutto); qui la si spegne nella finestra Sorgente SDR.
     qint64 const nowMs = QDateTime::currentMSecsSinceEpoch ();
-    bool const txMute = nbm::sdrcal::txPaused (config_.value ("txPause", true).toBool (), tx_, nowMs, txEndMs_);
+    bool const txMute = !qoOn_ && nbm::sdrcal::txPaused (config_.value ("txPause", true).toBool (), tx_, nowMs, txEndMs_);
     if (txMute != txMuted_)
       {
         txMuted_ = txMute;
         if (!wideOut.empty () || channel2_)
-          LOG_INFO ("SDR: " << (txMute ? "TX, banda larga e secondo canale in pausa" : "fine TX, banda larga e secondo canale ripresi"));
+          LOG_INFO ("SDR: " << (txMute ? "TX, canali SDR sulla banda della radio in pausa" : "fine TX, canali SDR ripresi"));
       }
-    if (!suspended_ && !txMute)
+    if (!suspended_)
       for (size_t w = 0; w < wideOut.size (); ++w)
-        if (!wideOut[w].isEmpty ()) Q_EMIT wideChannel (int (w), wideOut[w], nowMs);
-    if (!out2.empty () && !suspended_ && !txMute)
+        if (!wideOut[w].isEmpty ())
+          {
+            if (txMute && nbm::sdrcal::sameBand (wideDials_.value (int (w)).toDouble (), dialRf_)) wideOut[w].fill (0);
+            Q_EMIT wideChannel (int (w), wideOut[w], nowMs);
+          }
+    if (!out2.empty () && !suspended_)
       {
         QVector<short> v (int (out2.size () / 4));
-        for (int i = 0; i < v.size (); ++i) v[i] = out2[4 * i];
-        Q_EMIT secondChannel (v, QDateTime::currentMSecsSinceEpoch ());
+        double const rf2 = config_.value ("ch2FollowDial").toBool () ? dialRf_ : config_.value ("ch2DialHz").toDouble ();
+        bool const mute2 = txMute && nbm::sdrcal::sameBand (rf2, dialRf_);
+        for (int i = 0; i < v.size (); ++i) v[i] = mute2 ? short (0) : out2[4 * i];
+        Q_EMIT secondChannel (v, nowMs);
       }
     // IC8TEM-Claude (11/12, voce 13): senza canale principale (secondo canale, banda larga) nel registro non c'era
     // niente sul flusso: ora si contano i campioni I/Q ogni minuto e si scrive subito un minuto vuoto (flusso fermo),

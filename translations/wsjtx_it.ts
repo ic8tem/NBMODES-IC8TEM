@@ -20435,18 +20435,28 @@ Avvio?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>Pause wide listening and the second channel while transmitting</source>
-        <translation>Pausa della banda larga e del secondo canale durante la trasmissione</translation>
+        <source>Pause the SDR channels on the radio band while transmitting</source>
+        <translation>Pausa dei canali SDR sulla banda della radio durante la trasmissione</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>With the antenna shared with the radio, during your own TX the SDR hears only your signal: those periods are not decoded (less CPU, no false lines). Untick it if the SDR has its own antenna on another band.</source>
-        <translation>Con l&apos;antenna in comune con la radio, durante la tua TX l&apos;SDR sente solo il tuo segnale: quei periodi non si decodificano (meno CPU, niente righe false). Toglila se l&apos;SDR ha un&apos;antenna sua su un&apos;altra banda.</translation>
+        <source>With the antenna shared with the radio, during your own TX the SDR hears only your signal: those periods are not decoded (less CPU, no false lines). Only the wide channels and the second channel on the band of the radio pause; not with QO-100.</source>
+        <translation>Con l&apos;antenna in comune con la radio, durante la tua TX l&apos;SDR sente solo il tuo segnale: quei periodi non si decodificano (meno CPU, niente righe false). Vanno in pausa solo i canali larghi e il secondo canale sulla banda della radio; mai col QO-100.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Wanted %1 heard on %2 MHz %3 (HF wide listening)</source>
         <translation>Ricercato %1 sentito su %2 MHz %3 (ascolto a banda larga HF)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With this source the correction is not used: calibrate the radio, or change ppm= in the rtl_tcp address.</source>
+        <translation>Con questa sorgente la correzione non si usa: calibra la radio, oppure cambia ppm= nell&apos;indirizzo di rtl_tcp.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>The result is %1 ppm, a lot for an SDR (%2 Hz at this frequency). Are «shown» and «true» perhaps swapped? Use it anyway?</source>
+        <translation>Il risultato è %1 ppm, tanto per un SDR (%2 Hz a questa frequenza). Hai forse scambiato «mostrata» e «vera»? Lo uso lo stesso?</translation>
     </message>
 </context>
 <context>
@@ -32213,11 +32223,6 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
-        <source>New DXCC (desktop notification, with the rules of Settings › Notifications) and Wanted stations (status bar) also from these channels; at most once every 10 minutes per station and band</source>
-        <translation>DXCC nuovi (notifica del desktop, con le regole di Impostazioni › Notifiche) e Ricercati (barra di stato) anche da questi canali; al massimo una volta ogni 10 minuti per stazione e banda</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
         <source>Clear</source>
         <translation>Pulisci</translation>
     </message>
@@ -32225,6 +32230,11 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
         <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
         <source>Empties both lists</source>
         <translation>Svuota i due elenchi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>New DXCC (desktop and Telegram notifications, with the rules of Settings › Notifications: at most once every 10 minutes per country and band, together with Band Activity) and Wanted stations (status bar: once every 10 minutes per station and band) also from these channels</source>
+        <translation>DXCC nuovi (notifiche del desktop e di Telegram, con le regole di Impostazioni › Notifiche: al massimo una volta ogni 10 minuti per paese e banda, insieme ad Attività di banda) e Ricercati (barra di stato: una volta ogni 10 minuti per stazione e banda) anche da questi canali</translation>
     </message>
 </context>
 <context>

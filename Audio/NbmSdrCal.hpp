@@ -21,8 +21,9 @@ namespace nbm
       return ifHz / (1.0 + ppm * 1e-6);
     }
 
-    // Calibrazione da un segnale noto (es. una stazione FT8 la cui nota vera e' nota, o una portante): dial della radio
-    // (RF, Hz), nota mostrata dalla decodifica dell'SDR e nota vera. Con il ppm in uso ppmOld la frequenza mostrata e'
+    // Calibrazione da un segnale noto (es. una stazione FT8 la cui nota vera e' nota, o una portante): dial in FI
+    // (RF meno il LO del transverter o del convertitore, Hz: la correzione vale sulla FI, revisione), nota mostrata
+    // dalla decodifica dell'SDR e nota vera. Con il ppm in uso ppmOld la frequenza mostrata e'
     // (dial + nota mostrata), quella vera (dial + nota vera): il nuovo ppm le fa coincidere.
     // Ritorna ppmOld se i dati non hanno senso (dial o frequenze non positive).
     inline double calibratePpm (double ppmOld, double dialHz, double shownAudioHz, double trueAudioHz)
@@ -33,13 +34,23 @@ namespace nbm
       return ((1.0 + ppmOld * 1e-6) * real / shown - 1.0) * 1e6;
     }
 
-    // Pausa in TX: si scartano i campioni dei canali SDR (banda larga, secondo canale) mentre si trasmette e per
-    // tailMs dopo (il relè e l'AGC dell'SDR tornano a posto). txEndMs = fine dell'ultima TX (0 = mai).
+    // Pausa in TX: i canali SDR (banda larga, secondo canale) ricevono zeri mentre si trasmette e per tailMs dopo
+    // (il relè e l'AGC dell'SDR tornano a posto). txEndMs = fine dell'ultima TX (0 = mai).
     inline bool txPaused (bool enabled, bool transmitting, long long nowMs, long long txEndMs, long long tailMs = 500)
     {
       if (!enabled) return false;
       if (transmitting) return true;
       return txEndMs > 0 && nowMs >= txEndMs && nowMs - txEndMs < tailMs;
+    }
+
+    // IC8TEM-Claude (12/12, voce 392, revisione): la pausa vale solo per i canali sulla banda della radio. Con l'SDR
+    // sull'HF e la TX in 6 m o 2 m l'ascolto continua (prima si perdeva meta' dei periodi di un QSO). «Stessa banda» =
+    // entro 1 MHz o il 5% della frequenza della radio (14,074 e 14,350 si', 14 e 18 MHz no; 144,360 e 144,370 si').
+    inline bool sameBand (double channelRfHz, double radioRfHz)
+    {
+      if (radioRfHz <= 0 || channelRfHz <= 0) return true;   // frequenza della radio non nota: prudenza, si ferma
+      double const tol = radioRfHz * 0.05 > 1e6 ? radioRfHz * 0.05 : 1e6;
+      return std::abs (channelRfHz - radioRfHz) < tol;
     }
   }
 }

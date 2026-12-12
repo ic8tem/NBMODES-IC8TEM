@@ -15251,7 +15251,15 @@ void MainWindow::nbmSdrDialog ()
   ppmRow->addWidget (cal);
   ppmRow->addStretch ();
   form->addRow (tr ("Frequency correction"), ppmRow);
-  connect (cal, &QPushButton::clicked, &d, [&d, ppm, this] {
+  connect (cal, &QPushButton::clicked, &d, [&d, ppm, lo, backend, device, this] {
+      // IC8TEM-Claude (12/12, voce 392, revisione): niente calcolo dove il ppm non si usa (I/Q della radio, rtl_tcp con ppm=)
+      auto const b = backend->currentData ().toString ();
+      if (b == "tci" || b == "ic7610" || (b == "rtl_tcp" && device->text ().contains ("ppm=", Qt::CaseInsensitive)))
+        {
+          QMessageBox::information (&d, tr ("SDR frequency calibration"),
+                                    tr ("With this source the correction is not used: calibrate the radio, or change ppm= in the rtl_tcp address."));
+          return;
+        }
       QDialog c {&d};
       c.setWindowTitle (tr ("SDR frequency calibration"));
       auto * f = new QFormLayout {&c};
@@ -15277,16 +15285,26 @@ void MainWindow::nbmSdrDialog ()
       connect (bb, &QDialogButtonBox::rejected, &c, &QDialog::reject);
       f->addRow (bb);
       if (c.exec () != QDialog::Accepted) return;
-      double const v = nbm::sdrcal::calibratePpm (ppm->value (), dial->value () * 1e6, shown->value (), real->value ());
-      LOG_INFO ("SDR: calibrazione, dial " << qint64 (dial->value () * 1e6) << " Hz, nota mostrata " << shown->value ()
-                << " Hz, vera " << real->value () << " Hz: " << ppm->value () << " -> " << v << " ppm");
+      // revisione: la correzione vale sulla FI (RF meno il LO del transverter o dell'upconverter), e il punto di partenza
+      // e' il ppm in uso (salvato), non quello scritto nella casella e non ancora confermato
+      double const used = m_settings->value ("NBM/Sdr/Ppm", 0.0).toDouble ();
+      double const ifDial = (dial->value () - lo->value ()) * 1e6;
+      double const v = nbm::sdrcal::calibratePpm (used, ifDial, shown->value (), real->value ());
+      LOG_INFO ("SDR: calibrazione, dial " << qint64 (dial->value () * 1e6) << " Hz (FI " << qint64 (ifDial) << " Hz), nota mostrata "
+                << shown->value () << " Hz, vera " << real->value () << " Hz: " << used << " -> " << v << " ppm");
+      if (std::abs (v) > 50.0
+          && QMessageBox::question (&d, tr ("SDR frequency calibration"),
+                                    tr ("The result is %1 ppm, a lot for an SDR (%2 Hz at this frequency). Are «shown» and «true» perhaps swapped? Use it anyway?")
+                                    .arg (v, 0, 'f', 2).arg (qRound (ifDial * (v - used) * 1e-6)))
+             != QMessageBox::Yes)
+        return;
       ppm->setValue (v);
     });
   // IC8TEM-Claude (12/12, voce 392, F20 di JTSkimmer): pausa dei canali SDR in TX (accesa di serie)
-  auto * txPause = new QCheckBox {tr ("Pause wide listening and the second channel while transmitting")};
+  auto * txPause = new QCheckBox {tr ("Pause the SDR channels on the radio band while transmitting")};
   txPause->setChecked (m_settings->value ("NBM/Sdr/TxPause", true).toBool ());
   txPause->setToolTip (tr ("With the antenna shared with the radio, during your own TX the SDR hears only your signal: those periods "
-                           "are not decoded (less CPU, no false lines). Untick it if the SDR has its own antenna on another band."));
+                           "are not decoded (less CPU, no false lines). Only the wide channels and the second channel on the band of the radio pause; not with QO-100."));
   form->addRow (txPause);
   auto * lna = new QSpinBox;
   lna->setRange (0, 27);
@@ -15645,8 +15663,12 @@ void MainWindow::nbmWideWatch ()
       m_nbmWide->dxSummitEnabled = [this] {return m_settings->value ("NBM/DxSummit/Enabled", false).toBool ();};
       // IC8TEM-Claude (12/12, voce 392, F14 di JTSkimmer): righe per me e Ricercati colorati anche nella banda larga
       m_nbmWide->myCall = [this] {return m_config.my_callsign ();};
-      m_nbmWide->wanted = [] (QString const& call, QString const& country, QString const& grid) {
-          return nbm::wantedList ().matches (call, country, grid);
+      // revisione: come classifyDecode (nome DXCC e anche WAE), cosi' colore e avviso coincidono
+      m_nbmWide->wanted = [this] (QString const& call, QString const&, QString const& grid) {
+          auto const& list = nbm::wantedList ();
+          if (list.entries.isEmpty () || !m_logBook.countries ()) return false;
+          auto const e = m_logBook.countries ()->lookup (call);
+          return list.matches (call, e.dxcc.name, grid) || (e.wae.name != e.dxcc.name && list.matches (call, e.wae.name, grid));
         };
       m_nbmWide->setAlerts (m_settings->value ("NBM/Wide/Alerts", true).toBool ());
       connect (m_nbmWide.data (), &nbm::WideWatch::alertsChanged, this, [this] (bool on) {
@@ -15661,21 +15683,29 @@ void MainWindow::nbmWideWatch ()
       connect (m_nbmWide.data (), &nbm::WideWatch::spotted, this,
                [this] (QString utc, double rf, int db, QString message, QString mode) {
           if (!m_nbmWide || !m_nbmWide->alerts ()) return;
+          // revisione (CPU sui PC vecchi): con le regole DXCC spente e i Ricercati vuoti non c'e' niente da avvisare
+          auto const& rules = nbm::notifyRules ();
+          if (!(rules.desktopAtno || rules.desktopNewBand || rules.telegramAtno || rules.telegramNewBand)
+              && nbm::wantedList ().entries.isEmpty ()) return;
           static QRegularExpression const unsure {"\\?|\\sa[0-9]+$"};
           if (unsure.match (message).hasMatch ()) return;
           auto const band = m_config.bands ()->find (Frequency (qRound64 (rf)));
           if (band.isEmpty ()) return;
           DecodedText const d {utc.left (6) + QString::asprintf ("%4d%5.1f%5d ~  ", qBound (-99, db, 99), 0.0, 1500) + message};
-          auto const c = classifyDecode (d, mode, band, m_logBook, &m_config.lotw_users ());
+          auto const c = classifyDecode (d, mode, band, m_logBook);
           if (c.sender.isEmpty () || Radio::base_callsign (c.sender) == Radio::base_callsign (m_config.my_callsign ())) return;
           nbm::dxccDesktopAlert (c, band, m_logBook, this);
           auto const& h = c.highlights;
           if (std::find (h.begin (), h.end (), DecodeHighlightingModel::Highlight::Wanted) == h.end ()) return;
+          // revisione: una volta ogni 10 minuti per nominativo e banda, e al massimo un messaggio ogni 15 s in tutto (un
+          // paese o un locatore fra i Ricercati, con 14 canali in apertura, coprirebbe la barra di stato)
           static QHash<QString, qint64> said;
+          static qint64 lastAny {0};
           qint64 const now = QDateTime::currentMSecsSinceEpoch ();
           auto const key = c.sender + '|' + band;
-          if (now - said.value (key, 0) < 10 * 60000) return;
+          if (now - said.value (key, 0) < 10 * 60000 || now - lastAny < 15000) return;
           said.insert (key, now);
+          lastAny = now;
           LOG_INFO ("Ascolto a banda larga: Ricercato " << c.sender.toStdString () << " su " << qint64 (rf) << " Hz " << mode.toStdString ()
                     << ": " << message.toStdString ());
           showStatusMessage (tr ("Wanted %1 heard on %2 MHz %3 (HF wide listening)").arg (c.sender).arg (rf / 1e6, 0, 'f', 3).arg (mode));

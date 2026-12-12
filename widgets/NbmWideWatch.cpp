@@ -107,6 +107,7 @@ namespace nbm
     table_ = new QTableWidget {0, 7, this};
     table_->setHorizontalHeaderLabels ({tr ("UTC"), tr ("MHz"), tr ("dB"), tr ("Audio Hz"), tr ("Message"), tr ("DXCC"), tr ("Mode")});
     table_->horizontalHeader ()->setSectionResizeMode (4, QHeaderView::Stretch);
+    table_->setColumnWidth (6, fontMetrics ().horizontalAdvance (QStringLiteral ("FT8 ")) + 16);   // revisione: non ruba spazio al messaggio a 1024x768
     table_->setToolTip (tr ("Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster · "
                             "red: a call to me, orange: Wanted, violet: new DXCC"));
     // IC8TEM-Claude (4/12, T2): elenco dei DX sentiti, un rigo per nominativo e banda, il piu' recente in cima
@@ -151,8 +152,9 @@ namespace nbm
     // IC8TEM-Claude (12/12, voce 392): avvisi della banda larga e «Pulisci» (JTSkimmer ha tutti e due)
     alerts_ = new QCheckBox {tr ("Alerts"), this};
     alerts_->setChecked (true);
-    alerts_->setToolTip (tr ("New DXCC (desktop notification, with the rules of Settings › Notifications) and Wanted stations "
-                             "(status bar) also from these channels; at most once every 10 minutes per station and band"));
+    alerts_->setToolTip (tr ("New DXCC (desktop and Telegram notifications, with the rules of Settings › Notifications: at most once "
+                             "every 10 minutes per country and band, together with Band Activity) and Wanted stations (status bar: "
+                             "once every 10 minutes per station and band) also from these channels"));
     connect (alerts_, &QCheckBox::toggled, this, [this] (bool on) {Q_EMIT alertsChanged (on);});
     auto * clear = new QPushButton {tr ("Clear"), this};
     clear->setToolTip (tr ("Empties both lists"));
@@ -423,6 +425,9 @@ namespace nbm
       {
         if (l.ch != index) continue;
         wide::laneAdd (l.buf, l.period, l.mode, x, utcMs, [this, index, &l] (qint64 startMs, QVector<short> const& samples) {
+            // IC8TEM-Claude (12/12, voce 392, revisione): periodo soprattutto muto = coperto dalla propria TX (la
+            // sorgente SDR manda zeri, «Pausa in TX»): non si decodifica e non conta fra i saltati
+            if (wide::digitalSilence (samples) > 0.5) return;
             Job job;
             job.index = index;
             job.dialHz = dials_.value (index);
