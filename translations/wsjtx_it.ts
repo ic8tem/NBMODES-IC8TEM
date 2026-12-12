@@ -29609,8 +29609,8 @@ Il PTT passa dal CAT.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogUpload.cpp" line="1"/>
-        <source>%1 QSO(s) of %2 are not in your Club Log account, set aside in uploads-rifiutati.adi</source>
-        <translation>%1 QSO di %2 non sono nel tuo account Club Log, messi da parte in uploads-rifiutati.adi</translation>
+        <source>Club Log refused the QSOs of %1: check that the callsign is in your account, or the credentials (HTTP %2: %3)</source>
+        <translation>Club Log ha rifiutato i QSO di %1: controlla che il nominativo sia nel tuo account o le credenziali (HTTP %2: %3)</translation>
     </message>
 </context>
 <context>
