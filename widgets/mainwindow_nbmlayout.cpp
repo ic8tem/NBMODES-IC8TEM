@@ -708,6 +708,7 @@ struct MainWindow::NbmMockup
   QPointer<QAction> viewMshvAct;
   QList<int> mshvSplit;                    // misure del divisore delle decodifiche prima della vista MSHV (si rimettono uscendo)
   bool mshvSplitRight {false};             // voce 323: ... e la disposizione di allora (banda a tutta altezza = true)
+  QList<int> mshvSizesLeft, mshvSizesRight; // voce 323 (verifica 13/12): misure delle due disposizioni all'entrata
   // IC8TEM-Claude (9/12, voce 95): vista MSHV nei modi MS, comandi a destra di Tx1-Tx6 (NbmMshvMsCard.hpp)
   nbm::MshvMsCard msCard;
   int msSideNeed {0};                      // larghezza minima della scheda con i comandi a destra (0 = da misurare)
@@ -7660,7 +7661,14 @@ void MainWindow::nbmApplyMshvLayout (bool on)
   // disposizione si e' assestata: nbmFitMainArrangementSoon gira al giro successivo del ciclo degli eventi)
   if (changed)
     {
-      if (on) {mk.mshvSplit = ui->decodes_splitter->sizes (); mk.mshvSplitRight = mk.qsoRight;}
+      // IC8TEM-Claude (13/12, voce 323, verifica dei commit): nella MSHV la finestra alta, poi bassa, poi alta cambia
+      // disposizione e nbmSetMainArrangement scriveva le misure della MSHV in sizesLeft/sizesRight: uscendo, l'altra
+      // disposizione della vista normale aveva perso le misure dell'operatore. Si salvano all'entrata e si rimettono all'uscita
+      if (on)
+        {
+          mk.mshvSplit = ui->decodes_splitter->sizes (); mk.mshvSplitRight = mk.qsoRight;
+          mk.mshvSizesLeft = mk.sizesLeft; mk.mshvSizesRight = mk.sizesRight;
+        }
       mk.narrowPushW = -1;   // voce 323: la larghezza della banda si ricalcola anche se la finestra non cambia
       // voce 149 (revisione): con la vista compatta accesa le misure restano della vista (non si salvano)
       ui->decodes_splitter->setProperty ("nbmMshv", on || mk.g19);
@@ -7676,6 +7684,11 @@ void MainWindow::nbmApplyMshvLayout (bool on)
             }
           auto * sp = ui->decodes_splitter;
           if (!on) sp->setProperty ("nbmMshvAuto", false);   // IZ7NLJ (12/12): fuori dalla MSHV il divisore e' dell'operatore
+          if (!on && m.mshvSplit.size () == 2)   // voce 323 (verifica 13/12): misure delle due disposizioni come all'entrata
+            {
+              m.sizesLeft = m.mshvSizesLeft; m.sizesRight = m.mshvSizesRight;
+              m.mshvSizesLeft.clear (); m.mshvSizesRight.clear ();
+            }
           if (on)
             {
               // voce 323 (revisione): con la banda a tutta altezza all'entrata il 45/55 non si mette subito, ma il controllo resta
@@ -10271,11 +10284,14 @@ void MainWindow::nbmFitMainArrangement ()
       // IC8TEM-Claude (12/12, voce 323, foto MSHV FT8 in inglese a 1366x768): le frecce Rx<->Tx hanno nel .ui un minimo di
       // 15 px contro i 21 del simbolo (e il pulsante della pausa TX dell'sBitx ne ha meno del testo): la misura della scheda
       // restava sotto il vero e, con la banda a tutta altezza accanto, le frecce si schiacciavano. Minimo = larghezza del testo
+      // (verifica 13/12): il minimo del .ui si ricorda la prima volta, cosi' dopo un carattere grande il minimo torna giu'
       for (auto * b : {ui->pbR2T, ui->pbT2R, m_nbmTxGapBtn})
         if (b)
           {
+            if (!b->property ("nbmMinUi").isValid ()) b->setProperty ("nbmMinUi", b->minimumWidth ());
             int const w = std::min (b->sizeHint ().width (), b->maximumWidth ());
-            if (b->minimumWidth () < w) b->setMinimumWidth (w);
+            int const want = std::max (b->property ("nbmMinUi").toInt (), w);
+            if (b->minimumWidth () != want) b->setMinimumWidth (want);
           }
       // misura una volta per modo/pagina/carattere ogni combinazione della scheda: larghezza minima e
       // altezza preferita (tutto visibile), piu' i minimi delle righe per il registro

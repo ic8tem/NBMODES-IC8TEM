@@ -9,7 +9,7 @@ IC8TEM, alle 4 domande: «Decodifica più leggera, Timer inutili, Meno RAM». Vo
 ## Voce 398 (12/12 sera): sottoprofili con file di log e Club Log/LoTW propri, per dopo la 1.10.0
 
 IC8TEM: «Solo nominativo e locatore, Anche il file di log, Anche Club Log/LoTW». Nella 1.10.0 il profilo cambia solo nominativo e locatore. Dopo: ogni profilo può avere il suo file ADIF (per esempio il /P separato da casa) e il suo invio a Club Log (account o nominativo) e LoTW (stazione di TQSL). La configurazione di WSJT-X resta unica (decisione «poi la configurazione profilo di wsjtx io vorrei fosse unica sempre»): i campi nuovi vanno nel gruppo NBM/SubProfiles, vuoti = come oggi. Attenzione: QSO in coda per Club Log e caricamenti LoTW vanno legati al profilo del QSO, non a quello attivo.
-## Voce 323 (12/12 sera): vista MSHV con lo spettro sopra e sotto Attività di banda a tutta altezza (per la versione dopo la 1.10.0)
+## Voce 323 (12/12 sera): vista MSHV con lo spettro sopra e sotto Attività di banda a tutta altezza (nella 1.10.0: IC8TEM 12/12 23:00 «ok vorrei anche 397 323 380 381 46 48»)
 
 IC8TEM, con la schermata della vista normale a 1024x768 (Attività di banda a tutta altezza a sinistra con 31 righe, scheda a destra): «una del genere con lo spettro di mshv sopra non ce la fai a produrla?»; poi «Sì, comincia». Ramo `v323-mshv-spettro-sopra` da rel1100 (0e5f27a44), cartella `src-v320`; da non unire per la 1.10.0.
 - Nella vista MSHV oggi la disposizione è sempre la classica (decodifiche sopra la scheda, 4-5 righe a 1024x768). Da fare: sotto lo spettro/display MS, Attività di banda a tutta altezza a sinistra e a destra Messaggi Tx (Frequenza RX) con la scheda sotto, se entra in larghezza; altrimenti la classica di adesso.
@@ -571,8 +571,6 @@ Si verificano con le prove automatiche, con «laytest» (`nbmodes --test-mode --
 | 40 | U7 «Mi chiama» nel riquadro TX | media | `widgets/mainwindow_nbmlayout.cpp`, `widgets/displaytext.cpp` (bozzetto da approvare) |
 | 45 | L2a resto + L2b lingue extra (fino a 37): **fatta 9/12** (ramo locale `v45-lingue`): qtbase, 15 lingue nuove (37); restano le stringhe non tradotte delle 15 e la prova a vista | lunga | `translations/`, `CMakeLists.txt` (LANGUAGES), `L10nLoader` |
 | 48 | ~~Benchmark WAV di fine progetto~~ FATTA 9/12 (ramo locale `v48-banco`): `tools/mshv_ms/banco_fine_progetto.js`, risultati in `docs/BENCHMARK-FINE-PROGETTO.md`; 460 WAV simulati, nessuna falsa, MSK144 MSHV ~2 dB sotto WSJT-X | media | `tools/mshv_ms/`, banco `nbm_msk144_bench` |
-| 45 | L2a resto + L2b lingue extra (fino a 37) | lunga | `translations/`, `CMakeLists.txt` (LANGUAGES), `L10nLoader` |
-| 48 | ~~Benchmark WAV di fine progetto~~ FATTA 9/12 (ramo locale `v48-banco`): `tools/mshv_ms/banco_fine_progetto.js`, risultati in `docs/BENCHMARK-FINE-PROGETTO.md`; 460 WAV simulati, nessuna falsa in FT8/FT4/MSK144, MSK144 MSHV ~2 dB sotto WSJT-X | media | `tools/mshv_ms/`, banco `nbm_msk144_bench` |
 | 49 | ~~Difetto MA: RR73 a log oltre gli slot trasmessi~~ FATTA 8/12 (cloud-claude): composeTx registra solo gli RR73 che vanno in aria (prima i gia' decisi nel periodo, poi i QSO nuovi, per ultimi gli RR73 ripetuti); la prova non e' piu' XFAIL — **in compilazione** | breve | `widgets/NbmMaLogic.hpp` `composeTx`, `widgets/mainwindow_multianswer.cpp` |
 | 63 | ~~X8 collaboratori l-papadopol e IZ0JNY~~ CHIUSA 7/12 da IC8TEM: «non risponderanno»; niente da fare | — | — |
 
