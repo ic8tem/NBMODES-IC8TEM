@@ -199,7 +199,8 @@ namespace nbm
 
     // IC8TEM-Claude (12/12, voce 322, IC8TEM: «Banda a tutta altezza» per gli schermi bassi): in Automatica, nella vista
     // normale, con lo schermo basso (< 800 px utili) o la finestra sotto 820 px, Attivita' di banda a tutta altezza viene
-    // prima della classica. Stessa soglia delle fasce Modo/Banda compatte.
+    // prima della classica. Stessa soglia delle fasce Modo/Banda compatte. Voce 323: anche nella vista MSHV (senza i comandi
+    // a destra di Tx1-Tx6), che con la finestra bassa passa da classica fissa ad Automatica.
     inline bool lowWindowBandFirst (bool autoArrangement, bool normalView, bool lowScreen, int windowHeight)
     {
       return autoArrangement && normalView && (lowScreen || windowHeight < 820);

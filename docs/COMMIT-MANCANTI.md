@@ -6,6 +6,7 @@ IC8TEM, con la schermata della vista normale a 1024x768 (Attività di banda a tu
 - Nella vista MSHV oggi la disposizione è sempre la classica (decodifiche sopra la scheda, 4-5 righe a 1024x768). Da fare: sotto lo spettro/display MS, Attività di banda a tutta altezza a sinistra e a destra Messaggi Tx (Frequenza RX) con la scheda sotto, se entra in larghezza; altrimenti la classica di adesso.
 - Non perdere le correzioni già fatte in nbmApplyMshvLayout, nbmMshvMsSide e nbmSetCardCompact (c3dac925e: JTDX con Tx1-Tx6 a 3 righe, minimi all'uscita dalla MSHV) e la MSHV ridisegnata da IC8TEM (v335).
 - Prove: foto con 33 decodifiche in Courier New 10 a 1366x768 e 1024x768, it/en/de, MSK144 e FT8, nessun taglio («tagliati: nessuno»).
+- **FATTA il 12/12** (vedi REQUISITI): resta da provare in aria e da far vedere a IC8TEM; non unita.
 
 ## Voce 381 (12/12 sera): sorgente SDR TCI visibile a chi la usa (IW2DNI, SunSDR), per la versione dopo la 1.10.0
 

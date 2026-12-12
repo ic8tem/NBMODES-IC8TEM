@@ -486,7 +486,10 @@ private Q_SLOTS:
     QVERIFY (nbm::card::lowWindowBandFirst (true, true, true, 900));    // schermo basso
     QVERIFY (!nbm::card::lowWindowBandFirst (true, true, false, 1000));  // finestra alta: come prima
     QVERIFY (!nbm::card::lowWindowBandFirst (false, true, false, 768)); // scelta dal menu: resta quella
-    QVERIFY (!nbm::card::lowWindowBandFirst (true, false, false, 768)); // MSHV, compatta, JTDX, WSPR: come prima
+    QVERIFY (!nbm::card::lowWindowBandFirst (true, false, false, 768)); // compatta, JTDX, WSPR, MSHV coi comandi a destra di Tx1-Tx6
+    // voce 323: la MSHV con la finestra bassa diventa Automatica (banda a tutta altezza sotto lo spettro); alta resta classica
+    QVERIFY (nbm::card::lowWindowBandFirst (true, true, false, 740));    // 1024x768 meno la barra delle applicazioni
+    QVERIFY (!nbm::card::lowWindowBandFirst (true, true, false, 984));   // 1280x1024: classica disegnata da IC8TEM
   }
 
   // voce 322: un minimo fisso piu' piccolo di quello delle scritte (DX_controls_widget, 154 px nel .ui) fa schiacciare i
