@@ -18,7 +18,7 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
   use decode_completion_module, only : write_decode_progress
   use ft8_symbol_spectrum, only : ft8_symbol_spectra
   use ft8_bit_metrics, only : ft8_bit_marginals
-  use nbm_srcstat, only : nbm_last_sldpc   ! IC8TEM-Claude (6/12): benchmark dei decoder
+  use nbm_srcstat, only : nbm_last_sldpc,nbm_last_sens   ! IC8TEM-Claude (6/12): benchmark dei decoder; 12/12 voce 391
   use ft8_fft32, only : fft32_first_eight
   use ft8var_waveform_generator, only : gen_ft8wavevar_samples
   use ft8_mod1, only : ft8_message_seen,ft8_lookup_call_dt,apsym,mcq,m73,       &
@@ -61,6 +61,14 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
   real qual !ft8md  
   integer*1 message77(77),apmask(174),cw(174),nsmax(8)
   integer, external :: nbm_sldpc_mode   ! NBMODES-IC8TEM: superldpc (Decodium)
+  integer, external :: nbm_sens         ! IC8TEM-Claude (12/12, voce 391): motore sensibile (spento di serie)
+  ! voce 391: risultato del motore sensibile tenuto da parte (iqso, isubp1, isubp2 dove e' stato trovato) e
+  ! ripetizione di quel solo punto se alla fine nessun decoder ha trovato il segnale
+  integer nbm_pq,nbm_p1,nbm_p2,nbm_nh
+  real nbm_dm,nbm_dms
+  logical nbm_replay
+  integer*1 nbm_m77(77),nbm_cw(174),nbm_m77s(77),nbm_cws(174)
+  complex nbm_cd0(-800:4000)   ! cd0 com'era prima del ciclo: il ciclo lo sposta in frequenza sul posto
   integer itone(79),ip(1),ka(1),nqsoend(3)
   integer, intent(in) :: nQSOProgress,nfqso,nftx,napwid,nthr,ipass,nft8rxfsens, &
        progress_generation
@@ -201,7 +209,16 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
 !  6      CQ BB1BB PL35
 
   if(nqso.eq.4) cd1=cd0
-  do iqso=1,nqso
+  nbm_pq=0
+  nbm_p1=0
+  nbm_p2=0
+  nbm_nh=-1
+  nbm_dm=0.0
+  nbm_replay=.false.
+  if(nbm_sens().ne.0 .and. ipass.eq.npass) nbm_cd0=cd0
+7391 continue
+  if(nbm_replay) cd0=nbm_cd0
+  do iqso=merge(nbm_pq,1,nbm_replay),merge(nbm_pq,nqso,nbm_replay)
      lapcqonly=.false.
      if(iqso.gt.1 .and. iqso.lt.4 .and. nqso.eq.4) cycle
      if(xdt0.lt.-4.9 .or. xdt0.gt.4.9) cycle
@@ -1034,7 +1051,7 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
         endif
      endif
 
-     do isubp1=1,nsubpasses
+     do isubp1=merge(nbm_p1,1,nbm_replay),merge(nbm_p1,nsubpasses,nbm_replay)
         call write_decode_progress(progress_generation)
         if(nweak.eq.1 .and. isubp1.eq.2) cycle
    
@@ -1398,7 +1415,7 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
     !  print*,'hiscall ',hiscall,hisbcall
     !  print*,'hisgrid is ',hisgrid
 
-        do isubp2=1,31
+        do isubp2=merge(nbm_p2,1,nbm_replay),merge(nbm_p2,31,nbm_replay)
            call write_decode_progress(progress_generation)
            if(isubp2.lt.5) then
               if(lapcqonly .or. lskipnotap) cycle
@@ -2183,7 +2200,16 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
            endif
            cw=0
            nbm_last_sldpc=.false.   ! IC8TEM-Claude (6/12): benchmark, chi ha trovato questa parola di codice
-           if(nbm_sldpc_mode().eq.1) then
+           nbm_last_sens=.false.
+           if(nbm_replay) then
+             ! voce 391: ripetizione, si usa la parola di codice trovata prima dal motore sensibile
+             message77=nbm_m77
+             cw=nbm_cw
+             nharderrors=nbm_nh
+             dmin=nbm_dm
+             nbm_last_sldpc=.true.
+             nbm_last_sens=.true.
+           else if(nbm_sldpc_mode().eq.1) then
              call nbm_sldpc_decode(llrz,apmask,message77,cw,nharderrors,dmin)
              if(nharderrors.ge.0) nbm_last_sldpc=.true.
            else
@@ -2212,6 +2238,32 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
                dmin=0.0
                call nbm_sldpc_decode(llrz,apmask,message77,cw,nharderrors,dmin)
                if(nharderrors.ge.0) nbm_last_sldpc=.true.
+               ! IC8TEM-Claude (12/12, voce 391): motore sensibile, solo se anche superldpc ha fallito:
+               ! superldpc col preset sensibile (norder 6). Quello che trova si tiene da parte e qui si
+               ! prosegue come se avesse fallito: il giro resta identico a motore spento. Se alla fine nessun
+               ! decoder ha trovato il segnale, si ripete solo questo punto (sotto «nqso sync») con la parola
+               ! tenuta da parte; le regole di accettazione restano quelle di sempre. Solo nell'ultimo giro
+               ! (ipass=npass): nei giri prima anticiperebbe righe che il decoder trova dopo la sottrazione.
+               if(nharderrors.lt.0 .and. nbm_sens().ne.0 .and. nbm_pq.eq.0 .and. ipass.eq.npass) then
+                 nbm_m77s=message77
+                 nbm_cws=cw
+                 nbm_dms=dmin
+                 dmin=0.0
+                 call nbm_sldpc_decode_sens(llrz,apmask,message77,cw,nharderrors,dmin)
+                 if(nharderrors.ge.0) then
+                   nbm_pq=iqso
+                   nbm_p1=isubp1
+                   nbm_p2=isubp2
+                   nbm_m77=message77
+                   nbm_cw=cw
+                   nbm_nh=nharderrors
+                   nbm_dm=dmin
+                 endif
+                 message77=nbm_m77s
+                 cw=nbm_cws
+                 dmin=nbm_dms
+                 nharderrors=-1
+               endif
              endif
            endif
            
@@ -2433,6 +2485,10 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
      enddo ! weak sigs
      if(nbadcrc.eq.0) exit
   enddo !nqso sync
+  if(nbadcrc.ne.0 .and. nbm_pq.gt.0 .and. .not.nbm_replay) then
+     nbm_replay=.true.   ! voce 391: nessun decoder l'ha trovato, si ripete il punto del motore sensibile
+     go to 7391
+  endif
   
 2 if(nbadcrc.eq.0) then
 ! check for the false FT8Svar decode

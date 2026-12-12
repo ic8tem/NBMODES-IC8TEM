@@ -40,6 +40,21 @@ IC8TEM: «iw2dni è utente sunsdr, ed usa protocollo tci: se attiva la sorgente 
 5. Errore di apertura dell'SDR mostrato come «Errore nell'ingresso audio … riavvia da solo la scheda audio ogni 5 s» (non vero con l'SDR; testo non tradotto in inglese) (`Audio/NbmSdrTci.cpp:33-35`, `widgets/mainwindow_show_messages.cpp:18-19`); il segnale `error` dell'SDR invalida anche la scheda audio vera (`widgets/mainwindow.cpp:991`, `Configuration.cpp:2156-2159`).
 6. Registro: col doppio ascolto scrive «SDR: configurazione spenta» anche se il secondo canale gira; il secondo canale tace senza dirlo nei modi diversi da MSK144/FT8/FT4 (`widgets/mainwindow_nbmlayout.cpp:15213`).
 - Consiglio per IW2DNI già oggi: Strumenti › Ascolto a banda larga HF (SDR) (avvisi gialli sul flusso), « S» in Attività di banda, `localhost:40001#2` per il secondo ricevitore, righe «TCI I/Q: connesso» e «Doppio ascolto: periodo …» nel registro.
+## Voce 391 (12/12): numeri diversi per LDPC e superldpc in FT8, FT4, MSK144, poi «motore sensibile» (terzo motore, spento di serie)
+
+IC8TEM: «studia se numeri diversi applicati a ldpc o superldpc permettano comunque la decodifica del ft8, del ft4, del msk144: chiaramente se si riesca ad ottenere qualcosa di incrementale, non di decrementale rispetto all'attuale». Poi: «completa la compilazione, non fare exe, e manda alla generale per 1.10.0». Poi: «mi raccomando non voglio perdere lo status attuale. con nuovi parametri ldpc voglio un sistema alternativo ai due motori attuali».
+Ramo `claude/v391-ldpc-parametri-6942c5` (anche `v391-ldpc-parametri`), non unito, niente push. Resoconto e tabelle: `NBMODES-build/memoria/studio-ldpc-parametri.md`; banco fuori dal repository in `NBMODES-build/bench-v391`.
+- **Di serie non cambia nulla.** Il cambio FT4 `maxosd=3` di stamattina (0ed1c8e34) è tolto dal funzionamento di serie e spostato nel motore sensibile. A motore spento FT8 e FT4 danno righe identiche alla 1.10.0 (verificato riga per riga su set sintetici e 50 periodi veri).
+- **Fatto: «Motore sensibile (sperimentale)»**, voce del menu Decodifica, spento di serie (`NBM/SensitiveEngine`). Riprova solo ciò che originale e superldpc non hanno decodificato; le sue righe escono con «?» (grigie, come le decodifiche incerte).
+  - FT8 (decoder multithread, superldpc in modo 2 che è il predefinito): nell'ultimo giro di sottrazione, dopo che BP, OSD e superldpc falliscono, superldpc col preset sensibile (norder 6). Il risultato si tiene da parte e si usa solo se alla fine nessun decoder (anche SD/FT8S) ha trovato il segnale. Solo nella decodifica finale, non in quelle anticipate.
+  - FT4: un giro in più dopo quelli normali, con la sola terza passata OSD fuori dalla finestra RX.
+  - Si spegne da solo se «Adatta il decoder alla potenza del PC» ha già dovuto alleggerire il decoder.
+  - Banco: FT8 50 periodi veri +3 righe (1 confermata in aria, 2 con nominativi noti), nessuna persa, nessuna sospetta, CPU circa +4%; set sintetici A/B/DN e rumore: identici. FT4: +5 su 966 (sintetici), +4 su 1222 (banda affollata sintetica), nessuna persa, nessuna falsa nuova, rumore 0; CPU FT4 circa +45% a motore acceso.
+  - Provate e scartate per il motore: preset sensibile in tutti i giri (+7 ma 2 righe perse su 50 periodi veri), superldpc nei giri prima (anticipa righe che il decoder trova dopo la sottrazione e le segna «?» a torto).
+- **MSK144: resta com'è, anche nel motore sensibile.** OSD dopo il BP: false sui ping veri. BP 30 iterazioni: +3 sintetiche, nessuna falsa (rumore e 257 ping veri), nessuna riga vera in più: troppo poco per un motore a parte.
+- **FT8, numeri di serie: niente da cambiare.** BP 50 iterazioni: identico. OSD ordine 2 sempre: CPU ×4,5 e una falsa. superldpc preset 4: perde 9 righe vere. Scala LLR 3,00-3,20: più vere ma anche false nuove. superldpc spento: −42 righe su 2001 (conferma che serve).
+- Limiti noti: una riga «?» alimenta come le altre lo storico del periodo (suggerimenti per SD nel periodo dopo, storico AP); in modo superldpc 0 o 1 il motore FT8 non fa nulla; MSK144 non c'entra.
+- Da provare in aria: acceso il motore, FT8 e FT4 in banda affollata: le righe «?» devono essere poche e sensate, nessuna riga senza «?» deve sparire, la decodifica deve restare nel periodo sui PC lenti.
 
 ## Voce 380 (12/12 sera): TCI I/Q a 96 kHz, idee da JTSkimmer di VE3NEA (per la versione dopo la 1.10.0)
 

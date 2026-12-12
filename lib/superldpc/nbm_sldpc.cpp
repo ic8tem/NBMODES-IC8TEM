@@ -64,3 +64,41 @@ extern "C" void nbm_sldpc_decode_ (float const* llr, signed char const* apmask, 
   if (*nharderrors >= 0) std::memcpy (message77, m91, 77);
 #endif
 }
+
+// IC8TEM-Claude (12/12, voce 391, IC8TEM: «con nuovi parametri ldpc voglio un sistema alternativo ai due motori
+// attuali»): motore «sensibile», spento di serie. Riprova SOLO i candidati che il decoder originale e superldpc
+// non hanno decodificato, quindi non toglie nessuna riga di oggi: FT8 (multithread) superldpc col preset
+// sensibile (norder 6) nell'ultimo giro, FT4 una terza passata OSD in un giro in piu' dopo quelli normali.
+// Le righe trovate cosi' escono con «?» (grigie). Acceso dalla GUI (nbm_sens.cfg nella cartella temporanea,
+// riletto a ogni decodifica dal decoder) o, per le prove, da NBM_SENS=1. In FT8 solo nella decodifica finale.
+namespace {
+int g_sens = [] {
+  char const* e = std::getenv ("NBM_SENS");
+  return e ? std::atoi (e) : 0;
+} ();
+}
+int g_sens_phase = 1;   // 0 nelle decodifiche FT8 anticipate (run_decoder_engine)
+extern "C" int nbm_sens_ () { return g_sens && g_sens_phase; }
+extern "C" void nbm_sens_phase_ (int const* ok) { g_sens_phase = *ok; }
+extern "C" void nbm_sens_set_ (int const* m) { g_sens = *m; }
+
+// Come nbm_sldpc_decode_, ma col preset sensibile del ponte (norder >= 6)
+extern "C" void nbm_sldpc_decode_sens_ (float const* llr, signed char const* apmask, signed char* message77,
+                                        signed char* cw, int* nharderrors, float* dmin)
+{
+  signed char m91[91]; int ntype = 0;
+#if !defined(NBM_SUPERLDPC_X86)
+  (void) llr; (void) apmask; (void) cw; (void) dmin; (void) m91; (void) ntype; (void) message77;
+  *nharderrors = -1;
+  return;
+#else
+  if (g_avx2) {
+    superldpc_simd_set_ft8_mode_c (1);
+    superldpc_simd_decode174_91_c (llr, 91, 2, 6, apmask, m91, cw, &ntype, nharderrors, dmin);
+  } else {
+    superldpc_sse2_set_ft8_mode_c (1);
+    superldpc_sse2_decode174_91_c (llr, 91, 2, 6, apmask, m91, cw, &ntype, nharderrors, dmin);
+  }
+  if (*nharderrors >= 0) std::memcpy (message77, m91, 77);
+#endif
+}
