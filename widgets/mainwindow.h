@@ -1906,6 +1906,7 @@ private:
   void nbmProfRemove (int index);
   QString nbmProfBusyReason () const;    // vuoto = si puo' cambiare; se no la causa vera, gia' tradotta
   bool nbmProfRefuse ();                 // se occupato: avviso visibile con la causa, true
+  void nbmProfSwapGuards ();             // nominativo cambiato: guardie dei doppioni e Multi Answer
   void nbmProfApplyStation ();           // dopo un cambio di nominativo o locatore
   void nbmProfFollowSettings ();         // dalle Impostazioni: il profilo attivo segue il nuovo nominativo
   int nbmProfView () const;              // 0 normale, 1 compatta o MSHV, 2 JTDX o fasce in colonna
