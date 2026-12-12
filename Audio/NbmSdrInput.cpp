@@ -12,6 +12,7 @@
 #include "qt_helpers.hpp"
 
 #include <QAudioDeviceInfo>
+#include <QCoreApplication>
 #include <QDataStream>
 #include <QDateTime>
 #include <QFile>
@@ -34,6 +35,8 @@ namespace nbm
     // Motore "file": WAV stereo 16 bit con I a sinistra e Q a destra (come registrano HDSDR,
     // SDRuno, SDR Console), ripetuto in tempo reale. Serve per il collaudo senza SDR e per
     // riascoltare registrazioni I/Q. Il centro viene dalla configurazione (centerHz).
+    // IC8TEM-Claude (13/12, voce 381, IC8TEM: «iw2dni è utente sunsdr …»): i messaggi d'errore dei motori si vedono
+    // nel riquadro rosso: in inglese con la traduzione (contesto della sorgente SDR), prima solo in italiano
     class FileIqBackend final : public IqBackend
     {
     public:
@@ -47,7 +50,7 @@ namespace nbm
         QFile f {config.value ("device").toString ()};
         if (!f.open (QIODevice::ReadOnly))
           {
-            if (error) *error = QString {"file I/Q non trovato: %1"}.arg (f.fileName ());
+            if (error) *error = QCoreApplication::translate ("nbm::SdrAudioInput", "I/Q file not found: %1").arg (f.fileName ());
             return false;
           }
         auto const all = f.readAll ();
@@ -67,7 +70,7 @@ namespace nbm
         auto const data = chunk ("data");
         if (!all.startsWith ("RIFF") || fmt.first < 0 || data.first < 0)
           {
-            if (error) *error = "il file I/Q non e' un WAV";
+            if (error) *error = QCoreApplication::translate ("nbm::SdrAudioInput", "the I/Q file is not a WAV file");
             return false;
           }
         quint16 channels, bits;
@@ -77,7 +80,7 @@ namespace nbm
         memcpy (&bits, all.constData () + fmt.first + 14, 2);
         if (channels != 2 || bits != 16)
           {
-            if (error) *error = "il file I/Q deve essere WAV stereo a 16 bit (I sinistra, Q destra)";
+            if (error) *error = QCoreApplication::translate ("nbm::SdrAudioInput", "the I/Q file must be a 16-bit stereo WAV (I left, Q right)");
             return false;
           }
         rate_ = rate;
@@ -88,7 +91,7 @@ namespace nbm
         for (int i = 0; i < frames; ++i) iq_[i] = {s[2 * i] / 32768.f, s[2 * i + 1] / 32768.f};
         if (iq_.empty ())
           {
-            if (error) *error = "file I/Q vuoto";
+            if (error) *error = QCoreApplication::translate ("nbm::SdrAudioInput", "the I/Q file is empty");
             return false;
           }
         run_ = true;
@@ -181,6 +184,11 @@ namespace nbm
     timer_->setTimerType (Qt::PreciseTimer);
     timer_->setInterval (20);
     connect (timer_, &QTimer::timeout, this, &SdrAudioInput::pump);
+    // IC8TEM-Claude (13/12, voce 381, IC8TEM: «come fa ad accorgersi che sta realmente ricevendo la seconda fonte?»):
+    // stato del flusso per il riquadro Stato ogni 2 s (una lettura sotto il mutex, niente calcoli sull'I/Q)
+    statsTimer_ = new QTimer {this};
+    statsTimer_->setInterval (2000);
+    connect (statsTimer_, &QTimer::timeout, this, &SdrAudioInput::reportStats);
   }
 
   SdrAudioInput::~SdrAudioInput ()
@@ -458,7 +466,7 @@ namespace nbm
     card_->stop ();
     if (downSampleFactor != 4)
       {
-        Q_EMIT error (tr ("SDR input needs the 48 kHz audio path (downsample factor 4)."));
+        Q_EMIT sdrError (tr ("SDR input needs the 48 kHz audio path (downsample factor 4)."));   // voce 381: non e' la scheda audio
         return;
       }
     startSdr (sink, true);
@@ -472,13 +480,13 @@ namespace nbm
     backend_ = makeIqBackend (name);
     if (!backend_)
       {
-        Q_EMIT error (tr ("SDR source \"%1\" is not available on this computer.").arg (name));
+        Q_EMIT sdrError (tr ("SDR source \"%1\" is not available on this computer.").arg (name));   // voce 381
         return;
       }
     if (main && (!sink || !sink->initialize (QIODevice::WriteOnly, AudioDevice::Mono)))
       {
         backend_.reset ();
-        Q_EMIT error (tr ("Failed to initialize audio sink device"));
+        Q_EMIT sdrError (tr ("Failed to initialize audio sink device"));   // voce 381: il Detector, non la scheda audio
         return;
       }
     sink_ = main ? sink : nullptr;
@@ -487,6 +495,7 @@ namespace nbm
         pt.start ();
         QMutexLocker lock {&mutex_};
         iqIn_ += n;                                // voce 13: si contano anche senza canale principale
+        iqTotal_ += n;                             // voce 381: per la riga SDR del riquadro Stato
         if (qoOn_ && !suspended_ && n > 0)        // IC8TEM-Claude (9/12, QO-100): I/Q per lo spettro e il beacon
           {
             if (qoRing_.size () != (size_t (1) << 17)) {qoRing_.assign (size_t (1) << 17, {}); qoPos_ = qoFill_ = 0;}
@@ -538,11 +547,28 @@ namespace nbm
           if (channel2_) channel2_->setCenter (hz);
         }
         applyDial ();
+        // IC8TEM-Claude (13/12, voce 381): la riga «SDR TCI I/Q …: centro … MHz» esce all'apertura, prima del dds,
+        // col centro della finestra (28 MHz di serie): quando arriva il centro vero la si scrive di nuovo, una volta
+        // (i cambi dopo li dice gia' la riga «SDR: sintonia RF … centro …» di applyDial)
+        if (!centerLogged_ && backend_ && backend_->centerKnown ())
+          {
+            centerLogged_ = true;
+            auto const text = statusText ();
+            LOG_INFO (text << " (centro annunciato dal server)");
+            Q_EMIT sdrStatus (text);
+          }
       };
     // IC8TEM-Claude (11/12, voce 13): correzioni del motore (TCI): nuova frequenza di campionamento -> canali rifatti;
     // stato del flusso -> finestra a banda larga. Il motore TCI chiama dal thread di questa sorgente.
     backend_->onRateChanged = [this] (double) {rebuildForRate ();};
-    backend_->onHealth = [this] (int code, int detail) {Q_EMIT streamHealth (code, detail);};
+    health_ = 0;                                   // voce 381: stato della correzione per la riga SDR
+    healthDetail_ = -1;
+    centerLogged_ = false;
+    backend_->onHealth = [this] (int code, int detail) {
+        health_ = code;
+        healthDetail_ = detail;
+        Q_EMIT streamHealth (code, detail);
+      };
     backend_->setTransmitting (tx_);
     QString err;
     if (!backend_->open (config_, &err))
@@ -551,7 +577,7 @@ namespace nbm
         sink_ = nullptr;
         failMs_ = QDateTime::currentMSecsSinceEpoch ();
         LOG_ERROR ("SDR: apertura " << name << " non riuscita: " << err);
-        Q_EMIT error (tr ("SDR source \"%1\": %2").arg (name, err));
+        Q_EMIT sdrError (tr ("SDR source \"%1\": %2").arg (name, err));   // voce 381: non e' la scheda audio
         return;
       }
     {
@@ -569,8 +595,11 @@ namespace nbm
     {
       QMutexLocker lock {&mutex_};
       iqIn_ = 0;
+      iqTotal_ = 0;                  // voce 381
     }
     iqLogMs_ = iqLoggedMs_ = QDateTime::currentMSecsSinceEpoch ();
+    openMs_ = statsMs_ = iqLogMs_;   // voce 381
+    statsIq_ = 0;
     AudioStreamDescriptor d;
     d.sample_rate_hz = 48000;
     d.sample_encoding = AudioStreamDescriptor::SampleEncoding::SignedInteger;
@@ -581,17 +610,53 @@ namespace nbm
     d.clock_domain = AudioStreamDescriptor::ClockDomain::SystemClock;
     d.timing_evidence = AudioStreamDescriptor::TimingEvidence::CaptureTimeAnchored;
     if (main) setStreamDescriptor (d);
+    statsTimer_->start ();           // voce 381
     timer_->start ();
-    auto const text = QString {"SDR %1: %2 kS/s, centro %3 MHz"}
-      .arg (backend_->label ()).arg (backend_->sampleRate () / 1000.0, 0, 'f', 1).arg (backend_->centerHz () / 1e6, 0, 'f', 4);
+    // voce 381: col TCI, prima del dds, il centro e' quello della finestra e la riga lo dice
+    if (backend_->centerKnown ()) centerLogged_ = true;
+    auto const text = statusText ();
     LOG_INFO (text);
     Q_EMIT sdrStatus (text);
     Q_EMIT status (text);
+    reportStats ();                  // voce 381: la riga SDR compare subito («in avvio»)
+  }
+
+  // IC8TEM-Claude (13/12, voce 381): riga del registro con motore, campionamento e centro. Col TCI, finche' il server
+  // non manda il dds, il centro e' quello della finestra e la riga lo dice (prima sembrava il centro vero)
+  QString SdrAudioInput::statusText () const
+  {
+    if (!backend_) return {};
+    return QString {"SDR %1: %2 kS/s, centro %3 MHz%4"}
+      .arg (backend_->label ()).arg (backend_->sampleRate () / 1000.0, 0, 'f', 1).arg (backend_->centerHz () / 1e6, 0, 'f', 4)
+      .arg (backend_->centerKnown () ? QString {} : QString {" (della finestra, in attesa del dds dal server)"});
+  }
+
+  // IC8TEM-Claude (13/12, voce 381, IC8TEM: «iw2dni è utente sunsdr, ed usa protocollo tci: se attiva la sorgente sdr
+  // in ricezione, come fa ad accorgersi che sta realmente ricevendo la seconda fonte?»): ogni 2 s lo stato del flusso
+  // va alla riga «SDR» del riquadro Stato. Solo letture: un contatore sotto il mutex, niente lavoro sull'I/Q.
+  void SdrAudioInput::reportStats ()
+  {
+    if (!backend_) return;
+    qint64 const now = QDateTime::currentMSecsSinceEpoch ();
+    qint64 total = 0;
+    {
+      QMutexLocker lock {&mutex_};
+      total = iqTotal_;
+    }
+    qint64 const dt = now - statsMs_;
+    qint64 const perSec = dt > 0 && total >= statsIq_ ? (total - statsIq_) * 1000 / dt : 0;
+    statsIq_ = total;
+    statsMs_ = now;
+    Q_EMIT sdrStats (backend_->label (), backend_->sampleRate (), backend_->centerHz () + lo (), backend_->centerKnown (),
+                     perSec, health_, healthDetail_, now - openMs_, sdrMain_);
   }
 
   void SdrAudioInput::stopSdr ()
   {
     timer_->stop ();
+    // voce 381: la riga SDR del riquadro Stato si nasconde (solo se c'era un SDR aperto)
+    if (statsTimer_->isActive ()) Q_EMIT sdrStats (QString {}, 0, 0, false, 0, 0, -1, 0, false);
+    statsTimer_->stop ();
     sdrMain_ = false;
     logNoiseBlanker ("chiusura");
     {

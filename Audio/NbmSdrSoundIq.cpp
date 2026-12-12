@@ -5,6 +5,7 @@
 
 #include <QAudioDeviceInfo>
 #include <QAudioInput>
+#include <QCoreApplication>
 #include <QIODevice>
 #include <QScopedPointer>
 #include <vector>
@@ -31,7 +32,8 @@ namespace nbm
           if (d.deviceName () == wanted || (!wanted.isEmpty () && d.deviceName ().contains (wanted, Qt::CaseInsensitive))) {dev = d; break;}
         if (dev.isNull ())
           {
-            if (error) *error = QString {"scheda audio I/Q \"%1\" non trovata"}.arg (wanted);
+            // IC8TEM-Claude (13/12, voce 381): messaggi del riquadro rosso in inglese con la traduzione (prima solo italiano)
+            if (error) *error = QCoreApplication::translate ("nbm::SdrAudioInput", "I/Q sound card \"%1\" not found").arg (wanted);
             return false;
           }
         QAudioFormat f;
@@ -43,7 +45,7 @@ namespace nbm
         f.setByteOrder (QAudioFormat::LittleEndian);
         if (!dev.isFormatSupported (f))
           {
-            if (error) *error = QString {"la scheda \"%1\" non accetta stereo 16 bit a %2 Hz"}.arg (dev.deviceName ()).arg (f.sampleRate ());
+            if (error) *error = QCoreApplication::translate ("nbm::SdrAudioInput", "the sound card \"%1\" does not accept 16-bit stereo at %2 Hz").arg (dev.deviceName ()).arg (f.sampleRate ());
             return false;
           }
         rate_ = f.sampleRate ();
@@ -52,7 +54,7 @@ namespace nbm
         io_ = in_->start ();
         if (!io_)
           {
-            if (error) *error = "avvio della scheda audio I/Q non riuscito";
+            if (error) *error = QCoreApplication::translate ("nbm::SdrAudioInput", "the I/Q sound card did not start");
             in_.reset ();
             return false;
           }

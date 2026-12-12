@@ -91,6 +91,7 @@
 #include <QtConcurrent/QtConcurrentRun>
 #include <QPushButton>
 #include <QSlider>
+#include <QSplashScreen>   // IC8TEM-Claude (13/12, voce 381): errore dell'SDR all'avvio
 #include <QSplitter>
 #include <QStackedWidget>
 #include <QTabBar>
@@ -505,6 +506,8 @@ struct MainWindow::NbmMockup
   QPointer<QLabel> statusRigKey;  // 4/12: etichette a sinistra delle righe che si nascondono
   QPointer<QLabel> statusLastKey;
   QPointer<QLabel> statusDopplerKey;
+  QPointer<QLabel> statusSdr;     // IC8TEM-Claude (13/12, voce 381): spia del flusso I/Q dell'SDR
+  QPointer<QLabel> statusSdrKey;
   float audioAvg {-1.f};
   int audioState {-1};
   QPointer<QLabel> q65Ftol;
@@ -3842,6 +3845,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     mk.statusAudio = new QLabel {c};
     mk.statusLast = new QLabel {c};
     mk.statusLast->setTextFormat (Qt::PlainText);
+    mk.statusSdr = new QLabel {c};
+    mk.statusSdr->setTextFormat (Qt::RichText);
     mk.statusAudio->setText (QStringLiteral ("—"));   // finche' non arriva il primo livello
     mk.statusAudio->setTextFormat (Qt::RichText);
     mk.statusCat->setTextFormat (Qt::RichText);
@@ -3883,6 +3888,12 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     mk.statusDopplerKey = addRow (tr ("Doppler"), mk.statusDoppler);
     addRow (tr ("Network"), mk.statusNet);
     addRow (tr ("Audio"), mk.statusAudio);
+    // IC8TEM-Claude (13/12, voce 381, IC8TEM: «iw2dni è utente sunsdr, ed usa protocollo tci: se attiva la sorgente sdr
+    // in ricezione, come fa ad accorgersi che sta realmente ricevendo la seconda fonte?»): riga SDR, solo con l'SDR
+    // aperto (o non riuscito ad aprirsi): motore, centro, campioni al secondo, stato della correzione
+    mk.statusSdrKey = addRow (tr ("SDR"), mk.statusSdr);
+    mk.statusSdr->setVisible (false);
+    mk.statusSdrKey->setVisible (false);
     g->setColumnStretch (0, 0);
     g->setColumnStretch (1, 1);
     mk.statusRig->setVisible (false);
@@ -4820,6 +4831,23 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         connect (sdr, &nbm::SdrAudioInput::streamHealth, this, [this] (int code, int detail) {
             if (m_nbmWide) m_nbmWide->setStreamHealth (code, detail);
           }, Qt::QueuedConnection);
+        // IC8TEM-Claude (13/12, voce 381, IC8TEM: «iw2dni è utente sunsdr, ed usa protocollo tci: se attiva la sorgente
+        // sdr in ricezione, come fa ad accorgersi che sta realmente ricevendo la seconda fonte?»): stato del flusso ogni
+        // 2 s nella riga SDR del riquadro Stato (prima solo nella finestra a banda larga); errori dell'SDR a parte, senza
+        // invalidare la scheda audio vera ne' promettere il suo riavvio
+        connect (sdr, &nbm::SdrAudioInput::sdrStats, this,
+                 [this] (QString label, double rate, double center, bool known, qint64 perSec, int health, int detail, qint64 upMs, bool main) {
+            m_nbmSdrStat = {label, rate, center, known, perSec, health, detail, upMs, main};
+            if (!label.isEmpty () && !m_nbmSdrError.isEmpty ())
+              {
+                m_nbmSdrError.clear ();   // aperto: l'errore di prima non vale piu'
+                if (m_nbmMock && m_nbmMock->errorBanner
+                    && m_nbmMock->errorBanner->text ().contains (QStringLiteral ("<b>%1</b>").arg (tr ("SDR source error").toHtmlEscaped ())))
+                  m_nbmMock->errorBanner->hide ();
+              }
+            nbmRefreshSdrStatusRow ();
+          }, Qt::QueuedConnection);
+        connect (sdr, &nbm::SdrAudioInput::sdrError, this, &MainWindow::nbmShowSdrError, Qt::QueuedConnection);
       }
     auto * act = new QAction {tr ("SDR receive source…"), this};
     act->setObjectName (QStringLiteral ("nbmActSdrSource"));   // IC8TEM-Claude (5/12, menu ad albero)
@@ -15478,6 +15506,79 @@ void MainWindow::nbmSdrTxNotify ()
   if (auto * sdr = qobject_cast<nbm::SdrAudioInput *> (m_soundInput))
     if (nbm::sdrcal::txNotifyNeeded (m_nbmSdrTxSent, m_transmitting))
       QMetaObject::invokeMethod (sdr, "setTransmitting", Qt::QueuedConnection, Q_ARG (bool, m_transmitting));
+}
+
+// IC8TEM-Claude (13/12, voce 381, IC8TEM: «iw2dni è utente sunsdr …»): errore dell'SDR (motore assente, apertura non
+// riuscita, indirizzo TCI sbagliato). Prima arrivava come errore della scheda audio: «NBMODES riavvia da sola la scheda
+// audio ogni 5 s» (falso con l'SDR), la scheda audio vera segnata non valida nelle Impostazioni e il riavvio automatico
+// acceso per niente. Ora riquadro rosso col suo titolo, registro e riga SDR del riquadro Stato.
+void MainWindow::nbmShowSdrError (QString const& message)
+{
+  if (m_splash && m_splash->isVisible ()) m_splash->hide ();
+  m_nbmSdrError = message;
+  LOG_WARN ("SDR: errore \"" << message.toStdString () << "\" (la scheda audio non c'entra)");
+  if (!m_automated_test)
+    nbmShowError (tr ("SDR source error"),
+                  message + QStringLiteral ("\n") + tr ("Check File › SDR receive source. The sound card is not involved."));
+  nbmRefreshSdrStatusRow ();
+}
+
+// voce 381: riga SDR del riquadro Stato, rifatta a ogni stato della sorgente (ogni 2 s) e agli errori. Verde: i
+// campioni arrivano dal centro giusto; giallo: in avvio, centro in attesa del dds, flusso a singhiozzo; rosso: l'SDR
+// non si riceve (regole in widgets/nbm_sdr_status.hpp)
+void MainWindow::nbmRefreshSdrStatusRow ()
+{
+  if (!m_nbmMock || !m_nbmMock->statusSdr) return;
+  auto& mk = *m_nbmMock;
+  auto const& s = m_nbmSdrStat;
+  bool const open = !s.label.isEmpty ();
+  bool const show = open || !m_nbmSdrError.isEmpty ();
+  if (mk.statusSdr->isHidden () == show) mk.statusSdr->setVisible (show);
+  if (mk.statusSdrKey && mk.statusSdrKey->isHidden () == show) mk.statusSdrKey->setVisible (show);
+  if (!show) return;
+  auto const dot = [] (char const * color) {return QStringLiteral ("<span style='color:%1'>●</span> ").arg (QLatin1String {color});};
+  QStringList lines;
+  QString tip = tr ("SDR I/Q stream, updated every 2 s. Green: samples arriving at the right rate, from the right centre. "
+                    "Yellow: starting, waiting for the centre (dds) from the server, or irregular stream. "
+                    "Red: the SDR is not being received.");
+  if (!open)
+    lines << dot (nbm::sdrstatus::levelColor (nbm::sdrstatus::Level::Bad)) + tr ("not open: %1").arg (m_nbmSdrError).toHtmlEscaped ();
+  else
+    {
+      auto const lv = nbm::sdrstatus::level (s);
+      bool const young = s.upMs < nbm::sdrstatus::kStartGraceMs;
+      bool const same = m_settings->value ("NBM/Sdr/SameFreq", false).toBool ();
+      QString const role = s.main ? tr ("receive audio")
+        : same ? tr ("dual listening")
+        : m_settings->value ("NBM/Sdr/Ch2Enabled", false).toBool ()
+          ? tr ("second channel %1 MHz").arg (m_settings->value ("NBM/Sdr/Ch2DialHz", 144370000.0).toDouble () / 1e6, 0, 'f', 3)
+        : tr ("wide listening or I/Q output");
+      lines << dot (nbm::sdrstatus::levelColor (lv)) + QStringLiteral ("%1 · %2").arg (s.label, role).toHtmlEscaped ();
+      QString center = tr ("%1 kS/s, centre %2 MHz").arg (s.rateHz / 1000.0, 0, 'f', 0).arg (s.centerRfHz / 1e6, 0, 'f', 4);
+      if (!s.centerKnown) center += QLatin1Char (' ') + tr ("(window centre, waiting for the dds from the server)");
+      lines << center.toHtmlEscaped ();
+      QString flow;
+      switch (s.health)
+        {
+        case 1: flow = young ? tr ("connecting…") : tr ("not connected, reconnecting by itself"); break;
+        case 2: flow = young ? tr ("connecting…") : tr ("connected but no I/Q samples, restarting the stream"); break;
+        case 3: flow = tr ("the server sends receiver %1, not the chosen one").arg (s.healthDetail + 1); break;
+        case 4: flow = tr ("all samples are zero (is the SDR receiver on?)"); break;
+        case 5: flow = tr ("stopped after several attempts: reopen File › SDR receive source"); break;
+        default:
+          if (s.iqPerSec <= 0) flow = young ? tr ("starting…") : tr ("no I/Q samples are arriving");
+          else
+            {
+              flow = tr ("receiving %1 kS/s").arg (double (s.iqPerSec) / 1000.0, 0, 'f', 1);
+              if (s.rateHz > 0 && double (s.iqPerSec) < 0.5 * s.rateHz) flow += QLatin1Char (' ') + tr ("(irregular stream)");
+            }
+          break;
+        }
+      lines << flow.toHtmlEscaped ();
+    }
+  QString const text = lines.join (QStringLiteral ("<br>"));
+  if (mk.statusSdr->text () != text) mk.statusSdr->setText (text);
+  if (mk.statusSdr->toolTip () != tip) mk.statusSdr->setToolTip (tip);
 }
 
 // S1-S7: configurazione della sorgente SDR (impostazioni NBM/Sdr/*) passata alla sorgente audio

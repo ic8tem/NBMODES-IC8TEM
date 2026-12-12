@@ -38,6 +38,9 @@ namespace nbm
     virtual void close () = 0;
     virtual double sampleRate () const = 0;
     virtual double centerHz () const = 0;                                 // centro reale del flusso
+    // IC8TEM-Claude (13/12, voce 381, IC8TEM: «come fa ad accorgersi che sta realmente ricevendo la seconda fonte?»): il
+    // centro e' quello vero del flusso? Il TCI lo sa solo quando il server manda il dds; prima e' quello della finestra
+    virtual bool centerKnown () const {return true;}
     virtual bool setCenterHz (double) {return false;}                     // se il motore puo' risintonizzare
     std::function<void (std::complex<float> const *, int)> onSamples;
     std::function<void (double)> onCenterChanged;                       // il centro cambia da solo (TCI)
@@ -100,6 +103,15 @@ namespace nbm
     // IC8TEM-Claude (11/12, voce 13): stato del flusso I/Q (codice nbm::tciiq::Cause: 0 regolare, 1 non collegato,
     // 2 senza I/Q, 3 ricevitore estraneo in detail, 4 tutto a zero, 5 tentativi finiti), solo quando cambia
     Q_SIGNAL void streamHealth (int code, int detail) const;
+    // IC8TEM-Claude (13/12, voce 381, IC8TEM: «iw2dni è utente sunsdr, ed usa protocollo tci: … come fa ad accorgersi
+    // che sta realmente ricevendo la seconda fonte?»): stato del flusso I/Q ogni 2 s per la riga «SDR» del riquadro
+    // Stato (motore, campionamento, centro in RF e se viene dal server, campioni al secondo, stato della correzione,
+    // ms dall'apertura, SDR come ricezione principale). label vuota: SDR chiuso, la riga si nasconde
+    Q_SIGNAL void sdrStats (QString label, double rateHz, double centerRfHz, bool centerKnown, qint64 iqPerSec,
+                            int health, int healthDetail, qint64 upMs, bool main) const;
+    // voce 381: errore dell'SDR (motore assente, apertura non riuscita). Prima passava da error(), che e' l'errore
+    // della scheda audio: «riavvia da sola la scheda audio ogni 5 s» (falso) e la scheda audio vera segnata non valida
+    Q_SIGNAL void sdrError (QString message) const;
 
   private:
     void startSdr (AudioDevice * sink, bool main);   // main: l'SDR e' la ricezione principale
@@ -117,6 +129,8 @@ namespace nbm
     double ifOf (double rfHz) const;                   // FI del canale per una frequenza RF, con LO e ppm
     void qo100Measure ();                              // spettro e beacon (dal timer, ogni ~250 ms)
     void rebuildForRate ();                            // voce 13: il motore ha cambiato frequenza di campionamento
+    void reportStats ();                               // voce 381: sdrStats ogni 2 s (dal timer statsTimer_)
+    QString statusText () const;                       // voce 381: riga «SDR …: kS/s, centro …» del registro
 
     SoundInput * card_;
     QVariantMap config_;
@@ -149,6 +163,15 @@ namespace nbm
     qint64 iqLogMs_ {0};
     qint64 iqLoggedMs_ {0};
     qint64 failMs_ {0};                                // voce 13: ultima apertura non riuscita (niente doppio errore)
+    // voce 381: spia del flusso nel riquadro Stato
+    QTimer * statsTimer_ {nullptr};
+    qint64 iqTotal_ {0};                               // campioni I/Q dall'apertura (protetto da mutex_)
+    qint64 statsIq_ {0};                               // iqTotal_ al giro di prima
+    qint64 statsMs_ {0};
+    qint64 openMs_ {0};
+    int health_ {0};                                   // ultimo onHealth (nbm::tciiq::Cause) e ricevitore estraneo
+    int healthDetail_ {-1};
+    bool centerLogged_ {false};                        // riga del centro gia' riscritta col centro vero (dds)
     bool tx_ {false};
     // IC8TEM-Claude (12/12, voce 392, F20 di JTSkimmer): pausa dei canali SDR durante la propria TX (config txPause)
     qint64 txEndMs_ {0};                               // fine dell'ultima TX

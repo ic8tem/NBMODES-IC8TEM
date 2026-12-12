@@ -101,6 +101,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "logbook/logbook.h"
 #include "astro.h"
 #include "widgets/nbm_doppler_step.hpp"
+#include "widgets/nbm_sdr_status.hpp"   // IC8TEM-Claude (13/12, voce 381): riga SDR del riquadro Stato
 #include "qtextbrowser.h"
 #include "widgets/QSYMessageCreator.h"
 #include "widgets/QSYMessage.h"
@@ -2087,6 +2088,14 @@ private:
   void nbmNoteRadioDecode (QString const& utc, QString const& message);  // popup 7: decodifiche della radio del periodo
   QHash<QString, QPair<qint64, int>> m_nbmRadioMsgs;  // chiave -> (ms, secondi del giorno del periodo) dalla radio (voce 396)
   int m_nbmSrBoth {0}, m_nbmSrSdrOnly {0};           // statistiche S+R e solo S
+  // IC8TEM-Claude (13/12, voce 381, IC8TEM: «iw2dni è utente sunsdr, ed usa protocollo tci: … come fa ad accorgersi che
+  // sta realmente ricevendo la seconda fonte?»): spia del flusso I/Q nella riga «SDR» del riquadro Stato, errori
+  // dell'SDR che non toccano la scheda audio, display MS del secondo canale riapribile dal menu Vista
+  nbm::sdrstatus::Stats m_nbmSdrStat;                // ultimo stato dalla sorgente SDR (ogni 2 s)
+  QString m_nbmSdrError;                             // ultimo errore di apertura dell'SDR (vuoto: nessuno)
+  QString m_nbmCh2SkipMode;                          // doppio ascolto fermo in questo modo (non gestito), gia' nel registro
+  void nbmShowSdrError (QString const& message);
+  void nbmRefreshSdrStatusRow ();
   // revisione della sera (voce 396): righe dell'SDR in attesa della fine della decodifica della radio
   struct NbmSrPending {QString utc; double t; int db; int df; QString msg;};
   QVector<NbmSrPending> m_nbmSrPending;
