@@ -48,8 +48,6 @@ namespace nbm
     // tratteggiata (proprieta' nbmLocked del tema), fumetto che lo spiega; il clic resta (porta al popup)
     void setModeLocked (QString const& name, bool locked, QString const& tip);
     void addModeHint ();
-    // IC8TEM-Claude (12/12, sottoprofili per nominativo): una riga in piu' in fondo alle fasce
-    void addExtraRow (QWidget * row);
     // IC8TEM-Claude (7/12, voce 17): pillola che si accende e si spegne (non un modo: non entra nei modi nascosti
     // ne' nella tendina dei modi), in un gruppo suo
     void addToggle (QString const& name, QAction * action);

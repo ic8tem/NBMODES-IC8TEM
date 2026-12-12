@@ -2556,7 +2556,6 @@ MainWindow::MainWindow(QDir const& temp_directory,
         // schermi piccoli (1366x768 e simili): fascia compatta
         if (auto * scr = screen ()) bars->setCompact (scr->availableGeometry ().height () < 800);
       }
-    QTimer::singleShot (0, this, &MainWindow::nbmProfSetup);   // IC8TEM-Claude (12/12): sottoprofili per nominativo
     nbmBandScheduleSetup ();   // IC8TEM-Claude (4/12, JTDX-2): voci «Bande programmate FT8» (menù FT8/FT4)
     nbmRxHopSetup ();          // IC8TEM-Claude (10/12, voce 202): ascolto a rotazione delle bande, solo RX
     {
@@ -2728,7 +2727,6 @@ void MainWindow::on_the_minute ()
 //--------------------------------------------------- MainWindow destructor
 MainWindow::~MainWindow()
 {
-  nbmProfSave ();   // IC8TEM-Claude (12/12): gli ultimi 4 periodi del profilo restano in memoria
   nbmTxLockShutdown ();   // IC8TEM-Claude (10/12, voce 212): anche se closeEvent non e' passato
   m_footswitch.disconnect (this);
   m_footswitch.stop ();

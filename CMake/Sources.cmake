@@ -334,7 +334,6 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_houndauto.cpp
   widgets/mainwindow_superfox.cpp
   widgets/mainwindow_late.cpp
-  widgets/mainwindow_profili.cpp
   widgets/mainwindow_cqreturn.cpp
   widgets/mainwindow_apfilter.cpp
   widgets/mainwindow_mspriori.cpp

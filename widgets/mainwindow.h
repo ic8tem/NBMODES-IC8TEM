@@ -1885,19 +1885,6 @@ private:
   void nbmSyncMsPills ();
   QMap<QString, QAction *> m_nbmMsPills;
   QPointer<QWidget> m_nbmBars;
-  // IC8TEM-Claude (12/12, IC8TEM: «crea dei sottoprofili che si caricano nella GUI per piu' nominativi diversi che non
-  // perdano le decodifiche fatte», bozzetto A; tendina nelle viste JTDX e compatta): ogni configurazione e' un
-  // sottoprofilo; al cambio gli ultimi 4 periodi delle due finestre restano in memoria (widgets/mainwindow_profili.cpp)
-  QPointer<QWidget> m_nbmProfRow;
-  QPointer<QComboBox> m_nbmProfCombo;
-  QString m_nbmProfName;
-  void nbmProfSetup ();
-  void nbmProfSave ();
-  void nbmProfRestore ();
-  void nbmProfRebuild ();
-  void nbmProfRefresh ();
-  void nbmProfSwitch (QString const& name);
-  bool nbmProfSmallView () const;
   void nbmApplySdrConfig (bool restart);
   // voce 392, revisione della sera punto 9: stato di TX alla sorgente SDR appena cambia (-1 = mai mandato)
   void nbmSdrTxNotify ();
