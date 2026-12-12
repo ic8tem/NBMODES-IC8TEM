@@ -15836,7 +15836,7 @@ bool MainWindow::nbmSrRadioHas (QString const& utc, QString const& msg) const
 void MainWindow::nbmSrSafetyFlush ()
 {
   if (m_nbmSrPending.isEmpty ()) return;
-  if (decoderBusy () && QDateTime::currentMSecsSinceEpoch () - m_nbmSrPendingSinceMs < 12000)
+  if (decoderBusy () && m_nbmSrPendingAge.isValid () && m_nbmSrPendingAge.elapsed () < 12000)
     {
       QTimer::singleShot (1000, this, [this] {nbmSrSafetyFlush ();});
       return;
@@ -15909,7 +15909,7 @@ void MainWindow::nbmSecondChannel (QVector<short> const& x, qint64 utcMs)
                       LOG_INFO ("Doppio ascolto SDR + radio: S+R " << msg.trimmed () << " (S+R " << m_nbmSrBoth << ", solo S " << m_nbmSrSdrOnly << ")");
                       return;
                     case nbm::dual::Sr::Hold:
-                      if (m_nbmSrPending.isEmpty ()) {m_nbmSrPendingSinceMs = QDateTime::currentMSecsSinceEpoch (); QTimer::singleShot (4000, this, [this] {nbmSrSafetyFlush ();});}   // rete di sicurezza
+                      if (m_nbmSrPending.isEmpty ()) {m_nbmSrPendingAge.start (); QTimer::singleShot (4000, this, [this] {nbmSrSafetyFlush ();});}   // rete di sicurezza
                       if (m_nbmSrPending.size () < 200) m_nbmSrPending.append ({utc, t, db, df, msg});
                       return;
                     case nbm::dual::Sr::SdrOnly:

@@ -2061,7 +2061,7 @@ private:
   // revisione della sera (voce 396): righe dell'SDR in attesa della fine della decodifica della radio
   struct NbmSrPending {QString utc; double t; int db; int df; QString msg;};
   QVector<NbmSrPending> m_nbmSrPending;
-  qint64 m_nbmSrPendingSinceMs {0};          // ora della prima riga in attesa (tetto di 12 s)
+  QElapsedTimer m_nbmSrPendingAge;          // eta' della prima riga in attesa (tetto di 12 s, orologio monotono)
   void nbmSrSafetyFlush ();
   bool nbmSrRadioHas (QString const& utc, QString const& msg) const;
   void nbmSrFlushPending ();
