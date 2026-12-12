@@ -255,6 +255,14 @@ decodes until they are confirmed;</li>
 manual…</strong> shows a window with a clickable index, search (Ctrl+F)
 and the <strong>Open PDF</strong> button to print it.</p>
 <blockquote>
+<p><strong>Dedicated Wait and Pounce manual.</strong> The W&amp;P
+button, the «CQ:» choice, the call lock with the right click on Enable
+Tx, Wanted and Hunt W&amp;P+ are explained step by step, with examples
+and FAQ, in the <strong><a href="manual_wp-en.html">Wait and Pounce
+manual</a></strong> (in the source: <code>manual/manuale-wp-en.md</code>
+and <code>manual/NBMODES-manuale-wp-en.pdf</code>).</p>
+</blockquote>
+<blockquote>
 <p><strong>About names.</strong> In this manual commands are written as
 they appear in English: <em>Menu › Submenu › Item</em>. If you use
 another language the names change but the position stays the same. The
@@ -763,6 +771,18 @@ the channels with Equalizer APO.</li>
 indicator and reports missing audio. The <strong>Vol RX</strong> and
 <strong>Vol TX</strong> volumes are in the row of big buttons; the dB
 value can be typed by hand.</p>
+<p><strong>FlexRadio (SmartSDR DAX).</strong> The DAX devices are
+ordinary Windows sound cards: you pick them from the same list as the
+others, with SmartSDR and DAX running. If you have chosen a Flex radio
+in <em>Settings › Radio</em> (“FlexRadio 6xxx” or “FlexRadio SmartSDR
+Slice A…H”), a <strong>Use DAX</strong> button appears below the list:
+it sets the “DAX RX” device of your slice (A = 1, B = 2 …) as input and
+“DAX TX” as output; nothing changes until you press it, and it is saved
+with <strong>OK</strong>. The DAX channel that SmartSDR assigns to your
+slice must be the one of the “DAX RX” device, and a DAX device must not
+be the Windows default. If the program does not find the DAX devices,
+start them and press <strong>Refresh</strong>. <em>Not yet tested with a
+real Flex.</em></p>
 <p>Next to Vol TX the <strong>Power</strong> slider (0–100 %) appears
 only if the radio, connected via CAT through Hamlib, lets NBMODES read
 and change the RF power. When the radio is opened NBMODES reads the
@@ -1101,6 +1121,11 @@ Every choice is in the log (<code>MULTI ANSWER</code> lines).</li>
 </ul>
 <h1 id="hunt-wp"><a name="hunt-wp"></a><span class="header-section-number">13</span> Hunt
 W&amp;P+</h1>
+<blockquote>
+<p>All of Wait and Pounce (W&amp;P button, «CQ:», call lock, Wanted and
+Hunt W&amp;P+) is in the <strong><a href="manual_wp-en.html">Wait and
+Pounce manual</a></strong>.</p>
+</blockquote>
 <p><strong>Hunt W&amp;P+</strong> (from the WSJT-Z forks) looks for
 interesting stations and calls them by itself. Switch it on with the
 <strong>Hunt W&amp;P+</strong> button in the QSO card; the ⚙ button

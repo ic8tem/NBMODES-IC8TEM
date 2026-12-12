@@ -259,6 +259,15 @@ Manuale NBMODES…</strong> mostra una finestra con l’indice cliccabile,
 la ricerca (Ctrl+F) e il pulsante <strong>Apri il PDF</strong> per
 stamparlo.</p>
 <blockquote>
+<p><strong>Manuale dedicato al Wait and Pounce.</strong> Il pulsante
+W&amp;P, la scelta «CQ:», l’aggancio col tasto destro su Abilita TX, i
+Ricercati e la Caccia W&amp;P+ sono spiegati passo per passo, con esempi
+e domande frequenti, nel <strong><a href="manual_wp-it.html">Manuale
+Wait and Pounce</a></strong> (nel sorgente:
+<code>manual/manuale-wp-it.md</code> e
+<code>manual/NBMODES-manuale-wp-it.pdf</code>).</p>
+</blockquote>
+<blockquote>
 <p><strong>Nota sui nomi.</strong> In questo manuale i comandi sono
 scritti come appaiono in italiano: <em>Menu › Sottomenu › Voce</em>. Se
 usi un’altra lingua i nomi cambiano ma la posizione resta la stessa. La
@@ -815,6 +824,18 @@ con Equalizer APO.</li>
 di ingresso e la mancanza di audio. I volumi <strong>Vol RX</strong> e
 <strong>Vol TX</strong> sono nella fila dei pulsanti grandi; il valore
 in dB si può scrivere a mano.</p>
+<p><strong>FlexRadio (DAX di SmartSDR).</strong> Le schede DAX sono
+normali schede audio di Windows: si scelgono nello stesso elenco delle
+altre, con SmartSDR e DAX accesi. Se in <em>Impostazioni › Radio</em>
+hai scelto una radio Flex («FlexRadio 6xxx» o «FlexRadio SmartSDR Slice
+A…H»), sotto l’elenco compare il pulsante <strong>Usa le DAX</strong>,
+che mette in ingresso la «DAX RX» della tua slice (A = 1, B = 2 …) e in
+uscita la «DAX TX»; non cambia niente finché non lo premi, e si salva
+con <strong>OK</strong>. Il canale DAX che SmartSDR assegna alla slice
+deve essere quello della scheda «DAX RX», e le DAX non devono essere la
+scheda predefinita di Windows. Se il programma non trova le DAX, avviale
+e premi <strong>Ricaricare</strong>. <em>Ancora da collaudare con un
+Flex vero.</em></p>
 <p>Accanto a Vol TX compare il cursore <strong>Potenza</strong> (0–100
 %) solo se la radio, collegata via CAT con Hamlib, permette di leggere e
 cambiare la potenza RF. All’apertura della radio NBMODES legge la
@@ -1160,6 +1181,11 @@ Ogni scelta è nel registro (righe <code>MULTI ANSWER</code>).</li>
 </ul>
 <h1 id="caccia-wp"><a name="caccia-wp"></a><span class="header-section-number">13</span> Caccia
 W&amp;P+</h1>
+<blockquote>
+<p>Tutto il Wait and Pounce (pulsante W&amp;P, «CQ:», aggancio,
+Ricercati e Caccia W&amp;P+) è nel <strong><a
+href="manual_wp-it.html">Manuale Wait and Pounce</a></strong>.</p>
+</blockquote>
 <p>La <strong>Caccia W&amp;P+</strong> (dai fork di WSJT-Z) cerca e
 chiama da sola le stazioni interessanti. Si accende col pulsante
 <strong>Caccia W&amp;P+</strong> nella scheda QSO; il pulsante ⚙ apre le
