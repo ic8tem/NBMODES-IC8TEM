@@ -2,6 +2,7 @@
 #include "NbmJtdxLine.hpp"
 #include "NbmBandLineFit.hpp"
 #include "NbmEmeDt.hpp"
+#include "NbmLogTally.hpp"
 #include <QToolTip>
 #include <QHelpEvent>
 #include <QAbstractTextDocumentLayout>
@@ -1856,7 +1857,22 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
               nbmRestoreMarks (c.block (), above);
             }
           else c.deleteChar ();
-          LOG_INFO ("Decodifica sostituita (stesso mittente, periodo e frequenza): " << facts.sender.toStdString ());
+          // IC8TEM-Claude (12/12, log di IZ7NLJ, IC8TEM: «tutte»): 745 righe in due sessioni (MSK144, ogni ping riletto).
+          // Ora le prime 5, poi un riepilogo ogni 5 minuti (nbm::LogTally)
+          static nbm::LogTally tally;
+          switch (tally.note (QDateTime::currentMSecsSinceEpoch ()))
+            {
+            case nbm::LogTally::Say::Full:
+              LOG_INFO ("Decodifica sostituita (stesso mittente, periodo e frequenza): " << facts.sender.toStdString ());
+              break;
+            case nbm::LogTally::Say::Summary:
+              LOG_INFO ("Decodifica sostituita (stesso mittente, periodo e frequenza): " << tally.take () << " righe dalle "
+                        << QDateTime::fromMSecsSinceEpoch (tally.sinceMs (), Qt::UTC).toString ("hh:mm").toStdString ()
+                        << " UTC (ultima " << facts.sender.toStdString () << ")");
+              break;
+            case nbm::LogTally::Say::Quiet:
+              break;
+            }
         }
     }
   auto const nbmRemember = [this, &facts, &nbmPeriod, nbmFreq] {

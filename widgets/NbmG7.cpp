@@ -1,6 +1,7 @@
 #include "NbmG7.hpp"
 #include "Logger.hpp"
 #include "NbmNetLearn.hpp"
+#include "NbmLogTally.hpp"
 
 #include <QCryptographicHash>
 #include <QFile>
@@ -840,8 +841,24 @@ namespace nbm
     if (have == grid) return false;
     learned_.insert (call, QLatin1Char ('!') + grid);
     overlay_.insert (call, grid);
-    LOG_INFO ("LOCATORI dal cluster DM4X: " << call.toStdString () << " " << (have.isEmpty () ? "assente" : have.toStdString ())
-              << " -> " << grid.toStdString ());
+    // IC8TEM-Claude (12/12, log di IZ7NLJ, IC8TEM: «tutte»): 2992 righe in due sessioni, una per locatore. Ora le prime
+    // 5, poi un riepilogo ogni 5 minuti con l'ultimo cambio (nbm::LogTally)
+    static nbm::LogTally tally;
+    switch (tally.note (QDateTime::currentMSecsSinceEpoch ()))
+      {
+      case nbm::LogTally::Say::Full:
+        LOG_INFO ("LOCATORI dal cluster DM4X: " << call.toStdString () << " " << (have.isEmpty () ? "assente" : have.toStdString ())
+                  << " -> " << grid.toStdString ());
+        break;
+      case nbm::LogTally::Say::Summary:
+        LOG_INFO ("LOCATORI dal cluster DM4X: " << tally.take () << " locatori nuovi o cambiati dalle "
+                  << QDateTime::fromMSecsSinceEpoch (tally.sinceMs (), Qt::UTC).toString ("hh:mm").toStdString ()
+                  << " UTC (ultimo " << call.toStdString () << " "
+                  << (have.isEmpty () ? "assente" : have.toStdString ()) << " -> " << grid.toStdString () << ")");
+        break;
+      case nbm::LogTally::Say::Quiet:
+        break;
+      }
     rememberLearned (call, grid);
     return true;
   }

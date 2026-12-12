@@ -1060,16 +1060,37 @@ MainWindow::MainWindow(QDir const& temp_directory,
                        && m_nbmShortDecodedEpoch != block->epoch && lateWarnedEpoch != block->epoch)
                 {
                   lateWarnedEpoch = block->epoch;
-                  LOG_WARN (QString {"Periodo perso: audio del periodo arrivato dopo il cambio di periodo "
-                                     "(interfaccia in ritardo, oppure cambio di modo/periodo), campioni da %1, "
-                                     "passo %2 di %3: la decodifica finale non e' partita"}
-                            .arg (block->start).arg (m_ihsym).arg (m_hsymStop));
-                  // IC8TEM-Claude (7/12, voce 55, JTDX «blocchi audio persi»): avviso anche a video, non solo nel registro
-                  int const pct = m_hsymStop > 0 ? qBound (0, 100 * m_ihsym / m_hsymStop, 100) : 0;
-                  QMetaObject::invokeMethod (this, [this, pct] {
-                      showStatusMessage (tr ("Audio lost: the last period arrived late and was not decoded (%1% received). "
-                                             "Causes: sound card or USB, PC too busy, or a mode/period change").arg (pct));
-                    }, Qt::QueuedConnection);
+                  // IC8TEM-Claude (12/12, log di IZ7NLJ, IC8TEM: «tutte»): nei modi veloci (MSK144, JT9 veloce) si
+                  // decodifica in tempo reale e m_ihsym resta 0: la riga diceva «passo 0 di 179, la decodifica finale non
+                  // e' partita» e l'avviso «0% ricevuto» anche quando mancavano solo gli ultimi 0,4 s (09:55, campioni da
+                  // 351232 di 360000). Ora si scrive la parte persa vera; a video solo da 3 s in su.
+                  if (m_mode == "MSK144" || m_bFast9)
+                    {
+                      double const fromS = block->start / double (RX_SAMPLE_RATE);
+                      double const lostS = qMax (0.0, m_TRperiod - fromS);
+                      LOG_WARN (QString {"Periodo %1: audio dai %2 s in poi arrivato dopo il cambio di periodo (interfaccia "
+                                         "in ritardo, oppure cambio di modo/periodo): persi gli ultimi %3 s del periodo, il "
+                                         "resto era gia' decodificato in tempo reale"}
+                                .arg (m_mode).arg (fromS, 0, 'f', 1).arg (lostS, 0, 'f', 1));
+                      if (lostS >= 3.0)
+                        QMetaObject::invokeMethod (this, [this, lostS] {
+                            showStatusMessage (tr ("Audio lost: the last %1 s of the period arrived late and were not decoded. "
+                                                   "Causes: PC too busy, sound card or USB").arg (lostS, 0, 'f', 1));
+                          }, Qt::QueuedConnection);
+                    }
+                  else
+                    {
+                      LOG_WARN (QString {"Periodo perso: audio del periodo arrivato dopo il cambio di periodo "
+                                         "(interfaccia in ritardo, oppure cambio di modo/periodo), campioni da %1, "
+                                         "passo %2 di %3: la decodifica finale non e' partita"}
+                                .arg (block->start).arg (m_ihsym).arg (m_hsymStop));
+                      // IC8TEM-Claude (7/12, voce 55, JTDX «blocchi audio persi»): avviso anche a video, non solo nel registro
+                      int const pct = m_hsymStop > 0 ? qBound (0, 100 * m_ihsym / m_hsymStop, 100) : 0;
+                      QMetaObject::invokeMethod (this, [this, pct] {
+                          showStatusMessage (tr ("Audio lost: the last period arrived late and was not decoded (%1% received). "
+                                                 "Causes: sound card or USB, PC too busy, or a mode/period change").arg (pct));
+                        }, Qt::QueuedConnection);
+                    }
                 }
             }
 #if defined (WSJT_ENABLE_LIVE_AUDIO_TEST)
@@ -11229,7 +11250,11 @@ void MainWindow::recordRawTxPlayout (TxEvidence::TxRawPlayoutSnapshot const& sna
 void MainWindow::noteTxStopReason (TxEvidence::TxStopReason reason)
 {
   // NBMODES: chi ferma la TX resta nel log verboso (IC-7300: PTT che cade dopo 2 s senza audio, 29/11)
-  if (reason != TxEvidence::TxStopReason::NormalEnd)
+  // IC8TEM-Claude (12/12, log di IZ7NLJ, IC8TEM: «tutte»): ogni tentativo CAT fallito passa di qui (motivo 3, errore) e
+  // il registro aveva 101 righe «TX: motivo di arresto 3 ... g_iptt 0 trasmissione false auto false tune false» senza
+  // nessuna TX da fermare (18:59-20:04). Ora la riga solo se c'era qualcosa da fermare.
+  bool const active = g_iptt == 1 || m_transmitting || m_auto || m_tune;
+  if (reason != TxEvidence::TxStopReason::NormalEnd && active)
     // IC8TEM-Claude (4/12, log IK0NHT): aggiunto il motivo 5 (arresto automatico anti-QRM)
     LOG_WARN ("TX: motivo di arresto " << int (reason) << " (1 operatore, 2 watchdog, 3 errore, 4 cambio modo, "
               << "5 DX in QSO con un altro sulla mia frequenza TX), "
@@ -15123,6 +15148,10 @@ void MainWindow::showHighSWRWarning (unsigned swr)
   warning->show ();
 }
 
+// IC8TEM-Claude (12/12, log di IZ7NLJ): ora in cui la radio e' passata in linea (per il nuovo tentativo silenzioso
+// della frequenza rifiutata subito dopo il collegamento, rigFailure)
+static qint64 s_nbmRigOnlineMs = 0;
+
 void MainWindow::handle_transceiver_update (Transceiver::TransceiverState const& s)
 {
   if (!m_startup_rig_reported)
@@ -15133,6 +15162,7 @@ void MainWindow::handle_transceiver_update (Transceiver::TransceiverState const&
         QString {"online=%1"}.arg (s.online () ? "true" : "false"));
     }
   Transceiver::TransceiverState old_state {m_rigState};
+  if (!old_state.online () && s.online ()) s_nbmRigOnlineMs = QDateTime::currentMSecsSinceEpoch ();   // voce IZ7NLJ 12/12
   // IC8TEM-Claude (9/12, voce 31): la radio risponde di nuovo dopo i tentativi automatici ogni 5 s
   if (s.online () && m_nbmCatReconnect.retrying ()) nbmCatReconnectDone ();
   bool const high_swr = stopForHighSWR (s);
@@ -15255,6 +15285,43 @@ void MainWindow::rigFailure (QString const& reason)
 {
   if (m_nbmFreqFailurePending)
     {
+      // IC8TEM-Claude (12/12, log di IZ7NLJ, IC8TEM: «tutte»): con Ham Radio Deluxe la radio si e' collegata alle
+      // 20:04:22 e alle 20:04:24 ha rifiutato 144,174 MHz («Non è stato possibile impostare la frequenza», riquadro
+      // rosso e avviso), poi la stessa banda e' andata bene. Subito dopo il collegamento (entro 10 s) un rifiuto della
+      // frequenza RX si riprova una volta in silenzio dopo 2 s; se rifiuta ancora, l'avviso di sempre. Al piu' un nuovo
+      // tentativo ogni 30 s (ogni tentativo ricollega la radio: senza limite sarebbe un giro senza fine). Non col TCI,
+      // che ha la sua strada (frequency_failure).
+      static qint64 lastSilentRetryMs = 0;
+      qint64 const nowMs = QDateTime::currentMSecsSinceEpoch ();
+      Frequency const dial = m_nbmFailedDial ? m_nbmFailedDial : m_operatingFrequency.rx ();
+      if (!m_config.is_tci () && !m_nbmFailedTxPath && dial && !m_transmitting
+          && s_nbmRigOnlineMs > 0 && nowMs - s_nbmRigOnlineMs < 10000 && nowMs - lastSilentRetryMs > 30000)
+        {
+          lastSilentRetryMs = nowMs;
+          m_nbmFreqFailurePending = false;
+          m_first_error = true;
+          m_nbmFailedDial = 0;
+          m_nbmFailedTxPath = false;
+          LOG_INFO ("CAT: la radio ha rifiutato " << dial << " Hz subito dopo il collegamento (" << reason.simplified ().toStdString ()
+                    << "): nuovo tentativo fra 2 s, senza avviso");
+          // revisione: se nei 2 s l'operatore cambia banda vale la sua scelta (ha gia' fatto ripartire la radio); se il
+          // tentativo non puo' partire, l'avviso di sempre invece di una radio chiusa senza dirlo
+          Frequency const nominal = m_operatingFrequency.rx ();
+          QTimer::singleShot (2000, this, [this, dial, nominal, reason] {
+              if (m_closing) return;
+              if (m_operatingFrequency.rx () != nominal)
+                {
+                  LOG_INFO ("CAT: frequenza cambiata dall'operatore nel frattempo, niente nuovo tentativo silenzioso");
+                  return;
+                }
+              if (!nbmRecoverWithFrequency (dial))
+                {
+                  nbmShowError (tr ("Rig Control Error"), reason);
+                  nbmRigBandWarning (dial, false, false);
+                }
+            });
+          return;
+        }
       // IC8TEM-Claude (4/12): la radio non ha accettato la frequenza (banda che non ha, o CAT che
       // non risponde su quella banda). Niente finestra bloccante: avviso, e la banda resta libera
       // di essere cambiata; la nuova frequenza fa ripartire il controllo della radio da sola.

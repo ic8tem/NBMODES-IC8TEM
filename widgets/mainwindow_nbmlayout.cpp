@@ -233,6 +233,9 @@
 #include "widgets/NbmManualWindow.hpp"
 #include "widgets/NbmDecoderBench.hpp"
 #include "widgets/NbmClockFix.hpp"
+#include "widgets/NbmMsPickQueue.hpp"
+#include <QThreadPool>
+#include <QElapsedTimer>
 #include "widgets/NbmBandVisibility.hpp"   // IC8TEM-Claude (9/12, voce 18)
 #include "widgets/NbmCompactBarFit.hpp"     // IC8TEM-Claude (10/12, voce 104)
 #include "widgets/NbmFt8Activity.hpp"       // IC8TEM-Claude (10/12, voce 112)
@@ -6337,11 +6340,23 @@ void MainWindow::nbmCatReconnectStart (QString const& reason)
       return;
     }
   // il nuovo tentativo immediato l'ha gia' fatto rigFailure (m_first_error): il prossimo fra 5 s
+  // IC8TEM-Claude (12/12, log di IZ7NLJ, IC8TEM: «tutte»): FT-991 senza risposta dalle 18:59 alle 20:04 («Communication
+  // timed out»), 369 tentativi ogni 5 s, poi collegato con Ham Radio Deluxe. Dopo il primo minuto un tentativo ogni
+  // 30 s; se la radio non risponde si dice cosa controllare (accesa, cavo e porta, porta presa da un altro programma)
+  m_nbmCatReconnect.setSlowAfter (60000);
   m_nbmCatReconnect.failed (now, nbm::Reconnect::kIntervalMs);
+  bool const noAnswer = m_nbmCatLastError.contains (QStringLiteral ("timed out"), Qt::CaseInsensitive)
+    || m_nbmCatLastError.contains (QStringLiteral ("timeout"), Qt::CaseInsensitive);
   LOG_WARN ("CAT: collegamento con la radio \"" << m_config.rig_name ().toStdString () << "\" perso ("
-            << m_nbmCatLastError.toStdString () << "): nuovo tentativo automatico ogni 5 s, senza finestre");
-  nbmShowError (tr ("Rig Control Error"), reason + QStringLiteral ("\n")
-                + tr ("NBMODES reconnects by itself every 5 s; transmission stays off until you enable it again."));
+            << m_nbmCatLastError.toStdString () << "): nuovo tentativo automatico ogni 5 s per il primo minuto, poi ogni 30 s, "
+            << "senza finestre" << (noAnswer ? " (la radio non risponde: accesa? cavo e porta? porta presa da un altro programma?)" : ""));
+  QString text = reason + QStringLiteral ("\n");
+  if (noAnswer)
+    text += tr ("The radio does not answer: is it switched on? Are the cable and the port right? "
+                "Is another program (Ham Radio Deluxe, Log4OM, N1MM...) using the radio's port?") + QStringLiteral ("\n");
+  text += tr ("NBMODES reconnects by itself every 5 s; transmission stays off until you enable it again.")
+    + QLatin1Char (' ') + tr ("After the first minute it tries every 30 s.");
+  nbmShowError (tr ("Rig Control Error"), text);
   if (m_nbmMock && m_nbmMock->errorBanner)
     {
       // collegamento alle Impostazioni (scheda Radio) prima di «chiudi»
@@ -6753,8 +6768,23 @@ void MainWindow::nbmPingPick (double t0, double t1, bool wide)
   // 8/12 la finestra restava ferma, gli stati della radio si accumulavano e una TX delle 11:23:00 e' finita alle
   // 11:23:27 invece che alle 11:23:15 (PTT tenuto 12 s in piu'). Ora gira in un thread a parte, una richiesta alla
   // volta (la routine Fortran non e' rientrante), al piu' 12 in coda; i risultati tornano nel thread principale.
+  // IC8TEM-Claude (12/12, log di IZ7NLJ, IC8TEM: «tutte» le correzioni proposte): i 12 clic in coda occupavano tutti i
+  // thread comuni di Qt (4 sul suo i5-6500) e ogni clic destro costava circa 4 s: risultati del periodo 092700 ancora
+  // alle 09:27:54, TX delle 09:28:30 partita alle 09:28:34,8, 10 «Periodo perso» in 50 minuti. Ora un thread tutto suo
+  // (gli altri lavori in thread non aspettano dietro ai clic), solo gli ultimi 3 clic (nbm::mspick::stale) e nessuna
+  // decodifica che cada nel secondo prima e dopo il cambio di periodo (boundaryWaitMs, con la durata misurata
+  // dell'ultima decodifica dello stesso tipo). Il tetto di 12 resta per la memoria.
+  // Revisione: clic dell'operatore e decodifiche automatiche dei ping si contano a parte, cosi' tre ping automatici
+  // non fanno saltare un clic.
   static QMutex pickMutex;
   static QAtomicInt pickQueued {0};
+  static QAtomicInt clickSeq {0}, autoSeq {0};
+  static QAtomicInt runMsWide {4000}, runMsNarrow {1500};   // durata dell'ultima decodifica (prima misura: PC lento)
+  static QThreadPool * pickPool = [] {
+      auto * p = new QThreadPool (qApp);
+      p->setMaxThreadCount (1);
+      return p;
+    } ();
   if (pickQueued.loadAcquire () >= 12)
     {
       LOG_INFO ("Display MS: clic ignorato, gia' 12 decodifiche in coda");
@@ -6763,6 +6793,9 @@ void MainWindow::nbmPingPick (double t0, double t1, bool wide)
     }
   pickQueued.ref ();
   bool const live = m_nbmPing->livePicking ();
+  QAtomicInt & seqOf = live ? autoSeq : clickSeq;
+  int const seq = seqOf.fetchAndAddOrdered (1) + 1;
+  int const periodMs = int (m_TRperiod * 1000.0);
   // IC8TEM-Claude (8/12, IC8TEM: «se incontra un ping lo deve decodificare all'istante con il sistema mshv e wsjtx e poi
   // stampare la decodifica»): lo stesso tratto va anche a MSHV (nel suo thread), non solo a fine periodo; la riga di
   // MSHV arriva come (M) o trasforma la (W) gia' stampata in (WM)
@@ -6771,15 +6804,33 @@ void MainWindow::nbmPingPick (double t0, double t1, bool wide)
   QString const utc = per.utc;
   QVector<double> const coeffs = m_phaseEqCoefficients;
   QPointer<MainWindow> self {this};
-  (void) QtConcurrent::run ([=] () mutable {
+  (void) QtConcurrent::run (pickPool, [=] () mutable {
       QByteArray lines (20 * 80, ' ');
       int n = 0;
+      QAtomicInt & runMs = wide ? runMsWide : runMsNarrow;
+      int const expect = qMin (8000, runMs.loadAcquire () + 500);
+      int const wait = nbm::mspick::boundaryWaitMs (nbm::clockfix::nowMs (), periodMs, expect);
+      if (wait > 0) QThread::msleep (static_cast<unsigned long> (wait));
+      if (nbm::mspick::stale (seq, seqOf.loadAcquire ()))
+        {
+          pickQueued.deref ();
+          QMetaObject::invokeMethod (qApp, [self, t0, t1, wide] {
+              if (!self || !self->m_nbmPing) return;
+              LOG_INFO ("Display MS: clic " << (wide ? "destro " : "sinistro ") << t0 << "-" << t1
+                        << " s saltato, ne sono arrivati altri 3 dopo");
+              self->m_nbmPing->pickRefused (t0, t1);
+            }, Qt::QueuedConnection);
+          return;
+        }
+      QElapsedTimer took;
+      took.start ();
       {
         QMutexLocker lock {&pickMutex};
         nbm_msk144_pick_ (audio.data (), &npts, &ft0, &ft1, &nutc, &ntol, &rx, &depth, coeffs.constData (),
                           my.data (), his.data (), dir.data (), lines.data (), &n,
                           (fortran_charlen_t) 12, (fortran_charlen_t) 12, (fortran_charlen_t) dir.size (), (fortran_charlen_t) 80);
       }
+      runMs.storeRelease (int (qMin<qint64> (took.elapsed (), 7500)));
       pickQueued.deref ();
       QMetaObject::invokeMethod (qApp, [self, lines, n, live, wide, t0, t1, utc] {
           if (!self || !self->m_nbmPing) return;
