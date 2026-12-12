@@ -5806,6 +5806,21 @@ bool MainWindow::eventFilter (QObject * object, QEvent * event)
       auto * me = static_cast<QMouseEvent *> (event);
       if ((me->button () == Qt::LeftButton || me->button () == Qt::RightButton) && nbmDialDigitClick (me)) return true;
     }
+  // IC8TEM-Claude (12/12, IZ7NLJ): la frequenza grande della fascia (viste MSHV e compatta) come labDialFreq
+  if (object->property ("nbmDialFreq").toBool ())
+    {
+      if (event->type () == QEvent::MouseButtonPress)
+        {
+          auto * me = static_cast<QMouseEvent *> (event);
+          if ((me->button () == Qt::LeftButton || me->button () == Qt::RightButton)
+              && nbmDialDigitClick (me, qobject_cast<QLabel *> (object))) return true;
+        }
+      else if (event->type () == QEvent::Wheel)
+        {
+          wheelEvent (static_cast<QWheelEvent *> (event));
+          return true;
+        }
+    }
   if (object == ui->txb2 && event->type () == QEvent::MouseButtonDblClick && m_nbmHuntOn && m_nbmHunt.rr73
       && !m_hisCall.isEmpty ())
     {
@@ -13148,7 +13163,9 @@ void MainWindow::wheelEvent(QWheelEvent *event)         // mouse wheel events
   // altrove +/-1 kHz. Niente in trasmissione. I 120 per scatto si sommano (rotelle hi-res e touchpad
   // mandano frazioni). La frequenza nuova si vede subito; va alla radio 150 ms dopo l'ultimo scatto,
   // una sola volta e per il solo valore (il Doppler la tratta come una frequenza scritta).
-  if (ui->labDialFreq->underMouse () && !m_rigState.ptt ()) {
+  // IC8TEM-Claude (12/12, IZ7NLJ): anche sulla frequenza grande della fascia (viste MSHV e compatta)
+  QLabel * const dialLab = nbmDialLabelUnderMouse ();
+  if (dialLab && !m_rigState.ptt ()) {
     int const dy = event->angleDelta ().y () ? event->angleDelta ().y () : event->angleDelta ().x ();
     if (dy == 0) { QMainWindow::wheelEvent (event); return; }
     m_nbmWheelAccum += dy;
@@ -13157,12 +13174,13 @@ void MainWindow::wheelEvent(QWheelEvent *event)         // mouse wheel events
     m_nbmWheelAccum -= steps * 120;
     Frequency const base = m_nbmWheelTarget ? m_nbmWheelTarget : m_operatingFrequency.correctedRx ();
     double weight = 1000.0;                               // altrove: 1 kHz a scatto
-    double const w = nbmFreqDigitWeightAt (ui->labDialFreq->mapFromGlobal (event->globalPosition ().toPoint ()).x ());
+    double const w = nbmFreqDigitWeightAt (dialLab->mapFromGlobal (event->globalPosition ().toPoint ()).x (), dialLab);
     if (w > 0.0) weight = w;                              // sopra una cifra: quella cifra
     qint64 nf = qint64 (base) + qint64 (weight) * steps;
     if (nf < 1) nf = 1;
     m_nbmWheelTarget = Frequency (nf);
     ui->labDialFreq->setText (Radio::pretty_frequency_MHz_string (m_nbmWheelTarget));   // subito a video
+    if (dialLab != ui->labDialFreq) dialLab->setText (ui->labDialFreq->text ());
     if (!m_nbmWheelTimer) {
       m_nbmWheelTimer = new QTimer (this);
       m_nbmWheelTimer->setSingleShot (true);

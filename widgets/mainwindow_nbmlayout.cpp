@@ -5635,9 +5635,9 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
 // 1/12 (G19): clic su una cifra della frequenza come in JTDX: sinistro = cifra giu', destro = cifra su
 // F1: peso in Hz della cifra della frequenza sotto la coordinata x (nel sistema dell'etichetta).
 // Ritorna 0 se x non cade su una cifra. Usato sia dal clic (G19) sia dalla rotella (F1).
-double MainWindow::nbmFreqDigitWeightAt (int xInLabel) const
+double MainWindow::nbmFreqDigitWeightAt (int xInLabel, QLabel const * label) const
 {
-  auto * lab = ui->labDialFreq;
+  QLabel const * lab = label ? label : ui->labDialFreq;
   auto const text = lab->text ();
   if (text.isEmpty ()) return 0.0;
   QFontMetrics const fm {lab->font ()};
@@ -5667,9 +5667,22 @@ double MainWindow::nbmFreqDigitWeightAt (int xInLabel) const
   return std::pow (10.0, 6 - n);
 }
 
-bool MainWindow::nbmDialDigitClick (QMouseEvent * e)
+// IC8TEM-Claude (12/12, IZ7NLJ via IC8TEM: «in modo MSK144 e finestra MSHV, portando il mouse nel quadrato della
+// frequenza, non avviene il cambiamento di frequenza. Esso diverrebbe utile in caso di ritorno su frequenza QSY quando
+// si ascoltano stazioni in split»): nelle viste MSHV e compatta la frequenza grande della fascia in alto prende il posto
+// di labDialFreq (nascosta) ma mostrava solo il numero. Ora rotella e clic sulle cifre valgono anche li'.
+QLabel * MainWindow::nbmDialLabelUnderMouse () const
 {
-  double const weight = nbmFreqDigitWeightAt (e->pos ().x ());
+  if (ui->labDialFreq->isVisible () && ui->labDialFreq->underMouse ()) return ui->labDialFreq;
+  if (m_nbmMock && m_nbmMock->compactFreq && m_nbmMock->compactFreq->isVisible () && m_nbmMock->compactFreq->underMouse ())
+    return m_nbmMock->compactFreq.data ();
+  return nullptr;
+}
+
+bool MainWindow::nbmDialDigitClick (QMouseEvent * e, QLabel * label)
+{
+  QLabel * const lab = label ? label : ui->labDialFreq;
+  double const weight = nbmFreqDigitWeightAt (e->pos ().x (), lab);
   auto const text = ui->labDialFreq->text ();
   QChar const dp = QLocale {}.decimalPoint ();
   QString digits;
@@ -5726,7 +5739,7 @@ bool MainWindow::nbmDialDigitClick (QMouseEvent * e)
   qint64 const cur = qRound64 (mhz * 1e6) - qint64 (m_operatingFrequency.correctedRx () - m_operatingFrequency.rx ());
   // stesso motivo: meta' alta della cifra = su, meta' bassa = giu' (anche col dito); il clic destro alza come prima
   bool const up = e->button () == Qt::RightButton
-    || e->pos ().y () < ui->labDialFreq->contentsRect ().center ().y ();
+    || e->pos ().y () < lab->contentsRect ().center ().y ();
   qint64 const delta = qint64 (weight) * (up ? 1 : -1);
   qint64 const nf = cur + delta;
   if (nf <= 0) return true;
@@ -7205,6 +7218,15 @@ void MainWindow::nbmBuildCompact ()
   QString const freqCss = QStringLiteral ("QLabel {font-family: \"Courier New\", \"Liberation Mono\", monospace; font-size: %1pt; font-weight: 700;"
                                           " border: 1px solid #5a6478; border-radius: 5px; padding: 0px 10px;}");
   mk.compactFreq->setStyleSheet (freqCss.arg (18));
+  // IC8TEM-Claude (12/12, IZ7NLJ): rotella e clic sulle cifre come labDialFreq (eventFilter e wheelEvent in
+  // mainwindow.cpp, proprieta' nbmDialFreq). Centrata: la cifra sotto il mouse si trova dal centro, senza contare
+  // bordo e margini del foglio di stile
+  mk.compactFreq->setAlignment (Qt::AlignCenter);
+  mk.compactFreq->setProperty ("nbmDialFreq", true);
+  mk.compactFreq->installEventFilter (this);
+  mk.compactFreq->setContextMenuPolicy (Qt::PreventContextMenu);
+  mk.compactFreq->setCursor (Qt::PointingHandCursor);
+  mk.compactFreq->setToolTip (tr ("Dial frequency — turn the mouse wheel here to change it: over a digit it changes that digit, elsewhere ±1 kHz. Click on the upper half of a digit to raise it by one, on the lower half to lower it (right click raises it). Click beside the digits to type the frequency."));
   // IC8TEM-Claude (12/12, voce 390, revisione): nbm::TickLabel come l'orologio grande: l'ora cambia ogni secondo
   // senza rifare il layout della finestra. Il Fitter della voce 104 misura text() = «00:00:00», larga come l'ora
   // (carattere a passo fisso)

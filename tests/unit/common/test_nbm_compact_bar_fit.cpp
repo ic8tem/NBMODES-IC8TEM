@@ -341,6 +341,32 @@ private Q_SLOTS:
     QVERIFY (b.fit->last ().need <= 1366 || need0 > 1366);
   }
 
+  // IC8TEM-Claude (12/12, IZ7NLJ: rotella e clic sulle cifre della frequenza grande della fascia): la cifra sotto il
+  // mouse si trova con le metriche di font () dell'etichetta e il testo centrato (nbmFreqDigitWeightAt). Vale solo se
+  // font () e' quello del foglio di stile (Courier New, 18 o 14 punti, grassetto) e il testo centrato sta nel riquadro
+  void digitsFontFollowsStyleSheet ()
+  {
+    Bar b {italian, true, true};
+    b.freq->setAlignment (Qt::AlignCenter);
+    b.showAt (1366);
+    for (int pt : {18, 14})
+      {
+        b.freq->setStyleSheet (b.freqCss.arg (QStringLiteral ("%1pt").arg (pt)));
+        b.freq->ensurePolished ();
+        QApplication::processEvents ();
+        QFont const f = b.freq->font ();
+        QCOMPARE (f.pointSize (), pt);
+        QVERIFY (f.bold ());
+        QVERIFY (f.family ().contains (QStringLiteral ("Courier"), Qt::CaseInsensitive) || f.fixedPitch ());
+        QFontMetrics const fm {f};
+        int const tw = fm.horizontalAdvance (b.freq->text ());
+        auto const r = b.freq->contentsRect ();
+        int const x0 = r.left () + (r.width () - tw) / 2;
+        QVERIFY2 (x0 >= 0 && x0 + tw <= b.freq->width (),
+                  qPrintable (QStringLiteral ("testo %1 px da %2 in %3 px").arg (tw).arg (x0).arg (b.freq->width ())));
+      }
+  }
+
   // allow falso (fascia fuori dalle viste compatta e MSHV; fino alla 1.7.2 anche nella MSHV): niente cede oltre a
   // spazi e scritta
   void notAllowedKeepsEverything ()
