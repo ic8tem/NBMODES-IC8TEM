@@ -306,7 +306,12 @@ namespace
       allOffsets_.clear ();
       if (h_.logDir)
         for (auto const& fi : QDir {h_.logDir ()}.entryInfoList ({QStringLiteral ("*ALL.TXT")}, QDir::Files))
-          allOffsets_.insert (fi.fileName (), fi.size ());
+          {
+            // revisione 12/12 sera (C1): ALL.TXT puo' essere ancora aperto da write_all, e su NTFS la dimensione letta
+            // dalla cartella resta quella dell'ultima chiusura: si legge dal file aperto, come in readAll
+            QFile f {fi.absoluteFilePath ()};
+            allOffsets_.insert (fi.fileName (), f.open (QIODevice::ReadOnly) ? f.size () : fi.size ());
+          }
       adifPath_ = h_.adifPath ? h_.adifPath () : QString {};
       adifOffset_ = QFileInfo {adifPath_}.size ();
       wavSeen_.clear ();

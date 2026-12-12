@@ -11,6 +11,7 @@
 #include "Logger.hpp"
 #include "Decoder/decodedtext.h"
 #include "widgets/NbmMsPriori.hpp"
+#include "widgets/NbmMshvEngine.hpp"
 #include "widgets/NbmApBenchmark.hpp"
 #include "widgets/NbmPskHeard.hpp"
 #include "widgets/NbmPskValidate.hpp"
@@ -60,6 +61,9 @@ nbm::MsVerdict MainWindow::nbmMsPrioriJudge (DecodedText const& dt, QString cons
           // dopo il silenzio deve trovare CALL3); si conta solo il tempo passato fuori dai modi MS
           if (nbm::msFamilyOf (m_nbmFastModeLabel.isEmpty () ? m_mode : m_nbmFastModeLabel) != nbm::MsFamily::None)
             m_nbmMsPrioriUsed.start ();
+          // revisione 12/12 sera: doppio ascolto (radio in FT8, secondo canale SDR in MSK144/FSK441) = in uso anche
+          // fra un ping e l'altro, se no di notte l'indice si liberava e si rifaceva a ogni ping raro del secondo canale
+          if (m_nbmMshv2 && nbm::msFamilyOf (m_nbmMshv2->mode ()) != nbm::MsFamily::None) m_nbmMsPrioriUsed.start ();
           if (!m_nbmMsPriori || m_nbmMsPrioriUsed.elapsed () < 10 * 60 * 1000) return;
           m_nbmMsPrioriFree->stop ();
           int const count = m_nbmMsPriori->call3Count ();
