@@ -571,6 +571,8 @@ Si verificano con le prove automatiche, con «laytest» (`nbmodes --test-mode --
 | 40 | U7 «Mi chiama» nel riquadro TX | media | `widgets/mainwindow_nbmlayout.cpp`, `widgets/displaytext.cpp` (bozzetto da approvare) |
 | 45 | L2a resto + L2b lingue extra (fino a 37): **fatta 9/12** (ramo locale `v45-lingue`): qtbase, 15 lingue nuove (37); restano le stringhe non tradotte delle 15 e la prova a vista | lunga | `translations/`, `CMakeLists.txt` (LANGUAGES), `L10nLoader` |
 | 48 | ~~Benchmark WAV di fine progetto~~ FATTA 9/12 (ramo locale `v48-banco`): `tools/mshv_ms/banco_fine_progetto.js`, risultati in `docs/BENCHMARK-FINE-PROGETTO.md`; 460 WAV simulati, nessuna falsa, MSK144 MSHV ~2 dB sotto WSJT-X | media | `tools/mshv_ms/`, banco `nbm_msk144_bench` |
+| 45 | L2a resto + L2b lingue extra (fino a 37) | lunga | `translations/`, `CMakeLists.txt` (LANGUAGES), `L10nLoader` |
+| 48 | ~~Benchmark WAV di fine progetto~~ FATTA 9/12 (ramo locale `v48-banco`): `tools/mshv_ms/banco_fine_progetto.js`, risultati in `docs/BENCHMARK-FINE-PROGETTO.md`; 460 WAV simulati, nessuna falsa in FT8/FT4/MSK144, MSK144 MSHV ~2 dB sotto WSJT-X | media | `tools/mshv_ms/`, banco `nbm_msk144_bench` |
 | 49 | ~~Difetto MA: RR73 a log oltre gli slot trasmessi~~ FATTA 8/12 (cloud-claude): composeTx registra solo gli RR73 che vanno in aria (prima i gia' decisi nel periodo, poi i QSO nuovi, per ultimi gli RR73 ripetuti); la prova non e' piu' XFAIL — **in compilazione** | breve | `widgets/NbmMaLogic.hpp` `composeTx`, `widgets/mainwindow_multianswer.cpp` |
 | 63 | ~~X8 collaboratori l-papadopol e IZ0JNY~~ CHIUSA 7/12 da IC8TEM: «non risponderanno»; niente da fare | — | — |
 
