@@ -63,6 +63,7 @@ namespace nbm
     QList<QList<QPushButton *>> bandGroups () const {return bandGroups_;}
     // larghezze della colonna rifatte (dopo che il programma ha rimisurato le pillole delle bande)
     void refreshSideWidths () {if (side_) applySideWidths ();}   // in alto le misura nbmFitBandPill
+    bool isSide () const {return side_;}   // IC8TEM-Claude (12/12, voce 390 A2): in colonna le misure le decide applySideWidths
     // IC8TEM-Claude (5/12, colonna destra): colore dei collegamenti «Scegli modi e bande» / «Modi: Vista ›»
     // dal tema (il grigio fisso #5f6b7a non si leggeva sui temi scuri); vuoto = grigio di sempre
     void setLinkColor (QString const& color);

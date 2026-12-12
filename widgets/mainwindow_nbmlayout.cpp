@@ -4806,7 +4806,12 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
             QSignalBlocker b {m_nbmWatchdogSpin};
             m_nbmWatchdogSpin->setValue (m_config.watchdog ());   // cambiato dalle Impostazioni
           }
-        // pillole delle bande: il foglio di stile cambia col selezionato (grassetto), si rimisura
+        // pillole delle bande: il foglio di stile cambia col selezionato (grassetto), si rimisura.
+        // IC8TEM-Claude (12/12, voce 390 A2, revisione): con le pillole in colonna la misura la decide
+        // refreshSideWidths qui sotto (dal testo, non da questa): prima ogni 500 ms le pillole passavano da questa
+        // misura a quella della colonna e ritorno, con la ridisposizione di tutta la finestra
+        auto const * sideBars = qobject_cast<nbm::TopBars *> (m_nbmBars.data ());
+        if (!(sideBars && sideBars->isSide ()))
         for (auto * b : {ui->pb160, ui->pb80, ui->pb60, ui->pb40, ui->pb30, ui->pb20, ui->pb17, ui->pb15, ui->pb12,
                          ui->pb10, ui->pb8, ui->pb6, ui->pb50, ui->pb4, ui->pb2, ui->pb144, ui->pb220, ui->pb70,
                          ui->pb432, ui->pb902, ui->pb23, ui->pb13, ui->pb9, ui->pb5G, ui->pbQO100, ui->pb10G, ui->pb24G})
