@@ -9,6 +9,7 @@ module decoder_engine
        counting_jt4_decoder,jt4_decoded, &
        counting_q65_decoder,q65_decoded,counting_fst4_decoder,fst4_decoded
   use q65_decode, only: q65_options
+  use nbm_blank, only: nbm_blank_enabled,nbm_blank_copy
   use fst4_decode, only: fst4_options
   use fst4_host_support, only: prepare_fst4_host,finish_fst4_host
   use q65_host_support, only: load_q65_history,save_q65_history,write_q65_curves,write_q65_diagnostic
@@ -218,6 +219,9 @@ module decoder_engine
      type(decode_completion_result) :: completion
   end type
   type(engine_session), allocatable, target, save :: session
+  ! IC8TEM-Claude (12/12, voce 370): copia dell'audio senza impulsi per il secondo passaggio NB2 di FT4 e Q65
+  ! (allocata al primo impulso trovato e riusata: al massimo l'audio di un periodo, 1,4 MB per Q65-60)
+  integer(c_int16_t), allocatable, save :: nb_audio(:)
   integer(c_int), target, save :: token=1
   type(c_ptr), save :: host_handle=c_null_ptr
   integer(c_int64_t), save :: fallback_input=0,fallback_analysis=0
@@ -516,6 +520,7 @@ contains
     type(decoder_callback_context), intent(in) :: callback_context
     type(decoder_callback_context) :: context
     character(len=12) :: mycall,hiscall
+    integer :: nb_blk
 
     context=callback_context
     context%nutc=options%utc
@@ -528,11 +533,27 @@ contains
     mycall=transfer(options%mycall,mycall)
     hiscall=transfer(options%hiscall,hiscall)
     if(any(session%audio(:72576)/=0)) then
+       session%ft4%nknown=0
+       session%ft4%only_new=.false.
        call timer('decft4  ',0)
        call session%ft4%decode(ft4_decoded,session%audio(:72576),options%qso_progress, &
             options%receive_frequency_hz,options%search_low_hz,options%search_high_hz, &
             options%depth,options%cq_only/=0,options%contest,mycall,hiscall,session%knowledge)
        call timer('decft4  ',1)
+       ! IC8TEM-Claude (12/12, voce 370, IC8TEM: «prova la proposta 1 su FT4 e Q65»): NB2 «con e senza» come in FT8.
+       ! Se nell'audio ci sono impulsi (blocchi da 1,3 ms oltre 5 volte la mediana) un secondo passaggio sulla copia
+       ! con gli impulsi azzerati aggiunge solo i messaggi che il primo non aveva. Senza impulsi: nessun passaggio.
+       if(nbm_blank_enabled()) then
+          if(nbm_blank_copy(session%audio,72576,72576,nb_audio,nb_blk)) then
+             session%ft4%only_new=.true.
+             call timer('ft4nb2  ',0)
+             call session%ft4%decode(ft4_decoded,nb_audio(:72576),options%qso_progress, &
+                  options%receive_frequency_hz,options%search_low_hz,options%search_high_hz, &
+                  options%depth,options%cq_only/=0,options%contest,mycall,hiscall,session%knowledge)
+             call timer('ft4nb2  ',1)
+             session%ft4%only_new=.false.
+          endif
+       endif
     endif
     call set_decode_completion(session%completion,0,session%ft4%decoded,0)
     call write_decode_progress(progress)
@@ -1210,7 +1231,7 @@ contains
     integer(c_int), intent(out) :: status
     type(decoder_callback_context) :: context
     type(q65_options) :: kernel_options
-    integer :: kernel_status,even_count,odd_count,count
+    integer :: kernel_status,even_count,odd_count,count,nb_blk,nb_status
     real :: df,dt,empty_current(0),empty_average(0)
 
     context=callback_context
@@ -1245,10 +1266,28 @@ contains
     kernel_options%mycall=transfer(options%mycall,kernel_options%mycall)
     kernel_options%hiscall=transfer(options%hiscall,kernel_options%hiscall)
     kernel_options%hisgrid=transfer(options%hisgrid,kernel_options%hisgrid)
+    session%q65%nknown=0
+    session%q65%only_new=.false.
     call timer('dec_q65 ',0)
     call session%q65%decode_pcm(q65_decoded,session%audio,sample_count,kernel_options, &
          session%input_id,kernel_status)
     call timer('dec_q65 ',1)
+    ! IC8TEM-Claude (12/12, voce 370): NB2 «con e senza» anche per Q65, come in FT8 (vedi run_ft4_attempt).
+    ! Secondo passaggio solo se ci sono impulsi, con un input_id diverso (gli spettri in cache del primo passaggio non
+    ! valgono per l'audio ripulito); alla fine release_input, cosi' una ripetizione (phase 3) rifa' gli spettri
+    ! sull'audio vero. NON con la media accesa: il secondo passaggio la sommerebbe due volte (e senza media q65.f90
+    ! libera s1a e butta i periodi gia' sommati).
+    if(kernel_status==0.and.phase/=3.and..not.kernel_options%average.and.nbm_blank_enabled()) then
+       if(nbm_blank_copy(session%audio,size(session%audio),sample_count,nb_audio,nb_blk)) then
+          session%q65%only_new=.true.
+          call timer('q65nb2  ',0)
+          call session%q65%decode_pcm(q65_decoded,nb_audio,sample_count,kernel_options, &
+               session%input_id+1,nb_status)
+          call timer('q65nb2  ',1)
+          session%q65%only_new=.false.
+          call session%q65%release_input()
+       endif
+    endif
     if(context%render_legacy) call write_q65_curves(session%q65,kernel_options)
     if(context%ios13==0) close(13)
     nullify(session%q65%diagnostic)

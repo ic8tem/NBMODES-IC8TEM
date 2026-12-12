@@ -437,6 +437,7 @@ set (wsjt_FSRCS
   lib/jt65_mod.f90
   lib/jt65_mod6.f90 #ft8md
   lib/nbm_srcstat.f90
+  lib/nbm_blank.f90
   lib/ft8_decode.f90
   lib/ft4_decode.f90
   lib/fst4/fst4_osd_workspace.f90
