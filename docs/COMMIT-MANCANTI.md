@@ -1,6 +1,8 @@
 # NBMODES-IC8TEM – commit mancanti
 
-## Voce 397 (12/12 sera): CPU e RAM, gruppi C e D dello studio, per dopo la 1.10.0
+## Voce 397 (12/12 sera): CPU e RAM, gruppi C e D dello studio (C1-C4, D1, D3 già nella 1.10.0)
+
+C1, C2, C3, C4, D1 e D3 sono entrati nella 1.10.0 (ramo v390-cpu-ram-studio ab4939ee5, IC8TEM nella sessione dello studio: «proponi una compilazione, non fare exe, e manda alla generale per 1.10.0»). Restano per dopo la 1.10.0 C5-C10, D2, D4, D5, D6.
 
 IC8TEM, alle 4 domande: «Decodifica più leggera, Timer inutili, Meno RAM». Voci C1-C10 (ALL.TXT aperto una volta, `beginEditBlock` in DisplayText, «Ignora oggi» e Caccia senza rileggere il log, piccoli costi per riga, un solo giro di `nbmRefreshMockup`, fotografia delle opzioni a 60 s, misura dei soli processi di NBMODES, cascata ad anello e ferma se non si vede, timer spenti quando non servono) e D1-D6 (indice CALL3 dei modi MS liberato in FT8, indici di WorkedBefore dimezzati, Inter-Medium e `wsjtx_it.qm` caricati una volta, ALLCALL7 solo quando serve, indice dell'ADIF per Call Info, tetto alle cache nominativo → locatore). Tabella con file, risparmio e rischio in `memoria/studio-cpu-ram-12dic.md`. E1 (registro verboso svuotato una volta al secondo) ed E2 (CAT a 500 ms solo in TX) escluse per ora. Misurare prima e dopo su un PC lento simulato (2 core), ramo `v397-…`, mai durante le prove in aria.
 
