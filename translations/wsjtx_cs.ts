@@ -6,7 +6,7 @@
     <message>
         <location filename="../widgets/AbstractLogWindow.cpp" line="171"/>
         <source>&amp;Delete ...</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Smazat ...</translation>
     </message>
 </context>
 <context>
@@ -14,15 +14,15 @@
     <message>
         <location filename="../widgets/AbstractLogWindow.cpp" line="66"/>
         <source>Confirm Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>Potvrdit smazání</translation>
     </message>
     <message numerus="yes">
         <location filename="../widgets/AbstractLogWindow.cpp" line="67"/>
         <source>Are you sure you want to delete the %n selected QSO(s) from the log?</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Opravdu chcete z logu smazat %n vybrané QSO?</numerusform>
+            <numerusform>Opravdu chcete z logu smazat %n vybraná QSO?</numerusform>
+            <numerusform>Opravdu chcete z logu smazat %n vybraných QSO?</numerusform>
         </translation>
     </message>
 </context>
@@ -31,85 +31,85 @@
     <message>
         <location filename="../widgets/activeStations.ui" line="14"/>
         <source>Message Averaging</source>
-        <translation type="unfinished"></translation>
+        <translation>Průměrování zpráv</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="24"/>
         <source>Band Changes:</source>
-        <translation type="unfinished"></translation>
+        <translation>Změny pásma:</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="34"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Total score accumulated since most recent reset of Cabrillo log.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Celkové skóre nasbírané od posledního vynulování logu Cabrillo.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="37"/>
         <location filename="../widgets/activeStations.ui" line="59"/>
         <location filename="../widgets/activeStations.ui" line="186"/>
         <source>0</source>
-        <translation type="unfinished"></translation>
+        <translation>0</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="56"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Points logged during the past hour.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Body zapsané za poslední hodinu.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="72"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this box to show only stations ready to be called.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zaškrtněte, chcete-li zobrazit pouze stanice připravené k zavolání.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="75"/>
         <source>Ready only</source>
-        <translation type="unfinished"></translation>
+        <translation>Jen připravené</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="85"/>
         <location filename="../widgets/activeStations.cpp" line="123"/>
         <source># Wanted only</source>
-        <translation type="unfinished"></translation>
+        <translation># Jen hledané</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="92"/>
         <source>Score:</source>
-        <translation type="unfinished"></translation>
+        <translation>Skóre:</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="102"/>
         <source>Rate:</source>
-        <translation type="unfinished"></translation>
+        <translation>Tempo:</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="130"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Set maximum elapsed number of T/R sequences.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Nastavte maximální počet uplynulých sekvencí T/R.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="136"/>
         <source>Max Age  </source>
-        <translation type="unfinished"></translation>
+        <translation>Max. stáří  </translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="164"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Set maximum number of displayed lines.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Nastavte maximální počet zobrazených řádků.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="170"/>
         <source>Max N  </source>
-        <translation type="unfinished"></translation>
+        <translation>Max. N  </translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="183"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of band changes during the past hour.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Počet změn pásma za poslední hodinu.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="201"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to count only QSOs made on the chosen days (UTC) as worked, for example the days of a contest. # and &lt;span style=&quot; font-style:italic;&quot;&gt;Wanted only&lt;/span&gt; then mean not worked on this band on those days.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zaškrtněte, chcete-li za navázaná počítat jen QSO uskutečněná ve zvolených dnech (UTC), například ve dnech závodu. # a &lt;span style=" font-style:italic;"&gt;Jen hledané&lt;/span&gt; pak znamenají nenavázané na tomto pásmu v těchto dnech.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="204"/>
@@ -119,7 +119,7 @@
     <message>
         <location filename="../widgets/activeStations.ui" line="211"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Choose the days (UTC) whose QSOs count as worked: click a day to add or remove it.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zvolte dny (UTC), jejichž QSO se počítají jako navázaná: kliknutím na den jej přidáte nebo odeberete.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="214"/>
@@ -130,22 +130,22 @@
     <message>
         <location filename="../widgets/activeStations.ui" line="231"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Click on a line to call that station. &lt;/p&gt;&lt;p&gt;When using QMAP, single click to transfer QSO data and sked frequency to WSJT-X, and double click to call that station.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kliknutím na řádek zavoláte danou stanici. &lt;/p&gt;&lt;p&gt;Při použití QMAP jedním kliknutím přenesete údaje QSO a frekvenci skedu do WSJT-X, dvojitým kliknutím stanici zavoláte.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.cpp" line="45"/>
         <source>Active Stations</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktivní stanice</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.cpp" line="132"/>
         <source>Message</source>
-        <translation type="unfinished"></translation>
+        <translation>Zpráva</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.cpp" line="133"/>
         <source>My call only</source>
-        <translation type="unfinished"></translation>
+        <translation>Jen má značka</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.cpp" line="273"/>
@@ -174,153 +174,153 @@
         <location filename="../widgets/astro.ui" line="46"/>
         <location filename="../widgets/astro.ui" line="453"/>
         <source>Doppler tracking</source>
-        <translation type="unfinished"></translation>
+        <translation>Sledování Doppleru</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="55"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;One station does all Doppler shift correction, their QSO partner receives and transmits on the sked frequency.&lt;/p&gt;&lt;p&gt;If the rig does not accept CAT QSY commands while transmitting a single correction is applied for the whole transmit period.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Jedna stanice provádí celou korekci Dopplerova posuvu, její protistanice přijímá i vysílá na frekvenci skedu.&lt;/p&gt;&lt;p&gt;Pokud rádio během vysílání nepřijímá příkazy CAT pro QSY, použije se pro celou vysílací periodu jediná korekce.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="58"/>
         <source>Full Doppler to DX Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Plný Doppler na lokátor DX</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="68"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Transmit takes place on sked frequency and receive frequency is  corrected for own echoes. &lt;/p&gt;&lt;p&gt;This mode can be used for calling CQ, or when using Echo mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Vysílá se na frekvenci skedu a přijímací frekvence je korigována na vlastní echo. &lt;/p&gt;&lt;p&gt;Tento režim lze použít pro volání CQ nebo v režimu Echo.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="71"/>
         <source>Own Echo</source>
-        <translation type="unfinished"></translation>
+        <translation>Vlastní echo</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="78"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Both stations correct for Doppler shift such that they would be heard on the moon at the sked frequency.&lt;/p&gt;&lt;p&gt;If the rig does not accept CAT QSY commands while transmitting a single correction is applied for the whole transmit period.&lt;/p&gt;&lt;p&gt;Use this option also for Echo mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Obě stanice korigují Dopplerův posuv tak, aby byly na Měsíci slyšet na frekvenci skedu.&lt;/p&gt;&lt;p&gt;Pokud rádio během vysílání nepřijímá příkazy CAT pro QSY, použije se pro celou vysílací periodu jediná korekce.&lt;/p&gt;&lt;p&gt;Tuto volbu použijte také pro režim Echo.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="81"/>
         <source>Constant frequency on Moon</source>
-        <translation type="unfinished"></translation>
+        <translation>Konstantní frekvence na Měsíci</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="91"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DX station announces their TX Freq, which is entered as the Sked Freq. Correction applied to RX and TX so you appear on the DX&apos;s station&apos;s own echo Freq.&lt;/p&gt;&lt;p&gt;If the rig does not accept CAT QSY commands while transmitting a single correction is applied for the whole transmit period.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Stanice DX oznámí svou frekvenci TX, která se zadá jako frekvence skedu. Korekce se použije na RX i TX, takže se objevíte na frekvenci vlastního echa stanice DX.&lt;/p&gt;&lt;p&gt;Pokud rádio během vysílání nepřijímá příkazy CAT pro QSY, použije se pro celou vysílací periodu jediná korekce.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="94"/>
         <source>On DX Echo</source>
-        <translation type="unfinished"></translation>
+        <translation>Na echo DX</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="104"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tune radio manually and select this mode to put your echo on the same frequency.&lt;/p&gt;&lt;p&gt;If the rig does not accept CAT QSY commands while transmitting a single correction is applied for the whole transmit period.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Nalaďte rádio ručně a zvolte tento režim, aby vaše echo bylo na stejné frekvenci.&lt;/p&gt;&lt;p&gt;Pokud rádio během vysílání nepřijímá příkazy CAT pro QSY, použije se pro celou vysílací periodu jediná korekce.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="107"/>
         <source>Call DX</source>
-        <translation type="unfinished"></translation>
+        <translation>Volat DX</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="117"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;No Doppler shift correction is applied. This may be used when the QSO partner does full Doppler correction to your grid square.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Nepoužije se žádná korekce Dopplerova posuvu. Lze použít, když protistanice provádí plnou korekci Doppleru na váš lokátor.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="120"/>
         <source>None</source>
-        <translation type="unfinished"></translation>
+        <translation>Žádné</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="136"/>
         <source>Sked frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Frekvence skedu</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="157"/>
         <source>Rx:</source>
-        <translation type="unfinished"></translation>
+        <translation>Rx:</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="177"/>
         <location filename="../widgets/astro.ui" line="214"/>
         <source>0</source>
-        <translation type="unfinished"></translation>
+        <translation>0</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="194"/>
         <source>Tx:</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx:</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="237"/>
         <source>  kHz</source>
-        <translation type="unfinished"></translation>
+        <translation>  kHz</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="259"/>
         <source>Set kHz</source>
-        <translation type="unfinished"></translation>
+        <translation>Nastavit kHz</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="276"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tx shift relative to Rx sked frequency&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Posun Tx vůči přijímací frekvenci skedu&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="282"/>
         <source>  MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>  MHz</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="285"/>
         <source>Tx Shift  </source>
-        <translation type="unfinished"></translation>
+        <translation>Posun Tx  </translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="316"/>
         <source>Enable</source>
-        <translation type="unfinished"></translation>
+        <translation>Povolit</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="334"/>
         <source>Echo Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Režim Echo</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="357"/>
         <source>  Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>  Hz</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="360"/>
         <source>RIT  </source>
-        <translation type="unfinished"></translation>
+        <translation>RIT  </translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="382"/>
         <source>Dither </source>
-        <translation type="unfinished"></translation>
+        <translation>Rozptyl </translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="405"/>
         <source>Ctl-Lock Sked Freq</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl-zámek frekv. skedu</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="435"/>
         <source>Astro Data</source>
-        <translation type="unfinished"></translation>
+        <translation>Astro data</translation>
     </message>
     <message>
         <location filename="../widgets/astro.cpp" line="83"/>
         <source>Astronomical Data</source>
-        <translation type="unfinished"></translation>
+        <translation>Astronomická data</translation>
     </message>
 </context>
 <context>
@@ -328,32 +328,32 @@
     <message>
         <location filename="../models/Bands.cpp" line="148"/>
         <source>Band name</source>
-        <translation type="unfinished"></translation>
+        <translation>Název pásma</translation>
     </message>
     <message>
         <location filename="../models/Bands.cpp" line="149"/>
         <source>Lower frequency limit</source>
-        <translation type="unfinished"></translation>
+        <translation>Dolní mez frekvence</translation>
     </message>
     <message>
         <location filename="../models/Bands.cpp" line="150"/>
         <source>Upper frequency limit</source>
-        <translation type="unfinished"></translation>
+        <translation>Horní mez frekvence</translation>
     </message>
     <message>
         <location filename="../models/Bands.cpp" line="212"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Pásmo</translation>
     </message>
     <message>
         <location filename="../models/Bands.cpp" line="213"/>
         <source>Lower Limit</source>
-        <translation type="unfinished"></translation>
+        <translation>Dolní mez</translation>
     </message>
     <message>
         <location filename="../models/Bands.cpp" line="214"/>
         <source>Upper Limit</source>
-        <translation type="unfinished"></translation>
+        <translation>Horní mez</translation>
     </message>
 </context>
 <context>
@@ -361,12 +361,12 @@
     <message>
         <location filename="../widgets/about.ui" line="9"/>
         <source>About WSJT-X™</source>
-        <translation type="unfinished"></translation>
+        <translation>O programu WSJT-X™</translation>
     </message>
     <message>
         <location filename="../widgets/about.ui" line="60"/>
         <source>OK</source>
-        <translation type="unfinished"></translation>
+        <translation>OK</translation>
     </message>
 </context>
 <context>
@@ -374,7 +374,7 @@
     <message>
         <location filename="../widgets/plotter.cpp" line="545"/>
         <source>Input interrupted</source>
-        <translation type="unfinished"></translation>
+        <translation>Vstup přerušen</translation>
     </message>
     <message>
         <location filename="../widgets/plotter.cpp" line="961"/>
@@ -387,37 +387,37 @@
     <message>
         <location filename="../models/CabrilloLog.cpp" line="93"/>
         <source>Freq(MHz)</source>
-        <translation type="unfinished"></translation>
+        <translation>Frekv. (MHz)</translation>
     </message>
     <message>
         <location filename="../models/CabrilloLog.cpp" line="94"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Režim</translation>
     </message>
     <message>
         <location filename="../models/CabrilloLog.cpp" line="95"/>
         <source>Date &amp; Time(UTC)</source>
-        <translation type="unfinished"></translation>
+        <translation>Datum a čas (UTC)</translation>
     </message>
     <message>
         <location filename="../models/CabrilloLog.cpp" line="96"/>
         <source>Call</source>
-        <translation type="unfinished"></translation>
+        <translation>Značka</translation>
     </message>
     <message>
         <location filename="../models/CabrilloLog.cpp" line="97"/>
         <source>Sent</source>
-        <translation type="unfinished"></translation>
+        <translation>Odesl.</translation>
     </message>
     <message>
         <location filename="../models/CabrilloLog.cpp" line="98"/>
         <source>Rcvd</source>
-        <translation type="unfinished"></translation>
+        <translation>Přij.</translation>
     </message>
     <message>
         <location filename="../models/CabrilloLog.cpp" line="99"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Pásmo</translation>
     </message>
 </context>
 <context>
@@ -425,22 +425,22 @@
     <message>
         <location filename="../widgets/CabrilloLogWindow.ui" line="14"/>
         <source>Contest Log</source>
-        <translation type="unfinished"></translation>
+        <translation>Závodní log</translation>
     </message>
     <message>
         <location filename="../widgets/CabrilloLogWindow.ui" line="20"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Right-click here for available actions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Klikněte sem pravým tlačítkem pro dostupné akce.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/CabrilloLogWindow.ui" line="23"/>
         <source>Right-click here for available actions.</source>
-        <translation type="unfinished"></translation>
+        <translation>Klikněte sem pravým tlačítkem pro dostupné akce.</translation>
     </message>
     <message>
         <location filename="../widgets/CabrilloLogWindow.ui" line="42"/>
         <source>0  QSOs</source>
-        <translation type="unfinished"></translation>
+        <translation>0  QSO</translation>
     </message>
 </context>
 <context>
@@ -500,35 +500,35 @@
         <location filename="../Network/Cloudlog.cpp" line="493"/>
         <location filename="../Network/Cloudlog.cpp" line="525"/>
         <source>QSO could not be sent to Cloudlog.</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO nebylo možné odeslat do Cloudlogu.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="505"/>
         <location filename="../Network/Cloudlog.cpp" line="534"/>
         <source>QSO upload was rejected by Cloudlog.</source>
-        <translation type="unfinished"></translation>
+        <translation>Cloudlog nahrání QSO odmítl.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="506"/>
         <location filename="../Network/Cloudlog.cpp" line="560"/>
         <source>HTTP status %1. Response was not JSON.</source>
-        <translation type="unfinished"></translation>
+        <translation>Stav HTTP %1. Odpověď nebyla ve formátu JSON.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="510"/>
         <source>Cloudlog returned an unexpected upload response.</source>
-        <translation type="unfinished"></translation>
+        <translation>Cloudlog vrátil neočekávanou odpověď na nahrání.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="522"/>
         <source>Cloudlog reported upload status: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Cloudlog hlásí stav nahrání: %1</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="532"/>
         <location filename="../Network/Cloudlog.cpp" line="570"/>
         <source>HTTP status %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Stav HTTP %1.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="548"/>
@@ -557,12 +557,12 @@
     <message>
         <location filename="../Network/Cloudlog.cpp" line="667"/>
         <source>Enter a Cloudlog or Wavelog URL.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zadejte URL Cloudlogu nebo Wavelogu.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="668"/>
         <source>The connection check needs a base URL before it can contact the API.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kontrola připojení potřebuje základní URL, než se může spojit s API.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="772"/>
@@ -620,7 +620,7 @@
         <location filename="../Network/Cloudlog.cpp" line="1310"/>
         <location filename="../Network/Cloudlog.cpp" line="1335"/>
         <source>Connection check passed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kontrola připojení proběhla úspěšně.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="917"/>
@@ -660,12 +660,12 @@
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1113"/>
         <source>Cloudlog or Wavelog authentication endpoint was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Koncový bod ověření Cloudlogu nebo Wavelogu nebyl nalezen.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1114"/>
         <source>Tried /api/check_auth, /index.php/api/check_auth, and /index.php/api/auth.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vyzkoušeno /api/check_auth, /index.php/api/check_auth a /index.php/api/auth.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1133"/>
@@ -675,7 +675,7 @@
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1139"/>
         <source>API key is valid but read-only.</source>
-        <translation type="unfinished"></translation>
+        <translation>Klíč API je platný, ale jen pro čtení.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1140"/>
@@ -685,78 +685,78 @@
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1145"/>
         <source>API key is invalid.</source>
-        <translation type="unfinished"></translation>
+        <translation>Klíč API je neplatný.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1151"/>
         <source>Authentication response was not usable.</source>
-        <translation type="unfinished"></translation>
+        <translation>Odpověď na ověření nebyla použitelná.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1191"/>
         <source>Station profile response was not JSON.</source>
-        <translation type="unfinished"></translation>
+        <translation>Odpověď s profilem stanice nebyla ve formátu JSON.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1208"/>
         <source>Configured station profile was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nastavený profil stanice nebyl nalezen.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1210"/>
         <source>No station profiles were returned by the server.</source>
-        <translation type="unfinished"></translation>
+        <translation>Server nevrátil žádné profily stanice.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1211"/>
         <source>Available station profiles: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Dostupné profily stanice: %1</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1254"/>
         <source>Wavelog dry-run QSO endpoint was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Koncový bod Wavelogu pro zkušební nahrání QSO nebyl nalezen.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1255"/>
         <source>Tried /api/qso/true and /index.php/api/qso/true after Wavelog was identified.</source>
-        <translation type="unfinished"></translation>
+        <translation>Po identifikaci Wavelogu vyzkoušeno /api/qso/true a /index.php/api/qso/true.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1297"/>
         <source>Dry-run upload response was not usable.</source>
-        <translation type="unfinished"></translation>
+        <translation>Odpověď na zkušební nahrání nebyla použitelná.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1311"/>
         <source>Writable API key, station profile, and dry-run QSO upload were validated.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zapisovatelný klíč API, profil stanice a zkušební nahrání QSO byly ověřeny.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1319"/>
         <source>Dry-run QSO upload was rejected.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zkušební nahrání QSO bylo odmítnuto.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1320"/>
         <location filename="../Network/Cloudlog.cpp" line="1327"/>
         <source>The QSO dry-run upload was rejected.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zkušební nahrání QSO bylo odmítnuto.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1326"/>
         <source>Dry-run QSO upload returned an unexpected response.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zkušební nahrání QSO vrátilo neočekávanou odpověď.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1336"/>
         <source>Writable API key and station profile were validated. No safe dry-run QSO endpoint was identified, so no test QSO was uploaded.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zapisovatelný klíč API a profil stanice byly ověřeny. Nebyl nalezen žádný bezpečný koncový bod pro zkušební nahrání QSO, proto nebylo nahráno žádné testovací QSO.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1355"/>
         <source>Network error while checking Cloudlog or Wavelog.</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba sítě při kontrole Cloudlogu nebo Wavelogu.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1377"/>
@@ -766,12 +766,12 @@
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1395"/>
         <source>Cloudlog Error!</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba Cloudlogu!</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1399"/>
         <source>Reason: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Důvod: %1</translation>
     </message>
 </context>
 <context>
@@ -794,87 +794,87 @@
         <location filename="../widgets/colorhighlighting.ui" line="272"/>
         <location filename="../widgets/colorhighlighting.ui" line="285"/>
         <source>K1ABC</source>
-        <translation type="unfinished"></translation>
+        <translation>K1ABC</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="43"/>
         <source>CQ in message</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ ve zprávě</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="63"/>
         <source>My Call in message</source>
-        <translation type="unfinished"></translation>
+        <translation>Moje značka ve zprávě</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="70"/>
         <source>Transmitted message</source>
-        <translation type="unfinished"></translation>
+        <translation>Odeslaná zpráva</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="90"/>
         <source>New DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>Nové DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="97"/>
         <source>New Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Nový čtverec</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="104"/>
         <source>New DXCC on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Nové DXCC na pásmu</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="150"/>
         <source>New Call</source>
-        <translation type="unfinished"></translation>
+        <translation>Nová značka</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="157"/>
         <source>New Grid on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Nový čtverec na pásmu</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="203"/>
         <source>New Call on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Nová značka na pásmu</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="210"/>
         <source>Uploads to LotW</source>
-        <translation type="unfinished"></translation>
+        <translation>Nahrává na LotW</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="295"/>
         <source>New Continent</source>
-        <translation type="unfinished"></translation>
+        <translation>Nový kontinent</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="302"/>
         <source>New Continent on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Nový kontinent na pásmu</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="309"/>
         <source>New CQ Zone</source>
-        <translation type="unfinished"></translation>
+        <translation>Nová zóna CQ</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="316"/>
         <source>New CQ Zone on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Nová zóna CQ na pásmu</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="323"/>
         <source>New ITU Zone</source>
-        <translation type="unfinished"></translation>
+        <translation>Nová zóna ITU</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="330"/>
         <source>New ITU Zone on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Nová zóna ITU na pásmu</translation>
     </message>
 </context>
 <context>
@@ -928,13 +928,13 @@
         <location filename="../Configuration.cpp" line="3623"/>
         <location filename="../Configuration.cpp" line="3661"/>
         <source>&amp;Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Smazat</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2760"/>
         <location filename="../Configuration.cpp" line="3665"/>
         <source>&amp;Insert ...</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Vložit ...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2829"/>
@@ -945,7 +945,7 @@
     <message>
         <location filename="../Configuration.cpp" line="2830"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tries the serial ports, speeds, handshake and RTS line until the radio answers, then proposes the settings that work.&lt;/p&gt;&lt;p&gt;The radio must be on and connected. It never transmits.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zkouší sériové porty, rychlosti, řízení toku a linku RTS, dokud rádio neodpoví, a pak navrhne fungující nastavení.&lt;/p&gt;&lt;p&gt;Rádio musí být zapnuté a připojené. Nikdy nevysílá.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2857"/>
@@ -960,162 +960,162 @@
     <message>
         <location filename="../Configuration.cpp" line="2954"/>
         <source>Wanted territory %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Hledané území %1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2968"/>
         <source>Blacklist keyword %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Zakázat klíčové slovo %1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2982"/>
         <source>Whitelist keyword %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Povolit klíčové slovo %1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2996"/>
         <source>Always pass keyword %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Vždy propustit klíčové slovo %1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2998"/>
         <source>CAT control port</source>
-        <translation type="unfinished"></translation>
+        <translation>Port řízení CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2999"/>
         <source>CAT baud rate</source>
-        <translation type="unfinished"></translation>
+        <translation>Přenosová rychlost CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3000"/>
         <source>Default CAT data bits</source>
-        <translation type="unfinished"></translation>
+        <translation>Výchozí datové bity CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3001"/>
         <source>Seven CAT data bits</source>
-        <translation type="unfinished"></translation>
+        <translation>Sedm datových bitů CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3002"/>
         <source>Eight CAT data bits</source>
-        <translation type="unfinished"></translation>
+        <translation>Osm datových bitů CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3003"/>
         <source>Default CAT stop bits</source>
-        <translation type="unfinished"></translation>
+        <translation>Výchozí stop bity CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3004"/>
         <source>One CAT stop bit</source>
-        <translation type="unfinished"></translation>
+        <translation>Jeden stop bit CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3005"/>
         <source>Two CAT stop bits</source>
-        <translation type="unfinished"></translation>
+        <translation>Dva stop bity CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3006"/>
         <source>Default CAT handshake</source>
-        <translation type="unfinished"></translation>
+        <translation>Výchozí řízení toku CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3007"/>
         <source>No CAT handshake</source>
-        <translation type="unfinished"></translation>
+        <translation>Bez řízení toku CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3008"/>
         <source>XON/XOFF CAT handshake</source>
-        <translation type="unfinished"></translation>
+        <translation>Řízení toku CAT XON/XOFF</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3009"/>
         <source>Hardware CAT handshake</source>
-        <translation type="unfinished"></translation>
+        <translation>Hardwarové řízení toku CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3010"/>
         <source>Force DTR control line</source>
-        <translation type="unfinished"></translation>
+        <translation>Vynutit řídicí linku DTR</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3011"/>
         <source>Force RTS control line</source>
-        <translation type="unfinished"></translation>
+        <translation>Vynutit řídicí linku RTS</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3012"/>
         <source>VOX PTT method</source>
-        <translation type="unfinished"></translation>
+        <translation>Metoda PTT přes VOX</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3013"/>
         <source>DTR PTT method</source>
-        <translation type="unfinished"></translation>
+        <translation>Metoda PTT přes DTR</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3014"/>
         <source>CAT PTT method</source>
-        <translation type="unfinished"></translation>
+        <translation>Metoda PTT přes CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3015"/>
         <source>RTS PTT method</source>
-        <translation type="unfinished"></translation>
+        <translation>Metoda PTT přes RTS</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3016"/>
         <source>PTT control port</source>
-        <translation type="unfinished"></translation>
+        <translation>Port řízení PTT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3017"/>
         <source>Rear or data transmit audio source</source>
-        <translation type="unfinished"></translation>
+        <translation>Zdroj vysílaného zvuku zadní/data</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3018"/>
         <source>Front or mic transmit audio source</source>
-        <translation type="unfinished"></translation>
+        <translation>Zdroj vysílaného zvuku přední/mikrofon</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3019"/>
         <source>No radio mode control</source>
-        <translation type="unfinished"></translation>
+        <translation>Bez řízení režimu rádia</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3020"/>
         <source>USB radio mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Režim rádia USB</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3021"/>
         <source>Data or packet radio mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Datový nebo paketový režim rádia</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3022"/>
         <source>No split operation</source>
-        <translation type="unfinished"></translation>
+        <translation>Bez split provozu</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3023"/>
         <source>Rig split operation</source>
-        <translation type="unfinished"></translation>
+        <translation>Split provoz rádia</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3024"/>
         <source>Fake It split operation</source>
-        <translation type="unfinished"></translation>
+        <translation>Split provoz Fake It</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3025"/>
         <source>CAT poll interval</source>
-        <translation type="unfinished"></translation>
+        <translation>Interval dotazování CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3026"/>
@@ -1140,17 +1140,17 @@
     <message>
         <location filename="../Configuration.cpp" line="3030"/>
         <source>Frequency calibration slope</source>
-        <translation type="unfinished"></translation>
+        <translation>Kalibrace frekvence – sklon</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3031"/>
         <source>Frequency calibration intercept</source>
-        <translation type="unfinished"></translation>
+        <translation>Kalibrace frekvence – úsek</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3032"/>
         <source>Working frequencies table</source>
-        <translation type="unfinished"></translation>
+        <translation>Tabulka pracovních frekvencí</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3038"/>
@@ -1165,77 +1165,77 @@
     <message>
         <location filename="../Configuration.cpp" line="3049"/>
         <source>Station information table</source>
-        <translation type="unfinished"></translation>
+        <translation>Tabulka informací o stanici</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3050"/>
         <source>Decode highlighting rules</source>
-        <translation type="unfinished"></translation>
+        <translation>Pravidla zvýraznění dekódování</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3051"/>
         <source>Highlighting rules and priorities for decoded messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>Pravidla zvýraznění a priority dekódovaných zpráv.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3052"/>
         <source>Decode highlighting actions</source>
-        <translation type="unfinished"></translation>
+        <translation>Akce zvýraznění dekódování</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3054"/>
         <source>Change colors or restore Default 1 colors and enabled state for the selected highlighting rule.</source>
-        <translation type="unfinished"></translation>
+        <translation>Změnit barvy nebo obnovit barvy a stav povolení podle Výchozí 1 pro vybrané pravidlo zvýraznění.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3055"/>
         <source>Move selected highlighting rule up</source>
-        <translation type="unfinished"></translation>
+        <translation>Posunout vybrané pravidlo zvýraznění nahoru</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3056"/>
         <source>Move the selected highlighting rule earlier in priority order.</source>
-        <translation type="unfinished"></translation>
+        <translation>Posunout vybrané pravidlo zvýraznění v pořadí priority dříve.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3057"/>
         <source>Move selected highlighting rule down</source>
-        <translation type="unfinished"></translation>
+        <translation>Posunout vybrané pravidlo zvýraznění dolů</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3058"/>
         <source>Move the selected highlighting rule later in priority order.</source>
-        <translation type="unfinished"></translation>
+        <translation>Posunout vybrané pravidlo zvýraznění v pořadí priority později.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3059"/>
         <source>Decode highlighting color presets</source>
-        <translation type="unfinished"></translation>
+        <translation>Předvolby barev zvýraznění dekódování</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3060"/>
         <source>Apply colors to all decode highlighting rules without changing which rules are enabled or their priority.</source>
-        <translation type="unfinished"></translation>
+        <translation>Použít barvy na všechna pravidla zvýraznění dekódování beze změny toho, která pravidla jsou povolena, a jejich priority.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3061"/>
         <source>Reset decode highlighting</source>
-        <translation type="unfinished"></translation>
+        <translation>Obnovit zvýraznění dekódování</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3062"/>
         <source>Restore colors, enabled rules, and priority order to a complete default configuration.</source>
-        <translation type="unfinished"></translation>
+        <translation>Obnovit barvy, povolená pravidla a pořadí priority na úplnou výchozí konfiguraci.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3063"/>
         <source>Orange highlight callsigns and grids</source>
-        <translation type="unfinished"></translation>
+        <translation>Oranžově zvýraznit značky a lokátory</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3064"/>
         <source>Blue highlight callsigns and grids</source>
-        <translation type="unfinished"></translation>
+        <translation>Modře zvýraznit značky a lokátory</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3065"/>
@@ -1255,22 +1255,22 @@
     <message>
         <location filename="../Configuration.cpp" line="3405"/>
         <source>Failed to create save directory</source>
-        <translation type="unfinished"></translation>
+        <translation>Nelze vytvořit adresář pro ukládání</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3406"/>
         <source>path: &quot;%1%</source>
-        <translation type="unfinished"></translation>
+        <translation>cesta: "%1%</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3417"/>
         <source>Failed to create samples directory</source>
-        <translation type="unfinished"></translation>
+        <translation>Nelze vytvořit adresář vzorků</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3418"/>
         <source>path: &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>cesta: "%1"</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3669"/>
@@ -1280,22 +1280,22 @@
     <message>
         <location filename="../Configuration.cpp" line="3674"/>
         <source>&amp;Load ...</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Načíst ...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3678"/>
         <source>&amp;Save as ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Uložit &amp;jako ...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3682"/>
         <source>&amp;Merge ...</source>
-        <translation type="unfinished"></translation>
+        <translation>S&amp;loučit ...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3686"/>
         <source>&amp;Reset</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Obnovit</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3707"/>
@@ -1360,7 +1360,7 @@
     <message>
         <location filename="../Configuration.cpp" line="3832"/>
         <source>Small screen: slimmer buttons and fields, default font MS Shell Dlg 2 at 10 pt. Takes effect at the next start.</source>
-        <translation type="unfinished"></translation>
+        <translation>Malá obrazovka: užší tlačítka a pole, výchozí písmo MS Shell Dlg 2 o velikosti 10 pt. Projeví se při příštím spuštění.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3833"/>
@@ -1376,7 +1376,7 @@
     <message>
         <location filename="../Configuration.cpp" line="3845"/>
         <source>FT8/FT4/FT2 auto-sequence: after this many transmissions of the same message without an answer, stop transmitting, or go back to CQ if &quot;then CQ&quot; is ticked (0 = never; the watchdog still applies). Only with Auto Seq on; not used with Multi Answer and the special activities (Fox/Hound, contests).</source>
-        <translation type="unfinished"></translation>
+        <translation>Automatická sekvence FT8/FT4/FT2: po tolika vysíláních stejné zprávy bez odpovědi přestat vysílat, nebo se vrátit na CQ, je-li zaškrtnuto "poté CQ" (0 = nikdy; watchdog platí i nadále). Jen se zapnutou Auto Seq; nepoužívá se s Multi Answer a se zvláštními aktivitami (Fox/Hound, závody).</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3846"/>
@@ -1391,7 +1391,7 @@
     <message>
         <location filename="../Configuration.cpp" line="3854"/>
         <source>Ticked: after the repeats without an answer NBMODES clears the DX and calls CQ. Not ticked (default): it stops transmitting (Enable TX off), the DX call stays.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zaškrtnuto: po opakováních bez odpovědi NBMODES vymaže DX a volá CQ. Nezaškrtnuto (výchozí): přestane vysílat (Povolit TX vypnuto), značka DX zůstane.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3863"/>
@@ -1401,7 +1401,7 @@
     <message>
         <location filename="../Configuration.cpp" line="3865"/>
         <source>Meteor scatter random QSO (MSK144, FSK441, JTMS, ISCAT, JT6M): with Auto on, after this many minutes without a ping from the station you are calling, go back to CQ (0 = never).</source>
-        <translation type="unfinished"></translation>
+        <translation>Náhodné QSO meteor scatter (MSK144, FSK441, JTMS, ISCAT, JT6M): se zapnutým Auto se po tolika minutách bez pingu od volané stanice vrátit na CQ (0 = nikdy).</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3866"/>
@@ -1416,7 +1416,7 @@
     <message>
         <location filename="../Configuration.cpp" line="3886"/>
         <source>Calls whose last LoTW upload is older than this date are not counted as LoTW users (the days field is ignored)</source>
-        <translation type="unfinished"></translation>
+        <translation>Značky, jejichž poslední nahrání na LoTW je starší než toto datum, se nepočítají jako uživatelé LoTW (pole dnů se ignoruje)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3900"/>
@@ -1431,7 +1431,7 @@
     <message>
         <location filename="../Configuration.cpp" line="3903"/>
         <source>Worked before counts only the contacts made with My Call (ADIF STATION_CALLSIGN or OPERATOR); contacts without these fields still count</source>
-        <translation type="unfinished"></translation>
+        <translation>Již pracováno počítá jen spojení navázaná pod značkou Moje značka (ADIF STATION_CALLSIGN nebo OPERATOR); spojení bez těchto polí se počítají i tak</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3906"/>
@@ -1481,12 +1481,12 @@
     <message>
         <location filename="../Configuration.cpp" line="4030"/>
         <source>Default 1 colors (original)</source>
-        <translation type="unfinished"></translation>
+        <translation>Barvy Výchozí 1 (původní)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4034"/>
         <source>Default 2 colors (alternative)</source>
-        <translation type="unfinished"></translation>
+        <translation>Barvy Výchozí 2 (alternativní)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4039"/>
@@ -1501,62 +1501,62 @@
     <message>
         <location filename="../Configuration.cpp" line="4046"/>
         <source>Red/green color-vision friendly</source>
-        <translation type="unfinished"></translation>
+        <translation>Vhodné pro barvocit červená/zelená</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4050"/>
         <source>Blue/yellow color-vision friendly</source>
-        <translation type="unfinished"></translation>
+        <translation>Vhodné pro barvocit modrá/žlutá</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4054"/>
         <source>High contrast</source>
-        <translation type="unfinished"></translation>
+        <translation>Vysoký kontrast</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4059"/>
         <source>Dark shack</source>
-        <translation type="unfinished"></translation>
+        <translation>Tmavý shack</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4063"/>
         <source>Solarized</source>
-        <translation type="unfinished"></translation>
+        <translation>Solarized</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4067"/>
         <source>Monochrome</source>
-        <translation type="unfinished"></translation>
+        <translation>Monochromatické</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4074"/>
         <source>Default 1</source>
-        <translation type="unfinished"></translation>
+        <translation>Výchozí 1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4076"/>
         <source>Reset all decode highlighting and priorities to Default 1 values</source>
-        <translation type="unfinished"></translation>
+        <translation>Obnovit veškeré zvýraznění dekódování a priority na hodnoty Výchozí 1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4079"/>
         <source>Default 2</source>
-        <translation type="unfinished"></translation>
+        <translation>Výchozí 2</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4081"/>
         <source>Reset all decode highlighting and priorities to Default 2 values</source>
-        <translation type="unfinished"></translation>
+        <translation>Obnovit veškeré zvýraznění dekódování a priority na hodnoty Výchozí 2</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5239"/>
         <source>Serial Port:</source>
-        <translation type="unfinished"></translation>
+        <translation>Sériový port:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5240"/>
         <source>Serial port used for CAT control</source>
-        <translation type="unfinished"></translation>
+        <translation>Sériový port použitý pro řízení CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5248"/>
@@ -1570,12 +1570,16 @@ Empty = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Add #2 to use the second receiver (e.g. localhost:40001#2).
 TCI-client1 and TCI-client2 each remember their own address.</source>
-        <translation type="unfinished"></translation>
+        <translation>Adresa a port serveru TCI pro tuto konfiguraci.
+Prázdné = localhost:40001.
+ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
+Přidejte #2 pro použití druhého přijímače (např. localhost:40001#2).
+TCI-client1 a TCI-client2 si pamatují každý svou adresu.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5256"/>
         <source>Network Server:</source>
-        <translation type="unfinished"></translation>
+        <translation>Síťový server:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5257"/>
@@ -1585,12 +1589,17 @@ Formats:
 	hostname:port
 	IPv4-address:port
 	[IPv6-address]:port</source>
-        <translation type="unfinished"></translation>
+        <translation>Volitelný název hostitele a port síťové služby.
+Ponechte prázdné pro rozumnou výchozí hodnotu na tomto počítači.
+Formáty:
+	hostname:port
+	IPv4-adresa:port
+	[IPv6-adresa]:port</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5269"/>
         <source>USB Device:</source>
-        <translation type="unfinished"></translation>
+        <translation>Zařízení USB:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5270"/>
@@ -1598,7 +1607,10 @@ Formats:
 Leave blank for a sensible default for the rig.
 Format:
 	[VID[:PID[:VENDOR[:PRODUCT]]]]</source>
-        <translation type="unfinished"></translation>
+        <translation>Volitelná identifikace zařízení.
+Ponechte prázdné pro rozumnou výchozí hodnotu pro dané rádio.
+Formát:
+	[VID[:PID[:VENDOR[:PRODUCT]]]]</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5503"/>
@@ -1624,22 +1636,22 @@ Format:
         <location filename="../Configuration.cpp" line="5536"/>
         <location filename="../Configuration.cpp" line="5544"/>
         <source>Invalid audio input device</source>
-        <translation type="unfinished"></translation>
+        <translation>Neplatné vstupní zvukové zařízení</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5552"/>
         <source>Invalid audio output device</source>
-        <translation type="unfinished"></translation>
+        <translation>Neplatné výstupní zvukové zařízení</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5559"/>
         <source>Invalid PTT method</source>
-        <translation type="unfinished"></translation>
+        <translation>Neplatná metoda PTT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5566"/>
         <source>Invalid PTT port</source>
-        <translation type="unfinished"></translation>
+        <translation>Neplatný port PTT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5573"/>
@@ -1655,22 +1667,22 @@ Format:
         <location filename="../Configuration.cpp" line="5583"/>
         <location filename="../Configuration.cpp" line="5592"/>
         <source>Invalid Contest Exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>Neplatná závodní výměna</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5584"/>
         <source>You must input a valid ARRL Field Day exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>Musíte zadat platnou výměnu pro ARRL Field Day</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5593"/>
         <source>You must input a valid ARRL RTTY Roundup exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>Musíte zadat platnou výměnu pro ARRL RTTY Roundup</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5600"/>
         <source>Pending DNS lookup, please try again later</source>
-        <translation type="unfinished"></translation>
+        <translation>Probíhá vyhledávání DNS, zkuste to prosím později</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5661"/>
@@ -1706,7 +1718,9 @@ Port PTT %1 se nezkouší, takže rádio nemůže vysílat.</translation>
         <source>Ports to try: %1.
 
 Opening a serial port can move its RTS and DTR lines for an instant: if one of these ports keys a radio (for example a second USB port of the radio set for PTT), the radio could transmit for a moment. If in doubt, turn the power down or connect a dummy load first.%2</source>
-        <translation type="unfinished"></translation>
+        <translation>Porty k vyzkoušení: %1.
+
+Otevření sériového portu může na okamžik pohnout jeho linkami RTS a DTR: pokud některý z těchto portů klíčuje rádio (například druhý port USB rádia nastavený pro PTT), rádio by mohlo na okamžik vysílat. V případě pochybností nejprve snižte výkon nebo připojte umělou zátěž.%2</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5735"/>
@@ -1716,7 +1730,7 @@ Opening a serial port can move its RTS and DTR lines for an instant: if one of t
     <message>
         <location filename="../Configuration.cpp" line="5736"/>
         <source>Up to %1 combinations of speed, handshake and RTS will be tried on %2 (at most a few minutes; you can stop at any time). The radio must be on and connected, and no other program may use its port. Radio control stays closed during the search. Nothing is transmitted.%3</source>
-        <translation type="unfinished"></translation>
+        <translation>Na %2 se vyzkouší až %1 kombinací rychlosti, řízení toku a RTS (nanejvýš několik minut; můžete kdykoli přestat). Rádio musí být zapnuté a připojené a žádný jiný program nesmí používat jeho port. Ovládání rádia zůstane během hledání zavřené. Nic se nevysílá.%3</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5765"/>
@@ -1766,12 +1780,14 @@ Použít je?</translation>
         <source>Windows refuses to open %1: another program is using it (or an earlier copy of this program did not release it). Close the other program, or restart the PC, and try again.
 
 </source>
-        <translation type="unfinished"></translation>
+        <translation>Windows odmítá otevřít %1: používá jej jiný program (nebo jej neuvolnila dřívější kopie tohoto programu). Zavřete druhý program nebo restartujte PC a zkuste to znovu.
+
+</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5874"/>
         <source>Check on the radio: CAT speed (e.g. CAT RATE), CAT RTS (set it OFF), CAT time-out, that the USB cable is the radio&apos;s own and the radio is on. Then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zkontrolujte na rádiu: rychlost CAT (např. CAT RATE), CAT RTS (nastavte OFF), časový limit CAT, že kabel USB je originální kabel rádia a že rádio je zapnuté. Pak to zkuste znovu.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5876"/>
@@ -1781,17 +1797,17 @@ Použít je?</translation>
     <message>
         <location filename="../Configuration.cpp" line="6578"/>
         <source>Color Preset Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba předvolby barev</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6579"/>
         <source>The selected color preset could not be applied. Reset decode highlighting to a default configuration and try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vybranou předvolbu barev nebylo možné použít. Obnovte zvýraznění dekódování na výchozí konfiguraci a zkuste to znovu.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6587"/>
         <source>Reset Decode Highlighting</source>
-        <translation type="unfinished"></translation>
+        <translation>Obnovit zvýraznění dekódování</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6607"/>
@@ -1801,7 +1817,7 @@ Použít je?</translation>
     <message>
         <location filename="../Configuration.cpp" line="6616"/>
         <source>The WSJT-X log receives new QSOs. Additional ADIF sources supply read-only worked-before history; contacts are not copied into the WSJT-X log. Aliases of the primary log refer to the same writable file. Source and log file changes take effect after Settings OK.</source>
-        <translation type="unfinished"></translation>
+        <translation>Do logu WSJT-X se zapisují nová QSO. Další zdroje ADIF poskytují historii již pracovaných jen pro čtení; spojení se do logu WSJT-X nekopírují. Aliasy hlavního logu odkazují na stejný zapisovatelný soubor. Změny zdrojů a souboru logu se projeví po OK v Nastavení.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6623"/>
@@ -1847,7 +1863,7 @@ Použít je?</translation>
     <message>
         <location filename="../Configuration.cpp" line="6658"/>
         <source>Choose the file that receives new QSOs. To share one log between WSJT-X instances, choose the same file in each. Appends use a lock file next to it, so that folder must be writable.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zvolte soubor, do kterého se zapisují nová QSO. Chcete-li sdílet jeden log mezi instancemi WSJT-X, zvolte v každé stejný soubor. Připisování používá vedle něj soubor zámku, proto musí být do složky možné zapisovat.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6660"/>
@@ -1877,7 +1893,7 @@ Použít je?</translation>
     <message>
         <location filename="../Configuration.cpp" line="6680"/>
         <source>File</source>
-        <translation type="unfinished"></translation>
+        <translation>Soubor</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6683"/>
@@ -1912,7 +1928,7 @@ Použít je?</translation>
     <message>
         <location filename="../Configuration.cpp" line="6736"/>
         <source>All .adi and .adif files in added folders are used for worked-before history. New files in added folders are included at startup, when you rescan, or when another change triggers a reload.</source>
-        <translation type="unfinished"></translation>
+        <translation>Všechny soubory .adi a .adif v přidaných složkách se používají pro historii již pracovaných. Nové soubory v přidaných složkách se zahrnou při spuštění, při novém prohledání nebo když jiná změna vyvolá opětovné načtení.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6740"/>
@@ -2009,62 +2025,66 @@ Použít je?</translation>
     <message>
         <location filename="../Configuration.cpp" line="6879"/>
         <source>The previous log is no longer read for worked-before status unless you add it as a history source.</source>
-        <translation type="unfinished"></translation>
+        <translation>Předchozí log se již nečte pro stav již pracovaných, pokud jej nepřidáte jako zdroj historie.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6945"/>
         <source>Error Loading CTY.DAT</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba při načítání CTY.DAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6998"/>
         <source>Error Loading CALL3.TXT file</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba při načítání souboru CALL3.TXT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7059"/>
         <source>WSJT-X Decoded Text Font Chooser</source>
-        <translation type="unfinished"></translation>
+        <translation>Výběr písma dekódovaného textu WSJT-X</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7096"/>
         <location filename="../Configuration.cpp" line="7153"/>
         <source>Hamlib update only available on Windows.</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktualizace Hamlib je dostupná jen ve Windows.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7103"/>
         <source>Error Loading libhamlib-4.dll</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba při načítání libhamlib-4.dll</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7126"/>
         <source>Hamlib Update successful 
 
 New Hamlib will be used after restart</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktualizace Hamlib úspěšná 
+
+Nová Hamlib bude použita po restartu</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7145"/>
         <source>Hamlib successfully reverted 
 
 Reverted Hamlib will be used after restart</source>
-        <translation type="unfinished"></translation>
+        <translation>Hamlib byla úspěšně vrácena 
+
+Vrácená Hamlib bude použita po restartu</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7150"/>
         <source>No Hamlib update found that could be reverted</source>
-        <translation type="unfinished"></translation>
+        <translation>Nebyla nalezena žádná aktualizace Hamlib, kterou by bylo možné vrátit</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7389"/>
         <source>Cannot test PTT while TX inhibit is active</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT nelze testovat, dokud je aktivní zákaz TX</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7390"/>
         <source>Wait for the current inhibit hold to clear before testing changed radio settings or changing PTT state.</source>
-        <translation type="unfinished"></translation>
+        <translation>Před testováním změněného nastavení rádia nebo změnou stavu PTT počkejte, až skončí současné blokování.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7405"/>
@@ -2074,7 +2094,7 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="7408"/>
         <source>Cannot prepare the radio mode for the PTT test. Check CAT and wait for transmit activity to stop, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nelze připravit režim rádia pro test PTT. Zkontrolujte CAT, počkejte na ukončení vysílání a zkuste to znovu.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7421"/>
@@ -2084,12 +2104,12 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="7421"/>
         <source>Test PTT</source>
-        <translation type="unfinished"></translation>
+        <translation>Test PTT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7443"/>
         <source>The radio mode could not be confirmed. Check the radio mode and CAT settings, then try Test PTT again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Režim rádia se nepodařilo potvrdit. Zkontrolujte režim rádia a nastavení CAT a pak zkuste Test PTT znovu.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7452"/>
@@ -2104,7 +2124,7 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="7560"/>
         <source>Centre of the My Grid locator; enter precise coordinates for more accurate astronomical calculations.</source>
-        <translation type="unfinished"></translation>
+        <translation>Střed lokátoru z pole Můj lokátor; pro přesnější astronomické výpočty zadejte přesné souřadnice.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7561"/>
@@ -2124,29 +2144,29 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="7926"/>
         <source>Load Working Frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>Načíst pracovní frekvence</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7926"/>
         <location filename="../Configuration.cpp" line="7946"/>
         <location filename="../Configuration.cpp" line="8047"/>
         <source>Frequency files (*.qrg *.qrg.json);;All files (*.*)</source>
-        <translation type="unfinished"></translation>
+        <translation>Soubory frekvencí (*.qrg *.qrg.json);;Všechny soubory (*.*)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7933"/>
         <source>Replace Working Frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>Nahradit pracovní frekvence</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7934"/>
         <source>Are you sure you want to discard your current working frequencies and replace them with the loaded ones?</source>
-        <translation type="unfinished"></translation>
+        <translation>Opravdu chcete zahodit současné pracovní frekvence a nahradit je načtenými?</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7946"/>
         <source>Merge Working Frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>Sloučit pracovní frekvence</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7973"/>
@@ -2188,59 +2208,59 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="7998"/>
         <source>Error reading frequency file</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba při čtení souboru frekvencí</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8007"/>
         <location filename="../Configuration.cpp" line="8016"/>
         <location filename="../Configuration.cpp" line="8038"/>
         <source>Not a valid frequencies file</source>
-        <translation type="unfinished"></translation>
+        <translation>Neplatný soubor frekvencí</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8007"/>
         <source>Incorrect file magic</source>
-        <translation type="unfinished"></translation>
+        <translation>Nesprávný identifikátor souboru</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8016"/>
         <source>Version is too new</source>
-        <translation type="unfinished"></translation>
+        <translation>Verze je příliš nová</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8038"/>
         <source>Contents corrupt</source>
-        <translation type="unfinished"></translation>
+        <translation>Obsah je poškozen</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8047"/>
         <source>Save Working Frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>Uložit pracovní frekvence</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8060"/>
         <source>Only Save Selected  Working Frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>Uložit jen vybrané  pracovní frekvence</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8061"/>
         <source>Are you sure you want to save only the working frequencies that are currently selected? Click No to save all.</source>
-        <translation type="unfinished"></translation>
+        <translation>Opravdu chcete uložit jen právě vybrané pracovní frekvence? Klikněte na Ne pro uložení všech.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8094"/>
         <source>Reset Working Frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>Obnovit pracovní frekvence</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8095"/>
         <source>Are you sure you want to discard your current working frequencies and replace them with default ones?</source>
-        <translation type="unfinished"></translation>
+        <translation>Opravdu chcete zahodit současné pracovní frekvence a nahradit je výchozími?</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8124"/>
         <source>New suggested frequencies are available. Choose any you want to add without resetting your list.</source>
-        <translation type="unfinished"></translation>
+        <translation>Jsou k dispozici nové navrhované frekvence. Vyberte ty, které chcete přidat, aniž byste svůj seznam vynulovali.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8125"/>
@@ -2250,22 +2270,22 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="8194"/>
         <source>Save Directory</source>
-        <translation type="unfinished"></translation>
+        <translation>Adresář pro ukládání</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8208"/>
         <source>AzEl Directory</source>
-        <translation type="unfinished"></translation>
+        <translation>Adresář AzEl</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8694"/>
         <source>Rig control error</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba ovládání rádia</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8695"/>
         <source>Failed to open connection to rig</source>
-        <translation type="unfinished"></translation>
+        <translation>Nelze otevřít spojení s rádiem</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8888"/>
@@ -2275,12 +2295,12 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="8956"/>
         <source>Cannot change radio settings while TX inhibit is active</source>
-        <translation type="unfinished"></translation>
+        <translation>Nastavení rádia nelze měnit, dokud je aktivní zákaz TX</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8957"/>
         <source>Wait for the current inhibit hold to clear before applying settings that require restarting the radio.</source>
-        <translation type="unfinished"></translation>
+        <translation>Před použitím nastavení, která vyžadují restart rádia, počkejte, až skončí současné blokování.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="9142"/>
@@ -2290,18 +2310,18 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="9150"/>
         <source>Frequency application could not be established. Retry rig control to restore the requested frequency.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nastavení frekvence se nepodařilo ověřit. Zkuste znovu ovládání rádia, aby se obnovila požadovaná frekvence.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="9449"/>
         <source>Rig failure</source>
-        <translation type="unfinished"></translation>
+        <translation>Porucha rádia</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="9525"/>
         <source>Not found</source>
         <comment>audio device missing</comment>
-        <translation type="unfinished"></translation>
+        <translation>Nenalezeno</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2817"/>
@@ -2353,87 +2373,93 @@ Reverted Hamlib will be used after restart</source>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="75"/>
         <source>Failed to connect to DX Lab Suite Commander
 </source>
-        <translation type="unfinished"></translation>
+        <translation>Nelze se připojit k DX Lab Suite Commander
+</translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="131"/>
         <source>DX Lab Suite Commander didn&apos;t respond correctly reading frequency: </source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander neodpověděl správně při čtení frekvence: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="178"/>
         <source>DX Lab Suite Commander sent an unrecognised TX state: </source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander poslal nerozpoznaný stav TX: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="184"/>
         <source>DX Lab Suite Commander didn&apos;t respond correctly polling TX status: </source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander neodpověděl správně na dotaz na stav TX: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="192"/>
         <source>Transceiver did not respond to PTT On/Off quickly enough; 
 reduce DX Lab Suite Commander&apos;s &apos;Command Interval&apos; setting 
 or contact DXLab support at DXLab@groups.io.</source>
-        <translation type="unfinished"></translation>
+        <translation>Transceiver nereagoval na zapnutí/vypnutí PTT dostatečně rychle; 
+snižte v DX Lab Suite Commander nastavení 'Command Interval' 
+nebo kontaktujte podporu DXLab na DXLab@groups.io.</translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="279"/>
         <source>DX Lab Suite Commander didn&apos;t respond correctly polling frequency: </source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander neodpověděl správně na dotaz na frekvenci: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="300"/>
         <source>DX Lab Suite Commander didn&apos;t respond correctly polling TX frequency: </source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander neodpověděl správně na dotaz na frekvenci TX: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="319"/>
         <source>DX Lab Suite Commander sent an unrecognised split state: </source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander poslal nerozpoznaný stav split: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="325"/>
         <source>DX Lab Suite Commander didn&apos;t respond correctly polling split status: </source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander neodpověděl správně na dotaz na stav split: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="381"/>
         <source>DX Lab Suite Commander sent an unrecognised mode: &quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander poslal nerozpoznaný režim: "</translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="388"/>
         <source>DX Lab Suite Commander didn&apos;t respond correctly polling mode: </source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander neodpověděl správně na dotaz na režim: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="402"/>
         <source>DX Lab Suite Commander send command failed
 </source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander: odeslání příkazu selhalo
+</translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="414"/>
         <source>DX Lab Suite Commander send command failed &quot;%1&quot;: %2
 </source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander: odeslání příkazu "%1" selhalo: %2
+</translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="431"/>
         <source>DX Lab Suite Commander send command &quot;%1&quot; read reply failed: %2
 </source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander: čtení odpovědi na odeslaný příkaz "%1" selhalo: %2
+</translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="442"/>
         <source>DX Lab Suite Commander retries exhausted sending command &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander vyčerpal pokusy o odeslání příkazu "%1"</translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="500"/>
         <source>DX Lab Suite Commander sent an unrecognized frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander poslal nerozpoznanou frekvenci</translation>
     </message>
 </context>
 <context>
@@ -2441,7 +2467,7 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../widgets/DaysCalendar.cpp" line="78"/>
         <source>Clear</source>
-        <translation type="unfinished"></translation>
+        <translation>Vymazat</translation>
     </message>
     <message>
         <location filename="../widgets/DaysCalendar.cpp" line="79"/>
@@ -2454,37 +2480,37 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../widgets/DecodeHighlightingListView.cpp" line="14"/>
         <source>&amp;Foreground color ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Barva &amp;popředí ...</translation>
     </message>
     <message>
         <location filename="../widgets/DecodeHighlightingListView.cpp" line="24"/>
         <source>Choose %1 Foreground Color</source>
-        <translation type="unfinished"></translation>
+        <translation>Zvolte barvu popředí pro %1</translation>
     </message>
     <message>
         <location filename="../widgets/DecodeHighlightingListView.cpp" line="32"/>
         <source>&amp;Unset foreground color</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Zrušit barvu popředí</translation>
     </message>
     <message>
         <location filename="../widgets/DecodeHighlightingListView.cpp" line="42"/>
         <source>&amp;Background color ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Barva poza&amp;dí ...</translation>
     </message>
     <message>
         <location filename="../widgets/DecodeHighlightingListView.cpp" line="52"/>
         <source>Choose %1 Background Color</source>
-        <translation type="unfinished"></translation>
+        <translation>Zvolte barvu pozadí pro %1</translation>
     </message>
     <message>
         <location filename="../widgets/DecodeHighlightingListView.cpp" line="60"/>
         <source>U&amp;nset background color</source>
-        <translation type="unfinished"></translation>
+        <translation>Z&amp;rušit barvu pozadí</translation>
     </message>
     <message>
         <location filename="../widgets/DecodeHighlightingListView.cpp" line="70"/>
         <source>&amp;Reset this item to Default 1</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Obnovit tuto položku na Výchozí 1</translation>
     </message>
 </context>
 <context>
@@ -2492,82 +2518,82 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="432"/>
         <source>CQ in message</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ ve zprávě</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="433"/>
         <source>My Call in message</source>
-        <translation type="unfinished"></translation>
+        <translation>Moje značka ve zprávě</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="434"/>
         <source>Transmitted message</source>
-        <translation type="unfinished"></translation>
+        <translation>Odeslaná zpráva</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="435"/>
         <source>New DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>Nové DXCC</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="436"/>
         <source>New DXCC on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Nové DXCC na pásmu</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="437"/>
         <source>New Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Nový čtverec</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="438"/>
         <source>New Grid on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Nový čtverec na pásmu</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="439"/>
         <source>New Call</source>
-        <translation type="unfinished"></translation>
+        <translation>Nová značka</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="440"/>
         <source>New Call on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Nová značka na pásmu</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="441"/>
         <source>New Continent</source>
-        <translation type="unfinished"></translation>
+        <translation>Nový kontinent</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="442"/>
         <source>New Continent on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Nový kontinent na pásmu</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="443"/>
         <source>New CQ Zone</source>
-        <translation type="unfinished"></translation>
+        <translation>Nová zóna CQ</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="444"/>
         <source>New CQ Zone on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Nová zóna CQ na pásmu</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="445"/>
         <source>New ITU Zone</source>
-        <translation type="unfinished"></translation>
+        <translation>Nová zóna ITU</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="446"/>
         <source>New ITU Zone on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Nová zóna ITU na pásmu</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="447"/>
         <source>LoTW User</source>
-        <translation type="unfinished"></translation>
+        <translation>Uživatel LoTW</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="448"/>
@@ -2622,17 +2648,17 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="729"/>
         <source>f/g unset</source>
-        <translation type="unfinished"></translation>
+        <translation>popředí nenastaveno</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="731"/>
         <source>b/g unset</source>
-        <translation type="unfinished"></translation>
+        <translation>pozadí nenastaveno</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="804"/>
         <source>Highlight Type</source>
-        <translation type="unfinished"></translation>
+        <translation>Typ zvýraznění</translation>
     </message>
 </context>
 <context>
@@ -2640,48 +2666,48 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../WFPalette.cpp" line="190"/>
         <source>&amp;Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Smazat</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="199"/>
         <source>&amp;Insert ...</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Vložit ...</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="207"/>
         <source>Insert &amp;after ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Vložit &amp;za ...</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="222"/>
         <source>Import Palette</source>
-        <translation type="unfinished"></translation>
+        <translation>Importovat paletu</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="222"/>
         <location filename="../WFPalette.cpp" line="240"/>
         <source>Palettes (*.pal)</source>
-        <translation type="unfinished"></translation>
+        <translation>Palety (*.pal)</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="232"/>
         <source>Import Palette Failed</source>
-        <translation type="unfinished"></translation>
+        <translation>Import palety selhal</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="240"/>
         <source>Export Palette</source>
-        <translation type="unfinished"></translation>
+        <translation>Exportovat paletu</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="267"/>
         <source>Export Palette Failed</source>
-        <translation type="unfinished"></translation>
+        <translation>Export palety selhal</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="268"/>
         <source>Error writing waterfall palette file &quot;%1&quot;: %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba při zápisu souboru palety vodopádu "%1": %2.</translation>
     </message>
 </context>
 <context>
@@ -2689,7 +2715,7 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../WSPR/WSPRBandHopping.cpp" line="117"/>
         <source>Gray time:</source>
-        <translation type="unfinished"></translation>
+        <translation>Čas šedé linie:</translation>
     </message>
 </context>
 <context>
@@ -2697,40 +2723,41 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="50"/>
         <source>File</source>
-        <translation type="unfinished"></translation>
+        <translation>Soubor</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="50"/>
         <source>Progress</source>
-        <translation type="unfinished"></translation>
+        <translation>Průběh</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="114"/>
         <source>URL Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba URL</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="115"/>
         <source>Invalid URL:
 &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Neplatná URL:
+"%1"</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="133"/>
         <location filename="../SampleDownloader/Directory.cpp" line="140"/>
         <location filename="../SampleDownloader/Directory.cpp" line="151"/>
         <source>JSON Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba JSON</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="134"/>
         <source>Contents file syntax error %1 at character offset %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba syntaxe souboru obsahu %1 na pozici znaku %2</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="141"/>
         <source>Contents file top level must be a JSON array</source>
-        <translation type="unfinished"></translation>
+        <translation>Nejvyšší úroveň souboru obsahu musí být pole JSON</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="152"/>
@@ -2740,23 +2767,24 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="157"/>
         <source>File System Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba souborového systému</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="158"/>
         <source>Failed to open &quot;%1&quot;
 Error: %2 - %3</source>
-        <translation type="unfinished"></translation>
+        <translation>Nelze otevřít "%1"
+Chyba: %2 - %3</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="320"/>
         <source>Network Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba sítě</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="320"/>
         <source>Authentication required</source>
-        <translation type="unfinished"></translation>
+        <translation>Vyžadováno ověření</translation>
     </message>
 </context>
 <context>
@@ -2764,22 +2792,22 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/displaytext.cpp" line="116"/>
         <source>&amp;Erase</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Vymazat</translation>
     </message>
     <message>
         <location filename="../widgets/displaytext.cpp" line="165"/>
         <source>Return to live activity</source>
-        <translation type="unfinished"></translation>
+        <translation>Zpět na živou aktivitu</translation>
     </message>
     <message>
         <location filename="../widgets/displaytext.cpp" line="170"/>
         <source>Return to the live activity position</source>
-        <translation type="unfinished"></translation>
+        <translation>Vrátit se na pozici živé aktivity</translation>
     </message>
     <message>
         <location filename="../widgets/displaytext.cpp" line="172"/>
         <source>Live activity is paused while earlier entries are visible.</source>
-        <translation type="unfinished"></translation>
+        <translation>Živá aktivita je pozastavena, dokud jsou zobrazeny starší záznamy.</translation>
     </message>
     <message>
         <location filename="../widgets/displaytext.cpp" line="205"/>
@@ -2793,72 +2821,72 @@ Error: %2 - %3</source>
         <location filename="../widgets/echograph.ui" line="26"/>
         <location filename="../widgets/echograph.cpp" line="20"/>
         <source>Echo Graph</source>
-        <translation type="unfinished"></translation>
+        <translation>Graf Echo</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="101"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Compression factor for frequency scale&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Faktor komprese frekvenční stupnice&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="104"/>
         <source>Bins/Pixel  </source>
-        <translation type="unfinished"></translation>
+        <translation>Biny/pixel  </translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="117"/>
         <source>Gain</source>
-        <translation type="unfinished"></translation>
+        <translation>Zisk</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="124"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Echo spectrum gain&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zisk spektra echa&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="156"/>
         <source>Zero</source>
-        <translation type="unfinished"></translation>
+        <translation>Nula</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="163"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Echo spectrum zero&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Nula spektra echa&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="195"/>
         <source>Baseline</source>
-        <translation type="unfinished"></translation>
+        <translation>Základní linie</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="224"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Smoothing of echo spectrum&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Vyhlazení spektra echa&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="227"/>
         <source>Smooth  </source>
-        <translation type="unfinished"></translation>
+        <translation>Vyhlazení  </translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="259"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of echo transmissions averaged&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Počet zprůměrovaných vysílání echa&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="262"/>
         <source>N: 0</source>
-        <translation type="unfinished"></translation>
+        <translation>N: 0</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="278"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Click to cycle through a sequence of colors and line widths.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kliknutím budete přepínat řadu barev a tlouštěk čáry.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="281"/>
         <source>Colors</source>
-        <translation type="unfinished"></translation>
+        <translation>Barvy</translation>
     </message>
 </context>
 <context>
@@ -2876,7 +2904,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="72"/>
         <source>The ADIF logs the entry is made from. Several are merged into one entry, and a QSO found in two of them counts once. Every log is only read.</source>
-        <translation type="unfinished"></translation>
+        <translation>Logy ADIF, ze kterých se přihláška skládá. Více logů se sloučí do jedné přihlášky a QSO nalezené ve dvou z nich se počítá jednou. Každý log se jen čte.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="78"/>
@@ -2921,7 +2949,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="116"/>
         <source>50-1296 MHz and 2.3 GHz and up have their own contest weekends. A weekend&apos;s group is taken to be the one with more QSOs on it.</source>
-        <translation type="unfinished"></translation>
+        <translation>50-1296 MHz a 2,3 GHz a výše mají vlastní závodní víkendy. Za skupinu víkendu se považuje ta, ve které je víc QSO.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="122"/>
@@ -2931,7 +2959,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="123"/>
         <source>QSOs logged without a grid, or whose grid needs checking. Type the grid and press Enter or Tab. The grids you type are remembered; the ADIF logs are not changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO zapsaná bez lokátoru nebo s lokátorem, který je třeba zkontrolovat. Napište lokátor a stiskněte Enter nebo Tab. Zadané lokátory se pamatují; logy ADIF se nemění.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="129"/>
@@ -2966,7 +2994,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="149"/>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>Název</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="150"/>
@@ -3161,7 +3189,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="538"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Pásmo</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="539"/>
@@ -3293,7 +3321,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="782"/>
         <source>&quot;%1&quot; is one of the logs the entry is made from. Saving the Cabrillo file there would destroy that log: choose another name.</source>
-        <translation type="unfinished"></translation>
+        <translation>"%1" je jeden z logů, ze kterých se přihláška skládá. Uložení souboru Cabrillo tam by tento log zničilo: zvolte jiný název.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="797"/>
@@ -3333,7 +3361,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Transceiver/EmulateSplitTransceiver.cpp" line="133"/>
         <source>Emulated split mode requires rig to be in simplex mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Emulovaný režim split vyžaduje, aby rádio bylo v režimu simplex</translation>
     </message>
 </context>
 <context>
@@ -3341,78 +3369,78 @@ Error: %2 - %3</source>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="295"/>
         <source>Equalization Tools</source>
-        <translation type="unfinished"></translation>
+        <translation>Nástroje ekvalizace</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="302"/>
         <source>Phase</source>
-        <translation type="unfinished"></translation>
+        <translation>Fáze</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="307"/>
         <location filename="../EqualizationToolsDialog.cpp" line="348"/>
         <source>Freq (Hz)</source>
-        <translation type="unfinished"></translation>
+        <translation>Frekv. (Hz)</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="309"/>
         <source>Phase (Π)</source>
-        <translation type="unfinished"></translation>
+        <translation>Fáze (Π)</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="311"/>
         <source>Delay (ms)</source>
-        <translation type="unfinished"></translation>
+        <translation>Zpoždění (ms)</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="320"/>
         <source>Measured</source>
-        <translation type="unfinished"></translation>
+        <translation>Naměřená</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="325"/>
         <source>Proposed</source>
-        <translation type="unfinished"></translation>
+        <translation>Navržená</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="330"/>
         <source>Current</source>
-        <translation type="unfinished"></translation>
+        <translation>Současná</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="333"/>
         <source>Group Delay</source>
-        <translation type="unfinished"></translation>
+        <translation>Skupinové zpoždění</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="344"/>
         <source>Amplitude</source>
-        <translation type="unfinished"></translation>
+        <translation>Amplituda</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="350"/>
         <source>Relative Power (dB)</source>
-        <translation type="unfinished"></translation>
+        <translation>Relativní výkon (dB)</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="356"/>
         <source>Reference</source>
-        <translation type="unfinished"></translation>
+        <translation>Referenční</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="363"/>
         <source>Phase ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Fáze ...</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="364"/>
         <source>Refresh</source>
-        <translation type="unfinished"></translation>
+        <translation>Obnovit</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="365"/>
         <source>Discard Measured</source>
-        <translation type="unfinished"></translation>
+        <translation>Zahodit naměřené</translation>
     </message>
 </context>
 <context>
@@ -3420,12 +3448,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../MultiSettings.cpp" line="122"/>
         <source>Configuration to Clone From</source>
-        <translation type="unfinished"></translation>
+        <translation>Konfigurace, ze které klonovat</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="127"/>
         <source>&amp;Source Configuration Name:</source>
-        <translation type="unfinished"></translation>
+        <translation>Název &amp;zdrojové konfigurace:</translation>
     </message>
 </context>
 <context>
@@ -3433,128 +3461,128 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="6"/>
         <source>Dialog</source>
-        <translation type="unfinished"></translation>
+        <translation>Dialog</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="14"/>
         <source>Location:</source>
-        <translation type="unfinished"></translation>
+        <translation>Místo:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="24"/>
         <source>SNJ</source>
-        <translation type="unfinished"></translation>
+        <translation>SNJ</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="34"/>
         <source>Contest:</source>
-        <translation type="unfinished"></translation>
+        <translation>Závod:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="44"/>
         <source>ARRL-RTTY</source>
-        <translation type="unfinished"></translation>
+        <translation>ARRL-RTTY</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="54"/>
         <source>Callsign:</source>
-        <translation type="unfinished"></translation>
+        <translation>Značka:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="74"/>
         <source>Category-Operator: </source>
-        <translation type="unfinished"></translation>
+        <translation>Kategorie – operátor: </translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="84"/>
         <source>SINGLE-OP</source>
-        <translation type="unfinished"></translation>
+        <translation>SINGLE-OP</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="94"/>
         <source>Category-Transmitter:</source>
-        <translation type="unfinished"></translation>
+        <translation>Kategorie – vysílač:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="104"/>
         <source>ONE</source>
-        <translation type="unfinished"></translation>
+        <translation>ONE</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="114"/>
         <source>Category-Power:</source>
-        <translation type="unfinished"></translation>
+        <translation>Kategorie – výkon:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="124"/>
         <source>LOW</source>
-        <translation type="unfinished"></translation>
+        <translation>LOW</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="134"/>
         <source>Category-Assisted:</source>
-        <translation type="unfinished"></translation>
+        <translation>Kategorie – asistence:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="144"/>
         <source>NON-ASSISTED</source>
-        <translation type="unfinished"></translation>
+        <translation>NON-ASSISTED</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="154"/>
         <source>Category-Band:</source>
-        <translation type="unfinished"></translation>
+        <translation>Kategorie – pásmo:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="164"/>
         <source>ALL</source>
-        <translation type="unfinished"></translation>
+        <translation>ALL</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="174"/>
         <source>Claimed-Score:</source>
-        <translation type="unfinished"></translation>
+        <translation>Deklarované skóre:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="194"/>
         <source>Operators:</source>
-        <translation type="unfinished"></translation>
+        <translation>Operátoři:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="214"/>
         <source>Club:</source>
-        <translation type="unfinished"></translation>
+        <translation>Klub:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="231"/>
         <source>Name:</source>
-        <translation type="unfinished"></translation>
+        <translation>Jméno:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="251"/>
         <location filename="../widgets/ExportCabrillo.ui" line="268"/>
         <source>Address:</source>
-        <translation type="unfinished"></translation>
+        <translation>Adresa:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.cpp" line="78"/>
         <source>Save Log File</source>
-        <translation type="unfinished"></translation>
+        <translation>Uložit soubor logu</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.cpp" line="80"/>
         <source>Cabrillo Log (*.cbr)</source>
-        <translation type="unfinished"></translation>
+        <translation>Log Cabrillo (*.cbr)</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.cpp" line="111"/>
         <source>Cannot open &quot;%1&quot; for writing: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Nelze otevřít "%1" pro zápis: %2</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.cpp" line="113"/>
         <source>Export Cabrillo File Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba exportu souboru Cabrillo</translation>
     </message>
 </context>
 <context>
@@ -3563,32 +3591,32 @@ Error: %2 - %3</source>
         <location filename="../widgets/fastgraph.ui" line="14"/>
         <location filename="../widgets/fastgraph.cpp" line="26"/>
         <source>Fast Graph</source>
-        <translation type="unfinished"></translation>
+        <translation>Rychlý graf</translation>
     </message>
     <message>
         <location filename="../widgets/fastgraph.ui" line="103"/>
         <source>Waterfall gain</source>
-        <translation type="unfinished"></translation>
+        <translation>Zisk vodopádu</translation>
     </message>
     <message>
         <location filename="../widgets/fastgraph.ui" line="138"/>
         <source>Waterfall zero</source>
-        <translation type="unfinished"></translation>
+        <translation>Nula vodopádu</translation>
     </message>
     <message>
         <location filename="../widgets/fastgraph.ui" line="173"/>
         <source>Spectrum zero</source>
-        <translation type="unfinished"></translation>
+        <translation>Nula spektra</translation>
     </message>
     <message>
         <location filename="../widgets/fastgraph.ui" line="208"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Set reasonable levels for gain and zero sliders.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Nastavit rozumné úrovně posuvníků zisku a nuly.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/fastgraph.ui" line="211"/>
         <source>Auto Level</source>
-        <translation type="unfinished"></translation>
+        <translation>Auto úroveň</translation>
     </message>
 </context>
 <context>
@@ -3597,19 +3625,22 @@ Error: %2 - %3</source>
         <location filename="../Network/FileDownload.cpp" line="75"/>
         <source>Network Error - SSL/TLS support not installed, cannot fetch:
 &apos;%1&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba sítě - podpora SSL/TLS není nainstalována, nelze stáhnout:
+'%1'</translation>
     </message>
     <message>
         <location filename="../Network/FileDownload.cpp" line="87"/>
         <source>Network Error - Too many redirects:
 &apos;%1&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba sítě - příliš mnoho přesměrování:
+'%1'</translation>
     </message>
     <message>
         <location filename="../Network/FileDownload.cpp" line="101"/>
         <source>Network Error:
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba sítě:
+%1</translation>
     </message>
 </context>
 <context>
@@ -3617,132 +3648,132 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="38"/>
         <source>Synthetic audio input has no detector sink.</source>
-        <translation type="unfinished"></translation>
+        <translation>Syntetický zvukový vstup nemá cíl v detektoru.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="44"/>
         <source>Synthetic FT8 audio input requires a downsample factor of 1 or 4.</source>
-        <translation type="unfinished"></translation>
+        <translation>Syntetický zvukový vstup FT8 vyžaduje faktor podvzorkování 1 nebo 4.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="50"/>
         <source>Synthetic JTTY audio input requires a downsample factor of 1 or 4.</source>
-        <translation type="unfinished"></translation>
+        <translation>Syntetický zvukový vstup JTTY vyžaduje faktor podvzorkování 1 nebo 4.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="55"/>
         <source>Synthetic audio input requires the mono input channel.</source>
-        <translation type="unfinished"></translation>
+        <translation>Syntetický zvukový vstup vyžaduje vstupní kanál mono.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="63"/>
         <source>Receive handoff fixture requires a downsample factor of 1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Testovací data předání příjmu vyžadují faktor podvzorkování 1.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="68"/>
         <source>Unable to initialize the detector for receive handoff input.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nelze inicializovat detektor pro vstup předání příjmu.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="92"/>
         <source>Synthetic receive handoff fixture ready</source>
-        <translation type="unfinished"></translation>
+        <translation>Syntetická testovací data předání příjmu připravena</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="100"/>
         <source>Unable to open synthetic audio fixture %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Nelze otevřít syntetická testovací zvuková data %1: %2</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="111"/>
         <source>Synthetic audio fixture must be mono, signed 16-bit little-endian PCM.</source>
-        <translation type="unfinished"></translation>
+        <translation>Syntetická testovací zvuková data musí být mono, 16bitový PCM se znaménkem little-endian.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="118"/>
         <source>Synthetic audio fixture must be %1 Hz for downsample factor %2; found %3 Hz.</source>
-        <translation type="unfinished"></translation>
+        <translation>Syntetická testovací zvuková data musí mít %1 Hz pro faktor podvzorkování %2; nalezeno %3 Hz.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="128"/>
         <source>Synthetic FT8 audio fixture must contain exactly %1 frames; found %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Syntetická testovací zvuková data FT8 musí obsahovat přesně %1 rámců; nalezeno %2.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="135"/>
         <source>Synthetic JTTY audio fixture must contain complete PCM frames.</source>
-        <translation type="unfinished"></translation>
+        <translation>Syntetická testovací zvuková data JTTY musí obsahovat úplné rámce PCM.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="142"/>
         <source>Unable to read all PCM data from synthetic audio fixture.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nelze přečíst všechna data PCM ze syntetických testovacích zvukových dat.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="147"/>
         <source>Synthetic audio input does not yet support big-endian hosts.</source>
-        <translation type="unfinished"></translation>
+        <translation>Syntetický zvukový vstup zatím nepodporuje hostitele big-endian.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="152"/>
         <source>Unable to initialize the detector for synthetic audio input.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nelze inicializovat detektor pro syntetický zvukový vstup.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="177"/>
         <source>Synthetic audio fixture ready</source>
-        <translation type="unfinished"></translation>
+        <translation>Syntetická testovací zvuková data připravena</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="186"/>
         <source>Synthetic audio input suspended</source>
-        <translation type="unfinished"></translation>
+        <translation>Syntetický zvukový vstup pozastaven</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="203"/>
         <source>Synthetic audio input receiving</source>
-        <translation type="unfinished"></translation>
+        <translation>Syntetický zvukový vstup přijímá</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="283"/>
         <source>Invalid receive handoff checkpoint %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Neplatný kontrolní bod předání příjmu %1.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="301"/>
         <source>Receive handoff capture moved backwards: %1 to %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Záznam předání příjmu se posunul zpět: %1 na %2.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="314"/>
         <source>Detector did not accept handoff audio at %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Detektor nepřijal předávaný zvuk na %1.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="325"/>
         <source>Receive handoff sink is not a Detector.</source>
-        <translation type="unfinished"></translation>
+        <translation>Cíl předání příjmu není Detector.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="338"/>
         <source>FT8 rollover requires exhausted period A: frames=%1 emitting=%2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Přechod periody FT8 vyžaduje vyčerpanou periodu A: rámce=%1 vysílání=%2.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="348"/>
         <source>FT8 rollover accepted %1 of %2 bytes.</source>
-        <translation type="unfinished"></translation>
+        <translation>Přechod periody FT8 přijal %1 z %2 bajtů.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="474"/>
         <source>Detector accepted %1 of %2 synthetic PCM bytes.</source>
-        <translation type="unfinished"></translation>
+        <translation>Detektor přijal %1 z %2 syntetických bajtů PCM.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="492"/>
         <source>Synthetic audio fixture exhausted</source>
-        <translation type="unfinished"></translation>
+        <translation>Syntetická testovací zvuková data vyčerpána</translation>
     </message>
 </context>
 <context>
@@ -3760,62 +3791,62 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="80"/>
         <source>Synthetic audio output requires a readable source.</source>
-        <translation type="unfinished"></translation>
+        <translation>Syntetický zvukový výstup vyžaduje čitelný zdroj.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="85"/>
         <source>Synthetic audio output requires a capture path.</source>
-        <translation type="unfinished"></translation>
+        <translation>Syntetický zvukový výstup vyžaduje cestu pro záznam.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="90"/>
         <source>Synthetic audio output does not yet support big-endian hosts.</source>
-        <translation type="unfinished"></translation>
+        <translation>Syntetický zvukový výstup zatím nepodporuje hostitele big-endian.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="107"/>
         <source>Synthetic audio output received an unsupported source frame size.</source>
-        <translation type="unfinished"></translation>
+        <translation>Syntetický zvukový výstup přijal nepodporovanou velikost zdrojového rámce.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="123"/>
         <source>Unable to open synthetic audio output capture %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Nelze otevřít záznam syntetického zvukového výstupu %1: %2</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="241"/>
         <source>Synthetic audio output received a partial captured frame.</source>
-        <translation type="unfinished"></translation>
+        <translation>Syntetický zvukový výstup přijal neúplný zaznamenaný rámec.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="247"/>
         <source>Synthetic FT8 audio output exceeded its 15-second capture period.</source>
-        <translation type="unfinished"></translation>
+        <translation>Syntetický zvukový výstup FT8 překročil svou 15sekundovou periodu záznamu.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="253"/>
         <source>Synthetic audio output wrote %1 of %2 capture bytes: %3</source>
-        <translation type="unfinished"></translation>
+        <translation>Syntetický zvukový výstup zapsal %1 z %2 bajtů záznamu: %3</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="335"/>
         <source>Synthetic audio output source disappeared during capture.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zdroj syntetického zvukového výstupu během záznamu zmizel.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="343"/>
         <source>Synthetic FT8 audio output continued beyond its 15-second capture period.</source>
-        <translation type="unfinished"></translation>
+        <translation>Syntetický zvukový výstup FT8 pokračoval za svou 15sekundovou periodu záznamu.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="359"/>
         <source>Synthetic audio output received %1 of %2 source bytes.</source>
-        <translation type="unfinished"></translation>
+        <translation>Syntetický zvukový výstup přijal %1 z %2 zdrojových bajtů.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="366"/>
         <source>Synthetic audio output received an invalid source byte count.</source>
-        <translation type="unfinished"></translation>
+        <translation>Syntetický zvukový výstup přijal neplatný počet zdrojových bajtů.</translation>
     </message>
 </context>
 <context>
@@ -3842,32 +3873,32 @@ Error: %2 - %3</source>
     <message>
         <location filename="../models/FoxLog.cpp" line="147"/>
         <source>Date &amp; Time(UTC)</source>
-        <translation type="unfinished"></translation>
+        <translation>Datum a čas (UTC)</translation>
     </message>
     <message>
         <location filename="../models/FoxLog.cpp" line="148"/>
         <source>Call</source>
-        <translation type="unfinished"></translation>
+        <translation>Značka</translation>
     </message>
     <message>
         <location filename="../models/FoxLog.cpp" line="149"/>
         <source>Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Lokátor</translation>
     </message>
     <message>
         <location filename="../models/FoxLog.cpp" line="150"/>
         <source>Sent</source>
-        <translation type="unfinished"></translation>
+        <translation>Odesl.</translation>
     </message>
     <message>
         <location filename="../models/FoxLog.cpp" line="151"/>
         <source>Rcvd</source>
-        <translation type="unfinished"></translation>
+        <translation>Přij.</translation>
     </message>
     <message>
         <location filename="../models/FoxLog.cpp" line="152"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Pásmo</translation>
     </message>
 </context>
 <context>
@@ -3875,79 +3906,79 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/FoxLogWindow.ui" line="17"/>
         <source>Fox Log</source>
-        <translation type="unfinished"></translation>
+        <translation>Log Fox</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.ui" line="26"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Right-click here for available actions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Klikněte sem pravým tlačítkem pro dostupné akce.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.ui" line="51"/>
         <source>Callers:</source>
-        <translation type="unfinished"></translation>
+        <translation>Volající:</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.ui" line="58"/>
         <location filename="../widgets/FoxLogWindow.ui" line="72"/>
         <location filename="../widgets/FoxLogWindow.ui" line="102"/>
         <source>N</source>
-        <translation type="unfinished"></translation>
+        <translation>N</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.ui" line="65"/>
         <source>In progress:</source>
-        <translation type="unfinished"></translation>
+        <translation>Probíhá:</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.ui" line="92"/>
         <source>Rate:</source>
-        <translation type="unfinished"></translation>
+        <translation>Tempo:</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.ui" line="99"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Last 10: Average rate (QSOs/hour) for the last 10 QSOs.&lt;br/&gt;Last 100:  Average rate (QSOs/hour) for the last 100 QSOs. &lt;br/&gt;Last 60m: Average rate (QSOs/hour) for the last 60 minutes.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Posl. 10: průměrné tempo (QSO/hod) za posledních 10 QSO.&lt;br/&gt;Posl. 100:  průměrné tempo (QSO/hod) za posledních 100 QSO. &lt;br/&gt;Posl. 60m: průměrné tempo (QSO/hod) za posledních 60 minut.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="55"/>
         <source>&amp;Export ADIF ...</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Exportovat ADIF ...</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="59"/>
         <source>Export ADIF Log File</source>
-        <translation type="unfinished"></translation>
+        <translation>Exportovat soubor logu ADIF</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="61"/>
         <source>ADIF Log (*.adi)</source>
-        <translation type="unfinished"></translation>
+        <translation>Log ADIF (*.adi)</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="73"/>
         <source>Export ADIF File Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba exportu souboru ADIF</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="74"/>
         <source>Cannot open &quot;%1&quot; for writing: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Nelze otevřít "%1" pro zápis: %2</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="80"/>
         <source>&amp;Reset ...</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Vynulovat ...</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="84"/>
         <source>Confirm Reset</source>
-        <translation type="unfinished"></translation>
+        <translation>Potvrdit vynulování</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="85"/>
         <source>Are you sure you want to erase file FoxQSO.txt and start a new Fox log?</source>
-        <translation type="unfinished"></translation>
+        <translation>Opravdu chcete vymazat soubor FoxQSO.txt a začít nový log Fox?</translation>
     </message>
 </context>
 <context>
@@ -3955,17 +3986,17 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/FrequencyDeltaLineEdit.cpp" line="49"/>
         <source>Offset in MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>Posun v MHz</translation>
     </message>
     <message>
         <location filename="../widgets/FrequencyDeltaLineEdit.cpp" line="79"/>
         <source>Frequency offset in MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>Posun frekvence v MHz</translation>
     </message>
     <message>
         <location filename="../widgets/FrequencyDeltaLineEdit.cpp" line="84"/>
         <source>Enter a frequency offset in MHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zadejte posun frekvence v MHz.</translation>
     </message>
 </context>
 <context>
@@ -3973,62 +4004,62 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Configuration.cpp" line="513"/>
         <source>Add Frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Přidat frekvenci</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="519"/>
         <source>IARU &amp;Region:</source>
-        <translation type="unfinished"></translation>
+        <translation>Region &amp;IARU:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="520"/>
         <source>&amp;Mode:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Režim:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="521"/>
         <source>&amp;Frequency (MHz):</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Frekvence (MHz):</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="522"/>
         <source>&amp;Preferred for Band/Mode:</source>
-        <translation type="unfinished"></translation>
+        <translation>Pr&amp;eferovaná pro pásmo/režim:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="523"/>
         <source>&amp;Description:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Popis:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="524"/>
         <source>&amp;Enable Date Range:</source>
-        <translation type="unfinished"></translation>
+        <translation>Povolit rozsah &amp;dat:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="525"/>
         <source>S&amp;tart:</source>
-        <translation type="unfinished"></translation>
+        <translation>Za&amp;čátek:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="526"/>
         <source>&amp;End:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Konec:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="527"/>
         <source>&amp;Source:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Zdroj:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="555"/>
         <source>Invalid Date Range</source>
-        <translation type="unfinished"></translation>
+        <translation>Neplatný rozsah dat</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="555"/>
         <source>Start date must be before end date</source>
-        <translation type="unfinished"></translation>
+        <translation>Datum začátku musí být před datem konce</translation>
     </message>
 </context>
 <context>
@@ -4037,12 +4068,12 @@ Error: %2 - %3</source>
         <location filename="../widgets/FrequencyLineEdit.cpp" line="49"/>
         <location filename="../widgets/FrequencyLineEdit.cpp" line="79"/>
         <source>Frequency in MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>Frekvence v MHz</translation>
     </message>
     <message>
         <location filename="../widgets/FrequencyLineEdit.cpp" line="84"/>
         <source>Enter a positive frequency in MHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zadejte kladnou frekvenci v MHz.</translation>
     </message>
 </context>
 <context>
@@ -4051,78 +4082,78 @@ Error: %2 - %3</source>
         <location filename="../models/FrequencyList.cpp" line="821"/>
         <location filename="../models/FrequencyList.cpp" line="1252"/>
         <source>IARU Region</source>
-        <translation type="unfinished"></translation>
+        <translation>Region IARU</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="845"/>
         <location filename="../models/FrequencyList.cpp" line="1253"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Režim</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="873"/>
         <location filename="../models/FrequencyList.cpp" line="1254"/>
         <source>Frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Frekvence</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="906"/>
         <location filename="../models/FrequencyList.cpp" line="1255"/>
         <source>Frequency (MHz)</source>
-        <translation type="unfinished"></translation>
+        <translation>Frekvence (MHz)</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="927"/>
         <location filename="../models/FrequencyList.cpp" line="1260"/>
         <source>Description</source>
-        <translation type="unfinished"></translation>
+        <translation>Popis</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="948"/>
         <location filename="../models/FrequencyList.cpp" line="1256"/>
         <source>Source</source>
-        <translation type="unfinished"></translation>
+        <translation>Zdroj</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="982"/>
         <source>Start Time</source>
-        <translation type="unfinished"></translation>
+        <translation>Čas začátku</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="1016"/>
         <source>End Time</source>
-        <translation type="unfinished"></translation>
+        <translation>Čas konce</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="1039"/>
         <location filename="../models/FrequencyList.cpp" line="1259"/>
         <source>Pref</source>
-        <translation type="unfinished"></translation>
+        <translation>Pref.</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="1257"/>
         <source>Start Date/Time</source>
-        <translation type="unfinished"></translation>
+        <translation>Datum/čas začátku</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="1258"/>
         <source>End Date/Time</source>
-        <translation type="unfinished"></translation>
+        <translation>Datum/čas konce</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="1453"/>
         <source>Failed to parse JSON file</source>
-        <translation type="unfinished"></translation>
+        <translation>Nelze zpracovat soubor JSON</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="1458"/>
         <source>Information Missing</source>
-        <translation type="unfinished"></translation>
+        <translation>Chybějící informace</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="1463"/>
         <source>No Frequencies were found</source>
-        <translation type="unfinished"></translation>
+        <translation>Nebyly nalezeny žádné frekvence</translation>
     </message>
 </context>
 <context>
@@ -4130,107 +4161,107 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="46"/>
         <source>Timed out after 60 seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>Časový limit vypršel po 60 sekundách.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="69"/>
         <source>Synthetic output opened the wrong capture path: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Syntetický výstup otevřel špatnou cestu záznamu: %1</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="75"/>
         <source>The FT8 output stream did not start exactly once.</source>
-        <translation type="unfinished"></translation>
+        <translation>Výstupní proud FT8 se nespustil přesně jednou.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="82"/>
         <source>The FT8 Auto control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ovládací prvek FT8 Auto nebyl nalezen.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="90"/>
         <source>Disabling Auto stopped the active FT8 transmission.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vypnutí Auto zastavilo probíhající vysílání FT8.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="97"/>
         <source>Synthetic output reported non-silent FT8 audio more than once.</source>
-        <translation type="unfinished"></translation>
+        <translation>Syntetický výstup ohlásil netichý zvuk FT8 víc než jednou.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="108"/>
         <source>The FT8 capture did not stop exactly once at the requested path.</source>
-        <translation type="unfinished"></translation>
+        <translation>Záznam FT8 se nezastavil přesně jednou na požadované cestě.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="115"/>
         <source>Synthetic audio output failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Syntetický zvukový výstup selhal: %1</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="138"/>
         <source>A required FT8 transmit GUI control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Požadovaný ovládací prvek GUI pro vysílání FT8 nebyl nalezen.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="150"/>
         <source>The application did not enter FT8 mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>Aplikace nepřešla do režimu FT8.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="188"/>
         <source>Unable to configure the requested FT8 transmission: Auto=%1 enabled=%2 frequency=%3 message=%4.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nelze nastavit požadované vysílání FT8: Auto=%1 povoleno=%2 frekvence=%3 zpráva=%4.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="230"/>
         <source>The FT8 transmit controls disappeared before transmission.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ovládací prvky vysílání FT8 zmizely před vysíláním.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="241"/>
         <source>Unable to start the synthetic FT8 transmission.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nelze spustit syntetické vysílání FT8.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="274"/>
         <source>The FT8 Auto control disappeared before retry.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ovládací prvek FT8 Auto zmizel před opakováním.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="295"/>
         <source>The FT8 output lifecycle was not one start, non-silent transmission, and natural stop.</source>
-        <translation type="unfinished"></translation>
+        <translation>Životní cyklus výstupu FT8 nebyl jeden start, netiché vysílání a přirozené zastavení.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="301"/>
         <source>FT8 audio began at frame %1; expected %2 +/- %3 frames.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zvuk FT8 začal v rámci %1; očekáváno %2 +/- %3 rámců.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="339"/>
         <source>The FT8 capture file was not created or is empty: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Soubor záznamu FT8 nebyl vytvořen nebo je prázdný: %1</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="346"/>
         <source>Unable to reopen FT8 capture %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Nelze znovu otevřít záznam FT8 %1: %2</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="357"/>
         <source>The FT8 capture is not 48 kHz mono signed 16-bit little-endian PCM.</source>
-        <translation type="unfinished"></translation>
+        <translation>Záznam FT8 není 48 kHz mono, 16bitový PCM se znaménkem little-endian.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="363"/>
         <source>The FT8 capture must contain exactly %1 frames; file=%2 reported=%3.</source>
-        <translation type="unfinished"></translation>
+        <translation>Záznam FT8 musí obsahovat přesně %1 rámců; soubor=%2 hlášeno=%3.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="408"/>
         <source>Unexpected modal window: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Neočekávané modální okno: %1</translation>
     </message>
 </context>
 <context>
@@ -4240,18 +4271,19 @@ Error: %2 - %3</source>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="156"/>
         <source>Failed to connect to Ham Radio Deluxe
 </source>
-        <translation type="unfinished"></translation>
+        <translation>Nelze se připojit k Ham Radio Deluxe
+</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="165"/>
         <source>Failed to open file &quot;%1&quot;: %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nelze otevřít soubor "%1": %2.</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="180"/>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="212"/>
         <source>Ham Radio Deluxe: no rig found</source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe: nenalezeno žádné rádio</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="198"/>
@@ -4260,60 +4292,62 @@ Error: %2 - %3</source>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1069"/>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1081"/>
         <source>Ham Radio Deluxe didn&apos;t respond as expected</source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe neodpověděl podle očekávání</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="458"/>
         <source>Ham Radio Deluxe: rig doesn&apos;t support mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe: rádio nepodporuje režim</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="525"/>
         <source>Ham Radio Deluxe: item not found in %1 dropdown list</source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe: položka nebyla nalezena v rozbalovacím seznamu %1</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="569"/>
         <source>Ham Radio Deluxe: button not available</source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe: tlačítko není dostupné</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1110"/>
         <source>Ham Radio Deluxe: rig has disappeared or changed</source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe: rádio zmizelo nebo se změnilo</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1125"/>
         <source>Ham Radio Deluxe send command &quot;%1&quot; failed %2
 </source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe: odeslání příkazu "%1" selhalo %2
+</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1138"/>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1151"/>
         <source>Ham Radio Deluxe: failed to write command &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe: nelze zapsat příkaz "%1"</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1178"/>
         <source>Ham Radio Deluxe sent an invalid reply to our command &quot;%1&quot;: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe poslal neplatnou odpověď na náš příkaz "%1": %2</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1226"/>
         <source>Ham Radio Deluxe failed to reply to command &quot;%1&quot; %2
 </source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe neodpověděl na příkaz "%1" %2
+</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1236"/>
         <source>Ham Radio Deluxe retries exhausted sending command &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe: vyčerpány pokusy o odeslání příkazu "%1"</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1249"/>
         <source>Ham Radio Deluxe didn&apos;t respond to command &quot;%1&quot; as expected</source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe neodpověděl na příkaz "%1" podle očekávání</translation>
     </message>
 </context>
 <context>
@@ -4321,99 +4355,99 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="327"/>
         <source>Hamlib error: %1 while %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba Hamlib: %1 při %2</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="336"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="799"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1260"/>
         <source>getting current VFO</source>
-        <translation type="unfinished"></translation>
+        <translation>zjišťování aktuálního VFO</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="348"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="769"/>
         <source>setting current VFO</source>
-        <translation type="unfinished"></translation>
+        <translation>nastavování aktuálního VFO</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="376"/>
         <source>setting a configuration item</source>
-        <translation type="unfinished"></translation>
+        <translation>nastavování položky konfigurace</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="387"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="389"/>
         <source>getting a configuration item</source>
-        <translation type="unfinished"></translation>
+        <translation>zjišťování položky konfigurace</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="403"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="451"/>
         <source>Hamlib initialisation error</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba inicializace Hamlib</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="515"/>
         <source>Unsupported CAT type</source>
-        <translation type="unfinished"></translation>
+        <translation>Nepodporovaný typ CAT</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="594"/>
         <source>Hamlib settings file error: %1 at character offset %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba souboru nastavení Hamlib: %1 na pozici znaku %2</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="600"/>
         <source>Hamlib settings file error: top level must be a JSON object</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba souboru nastavení Hamlib: nejvyšší úroveň musí být objekt JSON</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="612"/>
         <source>Hamlib settings file error: config must be a JSON object</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba souboru nastavení Hamlib: config musí být objekt JSON</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="636"/>
         <source>opening connection to rig</source>
-        <translation type="unfinished"></translation>
+        <translation>otevírání spojení s rádiem</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="711"/>
         <source>getting current frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>zjišťování aktuální frekvence</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="715"/>
         <source>getting current mode</source>
-        <translation type="unfinished"></translation>
+        <translation>zjišťování aktuálního režimu</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="744"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="764"/>
         <source>exchanging VFOs</source>
-        <translation type="unfinished"></translation>
+        <translation>výměně VFO</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="752"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1313"/>
         <source>getting other VFO frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>zjišťování frekvence druhého VFO</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="756"/>
         <source>getting other VFO mode</source>
-        <translation type="unfinished"></translation>
+        <translation>zjišťování režimu druhého VFO</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="778"/>
         <source>getting frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>zjišťování frekvence</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="782"/>
         <source>getting mode</source>
-        <translation type="unfinished"></translation>
+        <translation>zjišťování režimu</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="850"/>
@@ -4421,7 +4455,7 @@ Error: %2 - %3</source>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="872"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1295"/>
         <source>getting current VFO frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>zjišťování frekvence aktuálního VFO</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="856"/>
@@ -4431,7 +4465,7 @@ Error: %2 - %3</source>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="973"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1045"/>
         <source>setting frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>nastavování frekvence</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="963"/>
@@ -4439,7 +4473,7 @@ Error: %2 - %3</source>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1147"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1160"/>
         <source>getting current VFO mode</source>
-        <translation type="unfinished"></translation>
+        <translation>zjišťování režimu aktuálního VFO</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="969"/>
@@ -4448,55 +4482,55 @@ Error: %2 - %3</source>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1153"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1166"/>
         <source>setting current VFO mode</source>
-        <translation type="unfinished"></translation>
+        <translation>nastavování režimu aktuálního VFO</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1032"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1117"/>
         <source>setting/unsetting split mode</source>
-        <translation type="unfinished"></translation>
+        <translation>zapínání/vypínání režimu split</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1043"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1098"/>
         <source>setting split mode</source>
-        <translation type="unfinished"></translation>
+        <translation>nastavování režimu split</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1086"/>
         <source>setting split TX frequency and mode</source>
-        <translation type="unfinished"></translation>
+        <translation>nastavování frekvence a režimu split TX</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1091"/>
         <source>setting split TX frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>nastavování frekvence split TX</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1171"/>
         <source>getting split TX VFO mode</source>
-        <translation type="unfinished"></translation>
+        <translation>zjišťování režimu VFO pro split TX</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1178"/>
         <source>setting split TX VFO mode</source>
-        <translation type="unfinished"></translation>
+        <translation>nastavování režimu VFO pro split TX</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1350"/>
         <source>getting PTT state</source>
-        <translation type="unfinished"></translation>
+        <translation>zjišťování stavu PTT</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1428"/>
         <source>setting PTT on</source>
-        <translation type="unfinished"></translation>
+        <translation>zapínání PTT</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1437"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1466"/>
         <source>setting PTT off</source>
-        <translation type="unfinished"></translation>
+        <translation>vypínání PTT</translation>
     </message>
 </context>
 <context>
@@ -4504,28 +4538,28 @@ Error: %2 - %3</source>
     <message>
         <location filename="../models/IARURegions.cpp" line="15"/>
         <source>All</source>
-        <translation type="unfinished"></translation>
+        <translation>Všechny</translation>
     </message>
     <message>
         <location filename="../models/IARURegions.cpp" line="16"/>
         <source>Region 1</source>
-        <translation type="unfinished"></translation>
+        <translation>Region 1</translation>
     </message>
     <message>
         <location filename="../models/IARURegions.cpp" line="17"/>
         <source>Region 2</source>
-        <translation type="unfinished"></translation>
+        <translation>Region 2</translation>
     </message>
     <message>
         <location filename="../models/IARURegions.cpp" line="18"/>
         <source>Region 3</source>
-        <translation type="unfinished"></translation>
+        <translation>Region 3</translation>
     </message>
     <message>
         <location filename="../models/IARURegions.cpp" line="63"/>
         <location filename="../models/IARURegions.cpp" line="90"/>
         <source>IARU Region</source>
-        <translation type="unfinished"></translation>
+        <translation>Region IARU</translation>
     </message>
 </context>
 <context>
@@ -4657,7 +4691,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Transceiver/IcomLanTransceiver.cpp" line="100"/>
         <source>Icom LAN: the password for %1 is not in the system keychain, write it again in Settings &gt; Radio</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: heslo pro %1 není v systémové klíčence, zadejte je znovu v Nastavení &gt; Rádio</translation>
     </message>
     <message>
         <location filename="../Transceiver/IcomLanTransceiver.cpp" line="110"/>
@@ -4766,7 +4800,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="52"/>
         <source>With Enter sends message checked, what Enter does while this set is in use: step through a contest QSO, or act like the Send message button.</source>
-        <translation type="unfinished"></translation>
+        <translation>Je-li zaškrtnuto Enter odešle zprávu, co Enter dělá, když se tato sada používá: krokuje závodní QSO, nebo funguje jako tlačítko Odeslat zprávu.</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="54"/>
@@ -4776,7 +4810,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="58"/>
         <source>%M my call · %H DX call · %Q call next · %N serial number · %E exchange · %G grid · %R report · %[ PTT on · %] PTT off · %L log QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>%M má značka · %H značka DX · %Q další volaný · %N pořadové číslo · %E výměna · %G lokátor · %R report · %[ PTT zap · %] PTT vyp · %L zapsat QSO</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="143"/>
@@ -4787,7 +4821,7 @@ Error: %2 - %3</source>
         <location filename="../widgets/JttyMacroEditor.cpp" line="143"/>
         <location filename="../widgets/JttyMacroEditor.cpp" line="155"/>
         <source>Name:</source>
-        <translation type="unfinished"></translation>
+        <translation>Název:</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="144"/>
@@ -4826,22 +4860,22 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyRecording.cpp" line="83"/>
         <source>JTTY recording received invalid audio coordinates.</source>
-        <translation type="unfinished"></translation>
+        <translation>Záznam JTTY přijal neplatné souřadnice zvuku.</translation>
     </message>
     <message>
         <location filename="../JttyRecording.cpp" line="92"/>
         <source>JTTY recording received discontinuous audio.</source>
-        <translation type="unfinished"></translation>
+        <translation>Záznam JTTY přijal nesouvislý zvuk.</translation>
     </message>
     <message>
         <location filename="../JttyRecording.cpp" line="189"/>
         <source>JTTY recording stopped because the disk writer could not keep up.</source>
-        <translation type="unfinished"></translation>
+        <translation>Záznam JTTY se zastavil, protože zápis na disk nestačil.</translation>
     </message>
     <message>
         <location filename="../JttyRecording.cpp" line="203"/>
         <source>JTTY recording stopped because decoder finalization could not keep up.</source>
-        <translation type="unfinished"></translation>
+        <translation>Záznam JTTY se zastavil, protože dokončování dekodéru nestačilo.</translation>
     </message>
 </context>
 <context>
@@ -4854,7 +4888,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="64"/>
         <source>The programmatic mode-change probe was accepted after abort.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zkouška programové změny režimu byla přijata po přerušení.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="69"/>
@@ -4864,12 +4898,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="74"/>
         <source>JTTY request %1 was accepted more than once.</source>
-        <translation type="unfinished"></translation>
+        <translation>Požadavek JTTY %1 byl přijat víc než jednou.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="113"/>
         <source>JTTY request %1 was rejected with reason %2 (probe=%3, probe_started=%4, decoder_busy=%5). %6</source>
-        <translation type="unfinished"></translation>
+        <translation>Požadavek JTTY %1 byl odmítnut s důvodem %2 (probe=%3, probe_started=%4, decoder_busy=%5). %6</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="123"/>
@@ -4879,27 +4913,27 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="128"/>
         <source>JTTY request %1 completed more than once.</source>
-        <translation type="unfinished"></translation>
+        <translation>Požadavek JTTY %1 byl dokončen víc než jednou.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="141"/>
         <source>More than one JTTY transmit session drained.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vyprázdnilo se víc než jedno vysílací sezení JTTY.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="153"/>
         <source>Synthetic output opened the wrong capture path: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Syntetický výstup otevřel špatnou cestu záznamu: %1</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="159"/>
         <source>JTTY output stream restarted more than once.</source>
-        <translation type="unfinished"></translation>
+        <translation>Výstupní proud JTTY se restartoval víc než jednou.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="166"/>
         <source>Synthetic output reported non-silent playback more than once.</source>
-        <translation type="unfinished"></translation>
+        <translation>Syntetický výstup ohlásil netiché přehrávání víc než jednou.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="179"/>
@@ -4909,42 +4943,42 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="190"/>
         <source>Synthetic output stopped the wrong capture path: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Syntetický výstup zastavil špatnou cestu záznamu: %1</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="196"/>
         <source>JTTY output stream stopped more than once.</source>
-        <translation type="unfinished"></translation>
+        <translation>Výstupní proud JTTY se zastavil víc než jednou.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="203"/>
         <source>Synthetic audio output failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Syntetický zvukový výstup selhal: %1</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="270"/>
         <source>The JTTY mode action was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Akce režimu JTTY nebyla nalezena.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="303"/>
         <source>The FT8 mode action was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Akce režimu FT8 nebyla nalezena.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="311"/>
         <source>The programmatic mode change did not enter FT8.</source>
-        <translation type="unfinished"></translation>
+        <translation>Programová změna režimu nepřešla na FT8.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="330"/>
         <source>The JTTY stream remained active after a programmatic mode change.</source>
-        <translation type="unfinished"></translation>
+        <translation>Proud JTTY zůstal aktivní po programové změně režimu.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="337"/>
         <source>The application did not enter JTTY mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>Aplikace nepřešla do režimu JTTY.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="348"/>
@@ -4959,7 +4993,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="367"/>
         <source>The JTTY encoder did not produce a valid test waveform extent.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kodér JTTY nevytvořil platný rozsah testovacího průběhu.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="373"/>
@@ -4974,17 +5008,17 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="387"/>
         <source>The first JTTY text request did not receive an identifier.</source>
-        <translation type="unfinished"></translation>
+        <translation>První textový požadavek JTTY nedostal identifikátor.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="409"/>
         <source>Non-silent playback began before the first request was accepted.</source>
-        <translation type="unfinished"></translation>
+        <translation>Netiché přehrávání začalo před přijetím prvního požadavku.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="415"/>
         <source>The output stream restarted or stopped before the gapless append.</source>
-        <translation type="unfinished"></translation>
+        <translation>Výstupní proud se restartoval nebo zastavil před připojením bez mezery.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="423"/>
@@ -5014,12 +5048,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="459"/>
         <source>Appending the second JTTY message restarted or stopped playback.</source>
-        <translation type="unfinished"></translation>
+        <translation>Připojení druhé zprávy JTTY restartovalo nebo zastavilo přehrávání.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="491"/>
         <source>JTTY transmit segment %1 appeared out of order or outside its echo window (frame %2, window %3-%4).</source>
-        <translation type="unfinished"></translation>
+        <translation>Vysílací úsek JTTY %1 se objevil mimo pořadí nebo mimo své okno echa (rámec %2, okno %3-%4).</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="507"/>
@@ -5059,32 +5093,32 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="607"/>
         <source>The accepted-request set did not contain exactly both submitted messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>Množina přijatých požadavků neobsahovala přesně obě odeslané zprávy.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="612"/>
         <source>JTTY text requests were not accepted in submission order.</source>
-        <translation type="unfinished"></translation>
+        <translation>Textové požadavky JTTY nebyly přijaty v pořadí odeslání.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="617"/>
         <source>The completed-request set did not contain exactly both submitted messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>Množina dokončených požadavků neobsahovala přesně obě odeslané zprávy.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="622"/>
         <source>JTTY text requests did not complete in FIFO order.</source>
-        <translation type="unfinished"></translation>
+        <translation>Textové požadavky JTTY nebyly dokončeny v pořadí FIFO.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="628"/>
         <source>The output stream lifecycle was not one start, one drain, and one stop.</source>
-        <translation type="unfinished"></translation>
+        <translation>Životní cyklus výstupního proudu nebyl jeden start, jedno vyprázdnění a jedno zastavení.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="633"/>
         <source>The captured JTTY session contains an unexpected internal audio gap.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zaznamenané sezení JTTY obsahuje neočekávanou vnitřní mezeru ve zvuku.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="642"/>
@@ -5104,47 +5138,47 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="697"/>
         <source>Mode control %1 was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ovládací prvek režimu %1 nebyl nalezen.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="702"/>
         <source>Mode control %1 was unexpectedly %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ovládací prvek režimu %1 byl neočekávaně %2.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="703"/>
         <source>enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>zapnuto</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="703"/>
         <source>disabled</source>
-        <translation type="unfinished"></translation>
+        <translation>vypnuto</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="715"/>
         <source>The JTTY capture file was not created or is empty: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Soubor záznamu JTTY nebyl vytvořen nebo je prázdný: %1</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="723"/>
         <source>Unable to reopen JTTY capture %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Nelze znovu otevřít záznam JTTY %1: %2</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="734"/>
         <source>The JTTY capture is not 48 kHz mono signed 16-bit little-endian PCM.</source>
-        <translation type="unfinished"></translation>
+        <translation>Záznam JTTY není 48 kHz mono, 16bitový PCM se znaménkem little-endian.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="744"/>
         <source>The JTTY capture has an invalid PCM extent: file frames=%1, expected audio frames=%2, reported frames=%3.</source>
-        <translation type="unfinished"></translation>
+        <translation>Záznam JTTY má neplatný rozsah PCM: rámce souboru=%1, očekávané zvukové rámce=%2, hlášené rámce=%3.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="792"/>
         <source>Unexpected modal window: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Neočekávané modální okno: %1</translation>
     </message>
 </context>
 <context>
@@ -5152,7 +5186,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="97"/>
         <source>Timed out after 110 seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>Časový limit vypršel po 110 sekundách.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="98"/>
@@ -5162,12 +5196,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="127"/>
         <source>JTTY post-input checks did not advance for 20 seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kontroly JTTY po vstupu nepostoupily 20 sekund.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="135"/>
         <source>Decoder backend restarted after FT8 publication.</source>
-        <translation type="unfinished"></translation>
+        <translation>Backend dekodéru se restartoval po publikaci FT8.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="142"/>
@@ -5177,12 +5211,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="146"/>
         <source>Unexpected decoder cycle %1 after FT8 publication %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Neočekávaný cyklus dekodéru %1 po publikaci FT8 %2.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="153"/>
         <source>Decoder backend failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Backend dekodéru selhal: %1</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="189"/>
@@ -5192,7 +5226,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="215"/>
         <source>Submitted FT8 completion mismatch: cycle=%1 expected=%2 count=%3 rollover=%4.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nesoulad dokončení odeslaného FT8: cycle=%1 expected=%2 count=%3 rollover=%4.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="298"/>
@@ -5202,47 +5236,47 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="306"/>
         <source>Submitted FT8 rollover rejected epoch=%1 range=[%2,%3).</source>
-        <translation type="unfinished"></translation>
+        <translation>Přechod periody odeslaného FT8 odmítnut, epoch=%1 range=[%2,%3).</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="316"/>
         <source>Submitted FT8 rollover mismatch: epoch=%1 expected_epoch=%2 range=[%3,%4) expected_start=%5 generation=%6.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nesoulad přechodu periody odeslaného FT8: epoch=%1 expected_epoch=%2 range=[%3,%4) expected_start=%5 generation=%6.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="340"/>
         <source>JTTY fixture did not begin at its boundary-crossing capture offset.</source>
-        <translation type="unfinished"></translation>
+        <translation>Testovací data JTTY nezačala na svém posunu záznamu přes hranici.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="373"/>
         <source>Synthetic audio source failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Syntetický zdroj zvuku selhal: %1</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="381"/>
         <source>FT8 rollover requires one final publication outside receive DSP.</source>
-        <translation type="unfinished"></translation>
+        <translation>Přechod periody FT8 vyžaduje jednu konečnou publikaci mimo přijímací DSP.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="390"/>
         <source>FT8 final invocation has no committed decoder publication.</source>
-        <translation type="unfinished"></translation>
+        <translation>Poslední volání FT8 nemá potvrzenou publikaci dekodéru.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="413"/>
         <source>Unable to queue the FT8 rollover prefix.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nelze zařadit začátek přechodu periody FT8.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="422"/>
         <source>Timed out awaiting FT8 rollover: generation=%1 previous_epoch=%2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Časový limit vypršel při čekání na přechod periody FT8: generation=%1 previous_epoch=%2.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="447"/>
         <source>FT8 rollover did not preserve active publication: epoch=%1 accepted=%2 end=%3 rejected=%4 generation=%5 active=%6.</source>
-        <translation type="unfinished"></translation>
+        <translation>Přechod periody FT8 nezachoval aktivní publikaci: epoch=%1 accepted=%2 end=%3 rejected=%4 generation=%5 active=%6.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="472"/>
@@ -5287,42 +5321,42 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="661"/>
         <source>Unable to open expected decode file %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Nelze otevřít očekávaný soubor dekódování %1: %2</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="676"/>
         <source>Expected decode file %1 contains no messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>Očekávaný soubor dekódování %1 neobsahuje žádné zprávy.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="687"/>
         <source>Unable to open expected JTTY text file %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Nelze otevřít očekávaný textový soubor JTTY %1: %2</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="701"/>
         <source>Expected JTTY text file %1 contains no messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>Očekávaný textový soubor JTTY %1 neobsahuje žádné zprávy.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="766"/>
         <source>A required FT8 decoder or monitoring GUI control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Požadovaný ovládací prvek GUI dekodéru FT8 nebo monitorování nebyl nalezen.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="784"/>
         <source>Unable to configure the %1-%2 Hz waterfall decode range.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nelze nastavit rozsah dekódování vodopádu %1-%2 Hz.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="791"/>
         <source>Unable to prepare the complete FT8 fixture decode.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nelze připravit úplné dekódování testovacích dat FT8.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="805"/>
         <source>Unable to configure the FT8 multithreaded decoder as requested.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nelze nastavit vícevláknový dekodér FT8 podle požadavku.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="815"/>
@@ -5337,47 +5371,47 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="832"/>
         <source>Monitor did not enter the active state.</source>
-        <translation type="unfinished"></translation>
+        <translation>Monitor nepřešel do aktivního stavu.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="837"/>
         <source>Synthetic input unexpectedly selected the disk-data path.</source>
-        <translation type="unfinished"></translation>
+        <translation>Syntetický vstup neočekávaně zvolil cestu dat z disku.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="845"/>
         <source>Unable to arm the synthetic audio source.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nelze připravit syntetický zdroj zvuku.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="878"/>
         <source>A required JTTY mode, monitoring, or decode display control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Požadovaný ovládací prvek režimu JTTY, monitorování nebo zobrazení dekódování nebyl nalezen.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="890"/>
         <source>The JTTY GUI action did not select JTTY mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>Akce GUI JTTY nezvolila režim JTTY.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="896"/>
         <source>Monitor did not enter the active state for JTTY.</source>
-        <translation type="unfinished"></translation>
+        <translation>Monitor nepřešel do aktivního stavu pro JTTY.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="901"/>
         <source>Synthetic JTTY input unexpectedly selected the disk-data path.</source>
-        <translation type="unfinished"></translation>
+        <translation>Syntetický vstup JTTY neočekávaně zvolil cestu dat z disku.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="910"/>
         <source>JTTY recording or logging controls were not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ovládací prvky záznamu nebo zápisu JTTY nebyly nalezeny.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="919"/>
         <source>JTTY recording validation requires a save directory inside the isolated test data directory: save=%1 data=%2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ověření záznamu JTTY vyžaduje adresář pro ukládání uvnitř izolovaného adresáře testovacích dat: save=%1 data=%2.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="938"/>
@@ -5388,12 +5422,12 @@ Error: %2 - %3</source>
         <location filename="../LiveAudioTestController.cpp" line="954"/>
         <location filename="../LiveAudioTestController.cpp" line="1350"/>
         <source>JTTY display options were not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Možnosti zobrazení JTTY nebyly nalezeny.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="965"/>
         <source>Unable to arm the synthetic JTTY audio source.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nelze připravit syntetický zdroj zvuku JTTY.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1008"/>
@@ -5403,52 +5437,52 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1015"/>
         <source>The expected early standard and final configured MTD decoder invocations were not both observed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nebyla pozorována obě očekávaná volání dekodéru MTD, časné standardní a konečné nastavené.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1021"/>
         <source>The configured MTD invocation produced no decoder output.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nastavené volání MTD nevytvořilo žádný výstup dekodéru.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1047"/>
         <source>live MTD missing: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>chybí v živém MTD: %1</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1052"/>
         <source>processed missing: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>chybí ve zpracovaném: %1</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1057"/>
         <source>display missing: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>chybí v zobrazení: %1</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1064"/>
         <source>Reference-message validation failed: %1; live MTD output: %2; processed output: %3</source>
-        <translation type="unfinished"></translation>
+        <translation>Ověření referenční zprávy selhalo: %1; živý výstup MTD: %2; zpracovaný výstup: %3</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1073"/>
         <source>Decoder messages were processed but none reached the GUI display path.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zprávy dekodéru byly zpracovány, ale žádná nedorazila do cesty zobrazení GUI.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1159"/>
         <source>The expected JTTY messages did not reach both panes in FIFO order.</source>
-        <translation type="unfinished"></translation>
+        <translation>Očekávané zprávy JTTY nedorazily do obou panelů v pořadí FIFO.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1165"/>
         <source>The expected JTTY message reached both panes without an observed growing prefix.</source>
-        <translation type="unfinished"></translation>
+        <translation>Očekávaná zpráva JTTY dorazila do obou panelů bez pozorovaného rostoucího začátku.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1173"/>
         <source>A JTTY message appeared more than once across the receive boundary.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zpráva JTTY se objevila víc než jednou přes hranici příjmu.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1178"/>
@@ -5459,32 +5493,32 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1183"/>
         <source>JTTY timestamps do not match the six-digit UTC column.</source>
-        <translation type="unfinished"></translation>
+        <translation>Časové značky JTTY neodpovídají šestimístnému sloupci UTC.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1194"/>
         <source>A growing JTTY message changed display lines across the receive boundary.</source>
-        <translation type="unfinished"></translation>
+        <translation>Rostoucí zpráva JTTY změnila řádky zobrazení přes hranici příjmu.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1202"/>
         <source>The JTTY fixture did not cross the artificial receive boundary.</source>
-        <translation type="unfinished"></translation>
+        <translation>Testovací data JTTY nepřekročila umělou hranici příjmu.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1208"/>
         <source>JTTY still displays a cyclic progress indicator during reception.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY během příjmu stále zobrazuje cyklický ukazatel průběhu.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1213"/>
         <source>JTTY live reception did not create a readable ALL.TXT.</source>
-        <translation type="unfinished"></translation>
+        <translation>Živý příjem JTTY nevytvořil čitelný ALL.TXT.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1220"/>
         <source>JTTY live reception did not log each expected message exactly once.</source>
-        <translation type="unfinished"></translation>
+        <translation>Živý příjem JTTY nezapsal každou očekávanou zprávu přesně jednou.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1242"/>
@@ -5494,92 +5528,92 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1252"/>
         <source>JTTY historical review is not available after live reception.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zpětné prohlížení JTTY není po živém příjmu dostupné.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1267"/>
         <source>The status progress control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ovládací prvek průběhu ve stavovém řádku nebyl nalezen.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1280"/>
         <source>Historical JTTY review did not preserve live history in a separate review group.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zpětné prohlížení JTTY nezachovalo živou historii v samostatné skupině.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1288"/>
         <source>Historical JTTY review altered live message identity or produced duplicate review text.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zpětné prohlížení JTTY změnilo identitu živé zprávy nebo vytvořilo duplicitní text.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1294"/>
         <source>Historical JTTY review changed ALL.TXT.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zpětné prohlížení JTTY změnilo ALL.TXT.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1299"/>
         <source>JTTY monitoring cannot be stopped after historical review.</source>
-        <translation type="unfinished"></translation>
+        <translation>Monitorování JTTY nelze po zpětném prohlížení zastavit.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1317"/>
         <source>Stopped JTTY reception did not retain its stopped status and hidden progress indicator.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zastavený příjem JTTY nezachoval stav zastavení a skrytý ukazatel průběhu.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1333"/>
         <source>Unable to decode the isolated JTTY recording.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nelze dekódovat izolovaný záznam JTTY.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1339"/>
         <source>Cannot read JTTY replay log.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nelze přečíst log přehrávání JTTY.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1345"/>
         <source>Automatic JTTY WAV decoding did not log each message exactly once.</source>
-        <translation type="unfinished"></translation>
+        <translation>Automatické dekódování WAV JTTY nezapsalo každou zprávu přesně jednou.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1359"/>
         <source>Lowercase did not immediately refresh live, reviewed, and WAV JTTY history.</source>
-        <translation type="unfinished"></translation>
+        <translation>Malá písmena okamžitě neobnovila živou, prohlíženou a WAV historii JTTY.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1367"/>
         <source>Refreshing JTTY display options changed message history or ALL.TXT.</source>
-        <translation type="unfinished"></translation>
+        <translation>Obnovení možností zobrazení JTTY změnilo historii zpráv nebo ALL.TXT.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1373"/>
         <source>Cannot prepare the isolated fixture for the timed-mode UI check.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nelze připravit izolovaná testovací data pro kontrolu UI časovaného režimu.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1383"/>
         <source>JTTY review is unavailable for cancellation validation.</source>
-        <translation type="unfinished"></translation>
+        <translation>Prohlížení JTTY není dostupné pro ověření zrušení.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1388"/>
         <source>JTTY review did not start before mode-switch cancellation.</source>
-        <translation type="unfinished"></translation>
+        <translation>Prohlížení JTTY nezačalo před zrušením přepnutím režimu.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1397"/>
         <source>Switching modes did not cancel JTTY review and clear its Decode state.</source>
-        <translation type="unfinished"></translation>
+        <translation>Přepnutí režimu nezrušilo prohlížení JTTY a nevymazalo jeho stav Dekódovat.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1403"/>
         <source>Switching from JTTY to FT8 did not restore timed-mode progress.</source>
-        <translation type="unfinished"></translation>
+        <translation>Přepnutí z JTTY na FT8 neobnovilo průběh časovaného režimu.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1505"/>
         <source>Unexpected modal window: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Neočekávané modální okno: %1</translation>
     </message>
 </context>
 <context>
@@ -5587,73 +5621,73 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/logqso.ui" line="28"/>
         <source>Click OK to confirm the following QSO:</source>
-        <translation type="unfinished"></translation>
+        <translation>Klikněte na OK pro potvrzení následujícího QSO:</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="44"/>
         <source>Call</source>
-        <translation type="unfinished"></translation>
+        <translation>Značka</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="69"/>
         <source>Start</source>
-        <translation type="unfinished"></translation>
+        <translation>Začátek</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="88"/>
         <location filename="../widgets/logqso.ui" line="126"/>
         <source>dd/MM/yyyy HH:mm:ss</source>
-        <translation type="unfinished"></translation>
+        <translation>dd.MM.yyyy HH:mm:ss</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="107"/>
         <source>End</source>
-        <translation type="unfinished"></translation>
+        <translation>Konec</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="149"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Režim</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="181"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Pásmo</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="213"/>
         <source>Rpt Sent</source>
-        <translation type="unfinished"></translation>
+        <translation>Odesl. report</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="245"/>
         <source>Rpt Rcvd</source>
-        <translation type="unfinished"></translation>
+        <translation>Přij. report</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="277"/>
         <source>Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Lokátor</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="312"/>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>Jméno</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="338"/>
         <source>Tx power</source>
-        <translation type="unfinished"></translation>
+        <translation>Výkon Tx</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="354"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Add comment to the comments list.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Přidat komentář do seznamu komentářů.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="357"/>
         <source>Add</source>
-        <translation type="unfinished"></translation>
+        <translation>Přidat</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="370"/>
@@ -5663,259 +5697,259 @@ Error: %2 - %3</source>
         <location filename="../widgets/logqso.ui" line="545"/>
         <location filename="../widgets/logqso.ui" line="562"/>
         <source>Retain</source>
-        <translation type="unfinished"></translation>
+        <translation>Ponechat</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="392"/>
         <source>Comments</source>
-        <translation type="unfinished"></translation>
+        <translation>Komentáře</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="404"/>
         <source>Operator</source>
-        <translation type="unfinished"></translation>
+        <translation>Operátor</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="414"/>
         <source>Exch sent</source>
-        <translation type="unfinished"></translation>
+        <translation>Odesl. výměna</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="452"/>
         <source>Rcvd</source>
-        <translation type="unfinished"></translation>
+        <translation>Přij.</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="504"/>
         <source>Prop Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Způsob šíření</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="514"/>
         <location filename="../widgets/logqso.cpp" line="52"/>
         <source>Satellite</source>
-        <translation type="unfinished"></translation>
+        <translation>Satelit</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="538"/>
         <source>Sat Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Režim satelitu</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="555"/>
         <source>RX Frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Frekvence RX</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="37"/>
         <source>Aircraft scatter</source>
-        <translation type="unfinished"></translation>
+        <translation>Odraz od letadel</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="38"/>
         <source>Aurora-E</source>
-        <translation type="unfinished"></translation>
+        <translation>Aurorální E</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="39"/>
         <source>Aurora</source>
-        <translation type="unfinished"></translation>
+        <translation>Polární záře</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="40"/>
         <source>Back scatter</source>
-        <translation type="unfinished"></translation>
+        <translation>Zpětný rozptyl</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="41"/>
         <source>Echolink</source>
-        <translation type="unfinished"></translation>
+        <translation>Echolink</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="42"/>
         <source>Earth-moon-earth</source>
-        <translation type="unfinished"></translation>
+        <translation>Země-Měsíc-Země</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="43"/>
         <source>Sporadic E</source>
-        <translation type="unfinished"></translation>
+        <translation>Sporadická E</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="44"/>
         <source>F2 Reflection</source>
-        <translation type="unfinished"></translation>
+        <translation>Odraz od F2</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="45"/>
         <source>Field aligned irregularities</source>
-        <translation type="unfinished"></translation>
+        <translation>Nepravidelnosti orientované podél pole (FAI)</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="46"/>
         <source>Internet-assisted</source>
-        <translation type="unfinished"></translation>
+        <translation>S pomocí internetu</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="47"/>
         <source>Ionoscatter</source>
-        <translation type="unfinished"></translation>
+        <translation>Ionosférický rozptyl</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="48"/>
         <source>IRLP</source>
-        <translation type="unfinished"></translation>
+        <translation>IRLP</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="49"/>
         <source>Meteor scatter</source>
-        <translation type="unfinished"></translation>
+        <translation>Meteor scatter</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="50"/>
         <source>Non-satellite repeater or transponder</source>
-        <translation type="unfinished"></translation>
+        <translation>Nesatelitní převáděč nebo transpondér</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="51"/>
         <source>Rain scatter</source>
-        <translation type="unfinished"></translation>
+        <translation>Rozptyl na dešti</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="53"/>
         <source>Trans-equatorial</source>
-        <translation type="unfinished"></translation>
+        <translation>Transekvatoriální šíření</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="54"/>
         <source>Tropospheric ducting</source>
-        <translation type="unfinished"></translation>
+        <translation>Troposférický dukt</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="64"/>
         <source>A</source>
-        <translation type="unfinished"></translation>
+        <translation>A</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="65"/>
         <source>B</source>
-        <translation type="unfinished"></translation>
+        <translation>B</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="66"/>
         <source>BS</source>
-        <translation type="unfinished"></translation>
+        <translation>BS</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="67"/>
         <source>JA</source>
-        <translation type="unfinished"></translation>
+        <translation>JA</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="68"/>
         <source>JD</source>
-        <translation type="unfinished"></translation>
+        <translation>JD</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="69"/>
         <source>K</source>
-        <translation type="unfinished"></translation>
+        <translation>K</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="70"/>
         <source>KA</source>
-        <translation type="unfinished"></translation>
+        <translation>KA</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="71"/>
         <source>KT</source>
-        <translation type="unfinished"></translation>
+        <translation>KT</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="72"/>
         <source>L</source>
-        <translation type="unfinished"></translation>
+        <translation>L</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="73"/>
         <source>LS</source>
-        <translation type="unfinished"></translation>
+        <translation>LS</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="74"/>
         <source>LU</source>
-        <translation type="unfinished"></translation>
+        <translation>LU</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="75"/>
         <source>LX</source>
-        <translation type="unfinished"></translation>
+        <translation>LX</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="76"/>
         <source>S</source>
-        <translation type="unfinished"></translation>
+        <translation>S</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="77"/>
         <source>SX</source>
-        <translation type="unfinished"></translation>
+        <translation>SX</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="78"/>
         <source>T</source>
-        <translation type="unfinished"></translation>
+        <translation>T</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="79"/>
         <source>US</source>
-        <translation type="unfinished"></translation>
+        <translation>US</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="80"/>
         <source>UV</source>
-        <translation type="unfinished"></translation>
+        <translation>UV</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="81"/>
         <source>VS</source>
-        <translation type="unfinished"></translation>
+        <translation>VS</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="82"/>
         <source>VU</source>
-        <translation type="unfinished"></translation>
+        <translation>VU</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="473"/>
         <location filename="../widgets/logqso.cpp" line="481"/>
         <source>Invalid QSO Data</source>
-        <translation type="unfinished"></translation>
+        <translation>Neplatná data QSO</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="474"/>
         <source>Check exchange sent and received</source>
-        <translation type="unfinished"></translation>
+        <translation>Zkontrolujte odeslanou a přijatou výměnu</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="482"/>
         <source>Check all fields</source>
-        <translation type="unfinished"></translation>
+        <translation>Zkontrolujte všechna pole</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="513"/>
         <source>Log file error</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba souboru logu</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="514"/>
         <source>Cannot open &quot;%1&quot; for append</source>
-        <translation type="unfinished"></translation>
+        <translation>Nelze otevřít "%1" pro připojení</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="515"/>
         <source>Error: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba: %1</translation>
     </message>
 </context>
 <context>
@@ -5928,12 +5962,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="46"/>
         <source>Band Activity decode pane title</source>
-        <translation type="unfinished"></translation>
+        <translation>Nadpis panelu dekódování Aktivita pásma</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="49"/>
         <source>Title for the Band Activity decoded messages pane.</source>
-        <translation type="unfinished"></translation>
+        <translation>Titulek panelu dekódovaných zpráv Aktivita pásma.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="52"/>
@@ -5946,44 +5980,44 @@ Error: %2 - %3</source>
         <location filename="../widgets/mainwindow_modes.cpp" line="679"/>
         <location filename="../widgets/mainwindow_modes.cpp" line="915"/>
         <source>Band Activity</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktivita pásma</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="138"/>
         <source>Band Activity decoded messages headings</source>
-        <translation type="unfinished"></translation>
+        <translation>Záhlaví dekódovaných zpráv Aktivita pásma</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="141"/>
         <location filename="../widgets/mainwindow.ui" line="296"/>
         <source>Columns: UTC dB DT Freq Message.</source>
-        <translation type="unfinished"></translation>
+        <translation>Sloupce: UTC dB DT Frekv. Zpráva.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="147"/>
         <location filename="../widgets/mainwindow.ui" line="302"/>
         <source>UTC           dB            DT           Freq          Dr </source>
-        <translation type="unfinished"></translation>
+        <translation>UTC           dB            DT           Frek          Dr </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="160"/>
         <source>Band Activity decoded messages</source>
-        <translation type="unfinished"></translation>
+        <translation>Dekódované zprávy Aktivita pásma</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="163"/>
         <source>Decoded messages in the Band Activity pane. Columns: UTC dB DT Freq Message.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dekódované zprávy v panelu Aktivita pásma. Sloupce: UTC dB DT Frekv. Zpráva.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="201"/>
         <source>Rx Frequency decode pane title</source>
-        <translation type="unfinished"></translation>
+        <translation>Titulek panelu dekódování Frekvence Rx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="204"/>
         <source>Title for the Rx Frequency decoded messages pane.</source>
-        <translation type="unfinished"></translation>
+        <translation>Titulek panelu dekódovaných zpráv Frekvence Rx.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="207"/>
@@ -5995,32 +6029,32 @@ Error: %2 - %3</source>
         <location filename="../widgets/mainwindow_modes.cpp" line="679"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5191"/>
         <source>Rx Frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Frekvence Rx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="293"/>
         <source>Rx Frequency decoded messages headings</source>
-        <translation type="unfinished"></translation>
+        <translation>Záhlaví dekódovaných zpráv Frekvence Rx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="318"/>
         <source>Rx Frequency decoded messages</source>
-        <translation type="unfinished"></translation>
+        <translation>Dekódované zprávy Frekvence Rx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="321"/>
         <source>Decoded messages in the Rx Frequency pane. Columns: UTC dB DT Freq Message.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dekódované zprávy v panelu Frekvence Rx. Sloupce: UTC dB DT Frekv. Zpráva.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="343"/>
         <source>Check to display received messages in lower case.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zaškrtněte pro zobrazení přijatých zpráv malými písmeny.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="346"/>
         <source>  Lower case</source>
-        <translation type="unfinished"></translation>
+        <translation>  Malá písmena</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="390"/>
@@ -6030,7 +6064,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="412"/>
         <source>Callsign being worked (the same as DX Call). F10 jumps here; double-click a callsign in a decode pane to fill it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Značka protistanice (stejná jako DX Call). F10 sem skočí; dvojklikem na značku v panelu dekódování ji vyplníte.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="435"/>
@@ -6040,7 +6074,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="451"/>
         <source>Exchange sent to this station, saved in the log. Filled in from the serial number or the contest exchange; edit it if needed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Výměna odeslaná této stanici, uložená v logu. Vyplní se z pořadového čísla nebo ze závodní výměny; v případě potřeby ji upravte.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="474"/>
@@ -6050,17 +6084,17 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="490"/>
         <source>Exchange received from this station, saved in the log. Shift+double-click a word in a decode pane to add it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Výměna přijatá od této stanice, uložená v logu. Shift+dvojklikem na slovo v panelu dekódování ji přidáte.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="537"/>
         <source>15</source>
-        <translation type="unfinished"></translation>
+        <translation>15</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="553"/>
         <source>17</source>
-        <translation type="unfinished"></translation>
+        <translation>17</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="569"/>
@@ -6075,7 +6109,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="582"/>
         <source>23</source>
-        <translation type="unfinished"></translation>
+        <translation>23</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="611"/>
@@ -6095,33 +6129,33 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="637"/>
         <source>33</source>
-        <translation type="unfinished"></translation>
+        <translation>33</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="650"/>
         <location filename="../widgets/mainwindow.ui" line="802"/>
         <source>70</source>
-        <translation type="unfinished"></translation>
+        <translation>70</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="666"/>
         <source>80</source>
-        <translation type="unfinished"></translation>
+        <translation>80</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="679"/>
         <source>10G</source>
-        <translation type="unfinished"></translation>
+        <translation>10G</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="695"/>
         <source>40</source>
-        <translation type="unfinished"></translation>
+        <translation>40</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="708"/>
         <source>60</source>
-        <translation type="unfinished"></translation>
+        <translation>60</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="721"/>
@@ -6131,12 +6165,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="734"/>
         <source>13</source>
-        <translation type="unfinished"></translation>
+        <translation>13</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="747"/>
         <source>24G</source>
-        <translation type="unfinished"></translation>
+        <translation>24G</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="760"/>
@@ -6153,27 +6187,27 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="786"/>
         <source>1.25</source>
-        <translation type="unfinished"></translation>
+        <translation>1.25</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="818"/>
         <source>30</source>
-        <translation type="unfinished"></translation>
+        <translation>30</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="831"/>
         <source>160</source>
-        <translation type="unfinished"></translation>
+        <translation>160</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="847"/>
         <source>20</source>
-        <translation type="unfinished"></translation>
+        <translation>20</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="860"/>
         <source>5G</source>
-        <translation type="unfinished"></translation>
+        <translation>5G</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="873"/>
@@ -6191,77 +6225,77 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="922"/>
         <source>Enter this QSO in log</source>
-        <translation type="unfinished"></translation>
+        <translation>Zapsat toto QSO do logu</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="925"/>
         <source>Log &amp;QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>Zapsat &amp;QSO</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="938"/>
         <source>Stop monitoring</source>
-        <translation type="unfinished"></translation>
+        <translation>Zastavit monitorování</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="941"/>
         <source>&amp;Stop</source>
-        <translation type="unfinished"></translation>
+        <translation>St&amp;op</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="954"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle monitoring On/Off. &lt;br&gt;Yellow when saving .wav files.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zapnout/vypnout monitorování. &lt;br&gt;Žlutá při ukládání souborů .wav.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="968"/>
         <source>&amp;Monitor</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Monitor</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="990"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Erase right window. Double-click to erase both windows.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Vymazat pravé okno. Dvojklikem vymažete obě okna.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="993"/>
         <source>Erase right window. Double-click to erase both windows.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vymazat pravé okno. Dvojklikem vymažete obě okna.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="996"/>
         <source>&amp;Erase</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Vymazat</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1012"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Clear the accumulating message average.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Vymazat průběžný průměr zpráv.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1015"/>
         <source>Clear the accumulating message average.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vymazat průběžný průměr zpráv.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1018"/>
         <source>Clear Avg</source>
-        <translation type="unfinished"></translation>
+        <translation>Smazat průměr</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1025"/>
         <source>Avg </source>
-        <translation type="unfinished"></translation>
+        <translation>Prům. </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1050"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Decode most recent Rx period at QSO Frequency&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Dekódovat poslední periodu Rx na frekvenci QSO&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1053"/>
         <source>Decode most recent Rx period at QSO Frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Dekódovat poslední periodu Rx na frekvenci QSO</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1067"/>
@@ -6272,141 +6306,141 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1086"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle Auto-Tx On/Off&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zapnout/vypnout Auto-Tx&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1089"/>
         <source>Toggle Auto-Tx On/Off</source>
-        <translation type="unfinished"></translation>
+        <translation>Zapnout/vypnout Auto-Tx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1103"/>
         <source>E&amp;nable Tx</source>
-        <translation type="unfinished"></translation>
+        <translation>Povolit &amp;Tx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1119"/>
         <source>Stop transmitting immediately</source>
-        <translation type="unfinished"></translation>
+        <translation>Okamžitě zastavit vysílání</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1122"/>
         <source>&amp;Halt Tx</source>
-        <translation type="unfinished"></translation>
+        <translation>Z&amp;astavit Tx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1138"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle a pure Tx tone On/Off &lt;br&gt;Right-click to tune rig&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zapnout/vypnout čistý tón Tx &lt;br&gt;Pravým kliknutím naladíte rádio&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1141"/>
         <source>Toggle a pure Tx tone On/Off</source>
-        <translation type="unfinished"></translation>
+        <translation>Zapnout/vypnout čistý tón Tx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1155"/>
         <source>&amp;Tune</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Ladění</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1165"/>
         <location filename="../widgets/mainwindow.cpp" line="13122"/>
         <source>Menus</source>
-        <translation type="unfinished"></translation>
+        <translation>Nabídky</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1223"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle Wait &amp;amp; Call On/Off. Right-click to clear the DX Call box.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zapnout/vypnout Wait &amp;amp; Call. Pravým kliknutím vymažete pole DX Call.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1226"/>
         <source>DX Call</source>
-        <translation type="unfinished"></translation>
+        <translation>DX Call</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1236"/>
         <source>Locator of station to be worked</source>
-        <translation type="unfinished"></translation>
+        <translation>Lokátor stanice, se kterou se má pracovat</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1255"/>
         <source>DX Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>DX Grid</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1274"/>
         <source>Callsign of station to be worked</source>
-        <translation type="unfinished"></translation>
+        <translation>Značka stanice, se kterou se má pracovat</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1298"/>
         <source>Az: 251     16553 km</source>
-        <translation type="unfinished"></translation>
+        <translation>Az: 251     16553 km</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1325"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Search for callsign in database. &lt;br&gt;Right-click searches for callsign on QRZ.com.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Vyhledat značku v databázi. &lt;br&gt;Pravé kliknutí vyhledá značku na QRZ.com.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1328"/>
         <source>&amp;Lookup</source>
-        <translation type="unfinished"></translation>
+        <translation>Vy&amp;hledat</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1344"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Add callsign and locator to database. &lt;br&gt;Right-click searches for callsign on hamqth.com.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Přidat značku a lokátor do databáze. &lt;br&gt;Pravé kliknutí vyhledá značku na hamqth.com.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1347"/>
         <source>Add</source>
-        <translation type="unfinished"></translation>
+        <translation>Přidat</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1363"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Put callsign on the Ignore List.&lt;br&gt;Right-click searches for callsign on qrzcq.com.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Přidat značku do seznamu ignorovaných.&lt;br&gt;Pravé kliknutí vyhledá značku na qrzcq.com.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1366"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11561"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12875"/>
         <source>Ignore</source>
-        <translation type="unfinished"></translation>
+        <translation>Ignorovat</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1378"/>
         <source>Adjust transmit drive level</source>
-        <translation type="unfinished"></translation>
+        <translation>Nastavit úroveň vysílacího buzení</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1400"/>
         <source>Pwr</source>
-        <translation type="unfinished"></translation>
+        <translation>Výkon</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1430"/>
         <location filename="../widgets/mainwindow.ui" line="4480"/>
         <source>  %</source>
-        <translation type="unfinished"></translation>
+        <translation>  %</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1433"/>
         <source>NB  </source>
-        <translation type="unfinished"></translation>
+        <translation>NB  </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1469"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;30dB recommended when only noise present&lt;br/&gt;Green when good&lt;br/&gt;Red when clipping may occur&lt;br/&gt;Yellow when too low&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;30dB doporučeno, je-li přítomen jen šum&lt;br/&gt;Zelená = dobré&lt;br/&gt;Červená = může dojít k přebuzení&lt;br/&gt;Žlutá = příliš nízké&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1472"/>
         <source>Rx Signal</source>
-        <translation type="unfinished"></translation>
+        <translation>Signál Rx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1475"/>
@@ -6414,102 +6448,108 @@ Error: %2 - %3</source>
 Green when good
 Red when clipping may occur
 Yellow when too low</source>
-        <translation type="unfinished"></translation>
+        <translation>30dB doporučeno, je-li přítomen jen šum
+Zelená = dobré
+Červená = může dojít k přebuzení
+Žlutá = příliš nízké</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1561"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Frequency to call CQ on in kHz above the current MHz&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Frekvence pro volání CQ v kHz nad aktuálními MHz&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1564"/>
         <source>Frequency to call CQ on in kHz above the current MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>Frekvence pro volání CQ v kHz nad aktuálními MHz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1567"/>
         <source>Tx CQ </source>
-        <translation type="unfinished"></translation>
+        <translation>Tx CQ </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1586"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this to call CQ on the &amp;quot;Tx CQ&amp;quot; frequency. Rx will be on the current frequency and the CQ message wiill include the current Rx frequency so callers know which frequency to reply on.&lt;/p&gt;&lt;p&gt;Not available to nonstandard callsign holders.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zaškrtněte, chcete-li volat CQ na frekvenci &amp;quot;Tx CQ&amp;quot;. Rx bude na aktuální frekvenci a zpráva CQ bude obsahovat aktuální frekvenci Rx, aby volající věděli, na které frekvenci odpovědět.&lt;/p&gt;&lt;p&gt;Není dostupné pro držitele nestandardních značek.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1589"/>
         <source>Check this to call CQ on the &quot;Tx CQ&quot; frequency. Rx will be on the current frequency and the CQ message wiill include the current Rx frequency so callers know which frequency to reply on.
 Not available to nonstandard callsign holders.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zaškrtněte, chcete-li volat CQ na frekvenci "Tx CQ". Rx bude na aktuální frekvenci a zpráva CQ bude obsahovat aktuální frekvenci Rx, aby volající věděli, na které frekvenci odpovědět.
+Není dostupné pro držitele nestandardních značek.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1600"/>
         <source>Decode other Hounds calling above 1000 Hz audio offset</source>
-        <translation type="unfinished"></translation>
+        <translation>Dekódovat ostatní Houndy volající nad zvukovým posunem 1000 Hz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1603"/>
         <source>Rx All Freqs</source>
-        <translation type="unfinished"></translation>
+        <translation>Rx všech frekv.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1626"/>
         <location filename="../widgets/SpecOpLabel.cpp" line="11"/>
         <source>Fox</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1636"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to monitor Sh messages.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zaškrtněte pro sledování zpráv Sh.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1639"/>
         <source>Check to monitor Sh messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zaškrtněte pro sledování zpráv Sh.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1642"/>
         <source>SWL</source>
-        <translation type="unfinished"></translation>
+        <translation>SWL</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1649"/>
         <source>After decoding finishes, select a new DXCC entity first, then a callsign not worked on this band. Arm before starting a QSO, with Wait &amp; Call and Wait &amp; Pounce inactive. Activating either cancels Best S+P; directed replies continue normally. Rx and Tx audio-frequency adjustments preserve arming. Configure selection in Settings &gt; Advanced &gt; Best S+P. Highlight colors, enabled rules, and rule order do not affect selection. Worked-before matching follows &apos;Highlight by Mode&apos; and &apos;Include extra WAE entities&apos; on Colors. Arming times out after two minutes.</source>
-        <translation type="unfinished"></translation>
+        <translation>Po dokončení dekódování vybere nejprve novou entitu DXCC, pak značku nenavázanou na tomto pásmu. Aktivujte před zahájením QSO, s neaktivními Wait &amp; Call a Wait &amp; Pounce. Aktivace kteréhokoli z nich Best S+P zruší; přímé odpovědi pokračují normálně. Úpravy zvukové frekvence Rx a Tx aktivaci zachovají. Výběr nastavíte v Nastavení &gt; Pokročilé &gt; Best S+P. Barvy zvýraznění, povolená pravidla a pořadí pravidel výběr neovlivňují. Porovnání již pracovaných se řídí volbami 'Zvýrazňovat podle módu' a 'Zahrnout další entity WAE' na kartě Barvy. Aktivace vyprší po dvou minutách.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1652"/>
         <location filename="../widgets/mainwindow.ui" line="1658"/>
         <source>Best S+P</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1655"/>
         <source>Best S+P is not armed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P není aktivní.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1668"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this to start recording calibration data.&lt;br/&gt;While measuring calibration correction is disabled.&lt;br/&gt;When not checked you can view the calibration results.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zaškrtněte pro zahájení záznamu kalibračních dat.&lt;br/&gt;Během měření je korekce kalibrace vypnuta.&lt;br/&gt;Když není zaškrtnuto, můžete si prohlédnout výsledky kalibrace.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1671"/>
         <source>Check this to start recording calibration data.
 While measuring calibration correction is disabled.
 When not checked you can view the calibration results.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zaškrtněte pro zahájení záznamu kalibračních dat.
+Během měření je korekce kalibrace vypnuta.
+Když není zaškrtnuto, můžete si prohlédnout výsledky kalibrace.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1676"/>
         <source>Measure</source>
-        <translation type="unfinished"></translation>
+        <translation>Měřit</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1683"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Calibration skips reference frequencies outside the range that the rig reports.&lt;br/&gt;Check this if your radio can tune outside that range, for example an SDR that uses another radio&apos;s model.&lt;br/&gt;Checking or clearing it restarts calibration at the first usable reference.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kalibrace přeskakuje referenční frekvence mimo rozsah, který hlásí rádio.&lt;br/&gt;Zaškrtněte, pokud vaše rádio umí ladit mimo tento rozsah, například SDR, které používá model jiného rádia.&lt;br/&gt;Zaškrtnutí nebo zrušení kalibraci restartuje od první použitelné reference.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1686"/>
@@ -6524,27 +6564,27 @@ When not checked you can view the calibration results.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1700"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to use short-format messages.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zaškrtněte pro použití zpráv v krátkém formátu.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1703"/>
         <source>Check to use short-format messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zaškrtněte pro použití zpráv v krátkém formátu.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1706"/>
         <source>Sh</source>
-        <translation type="unfinished"></translation>
+        <translation>Sh</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1713"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to enable JT9 fast modes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zaškrtněte pro povolení rychlých režimů JT9&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1716"/>
         <source>Check to enable JT9 fast modes</source>
-        <translation type="unfinished"></translation>
+        <translation>Zaškrtněte pro povolení rychlých režimů JT9</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1719"/>
@@ -6555,49 +6595,49 @@ When not checked you can view the calibration results.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1726"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to enable automatic sequencing of Tx messages based on received messages.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zaškrtněte pro povolení automatické sekvence zpráv Tx podle přijatých zpráv.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1729"/>
         <source>Check to enable automatic sequencing of Tx messages based on received messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zaškrtněte pro povolení automatické sekvence zpráv Tx podle přijatých zpráv.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1732"/>
         <source>Auto Seq</source>
-        <translation type="unfinished"></translation>
+        <translation>Auto Seq</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1739"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; to choose callers manually.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; to respond automatically to the first decoded reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; to respond automatically to the reply yielding most points in the ARRL International Digital Contest, or in general to the most distant station, if its message has a valid grid.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; to respond automatically to the strongest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; to respond automatically to the weakest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;When CQ or QRZ is pending, Enable Tx may be armed before or during a receive period. Only eligible direct callers decoded after it is armed in that period can replace the pending transmission; earlier callers are not retained.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zvolte &lt;span style=" font-weight:600;"&gt;CQ: Žádný&lt;/span&gt; pro ruční výběr volajících.&lt;/p&gt;&lt;p&gt;Zvolte &lt;span style=" font-weight:600;"&gt;CQ: První&lt;/span&gt; pro automatickou odpověď na první dekódovanou odpověď na vaše CQ.&lt;/p&gt;&lt;p&gt;Zvolte &lt;span style=" font-weight:600;"&gt;CQ: Max vzd.&lt;/span&gt; pro automatickou odpověď na odpověď, která přinese nejvíce bodů v ARRL International Digital Contest, nebo obecně na nejvzdálenější stanici, pokud její zpráva obsahuje platný lokátor.&lt;/p&gt;&lt;p&gt;Zvolte &lt;span style=" font-weight:600;"&gt;CQ: Max dB&lt;/span&gt; pro automatickou odpověď na nejsilnější stanici, která odpověděla na vaše CQ.&lt;/p&gt;&lt;p&gt;Zvolte &lt;span style=" font-weight:600;"&gt;CQ: Min dB&lt;/span&gt; pro automatickou odpověď na nejslabší stanici, která odpověděla na vaše CQ.&lt;/p&gt;&lt;p&gt;Když čeká CQ nebo QRZ, lze Povolit Tx zapnout před periodou příjmu nebo během ní. Čekající vysílání mohou nahradit jen způsobilí přímí volající dekódovaní v té periodě po zapnutí; dřívější volající se neuchovávají.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1758"/>
         <source>Check to generate &quot;@1250  (SEND MSGS)&quot; in Tx6.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zaškrtněte pro generování "@1250  (SEND MSGS)" v Tx6.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1761"/>
         <source>Tx6</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1775"/>
         <location filename="../widgets/mainwindow.ui" line="1778"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to Tx in even-numbered minutes or sequences, starting at 0; uncheck for odd sequences. Right-click to toggle the checkbox enabled/disabled. Fox and Hound modes lock the required sequence.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zaškrtněte pro vysílání v sudých minutách nebo sekvencích, počínaje 0; zrušte pro liché sekvence. Pravým kliknutím zaškrtávací pole povolíte/zakážete. Režimy Fox a Hound uzamknou požadovanou sekvenci.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1781"/>
         <source>Tx even/1st</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx sudé/1.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1788"/>
         <location filename="../widgets/mainwindow.ui" line="3803"/>
         <source>Audio Tx frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Zvuková frekvence Tx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1794"/>
@@ -6609,7 +6649,7 @@ When not checked you can view the calibration results.</source>
         <location filename="../widgets/mainwindow.ui" line="4439"/>
         <location filename="../widgets/mainwindow.ui" line="4750"/>
         <source>  Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>  Hz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1797"/>
@@ -6617,7 +6657,7 @@ When not checked you can view the calibration results.</source>
         <location filename="../widgets/mainwindow.ui" line="4395"/>
         <location filename="../widgets/mainwindow.cpp" line="2713"/>
         <source>Tx  </source>
-        <translation type="unfinished"></translation>
+        <translation>Tx  </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1833"/>
@@ -6625,19 +6665,19 @@ When not checked you can view the calibration results.</source>
         <location filename="../widgets/mainwindow.ui" line="3874"/>
         <location filename="../widgets/mainwindow.ui" line="3877"/>
         <source>Set Tx frequency to Rx Frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Nastavit frekvenci Tx na frekvenci Rx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1839"/>
         <location filename="../widgets/mainwindow.ui" line="3880"/>
         <source>▲</source>
-        <translation type="unfinished"></translation>
+        <translation>▲</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1852"/>
         <location filename="../widgets/mainwindow.ui" line="3834"/>
         <source>Frequency tolerance (Hz)</source>
-        <translation type="unfinished"></translation>
+        <translation>Tolerance frekvence (Hz)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1858"/>
@@ -6645,7 +6685,7 @@ When not checked you can view the calibration results.</source>
         <location filename="../widgets/mainwindow.ui" line="4442"/>
         <location filename="../widgets/mainwindow.cpp" line="2715"/>
         <source>F Tol  </source>
-        <translation type="unfinished"></translation>
+        <translation>F tol.  </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1892"/>
@@ -6653,19 +6693,19 @@ When not checked you can view the calibration results.</source>
         <location filename="../widgets/mainwindow.ui" line="3936"/>
         <location filename="../widgets/mainwindow.ui" line="3939"/>
         <source>Set Rx frequency to Tx Frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Nastavit frekvenci Rx na frekvenci Tx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1898"/>
         <location filename="../widgets/mainwindow.ui" line="3942"/>
         <source>▼</source>
-        <translation type="unfinished"></translation>
+        <translation>▼</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1907"/>
         <location filename="../widgets/mainwindow.ui" line="3893"/>
         <source>Audio Rx frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Zvuková frekvence Rx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1916"/>
@@ -6673,178 +6713,178 @@ When not checked you can view the calibration results.</source>
         <location filename="../widgets/mainwindow.ui" line="4417"/>
         <location filename="../widgets/mainwindow.cpp" line="2717"/>
         <source>Rx  </source>
-        <translation type="unfinished"></translation>
+        <translation>Rx  </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1932"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Signal report: Signal-to-noise ratio in 2500 Hz reference bandwidth (dB).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Report signálu: poměr signál/šum v referenční šířce pásma 2500 Hz (dB).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1935"/>
         <source>Signal report: Signal-to-noise ratio in 2500 Hz reference bandwidth (dB).</source>
-        <translation type="unfinished"></translation>
+        <translation>Report signálu: poměr signálu k šumu v referenční šířce pásma 2500 Hz (dB).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1941"/>
         <location filename="../widgets/mainwindow.cpp" line="2719"/>
         <source> Report </source>
-        <translation type="unfinished"></translation>
+        <translation> Report </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1957"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tx/Rx or Frequency calibration sequence length&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Délka sekvence Tx/Rx nebo kalibrace frekvence&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1960"/>
         <source>Tx/Rx or Frequency calibration sequence length</source>
-        <translation type="unfinished"></translation>
+        <translation>Délka sekvence Tx/Rx nebo kalibrace frekvence</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1966"/>
         <location filename="../widgets/mainwindow.ui" line="4496"/>
         <source>  s</source>
-        <translation type="unfinished"></translation>
+        <translation>  s</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1969"/>
         <location filename="../widgets/mainwindow.ui" line="4499"/>
         <location filename="../widgets/mainwindow.cpp" line="2721"/>
         <source>T/R  </source>
-        <translation type="unfinished"></translation>
+        <translation>T/R  </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2013"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 15 s and Submode C.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Přepnout na T/R 15 s a submód C.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2016"/>
         <source>15C</source>
-        <translation type="unfinished"></translation>
+        <translation>15C</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2029"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 15 s and Submode A.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Přepnout na T/R 15 s a submód A.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2032"/>
         <source>15A</source>
-        <translation type="unfinished"></translation>
+        <translation>15A</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2045"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 30 s and Submode B.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Přepnout na T/R 30 s a submód B.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2048"/>
         <source>30B</source>
-        <translation type="unfinished"></translation>
+        <translation>30B</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2061"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 60 s and Submode C.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Přepnout na T/R 60 s a submód C.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2064"/>
         <source>60C</source>
-        <translation type="unfinished"></translation>
+        <translation>60C</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2077"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 60 s and Submode D.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Přepnout na T/R 60 s a submód D.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2080"/>
         <source>60D</source>
-        <translation type="unfinished"></translation>
+        <translation>60D</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2093"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 60 s and Submode E.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Přepnout na T/R 60 s a submód E.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2096"/>
         <source>60E</source>
-        <translation type="unfinished"></translation>
+        <translation>60E</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2105"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to keep Tx frequency fixed when double-clicking on decoded text.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zaškrtněte, chcete-li při dvojkliku na dekódovaný text ponechat frekvenci Tx pevnou.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2108"/>
         <source>Check to keep Tx frequency fixed when double-clicking on decoded text.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zaškrtněte, chcete-li při dvojkliku na dekódovaný text ponechat frekvenci Tx pevnou.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2111"/>
         <source>Hold Tx Freq</source>
-        <translation type="unfinished"></translation>
+        <translation>Držet frekv. Tx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2140"/>
         <source>Tx# </source>
-        <translation type="unfinished"></translation>
+        <translation>Tx# </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2172"/>
         <source>F Low   </source>
-        <translation type="unfinished"></translation>
+        <translation>F dolní   </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2197"/>
         <source>F High </source>
-        <translation type="unfinished"></translation>
+        <translation>F horní </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2220"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Submode determines tone spacing; A is narrowest.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Submód určuje rozestup tónů; A je nejužší.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2223"/>
         <source>Submode determines tone spacing; A is narrowest.</source>
-        <translation type="unfinished"></translation>
+        <translation>Submód určuje rozestup tónů; A je nejužší.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2229"/>
         <location filename="../widgets/mainwindow.cpp" line="2723"/>
         <source>Submode </source>
-        <translation type="unfinished"></translation>
+        <translation>Submód </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2242"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Synchronizing threshold.  Lower numbers accept weaker sync signals.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Práh synchronizace.  Nižší čísla přijímají slabší synchronizační signály.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2245"/>
         <source>Synchronizing threshold. Lower numbers accept weaker sync signals.</source>
-        <translation type="unfinished"></translation>
+        <translation>Práh synchronizace. Nižší čísla přijímají slabší synchronizační signály.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2251"/>
         <source>Sync   </source>
-        <translation type="unfinished"></translation>
+        <translation>Synch.   </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2267"/>
         <source>Maximum drift rate in units of symbol rate per transmission.</source>
-        <translation type="unfinished"></translation>
+        <translation>Maximální rychlost driftu v jednotkách symbolové rychlosti za jedno vysílání.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2273"/>
         <location filename="../widgets/mainwindow.cpp" line="2725"/>
         <source>Max Drift  </source>
-        <translation type="unfinished"></translation>
+        <translation>Max. drift  </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2319"/>
@@ -6859,72 +6899,75 @@ When not checked you can view the calibration results.</source>
         <location filename="../widgets/mainwindow.ui" line="2591"/>
         <location filename="../widgets/mainwindow.cpp" line="11001"/>
         <source>Send this message in next Tx interval</source>
-        <translation type="unfinished"></translation>
+        <translation>Odeslat tuto zprávu v příštím intervalu Tx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2342"/>
         <source>Ctrl+6</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2352"/>
         <source>Queue up the next Tx message</source>
-        <translation type="unfinished"></translation>
+        <translation>Zařadit další zprávu Tx do fronty</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2355"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10308"/>
         <source>Next</source>
-        <translation type="unfinished"></translation>
+        <translation>Další</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2375"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send this message in next Tx interval&lt;/p&gt;&lt;p&gt;Double-click to toggle between RRR and RR73 messages in Tx4 when supported by the current mode&lt;/p&gt;&lt;p&gt;RR73 messages should only be used when you are reasonably confident that no message repetitions will be required&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Odeslat tuto zprávu v příštím intervalu Tx&lt;/p&gt;&lt;p&gt;Dvojklikem přepnete mezi zprávami RRR a RR73 v Tx4, pokud to aktuální režim podporuje&lt;/p&gt;&lt;p&gt;Zprávy RR73 používejte jen tehdy, když jste si přiměřeně jisti, že nebude třeba zprávy opakovat&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2378"/>
         <source>Send this message in next Tx interval
 Double-click to toggle between RRR and RR73 messages in Tx4 when supported by the current mode
 RR73 messages should only be used when you are reasonably confident that no message repetitions will be required</source>
-        <translation type="unfinished"></translation>
+        <translation>Odeslat tuto zprávu v příštím intervalu Tx
+Dvojklikem přepnete mezi zprávami RRR a RR73 v Tx4, pokud to aktuální mód podporuje
+Zprávy RR73 používejte jen tehdy, když jste si rozumně jisti, že nebude třeba zprávy opakovat</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2389"/>
         <source>Ctrl+4</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2396"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send this message in next Tx interval&lt;/p&gt;&lt;p&gt;Double click to toggle the use of the Tx1 message to start a QSO with a station (not allowed for type 1 compound call holders)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Odeslat tuto zprávu v příštím intervalu Tx&lt;/p&gt;&lt;p&gt;Dvojklikem přepnete použití zprávy Tx1 pro zahájení QSO se stanicí (není povoleno pro držitele složených značek typu 1)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2399"/>
         <source>Send this message in next Tx interval
 Double click to toggle the use of the Tx1 message to start a QSO with a station (not allowed for type 1 compound call holders)</source>
-        <translation type="unfinished"></translation>
+        <translation>Odeslat tuto zprávu v příštím intervalu Tx
+Dvojklikem přepnete použití zprávy Tx1 k zahájení QSO se stanicí (není povoleno pro držitele složených značek typu 1)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2409"/>
         <source>Ctrl+1</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2429"/>
         <location filename="../widgets/mainwindow.ui" line="2432"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to this Tx message NOW&lt;/p&gt;&lt;p&gt;Double-click to reset to the standard 73 message&lt;/p&gt;&lt;p&gt;Right-click to retain Tx5 free text&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Přepnout na tuto zprávu Tx IHNED&lt;/p&gt;&lt;p&gt;Dvojklikem obnovíte standardní zprávu 73&lt;/p&gt;&lt;p&gt;Pravým kliknutím ponecháte volný text Tx5&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2435"/>
         <source>Tx &amp;5</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx &amp;5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2438"/>
         <source>Alt+5</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2445"/>
@@ -6933,105 +6976,108 @@ Double click to toggle the use of the Tx1 message to start a QSO with a station 
         <location filename="../widgets/mainwindow.ui" line="2578"/>
         <location filename="../widgets/mainwindow.cpp" line="11000"/>
         <source>Switch to this Tx message NOW</source>
-        <translation type="unfinished"></translation>
+        <translation>Přepnout na tuto zprávu Tx IHNED</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2448"/>
         <source>Tx &amp;2</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx &amp;2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2451"/>
         <source>Alt+2</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2471"/>
         <source>Now</source>
-        <translation type="unfinished"></translation>
+        <translation>Teď</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2490"/>
         <source>Ctrl+2</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2517"/>
         <source>Generate standard messages for minimal QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>Generovat standardní zprávy pro minimální QSO</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2520"/>
         <source>Generate Std Msgs</source>
-        <translation type="unfinished"></translation>
+        <translation>Generovat std. zprávy</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2530"/>
         <source>Tx &amp;3</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx &amp;3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2533"/>
         <source>Alt+3</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2540"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to this Tx message NOW&lt;/p&gt;&lt;p&gt;Double-click to toggle between RRR and RR73 messages in Tx4 when supported by the current mode&lt;/p&gt;&lt;p&gt;RR73 messages should only be used when you are reasonably confident that no message repetitions will be required&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Přepnout na tuto zprávu Tx IHNED&lt;/p&gt;&lt;p&gt;Dvojklikem přepnete mezi zprávami RRR a RR73 v Tx4, pokud to aktuální režim podporuje&lt;/p&gt;&lt;p&gt;Zprávy RR73 používejte jen tehdy, když jste si přiměřeně jisti, že nebude třeba zprávy opakovat&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2543"/>
         <source>Switch to this Tx message NOW
 Double-click to toggle between RRR and RR73 messages in Tx4 when supported by the current mode
 RR73 messages should only be used when you are reasonably confident that no message repetitions will be required</source>
-        <translation type="unfinished"></translation>
+        <translation>Přepnout na tuto zprávu Tx IHNED
+Dvojklikem přepnete mezi zprávami RRR a RR73 v Tx4, pokud to aktuální mód podporuje
+Zprávy RR73 používejte jen tehdy, když jste si rozumně jisti, že nebude třeba zprávy opakovat</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2548"/>
         <source>Tx &amp;4</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx &amp;4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2551"/>
         <source>Alt+4</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2558"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to this Tx message NOW&lt;/p&gt;&lt;p&gt;Double click to toggle the use of the Tx1 message to start a QSO with a station (not allowed for type 1 compound call holders)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Přepnout na tuto zprávu Tx IHNED&lt;/p&gt;&lt;p&gt;Dvojklikem přepnete použití zprávy Tx1 pro zahájení QSO se stanicí (není povoleno pro držitele složených značek typu 1)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2561"/>
         <source>Switch to this Tx message NOW
 Double click to toggle the use of the Tx1 message to start a QSO with a station (not allowed for type 1 compound call holders)</source>
-        <translation type="unfinished"></translation>
+        <translation>Přepnout na tuto zprávu Tx IHNED
+Dvojklikem přepnete použití zprávy Tx1 k zahájení QSO se stanicí (není povoleno pro držitele složených značek typu 1)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2568"/>
         <source>Tx &amp;1</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx &amp;1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2571"/>
         <source>Alt+1</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2581"/>
         <source>Tx &amp;6</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx &amp;6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2584"/>
         <source>Alt+6</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2600"/>
         <source>Ctrl+3</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2607"/>
@@ -7039,153 +7085,157 @@ Double click to toggle the use of the Tx1 message to start a QSO with a station 
 or select a predefined macro from the dropdown list.
 Press ENTER to add the current text to the predefined
 list. The list can be maintained in Settings (F2).</source>
-        <translation type="unfinished"></translation>
+        <translation>Zadejte zprávu s volným textem (nejvýše 13 znaků)
+nebo vyberte předdefinované makro z rozbalovacího seznamu.
+Stiskem ENTER přidáte aktuální text do předdefinovaného
+seznamu. Seznam lze spravovat v Nastavení (F2).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2623"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send this message in next Tx interval&lt;/p&gt;&lt;p&gt;Double-click to reset to the standard 73 message&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Odeslat tuto zprávu v příštím intervalu Tx&lt;/p&gt;&lt;p&gt;Dvojklikem obnovíte standardní zprávu 73&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2626"/>
         <source>Send this message in next Tx interval
 Double-click to reset to the standard 73 message</source>
-        <translation type="unfinished"></translation>
+        <translation>Odeslat tuto zprávu v příštím intervalu Tx
+Dvojklikem obnovíte standardní zprávu 73</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2636"/>
         <source>Ctrl+5</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2675"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Transmit free text message at the next opportunity.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Vyslat zprávu s volným textem při nejbližší příležitosti.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2678"/>
         <source>Send msg</source>
-        <translation type="unfinished"></translation>
+        <translation>Odeslat zpr.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2685"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enter a free text message.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zadejte zprávu s volným textem.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2688"/>
         <source>Free Text</source>
-        <translation type="unfinished"></translation>
+        <translation>Volný text</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2695"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select a specific CQ message.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zvolte konkrétní zprávu CQ.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2795"/>
         <source>Queue</source>
-        <translation type="unfinished"></translation>
+        <translation>Fronta</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2805"/>
         <source>Allow Dupes</source>
-        <translation type="unfinished"></translation>
+        <translation>Povolit duplikáty</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2812"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Clear all queues.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Vymazat všechny fronty.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2815"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3379"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11632"/>
         <source>Reset</source>
-        <translation type="unfinished"></translation>
+        <translation>Resetovat</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2834"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maximum number of callsigns to be displayed in the queue.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maximální počet značek zobrazených ve frontě.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2837"/>
         <source>N List     </source>
-        <translation type="unfinished"></translation>
+        <translation>N seznam     </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2865"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select a desired sort order for callsigns in the queue.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zvolte požadované pořadí řazení značek ve frontě.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2868"/>
         <location filename="../widgets/mainwindow.ui" line="2875"/>
         <location filename="../widgets/mainwindow.cpp" line="1893"/>
         <source>Random</source>
-        <translation type="unfinished"></translation>
+        <translation>Náhodně</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2880"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15819"/>
         <source>Call</source>
-        <translation type="unfinished"></translation>
+        <translation>Značka</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2885"/>
         <source>Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Lokátor</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2890"/>
         <source>S/N (dB)</source>
-        <translation type="unfinished"></translation>
+        <translation>S/N (dB)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2895"/>
         <source>Distance</source>
-        <translation type="unfinished"></translation>
+        <translation>Vzdálenost</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2900"/>
         <source>Age</source>
-        <translation type="unfinished"></translation>
+        <translation>Stáří</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2905"/>
         <source>Continent</source>
-        <translation type="unfinished"></translation>
+        <translation>Kontinent</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2910"/>
         <source>Score</source>
-        <translation type="unfinished"></translation>
+        <translation>Skóre</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2918"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Include a CQ message along with other messages.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zahrnout zprávu CQ spolu s ostatními zprávami.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2921"/>
         <source>More CQs</source>
-        <translation type="unfinished"></translation>
+        <translation>Více CQ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2928"/>
         <source>In Progress</source>
-        <translation type="unfinished"></translation>
+        <translation>Probíhá</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2950"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maximum number of concurrent streams for Fox transmissions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maximální počet souběžných proudů pro vysílání Fox.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2956"/>
         <source>N Slots    </source>
-        <translation type="unfinished"></translation>
+        <translation>N slotů    </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3032"/>
@@ -7198,301 +7248,301 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3082"/>
         <source>70cm FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>70cm FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3085"/>
         <source>70cm</source>
-        <translation type="unfinished"></translation>
+        <translation>70cm</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3092"/>
         <source>30m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>30m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3095"/>
         <source>30m</source>
-        <translation type="unfinished"></translation>
+        <translation>30m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3111"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle band hopping On/Off. Band hopping occurs every other full minute. Changes to the checkboxes take effect immediately.&lt;br/&gt;Right-click to switch to the next selected band hopping frequency, or to test the default audio device, when band hopping is disabled.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zapnout/vypnout přeskakování pásem. Přeskakování pásem probíhá každou druhou celou minutu. Změny zaškrtávacích polí se projeví okamžitě.&lt;br/&gt;Pravým kliknutím přepnete na další vybranou frekvenci přeskakování pásem, nebo otestujete výchozí zvukové zařízení, když je přeskakování pásem vypnuto.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3124"/>
         <source>  Band Hopping  </source>
-        <translation type="unfinished"></translation>
+        <translation>  Přeskakování pásem  </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3134"/>
         <source>12m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>12m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3137"/>
         <source>12m</source>
-        <translation type="unfinished"></translation>
+        <translation>12m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3144"/>
         <source>40m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>40m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3147"/>
         <source>40m</source>
-        <translation type="unfinished"></translation>
+        <translation>40m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3154"/>
         <source>2m MSK144</source>
-        <translation type="unfinished"></translation>
+        <translation>2m MSK144</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3160"/>
         <source>2m MSK</source>
-        <translation type="unfinished"></translation>
+        <translation>2m MSK</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3167"/>
         <source>10m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>10m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3170"/>
         <source>10m</source>
-        <translation type="unfinished"></translation>
+        <translation>10m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3177"/>
         <source>6m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>6m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3180"/>
         <source>6m</source>
-        <translation type="unfinished"></translation>
+        <translation>6m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3187"/>
         <source>60m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>60m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3190"/>
         <source>60m</source>
-        <translation type="unfinished"></translation>
+        <translation>60m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3203"/>
         <source>160m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>160m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3206"/>
         <source>160m</source>
-        <translation type="unfinished"></translation>
+        <translation>160m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3213"/>
         <source>80m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>80m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3216"/>
         <source>80m</source>
-        <translation type="unfinished"></translation>
+        <translation>80m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3223"/>
         <source>20m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>20m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3226"/>
         <source>20m</source>
-        <translation type="unfinished"></translation>
+        <translation>20m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3233"/>
         <source>17m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>17m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3236"/>
         <source>17m</source>
-        <translation type="unfinished"></translation>
+        <translation>17m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3243"/>
         <source>4m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>4m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3246"/>
         <source>4m</source>
-        <translation type="unfinished"></translation>
+        <translation>4m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3253"/>
         <source>15m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>15m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3256"/>
         <source>15m</source>
-        <translation type="unfinished"></translation>
+        <translation>15m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3263"/>
         <source>2m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>2m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3266"/>
         <source>2m</source>
-        <translation type="unfinished"></translation>
+        <translation>2m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3273"/>
         <location filename="../widgets/mainwindow.ui" line="3276"/>
         <source>10m FT4</source>
-        <translation type="unfinished"></translation>
+        <translation>10m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3283"/>
         <location filename="../widgets/mainwindow.ui" line="3286"/>
         <source>12m FT4</source>
-        <translation type="unfinished"></translation>
+        <translation>12m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3293"/>
         <location filename="../widgets/mainwindow.ui" line="3296"/>
         <source>15m FT4</source>
-        <translation type="unfinished"></translation>
+        <translation>15m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3303"/>
         <location filename="../widgets/mainwindow.ui" line="3306"/>
         <source>17m FT4</source>
-        <translation type="unfinished"></translation>
+        <translation>17m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3313"/>
         <location filename="../widgets/mainwindow.ui" line="3316"/>
         <source>20m FT4</source>
-        <translation type="unfinished"></translation>
+        <translation>20m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3323"/>
         <location filename="../widgets/mainwindow.ui" line="3326"/>
         <source>30m FT4</source>
-        <translation type="unfinished"></translation>
+        <translation>30m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3333"/>
         <location filename="../widgets/mainwindow.ui" line="3336"/>
         <source>40m FT4</source>
-        <translation type="unfinished"></translation>
+        <translation>40m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3343"/>
         <location filename="../widgets/mainwindow.ui" line="3346"/>
         <source>80m FT4</source>
-        <translation type="unfinished"></translation>
+        <translation>80m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3373"/>
         <source>FT8 QRG6</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3395"/>
         <source>FT8 QRG1</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3411"/>
         <source>FT8 QRG2</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3421"/>
         <source>FT8 QRG7</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG7</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3449"/>
         <source>FT8 QRG8 in kHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG8 v kHz.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3474"/>
         <source>FT8 QRG5</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3490"/>
         <source>FT8 QRG3</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3506"/>
         <source>FT8 QRG4</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3522"/>
         <source>FT8 QRG8</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3550"/>
         <source>FT8 QRG7 in kHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG7 v kHz.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3584"/>
         <source>FT8 QRG6 in kHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG6 v kHz.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3618"/>
         <source>FT8 QRG5 in kHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG5 v kHz.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3652"/>
         <source>FT8 QRG4 in kHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG4 v kHz.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3686"/>
         <source>FT8 QRG3 in kHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG3 v kHz.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3720"/>
         <source>FT8 QRG2 in kHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG2 v kHz.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3754"/>
         <source>FT8 QRG1 in kHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG1 v kHz.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3952"/>
         <source>GroupBox</source>
-        <translation type="unfinished"></translation>
+        <translation>GroupBox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3960"/>
         <location filename="../widgets/mainwindow.ui" line="5946"/>
         <source>Shift+F1</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3967"/>
@@ -7517,7 +7567,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3995"/>
         <source>Shift+F6</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4002"/>
@@ -7532,82 +7582,82 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4016"/>
         <source>CQ</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4019"/>
         <source>F1</source>
-        <translation type="unfinished"></translation>
+        <translation>F1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4026"/>
         <source>HisCall Exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>JehoZnačka výměna</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4029"/>
         <source>F2</source>
-        <translation type="unfinished"></translation>
+        <translation>F2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4036"/>
         <source>TU CQ</source>
-        <translation type="unfinished"></translation>
+        <translation>TU CQ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4039"/>
         <source>F3</source>
-        <translation type="unfinished"></translation>
+        <translation>F3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4046"/>
         <source>MyCall</source>
-        <translation type="unfinished"></translation>
+        <translation>MojeZnačka</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4049"/>
         <source>F4</source>
-        <translation type="unfinished"></translation>
+        <translation>F4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4056"/>
         <source>HisCall</source>
-        <translation type="unfinished"></translation>
+        <translation>JehoZnačka</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4059"/>
         <source>F5</source>
-        <translation type="unfinished"></translation>
+        <translation>F5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4066"/>
         <source>Now QueuedCall Exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>Teď ZnačkaVeFrontě Výměna</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4069"/>
         <source>F6</source>
-        <translation type="unfinished"></translation>
+        <translation>F6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4076"/>
         <source>HisCall AGN ?</source>
-        <translation type="unfinished"></translation>
+        <translation>JehoZnačka AGN ?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4079"/>
         <source>F7</source>
-        <translation type="unfinished"></translation>
+        <translation>F7</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4086"/>
         <source>Exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>Výměna</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4089"/>
         <source>F8</source>
-        <translation type="unfinished"></translation>
+        <translation>F8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4103"/>
@@ -7632,7 +7682,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4149"/>
         <source>Enter sends, as chosen for the macro set in Edit macros. Run: CQ, then call + exchange, then TU and log. S&amp;P: my call, then exchange, then TU and log. Chat: like Send message, sending the Tx box with PTT off or ending the over with PTT on.</source>
-        <translation type="unfinished"></translation>
+        <translation>Enter odesílá podle volby pro sadu maker v Upravit makra. Run: CQ, pak značka + výměna, pak TU a zápis. S&amp;P: má značka, pak výměna, pak TU a zápis. Chat: jako Odeslat zprávu, odešle pole Tx při vypnutém PTT nebo ukončí vysílání při zapnutém PTT.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4152"/>
@@ -7642,23 +7692,23 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4190"/>
         <source>Serial number of QSO for contest exchange.</source>
-        <translation type="unfinished"></translation>
+        <translation>Pořadové číslo QSO pro závodní výměnu.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4214"/>
         <source>Transmit state. Rx: receiving. Tx: sending text. Diddle: PTT on, nothing to send. Tx → Rx: finishing what is queued, then back to receive. F9 turns PTT on and off; Esc stops immediately and clears the message.</source>
-        <translation type="unfinished"></translation>
+        <translation>Stav vysílání. Rx: příjem. Tx: vysílání textu. Diddle: PTT zapnuto, nic k odeslání. Tx → Rx: dokončuje se, co je ve frontě, pak zpět na příjem. F9 zapíná a vypíná PTT; Esc okamžitě zastaví a vymaže zprávu.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4227"/>
         <source>Send and clear the message. Press Enter in the field.</source>
-        <translation type="unfinished"></translation>
+        <translation>Odeslat a vymazat zprávu. Stiskněte Enter v poli.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4230"/>
         <location filename="../widgets/mainwindow_jtty.cpp" line="871"/>
         <source>Send message</source>
-        <translation type="unfinished"></translation>
+        <translation>Odeslat zprávu</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4240"/>
@@ -7668,92 +7718,92 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4261"/>
         <source>Call next </source>
-        <translation type="unfinished"></translation>
+        <translation>Volat dalšího </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4280"/>
         <source>Ctrl+K sends now (one-shot). Alt+J starts a live session that keeps sending as you type, until Alt+K signs off. Ctrl+Shift+K clears the box. Ctrl+H inserts a chat opener.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+K odešle hned (jednorázově). Alt+J spustí živé sezení, které odesílá průběžně, jak píšete, dokud Alt+K neukončí. Ctrl+Shift+K vymaže pole. Ctrl+H vloží úvod chatu.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4287"/>
         <source>Serial Number </source>
-        <translation type="unfinished"></translation>
+        <translation>Pořadové číslo </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4303"/>
         <source>Callsign to be worked next, sent by %Q. Ctrl+double-click a callsign in a decode pane to fill it. A macro with both %Q and %L (Run F6, TU NOW) logs the current QSO and makes this the new call.</source>
-        <translation type="unfinished"></translation>
+        <translation>Značka, se kterou se bude pracovat příště, odesílaná pomocí %Q. Ctrl+dvojklikem na značku v panelu dekódování ji vyplníte. Makro s %Q i %L (Run F6, TU NOW) zapíše aktuální QSO a z této značky udělá novou protistanici.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4468"/>
         <source>Percentage of minute sequences devoted to transmitting.</source>
-        <translation type="unfinished"></translation>
+        <translation>Procento minutových sekvencí věnovaných vysílání.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4483"/>
         <source>Tx Pct </source>
-        <translation type="unfinished"></translation>
+        <translation>Tx proc. </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4512"/>
         <source>Band Hopping</source>
-        <translation type="unfinished"></translation>
+        <translation>Přeskakování pásem</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4521"/>
         <source>Choose bands and times of day for band-hopping.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zvolte pásma a denní doby pro přeskakování pásem.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4524"/>
         <source>Schedule ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Plán ...</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4542"/>
         <source>Upload decoded messages to WSPRnet.org.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nahrávat dekódované zprávy na WSPRnet.org.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4551"/>
         <source>Upload spots</source>
-        <translation type="unfinished"></translation>
+        <translation>Nahrávat spoty</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4560"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;6 digit locators cause 2 different messages to be sent, the second contains the full locator but only a hashed callsign, other stations must have decoded the first once before they can decode your call in the second. Check this option to only send 4 digit locators if it will avoid the two message protocol.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Šestimístné lokátory způsobí odeslání 2 různých zpráv, druhá obsahuje celý lokátor, ale jen hašovanou značku; ostatní stanice musí nejprve jednou dekódovat první zprávu, aby mohly dekódovat vaši značku ve druhé. Zaškrtněte tuto volbu, chcete-li posílat jen čtyřmístné lokátory, pokud se tím vyhnete protokolu dvou zpráv.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4563"/>
         <source>6 digit locators cause 2 different messages to be sent, the second contains the full locator but only a hashed callsign, other stations must have decoded the first once before they can decode your call in the second. Check this option to only send 4 digit locators if it will avoid the two message protocol.</source>
-        <translation type="unfinished"></translation>
+        <translation>Šestimístné lokátory způsobí odeslání 2 různých zpráv, druhá obsahuje celý lokátor, ale jen hašovanou značku; ostatní stanice musí nejprve jednou dekódovat první zprávu, aby mohly dekódovat vaši značku ve druhé. Zaškrtněte tuto volbu, chcete-li posílat jen čtyřmístné lokátory, pokud se tím vyhnete protokolu dvou zpráv.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4566"/>
         <source>Prefer Type 1 messages</source>
-        <translation type="unfinished"></translation>
+        <translation>Upřednostňovat zprávy typu 1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4576"/>
         <source>No own call decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>Žádná dekódování vlastní značky</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4585"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Transmit during the next sequence.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Vysílat během příští sekvence.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4599"/>
         <source>Tx Next</source>
-        <translation type="unfinished"></translation>
+        <translation>Další Tx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4626"/>
         <source>Set Tx power in dBm (dB above 1 mW) as part of your WSPR message.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nastavte výkon Tx v dBm (dB nad 1 mW) jako součást vaší zprávy WSPR.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4725"/>
@@ -7774,53 +7824,53 @@ Double-click to reset to the standard 73 message</source>
         <location filename="../widgets/mainwindow_jtty.cpp" line="90"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10579"/>
         <source>Message</source>
-        <translation type="unfinished"></translation>
+        <translation>Zpráva</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4753"/>
         <source>Spacing  </source>
-        <translation type="unfinished"></translation>
+        <translation>Rozestup  </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4772"/>
         <source>Fixed Tone</source>
-        <translation type="unfinished"></translation>
+        <translation>Pevný tón</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4791"/>
         <source>K1JT</source>
-        <translation type="unfinished"></translation>
+        <translation>K1JT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4816"/>
         <source>CW</source>
-        <translation type="unfinished"></translation>
+        <translation>CW</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4869"/>
         <location filename="../widgets/mainwindow.cpp" line="13125"/>
         <source>USB dial frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Frekvence ladění USB</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4881"/>
         <source>14.078 000</source>
-        <translation type="unfinished"></translation>
+        <translation>14.078 000</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4924"/>
         <source>Toggle FT8 hound mode On/Off.&lt;br&gt;Right-click to activate or deactivate SuperFox mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zapnout/vypnout režim FT8 Hound.&lt;br&gt;Pravým tlačítkem aktivujete nebo deaktivujete režim SuperFox.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4927"/>
         <source>H</source>
-        <translation type="unfinished"></translation>
+        <translation>H</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4952"/>
         <source>Switch to FT8 mode.&lt;br&gt;Right-click to toggle last used contest mode On/Off.</source>
-        <translation type="unfinished"></translation>
+        <translation>Přepnout do módu FT8.&lt;br&gt;Pravým tlačítkem zapnete/vypnete naposledy použitý závodní režim.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4955"/>
@@ -7831,7 +7881,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4974"/>
         <source>Switch to FT4 mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Přepnout do módu FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4977"/>
@@ -7842,17 +7892,17 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4999"/>
         <source>Switch to MSK144 mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Přepnout do módu MSK144</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5002"/>
         <source>MSK</source>
-        <translation type="unfinished"></translation>
+        <translation>MSK</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5024"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to Q65 mode.&lt;br&gt; Ctrl+right-click to switch to Q65 Pileup mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Přepnout do režimu Q65.&lt;br&gt; Ctrl+pravé kliknutí přepne do režimu Q65 Pileup.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5027"/>
@@ -7863,7 +7913,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5049"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to JT65 mode. &lt;br&gt;Right-click to switch to JT9 mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Přepnout do režimu JT65. &lt;br&gt;Pravým kliknutím přepnete do režimu JT9.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5052"/>
@@ -7874,7 +7924,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5065"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to Echo mode&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Přepnout do režimu Echo&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5068"/>
@@ -7885,57 +7935,57 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5102"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt; 2015 Jun 17 &lt;/p&gt;&lt;p align=&quot;center&quot;&gt; 01:23:45 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align="center"&gt; 2015 Jun 17 &lt;/p&gt;&lt;p align="center"&gt; 01:23:45 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5147"/>
         <source>CQ messages only.</source>
-        <translation type="unfinished"></translation>
+        <translation>Jen zprávy CQ.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5150"/>
         <source>CQ only</source>
-        <translation type="unfinished"></translation>
+        <translation>Jen CQ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5157"/>
         <source>Bypass Filters toggled via Settings or the Filters menu.</source>
-        <translation type="unfinished"></translation>
+        <translation>Obejití filtrů přepnuto přes Nastavení nebo nabídku Filtry.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5160"/>
         <source>BP</source>
-        <translation type="unfinished"></translation>
+        <translation>BP</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5205"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select operating band or enter frequency in MHz or enter kHz increment followed by k.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zvolte provozní pásmo, zadejte frekvenci v MHz nebo zadejte přírůstek v kHz následovaný k.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5208"/>
         <source>Frequency entry</source>
-        <translation type="unfinished"></translation>
+        <translation>Zadání frekvence</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5211"/>
         <source>Select operating band or enter frequency in MHz or enter kHz increment followed by k.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vyberte provozní pásmo, nebo zadejte frekvenci v MHz, nebo zadejte přírůstek v kHz následovaný písmenem k.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5233"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Orange or red indicates that rig control needs recovery. Click to retry rig control and restore the requested frequency. S implies split mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Oranžová nebo červená znamená, že ovládání rádia je třeba obnovit. Kliknutím zopakujete ovládání rádia a obnovíte požadovanou frekvenci. S znamená režim split.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5236"/>
         <source>Orange or red indicates that rig control needs recovery. Click to retry rig control and restore the requested frequency. S implies split mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>Oranžová nebo červená znamená, že ovládání transceiveru potřebuje obnovit. Klikněte pro nový pokus o ovládání a obnovení požadované frekvence. S znamená režim split.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5265"/>
         <source>?</source>
-        <translation type="unfinished"></translation>
+        <translation>?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5292"/>
@@ -8046,7 +8096,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5582"/>
         <source>Ctrl+O</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+O</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5587"/>
@@ -8056,7 +8106,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5590"/>
         <source>Ctrl+X</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+X</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5595"/>
@@ -8066,7 +8116,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5598"/>
         <source>Alt+X</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+X</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5603"/>
@@ -8212,7 +8262,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5820"/>
         <source>EME Echo mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Režim EME Echo</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5828"/>
@@ -8232,7 +8282,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5841"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Download sample audio files demonstrating the various modes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Stáhnout vzorové zvukové soubory předvádějící různé režimy.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5849"/>
@@ -8338,7 +8388,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5987"/>
         <source>Cabrillo log for the ARRL EME contest from the ADIF log (or several logs, merged): the QSOs on the chosen days, with both grid squares on every line</source>
-        <translation type="unfinished"></translation>
+        <translation>Log Cabrillo pro závod ARRL EME z logu ADIF (nebo z několika sloučených logů): QSO ve zvolených dnech, s oběma lokátory na každém řádku</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5992"/>
@@ -8373,7 +8423,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6045"/>
         <source>Hide lower panel controls to maximize deocde windows</source>
-        <translation type="unfinished"></translation>
+        <translation>Skrýt ovládací prvky spodního panelu pro maximalizaci oken dekódování</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6050"/>
@@ -8458,7 +8508,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6170"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How to deal with rig control errors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Jak řešit chyby ovládání rádia.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6175"/>
@@ -8733,7 +8783,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6718"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hide AP information&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Skrýt informace AP&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6726"/>
@@ -8798,7 +8848,57 @@ Double-click to reset to the standard 73 message</source>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Z    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Clear hung decoder status&lt;/td&gt;&lt;/tr&gt;
 
 &lt;/table&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;table cellspacing=1&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Esc      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Zastavit Tx, přerušit QSO, vymazat frontu dalších volání&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F1       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Online uživatelská příručka (Alt: vyslat Tx6)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Upozornění na autorská práva&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;O programu WSJT-X&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F2       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Otevřít okno nastavení (Alt: vyslat Tx2)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F3       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Zobrazit klávesové zkratky (Alt: vyslat Tx3)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F4       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Vymazat DX Call, DX Grid, zprávy Tx 1-4 (Alt: vyslat Tx4)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+F4   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Ukončit program&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F5       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Zobrazit speciální příkazy myši (Alt: vyslat Tx5)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F6       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Otevřít další soubor v adresáři (Alt: přepínat režim odpovědi na CQ)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F6 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Dekódovat všechny zbývající soubory v adresáři&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F7       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Zobrazit okno Průměrování zpráv&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F11      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Posunout frekvenci Rx dolů o 1 Hz&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F11 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Posunout shodné frekvence Rx a Tx dolů o 1 Hz&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F11 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Posunout frekvenci Tx dolů o 60 Hz (FT8) nebo 90 Hz (FT4)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+F11 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Posunout frekvenci dialu dolů o 1000 Hz&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F12      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Posunout frekvenci Rx nahoru o 1 Hz&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F12 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Posunout shodné frekvence Rx a Tx nahoru o 1 Hz&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F12 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Posunout frekvenci Tx nahoru o 60 Hz (FT8) nebo 90 Hz (FT4)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+F12 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Posunout frekvenci dialu nahoru o 1000 Hz&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+1-6  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Nastavit okamžité vysílání na toto číslo na kartě 1&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctl+1-6  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Nastavit příští vysílání na toto číslo na kartě 1&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+A    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Vymazat Aktivní stanice pro QMAP&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+B    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Přepnout stav "Best S+P"&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+C    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Přepínat režim odpovědi na CQ&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+D    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Znovu dekódovat na frekvenci QSO&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+D  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Úplné dekódování (obě okna)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+E   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Zapnout TX sudé/1.&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+E  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Vypnout TX sudé/1.&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+E    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Vymazat&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Upravit pole zprávy s volným textem&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+G    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Generovat standardní zprávy&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+H    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Zastavit Tx&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+I   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Přidat DX Call do seznamu ignorovaných&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+L   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Vyhledat značku v databázi, generovat standardní zprávy&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+M    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Monitor&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Přepnout "Povolit Tx"&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+O   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Otevřít soubor .wav&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+O    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Změnit operátora&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Q    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Otevřít okno "Zapsat QSO"&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+R   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Nastavit zprávu Tx4 na RRR (ne v FT4)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+R    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Nastavit zprávu Tx4 na RR73&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+R  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Obnovit okno Aktivní stanice&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+S    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Zastavit monitorování&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+T    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Přepnout stav Ladění&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+X       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Otevřít další soubor v adresáři&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+x &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Dekódovat všechny zbývající soubory v adresáři&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Z    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Vymazat stav zaseknutého dekodéru&lt;/td&gt;&lt;/tr&gt;
+
+&lt;/table&gt;</translation>
     </message>
     <message>
         <location filename="../HelpText.cpp" line="69"/>
@@ -8914,7 +9014,118 @@ Double-click to reset to the standard 73 message</source>
     &lt;/td&gt;
   &lt;/tr&gt;
 &lt;/table&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;table cellpadding=5&gt;
+  &lt;tr&gt;
+    &lt;th align="right"&gt;Kliknutí na&lt;/th&gt;
+    &lt;th align="left"&gt;Akce&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;Vodopád:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Kliknutím&lt;/b&gt; nastavíte frekvenci Rx.&lt;br/&gt;
+        &lt;b&gt;Pravým kliknutím&lt;/b&gt; nastavíte frekvenci Tx.&lt;br/&gt;
+        &lt;b&gt;Dvojitým pravým kliknutím&lt;/b&gt; nastavíte frekvence Rx i Tx.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;Dekódovaný text:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Dvojklikem&lt;/b&gt; zkopírujete druhou značku do DX Call, lokátor do DX Grid, změníte frekvenci Rx&lt;br/&gt;
+        a Tx na frekvenci dekódovaného signálu a vygenerujete standardní zprávy.&lt;br/&gt;
+        Podržením &lt;b&gt;Alt&lt;/b&gt; zabráníte povolení Tx při &lt;b&gt;dvojkliku&lt;/b&gt;.&lt;br/&gt;
+        Je-li zaškrtnuto &lt;b&gt;Držet frekv. Tx&lt;/b&gt; nebo je první značka ve zprávě vaše&lt;br/&gt;
+        vlastní, frekvence Tx se nezmění, pokud nedržíte &lt;b&gt;Ctrl&lt;/b&gt;.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;Frekvence dialu:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Otáčením kolečka myši&lt;/b&gt; měníte hodnoty kHz, nebo:&lt;br/&gt;
+        &lt;b&gt;Pravým kliknutím&lt;/b&gt; zvýšíte frekvenci o 1 kHz.&lt;br/&gt;
+        &lt;b&gt;Levým kliknutím&lt;/b&gt; snížíte frekvenci o 1 kHz.&lt;br/&gt;
+        Ukazatel myši musí být nad indikátorem frekvence dialu.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;Tlačítko H:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Kliknutím&lt;/b&gt; zapnete/vypnete režim FT8 Hound.&lt;br/&gt;
+        &lt;b&gt;Pravým kliknutím&lt;/b&gt; zapnete nebo vypnete režim SuperFox.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;Tlačítko FT8:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Kliknutím&lt;/b&gt; přepnete do režimu FT8 Hound.&lt;br/&gt;
+        &lt;b&gt;Pravým kliknutím&lt;/b&gt; zapnete/vypnete naposledy použitou zvláštní provozní aktivitu.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;Tlačítko Q65:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Kliknutím&lt;/b&gt; přepnete do režimu Q65.&lt;br/&gt;
+        &lt;b&gt;%1+pravým kliknutím&lt;/b&gt; přepnete do režimu Q65 Pileup.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;Tlačítko JT65:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Kliknutím&lt;/b&gt; přepnete do režimu JT65.&lt;br/&gt;
+        &lt;b&gt;Pravým kliknutím&lt;/b&gt; přepnete do režimu JT9.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;Tlačítko Tx5:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Pravým kliknutím&lt;/b&gt; ponecháte volný text Tx5.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;Tx sudé/1.:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Pravým kliknutím&lt;/b&gt; zaškrtávací pole povolíte/zakážete.&lt;br/&gt;
+        Režimy Fox a Hound uzamknou požadovanou sekvenci.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;Tlačítko Povolit Tx:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Kliknutím&lt;/b&gt; zapnete/vypnete režim Auto-Tx.&lt;br/&gt;
+        &lt;b&gt;Pravým kliknutím&lt;/b&gt; zapnete/vypnete Wait &amp; Pounce po výběru&lt;br/&gt;
+        jakéhokoli režimu odpovědi na CQ kromě CQ: Žádný.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;Tlačítko Vymazat:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Kliknutím&lt;/b&gt; vymažete okno Frekvence Rx.&lt;br/&gt;
+        &lt;b&gt;Dvojklikem&lt;/b&gt; vymažete okna Frekvence Rx a Aktivita pásma.&lt;br/&gt;
+        Je-li zaškrtnuto &lt;b&gt;Alternativní chování tlačítka Vymazat&lt;/b&gt;:&lt;br/&gt;
+        &lt;b&gt;Kliknutím&lt;/b&gt; vymažete okno Aktivita pásma.&lt;br/&gt;
+        &lt;b&gt;Pravým kliknutím&lt;/b&gt; vymažete okno Frekvence Rx.&lt;br/&gt;
+        &lt;b&gt;Dvojklikem&lt;/b&gt; vymažete okna Frekvence Rx a Aktivita pásma.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;Tlačítko DX Call:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Kliknutím&lt;/b&gt; zapnete/vypnete Wait &amp; Call.&lt;br/&gt;
+        &lt;b&gt;Pravým kliknutím&lt;/b&gt; vymažete DX Call, DX Grid a standardní zprávy.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;Tlačítko Vyhledat:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Kliknutím&lt;/b&gt; vyhledáte značku v databázi.&lt;br/&gt;
+        &lt;b&gt;Pravým kliknutím&lt;/b&gt; vyhledáte DX Call na qrz.com.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;Tlačítko Přidat:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Kliknutím&lt;/b&gt; přidáte značku a lokátor do databáze.&lt;br/&gt;
+        &lt;b&gt;Pravým kliknutím&lt;/b&gt; vyhledáte DX Call na hamqth.com.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;Tlačítko Ignorovat:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Kliknutím&lt;/b&gt; přidáte značku do seznamu ignorovaných.&lt;br/&gt;
+       &lt;b&gt;Pravým kliknutím&lt;/b&gt; vyhledáte DX Call na qrzcq.com.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+  &lt;td align="right"&gt;Tlačítka pásem:&lt;/td&gt;
+  &lt;td&gt;&lt;b&gt;Kliknutím&lt;/b&gt; přepnete výchozí frekvence pásma / režimu.&lt;br/&gt;
+      &lt;b&gt;Pravým kliknutím&lt;/b&gt; přepnete frekvence DXpedic FT8.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</translation>
     </message>
     <message>
         <location filename="../HelpText.cpp" line="185"/>
@@ -8945,22 +9156,48 @@ Double-click to reset to the standard 73 message</source>
  ZL    ZL7   ZL8   ZL9   ZP    ZS    ZS8   KC4   E5   
 
 Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
-        <translation type="unfinished"></translation>
+        <translation>Prefixy typu 1:
+
+ 1A    1S    3A    3B6   3B8   3B9   3C    3C0   3D2   3D2C  3D2R  3DA   3V    3W    3X   
+ 3Y    3YB   3YP   4J    4L    4S    4U1I  4U1U  4W    4X    5A    5B    5H    5N    5R   
+ 5T    5U    5V    5W    5X    5Z    6W    6Y    7O    7P    7Q    7X    8P    8Q    8R   
+ 9A    9G    9H    9J    9K    9L    9M2   9M6   9N    9Q    9U    9V    9X    9Y    A2   
+ A3    A4    A5    A6    A7    A9    AP    BS7   BV    BV9   BY    C2    C3    C5    C6   
+ C9    CE    CE0X  CE0Y  CE0Z  CE9   CM    CN    CP    CT    CT3   CU    CX    CY0   CY9  
+ D2    D4    D6    DL    DU    E3    E4    EA    EA6   EA8   EA9   EI    EK    EL    EP   
+ ER    ES    ET    EU    EX    EY    EZ    F     FG    FH    FJ    FK    FKC   FM    FO   
+ FOA   FOC   FOM   FP    FR    FRG   FRJ   FRT   FT5W  FT5X  FT5Z  FW    FY    M     MD   
+ MI    MJ    MM    MU    MW    H4    H40   HA    HB    HB0   HC    HC8   HH    HI    HK   
+ HK0A  HK0M  HL    HM    HP    HR    HS    HV    HZ    I     IS    IS0   J2    J3    J5   
+ J6    J7    J8    JA    JDM   JDO   JT    JW    JX    JY    K     KG4   KH0   KH1   KH2  
+ KH3   KH4   KH5   KH5K  KH6   KH7   KH8   KH9   KL    KP1   KP2   KP4   KP5   LA    LU   
+ LX    LY    LZ    OA    OD    OE    OH    OH0   OJ0   OK    OM    ON    OX    OY    OZ   
+ P2    P4    PA    PJ2   PJ7   PY    PY0F  PT0S  PY0T  PZ    R1F   R1M   S0    S2    S5   
+ S7    S9    SM    SP    ST    SU    SV    SVA   SV5   SV9   T2    T30   T31   T32   T33  
+ T5    T7    T8    T9    TA    TF    TG    TI    TI9   TJ    TK    TL    TN    TR    TT   
+ TU    TY    TZ    UA    UA2   UA9   UK    UN    UR    V2    V3    V4    V5    V6    V7   
+ V8    VE    VK    VK0H  VK0M  VK9C  VK9L  VK9M  VK9N  VK9W  VK9X  VP2E  VP2M  VP2V  VP5  
+ VP6   VP6D  VP8   VP8G  VP8H  VP8O  VP8S  VP9   VQ9   VR    VU    VU4   VU7   XE    XF4  
+ XT    XU    XW    XX9   XZ    YA    YB    YI    YJ    YK    YL    YN    YO    YS    YU   
+ YV    YV0   Z2    Z3    ZA    ZB    ZC4   ZD7   ZD8   ZD9   ZF    ZK1N  ZK1S  ZK2   ZK3  
+ ZL    ZL7   ZL8   ZL9   ZP    ZS    ZS8   KC4   E5   
+
+Sufixy typu 1:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
     </message>
     <message>
         <location filename="../widgets/SpecOpLabel.cpp" line="10"/>
         <source>Super Fox</source>
-        <translation type="unfinished"></translation>
+        <translation>Super Fox</translation>
     </message>
     <message>
         <location filename="../widgets/SpecOpLabel.cpp" line="14"/>
         <source>Super Hound</source>
-        <translation type="unfinished"></translation>
+        <translation>Super Hound</translation>
     </message>
     <message>
         <location filename="../widgets/SpecOpLabel.cpp" line="15"/>
         <source>Hound</source>
-        <translation type="unfinished"></translation>
+        <translation>Hound</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="604"/>
@@ -8968,7 +9205,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5451"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5472"/>
         <source>Rig Control Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba ovládání transceiveru</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="718"/>
@@ -8982,22 +9219,22 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="764"/>
         <source>Ctrl+K sends now (one-shot). Alt+J starts a live session that keeps sending as you type, until Alt+K signs off. Ctrl+Shift+K clears the box. Ctrl+H inserts a chat opener. Ctrl+Up and Ctrl+Down recall earlier overs. Ctrl+= and Ctrl+- change the JTTY font size; Ctrl+0 restores it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+K odešle hned (jednorázově). Alt+J spustí živé sezení, které odesílá průběžně, jak píšete, dokud Alt+K neukončí. Ctrl+Shift+K vymaže pole. Ctrl+H vloží úvod chatu. Ctrl+Nahoru a Ctrl+Dolů vyvolají dřívější vysílání. Ctrl+= a Ctrl+- mění velikost písma JTTY; Ctrl+0 ji obnoví.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="768"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to Q65 mode.&lt;br&gt; Cmd+right-click to switch to Q65 Pileup mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Přepnout do režimu Q65.&lt;br&gt; Cmd+pravé kliknutí přepne do režimu Q65 Pileup.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="879"/>
         <source>Do you want to reconfigure the radio interface?</source>
-        <translation type="unfinished"></translation>
+        <translation>Chcete znovu nastavit rozhraní rádia?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1055"/>
         <source>Audio lost: the last period arrived late and was not decoded (%1% received). Causes: sound card or USB, PC too busy, or a mode/period change</source>
-        <translation type="unfinished"></translation>
+        <translation>Ztracený zvuk: poslední perioda dorazila pozdě a nebyla dekódována (přijato %1%). Příčiny: zvuková karta nebo USB, příliš vytížené PC nebo změna režimu/periody</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1290"/>
@@ -9012,23 +9249,23 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1383"/>
         <source>Error Loading LotW Users Data</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba při načítání dat uživatelů LotW</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1524"/>
         <location filename="../widgets/mainwindow.cpp" line="2885"/>
         <source>Error Writing WAV File</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba při zápisu souboru WAV</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1669"/>
         <source>Enumerating audio devices</source>
-        <translation type="unfinished"></translation>
+        <translation>Vyhledávání zvukových zařízení</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1702"/>
         <source>Configurations...</source>
-        <translation type="unfinished"></translation>
+        <translation>Konfigurace...</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1704"/>
@@ -9082,37 +9319,37 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1852"/>
         <source>CQ: None</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ: Žádný</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1853"/>
         <source>CQ: First</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ: První</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1854"/>
         <source>CQ: Max Dist</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ: Max vzd.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1855"/>
         <source>CQ: Max dB</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ: Max dB</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1856"/>
         <source>CQ: Min dB</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ: Min dB</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1927"/>
         <source>Error removing &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba při odstraňování "%1"</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1928"/>
         <source>Click OK to retry</source>
-        <translation type="unfinished"></translation>
+        <translation>Klikněte na OK pro opakování</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2165"/>
@@ -9127,7 +9364,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
         <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation type="unfinished"></translation>
+        <translation>Skryje značky, které nenahrály na LoTW během nastaveného počtu dní (Nastavení › Barvy). Stanice, které vás volají, zůstávají vždy viditelné.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2201"/>
@@ -9147,7 +9384,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2205"/>
         <source>FT8/FT4: hides CQ FD/RU/TEST and contest exchanges (RST 5x9, Field Day class). Messages with your callsign always stay visible.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8/FT4: skryje CQ FD/RU/TEST a závodní výměny (RST 5x9, třída Field Day). Zprávy s vaší značkou zůstávají vždy viditelné.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2207"/>
@@ -9182,7 +9419,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2237"/>
         <source>Measures how long each decode takes: if the PC cannot finish in time it lowers sensitivity, cycles or depth by itself, and raises them again when there is headroom. Your settings are not changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Měří, jak dlouho trvá každé dekódování: pokud PC nestihne dokončit včas, samo sníží citlivost, cykly nebo hloubku a znovu je zvýší, když je rezerva. Vaše nastavení se nemění.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2242"/>
@@ -9202,7 +9439,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2251"/>
         <source>As in JTDX (AGCc): evens out the start and end of the FT8 period when the radio&apos;s AGC lowered them (strong signals, end of your own transmission). Leave it off if the radio&apos;s AGC is off.</source>
-        <translation type="unfinished"></translation>
+        <translation>Jako v JTDX (AGCc): vyrovná začátek a konec periody FT8, když je AGC rádia snížilo (silné signály, konec vlastního vysílání). Nechte vypnuté, pokud je AGC rádia vypnuté.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2262"/>
@@ -9212,7 +9449,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2264"/>
         <source>Fewer FT8 candidates per pass, chosen by sync strength and distance from DT 0. On 40 test periods: 40% = 13% less time for 0.2% fewer decodes; 25% = 26% less time for 0.9% fewer.</source>
-        <translation type="unfinished"></translation>
+        <translation>Méně kandidátů FT8 na průchod, vybraných podle síly synchronizace a vzdálenosti od DT 0. Na 40 testovacích periodách: 40% = o 13% méně času za 0,2% méně dekódování; 25% = o 26% méně času za 0,9% méně.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2268"/>
@@ -9232,7 +9469,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2299"/>
         <source>For decoded callsigns that are missing from CALL3.TXT or have only a 4-character locator, asks the public G7VRD API for the 6-character locator (at most 40 per minute, once a day per callsign) and writes it to CALL3.TXT.</source>
-        <translation type="unfinished"></translation>
+        <translation>Pro dekódované značky, které v CALL3.TXT chybí nebo mají jen čtyřmístný lokátor, se zeptá veřejného API G7VRD na šestimístný lokátor (nejvýše 40 za minutu, jednou denně pro každou značku) a zapíše jej do CALL3.TXT.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2308"/>
@@ -9328,29 +9565,29 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
         <location filename="../widgets/mainwindow.cpp" line="2745"/>
         <location filename="../widgets/mainwindow.cpp" line="2747"/>
         <source> Hz</source>
-        <translation type="unfinished"></translation>
+        <translation> Hz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2751"/>
         <source> s</source>
-        <translation type="unfinished"></translation>
+        <translation> s</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2886"/>
         <source>%1.wav: invalid sample count %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1.wav: neplatný počet vzorků %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2964"/>
         <location filename="../widgets/mainwindow_modes.cpp" line="860"/>
         <source>Improper mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Nevhodný režim</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="3432"/>
         <location filename="../widgets/mainwindow.cpp" line="17524"/>
         <source>File Open Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba při otevírání souboru</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="3433"/>
@@ -9359,12 +9596,12 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
         <location filename="../widgets/mainwindow.cpp" line="17525"/>
         <location filename="../widgets/mainwindow.cpp" line="17733"/>
         <source>Cannot open &quot;%1&quot; for append: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Nelze otevřít "%1" pro připojení: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="3684"/>
         <source>Error saving c2 file</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba při ukládání souboru c2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="4546"/>
@@ -9375,70 +9612,70 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
         <location filename="../widgets/mainwindow.cpp" line="4701"/>
         <location filename="../widgets/mainwindow.cpp" line="5353"/>
         <source>Single-Period Decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>Dekódování jedné periody</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="4701"/>
         <location filename="../widgets/mainwindow.cpp" line="5353"/>
         <source>Average Decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>Průměrná dekódování</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5055"/>
         <source>Change Operator</source>
-        <translation type="unfinished"></translation>
+        <translation>Změnit operátora</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5055"/>
         <source>New operator:</source>
-        <translation type="unfinished"></translation>
+        <translation>Nový operátor:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5304"/>
         <source>Status File Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba stavového souboru</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5305"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="474"/>
         <source>Cannot open &quot;%1&quot; for writing: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Nelze otevřít "%1" pro zápis: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5356"/>
         <source>Decodes containing My Call</source>
-        <translation type="unfinished"></translation>
+        <translation>Dekódování obsahující mou značku</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5654"/>
         <source>Application status</source>
-        <translation type="unfinished"></translation>
+        <translation>Stav aplikace</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5655"/>
         <source>Current WSJT-X status messages and operating indicators.</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktuální stavové zprávy a provozní indikátory WSJT-X.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5657"/>
         <location filename="../LiveAudioTestController.cpp" line="1313"/>
         <source>Transmit status</source>
-        <translation type="unfinished"></translation>
+        <translation>Stav vysílání</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5658"/>
         <source>Configuration</source>
-        <translation type="unfinished"></translation>
+        <translation>Konfigurace</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5660"/>
         <source>Decode count</source>
-        <translation type="unfinished"></translation>
+        <translation>Počet dekódování</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5661"/>
         <source>Last transmitted message</source>
-        <translation type="unfinished"></translation>
+        <translation>Poslední vyslaná zpráva</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5662"/>
@@ -9453,27 +9690,27 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5664"/>
         <source>Decode progress</source>
-        <translation type="unfinished"></translation>
+        <translation>Průběh dekódování</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5665"/>
         <source>Progress for the current decode operation.</source>
-        <translation type="unfinished"></translation>
+        <translation>Průběh aktuálního dekódování.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5666"/>
         <source>Transmit watchdog</source>
-        <translation type="unfinished"></translation>
+        <translation>Hlídač vysílání</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5684"/>
         <source>TX is inhibited by an external interlock controller.</source>
-        <translation type="unfinished"></translation>
+        <translation>TX blokuje externí blokovací zařízení (interlock).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5685"/>
         <source>TX is inhibited by %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>TX blokuje %1.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5767"/>
@@ -9483,7 +9720,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5779"/>
         <source>The radio mode changed or could not be applied. Enable Tx or Tune to resume digital operation at the current dial frequency.</source>
-        <translation type="unfinished"></translation>
+        <translation>Mód rádia se změnil nebo jej nebylo možné použít. Povolit Tx nebo Ladění obnoví digitální provoz na aktuální frekvenci ladění.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5781"/>
@@ -9503,12 +9740,12 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5824"/>
         <source>The selected transmit message cannot be encoded. Enable Tx has been turned off. Edit the selected message or check station settings before trying again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vybranou vysílací zprávu nelze zakódovat. Povolit Tx bylo vypnuto. Než to zkusíte znovu, upravte vybranou zprávu nebo zkontrolujte nastavení stanice.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5829"/>
         <source>Tx message cannot be encoded; Enable Tx is off</source>
-        <translation type="unfinished"></translation>
+        <translation>Zprávu Tx nelze zakódovat; Povolit Tx je vypnuto</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5898"/>
@@ -9518,12 +9755,12 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6045"/>
         <source>Invalid data in fmt.all at line %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Neplatná data v fmt.all na řádku %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6051"/>
         <source>Good Calibration Solution</source>
-        <translation type="unfinished"></translation>
+        <translation>Dobré řešení kalibrace</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6052"/>
@@ -9532,58 +9769,62 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
 
 %7%L8
 %9%L10 Hz&lt;/pre&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;pre&gt;%1%L2 ±%L3 ppm
+%4%L5 ±%L6 Hz
+
+%7%L8
+%9%L10 Hz&lt;/pre&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6066"/>
         <source>Delete Calibration Measurements</source>
-        <translation type="unfinished"></translation>
+        <translation>Smazat kalibrační měření</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6067"/>
         <source>The &quot;fmt.all&quot; file will be renamed as &quot;fmt.bak&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Soubor "fmt.all" bude přejmenován na "fmt.bak"</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6576"/>
         <source>No data read from disk. Wrong file format?</source>
-        <translation type="unfinished"></translation>
+        <translation>Z disku nebyla načtena žádná data. Chybný formát souboru?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6583"/>
         <source>Confirm Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>Potvrdit smazání</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6584"/>
         <source>Are you sure you want to delete all *.wav and *.c2 files in &quot;%1&quot;?</source>
-        <translation type="unfinished"></translation>
+        <translation>Opravdu chcete smazat všechny soubory *.wav a *.c2 v "%1"?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6597"/>
         <source>EME Chart</source>
-        <translation type="unfinished"></translation>
+        <translation>Graf EME</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6598"/>
         <source>Select Year</source>
-        <translation type="unfinished"></translation>
+        <translation>Vyberte rok</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6636"/>
         <source>Keyboard Shortcuts</source>
-        <translation type="unfinished"></translation>
+        <translation>Klávesové zkratky</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6649"/>
         <source>Special Mouse Commands</source>
-        <translation type="unfinished"></translation>
+        <translation>Speciální příkazy myši</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6708"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="301"/>
         <source>Decoder is starting; decode request skipped.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dekodér se spouští; požadavek na dekódování přeskočen.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6725"/>
@@ -9601,17 +9842,17 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7155"/>
         <source>FT8 input completion was rejected: automated=%1 awaiting=%2 frames=%3.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dokončení vstupu FT8 bylo odmítnuto: automated=%1 awaiting=%2 frames=%3.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7165"/>
         <source>Unable to flush the final FT8 audio block.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nelze vyprázdnit poslední zvukový blok FT8.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7176"/>
         <source>FT8 input completed with %1 of %2 samples in the decode buffer.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vstup FT8 dokončen s %1 z %2 vzorků ve vyrovnávací paměti dekódování.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7199"/>
@@ -9688,7 +9929,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
         <location filename="../widgets/mainwindow.cpp" line="7555"/>
         <location filename="../widgets/mainwindow.cpp" line="7569"/>
         <source>Decoder Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba dekodéru</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7523"/>
@@ -9717,17 +9958,17 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7556"/>
         <source>The decoder subprocess exited unexpectedly.</source>
-        <translation type="unfinished"></translation>
+        <translation>Podproces dekodéru neočekávaně skončil.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7561"/>
         <source>jt9 exited unexpectedly with code %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>jt9 neočekávaně skončil s kódem %1.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7570"/>
         <source>The decoder subprocess could not be stopped.</source>
-        <translation type="unfinished"></translation>
+        <translation>Podproces dekodéru nebylo možné zastavit.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7691"/>
@@ -9737,34 +9978,34 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7742"/>
         <source>FT8 decoding is running behind; early passes are temporarily reduced.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dekódování FT8 se zpožďuje; časné průchody jsou dočasně omezeny.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7759"/>
         <source>FT8 decoding caught up; configured early passes restored.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dekódování FT8 dohnalo zpoždění; nastavené časné průchody obnoveny.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="8276"/>
         <source>No more files to open.</source>
-        <translation type="unfinished"></translation>
+        <translation>Žádné další soubory k otevření.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9273"/>
         <location filename="../widgets/mainwindow.cpp" line="16378"/>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="141"/>
         <source>PSK Reporter spot queue full; oldest spot dropped</source>
-        <translation type="unfinished"></translation>
+        <translation>Fronta spotů PSK Reporter je plná; nejstarší spot byl zahozen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9396"/>
         <source>Please choose another Tx frequency. WSJT-X will not knowingly transmit another mode in the WSPR sub-band on 30m.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zvolte prosím jinou frekvenci Tx. WSJT-X vědomě nebude vysílat jiný mód v podpásmu WSPR na 30 m.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9400"/>
         <source>WSPR Guard Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Ochranné pásmo WSPR</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9414"/>
@@ -9772,24 +10013,29 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
 Must be 3Khz away from %1.
 WSJT-X will not operate in Fox mode
 overlapping the standard FT8 sub-bands.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zvolte prosím jinou frekvenci ladění.
+Musí být 3 kHz od %1.
+WSJT-X nebude pracovat v režimu Fox
+v překryvu se standardními podpásmy FT8.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9419"/>
         <source>Please choose another dial frequency.
 WSJT-X will not operate in Fox mode
 overlapping the WSPR sub-bands.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zvolte prosím jinou frekvenci ladění.
+WSJT-X nebude pracovat v režimu Fox
+v překryvu s podpásmy WSPR.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9425"/>
         <source>Fox Mode warning</source>
-        <translation type="unfinished"></translation>
+        <translation>Upozornění režimu Fox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9461"/>
         <source>Tx not started: %1 s into the period would cut the start of the message; it starts in the next Tx period</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx nespuštěno: %1 s po začátku periody by se uřízl začátek zprávy; začne v příští periodě Tx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10064"/>
@@ -9811,19 +10057,19 @@ overlapping the WSPR sub-bands.</source>
         <location filename="../widgets/mainwindow.cpp" line="10425"/>
         <location filename="../LiveAudioTestController.cpp" line="1314"/>
         <source>Stopped</source>
-        <translation type="unfinished"></translation>
+        <translation>Zastaveno</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10430"/>
         <source>TX inhibited</source>
-        <translation type="unfinished"></translation>
+        <translation>TX zablokováno</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10439"/>
         <location filename="../widgets/mainwindow.cpp" line="19271"/>
         <location filename="../BestSPApplicationTestController.cpp" line="898"/>
         <source>Best S+P timed out.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P vypršelo.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10751"/>
@@ -9835,12 +10081,12 @@ overlapping the WSPR sub-bands.</source>
         <location filename="../widgets/mainwindow.cpp" line="10824"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14874"/>
         <source>Last Tx: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Poslední Tx: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10986"/>
         <source>Double-click: start QSOs with Tx1 (his call, my call and my locator) or directly with the report (Tx2). Tx1 cannot be skipped with compound or nonstandard callsigns.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dvojklik: zahájit QSO zprávou Tx1 (jeho značka, má značka a můj lokátor) nebo přímo reportem (Tx2). Tx1 nelze vynechat u složených nebo nestandardních značek.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10988"/>
@@ -9901,14 +10147,16 @@ overlapping the WSPR sub-bands.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11270"/>
         <source>Hound: select a Fox at :00 or :30.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hound: vyberte Fox v :00 nebo :30.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11314"/>
         <source>A QSO between two stations with nonstandard callsigns won&apos;t work.
 
 Auto Seq would get stuck in an endless loop.</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO mezi dvěma stanicemi s nestandardními značkami nebude fungovat.
+
+Auto Seq by uvízla v nekonečné smyčce.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11326"/>
@@ -9919,7 +10167,13 @@ or Tx odd/2nd, while the Tx even/1st checkbox is disabled.
 
 Click the MSK144 mode button to re-enable the Tx even/1st
 checkbox, or choose another station.</source>
-        <translation type="unfinished"></translation>
+        <translation>Tato stanice vysílá ve stejném časovém slotu jako vy.
+
+Nesmíte zahájit QSO, pokud obě stanice mají Tx sudé/1.
+nebo Tx liché/2., když je zaškrtávací pole Tx sudé/1. zakázáno.
+
+Klikněte na tlačítko módu MSK144 pro opětovné povolení pole Tx sudé/1.
+nebo zvolte jinou stanici.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11375"/>
@@ -9932,17 +10186,20 @@ checkbox, or choose another station.</source>
 
 To do so, check &apos;Special operating activity&apos; and
 &apos;EU VHF Contest&apos; on the Settings | Advanced tab.</source>
-        <translation type="unfinished"></translation>
+        <translation>Přepnout do režimu EU VHF Contest?
+
+K tomu zaškrtněte 'Zvláštní provozní aktivita' a
+'EU VHF Contest' na kartě Nastavení | Pokročilé.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11798"/>
         <source>Should you switch to ARRL Field Day mode?</source>
-        <translation type="unfinished"></translation>
+        <translation>Přepnout do režimu ARRL Field Day?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11800"/>
         <source>Should you switch to RTTY contest mode?</source>
-        <translation type="unfinished"></translation>
+        <translation>Přepnout do režimu závodu RTTY?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11844"/>
@@ -9957,23 +10214,24 @@ To do so, check &apos;Special operating activity&apos; and
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11979"/>
         <source>%1 shorthand-message mode</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 režim zkrácených zpráv</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11980"/>
         <source>RR73 is not available in %1. Tx4 uses RRR in this mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>RR73 není v %1 k dispozici. Tx4 v tomto módu používá RRR.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="58"/>
         <source>Wait &amp; Pounce requires a CQ response mode.
 Change CQ: None to another option.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wait &amp; Pounce vyžaduje režim odpovědi na CQ.
+Změňte CQ: Žádný na jinou volbu.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12846"/>
         <source>Log file error</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba souboru logu</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12847"/>
@@ -9983,149 +10241,149 @@ Change CQ: None to another option.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13099"/>
         <source>DX call</source>
-        <translation type="unfinished"></translation>
+        <translation>Značka DX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13100"/>
         <source>Callsign of station to be worked.</source>
-        <translation type="unfinished"></translation>
+        <translation>Značka stanice, se kterou se má pracovat.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13101"/>
         <source>DX grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Lokátor DX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13102"/>
         <source>Locator of station to be worked.</source>
-        <translation type="unfinished"></translation>
+        <translation>Lokátor stanice, se kterou se má pracovat.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13103"/>
         <source>Wait and Call</source>
-        <translation type="unfinished"></translation>
+        <translation>Wait and Call</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13105"/>
         <source>Lookup DX call</source>
-        <translation type="unfinished"></translation>
+        <translation>Vyhledat značku DX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13106"/>
         <source>Add DX call</source>
-        <translation type="unfinished"></translation>
+        <translation>Přidat značku DX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13107"/>
         <source>Ignore DX call</source>
-        <translation type="unfinished"></translation>
+        <translation>Ignorovat značku DX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13109"/>
         <source>CQ response mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Režim odpovědi na CQ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13110"/>
         <source>Selects a station automatically from replies to your pending CQ after Enable Tx is armed in the current receive period, or from CQ messages for Wait &amp; Pounce.</source>
-        <translation type="unfinished"></translation>
+        <translation>Automaticky vybere stanici z odpovědí na vaše probíhající CQ poté, co bylo v aktuální periodě příjmu aktivováno Povolit Tx, nebo ze zpráv CQ pro Wait &amp; Pounce.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13111"/>
         <source>Transmit audio frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Zvuková frekvence vysílání</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13112"/>
         <source>Receive audio frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Zvuková frekvence příjmu</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13113"/>
         <source>Frequency tolerance</source>
-        <translation type="unfinished"></translation>
+        <translation>Tolerance frekvence</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13114"/>
         <source>Signal report</source>
-        <translation type="unfinished"></translation>
+        <translation>Report signálu</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13115"/>
         <source>Transmit and receive period</source>
-        <translation type="unfinished"></translation>
+        <translation>Perioda vysílání a příjmu</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13116"/>
         <source>Submode</source>
-        <translation type="unfinished"></translation>
+        <translation>Submód</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13117"/>
         <source>Maximum drift</source>
-        <translation type="unfinished"></translation>
+        <translation>Maximální drift</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13118"/>
         <source>Operating band</source>
-        <translation type="unfinished"></translation>
+        <translation>Provozní pásmo</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13119"/>
         <source>Operating band text</source>
-        <translation type="unfinished"></translation>
+        <translation>Text provozního pásma</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13120"/>
         <source>Transmit power attenuation</source>
-        <translation type="unfinished"></translation>
+        <translation>Útlum vysílacího výkonu</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13121"/>
         <source>Adjust transmit drive attenuation.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nastavit útlum vysílacího buzení.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13123"/>
         <source>Show or hide the menu bar.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zobrazit nebo skrýt lištu nabídek.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13124"/>
         <source>Rig control status</source>
-        <translation type="unfinished"></translation>
+        <translation>Stav ovládání transceiveru</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13126"/>
         <source>Hound mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Režim Hound</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13127"/>
         <source>Toggle FT8 hound mode. Right-click to toggle SuperFox mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>Přepnout režim FT8 Hound. Pravým tlačítkem přepnete režim SuperFox.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13129"/>
         <source>Message panel selector</source>
-        <translation type="unfinished"></translation>
+        <translation>Výběr panelu zpráv</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13130"/>
         <source>Switches between standard messages, Fox queue, and band hopping pages. Press 1, 2, or 3 while focused to select a page.</source>
-        <translation type="unfinished"></translation>
+        <translation>Přepíná mezi stránkami standardních zpráv, fronty Fox a přeskakování pásem. Když má prvek fokus, stránku vyberete stiskem 1, 2 nebo 3.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13140"/>
         <source>Standard messages</source>
-        <translation type="unfinished"></translation>
+        <translation>Standardní zprávy</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13141"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9540"/>
         <location filename="../widgets/mainwindow_houndauto.cpp" line="103"/>
         <source>Fox queue</source>
-        <translation type="unfinished"></translation>
+        <translation>Fronta Fox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13142"/>
@@ -10133,257 +10391,257 @@ Change CQ: None to another option.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9540"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10625"/>
         <source>Band hopping</source>
-        <translation type="unfinished"></translation>
+        <translation>Přeskakování pásem</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13143"/>
         <source>Standard messages page</source>
-        <translation type="unfinished"></translation>
+        <translation>Stránka standardních zpráv</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13144"/>
         <source>Fox queue page</source>
-        <translation type="unfinished"></translation>
+        <translation>Stránka fronty Fox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13145"/>
         <source>Band hopping page</source>
-        <translation type="unfinished"></translation>
+        <translation>Stránka přeskakování pásem</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13146"/>
         <source>Hound queue</source>
-        <translation type="unfinished"></translation>
+        <translation>Fronta Hound</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13147"/>
         <source>Queued Hound callers available for Fox transmissions.</source>
-        <translation type="unfinished"></translation>
+        <translation>Houndi ve frontě, dostupní pro vysílání Fox.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13148"/>
         <source>Fox transmissions in progress</source>
-        <translation type="unfinished"></translation>
+        <translation>Probíhající vysílání Fox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13149"/>
         <source>Hound callers currently in progress for Fox transmissions.</source>
-        <translation type="unfinished"></translation>
+        <translation>Volající Houndi, se kterými právě probíhá vysílání Fox.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13150"/>
         <source>Hound queue sort order</source>
-        <translation type="unfinished"></translation>
+        <translation>Pořadí řazení fronty Hound</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13151"/>
         <source>Hound queue list size</source>
-        <translation type="unfinished"></translation>
+        <translation>Velikost seznamu fronty Hound</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13152"/>
         <source>Fox transmission slots</source>
-        <translation type="unfinished"></translation>
+        <translation>Vysílací sloty Fox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13153"/>
         <source>Fox CQ message</source>
-        <translation type="unfinished"></translation>
+        <translation>Zpráva CQ Fox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13154"/>
         <source>Reset Fox queues</source>
-        <translation type="unfinished"></translation>
+        <translation>Resetovat fronty Fox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13155"/>
         <source>Fox free text</source>
-        <translation type="unfinished"></translation>
+        <translation>Volný text Fox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13156"/>
         <source>Send Fox free text</source>
-        <translation type="unfinished"></translation>
+        <translation>Odeslat volný text Fox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13158"/>
         <source>Enable FT8 QRG 1</source>
-        <translation type="unfinished"></translation>
+        <translation>Povolit FT8 QRG 1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13159"/>
         <source>Enable FT8 QRG 2</source>
-        <translation type="unfinished"></translation>
+        <translation>Povolit FT8 QRG 2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13160"/>
         <source>Enable FT8 QRG 3</source>
-        <translation type="unfinished"></translation>
+        <translation>Povolit FT8 QRG 3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13161"/>
         <source>Enable FT8 QRG 4</source>
-        <translation type="unfinished"></translation>
+        <translation>Povolit FT8 QRG 4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13162"/>
         <source>Enable FT8 QRG 5</source>
-        <translation type="unfinished"></translation>
+        <translation>Povolit FT8 QRG 5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13163"/>
         <source>Enable FT8 QRG 6</source>
-        <translation type="unfinished"></translation>
+        <translation>Povolit FT8 QRG 6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13164"/>
         <source>Enable FT8 QRG 7</source>
-        <translation type="unfinished"></translation>
+        <translation>Povolit FT8 QRG 7</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13165"/>
         <source>Enable FT8 QRG 8</source>
-        <translation type="unfinished"></translation>
+        <translation>Povolit FT8 QRG 8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13166"/>
         <source>FT8 QRG 1 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Frekvence FT8 QRG 1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13167"/>
         <source>FT8 QRG 2 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Frekvence FT8 QRG 2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13168"/>
         <source>FT8 QRG 3 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Frekvence FT8 QRG 3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13169"/>
         <source>FT8 QRG 4 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Frekvence FT8 QRG 4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13170"/>
         <source>FT8 QRG 5 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Frekvence FT8 QRG 5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13171"/>
         <source>FT8 QRG 6 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Frekvence FT8 QRG 6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13172"/>
         <source>FT8 QRG 7 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Frekvence FT8 QRG 7</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13173"/>
         <source>FT8 QRG 8 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Frekvence FT8 QRG 8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13175"/>
         <source>Tx1 message</source>
-        <translation type="unfinished"></translation>
+        <translation>Zpráva Tx1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13176"/>
         <source>Tx2 message</source>
-        <translation type="unfinished"></translation>
+        <translation>Zpráva Tx2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13177"/>
         <source>Tx3 message</source>
-        <translation type="unfinished"></translation>
+        <translation>Zpráva Tx3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13178"/>
         <source>Tx4 message</source>
-        <translation type="unfinished"></translation>
+        <translation>Zpráva Tx4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13179"/>
         <source>Tx5 message macro</source>
-        <translation type="unfinished"></translation>
+        <translation>Makro zprávy Tx5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13180"/>
         <source>Tx6 message</source>
-        <translation type="unfinished"></translation>
+        <translation>Zpráva Tx6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13181"/>
         <source>Tx5 message macro text</source>
-        <translation type="unfinished"></translation>
+        <translation>Text makra zprávy Tx5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13183"/>
         <source>Select Tx1 for next transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>Vybrat Tx1 pro další vysílání</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13184"/>
         <source>Select Tx2 for next transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>Vybrat Tx2 pro další vysílání</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13185"/>
         <source>Select Tx3 for next transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>Vybrat Tx3 pro další vysílání</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13186"/>
         <source>Select Tx4 for next transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>Vybrat Tx4 pro další vysílání</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13187"/>
         <source>Select Tx5 for next transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>Vybrat Tx5 pro další vysílání</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13188"/>
         <source>Select Tx6 for next transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>Vybrat Tx6 pro další vysílání</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13189"/>
         <source>Transmit Tx1 now</source>
-        <translation type="unfinished"></translation>
+        <translation>Vyslat Tx1 nyní</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13190"/>
         <source>Transmit Tx2 now</source>
-        <translation type="unfinished"></translation>
+        <translation>Vyslat Tx2 nyní</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13191"/>
         <source>Transmit Tx3 now</source>
-        <translation type="unfinished"></translation>
+        <translation>Vyslat Tx3 nyní</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13192"/>
         <source>Transmit Tx4 now</source>
-        <translation type="unfinished"></translation>
+        <translation>Vyslat Tx4 nyní</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13193"/>
         <source>Transmit Tx5 now</source>
-        <translation type="unfinished"></translation>
+        <translation>Vyslat Tx5 nyní</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13194"/>
         <source>Transmit Tx6 now</source>
-        <translation type="unfinished"></translation>
+        <translation>Vyslat Tx6 nyní</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13633"/>
         <source>Rx %1 Hz would put the dial at %2 MHz, outside the radio&apos;s range; Rx was not changed (check Ignore range to allow it).</source>
-        <translation type="unfinished"></translation>
+        <translation>Rx %1 Hz by posunulo ladění na %2 MHz, mimo rozsah rádia; Rx nebylo změněno (pro povolení zaškrtněte Ignorovat rozsah).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13786"/>
@@ -10393,45 +10651,47 @@ Change CQ: None to another option.</source>
         <location filename="../widgets/mainwindow.cpp" line="18899"/>
         <location filename="../widgets/mainwindow.cpp" line="18946"/>
         <source>Confirm Erase</source>
-        <translation type="unfinished"></translation>
+        <translation>Potvrdit vymazání</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13787"/>
         <source>Are you sure you want to erase file ALL.TXT?</source>
-        <translation type="unfinished"></translation>
+        <translation>Opravdu chcete vymazat soubor ALL.TXT?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13803"/>
         <source>Are you sure you want to erase the list of Q65 callers?</source>
-        <translation type="unfinished"></translation>
+        <translation>Opravdu chcete vymazat seznam volajících Q65?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13812"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="821"/>
         <source>Confirm Reset</source>
-        <translation type="unfinished"></translation>
+        <translation>Potvrdit vynulování</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13813"/>
         <source>Are you sure you want to erase your contest log?</source>
-        <translation type="unfinished"></translation>
+        <translation>Opravdu chcete vymazat svůj závodní log?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13814"/>
         <source>Doing this will remove all QSO records for the current contest. They will be kept in the ADIF log file but will not be available for export in your Cabrillo log.</source>
-        <translation type="unfinished"></translation>
+        <translation>Tím odstraníte všechny záznamy QSO aktuálního závodu. Zůstanou v souboru logu ADIF, ale nebudou dostupné pro export do vašeho logu Cabrillo.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13834"/>
         <source>Cabrillo Log saved</source>
-        <translation type="unfinished"></translation>
+        <translation>Log Cabrillo uložen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13868"/>
         <source>Are you sure you want to erase file %1?
 
 If other WSJT-X instances share this log, they lose these contacts too.</source>
-        <translation type="unfinished"></translation>
+        <translation>Opravdu chcete vymazat soubor %1?
+
+Pokud tento log sdílejí jiné instance WSJT-X, přijdou o tato spojení také.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13873"/>
@@ -10441,12 +10701,12 @@ If other WSJT-X instances share this log, they lose these contacts too.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13874"/>
         <source>The log file could not be erased. It may be in use by another program or another WSJT-X instance.</source>
-        <translation type="unfinished"></translation>
+        <translation>Soubor logu nebylo možné smazat. Možná ho používá jiný program nebo jiná instance WSJT-X.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13882"/>
         <source>Are you sure you want to erase the WSPR hashtable?</source>
-        <translation type="unfinished"></translation>
+        <translation>Opravdu chcete vymazat hash tabulku WSPR?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="14099"/>
@@ -10514,65 +10774,65 @@ Zkontrolujte anténu</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="14857"/>
         <source>Tune drive </source>
-        <translation type="unfinished"></translation>
+        <translation>Úroveň ladění </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="14859"/>
         <source>Transmit drive </source>
-        <translation type="unfinished"></translation>
+        <translation>Úroveň vysílání </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="14890"/>
         <source>Prefixes</source>
-        <translation type="unfinished"></translation>
+        <translation>Prefixy</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15604"/>
         <location filename="../widgets/mainwindow.cpp" line="16069"/>
         <source>File Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba souboru</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15882"/>
         <location filename="../widgets/mainwindow.cpp" line="15904"/>
         <source>Stop transmitting or tuning before changing the dial frequency.</source>
-        <translation type="unfinished"></translation>
+        <translation>Před změnou frekvence ladění zastavte vysílání nebo ladění.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16005"/>
         <location filename="../widgets/mainwindow.cpp" line="16048"/>
         <source>Measuring reference spectrum: %1 s remaining</source>
-        <translation type="unfinished"></translation>
+        <translation>Měření referenčního spektra: zbývá %1 s</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16024"/>
         <source>Reference spectrum measurement stopped; Ref Spec is available</source>
-        <translation type="unfinished"></translation>
+        <translation>Měření referenčního spektra zastaveno; Ref. spektrum je k dispozici</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16025"/>
         <source>Reference spectrum saved; Ref Spec is available</source>
-        <translation type="unfinished"></translation>
+        <translation>Referenční spektrum uloženo; Ref. spektrum je k dispozici</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16026"/>
         <source>Reference spectrum measurement stopped; no reference spectrum is available</source>
-        <translation type="unfinished"></translation>
+        <translation>Měření referenčního spektra zastaveno; žádné referenční spektrum není k dispozici</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16056"/>
         <source>Phase Training Disabled</source>
-        <translation type="unfinished"></translation>
+        <translation>Fázový trénink vypnut</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16059"/>
         <source>Phase Training Enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>Fázový trénink zapnut</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16070"/>
         <source>Cannot remove &quot;%1&quot;: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Nelze odstranit "%1": %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16099"/>
@@ -10582,78 +10842,78 @@ Zkontrolujte anténu</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16217"/>
         <source> WD:0m </source>
-        <translation type="unfinished"></translation>
+        <translation> WD:0m </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16220"/>
         <source> Runaway Tx watchdog </source>
-        <translation type="unfinished"></translation>
+        <translation> Watchdog proti nekonečnému Tx </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16241"/>
         <source> WD:%1m </source>
-        <translation type="unfinished"></translation>
+        <translation> WD:%1m </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16334"/>
         <location filename="../widgets/mainwindow.cpp" line="17736"/>
         <source>Log File Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba souboru logu</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16547"/>
         <source>Directional calls not yet supported in SuperFox mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Směrové výzvy zatím nejsou v režimu SuperFox podporovány</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16566"/>
         <source>TOTP: No seed entered in fox configuration to generate verification code.</source>
-        <translation type="unfinished"></translation>
+        <translation>TOTP: V konfiguraci Fox není zadán tajný klíč (seed) pro vygenerování ověřovacího kódu.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16771"/>
         <source>SuperFox cannot queue %1: unsupported callsign.</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox nemůže zařadit %1 do fronty: nepodporovaná značka.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17967"/>
         <source>TOTP SF: seed not long enough.</source>
-        <translation type="unfinished"></translation>
+        <translation>TOTP SF: tajný klíč (seed) je příliš krátký.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17977"/>
         <source>SuperFox Tx stopped: invalid message tokens.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vysílání SuperFox zastaveno: neplatné tokeny zprávy.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17980"/>
         <source>SuperFox Tx stopped: invalid verification code.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vysílání SuperFox zastaveno: neplatný ověřovací kód.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17983"/>
         <source>SuperFox Tx stopped: invalid CQ call or grid.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vysílání SuperFox zastaveno: neplatná značka nebo lokátor v CQ.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17986"/>
         <source>SuperFox Tx stopped: invalid callsign.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vysílání SuperFox zastaveno: neplatná značka.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17989"/>
         <source>SuperFox Tx stopped: report is outside the SuperFox range.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vysílání SuperFox zastaveno: report je mimo rozsah SuperFox.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17993"/>
         <source>SuperFox Tx stopped: free text contains unsupported characters.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vysílání SuperFox zastaveno: volný text obsahuje nepodporované znaky.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17997"/>
         <source>SuperFox Tx stopped: message could not be packed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vysílání SuperFox zastaveno: zprávu nebylo možné zakódovat.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18299"/>
@@ -10689,34 +10949,34 @@ Zkontrolujte anténu</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18900"/>
         <source>Are you sure you want to erase the Tx Log?</source>
-        <translation type="unfinished"></translation>
+        <translation>Opravdu chcete vymazat log Tx?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18926"/>
         <source>&quot;%1&quot; added to Ignore List</source>
-        <translation type="unfinished"></translation>
+        <translation>"%1" přidáno do seznamu ignorovaných</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18947"/>
         <source>Are you sure you want to erase the Ignore List?</source>
-        <translation type="unfinished"></translation>
+        <translation>Opravdu chcete vymazat seznam ignorovaných?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19309"/>
         <location filename="../BestSPApplicationTestController.cpp" line="900"/>
         <source>new DXCC entity</source>
-        <translation type="unfinished"></translation>
+        <translation>nová entita DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19309"/>
         <source>callsign not worked on this band</source>
-        <translation type="unfinished"></translation>
+        <translation>značka na tomto pásmu nepracovaná</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19310"/>
         <location filename="../BestSPApplicationTestController.cpp" line="899"/>
         <source>Best S+P selected %1: %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P vybralo %1: %2.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19806"/>
@@ -10726,7 +10986,7 @@ Zkontrolujte anténu</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19808"/>
         <source>One callsign per line. You can add, remove or paste a list: commas and spaces also work as separators. Matching is exact (ignoring K1ABC does not hide WK1ABC). No length limit. Portable callsigns are allowed: IC8TEM also hides IC8TEM/P and F/IC8TEM, IC8TEM/P hides only IC8TEM/P.</source>
-        <translation type="unfinished"></translation>
+        <translation>Jedna značka na řádek. Seznam můžete doplňovat, mazat nebo do něj vložit: jako oddělovače fungují i čárky a mezery. Shoda je přesná (ignorování K1ABC neskryje WK1ABC). Bez omezení délky. Přenosné značky jsou povoleny: IC8TEM skryje i IC8TEM/P a F/IC8TEM, IC8TEM/P skryje jen IC8TEM/P.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19815"/>
@@ -10898,7 +11158,7 @@ Zkontrolujte anténu</translation>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="361"/>
         <source>The folder %1 is not writable: install once by hand a version from rc4r on, then updates are silent</source>
-        <translation type="unfinished"></translation>
+        <translation>Do složky %1 nelze zapisovat: jednou ručně nainstalujte verzi od rc4r výše, pak budou aktualizace probíhat tiše</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="367"/>
@@ -10938,7 +11198,7 @@ Zkontrolujte anténu</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="75"/>
         <source>Countries that received me in the last 30 minutes, by band: stations, max distance, mean SNR, direction. Reads PSK Reporter.</source>
-        <translation type="unfinished"></translation>
+        <translation>Země, které mě přijaly za posledních 30 minut, podle pásma: stanice, max. vzdálenost, průměrné SNR, směr. Čte PSK Reporter.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="96"/>
@@ -11047,7 +11307,7 @@ Zkontrolujte anténu</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="187"/>
         <source>Default</source>
-        <translation type="unfinished"></translation>
+        <translation>Výchozí</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="211"/>
@@ -11133,12 +11393,12 @@ Zkontrolujte anténu</translation>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="310"/>
         <source>The radio did not accept %1 via CAT (perhaps it does not have this band, or it does not answer on it).</source>
-        <translation type="unfinished"></translation>
+        <translation>Rádio nepřijalo %1 přes CAT (možná toto pásmo nemá nebo na něm neodpovídá).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="312"/>
         <source>You can change band or frequency right away: rig control restarts by itself with the new frequency.</source>
-        <translation type="unfinished"></translation>
+        <translation>Pásmo nebo frekvenci můžete změnit hned: ovládání transceiveru se samo restartuje s novou frekvencí.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="314"/>
@@ -11174,24 +11434,24 @@ Zkontrolujte anténu</translation>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="64"/>
         <source>Split operation is off (Settings › Radio): transmission will be refused while the crossband pair is active.</source>
-        <translation type="unfinished"></translation>
+        <translation>Provoz split je vypnutý (Nastavení › Rádio): vysílání bude odmítnuto, dokud je aktivní crossbandový pár.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="67"/>
         <location filename="../widgets/mainwindow_crossband.cpp" line="140"/>
         <source>Inverting transponder: set Settings › Radio › Mode to “None” and transmit the uplink in LSB, otherwise transmission is refused.</source>
-        <translation type="unfinished"></translation>
+        <translation>Invertující transpondér: nastavte Nastavení › Rádio › Mód na “Žádný” a uplink vysílejte v LSB, jinak bude vysílání odmítnuto.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="138"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="151"/>
         <source>Split operation is off (Settings › Radio): with a crossband pair RX and TX must be sent to the rig separately.</source>
-        <translation type="unfinished"></translation>
+        <translation>Provoz split je vypnutý (Nastavení › Rádio): s crossbandovým párem se RX a TX musí posílat do transceiveru odděleně.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="142"/>
         <source>The rig is not on the TX frequency of the pair (%1 MHz) or the uplink is outside the transponder. Check that the rig/CAT can transmit on a different band in split, the transverter offsets and Tools › Crossband RX/TX.</source>
-        <translation type="unfinished"></translation>
+        <translation>Transceiver není na frekvenci TX páru (%1 MHz) nebo je uplink mimo transpondér. Zkontrolujte, zda transceiver/CAT umí ve splitu vysílat na jiném pásmu, offsety transvertoru a Nástroje › Crossband RX/TX.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="146"/>
@@ -11215,7 +11475,10 @@ Zkontrolujte anténu</translation>
 RX (downlink) at the audio offset: %1 MHz
 TX (uplink) at the audio offset: %2 MHz
 TX dial sent to the rig: %3 MHz%4%5</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktivní crossband pár.
+RX (downlink) na zvukovém posunu: %1 MHz
+TX (uplink) na zvukovém posunu: %2 MHz
+Dial TX odeslaný do rádia: %3 MHz%4%5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="211"/>
@@ -11234,32 +11497,32 @@ Provoz split je vypnut: vysílání odmítnuto</translation>
     <message>
         <location filename="../widgets/mainwindow_modes.cpp" line="367"/>
         <source>Stations calling DXpedition %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Stanice volající DXpedici %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_modes.cpp" line="401"/>
         <source>Show Already Worked</source>
-        <translation type="unfinished"></translation>
+        <translation>Zobrazit již pracované</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_modes.cpp" line="828"/>
         <source>All Decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>Všechna dekódování</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_modes.cpp" line="828"/>
         <source>QSO Frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Frekvence QSO</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_modes.cpp" line="915"/>
         <source>Tx Messages</source>
-        <translation type="unfinished"></translation>
+        <translation>Zprávy Tx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="179"/>
         <source>PTT dropped: JTTY was sending diddle with nothing to transmit. Press F9 to go back on the air.</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT uvolněno: JTTY vysílalo diddle bez čehokoli k odeslání. Stiskněte F9 pro návrat do éteru.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="438"/>
@@ -11269,7 +11532,7 @@ Provoz split je vypnut: vysílání odmítnuto</translation>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="512"/>
         <source>JTTY text not sent: a line does not fit in one message once encoded; shorten it and send again</source>
-        <translation type="unfinished"></translation>
+        <translation>Text JTTY nebyl odeslán: řádek se po zakódování nevejde do jedné zprávy; zkraťte jej a odešlete znovu</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="526"/>
@@ -11289,7 +11552,7 @@ Provoz split je vypnut: vysílání odmítnuto</translation>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="872"/>
         <source>F9 turns PTT on and off: on, the message is sent as you type and diddle fills any gap; off finishes what is queued, then drops PTT. Esc stops immediately and clears the box.</source>
-        <translation type="unfinished"></translation>
+        <translation>F9 zapíná a vypíná PTT: zapnuto – zpráva se odesílá, jak píšete, a diddle vyplňuje mezery; vypnuto – dokončí, co je ve frontě, a pak uvolní PTT. Esc okamžitě zastaví a vymaže pole.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="874"/>
@@ -11370,50 +11633,51 @@ Provoz split je vypnut: vysílání odmítnuto</translation>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="117"/>
         <location filename="../LiveAudioTestController.cpp" line="1275"/>
         <source>JTTY review</source>
-        <translation type="unfinished"></translation>
+        <translation>Prohlížení JTTY</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="194"/>
         <source>JTTY recording stopped: %1. Change the save setting to retry.</source>
-        <translation type="unfinished"></translation>
+        <translation>Záznam JTTY zastaven: %1. Pro nový pokus změňte nastavení ukládání.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="518"/>
         <source>Finishing JTTY reception…</source>
-        <translation type="unfinished"></translation>
+        <translation>Dokončování příjmu JTTY…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="541"/>
         <source>JTTY input did not acknowledge stopping; available audio was drained.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vstup JTTY nepotvrdil zastavení; dostupný zvuk byl vyprázdněn.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="587"/>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="641"/>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="714"/>
         <source>JTTY receive audio was lost; decoding restarted.</source>
-        <translation type="unfinished"></translation>
+        <translation>Přijímaný zvuk JTTY byl ztracen; dekódování restartováno.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="757"/>
         <source>Wait for the recording to finish decoding before reviewing it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Před kontrolou nahrávky počkejte, až se dokončí její dekódování.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="777"/>
         <source>Audio for this waterfall row is no longer available.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zvuk pro tento řádek vodopádu již není k dispozici.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="791"/>
         <source>Review uses retained audio; earlier message context may be missing.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kontrola používá uchovaný zvuk; dřívější kontext zpráv může chybět.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1623"/>
         <source>Drag to make the Status / Queues / Decode column narrower or wider.
 Double-click: back to the automatic width.</source>
-        <translation type="unfinished"></translation>
+        <translation>Tažením zúžíte nebo rozšíříte sloupec Stav / Fronty / Dekódování.
+Dvojklik: zpět na automatickou šířku.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1656"/>
@@ -11429,7 +11693,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1677"/>
         <source>Decodes in the last period · when the decoder delivered them, counted from the end of the period (average) · average DT of the decoded stations</source>
-        <translation type="unfinished"></translation>
+        <translation>Dekódování v poslední periodě · kdy je dekodér dodal, počítáno od konce periody (průměr) · průměrné DT dekódovaných stanic</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1737"/>
@@ -11459,7 +11723,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1794"/>
         <source>Clear</source>
-        <translation type="unfinished"></translation>
+        <translation>Vymazat</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1798"/>
@@ -11480,7 +11744,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1888"/>
         <source>Dial frequency — turn the mouse wheel here to change it: over a digit it changes that digit, elsewhere ±1 kHz. Left click on a digit lowers it by one, right click raises it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Frekvence dialu — otáčením kolečka myši ji zde změníte: nad číslicí mění tuto číslici, jinde ±1 kHz. Levé kliknutí na číslici ji sníží o jedna, pravé kliknutí ji zvýší.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1910"/>
@@ -11582,7 +11846,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2402"/>
         <source>Hunt W&amp;P+ (from WSJT-Z): Pounce, priority queue, Auto Call Next, Auto CQ, Auto Answer. Off = NBMODES behaves as before</source>
-        <translation type="unfinished"></translation>
+        <translation>Lovit W&amp;P+ (z WSJT-Z): Pounce, prioritní fronta, Auto Call Next, Auto CQ, Auto Answer. Vypnuto = NBMODES se chová jako dříve</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2421"/>
@@ -11626,7 +11890,7 @@ Double-click: back to the automatic width.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2591"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2622"/>
         <source> dB</source>
-        <translation type="unfinished"></translation>
+        <translation> dB</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2565"/>
@@ -11642,7 +11906,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2590"/>
         <source>Software RX attenuation 0…−80 dB, stored per band: use it when the radio&apos;s AGC cannot be lowered over CAT</source>
-        <translation type="unfinished"></translation>
+        <translation>Softwarový útlum RX 0…−80 dB, ukládaný pro každé pásmo: použijte ho, když AGC rádia nelze snížit přes CAT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2592"/>
@@ -11663,7 +11927,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2844"/>
         <source>FT8: after the normal decode, impulses (sparks, power lines, ignition) are blanked in a copy of the audio and decoded again; only new messages are added.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8: po běžném dekódování se v kopii zvuku potlačí impulzy (jiskry, elektrické vedení, zapalování) a dekóduje se znovu; přidají se jen nové zprávy.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2861"/>
@@ -11674,12 +11938,12 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2869"/>
         <source>Largest drift searched, in Hz per second. ±2 was the old limit: a wider one also recovers faster drifts and takes a little more time after each period.</source>
-        <translation type="unfinished"></translation>
+        <translation>Největší hledaný drift v Hz za sekundu. ±2 byl dřívější limit: širší obnoví i rychlejší drifty a po každé periodě zabere o něco víc času.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2872"/>
         <source>FT8, from 144 MHz up: when the DX (or, without a DX call, a signal near the RX frequency) is not decoded, NBMODES looks for a linear drift up to ±%1 Hz/s, corrects it and decodes again. Lines recovered this way end with &quot;d&quot;. Method of MadModem by IZ6NNH.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8, od 144 MHz výše: když DX (nebo bez značky DX signál poblíž frekvence RX) není dekódován, NBMODES hledá lineární drift až ±%1 Hz/s, opraví jej a dekóduje znovu. Řádky obnovené tímto způsobem končí "d". Metoda MadModem od IZ6NNH.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2901"/>
@@ -11741,7 +12005,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2972"/>
         <source>A station worked on any HF band (1.8-28 MHz) counts as worked on all HF bands; the same for 50 MHz and up. Used by Hide/Ignore worked before and by the new-call colours. From 50 MHz up a station that is a new DXCC or a new locator on this band is never counted as worked. 8 m (40 MHz) stays band by band.</source>
-        <translation type="unfinished"></translation>
+        <translation>Stanice navázaná na kterémkoli pásmu KV (1,8-28 MHz) se počítá jako navázaná na všech pásmech KV; totéž pro 50 MHz a výše. Používá se pro Skrýt/Ignorovat již pracované a pro barvy nových značek. Od 50 MHz výše se stanice, která je na tomto pásmu novým DXCC nebo novým lokátorem, nikdy nepočítá jako navázaná. 8 m (40 MHz) zůstává pásmo po pásmu.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2993"/>
@@ -11900,7 +12164,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3219"/>
         <source>Multi Answer: ▶ station in QSO, then the queue of who calls me (order chosen in the options). Double click: answer now · Ctrl+click: remove · right click: close slot, remove from the queue</source>
-        <translation type="unfinished"></translation>
+        <translation>Multi Answer: ▶ stanice v QSO, pak fronta těch, kdo mě volají (pořadí zvolené v možnostech). Dvojklik: odpovědět hned · Ctrl+klik: odebrat · pravé tlačítko: zavřít slot, odebrat z fronty</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3267"/>
@@ -11912,7 +12176,7 @@ Double-click: back to the automatic width.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5311"/>
         <location filename="../widgets/mainwindow_houndauto.cpp" line="262"/>
         <source>Lists: Q65 Pile-up (Decode menu), Multi Answer (Accessories › FT8/FT4) · Hound queue when you are Fox</source>
-        <translation type="unfinished"></translation>
+        <translation>Seznamy: Q65 Pile-up (nabídka Dekódovat), Multi Answer (Příslušenství › FT8/FT4) · fronta Hound, když jste Fox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3290"/>
@@ -11922,7 +12186,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3304"/>
         <source>Audio input level on the WSJT-X scale, averaged over a few seconds. Best on a quiet band: about 20-45 dB. Red: too low (weak signals lost) or too high (overload, decodes lost for everybody).</source>
-        <translation type="unfinished"></translation>
+        <translation>Úroveň zvukového vstupu na stupnici WSJT-X, zprůměrovaná za několik sekund. Nejlépe na tichém pásmu: asi 20-45 dB. Červená: příliš nízká (slabé signály se ztrácejí) nebo příliš vysoká (přebuzení, dekódování ztracená pro všechny).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3334"/>
@@ -11959,7 +12223,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3340"/>
         <source>Network</source>
-        <translation type="unfinished"></translation>
+        <translation>Síť</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3341"/>
@@ -12048,7 +12312,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3561"/>
         <source>End-of-line marker: red = the message is addressed to you, blue = it comes from the station of the QSO in progress. Turn it off in Settings › Notifications › Markers.</source>
-        <translation type="unfinished"></translation>
+        <translation>Značka na konci řádku: červená = zpráva je určena vám, modrá = pochází od stanice probíhajícího QSO. Vypnete ji v Nastavení › Oznámení › Značky.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3565"/>
@@ -12083,7 +12347,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3602"/>
         <source>Creates a zip with the detailed log of the last 15 minutes, the recent ALL.TXT and a screenshot of every open window, to send to Claude. Nothing is sent automatically.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vytvoří zip s podrobným protokolem posledních 15 minut, nedávným ALL.TXT a snímkem každého otevřeného okna k odeslání Claudovi. Nic se neodesílá automaticky.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3613"/>
@@ -12118,7 +12382,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3684"/>
         <source>Worked before only since the start of the evening, no double slot or SMSG, CALL3.TXT check and all updates</source>
-        <translation type="unfinished"></translation>
+        <translation>Již pracované jen od začátku večera, bez dvojitého slotu a SMSG, kontrola CALL3.TXT a všechny aktualizace</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3698"/>
@@ -12158,7 +12422,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3771"/>
         <source>Loggers and other programs use Hamlib model 2 (NET rigctl) on this address: they read and set NBMODES&apos; frequency without opening the radio&apos;s CAT port. PTT stays with NBMODES.</source>
-        <translation type="unfinished"></translation>
+        <translation>Logovací programy a další programy používají na této adrese model Hamlib 2 (NET rigctl): čtou a nastavují frekvenci NBMODES bez otevření portu CAT rádia. PTT zůstává u NBMODES.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3781"/>
@@ -12180,7 +12444,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3816"/>
         <source>Programs that only speak TCI connect here: they read and set NBMODES&apos; frequency. Transmission stays with NBMODES.</source>
-        <translation type="unfinished"></translation>
+        <translation>Programy, které umí jen TCI, se připojují sem: čtou a nastavují frekvenci NBMODES. Vysílání zůstává na NBMODES.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3825"/>
@@ -12202,7 +12466,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3903"/>
         <source>Runs alone, without the radio and never transmitting: decoders (also against JTDX), LIVETROPOVHF data, updates, windows with screenshots; report and zip in C:\nbtests.</source>
-        <translation type="unfinished"></translation>
+        <translation>Běží samostatně, bez rádia a nikdy nevysílá: dekodéry (i proti JTDX), data LIVETROPOVHF, aktualizace, okna se snímky obrazovky; zpráva a zip v C:\nbtests.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3906"/>
@@ -12232,7 +12496,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3963"/>
         <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)</source>
-        <translation type="unfinished"></translation>
+        <translation>Pro každou periodu FT8: celkový počet dekódování a kolik jich pochází ze tří průchodů WSJT-X beta8, z dekodéru SD a z LDPC (superldpc, BP+OSD)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3972"/>
@@ -12242,7 +12506,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4013"/>
         <source>Warning: NBMODES is using %1% of the RAM and %2% of the CPU of this PC (alarm at %3%, see Help › Resources)</source>
-        <translation type="unfinished"></translation>
+        <translation>Varování: NBMODES používá %1% RAM a %2% CPU tohoto PC (alarm při %3%, viz Nápověda › Zdroje)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4110"/>
@@ -12307,7 +12571,9 @@ Double-click: back to the automatic width.</source>
         <source>On: the decoders also try the sum of 2 to 7 repeated frames of the same ping (as WSJT-X and MSHV).
 Off: single frames only.
 There is never an average between different pings or periods.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zapnuto: dekodéry zkoušejí i součet 2 až 7 opakovaných rámců téhož pingu (jako WSJT-X a MSHV).
+Vypnuto: jen jednotlivé rámce.
+Mezi různými pingy nebo periodami se nikdy neprůměruje.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4284"/>
@@ -12345,7 +12611,7 @@ There is never an average between different pings or periods.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4336"/>
         <source>After the final decode, the same audio is decoded again during the next period by a separate decoder; new lines arrive marked L (late), only after the anti-false filter, and never start the auto-sequence. Skipped automatically when the PC has no spare time.</source>
-        <translation type="unfinished"></translation>
+        <translation>Po konečném dekódování se tentýž zvuk během příští periody dekóduje znovu samostatným dekodérem; nové řádky přicházejí označené L (pozdní), jen po filtru falešných dekódování, a nikdy nespouštějí automatickou sekvenci. Automaticky se vynechá, když PC nemá volný čas.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4480"/>
@@ -12361,7 +12627,7 @@ There is never an average between different pings or periods.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
         <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation type="unfinished"></translation>
+        <translation>Jedna položka na řádek: značka (K1ABC), prefix s hvězdičkou (3Y*), entita DXCC v uvozovkách ("Bouvet") nebo čtyřznakový lokátor (JN70). Jejich dekódování dostanou barvu Hledané nebo DXpedice (Nastavení › Barvy).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4494"/>
@@ -12376,7 +12642,7 @@ There is never an average between different pings or periods.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4506"/>
         <source>Remove an entry from the Wanted list when its QSO is logged (callsign, country, locator; prefixes with * stay)</source>
-        <translation type="unfinished"></translation>
+        <translation>Odebrat položku ze seznamu Hledaných, když je její QSO zapsáno (značka, země, lokátor; prefixy s * zůstávají)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4542"/>
@@ -12426,7 +12692,7 @@ There is never an average between different pings or periods.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4557"/>
         <source>QSO log as in MSHV-IC8TEM: find, edit, add, delete, duplicates, statistics, ADIF/Cabrillo/EDI export</source>
-        <translation type="unfinished"></translation>
+        <translation>Log QSO jako v MSHV-IC8TEM: hledání, úpravy, přidávání, mazání, duplikáty, statistiky, export ADIF/Cabrillo/EDI</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4571"/>
@@ -12453,7 +12719,7 @@ There is never an average between different pings or periods.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4662"/>
         <source>Opens JTDX with a copy of its settings without CAT and PTT, compares its decodes with NBMODES in the verbose log and restores everything on close</source>
-        <translation type="unfinished"></translation>
+        <translation>Otevře JTDX s kopií jeho nastavení bez CAT a PTT, porovná jeho dekódování s NBMODES v podrobném logu a při zavření vše obnoví</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4671"/>
@@ -12463,12 +12729,12 @@ There is never an average between different pings or periods.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4674"/>
         <source>Opens a copy of an MSHV installed on this PC without CAT and PTT, compares its decodes with NBMODES in the verbose log and deletes the copy on close</source>
-        <translation type="unfinished"></translation>
+        <translation>Otevře kopii MSHV nainstalovaného v tomto PC bez CAT a PTT, porovná jeho dekódování s NBMODES v podrobném logu a při zavření kopii smaže</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4935"/>
         <source>Go to the %1 band on the frequency of the current mode (frequencies: File › Settings › Frequencies)</source>
-        <translation type="unfinished"></translation>
+        <translation>Přejít na pásmo %1 na frekvenci aktuálního režimu (frekvence: Soubor › Nastavení › Frekvence)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4936"/>
@@ -12555,7 +12821,9 @@ There is never an average between different pings or periods.</source>
         <source>In MS modes the radio&apos;s AGC must be off: it compresses pings and raises the noise.
 
 NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept the AGC command), or turn it off on the radio (Icom: AGC → OFF, by holding AGC). Then adjust Vol RX until the noise sits at 0 dB on the bar.</source>
-        <translation type="unfinished"></translation>
+        <translation>V režimech MS musí být AGC rádia vypnuté: stlačuje pingy a zvyšuje šum.
+
+NBMODES jej může vypnout přes CAT (Hamlib: IC-7300, IC-9700, IC-7610 a další rádia, která přijímají příkaz AGC), nebo jej vypněte na rádiu (Icom: AGC → OFF, podržením AGC). Pak upravte Vol RX, až bude šum na liště na 0 dB.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5170"/>
@@ -12705,12 +12973,12 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5384"/>
         <source>The radio has not answered the power/SWR readings for %1 times in a row, and %2 replies meant for another program arrived on the same CAT port (port splitter). Frequency and PTT keep working. To fix it, connect the other programs to the NBMODES rigctld server (Tools) instead of the splitter.</source>
-        <translation type="unfinished"></translation>
+        <translation>Rádio %1krát po sobě neodpovědělo na čtení výkonu/PSV a na stejný port CAT dorazilo %2 odpovědí určených jinému programu (rozbočovač portu). Frekvence a PTT dál fungují. Náprava: připojte ostatní programy k serveru rigctld NBMODES (Nástroje) místo rozbočovače.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5387"/>
         <source>The radio has not answered the power/SWR readings for %1 times in a row. Check the CAT cable and the CAT settings of the radio.</source>
-        <translation type="unfinished"></translation>
+        <translation>Rádio %1krát po sobě neodpovědělo na čtení výkonu/PSV. Zkontrolujte kabel CAT a nastavení CAT rádia.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5410"/>
@@ -12735,7 +13003,7 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5418"/>
         <source>No audio has arrived from %2 for %1 s. Check the input in Settings › Audio and that the radio or the virtual cable is sending audio.</source>
-        <translation type="unfinished"></translation>
+        <translation>Z %2 nepřichází žádný zvuk už %1 s. Zkontrolujte vstup v Nastavení › Zvuk a zda rádio nebo virtuální kabel posílá zvuk.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5419"/>
@@ -12759,13 +13027,13 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5459"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11940"/>
         <source>Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Nastavení</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5516"/>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="18"/>
         <source>Error in Sound Input</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba zvukového vstupu</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5538"/>
@@ -12917,7 +13185,7 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6341"/>
         <source>Single window as in MSHV-IC8TEM: command row on top, meteor scatter display inside the window, mode and band pills, the two decode windows side by side and the command card below</source>
-        <translation type="unfinished"></translation>
+        <translation>Jediné okno jako v MSHV-IC8TEM: řada příkazů nahoře, displej meteor scatter uvnitř okna, tlačítka módů a pásem, obě okna dekódování vedle sebe a karta příkazů dole</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6345"/>
@@ -12927,7 +13195,7 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6346"/>
         <source>Layout as in JTDX: Band Activity on the left at full height, the commands above and below the RX frequency window, a narrow column on the right with power, Tune, Monitor and Stop</source>
-        <translation type="unfinished"></translation>
+        <translation>Rozvržení jako v JTDX: Aktivita pásma vlevo na plnou výšku, ovládání nad a pod oknem frekvence RX, úzký sloupec vpravo s výkonem, Ladění, Monitor a Stop</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6637"/>
@@ -13057,7 +13325,7 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6975"/>
         <source>Answer also the stations already worked on this band (off = Ignore stations worked before on band)</source>
-        <translation type="unfinished"></translation>
+        <translation>Odpovídat i stanicím již pracovaným na tomto pásmu (vypnuto = Ignorovat stanice již pracované na pásmu)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7460"/>
@@ -13215,7 +13483,7 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8957"/>
         <source>%1 %2. The closest arrangement that fits is used. Widen the window or use a smaller decode font.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 %2. Použije se nejbližší uspořádání, které se vejde. Rozšiřte okno nebo použijte menší písmo dekódování.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9468"/>
@@ -13293,7 +13561,7 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9700"/>
         <source>Revision %1 of the standard settings has been applied: %2 items changed (colours and choices of the Notifications tab). A copy of the previous settings file was kept next to it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Byla použita revize %1 standardního nastavení: změněno %2 položek (barvy a volby karty Oznámení). Kopie předchozího souboru nastavení byla uložena vedle něj.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9855"/>
@@ -13310,7 +13578,7 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11634"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12678"/>
         <source>OK</source>
-        <translation type="unfinished"></translation>
+        <translation>OK</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9858"/>
@@ -13330,13 +13598,14 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9922"/>
         <source>CALL3.TXT: %1 callsigns, %2 invalid callsigns, %3 invalid locators, %4 without locator, %5 duplicates</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXT: %1 značek, %2 neplatných značek, %3 neplatných lokátorů, %4 bez lokátoru, %5 duplikátů</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10036"/>
         <source>Start of the evening (UTC): earlier QSOs do not count as worked before.
 The log is not changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Začátek večera (UTC): dřívější QSO se nepočítají jako již pracovaná.
+Log se nemění.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10070"/>
@@ -13515,7 +13784,7 @@ Podrobnosti jsou v podrobném logu (řádky COLLAUDO).</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10252"/>
         <source>CQRLOG connection — leave empty for the default socket, or enter host:port (e.g. 127.0.0.1:3306) or a UNIX socket path. CQRLOG must be open.</source>
-        <translation type="unfinished"></translation>
+        <translation>Připojení CQRLOG — ponechte prázdné pro výchozí socket, nebo zadejte host:port (např. 127.0.0.1:3306) či cestu k socketu UNIX. CQRLOG musí být otevřený.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10260"/>
@@ -13550,7 +13819,13 @@ imported into the NBMODES log: %3
 skipped (no callsign or date): %4
 
 The source was opened read-only.</source>
-        <translation type="unfinished"></translation>
+        <translation>Z %1
+
+Přečteno QSO: %2
+importováno do logu NBMODES: %3
+přeskočeno (bez značky nebo data): %4
+
+Zdroj byl otevřen jen pro čtení.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10279"/>
@@ -13615,7 +13890,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10295"/>
         <source>Optional: import your QSOs from another logbook so &quot;worked before&quot; is right from the start. The source is only read, never changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Volitelné: importujte svá QSO z jiného logu, aby údaj "již pracováno" platil hned od začátku. Zdroj se jen čte, nikdy se nemění.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10303"/>
@@ -13650,7 +13925,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10348"/>
         <source>The NBMODES log starts empty. You can import QSOs from your station log (the database is only read, never changed), so &quot;worked before&quot; and the decode colours are right from the start.</source>
-        <translation type="unfinished"></translation>
+        <translation>Log NBMODES začíná prázdný. Můžete importovat QSO ze svého staničního logu (databáze se jen čte, nikdy se nemění), aby údaj "již pracováno" a barvy dekódování platily hned od začátku.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10352"/>
@@ -13670,7 +13945,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10368"/>
         <source>Settings of other programs found on this computer: %1. You can import callsign, locator, audio, radio (CAT) and UDP from them: their files are only copied and read, nothing is deleted.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nastavení jiných programů nalezená v tomto počítači: %1. Můžete z nich importovat značku, lokátor, zvuk, rádio (CAT) a UDP: jejich soubory se jen kopírují a čtou, nic se nemaže.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10372"/>
@@ -13680,7 +13955,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10388"/>
         <source>⚠ No input sound card has been chosen: without audio nothing is decoded. Choose it in Settings › Audio (or use the radio&apos;s TCI audio).</source>
-        <translation type="unfinished"></translation>
+        <translation>⚠ Nebyla vybrána vstupní zvuková karta: bez zvuku se nic nedekóduje. Vyberte ji v Nastavení › Zvuk (nebo použijte zvuk TCI rádia).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10393"/>
@@ -13710,7 +13985,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10483"/>
         <source>read from WSPRnet (via wspr.live) after each of your transmissions (read only, can be turned off in View)</source>
-        <translation type="unfinished"></translation>
+        <translation>čteno z WSPRnet (přes wspr.live) po každém vašem vysílání (jen čtení, lze vypnout v nabídce Zobrazení)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10491"/>
@@ -13741,7 +14016,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10606"/>
         <source>Prefer type 1 messages</source>
-        <translation type="unfinished"></translation>
+        <translation>Upřednostňovat zprávy typu 1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10607"/>
@@ -13974,7 +14249,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11323"/>
         <source>With the filters on, only stations that are a new DXCC or a new grid on this band are shown: with many countries worked it can hide almost everything</source>
-        <translation type="unfinished"></translation>
+        <translation>Se zapnutými filtry se zobrazí jen stanice, které jsou na tomto pásmu novým DXCC nebo novým lokátorem: s mnoha pracovanými zeměmi to může skrýt téměř vše</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11342"/>
@@ -14027,7 +14302,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11404"/>
         <source>Use the filters only to choose whom to call (Wait and Pounce, CQ: First…): Band activity still shows all the lines</source>
-        <translation type="unfinished"></translation>
+        <translation>Filtry použít jen k výběru, koho volat (Wait and Pounce, CQ: První…): Aktivita pásma dál zobrazuje všechny řádky</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11413"/>
@@ -14047,7 +14322,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11455"/>
         <source>Hide the stations of your own continent (taken from your callsign); lines for you are always shown</source>
-        <translation type="unfinished"></translation>
+        <translation>Skrýt stanice vašeho vlastního kontinentu (určeno z vaší značky); řádky pro vás se zobrazují vždy</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11481"/>
@@ -14094,12 +14369,12 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11518"/>
         <source>Hide messages containing the following callsigns or keywords:</source>
-        <translation type="unfinished"></translation>
+        <translation>Skrýt zprávy obsahující následující značky nebo klíčová slova:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11520"/>
         <source>Show only messages containing the following callsigns or keywords:</source>
-        <translation type="unfinished"></translation>
+        <translation>Zobrazit jen zprávy obsahující následující značky nebo klíčová slova:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11521"/>
@@ -14109,7 +14384,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11522"/>
         <source>Always pass messages with the following keywords:</source>
-        <translation type="unfinished"></translation>
+        <translation>Vždy propustit zprávy s následujícími klíčovými slovy:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11523"/>
@@ -14119,7 +14394,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11525"/>
         <source>Apply the filters only to the callsign of the calling station: usually the second word of the message, the third for directional calls</source>
-        <translation type="unfinished"></translation>
+        <translation>Použít filtry jen na značku volající stanice: obvykle druhé slovo zprávy, u směrových výzev třetí</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11554"/>
@@ -14211,7 +14486,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11626"/>
         <source>Grids with 4 or 6 characters, with * as wildcard. Filtered lines stay in ALL.TXT. «Filters» box on the main window to switch them on and off.</source>
-        <translation type="unfinished"></translation>
+        <translation>Lokátory se 4 nebo 6 znaky, s * jako zástupným znakem. Vyfiltrované řádky zůstávají v ALL.TXT. Pole «Filtry» v hlavním okně je zapíná a vypíná.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11798"/>
@@ -14353,7 +14628,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12095"/>
         <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nebyla nalezena systémová klíčenka: heslo se použije jen pro tuto relaci a nezapíše se do souboru nastavení.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
@@ -14394,7 +14669,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12125"/>
         <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Přidá "Spot do DXSummit…" do kontextové nabídky dekódování. Spot se odešle na dxsummit.fi až po vašem potvrzení.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12132"/>
@@ -14651,7 +14926,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12542"/>
         <source>Settings will now open with the imported values already filled in (%1). Check them and press OK to keep them, Cancel to discard them. MSHV-IC8TEM&apos;s files have not been changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nastavení se nyní otevře s již vyplněnými importovanými hodnotami (%1). Zkontrolujte je a stiskněte OK pro jejich ponechání, nebo Zrušit pro jejich zahození. Soubory MSHV-IC8TEM nebyly změněny.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12587"/>
@@ -14661,7 +14936,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12592"/>
         <source>From 144 MHz up, with the DX locator: aircraft positions from airplanes.live (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
-        <translation type="unfinished"></translation>
+        <translation>Od 144 MHz výše, s lokátorem DX: polohy letadel z airplanes.live (OpenSky jako záloha) a upozornění, když letadlo prochází společným objemem.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12601"/>
@@ -14699,7 +14974,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9973"/>
         <source>Today is %1, not Wednesday, so FT8 Activity has been turned off — Multi Answer can use all its slots again. It will switch back on automatically next Wednesday.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dnes je %1, ne středa, takže FT8 Activity bylo vypnuto — Multi Answer může znovu používat všechny své sloty. Příští středu se automaticky znovu zapne.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12666"/>
@@ -14715,7 +14990,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12672"/>
         <source>I continue with OpenSky anonymously (reduced limits). With OAuth2 credentials (client ID and secret) the limits go up.</source>
-        <translation type="unfinished"></translation>
+        <translation>Pokračuji s OpenSky anonymně (omezené limity). S přihlašovacími údaji OAuth2 (client ID a secret) se limity zvýší.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12679"/>
@@ -14816,7 +15091,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12903"/>
         <source>No aircraft scatter window towards the DX in the next 15 minutes (DX call and locator needed, Accessories › Aircraft scatter switched on).</source>
-        <translation type="unfinished"></translation>
+        <translation>V příštích 15 minutách žádné okno Aircraft scatter směrem k DX (je potřeba značka a lokátor DX a zapnuté Příslušenství › Odraz od letadel).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12908"/>
@@ -14898,7 +15173,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13091"/>
         <source>RAM % of PC = share of the %1 MB of RAM of this PC; CPU % of PC = share of all %2 cores together (CPU now = percentage of one core in the last 2 s). From %3% the value turns red: here it is the value of the last 2 s, so a short decoder burst is enough. The RISORSE ALLARME line in the verbose log (and the warning in the status bar) uses instead the average of the last 60 s, so it appears only when the load lasts. Every 5 minutes the same values go into the verbose log as RISORSE lines, for before/after comparisons.</source>
-        <translation type="unfinished"></translation>
+        <translation>RAM % PC = podíl z %1 MB RAM tohoto PC; CPU % PC = podíl všech %2 jader dohromady (CPU nyní = procento jednoho jádra za poslední 2 s). Od %3% hodnota zčervená: zde jde o hodnotu za poslední 2 s, takže stačí krátký nápor dekodéru. Řádek RISORSE ALLARME v podrobném logu (a varování ve stavovém řádku) naopak používá průměr za posledních 60 s, takže se objeví jen při trvalé zátěži. Každých 5 minut se stejné hodnoty zapisují do podrobného logu jako řádky RISORSE, pro srovnání před a po.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13137"/>
@@ -14948,17 +15223,17 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13371"/>
         <source>SDRangel (all other SDRs; its program or start script in File or DLL, API 127.0.0.1:8091, I/Q on UDP 9998)</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRangel (všechna ostatní SDR; jeho program nebo spouštěcí skript v poli Soubor nebo DLL, API 127.0.0.1:8091, I/Q na UDP 9998)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13373"/>
         <source>RTL-SDR via network (rtl_tcp; address in File or DLL, e.g. 192.168.1.20:1234 gain=30, empty = 127.0.0.1:1234)</source>
-        <translation type="unfinished"></translation>
+        <translation>RTL-SDR přes síť (rtl_tcp; adresa v poli Soubor nebo DLL, např. 192.168.1.20:1234 gain=30, prázdné = 127.0.0.1:1234)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13376"/>
         <source>Source</source>
-        <translation type="unfinished"></translation>
+        <translation>Zdroj</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13378"/>
@@ -15033,7 +15308,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13448"/>
         <source>SDRs listed here are controlled directly by NBMODES-IC8TEM; all other SDRs through SDRangel (separate program, not included). The SDRplay API, the FTDI D3XX driver (Icom USB I/Q package) and ExtIO DLLs are not included: install them from &lt;a href=&quot;https://www.sdrplay.com/api/&quot;&gt;sdrplay.com&lt;/a&gt; and from the makers&apos; sites. Example for 144 MHz with a 28 MHz transverter: center 28.350 MHz, offset 116 MHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>SDR uvedená zde ovládá přímo NBMODES-IC8TEM; všechna ostatní SDR přes SDRangel (samostatný program, není přiložen). SDRplay API, ovladač FTDI D3XX (balíček Icom USB I/Q) a knihovny ExtIO DLL nejsou přiloženy: nainstalujte je z &lt;a href="https://www.sdrplay.com/api/"&gt;sdrplay.com&lt;/a&gt; a ze stránek výrobců. Příklad pro 144 MHz s transvertorem 28 MHz: střed 28,350 MHz, offset 116 MHz.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13599"/>
@@ -15115,7 +15390,7 @@ doručeno %2 s (prům. %3 s)</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13933"/>
         <source>PC clock offset from the NTP server: %1 · average DT of the last %2 FT8/FT4 periods: %3 · correction in use: %4 s</source>
-        <translation type="unfinished"></translation>
+        <translation>Odchylka hodin PC od serveru NTP: %1 · průměrné DT posledních %2 period FT8/FT4: %3 · použitá korekce: %4 s</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13934"/>
@@ -15130,7 +15405,7 @@ doručeno %2 s (prům. %3 s)</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13938"/>
         <source>The correction shifts only the periods of NBMODES (receive, transmit, UTC time of the decodes); the Windows clock is not changed. Better still: keep Windows synchronized (e.g. Meinberg NTP). Right click: correct automatically.</source>
-        <translation type="unfinished"></translation>
+        <translation>Korekce posouvá jen periody NBMODES (příjem, vysílání, čas UTC dekódování); hodiny Windows se nemění. Ještě lepší je udržovat Windows synchronizované (např. Meinberg NTP). Pravé tlačítko: opravit automaticky.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13944"/>
@@ -15200,12 +15475,12 @@ doručeno %2 s (prům. %3 s)</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14084"/>
         <source>Recommended: Wednesday, 17:00–21:00 UTC (the FT8 Activity evening). Other days and times are allowed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Doporučeno: středa, 17:00–21:00 UTC (večer FT8 Activity). Jiné dny a časy jsou povoleny.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14092"/>
         <source>Day</source>
-        <translation type="unfinished"></translation>
+        <translation>Den</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14097"/>
@@ -15231,7 +15506,8 @@ doručeno %2 s (prům. %3 s)</translation>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14109"/>
         <source>Band rules: FT8/FT4 on 144 and 432 MHz; free mode on 1296 MHz.
 At the end time (or when you close the program) you are asked whether you want the ADIF extract of the log to send: you choose where to save it and it opens.</source>
-        <translation type="unfinished"></translation>
+        <translation>Pravidla pásem: FT8/FT4 na 144 a 432 MHz; volný režim na 1296 MHz.
+V čase konce (nebo při zavření programu) se vás program zeptá, zda chcete výtah logu ADIF k odeslání: zvolíte, kam jej uložit, a otevře se.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14163"/>
@@ -15346,7 +15622,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14296"/>
         <source>PstRotator: enable Setup → UDP control. Sent: &lt;PST&gt;&lt;TRACK&gt;0&lt;/TRACK&gt;&lt;AZIMUTH&gt;az&lt;/AZIMUTH&gt;&lt;ELEVATION&gt;el&lt;/ELEVATION&gt;&lt;/PST&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>PstRotator: zapněte Setup → UDP control. Odesíláno: &lt;PST&gt;&lt;TRACK&gt;0&lt;/TRACK&gt;&lt;AZIMUTH&gt;az&lt;/AZIMUTH&gt;&lt;ELEVATION&gt;el&lt;/ELEVATION&gt;&lt;/PST&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14300"/>
@@ -15482,7 +15758,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14843"/>
         <source>%1 W</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 W</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14843"/>
@@ -15553,7 +15829,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14946"/>
         <source>Test versions are draft releases, visible only to the author and the collaborators. To see them NBMODES needs a personal GitHub token: github.com › Settings › Developer settings › Fine-grained tokens, repository NBMODES-IC8TEM only, permission Contents: Read and write (GitHub shows drafts only to those who can write). The token stays only in the system keychain.</source>
-        <translation type="unfinished"></translation>
+        <translation>Testovací verze jsou koncepty vydání (draft), viditelné jen autorovi a spolupracovníkům. Aby je NBMODES viděl, potřebuje osobní token GitHub: github.com › Settings › Developer settings › Fine-grained tokens, pouze repozitář NBMODES-IC8TEM, oprávnění Contents: Read and write (GitHub ukazuje koncepty jen těm, kdo mohou zapisovat). Token zůstává jen v systémové klíčence.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14955"/>
@@ -15580,10 +15856,10 @@ At the end time (or when you close the program) you are asked whether you want t
     <message numerus="yes">
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15039"/>
         <source>COP30: %n Copernicus tile(s) (%1)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>COP30: %n dlaždice Copernicus (%1)</numerusform>
+            <numerusform>COP30: %n dlaždice Copernicus (%1)</numerusform>
+            <numerusform>COP30: %n dlaždic Copernicus (%1)</numerusform>
         </translation>
     </message>
     <message>
@@ -15640,7 +15916,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15082"/>
         <source>Do not use LIVETROPOVHF data: aircraft scatter keeps the smooth 4/3 earth (NBMODES&apos; own download of terrain and GFS is coming in the next versions).</source>
-        <translation type="unfinished"></translation>
+        <translation>Nepoužívat data LIVETROPOVHF: odraz od letadel zůstane u hladké Země 4/3 (vlastní stahování terénu a GFS v NBMODES přijde v dalších verzích).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15093"/>
@@ -15688,7 +15964,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15180"/>
         <source>Lit buttons appear in the Mode and Band strips; switched off ones disappear (the mode stays in the Mode menu, the band in the frequency list). Band buttons come in two sets, HF or VHF/UHF, switched in View › VHF / UHF Buttons; the frequency of each band and mode is in File › Settings › Frequencies.</source>
-        <translation type="unfinished"></translation>
+        <translation>Rozsvícená tlačítka se objeví v pruzích Režim a Pásmo; vypnutá zmizí (režim zůstane v nabídce Režim, pásmo v seznamu frekvencí). Tlačítka pásem jsou ve dvou sadách, KV nebo VKV/UKV, přepínaných v Zobrazení › Tlačítka VHF / UHF; frekvence každého pásma a režimu je v Soubor › Nastavení › Frekvence.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15230"/>
@@ -15703,7 +15979,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15248"/>
         <source>All</source>
-        <translation type="unfinished"></translation>
+        <translation>Vše</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15250"/>
@@ -15728,7 +16004,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15455"/>
         <source>The KST chat is meant for 50 MHz and up, plus 160 and 80 m (Low Band room); on the other HF bands it stays off to save resources.</source>
-        <translation type="unfinished"></translation>
+        <translation>Chat KST je určen pro 50 MHz a výše, plus 160 a 80 m (místnost Low Band); na ostatních pásmech KV zůstává vypnutý, aby šetřil prostředky.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15467"/>
@@ -15780,7 +16056,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15556"/>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>Jméno</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15591"/>
@@ -15805,7 +16081,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15604"/>
         <source>If the EME chat says it cannot find msedge: reinstall the Microsoft Edge WebView2 runtime and check the Edge browser (asks for administrator rights).</source>
-        <translation type="unfinished"></translation>
+        <translation>Pokud chat EME hlásí, že nemůže najít msedge: přeinstalujte runtime Microsoft Edge WebView2 a zkontrolujte prohlížeč Edge (vyžaduje práva správce).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15669"/>
@@ -15822,7 +16098,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15681"/>
         <source>The repair is starting in a separate window and will ask for administrator rights. When it finishes, close and reopen NBMODES, then try the EME chat again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Oprava se spouští v samostatném okně a vyžádá si práva správce. Až skončí, zavřete a znovu otevřete NBMODES a pak znovu zkuste chat EME.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15683"/>
@@ -15842,7 +16118,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15703"/>
         <source>System noise temperature Trx (K) per band. Default 80 K, as in WSJT-X and MSHV; raise it on the higher bands for a more accurate Dgrd in the Astronomical Data window.</source>
-        <translation type="unfinished"></translation>
+        <translation>Šumová teplota systému Trx (K) pro každé pásmo. Výchozí 80 K, jako ve WSJT-X a MSHV; na vyšších pásmech ji zvyšte pro přesnější Dgrd v okně Astronomická data.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15800"/>
@@ -15892,7 +16168,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15833"/>
         <source>Refresh</source>
-        <translation type="unfinished"></translation>
+        <translation>Obnovit</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15889"/>
@@ -15932,7 +16208,7 @@ Pošlete Claudovi soubor:
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="451"/>
         <source>What happened? (optional; the zip will contain the detailed log of the last 15 minutes, the recent ALL.TXT and a screenshot of every open window)</source>
-        <translation type="unfinished"></translation>
+        <translation>Co se stalo? (volitelné; zip bude obsahovat podrobný log za posledních 15 minut, nedávný ALL.TXT a snímek obrazovky každého otevřeného okna)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="558"/>
@@ -15954,7 +16230,7 @@ Pošlete Claudovi soubor:
     <message>
         <location filename="../widgets/mainwindow_apfilter.cpp" line="37"/>
         <source>Statistics of the a-priori decodes (a1…a9, q1…q3), doubtful decodes and the a-priori filter switch</source>
-        <translation type="unfinished"></translation>
+        <translation>Statistika dekódování a priori (a1…a9, q1…q3), pochybných dekódování a přepínače filtru a priori</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="157"/>
@@ -16104,7 +16380,10 @@ Pošlete Claudovi soubor:
 Step: %4 · try %5 of %6
 Last message sent: %7
 Click: select · right click: close, repeat, back to queue</source>
-        <translation type="unfinished"></translation>
+        <translation>Slot %1: %2%3
+Krok: %4 · pokus %5 z %6
+Poslední odeslaná zpráva: %7
+Klik: vybrat · pravé tlačítko: zavřít, opakovat, zpět do fronty</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="689"/>
@@ -16133,12 +16412,12 @@ Klik: vybrat · pravý klik: odpovědět hned, odebrat</translation>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="748"/>
         <source>&lt;b style=&apos;color:#1F6FD1&apos;&gt;Multi Answer active&lt;/b&gt; · %1 slots of %2 in use · in queue &lt;b&gt;%3&lt;/b&gt; · QSOs in this session %4 · power per slot %5 dB</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b style='color:#1F6FD1'&gt;Multi Answer aktivní&lt;/b&gt; · používá se %1 slotů z %2 · ve frontě &lt;b&gt;%3&lt;/b&gt; · QSO v této relaci %4 · výkon na slot %5 dB</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="751"/>
         <source>&lt;b style=&apos;color:#1F6FD1&apos;&gt;Multi Answer active&lt;/b&gt; · in queue &lt;b&gt;%1&lt;/b&gt; · QSOs in this session %2 · 1 slot (LZ2HV limits, FT8 Activity or 1 chosen)</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b style='color:#1F6FD1'&gt;Multi Answer aktivní&lt;/b&gt; · ve frontě &lt;b&gt;%1&lt;/b&gt; · QSO v této relaci %2 · 1 slot (limity LZ2HV, FT8 Activity nebo zvolen 1)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="756"/>
@@ -16178,40 +16457,41 @@ Klik: vybrat · pravý klik: odpovědět hned, odebrat</translation>
     <message>
         <location filename="../widgets/mainwindow_txswitch.cpp" line="113"/>
         <source>Tx message not changed: %1 s into the period the new message would no longer decode; it goes out in the next Tx period</source>
-        <translation type="unfinished"></translation>
+        <translation>Zpráva Tx nezměněna: %1 s po začátku periody by už nová zpráva nebyla dekódovatelná; odejde v příští periodě Tx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="43"/>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="44"/>
         <source>Error in Sound Output</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba zvukového výstupu</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="93"/>
         <source>Subprocess Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba podprocesu</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="94"/>
         <source>Subprocess failed with exit code %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Podproces selhal s návratovým kódem %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="96"/>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="122"/>
         <source>Running: %1
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Běží: %1
+%2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="121"/>
         <source>Subprocess error</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba podprocesu</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_bandhopping.cpp" line="150"/>
         <source>Band hopping has no selected frequencies.</source>
-        <translation type="unfinished"></translation>
+        <translation>Přeskakování pásem nemá vybrané žádné frekvence.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_bandhopping.cpp" line="209"/>
@@ -16221,7 +16501,7 @@ Klik: vybrat · pravý klik: odpovědět hned, odebrat</translation>
     <message>
         <location filename="../widgets/mainwindow_bandhopping.cpp" line="212"/>
         <source>At the start of each UTC hour moves to the FT8 band chosen for that hour, never while transmitting or in a QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>Na začátku každé hodiny UTC přejde na pásmo FT8 zvolené pro tuto hodinu, nikdy během vysílání nebo v QSO</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_bandhopping.cpp" line="223"/>
@@ -16244,105 +16524,106 @@ Klik: vybrat · pravý klik: odpovědět hned, odebrat</translation>
         <location filename="../widgets/mainwindow_slots.cpp" line="473"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="500"/>
         <source>Add to CALL3.TXT</source>
-        <translation type="unfinished"></translation>
+        <translation>Přidat do CALL3.TXT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="437"/>
         <source>Please enter a valid grid locator</source>
-        <translation type="unfinished"></translation>
+        <translation>Zadejte prosím platný lokátor</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="456"/>
         <source>Cannot open &quot;%1&quot; for read/write: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Nelze otevřít "%1" pro čtení/zápis: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="498"/>
         <source>%1
 is already in CALL3.TXT, do you wish to replace it?</source>
-        <translation type="unfinished"></translation>
+        <translation>%1
+je již v CALL3.TXT, chcete jej nahradit?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="822"/>
         <source>Are you sure you want to clear the QSO queues?</source>
-        <translation type="unfinished"></translation>
+        <translation>Opravdu chcete vymazat fronty QSO?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="833"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="836"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="849"/>
         <source>Free Text Message</source>
-        <translation type="unfinished"></translation>
+        <translation>Zpráva s volným textem</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="834"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="837"/>
         <source>Message:</source>
-        <translation type="unfinished"></translation>
+        <translation>Zpráva:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="847"/>
         <source>SuperFox free text may only contain spaces, digits, uppercase letters, and + - . / ?.</source>
-        <translation type="unfinished"></translation>
+        <translation>Volný text SuperFox smí obsahovat jen mezery, číslice, velká písmena a + - . / ?.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="893"/>
         <location filename="../BestSPApplicationTestController.cpp" line="553"/>
         <source>Best S+P canceled: Wait &amp; Call is active.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P zrušeno: Wait &amp; Call je aktivní.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="896"/>
         <location filename="../BestSPApplicationTestController.cpp" line="555"/>
         <location filename="../BestSPApplicationTestController.cpp" line="691"/>
         <source>Best S+P canceled: Wait &amp; Pounce is active.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P zrušeno: Wait &amp; Pounce je aktivní.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="910"/>
         <source>Enable a selection category in Settings &gt; Advanced &gt; Best S+P.</source>
-        <translation type="unfinished"></translation>
+        <translation>Povolte kategorii výběru v Nastavení &gt; Pokročilé &gt; Best S+P.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="916"/>
         <location filename="../BestSPApplicationTestController.cpp" line="850"/>
         <source>Best S+P is available in FT4 while receiving.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P je v FT4 k dispozici během příjmu.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="921"/>
         <location filename="../BestSPApplicationTestController.cpp" line="848"/>
         <source>Best S+P is available before starting a QSO.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P je k dispozici před zahájením QSO.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="928"/>
         <location filename="../BestSPApplicationTestController.cpp" line="549"/>
         <source>Turn off Wait &amp; Call before arming Best S+P.</source>
-        <translation type="unfinished"></translation>
+        <translation>Před aktivací Best S+P vypněte Wait &amp; Call.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="932"/>
         <location filename="../BestSPApplicationTestController.cpp" line="551"/>
         <source>Turn off Wait &amp; Pounce before arming Best S+P.</source>
-        <translation type="unfinished"></translation>
+        <translation>Před aktivací Best S+P vypněte Wait &amp; Pounce.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="946"/>
         <location filename="../BestSPApplicationTestController.cpp" line="895"/>
         <source>Best S+P armed. Waiting for decode completion.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P aktivní. Čeká se na dokončení dekódování.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="947"/>
         <location filename="../BestSPApplicationTestController.cpp" line="897"/>
         <source>Best S+P canceled.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P zrušeno.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_qso.cpp" line="272"/>
         <source>Warning:  DX Call field is empty.</source>
-        <translation type="unfinished"></translation>
+        <translation>Varování:  pole Značka DX je prázdné.</translation>
     </message>
     <message>
         <source>Hunt W&amp;P+</source>
@@ -16445,7 +16726,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1859"/>
         <source>Several replies to my CQ: first a new DXCC, then a new DXCC on this band, then a call not yet worked on this band; on a tie the farthest station. With Multi Answer on it works like First.</source>
-        <translation type="unfinished"></translation>
+        <translation>Více odpovědí na mé CQ: nejprve nový DXCC, pak nový DXCC na tomto pásmu, pak značka na tomto pásmu dosud nepracovaná; při shodě nejvzdálenější stanice. Se zapnutým Multi Answer funguje jako První.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_houndauto.cpp" line="80"/>
@@ -16540,7 +16821,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13412"/>
         <source>Removes short pulses (ignition, static crashes) that stand well above the noise floor before the audio is derived; the hit stretch is bridged, not zeroed. Strong signals are not touched.</source>
-        <translation type="unfinished"></translation>
+        <translation>Odstraňuje krátké impulzy (zapalování, atmosférické praskání), které výrazně převyšují šumové pozadí, ještě než se odvodí zvuk; zasažený úsek se přemostí, nevynuluje. Silných signálů se to netýká.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13414"/>
@@ -16829,12 +17110,12 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <location filename="../widgets/messageaveraging.ui" line="14"/>
         <location filename="../widgets/messageaveraging.cpp" line="19"/>
         <source>Message Averaging</source>
-        <translation type="unfinished"></translation>
+        <translation>Průměrování zpráv</translation>
     </message>
     <message>
         <location filename="../widgets/messageaveraging.ui" line="29"/>
         <source>   UTC  Sync    DT  Freq   </source>
-        <translation type="unfinished"></translation>
+        <translation>   UTC  Sync    DT  Frek   </translation>
     </message>
 </context>
 <context>
@@ -16843,7 +17124,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <location filename="../models/Modes.cpp" line="55"/>
         <location filename="../models/Modes.cpp" line="82"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Mód</translation>
     </message>
 </context>
 <context>
@@ -16851,7 +17132,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../MultiSettings.cpp" line="38"/>
         <source>Default</source>
-        <translation type="unfinished"></translation>
+        <translation>Výchozí</translation>
     </message>
 </context>
 <context>
@@ -16859,62 +17140,62 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../MultiSettings.cpp" line="499"/>
         <source>&amp;Switch To</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Přepnout na</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="507"/>
         <source>&amp;Clone</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Klonovat</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="518"/>
         <source>Clone &amp;Into ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Klonovat &amp;do ...</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="525"/>
         <source>R&amp;eset</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Resetovat</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="531"/>
         <source>&amp;Rename ...</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Přejmenovat ...</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="539"/>
         <source>&amp;Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Smazat</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="686"/>
         <source>Clone Into Configuration</source>
-        <translation type="unfinished"></translation>
+        <translation>Klonovat do konfigurace</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="687"/>
         <source>Confirm overwrite of all values for configuration &quot;%1&quot; with values from &quot;%2&quot;?</source>
-        <translation type="unfinished"></translation>
+        <translation>Opravdu přepsat všechny hodnoty konfigurace "%1" hodnotami z "%2"?</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="732"/>
         <source>Reset Configuration</source>
-        <translation type="unfinished"></translation>
+        <translation>Resetovat konfiguraci</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="733"/>
         <source>Confirm reset to default values for configuration &quot;%1&quot;?</source>
-        <translation type="unfinished"></translation>
+        <translation>Opravdu obnovit výchozí hodnoty konfigurace "%1"?</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="819"/>
         <source>Delete Configuration</source>
-        <translation type="unfinished"></translation>
+        <translation>Smazat konfiguraci</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="820"/>
         <source>Confirm deletion of configuration &quot;%1&quot;?</source>
-        <translation type="unfinished"></translation>
+        <translation>Opravdu smazat konfiguraci "%1"?</translation>
     </message>
 </context>
 <context>
@@ -16922,17 +17203,17 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../MultiSettings.cpp" line="75"/>
         <source>New Configuration Name</source>
-        <translation type="unfinished"></translation>
+        <translation>Název nové konfigurace</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="78"/>
         <source>Old name:</source>
-        <translation type="unfinished"></translation>
+        <translation>Starý název:</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="80"/>
         <source>&amp;New name:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Nový název:</translation>
     </message>
 </context>
 <context>
@@ -16945,7 +17226,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="73"/>
         <source>Off</source>
-        <translation type="unfinished"></translation>
+        <translation>Vypnuto</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="75"/>
@@ -16961,7 +17242,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="81"/>
         <source>Added to the receive frequency sent to the rig, e.g. to compensate the drift of a QO-100 LNB. The frequency shown does not change. Adjust it until the beacon or your own signal falls where it should.</source>
-        <translation type="unfinished"></translation>
+        <translation>Přičítá se k frekvenci příjmu posílané do transceiveru, např. pro kompenzaci driftu LNB pro QO-100. Zobrazená frekvence se nemění. Upravujte ji, dokud maják nebo váš vlastní signál nebude tam, kde má být.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="83"/>
@@ -17056,17 +17337,17 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="206"/>
         <source>Warning: this TX frequency is invalid or outside the uplink range, transmission will be refused.</source>
-        <translation type="unfinished"></translation>
+        <translation>Varování: tato frekvence TX je neplatná nebo mimo rozsah uplinku, vysílání bude odmítnuto.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="208"/>
         <source>Needs Settings › Radio › Split operation “Rig” or “Fake It”: RX and TX are sent to the rig separately, TX is never automatic and is refused if the rig is not on the computed TX frequency. With transverters, an upconverter or an LNB put the local oscillators in Settings › Frequencies › Station Information: the RX offset on the downlink band and the TX offset on the uplink band. The pair is active only while the RX dial is near its frequency; elsewhere everything works as usual. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; worked-before and new-band alerts use the uplink band.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vyžaduje Nastavení › Rádio › Provoz split “Rádio” nebo “Simulovat”: RX a TX se do transceiveru posílají odděleně, TX nikdy není automatické a je odmítnuto, pokud transceiver není na vypočtené frekvenci TX. S transvertory, upkonvertorem nebo LNB zadejte lokální oscilátory v Nastavení › Frekvence › Informace o stanici: offset RX na pásmu downlinku a offset TX na pásmu uplinku. Pár je aktivní, jen dokud je ladění RX blízko jeho frekvence; jinde vše funguje jako obvykle. QSO se zapisuje na uplinku (FREQ/BAND) s downlinkem ve FREQ_RX/BAND_RX; již pracované a upozornění na nové pásmo používají pásmo uplinku.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="217"/>
         <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
-        <translation type="unfinished"></translation>
+        <translation>Invertující transpondér: uplink se musí vysílat v LSB (nastavte Nastavení › Rádio › Mód na “Žádný” a přepněte VFO TX v transceiveru na LSB/LSB-D), jinak tóny FT8 dorazí obráceně.</translation>
     </message>
 </context>
 <context>
@@ -17087,7 +17368,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmImport.cpp" line="207"/>
         <source>The Qt MySQL driver (QMYSQL) is not available, so CQRLOG&apos;s embedded database cannot be read here. In CQRLOG use File → Export → ADIF and import the .adi file.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ovladač Qt MySQL (QMYSQL) není k dispozici, takže vestavěnou databázi CQRLOG zde nelze číst. V CQRLOG použijte File → Export → ADIF a importujte soubor .adi.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmImport.cpp" line="243"/>
@@ -17110,7 +17391,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmTheme.cpp" line="236"/>
         <source>Night</source>
-        <translation type="unfinished"></translation>
+        <translation>Noc</translation>
     </message>
     <message>
         <location filename="../widgets/NbmTheme.cpp" line="237"/>
@@ -17138,7 +17419,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../Network/NetworkAccessManager.cpp" line="38"/>
         <source>Network SSL/TLS Errors</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyby síťového SSL/TLS</translation>
     </message>
 </context>
 <context>
@@ -17146,22 +17427,22 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../Transceiver/OmniRigTransceiver.cpp" line="53"/>
         <source>OmniRig: unrecognized mode</source>
-        <translation type="unfinished"></translation>
+        <translation>OmniRig: nerozpoznaný mód</translation>
     </message>
     <message>
         <location filename="../Transceiver/OmniRigTransceiver.cpp" line="134"/>
         <source>Failed to start OmniRig COM server</source>
-        <translation type="unfinished"></translation>
+        <translation>Nepodařilo se spustit COM server OmniRig</translation>
     </message>
     <message>
         <location filename="../Transceiver/OmniRigTransceiver.cpp" line="359"/>
         <source>OmniRig COM/OLE error: %1 at %2: %3 (%4)</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba COM/OLE OmniRig: %1 v %2: %3 (%4)</translation>
     </message>
     <message>
         <location filename="../Transceiver/OmniRigTransceiver.cpp" line="739"/>
         <source>OmniRig: don&apos;t know how to set rig frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>OmniRig: nevím, jak nastavit frekvenci transceiveru</translation>
     </message>
 </context>
 <context>
@@ -17169,7 +17450,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../Transceiver/PollingTransceiver.cpp" line="182"/>
         <source>Unexpected rig error</source>
-        <translation type="unfinished"></translation>
+        <translation>Neočekávaná chyba transceiveru</translation>
     </message>
 </context>
 <context>
@@ -17177,32 +17458,32 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../WFPalette.cpp" line="56"/>
         <source>Too many colours in palette.</source>
-        <translation type="unfinished"></translation>
+        <translation>Příliš mnoho barev v paletě.</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="79"/>
         <source>Error reading waterfall palette file &quot;%1:%2&quot; too many colors.</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba při čtení souboru palety vodopádu "%1:%2": příliš mnoho barev.</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="85"/>
         <source>Error reading waterfall palette file &quot;%1:%2&quot; invalid triplet.</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba při čtení souboru palety vodopádu "%1:%2": neplatná trojice.</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="97"/>
         <source>Error reading waterfall palette file &quot;%1:%2&quot; invalid color.</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba při čtení souboru palety vodopádu "%1:%2": neplatná barva.</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="105"/>
         <source>Error opening waterfall palette file &quot;%1&quot;: %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba při otevírání souboru palety vodopádu "%1": %2.</translation>
     </message>
     <message>
         <location filename="../Network/LotWUsers.cpp" line="84"/>
         <source>Failed to open LotW users CSV file: &apos;%1&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation>Nepodařilo se otevřít soubor CSV uživatelů LotW: '%1'</translation>
     </message>
     <message>
         <location filename="../Network/LotWUsers.cpp" line="101"/>
@@ -17232,7 +17513,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="193"/>
         <source>no receiving device in SDRangel device set 0 (choose it in SDRangel and save the configuration)</source>
-        <translation type="unfinished"></translation>
+        <translation>žádné přijímací zařízení v sadě zařízení 0 programu SDRangel (vyberte ho v SDRangel a uložte konfiguraci)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="200"/>
@@ -17352,7 +17633,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="221"/>
         <source>FT8 decoder: superldpc, SSE2 build for processors without AVX2 (same decodes, a little slower)</source>
-        <translation type="unfinished"></translation>
+        <translation>Dekodér FT8: superldpc, sestavení SSE2 pro procesory bez AVX2 (stejná dekódování, o něco pomalejší)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="223"/>
@@ -17367,7 +17648,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="225"/>
         <source>Memory: audio buffers allocated only when needed; chat, aircraft and satellites loaded only when you open their window</source>
-        <translation type="unfinished"></translation>
+        <translation>Paměť: zvukové buffery se alokují jen v případě potřeby; chat, letadla a satelity se načtou až při otevření jejich okna</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="226"/>
@@ -17382,7 +17663,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="231"/>
         <source>If free RAM drops below 500 MB: first the waterfall goes back to the CPU, then fewer FT8 threads, then G7VRD pauses</source>
-        <translation type="unfinished"></translation>
+        <translation>Pokud volná RAM klesne pod 500 MB: nejprve se vodopád vrátí na CPU, pak se sníží počet vláken FT8, pak se pozastaví G7VRD</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="234"/>
@@ -17402,12 +17683,12 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="248"/>
         <source>You can change these choices in Configuration: your choices always take precedence. This notice reappears only if the computer or the monitors change.</source>
-        <translation type="unfinished"></translation>
+        <translation>Tyto volby můžete změnit v Konfiguraci: vaše volby mají vždy přednost. Toto upozornění se znovu objeví jen při změně počítače nebo monitorů.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="252"/>
         <source>OK</source>
-        <translation type="unfinished"></translation>
+        <translation>OK</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="263"/>
@@ -17542,7 +17823,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="306"/>
         <source>Receive level in MS modes: adjust Vol RX (or the radio&apos;s volume) until the noise sits at 0 dB, with the radio&apos;s AGC off</source>
-        <translation type="unfinished"></translation>
+        <translation>Úroveň příjmu v módech MS: upravujte Vol RX (nebo hlasitost rádia), dokud šum nebude na 0 dB, s vypnutým AGC rádia</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3071"/>
@@ -17569,24 +17850,26 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/QSYMessage.ui" line="26"/>
         <source>WSJT-X Popup</source>
-        <translation type="unfinished"></translation>
+        <translation>Vyskakovací okno WSJT-X</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessage.ui" line="44"/>
         <source>TextLabel</source>
-        <translation type="unfinished"></translation>
+        <translation>Textový popisek</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessage.ui" line="72"/>
         <source>Reply 
 Yes</source>
-        <translation type="unfinished"></translation>
+        <translation>Odpovědět 
+Ano</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessage.ui" line="92"/>
         <source>Reply 
 No</source>
-        <translation type="unfinished"></translation>
+        <translation>Odpovědět 
+Ne</translation>
     </message>
 </context>
 <context>
@@ -17594,57 +17877,57 @@ No</source>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="32"/>
         <source>Message Creator</source>
-        <translation type="unfinished"></translation>
+        <translation>Tvůrce zpráv</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="87"/>
         <source>HF</source>
-        <translation type="unfinished"></translation>
+        <translation>HF</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="143"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1042"/>
         <source>SSB</source>
-        <translation type="unfinished"></translation>
+        <translation>SSB</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="161"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1060"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1937"/>
         <source>CW</source>
-        <translation type="unfinished"></translation>
+        <translation>CW</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="176"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1075"/>
         <source>FM</source>
-        <translation type="unfinished"></translation>
+        <translation>FM</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="191"/>
         <source>FST4</source>
-        <translation type="unfinished"></translation>
+        <translation>FST4</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="206"/>
         <source>FT4</source>
-        <translation type="unfinished"></translation>
+        <translation>FT4</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="221"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1090"/>
         <source>FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="236"/>
         <source>JT9</source>
-        <translation type="unfinished"></translation>
+        <translation>JT9</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="251"/>
         <source>JT65</source>
-        <translation type="unfinished"></translation>
+        <translation>JT65</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="274"/>
@@ -17652,95 +17935,95 @@ No</source>
         <location filename="../widgets/QSYMessageCreator.ui" line="1772"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="2131"/>
         <source>Message</source>
-        <translation type="unfinished"></translation>
+        <translation>Zpráva</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="367"/>
         <source>630 M</source>
-        <translation type="unfinished"></translation>
+        <translation>630 M</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="385"/>
         <source>160 M</source>
-        <translation type="unfinished"></translation>
+        <translation>160 M</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="400"/>
         <source>80 M</source>
-        <translation type="unfinished"></translation>
+        <translation>80 M</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="415"/>
         <source>60 M</source>
-        <translation type="unfinished"></translation>
+        <translation>60 M</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="430"/>
         <source>40 M</source>
-        <translation type="unfinished"></translation>
+        <translation>40 M</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="445"/>
         <source>30 M</source>
-        <translation type="unfinished"></translation>
+        <translation>30 M</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="460"/>
         <source>20 M</source>
-        <translation type="unfinished"></translation>
+        <translation>20 M</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="475"/>
         <source>17 M</source>
-        <translation type="unfinished"></translation>
+        <translation>17 M</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="490"/>
         <source>15 M</source>
-        <translation type="unfinished"></translation>
+        <translation>15 M</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="505"/>
         <source>12 M</source>
-        <translation type="unfinished"></translation>
+        <translation>12 M</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="520"/>
         <source>28 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>28 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="538"/>
         <source>29 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>29 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="553"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="747"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1457"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Mód</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="574"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="726"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1958"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Pásmo</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="614"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1126"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1710"/>
         <source>SAVE</source>
-        <translation type="unfinished"></translation>
+        <translation>ULOŽIT</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="632"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1265"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1747"/>
         <source>kHz</source>
-        <translation type="unfinished"></translation>
+        <translation>kHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="659"/>
@@ -17748,223 +18031,224 @@ No</source>
         <location filename="../widgets/QSYMessageCreator.ui" line="1728"/>
         <source>Send
 Message</source>
-        <translation type="unfinished"></translation>
+        <translation>Odeslat
+zprávu</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="691"/>
         <source>VHF</source>
-        <translation type="unfinished"></translation>
+        <translation>VHF</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="792"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1502"/>
         <source>50 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>50 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="810"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1520"/>
         <source>144 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>144 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="825"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1535"/>
         <source>222 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>222 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="840"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1550"/>
         <source>432 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>432 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="855"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1565"/>
         <source>902 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>902 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="870"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1580"/>
         <source>903 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>903 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="885"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1595"/>
         <source>1296 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>1296 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="900"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1610"/>
         <source>2304 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>2304 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="915"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1625"/>
         <source>3400 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>3400 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="930"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1640"/>
         <source>5760 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>5760 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="945"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1655"/>
         <source>10368 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>10368 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="960"/>
         <source>24192 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>24192 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="982"/>
         <source>40 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>40 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1000"/>
         <source>70 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>70 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1105"/>
         <source>MSK144</source>
-        <translation type="unfinished"></translation>
+        <translation>MSK144</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1305"/>
         <source>FM MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>FM MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1422"/>
         <source>EME</source>
-        <translation type="unfinished"></translation>
+        <translation>EME</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1670"/>
         <source>24048 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>24048 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1859"/>
         <source>Q65-30B</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65-30B</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1877"/>
         <source>Q65-60C</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65-60C</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1892"/>
         <source>Q65-60D</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65-60D</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1907"/>
         <source>Q65-60E</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65-60E</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1922"/>
         <source>Q65-120D</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65-120D</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1969"/>
         <source>General</source>
-        <translation type="unfinished"></translation>
+        <translation>Obecné</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2020"/>
         <source>Please call me by phone</source>
-        <translation type="unfinished"></translation>
+        <translation>Prosím zavolejte mi telefonem</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2027"/>
         <source>Please check Ping Jockey</source>
-        <translation type="unfinished"></translation>
+        <translation>Prosím zkontrolujte Ping Jockey</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2034"/>
         <source>You are in the log</source>
-        <translation type="unfinished"></translation>
+        <translation>Jste v logu</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2044"/>
         <source>You are transmitting in the wrong time slot</source>
-        <translation type="unfinished"></translation>
+        <translation>Vysíláte ve špatném časovém slotu</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2051"/>
         <source>You are not in Contest Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Nejste v závodním režimu</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2058"/>
         <source>Your audio is distorted</source>
-        <translation type="unfinished"></translation>
+        <translation>Váš zvuk je zkreslený</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2065"/>
         <source>Your transmitter is overmodulated</source>
-        <translation type="unfinished"></translation>
+        <translation>Váš vysílač je přemodulovaný</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2072"/>
         <source>Please check ON4KST</source>
-        <translation type="unfinished"></translation>
+        <translation>Prosím zkontrolujte ON4KST</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2079"/>
         <source>Please transmit above 1000 Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>Prosím vysílejte nad 1000 Hz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2086"/>
         <source>Check your email</source>
-        <translation type="unfinished"></translation>
+        <translation>Zkontrolujte svůj e-mail</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2093"/>
         <source>Please check HB9Q Logger</source>
-        <translation type="unfinished"></translation>
+        <translation>Prosím zkontrolujte HB9Q Logger</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2100"/>
         <source>Please check your PC Clock</source>
-        <translation type="unfinished"></translation>
+        <translation>Prosím zkontrolujte hodiny PC</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2107"/>
         <source>You are transmitting on top of a rare DX station</source>
-        <translation type="unfinished"></translation>
+        <translation>Vysíláte přes vzácnou DX stanici</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2114"/>
         <source>Please QSL via LoTW</source>
-        <translation type="unfinished"></translation>
+        <translation>Prosím QSL přes LoTW</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2198"/>
         <source>Send Message</source>
-        <translation type="unfinished"></translation>
+        <translation>Odeslat zprávu</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.cpp" line="35"/>
         <source>MessageCreator</source>
-        <translation type="unfinished"></translation>
+        <translation>Tvůrce zpráv</translation>
     </message>
 </context>
 <context>
@@ -17972,17 +18256,17 @@ Message</source>
     <message>
         <location filename="../widgets/qsymonitor.ui" line="32"/>
         <source>QSYMonitor</source>
-        <translation type="unfinished"></translation>
+        <translation>Monitor QSY</translation>
     </message>
     <message>
         <location filename="../widgets/qsymonitor.ui" line="60"/>
         <source>Clear</source>
-        <translation type="unfinished"></translation>
+        <translation>Vymazat</translation>
     </message>
     <message>
         <location filename="../widgets/qsymonitor.cpp" line="24"/>
         <source>QSY Monitor</source>
-        <translation type="unfinished"></translation>
+        <translation>Monitor QSY</translation>
     </message>
 </context>
 <context>
@@ -17990,107 +18274,107 @@ Message</source>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="38"/>
         <source>Timed out waiting for the full receive handoff. </source>
-        <translation type="unfinished"></translation>
+        <translation>Vypršel čas čekání na úplné předání příjmu. </translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="78"/>
         <source>Required FT8 or monitoring control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Požadovaný ovládací prvek FT8 nebo monitorování nebyl nalezen.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="96"/>
         <source>Unable to configure ordinary FT8 final start.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nelze nastavit běžný finální start FT8.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="108"/>
         <source>GUI consumed audio during the withheld second.</source>
-        <translation type="unfinished"></translation>
+        <translation>GUI spotřebovalo zvuk během zadržené sekundy.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="110"/>
         <source>Backlog did not commit losslessly with a partial tail.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nevyřízená data nebyla zapsána bezeztrátově s částečným koncem.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="114"/>
         <source>Partial tail was not delivered exactly once.</source>
-        <translation type="unfinished"></translation>
+        <translation>Částečný konec nebyl doručen právě jednou.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="117"/>
         <source>Repeated flush duplicated the partial tail.</source>
-        <translation type="unfinished"></translation>
+        <translation>Opakované vyprázdnění zdvojilo částečný konec.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="127"/>
         <source>A was rejected or a final was submitted by 14.05 seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>A bylo odmítnuto nebo byl finální průchod odeslán do 14,05 sekundy.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="134"/>
         <source>Obsolete A entered DSP or submitted a final pass.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zastaralé A vstoupilo do DSP nebo odeslalo finální průchod.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="140"/>
         <source>B did not begin with its first complete block at zero.</source>
-        <translation type="unfinished"></translation>
+        <translation>B nezačalo svým prvním úplným blokem na nule.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="144"/>
         <source>B stopped advancing after rollover.</source>
-        <translation type="unfinished"></translation>
+        <translation>B se po přetečení přestalo posouvat.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="152"/>
         <source>Delayed A/B handoff did not reject A and commit B.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zpožděné předání A/B neodmítlo A a nezapsalo B.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="156"/>
         <source>All three receive handoff stages passed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Všechny tři fáze předání příjmu prošly.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="172"/>
         <source>scenario=%1 capture=%2 epoch=%3 obsolete=%4 committed=%5 accepted=%6 rejected=%7 rejected-end=%8 final-submissions=%9 generation=%10</source>
-        <translation type="unfinished"></translation>
+        <translation>scenario=%1 capture=%2 epoch=%3 obsolete=%4 committed=%5 accepted=%6 rejected=%7 rejected-end=%8 final-submissions=%9 generation=%10</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="196"/>
         <source>Unable to command the audio fixture.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nelze řídit testovací zdroj zvuku.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="209"/>
         <source>Capture checkpoint failed: acknowledged=%1 error=%2</source>
-        <translation type="unfinished"></translation>
+        <translation>Kontrolní bod záznamu selhal: acknowledged=%1 error=%2</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="223"/>
         <source>%1 range=[%2,%3) epoch=%4</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 range=[%2,%3) epoch=%4</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="230"/>
         <source>Current-period audio was rejected.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zvuk aktuální periody byl odmítnut.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="232"/>
         <source>Rejected A ranges lost their epoch or continuity.</source>
-        <translation type="unfinished"></translation>
+        <translation>Odmítnuté rozsahy A ztratily epochu nebo spojitost.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="240"/>
         <source>Accepted ranges changed epoch, duplicated, or skipped samples.</source>
-        <translation type="unfinished"></translation>
+        <translation>Přijaté rozsahy změnily epochu, zdvojily nebo přeskočily vzorky.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="246"/>
         <source>Committed sample %1 was %2, expected %3.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zapsaný vzorek %1 byl %2, očekáváno %3.</translation>
     </message>
 </context>
 <context>
@@ -18103,7 +18387,7 @@ Message</source>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="303"/>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="314"/>
         <source>File System Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba souborového systému</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="39"/>
@@ -18111,13 +18395,17 @@ Message</source>
 &quot;%1&quot;
 to: &quot;%2&quot;
 Error(%3): %4</source>
-        <translation type="unfinished"></translation>
+        <translation>Nelze přejmenovat soubor:
+"%1"
+na: "%2"
+Chyba(%3): %4</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="110"/>
         <source>Cannot delete file:
 &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Nelze smazat soubor:
+"%1"</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="135"/>
@@ -18125,7 +18413,7 @@ Error(%3): %4</source>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="211"/>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="230"/>
         <source>Network Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba sítě</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="136"/>
@@ -18137,38 +18425,44 @@ Error(%3): %4</source>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="200"/>
         <source>Too many redirects: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Příliš mnoho přesměrování: %1</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="212"/>
         <source>Redirect not followed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Přesměrování nebylo provedeno: %1</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="241"/>
         <source>Cannot commit changes to:
 &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Nelze zapsat změny do:
+"%1"</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="291"/>
         <source>Cannot open file:
 &quot;%1&quot;
 Error(%2): %3</source>
-        <translation type="unfinished"></translation>
+        <translation>Nelze otevřít soubor:
+"%1"
+Chyba(%2): %3</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="304"/>
         <source>Cannot make path:
 &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Nelze vytvořit cestu:
+"%1"</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="315"/>
         <source>Cannot write to file:
 &quot;%1&quot;
 Error(%2): %3</source>
-        <translation type="unfinished"></translation>
+        <translation>Nelze zapisovat do souboru:
+"%1"
+Chyba(%2): %3</translation>
     </message>
 </context>
 <context>
@@ -18177,37 +18471,37 @@ Error(%2): %3</source>
         <location filename="../SampleDownloader.cpp" line="89"/>
         <location filename="../SampleDownloader.cpp" line="98"/>
         <source>Download Samples</source>
-        <translation type="unfinished"></translation>
+        <translation>Stáhnout vzorky</translation>
     </message>
     <message>
         <location filename="../SampleDownloader.cpp" line="101"/>
         <source>&amp;Abort</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Přerušit</translation>
     </message>
     <message>
         <location filename="../SampleDownloader.cpp" line="102"/>
         <source>&amp;Refresh</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Obnovit</translation>
     </message>
     <message>
         <location filename="../SampleDownloader.cpp" line="105"/>
         <source>&amp;Details</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Podrobnosti</translation>
     </message>
     <message>
         <location filename="../SampleDownloader.cpp" line="109"/>
         <source>Base URL for samples:</source>
-        <translation type="unfinished"></translation>
+        <translation>Základní URL pro vzorky:</translation>
     </message>
     <message>
         <location filename="../SampleDownloader.cpp" line="127"/>
         <source>Input Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba vstupu</translation>
     </message>
     <message>
         <location filename="../SampleDownloader.cpp" line="127"/>
         <source>Invalid URL format</source>
-        <translation type="unfinished"></translation>
+        <translation>Neplatný formát URL</translation>
     </message>
 </context>
 <context>
@@ -18215,62 +18509,62 @@ Error(%2): %3</source>
     <message>
         <location filename="../Audio/soundin.cpp" line="47"/>
         <source>An error opening the audio input device has occurred.</source>
-        <translation type="unfinished"></translation>
+        <translation>Při otevírání vstupního zvukového zařízení došlo k chybě.</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="53"/>
         <source>An error occurred during read from the audio input device.</source>
-        <translation type="unfinished"></translation>
+        <translation>Při čtení ze vstupního zvukového zařízení došlo k chybě.</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="59"/>
         <source>Non-recoverable error, audio input device not usable at this time.</source>
-        <translation type="unfinished"></translation>
+        <translation>Neopravitelná chyba, vstupní zvukové zařízení nyní nelze použít.</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="123"/>
         <source>Requested input audio format is not valid.</source>
-        <translation type="unfinished"></translation>
+        <translation>Požadovaný vstupní zvukový formát není platný.</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="131"/>
         <source>Requested input audio format is not supported on device.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zařízení nepodporuje požadovaný vstupní zvukový formát.</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="168"/>
         <source>Failed to initialize audio sink device</source>
-        <translation type="unfinished"></translation>
+        <translation>Nepodařilo se inicializovat cílové zvukové zařízení</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="208"/>
         <source>Idle</source>
-        <translation type="unfinished"></translation>
+        <translation>Nečinný</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="213"/>
         <source>Receiving</source>
-        <translation type="unfinished"></translation>
+        <translation>Příjem</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="217"/>
         <source>Suspended</source>
-        <translation type="unfinished"></translation>
+        <translation>Pozastaveno</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="222"/>
         <source>Interrupted</source>
-        <translation type="unfinished"></translation>
+        <translation>Přerušeno</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="229"/>
         <source>Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="233"/>
         <source>Stopped</source>
-        <translation type="unfinished"></translation>
+        <translation>Zastaveno</translation>
     </message>
 </context>
 <context>
@@ -18278,72 +18572,72 @@ Error(%2): %3</source>
     <message>
         <location filename="../Audio/soundout.cpp" line="106"/>
         <source>An error opening the audio output device has occurred.</source>
-        <translation type="unfinished"></translation>
+        <translation>Při otevírání výstupního zvukového zařízení došlo k chybě.</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="110"/>
         <source>An error occurred during write to the audio output device.</source>
-        <translation type="unfinished"></translation>
+        <translation>Při zápisu do výstupního zvukového zařízení došlo k chybě.</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="114"/>
         <source>Audio data not being fed to the audio output device fast enough.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zvuková data nejsou do výstupního zvukového zařízení dodávána dost rychle.</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="118"/>
         <source>Non-recoverable error, audio output device not usable at this time.</source>
-        <translation type="unfinished"></translation>
+        <translation>Neopravitelná chyba, výstupní zvukové zařízení nyní nelze použít.</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="164"/>
         <source>Requested output audio format is not valid.</source>
-        <translation type="unfinished"></translation>
+        <translation>Požadovaný výstupní zvukový formát není platný.</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="168"/>
         <source>Requested output audio format is not supported on device.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zařízení nepodporuje požadovaný výstupní zvukový formát.</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="208"/>
         <source>No audio output device configured.</source>
-        <translation type="unfinished"></translation>
+        <translation>Není nastaveno žádné výstupní zvukové zařízení.</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="377"/>
         <source>No audio output stream is active.</source>
-        <translation type="unfinished"></translation>
+        <translation>Žádný výstupní zvukový proud není aktivní.</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="424"/>
         <source>Idle</source>
-        <translation type="unfinished"></translation>
+        <translation>Nečinný</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="430"/>
         <source>Sending</source>
-        <translation type="unfinished"></translation>
+        <translation>Vysílání</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="436"/>
         <source>Suspended</source>
-        <translation type="unfinished"></translation>
+        <translation>Pozastaveno</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="441"/>
         <source>Interrupted</source>
-        <translation type="unfinished"></translation>
+        <translation>Přerušeno</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="451"/>
         <source>Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="455"/>
         <source>Stopped</source>
-        <translation type="unfinished"></translation>
+        <translation>Zastaveno</translation>
     </message>
 </context>
 <context>
@@ -18364,22 +18658,22 @@ Error(%2): %3</source>
     <message>
         <location filename="../Configuration.cpp" line="618"/>
         <source>Add Station</source>
-        <translation type="unfinished"></translation>
+        <translation>Přidat stanici</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="623"/>
         <source>&amp;Band:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Pásmo:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="624"/>
         <source>&amp;Offset (MHz):</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Offset (MHz):</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="625"/>
         <source>&amp;Antenna:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Anténa:</translation>
     </message>
 </context>
 <context>
@@ -18387,7 +18681,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../models/StationList.cpp" line="347"/>
         <source>Band name</source>
-        <translation type="unfinished"></translation>
+        <translation>Název pásma</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="374"/>
@@ -18406,27 +18700,27 @@ Příklad: rádio na 144 MHz pro zobrazení 10368 MHz → offset −10224 MHz.</
     <message>
         <location filename="../models/StationList.cpp" line="402"/>
         <source>Transverter offset in transmission, when different from reception (used with Split Operation Rig or Fake It). Equal to the RX offset = same as RX.</source>
-        <translation type="unfinished"></translation>
+        <translation>Offset transvertoru při vysílání, pokud se liší od příjmu (používá se s provozem split Rádio nebo Simulovat). Shodný s offsetem RX = stejný jako RX.</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="428"/>
         <source>Antenna description</source>
-        <translation type="unfinished"></translation>
+        <translation>Popis antény</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="450"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Pásmo</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="451"/>
         <source>Offset</source>
-        <translation type="unfinished"></translation>
+        <translation>Offset</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="452"/>
         <source>Antenna Description</source>
-        <translation type="unfinished"></translation>
+        <translation>Popis antény</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="453"/>
@@ -18509,17 +18803,17 @@ Příklad: rádio na 144 MHz pro zobrazení 10368 MHz → offset −10224 MHz.</
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="178"/>
         <source>Add</source>
-        <translation type="unfinished"></translation>
+        <translation>Přidat</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="178"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Pásmo</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="178"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Mód</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="178"/>
@@ -18534,7 +18828,7 @@ Příklad: rádio na 144 MHz pro zobrazení 10368 MHz → offset −10224 MHz.</
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="179"/>
         <source>Description</source>
-        <translation type="unfinished"></translation>
+        <translation>Popis</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="179"/>
@@ -18554,7 +18848,7 @@ Příklad: rádio na 144 MHz pro zobrazení 10368 MHz → offset −10224 MHz.</
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="231"/>
         <source> MHz</source>
-        <translation type="unfinished"></translation>
+        <translation> MHz</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="233"/>
@@ -18582,132 +18876,132 @@ Příklad: rádio na 144 MHz pro zobrazení 10368 MHz → offset −10224 MHz.</
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="180"/>
         <source>ConnectionRefused</source>
-        <translation type="unfinished"></translation>
+        <translation>Spojení odmítnuto</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="181"/>
         <source>RemoteHostClosed</source>
-        <translation type="unfinished"></translation>
+        <translation>Vzdálený hostitel uzavřel spojení</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="182"/>
         <source>HostNotFound</source>
-        <translation type="unfinished"></translation>
+        <translation>Hostitel nenalezen</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="183"/>
         <source>SocketAccess</source>
-        <translation type="unfinished"></translation>
+        <translation>Přístup k soketu</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="184"/>
         <source>SocketResource</source>
-        <translation type="unfinished"></translation>
+        <translation>Prostředek soketu</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="185"/>
         <source>SocketTimeout</source>
-        <translation type="unfinished"></translation>
+        <translation>Časový limit soketu</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="186"/>
         <source>DatagramTooLarge</source>
-        <translation type="unfinished"></translation>
+        <translation>Datagram je příliš velký</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="187"/>
         <source>Network</source>
-        <translation type="unfinished"></translation>
+        <translation>Síť</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="188"/>
         <source>AddressInUse</source>
-        <translation type="unfinished"></translation>
+        <translation>Adresa se již používá</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="189"/>
         <source>SocketAddressNotAvailable</source>
-        <translation type="unfinished"></translation>
+        <translation>Adresa soketu není k dispozici</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="190"/>
         <source>UnsupportedSocketOperation</source>
-        <translation type="unfinished"></translation>
+        <translation>Nepodporovaná operace soketu</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="191"/>
         <source>UnfinishedSocketOperation</source>
-        <translation type="unfinished"></translation>
+        <translation>Nedokončená operace soketu</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="192"/>
         <source>ProxyAuthenticationRequired</source>
-        <translation type="unfinished"></translation>
+        <translation>Vyžadováno ověření proxy</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="193"/>
         <source>SslHandshakeFailed</source>
-        <translation type="unfinished"></translation>
+        <translation>Handshake SSL selhal</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="194"/>
         <source>ProxyConnectionRefused</source>
-        <translation type="unfinished"></translation>
+        <translation>Spojení s proxy odmítnuto</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="195"/>
         <source>ProxyConnectionClosed</source>
-        <translation type="unfinished"></translation>
+        <translation>Spojení s proxy uzavřeno</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="196"/>
         <source>ProxyConnectionTimeout</source>
-        <translation type="unfinished"></translation>
+        <translation>Časový limit spojení s proxy</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="197"/>
         <source>ProxyNotFound</source>
-        <translation type="unfinished"></translation>
+        <translation>Proxy nenalezena</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="198"/>
         <source>ProxyProtocol</source>
-        <translation type="unfinished"></translation>
+        <translation>Protokol proxy</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="199"/>
         <source>Operation</source>
-        <translation type="unfinished"></translation>
+        <translation>Operace</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="200"/>
         <source>SslInternal</source>
-        <translation type="unfinished"></translation>
+        <translation>Interní chyba SSL</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="201"/>
         <source>SslInvalidUserData</source>
-        <translation type="unfinished"></translation>
+        <translation>Neplatná uživatelská data SSL</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="202"/>
         <source>Temporary</source>
-        <translation type="unfinished"></translation>
+        <translation>Dočasná</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="203"/>
         <source>UnknownSocket</source>
-        <translation type="unfinished"></translation>
+        <translation>Neznámý soket</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="374"/>
         <source>UnknownSocketError</source>
-        <translation type="unfinished"></translation>
+        <translation>Neznámá chyba soketu</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="382"/>
         <source>TCI websocket error: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba websocketu TCI: %1</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="562"/>
@@ -18717,35 +19011,35 @@ Příklad: rádio na 144 MHz pro zobrazení 10368 MHz → offset −10224 MHz.</
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="566"/>
         <source>TCI SDR could not be switched on</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI SDR nebylo možné zapnout</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="567"/>
         <source>TCI SDR is not switched on</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI SDR není zapnuto</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="575"/>
         <source>TCI RX2 could not be enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI RX2 nebylo možné povolit</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="583"/>
         <source>TCI Audio could not be switched on</source>
-        <translation type="unfinished"></translation>
+        <translation>Zvuk TCI nebylo možné zapnout</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="606"/>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1794"/>
         <source>TCI could not be opened</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI nebylo možné otevřít</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="831"/>
         <location filename="../Transceiver/TCITransceiver.cpp" line="838"/>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1899"/>
         <source>TCI sent an invalid VFO frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI poslalo neplatnou frekvenci VFO</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1568"/>
@@ -18755,7 +19049,7 @@ Příklad: rádio na 144 MHz pro zobrazení 10368 MHz → offset −10224 MHz.</
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1575"/>
         <source>TCI: not connected to the TCI server (ExpertSDR/Thetis): check the address and that TCI is enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI: nepřipojeno k serveru TCI (ExpertSDR/Thetis): zkontrolujte adresu a zda je TCI povoleno</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1576"/>
@@ -18771,17 +19065,17 @@ Příklad: rádio na 144 MHz pro zobrazení 10368 MHz → offset −10224 MHz.</
         <location filename="../Transceiver/TCITransceiver.cpp" line="1606"/>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1608"/>
         <source>TCI failed to set ptt</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI nedokázalo nastavit PTT</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1616"/>
         <source>TCI should use PTT via CAT</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI by mělo používat PTT přes CAT</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1654"/>
         <source>TCI failed set rxfreq</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI nedokázalo nastavit frekvenci RX</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1726"/>
@@ -18801,17 +19095,17 @@ Příklad: rádio na 144 MHz pro zobrazení 10368 MHz → offset −10224 MHz.</
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1959"/>
         <source>TCI modulator not Idle</source>
-        <translation type="unfinished"></translation>
+        <translation>Modulátor TCI není nečinný</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="2011"/>
         <source>TCI source commitment; playout evidence is protocol-send dead reckoning, not DAC confirmation</source>
-        <translation type="unfinished"></translation>
+        <translation>Zdroj TCI potvrzen; přehrávání se odhaduje z odeslání protokolu, není potvrzeno z DAC</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="2081"/>
         <source>TCI WebSocket send progress; no radio DAC or RF playback confirmation</source>
-        <translation type="unfinished"></translation>
+        <translation>Průběh odesílání přes TCI WebSocket; bez potvrzení přehrávání z DAC rádia nebo RF</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="2433"/>
@@ -18824,7 +19118,7 @@ Příklad: rádio na 144 MHz pro zobrazení 10368 MHz → offset −10224 MHz.</
     <message>
         <location filename="../Transceiver/TransceiverBase.cpp" line="14"/>
         <source>Unexpected rig error</source>
-        <translation type="unfinished"></translation>
+        <translation>Neočekávaná chyba transceiveru</translation>
     </message>
 </context>
 <context>
@@ -18837,12 +19131,12 @@ Příklad: rádio na 144 MHz pro zobrazení 10368 MHz → offset −10224 MHz.</
     <message>
         <location filename="../WavDecodeTestController.cpp" line="47"/>
         <source>Unexpected modal window: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Neočekávané modální okno: %1</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="51"/>
         <source>Decoder backend failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Výpočetní část dekodéru selhala: %1</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="62"/>
@@ -18995,231 +19289,231 @@ Příklad: rádio na 144 MHz pro zobrazení 10368 MHz → offset −10224 MHz.</
     <message>
         <location filename="../widgets/widegraph.ui" line="14"/>
         <source>Dialog</source>
-        <translation type="unfinished"></translation>
+        <translation>Dialog</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="74"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Controls&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ovládání&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="140"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Frequency at left edge of waterfall&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Frekvence na levém okraji vodopádu&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="143"/>
         <source> Hz</source>
-        <translation type="unfinished"></translation>
+        <translation> Hz</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="146"/>
         <source>Start </source>
-        <translation type="unfinished"></translation>
+        <translation>Start </translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="159"/>
         <source>Number of FFTs averaged (controls waterfall scrolling rate)</source>
-        <translation type="unfinished"></translation>
+        <translation>Počet průměrovaných FFT (řídí rychlost posunu vodopádu)</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="162"/>
         <source>N Avg </source>
-        <translation type="unfinished"></translation>
+        <translation>N prům. </translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="207"/>
         <source>Compression factor for frequency scale</source>
-        <translation type="unfinished"></translation>
+        <translation>Kompresní faktor frekvenční stupnice</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="213"/>
         <source>Bins/Pixel  </source>
-        <translation type="unfinished"></translation>
+        <translation>Biny/pixel  </translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="238"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Decode JT9 only above this frequency&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Dekódovat JT9 jen nad touto frekvencí&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="241"/>
         <source>  Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>  Hz</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="244"/>
         <source>Split  </source>
-        <translation type="unfinished"></translation>
+        <translation>Dělení  </translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="262"/>
         <location filename="../widgets/widegraph.ui" line="272"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Position of time stamp above each interval line&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Poloha časové značky nad každou čárou intervalu&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="265"/>
         <source>Time stamp </source>
-        <translation type="unfinished"></translation>
+        <translation>Časová značka </translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="275"/>
         <location filename="../widgets/widegraph.ui" line="279"/>
         <source>Off</source>
-        <translation type="unfinished"></translation>
+        <translation>Vypnuto</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="284"/>
         <source>Left</source>
-        <translation type="unfinished"></translation>
+        <translation>Vlevo</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="289"/>
         <source>Right</source>
-        <translation type="unfinished"></translation>
+        <translation>Vpravo</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="308"/>
         <source> Palette </source>
-        <translation type="unfinished"></translation>
+        <translation> Paleta </translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="324"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enter definition for a new color palette.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zadejte definici nové barevné palety.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="327"/>
         <source>Adjust...</source>
-        <translation type="unfinished"></translation>
+        <translation>Upravit...</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="339"/>
         <source>Select waterfall palette</source>
-        <translation type="unfinished"></translation>
+        <translation>Vyberte paletu vodopádu</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="372"/>
         <source>Bars</source>
-        <translation type="unfinished"></translation>
+        <translation>Sloupce</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="385"/>
         <source>Freq</source>
-        <translation type="unfinished"></translation>
+        <translation>Frek</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="401"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Flatten spectral baseline over the full displayed interval.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Vyrovnat spektrální základnu v celém zobrazeném intervalu.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="404"/>
         <source>Flatten</source>
-        <translation type="unfinished"></translation>
+        <translation>Vyrovnat</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="411"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Apply a saved reference spectrum to flatten the received passband. Available after a reference spectrum has been measured.  (Not yet fully implemented.)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Použít uložené referenční spektrum k vyrovnání přijímaného propustného pásma. Dostupné po změření referenčního spektra.  (Zatím není plně implementováno.)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="414"/>
         <source>Ref Spec</source>
-        <translation type="unfinished"></translation>
+        <translation>Ref. spektrum</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="423"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select data for spectral display&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Vyberte data pro zobrazení spektra&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="430"/>
         <source>Current</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktuální</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="435"/>
         <source>Cumulative</source>
-        <translation type="unfinished"></translation>
+        <translation>Kumulativní</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="440"/>
         <source>Linear Avg</source>
-        <translation type="unfinished"></translation>
+        <translation>Lineární průměr</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="445"/>
         <source>Reference</source>
-        <translation type="unfinished"></translation>
+        <translation>Reference</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="450"/>
         <source>Q65_Sync</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65_Sync</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="455"/>
         <source>Total power (dB)</source>
-        <translation type="unfinished"></translation>
+        <translation>Celkový výkon (dB)</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="488"/>
         <source>Waterfall gain</source>
-        <translation type="unfinished"></translation>
+        <translation>Zisk vodopádu</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="525"/>
         <source>Spectrum gain</source>
-        <translation type="unfinished"></translation>
+        <translation>Zisk spektra</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="569"/>
         <source>Waterfall zero</source>
-        <translation type="unfinished"></translation>
+        <translation>Nula vodopádu</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="606"/>
         <source>Spectrum zero</source>
-        <translation type="unfinished"></translation>
+        <translation>Nula spektra</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="638"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Set fractional size of spectrum in this window.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Nastavte poměrnou velikost spektra v tomto okně.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="644"/>
         <source> %</source>
-        <translation type="unfinished"></translation>
+        <translation> %</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="647"/>
         <source>Spec </source>
-        <translation type="unfinished"></translation>
+        <translation>Spektrum </translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="666"/>
         <source>Smoothing of Linear Average spectrum</source>
-        <translation type="unfinished"></translation>
+        <translation>Vyhlazení spektra Lineární průměr</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="675"/>
         <source>Smooth  </source>
-        <translation type="unfinished"></translation>
+        <translation>Vyhlazení  </translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="36"/>
         <location filename="../widgets/widegraph.cpp" line="189"/>
         <location filename="../widgets/widegraph.cpp" line="191"/>
         <source>User Defined</source>
-        <translation type="unfinished"></translation>
+        <translation>Uživatelská</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="57"/>
         <source>Click: RX frequency&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;Right-click: TX DF&lt;/b&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Ctrl+click: RX and TX&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Double-click: decode there (Deep)&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;MSK144/MS: DF tolerance at maximum, centred at mid band</source>
-        <translation type="unfinished"></translation>
+        <translation>Klik: frekvence RX&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;Pravý klik: TX DF&lt;/b&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Ctrl+klik: RX a TX&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Dvojklik: dekódovat tam (Hluboký)&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;MSK144/MS: tolerance DF na maximum, vystředěná na střed pásma</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="73"/>
@@ -19250,18 +19544,18 @@ Příklad: rádio na 144 MHz pro zobrazení 10368 MHz → offset −10224 MHz.</
     <message>
         <location filename="../widgets/widegraph.cpp" line="212"/>
         <source>Gain</source>
-        <translation type="unfinished"></translation>
+        <translation>Zisk</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="212"/>
         <source>Zero</source>
-        <translation type="unfinished"></translation>
+        <translation>Nula</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="586"/>
         <location filename="../widgets/widegraph.cpp" line="653"/>
         <source>Read Palette</source>
-        <translation type="unfinished"></translation>
+        <translation>Načíst paletu</translation>
     </message>
 </context>
 <context>
@@ -19414,12 +19708,12 @@ Příklad: rádio na 144 MHz pro zobrazení 10368 MHz → offset −10224 MHz.</
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1523"/>
         <source>History loaded with warnings: %1 warnings; %2 contacts skipped; %3 partially imported; %4 unique worked-before entries.</source>
-        <translation type="unfinished"></translation>
+        <translation>Historie načtena s varováními: %1 varování; %2 spojení přeskočeno; %3 částečně importováno; %4 jedinečných záznamů již pracovaných.</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1528"/>
         <source>Incomplete history: %1 unique worked-before entries; %2 of %3 files loaded completely; %4 incomplete; %5 failed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Neúplná historie: %1 jedinečných záznamů již pracovaných; %2 z %3 souborů načteno úplně; %4 neúplných; %5 selhalo.</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1533"/>
@@ -19453,62 +19747,62 @@ Příklad: rádio na 144 MHz pro zobrazení 10368 MHz → offset −10224 MHz.</
     <message>
         <location filename="../Configuration.ui" line="20"/>
         <source>Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Nastavení</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="30"/>
         <source>Genera&amp;l</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Obecné</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="33"/>
         <source>General station details and settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>Obecné údaje o stanici a nastavení.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="39"/>
         <source>Station Details</source>
-        <translation type="unfinished"></translation>
+        <translation>Údaje o stanici</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="49"/>
         <source>My C&amp;all:</source>
-        <translation type="unfinished"></translation>
+        <translation>Moje &amp;značka:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="59"/>
         <source>Station callsign.</source>
-        <translation type="unfinished"></translation>
+        <translation>Značka stanice.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="70"/>
         <source>M&amp;y Grid:</source>
-        <translation type="unfinished"></translation>
+        <translation>Můj &amp;lokátor:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="82"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maidenhead locator, preferably 6 characters.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Lokátor Maidenhead, nejlépe šestimístný.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="89"/>
         <source>Check to allow grid changes from external programs</source>
-        <translation type="unfinished"></translation>
+        <translation>Zaškrtněte pro povolení změn lokátoru z externích programů</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="92"/>
         <source>AutoGrid</source>
-        <translation type="unfinished"></translation>
+        <translation>AutoGrid</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="105"/>
         <source>IARU Region:</source>
-        <translation type="unfinished"></translation>
+        <translation>Oblast IARU:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="115"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select your IARU region.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Vyberte svou oblast IARU.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="125"/>
@@ -19533,32 +19827,32 @@ Příklad: rádio na 144 MHz pro zobrazení 10368 MHz → offset −10224 MHz.</
     <message>
         <location filename="../Configuration.ui" line="137"/>
         <source>Message generation for type 2 compound callsign holders:</source>
-        <translation type="unfinished"></translation>
+        <translation>Generování zpráv pro držitele složených značek typu 2:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="153"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Type 2 compound callsigns are those with prefixes or suffixes not included in the allowed shortlist (See Help-&amp;gt;Add-on prefixes and suffixes).&lt;/p&gt;&lt;p&gt;This option determines which generated messages should contain your full type 2 compound call sign rather than your base callsign. It only applies if you have a type 2 compound callsign.&lt;/p&gt;&lt;p&gt;This option controls the way the messages that are used to answer CQ calls are generated. Generated messages 6 (CQ) and 5 (73) will always contain your full callsign. The JT65 and JT9 protocols allow for some standard messages with your full call at the expense of another piece of information such as the DX call or your locator.&lt;/p&gt;&lt;p&gt;Choosing message 1 omits the DX callsign which may be an issue when replying to CQ calls. Choosing message 3 also omits the DX callsign and many versions of this and other software will not extract the report. Choosing neither means that your full callsign only goes in your message 5 (73) so your QSO partner may log the wrong callsign.&lt;/p&gt;&lt;p&gt;None of these options are perfect, message 3 is usually best but be aware your QSO partner may not log the report you send them.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Složené značky typu 2 jsou ty s prefixy nebo sufixy, které nejsou v povoleném krátkém seznamu (viz Nápověda-&amp;gt;Přídavné prefixy a sufixy).&lt;/p&gt;&lt;p&gt;Tato volba určuje, které generované zprávy mají obsahovat vaši úplnou složenou značku typu 2 místo základní značky. Platí jen tehdy, máte-li složenou značku typu 2.&lt;/p&gt;&lt;p&gt;Tato volba řídí způsob generování zpráv, kterými se odpovídá na výzvy CQ. Generované zprávy 6 (CQ) a 5 (73) budou vždy obsahovat vaši úplnou značku. Protokoly JT65 a JT9 umožňují některé standardní zprávy s vaší úplnou značkou na úkor jiné informace, například značky DX nebo vašeho lokátoru.&lt;/p&gt;&lt;p&gt;Volba zprávy 1 vynechá značku DX, což může být problém při odpovídání na výzvy CQ. Volba zprávy 3 také vynechá značku DX a mnoho verzí tohoto i jiného softwaru z ní nevyčte report. Nezvolíte-li žádnou, bude vaše úplná značka jen ve zprávě 5 (73), takže váš protějšek může zapsat chybnou značku.&lt;/p&gt;&lt;p&gt;Žádná z těchto voleb není dokonalá, zpráva 3 je obvykle nejlepší, ale počítejte s tím, že váš protějšek nemusí zapsat report, který mu pošlete.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="160"/>
         <source>Full call in Tx1</source>
-        <translation type="unfinished"></translation>
+        <translation>Úplná značka v Tx1</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="165"/>
         <source>Full call in Tx3</source>
-        <translation type="unfinished"></translation>
+        <translation>Úplná značka v Tx3</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="170"/>
         <source>Full call in Tx5 only</source>
-        <translation type="unfinished"></translation>
+        <translation>Úplná značka jen v Tx5</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="190"/>
         <source>Display</source>
-        <translation type="unfinished"></translation>
+        <translation>Zobrazení</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="196"/>
@@ -19578,7 +19872,7 @@ Příklad: rádio na 144 MHz pro zobrazení 10368 MHz → offset −10224 MHz.</
     <message>
         <location filename="../Configuration.ui" line="218"/>
         <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
-        <translation type="unfinished"></translation>
+        <translation>Změny se projeví po restartu WSJT-X. Sdíleno mezi konfiguracemi stanic v této instanci.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="231"/>
@@ -19588,142 +19882,142 @@ Příklad: rádio na 144 MHz pro zobrazení 10368 MHz → offset −10224 MHz.</
     <message>
         <location filename="../Configuration.ui" line="241"/>
         <source>Show if decoded stations are new DXCC entities or worked before.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zobrazit, zda jsou dekódované stanice nové entity DXCC nebo již pracované.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="244"/>
         <source>Show &amp;DXCC, grid, and worked-before status    </source>
-        <translation type="unfinished"></translation>
+        <translation>Zobrazit &amp;DXCC, lokátor a stav již pracovaných    </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="254"/>
         <source>Include a separator line between periods in the band activity window.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vkládat oddělovací čáru mezi periody v okně Aktivita pásma.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="257"/>
         <source>&amp;Blank line between decoding periods</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Prázdný řádek mezi periodami dekódování</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="264"/>
         <source>Set the font characteristics for the application.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nastavit vlastnosti písma aplikace.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="267"/>
         <source>Font...</source>
-        <translation type="unfinished"></translation>
+        <translation>Písmo...</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="274"/>
         <source>Highlight DX Grid in message</source>
-        <translation type="unfinished"></translation>
+        <translation>Zvýraznit Lokátor DX ve zprávě</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="281"/>
         <source>Show DXCC for all messages</source>
-        <translation type="unfinished"></translation>
+        <translation>Zobrazit DXCC u všech zpráv</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="288"/>
         <source>Show distance to DX station in miles rather than kilometers.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zobrazit vzdálenost k DX stanici v mílích místo kilometrů.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="291"/>
         <source>Display dista&amp;nce in miles</source>
-        <translation type="unfinished"></translation>
+        <translation>Zobrazit vzdá&amp;lenost v mílích</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="298"/>
         <source>Set the font characteristics for the Band Activity and Rx Frequency areas.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nastavit vlastnosti písma pro oblasti Aktivita pásma a Frekvence Rx.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="301"/>
         <source>Decoded Text Font...</source>
-        <translation type="unfinished"></translation>
+        <translation>Písmo dekódovaného textu...</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="308"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to have decodes for a new period start at the top of the Band Activity window and not scroll off the top when the window is full.&lt;/p&gt;&lt;p&gt;This is to aid selecting decodes to double-click while decoding is still in progress. Use the Band Activity vertical scroll bar to reveal decodes past the bottom of the window.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zaškrtněte, aby dekódování nové periody začínala nahoře v okně Aktivita pásma a neodjížděla nahoru, když je okno plné.&lt;/p&gt;&lt;p&gt;Usnadňuje to výběr dekódování pro dvojklik, zatímco dekódování ještě probíhá. Dekódování pod spodním okrajem okna zobrazíte svislým posuvníkem okna Aktivita pásma.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="311"/>
         <source>Start new period decodes at top</source>
-        <translation type="unfinished"></translation>
+        <translation>Začínat dekódování nové periody nahoře</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="318"/>
         <source>Show the separator line between periods with time stamp of the decode period.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zobrazit oddělovací čáru mezi periodami s časovou značkou periody dekódování.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="321"/>
         <source>Show blank line with time stamp</source>
-        <translation type="unfinished"></translation>
+        <translation>Zobrazit prázdný řádek s časovou značkou</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="328"/>
         <source>Show principal prefix instead of country name        </source>
-        <translation type="unfinished"></translation>
+        <translation>Zobrazit hlavní prefix místo názvu země        </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="335"/>
         <source>Show outgoing transmitted messages in the Rx frequency window.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zobrazit odchozí vysílané zprávy v okně Frekvence Rx.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="338"/>
         <source>&amp;Tx messages to Rx frequency window</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Zprávy Tx do okna Frekvence Rx</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="345"/>
         <source>Highlight DX Call in message</source>
-        <translation type="unfinished"></translation>
+        <translation>Zvýraznit Značku DX ve zprávě</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="362"/>
         <source>Behavior</source>
-        <translation type="unfinished"></translation>
+        <translation>Chování</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="368"/>
         <source>Don&apos;t start decoding until the monitor button is clicked.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nezačínat dekódovat, dokud se neklikne na tlačítko Monitor.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="371"/>
         <source>Mon&amp;itor off at startup</source>
-        <translation type="unfinished"></translation>
+        <translation>Mon&amp;itor vypnut při spuštění</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="381"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this if you wish to automatically return to the last monitored frequency when monitor is enabled, leave it unchecked if you wish to have the current rig frequency maintained.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zaškrtněte, pokud se chcete po zapnutí monitoru automaticky vrátit na naposledy monitorovanou frekvenci; nechte nezaškrtnuté, pokud chcete zachovat aktuální frekvenci transceiveru.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="384"/>
         <source>Monitor returns to last used frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Monitor se vrací na naposledy použitou frekvenci</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="391"/>
         <source>Enable VHF and submode features</source>
-        <translation type="unfinished"></translation>
+        <translation>Povolit funkce VHF a submódů</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="398"/>
         <source>Alternate F1-F6 bindings</source>
-        <translation type="unfinished"></translation>
+        <translation>Alternativní přiřazení F1-F6</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="406"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you double-click a decode, copy the clicked call to the clipboard, also when the double-click only puts it in the Multi Answer or Hunt queue. Automatic selections (Multi Answer, Hunt, auto-sequence) never copy.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Při dvojkliku na dekódování zkopírovat kliknutou značku do schránky, i když ji dvojklik jen zařadí do fronty Multi Answer nebo Lov. Automatické výběry (Multi Answer, Lov, automatická sekvence) nikdy nekopírují.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="409"/>
@@ -19733,143 +20027,144 @@ Příklad: rádio na 144 MHz pro zobrazení 10368 MHz → offset −10224 MHz.</
     <message>
         <location filename="../Configuration.ui" line="416"/>
         <source>Automatic transmission mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>Režim automatického vysílání.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="419"/>
         <source>Doubl&amp;e-click on call sets Tx enable</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Dvojklik na značku zapne Povolit Tx</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="426"/>
         <source>Turns off automatic transmissions after sending a 73 or any other free
 text message.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vypne automatické vysílání po odeslání 73 nebo jiné volné
+textové zprávy.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="430"/>
         <source>Di&amp;sable Tx after sending 73</source>
-        <translation type="unfinished"></translation>
+        <translation>Po odeslání 73 za&amp;kázat Tx</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="437"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Open the Astronomical Data window automatically when switching to Q65 or JT65 mode and Decode after EME delay is enabled, and close it when no longer needed.&lt;/p&gt;&lt;p&gt;Open the QSYMessage Creator automatically if the VHF Features are enabled and such QSY messages are applicable.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Automaticky otevřít okno Astronomická data při přepnutí do módu Q65 nebo JT65, když je povoleno Dekódovat po zpoždění EME, a zavřít ho, když už není potřeba.&lt;/p&gt;&lt;p&gt;Automaticky otevřít Tvůrce zpráv QSY, pokud jsou povoleny funkce VHF a takové zprávy QSY přicházejí v úvahu.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="440"/>
         <source>Auto-open/close Astronomical data window</source>
-        <translation type="unfinished"></translation>
+        <translation>Automaticky otevřít/zavřít okno Astronomická data</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="447"/>
         <source>Calling CQ forces Call 1st</source>
-        <translation type="unfinished"></translation>
+        <translation>Volání CQ zapne CQ: První</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="454"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tx until 73 is received when in MSK144 or Q65 mode. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;V módu MSK144 nebo Q65 vysílat, dokud není přijato 73. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="457"/>
         <source>MSK144/Q65: Tx until 73 is received</source>
-        <translation type="unfinished"></translation>
+        <translation>MSK144/Q65: Tx, dokud není přijato 73</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="464"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Allow kHz frequency offset entry without &apos;k&apos; suffix.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Povolit zadání offsetu frekvence v kHz bez přípony 'k'.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="467"/>
         <source>kHz entry without k (restart required)</source>
-        <translation type="unfinished"></translation>
+        <translation>Zadání kHz bez k (vyžaduje restart)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="474"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Allow automatic Doppler tracking and split/Fake It/XIT to correct the transmit frequency while transmitting, including corrections of tens of kHz on microwave bands.&lt;/p&gt;&lt;p&gt;This option does not allow nominal dial or band changes while transmitting or tuning. Leave it unchecked if your rig cannot accept frequency-setting CAT commands while transmitting; WSJT-X will then make one midpoint Doppler correction before transmission starts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Povolit automatické sledování Doppleru a split/Simulovat/XIT pro korekci vysílací frekvence během vysílání, včetně korekcí o desítky kHz na mikrovlnných pásmech.&lt;/p&gt;&lt;p&gt;Tato volba nepovoluje změny nominální frekvence ladění ani pásma během vysílání nebo ladění. Nechte ji nezaškrtnutou, pokud váš transceiver během vysílání nepřijímá příkazy CAT pro nastavení frekvence; WSJT-X pak před začátkem vysílání provede jedinou korekci Doppleru pro střed vysílání.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="477"/>
         <source>Allow Tx-frequency corrections while transmitting</source>
-        <translation type="unfinished"></translation>
+        <translation>Povolit korekce frekvence Tx během vysílání</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="484"/>
         <source>Decode after EME delay</source>
-        <translation type="unfinished"></translation>
+        <translation>Dekódovat po zpoždění EME</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="491"/>
         <source>Single decode</source>
-        <translation type="unfinished"></translation>
+        <translation>Jedno dekódování</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="500"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Disable the Tune watchdog.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Vypnout hlídač ladění.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="503"/>
         <source>Tune watchdog   </source>
-        <translation type="unfinished"></translation>
+        <translation>Hlídač ladění   </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="510"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of seconds before Tune is aborted&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Počet sekund, po kterých se Ladění přeruší&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="513"/>
         <source>Tune watchdog timeout</source>
-        <translation type="unfinished"></translation>
+        <translation>Časový limit hlídače ladění</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="516"/>
         <source> seconds</source>
-        <translation type="unfinished"></translation>
+        <translation> sekund</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="545"/>
         <source>Tx watchdog: </source>
-        <translation type="unfinished"></translation>
+        <translation>Hlídač Tx: </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="555"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of minutes before unattended transmissions are aborted&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Počet minut, po kterých se vysílání bez obsluhy přeruší&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="558"/>
         <source>Tx watchdog timeout</source>
-        <translation type="unfinished"></translation>
+        <translation>Časový limit hlídače Tx</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="561"/>
         <source>Disabled</source>
-        <translation type="unfinished"></translation>
+        <translation>Zakázáno</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="564"/>
         <source> minutes</source>
-        <translation type="unfinished"></translation>
+        <translation> minut</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="579"/>
         <source>Send a CW ID after every 73 or free text message.</source>
-        <translation type="unfinished"></translation>
+        <translation>Odeslat CW ID po každé zprávě 73 nebo volném textu.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="582"/>
         <source>CW ID a&amp;fter 73</source>
-        <translation type="unfinished"></translation>
+        <translation>CW ID p&amp;o 73</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="597"/>
         <source>ID Inter&amp;val:</source>
-        <translation type="unfinished"></translation>
+        <translation>Inter&amp;val ID:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="607"/>
@@ -19877,87 +20172,90 @@ text message.</source>
 This might be required under your countries licence regulations.
 It will not interfere with other users as it is always sent in the
 quiet period when decoding is done.</source>
-        <translation type="unfinished"></translation>
+        <translation>Odesílat CW ID pravidelně každých několik minut.
+To mohou vyžadovat povolovací podmínky vaší země.
+Nebude rušit ostatní uživatele, protože se vždy vysílá
+v tiché periodě, kdy probíhá dekódování.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="613"/>
         <source>CW ID interval</source>
-        <translation type="unfinished"></translation>
+        <translation>Interval CW ID</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="622"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Turn the progress bar red while transmitting.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Během vysílání zbarvit ukazatel průběhu červeně.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="625"/>
         <source>Turn progress bar red while transmitting</source>
-        <translation type="unfinished"></translation>
+        <translation>Během vysílání zbarvit ukazatel průběhu červeně</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="648"/>
         <source>Additional features</source>
-        <translation type="unfinished"></translation>
+        <translation>Další funkce</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="654"/>
         <source>Set Rx frequency to Tx frequency after QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>Po QSO nastavit frekvenci Rx na frekvenci Tx</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="661"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If a station sends locator, calculate and show the distance in Band Activity pane.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Pokud stanice pošle lokátor, vypočítat a zobrazit vzdálenost v panelu Aktivita pásma.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="664"/>
         <source>Show distance in messages with grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Zobrazit vzdálenost ve zprávách s lokátorem</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="671"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Erase Band Activity and Rx frequency windows after band change.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Po změně pásma vymazat okna Aktivita pásma a Frekvence Rx.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="674"/>
         <source>Erase decodes after band change</source>
-        <translation type="unfinished"></translation>
+        <translation>Po změně pásma smazat dekódování</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="681"/>
         <source>Clear DX Grid after QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>Po QSO vymazat Lokátor DX</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="688"/>
         <source>Show U.S. States in messages with grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Zobrazit státy USA ve zprávách s lokátorem</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="695"/>
         <source>Map Grid locator to U.S. State</source>
-        <translation type="unfinished"></translation>
+        <translation>Převádět lokátor na stát USA</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="702"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Align the text for DXCC, distance and azimuth.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zarovnat text pro DXCC, vzdálenost a azimut.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="705"/>
         <source>Align DXCC/distance/azimuth</source>
-        <translation type="unfinished"></translation>
+        <translation>Zarovnat DXCC/vzdálenost/azimut</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="712"/>
         <source>Alternate Erase button behavior</source>
-        <translation type="unfinished"></translation>
+        <translation>Alternativní chování tlačítka Vymazat</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="720"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Při ukončení neuchovávat Značku DX a Lokátor DX: při dalším spuštění jsou prázdné. Přepnutí konfigurace restartuje program, takže se vyprázdní i tehdy.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
@@ -19967,140 +20265,142 @@ quiet period when decoding is done.</source>
     <message>
         <location filename="../Configuration.ui" line="730"/>
         <source>Clear DX Call after QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>Po QSO vymazat Značku DX</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="737"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Increase or decrease the space between message text and DXCC.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zvětšit nebo zmenšit mezeru mezi textem zprávy a DXCC.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="740"/>
         <source>DXCC alignment spacing</source>
-        <translation type="unfinished"></translation>
+        <translation>Rozestup zarovnání DXCC</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="756"/>
         <source>Enable Wait features</source>
-        <translation type="unfinished"></translation>
+        <translation>Povolit funkce Wait</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="763"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If a station sends a valid Maidenhead locator, calculate and show the great-circle azimuth in Band Activity pane.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Pokud stanice pošle platný lokátor Maidenhead, vypočítat a zobrazit azimut po ortodromě v panelu Aktivita pásma.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="766"/>
         <source>Show azimuth in messages with grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Zobrazit azimut ve zprávách s lokátorem</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="773"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Increase or decrease the space between DXCC and distance/azimuth.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zvětšit nebo zmenšit mezeru mezi DXCC a vzdáleností/azimutem.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="776"/>
         <source>Distance and azimuth alignment spacing</source>
-        <translation type="unfinished"></translation>
+        <translation>Rozestup zarovnání vzdálenosti a azimutu</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="789"/>
         <source>Less button coloring (restart required)</source>
-        <translation type="unfinished"></translation>
+        <translation>Méně barevná tlačítka (vyžaduje restart)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="813"/>
         <source>&amp;Radio</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Rádio</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="816"/>
         <source>Radio interface configuration settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nastavení konfigurace rozhraní rádia.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="835"/>
         <source>Split Operation</source>
-        <translation type="unfinished"></translation>
+        <translation>Provoz split</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="841"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use only VFO A for split operation (the program temporarily changes the QRG of your rig during transmission).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Pro provoz split použít jen VFO A (program během vysílání dočasně mění QRG vašeho transceiveru).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="844"/>
         <source>Fake It</source>
-        <translation type="unfinished"></translation>
+        <translation>Simulovat</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="857"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use VFO A+B for split operation (works with many rigs, but requires the use of both VFOs).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Pro provoz split použít VFO A+B (funguje s mnoha transceivery, ale vyžaduje použití obou VFO).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="860"/>
         <source>Rig</source>
-        <translation type="unfinished"></translation>
+        <translation>Rádio</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="870"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Don&apos;t use split (not recommended).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Nepoužívat split (nedoporučeno).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="873"/>
         <location filename="../Configuration.ui" line="935"/>
         <source>None</source>
-        <translation type="unfinished"></translation>
+        <translation>Žádný</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="905"/>
         <source>Modulation mode selected on radio.</source>
-        <translation type="unfinished"></translation>
+        <translation>Druh modulace zvolený na rádiu.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="908"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Mód</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="914"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;USB is usually the correct modulation mode,&lt;/p&gt;&lt;p&gt;unless the radio has a special data or packet mode setting&lt;/p&gt;&lt;p&gt;for AFSK operation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;USB je obvykle správný druh modulace,&lt;/p&gt;&lt;p&gt;pokud rádio nemá speciální nastavení datového nebo paketového módu&lt;/p&gt;&lt;p&gt;pro provoz AFSK.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="917"/>
         <source>US&amp;B</source>
-        <translation type="unfinished"></translation>
+        <translation>US&amp;B</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="930"/>
         <source>Don&apos;t allow the program to set the radio mode
 (not recommended but use if the wrong mode
 or bandwidth is selected).</source>
-        <translation type="unfinished"></translation>
+        <translation>Nedovolit programu nastavovat mód rádia
+(nedoporučeno, ale použijte, pokud je vybrán
+špatný mód nebo šířka pásma).</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="945"/>
         <source>If this is available then it is usually the correct mode for this program.</source>
-        <translation type="unfinished"></translation>
+        <translation>Pokud je k dispozici, je to obvykle správný mód pro tento program.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="948"/>
         <source>Data/P&amp;kt</source>
-        <translation type="unfinished"></translation>
+        <translation>Data/P&amp;kt</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="981"/>
         <source>Settings that control your CAT interface.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nastavení, která řídí vaše rozhraní CAT.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="984"/>
         <source>CAT Control</source>
-        <translation type="unfinished"></translation>
+        <translation>Ovládání CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="995"/>
@@ -20109,170 +20409,172 @@ or bandwidth is selected).</source>
         <location filename="../Configuration.ui" line="2740"/>
         <location filename="../Configuration.ui" line="2903"/>
         <source>Port:</source>
-        <translation type="unfinished"></translation>
+        <translation>Port:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1011"/>
         <source>Serial port used for CAT control.</source>
-        <translation type="unfinished"></translation>
+        <translation>Sériový port pro ovládání CAT.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1035"/>
         <location filename="../Configuration.ui" line="1038"/>
         <source>Serial Port Parameters</source>
-        <translation type="unfinished"></translation>
+        <translation>Parametry sériového portu</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1049"/>
         <source>Baud Rate:</source>
-        <translation type="unfinished"></translation>
+        <translation>Přenosová rychlost:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1065"/>
         <source>Serial port data rate which must match the setting of your radio.</source>
-        <translation type="unfinished"></translation>
+        <translation>Přenosová rychlost sériového portu, která musí odpovídat nastavení vašeho rádia.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1117"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of data bits used to communicate with your radio&apos;s CAT interface (usually eight).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Počet datových bitů pro komunikaci s rozhraním CAT vašeho rádia (obvykle osm).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1120"/>
         <source>Data bits</source>
-        <translation type="unfinished"></translation>
+        <translation>Datové bity</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1123"/>
         <source>Data Bits</source>
-        <translation type="unfinished"></translation>
+        <translation>Datové bity</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1129"/>
         <source>D&amp;efault</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Výchozí</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1142"/>
         <source>Se&amp;ven</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Sedm</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1155"/>
         <source>E&amp;ight</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Osm</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1171"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of stop bits used when communicating with your radio&apos;s CAT interface&lt;/p&gt;&lt;p&gt;(consult you radio&apos;s manual for details).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Počet stop bitů při komunikaci s rozhraním CAT vašeho rádia&lt;/p&gt;&lt;p&gt;(podrobnosti viz návod k rádiu).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1174"/>
         <source>Stop bits</source>
-        <translation type="unfinished"></translation>
+        <translation>Stop bity</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1177"/>
         <source>Stop Bits</source>
-        <translation type="unfinished"></translation>
+        <translation>Stop bity</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1183"/>
         <location filename="../Configuration.ui" line="1234"/>
         <source>Default</source>
-        <translation type="unfinished"></translation>
+        <translation>Výchozí</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1196"/>
         <source>On&amp;e</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Jeden</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1206"/>
         <source>T&amp;wo</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Dva</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1222"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Flow control protocol used between this computer and your radio&apos;s CAT interface (usually &amp;quot;None&amp;quot; but some require &amp;quot;Hardware&amp;quot;).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Protokol řízení toku mezi tímto počítačem a rozhraním CAT vašeho rádia (obvykle &amp;quot;Žádný&amp;quot;, ale některá rádia vyžadují &amp;quot;Hardwarový&amp;quot;).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1225"/>
         <location filename="../Configuration.ui" line="1228"/>
         <source>Handshake</source>
-        <translation type="unfinished"></translation>
+        <translation>Handshake</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1247"/>
         <source>&amp;None</source>
-        <translation type="unfinished"></translation>
+        <translation>Žád&amp;ný</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1260"/>
         <source>Software flow control (very rare on CAT interfaces).</source>
-        <translation type="unfinished"></translation>
+        <translation>Softwarové řízení toku (u rozhraní CAT velmi vzácné).</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1263"/>
         <source>XON/XOFF</source>
-        <translation type="unfinished"></translation>
+        <translation>XON/XOFF</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1273"/>
         <source>Flow control using the RTS and CTS RS-232 control lines
 not often used but some radios have it as an option and 
 a few, particularly some Kenwood rigs, require it).</source>
-        <translation type="unfinished"></translation>
+        <translation>Řízení toku pomocí řídicích linek RTS a CTS rozhraní RS-232
+nepoužívá se často, ale některá rádia ho mají jako volbu a 
+několik, zejména některé transceivery Kenwood, ho vyžaduje).</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1278"/>
         <source>&amp;Hardware</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Hardwarový</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1291"/>
         <source>Special control of CAT port control lines.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zvláštní ovládání řídicích linek portu CAT.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1294"/>
         <location filename="../Configuration.ui" line="1297"/>
         <source>Force Control Lines</source>
-        <translation type="unfinished"></translation>
+        <translation>Vynutit řídicí linky</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1314"/>
         <location filename="../Configuration.ui" line="1357"/>
         <source>High</source>
-        <translation type="unfinished"></translation>
+        <translation>Vysoká</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1319"/>
         <location filename="../Configuration.ui" line="1362"/>
         <source>Low</source>
-        <translation type="unfinished"></translation>
+        <translation>Nízká</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1327"/>
         <source>DTR:</source>
-        <translation type="unfinished"></translation>
+        <translation>DTR:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1341"/>
         <source>RTS:</source>
-        <translation type="unfinished"></translation>
+        <translation>RTS:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1392"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Attempt to connect to the radio with these settings.&lt;/p&gt;&lt;p&gt;The button will turn green if the connection is successful or red if there is a problem.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Pokusit se připojit k rádiu s tímto nastavením.&lt;/p&gt;&lt;p&gt;Tlačítko zezelená, pokud je připojení úspěšné, nebo zčervená, pokud nastal problém.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1395"/>
         <source>Test CAT</source>
-        <translation type="unfinished"></translation>
+        <translation>Test CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1418"/>
@@ -20281,17 +20583,21 @@ Click again to deactivate. Normally no power should be
 output since there is no audio being generated at this time.
 Check that any Tx indication on your radio and/or your
 radio interface behave as expected.</source>
-        <translation type="unfinished"></translation>
+        <translation>Pokusit se aktivovat vysílač.
+Klikněte znovu pro deaktivaci. Normálně by na výstupu neměl být
+žádný výkon, protože se v tuto chvíli negeneruje zvuk.
+Zkontrolujte, že se indikace Tx na vašem rádiu a/nebo
+rozhraní rádia chová podle očekávání.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1436"/>
         <source>Test PTT</source>
-        <translation type="unfinished"></translation>
+        <translation>Test PTT</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1483"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use a normally open footswitch wired to a serial port status line to switch between receive and transmit, as if clicking Tune but without sending a tone. Press to transmit, release to receive. Footswitch transmissions stop after 3 minutes.&lt;/p&gt;&lt;p&gt;Intended for manual CW EME with Doppler tracking: set Mode to None, put the rig in CW and turn its break-in off.&lt;/p&gt;&lt;p&gt;WSJT-X asserts DTR on this port, so the footswitch can connect DTR to the input pin, with a pull-down of about 10k to ground. Use a port that is not also used for CAT or PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Použijte spínací pedál (v klidu rozepnutý) připojený ke stavové lince sériového portu k přepínání mezi příjmem a vysíláním, jako při kliknutí na Ladění, ale bez vysílání tónu. Stiskem vysíláte, uvolněním přijímáte. Vysílání pedálem se zastaví po 3 minutách.&lt;/p&gt;&lt;p&gt;Určeno pro ruční CW EME se sledováním Doppleru: nastavte Mód na Žádný, přepněte transceiver na CW a vypněte jeho break-in.&lt;/p&gt;&lt;p&gt;WSJT-X na tomto portu aktivuje DTR, takže pedál může spojit DTR se vstupním pinem, s pull-down odporem asi 10k proti zemi. Použijte port, který se nepoužívá zároveň pro CAT nebo PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1486"/>
@@ -20321,192 +20627,196 @@ radio interface behave as expected.</source>
     <message>
         <location filename="../Configuration.ui" line="1554"/>
         <source>PTT Method</source>
-        <translation type="unfinished"></translation>
+        <translation>Metoda PTT</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1560"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;No PTT activation, instead the radio&apos;s automatic VOX is used to key the transmitter.&lt;/p&gt;&lt;p&gt;Use this if you have no radio interface hardware.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Bez aktivace PTT, k zaklíčování vysílače se místo toho použije automatický VOX rádia.&lt;/p&gt;&lt;p&gt;Použijte, pokud nemáte hardwarové rozhraní k rádiu.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1563"/>
         <source>VO&amp;X</source>
-        <translation type="unfinished"></translation>
+        <translation>VO&amp;X</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1573"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use the RS-232 DTR control line to toggle your radio&apos;s PTT, requires hardware to interface the line.&lt;/p&gt;&lt;p&gt;Some commercial interface units also use this method.&lt;/p&gt;&lt;p&gt;The DTR control line of the CAT serial port may be used for this or a DTR control line on a different serial port may be used.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;K přepínání PTT rádia použít řídicí linku DTR rozhraní RS-232; vyžaduje hardware pro připojení linky.&lt;/p&gt;&lt;p&gt;Tuto metodu používají i některá komerční rozhraní.&lt;/p&gt;&lt;p&gt;Lze použít linku DTR sériového portu CAT nebo linku DTR na jiném sériovém portu.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1576"/>
         <source>&amp;DTR</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;DTR</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1589"/>
         <source>Some radios support PTT via CAT commands,
 use this option if your radio supports it and you have no
 other hardware interface for PTT.</source>
-        <translation type="unfinished"></translation>
+        <translation>Některá rádia podporují PTT přes příkazy CAT,
+použijte tuto volbu, pokud ho vaše rádio podporuje a nemáte
+jiné hardwarové rozhraní pro PTT.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1594"/>
         <source>C&amp;AT</source>
-        <translation type="unfinished"></translation>
+        <translation>C&amp;AT</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1604"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use the RS-232 RTS control line to toggle your radio&apos;s PTT, requires hardware to interface the line.&lt;/p&gt;&lt;p&gt;Some commercial interface units also use this method.&lt;/p&gt;&lt;p&gt;The RTS control line of the CAT serial port may be used for this or a RTS control line on a different serial port may be used. Note that this option is not available on the CAT serial port when hardware flow control is used.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;K přepínání PTT rádia použít řídicí linku RTS rozhraní RS-232; vyžaduje hardware pro připojení linky.&lt;/p&gt;&lt;p&gt;Tuto metodu používají i některá komerční rozhraní.&lt;/p&gt;&lt;p&gt;Lze použít linku RTS sériového portu CAT nebo linku RTS na jiném sériovém portu. Pozor: tato volba není na sériovém portu CAT dostupná, když se používá hardwarové řízení toku.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1607"/>
         <source>R&amp;TS</source>
-        <translation type="unfinished"></translation>
+        <translation>R&amp;TS</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1638"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select the RS-232 serial port utilised for PTT control, this option is available when DTR or RTS is selected above as a transmit method.&lt;/p&gt;&lt;p&gt;This port can be the same one as the one used for CAT control.&lt;/p&gt;&lt;p&gt;For some interface types the special value CAT may be chosen, this is used for non-serial CAT interfaces that can control serial port control lines remotely (OmniRig for example).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Vyberte sériový port RS-232 pro ovládání PTT; tato volba je dostupná, když je výše jako metoda vysílání zvoleno DTR nebo RTS.&lt;/p&gt;&lt;p&gt;Tento port může být stejný jako port pro ovládání CAT.&lt;/p&gt;&lt;p&gt;Pro některé typy rozhraní lze zvolit speciální hodnotu CAT, která se používá pro nesériová rozhraní CAT schopná vzdáleně ovládat řídicí linky sériového portu (například OmniRig).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1662"/>
         <location filename="../Configuration.ui" line="1694"/>
         <source>Update Hamlib</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktualizovat Hamlib</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1668"/>
         <source>32-bit</source>
-        <translation type="unfinished"></translation>
+        <translation>32bitový</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1675"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Revert the last Hamlib update. &lt;/p&gt;&lt;p&gt;Note: This function is only available on Windows.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Vrátit poslední aktualizaci Hamlib. &lt;/p&gt;&lt;p&gt;Poznámka: Tato funkce je dostupná jen ve Windows.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1678"/>
         <source>Revert Update</source>
-        <translation type="unfinished"></translation>
+        <translation>Vrátit aktualizaci</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1691"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Download the latest libhamlib-4.dll file from Hamlib SourceForge snapshots. &lt;/p&gt;&lt;p&gt;Note: This function is only available on Windows.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Stáhnout nejnovější soubor libhamlib-4.dll ze snapshotů Hamlib na SourceForge. &lt;/p&gt;&lt;p&gt;Poznámka: Tato funkce je dostupná jen ve Windows.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1703"/>
         <source>In use:</source>
-        <translation type="unfinished"></translation>
+        <translation>Používá se:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1723"/>
         <source>Backed up:</source>
-        <translation type="unfinished"></translation>
+        <translation>Zálohováno:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1739"/>
         <source>64-bit</source>
-        <translation type="unfinished"></translation>
+        <translation>64bitový</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1754"/>
         <source>Rig:</source>
-        <translation type="unfinished"></translation>
+        <translation>Rádio:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1774"/>
         <source>Poll Interval:</source>
-        <translation type="unfinished"></translation>
+        <translation>Interval dotazování:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1784"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Interval to poll rig for status. Longer intervals will mean that changes to the rig will take longer to be detected.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Interval dotazování transceiveru na stav. Delší intervaly znamenají, že změny na transceiveru budou zjištěny později.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1787"/>
         <source> s</source>
-        <translation type="unfinished"></translation>
+        <translation> s</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1830"/>
         <source>Rig Data</source>
-        <translation type="unfinished"></translation>
+        <translation>Data rádia</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1836"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Stop transmitting immediately when SWR exceeds 2.5.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Okamžitě zastavit vysílání, když PSV překročí 2,5.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1839"/>
         <source>Halt Tx when SWR &gt; 2.5</source>
-        <translation type="unfinished"></translation>
+        <translation>Zastavit Tx, když PSV &gt; 2,5</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1859"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Read and display transmit PWR and SWR of your rig.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Číst a zobrazovat vysílací výkon (PWR) a PSV vašeho transceiveru.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1862"/>
         <source>Read and display PWR and SWR</source>
-        <translation type="unfinished"></translation>
+        <translation>Číst a zobrazovat PWR a PSV</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1885"/>
         <source>Some radios can select the audio input using a CAT command,
 this setting allows you to select which audio input will be used
 (if it is available then generally the Rear/Data option is best).</source>
-        <translation type="unfinished"></translation>
+        <translation>Některá rádia umí zvolit zvukový vstup příkazem CAT,
+toto nastavení umožňuje zvolit, který zvukový vstup se použije
+(pokud je k dispozici, je obecně nejlepší volba Zadní/Data).</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1890"/>
         <source>Transmit Audio Source</source>
-        <translation type="unfinished"></translation>
+        <translation>Zdroj vysílaného zvuku</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1896"/>
         <source>Rear&amp;/Data</source>
-        <translation type="unfinished"></translation>
+        <translation>Zadní&amp;/Data</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1906"/>
         <source>&amp;Front/Mic</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Přední/Mikrofon</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1923"/>
         <source>A&amp;udio</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Zvuk</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1926"/>
         <source>Audio interface settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Nastavení zvukového rozhraní</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1932"/>
         <source>Souncard</source>
-        <translation type="unfinished"></translation>
+        <translation>Zvuková karta</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1935"/>
         <source>Soundcard</source>
-        <translation type="unfinished"></translation>
+        <translation>Zvuková karta</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1941"/>
         <source>&amp;Input:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Vstup:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1951"/>
         <source>Ou&amp;tput:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Výstup:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1961"/>
@@ -20514,51 +20824,54 @@ this setting allows you to select which audio input will be used
 Unless you have multiple radios connected on different
 channels; then you will usually want to select mono or
 both here.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vyberte zvukový kanál pro vysílání.
+Pokud nemáte více rádií připojených na různých
+kanálech, budete zde obvykle chtít zvolit mono nebo
+obojí.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1967"/>
         <source>Output audio channel</source>
-        <translation type="unfinished"></translation>
+        <translation>Výstupní zvukový kanál</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1971"/>
         <location filename="../Configuration.ui" line="2001"/>
         <source>Mono</source>
-        <translation type="unfinished"></translation>
+        <translation>Mono</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1976"/>
         <location filename="../Configuration.ui" line="2006"/>
         <source>Left</source>
-        <translation type="unfinished"></translation>
+        <translation>Vlevo</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1981"/>
         <location filename="../Configuration.ui" line="2011"/>
         <source>Right</source>
-        <translation type="unfinished"></translation>
+        <translation>Vpravo</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1986"/>
         <location filename="../Configuration.ui" line="2016"/>
         <source>Both</source>
-        <translation type="unfinished"></translation>
+        <translation>Obojí</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1994"/>
         <source>Select the channel to use for receiving.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vyberte kanál pro příjem.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1997"/>
         <source>Input audio channel</source>
-        <translation type="unfinished"></translation>
+        <translation>Vstupní zvukový kanál</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2030"/>
         <source>Select the audio CODEC to use for receiving.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vyberte zvukové zařízení (kodek) pro příjem.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2043"/>
@@ -20567,22 +20880,26 @@ If this is your default device for system sounds then
 ensure that all system sounds are disabled otherwise
 you will broadcast any systems sounds generated during
 transmitting periods.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vyberte zvukové zařízení (kodek) pro vysílání.
+Pokud je to vaše výchozí zařízení pro systémové zvuky,
+ujistěte se, že jsou všechny systémové zvuky vypnuté, jinak
+budete vysílat všechny systémové zvuky vzniklé během
+period vysílání.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2054"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Refresh audio device list.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Obnovit seznam zvukových zařízení.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2057"/>
         <source>Refresh</source>
-        <translation type="unfinished"></translation>
+        <translation>Obnovit</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2066"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Receive audio via TCI. Unchecked: receive audio comes from the selected sound card.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Přijímat zvuk přes TCI. Nezaškrtnuto: přijímaný zvuk přichází z vybrané zvukové karty.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2069"/>
@@ -20592,7 +20909,7 @@ transmitting periods.</source>
     <message>
         <location filename="../Configuration.ui" line="2076"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Transmit audio via TCI. Unchecked: transmit audio goes to the selected sound card (virtual audio cable) and the SDR transmits from its own audio source.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Vysílat zvuk přes TCI. Nezaškrtnuto: vysílaný zvuk jde do vybrané zvukové karty (virtuální zvukový kabel) a SDR vysílá z vlastního zdroje zvuku.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2079"/>
@@ -20602,126 +20919,126 @@ transmitting periods.</source>
     <message>
         <location filename="../Configuration.ui" line="2086"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Rx audio level&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Úroveň zvuku Rx&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2089"/>
         <source>TCI receive audio level</source>
-        <translation type="unfinished"></translation>
+        <translation>Úroveň přijímaného zvuku TCI</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2095"/>
         <location filename="../Configuration.ui" line="4013"/>
         <source> dB</source>
-        <translation type="unfinished"></translation>
+        <translation> dB</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2098"/>
         <source>Rx </source>
-        <translation type="unfinished"></translation>
+        <translation>Rx </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2130"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sort audio device names alphabetically.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Řadit názvy zvukových zařízení abecedně.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2133"/>
         <source>Sort alphabetically</source>
-        <translation type="unfinished"></translation>
+        <translation>Řadit abecedně</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2140"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hide the usually unusable ALSA CARD subdevices on Linux.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Skrýt obvykle nepoužitelná podzařízení ALSA CARD v Linuxu.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2143"/>
         <source>Hide ALSA CARD subdevices (Linux only)</source>
-        <translation type="unfinished"></translation>
+        <translation>Skrýt podzařízení ALSA CARD (jen Linux)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2155"/>
         <location filename="../Configuration.ui" line="2158"/>
         <source>Save Directory</source>
-        <translation type="unfinished"></translation>
+        <translation>Adresář pro ukládání</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2164"/>
         <source>Loc&amp;ation:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Umístění:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2180"/>
         <source>Path to which .WAV files are saved.</source>
-        <translation type="unfinished"></translation>
+        <translation>Cesta, kam se ukládají soubory .WAV.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2190"/>
         <location filename="../Configuration.ui" line="2244"/>
         <source>TextLabel</source>
-        <translation type="unfinished"></translation>
+        <translation>Textový popisek</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2197"/>
         <source>Click to select a different save directory for .WAV files.</source>
-        <translation type="unfinished"></translation>
+        <translation>Klikněte pro výběr jiného adresáře pro ukládání souborů .WAV.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2200"/>
         <source>S&amp;elect</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Vybrat</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2210"/>
         <location filename="../Configuration.ui" line="2213"/>
         <source>AzEl Directory</source>
-        <translation type="unfinished"></translation>
+        <translation>Adresář AzEl</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2224"/>
         <source>Location:</source>
-        <translation type="unfinished"></translation>
+        <translation>Umístění:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2251"/>
         <source>Select</source>
-        <translation type="unfinished"></translation>
+        <translation>Vybrat</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2260"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enables additional line in azel.dat for Dpol parameter.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Povolí další řádek v azel.dat pro parametr Dpol.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2263"/>
         <source>Enable extra line in azel.dat</source>
-        <translation type="unfinished"></translation>
+        <translation>Povolit další řádek v azel.dat</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2273"/>
         <source>Power Memory By Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Paměť výkonu podle pásma</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2276"/>
         <source>Remember power settings by band</source>
-        <translation type="unfinished"></translation>
+        <translation>Pamatovat nastavení výkonu podle pásma</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2282"/>
         <source>Enable power memory during transmit</source>
-        <translation type="unfinished"></translation>
+        <translation>Povolit paměť výkonu při vysílání</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2285"/>
         <source>Transmit</source>
-        <translation type="unfinished"></translation>
+        <translation>Vysílání</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2292"/>
         <source>Enable power memory during tuning</source>
-        <translation type="unfinished"></translation>
+        <translation>Povolit paměť výkonu při ladění</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2295"/>
@@ -20731,164 +21048,166 @@ transmitting periods.</source>
     <message>
         <location filename="../Configuration.ui" line="2319"/>
         <source>Tx &amp;Macros</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Makra Tx</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2322"/>
         <source>Canned free text messages setup</source>
-        <translation type="unfinished"></translation>
+        <translation>Nastavení předpřipravených volných textových zpráv</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2328"/>
         <source>New &amp;macro:</source>
-        <translation type="unfinished"></translation>
+        <translation>Nové &amp;makro:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2338"/>
         <source>&amp;Add</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Přidat</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2341"/>
         <source>Add Tx macro</source>
-        <translation type="unfinished"></translation>
+        <translation>Přidat makro Tx</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2344"/>
         <source>Adds the entered message to the saved Tx macro list.</source>
-        <translation type="unfinished"></translation>
+        <translation>Přidá zadanou zprávu do seznamu uložených maker Tx.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2351"/>
         <source>New Tx macro message</source>
-        <translation type="unfinished"></translation>
+        <translation>Nová zpráva makra Tx</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2354"/>
         <source>Enter a saved free-text message for the Tx5 dropdown. Free-text messages are limited to 13 characters including spaces.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zadejte uloženou volnou textovou zprávu pro rozbalovací seznam Tx5. Volné textové zprávy jsou omezeny na 13 znaků včetně mezer.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2361"/>
         <source>&amp;Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Smazat</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2364"/>
         <source>Delete Tx macro</source>
-        <translation type="unfinished"></translation>
+        <translation>Smazat makro Tx</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2367"/>
         <source>Deletes the selected Tx macro, or the focused macro if no row is selected.</source>
-        <translation type="unfinished"></translation>
+        <translation>Smaže vybrané makro Tx, nebo makro s fokusem, pokud není vybrán žádný řádek.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2374"/>
         <source>Move &amp;Up</source>
-        <translation type="unfinished"></translation>
+        <translation>Posunout &amp;nahoru</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2377"/>
         <source>Move Tx macro up</source>
-        <translation type="unfinished"></translation>
+        <translation>Posunout makro Tx nahoru</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2380"/>
         <source>Moves the selected Tx macro one position earlier in the list.</source>
-        <translation type="unfinished"></translation>
+        <translation>Posune vybrané makro Tx v seznamu o jednu pozici výše.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2387"/>
         <source>Move D&amp;own</source>
-        <translation type="unfinished"></translation>
+        <translation>Posunout &amp;dolů</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2390"/>
         <source>Move Tx macro down</source>
-        <translation type="unfinished"></translation>
+        <translation>Posunout makro Tx dolů</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2393"/>
         <source>Moves the selected Tx macro one position later in the list.</source>
-        <translation type="unfinished"></translation>
+        <translation>Posune vybrané makro Tx v seznamu o jednu pozici níže.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2403"/>
         <source>Drag and drop items to rearrange order
 Right click for item specific actions
 Click, SHIFT+Click and, CTRL+Click to select items</source>
-        <translation type="unfinished"></translation>
+        <translation>Přetažením položek změníte pořadí
+Pravým kliknutím zobrazíte akce pro položku
+Klik, SHIFT+klik a CTRL+klik vybírají položky</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2408"/>
         <source>Saved Tx macro messages</source>
-        <translation type="unfinished"></translation>
+        <translation>Uložené zprávy maker Tx</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2411"/>
         <source>Saved free-text messages for the main window Tx5 dropdown. Use Move Up and Move Down or drag and drop to reorder messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>Uložené volné textové zprávy pro rozbalovací seznam Tx5 v hlavním okně. Pořadí zpráv změníte tlačítky Posunout nahoru a Posunout dolů nebo přetažením.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2471"/>
         <source>Reportin&amp;g</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Hlášení</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2474"/>
         <source>Reporting and logging settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Nastavení hlášení a zápisu do logu</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2480"/>
         <source>Logging</source>
-        <translation type="unfinished"></translation>
+        <translation>Zápis do logu</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2486"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this option to note any Special Operating Activity in the comments field.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zaškrtněte tuto volbu pro zaznamenání zvláštní provozní aktivity do pole komentáře.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2489"/>
         <source>Special operating activity to comments</source>
-        <translation type="unfinished"></translation>
+        <translation>Zvláštní provozní aktivita do komentářů</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2509"/>
         <source>The program will pop up a partially completed Log QSO dialog when you send a 73 or free text message.</source>
-        <translation type="unfinished"></translation>
+        <translation>Program zobrazí částečně vyplněný dialog Zapsat QSO, když odešlete zprávu 73 nebo volný text.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2512"/>
         <source>Promp&amp;t me to log QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>Vyzvat k &amp;zápisu QSO</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2519"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The callsign of the operator, if different from the station callsign.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Značka operátora, pokud se liší od značky stanice.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2526"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Log &apos;ZZ00&apos; as grid if the other station doesn&apos;t send you a grid.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zapsat 'ZZ00' jako lokátor, pokud vám druhá stanice lokátor nepošle.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2529"/>
         <source>Fill missing grids with &apos;ZZ00&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation>Doplnit chybějící lokátory hodnotou 'ZZ00'</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2536"/>
         <source>Op Call:</source>
-        <translation type="unfinished"></translation>
+        <translation>Značka operátora:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2547"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Add the distance between your grid and the DX grid (km or miles, as set in Display) to the comments field of the logged QSO. Nothing is added if a grid is missing.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Přidat vzdálenost mezi vaším lokátorem a lokátorem DX (v km nebo mílích, podle nastavení v Zobrazení) do pole komentáře zapsaného QSO. Pokud některý lokátor chybí, nic se nepřidá.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2550"/>
@@ -20901,52 +21220,55 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
 saved by this program.
 Check this option to save the sent and received reports in the
 comments field.</source>
-        <translation type="unfinished"></translation>
+        <translation>Některé logovací programy nepřijímají typ reportů
+ukládaný tímto programem.
+Zaškrtněte tuto volbu pro uložení odeslaných a přijatých reportů do
+pole komentáře.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2563"/>
         <source>d&amp;B reports to comments</source>
-        <translation type="unfinished"></translation>
+        <translation>Reporty d&amp;B do komentářů</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2572"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to have QSOs logged automatically, when complete.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zaškrtněte pro automatické zapisování QSO po jejich dokončení.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2575"/>
         <source>Log automatically</source>
-        <translation type="unfinished"></translation>
+        <translation>Zapisovat automaticky</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2582"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use &apos;Log automatically&apos; only for special operating activities.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;'Zapisovat automaticky' používejte jen pro zvláštní provozní aktivity.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2585"/>
         <source>Contesting only</source>
-        <translation type="unfinished"></translation>
+        <translation>Jen pro závody</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2607"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Some logging programs will not accept WSJT-X mode names.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Některé logovací programy nepřijímají názvy módů WSJT-X.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2610"/>
         <source>Con&amp;vert mode to RTTY</source>
-        <translation type="unfinished"></translation>
+        <translation>Pře&amp;vést mód na RTTY</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2617"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Shorten 6-digit grid entries and log 4-digit grids instead.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zkrátit zadané šestimístné lokátory a zapisovat místo nich čtyřmístné.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2620"/>
         <source>Log 4-digit grids</source>
-        <translation type="unfinished"></translation>
+        <translation>Zapisovat čtyřmístné lokátory</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2637"/>
@@ -20956,22 +21278,22 @@ comments field.</source>
     <message>
         <location filename="../Configuration.ui" line="2643"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The program can send your station details and all decoded signals with grid squares as spots to the http://pskreporter.info web site.&lt;/p&gt;&lt;p&gt;This is used for reverse beacon analysis which is very useful for assessing propagation and system performance.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Program může posílat údaje o vaší stanici a všechny dekódované signály s lokátory jako spoty na web http://pskreporter.info.&lt;/p&gt;&lt;p&gt;To slouží k analýze reverzních majáků, která je velmi užitečná pro hodnocení šíření a výkonu systému.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2646"/>
         <source>Enable &amp;PSK Reporter Spotting</source>
-        <translation type="unfinished"></translation>
+        <translation>Povolit spotování do &amp;PSK Reporter</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2653"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this option if a reliable connection is needed&lt;/p&gt;&lt;p&gt;Most users do not need this, the default uses UDP which is more efficient. Only check this if you have evidence that UDP traffic from you to PSK Reporter is being lost.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zaškrtněte tuto volbu, pokud je potřeba spolehlivé spojení&lt;/p&gt;&lt;p&gt;Většina uživatelů to nepotřebuje, výchozí volba používá UDP, které je efektivnější. Zaškrtněte ji jen tehdy, máte-li důkaz, že se provoz UDP od vás do PSK Reporter ztrácí.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2656"/>
         <source>Use TCP/IP connection</source>
-        <translation type="unfinished"></translation>
+        <translation>Použít připojení TCP/IP</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2666"/>
@@ -20992,73 +21314,73 @@ comments field.</source>
     <message>
         <location filename="../Configuration.ui" line="2697"/>
         <source>Hostname or IPv4/IPv6 address of an application that receives WSJT-X UDP messages. Multicast group addresses are supported. Use the address from your companion application&apos;s setup instructions. Leave blank to disable this connection. PSK Reporter is configured separately above.</source>
-        <translation type="unfinished"></translation>
+        <translation>Název hostitele nebo adresa IPv4/IPv6 aplikace, která přijímá zprávy UDP z WSJT-X. Adresy multicastových skupin jsou podporovány. Použijte adresu z pokynů k nastavení vaší doprovodné aplikace. Ponechte prázdné pro vypnutí tohoto spojení. PSK Reporter se nastavuje zvlášť výše.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2715"/>
         <location filename="../Configuration.ui" line="2934"/>
         <source>This address is for PSK Reporter. Enable PSK Reporter spotting above. Enter your receiving application&apos;s address here, or leave this field blank.</source>
-        <translation type="unfinished"></translation>
+        <translation>Tato adresa je pro PSK Reporter. Spotování do PSK Reporter povolte výše. Zadejte sem adresu vaší přijímací aplikace, nebo nechte toto pole prázdné.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2750"/>
         <source>Port on which the companion application receives WSJT-X UDP messages. A port of zero disables this connection.</source>
-        <translation type="unfinished"></translation>
+        <translation>Port, na kterém doprovodná aplikace přijímá zprávy UDP z WSJT-X. Port nula toto spojení vypne.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2760"/>
         <source>Outgoing interfaces:</source>
-        <translation type="unfinished"></translation>
+        <translation>Odchozí rozhraní:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2770"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When sending updates to a multicast group address it is necessary to specify which network interface(s) to send them to. If the loop-back interface is multicast capable then at least that one will be selected.&lt;/p&gt;&lt;p&gt;For most users the loop-back interface is all that is needed, that will allow multiple other applications on the same machine to interoperate with WSJT-X. If applications running on other hosts are to receive status updates then a suitable network interface should be used.&lt;/p&gt;&lt;p&gt;On some Linux systems it may be necessary to enable multicast on the loop-back network interface.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Při odesílání aktualizací na adresu multicastové skupiny je nutné určit, na která síťová rozhraní se mají posílat. Pokud je rozhraní loopback schopné multicastu, bude vybráno alespoň to.&lt;/p&gt;&lt;p&gt;Většině uživatelů stačí rozhraní loopback, které umožní spolupráci více dalších aplikací na stejném počítači s WSJT-X. Pokud mají aktualizace stavu přijímat aplikace běžící na jiných počítačích, je třeba použít vhodné síťové rozhraní.&lt;/p&gt;&lt;p&gt;V některých systémech Linux může být nutné povolit multicast na síťovém rozhraní loopback.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2777"/>
         <source>Multicast TTL:</source>
-        <translation type="unfinished"></translation>
+        <translation>Multicast TTL:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2787"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sets the number or router hops that multicast datagrams are allowed to make. Almost everyone should set this to 1 to keep outgoing multicast traffic withn the local subnet.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Nastavuje počet skoků přes směrovače, které smějí multicastové datagramy udělat. Téměř každý by měl nastavit 1, aby odchozí multicastový provoz zůstal v místní podsíti.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2804"/>
         <source>Allow companion applications receiving WSJT-X UDP messages to send supported requests back to WSJT-X.</source>
-        <translation type="unfinished"></translation>
+        <translation>Povolit doprovodným aplikacím, které přijímají zprávy UDP z WSJT-X, posílat podporované požadavky zpět do WSJT-X.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2807"/>
         <source>Accept UDP requests</source>
-        <translation type="unfinished"></translation>
+        <translation>Přijímat požadavky UDP</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2814"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Indicate acceptance of an incoming UDP request. The effect of this option varies depending on the operating system and window manager, its intent is to notify the acceptance of an incoming UDP request even if this application is minimized or hidden.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Signalizovat přijetí příchozího požadavku UDP. Účinek této volby závisí na operačním systému a správci oken; jejím účelem je upozornit na přijetí příchozího požadavku UDP, i když je tato aplikace minimalizovaná nebo skrytá.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2817"/>
         <source>Notify on accepted UDP request</source>
-        <translation type="unfinished"></translation>
+        <translation>Upozornit na přijatý požadavek UDP</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2824"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Restore the window from minimized if an UDP request is accepted.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Obnovit minimalizované okno, pokud je přijat požadavek UDP.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2827"/>
         <source>Accepted UDP request restores window</source>
-        <translation type="unfinished"></translation>
+        <translation>Přijatý požadavek UDP obnoví okno</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2835"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Decodes marked with ? (low confidence) are shown here but not sent to the other programs over UDP.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Dekódování označená ? (nízká jistota) se zobrazují zde, ale neposílají se ostatním programům přes UDP.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2838"/>
@@ -21068,7 +21390,7 @@ comments field.</source>
     <message>
         <location filename="../Configuration.ui" line="2845"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send over UDP only CQ (and QRZ) calls and messages that contain my callsign; the other decodes stay in this program.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Posílat přes UDP jen výzvy CQ (a QRZ) a zprávy obsahující mou značku; ostatní dekódování zůstávají v tomto programu.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2848"/>
@@ -21088,7 +21410,7 @@ comments field.</source>
     <message>
         <location filename="../Configuration.ui" line="2876"/>
         <source>Send a plain ADIF record to the configured application whenever a contact is logged. This feed does not send decodes or status updates.</source>
-        <translation type="unfinished"></translation>
+        <translation>Při každém zápisu spojení poslat nastavené aplikaci prostý záznam ADIF. Tento kanál neposílá dekódování ani aktualizace stavu.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2879"/>
@@ -21098,167 +21420,168 @@ comments field.</source>
     <message>
         <location filename="../Configuration.ui" line="2896"/>
         <source>IPv4 or IPv6 address of a logging application that receives plain ADIF records over UDP. For an application on this computer, use 127.0.0.1. Leave blank to disable forwarding. PSK Reporter is configured separately above.</source>
-        <translation type="unfinished"></translation>
+        <translation>Adresa IPv4 nebo IPv6 logovací aplikace, která přijímá prosté záznamy ADIF přes UDP. Pro aplikaci na tomto počítači použijte 127.0.0.1. Ponechte prázdné pro vypnutí přeposílání. PSK Reporter se nastavuje zvlášť výše.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2913"/>
         <source>Port on which the logging application receives plain ADIF records over UDP. A port of zero disables forwarding.</source>
-        <translation type="unfinished"></translation>
+        <translation>Port, na kterém logovací aplikace přijímá prosté záznamy ADIF přes UDP. Port nula přeposílání vypne.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2976"/>
         <source>Frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>Frekvence</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2979"/>
         <source>Default frequencies and band specific station details setup</source>
-        <translation type="unfinished"></translation>
+        <translation>Nastavení výchozích frekvencí a údajů o stanici pro jednotlivá pásma</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2985"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;See &amp;quot;Frequency Calibration&amp;quot; in the WSJT-X User Guide for details of how to determine these parameters for your radio.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Jak tyto parametry pro vaše rádio určit, najdete v části &amp;quot;Frequency Calibration&amp;quot; uživatelské příručky WSJT-X.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2988"/>
         <source>Frequency Calibration</source>
-        <translation type="unfinished"></translation>
+        <translation>Kalibrace frekvence</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2996"/>
         <source>Slope:</source>
-        <translation type="unfinished"></translation>
+        <translation>Sklon:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3009"/>
         <source> ppm</source>
-        <translation type="unfinished"></translation>
+        <translation> ppm</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3035"/>
         <source>Intercept:</source>
-        <translation type="unfinished"></translation>
+        <translation>Úsek:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3048"/>
         <source> Hz</source>
-        <translation type="unfinished"></translation>
+        <translation> Hz</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3085"/>
         <source>Working Frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>Pracovní frekvence</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3106"/>
         <location filename="../Configuration.ui" line="3112"/>
         <source>Insert, delete, load, save, merge, or reset working frequencies.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vložit, smazat, načíst, uložit, sloučit nebo resetovat pracovní frekvence.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3109"/>
         <source>Working frequencies actions</source>
-        <translation type="unfinished"></translation>
+        <translation>Akce s pracovními frekvencemi</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3124"/>
         <location filename="../Configuration.ui" line="3222"/>
         <location filename="../Configuration.ui" line="3315"/>
         <source>Actions...</source>
-        <translation type="unfinished"></translation>
+        <translation>Akce...</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3155"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Right click to maintain the working frequencies list.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Klikněte pravým tlačítkem pro správu seznamu pracovních frekvencí.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3183"/>
         <source>Station Information</source>
-        <translation type="unfinished"></translation>
+        <translation>Informace o stanici</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3204"/>
         <location filename="../Configuration.ui" line="3210"/>
         <source>Insert or delete station information rows.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vložit nebo smazat řádky informací o stanici.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3207"/>
         <source>Station information actions</source>
-        <translation type="unfinished"></translation>
+        <translation>Akce s informacemi o stanici</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3250"/>
         <source>Items may be edited.
 Right click for insert and delete options.</source>
-        <translation type="unfinished"></translation>
+        <translation>Položky lze upravovat.
+Pravým kliknutím zobrazíte volby vložení a smazání.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3298"/>
         <source>Colors</source>
-        <translation type="unfinished"></translation>
+        <translation>Barvy</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3304"/>
         <source>Decode Highlightling</source>
-        <translation type="unfinished"></translation>
+        <translation>Zvýraznění dekódování</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3312"/>
         <source>Change colors, or restore the selected highlighting rule to its Default 1 colors and enabled state.</source>
-        <translation type="unfinished"></translation>
+        <translation>Změnit barvy nebo obnovit vybrané pravidlo zvýraznění na barvy a stav povolení podle Výchozí 1.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3325"/>
         <source>Move the selected highlighting rule earlier in priority order.</source>
-        <translation type="unfinished"></translation>
+        <translation>Posunout vybrané pravidlo zvýraznění v pořadí priority výše.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3328"/>
         <source>Move Up</source>
-        <translation type="unfinished"></translation>
+        <translation>Posunout nahoru</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3335"/>
         <source>Move the selected highlighting rule later in priority order.</source>
-        <translation type="unfinished"></translation>
+        <translation>Posunout vybrané pravidlo zvýraznění v pořadí priority níže.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3338"/>
         <source>Move Down</source>
-        <translation type="unfinished"></translation>
+        <translation>Posunout dolů</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3362"/>
         <source>Apply a predefined color scheme without changing enabled rules or priority.</source>
-        <translation type="unfinished"></translation>
+        <translation>Použít předdefinované barevné schéma beze změny povolených pravidel nebo priority.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3365"/>
         <source>Color presets...</source>
-        <translation type="unfinished"></translation>
+        <translation>Předvolby barev...</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3375"/>
         <source>Restore colors, enabled rules, and priority order to a complete default configuration.</source>
-        <translation type="unfinished"></translation>
+        <translation>Obnovit barvy, povolená pravidla a pořadí priority na úplnou výchozí konfiguraci.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3378"/>
         <source>Reset highlighting...</source>
-        <translation type="unfinished"></translation>
+        <translation>Resetovat zvýraznění...</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3418"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use the check boxes to enable or disable rules. Right-click a rule to change or unset its foreground or background color, or restore its Default 1 colors and enabled state. Drag rules to change their priority; higher rules have higher priority.&lt;/p&gt;&lt;p&gt;Each foreground or background color can be set or unset. An unset color is not assigned by that rule, allowing a lower-priority rule to supply it.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zaškrtávacími poli pravidla povolíte nebo zakážete. Pravým kliknutím na pravidlo změníte nebo zrušíte jeho barvu popředí či pozadí, nebo obnovíte jeho barvy a stav povolení podle Výchozí 1. Přetažením pravidel změníte jejich prioritu; výše umístěná pravidla mají vyšší prioritu.&lt;/p&gt;&lt;p&gt;Každou barvu popředí nebo pozadí lze nastavit nebo zrušit. Nenastavenou barvu toto pravidlo nepřiřazuje, takže ji může dodat pravidlo s nižší prioritou.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3445"/>
         <source>Select additional ADIF files and folders to read for worked-before history. Source changes take effect when Settings is accepted with OK.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vyberte další soubory a složky ADIF, ze kterých se načte historie již pracovaných. Změny zdrojů se projeví po potvrzení Nastavení tlačítkem OK.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3448"/>
@@ -21268,12 +21591,12 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3458"/>
         <source>Reload the writable ADIF log and saved supplemental history sources. Pending source changes take effect after Settings OK.</source>
-        <translation type="unfinished"></translation>
+        <translation>Znovu načíst zapisovatelný log ADIF a uložené doplňkové zdroje historie. Čekající změny zdrojů se projeví po OK v Nastavení.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3461"/>
         <source>Rescan ADIF Log</source>
-        <translation type="unfinished"></translation>
+        <translation>Znovu načíst log ADIF</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3486"/>
@@ -21283,258 +21606,258 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3498"/>
         <source>Check to for grid highlighting to only apply to unworked grid fields</source>
-        <translation type="unfinished"></translation>
+        <translation>Zaškrtněte, aby se zvýraznění lokátorů týkalo jen nepracovaných polí lokátorů</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3501"/>
         <source>Only grid Fields sought</source>
-        <translation type="unfinished"></translation>
+        <translation>Hledat jen pole lokátorů</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3524"/>
         <source>Include extra WAE entities</source>
-        <translation type="unfinished"></translation>
+        <translation>Zahrnout další entity WAE</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3531"/>
         <source>Highlight also messages with 73 or RR73</source>
-        <translation type="unfinished"></translation>
+        <translation>Zvýraznit i zprávy s 73 nebo RR73</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3538"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to indicate new DXCC entities, grid squares, and callsigns per mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zaškrtněte pro označování nových entit DXCC, lokátorů a značek podle módu.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3541"/>
         <source>Highlight by Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Zvýrazňovat podle módu</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3548"/>
         <location filename="../Configuration.ui" line="3568"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Highlight callsigns, grids, prefixes, or directional CQ calls with orange background color. Separate callsigns, grids, and directional calls with commas; spaces after commas are allowed. Include a trailing comma after each callsign or grid, and end each prefix with a semicolon. A leading comma is not required, and a single directional call needs no comma. Wildcards (*) are allowed after single-character prefixes to match compound-prefix entities too (e.g. ;K*;); without the wildcard, a single-character prefix only matches calls whose 2nd character is a digit. To exclude a 2- or 3-character prefix even when a wildcard would otherwise match it, place an exclamation mark before and after it (e.g. ;K*;!KH6!KL!KP!).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zvýraznit značky, lokátory, prefixy nebo směrové výzvy CQ oranžovým pozadím. Značky, lokátory a směrové výzvy oddělujte čárkami; mezery za čárkami jsou povoleny. Za každou značku nebo lokátor dejte čárku a každý prefix ukončete středníkem. Úvodní čárka není nutná a jediná směrová výzva čárku nepotřebuje. Za jednoznakové prefixy lze dát zástupný znak (*), aby odpovídaly i entitám se složeným prefixem (např. ;K*;); bez zástupného znaku odpovídá jednoznakový prefix jen značkám, jejichž 2. znak je číslice. Chcete-li vyloučit dvou- nebo tříznakový prefix, i když by mu jinak zástupný znak odpovídal, dejte před něj a za něj vykřičník (např. ;K*;!KH6!KL!KP!).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3551"/>
         <source>Highlight orange:</source>
-        <translation type="unfinished"></translation>
+        <translation>Zvýraznit oranžově:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3558"/>
         <location filename="../Configuration.ui" line="3575"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Highlight callsigns, grids, prefixes, or directional CQ calls with blue background color. Separate callsigns, grids, and directional calls with commas; spaces after commas are allowed. Include a trailing comma after each callsign or grid, and end each prefix with a semicolon. A leading comma is not required, and a single directional call needs no comma. Wildcards (*) are allowed after single-character prefixes to match compound-prefix entities too (e.g. ;K*;); without the wildcard, a single-character prefix only matches calls whose 2nd character is a digit. To exclude a 2- or 3-character prefix even when a wildcard would otherwise match it, place an exclamation mark before and after it (e.g. ;K*;!KH6!KL!KP!).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zvýraznit značky, lokátory, prefixy nebo směrové výzvy CQ modrým pozadím. Značky, lokátory a směrové výzvy oddělujte čárkami; mezery za čárkami jsou povoleny. Za každou značku nebo lokátor dejte čárku a každý prefix ukončete středníkem. Úvodní čárka není nutná a jediná směrová výzva čárku nepotřebuje. Za jednoznakové prefixy lze dát zástupný znak (*), aby odpovídaly i entitám se složeným prefixem (např. ;K*;); bez zástupného znaku odpovídá jednoznakový prefix jen značkám, jejichž 2. znak je číslice. Chcete-li vyloučit dvou- nebo tříznakový prefix, i když by mu jinak zástupný znak odpovídal, dejte před něj a za něj vykřičník (např. ;K*;!KH6!KL!KP!).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3561"/>
         <source>Highlight blue:</source>
-        <translation type="unfinished"></translation>
+        <translation>Zvýraznit modře:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3587"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Controls for Logbook of the World user lookup.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ovládání vyhledávání uživatelů Logbook of the World.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3590"/>
         <source>Logbook of the World User Validation</source>
-        <translation type="unfinished"></translation>
+        <translation>Ověření uživatelů Logbook of the World</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3596"/>
         <source>Users CSV file URL:</source>
-        <translation type="unfinished"></translation>
+        <translation>URL souboru CSV uživatelů:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3608"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;URL of the ARRL LotW user&apos;s last upload dates and times data file which is used to highlight decodes from stations that are known to upload their log file to LotW.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;URL souboru ARRL s daty a časy posledního nahrání uživatelů LotW, který slouží ke zvýraznění dekódování od stanic, o nichž je známo, že nahrávají svůj log do LotW.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3611"/>
         <source>LotW users CSV URL</source>
-        <translation type="unfinished"></translation>
+        <translation>URL CSV uživatelů LotW</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3614"/>
         <source>http://lotw.arrl.org/lotw-user-activity.csv</source>
-        <translation type="unfinished"></translation>
+        <translation>http://lotw.arrl.org/lotw-user-activity.csv</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3621"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Push this button to fetch the latest LotW user&apos;s upload date and time data file.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Stiskněte toto tlačítko pro stažení nejnovějšího souboru s daty a časy nahrání uživatelů LotW.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3624"/>
         <source>Fetch Now</source>
-        <translation type="unfinished"></translation>
+        <translation>Stáhnout nyní</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3635"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Adjust this spin box to set the age threshold of LotW user&apos;s last upload date that is accepted as a current LotW user.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tímto číselníkem nastavte věkový práh data posledního nahrání uživatele LotW, při kterém se ještě považuje za aktuálního uživatele LotW.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3638"/>
         <source>Days since last upload</source>
-        <translation type="unfinished"></translation>
+        <translation>Dní od posledního nahrání</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3641"/>
         <source> days</source>
-        <translation type="unfinished"></translation>
+        <translation> dní</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3685"/>
         <source>Age of last upload less than:</source>
-        <translation type="unfinished"></translation>
+        <translation>Stáří posledního nahrání méně než:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3711"/>
         <source>CTY File Download</source>
-        <translation type="unfinished"></translation>
+        <translation>Stažení souboru CTY</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3717"/>
         <source>CTY File Version: </source>
-        <translation type="unfinished"></translation>
+        <translation>Verze souboru CTY: </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3724"/>
         <source>Download Latest CTY.dat</source>
-        <translation type="unfinished"></translation>
+        <translation>Stáhnout nejnovější CTY.dat</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3734"/>
         <source>CALL3 File Download</source>
-        <translation type="unfinished"></translation>
+        <translation>Stažení souboru CALL3</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3740"/>
         <source>CALL3 File Version:</source>
-        <translation type="unfinished"></translation>
+        <translation>Verze souboru CALL3:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3747"/>
         <source>Dowload latest CALL3.TXT file.</source>
-        <translation type="unfinished"></translation>
+        <translation>Stáhnout nejnovější soubor CALL3.TXT.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3750"/>
         <source>Download CALL3.TXT for terrestrial use</source>
-        <translation type="unfinished"></translation>
+        <translation>Stáhnout CALL3.TXT pro pozemní provoz</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3757"/>
         <source>Dowload latest CALL3.TXT file for EME. This version is suitable for JT65 Deep Search.</source>
-        <translation type="unfinished"></translation>
+        <translation>Stáhnout nejnovější soubor CALL3.TXT pro EME. Tato verze je vhodná pro JT65 Deep Search.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3760"/>
         <source>Download CALL3.TXT for EME</source>
-        <translation type="unfinished"></translation>
+        <translation>Stáhnout CALL3.TXT pro EME</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3771"/>
         <source>Advanced</source>
-        <translation type="unfinished"></translation>
+        <translation>Pokročilé</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3777"/>
         <source>Best S+P</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3783"/>
         <source>New DXCC entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Nová entita DXCC</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3790"/>
         <source>Callsign not worked on this band</source>
-        <translation type="unfinished"></translation>
+        <translation>Značka na tomto pásmu nepracovaná</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3797"/>
         <source>New DXCC entities have priority. Highlight colors, enabled rules, and rule order do not affect selection.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nové entity DXCC mají přednost. Barvy zvýraznění, povolená pravidla a pořadí pravidel výběr neovlivňují.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3807"/>
         <source>Worked-before matching follows &apos;Highlight by Mode&apos; and &apos;Include extra WAE entities&apos; on Colors.</source>
-        <translation type="unfinished"></translation>
+        <translation>Porovnání již pracovaných se řídí volbami 'Zvýrazňovat podle módu' a 'Zahrnout další entity WAE' na kartě Barvy.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3832"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Upload logged QSOs to Cloudlog or Wavelog.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Nahrávat zapsaná QSO do Cloudlog nebo Wavelog.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3835"/>
         <source>Cloudlog or Wavelog</source>
-        <translation type="unfinished"></translation>
+        <translation>Cloudlog nebo Wavelog</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3841"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Upload logged QSOs to Cloudlog or Wavelog. Disable this if WaveLogGate already uploads these contacts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Nahrávat zapsaná QSO do Cloudlog nebo Wavelog. Vypněte, pokud tato spojení už nahrává WaveLogGate.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3844"/>
         <location filename="../Configuration.ui" line="3847"/>
         <source>Upload QSOs to Cloudlog or Wavelog</source>
-        <translation type="unfinished"></translation>
+        <translation>Nahrávat QSO do Cloudlog nebo Wavelog</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3856"/>
         <location filename="../Configuration.ui" line="3936"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;API URL for Cloudlog or Wavelog.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;URL API pro Cloudlog nebo Wavelog.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3859"/>
         <source>API URL: </source>
-        <translation type="unfinished"></translation>
+        <translation>URL API: </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3869"/>
         <location filename="../Configuration.ui" line="3926"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Your API key.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Váš klíč API.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3872"/>
         <source>API Key: </source>
-        <translation type="unfinished"></translation>
+        <translation>Klíč API: </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3882"/>
         <location filename="../Configuration.ui" line="3913"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Your Cloudlog or Wavelog station profile.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Váš profil stanice Cloudlog nebo Wavelog.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3885"/>
         <source>Station profile: </source>
-        <translation type="unfinished"></translation>
+        <translation>Profil stanice: </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3943"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check the Cloudlog or Wavelog connection, API key, station profile, and upload path where safe.&lt;/p&gt;&lt;p&gt;The button will turn green if the connection can upload QSOs, orange if the key is valid but read-only, and red if the configuration is unusable.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zkontrolovat připojení ke Cloudlog nebo Wavelog, klíč API, profil stanice a cestu nahrávání, kde je to bezpečné.&lt;/p&gt;&lt;p&gt;Tlačítko zezelená, pokud připojení umí nahrávat QSO, zoranžoví, pokud je klíč platný, ale jen pro čtení, a zčervená, pokud je konfigurace nepoužitelná.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3946"/>
         <source>Check Connection</source>
-        <translation type="unfinished"></translation>
+        <translation>Zkontrolovat připojení</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3953"/>
         <source>Send live frequency and mode changes to Cloudlog or Wavelog. Wavelog API v2 tokens also need the radio:write scope. Enable only one live-status publisher per radio. Disable this if WaveLogGate already reports this radio.</source>
-        <translation type="unfinished"></translation>
+        <translation>Posílat živé změny frekvence a módu do Cloudlog nebo Wavelog. Tokeny API v2 Wavelog potřebují také oprávnění radio:write. Pro jedno rádio povolte jen jeden zdroj živého stavu. Vypněte, pokud toto rádio už hlásí WaveLogGate.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3956"/>
@@ -21554,7 +21877,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3976"/>
         <source>Name identifying this WSJT-X radio in Cloudlog or Wavelog. Use a different name for each running instance.</source>
-        <translation type="unfinished"></translation>
+        <translation>Název identifikující toto rádio WSJT-X v Cloudlog nebo Wavelog. Pro každou spuštěnou instanci použijte jiný název.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3982"/>
@@ -21564,713 +21887,714 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3994"/>
         <source>Miscellaneous</source>
-        <translation type="unfinished"></translation>
+        <translation>Různé</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4000"/>
         <source>Degrade S/N of .wav file: </source>
-        <translation type="unfinished"></translation>
+        <translation>Zhoršit S/N souboru .wav: </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4010"/>
         <location filename="../Configuration.ui" line="4036"/>
         <source>For offline sensitivity tests</source>
-        <translation type="unfinished"></translation>
+        <translation>Pro offline testy citlivosti</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4026"/>
         <source>Receiver bandwidth:</source>
-        <translation type="unfinished"></translation>
+        <translation>Šířka pásma přijímače:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4039"/>
         <source>  Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>  Hz</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4055"/>
         <source>Tx delay:</source>
-        <translation type="unfinished"></translation>
+        <translation>Zpoždění Tx:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4065"/>
         <source>Minimum delay between assertion of PTT and start of Tx audio.</source>
-        <translation type="unfinished"></translation>
+        <translation>Minimální prodleva mezi aktivací PTT a začátkem zvuku Tx.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4068"/>
         <source>  s</source>
-        <translation type="unfinished"></translation>
+        <translation>  s</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4093"/>
         <location filename="../Configuration.ui" line="4096"/>
         <source>Tone spacing</source>
-        <translation type="unfinished"></translation>
+        <translation>Rozestup tónů</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4102"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Generate Tx audio with twice the normal tone spacing.  Intended for special LF/MF transmitters that use a divide-by-2 before generating RF.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Generovat zvuk Tx s dvojnásobným rozestupem tónů.  Určeno pro speciální vysílače LF/MF, které před generováním RF dělí dvěma.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4105"/>
         <source>2x tone spacing</source>
-        <translation type="unfinished"></translation>
+        <translation>2x rozestup tónů</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4108"/>
         <source>x 2</source>
-        <translation type="unfinished"></translation>
+        <translation>x 2</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4118"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Generate Tx audio with four times the normal tone spacing. Intended for special LF/MF transmitters that use a divide-by-4 before generating RF.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Generovat zvuk Tx se čtyřnásobným rozestupem tónů. Určeno pro speciální vysílače LF/MF, které před generováním RF dělí čtyřmi.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4121"/>
         <source>4x tone spacing</source>
-        <translation type="unfinished"></translation>
+        <translation>4x rozestup tónů</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4124"/>
         <source>x 4 </source>
-        <translation type="unfinished"></translation>
+        <translation>x 4 </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4140"/>
         <location filename="../Configuration.ui" line="4143"/>
         <source>Waterfall spectra</source>
-        <translation type="unfinished"></translation>
+        <translation>Spektra vodopádu</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4149"/>
         <source>Low sidelobes</source>
-        <translation type="unfinished"></translation>
+        <translation>Nízké postranní laloky</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4159"/>
         <source>Most sensitive</source>
-        <translation type="unfinished"></translation>
+        <translation>Nejcitlivější</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4172"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;User-selectable parameters for JT65 VHF/UHF/Microwave decoding.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Uživatelsky volitelné parametry pro dekódování JT65 VHF/UHF/mikrovlny.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4175"/>
         <source>JT65 VHF/UHF/Microwave decoding parameters</source>
-        <translation type="unfinished"></translation>
+        <translation>Parametry dekódování JT65 VHF/UHF/mikrovlny</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4181"/>
         <source>Random erasure patterns:</source>
-        <translation type="unfinished"></translation>
+        <translation>Náhodné vzory vymazání:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4191"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maximum number of erasure patterns for stochastic soft-decision Reed Solomon decoder is 10^(n/2).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maximální počet vzorů vymazání pro stochastický dekodér Reed-Solomon s měkkým rozhodováním je 10^(n/2).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4207"/>
         <source>Aggressive decoding level:</source>
-        <translation type="unfinished"></translation>
+        <translation>Úroveň agresivního dekódování:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4217"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Higher levels will increase the probability of decoding, but will also increase probability of a false decode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Vyšší úrovně zvýší pravděpodobnost dekódování, ale také pravděpodobnost falešného dekódování.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4227"/>
         <source>Two-pass decoding</source>
-        <translation type="unfinished"></translation>
+        <translation>Dvouprůchodové dekódování</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4252"/>
         <location filename="../Configuration.ui" line="4261"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Upload logged QSOs to eqsl.cc.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Nahrávat zapsaná QSO na eqsl.cc.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4255"/>
         <source>eQSL.cc</source>
-        <translation type="unfinished"></translation>
+        <translation>eQSL.cc</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4264"/>
         <location filename="../Configuration.ui" line="4267"/>
         <source>Upload QSOs to eQSL.cc</source>
-        <translation type="unfinished"></translation>
+        <translation>Nahrávat QSO na eQSL.cc</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4276"/>
         <location filename="../Configuration.ui" line="4332"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Your username.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Vaše uživatelské jméno.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4279"/>
         <source>Username:</source>
-        <translation type="unfinished"></translation>
+        <translation>Uživatelské jméno:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4289"/>
         <location filename="../Configuration.ui" line="4322"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Your logon password.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Vaše přihlašovací heslo.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4292"/>
         <source>Password:</source>
-        <translation type="unfinished"></translation>
+        <translation>Heslo:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4302"/>
         <location filename="../Configuration.ui" line="4315"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Your QTH nickname, if you have more than one QTH.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Přezdívka vašeho QTH, pokud máte více než jedno QTH.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4305"/>
         <source>QTH:</source>
-        <translation type="unfinished"></translation>
+        <translation>QTH:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4344"/>
         <source>Special operating activity</source>
-        <translation type="unfinished"></translation>
+        <translation>Zvláštní provozní aktivita</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4350"/>
         <location filename="../Configuration.ui" line="4353"/>
         <source>Enable special operating activity</source>
-        <translation type="unfinished"></translation>
+        <translation>Povolit zvláštní provozní aktivitu</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4360"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;FT8 DXpedition mode:  Fox (DXpedition) operator.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Režim FT8 DXpedition:  operátor Fox (DXpedice).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4363"/>
         <location filename="../Configuration.ui" line="4366"/>
         <source>Fox</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4379"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this box to transmit (Fox) or receive (Hound) the SuperFox waveform.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zaškrtněte pro vysílání (Fox) nebo příjem (Hound) signálu SuperFox.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4382"/>
         <source>SuperFox mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Režim SuperFox</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4391"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;FT8 DXpedition mode:  Hound operator calling the DX.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Režim FT8 DXpedition:  operátor Hound volající DX.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4394"/>
         <location filename="../Configuration.ui" line="4397"/>
         <source>Hound</source>
-        <translation type="unfinished"></translation>
+        <translation>Hound</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4430"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Click to enable OTP method of Fox verification. Requires internet.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Klikněte pro povolení ověřování Fox metodou OTP. Vyžaduje internet.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4433"/>
         <source>Enable OTP verification</source>
-        <translation type="unfinished"></translation>
+        <translation>Povolit ověřování OTP</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4436"/>
         <source>OTP</source>
-        <translation type="unfinished"></translation>
+        <translation>OTP</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4462"/>
         <location filename="../Configuration.ui" line="4475"/>
         <source>OTP key</source>
-        <translation type="unfinished"></translation>
+        <translation>Klíč OTP</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4465"/>
         <source>Key:</source>
-        <translation type="unfinished"></translation>
+        <translation>Klíč:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4484"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Fox&apos;s key to generate OTP Codes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Klíč Fox pro generování kódů OTP.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4487"/>
         <source>M2ZUU5CW6EVOY2HU</source>
-        <translation type="unfinished"></translation>
+        <translation>M2ZUU5CW6EVOY2HU</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4510"/>
         <location filename="../Configuration.ui" line="4523"/>
         <source>OTP interval</source>
-        <translation type="unfinished"></translation>
+        <translation>Interval OTP</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4513"/>
         <source>Interval</source>
-        <translation type="unfinished"></translation>
+        <translation>Interval</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4526"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Interval at which the OTP messages are sent. Select 1 to sign every message.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Interval, ve kterém se posílají zprávy OTP. Zvolte 1 pro podepsání každé zprávy.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4559"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Show OTP messages in the Band Activity window.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zobrazovat zprávy OTP v okně Aktivita pásma.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4562"/>
         <source>Show OTP messages</source>
-        <translation type="unfinished"></translation>
+        <translation>Zobrazit zprávy OTP</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4588"/>
         <location filename="../Configuration.ui" line="4617"/>
         <source>OTP URL</source>
-        <translation type="unfinished"></translation>
+        <translation>URL OTP</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4591"/>
         <source>OTP URL:</source>
-        <translation type="unfinished"></translation>
+        <translation>URL OTP:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4626"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;URL used to verify OTP codes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;URL pro ověřování kódů OTP.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4629"/>
         <source>https://www.9dx.cc</source>
-        <translation type="unfinished"></translation>
+        <translation>https://www.9dx.cc</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4644"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;North American VHF/UHF/Microwave contests and others in which a 4-character grid locator is the required exchange.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Severoamerické závody VHF/UHF/mikrovlny a další, ve kterých je povinnou výměnou čtyřmístný lokátor.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4647"/>
         <source>NA VHF Contest</source>
-        <translation type="unfinished"></translation>
+        <translation>NA VHF Contest</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4650"/>
         <source>NA VHF</source>
-        <translation type="unfinished"></translation>
+        <translation>NA VHF</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4660"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle the NCCC Sprint FT4 short message protocol On/Off.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zapnout/vypnout protokol krátkých zpráv NCCC Sprint FT4.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4663"/>
         <source>NCCC Sprint</source>
-        <translation type="unfinished"></translation>
+        <translation>NCCC Sprint</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4672"/>
         <location filename="../Configuration.ui" line="4725"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ARRL Field Day exchange: number of transmitters, Class, and ARRL/RAC section or &amp;quot;DX&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Výměna ARRL Field Day: počet vysílačů, třída a sekce ARRL/RAC nebo &amp;quot;DX&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4675"/>
         <location filename="../Configuration.ui" line="4678"/>
         <source>ARRL Field Day</source>
-        <translation type="unfinished"></translation>
+        <translation>ARRL Field Day</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4703"/>
         <location filename="../Configuration.ui" line="4716"/>
         <source>Field Day exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>Výměna Field Day</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4706"/>
         <source>FD Exch:</source>
-        <translation type="unfinished"></translation>
+        <translation>Výměna FD:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4728"/>
         <source>6A SNJ</source>
-        <translation type="unfinished"></translation>
+        <translation>6A SNJ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4748"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;European VHF+ contests requiring a signal report, serial number, and 6-character locator.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Evropské závody VHF+ vyžadující report signálu, pořadové číslo a šestimístný lokátor.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4751"/>
         <location filename="../Configuration.ui" line="4754"/>
         <source>EU VHF Contest</source>
-        <translation type="unfinished"></translation>
+        <translation>EU VHF Contest</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4766"/>
         <location filename="../Configuration.ui" line="4819"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;FT Roundup and similar contests. Exchange is US state, Canadian province, or &amp;quot;DX&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;FT Roundup a podobné závody. Výměnou je stát USA, kanadská provincie nebo &amp;quot;DX&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4769"/>
         <location filename="../Configuration.ui" line="4772"/>
         <source>FT Roundup messages</source>
-        <translation type="unfinished"></translation>
+        <translation>Zprávy FT Roundup</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4797"/>
         <location filename="../Configuration.ui" line="4810"/>
         <source>FT Roundup exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>Výměna FT Roundup</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4800"/>
         <source>FT RU Exch:</source>
-        <translation type="unfinished"></translation>
+        <translation>Výměna FT RU:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4822"/>
         <source>NJ</source>
-        <translation type="unfinished"></translation>
+        <translation>NJ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4842"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;World-Wide Digi-mode contest&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;World-Wide Digi-mode contest&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4845"/>
         <location filename="../Configuration.ui" line="4848"/>
         <source>WW Digi Contest</source>
-        <translation type="unfinished"></translation>
+        <translation>WW Digi Contest</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4858"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ARRL International Digital Contest&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ARRL International Digital Contest&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4861"/>
         <source>ARRL Digi Contest</source>
-        <translation type="unfinished"></translation>
+        <translation>ARRL Digi Contest</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4877"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Exchange 4-character locator instead of signal report.  Provides q3-level sensitivities for the DX operator.  Especially useful for 6m EME DXpeditions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Vyměňovat čtyřmístný lokátor místo reportu signálu.  Poskytuje operátorovi DX citlivost na úrovni q3.  Zvláště užitečné pro DXpedice EME na 6 m.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4880"/>
         <source>Q65 Pileup</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65 Pileup</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4892"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Call CQ with an individual contest name instead of TEST, RU, or WW (for example CQ PACC).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;
 </source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Volat CQ s vlastním názvem závodu místo TEST, RU nebo WW (například CQ PACC).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;
+</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4896"/>
         <source>CQ with individual contest name</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ s vlastním názvem závodu</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4918"/>
         <location filename="../Configuration.ui" line="4931"/>
         <source>Contest name</source>
-        <translation type="unfinished"></translation>
+        <translation>Název závodu</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4921"/>
         <source>Contest name:</source>
-        <translation type="unfinished"></translation>
+        <translation>Název závodu:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4977"/>
         <source>Alerts</source>
-        <translation type="unfinished"></translation>
+        <translation>Upozornění</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4983"/>
         <source>Ensure that you have made meaningful settings on the Colors tab, so that you see which message triggered the alert.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ujistěte se, že máte na kartě Barvy smysluplné nastavení, abyste viděli, která zpráva upozornění spustila.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5006"/>
         <source>NOTES</source>
-        <translation type="unfinished"></translation>
+        <translation>POZNÁMKY</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5013"/>
         <source>Ensure that your rig is NOT connected via &quot;Default Device&quot;.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ujistěte se, že vaše rádio NENÍ připojeno přes "Výchozí zařízení".</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5020"/>
         <source>Audio Alerts will be played on the default audio device (usually the loudspeaker of your PC).</source>
-        <translation type="unfinished"></translation>
+        <translation>Zvuková upozornění se přehrají na výchozím zvukovém zařízení (obvykle reproduktor vašeho PC).</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5059"/>
         <source>&quot;Wanted callsigns, grids, prefixes and directional calls&quot; uses the entries from &quot;Highlight orange&quot; and &quot;Highlight blue&quot;.</source>
-        <translation type="unfinished"></translation>
+        <translation>"Hledané značky, lokátory, prefixy a směrové výzvy" používá položky z "Zvýraznit oranžově" a "Zvýraznit modře".</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5066"/>
         <source>This requirement is fulfilled when your rig is connected via USB audio.</source>
-        <translation type="unfinished"></translation>
+        <translation>Tento požadavek je splněn, když je vaše rádio připojeno přes zvuk USB.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5079"/>
         <source>Audio Alerts</source>
-        <translation type="unfinished"></translation>
+        <translation>Zvuková upozornění</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5100"/>
         <location filename="../Configuration.ui" line="5103"/>
         <source>New Continent</source>
-        <translation type="unfinished"></translation>
+        <translation>Nový kontinent</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5110"/>
         <source>My Call in message</source>
-        <translation type="unfinished"></translation>
+        <translation>Moje značka ve zprávě</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5113"/>
         <source>My Call</source>
-        <translation type="unfinished"></translation>
+        <translation>Moje značka</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5120"/>
         <location filename="../Configuration.ui" line="5123"/>
         <source>New CQ Zone</source>
-        <translation type="unfinished"></translation>
+        <translation>Nová zóna CQ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5130"/>
         <source>Message received</source>
-        <translation type="unfinished"></translation>
+        <translation>Přijata zpráva</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5137"/>
         <location filename="../Configuration.ui" line="5140"/>
         <source>DX Call or DX Grid in message</source>
-        <translation type="unfinished"></translation>
+        <translation>Značka DX nebo Lokátor DX ve zprávě</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5147"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Wanted callsigns, grids, prefixes and directional calls. This alert category uses the entries from &amp;quot;Highlight orange&amp;quot; and &amp;quot;Highlight blue&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hledané značky, lokátory, prefixy a směrové výzvy. Tato kategorie upozornění používá položky z &amp;quot;Zvýraznit oranžově&amp;quot; a &amp;quot;Zvýraznit modře&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5150"/>
         <source>Wanted callsigns, grids, prefixes and directional calls</source>
-        <translation type="unfinished"></translation>
+        <translation>Hledané značky, lokátory, prefixy a směrové výzvy</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5157"/>
         <location filename="../Configuration.ui" line="5160"/>
         <source>New DXCC on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Nový DXCC na pásmu</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5167"/>
         <location filename="../Configuration.ui" line="5170"/>
         <source>New Continent on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Nový kontinent na pásmu</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5177"/>
         <location filename="../Configuration.ui" line="5180"/>
         <source>New Grid on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Nový čtverec na pásmu</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5187"/>
         <location filename="../Configuration.ui" line="5190"/>
         <source>New Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Nový čtverec</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5197"/>
         <location filename="../Configuration.ui" line="5200"/>
         <source>New DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>Nový DXCC</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5207"/>
         <location filename="../Configuration.ui" line="5210"/>
         <source>New ITU Zone</source>
-        <translation type="unfinished"></translation>
+        <translation>Nová zóna ITU</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5224"/>
         <location filename="../Configuration.ui" line="5227"/>
         <source>New ITU Zone on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Nová zóna ITU na pásmu</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5234"/>
         <location filename="../Configuration.ui" line="5237"/>
         <source>New CQ Zone on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Nová zóna CQ na pásmu</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5244"/>
         <location filename="../Configuration.ui" line="5247"/>
         <source>CQ in message</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ ve zprávě</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5257"/>
         <source>IMPORTANT </source>
-        <translation type="unfinished"></translation>
+        <translation>DŮLEŽITÉ </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5266"/>
         <source>Voices:</source>
-        <translation type="unfinished"></translation>
+        <translation>Hlasy:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5283"/>
         <source>default</source>
-        <translation type="unfinished"></translation>
+        <translation>výchozí</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5304"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Test the alert sounds.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Vyzkoušet zvukové signály.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5307"/>
         <source>Test</source>
-        <translation type="unfinished"></translation>
+        <translation>Test</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5329"/>
         <source>Use of this feature requires that your computer is equipped with two sound cards.</source>
-        <translation type="unfinished"></translation>
+        <translation>Použití této funkce vyžaduje, aby byl váš počítač vybaven dvěma zvukovými kartami.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5336"/>
         <source>Alert categories above the line require to have the box &quot;Show DXCC, grid, and worked-before status&quot; on the General tab checked.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kategorie upozornění nad čarou vyžadují zaškrtnuté pole "Zobrazit DXCC, lokátor a stav již pracovaných" na kartě Obecné.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5370"/>
         <source>Toggle Audio Alerts on/off. Alerts will be played on &quot;DefaultAudioDevice&quot;. DON&apos;T ENABLE AUDIO ALERTS WHEN YOUR RIG IS CONNECTED VIA THIS SOUNDCARD !!!</source>
-        <translation type="unfinished"></translation>
+        <translation>Zapnout/vypnout zvuková upozornění. Upozornění se přehrají na "DefaultAudioDevice". NEZAPÍNEJTE ZVUKOVÁ UPOZORNĚNÍ, KDYŽ JE VAŠE RÁDIO PŘIPOJENO PŘES TUTO ZVUKOVOU KARTU !!!</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5385"/>
         <source>Enable Audio Alerts</source>
-        <translation type="unfinished"></translation>
+        <translation>Povolit zvuková upozornění</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5411"/>
         <source>Filters</source>
-        <translation type="unfinished"></translation>
+        <translation>Filtry</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5440"/>
         <source>Territories 1-4 for the Hide checkboxes in the View menu</source>
-        <translation type="unfinished"></translation>
+        <translation>Oblasti 1-4 pro zaškrtávací pole Skrýt v nabídce Zobrazení</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5447"/>
         <source>Blacklist</source>
-        <translation type="unfinished"></translation>
+        <translation>Černá listina</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5466"/>
         <source>Filters for the Band Activity window</source>
-        <translation type="unfinished"></translation>
+        <translation>Filtry pro okno Aktivita pásma</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5504"/>
         <source>Hide messages containing the following callsigns or keywords:</source>
-        <translation type="unfinished"></translation>
+        <translation>Skrýt zprávy obsahující následující značky nebo klíčová slova:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5523"/>
         <source>Show only messages containing the following callsigns or keywords:</source>
-        <translation type="unfinished"></translation>
+        <translation>Zobrazit jen zprávy obsahující následující značky nebo klíčová slova:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5539"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use filters for Wait and Pounce, CQ: First, etc. only (all messages are still displayed).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Filtry použít jen pro Wait and Pounce, CQ: První apod. (všechny zprávy se nadále zobrazují).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5542"/>
         <source>Use filters for Wait and Pounce, CQ: First, etc. only (all messages are still displayed)</source>
-        <translation type="unfinished"></translation>
+        <translation>Filtry použít jen pro Wait and Pounce, CQ: První apod. (všechny zprávy se nadále zobrazují)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5607"/>
         <source>Always pass messages with the following keywords:</source>
-        <translation type="unfinished"></translation>
+        <translation>Vždy propustit zprávy s následujícími klíčovými slovy:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5632"/>
         <source>Whitelist</source>
-        <translation type="unfinished"></translation>
+        <translation>Bílá listina</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5645"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Apply filters only to the callsigns of the calling stations. Usually the second word of the messages is analyzed, for directional calls the third word.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Použít filtry jen na značky volajících stanic. Obvykle se analyzuje druhé slovo zpráv, u směrových výzev třetí slovo.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5648"/>
         <source>Apply filters only to the callsigns of the calling stations</source>
-        <translation type="unfinished"></translation>
+        <translation>Použít filtry jen na značky volajících stanic</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5667"/>
         <source>Always Pass</source>
-        <translation type="unfinished"></translation>
+        <translation>Vždy propustit</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5683"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use “worked today and yesterday” instead of “worked today” for the 3 related Quick Filters.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Pro 3 související rychlé filtry použít “navázáno dnes a včera” místo “navázáno dnes”.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5686"/>
         <source>Quick Filters: Hide/Ignore/Highlight &quot;worked today and yesterday&quot; instead of &quot;worked today&quot; (UTC)</source>
-        <translation type="unfinished"></translation>
+        <translation>Rychlé filtry: Skrýt/Ignorovat/Zvýraznit "navázáno dnes a včera" místo "navázáno dnes" (UTC)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5699"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Discard (Cancel) or apply (OK) configuration changes including&lt;/p&gt;&lt;p&gt;resetting the radio interface and applying any soundcard changes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zahodit (Zrušit) nebo použít (OK) změny konfigurace včetně&lt;/p&gt;&lt;p&gt;resetu rozhraní rádia a použití změn zvukové karty&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -22280,42 +22604,44 @@ Right click for insert and delete options.</source>
         <source>If you make fair use of any part of WSJT-X, MAP65, QMAP, or our associated utility programs under terms of the GNU General Public License, you must display the following copyright notice prominently in your derivative work:
 
 &quot;The algorithms, source code, look-and-feel of WSJT-X, MAP65, QMAP, and related programs, and protocol specifications for the modes FSK441, FST4, FST4W, FT4, FT8, ISCAT, JT4, JT6M, JT9, JT65, JTMS, JTTY, MSK144, QRA64, Q65, and WSPR are Copyright (C) 2001-2026 by one or more of the following authors: Joseph Taylor, K1JT; Bill Somerville, G4WJS; Steven Franke, K9AN; Nico Palermo, IV3NWV; Greg Beam, KI7MT; Michael Black, W9MDB; Edson Pereira, PY2SDR; Philip Karn, KA9Q; Uwe Risse, DG2YCB; Brian Moran, N9ADG; Roger Rehr, W3SZ; John Nelson, G4KLA; Charlie Suckling, DL3WDG; Terrell Deppe, KJ5HST; David Christle, KD0BTO; and other members of the WSJT™ Development Team.&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Pokud v souladu s podmínkami GNU General Public License oprávněně použijete jakoukoli část WSJT-X, MAP65, QMAP nebo našich souvisejících pomocných programů, musíte ve svém odvozeném díle viditelně uvést následující upozornění na autorská práva:
+
+"The algorithms, source code, look-and-feel of WSJT-X, MAP65, QMAP, and related programs, and protocol specifications for the modes FSK441, FST4, FST4W, FT4, FT8, ISCAT, JT4, JT6M, JT9, JT65, JTMS, JTTY, MSK144, QRA64, Q65, and WSPR are Copyright (C) 2001-2026 by one or more of the following authors: Joseph Taylor, K1JT; Bill Somerville, G4WJS; Steven Franke, K9AN; Nico Palermo, IV3NWV; Greg Beam, KI7MT; Michael Black, W9MDB; Edson Pereira, PY2SDR; Philip Karn, KA9Q; Uwe Risse, DG2YCB; Brian Moran, N9ADG; Roger Rehr, W3SZ; John Nelson, G4KLA; Charlie Suckling, DL3WDG; Terrell Deppe, KJ5HST; David Christle, KD0BTO; and other members of the WSJT™ Development Team."</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="161"/>
         <source>Lock file: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Soubor zámku: %1</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="167"/>
         <source>Owner process: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Proces vlastníka: %1</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="170"/>
         <source>Owner application: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Vlastnická aplikace: %1</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="174"/>
         <source>Owner host: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Hostitel vlastníka: %1</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="179"/>
         <source>Owner information is not available.</source>
-        <translation type="unfinished"></translation>
+        <translation>Informace o vlastníkovi nejsou k dispozici.</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="257"/>
         <source>Remove error: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba odstranění: %1</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="263"/>
         <source>Another instance may be running</source>
-        <translation type="unfinished"></translation>
+        <translation>Možná běží jiná instance</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="265"/>
@@ -22326,58 +22652,64 @@ Use a unique rig name to run more than one instance.
 
 If WSJT-X crashed or will not restart, choose Remove Lock File. 
 Choose Retry after closing the other instance.</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X nemohl zamknout svůj dočasný soubor instance. 
+
+Pokud stále běží jiné okno WSJT-X, zvolte Ne. 
+Pro spuštění více instancí použijte jedinečný název rádia. 
+
+Pokud WSJT-X spadl nebo se nespustí, zvolte Odstranit soubor zámku. 
+Po zavření druhé instance zvolte Opakovat.</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="272"/>
         <source>Remove Lock File</source>
-        <translation type="unfinished"></translation>
+        <translation>Odstranit soubor zámku</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="985"/>
         <source>Unable to remove stale lock file</source>
-        <translation type="unfinished"></translation>
+        <translation>Nelze odstranit zastaralý soubor zámku</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="986"/>
         <source>Close any running WSJT-X instance or remove the lock file manually after confirming WSJT-X is not running.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zavřete všechny spuštěné instance WSJT-X, nebo po ověření, že WSJT-X neběží, ručně odstraňte soubor zámku.</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="1035"/>
         <source>Failed to create a temporary directory</source>
-        <translation type="unfinished"></translation>
+        <translation>Nepodařilo se vytvořit dočasný adresář</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="1036"/>
         <location filename="../main.cpp" line="1044"/>
         <source>Path: &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Cesta: "%1"</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="1042"/>
         <source>Failed to create a usable temporary directory</source>
-        <translation type="unfinished"></translation>
+        <translation>Nepodařilo se vytvořit použitelný dočasný adresář</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="1043"/>
         <source>Another application may be locking the directory</source>
-        <translation type="unfinished"></translation>
+        <translation>Adresář může zamykat jiná aplikace</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="1083"/>
         <source>Failed to create data directory</source>
-        <translation type="unfinished"></translation>
+        <translation>Nepodařilo se vytvořit datový adresář</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="1084"/>
         <source>path: &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>cesta: "%1"</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="1209"/>
         <source>Shared memory error</source>
-        <translation type="unfinished"></translation>
+        <translation>Chyba sdílené paměti</translation>
     </message>
 </context>
 <context>
@@ -22385,7 +22717,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="52"/>
         <source>Hold a-priori decodes until confirmed (PSKReporter in the last 5 minutes or the same message in a later period)</source>
-        <translation type="unfinished"></translation>
+        <translation>Podržet dekódování a priori do potvrzení (PSKReporter za posledních 5 minut nebo stejná zpráva v pozdější periodě)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="53"/>
@@ -22410,7 +22742,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="69"/>
         <source>When on, an a-priori decode (a1…a9, q1…q3) is only written to ALL.TXT until its sender is active on PSKReporter or the same message is decoded again; it is then shown with a mark ([PSK], [RIP]). Messages from the station you are in QSO with, addressed to you, are always shown at once.</source>
-        <translation type="unfinished"></translation>
+        <translation>Když je zapnuto, dekódování a priori (a1…a9, q1…q3) se zapíše jen do ALL.TXT, dokud jeho odesílatel není aktivní na PSKReporter nebo dokud se stejná zpráva znovu nedekóduje; pak se zobrazí se značkou ([PSK], [RIP]). Zprávy od stanice, se kterou máte QSO, adresované vám, se zobrazují vždy hned.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="76"/>
@@ -22420,7 +22752,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="81"/>
         <source>A-priori decodes at this level or stronger are shown at once; weaker ones wait for PSKReporter or the repeat. 30 dB = hold them all.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dekódování a priori na této úrovni nebo silnější se zobrazí hned; slabší čekají na PSKReporter nebo na opakování. 30 dB = podržet všechna.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="90"/>
@@ -22495,12 +22827,12 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="117"/>
         <source>Freq</source>
-        <translation type="unfinished"></translation>
+        <translation>Frek</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="117"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Mód</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="117"/>
@@ -22510,7 +22842,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="117"/>
         <source>Message</source>
-        <translation type="unfinished"></translation>
+        <translation>Zpráva</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="117"/>
@@ -22530,12 +22862,12 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="129"/>
         <source>The selected lines are printed in Band Activity with the mark [MAN]; they are not passed to auto-sequence, Auto CQ or Multi Answer</source>
-        <translation type="unfinished"></translation>
+        <translation>Vybrané řádky se vypíší v Aktivitě pásma se značkou [MAN]; nepředávají se automatické sekvenci, Auto CQ ani Multi Answer</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="130"/>
         <source>The selected lines are shown and the a-priori decodes of their senders are shown at once until the program is closed</source>
-        <translation type="unfinished"></translation>
+        <translation>Vybrané řádky se zobrazí a dekódování a priori jejich odesílatelů se zobrazují hned, dokud se program nezavře</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="133"/>
@@ -22605,7 +22937,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="227"/>
         <source>PSKReporter: last query %1 UTC (%2), %3 calls from %4 reports covering %5 s%6 · queries %7, errors %8%9</source>
-        <translation type="unfinished"></translation>
+        <translation>PSKReporter: poslední dotaz %1 UTC (%2), %3 značek z %4 reportů pokrývajících %5 s%6 · dotazy %7, chyby %8%9</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="233"/>
@@ -22643,7 +22975,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmBandSchedule.cpp" line="115"/>
         <source>At the start of each UTC hour the program moves to the chosen FT8 band, only when it is not transmitting and not in a QSO (otherwise it retries every minute).</source>
-        <translation type="unfinished"></translation>
+        <translation>Na začátku každé hodiny UTC program přejde na zvolené pásmo FT8, jen pokud nevysílá a není v QSO (jinak to zkouší znovu každou minutu).</translation>
     </message>
     <message>
         <location filename="../widgets/NbmBandSchedule.cpp" line="128"/>
@@ -22880,12 +23212,12 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Continent</source>
-        <translation type="unfinished"></translation>
+        <translation>Kontinent</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Callsign</source>
-        <translation type="unfinished"></translation>
+        <translation>Značka</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
@@ -22895,7 +23227,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>Jméno</translation>
     </message>
 </context>
 <context>
@@ -22935,7 +23267,7 @@ Choose Retry after closing the other instance.</source>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
         <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation type="unfinished"></translation>
+        <translation>uzavřeno serverem: %1 na tomto clusteru možná používá jiný program (použijte SSID, např. %1-2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>
@@ -22959,12 +23291,12 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="90"/>
         <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, superldpc, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
-        <translation type="unfinished"></translation>
+        <translation>Jeden řádek na periodu FT8: odkud každé dekódování pochází. Tři průchody WSJT-X 3.3.0-beta8 existují jen s jednovláknovým dekodérem; SD, superldpc, BP+OSD a FT8S jen s vícevláknovým dekodérem. «Ostatní» = obnova driftu, NB2, a7, a8.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="96"/>
         <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
-        <translation type="unfinished"></translation>
+        <translation>Sloupce odpovídají pořadí, ve kterém dekodéry nastupují (1°, 2°…): vícevláknový = BP+OSD (JTDX), pak superldpc (Decodium), když BP a OSD selžou, pak SD (MSHV), pak FT8S (JTDX, jen v QSO). V QSO se SD a FT8S také napřed rychle podívají na signál DX. Sloupce nepoužívaného dekodéru jsou vpravo, s «—».</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
@@ -22979,7 +23311,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Pásmo</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
@@ -22989,7 +23321,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Mód</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
@@ -23049,7 +23381,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="113"/>
         <source>Refresh</source>
-        <translation type="unfinished"></translation>
+        <translation>Obnovit</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="114"/>
@@ -23156,12 +23488,12 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
         <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation type="unfinished"></translation>
+        <translation>V logu není žádné potvrzení LoTW. Stáhněte si svůj report z LoTW (lotwreport.adi, s podrobnostmi QSL) a přidejte ho v Nastavení › Barvy › Zdroje historie…: potvrzení se z něj načtou, aniž by se QSO počítala dvakrát.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Pásmo</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>
@@ -23256,7 +23588,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="232"/>
         <source>New DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>Nový DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="233"/>
@@ -23296,7 +23628,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="244"/>
         <source> dB</source>
-        <translation type="unfinished"></translation>
+        <translation> dB</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="245"/>
@@ -23420,7 +23752,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../Audio/NbmIcomLanAudio.cpp" line="71"/>
         <source>Failed to initialize audio sink device</source>
-        <translation type="unfinished"></translation>
+        <translation>Nepodařilo se inicializovat cílové zvukové zařízení</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLanAudio.cpp" line="90"/>
@@ -23454,7 +23786,10 @@ Choose Retry after closing the other instance.</source>
 Write the address of the radio in Network Server (e.g. 192.168.1.50 or 192.168.1.50:50001).
 On the radio: Network Control ON and the same user and password.
 The model is recognised from the radio when connecting.</source>
-        <translation type="unfinished"></translation>
+        <translation>Síťové připojení k rádiím Icom s portem LAN (IC-7300MK2, IC-705, IC-9700, IC-7610, IC-905).
+Zadejte adresu rádia do pole Síťový server (např. 192.168.1.50 nebo 192.168.1.50:50001).
+Na rádiu: Network Control ON a stejný uživatel a heslo.
+Model se rozpozná z rádia při připojení.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="39"/>
@@ -23475,13 +23810,15 @@ The model is recognised from the radio when connecting.</source>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="45"/>
         <source>Network password set on the radio. It is kept in the system keychain, never in the settings file.
 Leave it empty to keep the saved one.</source>
-        <translation type="unfinished"></translation>
+        <translation>Síťové heslo nastavené v rádiu. Uchovává se v systémové klíčence, nikdy v souboru nastavení.
+Ponechte prázdné pro zachování uloženého.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="48"/>
         <source>Receive and transmit audio over the network cable instead of the sound card.
 The PTT goes through CAT.</source>
-        <translation type="unfinished"></translation>
+        <translation>Přijímat a vysílat zvuk přes síťový kabel místo zvukové karty.
+PTT jde přes CAT.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="53"/>
@@ -23501,7 +23838,7 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="56"/>
         <source>Password:</source>
-        <translation type="unfinished"></translation>
+        <translation>Heslo:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="129"/>
@@ -23703,7 +24040,7 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="111"/>
         <source>All</source>
-        <translation type="unfinished"></translation>
+        <translation>Vše</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="111"/>
@@ -23787,7 +24124,7 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="156"/>
         <source>Message</source>
-        <translation type="unfinished"></translation>
+        <translation>Zpráva</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="161"/>
@@ -23844,7 +24181,7 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="193"/>
         <source>Aircraft scatter</source>
-        <translation type="unfinished"></translation>
+        <translation>Aircraft scatter</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="193"/>
@@ -23885,7 +24222,7 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="255"/>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>Jméno</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="255"/>
@@ -24163,12 +24500,12 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="42"/>
         <source>Start</source>
-        <translation type="unfinished"></translation>
+        <translation>Začátek</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="43"/>
         <source>End</source>
-        <translation type="unfinished"></translation>
+        <translation>Konec</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="43"/>
@@ -24183,23 +24520,23 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="44"/>
         <source>Sent</source>
-        <translation type="unfinished"></translation>
+        <translation>Odesláno</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="45"/>
         <source>Rcvd</source>
-        <translation type="unfinished"></translation>
+        <translation>Přijato</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="45"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Mód</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="46"/>
         <location filename="../widgets/NbmLogWindow.cpp" line="410"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Pásmo</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="46"/>
@@ -24214,7 +24551,7 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="47"/>
         <source>Distance</source>
-        <translation type="unfinished"></translation>
+        <translation>Vzdálenost</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="48"/>
@@ -24337,7 +24674,7 @@ bez značky nebo data: %4</translation>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="137"/>
         <source>Show and count as worked only the QSOs from this UTC date and time (YYYYMMDDHHmmSS): older QSOs are shown as new again in the decodes. The log itself is not changed</source>
-        <translation type="unfinished"></translation>
+        <translation>Zobrazit a počítat jako pracovaná jen QSO od tohoto data a času UTC (RRRRMMDDhhmmSS): starší QSO se v dekódováních opět zobrazí jako nová. Samotný log se nemění</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="167"/>
@@ -24412,7 +24749,7 @@ bez značky nebo data: %4</translation>
         <location filename="../widgets/NbmLogWindow.cpp" line="320"/>
         <location filename="../widgets/NbmLogWindow.cpp" line="340"/>
         <source>Contest name:</source>
-        <translation type="unfinished"></translation>
+        <translation>Název závodu:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="324"/>
@@ -24464,7 +24801,7 @@ bez značky nebo data: %4</translation>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="380"/>
         <source>In every group the most complete QSO is kept (locator, reports, comment); the others are deleted after confirmation.</source>
-        <translation type="unfinished"></translation>
+        <translation>V každé skupině se ponechá nejúplnější QSO (lokátor, reporty, komentář); ostatní se po potvrzení smažou.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="392"/>
@@ -24517,7 +24854,8 @@ Kopie logu zůstane zachována.</translation>
         <location filename="../widgets/NbmLogWindow.cpp" line="143"/>
         <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored.
 Shown in red when it is not a valid date: then nothing is filtered</source>
-        <translation type="unfinished"></translation>
+        <translation>Datum UTC RRRRMMDD, volitelně následované hhmmss; oddělovače se ignorují.
+Zobrazí se červeně, pokud nejde o platné datum: pak se nic nefiltruje</translation>
     </message>
 </context>
 <context>
@@ -24550,7 +24888,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmManualWindow.cpp" line="67"/>
         <source>Next</source>
-        <translation type="unfinished"></translation>
+        <translation>Další</translation>
     </message>
     <message>
         <location filename="../widgets/NbmManualWindow.cpp" line="68"/>
@@ -24692,7 +25030,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="116"/>
         <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «FT8 Activity» on: 1 slot and no SMSG. With more slots (FT8) the power is shared among them, like the Fox.</source>
-        <translation type="unfinished"></translation>
+        <translation>Bez odemknutí platí limity LZ2HV: jen 1 slot v podpásmech KV, v Q65 a ve VHF Evropa a jen standardní protokol. Se zapnutým «FT8 Activity»: 1 slot a žádné SMSG. S více sloty (FT8) se výkon mezi ně dělí, jako u Fox.</translation>
     </message>
 </context>
 <context>
@@ -24755,7 +25093,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="67"/>
         <source>New DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>Nový DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="68"/>
@@ -24775,7 +25113,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="71"/>
         <source>New Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Nový čtverec</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="72"/>
@@ -24795,7 +25133,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="75"/>
         <source>New Call</source>
-        <translation type="unfinished"></translation>
+        <translation>Nová značka</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="76"/>
@@ -24921,7 +25259,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="162"/>
         <source>Use a marker at the end of the line instead of the background colour for other standard messages</source>
-        <translation type="unfinished"></translation>
+        <translation>U ostatních standardních zpráv použít značku na konci řádku místo barvy pozadí</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="163"/>
@@ -24946,7 +25284,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="207"/>
         <source>NBMODES uses by itself the set of the theme in use; the other one is kept for when you change theme</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES samo používá sadu podle použitého motivu; druhá se uchová pro případ změny motivu</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="209"/>
@@ -24967,7 +25305,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmNotifyPage.cpp" line="240"/>
         <location filename="../widgets/NbmNotifyPage.cpp" line="244"/>
         <source>Transmitted message</source>
-        <translation type="unfinished"></translation>
+        <translation>Odvysílaná zpráva</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="249"/>
@@ -24984,7 +25322,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmNotifyPage.cpp" line="254"/>
         <location filename="../widgets/NbmNotifyPage.cpp" line="260"/>
         <source>My Call in message</source>
-        <translation type="unfinished"></translation>
+        <translation>Moje značka ve zprávě</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="255"/>
@@ -24995,7 +25333,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="261"/>
         <source>CQ in message</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ ve zprávě</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="292"/>
@@ -25011,7 +25349,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="183"/>
         <source>A station of a DXCC never worked in the log appears in Band Activity: Windows notification and message in the status bar, without sound. The line keeps the New DXCC colour.</source>
-        <translation type="unfinished"></translation>
+        <translation>V Aktivitě pásma se objeví stanice z DXCC, který v logu nikdy nebyl pracován: oznámení Windows a zpráva ve stavovém řádku, bez zvuku. Řádek si ponechá barvu Nový DXCC.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="185"/>
@@ -25021,7 +25359,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="186"/>
         <source>A DXCC already worked, but never on the band in use: same notification, with the bands worked and whether it is confirmed on LoTW</source>
-        <translation type="unfinished"></translation>
+        <translation>DXCC již pracovaný, ale nikdy na používaném pásmu: stejné oznámení, s pracovanými pásmy a informací, zda je potvrzen v LoTW</translation>
     </message>
 </context>
 <context>
@@ -25048,7 +25386,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="288"/>
         <source>Reception and transmission with the MSHV decoder and generator (LZ2HV); the radio stays on the MSK144 frequency settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Příjem a vysílání s dekodérem a generátorem MSHV (LZ2HV); rádio zůstává na nastavení frekvencí MSK144</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="300"/>
@@ -25063,7 +25401,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="305"/>
         <source>Fixed carriers (birdies, spurs) inside the audio band are found from the average spectrum and removed with narrow notches before the decoder (MSK144).</source>
-        <translation type="unfinished"></translation>
+        <translation>Pevné nosné (birdies, parazitní signály) uvnitř zvukového pásma se zjistí z průměrného spektra a před dekodérem se odstraní úzkými zádržemi (MSK144).</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="307"/>
@@ -25073,7 +25411,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="308"/>
         <source>Only short impulses (up to about 8 ms) far above the noise are blanked; a longer rise like a ping is left untouched (MSK144).</source>
-        <translation type="unfinished"></translation>
+        <translation>Potlačují se jen krátké impulzy (do asi 8 ms) vysoko nad šumem; delší nárůst jako ping zůstane nedotčen (MSK144).</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="315"/>
@@ -25083,7 +25421,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="316"/>
         <source>N1: at the end of each period a small neural network finds meteor and aircraft pings (not sparks or carriers) and decodes those areas by itself, as with a left click.</source>
-        <translation type="unfinished"></translation>
+        <translation>N1: na konci každé periody malá neuronová síť najde pingy od meteorů a letadel (ne jiskry ani nosné) a tyto oblasti sama dekóduje, jako při kliknutí levým tlačítkem.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="323"/>
@@ -25104,7 +25442,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="372"/>
         <source>Raises or lowers only the drawing of the white power curve; decoding does not change. The «0 dB» button resets it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zvedá nebo snižuje jen vykreslení bílé křivky výkonu; dekódování se nemění. Tlačítko «0 dB» ji resetuje.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="394"/>
@@ -25191,12 +25529,12 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="560"/>
         <source>How often the display is redrawn while the period comes in: 9 = at every audio block, 1 = slowest (less CPU)</source>
-        <translation type="unfinished"></translation>
+        <translation>Jak často se displej překresluje, zatímco perioda přichází: 9 = při každém zvukovém bloku, 1 = nejpomaleji (méně CPU)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="565"/>
         <source>Start</source>
-        <translation type="unfinished"></translation>
+        <translation>Start</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="566"/>
@@ -25266,7 +25604,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="649"/>
         <source>At the end of each period the meteor and aircraft pings found on the display are decoded by themselves, as with a left click (N1 neural network; same switch as «Auto» in the meteor scatter window)</source>
-        <translation type="unfinished"></translation>
+        <translation>Na konci každé periody se pingy od meteorů a letadel nalezené na displeji dekódují samy, jako při kliknutí levým tlačítkem (neuronová síť N1; stejný přepínač jako «Auto» v okně meteor scatter)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="653"/>
@@ -25276,7 +25614,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="654"/>
         <source>Each ping above the noise is decoded as soon as it ends, without waiting for the end of the period (MSK144)</source>
-        <translation type="unfinished"></translation>
+        <translation>Každý ping nad šumem se dekóduje hned, jak skončí, bez čekání na konec periody (MSK144)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="667"/>
@@ -25337,12 +25675,12 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1165"/>
         <source>the Dec number matches the red line on the spectrum; the ms column is the ping length; — = ping not decoded</source>
-        <translation type="unfinished"></translation>
+        <translation>číslo Dec odpovídá červené čáře na spektru; sloupec ms je délka pingu; — = ping nedekódován</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1233"/>
         <source>Session: %1 periods with pings · %2 pings, %3 decoded (%4%) · %5 lines · average %6 ms, longest %7 ms · best +%8 dB</source>
-        <translation type="unfinished"></translation>
+        <translation>Relace: %1 period s pingy · %2 pingů, %3 dekódováno (%4%) · %5 řádků · průměr %6 ms, nejdelší %7 ms · nejlepší +%8 dB</translation>
     </message>
     <message>
         <source>coming in the next versions</source>
@@ -25857,7 +26195,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../Audio/NbmSdrInput.cpp" line="369"/>
         <source>Failed to initialize audio sink device</source>
-        <translation type="unfinished"></translation>
+        <translation>Nepodařilo se inicializovat cílové zvukové zařízení</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrInput.cpp" line="430"/>
@@ -25887,13 +26225,13 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmSettingsImport.cpp" line="287"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="292"/>
         <source>default</source>
-        <translation type="unfinished"></translation>
+        <translation>výchozí</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="291"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="296"/>
         <source>None</source>
-        <translation type="unfinished"></translation>
+        <translation>Žádný</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="292"/>
@@ -25903,17 +26241,17 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="296"/>
         <source>Rig</source>
-        <translation type="unfinished"></translation>
+        <translation>Rádio</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="296"/>
         <source>Fake It</source>
-        <translation type="unfinished"></translation>
+        <translation>Simulovat</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="304"/>
         <source>All</source>
-        <translation type="unfinished"></translation>
+        <translation>Vše</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="304"/>
@@ -26028,22 +26366,22 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmSettingsImport.cpp" line="507"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="934"/>
         <source>CAT baud rate</source>
-        <translation type="unfinished"></translation>
+        <translation>Přenosová rychlost CAT</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="535"/>
         <source>Data bits</source>
-        <translation type="unfinished"></translation>
+        <translation>Datové bity</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="537"/>
         <source>Stop bits</source>
-        <translation type="unfinished"></translation>
+        <translation>Stop bity</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="539"/>
         <source>Handshake</source>
-        <translation type="unfinished"></translation>
+        <translation>Handshake</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="547"/>
@@ -26106,7 +26444,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmSettingsImport.cpp" line="636"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="987"/>
         <source>Prompt me to log QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>Vyzvat k zápisu QSO</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="649"/>
@@ -26421,7 +26759,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1215"/>
         <source>The files of the other program are only read: a copy is kept in %1. Before anything changes, the NBMODES settings are copied there too. Nothing is deleted. Nothing is ticked unless it is safe and different; the values are only saved when you press OK in Settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>Soubory druhého programu se jen čtou: kopie se uchová v %1. Než se cokoli změní, zkopíruje se tam i nastavení NBMODES. Nic se nemaže. Nic není zaškrtnuto, pokud to není bezpečné a odlišné; hodnoty se uloží až po stisku OK v Nastavení.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1222"/>
@@ -26442,7 +26780,8 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1282"/>
         <source>%1: %2
 Values are read from the file as %3 last saved it: if %3 is open now, close it first to get the latest values.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: %2
+Hodnoty se čtou ze souboru tak, jak je %3 naposledy uložil: pokud je %3 právě otevřený, nejprve ho zavřete, abyste získali nejnovější hodnoty.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1296"/>
@@ -26478,13 +26817,15 @@ Values are read from the file as %3 last saved it: if %3 is open now, close it f
         <location filename="../widgets/NbmSettingsImport.cpp" line="1442"/>
         <source>The chosen values will be filled in Settings: press &quot;Open settings&quot;, check them and press OK to keep them (Cancel or &quot;Later&quot; discards them).
 The radio is reconnected when you press OK: check the PTT before transmitting.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zvolené hodnoty budou vyplněny v Nastavení: stiskněte "Otevřít nastavení", zkontrolujte je a stiskněte OK pro jejich ponechání (Zrušit nebo "Později" je zahodí).
+Po stisku OK se rádio znovu připojí: před vysíláním zkontrolujte PTT.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1443"/>
         <source>Settings opens now with the chosen values filled in: check them and press OK to keep them (Cancel discards them).
 The radio is reconnected when you press OK: check the PTT before transmitting.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nastavení se nyní otevře s vyplněnými zvolenými hodnotami: zkontrolujte je a stiskněte OK pro jejich ponechání (Zrušit je zahodí).
+Po stisku OK se rádio znovu připojí: před vysíláním zkontrolujte PTT.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1446"/>
@@ -26550,12 +26891,12 @@ od Costantina IC8TEM</translation>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="125"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Mód</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="127"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Pásmo</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="185"/>
@@ -26566,14 +26907,17 @@ od Costantina IC8TEM</translation>
         <location filename="../widgets/NbmStrips.cpp" line="224"/>
         <source>Choose which mode buttons appear here (like the Mode Switcher Buttons of MSHV).
 Click, or View › Mode buttons.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vyberte, která tlačítka módů se zde zobrazí (jako Mode Switcher Buttons v MSHV).
+Klikněte, nebo Zobrazení › Tlačítka režimu a pásma.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="263"/>
         <source>Two sets of band buttons: HF (160 m - 70 cm, with 8 m and 4 m) or VHF/UHF (8 m - 1,25 cm),
 switched in View › VHF / UHF Buttons. The frequency used on each band comes from
 File › Settings › Frequencies (click here to open it).</source>
-        <translation type="unfinished"></translation>
+        <translation>Dvě sady tlačítek pásem: HF (160 m - 70 cm, s 8 m a 4 m) nebo VHF/UHF (8 m - 1,25 cm),
+přepínané v Zobrazení › Tlačítka VHF / UHF. Frekvence použitá na každém pásmu pochází z
+Soubor › Nastavení › Frekvence (kliknutím sem je otevřete).</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="317"/>
@@ -26616,12 +26960,12 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="56"/>
         <source>Comma separated dial frequencies in MHz; all must fall inside the SDR band. A frequency can be followed by its modes, e.g. 14.074, 14.080 FT4, 14.090 FT8+FT4; without a mode it uses the mode chosen on the right</source>
-        <translation type="unfinished"></translation>
+        <translation>Frekvence ladění v MHz oddělené čárkami; všechny musí ležet uvnitř pásma SDR. Za frekvencí mohou následovat její módy, např. 14.074, 14.080 FT4, 14.090 FT8+FT4; bez módu se použije mód zvolený vpravo</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="62"/>
         <source>Mode of the channels without their own mode in the list. With two or three modes every channel is decoded in each of them: the CPU load adds up (FT2 costs about twice FT8 or FT4)</source>
-        <translation type="unfinished"></translation>
+        <translation>Mód kanálů, které v seznamu nemají vlastní mód. Se dvěma nebo třemi módy se každý kanál dekóduje v každém z nich: zátěž CPU se sčítá (FT2 stojí asi dvakrát tolik co FT8 nebo FT4)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="67"/>
@@ -26641,7 +26985,7 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="88"/>
         <source>Puts in the list one channel every 2.8 kHz over the whole segment; then press Apply. Channels the decoder cannot follow in time are skipped, the status line says how many</source>
-        <translation type="unfinished"></translation>
+        <translation>Vloží do seznamu jeden kanál každých 2,8 kHz přes celý úsek; pak stiskněte Použít. Kanály, které dekodér nestihne včas zpracovat, se přeskočí, stavový řádek uvádí kolik</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
@@ -26659,7 +27003,7 @@ File › Settings › Frequencies (click here to open it).</source>
         <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
         <location filename="../widgets/NbmWideWatch.cpp" line="105"/>
         <source>dB</source>
-        <translation type="unfinished"></translation>
+        <translation>dB</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
@@ -26669,7 +27013,7 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
         <source>Message</source>
-        <translation type="unfinished"></translation>
+        <translation>Zpráva</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
@@ -26681,22 +27025,22 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="102"/>
         <source>Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster</source>
-        <translation type="unfinished"></translation>
+        <translation>Dvojklik: naladit tam rádio a vložit značku do pole Značka DX · pravé tlačítko: spot do DX clusteru</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="105"/>
         <source>Call</source>
-        <translation type="unfinished"></translation>
+        <translation>Značka</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="105"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Pásmo</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="105"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Mód</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="105"/>
@@ -26711,7 +27055,7 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="106"/>
         <source>One row per call and band, the latest on top · double click: tune the radio there · right click: spot it (always with the confirmation window)</source>
-        <translation type="unfinished"></translation>
+        <translation>Jeden řádek na značku a pásmo, nejnovější nahoře · dvojklik: naladit tam rádio · pravé tlačítko: spotovat (vždy s potvrzovacím oknem)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="131"/>
@@ -26731,7 +27075,7 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="138"/>
         <source>Sends the decodes with a locator or a CQ to PSK Reporter, on their real frequency. It also needs &quot;Enable PSK Reporter Spotting&quot; in Settings › Reporting. Leave it off if the SDR frequency is not exact: the spots would be public and wrong.</source>
-        <translation type="unfinished"></translation>
+        <translation>Posílá dekódování s lokátorem nebo CQ do PSK Reporter, na jejich skutečné frekvenci. Vyžaduje také "Povolit spotování do PSK Reporter" v Nastavení › Hlášení. Nechte vypnuté, pokud frekvence SDR není přesná: spoty by byly veřejné a chybné.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="159"/>
@@ -26788,12 +27132,12 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../wf_palette_design_dialog.ui" line="14"/>
         <source>Palette Designer</source>
-        <translation type="unfinished"></translation>
+        <translation>Návrhář palety</translation>
     </message>
     <message>
         <location filename="../wf_palette_design_dialog.ui" line="23"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Dvojklikem na barvu ji upravíte.&lt;/p&gt;&lt;p&gt;Pravým kliknutím barvy vložíte nebo smažete.&lt;/p&gt;&lt;p&gt;Barvy nahoře představují slabé signály&lt;/p&gt;&lt;p&gt;a barvy dole představují silné&lt;/p&gt;&lt;p&gt;signály. Můžete mít až 256 barev.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 </TS>

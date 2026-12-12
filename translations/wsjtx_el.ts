@@ -6,7 +6,7 @@
     <message>
         <location filename="../widgets/AbstractLogWindow.cpp" line="171"/>
         <source>&amp;Delete ...</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Διαγραφή ...</translation>
     </message>
 </context>
 <context>
@@ -14,14 +14,14 @@
     <message>
         <location filename="../widgets/AbstractLogWindow.cpp" line="66"/>
         <source>Confirm Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιβεβαίωση διαγραφής</translation>
     </message>
     <message numerus="yes">
         <location filename="../widgets/AbstractLogWindow.cpp" line="67"/>
         <source>Are you sure you want to delete the %n selected QSO(s) from the log?</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Θέλετε σίγουρα να διαγράψετε από το log το %n επιλεγμένο QSO;</numerusform>
+            <numerusform>Θέλετε σίγουρα να διαγράψετε από το log τα %n επιλεγμένα QSO;</numerusform>
         </translation>
     </message>
 </context>
@@ -30,85 +30,85 @@
     <message>
         <location filename="../widgets/activeStations.ui" line="14"/>
         <source>Message Averaging</source>
-        <translation type="unfinished"></translation>
+        <translation>Μέσος όρος μηνυμάτων</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="24"/>
         <source>Band Changes:</source>
-        <translation type="unfinished"></translation>
+        <translation>Αλλαγές μπάντας:</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="34"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Total score accumulated since most recent reset of Cabrillo log.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Συνολική βαθμολογία από την τελευταία επαναφορά του log Cabrillo.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="37"/>
         <location filename="../widgets/activeStations.ui" line="59"/>
         <location filename="../widgets/activeStations.ui" line="186"/>
         <source>0</source>
-        <translation type="unfinished"></translation>
+        <translation>0</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="56"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Points logged during the past hour.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Πόντοι που καταγράφηκαν την τελευταία ώρα.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="72"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this box to show only stations ready to be called.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Επιλέξτε αυτό το πλαίσιο για να εμφανίζονται μόνο οι σταθμοί που είναι έτοιμοι να κληθούν.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="75"/>
         <source>Ready only</source>
-        <translation type="unfinished"></translation>
+        <translation>Μόνο έτοιμοι</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="85"/>
         <location filename="../widgets/activeStations.cpp" line="123"/>
         <source># Wanted only</source>
-        <translation type="unfinished"></translation>
+        <translation># Μόνο ζητούμενοι</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="92"/>
         <source>Score:</source>
-        <translation type="unfinished"></translation>
+        <translation>Βαθμολογία:</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="102"/>
         <source>Rate:</source>
-        <translation type="unfinished"></translation>
+        <translation>Ρυθμός:</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="130"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Set maximum elapsed number of T/R sequences.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ορίστε τον μέγιστο αριθμό ακολουθιών T/R που έχουν περάσει.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="136"/>
         <source>Max Age  </source>
-        <translation type="unfinished"></translation>
+        <translation>Μέγ. ηλικία  </translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="164"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Set maximum number of displayed lines.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ορίστε τον μέγιστο αριθμό γραμμών που εμφανίζονται.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="170"/>
         <source>Max N  </source>
-        <translation type="unfinished"></translation>
+        <translation>Μέγ. N  </translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="183"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of band changes during the past hour.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Αριθμός αλλαγών μπάντας την τελευταία ώρα.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="201"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to count only QSOs made on the chosen days (UTC) as worked, for example the days of a contest. # and &lt;span style=&quot; font-style:italic;&quot;&gt;Wanted only&lt;/span&gt; then mean not worked on this band on those days.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Επιλέξτε το για να μετράνε ως εργασμένα μόνο τα QSO που έγιναν τις επιλεγμένες ημέρες (UTC), για παράδειγμα τις ημέρες ενός contest. Τότε το # και το &lt;span style=" font-style:italic;"&gt;Μόνο ζητούμενοι&lt;/span&gt; σημαίνουν ότι δεν έχουν εργαστεί σε αυτή τη μπάντα εκείνες τις ημέρες.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="204"/>
@@ -118,7 +118,7 @@
     <message>
         <location filename="../widgets/activeStations.ui" line="211"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Choose the days (UTC) whose QSOs count as worked: click a day to add or remove it.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Επιλέξτε τις ημέρες (UTC) των οποίων τα QSO μετράνε ως εργασμένα: κάντε κλικ σε μια ημέρα για να την προσθέσετε ή να την αφαιρέσετε.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="214"/>
@@ -129,22 +129,22 @@
     <message>
         <location filename="../widgets/activeStations.ui" line="231"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Click on a line to call that station. &lt;/p&gt;&lt;p&gt;When using QMAP, single click to transfer QSO data and sked frequency to WSJT-X, and double click to call that station.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Κάντε κλικ σε μια γραμμή για να καλέσετε αυτόν τον σταθμό. &lt;/p&gt;&lt;p&gt;Με το QMAP, ένα κλικ μεταφέρει τα στοιχεία του QSO και τη συχνότητα sked στο WSJT-X, και διπλό κλικ καλεί αυτόν τον σταθμό.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.cpp" line="45"/>
         <source>Active Stations</source>
-        <translation type="unfinished"></translation>
+        <translation>Ενεργοί σταθμοί</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.cpp" line="132"/>
         <source>Message</source>
-        <translation type="unfinished"></translation>
+        <translation>Μήνυμα</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.cpp" line="133"/>
         <source>My call only</source>
-        <translation type="unfinished"></translation>
+        <translation>Μόνο το σήμα μου</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.cpp" line="273"/>
@@ -173,153 +173,153 @@
         <location filename="../widgets/astro.ui" line="46"/>
         <location filename="../widgets/astro.ui" line="453"/>
         <source>Doppler tracking</source>
-        <translation type="unfinished"></translation>
+        <translation>Παρακολούθηση Doppler</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="55"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;One station does all Doppler shift correction, their QSO partner receives and transmits on the sked frequency.&lt;/p&gt;&lt;p&gt;If the rig does not accept CAT QSY commands while transmitting a single correction is applied for the whole transmit period.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ένας σταθμός κάνει όλη τη διόρθωση της μετατόπισης Doppler· ο ανταποκριτής του QSO λαμβάνει και εκπέμπει στη συχνότητα sked.&lt;/p&gt;&lt;p&gt;Αν ο πομποδέκτης δεν δέχεται εντολές CAT QSY κατά την εκπομπή, εφαρμόζεται μία μόνο διόρθωση για ολόκληρη την περίοδο εκπομπής.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="58"/>
         <source>Full Doppler to DX Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Πλήρες Doppler προς το DX Grid</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="68"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Transmit takes place on sked frequency and receive frequency is  corrected for own echoes. &lt;/p&gt;&lt;p&gt;This mode can be used for calling CQ, or when using Echo mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Η εκπομπή γίνεται στη συχνότητα sked και η συχνότητα λήψης διορθώνεται για τις δικές σας ηχούς. &lt;/p&gt;&lt;p&gt;Αυτή η λειτουργία μπορεί να χρησιμοποιηθεί για κλήση CQ ή στη λειτουργία Echo.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="71"/>
         <source>Own Echo</source>
-        <translation type="unfinished"></translation>
+        <translation>Δική μου ηχώ</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="78"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Both stations correct for Doppler shift such that they would be heard on the moon at the sked frequency.&lt;/p&gt;&lt;p&gt;If the rig does not accept CAT QSY commands while transmitting a single correction is applied for the whole transmit period.&lt;/p&gt;&lt;p&gt;Use this option also for Echo mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Και οι δύο σταθμοί διορθώνουν τη μετατόπιση Doppler ώστε να ακούγονται στη Σελήνη στη συχνότητα sked.&lt;/p&gt;&lt;p&gt;Αν ο πομποδέκτης δεν δέχεται εντολές CAT QSY κατά την εκπομπή, εφαρμόζεται μία μόνο διόρθωση για ολόκληρη την περίοδο εκπομπής.&lt;/p&gt;&lt;p&gt;Χρησιμοποιήστε αυτή την επιλογή και για τη λειτουργία Echo.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="81"/>
         <source>Constant frequency on Moon</source>
-        <translation type="unfinished"></translation>
+        <translation>Σταθερή συχνότητα στη Σελήνη</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="91"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DX station announces their TX Freq, which is entered as the Sked Freq. Correction applied to RX and TX so you appear on the DX&apos;s station&apos;s own echo Freq.&lt;/p&gt;&lt;p&gt;If the rig does not accept CAT QSY commands while transmitting a single correction is applied for the whole transmit period.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ο σταθμός DX ανακοινώνει τη συχνότητα TX του, που καταχωρείται ως συχνότητα sked. Η διόρθωση εφαρμόζεται σε RX και TX ώστε να εμφανίζεστε στη συχνότητα της ηχούς του ίδιου του σταθμού DX.&lt;/p&gt;&lt;p&gt;Αν ο πομποδέκτης δεν δέχεται εντολές CAT QSY κατά την εκπομπή, εφαρμόζεται μία μόνο διόρθωση για ολόκληρη την περίοδο εκπομπής.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="94"/>
         <source>On DX Echo</source>
-        <translation type="unfinished"></translation>
+        <translation>Στην ηχώ του DX</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="104"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tune radio manually and select this mode to put your echo on the same frequency.&lt;/p&gt;&lt;p&gt;If the rig does not accept CAT QSY commands while transmitting a single correction is applied for the whole transmit period.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Συντονίστε τον πομποδέκτη χειροκίνητα και επιλέξτε αυτή τη λειτουργία για να βάλετε την ηχώ σας στην ίδια συχνότητα.&lt;/p&gt;&lt;p&gt;Αν ο πομποδέκτης δεν δέχεται εντολές CAT QSY κατά την εκπομπή, εφαρμόζεται μία μόνο διόρθωση για ολόκληρη την περίοδο εκπομπής.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="107"/>
         <source>Call DX</source>
-        <translation type="unfinished"></translation>
+        <translation>Κλήση DX</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="117"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;No Doppler shift correction is applied. This may be used when the QSO partner does full Doppler correction to your grid square.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Δεν εφαρμόζεται διόρθωση μετατόπισης Doppler. Μπορεί να χρησιμοποιηθεί όταν ο ανταποκριτής του QSO κάνει πλήρη διόρθωση Doppler προς το δικό σας τετράγωνο.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="120"/>
         <source>None</source>
-        <translation type="unfinished"></translation>
+        <translation>Κανένα</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="136"/>
         <source>Sked frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Συχνότητα sked</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="157"/>
         <source>Rx:</source>
-        <translation type="unfinished"></translation>
+        <translation>Rx:</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="177"/>
         <location filename="../widgets/astro.ui" line="214"/>
         <source>0</source>
-        <translation type="unfinished"></translation>
+        <translation>0</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="194"/>
         <source>Tx:</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx:</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="237"/>
         <source>  kHz</source>
-        <translation type="unfinished"></translation>
+        <translation>  kHz</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="259"/>
         <source>Set kHz</source>
-        <translation type="unfinished"></translation>
+        <translation>Ορισμός kHz</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="276"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tx shift relative to Rx sked frequency&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Μετατόπιση Tx σε σχέση με τη συχνότητα sked Rx&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="282"/>
         <source>  MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>  MHz</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="285"/>
         <source>Tx Shift  </source>
-        <translation type="unfinished"></translation>
+        <translation>Μετατόπιση Tx  </translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="316"/>
         <source>Enable</source>
-        <translation type="unfinished"></translation>
+        <translation>Ενεργοποίηση</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="334"/>
         <source>Echo Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Λειτουργία Echo</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="357"/>
         <source>  Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>  Hz</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="360"/>
         <source>RIT  </source>
-        <translation type="unfinished"></translation>
+        <translation>RIT  </translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="382"/>
         <source>Dither </source>
-        <translation type="unfinished"></translation>
+        <translation>Διασπορά </translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="405"/>
         <source>Ctl-Lock Sked Freq</source>
-        <translation type="unfinished"></translation>
+        <translation>Κλείδωμα συχν. sked με Ctrl</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="435"/>
         <source>Astro Data</source>
-        <translation type="unfinished"></translation>
+        <translation>Αστρονομικά</translation>
     </message>
     <message>
         <location filename="../widgets/astro.cpp" line="83"/>
         <source>Astronomical Data</source>
-        <translation type="unfinished"></translation>
+        <translation>Αστρονομικά δεδομένα</translation>
     </message>
 </context>
 <context>
@@ -327,32 +327,32 @@
     <message>
         <location filename="../models/Bands.cpp" line="148"/>
         <source>Band name</source>
-        <translation type="unfinished"></translation>
+        <translation>Όνομα μπάντας</translation>
     </message>
     <message>
         <location filename="../models/Bands.cpp" line="149"/>
         <source>Lower frequency limit</source>
-        <translation type="unfinished"></translation>
+        <translation>Κάτω όριο συχνότητας</translation>
     </message>
     <message>
         <location filename="../models/Bands.cpp" line="150"/>
         <source>Upper frequency limit</source>
-        <translation type="unfinished"></translation>
+        <translation>Άνω όριο συχνότητας</translation>
     </message>
     <message>
         <location filename="../models/Bands.cpp" line="212"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Μπάντα</translation>
     </message>
     <message>
         <location filename="../models/Bands.cpp" line="213"/>
         <source>Lower Limit</source>
-        <translation type="unfinished"></translation>
+        <translation>Κάτω όριο</translation>
     </message>
     <message>
         <location filename="../models/Bands.cpp" line="214"/>
         <source>Upper Limit</source>
-        <translation type="unfinished"></translation>
+        <translation>Άνω όριο</translation>
     </message>
 </context>
 <context>
@@ -360,12 +360,12 @@
     <message>
         <location filename="../widgets/about.ui" line="9"/>
         <source>About WSJT-X™</source>
-        <translation type="unfinished"></translation>
+        <translation>Σχετικά με το WSJT-X™</translation>
     </message>
     <message>
         <location filename="../widgets/about.ui" line="60"/>
         <source>OK</source>
-        <translation type="unfinished"></translation>
+        <translation>OK</translation>
     </message>
 </context>
 <context>
@@ -373,7 +373,7 @@
     <message>
         <location filename="../widgets/plotter.cpp" line="545"/>
         <source>Input interrupted</source>
-        <translation type="unfinished"></translation>
+        <translation>Η είσοδος διακόπηκε</translation>
     </message>
     <message>
         <location filename="../widgets/plotter.cpp" line="961"/>
@@ -386,37 +386,37 @@
     <message>
         <location filename="../models/CabrilloLog.cpp" line="93"/>
         <source>Freq(MHz)</source>
-        <translation type="unfinished"></translation>
+        <translation>Συχν. (MHz)</translation>
     </message>
     <message>
         <location filename="../models/CabrilloLog.cpp" line="94"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Λειτουργία</translation>
     </message>
     <message>
         <location filename="../models/CabrilloLog.cpp" line="95"/>
         <source>Date &amp; Time(UTC)</source>
-        <translation type="unfinished"></translation>
+        <translation>Ημερομηνία &amp; ώρα (UTC)</translation>
     </message>
     <message>
         <location filename="../models/CabrilloLog.cpp" line="96"/>
         <source>Call</source>
-        <translation type="unfinished"></translation>
+        <translation>Σήμα κλήσης</translation>
     </message>
     <message>
         <location filename="../models/CabrilloLog.cpp" line="97"/>
         <source>Sent</source>
-        <translation type="unfinished"></translation>
+        <translation>Στάλθηκε</translation>
     </message>
     <message>
         <location filename="../models/CabrilloLog.cpp" line="98"/>
         <source>Rcvd</source>
-        <translation type="unfinished"></translation>
+        <translation>Λήφθηκε</translation>
     </message>
     <message>
         <location filename="../models/CabrilloLog.cpp" line="99"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Μπάντα</translation>
     </message>
 </context>
 <context>
@@ -424,22 +424,22 @@
     <message>
         <location filename="../widgets/CabrilloLogWindow.ui" line="14"/>
         <source>Contest Log</source>
-        <translation type="unfinished"></translation>
+        <translation>Log contest</translation>
     </message>
     <message>
         <location filename="../widgets/CabrilloLogWindow.ui" line="20"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Right-click here for available actions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Κάντε δεξί κλικ εδώ για τις διαθέσιμες ενέργειες.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/CabrilloLogWindow.ui" line="23"/>
         <source>Right-click here for available actions.</source>
-        <translation type="unfinished"></translation>
+        <translation>Κάντε δεξί κλικ εδώ για τις διαθέσιμες ενέργειες.</translation>
     </message>
     <message>
         <location filename="../widgets/CabrilloLogWindow.ui" line="42"/>
         <source>0  QSOs</source>
-        <translation type="unfinished"></translation>
+        <translation>0  QSO</translation>
     </message>
 </context>
 <context>
@@ -499,35 +499,35 @@
         <location filename="../Network/Cloudlog.cpp" line="493"/>
         <location filename="../Network/Cloudlog.cpp" line="525"/>
         <source>QSO could not be sent to Cloudlog.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το QSO δεν στάλθηκε στο Cloudlog.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="505"/>
         <location filename="../Network/Cloudlog.cpp" line="534"/>
         <source>QSO upload was rejected by Cloudlog.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η αποστολή του QSO απορρίφθηκε από το Cloudlog.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="506"/>
         <location filename="../Network/Cloudlog.cpp" line="560"/>
         <source>HTTP status %1. Response was not JSON.</source>
-        <translation type="unfinished"></translation>
+        <translation>Κατάσταση HTTP %1. Η απάντηση δεν ήταν JSON.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="510"/>
         <source>Cloudlog returned an unexpected upload response.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το Cloudlog επέστρεψε μη αναμενόμενη απάντηση αποστολής.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="522"/>
         <source>Cloudlog reported upload status: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Το Cloudlog ανέφερε κατάσταση αποστολής: %1</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="532"/>
         <location filename="../Network/Cloudlog.cpp" line="570"/>
         <source>HTTP status %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Κατάσταση HTTP %1.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="548"/>
@@ -556,12 +556,12 @@
     <message>
         <location filename="../Network/Cloudlog.cpp" line="667"/>
         <source>Enter a Cloudlog or Wavelog URL.</source>
-        <translation type="unfinished"></translation>
+        <translation>Εισαγάγετε ένα URL Cloudlog ή Wavelog.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="668"/>
         <source>The connection check needs a base URL before it can contact the API.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ο έλεγχος σύνδεσης χρειάζεται ένα βασικό URL για να επικοινωνήσει με το API.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="772"/>
@@ -619,7 +619,7 @@
         <location filename="../Network/Cloudlog.cpp" line="1310"/>
         <location filename="../Network/Cloudlog.cpp" line="1335"/>
         <source>Connection check passed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ο έλεγχος σύνδεσης πέτυχε.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="917"/>
@@ -659,12 +659,12 @@
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1113"/>
         <source>Cloudlog or Wavelog authentication endpoint was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το σημείο πιστοποίησης (endpoint) του Cloudlog ή του Wavelog δεν βρέθηκε.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1114"/>
         <source>Tried /api/check_auth, /index.php/api/check_auth, and /index.php/api/auth.</source>
-        <translation type="unfinished"></translation>
+        <translation>Δοκιμάστηκαν τα /api/check_auth, /index.php/api/check_auth και /index.php/api/auth.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1133"/>
@@ -674,7 +674,7 @@
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1139"/>
         <source>API key is valid but read-only.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το κλειδί API είναι έγκυρο αλλά μόνο για ανάγνωση.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1140"/>
@@ -684,78 +684,78 @@
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1145"/>
         <source>API key is invalid.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το κλειδί API δεν είναι έγκυρο.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1151"/>
         <source>Authentication response was not usable.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η απάντηση πιστοποίησης δεν ήταν αξιοποιήσιμη.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1191"/>
         <source>Station profile response was not JSON.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η απάντηση για το προφίλ σταθμού δεν ήταν JSON.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1208"/>
         <source>Configured station profile was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το ρυθμισμένο προφίλ σταθμού δεν βρέθηκε.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1210"/>
         <source>No station profiles were returned by the server.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ο server δεν επέστρεψε κανένα προφίλ σταθμού.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1211"/>
         <source>Available station profiles: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Διαθέσιμα προφίλ σταθμού: %1</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1254"/>
         <source>Wavelog dry-run QSO endpoint was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το σημείο (endpoint) δοκιμαστικής αποστολής QSO του Wavelog δεν βρέθηκε.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1255"/>
         <source>Tried /api/qso/true and /index.php/api/qso/true after Wavelog was identified.</source>
-        <translation type="unfinished"></translation>
+        <translation>Δοκιμάστηκαν τα /api/qso/true και /index.php/api/qso/true αφού αναγνωρίστηκε το Wavelog.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1297"/>
         <source>Dry-run upload response was not usable.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η απάντηση της δοκιμαστικής αποστολής δεν ήταν αξιοποιήσιμη.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1311"/>
         <source>Writable API key, station profile, and dry-run QSO upload were validated.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το κλειδί API εγγραφής, το προφίλ σταθμού και η δοκιμαστική αποστολή QSO επικυρώθηκαν.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1319"/>
         <source>Dry-run QSO upload was rejected.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η δοκιμαστική αποστολή QSO απορρίφθηκε.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1320"/>
         <location filename="../Network/Cloudlog.cpp" line="1327"/>
         <source>The QSO dry-run upload was rejected.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η δοκιμαστική αποστολή του QSO απορρίφθηκε.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1326"/>
         <source>Dry-run QSO upload returned an unexpected response.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η δοκιμαστική αποστολή QSO επέστρεψε μη αναμενόμενη απάντηση.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1336"/>
         <source>Writable API key and station profile were validated. No safe dry-run QSO endpoint was identified, so no test QSO was uploaded.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το κλειδί API εγγραφής και το προφίλ σταθμού επικυρώθηκαν. Δεν βρέθηκε ασφαλές σημείο (endpoint) δοκιμαστικής αποστολής QSO, οπότε δεν ανέβηκε δοκιμαστικό QSO.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1355"/>
         <source>Network error while checking Cloudlog or Wavelog.</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα δικτύου κατά τον έλεγχο του Cloudlog ή του Wavelog.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1377"/>
@@ -765,12 +765,12 @@
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1395"/>
         <source>Cloudlog Error!</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα Cloudlog!</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1399"/>
         <source>Reason: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Αιτία: %1</translation>
     </message>
 </context>
 <context>
@@ -793,87 +793,87 @@
         <location filename="../widgets/colorhighlighting.ui" line="272"/>
         <location filename="../widgets/colorhighlighting.ui" line="285"/>
         <source>K1ABC</source>
-        <translation type="unfinished"></translation>
+        <translation>K1ABC</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="43"/>
         <source>CQ in message</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ στο μήνυμα</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="63"/>
         <source>My Call in message</source>
-        <translation type="unfinished"></translation>
+        <translation>Το σήμα μου στο μήνυμα</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="70"/>
         <source>Transmitted message</source>
-        <translation type="unfinished"></translation>
+        <translation>Μήνυμα που εκπέμφθηκε</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="90"/>
         <source>New DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>Νέο DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="97"/>
         <source>New Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Νέο τετράγωνο</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="104"/>
         <source>New DXCC on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Νέο DXCC στη μπάντα</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="150"/>
         <source>New Call</source>
-        <translation type="unfinished"></translation>
+        <translation>Νέο σήμα κλήσης</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="157"/>
         <source>New Grid on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Νέο τετράγωνο στη μπάντα</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="203"/>
         <source>New Call on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Νέο σήμα κλήσης στη μπάντα</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="210"/>
         <source>Uploads to LotW</source>
-        <translation type="unfinished"></translation>
+        <translation>Ανεβάζει στο LoTW</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="295"/>
         <source>New Continent</source>
-        <translation type="unfinished"></translation>
+        <translation>Νέα ήπειρος</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="302"/>
         <source>New Continent on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Νέα ήπειρος στη μπάντα</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="309"/>
         <source>New CQ Zone</source>
-        <translation type="unfinished"></translation>
+        <translation>Νέα ζώνη CQ</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="316"/>
         <source>New CQ Zone on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Νέα ζώνη CQ στη μπάντα</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="323"/>
         <source>New ITU Zone</source>
-        <translation type="unfinished"></translation>
+        <translation>Νέα ζώνη ITU</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="330"/>
         <source>New ITU Zone on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Νέα ζώνη ITU στη μπάντα</translation>
     </message>
 </context>
 <context>
@@ -927,13 +927,13 @@
         <location filename="../Configuration.cpp" line="3623"/>
         <location filename="../Configuration.cpp" line="3661"/>
         <source>&amp;Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Διαγραφή</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2760"/>
         <location filename="../Configuration.cpp" line="3665"/>
         <source>&amp;Insert ...</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Εισαγωγή ...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2829"/>
@@ -944,7 +944,7 @@
     <message>
         <location filename="../Configuration.cpp" line="2830"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tries the serial ports, speeds, handshake and RTS line until the radio answers, then proposes the settings that work.&lt;/p&gt;&lt;p&gt;The radio must be on and connected. It never transmits.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Δοκιμάζει τις σειριακές θύρες, ταχύτητες, handshake και τη γραμμή RTS μέχρι να απαντήσει το ραδιόφωνο, και μετά προτείνει τις ρυθμίσεις που λειτουργούν.&lt;/p&gt;&lt;p&gt;Το ραδιόφωνο πρέπει να είναι αναμμένο και συνδεδεμένο. Δεν εκπέμπει ποτέ.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2857"/>
@@ -959,162 +959,162 @@
     <message>
         <location filename="../Configuration.cpp" line="2954"/>
         <source>Wanted territory %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Ζητούμενη επικράτεια %1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2968"/>
         <source>Blacklist keyword %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Λέξη-κλειδί μαύρης λίστας %1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2982"/>
         <source>Whitelist keyword %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Λέξη-κλειδί λευκής λίστας %1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2996"/>
         <source>Always pass keyword %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Πάντα αποδεκτή λέξη-κλειδί %1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2998"/>
         <source>CAT control port</source>
-        <translation type="unfinished"></translation>
+        <translation>Θύρα ελέγχου CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2999"/>
         <source>CAT baud rate</source>
-        <translation type="unfinished"></translation>
+        <translation>Ταχύτητα baud CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3000"/>
         <source>Default CAT data bits</source>
-        <translation type="unfinished"></translation>
+        <translation>Προεπιλεγμένα bit δεδομένων CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3001"/>
         <source>Seven CAT data bits</source>
-        <translation type="unfinished"></translation>
+        <translation>Επτά bit δεδομένων CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3002"/>
         <source>Eight CAT data bits</source>
-        <translation type="unfinished"></translation>
+        <translation>Οκτώ bit δεδομένων CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3003"/>
         <source>Default CAT stop bits</source>
-        <translation type="unfinished"></translation>
+        <translation>Προεπιλεγμένα bit στοπ CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3004"/>
         <source>One CAT stop bit</source>
-        <translation type="unfinished"></translation>
+        <translation>Ένα bit στοπ CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3005"/>
         <source>Two CAT stop bits</source>
-        <translation type="unfinished"></translation>
+        <translation>Δύο bit στοπ CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3006"/>
         <source>Default CAT handshake</source>
-        <translation type="unfinished"></translation>
+        <translation>Προεπιλεγμένο handshake CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3007"/>
         <source>No CAT handshake</source>
-        <translation type="unfinished"></translation>
+        <translation>Χωρίς handshake CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3008"/>
         <source>XON/XOFF CAT handshake</source>
-        <translation type="unfinished"></translation>
+        <translation>Handshake CAT XON/XOFF</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3009"/>
         <source>Hardware CAT handshake</source>
-        <translation type="unfinished"></translation>
+        <translation>Handshake CAT υλικού (hardware)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3010"/>
         <source>Force DTR control line</source>
-        <translation type="unfinished"></translation>
+        <translation>Εξαναγκασμός γραμμής ελέγχου DTR</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3011"/>
         <source>Force RTS control line</source>
-        <translation type="unfinished"></translation>
+        <translation>Εξαναγκασμός γραμμής ελέγχου RTS</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3012"/>
         <source>VOX PTT method</source>
-        <translation type="unfinished"></translation>
+        <translation>Μέθοδος PTT μέσω VOX</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3013"/>
         <source>DTR PTT method</source>
-        <translation type="unfinished"></translation>
+        <translation>Μέθοδος PTT μέσω DTR</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3014"/>
         <source>CAT PTT method</source>
-        <translation type="unfinished"></translation>
+        <translation>Μέθοδος PTT μέσω CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3015"/>
         <source>RTS PTT method</source>
-        <translation type="unfinished"></translation>
+        <translation>Μέθοδος PTT μέσω RTS</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3016"/>
         <source>PTT control port</source>
-        <translation type="unfinished"></translation>
+        <translation>Θύρα ελέγχου PTT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3017"/>
         <source>Rear or data transmit audio source</source>
-        <translation type="unfinished"></translation>
+        <translation>Πηγή ήχου εκπομπής: πίσω ή δεδομένων</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3018"/>
         <source>Front or mic transmit audio source</source>
-        <translation type="unfinished"></translation>
+        <translation>Πηγή ήχου εκπομπής: μπροστινή ή μικρόφωνο</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3019"/>
         <source>No radio mode control</source>
-        <translation type="unfinished"></translation>
+        <translation>Χωρίς έλεγχο λειτουργίας ραδιοφώνου</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3020"/>
         <source>USB radio mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Λειτουργία ραδιοφώνου USB</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3021"/>
         <source>Data or packet radio mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Λειτουργία δεδομένων ή packet του ραδιοφώνου</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3022"/>
         <source>No split operation</source>
-        <translation type="unfinished"></translation>
+        <translation>Χωρίς λειτουργία split</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3023"/>
         <source>Rig split operation</source>
-        <translation type="unfinished"></translation>
+        <translation>Split από τον πομποδέκτη</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3024"/>
         <source>Fake It split operation</source>
-        <translation type="unfinished"></translation>
+        <translation>Λειτουργία split "Fake It"</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3025"/>
         <source>CAT poll interval</source>
-        <translation type="unfinished"></translation>
+        <translation>Διάστημα ανάγνωσης CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3026"/>
@@ -1139,17 +1139,17 @@
     <message>
         <location filename="../Configuration.cpp" line="3030"/>
         <source>Frequency calibration slope</source>
-        <translation type="unfinished"></translation>
+        <translation>Κλίση βαθμονόμησης συχνότητας</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3031"/>
         <source>Frequency calibration intercept</source>
-        <translation type="unfinished"></translation>
+        <translation>Σημείο τομής βαθμονόμησης συχνότητας</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3032"/>
         <source>Working frequencies table</source>
-        <translation type="unfinished"></translation>
+        <translation>Πίνακας συχνοτήτων εργασίας</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3038"/>
@@ -1164,77 +1164,77 @@
     <message>
         <location filename="../Configuration.cpp" line="3049"/>
         <source>Station information table</source>
-        <translation type="unfinished"></translation>
+        <translation>Πίνακας πληροφοριών σταθμού</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3050"/>
         <source>Decode highlighting rules</source>
-        <translation type="unfinished"></translation>
+        <translation>Κανόνες επισήμανσης αποκωδικοποιήσεων</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3051"/>
         <source>Highlighting rules and priorities for decoded messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>Κανόνες επισήμανσης και προτεραιότητες για τα αποκωδικοποιημένα μηνύματα.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3052"/>
         <source>Decode highlighting actions</source>
-        <translation type="unfinished"></translation>
+        <translation>Ενέργειες επισήμανσης αποκωδικοποιήσεων</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3054"/>
         <source>Change colors or restore Default 1 colors and enabled state for the selected highlighting rule.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αλλαγή χρωμάτων ή επαναφορά των χρωμάτων και της κατάστασης ενεργοποίησης του Προεπιλογή 1 για τον επιλεγμένο κανόνα επισήμανσης.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3055"/>
         <source>Move selected highlighting rule up</source>
-        <translation type="unfinished"></translation>
+        <translation>Μετακίνηση του επιλεγμένου κανόνα επισήμανσης πάνω</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3056"/>
         <source>Move the selected highlighting rule earlier in priority order.</source>
-        <translation type="unfinished"></translation>
+        <translation>Μετακινεί τον επιλεγμένο κανόνα επισήμανσης νωρίτερα στη σειρά προτεραιότητας.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3057"/>
         <source>Move selected highlighting rule down</source>
-        <translation type="unfinished"></translation>
+        <translation>Μετακίνηση του επιλεγμένου κανόνα επισήμανσης κάτω</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3058"/>
         <source>Move the selected highlighting rule later in priority order.</source>
-        <translation type="unfinished"></translation>
+        <translation>Μετακινεί τον επιλεγμένο κανόνα επισήμανσης αργότερα στη σειρά προτεραιότητας.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3059"/>
         <source>Decode highlighting color presets</source>
-        <translation type="unfinished"></translation>
+        <translation>Προεπιλογές χρωμάτων επισήμανσης αποκωδικοποιήσεων</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3060"/>
         <source>Apply colors to all decode highlighting rules without changing which rules are enabled or their priority.</source>
-        <translation type="unfinished"></translation>
+        <translation>Εφαρμογή χρωμάτων σε όλους τους κανόνες επισήμανσης αποκωδικοποιήσεων χωρίς αλλαγή του ποιοι κανόνες είναι ενεργοί ή της προτεραιότητάς τους.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3061"/>
         <source>Reset decode highlighting</source>
-        <translation type="unfinished"></translation>
+        <translation>Επαναφορά επισήμανσης αποκωδικοποιήσεων</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3062"/>
         <source>Restore colors, enabled rules, and priority order to a complete default configuration.</source>
-        <translation type="unfinished"></translation>
+        <translation>Επαναφέρει χρώματα, ενεργούς κανόνες και σειρά προτεραιότητας σε μια πλήρη προεπιλεγμένη διαμόρφωση.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3063"/>
         <source>Orange highlight callsigns and grids</source>
-        <translation type="unfinished"></translation>
+        <translation>Πορτοκαλί επισήμανση σημάτων κλήσης και τετραγώνων</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3064"/>
         <source>Blue highlight callsigns and grids</source>
-        <translation type="unfinished"></translation>
+        <translation>Μπλε επισήμανση σημάτων κλήσης και τετραγώνων</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3065"/>
@@ -1254,22 +1254,22 @@
     <message>
         <location filename="../Configuration.cpp" line="3405"/>
         <source>Failed to create save directory</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποτυχία δημιουργίας του φακέλου αποθήκευσης</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3406"/>
         <source>path: &quot;%1%</source>
-        <translation type="unfinished"></translation>
+        <translation>διαδρομή: "%1%</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3417"/>
         <source>Failed to create samples directory</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποτυχία δημιουργίας του φακέλου δειγμάτων</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3418"/>
         <source>path: &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>διαδρομή: "%1"</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3669"/>
@@ -1279,22 +1279,22 @@
     <message>
         <location filename="../Configuration.cpp" line="3674"/>
         <source>&amp;Load ...</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Φόρτωση ...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3678"/>
         <source>&amp;Save as ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποθήκευση &amp;ως ...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3682"/>
         <source>&amp;Merge ...</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Συγχώνευση ...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3686"/>
         <source>&amp;Reset</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Επαναφορά</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3707"/>
@@ -1359,7 +1359,7 @@
     <message>
         <location filename="../Configuration.cpp" line="3832"/>
         <source>Small screen: slimmer buttons and fields, default font MS Shell Dlg 2 at 10 pt. Takes effect at the next start.</source>
-        <translation type="unfinished"></translation>
+        <translation>Μικρή οθόνη: λεπτότερα κουμπιά και πεδία, προεπιλεγμένη γραμματοσειρά MS Shell Dlg 2 στα 10 pt. Ισχύει από την επόμενη εκκίνηση.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3833"/>
@@ -1375,7 +1375,7 @@
     <message>
         <location filename="../Configuration.cpp" line="3845"/>
         <source>FT8/FT4/FT2 auto-sequence: after this many transmissions of the same message without an answer, stop transmitting, or go back to CQ if &quot;then CQ&quot; is ticked (0 = never; the watchdog still applies). Only with Auto Seq on; not used with Multi Answer and the special activities (Fox/Hound, contests).</source>
-        <translation type="unfinished"></translation>
+        <translation>Αυτόματη ακολουθία FT8/FT4/FT2: μετά από τόσες εκπομπές του ίδιου μηνύματος χωρίς απάντηση, σταματά η εκπομπή, ή γίνεται επιστροφή στο CQ αν είναι επιλεγμένο το "μετά CQ" (0 = ποτέ· το watchdog εξακολουθεί να ισχύει). Μόνο με ενεργό το Auto Seq· δεν χρησιμοποιείται με το Multi Answer και τις ειδικές δραστηριότητες (Fox/Hound, contest).</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3846"/>
@@ -1390,7 +1390,7 @@
     <message>
         <location filename="../Configuration.cpp" line="3854"/>
         <source>Ticked: after the repeats without an answer NBMODES clears the DX and calls CQ. Not ticked (default): it stops transmitting (Enable TX off), the DX call stays.</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλεγμένο: μετά τις επαναλήψεις χωρίς απάντηση το NBMODES καθαρίζει το DX και καλεί CQ. Μη επιλεγμένο (προεπιλογή): σταματά την εκπομπή (Ενεργοποίηση TX ανενεργή) και το σήμα κλήσης του DX παραμένει.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3863"/>
@@ -1400,7 +1400,7 @@
     <message>
         <location filename="../Configuration.cpp" line="3865"/>
         <source>Meteor scatter random QSO (MSK144, FSK441, JTMS, ISCAT, JT6M): with Auto on, after this many minutes without a ping from the station you are calling, go back to CQ (0 = never).</source>
-        <translation type="unfinished"></translation>
+        <translation>Τυχαίο QSO meteor scatter (MSK144, FSK441, JTMS, ISCAT, JT6M): με ενεργό το Auto, μετά από τόσα λεπτά χωρίς ping από τον σταθμό που καλείτε, γίνεται επιστροφή στο CQ (0 = ποτέ).</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3866"/>
@@ -1415,7 +1415,7 @@
     <message>
         <location filename="../Configuration.cpp" line="3886"/>
         <source>Calls whose last LoTW upload is older than this date are not counted as LoTW users (the days field is ignored)</source>
-        <translation type="unfinished"></translation>
+        <translation>Σήματα κλήσης των οποίων η τελευταία αποστολή στο LoTW είναι παλαιότερη από αυτή την ημερομηνία δεν μετράνε ως χρήστες LoTW (το πεδίο των ημερών αγνοείται)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3900"/>
@@ -1430,7 +1430,7 @@
     <message>
         <location filename="../Configuration.cpp" line="3903"/>
         <source>Worked before counts only the contacts made with My Call (ADIF STATION_CALLSIGN or OPERATOR); contacts without these fields still count</source>
-        <translation type="unfinished"></translation>
+        <translation>Το «έχουν εργαστεί πριν» μετρά μόνο τις επαφές που έγιναν με το My Call (ADIF STATION_CALLSIGN ή OPERATOR)· οι επαφές χωρίς αυτά τα πεδία μετράνε κανονικά</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3906"/>
@@ -1480,12 +1480,12 @@
     <message>
         <location filename="../Configuration.cpp" line="4030"/>
         <source>Default 1 colors (original)</source>
-        <translation type="unfinished"></translation>
+        <translation>Χρώματα Προεπιλογής 1 (αρχικά)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4034"/>
         <source>Default 2 colors (alternative)</source>
-        <translation type="unfinished"></translation>
+        <translation>Χρώματα Προεπιλογής 2 (εναλλακτικά)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4039"/>
@@ -1500,62 +1500,62 @@
     <message>
         <location filename="../Configuration.cpp" line="4046"/>
         <source>Red/green color-vision friendly</source>
-        <translation type="unfinished"></translation>
+        <translation>Φιλικό για αχρωματοψία κόκκινου/πράσινου</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4050"/>
         <source>Blue/yellow color-vision friendly</source>
-        <translation type="unfinished"></translation>
+        <translation>Φιλικό για αχρωματοψία μπλε/κίτρινου</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4054"/>
         <source>High contrast</source>
-        <translation type="unfinished"></translation>
+        <translation>Υψηλή αντίθεση</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4059"/>
         <source>Dark shack</source>
-        <translation type="unfinished"></translation>
+        <translation>Σκοτεινός σταθμός</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4063"/>
         <source>Solarized</source>
-        <translation type="unfinished"></translation>
+        <translation>Solarized</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4067"/>
         <source>Monochrome</source>
-        <translation type="unfinished"></translation>
+        <translation>Μονόχρωμο</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4074"/>
         <source>Default 1</source>
-        <translation type="unfinished"></translation>
+        <translation>Προεπιλογή 1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4076"/>
         <source>Reset all decode highlighting and priorities to Default 1 values</source>
-        <translation type="unfinished"></translation>
+        <translation>Επαναφορά όλης της επισήμανσης αποκωδικοποιήσεων και των προτεραιοτήτων στις τιμές της Προεπιλογής 1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4079"/>
         <source>Default 2</source>
-        <translation type="unfinished"></translation>
+        <translation>Προεπιλογή 2</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4081"/>
         <source>Reset all decode highlighting and priorities to Default 2 values</source>
-        <translation type="unfinished"></translation>
+        <translation>Επαναφορά όλης της επισήμανσης αποκωδικοποιήσεων και των προτεραιοτήτων στις τιμές της Προεπιλογής 2</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5239"/>
         <source>Serial Port:</source>
-        <translation type="unfinished"></translation>
+        <translation>Σειριακή θύρα:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5240"/>
         <source>Serial port used for CAT control</source>
-        <translation type="unfinished"></translation>
+        <translation>Σειριακή θύρα για τον έλεγχο CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5248"/>
@@ -1569,12 +1569,16 @@ Empty = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Add #2 to use the second receiver (e.g. localhost:40001#2).
 TCI-client1 and TCI-client2 each remember their own address.</source>
-        <translation type="unfinished"></translation>
+        <translation>Διεύθυνση και θύρα του server TCI για αυτή τη διαμόρφωση.
+Κενό = localhost:40001.
+ExpertSDR3 / SunSDR: θύρα 40001· Thetis: θύρα 50001.
+Προσθέστε #2 για να χρησιμοποιήσετε τον δεύτερο δέκτη (π.χ. localhost:40001#2).
+Τα TCI-client1 και TCI-client2 θυμούνται το καθένα τη δική του διεύθυνση.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5256"/>
         <source>Network Server:</source>
-        <translation type="unfinished"></translation>
+        <translation>Server δικτύου:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5257"/>
@@ -1584,12 +1588,17 @@ Formats:
 	hostname:port
 	IPv4-address:port
 	[IPv6-address]:port</source>
-        <translation type="unfinished"></translation>
+        <translation>Προαιρετικό όνομα κεντρικού υπολογιστή και θύρα της υπηρεσίας δικτύου.
+Αφήστε κενό για μια λογική προεπιλογή σε αυτόν τον υπολογιστή.
+Μορφές:
+	hostname:port
+	IPv4-address:port
+	[IPv6-address]:port</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5269"/>
         <source>USB Device:</source>
-        <translation type="unfinished"></translation>
+        <translation>Συσκευή USB:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5270"/>
@@ -1597,7 +1606,10 @@ Formats:
 Leave blank for a sensible default for the rig.
 Format:
 	[VID[:PID[:VENDOR[:PRODUCT]]]]</source>
-        <translation type="unfinished"></translation>
+        <translation>Προαιρετική αναγνώριση συσκευής.
+Αφήστε κενό για μια λογική προεπιλογή για τον πομποδέκτη.
+Μορφή:
+	[VID[:PID[:VENDOR[:PRODUCT]]]]</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5503"/>
@@ -1623,22 +1635,22 @@ Format:
         <location filename="../Configuration.cpp" line="5536"/>
         <location filename="../Configuration.cpp" line="5544"/>
         <source>Invalid audio input device</source>
-        <translation type="unfinished"></translation>
+        <translation>Μη έγκυρη συσκευή εισόδου ήχου</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5552"/>
         <source>Invalid audio output device</source>
-        <translation type="unfinished"></translation>
+        <translation>Μη έγκυρη συσκευή εξόδου ήχου</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5559"/>
         <source>Invalid PTT method</source>
-        <translation type="unfinished"></translation>
+        <translation>Μη έγκυρη μέθοδος PTT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5566"/>
         <source>Invalid PTT port</source>
-        <translation type="unfinished"></translation>
+        <translation>Μη έγκυρη θύρα PTT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5573"/>
@@ -1654,22 +1666,22 @@ Format:
         <location filename="../Configuration.cpp" line="5583"/>
         <location filename="../Configuration.cpp" line="5592"/>
         <source>Invalid Contest Exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>Μη έγκυρη ανταλλαγή contest</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5584"/>
         <source>You must input a valid ARRL Field Day exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>Πρέπει να εισαγάγετε μια έγκυρη ανταλλαγή ARRL Field Day</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5593"/>
         <source>You must input a valid ARRL RTTY Roundup exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>Πρέπει να εισαγάγετε μια έγκυρη ανταλλαγή ARRL RTTY Roundup</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5600"/>
         <source>Pending DNS lookup, please try again later</source>
-        <translation type="unfinished"></translation>
+        <translation>Εκκρεμεί αναζήτηση DNS, δοκιμάστε ξανά αργότερα</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5661"/>
@@ -1705,7 +1717,9 @@ The PTT port %1 is not tried, so the radio cannot transmit.</source>
         <source>Ports to try: %1.
 
 Opening a serial port can move its RTS and DTR lines for an instant: if one of these ports keys a radio (for example a second USB port of the radio set for PTT), the radio could transmit for a moment. If in doubt, turn the power down or connect a dummy load first.%2</source>
-        <translation type="unfinished"></translation>
+        <translation>Θύρες προς δοκιμή: %1.
+
+Το άνοιγμα μιας σειριακής θύρας μπορεί να κινήσει στιγμιαία τις γραμμές RTS και DTR: αν μία από αυτές τις θύρες ενεργοποιεί την εκπομπή ενός ραδιοφώνου (για παράδειγμα μια δεύτερη θύρα USB του ραδιοφώνου ρυθμισμένη για PTT), το ραδιόφωνο μπορεί να εκπέμψει για μια στιγμή. Αν έχετε αμφιβολίες, μειώστε πρώτα την ισχύ ή συνδέστε ένα ψευδοφορτίο.%2</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5735"/>
@@ -1715,7 +1729,7 @@ Opening a serial port can move its RTS and DTR lines for an instant: if one of t
     <message>
         <location filename="../Configuration.cpp" line="5736"/>
         <source>Up to %1 combinations of speed, handshake and RTS will be tried on %2 (at most a few minutes; you can stop at any time). The radio must be on and connected, and no other program may use its port. Radio control stays closed during the search. Nothing is transmitted.%3</source>
-        <translation type="unfinished"></translation>
+        <translation>Θα δοκιμαστούν έως %1 συνδυασμοί ταχύτητας, handshake και RTS στο %2 (το πολύ λίγα λεπτά· μπορείτε να σταματήσετε οποιαδήποτε στιγμή). Το ραδιόφωνο πρέπει να είναι αναμμένο και συνδεδεμένο, και κανένα άλλο πρόγραμμα δεν πρέπει να χρησιμοποιεί τη θύρα του. Ο έλεγχος του ραδιοφώνου μένει κλειστός κατά την αναζήτηση. Δεν εκπέμπεται τίποτα.%3</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5765"/>
@@ -1765,12 +1779,14 @@ Apply them?</source>
         <source>Windows refuses to open %1: another program is using it (or an earlier copy of this program did not release it). Close the other program, or restart the PC, and try again.
 
 </source>
-        <translation type="unfinished"></translation>
+        <translation>Τα Windows αρνούνται να ανοίξουν το %1: το χρησιμοποιεί άλλο πρόγραμμα (ή ένα προηγούμενο αντίγραφο αυτού του προγράμματος δεν το αποδέσμευσε). Κλείστε το άλλο πρόγραμμα ή επανεκκινήστε τον υπολογιστή και δοκιμάστε ξανά.
+
+</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5874"/>
         <source>Check on the radio: CAT speed (e.g. CAT RATE), CAT RTS (set it OFF), CAT time-out, that the USB cable is the radio&apos;s own and the radio is on. Then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ελέγξτε στο ραδιόφωνο: ταχύτητα CAT (π.χ. CAT RATE), CAT RTS (βάλτε το OFF), CAT time-out, ότι το καλώδιο USB είναι αυτό του ραδιοφώνου και ότι το ραδιόφωνο είναι αναμμένο. Μετά δοκιμάστε ξανά.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5876"/>
@@ -1780,17 +1796,17 @@ Apply them?</source>
     <message>
         <location filename="../Configuration.cpp" line="6578"/>
         <source>Color Preset Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα προεπιλογής χρωμάτων</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6579"/>
         <source>The selected color preset could not be applied. Reset decode highlighting to a default configuration and try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Δεν ήταν δυνατή η εφαρμογή της επιλεγμένης προεπιλογής χρωμάτων. Επαναφέρετε την επισήμανση αποκωδικοποιήσεων σε μια προεπιλεγμένη διαμόρφωση και δοκιμάστε ξανά.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6587"/>
         <source>Reset Decode Highlighting</source>
-        <translation type="unfinished"></translation>
+        <translation>Επαναφορά επισήμανσης αποκωδικοποιήσεων</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6607"/>
@@ -1800,7 +1816,7 @@ Apply them?</source>
     <message>
         <location filename="../Configuration.cpp" line="6616"/>
         <source>The WSJT-X log receives new QSOs. Additional ADIF sources supply read-only worked-before history; contacts are not copied into the WSJT-X log. Aliases of the primary log refer to the same writable file. Source and log file changes take effect after Settings OK.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το log του WSJT-X δέχεται τα νέα QSO. Οι πρόσθετες πηγές ADIF δίνουν ιστορικό όσων έχουν εργαστεί μόνο για ανάγνωση· οι επαφές δεν αντιγράφονται στο log του WSJT-X. Τα ψευδώνυμα του κύριου log αναφέρονται στο ίδιο εγγράψιμο αρχείο. Οι αλλαγές πηγών και αρχείου log ισχύουν μετά το OK στις Ρυθμίσεις.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6623"/>
@@ -1846,7 +1862,7 @@ Apply them?</source>
     <message>
         <location filename="../Configuration.cpp" line="6658"/>
         <source>Choose the file that receives new QSOs. To share one log between WSJT-X instances, choose the same file in each. Appends use a lock file next to it, so that folder must be writable.</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλέξτε το αρχείο που δέχεται τα νέα QSO. Για να μοιράζονται ένα log πολλά στιγμιότυπα του WSJT-X, επιλέξτε το ίδιο αρχείο σε καθένα. Οι προσθήκες χρησιμοποιούν ένα αρχείο κλειδώματος δίπλα του, οπότε ο φάκελος πρέπει να είναι εγγράψιμος.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6660"/>
@@ -1876,7 +1892,7 @@ Apply them?</source>
     <message>
         <location filename="../Configuration.cpp" line="6680"/>
         <source>File</source>
-        <translation type="unfinished"></translation>
+        <translation>Αρχείο</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6683"/>
@@ -1911,7 +1927,7 @@ Apply them?</source>
     <message>
         <location filename="../Configuration.cpp" line="6736"/>
         <source>All .adi and .adif files in added folders are used for worked-before history. New files in added folders are included at startup, when you rescan, or when another change triggers a reload.</source>
-        <translation type="unfinished"></translation>
+        <translation>Όλα τα αρχεία .adi και .adif στους φακέλους που προστέθηκαν χρησιμοποιούνται για το ιστορικό όσων έχουν εργαστεί. Νέα αρχεία στους φακέλους αυτούς συμπεριλαμβάνονται κατά την εκκίνηση, όταν κάνετε επανανάγνωση ή όταν κάποια άλλη αλλαγή προκαλέσει επαναφόρτωση.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6740"/>
@@ -2008,62 +2024,66 @@ Apply them?</source>
     <message>
         <location filename="../Configuration.cpp" line="6879"/>
         <source>The previous log is no longer read for worked-before status unless you add it as a history source.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το προηγούμενο log δεν διαβάζεται πια για την κατάσταση «έχουν εργαστεί πριν», εκτός αν το προσθέσετε ως πηγή ιστορικού.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6945"/>
         <source>Error Loading CTY.DAT</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα φόρτωσης του CTY.DAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6998"/>
         <source>Error Loading CALL3.TXT file</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα φόρτωσης του αρχείου CALL3.TXT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7059"/>
         <source>WSJT-X Decoded Text Font Chooser</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλογή γραμματοσειράς αποκωδικοποιημένου κειμένου WSJT-X</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7096"/>
         <location filename="../Configuration.cpp" line="7153"/>
         <source>Hamlib update only available on Windows.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η ενημέρωση του Hamlib είναι διαθέσιμη μόνο στα Windows.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7103"/>
         <source>Error Loading libhamlib-4.dll</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα φόρτωσης του libhamlib-4.dll</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7126"/>
         <source>Hamlib Update successful 
 
 New Hamlib will be used after restart</source>
-        <translation type="unfinished"></translation>
+        <translation>Η ενημέρωση του Hamlib πέτυχε 
+
+Το νέο Hamlib θα χρησιμοποιηθεί μετά την επανεκκίνηση</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7145"/>
         <source>Hamlib successfully reverted 
 
 Reverted Hamlib will be used after restart</source>
-        <translation type="unfinished"></translation>
+        <translation>Το Hamlib επανήλθε με επιτυχία 
+
+Το προηγούμενο Hamlib θα χρησιμοποιηθεί μετά την επανεκκίνηση</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7150"/>
         <source>No Hamlib update found that could be reverted</source>
-        <translation type="unfinished"></translation>
+        <translation>Δεν βρέθηκε ενημέρωση Hamlib που να μπορεί να αναιρεθεί</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7389"/>
         <source>Cannot test PTT while TX inhibit is active</source>
-        <translation type="unfinished"></translation>
+        <translation>Δεν είναι δυνατή η δοκιμή PTT όσο είναι ενεργή η απαγόρευση TX</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7390"/>
         <source>Wait for the current inhibit hold to clear before testing changed radio settings or changing PTT state.</source>
-        <translation type="unfinished"></translation>
+        <translation>Περιμένετε να λήξει η τρέχουσα απαγόρευση πριν δοκιμάσετε αλλαγμένες ρυθμίσεις ραδιοφώνου ή αλλάξετε την κατάσταση PTT.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7405"/>
@@ -2073,7 +2093,7 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="7408"/>
         <source>Cannot prepare the radio mode for the PTT test. Check CAT and wait for transmit activity to stop, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Δεν είναι δυνατή η προετοιμασία της λειτουργίας ραδιοφώνου για τη δοκιμή PTT. Ελέγξτε το CAT και περιμένετε να σταματήσει η εκπομπή, και μετά δοκιμάστε ξανά.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7421"/>
@@ -2083,12 +2103,12 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="7421"/>
         <source>Test PTT</source>
-        <translation type="unfinished"></translation>
+        <translation>Δοκιμή PTT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7443"/>
         <source>The radio mode could not be confirmed. Check the radio mode and CAT settings, then try Test PTT again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Δεν ήταν δυνατή η επιβεβαίωση της λειτουργίας ραδιοφώνου. Ελέγξτε τη λειτουργία του ραδιοφώνου και τις ρυθμίσεις CAT, και μετά δοκιμάστε ξανά τη Δοκιμή PTT.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7452"/>
@@ -2103,7 +2123,7 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="7560"/>
         <source>Centre of the My Grid locator; enter precise coordinates for more accurate astronomical calculations.</source>
-        <translation type="unfinished"></translation>
+        <translation>Κέντρο του locator του My Grid· εισαγάγετε ακριβείς συντεταγμένες για ακριβέστερους αστρονομικούς υπολογισμούς.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7561"/>
@@ -2123,29 +2143,29 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="7926"/>
         <source>Load Working Frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>Φόρτωση συχνοτήτων εργασίας</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7926"/>
         <location filename="../Configuration.cpp" line="7946"/>
         <location filename="../Configuration.cpp" line="8047"/>
         <source>Frequency files (*.qrg *.qrg.json);;All files (*.*)</source>
-        <translation type="unfinished"></translation>
+        <translation>Αρχεία συχνοτήτων (*.qrg *.qrg.json);;Όλα τα αρχεία (*.*)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7933"/>
         <source>Replace Working Frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>Αντικατάσταση συχνοτήτων εργασίας</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7934"/>
         <source>Are you sure you want to discard your current working frequencies and replace them with the loaded ones?</source>
-        <translation type="unfinished"></translation>
+        <translation>Θέλετε σίγουρα να απορρίψετε τις τρέχουσες συχνότητες εργασίας και να τις αντικαταστήσετε με αυτές που φορτώθηκαν;</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7946"/>
         <source>Merge Working Frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>Συγχώνευση συχνοτήτων εργασίας</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7973"/>
@@ -2187,59 +2207,59 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="7998"/>
         <source>Error reading frequency file</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα ανάγνωσης του αρχείου συχνοτήτων</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8007"/>
         <location filename="../Configuration.cpp" line="8016"/>
         <location filename="../Configuration.cpp" line="8038"/>
         <source>Not a valid frequencies file</source>
-        <translation type="unfinished"></translation>
+        <translation>Δεν είναι έγκυρο αρχείο συχνοτήτων</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8007"/>
         <source>Incorrect file magic</source>
-        <translation type="unfinished"></translation>
+        <translation>Λανθασμένο αναγνωριστικό αρχείου</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8016"/>
         <source>Version is too new</source>
-        <translation type="unfinished"></translation>
+        <translation>Η έκδοση είναι πολύ νέα</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8038"/>
         <source>Contents corrupt</source>
-        <translation type="unfinished"></translation>
+        <translation>Κατεστραμμένα περιεχόμενα</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8047"/>
         <source>Save Working Frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποθήκευση συχνοτήτων εργασίας</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8060"/>
         <source>Only Save Selected  Working Frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποθήκευση μόνο των επιλεγμένων  συχνοτήτων εργασίας</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8061"/>
         <source>Are you sure you want to save only the working frequencies that are currently selected? Click No to save all.</source>
-        <translation type="unfinished"></translation>
+        <translation>Θέλετε σίγουρα να αποθηκεύσετε μόνο τις συχνότητες εργασίας που είναι επιλεγμένες; Πατήστε Όχι για να αποθηκευτούν όλες.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8094"/>
         <source>Reset Working Frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>Επαναφορά συχνοτήτων εργασίας</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8095"/>
         <source>Are you sure you want to discard your current working frequencies and replace them with default ones?</source>
-        <translation type="unfinished"></translation>
+        <translation>Θέλετε σίγουρα να απορρίψετε τις τρέχουσες συχνότητες εργασίας και να τις αντικαταστήσετε με τις προεπιλεγμένες;</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8124"/>
         <source>New suggested frequencies are available. Choose any you want to add without resetting your list.</source>
-        <translation type="unfinished"></translation>
+        <translation>Υπάρχουν διαθέσιμες νέες προτεινόμενες συχνότητες. Επιλέξτε όσες θέλετε να προσθέσετε χωρίς επαναφορά της λίστας σας.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8125"/>
@@ -2249,22 +2269,22 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="8194"/>
         <source>Save Directory</source>
-        <translation type="unfinished"></translation>
+        <translation>Φάκελος αποθήκευσης</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8208"/>
         <source>AzEl Directory</source>
-        <translation type="unfinished"></translation>
+        <translation>Φάκελος AzEl</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8694"/>
         <source>Rig control error</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα ελέγχου πομποδέκτη</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8695"/>
         <source>Failed to open connection to rig</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποτυχία ανοίγματος σύνδεσης με τον πομποδέκτη</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8888"/>
@@ -2274,12 +2294,12 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="8956"/>
         <source>Cannot change radio settings while TX inhibit is active</source>
-        <translation type="unfinished"></translation>
+        <translation>Δεν είναι δυνατή η αλλαγή των ρυθμίσεων ραδιοφώνου όσο είναι ενεργή η απαγόρευση TX</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8957"/>
         <source>Wait for the current inhibit hold to clear before applying settings that require restarting the radio.</source>
-        <translation type="unfinished"></translation>
+        <translation>Περιμένετε να λήξει η τρέχουσα απαγόρευση πριν εφαρμόσετε ρυθμίσεις που απαιτούν επανεκκίνηση του ραδιοφώνου.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="9142"/>
@@ -2289,18 +2309,18 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="9150"/>
         <source>Frequency application could not be established. Retry rig control to restore the requested frequency.</source>
-        <translation type="unfinished"></translation>
+        <translation>Δεν ήταν δυνατή η εφαρμογή της συχνότητας. Δοκιμάστε ξανά τον έλεγχο του πομποδέκτη για να επανέλθει η ζητούμενη συχνότητα.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="9449"/>
         <source>Rig failure</source>
-        <translation type="unfinished"></translation>
+        <translation>Βλάβη πομποδέκτη</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="9525"/>
         <source>Not found</source>
         <comment>audio device missing</comment>
-        <translation type="unfinished"></translation>
+        <translation>Δεν βρέθηκε</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2817"/>
@@ -2352,87 +2372,93 @@ Reverted Hamlib will be used after restart</source>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="75"/>
         <source>Failed to connect to DX Lab Suite Commander
 </source>
-        <translation type="unfinished"></translation>
+        <translation>Αποτυχία σύνδεσης με το DX Lab Suite Commander
+</translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="131"/>
         <source>DX Lab Suite Commander didn&apos;t respond correctly reading frequency: </source>
-        <translation type="unfinished"></translation>
+        <translation>Το DX Lab Suite Commander δεν απάντησε σωστά στην ανάγνωση συχνότητας: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="178"/>
         <source>DX Lab Suite Commander sent an unrecognised TX state: </source>
-        <translation type="unfinished"></translation>
+        <translation>Το DX Lab Suite Commander έστειλε μη αναγνωρίσιμη κατάσταση TX: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="184"/>
         <source>DX Lab Suite Commander didn&apos;t respond correctly polling TX status: </source>
-        <translation type="unfinished"></translation>
+        <translation>Το DX Lab Suite Commander δεν απάντησε σωστά στην ανάγνωση της κατάστασης TX: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="192"/>
         <source>Transceiver did not respond to PTT On/Off quickly enough; 
 reduce DX Lab Suite Commander&apos;s &apos;Command Interval&apos; setting 
 or contact DXLab support at DXLab@groups.io.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ο πομποδέκτης δεν ανταποκρίθηκε αρκετά γρήγορα στο PTT On/Off· 
+μειώστε τη ρύθμιση 'Command Interval' του DX Lab Suite Commander 
+ή επικοινωνήστε με την υποστήριξη του DXLab στο DXLab@groups.io.</translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="279"/>
         <source>DX Lab Suite Commander didn&apos;t respond correctly polling frequency: </source>
-        <translation type="unfinished"></translation>
+        <translation>Το DX Lab Suite Commander δεν απάντησε σωστά στην ανάγνωση της συχνότητας: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="300"/>
         <source>DX Lab Suite Commander didn&apos;t respond correctly polling TX frequency: </source>
-        <translation type="unfinished"></translation>
+        <translation>Το DX Lab Suite Commander δεν απάντησε σωστά στην ανάγνωση της συχνότητας TX: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="319"/>
         <source>DX Lab Suite Commander sent an unrecognised split state: </source>
-        <translation type="unfinished"></translation>
+        <translation>Το DX Lab Suite Commander έστειλε μη αναγνωρίσιμη κατάσταση split: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="325"/>
         <source>DX Lab Suite Commander didn&apos;t respond correctly polling split status: </source>
-        <translation type="unfinished"></translation>
+        <translation>Το DX Lab Suite Commander δεν απάντησε σωστά στην ανάγνωση της κατάστασης split: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="381"/>
         <source>DX Lab Suite Commander sent an unrecognised mode: &quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Το DX Lab Suite Commander έστειλε μη αναγνωρίσιμη λειτουργία: "</translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="388"/>
         <source>DX Lab Suite Commander didn&apos;t respond correctly polling mode: </source>
-        <translation type="unfinished"></translation>
+        <translation>Το DX Lab Suite Commander δεν απάντησε σωστά στην ανάγνωση της λειτουργίας: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="402"/>
         <source>DX Lab Suite Commander send command failed
 </source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander: αποτυχία αποστολής εντολής
+</translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="414"/>
         <source>DX Lab Suite Commander send command failed &quot;%1&quot;: %2
 </source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander: αποτυχία αποστολής εντολής "%1": %2
+</translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="431"/>
         <source>DX Lab Suite Commander send command &quot;%1&quot; read reply failed: %2
 </source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander: αποτυχία ανάγνωσης απάντησης στην εντολή "%1": %2
+</translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="442"/>
         <source>DX Lab Suite Commander retries exhausted sending command &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Το DX Lab Suite Commander εξάντλησε τις προσπάθειες αποστολής της εντολής "%1"</translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="500"/>
         <source>DX Lab Suite Commander sent an unrecognized frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Το DX Lab Suite Commander έστειλε μη αναγνωρίσιμη συχνότητα</translation>
     </message>
 </context>
 <context>
@@ -2440,7 +2466,7 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../widgets/DaysCalendar.cpp" line="78"/>
         <source>Clear</source>
-        <translation type="unfinished"></translation>
+        <translation>Καθαρισμός</translation>
     </message>
     <message>
         <location filename="../widgets/DaysCalendar.cpp" line="79"/>
@@ -2453,37 +2479,37 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../widgets/DecodeHighlightingListView.cpp" line="14"/>
         <source>&amp;Foreground color ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Χρώμα &amp;προσκηνίου ...</translation>
     </message>
     <message>
         <location filename="../widgets/DecodeHighlightingListView.cpp" line="24"/>
         <source>Choose %1 Foreground Color</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλογή χρώματος προσκηνίου για %1</translation>
     </message>
     <message>
         <location filename="../widgets/DecodeHighlightingListView.cpp" line="32"/>
         <source>&amp;Unset foreground color</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Αφαίρεση χρώματος προσκηνίου</translation>
     </message>
     <message>
         <location filename="../widgets/DecodeHighlightingListView.cpp" line="42"/>
         <source>&amp;Background color ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Χρώμα &amp;φόντου ...</translation>
     </message>
     <message>
         <location filename="../widgets/DecodeHighlightingListView.cpp" line="52"/>
         <source>Choose %1 Background Color</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλογή χρώματος φόντου για %1</translation>
     </message>
     <message>
         <location filename="../widgets/DecodeHighlightingListView.cpp" line="60"/>
         <source>U&amp;nset background color</source>
-        <translation type="unfinished"></translation>
+        <translation>Α&amp;φαίρεση χρώματος φόντου</translation>
     </message>
     <message>
         <location filename="../widgets/DecodeHighlightingListView.cpp" line="70"/>
         <source>&amp;Reset this item to Default 1</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Επαναφορά αυτού του στοιχείου στην Προεπιλογή 1</translation>
     </message>
 </context>
 <context>
@@ -2491,82 +2517,82 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="432"/>
         <source>CQ in message</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ στο μήνυμα</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="433"/>
         <source>My Call in message</source>
-        <translation type="unfinished"></translation>
+        <translation>Το σήμα μου στο μήνυμα</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="434"/>
         <source>Transmitted message</source>
-        <translation type="unfinished"></translation>
+        <translation>Μήνυμα που εκπέμφθηκε</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="435"/>
         <source>New DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>Νέο DXCC</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="436"/>
         <source>New DXCC on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Νέο DXCC στη μπάντα</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="437"/>
         <source>New Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Νέο τετράγωνο</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="438"/>
         <source>New Grid on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Νέο τετράγωνο στη μπάντα</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="439"/>
         <source>New Call</source>
-        <translation type="unfinished"></translation>
+        <translation>Νέο σήμα κλήσης</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="440"/>
         <source>New Call on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Νέο σήμα κλήσης στη μπάντα</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="441"/>
         <source>New Continent</source>
-        <translation type="unfinished"></translation>
+        <translation>Νέα ήπειρος</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="442"/>
         <source>New Continent on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Νέα ήπειρος στη μπάντα</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="443"/>
         <source>New CQ Zone</source>
-        <translation type="unfinished"></translation>
+        <translation>Νέα ζώνη CQ</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="444"/>
         <source>New CQ Zone on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Νέα ζώνη CQ στη μπάντα</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="445"/>
         <source>New ITU Zone</source>
-        <translation type="unfinished"></translation>
+        <translation>Νέα ζώνη ITU</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="446"/>
         <source>New ITU Zone on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Νέα ζώνη ITU στη μπάντα</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="447"/>
         <source>LoTW User</source>
-        <translation type="unfinished"></translation>
+        <translation>Χρήστης LoTW</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="448"/>
@@ -2621,17 +2647,17 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="729"/>
         <source>f/g unset</source>
-        <translation type="unfinished"></translation>
+        <translation>προσκήνιο χωρίς ρύθμιση</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="731"/>
         <source>b/g unset</source>
-        <translation type="unfinished"></translation>
+        <translation>φόντο χωρίς ρύθμιση</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="804"/>
         <source>Highlight Type</source>
-        <translation type="unfinished"></translation>
+        <translation>Τύπος επισήμανσης</translation>
     </message>
 </context>
 <context>
@@ -2639,48 +2665,48 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../WFPalette.cpp" line="190"/>
         <source>&amp;Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Διαγραφή</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="199"/>
         <source>&amp;Insert ...</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Εισαγωγή ...</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="207"/>
         <source>Insert &amp;after ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Εισαγωγή &amp;μετά ...</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="222"/>
         <source>Import Palette</source>
-        <translation type="unfinished"></translation>
+        <translation>Εισαγωγή παλέτας</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="222"/>
         <location filename="../WFPalette.cpp" line="240"/>
         <source>Palettes (*.pal)</source>
-        <translation type="unfinished"></translation>
+        <translation>Παλέτες (*.pal)</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="232"/>
         <source>Import Palette Failed</source>
-        <translation type="unfinished"></translation>
+        <translation>Η εισαγωγή παλέτας απέτυχε</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="240"/>
         <source>Export Palette</source>
-        <translation type="unfinished"></translation>
+        <translation>Εξαγωγή παλέτας</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="267"/>
         <source>Export Palette Failed</source>
-        <translation type="unfinished"></translation>
+        <translation>Η εξαγωγή παλέτας απέτυχε</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="268"/>
         <source>Error writing waterfall palette file &quot;%1&quot;: %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα εγγραφής του αρχείου παλέτας καταρράκτη "%1": %2.</translation>
     </message>
 </context>
 <context>
@@ -2688,7 +2714,7 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../WSPR/WSPRBandHopping.cpp" line="117"/>
         <source>Gray time:</source>
-        <translation type="unfinished"></translation>
+        <translation>Ώρα grayline:</translation>
     </message>
 </context>
 <context>
@@ -2696,40 +2722,41 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="50"/>
         <source>File</source>
-        <translation type="unfinished"></translation>
+        <translation>Αρχείο</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="50"/>
         <source>Progress</source>
-        <translation type="unfinished"></translation>
+        <translation>Πρόοδος</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="114"/>
         <source>URL Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα URL</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="115"/>
         <source>Invalid URL:
 &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Μη έγκυρο URL:
+"%1"</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="133"/>
         <location filename="../SampleDownloader/Directory.cpp" line="140"/>
         <location filename="../SampleDownloader/Directory.cpp" line="151"/>
         <source>JSON Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα JSON</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="134"/>
         <source>Contents file syntax error %1 at character offset %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Συντακτικό σφάλμα αρχείου περιεχομένων %1 στη θέση χαρακτήρα %2</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="141"/>
         <source>Contents file top level must be a JSON array</source>
-        <translation type="unfinished"></translation>
+        <translation>Το ανώτερο επίπεδο του αρχείου περιεχομένων πρέπει να είναι πίνακας JSON</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="152"/>
@@ -2739,23 +2766,24 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="157"/>
         <source>File System Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα συστήματος αρχείων</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="158"/>
         <source>Failed to open &quot;%1&quot;
 Error: %2 - %3</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποτυχία ανοίγματος του "%1"
+Σφάλμα: %2 - %3</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="320"/>
         <source>Network Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα δικτύου</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="320"/>
         <source>Authentication required</source>
-        <translation type="unfinished"></translation>
+        <translation>Απαιτείται πιστοποίηση</translation>
     </message>
 </context>
 <context>
@@ -2763,22 +2791,22 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/displaytext.cpp" line="116"/>
         <source>&amp;Erase</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Καθαρισμός</translation>
     </message>
     <message>
         <location filename="../widgets/displaytext.cpp" line="165"/>
         <source>Return to live activity</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιστροφή στη ζωντανή δραστηριότητα</translation>
     </message>
     <message>
         <location filename="../widgets/displaytext.cpp" line="170"/>
         <source>Return to the live activity position</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιστροφή στη θέση της ζωντανής δραστηριότητας</translation>
     </message>
     <message>
         <location filename="../widgets/displaytext.cpp" line="172"/>
         <source>Live activity is paused while earlier entries are visible.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η ζωντανή δραστηριότητα είναι σε παύση όσο εμφανίζονται παλαιότερες καταχωρήσεις.</translation>
     </message>
     <message>
         <location filename="../widgets/displaytext.cpp" line="205"/>
@@ -2792,72 +2820,72 @@ Error: %2 - %3</source>
         <location filename="../widgets/echograph.ui" line="26"/>
         <location filename="../widgets/echograph.cpp" line="20"/>
         <source>Echo Graph</source>
-        <translation type="unfinished"></translation>
+        <translation>Γράφημα Echo</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="101"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Compression factor for frequency scale&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Συντελεστής συμπίεσης της κλίμακας συχνοτήτων&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="104"/>
         <source>Bins/Pixel  </source>
-        <translation type="unfinished"></translation>
+        <translation>Bins/Pixel  </translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="117"/>
         <source>Gain</source>
-        <translation type="unfinished"></translation>
+        <translation>Ενίσχυση</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="124"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Echo spectrum gain&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ενίσχυση φάσματος ηχούς&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="156"/>
         <source>Zero</source>
-        <translation type="unfinished"></translation>
+        <translation>Μηδέν</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="163"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Echo spectrum zero&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Μηδέν φάσματος ηχούς&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="195"/>
         <source>Baseline</source>
-        <translation type="unfinished"></translation>
+        <translation>Γραμμή βάσης</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="224"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Smoothing of echo spectrum&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Εξομάλυνση του φάσματος ηχούς&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="227"/>
         <source>Smooth  </source>
-        <translation type="unfinished"></translation>
+        <translation>Εξομάλυνση  </translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="259"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of echo transmissions averaged&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Αριθμός εκπομπών ηχούς στον μέσο όρο&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="262"/>
         <source>N: 0</source>
-        <translation type="unfinished"></translation>
+        <translation>N: 0</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="278"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Click to cycle through a sequence of colors and line widths.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Κάντε κλικ για εναλλαγή μιας σειράς χρωμάτων και πάχους γραμμών.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="281"/>
         <source>Colors</source>
-        <translation type="unfinished"></translation>
+        <translation>Χρώματα</translation>
     </message>
 </context>
 <context>
@@ -2875,7 +2903,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="72"/>
         <source>The ADIF logs the entry is made from. Several are merged into one entry, and a QSO found in two of them counts once. Every log is only read.</source>
-        <translation type="unfinished"></translation>
+        <translation>Τα log ADIF από τα οποία δημιουργείται η συμμετοχή. Πολλά log συγχωνεύονται σε μία συμμετοχή, και ένα QSO που βρίσκεται σε δύο από αυτά μετρά μία φορά. Κάθε log μόνο διαβάζεται.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="78"/>
@@ -2920,7 +2948,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="116"/>
         <source>50-1296 MHz and 2.3 GHz and up have their own contest weekends. A weekend&apos;s group is taken to be the one with more QSOs on it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Τα 50-1296 MHz και τα 2.3 GHz και πάνω έχουν δικά τους Σαββατοκύριακα contest. Ως ομάδα ενός Σαββατοκύριακου θεωρείται αυτή με τα περισσότερα QSO.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="122"/>
@@ -2930,7 +2958,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="123"/>
         <source>QSOs logged without a grid, or whose grid needs checking. Type the grid and press Enter or Tab. The grids you type are remembered; the ADIF logs are not changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO που καταγράφηκαν χωρίς τετράγωνο, ή των οποίων το τετράγωνο χρειάζεται έλεγχο. Πληκτρολογήστε το τετράγωνο και πατήστε Enter ή Tab. Τα τετράγωνα που πληκτρολογείτε απομνημονεύονται· τα log ADIF δεν αλλάζουν.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="129"/>
@@ -2965,7 +2993,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="149"/>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>Όνομα</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="150"/>
@@ -3160,7 +3188,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="538"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Μπάντα</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="539"/>
@@ -3292,7 +3320,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="782"/>
         <source>&quot;%1&quot; is one of the logs the entry is made from. Saving the Cabrillo file there would destroy that log: choose another name.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το "%1" είναι ένα από τα log από τα οποία δημιουργείται η συμμετοχή. Η αποθήκευση του αρχείου Cabrillo εκεί θα κατέστρεφε αυτό το log: επιλέξτε άλλο όνομα.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="797"/>
@@ -3332,7 +3360,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Transceiver/EmulateSplitTransceiver.cpp" line="133"/>
         <source>Emulated split mode requires rig to be in simplex mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Η εξομοιωμένη λειτουργία split απαιτεί ο πομποδέκτης να είναι σε λειτουργία simplex</translation>
     </message>
 </context>
 <context>
@@ -3340,78 +3368,78 @@ Error: %2 - %3</source>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="295"/>
         <source>Equalization Tools</source>
-        <translation type="unfinished"></translation>
+        <translation>Εργαλεία εξισορρόπησης</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="302"/>
         <source>Phase</source>
-        <translation type="unfinished"></translation>
+        <translation>Φάση</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="307"/>
         <location filename="../EqualizationToolsDialog.cpp" line="348"/>
         <source>Freq (Hz)</source>
-        <translation type="unfinished"></translation>
+        <translation>Συχν. (Hz)</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="309"/>
         <source>Phase (Π)</source>
-        <translation type="unfinished"></translation>
+        <translation>Φάση (Π)</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="311"/>
         <source>Delay (ms)</source>
-        <translation type="unfinished"></translation>
+        <translation>Καθυστέρηση (ms)</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="320"/>
         <source>Measured</source>
-        <translation type="unfinished"></translation>
+        <translation>Μετρημένο</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="325"/>
         <source>Proposed</source>
-        <translation type="unfinished"></translation>
+        <translation>Προτεινόμενο</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="330"/>
         <source>Current</source>
-        <translation type="unfinished"></translation>
+        <translation>Τρέχον</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="333"/>
         <source>Group Delay</source>
-        <translation type="unfinished"></translation>
+        <translation>Καθυστέρηση ομάδας</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="344"/>
         <source>Amplitude</source>
-        <translation type="unfinished"></translation>
+        <translation>Πλάτος</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="350"/>
         <source>Relative Power (dB)</source>
-        <translation type="unfinished"></translation>
+        <translation>Σχετική ισχύς (dB)</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="356"/>
         <source>Reference</source>
-        <translation type="unfinished"></translation>
+        <translation>Αναφορά</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="363"/>
         <source>Phase ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Φάση ...</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="364"/>
         <source>Refresh</source>
-        <translation type="unfinished"></translation>
+        <translation>Ανανέωση</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="365"/>
         <source>Discard Measured</source>
-        <translation type="unfinished"></translation>
+        <translation>Απόρριψη μετρήσεων</translation>
     </message>
 </context>
 <context>
@@ -3419,12 +3447,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../MultiSettings.cpp" line="122"/>
         <source>Configuration to Clone From</source>
-        <translation type="unfinished"></translation>
+        <translation>Διαμόρφωση από την οποία γίνεται αντιγραφή</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="127"/>
         <source>&amp;Source Configuration Name:</source>
-        <translation type="unfinished"></translation>
+        <translation>Όνομα διαμόρφωσης &amp;προέλευσης:</translation>
     </message>
 </context>
 <context>
@@ -3432,128 +3460,128 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="6"/>
         <source>Dialog</source>
-        <translation type="unfinished"></translation>
+        <translation>Διάλογος</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="14"/>
         <source>Location:</source>
-        <translation type="unfinished"></translation>
+        <translation>Τοποθεσία:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="24"/>
         <source>SNJ</source>
-        <translation type="unfinished"></translation>
+        <translation>SNJ</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="34"/>
         <source>Contest:</source>
-        <translation type="unfinished"></translation>
+        <translation>Contest:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="44"/>
         <source>ARRL-RTTY</source>
-        <translation type="unfinished"></translation>
+        <translation>ARRL-RTTY</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="54"/>
         <source>Callsign:</source>
-        <translation type="unfinished"></translation>
+        <translation>Σήμα κλήσης:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="74"/>
         <source>Category-Operator: </source>
-        <translation type="unfinished"></translation>
+        <translation>Κατηγορία χειριστή: </translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="84"/>
         <source>SINGLE-OP</source>
-        <translation type="unfinished"></translation>
+        <translation>SINGLE-OP</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="94"/>
         <source>Category-Transmitter:</source>
-        <translation type="unfinished"></translation>
+        <translation>Κατηγορία πομπού:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="104"/>
         <source>ONE</source>
-        <translation type="unfinished"></translation>
+        <translation>ONE</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="114"/>
         <source>Category-Power:</source>
-        <translation type="unfinished"></translation>
+        <translation>Κατηγορία ισχύος:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="124"/>
         <source>LOW</source>
-        <translation type="unfinished"></translation>
+        <translation>LOW</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="134"/>
         <source>Category-Assisted:</source>
-        <translation type="unfinished"></translation>
+        <translation>Κατηγορία υποβοήθησης:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="144"/>
         <source>NON-ASSISTED</source>
-        <translation type="unfinished"></translation>
+        <translation>NON-ASSISTED</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="154"/>
         <source>Category-Band:</source>
-        <translation type="unfinished"></translation>
+        <translation>Κατηγορία μπάντας:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="164"/>
         <source>ALL</source>
-        <translation type="unfinished"></translation>
+        <translation>ALL</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="174"/>
         <source>Claimed-Score:</source>
-        <translation type="unfinished"></translation>
+        <translation>Δηλωμένη βαθμολογία:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="194"/>
         <source>Operators:</source>
-        <translation type="unfinished"></translation>
+        <translation>Χειριστές:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="214"/>
         <source>Club:</source>
-        <translation type="unfinished"></translation>
+        <translation>Λέσχη:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="231"/>
         <source>Name:</source>
-        <translation type="unfinished"></translation>
+        <translation>Όνομα:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="251"/>
         <location filename="../widgets/ExportCabrillo.ui" line="268"/>
         <source>Address:</source>
-        <translation type="unfinished"></translation>
+        <translation>Διεύθυνση:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.cpp" line="78"/>
         <source>Save Log File</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποθήκευση αρχείου log</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.cpp" line="80"/>
         <source>Cabrillo Log (*.cbr)</source>
-        <translation type="unfinished"></translation>
+        <translation>Log Cabrillo (*.cbr)</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.cpp" line="111"/>
         <source>Cannot open &quot;%1&quot; for writing: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Αδύνατο το άνοιγμα του "%1" για εγγραφή: %2</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.cpp" line="113"/>
         <source>Export Cabrillo File Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα εξαγωγής αρχείου Cabrillo</translation>
     </message>
 </context>
 <context>
@@ -3562,32 +3590,32 @@ Error: %2 - %3</source>
         <location filename="../widgets/fastgraph.ui" line="14"/>
         <location filename="../widgets/fastgraph.cpp" line="26"/>
         <source>Fast Graph</source>
-        <translation type="unfinished"></translation>
+        <translation>Γρήγορο γράφημα</translation>
     </message>
     <message>
         <location filename="../widgets/fastgraph.ui" line="103"/>
         <source>Waterfall gain</source>
-        <translation type="unfinished"></translation>
+        <translation>Ενίσχυση καταρράκτη</translation>
     </message>
     <message>
         <location filename="../widgets/fastgraph.ui" line="138"/>
         <source>Waterfall zero</source>
-        <translation type="unfinished"></translation>
+        <translation>Μηδέν καταρράκτη</translation>
     </message>
     <message>
         <location filename="../widgets/fastgraph.ui" line="173"/>
         <source>Spectrum zero</source>
-        <translation type="unfinished"></translation>
+        <translation>Μηδέν φάσματος</translation>
     </message>
     <message>
         <location filename="../widgets/fastgraph.ui" line="208"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Set reasonable levels for gain and zero sliders.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ορίζει λογικά επίπεδα για τα ρυθμιστικά ενίσχυσης και μηδενός.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/fastgraph.ui" line="211"/>
         <source>Auto Level</source>
-        <translation type="unfinished"></translation>
+        <translation>Αυτόματο επίπεδο</translation>
     </message>
 </context>
 <context>
@@ -3596,19 +3624,22 @@ Error: %2 - %3</source>
         <location filename="../Network/FileDownload.cpp" line="75"/>
         <source>Network Error - SSL/TLS support not installed, cannot fetch:
 &apos;%1&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα δικτύου - Η υποστήριξη SSL/TLS δεν είναι εγκατεστημένη, αδύνατη η λήψη:
+'%1'</translation>
     </message>
     <message>
         <location filename="../Network/FileDownload.cpp" line="87"/>
         <source>Network Error - Too many redirects:
 &apos;%1&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα δικτύου - Πάρα πολλές ανακατευθύνσεις:
+'%1'</translation>
     </message>
     <message>
         <location filename="../Network/FileDownload.cpp" line="101"/>
         <source>Network Error:
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα δικτύου:
+%1</translation>
     </message>
 </context>
 <context>
@@ -3616,132 +3647,132 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="38"/>
         <source>Synthetic audio input has no detector sink.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η συνθετική είσοδος ήχου δεν έχει αποδέκτη ανιχνευτή.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="44"/>
         <source>Synthetic FT8 audio input requires a downsample factor of 1 or 4.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η συνθετική είσοδος ήχου FT8 απαιτεί συντελεστή υποδειγματοληψίας 1 ή 4.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="50"/>
         <source>Synthetic JTTY audio input requires a downsample factor of 1 or 4.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η συνθετική είσοδος ήχου JTTY απαιτεί συντελεστή υποδειγματοληψίας 1 ή 4.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="55"/>
         <source>Synthetic audio input requires the mono input channel.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η συνθετική είσοδος ήχου απαιτεί το μονοφωνικό κανάλι εισόδου.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="63"/>
         <source>Receive handoff fixture requires a downsample factor of 1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το δοκιμαστικό αρχείο παράδοσης λήψης απαιτεί συντελεστή υποδειγματοληψίας 1.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="68"/>
         <source>Unable to initialize the detector for receive handoff input.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αδύνατη η αρχικοποίηση του ανιχνευτή για την είσοδο παράδοσης λήψης.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="92"/>
         <source>Synthetic receive handoff fixture ready</source>
-        <translation type="unfinished"></translation>
+        <translation>Το συνθετικό δοκιμαστικό αρχείο παράδοσης λήψης είναι έτοιμο</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="100"/>
         <source>Unable to open synthetic audio fixture %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Αδύνατο το άνοιγμα του συνθετικού δοκιμαστικού αρχείου ήχου %1: %2</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="111"/>
         <source>Synthetic audio fixture must be mono, signed 16-bit little-endian PCM.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το συνθετικό δοκιμαστικό αρχείο ήχου πρέπει να είναι μονοφωνικό PCM 16 bit με πρόσημο, little-endian.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="118"/>
         <source>Synthetic audio fixture must be %1 Hz for downsample factor %2; found %3 Hz.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το συνθετικό δοκιμαστικό αρχείο ήχου πρέπει να είναι %1 Hz για συντελεστή υποδειγματοληψίας %2· βρέθηκαν %3 Hz.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="128"/>
         <source>Synthetic FT8 audio fixture must contain exactly %1 frames; found %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το συνθετικό δοκιμαστικό αρχείο ήχου FT8 πρέπει να περιέχει ακριβώς %1 frames· βρέθηκαν %2.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="135"/>
         <source>Synthetic JTTY audio fixture must contain complete PCM frames.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το συνθετικό δοκιμαστικό αρχείο ήχου JTTY πρέπει να περιέχει πλήρη frames PCM.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="142"/>
         <source>Unable to read all PCM data from synthetic audio fixture.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αδύνατη η ανάγνωση όλων των δεδομένων PCM από το συνθετικό δοκιμαστικό αρχείο ήχου.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="147"/>
         <source>Synthetic audio input does not yet support big-endian hosts.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η συνθετική είσοδος ήχου δεν υποστηρίζει ακόμη συστήματα big-endian.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="152"/>
         <source>Unable to initialize the detector for synthetic audio input.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αδύνατη η αρχικοποίηση του ανιχνευτή για τη συνθετική είσοδο ήχου.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="177"/>
         <source>Synthetic audio fixture ready</source>
-        <translation type="unfinished"></translation>
+        <translation>Το συνθετικό δοκιμαστικό αρχείο ήχου είναι έτοιμο</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="186"/>
         <source>Synthetic audio input suspended</source>
-        <translation type="unfinished"></translation>
+        <translation>Η συνθετική είσοδος ήχου σε αναστολή</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="203"/>
         <source>Synthetic audio input receiving</source>
-        <translation type="unfinished"></translation>
+        <translation>Η συνθετική είσοδος ήχου λαμβάνει</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="283"/>
         <source>Invalid receive handoff checkpoint %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Μη έγκυρο σημείο ελέγχου παράδοσης λήψης %1.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="301"/>
         <source>Receive handoff capture moved backwards: %1 to %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η καταγραφή παράδοσης λήψης κινήθηκε προς τα πίσω: από %1 σε %2.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="314"/>
         <source>Detector did not accept handoff audio at %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ο ανιχνευτής δεν δέχτηκε τον ήχο παράδοσης στο %1.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="325"/>
         <source>Receive handoff sink is not a Detector.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ο αποδέκτης της παράδοσης λήψης δεν είναι Detector.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="338"/>
         <source>FT8 rollover requires exhausted period A: frames=%1 emitting=%2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η εναλλαγή περιόδου FT8 απαιτεί εξαντλημένη περίοδο A: frames=%1 emitting=%2.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="348"/>
         <source>FT8 rollover accepted %1 of %2 bytes.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η εναλλαγή περιόδου FT8 δέχτηκε %1 από %2 byte.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="474"/>
         <source>Detector accepted %1 of %2 synthetic PCM bytes.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ο ανιχνευτής δέχτηκε %1 από %2 συνθετικά byte PCM.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="492"/>
         <source>Synthetic audio fixture exhausted</source>
-        <translation type="unfinished"></translation>
+        <translation>Το συνθετικό δοκιμαστικό αρχείο ήχου εξαντλήθηκε</translation>
     </message>
 </context>
 <context>
@@ -3759,62 +3790,62 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="80"/>
         <source>Synthetic audio output requires a readable source.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η συνθετική έξοδος ήχου απαιτεί αναγνώσιμη πηγή.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="85"/>
         <source>Synthetic audio output requires a capture path.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η συνθετική έξοδος ήχου απαιτεί διαδρομή καταγραφής.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="90"/>
         <source>Synthetic audio output does not yet support big-endian hosts.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η συνθετική έξοδος ήχου δεν υποστηρίζει ακόμη συστήματα big-endian.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="107"/>
         <source>Synthetic audio output received an unsupported source frame size.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η συνθετική έξοδος ήχου έλαβε μη υποστηριζόμενο μέγεθος frame πηγής.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="123"/>
         <source>Unable to open synthetic audio output capture %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Αδύνατο το άνοιγμα της καταγραφής συνθετικής εξόδου ήχου %1: %2</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="241"/>
         <source>Synthetic audio output received a partial captured frame.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η συνθετική έξοδος ήχου έλαβε ένα μερικώς καταγεγραμμένο frame.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="247"/>
         <source>Synthetic FT8 audio output exceeded its 15-second capture period.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η συνθετική έξοδος ήχου FT8 ξεπέρασε την περίοδο καταγραφής των 15 δευτερολέπτων.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="253"/>
         <source>Synthetic audio output wrote %1 of %2 capture bytes: %3</source>
-        <translation type="unfinished"></translation>
+        <translation>Η συνθετική έξοδος ήχου έγραψε %1 από %2 byte καταγραφής: %3</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="335"/>
         <source>Synthetic audio output source disappeared during capture.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η πηγή της συνθετικής εξόδου ήχου εξαφανίστηκε κατά την καταγραφή.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="343"/>
         <source>Synthetic FT8 audio output continued beyond its 15-second capture period.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η συνθετική έξοδος ήχου FT8 συνεχίστηκε πέρα από την περίοδο καταγραφής των 15 δευτερολέπτων.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="359"/>
         <source>Synthetic audio output received %1 of %2 source bytes.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η συνθετική έξοδος ήχου έλαβε %1 από %2 byte πηγής.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="366"/>
         <source>Synthetic audio output received an invalid source byte count.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η συνθετική έξοδος ήχου έλαβε μη έγκυρο πλήθος byte πηγής.</translation>
     </message>
 </context>
 <context>
@@ -3841,32 +3872,32 @@ Error: %2 - %3</source>
     <message>
         <location filename="../models/FoxLog.cpp" line="147"/>
         <source>Date &amp; Time(UTC)</source>
-        <translation type="unfinished"></translation>
+        <translation>Ημερομηνία &amp; ώρα (UTC)</translation>
     </message>
     <message>
         <location filename="../models/FoxLog.cpp" line="148"/>
         <source>Call</source>
-        <translation type="unfinished"></translation>
+        <translation>Σήμα κλήσης</translation>
     </message>
     <message>
         <location filename="../models/FoxLog.cpp" line="149"/>
         <source>Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Τετράγωνο</translation>
     </message>
     <message>
         <location filename="../models/FoxLog.cpp" line="150"/>
         <source>Sent</source>
-        <translation type="unfinished"></translation>
+        <translation>Στάλθηκε</translation>
     </message>
     <message>
         <location filename="../models/FoxLog.cpp" line="151"/>
         <source>Rcvd</source>
-        <translation type="unfinished"></translation>
+        <translation>Λήφθηκε</translation>
     </message>
     <message>
         <location filename="../models/FoxLog.cpp" line="152"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Μπάντα</translation>
     </message>
 </context>
 <context>
@@ -3874,79 +3905,79 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/FoxLogWindow.ui" line="17"/>
         <source>Fox Log</source>
-        <translation type="unfinished"></translation>
+        <translation>Log Fox</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.ui" line="26"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Right-click here for available actions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Κάντε δεξί κλικ εδώ για τις διαθέσιμες ενέργειες.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.ui" line="51"/>
         <source>Callers:</source>
-        <translation type="unfinished"></translation>
+        <translation>Καλούντες:</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.ui" line="58"/>
         <location filename="../widgets/FoxLogWindow.ui" line="72"/>
         <location filename="../widgets/FoxLogWindow.ui" line="102"/>
         <source>N</source>
-        <translation type="unfinished"></translation>
+        <translation>N</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.ui" line="65"/>
         <source>In progress:</source>
-        <translation type="unfinished"></translation>
+        <translation>Σε εξέλιξη:</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.ui" line="92"/>
         <source>Rate:</source>
-        <translation type="unfinished"></translation>
+        <translation>Ρυθμός:</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.ui" line="99"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Last 10: Average rate (QSOs/hour) for the last 10 QSOs.&lt;br/&gt;Last 100:  Average rate (QSOs/hour) for the last 100 QSOs. &lt;br/&gt;Last 60m: Average rate (QSOs/hour) for the last 60 minutes.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Τελευταία 10: Μέσος ρυθμός (QSO/ώρα) για τα τελευταία 10 QSO.&lt;br/&gt;Τελευταία 100:  Μέσος ρυθμός (QSO/ώρα) για τα τελευταία 100 QSO. &lt;br/&gt;Τελευταία 60 λεπτά: Μέσος ρυθμός (QSO/ώρα) για τα τελευταία 60 λεπτά.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="55"/>
         <source>&amp;Export ADIF ...</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Εξαγωγή ADIF ...</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="59"/>
         <source>Export ADIF Log File</source>
-        <translation type="unfinished"></translation>
+        <translation>Εξαγωγή αρχείου log ADIF</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="61"/>
         <source>ADIF Log (*.adi)</source>
-        <translation type="unfinished"></translation>
+        <translation>Log ADIF (*.adi)</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="73"/>
         <source>Export ADIF File Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα εξαγωγής αρχείου ADIF</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="74"/>
         <source>Cannot open &quot;%1&quot; for writing: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Αδύνατο το άνοιγμα του "%1" για εγγραφή: %2</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="80"/>
         <source>&amp;Reset ...</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Επαναφορά ...</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="84"/>
         <source>Confirm Reset</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιβεβαίωση επαναφοράς</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="85"/>
         <source>Are you sure you want to erase file FoxQSO.txt and start a new Fox log?</source>
-        <translation type="unfinished"></translation>
+        <translation>Θέλετε σίγουρα να διαγράψετε το αρχείο FoxQSO.txt και να ξεκινήσετε νέο log Fox;</translation>
     </message>
 </context>
 <context>
@@ -3954,17 +3985,17 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/FrequencyDeltaLineEdit.cpp" line="49"/>
         <source>Offset in MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>Μετατόπιση σε MHz</translation>
     </message>
     <message>
         <location filename="../widgets/FrequencyDeltaLineEdit.cpp" line="79"/>
         <source>Frequency offset in MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>Μετατόπιση συχνότητας σε MHz</translation>
     </message>
     <message>
         <location filename="../widgets/FrequencyDeltaLineEdit.cpp" line="84"/>
         <source>Enter a frequency offset in MHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>Εισαγάγετε μια μετατόπιση συχνότητας σε MHz.</translation>
     </message>
 </context>
 <context>
@@ -3972,62 +4003,62 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Configuration.cpp" line="513"/>
         <source>Add Frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Προσθήκη συχνότητας</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="519"/>
         <source>IARU &amp;Region:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Περιοχή IARU:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="520"/>
         <source>&amp;Mode:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Λειτουργία:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="521"/>
         <source>&amp;Frequency (MHz):</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Συχνότητα (MHz):</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="522"/>
         <source>&amp;Preferred for Band/Mode:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Προτιμώμενη για Μπάντα/Λειτουργία:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="523"/>
         <source>&amp;Description:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Περιγραφή:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="524"/>
         <source>&amp;Enable Date Range:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Ενεργοποίηση εύρους ημερομηνιών:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="525"/>
         <source>S&amp;tart:</source>
-        <translation type="unfinished"></translation>
+        <translation>Έ&amp;ναρξη:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="526"/>
         <source>&amp;End:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Τέλος:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="527"/>
         <source>&amp;Source:</source>
-        <translation type="unfinished"></translation>
+        <translation>Π&amp;ηγή:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="555"/>
         <source>Invalid Date Range</source>
-        <translation type="unfinished"></translation>
+        <translation>Μη έγκυρο εύρος ημερομηνιών</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="555"/>
         <source>Start date must be before end date</source>
-        <translation type="unfinished"></translation>
+        <translation>Η ημερομηνία έναρξης πρέπει να είναι πριν από την ημερομηνία λήξης</translation>
     </message>
 </context>
 <context>
@@ -4036,12 +4067,12 @@ Error: %2 - %3</source>
         <location filename="../widgets/FrequencyLineEdit.cpp" line="49"/>
         <location filename="../widgets/FrequencyLineEdit.cpp" line="79"/>
         <source>Frequency in MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>Συχνότητα σε MHz</translation>
     </message>
     <message>
         <location filename="../widgets/FrequencyLineEdit.cpp" line="84"/>
         <source>Enter a positive frequency in MHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>Εισαγάγετε μια θετική συχνότητα σε MHz.</translation>
     </message>
 </context>
 <context>
@@ -4050,78 +4081,78 @@ Error: %2 - %3</source>
         <location filename="../models/FrequencyList.cpp" line="821"/>
         <location filename="../models/FrequencyList.cpp" line="1252"/>
         <source>IARU Region</source>
-        <translation type="unfinished"></translation>
+        <translation>Περιοχή IARU</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="845"/>
         <location filename="../models/FrequencyList.cpp" line="1253"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Λειτουργία</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="873"/>
         <location filename="../models/FrequencyList.cpp" line="1254"/>
         <source>Frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Συχνότητα</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="906"/>
         <location filename="../models/FrequencyList.cpp" line="1255"/>
         <source>Frequency (MHz)</source>
-        <translation type="unfinished"></translation>
+        <translation>Συχνότητα (MHz)</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="927"/>
         <location filename="../models/FrequencyList.cpp" line="1260"/>
         <source>Description</source>
-        <translation type="unfinished"></translation>
+        <translation>Περιγραφή</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="948"/>
         <location filename="../models/FrequencyList.cpp" line="1256"/>
         <source>Source</source>
-        <translation type="unfinished"></translation>
+        <translation>Πηγή</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="982"/>
         <source>Start Time</source>
-        <translation type="unfinished"></translation>
+        <translation>Ώρα έναρξης</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="1016"/>
         <source>End Time</source>
-        <translation type="unfinished"></translation>
+        <translation>Ώρα λήξης</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="1039"/>
         <location filename="../models/FrequencyList.cpp" line="1259"/>
         <source>Pref</source>
-        <translation type="unfinished"></translation>
+        <translation>Προτ.</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="1257"/>
         <source>Start Date/Time</source>
-        <translation type="unfinished"></translation>
+        <translation>Ημερομηνία/ώρα έναρξης</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="1258"/>
         <source>End Date/Time</source>
-        <translation type="unfinished"></translation>
+        <translation>Ημερομηνία/ώρα λήξης</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="1453"/>
         <source>Failed to parse JSON file</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποτυχία ανάλυσης του αρχείου JSON</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="1458"/>
         <source>Information Missing</source>
-        <translation type="unfinished"></translation>
+        <translation>Λείπουν πληροφορίες</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="1463"/>
         <source>No Frequencies were found</source>
-        <translation type="unfinished"></translation>
+        <translation>Δεν βρέθηκαν συχνότητες</translation>
     </message>
 </context>
 <context>
@@ -4129,107 +4160,107 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="46"/>
         <source>Timed out after 60 seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>Λήξη χρόνου μετά από 60 δευτερόλεπτα.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="69"/>
         <source>Synthetic output opened the wrong capture path: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Η συνθετική έξοδος άνοιξε λάθος διαδρομή καταγραφής: %1</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="75"/>
         <source>The FT8 output stream did not start exactly once.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η ροή εξόδου FT8 δεν ξεκίνησε ακριβώς μία φορά.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="82"/>
         <source>The FT8 Auto control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Δεν βρέθηκε το στοιχείο ελέγχου Auto του FT8.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="90"/>
         <source>Disabling Auto stopped the active FT8 transmission.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η απενεργοποίηση του Auto σταμάτησε την ενεργή εκπομπή FT8.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="97"/>
         <source>Synthetic output reported non-silent FT8 audio more than once.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η συνθετική έξοδος ανέφερε μη σιωπηλό ήχο FT8 περισσότερες από μία φορές.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="108"/>
         <source>The FT8 capture did not stop exactly once at the requested path.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η καταγραφή FT8 δεν σταμάτησε ακριβώς μία φορά στη ζητούμενη διαδρομή.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="115"/>
         <source>Synthetic audio output failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Η συνθετική έξοδος ήχου απέτυχε: %1</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="138"/>
         <source>A required FT8 transmit GUI control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Δεν βρέθηκε ένα απαραίτητο στοιχείο ελέγχου εκπομπής FT8 του γραφικού περιβάλλοντος.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="150"/>
         <source>The application did not enter FT8 mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η εφαρμογή δεν μπήκε σε λειτουργία FT8.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="188"/>
         <source>Unable to configure the requested FT8 transmission: Auto=%1 enabled=%2 frequency=%3 message=%4.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αδύνατη η ρύθμιση της ζητούμενης εκπομπής FT8: Auto=%1 enabled=%2 frequency=%3 message=%4.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="230"/>
         <source>The FT8 transmit controls disappeared before transmission.</source>
-        <translation type="unfinished"></translation>
+        <translation>Τα στοιχεία ελέγχου εκπομπής FT8 εξαφανίστηκαν πριν από την εκπομπή.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="241"/>
         <source>Unable to start the synthetic FT8 transmission.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αδύνατη η εκκίνηση της συνθετικής εκπομπής FT8.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="274"/>
         <source>The FT8 Auto control disappeared before retry.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το στοιχείο ελέγχου Auto του FT8 εξαφανίστηκε πριν από τη νέα προσπάθεια.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="295"/>
         <source>The FT8 output lifecycle was not one start, non-silent transmission, and natural stop.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ο κύκλος ζωής της εξόδου FT8 δεν ήταν μία εκκίνηση, μη σιωπηλή εκπομπή και φυσικό σταμάτημα.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="301"/>
         <source>FT8 audio began at frame %1; expected %2 +/- %3 frames.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ο ήχος FT8 ξεκίνησε στο frame %1· αναμενόταν %2 +/- %3 frames.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="339"/>
         <source>The FT8 capture file was not created or is empty: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Το αρχείο καταγραφής FT8 δεν δημιουργήθηκε ή είναι κενό: %1</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="346"/>
         <source>Unable to reopen FT8 capture %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Αδύνατο το εκ νέου άνοιγμα της καταγραφής FT8 %1: %2</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="357"/>
         <source>The FT8 capture is not 48 kHz mono signed 16-bit little-endian PCM.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η καταγραφή FT8 δεν είναι PCM 48 kHz μονοφωνικό 16 bit με πρόσημο, little-endian.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="363"/>
         <source>The FT8 capture must contain exactly %1 frames; file=%2 reported=%3.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η καταγραφή FT8 πρέπει να περιέχει ακριβώς %1 frames· αρχείο=%2 αναφερθέντα=%3.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="408"/>
         <source>Unexpected modal window: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Μη αναμενόμενο αποκλειστικό παράθυρο: %1</translation>
     </message>
 </context>
 <context>
@@ -4239,18 +4270,19 @@ Error: %2 - %3</source>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="156"/>
         <source>Failed to connect to Ham Radio Deluxe
 </source>
-        <translation type="unfinished"></translation>
+        <translation>Αποτυχία σύνδεσης με το Ham Radio Deluxe
+</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="165"/>
         <source>Failed to open file &quot;%1&quot;: %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποτυχία ανοίγματος του αρχείου "%1": %2.</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="180"/>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="212"/>
         <source>Ham Radio Deluxe: no rig found</source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe: δεν βρέθηκε πομποδέκτης</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="198"/>
@@ -4259,60 +4291,62 @@ Error: %2 - %3</source>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1069"/>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1081"/>
         <source>Ham Radio Deluxe didn&apos;t respond as expected</source>
-        <translation type="unfinished"></translation>
+        <translation>Το Ham Radio Deluxe δεν απάντησε όπως αναμενόταν</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="458"/>
         <source>Ham Radio Deluxe: rig doesn&apos;t support mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe: ο πομποδέκτης δεν υποστηρίζει τη λειτουργία</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="525"/>
         <source>Ham Radio Deluxe: item not found in %1 dropdown list</source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe: το στοιχείο δεν βρέθηκε στην αναπτυσσόμενη λίστα %1</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="569"/>
         <source>Ham Radio Deluxe: button not available</source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe: το κουμπί δεν είναι διαθέσιμο</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1110"/>
         <source>Ham Radio Deluxe: rig has disappeared or changed</source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe: ο πομποδέκτης εξαφανίστηκε ή άλλαξε</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1125"/>
         <source>Ham Radio Deluxe send command &quot;%1&quot; failed %2
 </source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe: η αποστολή της εντολής "%1" απέτυχε %2
+</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1138"/>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1151"/>
         <source>Ham Radio Deluxe: failed to write command &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe: αποτυχία εγγραφής της εντολής "%1"</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1178"/>
         <source>Ham Radio Deluxe sent an invalid reply to our command &quot;%1&quot;: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Το Ham Radio Deluxe έστειλε μη έγκυρη απάντηση στην εντολή μας "%1": %2</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1226"/>
         <source>Ham Radio Deluxe failed to reply to command &quot;%1&quot; %2
 </source>
-        <translation type="unfinished"></translation>
+        <translation>Το Ham Radio Deluxe δεν απάντησε στην εντολή "%1" %2
+</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1236"/>
         <source>Ham Radio Deluxe retries exhausted sending command &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Το Ham Radio Deluxe εξάντλησε τις προσπάθειες αποστολής της εντολής "%1"</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1249"/>
         <source>Ham Radio Deluxe didn&apos;t respond to command &quot;%1&quot; as expected</source>
-        <translation type="unfinished"></translation>
+        <translation>Το Ham Radio Deluxe δεν απάντησε όπως αναμενόταν στην εντολή "%1"</translation>
     </message>
 </context>
 <context>
@@ -4320,99 +4354,99 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="327"/>
         <source>Hamlib error: %1 while %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα Hamlib: %1 κατά το %2</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="336"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="799"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1260"/>
         <source>getting current VFO</source>
-        <translation type="unfinished"></translation>
+        <translation>ανάγνωση τρέχοντος VFO</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="348"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="769"/>
         <source>setting current VFO</source>
-        <translation type="unfinished"></translation>
+        <translation>ρύθμιση τρέχοντος VFO</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="376"/>
         <source>setting a configuration item</source>
-        <translation type="unfinished"></translation>
+        <translation>ρύθμιση στοιχείου διαμόρφωσης</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="387"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="389"/>
         <source>getting a configuration item</source>
-        <translation type="unfinished"></translation>
+        <translation>ανάγνωση στοιχείου διαμόρφωσης</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="403"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="451"/>
         <source>Hamlib initialisation error</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα αρχικοποίησης Hamlib</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="515"/>
         <source>Unsupported CAT type</source>
-        <translation type="unfinished"></translation>
+        <translation>Μη υποστηριζόμενος τύπος CAT</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="594"/>
         <source>Hamlib settings file error: %1 at character offset %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα αρχείου ρυθμίσεων Hamlib: %1 στη θέση χαρακτήρα %2</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="600"/>
         <source>Hamlib settings file error: top level must be a JSON object</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα αρχείου ρυθμίσεων Hamlib: το ανώτερο επίπεδο πρέπει να είναι αντικείμενο JSON</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="612"/>
         <source>Hamlib settings file error: config must be a JSON object</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα αρχείου ρυθμίσεων Hamlib: το config πρέπει να είναι αντικείμενο JSON</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="636"/>
         <source>opening connection to rig</source>
-        <translation type="unfinished"></translation>
+        <translation>άνοιγμα σύνδεσης με τον πομποδέκτη</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="711"/>
         <source>getting current frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>ανάγνωση τρέχουσας συχνότητας</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="715"/>
         <source>getting current mode</source>
-        <translation type="unfinished"></translation>
+        <translation>ανάγνωση τρέχουσας λειτουργίας</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="744"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="764"/>
         <source>exchanging VFOs</source>
-        <translation type="unfinished"></translation>
+        <translation>ανταλλαγή VFO</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="752"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1313"/>
         <source>getting other VFO frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>ανάγνωση συχνότητας του άλλου VFO</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="756"/>
         <source>getting other VFO mode</source>
-        <translation type="unfinished"></translation>
+        <translation>ανάγνωση λειτουργίας του άλλου VFO</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="778"/>
         <source>getting frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>ανάγνωση συχνότητας</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="782"/>
         <source>getting mode</source>
-        <translation type="unfinished"></translation>
+        <translation>ανάγνωση λειτουργίας</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="850"/>
@@ -4420,7 +4454,7 @@ Error: %2 - %3</source>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="872"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1295"/>
         <source>getting current VFO frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>ανάγνωση συχνότητας τρέχοντος VFO</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="856"/>
@@ -4430,7 +4464,7 @@ Error: %2 - %3</source>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="973"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1045"/>
         <source>setting frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>ρύθμιση συχνότητας</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="963"/>
@@ -4438,7 +4472,7 @@ Error: %2 - %3</source>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1147"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1160"/>
         <source>getting current VFO mode</source>
-        <translation type="unfinished"></translation>
+        <translation>ανάγνωση λειτουργίας τρέχοντος VFO</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="969"/>
@@ -4447,55 +4481,55 @@ Error: %2 - %3</source>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1153"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1166"/>
         <source>setting current VFO mode</source>
-        <translation type="unfinished"></translation>
+        <translation>ρύθμιση λειτουργίας τρέχοντος VFO</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1032"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1117"/>
         <source>setting/unsetting split mode</source>
-        <translation type="unfinished"></translation>
+        <translation>ενεργοποίηση/απενεργοποίηση λειτουργίας split</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1043"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1098"/>
         <source>setting split mode</source>
-        <translation type="unfinished"></translation>
+        <translation>ρύθμιση λειτουργίας split</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1086"/>
         <source>setting split TX frequency and mode</source>
-        <translation type="unfinished"></translation>
+        <translation>ρύθμιση συχνότητας και λειτουργίας TX split</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1091"/>
         <source>setting split TX frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>ρύθμιση συχνότητας TX split</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1171"/>
         <source>getting split TX VFO mode</source>
-        <translation type="unfinished"></translation>
+        <translation>ανάγνωση λειτουργίας του VFO TX split</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1178"/>
         <source>setting split TX VFO mode</source>
-        <translation type="unfinished"></translation>
+        <translation>ρύθμιση λειτουργίας του VFO TX split</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1350"/>
         <source>getting PTT state</source>
-        <translation type="unfinished"></translation>
+        <translation>ανάγνωση κατάστασης PTT</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1428"/>
         <source>setting PTT on</source>
-        <translation type="unfinished"></translation>
+        <translation>ενεργοποίηση PTT</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1437"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1466"/>
         <source>setting PTT off</source>
-        <translation type="unfinished"></translation>
+        <translation>απενεργοποίηση PTT</translation>
     </message>
 </context>
 <context>
@@ -4503,28 +4537,28 @@ Error: %2 - %3</source>
     <message>
         <location filename="../models/IARURegions.cpp" line="15"/>
         <source>All</source>
-        <translation type="unfinished"></translation>
+        <translation>Όλες</translation>
     </message>
     <message>
         <location filename="../models/IARURegions.cpp" line="16"/>
         <source>Region 1</source>
-        <translation type="unfinished"></translation>
+        <translation>Περιοχή 1</translation>
     </message>
     <message>
         <location filename="../models/IARURegions.cpp" line="17"/>
         <source>Region 2</source>
-        <translation type="unfinished"></translation>
+        <translation>Περιοχή 2</translation>
     </message>
     <message>
         <location filename="../models/IARURegions.cpp" line="18"/>
         <source>Region 3</source>
-        <translation type="unfinished"></translation>
+        <translation>Περιοχή 3</translation>
     </message>
     <message>
         <location filename="../models/IARURegions.cpp" line="63"/>
         <location filename="../models/IARURegions.cpp" line="90"/>
         <source>IARU Region</source>
-        <translation type="unfinished"></translation>
+        <translation>Περιοχή IARU</translation>
     </message>
 </context>
 <context>
@@ -4656,7 +4690,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Transceiver/IcomLanTransceiver.cpp" line="100"/>
         <source>Icom LAN: the password for %1 is not in the system keychain, write it again in Settings &gt; Radio</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: ο κωδικός για το %1 δεν βρίσκεται στην κλειδοθήκη του συστήματος, γράψτε τον ξανά στις Ρυθμίσεις &gt; Ραδιόφωνο</translation>
     </message>
     <message>
         <location filename="../Transceiver/IcomLanTransceiver.cpp" line="110"/>
@@ -4765,7 +4799,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="52"/>
         <source>With Enter sends message checked, what Enter does while this set is in use: step through a contest QSO, or act like the Send message button.</source>
-        <translation type="unfinished"></translation>
+        <translation>Με επιλεγμένο το «Το Enter στέλνει το μήνυμα», τι κάνει το Enter όσο χρησιμοποιείται αυτό το σύνολο: προχωρά βήμα-βήμα σε ένα QSO contest ή λειτουργεί όπως το κουμπί Αποστολή μηνύματος.</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="54"/>
@@ -4775,7 +4809,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="58"/>
         <source>%M my call · %H DX call · %Q call next · %N serial number · %E exchange · %G grid · %R report · %[ PTT on · %] PTT off · %L log QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>%M το σήμα μου · %H σήμα DX · %Q κλήση επόμενου · %N αύξων αριθμός · %E ανταλλαγή · %G τετράγωνο · %R αναφορά · %[ PTT on · %] PTT off · %L καταγραφή QSO</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="143"/>
@@ -4786,7 +4820,7 @@ Error: %2 - %3</source>
         <location filename="../widgets/JttyMacroEditor.cpp" line="143"/>
         <location filename="../widgets/JttyMacroEditor.cpp" line="155"/>
         <source>Name:</source>
-        <translation type="unfinished"></translation>
+        <translation>Όνομα:</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="144"/>
@@ -4825,22 +4859,22 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyRecording.cpp" line="83"/>
         <source>JTTY recording received invalid audio coordinates.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η εγγραφή JTTY έλαβε μη έγκυρες συντεταγμένες ήχου.</translation>
     </message>
     <message>
         <location filename="../JttyRecording.cpp" line="92"/>
         <source>JTTY recording received discontinuous audio.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η εγγραφή JTTY έλαβε ασυνεχή ήχο.</translation>
     </message>
     <message>
         <location filename="../JttyRecording.cpp" line="189"/>
         <source>JTTY recording stopped because the disk writer could not keep up.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η εγγραφή JTTY σταμάτησε επειδή η εγγραφή στον δίσκο δεν μπορούσε να ακολουθήσει.</translation>
     </message>
     <message>
         <location filename="../JttyRecording.cpp" line="203"/>
         <source>JTTY recording stopped because decoder finalization could not keep up.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η εγγραφή JTTY σταμάτησε επειδή η ολοκλήρωση του αποκωδικοποιητή δεν μπορούσε να ακολουθήσει.</translation>
     </message>
 </context>
 <context>
@@ -4853,7 +4887,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="64"/>
         <source>The programmatic mode-change probe was accepted after abort.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ο έλεγχος προγραμματικής αλλαγής λειτουργίας έγινε δεκτός μετά τη διακοπή.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="69"/>
@@ -4863,12 +4897,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="74"/>
         <source>JTTY request %1 was accepted more than once.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το αίτημα JTTY %1 έγινε δεκτό περισσότερες από μία φορές.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="113"/>
         <source>JTTY request %1 was rejected with reason %2 (probe=%3, probe_started=%4, decoder_busy=%5). %6</source>
-        <translation type="unfinished"></translation>
+        <translation>Το αίτημα JTTY %1 απορρίφθηκε με αιτία %2 (probe=%3, probe_started=%4, decoder_busy=%5). %6</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="123"/>
@@ -4878,27 +4912,27 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="128"/>
         <source>JTTY request %1 completed more than once.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το αίτημα JTTY %1 ολοκληρώθηκε περισσότερες από μία φορές.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="141"/>
         <source>More than one JTTY transmit session drained.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αδειάστηκαν περισσότερες από μία συνεδρίες εκπομπής JTTY.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="153"/>
         <source>Synthetic output opened the wrong capture path: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Η συνθετική έξοδος άνοιξε λάθος διαδρομή καταγραφής: %1</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="159"/>
         <source>JTTY output stream restarted more than once.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η ροή εξόδου JTTY επανεκκινήθηκε περισσότερες από μία φορές.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="166"/>
         <source>Synthetic output reported non-silent playback more than once.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η συνθετική έξοδος ανέφερε μη σιωπηλή αναπαραγωγή περισσότερες από μία φορές.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="179"/>
@@ -4908,42 +4942,42 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="190"/>
         <source>Synthetic output stopped the wrong capture path: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Η συνθετική έξοδος σταμάτησε λάθος διαδρομή καταγραφής: %1</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="196"/>
         <source>JTTY output stream stopped more than once.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η ροή εξόδου JTTY σταμάτησε περισσότερες από μία φορές.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="203"/>
         <source>Synthetic audio output failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Η συνθετική έξοδος ήχου απέτυχε: %1</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="270"/>
         <source>The JTTY mode action was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Δεν βρέθηκε η ενέργεια λειτουργίας JTTY.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="303"/>
         <source>The FT8 mode action was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Δεν βρέθηκε η ενέργεια λειτουργίας FT8.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="311"/>
         <source>The programmatic mode change did not enter FT8.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η προγραμματική αλλαγή λειτουργίας δεν μπήκε σε FT8.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="330"/>
         <source>The JTTY stream remained active after a programmatic mode change.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η ροή JTTY έμεινε ενεργή μετά από προγραμματική αλλαγή λειτουργίας.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="337"/>
         <source>The application did not enter JTTY mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η εφαρμογή δεν μπήκε σε λειτουργία JTTY.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="348"/>
@@ -4958,7 +4992,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="367"/>
         <source>The JTTY encoder did not produce a valid test waveform extent.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ο κωδικοποιητής JTTY δεν παρήγαγε έγκυρη έκταση δοκιμαστικής κυματομορφής.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="373"/>
@@ -4973,17 +5007,17 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="387"/>
         <source>The first JTTY text request did not receive an identifier.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το πρώτο αίτημα κειμένου JTTY δεν έλαβε αναγνωριστικό.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="409"/>
         <source>Non-silent playback began before the first request was accepted.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η μη σιωπηλή αναπαραγωγή ξεκίνησε πριν γίνει δεκτό το πρώτο αίτημα.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="415"/>
         <source>The output stream restarted or stopped before the gapless append.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η ροή εξόδου επανεκκινήθηκε ή σταμάτησε πριν από την προσθήκη χωρίς κενό.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="423"/>
@@ -5013,12 +5047,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="459"/>
         <source>Appending the second JTTY message restarted or stopped playback.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η προσθήκη του δεύτερου μηνύματος JTTY επανεκκίνησε ή σταμάτησε την αναπαραγωγή.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="491"/>
         <source>JTTY transmit segment %1 appeared out of order or outside its echo window (frame %2, window %3-%4).</source>
-        <translation type="unfinished"></translation>
+        <translation>Το τμήμα εκπομπής JTTY %1 εμφανίστηκε εκτός σειράς ή εκτός του παραθύρου ηχούς του (frame %2, παράθυρο %3-%4).</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="507"/>
@@ -5058,32 +5092,32 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="607"/>
         <source>The accepted-request set did not contain exactly both submitted messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το σύνολο αποδεκτών αιτημάτων δεν περιείχε ακριβώς και τα δύο μηνύματα που υποβλήθηκαν.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="612"/>
         <source>JTTY text requests were not accepted in submission order.</source>
-        <translation type="unfinished"></translation>
+        <translation>Τα αιτήματα κειμένου JTTY δεν έγιναν δεκτά με τη σειρά υποβολής.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="617"/>
         <source>The completed-request set did not contain exactly both submitted messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το σύνολο ολοκληρωμένων αιτημάτων δεν περιείχε ακριβώς και τα δύο μηνύματα που υποβλήθηκαν.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="622"/>
         <source>JTTY text requests did not complete in FIFO order.</source>
-        <translation type="unfinished"></translation>
+        <translation>Τα αιτήματα κειμένου JTTY δεν ολοκληρώθηκαν με σειρά FIFO.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="628"/>
         <source>The output stream lifecycle was not one start, one drain, and one stop.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ο κύκλος ζωής της ροής εξόδου δεν ήταν μία εκκίνηση, ένα άδειασμα και ένα σταμάτημα.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="633"/>
         <source>The captured JTTY session contains an unexpected internal audio gap.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η καταγεγραμμένη συνεδρία JTTY περιέχει ένα μη αναμενόμενο εσωτερικό κενό ήχου.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="642"/>
@@ -5103,47 +5137,47 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="697"/>
         <source>Mode control %1 was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Δεν βρέθηκε το στοιχείο ελέγχου λειτουργίας %1.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="702"/>
         <source>Mode control %1 was unexpectedly %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το στοιχείο ελέγχου λειτουργίας %1 ήταν απροσδόκητα %2.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="703"/>
         <source>enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>ενεργοποιημένο</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="703"/>
         <source>disabled</source>
-        <translation type="unfinished"></translation>
+        <translation>απενεργοποιημένο</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="715"/>
         <source>The JTTY capture file was not created or is empty: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Το αρχείο καταγραφής JTTY δεν δημιουργήθηκε ή είναι κενό: %1</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="723"/>
         <source>Unable to reopen JTTY capture %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Αδύνατο το εκ νέου άνοιγμα της καταγραφής JTTY %1: %2</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="734"/>
         <source>The JTTY capture is not 48 kHz mono signed 16-bit little-endian PCM.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η καταγραφή JTTY δεν είναι PCM 48 kHz μονοφωνικό 16 bit με πρόσημο, little-endian.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="744"/>
         <source>The JTTY capture has an invalid PCM extent: file frames=%1, expected audio frames=%2, reported frames=%3.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η καταγραφή JTTY έχει μη έγκυρη έκταση PCM: frames αρχείου=%1, αναμενόμενα frames ήχου=%2, αναφερθέντα frames=%3.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="792"/>
         <source>Unexpected modal window: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Μη αναμενόμενο αποκλειστικό παράθυρο: %1</translation>
     </message>
 </context>
 <context>
@@ -5151,7 +5185,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="97"/>
         <source>Timed out after 110 seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>Λήξη χρόνου μετά από 110 δευτερόλεπτα.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="98"/>
@@ -5161,12 +5195,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="127"/>
         <source>JTTY post-input checks did not advance for 20 seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>Οι έλεγχοι JTTY μετά την είσοδο δεν προχώρησαν για 20 δευτερόλεπτα.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="135"/>
         <source>Decoder backend restarted after FT8 publication.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ο μηχανισμός αποκωδικοποίησης επανεκκινήθηκε μετά τη δημοσίευση FT8.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="142"/>
@@ -5176,12 +5210,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="146"/>
         <source>Unexpected decoder cycle %1 after FT8 publication %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Μη αναμενόμενος κύκλος αποκωδικοποιητή %1 μετά τη δημοσίευση FT8 %2.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="153"/>
         <source>Decoder backend failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Ο μηχανισμός αποκωδικοποίησης απέτυχε: %1</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="189"/>
@@ -5191,7 +5225,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="215"/>
         <source>Submitted FT8 completion mismatch: cycle=%1 expected=%2 count=%3 rollover=%4.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αναντιστοιχία ολοκλήρωσης FT8 που υποβλήθηκε: cycle=%1 expected=%2 count=%3 rollover=%4.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="298"/>
@@ -5201,47 +5235,47 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="306"/>
         <source>Submitted FT8 rollover rejected epoch=%1 range=[%2,%3).</source>
-        <translation type="unfinished"></translation>
+        <translation>Η εναλλαγή περιόδου FT8 που υποβλήθηκε απέρριψε epoch=%1 range=[%2,%3).</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="316"/>
         <source>Submitted FT8 rollover mismatch: epoch=%1 expected_epoch=%2 range=[%3,%4) expected_start=%5 generation=%6.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αναντιστοιχία εναλλαγής περιόδου FT8 που υποβλήθηκε: epoch=%1 expected_epoch=%2 range=[%3,%4) expected_start=%5 generation=%6.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="340"/>
         <source>JTTY fixture did not begin at its boundary-crossing capture offset.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το δοκιμαστικό αρχείο JTTY δεν ξεκίνησε στη μετατόπιση καταγραφής που διασχίζει το όριο.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="373"/>
         <source>Synthetic audio source failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Η συνθετική πηγή ήχου απέτυχε: %1</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="381"/>
         <source>FT8 rollover requires one final publication outside receive DSP.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η εναλλαγή περιόδου FT8 απαιτεί μία τελική δημοσίευση εκτός του DSP λήψης.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="390"/>
         <source>FT8 final invocation has no committed decoder publication.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η τελική κλήση FT8 δεν έχει δεσμευμένη δημοσίευση αποκωδικοποιητή.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="413"/>
         <source>Unable to queue the FT8 rollover prefix.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αδύνατη η τοποθέτηση σε ουρά του προθέματος εναλλαγής περιόδου FT8.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="422"/>
         <source>Timed out awaiting FT8 rollover: generation=%1 previous_epoch=%2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Λήξη χρόνου αναμονής για εναλλαγή περιόδου FT8: generation=%1 previous_epoch=%2.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="447"/>
         <source>FT8 rollover did not preserve active publication: epoch=%1 accepted=%2 end=%3 rejected=%4 generation=%5 active=%6.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η εναλλαγή περιόδου FT8 δεν διατήρησε την ενεργή δημοσίευση: epoch=%1 accepted=%2 end=%3 rejected=%4 generation=%5 active=%6.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="472"/>
@@ -5286,42 +5320,42 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="661"/>
         <source>Unable to open expected decode file %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Αδύνατο το άνοιγμα του αναμενόμενου αρχείου αποκωδικοποιήσεων %1: %2</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="676"/>
         <source>Expected decode file %1 contains no messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το αναμενόμενο αρχείο αποκωδικοποιήσεων %1 δεν περιέχει μηνύματα.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="687"/>
         <source>Unable to open expected JTTY text file %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Αδύνατο το άνοιγμα του αναμενόμενου αρχείου κειμένου JTTY %1: %2</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="701"/>
         <source>Expected JTTY text file %1 contains no messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το αναμενόμενο αρχείο κειμένου JTTY %1 δεν περιέχει μηνύματα.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="766"/>
         <source>A required FT8 decoder or monitoring GUI control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Δεν βρέθηκε ένα απαραίτητο στοιχείο ελέγχου αποκωδικοποιητή FT8 ή παρακολούθησης του γραφικού περιβάλλοντος.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="784"/>
         <source>Unable to configure the %1-%2 Hz waterfall decode range.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αδύνατη η ρύθμιση του εύρους αποκωδικοποίησης καταρράκτη %1-%2 Hz.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="791"/>
         <source>Unable to prepare the complete FT8 fixture decode.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αδύνατη η προετοιμασία της πλήρους αποκωδικοποίησης του δοκιμαστικού αρχείου FT8.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="805"/>
         <source>Unable to configure the FT8 multithreaded decoder as requested.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αδύνατη η ρύθμιση του πολυνηματικού αποκωδικοποιητή FT8 όπως ζητήθηκε.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="815"/>
@@ -5336,47 +5370,47 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="832"/>
         <source>Monitor did not enter the active state.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το Monitor δεν μπήκε σε ενεργή κατάσταση.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="837"/>
         <source>Synthetic input unexpectedly selected the disk-data path.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η συνθετική είσοδος επέλεξε απροσδόκητα τη διαδρομή δεδομένων δίσκου.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="845"/>
         <source>Unable to arm the synthetic audio source.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αδύνατη η προετοιμασία της συνθετικής πηγής ήχου.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="878"/>
         <source>A required JTTY mode, monitoring, or decode display control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Δεν βρέθηκε ένα απαραίτητο στοιχείο ελέγχου λειτουργίας JTTY, παρακολούθησης ή εμφάνισης αποκωδικοποιήσεων.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="890"/>
         <source>The JTTY GUI action did not select JTTY mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η ενέργεια JTTY του γραφικού περιβάλλοντος δεν επέλεξε τη λειτουργία JTTY.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="896"/>
         <source>Monitor did not enter the active state for JTTY.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το Monitor δεν μπήκε σε ενεργή κατάσταση για το JTTY.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="901"/>
         <source>Synthetic JTTY input unexpectedly selected the disk-data path.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η συνθετική είσοδος JTTY επέλεξε απροσδόκητα τη διαδρομή δεδομένων δίσκου.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="910"/>
         <source>JTTY recording or logging controls were not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Δεν βρέθηκαν τα στοιχεία ελέγχου εγγραφής ή καταγραφής JTTY.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="919"/>
         <source>JTTY recording validation requires a save directory inside the isolated test data directory: save=%1 data=%2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ο έλεγχος εγγραφής JTTY απαιτεί φάκελο αποθήκευσης μέσα στον απομονωμένο φάκελο δεδομένων δοκιμής: save=%1 data=%2.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="938"/>
@@ -5387,12 +5421,12 @@ Error: %2 - %3</source>
         <location filename="../LiveAudioTestController.cpp" line="954"/>
         <location filename="../LiveAudioTestController.cpp" line="1350"/>
         <source>JTTY display options were not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Δεν βρέθηκαν οι επιλογές εμφάνισης JTTY.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="965"/>
         <source>Unable to arm the synthetic JTTY audio source.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αδύνατη η προετοιμασία της συνθετικής πηγής ήχου JTTY.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1008"/>
@@ -5402,52 +5436,52 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1015"/>
         <source>The expected early standard and final configured MTD decoder invocations were not both observed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Δεν παρατηρήθηκαν και οι δύο αναμενόμενες κλήσεις αποκωδικοποιητή, η πρώιμη τυπική και η τελική ρυθμισμένη MTD.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1021"/>
         <source>The configured MTD invocation produced no decoder output.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η ρυθμισμένη κλήση MTD δεν παρήγαγε έξοδο αποκωδικοποιητή.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1047"/>
         <source>live MTD missing: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>λείπει από το ζωντανό MTD: %1</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1052"/>
         <source>processed missing: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>λείπει από την επεξεργασμένη έξοδο: %1</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1057"/>
         <source>display missing: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>λείπει από την εμφάνιση: %1</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1064"/>
         <source>Reference-message validation failed: %1; live MTD output: %2; processed output: %3</source>
-        <translation type="unfinished"></translation>
+        <translation>Ο έλεγχος μηνυμάτων αναφοράς απέτυχε: %1· ζωντανή έξοδος MTD: %2· επεξεργασμένη έξοδος: %3</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1073"/>
         <source>Decoder messages were processed but none reached the GUI display path.</source>
-        <translation type="unfinished"></translation>
+        <translation>Τα μηνύματα του αποκωδικοποιητή επεξεργάστηκαν αλλά κανένα δεν έφτασε στη διαδρομή εμφάνισης του γραφικού περιβάλλοντος.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1159"/>
         <source>The expected JTTY messages did not reach both panes in FIFO order.</source>
-        <translation type="unfinished"></translation>
+        <translation>Τα αναμενόμενα μηνύματα JTTY δεν έφτασαν και στα δύο τμήματα με σειρά FIFO.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1165"/>
         <source>The expected JTTY message reached both panes without an observed growing prefix.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το αναμενόμενο μήνυμα JTTY έφτασε και στα δύο τμήματα χωρίς να παρατηρηθεί πρόθεμα που μεγαλώνει.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1173"/>
         <source>A JTTY message appeared more than once across the receive boundary.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ένα μήνυμα JTTY εμφανίστηκε περισσότερες από μία φορές στο όριο λήψης.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1178"/>
@@ -5458,32 +5492,32 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1183"/>
         <source>JTTY timestamps do not match the six-digit UTC column.</source>
-        <translation type="unfinished"></translation>
+        <translation>Οι χρονοσημάνσεις JTTY δεν ταιριάζουν με την εξαψήφια στήλη UTC.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1194"/>
         <source>A growing JTTY message changed display lines across the receive boundary.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ένα μήνυμα JTTY που μεγάλωνε άλλαξε γραμμές εμφάνισης στο όριο λήψης.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1202"/>
         <source>The JTTY fixture did not cross the artificial receive boundary.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το δοκιμαστικό αρχείο JTTY δεν διέσχισε το τεχνητό όριο λήψης.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1208"/>
         <source>JTTY still displays a cyclic progress indicator during reception.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το JTTY εμφανίζει ακόμη κυκλική ένδειξη προόδου κατά τη λήψη.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1213"/>
         <source>JTTY live reception did not create a readable ALL.TXT.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η ζωντανή λήψη JTTY δεν δημιούργησε αναγνώσιμο ALL.TXT.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1220"/>
         <source>JTTY live reception did not log each expected message exactly once.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η ζωντανή λήψη JTTY δεν κατέγραψε κάθε αναμενόμενο μήνυμα ακριβώς μία φορά.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1242"/>
@@ -5493,92 +5527,92 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1252"/>
         <source>JTTY historical review is not available after live reception.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η ανασκόπηση ιστορικού JTTY δεν είναι διαθέσιμη μετά τη ζωντανή λήψη.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1267"/>
         <source>The status progress control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Δεν βρέθηκε το στοιχείο ελέγχου προόδου κατάστασης.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1280"/>
         <source>Historical JTTY review did not preserve live history in a separate review group.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η ανασκόπηση ιστορικού JTTY δεν διατήρησε το ζωντανό ιστορικό σε ξεχωριστή ομάδα ανασκόπησης.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1288"/>
         <source>Historical JTTY review altered live message identity or produced duplicate review text.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η ανασκόπηση ιστορικού JTTY άλλαξε την ταυτότητα ζωντανού μηνύματος ή παρήγαγε διπλό κείμενο ανασκόπησης.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1294"/>
         <source>Historical JTTY review changed ALL.TXT.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η ανασκόπηση ιστορικού JTTY άλλαξε το ALL.TXT.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1299"/>
         <source>JTTY monitoring cannot be stopped after historical review.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η παρακολούθηση JTTY δεν μπορεί να σταματήσει μετά την ανασκόπηση ιστορικού.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1317"/>
         <source>Stopped JTTY reception did not retain its stopped status and hidden progress indicator.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η σταματημένη λήψη JTTY δεν διατήρησε την κατάσταση διακοπής και την κρυφή ένδειξη προόδου.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1333"/>
         <source>Unable to decode the isolated JTTY recording.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αδύνατη η αποκωδικοποίηση της απομονωμένης εγγραφής JTTY.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1339"/>
         <source>Cannot read JTTY replay log.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αδύνατη η ανάγνωση του log αναπαραγωγής JTTY.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1345"/>
         <source>Automatic JTTY WAV decoding did not log each message exactly once.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η αυτόματη αποκωδικοποίηση WAV JTTY δεν κατέγραψε κάθε μήνυμα ακριβώς μία φορά.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1359"/>
         <source>Lowercase did not immediately refresh live, reviewed, and WAV JTTY history.</source>
-        <translation type="unfinished"></translation>
+        <translation>Τα πεζά δεν ανανέωσαν αμέσως το ζωντανό, το ανασκοπημένο και το WAV ιστορικό JTTY.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1367"/>
         <source>Refreshing JTTY display options changed message history or ALL.TXT.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η ανανέωση των επιλογών εμφάνισης JTTY άλλαξε το ιστορικό μηνυμάτων ή το ALL.TXT.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1373"/>
         <source>Cannot prepare the isolated fixture for the timed-mode UI check.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αδύνατη η προετοιμασία του απομονωμένου δοκιμαστικού αρχείου για τον έλεγχο του περιβάλλοντος χρονισμένης λειτουργίας.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1383"/>
         <source>JTTY review is unavailable for cancellation validation.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η ανασκόπηση JTTY δεν είναι διαθέσιμη για τον έλεγχο ακύρωσης.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1388"/>
         <source>JTTY review did not start before mode-switch cancellation.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η ανασκόπηση JTTY δεν ξεκίνησε πριν από την ακύρωση λόγω αλλαγής λειτουργίας.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1397"/>
         <source>Switching modes did not cancel JTTY review and clear its Decode state.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η αλλαγή λειτουργίας δεν ακύρωσε την ανασκόπηση JTTY ούτε καθάρισε την κατάσταση Αποκωδικοποίησης.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1403"/>
         <source>Switching from JTTY to FT8 did not restore timed-mode progress.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η αλλαγή από JTTY σε FT8 δεν επανέφερε την πρόοδο χρονισμένης λειτουργίας.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1505"/>
         <source>Unexpected modal window: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Μη αναμενόμενο αποκλειστικό παράθυρο: %1</translation>
     </message>
 </context>
 <context>
@@ -5586,73 +5620,73 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/logqso.ui" line="28"/>
         <source>Click OK to confirm the following QSO:</source>
-        <translation type="unfinished"></translation>
+        <translation>Πατήστε OK για να επιβεβαιώσετε το παρακάτω QSO:</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="44"/>
         <source>Call</source>
-        <translation type="unfinished"></translation>
+        <translation>Σήμα κλήσης</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="69"/>
         <source>Start</source>
-        <translation type="unfinished"></translation>
+        <translation>Έναρξη</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="88"/>
         <location filename="../widgets/logqso.ui" line="126"/>
         <source>dd/MM/yyyy HH:mm:ss</source>
-        <translation type="unfinished"></translation>
+        <translation>dd/MM/yyyy HH:mm:ss</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="107"/>
         <source>End</source>
-        <translation type="unfinished"></translation>
+        <translation>Τέλος</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="149"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Λειτουργία</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="181"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Μπάντα</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="213"/>
         <source>Rpt Sent</source>
-        <translation type="unfinished"></translation>
+        <translation>Αναφ. στάλθηκε</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="245"/>
         <source>Rpt Rcvd</source>
-        <translation type="unfinished"></translation>
+        <translation>Αναφ. λήφθηκε</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="277"/>
         <source>Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Τετράγωνο</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="312"/>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>Όνομα</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="338"/>
         <source>Tx power</source>
-        <translation type="unfinished"></translation>
+        <translation>Ισχύς Tx</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="354"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Add comment to the comments list.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Προσθήκη σχολίου στη λίστα σχολίων.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="357"/>
         <source>Add</source>
-        <translation type="unfinished"></translation>
+        <translation>Προσθήκη</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="370"/>
@@ -5662,259 +5696,259 @@ Error: %2 - %3</source>
         <location filename="../widgets/logqso.ui" line="545"/>
         <location filename="../widgets/logqso.ui" line="562"/>
         <source>Retain</source>
-        <translation type="unfinished"></translation>
+        <translation>Διατήρηση</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="392"/>
         <source>Comments</source>
-        <translation type="unfinished"></translation>
+        <translation>Σχόλια</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="404"/>
         <source>Operator</source>
-        <translation type="unfinished"></translation>
+        <translation>Χειριστής</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="414"/>
         <source>Exch sent</source>
-        <translation type="unfinished"></translation>
+        <translation>Ανταλλ. που στάλθηκε</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="452"/>
         <source>Rcvd</source>
-        <translation type="unfinished"></translation>
+        <translation>Λήφθηκε</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="504"/>
         <source>Prop Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Τρόπος διάδοσης</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="514"/>
         <location filename="../widgets/logqso.cpp" line="52"/>
         <source>Satellite</source>
-        <translation type="unfinished"></translation>
+        <translation>Δορυφόρος</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="538"/>
         <source>Sat Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Λειτουργία δορυφόρου</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="555"/>
         <source>RX Frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Συχνότητα RX</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="37"/>
         <source>Aircraft scatter</source>
-        <translation type="unfinished"></translation>
+        <translation>Σκέδαση από αεροσκάφη</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="38"/>
         <source>Aurora-E</source>
-        <translation type="unfinished"></translation>
+        <translation>Σέλας-E</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="39"/>
         <source>Aurora</source>
-        <translation type="unfinished"></translation>
+        <translation>Σέλας</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="40"/>
         <source>Back scatter</source>
-        <translation type="unfinished"></translation>
+        <translation>Οπισθοσκέδαση</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="41"/>
         <source>Echolink</source>
-        <translation type="unfinished"></translation>
+        <translation>Echolink</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="42"/>
         <source>Earth-moon-earth</source>
-        <translation type="unfinished"></translation>
+        <translation>Γη-Σελήνη-Γη</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="43"/>
         <source>Sporadic E</source>
-        <translation type="unfinished"></translation>
+        <translation>Sporadic E</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="44"/>
         <source>F2 Reflection</source>
-        <translation type="unfinished"></translation>
+        <translation>Ανάκλαση F2</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="45"/>
         <source>Field aligned irregularities</source>
-        <translation type="unfinished"></translation>
+        <translation>Ανωμαλίες ευθυγραμμισμένες με το πεδίο</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="46"/>
         <source>Internet-assisted</source>
-        <translation type="unfinished"></translation>
+        <translation>Με υποβοήθηση Internet</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="47"/>
         <source>Ionoscatter</source>
-        <translation type="unfinished"></translation>
+        <translation>Ιονοσκέδαση</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="48"/>
         <source>IRLP</source>
-        <translation type="unfinished"></translation>
+        <translation>IRLP</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="49"/>
         <source>Meteor scatter</source>
-        <translation type="unfinished"></translation>
+        <translation>Meteor scatter</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="50"/>
         <source>Non-satellite repeater or transponder</source>
-        <translation type="unfinished"></translation>
+        <translation>Μη δορυφορικός αναμεταδότης ή transponder</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="51"/>
         <source>Rain scatter</source>
-        <translation type="unfinished"></translation>
+        <translation>Σκέδαση από βροχή</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="53"/>
         <source>Trans-equatorial</source>
-        <translation type="unfinished"></translation>
+        <translation>Διαισημερινή</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="54"/>
         <source>Tropospheric ducting</source>
-        <translation type="unfinished"></translation>
+        <translation>Τροποσφαιρικός αγωγός</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="64"/>
         <source>A</source>
-        <translation type="unfinished"></translation>
+        <translation>A</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="65"/>
         <source>B</source>
-        <translation type="unfinished"></translation>
+        <translation>B</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="66"/>
         <source>BS</source>
-        <translation type="unfinished"></translation>
+        <translation>BS</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="67"/>
         <source>JA</source>
-        <translation type="unfinished"></translation>
+        <translation>JA</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="68"/>
         <source>JD</source>
-        <translation type="unfinished"></translation>
+        <translation>JD</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="69"/>
         <source>K</source>
-        <translation type="unfinished"></translation>
+        <translation>K</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="70"/>
         <source>KA</source>
-        <translation type="unfinished"></translation>
+        <translation>KA</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="71"/>
         <source>KT</source>
-        <translation type="unfinished"></translation>
+        <translation>KT</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="72"/>
         <source>L</source>
-        <translation type="unfinished"></translation>
+        <translation>L</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="73"/>
         <source>LS</source>
-        <translation type="unfinished"></translation>
+        <translation>LS</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="74"/>
         <source>LU</source>
-        <translation type="unfinished"></translation>
+        <translation>LU</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="75"/>
         <source>LX</source>
-        <translation type="unfinished"></translation>
+        <translation>LX</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="76"/>
         <source>S</source>
-        <translation type="unfinished"></translation>
+        <translation>S</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="77"/>
         <source>SX</source>
-        <translation type="unfinished"></translation>
+        <translation>SX</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="78"/>
         <source>T</source>
-        <translation type="unfinished"></translation>
+        <translation>T</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="79"/>
         <source>US</source>
-        <translation type="unfinished"></translation>
+        <translation>US</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="80"/>
         <source>UV</source>
-        <translation type="unfinished"></translation>
+        <translation>UV</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="81"/>
         <source>VS</source>
-        <translation type="unfinished"></translation>
+        <translation>VS</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="82"/>
         <source>VU</source>
-        <translation type="unfinished"></translation>
+        <translation>VU</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="473"/>
         <location filename="../widgets/logqso.cpp" line="481"/>
         <source>Invalid QSO Data</source>
-        <translation type="unfinished"></translation>
+        <translation>Μη έγκυρα δεδομένα QSO</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="474"/>
         <source>Check exchange sent and received</source>
-        <translation type="unfinished"></translation>
+        <translation>Ελέγξτε την ανταλλαγή που στάλθηκε και λήφθηκε</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="482"/>
         <source>Check all fields</source>
-        <translation type="unfinished"></translation>
+        <translation>Ελέγξτε όλα τα πεδία</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="513"/>
         <source>Log file error</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα αρχείου log</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="514"/>
         <source>Cannot open &quot;%1&quot; for append</source>
-        <translation type="unfinished"></translation>
+        <translation>Αδύνατο το άνοιγμα του "%1" για προσθήκη</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="515"/>
         <source>Error: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα: %1</translation>
     </message>
 </context>
 <context>
@@ -5927,12 +5961,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="46"/>
         <source>Band Activity decode pane title</source>
-        <translation type="unfinished"></translation>
+        <translation>Τίτλος πίνακα αποκωδικοποίησης Δραστηριότητας μπάντας</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="49"/>
         <source>Title for the Band Activity decoded messages pane.</source>
-        <translation type="unfinished"></translation>
+        <translation>Τίτλος του πίνακα αποκωδικοποιημένων μηνυμάτων Δραστηριότητας μπάντας.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="52"/>
@@ -5945,44 +5979,44 @@ Error: %2 - %3</source>
         <location filename="../widgets/mainwindow_modes.cpp" line="679"/>
         <location filename="../widgets/mainwindow_modes.cpp" line="915"/>
         <source>Band Activity</source>
-        <translation type="unfinished"></translation>
+        <translation>Δραστηριότητα μπάντας</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="138"/>
         <source>Band Activity decoded messages headings</source>
-        <translation type="unfinished"></translation>
+        <translation>Επικεφαλίδες αποκωδικοποιημένων μηνυμάτων Δραστηριότητας μπάντας</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="141"/>
         <location filename="../widgets/mainwindow.ui" line="296"/>
         <source>Columns: UTC dB DT Freq Message.</source>
-        <translation type="unfinished"></translation>
+        <translation>Στήλες: UTC dB DT Συχν. Μήνυμα.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="147"/>
         <location filename="../widgets/mainwindow.ui" line="302"/>
         <source>UTC           dB            DT           Freq          Dr </source>
-        <translation type="unfinished"></translation>
+        <translation>UTC           dB            DT           Συχν.         Dr </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="160"/>
         <source>Band Activity decoded messages</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποκωδικοποιημένα μηνύματα Δραστηριότητας μπάντας</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="163"/>
         <source>Decoded messages in the Band Activity pane. Columns: UTC dB DT Freq Message.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποκωδικοποιημένα μηνύματα στον πίνακα Δραστηριότητα μπάντας. Στήλες: UTC dB DT Συχν. Μήνυμα.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="201"/>
         <source>Rx Frequency decode pane title</source>
-        <translation type="unfinished"></translation>
+        <translation>Τίτλος πίνακα αποκωδικοποίησης Συχνότητας Rx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="204"/>
         <source>Title for the Rx Frequency decoded messages pane.</source>
-        <translation type="unfinished"></translation>
+        <translation>Τίτλος του πίνακα αποκωδικοποιημένων μηνυμάτων Συχνότητας Rx.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="207"/>
@@ -5994,32 +6028,32 @@ Error: %2 - %3</source>
         <location filename="../widgets/mainwindow_modes.cpp" line="679"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5191"/>
         <source>Rx Frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Συχνότητα Rx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="293"/>
         <source>Rx Frequency decoded messages headings</source>
-        <translation type="unfinished"></translation>
+        <translation>Επικεφαλίδες αποκωδικοποιημένων μηνυμάτων Συχνότητας Rx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="318"/>
         <source>Rx Frequency decoded messages</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποκωδικοποιημένα μηνύματα Συχνότητας Rx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="321"/>
         <source>Decoded messages in the Rx Frequency pane. Columns: UTC dB DT Freq Message.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποκωδικοποιημένα μηνύματα στον πίνακα Συχνότητα Rx. Στήλες: UTC dB DT Συχν. Μήνυμα.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="343"/>
         <source>Check to display received messages in lower case.</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλέξτε το για να εμφανίζονται τα ληφθέντα μηνύματα με πεζά.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="346"/>
         <source>  Lower case</source>
-        <translation type="unfinished"></translation>
+        <translation>  Πεζά</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="390"/>
@@ -6029,7 +6063,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="412"/>
         <source>Callsign being worked (the same as DX Call). F10 jumps here; double-click a callsign in a decode pane to fill it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Σήμα κλήσης με το οποίο γίνεται το QSO (το ίδιο με το DX Call). Το F10 μεταφέρει εδώ· κάντε διπλό κλικ σε ένα σήμα κλήσης σε πίνακα αποκωδικοποιήσεων για να το συμπληρώσετε.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="435"/>
@@ -6039,7 +6073,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="451"/>
         <source>Exchange sent to this station, saved in the log. Filled in from the serial number or the contest exchange; edit it if needed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ανταλλαγή που στάλθηκε σε αυτόν τον σταθμό, αποθηκεύεται στο log. Συμπληρώνεται από τον αύξοντα αριθμό ή την ανταλλαγή contest· επεξεργαστείτε την αν χρειάζεται.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="474"/>
@@ -6049,17 +6083,17 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="490"/>
         <source>Exchange received from this station, saved in the log. Shift+double-click a word in a decode pane to add it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ανταλλαγή που λήφθηκε από αυτόν τον σταθμό, αποθηκεύεται στο log. Shift+διπλό κλικ σε μια λέξη σε πίνακα αποκωδικοποιήσεων για να την προσθέσετε.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="537"/>
         <source>15</source>
-        <translation type="unfinished"></translation>
+        <translation>15</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="553"/>
         <source>17</source>
-        <translation type="unfinished"></translation>
+        <translation>17</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="569"/>
@@ -6074,7 +6108,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="582"/>
         <source>23</source>
-        <translation type="unfinished"></translation>
+        <translation>23</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="611"/>
@@ -6094,33 +6128,33 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="637"/>
         <source>33</source>
-        <translation type="unfinished"></translation>
+        <translation>33</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="650"/>
         <location filename="../widgets/mainwindow.ui" line="802"/>
         <source>70</source>
-        <translation type="unfinished"></translation>
+        <translation>70</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="666"/>
         <source>80</source>
-        <translation type="unfinished"></translation>
+        <translation>80</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="679"/>
         <source>10G</source>
-        <translation type="unfinished"></translation>
+        <translation>10G</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="695"/>
         <source>40</source>
-        <translation type="unfinished"></translation>
+        <translation>40</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="708"/>
         <source>60</source>
-        <translation type="unfinished"></translation>
+        <translation>60</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="721"/>
@@ -6130,12 +6164,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="734"/>
         <source>13</source>
-        <translation type="unfinished"></translation>
+        <translation>13</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="747"/>
         <source>24G</source>
-        <translation type="unfinished"></translation>
+        <translation>24G</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="760"/>
@@ -6152,27 +6186,27 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="786"/>
         <source>1.25</source>
-        <translation type="unfinished"></translation>
+        <translation>1.25</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="818"/>
         <source>30</source>
-        <translation type="unfinished"></translation>
+        <translation>30</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="831"/>
         <source>160</source>
-        <translation type="unfinished"></translation>
+        <translation>160</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="847"/>
         <source>20</source>
-        <translation type="unfinished"></translation>
+        <translation>20</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="860"/>
         <source>5G</source>
-        <translation type="unfinished"></translation>
+        <translation>5G</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="873"/>
@@ -6190,77 +6224,77 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="922"/>
         <source>Enter this QSO in log</source>
-        <translation type="unfinished"></translation>
+        <translation>Καταχώρηση αυτού του QSO στο log</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="925"/>
         <source>Log &amp;QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Καταγραφή QSO</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="938"/>
         <source>Stop monitoring</source>
-        <translation type="unfinished"></translation>
+        <translation>Διακοπή παρακολούθησης</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="941"/>
         <source>&amp;Stop</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Διακοπή</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="954"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle monitoring On/Off. &lt;br&gt;Yellow when saving .wav files.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ενεργοποίηση/απενεργοποίηση παρακολούθησης. &lt;br&gt;Κίτρινο όταν αποθηκεύονται αρχεία .wav.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="968"/>
         <source>&amp;Monitor</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Monitor</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="990"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Erase right window. Double-click to erase both windows.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Καθαρισμός του δεξιού παραθύρου. Διπλό κλικ για καθαρισμό και των δύο παραθύρων.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="993"/>
         <source>Erase right window. Double-click to erase both windows.</source>
-        <translation type="unfinished"></translation>
+        <translation>Καθαρισμός του δεξιού παραθύρου. Διπλό κλικ για καθαρισμό και των δύο παραθύρων.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="996"/>
         <source>&amp;Erase</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Καθαρισμός</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1012"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Clear the accumulating message average.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Εκκαθάριση του μέσου όρου μηνυμάτων που συσσωρεύεται.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1015"/>
         <source>Clear the accumulating message average.</source>
-        <translation type="unfinished"></translation>
+        <translation>Εκκαθάριση του μέσου όρου μηνυμάτων που συσσωρεύεται.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1018"/>
         <source>Clear Avg</source>
-        <translation type="unfinished"></translation>
+        <translation>Καθαρ. μ.ό.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1025"/>
         <source>Avg </source>
-        <translation type="unfinished"></translation>
+        <translation>Μ.ό. </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1050"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Decode most recent Rx period at QSO Frequency&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Αποκωδικοποίηση της πιο πρόσφατης περιόδου Rx στη συχνότητα QSO&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1053"/>
         <source>Decode most recent Rx period at QSO Frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποκωδικοποίηση της πιο πρόσφατης περιόδου Rx στη συχνότητα QSO</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1067"/>
@@ -6271,141 +6305,141 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1086"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle Auto-Tx On/Off&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ενεργοποίηση/απενεργοποίηση Auto-Tx&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1089"/>
         <source>Toggle Auto-Tx On/Off</source>
-        <translation type="unfinished"></translation>
+        <translation>Ενεργοποίηση/απενεργοποίηση Auto-Tx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1103"/>
         <source>E&amp;nable Tx</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Ενεργοποίηση TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1119"/>
         <source>Stop transmitting immediately</source>
-        <translation type="unfinished"></translation>
+        <translation>Άμεση διακοπή εκπομπής</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1122"/>
         <source>&amp;Halt Tx</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Διακοπή TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1138"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle a pure Tx tone On/Off &lt;br&gt;Right-click to tune rig&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ενεργοποίηση/απενεργοποίηση καθαρού τόνου Tx &lt;br&gt;Δεξί κλικ για συντονισμό του πομποδέκτη&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1141"/>
         <source>Toggle a pure Tx tone On/Off</source>
-        <translation type="unfinished"></translation>
+        <translation>Ενεργοποίηση/απενεργοποίηση καθαρού τόνου Tx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1155"/>
         <source>&amp;Tune</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Tune</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1165"/>
         <location filename="../widgets/mainwindow.cpp" line="13122"/>
         <source>Menus</source>
-        <translation type="unfinished"></translation>
+        <translation>Μενού</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1223"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle Wait &amp;amp; Call On/Off. Right-click to clear the DX Call box.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ενεργοποίηση/απενεργοποίηση Wait &amp;amp; Call. Δεξί κλικ για καθαρισμό του πλαισίου DX Call.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1226"/>
         <source>DX Call</source>
-        <translation type="unfinished"></translation>
+        <translation>DX Call</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1236"/>
         <source>Locator of station to be worked</source>
-        <translation type="unfinished"></translation>
+        <translation>Locator του σταθμού για QSO</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1255"/>
         <source>DX Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>DX Grid</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1274"/>
         <source>Callsign of station to be worked</source>
-        <translation type="unfinished"></translation>
+        <translation>Σήμα κλήσης του σταθμού για QSO</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1298"/>
         <source>Az: 251     16553 km</source>
-        <translation type="unfinished"></translation>
+        <translation>Az: 251     16553 km</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1325"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Search for callsign in database. &lt;br&gt;Right-click searches for callsign on QRZ.com.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Αναζήτηση του σήματος κλήσης στη βάση δεδομένων. &lt;br&gt;Το δεξί κλικ αναζητά το σήμα κλήσης στο QRZ.com.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1328"/>
         <source>&amp;Lookup</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Αναζήτηση</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1344"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Add callsign and locator to database. &lt;br&gt;Right-click searches for callsign on hamqth.com.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Προσθήκη σήματος κλήσης και locator στη βάση δεδομένων. &lt;br&gt;Το δεξί κλικ αναζητά το σήμα κλήσης στο hamqth.com.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1347"/>
         <source>Add</source>
-        <translation type="unfinished"></translation>
+        <translation>Προσθήκη</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1363"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Put callsign on the Ignore List.&lt;br&gt;Right-click searches for callsign on qrzcq.com.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Προσθήκη του σήματος κλήσης στη λίστα αγνόησης.&lt;br&gt;Το δεξί κλικ αναζητά το σήμα κλήσης στο qrzcq.com.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1366"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11561"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12875"/>
         <source>Ignore</source>
-        <translation type="unfinished"></translation>
+        <translation>Αγνόηση</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1378"/>
         <source>Adjust transmit drive level</source>
-        <translation type="unfinished"></translation>
+        <translation>Ρύθμιση της στάθμης οδήγησης εκπομπής</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1400"/>
         <source>Pwr</source>
-        <translation type="unfinished"></translation>
+        <translation>Ισχύς</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1430"/>
         <location filename="../widgets/mainwindow.ui" line="4480"/>
         <source>  %</source>
-        <translation type="unfinished"></translation>
+        <translation>  %</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1433"/>
         <source>NB  </source>
-        <translation type="unfinished"></translation>
+        <translation>NB  </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1469"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;30dB recommended when only noise present&lt;br/&gt;Green when good&lt;br/&gt;Red when clipping may occur&lt;br/&gt;Yellow when too low&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;30dB συνιστάται όταν υπάρχει μόνο θόρυβος&lt;br/&gt;Πράσινο όταν είναι καλό&lt;br/&gt;Κόκκινο όταν μπορεί να υπάρξει ψαλιδισμός&lt;br/&gt;Κίτρινο όταν είναι πολύ χαμηλό&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1472"/>
         <source>Rx Signal</source>
-        <translation type="unfinished"></translation>
+        <translation>Σήμα Rx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1475"/>
@@ -6413,102 +6447,108 @@ Error: %2 - %3</source>
 Green when good
 Red when clipping may occur
 Yellow when too low</source>
-        <translation type="unfinished"></translation>
+        <translation>30dB συνιστάται όταν υπάρχει μόνο θόρυβος
+Πράσινο όταν είναι καλό
+Κόκκινο όταν μπορεί να υπάρξει ψαλιδισμός
+Κίτρινο όταν είναι πολύ χαμηλό</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1561"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Frequency to call CQ on in kHz above the current MHz&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Συχνότητα κλήσης CQ σε kHz πάνω από τα τρέχοντα MHz&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1564"/>
         <source>Frequency to call CQ on in kHz above the current MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>Συχνότητα κλήσης CQ σε kHz πάνω από τα τρέχοντα MHz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1567"/>
         <source>Tx CQ </source>
-        <translation type="unfinished"></translation>
+        <translation>Tx CQ </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1586"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this to call CQ on the &amp;quot;Tx CQ&amp;quot; frequency. Rx will be on the current frequency and the CQ message wiill include the current Rx frequency so callers know which frequency to reply on.&lt;/p&gt;&lt;p&gt;Not available to nonstandard callsign holders.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Επιλέξτε το για να καλείτε CQ στη συχνότητα &amp;quot;Tx CQ&amp;quot;. Η λήψη θα γίνεται στην τρέχουσα συχνότητα και το μήνυμα CQ θα περιλαμβάνει την τρέχουσα συχνότητα Rx, ώστε οι καλούντες να ξέρουν σε ποια συχνότητα να απαντήσουν.&lt;/p&gt;&lt;p&gt;Δεν είναι διαθέσιμο για κατόχους μη τυπικών σημάτων κλήσης.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1589"/>
         <source>Check this to call CQ on the &quot;Tx CQ&quot; frequency. Rx will be on the current frequency and the CQ message wiill include the current Rx frequency so callers know which frequency to reply on.
 Not available to nonstandard callsign holders.</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλέξτε το για να καλείτε CQ στη συχνότητα "Tx CQ". Η λήψη θα γίνεται στην τρέχουσα συχνότητα και το μήνυμα CQ θα περιλαμβάνει την τρέχουσα συχνότητα Rx, ώστε οι καλούντες να ξέρουν σε ποια συχνότητα να απαντήσουν.
+Δεν είναι διαθέσιμο για κατόχους μη τυπικών σημάτων κλήσης.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1600"/>
         <source>Decode other Hounds calling above 1000 Hz audio offset</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποκωδικοποίηση άλλων Hounds που καλούν πάνω από μετατόπιση ήχου 1000 Hz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1603"/>
         <source>Rx All Freqs</source>
-        <translation type="unfinished"></translation>
+        <translation>Rx σε όλες τις συχν.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1626"/>
         <location filename="../widgets/SpecOpLabel.cpp" line="11"/>
         <source>Fox</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1636"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to monitor Sh messages.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Επιλέξτε το για παρακολούθηση των μηνυμάτων Sh.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1639"/>
         <source>Check to monitor Sh messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλέξτε το για παρακολούθηση των μηνυμάτων Sh.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1642"/>
         <source>SWL</source>
-        <translation type="unfinished"></translation>
+        <translation>SWL</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1649"/>
         <source>After decoding finishes, select a new DXCC entity first, then a callsign not worked on this band. Arm before starting a QSO, with Wait &amp; Call and Wait &amp; Pounce inactive. Activating either cancels Best S+P; directed replies continue normally. Rx and Tx audio-frequency adjustments preserve arming. Configure selection in Settings &gt; Advanced &gt; Best S+P. Highlight colors, enabled rules, and rule order do not affect selection. Worked-before matching follows &apos;Highlight by Mode&apos; and &apos;Include extra WAE entities&apos; on Colors. Arming times out after two minutes.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αφού τελειώσει η αποκωδικοποίηση, επιλέγεται πρώτα μια νέα οντότητα DXCC και μετά ένα σήμα κλήσης που δεν έχει εργαστεί σε αυτή τη μπάντα. Οπλίστε το πριν ξεκινήσετε ένα QSO, με ανενεργά τα Wait &amp; Call και Wait &amp; Pounce. Η ενεργοποίηση οποιουδήποτε από αυτά ακυρώνει το Best S+P· οι απαντήσεις που απευθύνονται σε εσάς συνεχίζονται κανονικά. Οι ρυθμίσεις συχνότητας ήχου Rx και Tx διατηρούν τον οπλισμό. Ρυθμίστε την επιλογή στις Ρυθμίσεις &gt; Για προχωρημένους &gt; Best S+P. Τα χρώματα επισήμανσης, οι ενεργοί κανόνες και η σειρά των κανόνων δεν επηρεάζουν την επιλογή. Η αντιστοίχιση όσων έχουν εργαστεί πριν ακολουθεί τα 'Επισήμανση ανά λειτουργία' και 'Συμπερίληψη επιπλέον οντοτήτων WAE' στα Χρώματα. Ο οπλισμός λήγει μετά από δύο λεπτά.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1652"/>
         <location filename="../widgets/mainwindow.ui" line="1658"/>
         <source>Best S+P</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1655"/>
         <source>Best S+P is not armed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το Best S+P δεν είναι οπλισμένο.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1668"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this to start recording calibration data.&lt;br/&gt;While measuring calibration correction is disabled.&lt;br/&gt;When not checked you can view the calibration results.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Επιλέξτε το για να ξεκινήσει η καταγραφή δεδομένων βαθμονόμησης.&lt;br/&gt;Κατά τη μέτρηση η διόρθωση βαθμονόμησης είναι απενεργοποιημένη.&lt;br/&gt;Όταν δεν είναι επιλεγμένο, μπορείτε να δείτε τα αποτελέσματα της βαθμονόμησης.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1671"/>
         <source>Check this to start recording calibration data.
 While measuring calibration correction is disabled.
 When not checked you can view the calibration results.</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλέξτε το για να ξεκινήσει η καταγραφή δεδομένων βαθμονόμησης.
+Κατά τη μέτρηση η διόρθωση βαθμονόμησης είναι απενεργοποιημένη.
+Όταν δεν είναι επιλεγμένο, μπορείτε να δείτε τα αποτελέσματα της βαθμονόμησης.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1676"/>
         <source>Measure</source>
-        <translation type="unfinished"></translation>
+        <translation>Μέτρηση</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1683"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Calibration skips reference frequencies outside the range that the rig reports.&lt;br/&gt;Check this if your radio can tune outside that range, for example an SDR that uses another radio&apos;s model.&lt;br/&gt;Checking or clearing it restarts calibration at the first usable reference.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Η βαθμονόμηση παραλείπει συχνότητες αναφοράς εκτός του εύρους που αναφέρει ο πομποδέκτης.&lt;br/&gt;Επιλέξτε το αν το ραδιόφωνό σας μπορεί να συντονιστεί εκτός αυτού του εύρους, για παράδειγμα ένα SDR που χρησιμοποιεί το μοντέλο άλλου ραδιοφώνου.&lt;br/&gt;Η επιλογή ή αποεπιλογή του επανεκκινεί τη βαθμονόμηση από την πρώτη χρησιμοποιήσιμη αναφορά.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1686"/>
@@ -6523,27 +6563,27 @@ When not checked you can view the calibration results.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1700"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to use short-format messages.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Επιλέξτε το για χρήση μηνυμάτων σύντομης μορφής.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1703"/>
         <source>Check to use short-format messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλέξτε το για χρήση μηνυμάτων σύντομης μορφής.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1706"/>
         <source>Sh</source>
-        <translation type="unfinished"></translation>
+        <translation>Sh</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1713"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to enable JT9 fast modes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Επιλέξτε το για ενεργοποίηση των γρήγορων λειτουργιών JT9&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1716"/>
         <source>Check to enable JT9 fast modes</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλέξτε το για ενεργοποίηση των γρήγορων λειτουργιών JT9</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1719"/>
@@ -6554,49 +6594,49 @@ When not checked you can view the calibration results.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1726"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to enable automatic sequencing of Tx messages based on received messages.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Επιλέξτε το για ενεργοποίηση της αυτόματης ακολουθίας των μηνυμάτων Tx με βάση τα μηνύματα που λαμβάνονται.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1729"/>
         <source>Check to enable automatic sequencing of Tx messages based on received messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλέξτε το για ενεργοποίηση της αυτόματης ακολουθίας των μηνυμάτων Tx με βάση τα μηνύματα που λαμβάνονται.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1732"/>
         <source>Auto Seq</source>
-        <translation type="unfinished"></translation>
+        <translation>Auto Seq</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1739"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; to choose callers manually.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; to respond automatically to the first decoded reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; to respond automatically to the reply yielding most points in the ARRL International Digital Contest, or in general to the most distant station, if its message has a valid grid.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; to respond automatically to the strongest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; to respond automatically to the weakest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;When CQ or QRZ is pending, Enable Tx may be armed before or during a receive period. Only eligible direct callers decoded after it is armed in that period can replace the pending transmission; earlier callers are not retained.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Επιλέξτε &lt;span style=" font-weight:600;"&gt;CQ: Κανένας&lt;/span&gt; για να επιλέγετε τους καλούντες χειροκίνητα.&lt;/p&gt;&lt;p&gt;Επιλέξτε &lt;span style=" font-weight:600;"&gt;CQ: Πρώτος&lt;/span&gt; για αυτόματη απάντηση στην πρώτη αποκωδικοποιημένη απάντηση στο CQ σας.&lt;/p&gt;&lt;p&gt;Επιλέξτε &lt;span style=" font-weight:600;"&gt;CQ: Μέγιστη απόσταση&lt;/span&gt; για αυτόματη απάντηση στην απάντηση που δίνει τους περισσότερους πόντους στο ARRL International Digital Contest, ή γενικά στον πιο μακρινό σταθμό, αν το μήνυμά του έχει έγκυρο τετράγωνο.&lt;/p&gt;&lt;p&gt;Επιλέξτε &lt;span style=" font-weight:600;"&gt;CQ: Μέγιστα dB&lt;/span&gt; για αυτόματη απάντηση στην απάντηση του ισχυρότερου σταθμού στο CQ σας.&lt;/p&gt;&lt;p&gt;Επιλέξτε &lt;span style=" font-weight:600;"&gt;CQ: Ελάχιστα dB&lt;/span&gt; για αυτόματη απάντηση στην απάντηση του ασθενέστερου σταθμού στο CQ σας.&lt;/p&gt;&lt;p&gt;Όταν εκκρεμεί CQ ή QRZ, η Ενεργοποίηση TX μπορεί να οπλιστεί πριν ή κατά τη διάρκεια μιας περιόδου λήψης. Μόνο οι επιλέξιμοι άμεσοι καλούντες που αποκωδικοποιούνται αφού οπλιστεί σε εκείνη την περίοδο μπορούν να αντικαταστήσουν την εκκρεμή εκπομπή· οι προηγούμενοι καλούντες δεν διατηρούνται.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1758"/>
         <source>Check to generate &quot;@1250  (SEND MSGS)&quot; in Tx6.</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλέξτε το για να δημιουργείται το "@1250  (SEND MSGS)" στο Tx6.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1761"/>
         <source>Tx6</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1775"/>
         <location filename="../widgets/mainwindow.ui" line="1778"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to Tx in even-numbered minutes or sequences, starting at 0; uncheck for odd sequences. Right-click to toggle the checkbox enabled/disabled. Fox and Hound modes lock the required sequence.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Επιλέξτε το για εκπομπή στα ζυγά λεπτά ή ακολουθίες, ξεκινώντας από το 0· αποεπιλέξτε το για τις μονές ακολουθίες. Δεξί κλικ για ενεργοποίηση/απενεργοποίηση του πλαισίου επιλογής. Οι λειτουργίες Fox και Hound κλειδώνουν την απαιτούμενη ακολουθία.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1781"/>
         <source>Tx even/1st</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx ζυγό/1ο</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1788"/>
         <location filename="../widgets/mainwindow.ui" line="3803"/>
         <source>Audio Tx frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Συχνότητα ήχου Tx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1794"/>
@@ -6608,7 +6648,7 @@ When not checked you can view the calibration results.</source>
         <location filename="../widgets/mainwindow.ui" line="4439"/>
         <location filename="../widgets/mainwindow.ui" line="4750"/>
         <source>  Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>  Hz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1797"/>
@@ -6616,7 +6656,7 @@ When not checked you can view the calibration results.</source>
         <location filename="../widgets/mainwindow.ui" line="4395"/>
         <location filename="../widgets/mainwindow.cpp" line="2713"/>
         <source>Tx  </source>
-        <translation type="unfinished"></translation>
+        <translation>Tx  </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1833"/>
@@ -6624,19 +6664,19 @@ When not checked you can view the calibration results.</source>
         <location filename="../widgets/mainwindow.ui" line="3874"/>
         <location filename="../widgets/mainwindow.ui" line="3877"/>
         <source>Set Tx frequency to Rx Frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Ορισμός της συχνότητας Tx στη συχνότητα Rx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1839"/>
         <location filename="../widgets/mainwindow.ui" line="3880"/>
         <source>▲</source>
-        <translation type="unfinished"></translation>
+        <translation>▲</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1852"/>
         <location filename="../widgets/mainwindow.ui" line="3834"/>
         <source>Frequency tolerance (Hz)</source>
-        <translation type="unfinished"></translation>
+        <translation>Ανοχή συχνότητας (Hz)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1858"/>
@@ -6644,7 +6684,7 @@ When not checked you can view the calibration results.</source>
         <location filename="../widgets/mainwindow.ui" line="4442"/>
         <location filename="../widgets/mainwindow.cpp" line="2715"/>
         <source>F Tol  </source>
-        <translation type="unfinished"></translation>
+        <translation>F ανοχή  </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1892"/>
@@ -6652,19 +6692,19 @@ When not checked you can view the calibration results.</source>
         <location filename="../widgets/mainwindow.ui" line="3936"/>
         <location filename="../widgets/mainwindow.ui" line="3939"/>
         <source>Set Rx frequency to Tx Frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Ορισμός της συχνότητας Rx στη συχνότητα Tx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1898"/>
         <location filename="../widgets/mainwindow.ui" line="3942"/>
         <source>▼</source>
-        <translation type="unfinished"></translation>
+        <translation>▼</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1907"/>
         <location filename="../widgets/mainwindow.ui" line="3893"/>
         <source>Audio Rx frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Συχνότητα ήχου Rx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1916"/>
@@ -6672,178 +6712,178 @@ When not checked you can view the calibration results.</source>
         <location filename="../widgets/mainwindow.ui" line="4417"/>
         <location filename="../widgets/mainwindow.cpp" line="2717"/>
         <source>Rx  </source>
-        <translation type="unfinished"></translation>
+        <translation>Rx  </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1932"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Signal report: Signal-to-noise ratio in 2500 Hz reference bandwidth (dB).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Αναφορά σήματος: λόγος σήματος προς θόρυβο σε εύρος ζώνης αναφοράς 2500 Hz (dB).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1935"/>
         <source>Signal report: Signal-to-noise ratio in 2500 Hz reference bandwidth (dB).</source>
-        <translation type="unfinished"></translation>
+        <translation>Αναφορά σήματος: λόγος σήματος προς θόρυβο σε εύρος ζώνης αναφοράς 2500 Hz (dB).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1941"/>
         <location filename="../widgets/mainwindow.cpp" line="2719"/>
         <source> Report </source>
-        <translation type="unfinished"></translation>
+        <translation> Αναφορά </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1957"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tx/Rx or Frequency calibration sequence length&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Μήκος ακολουθίας Tx/Rx ή βαθμονόμησης συχνότητας&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1960"/>
         <source>Tx/Rx or Frequency calibration sequence length</source>
-        <translation type="unfinished"></translation>
+        <translation>Διάρκεια ακολουθίας Tx/Rx ή βαθμονόμησης συχνότητας</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1966"/>
         <location filename="../widgets/mainwindow.ui" line="4496"/>
         <source>  s</source>
-        <translation type="unfinished"></translation>
+        <translation>  s</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1969"/>
         <location filename="../widgets/mainwindow.ui" line="4499"/>
         <location filename="../widgets/mainwindow.cpp" line="2721"/>
         <source>T/R  </source>
-        <translation type="unfinished"></translation>
+        <translation>T/R  </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2013"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 15 s and Submode C.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Μετάβαση σε T/R 15 s και υπολειτουργία C.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2016"/>
         <source>15C</source>
-        <translation type="unfinished"></translation>
+        <translation>15C</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2029"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 15 s and Submode A.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Μετάβαση σε T/R 15 s και υπολειτουργία A.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2032"/>
         <source>15A</source>
-        <translation type="unfinished"></translation>
+        <translation>15A</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2045"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 30 s and Submode B.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Μετάβαση σε T/R 30 s και υπολειτουργία B.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2048"/>
         <source>30B</source>
-        <translation type="unfinished"></translation>
+        <translation>30B</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2061"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 60 s and Submode C.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Μετάβαση σε T/R 60 s και υπολειτουργία C.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2064"/>
         <source>60C</source>
-        <translation type="unfinished"></translation>
+        <translation>60C</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2077"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 60 s and Submode D.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Μετάβαση σε T/R 60 s και υπολειτουργία D.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2080"/>
         <source>60D</source>
-        <translation type="unfinished"></translation>
+        <translation>60D</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2093"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 60 s and Submode E.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Μετάβαση σε T/R 60 s και υπολειτουργία E.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2096"/>
         <source>60E</source>
-        <translation type="unfinished"></translation>
+        <translation>60E</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2105"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to keep Tx frequency fixed when double-clicking on decoded text.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Επιλέξτε το για να μένει σταθερή η συχνότητα Tx όταν κάνετε διπλό κλικ σε αποκωδικοποιημένο κείμενο.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2108"/>
         <source>Check to keep Tx frequency fixed when double-clicking on decoded text.</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλέξτε το για να μένει σταθερή η συχνότητα Tx όταν κάνετε διπλό κλικ σε αποκωδικοποιημένο κείμενο.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2111"/>
         <source>Hold Tx Freq</source>
-        <translation type="unfinished"></translation>
+        <translation>Κράτηση συχν. Tx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2140"/>
         <source>Tx# </source>
-        <translation type="unfinished"></translation>
+        <translation>Tx# </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2172"/>
         <source>F Low   </source>
-        <translation type="unfinished"></translation>
+        <translation>F χαμηλή   </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2197"/>
         <source>F High </source>
-        <translation type="unfinished"></translation>
+        <translation>F υψηλή </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2220"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Submode determines tone spacing; A is narrowest.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Η υπολειτουργία καθορίζει την απόσταση των τόνων· η A είναι η στενότερη.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2223"/>
         <source>Submode determines tone spacing; A is narrowest.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η υπολειτουργία καθορίζει την απόσταση των τόνων· η A είναι η στενότερη.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2229"/>
         <location filename="../widgets/mainwindow.cpp" line="2723"/>
         <source>Submode </source>
-        <translation type="unfinished"></translation>
+        <translation>Υπολειτουργία </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2242"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Synchronizing threshold.  Lower numbers accept weaker sync signals.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Κατώφλι συγχρονισμού.  Μικρότεροι αριθμοί δέχονται ασθενέστερα σήματα συγχρονισμού.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2245"/>
         <source>Synchronizing threshold. Lower numbers accept weaker sync signals.</source>
-        <translation type="unfinished"></translation>
+        <translation>Κατώφλι συγχρονισμού. Χαμηλότερες τιμές δέχονται ασθενέστερα σήματα συγχρονισμού.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2251"/>
         <source>Sync   </source>
-        <translation type="unfinished"></translation>
+        <translation>Συγχρ.   </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2267"/>
         <source>Maximum drift rate in units of symbol rate per transmission.</source>
-        <translation type="unfinished"></translation>
+        <translation>Μέγιστος ρυθμός ολίσθησης σε μονάδες ρυθμού συμβόλων ανά εκπομπή.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2273"/>
         <location filename="../widgets/mainwindow.cpp" line="2725"/>
         <source>Max Drift  </source>
-        <translation type="unfinished"></translation>
+        <translation>Μέγιστη ολίσθηση  </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2319"/>
@@ -6858,72 +6898,75 @@ When not checked you can view the calibration results.</source>
         <location filename="../widgets/mainwindow.ui" line="2591"/>
         <location filename="../widgets/mainwindow.cpp" line="11001"/>
         <source>Send this message in next Tx interval</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποστολή αυτού του μηνύματος στο επόμενο διάστημα Tx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2342"/>
         <source>Ctrl+6</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2352"/>
         <source>Queue up the next Tx message</source>
-        <translation type="unfinished"></translation>
+        <translation>Βάλτε στην ουρά το επόμενο μήνυμα Tx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2355"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10308"/>
         <source>Next</source>
-        <translation type="unfinished"></translation>
+        <translation>Επόμενο</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2375"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send this message in next Tx interval&lt;/p&gt;&lt;p&gt;Double-click to toggle between RRR and RR73 messages in Tx4 when supported by the current mode&lt;/p&gt;&lt;p&gt;RR73 messages should only be used when you are reasonably confident that no message repetitions will be required&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Αποστολή αυτού του μηνύματος στο επόμενο διάστημα Tx&lt;/p&gt;&lt;p&gt;Διπλό κλικ για εναλλαγή μεταξύ των μηνυμάτων RRR και RR73 στο Tx4, όταν το υποστηρίζει η τρέχουσα λειτουργία&lt;/p&gt;&lt;p&gt;Τα μηνύματα RR73 πρέπει να χρησιμοποιούνται μόνο όταν είστε αρκετά βέβαιοι ότι δεν θα χρειαστούν επαναλήψεις μηνυμάτων&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2378"/>
         <source>Send this message in next Tx interval
 Double-click to toggle between RRR and RR73 messages in Tx4 when supported by the current mode
 RR73 messages should only be used when you are reasonably confident that no message repetitions will be required</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποστολή αυτού του μηνύματος στο επόμενο διάστημα Tx
+Διπλό κλικ για εναλλαγή μεταξύ των μηνυμάτων RRR και RR73 στο Tx4, όταν το υποστηρίζει η τρέχουσα λειτουργία
+Τα μηνύματα RR73 πρέπει να χρησιμοποιούνται μόνο όταν είστε αρκετά βέβαιοι ότι δεν θα χρειαστούν επαναλήψεις μηνυμάτων</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2389"/>
         <source>Ctrl+4</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2396"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send this message in next Tx interval&lt;/p&gt;&lt;p&gt;Double click to toggle the use of the Tx1 message to start a QSO with a station (not allowed for type 1 compound call holders)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Αποστολή αυτού του μηνύματος στο επόμενο διάστημα Tx&lt;/p&gt;&lt;p&gt;Διπλό κλικ για εναλλαγή της χρήσης του μηνύματος Tx1 για έναρξη QSO με έναν σταθμό (δεν επιτρέπεται για κατόχους σύνθετων σημάτων κλήσης τύπου 1)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2399"/>
         <source>Send this message in next Tx interval
 Double click to toggle the use of the Tx1 message to start a QSO with a station (not allowed for type 1 compound call holders)</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποστολή αυτού του μηνύματος στο επόμενο διάστημα Tx
+Διπλό κλικ για εναλλαγή της χρήσης του μηνύματος Tx1 για έναρξη QSO με έναν σταθμό (δεν επιτρέπεται για κατόχους σύνθετου σήματος κλήσης τύπου 1)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2409"/>
         <source>Ctrl+1</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2429"/>
         <location filename="../widgets/mainwindow.ui" line="2432"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to this Tx message NOW&lt;/p&gt;&lt;p&gt;Double-click to reset to the standard 73 message&lt;/p&gt;&lt;p&gt;Right-click to retain Tx5 free text&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Μετάβαση σε αυτό το μήνυμα Tx ΤΩΡΑ&lt;/p&gt;&lt;p&gt;Διπλό κλικ για επαναφορά στο τυπικό μήνυμα 73&lt;/p&gt;&lt;p&gt;Δεξί κλικ για διατήρηση του ελεύθερου κειμένου του Tx5&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2435"/>
         <source>Tx &amp;5</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx &amp;5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2438"/>
         <source>Alt+5</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2445"/>
@@ -6932,105 +6975,108 @@ Double click to toggle the use of the Tx1 message to start a QSO with a station 
         <location filename="../widgets/mainwindow.ui" line="2578"/>
         <location filename="../widgets/mainwindow.cpp" line="11000"/>
         <source>Switch to this Tx message NOW</source>
-        <translation type="unfinished"></translation>
+        <translation>Μετάβαση σε αυτό το μήνυμα Tx ΤΩΡΑ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2448"/>
         <source>Tx &amp;2</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx &amp;2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2451"/>
         <source>Alt+2</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2471"/>
         <source>Now</source>
-        <translation type="unfinished"></translation>
+        <translation>Τώρα</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2490"/>
         <source>Ctrl+2</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2517"/>
         <source>Generate standard messages for minimal QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>Δημιουργία τυπικών μηνυμάτων για ελάχιστο QSO</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2520"/>
         <source>Generate Std Msgs</source>
-        <translation type="unfinished"></translation>
+        <translation>Δημιουργία τυπ. μηνυμάτων</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2530"/>
         <source>Tx &amp;3</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx &amp;3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2533"/>
         <source>Alt+3</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2540"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to this Tx message NOW&lt;/p&gt;&lt;p&gt;Double-click to toggle between RRR and RR73 messages in Tx4 when supported by the current mode&lt;/p&gt;&lt;p&gt;RR73 messages should only be used when you are reasonably confident that no message repetitions will be required&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Μετάβαση σε αυτό το μήνυμα Tx ΤΩΡΑ&lt;/p&gt;&lt;p&gt;Διπλό κλικ για εναλλαγή μεταξύ των μηνυμάτων RRR και RR73 στο Tx4, όταν το υποστηρίζει η τρέχουσα λειτουργία&lt;/p&gt;&lt;p&gt;Τα μηνύματα RR73 πρέπει να χρησιμοποιούνται μόνο όταν είστε αρκετά βέβαιοι ότι δεν θα χρειαστούν επαναλήψεις μηνυμάτων&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2543"/>
         <source>Switch to this Tx message NOW
 Double-click to toggle between RRR and RR73 messages in Tx4 when supported by the current mode
 RR73 messages should only be used when you are reasonably confident that no message repetitions will be required</source>
-        <translation type="unfinished"></translation>
+        <translation>Μετάβαση σε αυτό το μήνυμα Tx ΤΩΡΑ
+Διπλό κλικ για εναλλαγή μεταξύ των μηνυμάτων RRR και RR73 στο Tx4, όταν το υποστηρίζει η τρέχουσα λειτουργία
+Τα μηνύματα RR73 πρέπει να χρησιμοποιούνται μόνο όταν είστε αρκετά βέβαιοι ότι δεν θα χρειαστούν επαναλήψεις μηνυμάτων</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2548"/>
         <source>Tx &amp;4</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx &amp;4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2551"/>
         <source>Alt+4</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2558"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to this Tx message NOW&lt;/p&gt;&lt;p&gt;Double click to toggle the use of the Tx1 message to start a QSO with a station (not allowed for type 1 compound call holders)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Μετάβαση σε αυτό το μήνυμα Tx ΤΩΡΑ&lt;/p&gt;&lt;p&gt;Διπλό κλικ για εναλλαγή της χρήσης του μηνύματος Tx1 για έναρξη QSO με έναν σταθμό (δεν επιτρέπεται για κατόχους σύνθετων σημάτων κλήσης τύπου 1)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2561"/>
         <source>Switch to this Tx message NOW
 Double click to toggle the use of the Tx1 message to start a QSO with a station (not allowed for type 1 compound call holders)</source>
-        <translation type="unfinished"></translation>
+        <translation>Μετάβαση σε αυτό το μήνυμα Tx ΤΩΡΑ
+Διπλό κλικ για εναλλαγή της χρήσης του μηνύματος Tx1 για έναρξη QSO με έναν σταθμό (δεν επιτρέπεται για κατόχους σύνθετου σήματος κλήσης τύπου 1)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2568"/>
         <source>Tx &amp;1</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx &amp;1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2571"/>
         <source>Alt+1</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2581"/>
         <source>Tx &amp;6</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx &amp;6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2584"/>
         <source>Alt+6</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2600"/>
         <source>Ctrl+3</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2607"/>
@@ -7038,153 +7084,157 @@ Double click to toggle the use of the Tx1 message to start a QSO with a station 
 or select a predefined macro from the dropdown list.
 Press ENTER to add the current text to the predefined
 list. The list can be maintained in Settings (F2).</source>
-        <translation type="unfinished"></translation>
+        <translation>Εισαγάγετε ένα μήνυμα ελεύθερου κειμένου (έως 13 χαρακτήρες)
+ή επιλέξτε μια προκαθορισμένη μακροεντολή από την αναπτυσσόμενη λίστα.
+Πατήστε ENTER για να προσθέσετε το τρέχον κείμενο στην προκαθορισμένη
+λίστα. Μπορείτε να διαχειριστείτε τη λίστα στις Ρυθμίσεις (F2).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2623"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send this message in next Tx interval&lt;/p&gt;&lt;p&gt;Double-click to reset to the standard 73 message&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Αποστολή αυτού του μηνύματος στο επόμενο διάστημα Tx&lt;/p&gt;&lt;p&gt;Διπλό κλικ για επαναφορά στο τυπικό μήνυμα 73&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2626"/>
         <source>Send this message in next Tx interval
 Double-click to reset to the standard 73 message</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποστολή αυτού του μηνύματος στο επόμενο διάστημα Tx
+Διπλό κλικ για επαναφορά στο τυπικό μήνυμα 73</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2636"/>
         <source>Ctrl+5</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2675"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Transmit free text message at the next opportunity.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Εκπομπή μηνύματος ελεύθερου κειμένου με την πρώτη ευκαιρία.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2678"/>
         <source>Send msg</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποστολή μην.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2685"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enter a free text message.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Εισαγάγετε ένα μήνυμα ελεύθερου κειμένου.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2688"/>
         <source>Free Text</source>
-        <translation type="unfinished"></translation>
+        <translation>Ελεύθερο κείμενο</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2695"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select a specific CQ message.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Επιλέξτε ένα συγκεκριμένο μήνυμα CQ.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2795"/>
         <source>Queue</source>
-        <translation type="unfinished"></translation>
+        <translation>Ουρά</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2805"/>
         <source>Allow Dupes</source>
-        <translation type="unfinished"></translation>
+        <translation>Να επιτρέπονται διπλά</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2812"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Clear all queues.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Εκκαθάριση όλων των ουρών.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2815"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3379"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11632"/>
         <source>Reset</source>
-        <translation type="unfinished"></translation>
+        <translation>Επαναφορά</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2834"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maximum number of callsigns to be displayed in the queue.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Μέγιστος αριθμός σημάτων κλήσης που εμφανίζονται στην ουρά.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2837"/>
         <source>N List     </source>
-        <translation type="unfinished"></translation>
+        <translation>N Λίστα     </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2865"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select a desired sort order for callsigns in the queue.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Επιλέξτε την επιθυμητή σειρά ταξινόμησης των σημάτων κλήσης στην ουρά.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2868"/>
         <location filename="../widgets/mainwindow.ui" line="2875"/>
         <location filename="../widgets/mainwindow.cpp" line="1893"/>
         <source>Random</source>
-        <translation type="unfinished"></translation>
+        <translation>Τυχαία</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2880"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15819"/>
         <source>Call</source>
-        <translation type="unfinished"></translation>
+        <translation>Κλήση</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2885"/>
         <source>Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Τετράγωνο</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2890"/>
         <source>S/N (dB)</source>
-        <translation type="unfinished"></translation>
+        <translation>S/N (dB)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2895"/>
         <source>Distance</source>
-        <translation type="unfinished"></translation>
+        <translation>Απόσταση</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2900"/>
         <source>Age</source>
-        <translation type="unfinished"></translation>
+        <translation>Ηλικία</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2905"/>
         <source>Continent</source>
-        <translation type="unfinished"></translation>
+        <translation>Ήπειρος</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2910"/>
         <source>Score</source>
-        <translation type="unfinished"></translation>
+        <translation>Βαθμολογία</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2918"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Include a CQ message along with other messages.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Συμπερίληψη ενός μηνύματος CQ μαζί με τα άλλα μηνύματα.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2921"/>
         <source>More CQs</source>
-        <translation type="unfinished"></translation>
+        <translation>Περισσότερα CQ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2928"/>
         <source>In Progress</source>
-        <translation type="unfinished"></translation>
+        <translation>Σε εξέλιξη</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2950"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maximum number of concurrent streams for Fox transmissions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Μέγιστος αριθμός ταυτόχρονων ροών για τις εκπομπές Fox.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2956"/>
         <source>N Slots    </source>
-        <translation type="unfinished"></translation>
+        <translation>N Slots    </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3032"/>
@@ -7197,301 +7247,301 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3082"/>
         <source>70cm FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>70cm FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3085"/>
         <source>70cm</source>
-        <translation type="unfinished"></translation>
+        <translation>70cm</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3092"/>
         <source>30m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>30m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3095"/>
         <source>30m</source>
-        <translation type="unfinished"></translation>
+        <translation>30m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3111"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle band hopping On/Off. Band hopping occurs every other full minute. Changes to the checkboxes take effect immediately.&lt;br/&gt;Right-click to switch to the next selected band hopping frequency, or to test the default audio device, when band hopping is disabled.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ενεργοποίηση/απενεργοποίηση αλλαγής μπαντών. Η αλλαγή μπάντας γίνεται κάθε δεύτερο πλήρες λεπτό. Οι αλλαγές στα πλαίσια επιλογής ισχύουν αμέσως.&lt;br/&gt;Δεξί κλικ για μετάβαση στην επόμενη επιλεγμένη συχνότητα αλλαγής μπαντών ή για δοκιμή της προεπιλεγμένης συσκευής ήχου, όταν η αλλαγή μπαντών είναι απενεργοποιημένη.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3124"/>
         <source>  Band Hopping  </source>
-        <translation type="unfinished"></translation>
+        <translation>  Αλλαγή μπαντών  </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3134"/>
         <source>12m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>12m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3137"/>
         <source>12m</source>
-        <translation type="unfinished"></translation>
+        <translation>12m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3144"/>
         <source>40m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>40m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3147"/>
         <source>40m</source>
-        <translation type="unfinished"></translation>
+        <translation>40m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3154"/>
         <source>2m MSK144</source>
-        <translation type="unfinished"></translation>
+        <translation>2m MSK144</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3160"/>
         <source>2m MSK</source>
-        <translation type="unfinished"></translation>
+        <translation>2m MSK</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3167"/>
         <source>10m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>10m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3170"/>
         <source>10m</source>
-        <translation type="unfinished"></translation>
+        <translation>10m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3177"/>
         <source>6m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>6m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3180"/>
         <source>6m</source>
-        <translation type="unfinished"></translation>
+        <translation>6m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3187"/>
         <source>60m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>60m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3190"/>
         <source>60m</source>
-        <translation type="unfinished"></translation>
+        <translation>60m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3203"/>
         <source>160m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>160m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3206"/>
         <source>160m</source>
-        <translation type="unfinished"></translation>
+        <translation>160m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3213"/>
         <source>80m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>80m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3216"/>
         <source>80m</source>
-        <translation type="unfinished"></translation>
+        <translation>80m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3223"/>
         <source>20m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>20m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3226"/>
         <source>20m</source>
-        <translation type="unfinished"></translation>
+        <translation>20m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3233"/>
         <source>17m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>17m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3236"/>
         <source>17m</source>
-        <translation type="unfinished"></translation>
+        <translation>17m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3243"/>
         <source>4m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>4m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3246"/>
         <source>4m</source>
-        <translation type="unfinished"></translation>
+        <translation>4m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3253"/>
         <source>15m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>15m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3256"/>
         <source>15m</source>
-        <translation type="unfinished"></translation>
+        <translation>15m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3263"/>
         <source>2m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>2m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3266"/>
         <source>2m</source>
-        <translation type="unfinished"></translation>
+        <translation>2m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3273"/>
         <location filename="../widgets/mainwindow.ui" line="3276"/>
         <source>10m FT4</source>
-        <translation type="unfinished"></translation>
+        <translation>10m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3283"/>
         <location filename="../widgets/mainwindow.ui" line="3286"/>
         <source>12m FT4</source>
-        <translation type="unfinished"></translation>
+        <translation>12m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3293"/>
         <location filename="../widgets/mainwindow.ui" line="3296"/>
         <source>15m FT4</source>
-        <translation type="unfinished"></translation>
+        <translation>15m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3303"/>
         <location filename="../widgets/mainwindow.ui" line="3306"/>
         <source>17m FT4</source>
-        <translation type="unfinished"></translation>
+        <translation>17m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3313"/>
         <location filename="../widgets/mainwindow.ui" line="3316"/>
         <source>20m FT4</source>
-        <translation type="unfinished"></translation>
+        <translation>20m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3323"/>
         <location filename="../widgets/mainwindow.ui" line="3326"/>
         <source>30m FT4</source>
-        <translation type="unfinished"></translation>
+        <translation>30m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3333"/>
         <location filename="../widgets/mainwindow.ui" line="3336"/>
         <source>40m FT4</source>
-        <translation type="unfinished"></translation>
+        <translation>40m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3343"/>
         <location filename="../widgets/mainwindow.ui" line="3346"/>
         <source>80m FT4</source>
-        <translation type="unfinished"></translation>
+        <translation>80m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3373"/>
         <source>FT8 QRG6</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3395"/>
         <source>FT8 QRG1</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3411"/>
         <source>FT8 QRG2</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3421"/>
         <source>FT8 QRG7</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG7</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3449"/>
         <source>FT8 QRG8 in kHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG8 σε kHz.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3474"/>
         <source>FT8 QRG5</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3490"/>
         <source>FT8 QRG3</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3506"/>
         <source>FT8 QRG4</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3522"/>
         <source>FT8 QRG8</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3550"/>
         <source>FT8 QRG7 in kHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG7 σε kHz.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3584"/>
         <source>FT8 QRG6 in kHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG6 σε kHz.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3618"/>
         <source>FT8 QRG5 in kHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG5 σε kHz.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3652"/>
         <source>FT8 QRG4 in kHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG4 σε kHz.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3686"/>
         <source>FT8 QRG3 in kHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG3 σε kHz.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3720"/>
         <source>FT8 QRG2 in kHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG2 σε kHz.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3754"/>
         <source>FT8 QRG1 in kHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG1 σε kHz.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3952"/>
         <source>GroupBox</source>
-        <translation type="unfinished"></translation>
+        <translation>GroupBox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3960"/>
         <location filename="../widgets/mainwindow.ui" line="5946"/>
         <source>Shift+F1</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3967"/>
@@ -7516,7 +7566,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3995"/>
         <source>Shift+F6</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4002"/>
@@ -7531,82 +7581,82 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4016"/>
         <source>CQ</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4019"/>
         <source>F1</source>
-        <translation type="unfinished"></translation>
+        <translation>F1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4026"/>
         <source>HisCall Exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>ΣήμαΤου Ανταλλαγή</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4029"/>
         <source>F2</source>
-        <translation type="unfinished"></translation>
+        <translation>F2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4036"/>
         <source>TU CQ</source>
-        <translation type="unfinished"></translation>
+        <translation>TU CQ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4039"/>
         <source>F3</source>
-        <translation type="unfinished"></translation>
+        <translation>F3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4046"/>
         <source>MyCall</source>
-        <translation type="unfinished"></translation>
+        <translation>ΣήμαΜου</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4049"/>
         <source>F4</source>
-        <translation type="unfinished"></translation>
+        <translation>F4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4056"/>
         <source>HisCall</source>
-        <translation type="unfinished"></translation>
+        <translation>ΣήμαΤου</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4059"/>
         <source>F5</source>
-        <translation type="unfinished"></translation>
+        <translation>F5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4066"/>
         <source>Now QueuedCall Exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>Τώρα ΣήμαΣτηνΟυρά Ανταλλαγή</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4069"/>
         <source>F6</source>
-        <translation type="unfinished"></translation>
+        <translation>F6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4076"/>
         <source>HisCall AGN ?</source>
-        <translation type="unfinished"></translation>
+        <translation>ΣήμαΤου AGN ?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4079"/>
         <source>F7</source>
-        <translation type="unfinished"></translation>
+        <translation>F7</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4086"/>
         <source>Exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>Ανταλλαγή</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4089"/>
         <source>F8</source>
-        <translation type="unfinished"></translation>
+        <translation>F8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4103"/>
@@ -7631,7 +7681,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4149"/>
         <source>Enter sends, as chosen for the macro set in Edit macros. Run: CQ, then call + exchange, then TU and log. S&amp;P: my call, then exchange, then TU and log. Chat: like Send message, sending the Tx box with PTT off or ending the over with PTT on.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το Enter στέλνει ό,τι επιλέχθηκε για το σύνολο μακροεντολών στην Επεξεργασία μακροεντολών. Run: CQ, μετά κλήση + ανταλλαγή, μετά TU και καταγραφή. S&amp;P: το σήμα μου, μετά ανταλλαγή, μετά TU και καταγραφή. Chat: όπως η Αποστολή μηνύματος, στέλνει το πλαίσιο Tx με PTT ανενεργό ή τερματίζει την εκπομπή με PTT ενεργό.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4152"/>
@@ -7641,23 +7691,23 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4190"/>
         <source>Serial number of QSO for contest exchange.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αύξων αριθμός του QSO για την ανταλλαγή του contest.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4214"/>
         <source>Transmit state. Rx: receiving. Tx: sending text. Diddle: PTT on, nothing to send. Tx → Rx: finishing what is queued, then back to receive. F9 turns PTT on and off; Esc stops immediately and clears the message.</source>
-        <translation type="unfinished"></translation>
+        <translation>Κατάσταση εκπομπής. Rx: λήψη. Tx: αποστολή κειμένου. Diddle: PTT ενεργό, τίποτα για αποστολή. Tx → Rx: ολοκληρώνει ό,τι είναι στην ουρά και επιστρέφει σε λήψη. Το F9 ενεργοποιεί και απενεργοποιεί το PTT· το Esc σταματά αμέσως και καθαρίζει το μήνυμα.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4227"/>
         <source>Send and clear the message. Press Enter in the field.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποστολή και καθαρισμός του μηνύματος. Πατήστε Enter στο πεδίο.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4230"/>
         <location filename="../widgets/mainwindow_jtty.cpp" line="871"/>
         <source>Send message</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποστολή μηνύματος</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4240"/>
@@ -7667,92 +7717,92 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4261"/>
         <source>Call next </source>
-        <translation type="unfinished"></translation>
+        <translation>Επόμενη κλήση </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4280"/>
         <source>Ctrl+K sends now (one-shot). Alt+J starts a live session that keeps sending as you type, until Alt+K signs off. Ctrl+Shift+K clears the box. Ctrl+H inserts a chat opener.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το Ctrl+K στέλνει τώρα (μία φορά). Το Alt+J ξεκινά ζωντανή συνεδρία που συνεχίζει να στέλνει όσο πληκτρολογείτε, μέχρι να κλείσετε με Alt+K. Το Ctrl+Shift+K καθαρίζει το πλαίσιο. Το Ctrl+H εισάγει μια φράση έναρξης συνομιλίας.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4287"/>
         <source>Serial Number </source>
-        <translation type="unfinished"></translation>
+        <translation>Αύξων αριθμός </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4303"/>
         <source>Callsign to be worked next, sent by %Q. Ctrl+double-click a callsign in a decode pane to fill it. A macro with both %Q and %L (Run F6, TU NOW) logs the current QSO and makes this the new call.</source>
-        <translation type="unfinished"></translation>
+        <translation>Σήμα κλήσης για το επόμενο QSO, που στέλνεται με το %Q. Ctrl+διπλό κλικ σε ένα σήμα κλήσης σε πίνακα αποκωδικοποιήσεων για να το συμπληρώσετε. Μια μακροεντολή με %Q και %L (Run F6, TU NOW) καταγράφει το τρέχον QSO και κάνει αυτό τη νέα κλήση.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4468"/>
         <source>Percentage of minute sequences devoted to transmitting.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ποσοστό των ακολουθιών ενός λεπτού που αφιερώνονται στην εκπομπή.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4483"/>
         <source>Tx Pct </source>
-        <translation type="unfinished"></translation>
+        <translation>Ποσ. Tx </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4512"/>
         <source>Band Hopping</source>
-        <translation type="unfinished"></translation>
+        <translation>Αλλαγή μπαντών</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4521"/>
         <source>Choose bands and times of day for band-hopping.</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλέξτε μπάντες και ώρες της ημέρας για την αλλαγή μπαντών.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4524"/>
         <source>Schedule ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Χρονοπρογραμματισμός ...</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4542"/>
         <source>Upload decoded messages to WSPRnet.org.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποστολή αποκωδικοποιημένων μηνυμάτων στο WSPRnet.org.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4551"/>
         <source>Upload spots</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποστολή spots</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4560"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;6 digit locators cause 2 different messages to be sent, the second contains the full locator but only a hashed callsign, other stations must have decoded the first once before they can decode your call in the second. Check this option to only send 4 digit locators if it will avoid the two message protocol.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Τα locator 6 χαρακτήρων προκαλούν την αποστολή 2 διαφορετικών μηνυμάτων· το δεύτερο περιέχει το πλήρες locator αλλά μόνο ένα κατακερματισμένο (hashed) σήμα κλήσης, και οι άλλοι σταθμοί πρέπει να έχουν αποκωδικοποιήσει πρώτα μία φορά το πρώτο για να μπορέσουν να αποκωδικοποιήσουν το σήμα σας στο δεύτερο. Επιλέξτε αυτό για να στέλνονται μόνο locator 4 χαρακτήρων, αν έτσι αποφεύγεται το πρωτόκολλο των δύο μηνυμάτων.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4563"/>
         <source>6 digit locators cause 2 different messages to be sent, the second contains the full locator but only a hashed callsign, other stations must have decoded the first once before they can decode your call in the second. Check this option to only send 4 digit locators if it will avoid the two message protocol.</source>
-        <translation type="unfinished"></translation>
+        <translation>Τα locator 6 χαρακτήρων προκαλούν την αποστολή 2 διαφορετικών μηνυμάτων· το δεύτερο περιέχει το πλήρες locator αλλά μόνο ένα κατακερματισμένο (hashed) σήμα κλήσης, και οι άλλοι σταθμοί πρέπει να έχουν αποκωδικοποιήσει πρώτα μία φορά το πρώτο για να μπορέσουν να αποκωδικοποιήσουν το σήμα σας στο δεύτερο. Επιλέξτε αυτό για να στέλνονται μόνο locator 4 χαρακτήρων, αν έτσι αποφεύγεται το πρωτόκολλο των δύο μηνυμάτων.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4566"/>
         <source>Prefer Type 1 messages</source>
-        <translation type="unfinished"></translation>
+        <translation>Προτίμηση μηνυμάτων Τύπου 1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4576"/>
         <source>No own call decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>Καμία αποκωδικοποίηση του δικού μου σήματος κλήσης</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4585"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Transmit during the next sequence.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Εκπομπή κατά την επόμενη ακολουθία.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4599"/>
         <source>Tx Next</source>
-        <translation type="unfinished"></translation>
+        <translation>Επόμενο Tx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4626"/>
         <source>Set Tx power in dBm (dB above 1 mW) as part of your WSPR message.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ορίστε την ισχύ Tx σε dBm (dB πάνω από 1 mW) ως μέρος του μηνύματος WSPR σας.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4725"/>
@@ -7773,53 +7823,53 @@ Double-click to reset to the standard 73 message</source>
         <location filename="../widgets/mainwindow_jtty.cpp" line="90"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10579"/>
         <source>Message</source>
-        <translation type="unfinished"></translation>
+        <translation>Μήνυμα</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4753"/>
         <source>Spacing  </source>
-        <translation type="unfinished"></translation>
+        <translation>Απόσταση  </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4772"/>
         <source>Fixed Tone</source>
-        <translation type="unfinished"></translation>
+        <translation>Σταθερός τόνος</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4791"/>
         <source>K1JT</source>
-        <translation type="unfinished"></translation>
+        <translation>K1JT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4816"/>
         <source>CW</source>
-        <translation type="unfinished"></translation>
+        <translation>CW</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4869"/>
         <location filename="../widgets/mainwindow.cpp" line="13125"/>
         <source>USB dial frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Συχνότητα συντονισμού USB</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4881"/>
         <source>14.078 000</source>
-        <translation type="unfinished"></translation>
+        <translation>14.078 000</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4924"/>
         <source>Toggle FT8 hound mode On/Off.&lt;br&gt;Right-click to activate or deactivate SuperFox mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ενεργοποίηση/απενεργοποίηση λειτουργίας hound FT8.&lt;br&gt;Δεξί κλικ για ενεργοποίηση ή απενεργοποίηση της λειτουργίας SuperFox.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4927"/>
         <source>H</source>
-        <translation type="unfinished"></translation>
+        <translation>H</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4952"/>
         <source>Switch to FT8 mode.&lt;br&gt;Right-click to toggle last used contest mode On/Off.</source>
-        <translation type="unfinished"></translation>
+        <translation>Μετάβαση στη λειτουργία FT8.&lt;br&gt;Δεξί κλικ για ενεργοποίηση/απενεργοποίηση της τελευταίας λειτουργίας contest που χρησιμοποιήθηκε.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4955"/>
@@ -7830,7 +7880,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4974"/>
         <source>Switch to FT4 mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Μετάβαση στη λειτουργία FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4977"/>
@@ -7841,17 +7891,17 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4999"/>
         <source>Switch to MSK144 mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Μετάβαση στη λειτουργία MSK144</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5002"/>
         <source>MSK</source>
-        <translation type="unfinished"></translation>
+        <translation>MSK</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5024"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to Q65 mode.&lt;br&gt; Ctrl+right-click to switch to Q65 Pileup mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Μετάβαση στη λειτουργία Q65.&lt;br&gt; Ctrl+δεξί κλικ για μετάβαση στη λειτουργία Q65 Pileup.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5027"/>
@@ -7862,7 +7912,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5049"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to JT65 mode. &lt;br&gt;Right-click to switch to JT9 mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Μετάβαση στη λειτουργία JT65. &lt;br&gt;Δεξί κλικ για μετάβαση στη λειτουργία JT9.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5052"/>
@@ -7873,7 +7923,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5065"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to Echo mode&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Μετάβαση στη λειτουργία Echo&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5068"/>
@@ -7884,57 +7934,57 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5102"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt; 2015 Jun 17 &lt;/p&gt;&lt;p align=&quot;center&quot;&gt; 01:23:45 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align="center"&gt; 2015 Jun 17 &lt;/p&gt;&lt;p align="center"&gt; 01:23:45 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5147"/>
         <source>CQ messages only.</source>
-        <translation type="unfinished"></translation>
+        <translation>Μόνο μηνύματα CQ.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5150"/>
         <source>CQ only</source>
-        <translation type="unfinished"></translation>
+        <translation>Μόνο CQ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5157"/>
         <source>Bypass Filters toggled via Settings or the Filters menu.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η παράκαμψη φίλτρων άλλαξε από τις Ρυθμίσεις ή το μενού Φίλτρα.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5160"/>
         <source>BP</source>
-        <translation type="unfinished"></translation>
+        <translation>BP</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5205"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select operating band or enter frequency in MHz or enter kHz increment followed by k.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Επιλέξτε μπάντα λειτουργίας ή εισαγάγετε συχνότητα σε MHz ή εισαγάγετε βήμα σε kHz ακολουθούμενο από k.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5208"/>
         <source>Frequency entry</source>
-        <translation type="unfinished"></translation>
+        <translation>Εισαγωγή συχνότητας</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5211"/>
         <source>Select operating band or enter frequency in MHz or enter kHz increment followed by k.</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλέξτε μπάντα λειτουργίας ή εισαγάγετε συχνότητα σε MHz ή εισαγάγετε βήμα kHz ακολουθούμενο από k.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5233"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Orange or red indicates that rig control needs recovery. Click to retry rig control and restore the requested frequency. S implies split mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Πορτοκαλί ή κόκκινο σημαίνει ότι ο έλεγχος του πομποδέκτη χρειάζεται αποκατάσταση. Κάντε κλικ για νέα προσπάθεια ελέγχου του πομποδέκτη και επαναφορά της ζητούμενης συχνότητας. Το S σημαίνει λειτουργία split.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5236"/>
         <source>Orange or red indicates that rig control needs recovery. Click to retry rig control and restore the requested frequency. S implies split mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>Πορτοκαλί ή κόκκινο σημαίνει ότι ο έλεγχος του πομποδέκτη χρειάζεται αποκατάσταση. Κάντε κλικ για νέα προσπάθεια ελέγχου και επαναφορά της ζητούμενης συχνότητας. Το S σημαίνει λειτουργία split.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5265"/>
         <source>?</source>
-        <translation type="unfinished"></translation>
+        <translation>?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5292"/>
@@ -8045,7 +8095,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5582"/>
         <source>Ctrl+O</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+O</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5587"/>
@@ -8055,7 +8105,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5590"/>
         <source>Ctrl+X</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+X</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5595"/>
@@ -8065,7 +8115,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5598"/>
         <source>Alt+X</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+X</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5603"/>
@@ -8211,7 +8261,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5820"/>
         <source>EME Echo mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Λειτουργία EME Echo</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5828"/>
@@ -8231,7 +8281,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5841"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Download sample audio files demonstrating the various modes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Λήψη δειγμάτων αρχείων ήχου που παρουσιάζουν τις διάφορες λειτουργίες.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5849"/>
@@ -8337,7 +8387,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5987"/>
         <source>Cabrillo log for the ARRL EME contest from the ADIF log (or several logs, merged): the QSOs on the chosen days, with both grid squares on every line</source>
-        <translation type="unfinished"></translation>
+        <translation>Log Cabrillo για το contest ARRL EME από το log ADIF (ή από πολλά log, συγχωνευμένα): τα QSO των επιλεγμένων ημερών, με τα τετράγωνα και των δύο σταθμών σε κάθε γραμμή</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5992"/>
@@ -8372,7 +8422,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6045"/>
         <source>Hide lower panel controls to maximize deocde windows</source>
-        <translation type="unfinished"></translation>
+        <translation>Απόκρυψη των στοιχείων ελέγχου του κάτω πίνακα για μεγιστοποίηση των παραθύρων αποκωδικοποίησης</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6050"/>
@@ -8457,7 +8507,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6170"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How to deal with rig control errors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Πώς να αντιμετωπίσετε σφάλματα ελέγχου πομποδέκτη.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6175"/>
@@ -8732,7 +8782,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6718"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hide AP information&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Απόκρυψη πληροφοριών AP&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6726"/>
@@ -8797,7 +8847,57 @@ Double-click to reset to the standard 73 message</source>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Z    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Clear hung decoder status&lt;/td&gt;&lt;/tr&gt;
 
 &lt;/table&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;table cellspacing=1&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Esc      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Διακοπή Tx, εγκατάλειψη QSO, καθαρισμός ουράς επόμενων κλήσεων&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F1       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Online οδηγός χρήσης (Alt: εκπομπή Tx6)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Σημείωση πνευματικών δικαιωμάτων&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Σχετικά με το WSJT-X&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F2       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Άνοιγμα παραθύρου ρυθμίσεων (Alt: εκπομπή Tx2)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F3       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Εμφάνιση συντομεύσεων πληκτρολογίου (Alt: εκπομπή Tx3)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F4       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Καθαρισμός DX Call, DX Grid, μηνυμάτων Tx 1-4 (Alt: εκπομπή Tx4)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+F4   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Έξοδος από το πρόγραμμα&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F5       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Εμφάνιση ειδικών εντολών ποντικιού (Alt: εκπομπή Tx5)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F6       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Άνοιγμα επόμενου αρχείου στον φάκελο (Alt: εναλλαγή τρόπου απάντησης σε CQ)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F6 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Αποκωδικοποίηση όλων των υπόλοιπων αρχείων του φακέλου&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F7       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Εμφάνιση παραθύρου μέσου όρου μηνυμάτων&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F11      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Μετακίνηση συχνότητας Rx κάτω κατά 1 Hz&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F11 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Μετακίνηση ίδιων συχνοτήτων Rx και Tx κάτω κατά 1 Hz&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F11 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Μετακίνηση συχνότητας Tx κάτω κατά 60 Hz (FT8) ή 90 Hz (FT4)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+F11 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Μετακίνηση συχνότητας συντονισμού κάτω κατά 1000 Hz&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F12      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Μετακίνηση συχνότητας Rx πάνω κατά 1 Hz&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F12 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Μετακίνηση ίδιων συχνοτήτων Rx και Tx πάνω κατά 1 Hz&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F12 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Μετακίνηση συχνότητας Tx πάνω κατά 60 Hz (FT8) ή 90 Hz (FT4)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+F12 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Μετακίνηση συχνότητας συντονισμού πάνω κατά 1000 Hz&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+1-6  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Ορισμός της τρέχουσας εκπομπής σε αυτόν τον αριθμό στην Καρτέλα 1&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctl+1-6  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Ορισμός της επόμενης εκπομπής σε αυτόν τον αριθμό στην Καρτέλα 1&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+A    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Καθαρισμός Ενεργών σταθμών για το QMAP&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+B    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Εναλλαγή κατάστασης "Best S+P"&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+C    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Εναλλαγή τρόπου απάντησης σε CQ&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+D    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Νέα αποκωδικοποίηση στη συχνότητα QSO&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+D  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Πλήρης αποκωδικοποίηση (και τα δύο παράθυρα)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+E   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Ενεργοποίηση του Tx ζυγό/1ο&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+E  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Απενεργοποίηση του Tx ζυγό/1ο&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+E    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Καθαρισμός&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Επεξεργασία του πλαισίου μηνύματος ελεύθερου κειμένου&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+G    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Δημιουργία τυπικών μηνυμάτων&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+H    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Διακοπή TX&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+I   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Προσθήκη του DX Call στη λίστα αγνόησης&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+L   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Αναζήτηση σήματος κλήσης στη βάση δεδομένων, δημιουργία τυπικών μηνυμάτων&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+M    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Monitor&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Εναλλαγή "Ενεργοποίηση TX"&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+O   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Άνοιγμα αρχείου .wav&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+O    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Αλλαγή χειριστή&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Q    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Άνοιγμα παραθύρου "Καταγραφή QSO"&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+R   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Ορισμός του μηνύματος Tx4 σε RRR (όχι στο FT4)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+R    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Ορισμός του μηνύματος Tx4 σε RR73&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+R  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Ανανέωση παραθύρου Ενεργοί σταθμοί&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+S    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Διακοπή παρακολούθησης&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+T    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Εναλλαγή κατάστασης Tune&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+X       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Άνοιγμα επόμενου αρχείου στον φάκελο&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+x &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Αποκωδικοποίηση όλων των υπόλοιπων αρχείων του φακέλου&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Z    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Καθαρισμός κατάστασης κολλημένου αποκωδικοποιητή&lt;/td&gt;&lt;/tr&gt;
+
+&lt;/table&gt;</translation>
     </message>
     <message>
         <location filename="../HelpText.cpp" line="69"/>
@@ -8913,7 +9013,118 @@ Double-click to reset to the standard 73 message</source>
     &lt;/td&gt;
   &lt;/tr&gt;
 &lt;/table&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;table cellpadding=5&gt;
+  &lt;tr&gt;
+    &lt;th align="right"&gt;Κλικ σε&lt;/th&gt;
+    &lt;th align="left"&gt;Ενέργεια&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;Καταρράκτης:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Κλικ&lt;/b&gt; για ορισμό της συχνότητας Rx.&lt;br/&gt;
+        &lt;b&gt;Δεξί κλικ&lt;/b&gt; για ορισμό της συχνότητας Tx.&lt;br/&gt;
+        &lt;b&gt;Διπλό δεξί κλικ&lt;/b&gt; για ορισμό των συχνοτήτων Rx και Tx.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;Αποκωδικοποιημένο κείμενο:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Διπλό κλικ&lt;/b&gt; για αντιγραφή του δεύτερου σήματος κλήσης στο DX Call, του locator στο DX Grid, αλλαγή των συχνοτήτων Rx&lt;br/&gt;
+        και Tx στη συχνότητα του αποκωδικοποιημένου σήματος και δημιουργία τυπικών μηνυμάτων.&lt;br/&gt;
+        Κρατήστε πατημένο το &lt;b&gt;Alt&lt;/b&gt; για να μην ενεργοποιείται το Tx με το &lt;b&gt;διπλό κλικ&lt;/b&gt;.&lt;br/&gt;
+        Αν είναι επιλεγμένο το &lt;b&gt;Κράτηση συχν. Tx&lt;/b&gt; ή το πρώτο σήμα κλήσης στο μήνυμα είναι το δικό σας&lt;br/&gt;
+        σήμα, η συχνότητα Tx δεν αλλάζει εκτός αν κρατάτε πατημένο το &lt;b&gt;Ctrl&lt;/b&gt;.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;Συχνότητα συντονισμού:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Γυρίστε τη ροδέλα του ποντικιού&lt;/b&gt; για αλλαγή των τιμών kHz, ή:&lt;br/&gt;
+        &lt;b&gt;Δεξί κλικ&lt;/b&gt; για αύξηση της συχνότητας κατά 1 kHz.&lt;br/&gt;
+        &lt;b&gt;Αριστερό κλικ&lt;/b&gt; για μείωση της συχνότητας κατά 1 kHz.&lt;br/&gt;
+        Ο δείκτης του ποντικιού πρέπει να βρίσκεται πάνω από την ένδειξη της συχνότητας συντονισμού.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;Κουμπί H:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Κλικ&lt;/b&gt; για ενεργοποίηση/απενεργοποίηση της λειτουργίας FT8 Hound.&lt;br/&gt;
+        &lt;b&gt;Δεξί κλικ&lt;/b&gt; για ενεργοποίηση ή απενεργοποίηση της λειτουργίας SuperFox.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;Κουμπί FT8:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Κλικ&lt;/b&gt; για μετάβαση στη λειτουργία FT8 Hound.&lt;br/&gt;
+        &lt;b&gt;Δεξί κλικ&lt;/b&gt; για ενεργοποίηση/απενεργοποίηση της τελευταίας ειδικής δραστηριότητας λειτουργίας.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;Κουμπί Q65:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Κλικ&lt;/b&gt; για μετάβαση στη λειτουργία Q65.&lt;br/&gt;
+        &lt;b&gt;%1+δεξί κλικ&lt;/b&gt; για μετάβαση στη λειτουργία Q65 Pileup.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;Κουμπί JT65:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Κλικ&lt;/b&gt; για μετάβαση στη λειτουργία JT65.&lt;br/&gt;
+        &lt;b&gt;Δεξί κλικ&lt;/b&gt; για μετάβαση στη λειτουργία JT9.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;Κουμπί Tx5:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Δεξί κλικ&lt;/b&gt; για διατήρηση του ελεύθερου κειμένου του Tx5.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;Tx ζυγό/1ο:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Δεξί κλικ&lt;/b&gt; για ενεργοποίηση/απενεργοποίηση του πλαισίου επιλογής.&lt;br/&gt;
+        Οι λειτουργίες Fox και Hound κλειδώνουν την απαιτούμενη ακολουθία.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;Κουμπί Ενεργοποίηση TX:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Κλικ&lt;/b&gt; για ενεργοποίηση/απενεργοποίηση της λειτουργίας Auto-Tx.&lt;br/&gt;
+        &lt;b&gt;Δεξί κλικ&lt;/b&gt; για ενεργοποίηση/απενεργοποίηση του Wait &amp; Pounce αφού επιλέξετε&lt;br/&gt;
+        οποιονδήποτε τρόπο απάντησης σε CQ εκτός από CQ: Κανένας.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;Κουμπί Καθαρισμός:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Κλικ&lt;/b&gt; για καθαρισμό του παραθύρου Συχνότητα Rx.&lt;br/&gt;
+        &lt;b&gt;Διπλό κλικ&lt;/b&gt; για καθαρισμό των παραθύρων Συχνότητα Rx και Δραστηριότητα μπάντας.&lt;br/&gt;
+        Αν είναι επιλεγμένο το &lt;b&gt;Εναλλακτική συμπεριφορά του κουμπιού Καθαρισμός&lt;/b&gt;:&lt;br/&gt;
+        &lt;b&gt;Κλικ&lt;/b&gt; για καθαρισμό του παραθύρου Δραστηριότητα μπάντας.&lt;br/&gt;
+        &lt;b&gt;Δεξί κλικ&lt;/b&gt; για καθαρισμό του παραθύρου Συχνότητα Rx.&lt;br/&gt;
+        &lt;b&gt;Διπλό κλικ&lt;/b&gt; για καθαρισμό των παραθύρων Συχνότητα Rx και Δραστηριότητα μπάντας.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;Κουμπί DX Call:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Κλικ&lt;/b&gt; για ενεργοποίηση/απενεργοποίηση του Wait &amp; Call.&lt;br/&gt;
+        &lt;b&gt;Δεξί κλικ&lt;/b&gt; για καθαρισμό των DX Call, DX Grid και των τυπικών μηνυμάτων.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;Κουμπί Αναζήτηση:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Κλικ&lt;/b&gt; για αναζήτηση του σήματος κλήσης στη βάση δεδομένων.&lt;br/&gt;
+        &lt;b&gt;Δεξί κλικ&lt;/b&gt; για αναζήτηση του DX Call στο qrz.com.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;Κουμπί Προσθήκη:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Κλικ&lt;/b&gt; για προσθήκη σήματος κλήσης και locator στη βάση δεδομένων.&lt;br/&gt;
+        &lt;b&gt;Δεξί κλικ&lt;/b&gt; για αναζήτηση του DX Call στο hamqth.com.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;Κουμπί Αγνόηση:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Κλικ&lt;/b&gt; για προσθήκη του σήματος κλήσης στη λίστα αγνόησης.&lt;br/&gt;
+       &lt;b&gt;Δεξί κλικ&lt;/b&gt; για αναζήτηση του DX Call στο qrzcq.com.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+  &lt;td align="right"&gt;Κουμπιά μπάντας:&lt;/td&gt;
+  &lt;td&gt;&lt;b&gt;Κλικ&lt;/b&gt; για εναλλαγή των προεπιλεγμένων συχνοτήτων μπάντας / λειτουργίας.&lt;br/&gt;
+      &lt;b&gt;Δεξί κλικ&lt;/b&gt; για εναλλαγή των συχνοτήτων DXpedition FT8.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</translation>
     </message>
     <message>
         <location filename="../HelpText.cpp" line="185"/>
@@ -8944,22 +9155,48 @@ Double-click to reset to the standard 73 message</source>
  ZL    ZL7   ZL8   ZL9   ZP    ZS    ZS8   KC4   E5   
 
 Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
-        <translation type="unfinished"></translation>
+        <translation>Προθέματα τύπου 1:
+
+ 1A    1S    3A    3B6   3B8   3B9   3C    3C0   3D2   3D2C  3D2R  3DA   3V    3W    3X   
+ 3Y    3YB   3YP   4J    4L    4S    4U1I  4U1U  4W    4X    5A    5B    5H    5N    5R   
+ 5T    5U    5V    5W    5X    5Z    6W    6Y    7O    7P    7Q    7X    8P    8Q    8R   
+ 9A    9G    9H    9J    9K    9L    9M2   9M6   9N    9Q    9U    9V    9X    9Y    A2   
+ A3    A4    A5    A6    A7    A9    AP    BS7   BV    BV9   BY    C2    C3    C5    C6   
+ C9    CE    CE0X  CE0Y  CE0Z  CE9   CM    CN    CP    CT    CT3   CU    CX    CY0   CY9  
+ D2    D4    D6    DL    DU    E3    E4    EA    EA6   EA8   EA9   EI    EK    EL    EP   
+ ER    ES    ET    EU    EX    EY    EZ    F     FG    FH    FJ    FK    FKC   FM    FO   
+ FOA   FOC   FOM   FP    FR    FRG   FRJ   FRT   FT5W  FT5X  FT5Z  FW    FY    M     MD   
+ MI    MJ    MM    MU    MW    H4    H40   HA    HB    HB0   HC    HC8   HH    HI    HK   
+ HK0A  HK0M  HL    HM    HP    HR    HS    HV    HZ    I     IS    IS0   J2    J3    J5   
+ J6    J7    J8    JA    JDM   JDO   JT    JW    JX    JY    K     KG4   KH0   KH1   KH2  
+ KH3   KH4   KH5   KH5K  KH6   KH7   KH8   KH9   KL    KP1   KP2   KP4   KP5   LA    LU   
+ LX    LY    LZ    OA    OD    OE    OH    OH0   OJ0   OK    OM    ON    OX    OY    OZ   
+ P2    P4    PA    PJ2   PJ7   PY    PY0F  PT0S  PY0T  PZ    R1F   R1M   S0    S2    S5   
+ S7    S9    SM    SP    ST    SU    SV    SVA   SV5   SV9   T2    T30   T31   T32   T33  
+ T5    T7    T8    T9    TA    TF    TG    TI    TI9   TJ    TK    TL    TN    TR    TT   
+ TU    TY    TZ    UA    UA2   UA9   UK    UN    UR    V2    V3    V4    V5    V6    V7   
+ V8    VE    VK    VK0H  VK0M  VK9C  VK9L  VK9M  VK9N  VK9W  VK9X  VP2E  VP2M  VP2V  VP5  
+ VP6   VP6D  VP8   VP8G  VP8H  VP8O  VP8S  VP9   VQ9   VR    VU    VU4   VU7   XE    XF4  
+ XT    XU    XW    XX9   XZ    YA    YB    YI    YJ    YK    YL    YN    YO    YS    YU   
+ YV    YV0   Z2    Z3    ZA    ZB    ZC4   ZD7   ZD8   ZD9   ZF    ZK1N  ZK1S  ZK2   ZK3  
+ ZL    ZL7   ZL8   ZL9   ZP    ZS    ZS8   KC4   E5   
+
+Επιθέματα τύπου 1:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
     </message>
     <message>
         <location filename="../widgets/SpecOpLabel.cpp" line="10"/>
         <source>Super Fox</source>
-        <translation type="unfinished"></translation>
+        <translation>Super Fox</translation>
     </message>
     <message>
         <location filename="../widgets/SpecOpLabel.cpp" line="14"/>
         <source>Super Hound</source>
-        <translation type="unfinished"></translation>
+        <translation>Super Hound</translation>
     </message>
     <message>
         <location filename="../widgets/SpecOpLabel.cpp" line="15"/>
         <source>Hound</source>
-        <translation type="unfinished"></translation>
+        <translation>Hound</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="604"/>
@@ -8967,7 +9204,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5451"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5472"/>
         <source>Rig Control Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα ελέγχου πομποδέκτη</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="718"/>
@@ -8981,22 +9218,22 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="764"/>
         <source>Ctrl+K sends now (one-shot). Alt+J starts a live session that keeps sending as you type, until Alt+K signs off. Ctrl+Shift+K clears the box. Ctrl+H inserts a chat opener. Ctrl+Up and Ctrl+Down recall earlier overs. Ctrl+= and Ctrl+- change the JTTY font size; Ctrl+0 restores it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το Ctrl+K στέλνει τώρα (μία φορά). Το Alt+J ξεκινά ζωντανή συνεδρία που συνεχίζει να στέλνει όσο πληκτρολογείτε, μέχρι να κλείσετε με Alt+K. Το Ctrl+Shift+K καθαρίζει το πλαίσιο. Το Ctrl+H εισάγει μια φράση έναρξης συνομιλίας. Τα Ctrl+Up και Ctrl+Down ανακαλούν προηγούμενες εκπομπές. Τα Ctrl+= και Ctrl+- αλλάζουν το μέγεθος της γραμματοσειράς JTTY· το Ctrl+0 το επαναφέρει.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="768"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to Q65 mode.&lt;br&gt; Cmd+right-click to switch to Q65 Pileup mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Μετάβαση στη λειτουργία Q65.&lt;br&gt; Cmd+δεξί κλικ για μετάβαση στη λειτουργία Q65 Pileup.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="879"/>
         <source>Do you want to reconfigure the radio interface?</source>
-        <translation type="unfinished"></translation>
+        <translation>Θέλετε να επαναρυθμίσετε τη διασύνδεση του ραδιοφώνου;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1055"/>
         <source>Audio lost: the last period arrived late and was not decoded (%1% received). Causes: sound card or USB, PC too busy, or a mode/period change</source>
-        <translation type="unfinished"></translation>
+        <translation>Χάθηκε ήχος: η τελευταία περίοδος έφτασε αργά και δεν αποκωδικοποιήθηκε (λήφθηκε %1%). Αιτίες: κάρτα ήχου ή USB, πολύ απασχολημένος υπολογιστής, ή αλλαγή λειτουργίας/περιόδου</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1290"/>
@@ -9011,23 +9248,23 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1383"/>
         <source>Error Loading LotW Users Data</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα φόρτωσης δεδομένων χρηστών LoTW</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1524"/>
         <location filename="../widgets/mainwindow.cpp" line="2885"/>
         <source>Error Writing WAV File</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα εγγραφής αρχείου WAV</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1669"/>
         <source>Enumerating audio devices</source>
-        <translation type="unfinished"></translation>
+        <translation>Απαρίθμηση συσκευών ήχου</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1702"/>
         <source>Configurations...</source>
-        <translation type="unfinished"></translation>
+        <translation>Διαμορφώσεις...</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1704"/>
@@ -9081,37 +9318,37 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1852"/>
         <source>CQ: None</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ: Κανένας</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1853"/>
         <source>CQ: First</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ: Πρώτος</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1854"/>
         <source>CQ: Max Dist</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ: Μέγιστη απόσταση</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1855"/>
         <source>CQ: Max dB</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ: Μέγιστα dB</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1856"/>
         <source>CQ: Min dB</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ: Ελάχιστα dB</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1927"/>
         <source>Error removing &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα κατά την αφαίρεση του "%1"</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1928"/>
         <source>Click OK to retry</source>
-        <translation type="unfinished"></translation>
+        <translation>Πατήστε OK για νέα προσπάθεια</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2165"/>
@@ -9126,7 +9363,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
         <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation type="unfinished"></translation>
+        <translation>Κρύβει τα σήματα κλήσης που δεν έχουν ανεβάσει στο LoTW μέσα στον ρυθμισμένο αριθμό ημερών (Ρυθμίσεις › Χρώματα). Οι σταθμοί που σας καλούν μένουν πάντα ορατοί.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2201"/>
@@ -9146,7 +9383,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2205"/>
         <source>FT8/FT4: hides CQ FD/RU/TEST and contest exchanges (RST 5x9, Field Day class). Messages with your callsign always stay visible.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8/FT4: κρύβει τα CQ FD/RU/TEST και τις ανταλλαγές contest (RST 5x9, κατηγορία Field Day). Τα μηνύματα με το σήμα κλήσης σας μένουν πάντα ορατά.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2207"/>
@@ -9181,7 +9418,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2237"/>
         <source>Measures how long each decode takes: if the PC cannot finish in time it lowers sensitivity, cycles or depth by itself, and raises them again when there is headroom. Your settings are not changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Μετρά πόσο διαρκεί κάθε αποκωδικοποίηση: αν ο Η/Υ δεν προλαβαίνει, μειώνει μόνος του την ευαισθησία, τους κύκλους ή το βάθος και τα αυξάνει ξανά όταν υπάρχει περιθώριο. Οι ρυθμίσεις σας δεν αλλάζουν.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2242"/>
@@ -9201,7 +9438,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2251"/>
         <source>As in JTDX (AGCc): evens out the start and end of the FT8 period when the radio&apos;s AGC lowered them (strong signals, end of your own transmission). Leave it off if the radio&apos;s AGC is off.</source>
-        <translation type="unfinished"></translation>
+        <translation>Όπως στο JTDX (AGCc): εξομαλύνει την αρχή και το τέλος της περιόδου FT8 όταν το AGC του ραδιοφώνου τα χαμήλωσε (ισχυρά σήματα, τέλος της δικής σας εκπομπής). Αφήστε το ανενεργό αν το AGC του ραδιοφώνου είναι ανενεργό.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2262"/>
@@ -9211,7 +9448,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2264"/>
         <source>Fewer FT8 candidates per pass, chosen by sync strength and distance from DT 0. On 40 test periods: 40% = 13% less time for 0.2% fewer decodes; 25% = 26% less time for 0.9% fewer.</source>
-        <translation type="unfinished"></translation>
+        <translation>Λιγότεροι υποψήφιοι FT8 ανά πέρασμα, επιλεγμένοι με βάση την ισχύ συγχρονισμού και την απόσταση από DT 0. Σε 40 δοκιμαστικές περιόδους: 40% = 13% λιγότερος χρόνος για 0.2% λιγότερες αποκωδικοποιήσεις· 25% = 26% λιγότερος χρόνος για 0.9% λιγότερες.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2268"/>
@@ -9231,7 +9468,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2299"/>
         <source>For decoded callsigns that are missing from CALL3.TXT or have only a 4-character locator, asks the public G7VRD API for the 6-character locator (at most 40 per minute, once a day per callsign) and writes it to CALL3.TXT.</source>
-        <translation type="unfinished"></translation>
+        <translation>Για αποκωδικοποιημένα σήματα κλήσης που λείπουν από το CALL3.TXT ή έχουν μόνο locator 4 χαρακτήρων, ζητά από το δημόσιο API του G7VRD το locator 6 χαρακτήρων (έως 40 ανά λεπτό, μία φορά την ημέρα ανά σήμα κλήσης) και το γράφει στο CALL3.TXT.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2308"/>
@@ -9327,29 +9564,29 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
         <location filename="../widgets/mainwindow.cpp" line="2745"/>
         <location filename="../widgets/mainwindow.cpp" line="2747"/>
         <source> Hz</source>
-        <translation type="unfinished"></translation>
+        <translation> Hz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2751"/>
         <source> s</source>
-        <translation type="unfinished"></translation>
+        <translation> s</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2886"/>
         <source>%1.wav: invalid sample count %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1.wav: μη έγκυρος αριθμός δειγμάτων %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2964"/>
         <location filename="../widgets/mainwindow_modes.cpp" line="860"/>
         <source>Improper mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Ακατάλληλη λειτουργία</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="3432"/>
         <location filename="../widgets/mainwindow.cpp" line="17524"/>
         <source>File Open Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα ανοίγματος αρχείου</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="3433"/>
@@ -9358,12 +9595,12 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
         <location filename="../widgets/mainwindow.cpp" line="17525"/>
         <location filename="../widgets/mainwindow.cpp" line="17733"/>
         <source>Cannot open &quot;%1&quot; for append: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Αδύνατο το άνοιγμα του "%1" για προσθήκη: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="3684"/>
         <source>Error saving c2 file</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα αποθήκευσης αρχείου c2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="4546"/>
@@ -9374,70 +9611,70 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
         <location filename="../widgets/mainwindow.cpp" line="4701"/>
         <location filename="../widgets/mainwindow.cpp" line="5353"/>
         <source>Single-Period Decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποκωδικοποιήσεις μίας περιόδου</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="4701"/>
         <location filename="../widgets/mainwindow.cpp" line="5353"/>
         <source>Average Decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποκωδικοποιήσεις μέσου όρου</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5055"/>
         <source>Change Operator</source>
-        <translation type="unfinished"></translation>
+        <translation>Αλλαγή χειριστή</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5055"/>
         <source>New operator:</source>
-        <translation type="unfinished"></translation>
+        <translation>Νέος χειριστής:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5304"/>
         <source>Status File Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα αρχείου κατάστασης</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5305"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="474"/>
         <source>Cannot open &quot;%1&quot; for writing: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Αδύνατο το άνοιγμα του "%1" για εγγραφή: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5356"/>
         <source>Decodes containing My Call</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποκωδικοποιήσεις που περιέχουν το σήμα μου</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5654"/>
         <source>Application status</source>
-        <translation type="unfinished"></translation>
+        <translation>Κατάσταση εφαρμογής</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5655"/>
         <source>Current WSJT-X status messages and operating indicators.</source>
-        <translation type="unfinished"></translation>
+        <translation>Τρέχοντα μηνύματα κατάστασης και ενδείξεις λειτουργίας του WSJT-X.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5657"/>
         <location filename="../LiveAudioTestController.cpp" line="1313"/>
         <source>Transmit status</source>
-        <translation type="unfinished"></translation>
+        <translation>Κατάσταση εκπομπής</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5658"/>
         <source>Configuration</source>
-        <translation type="unfinished"></translation>
+        <translation>Διαμόρφωση</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5660"/>
         <source>Decode count</source>
-        <translation type="unfinished"></translation>
+        <translation>Πλήθος αποκωδικοποιήσεων</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5661"/>
         <source>Last transmitted message</source>
-        <translation type="unfinished"></translation>
+        <translation>Τελευταίο μήνυμα που εκπέμφθηκε</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5662"/>
@@ -9452,27 +9689,27 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5664"/>
         <source>Decode progress</source>
-        <translation type="unfinished"></translation>
+        <translation>Πρόοδος αποκωδικοποίησης</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5665"/>
         <source>Progress for the current decode operation.</source>
-        <translation type="unfinished"></translation>
+        <translation>Πρόοδος της τρέχουσας αποκωδικοποίησης.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5666"/>
         <source>Transmit watchdog</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιτηρητής εκπομπής</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5684"/>
         <source>TX is inhibited by an external interlock controller.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το TX μπλοκάρεται από εξωτερικό ελεγκτή αλληλασφάλισης.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5685"/>
         <source>TX is inhibited by %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το TX μπλοκάρεται από %1.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5767"/>
@@ -9482,7 +9719,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5779"/>
         <source>The radio mode changed or could not be applied. Enable Tx or Tune to resume digital operation at the current dial frequency.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η λειτουργία του πομποδέκτη άλλαξε ή δεν μπόρεσε να εφαρμοστεί. Πατήστε Ενεργοποίηση TX ή Tune για να συνεχίσετε την ψηφιακή λειτουργία στην τρέχουσα συχνότητα συντονισμού.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5781"/>
@@ -9502,12 +9739,12 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5824"/>
         <source>The selected transmit message cannot be encoded. Enable Tx has been turned off. Edit the selected message or check station settings before trying again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το επιλεγμένο μήνυμα εκπομπής δεν μπορεί να κωδικοποιηθεί. Η Ενεργοποίηση TX απενεργοποιήθηκε. Επεξεργαστείτε το επιλεγμένο μήνυμα ή ελέγξτε τις ρυθμίσεις σταθμού πριν δοκιμάσετε ξανά.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5829"/>
         <source>Tx message cannot be encoded; Enable Tx is off</source>
-        <translation type="unfinished"></translation>
+        <translation>Το μήνυμα Tx δεν μπορεί να κωδικοποιηθεί· η Ενεργοποίηση TX είναι ανενεργή</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5898"/>
@@ -9517,12 +9754,12 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6045"/>
         <source>Invalid data in fmt.all at line %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Μη έγκυρα δεδομένα στο fmt.all στη γραμμή %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6051"/>
         <source>Good Calibration Solution</source>
-        <translation type="unfinished"></translation>
+        <translation>Καλή λύση βαθμονόμησης</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6052"/>
@@ -9531,58 +9768,62 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
 
 %7%L8
 %9%L10 Hz&lt;/pre&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;pre&gt;%1%L2 ±%L3 ppm
+%4%L5 ±%L6 Hz
+
+%7%L8
+%9%L10 Hz&lt;/pre&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6066"/>
         <source>Delete Calibration Measurements</source>
-        <translation type="unfinished"></translation>
+        <translation>Διαγραφή μετρήσεων βαθμονόμησης</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6067"/>
         <source>The &quot;fmt.all&quot; file will be renamed as &quot;fmt.bak&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Το αρχείο "fmt.all" θα μετονομαστεί σε "fmt.bak"</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6576"/>
         <source>No data read from disk. Wrong file format?</source>
-        <translation type="unfinished"></translation>
+        <translation>Δεν διαβάστηκαν δεδομένα από τον δίσκο. Λάθος μορφή αρχείου;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6583"/>
         <source>Confirm Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιβεβαίωση διαγραφής</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6584"/>
         <source>Are you sure you want to delete all *.wav and *.c2 files in &quot;%1&quot;?</source>
-        <translation type="unfinished"></translation>
+        <translation>Θέλετε σίγουρα να διαγράψετε όλα τα αρχεία *.wav και *.c2 στο "%1";</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6597"/>
         <source>EME Chart</source>
-        <translation type="unfinished"></translation>
+        <translation>Διάγραμμα EME</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6598"/>
         <source>Select Year</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλογή έτους</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6636"/>
         <source>Keyboard Shortcuts</source>
-        <translation type="unfinished"></translation>
+        <translation>Συντομεύσεις πληκτρολογίου</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6649"/>
         <source>Special Mouse Commands</source>
-        <translation type="unfinished"></translation>
+        <translation>Ειδικές εντολές ποντικιού</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6708"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="301"/>
         <source>Decoder is starting; decode request skipped.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ο αποκωδικοποιητής ξεκινά· το αίτημα αποκωδικοποίησης παραλείφθηκε.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6725"/>
@@ -9600,17 +9841,17 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7155"/>
         <source>FT8 input completion was rejected: automated=%1 awaiting=%2 frames=%3.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η ολοκλήρωση εισόδου FT8 απορρίφθηκε: automated=%1 awaiting=%2 frames=%3.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7165"/>
         <source>Unable to flush the final FT8 audio block.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αδύνατη η εκκένωση του τελευταίου μπλοκ ήχου FT8.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7176"/>
         <source>FT8 input completed with %1 of %2 samples in the decode buffer.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η είσοδος FT8 ολοκληρώθηκε με %1 από %2 δείγματα στην προσωρινή μνήμη αποκωδικοποίησης.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7199"/>
@@ -9687,7 +9928,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
         <location filename="../widgets/mainwindow.cpp" line="7555"/>
         <location filename="../widgets/mainwindow.cpp" line="7569"/>
         <source>Decoder Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα αποκωδικοποιητή</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7523"/>
@@ -9716,17 +9957,17 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7556"/>
         <source>The decoder subprocess exited unexpectedly.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η υποδιεργασία του αποκωδικοποιητή τερματίστηκε απροσδόκητα.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7561"/>
         <source>jt9 exited unexpectedly with code %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το jt9 τερματίστηκε απροσδόκητα με κωδικό %1.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7570"/>
         <source>The decoder subprocess could not be stopped.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η υποδιεργασία του αποκωδικοποιητή δεν μπόρεσε να σταματήσει.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7691"/>
@@ -9736,34 +9977,34 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7742"/>
         <source>FT8 decoding is running behind; early passes are temporarily reduced.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η αποκωδικοποίηση FT8 καθυστερεί· τα πρώιμα περάσματα μειώνονται προσωρινά.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7759"/>
         <source>FT8 decoding caught up; configured early passes restored.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η αποκωδικοποίηση FT8 πρόλαβε· τα ρυθμισμένα πρώιμα περάσματα επανήλθαν.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="8276"/>
         <source>No more files to open.</source>
-        <translation type="unfinished"></translation>
+        <translation>Δεν υπάρχουν άλλα αρχεία για άνοιγμα.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9273"/>
         <location filename="../widgets/mainwindow.cpp" line="16378"/>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="141"/>
         <source>PSK Reporter spot queue full; oldest spot dropped</source>
-        <translation type="unfinished"></translation>
+        <translation>Η ουρά spot του PSK Reporter είναι γεμάτη· το παλαιότερο spot απορρίφθηκε</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9396"/>
         <source>Please choose another Tx frequency. WSJT-X will not knowingly transmit another mode in the WSPR sub-band on 30m.</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλέξτε άλλη συχνότητα Tx. Το WSJT-X δεν θα εκπέμψει εν γνώσει του άλλη λειτουργία στην υπομπάντα WSPR των 30m.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9400"/>
         <source>WSPR Guard Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Ζώνη προστασίας WSPR</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9414"/>
@@ -9771,24 +10012,29 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
 Must be 3Khz away from %1.
 WSJT-X will not operate in Fox mode
 overlapping the standard FT8 sub-bands.</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλέξτε άλλη συχνότητα συντονισμού.
+Πρέπει να απέχει 3Khz από %1.
+Το WSJT-X δεν θα λειτουργήσει σε λειτουργία Fox
+επικαλύπτοντας τις τυπικές υπομπάντες FT8.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9419"/>
         <source>Please choose another dial frequency.
 WSJT-X will not operate in Fox mode
 overlapping the WSPR sub-bands.</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλέξτε άλλη συχνότητα συντονισμού.
+Το WSJT-X δεν θα λειτουργήσει σε λειτουργία Fox
+επικαλύπτοντας τις υπομπάντες WSPR.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9425"/>
         <source>Fox Mode warning</source>
-        <translation type="unfinished"></translation>
+        <translation>Προειδοποίηση λειτουργίας Fox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9461"/>
         <source>Tx not started: %1 s into the period would cut the start of the message; it starts in the next Tx period</source>
-        <translation type="unfinished"></translation>
+        <translation>Το Tx δεν ξεκίνησε: στα %1 s της περιόδου θα κοβόταν η αρχή του μηνύματος· ξεκινά στην επόμενη περίοδο Tx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10064"/>
@@ -9810,19 +10056,19 @@ overlapping the WSPR sub-bands.</source>
         <location filename="../widgets/mainwindow.cpp" line="10425"/>
         <location filename="../LiveAudioTestController.cpp" line="1314"/>
         <source>Stopped</source>
-        <translation type="unfinished"></translation>
+        <translation>Σταματημένο</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10430"/>
         <source>TX inhibited</source>
-        <translation type="unfinished"></translation>
+        <translation>TX μπλοκαρισμένο</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10439"/>
         <location filename="../widgets/mainwindow.cpp" line="19271"/>
         <location filename="../BestSPApplicationTestController.cpp" line="898"/>
         <source>Best S+P timed out.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ο χρόνος του Best S+P έληξε.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10751"/>
@@ -9834,12 +10080,12 @@ overlapping the WSPR sub-bands.</source>
         <location filename="../widgets/mainwindow.cpp" line="10824"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14874"/>
         <source>Last Tx: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Τελευταίο Tx: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10986"/>
         <source>Double-click: start QSOs with Tx1 (his call, my call and my locator) or directly with the report (Tx2). Tx1 cannot be skipped with compound or nonstandard callsigns.</source>
-        <translation type="unfinished"></translation>
+        <translation>Διπλό κλικ: έναρξη των QSO με το Tx1 (το σήμα του, το σήμα μου και το locator μου) ή απευθείας με την αναφορά (Tx2). Το Tx1 δεν μπορεί να παραλειφθεί με σύνθετα ή μη τυπικά σήματα κλήσης.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10988"/>
@@ -9900,14 +10146,16 @@ overlapping the WSPR sub-bands.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11270"/>
         <source>Hound: select a Fox at :00 or :30.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hound: επιλέξτε έναν Fox στο :00 ή στο :30.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11314"/>
         <source>A QSO between two stations with nonstandard callsigns won&apos;t work.
 
 Auto Seq would get stuck in an endless loop.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ένα QSO μεταξύ δύο σταθμών με μη τυπικά σήματα κλήσης δεν θα λειτουργήσει.
+
+Το Auto Seq θα κολλούσε σε ατέρμονο βρόχο.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11326"/>
@@ -9918,7 +10166,13 @@ or Tx odd/2nd, while the Tx even/1st checkbox is disabled.
 
 Click the MSK144 mode button to re-enable the Tx even/1st
 checkbox, or choose another station.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αυτός ο σταθμός εκπέμπει στο ίδιο χρονικό διάστημα με εσάς.
+
+Δεν πρέπει να ξεκινήσετε QSO αν και οι δύο σταθμοί είναι Tx ζυγό/1ο
+ή Tx μονό/2ο, ενώ το πλαίσιο ελέγχου Tx ζυγό/1ο είναι απενεργοποιημένο.
+
+Κάντε κλικ στο κουμπί λειτουργίας MSK144 για να ενεργοποιήσετε ξανά το πλαίσιο Tx ζυγό/1ο
+ή επιλέξτε άλλον σταθμό.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11375"/>
@@ -9931,17 +10185,20 @@ checkbox, or choose another station.</source>
 
 To do so, check &apos;Special operating activity&apos; and
 &apos;EU VHF Contest&apos; on the Settings | Advanced tab.</source>
-        <translation type="unfinished"></translation>
+        <translation>Να μεταβείτε στη λειτουργία EU VHF Contest;
+
+Για να το κάνετε, επιλέξτε 'Ειδική δραστηριότητα λειτουργίας' και
+'EU VHF Contest' στην καρτέλα Ρυθμίσεις | Για προχωρημένους.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11798"/>
         <source>Should you switch to ARRL Field Day mode?</source>
-        <translation type="unfinished"></translation>
+        <translation>Να μεταβείτε στη λειτουργία ARRL Field Day;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11800"/>
         <source>Should you switch to RTTY contest mode?</source>
-        <translation type="unfinished"></translation>
+        <translation>Να μεταβείτε στη λειτουργία contest RTTY;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11844"/>
@@ -9956,23 +10213,24 @@ To do so, check &apos;Special operating activity&apos; and
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11979"/>
         <source>%1 shorthand-message mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Λειτουργία συντομευμένων μηνυμάτων %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11980"/>
         <source>RR73 is not available in %1. Tx4 uses RRR in this mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το RR73 δεν είναι διαθέσιμο σε %1. Το Tx4 χρησιμοποιεί RRR σε αυτή τη λειτουργία.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="58"/>
         <source>Wait &amp; Pounce requires a CQ response mode.
 Change CQ: None to another option.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το Wait &amp; Pounce απαιτεί τρόπο απάντησης σε CQ.
+Αλλάξτε το CQ: Κανένας σε άλλη επιλογή.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12846"/>
         <source>Log file error</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα αρχείου log</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12847"/>
@@ -9982,149 +10240,149 @@ Change CQ: None to another option.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13099"/>
         <source>DX call</source>
-        <translation type="unfinished"></translation>
+        <translation>Σήμα DX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13100"/>
         <source>Callsign of station to be worked.</source>
-        <translation type="unfinished"></translation>
+        <translation>Σήμα κλήσης του σταθμού για QSO.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13101"/>
         <source>DX grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Τετράγωνο DX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13102"/>
         <source>Locator of station to be worked.</source>
-        <translation type="unfinished"></translation>
+        <translation>Locator του σταθμού για QSO.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13103"/>
         <source>Wait and Call</source>
-        <translation type="unfinished"></translation>
+        <translation>Wait and Call</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13105"/>
         <source>Lookup DX call</source>
-        <translation type="unfinished"></translation>
+        <translation>Αναζήτηση σήματος DX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13106"/>
         <source>Add DX call</source>
-        <translation type="unfinished"></translation>
+        <translation>Προσθήκη σήματος DX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13107"/>
         <source>Ignore DX call</source>
-        <translation type="unfinished"></translation>
+        <translation>Αγνόηση σήματος DX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13109"/>
         <source>CQ response mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Τρόπος απάντησης σε CQ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13110"/>
         <source>Selects a station automatically from replies to your pending CQ after Enable Tx is armed in the current receive period, or from CQ messages for Wait &amp; Pounce.</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλέγει αυτόματα έναν σταθμό από τις απαντήσεις στο εκκρεμές CQ σας, αφού οπλιστεί η Ενεργοποίηση TX στην τρέχουσα περίοδο λήψης, ή από τα μηνύματα CQ για το Wait &amp; Pounce.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13111"/>
         <source>Transmit audio frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Συχνότητα ήχου εκπομπής</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13112"/>
         <source>Receive audio frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Συχνότητα ήχου λήψης</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13113"/>
         <source>Frequency tolerance</source>
-        <translation type="unfinished"></translation>
+        <translation>Ανοχή συχνότητας</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13114"/>
         <source>Signal report</source>
-        <translation type="unfinished"></translation>
+        <translation>Αναφορά σήματος</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13115"/>
         <source>Transmit and receive period</source>
-        <translation type="unfinished"></translation>
+        <translation>Περίοδος εκπομπής και λήψης</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13116"/>
         <source>Submode</source>
-        <translation type="unfinished"></translation>
+        <translation>Υπολειτουργία</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13117"/>
         <source>Maximum drift</source>
-        <translation type="unfinished"></translation>
+        <translation>Μέγιστη ολίσθηση</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13118"/>
         <source>Operating band</source>
-        <translation type="unfinished"></translation>
+        <translation>Μπάντα λειτουργίας</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13119"/>
         <source>Operating band text</source>
-        <translation type="unfinished"></translation>
+        <translation>Κείμενο μπάντας λειτουργίας</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13120"/>
         <source>Transmit power attenuation</source>
-        <translation type="unfinished"></translation>
+        <translation>Εξασθένηση ισχύος εκπομπής</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13121"/>
         <source>Adjust transmit drive attenuation.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ρύθμιση της εξασθένησης οδήγησης εκπομπής.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13123"/>
         <source>Show or hide the menu bar.</source>
-        <translation type="unfinished"></translation>
+        <translation>Εμφάνιση ή απόκρυψη της γραμμής μενού.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13124"/>
         <source>Rig control status</source>
-        <translation type="unfinished"></translation>
+        <translation>Κατάσταση ελέγχου πομποδέκτη</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13126"/>
         <source>Hound mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Λειτουργία Hound</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13127"/>
         <source>Toggle FT8 hound mode. Right-click to toggle SuperFox mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>Εναλλαγή λειτουργίας hound FT8. Δεξί κλικ για εναλλαγή της λειτουργίας SuperFox.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13129"/>
         <source>Message panel selector</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλογέας πίνακα μηνυμάτων</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13130"/>
         <source>Switches between standard messages, Fox queue, and band hopping pages. Press 1, 2, or 3 while focused to select a page.</source>
-        <translation type="unfinished"></translation>
+        <translation>Εναλλάσσει μεταξύ των σελίδων τυπικών μηνυμάτων, ουράς Fox και εναλλαγής μπαντών. Πατήστε 1, 2 ή 3 όταν έχει την εστίαση για να επιλέξετε σελίδα.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13140"/>
         <source>Standard messages</source>
-        <translation type="unfinished"></translation>
+        <translation>Τυπικά μηνύματα</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13141"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9540"/>
         <location filename="../widgets/mainwindow_houndauto.cpp" line="103"/>
         <source>Fox queue</source>
-        <translation type="unfinished"></translation>
+        <translation>Ουρά Fox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13142"/>
@@ -10132,257 +10390,257 @@ Change CQ: None to another option.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9540"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10625"/>
         <source>Band hopping</source>
-        <translation type="unfinished"></translation>
+        <translation>Αλλαγή μπαντών</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13143"/>
         <source>Standard messages page</source>
-        <translation type="unfinished"></translation>
+        <translation>Σελίδα τυπικών μηνυμάτων</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13144"/>
         <source>Fox queue page</source>
-        <translation type="unfinished"></translation>
+        <translation>Σελίδα ουράς Fox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13145"/>
         <source>Band hopping page</source>
-        <translation type="unfinished"></translation>
+        <translation>Σελίδα αλλαγής μπαντών</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13146"/>
         <source>Hound queue</source>
-        <translation type="unfinished"></translation>
+        <translation>Ουρά Hound</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13147"/>
         <source>Queued Hound callers available for Fox transmissions.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hounds στην ουρά, διαθέσιμοι για εκπομπές Fox.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13148"/>
         <source>Fox transmissions in progress</source>
-        <translation type="unfinished"></translation>
+        <translation>Εκπομπές Fox σε εξέλιξη</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13149"/>
         <source>Hound callers currently in progress for Fox transmissions.</source>
-        <translation type="unfinished"></translation>
+        <translation>Καλούντες Hound που βρίσκονται σε εξέλιξη για εκπομπές Fox.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13150"/>
         <source>Hound queue sort order</source>
-        <translation type="unfinished"></translation>
+        <translation>Σειρά ταξινόμησης ουράς Hound</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13151"/>
         <source>Hound queue list size</source>
-        <translation type="unfinished"></translation>
+        <translation>Μέγεθος λίστας ουράς Hound</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13152"/>
         <source>Fox transmission slots</source>
-        <translation type="unfinished"></translation>
+        <translation>Slots εκπομπής Fox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13153"/>
         <source>Fox CQ message</source>
-        <translation type="unfinished"></translation>
+        <translation>Μήνυμα CQ του Fox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13154"/>
         <source>Reset Fox queues</source>
-        <translation type="unfinished"></translation>
+        <translation>Επαναφορά ουρών Fox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13155"/>
         <source>Fox free text</source>
-        <translation type="unfinished"></translation>
+        <translation>Ελεύθερο κείμενο Fox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13156"/>
         <source>Send Fox free text</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποστολή ελεύθερου κειμένου Fox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13158"/>
         <source>Enable FT8 QRG 1</source>
-        <translation type="unfinished"></translation>
+        <translation>Ενεργοποίηση FT8 QRG 1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13159"/>
         <source>Enable FT8 QRG 2</source>
-        <translation type="unfinished"></translation>
+        <translation>Ενεργοποίηση FT8 QRG 2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13160"/>
         <source>Enable FT8 QRG 3</source>
-        <translation type="unfinished"></translation>
+        <translation>Ενεργοποίηση FT8 QRG 3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13161"/>
         <source>Enable FT8 QRG 4</source>
-        <translation type="unfinished"></translation>
+        <translation>Ενεργοποίηση FT8 QRG 4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13162"/>
         <source>Enable FT8 QRG 5</source>
-        <translation type="unfinished"></translation>
+        <translation>Ενεργοποίηση FT8 QRG 5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13163"/>
         <source>Enable FT8 QRG 6</source>
-        <translation type="unfinished"></translation>
+        <translation>Ενεργοποίηση FT8 QRG 6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13164"/>
         <source>Enable FT8 QRG 7</source>
-        <translation type="unfinished"></translation>
+        <translation>Ενεργοποίηση FT8 QRG 7</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13165"/>
         <source>Enable FT8 QRG 8</source>
-        <translation type="unfinished"></translation>
+        <translation>Ενεργοποίηση FT8 QRG 8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13166"/>
         <source>FT8 QRG 1 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Συχνότητα FT8 QRG 1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13167"/>
         <source>FT8 QRG 2 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Συχνότητα FT8 QRG 2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13168"/>
         <source>FT8 QRG 3 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Συχνότητα FT8 QRG 3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13169"/>
         <source>FT8 QRG 4 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Συχνότητα FT8 QRG 4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13170"/>
         <source>FT8 QRG 5 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Συχνότητα FT8 QRG 5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13171"/>
         <source>FT8 QRG 6 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Συχνότητα FT8 QRG 6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13172"/>
         <source>FT8 QRG 7 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Συχνότητα FT8 QRG 7</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13173"/>
         <source>FT8 QRG 8 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Συχνότητα FT8 QRG 8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13175"/>
         <source>Tx1 message</source>
-        <translation type="unfinished"></translation>
+        <translation>Μήνυμα Tx1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13176"/>
         <source>Tx2 message</source>
-        <translation type="unfinished"></translation>
+        <translation>Μήνυμα Tx2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13177"/>
         <source>Tx3 message</source>
-        <translation type="unfinished"></translation>
+        <translation>Μήνυμα Tx3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13178"/>
         <source>Tx4 message</source>
-        <translation type="unfinished"></translation>
+        <translation>Μήνυμα Tx4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13179"/>
         <source>Tx5 message macro</source>
-        <translation type="unfinished"></translation>
+        <translation>Μακροεντολή μηνύματος Tx5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13180"/>
         <source>Tx6 message</source>
-        <translation type="unfinished"></translation>
+        <translation>Μήνυμα Tx6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13181"/>
         <source>Tx5 message macro text</source>
-        <translation type="unfinished"></translation>
+        <translation>Κείμενο μακροεντολής μηνύματος Tx5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13183"/>
         <source>Select Tx1 for next transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλογή Tx1 για την επόμενη εκπομπή</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13184"/>
         <source>Select Tx2 for next transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλογή Tx2 για την επόμενη εκπομπή</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13185"/>
         <source>Select Tx3 for next transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλογή Tx3 για την επόμενη εκπομπή</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13186"/>
         <source>Select Tx4 for next transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλογή Tx4 για την επόμενη εκπομπή</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13187"/>
         <source>Select Tx5 for next transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλογή Tx5 για την επόμενη εκπομπή</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13188"/>
         <source>Select Tx6 for next transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλογή Tx6 για την επόμενη εκπομπή</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13189"/>
         <source>Transmit Tx1 now</source>
-        <translation type="unfinished"></translation>
+        <translation>Εκπομπή Tx1 τώρα</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13190"/>
         <source>Transmit Tx2 now</source>
-        <translation type="unfinished"></translation>
+        <translation>Εκπομπή Tx2 τώρα</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13191"/>
         <source>Transmit Tx3 now</source>
-        <translation type="unfinished"></translation>
+        <translation>Εκπομπή Tx3 τώρα</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13192"/>
         <source>Transmit Tx4 now</source>
-        <translation type="unfinished"></translation>
+        <translation>Εκπομπή Tx4 τώρα</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13193"/>
         <source>Transmit Tx5 now</source>
-        <translation type="unfinished"></translation>
+        <translation>Εκπομπή Tx5 τώρα</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13194"/>
         <source>Transmit Tx6 now</source>
-        <translation type="unfinished"></translation>
+        <translation>Εκπομπή Tx6 τώρα</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13633"/>
         <source>Rx %1 Hz would put the dial at %2 MHz, outside the radio&apos;s range; Rx was not changed (check Ignore range to allow it).</source>
-        <translation type="unfinished"></translation>
+        <translation>Rx %1 Hz θα έβαζε τον συντονισμό στα %2 MHz, εκτός του εύρους του πομποδέκτη· το Rx δεν άλλαξε (επιλέξτε Αγνόηση εύρους για να επιτραπεί).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13786"/>
@@ -10392,45 +10650,47 @@ Change CQ: None to another option.</source>
         <location filename="../widgets/mainwindow.cpp" line="18899"/>
         <location filename="../widgets/mainwindow.cpp" line="18946"/>
         <source>Confirm Erase</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιβεβαίωση διαγραφής</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13787"/>
         <source>Are you sure you want to erase file ALL.TXT?</source>
-        <translation type="unfinished"></translation>
+        <translation>Θέλετε σίγουρα να διαγράψετε το αρχείο ALL.TXT;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13803"/>
         <source>Are you sure you want to erase the list of Q65 callers?</source>
-        <translation type="unfinished"></translation>
+        <translation>Θέλετε σίγουρα να διαγράψετε τη λίστα καλούντων Q65;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13812"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="821"/>
         <source>Confirm Reset</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιβεβαίωση επαναφοράς</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13813"/>
         <source>Are you sure you want to erase your contest log?</source>
-        <translation type="unfinished"></translation>
+        <translation>Θέλετε σίγουρα να διαγράψετε το log του contest σας;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13814"/>
         <source>Doing this will remove all QSO records for the current contest. They will be kept in the ADIF log file but will not be available for export in your Cabrillo log.</source>
-        <translation type="unfinished"></translation>
+        <translation>Με αυτό θα αφαιρεθούν όλες οι εγγραφές QSO του τρέχοντος contest. Θα παραμείνουν στο αρχείο log ADIF αλλά δεν θα είναι διαθέσιμες για εξαγωγή στο log Cabrillo σας.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13834"/>
         <source>Cabrillo Log saved</source>
-        <translation type="unfinished"></translation>
+        <translation>Το log Cabrillo αποθηκεύτηκε</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13868"/>
         <source>Are you sure you want to erase file %1?
 
 If other WSJT-X instances share this log, they lose these contacts too.</source>
-        <translation type="unfinished"></translation>
+        <translation>Θέλετε σίγουρα να διαγράψετε το αρχείο %1;
+
+Αν άλλα στιγμιότυπα του WSJT-X μοιράζονται αυτό το log, θα χάσουν κι αυτά αυτές τις επαφές.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13873"/>
@@ -10440,12 +10700,12 @@ If other WSJT-X instances share this log, they lose these contacts too.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13874"/>
         <source>The log file could not be erased. It may be in use by another program or another WSJT-X instance.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το αρχείο log δεν μπόρεσε να διαγραφεί. Μπορεί να χρησιμοποιείται από άλλο πρόγραμμα ή άλλη παρουσία του WSJT-X.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13882"/>
         <source>Are you sure you want to erase the WSPR hashtable?</source>
-        <translation type="unfinished"></translation>
+        <translation>Θέλετε σίγουρα να διαγράψετε τον πίνακα κατακερματισμού WSPR;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="14099"/>
@@ -10513,65 +10773,65 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="14857"/>
         <source>Tune drive </source>
-        <translation type="unfinished"></translation>
+        <translation>Οδήγηση Tune </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="14859"/>
         <source>Transmit drive </source>
-        <translation type="unfinished"></translation>
+        <translation>Οδήγηση εκπομπής </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="14890"/>
         <source>Prefixes</source>
-        <translation type="unfinished"></translation>
+        <translation>Προθέματα</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15604"/>
         <location filename="../widgets/mainwindow.cpp" line="16069"/>
         <source>File Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα αρχείου</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15882"/>
         <location filename="../widgets/mainwindow.cpp" line="15904"/>
         <source>Stop transmitting or tuning before changing the dial frequency.</source>
-        <translation type="unfinished"></translation>
+        <translation>Σταματήστε την εκπομπή ή τον συντονισμό πριν αλλάξετε τη συχνότητα συντονισμού.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16005"/>
         <location filename="../widgets/mainwindow.cpp" line="16048"/>
         <source>Measuring reference spectrum: %1 s remaining</source>
-        <translation type="unfinished"></translation>
+        <translation>Μέτρηση φάσματος αναφοράς: απομένουν %1 s</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16024"/>
         <source>Reference spectrum measurement stopped; Ref Spec is available</source>
-        <translation type="unfinished"></translation>
+        <translation>Η μέτρηση φάσματος αναφοράς σταμάτησε· το Ref Spec είναι διαθέσιμο</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16025"/>
         <source>Reference spectrum saved; Ref Spec is available</source>
-        <translation type="unfinished"></translation>
+        <translation>Το φάσμα αναφοράς αποθηκεύτηκε· το Ref Spec είναι διαθέσιμο</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16026"/>
         <source>Reference spectrum measurement stopped; no reference spectrum is available</source>
-        <translation type="unfinished"></translation>
+        <translation>Η μέτρηση φάσματος αναφοράς σταμάτησε· δεν υπάρχει διαθέσιμο φάσμα αναφοράς</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16056"/>
         <source>Phase Training Disabled</source>
-        <translation type="unfinished"></translation>
+        <translation>Εκπαίδευση φάσης απενεργοποιημένη</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16059"/>
         <source>Phase Training Enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>Εκπαίδευση φάσης ενεργοποιημένη</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16070"/>
         <source>Cannot remove &quot;%1&quot;: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Αδύνατη η αφαίρεση του "%1": %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16099"/>
@@ -10581,78 +10841,78 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16217"/>
         <source> WD:0m </source>
-        <translation type="unfinished"></translation>
+        <translation> WD:0m </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16220"/>
         <source> Runaway Tx watchdog </source>
-        <translation type="unfinished"></translation>
+        <translation> Watchdog ανεξέλεγκτης Tx </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16241"/>
         <source> WD:%1m </source>
-        <translation type="unfinished"></translation>
+        <translation> WD:%1m </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16334"/>
         <location filename="../widgets/mainwindow.cpp" line="17736"/>
         <source>Log File Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα αρχείου log</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16547"/>
         <source>Directional calls not yet supported in SuperFox mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Οι κατευθυντικές κλήσεις δεν υποστηρίζονται ακόμη στη λειτουργία SuperFox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16566"/>
         <source>TOTP: No seed entered in fox configuration to generate verification code.</source>
-        <translation type="unfinished"></translation>
+        <translation>TOTP: δεν έχει εισαχθεί seed στη διαμόρφωση Fox για τη δημιουργία κωδικού επαλήθευσης.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16771"/>
         <source>SuperFox cannot queue %1: unsupported callsign.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το SuperFox δεν μπορεί να βάλει στην ουρά το %1: μη υποστηριζόμενο σήμα κλήσης.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17967"/>
         <source>TOTP SF: seed not long enough.</source>
-        <translation type="unfinished"></translation>
+        <translation>TOTP SF: το seed δεν είναι αρκετά μεγάλο.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17977"/>
         <source>SuperFox Tx stopped: invalid message tokens.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το SuperFox Tx σταμάτησε: μη έγκυρα στοιχεία μηνύματος.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17980"/>
         <source>SuperFox Tx stopped: invalid verification code.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το SuperFox Tx σταμάτησε: μη έγκυρος κωδικός επαλήθευσης.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17983"/>
         <source>SuperFox Tx stopped: invalid CQ call or grid.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το SuperFox Tx σταμάτησε: μη έγκυρη κλήση CQ ή locator.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17986"/>
         <source>SuperFox Tx stopped: invalid callsign.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το SuperFox Tx σταμάτησε: μη έγκυρο σήμα κλήσης.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17989"/>
         <source>SuperFox Tx stopped: report is outside the SuperFox range.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το SuperFox Tx σταμάτησε: η αναφορά είναι εκτός του εύρους SuperFox.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17993"/>
         <source>SuperFox Tx stopped: free text contains unsupported characters.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το SuperFox Tx σταμάτησε: το ελεύθερο κείμενο περιέχει μη υποστηριζόμενους χαρακτήρες.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17997"/>
         <source>SuperFox Tx stopped: message could not be packed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το SuperFox Tx σταμάτησε: το μήνυμα δεν μπόρεσε να συσκευαστεί.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18299"/>
@@ -10688,34 +10948,34 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18900"/>
         <source>Are you sure you want to erase the Tx Log?</source>
-        <translation type="unfinished"></translation>
+        <translation>Θέλετε σίγουρα να διαγράψετε το log Tx;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18926"/>
         <source>&quot;%1&quot; added to Ignore List</source>
-        <translation type="unfinished"></translation>
+        <translation>Το "%1" προστέθηκε στη λίστα αγνόησης</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18947"/>
         <source>Are you sure you want to erase the Ignore List?</source>
-        <translation type="unfinished"></translation>
+        <translation>Θέλετε σίγουρα να διαγράψετε τη λίστα αγνόησης;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19309"/>
         <location filename="../BestSPApplicationTestController.cpp" line="900"/>
         <source>new DXCC entity</source>
-        <translation type="unfinished"></translation>
+        <translation>νέα οντότητα DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19309"/>
         <source>callsign not worked on this band</source>
-        <translation type="unfinished"></translation>
+        <translation>σήμα κλήσης που δεν έχει εργαστεί σε αυτή τη μπάντα</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19310"/>
         <location filename="../BestSPApplicationTestController.cpp" line="899"/>
         <source>Best S+P selected %1: %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το Best S+P επέλεξε %1: %2.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19806"/>
@@ -10725,7 +10985,7 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19808"/>
         <source>One callsign per line. You can add, remove or paste a list: commas and spaces also work as separators. Matching is exact (ignoring K1ABC does not hide WK1ABC). No length limit. Portable callsigns are allowed: IC8TEM also hides IC8TEM/P and F/IC8TEM, IC8TEM/P hides only IC8TEM/P.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ένα σήμα κλήσης ανά γραμμή. Μπορείτε να προσθέσετε, να αφαιρέσετε ή να επικολλήσετε μια λίστα: κόμματα και κενά λειτουργούν επίσης ως διαχωριστικά. Η αντιστοίχιση είναι ακριβής (η εξαίρεση του K1ABC δεν κρύβει το WK1ABC). Χωρίς όριο μήκους. Επιτρέπονται φορητά σήματα κλήσης: το IC8TEM κρύβει επίσης τα IC8TEM/P και F/IC8TEM, ενώ το IC8TEM/P κρύβει μόνο το IC8TEM/P.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19815"/>
@@ -10897,7 +11157,7 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="361"/>
         <source>The folder %1 is not writable: install once by hand a version from rc4r on, then updates are silent</source>
-        <translation type="unfinished"></translation>
+        <translation>Ο φάκελος %1 δεν είναι εγγράψιμος: εγκαταστήστε μία φορά χειροκίνητα μια έκδοση από την rc4r και μετά, και έπειτα οι ενημερώσεις θα γίνονται αθόρυβα</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="367"/>
@@ -10937,7 +11197,7 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="75"/>
         <source>Countries that received me in the last 30 minutes, by band: stations, max distance, mean SNR, direction. Reads PSK Reporter.</source>
-        <translation type="unfinished"></translation>
+        <translation>Χώρες που με έλαβαν τα τελευταία 30 λεπτά, ανά μπάντα: σταθμοί, μέγιστη απόσταση, μέσο SNR, κατεύθυνση. Διαβάζει το PSK Reporter.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="96"/>
@@ -11046,7 +11306,7 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="187"/>
         <source>Default</source>
-        <translation type="unfinished"></translation>
+        <translation>Προεπιλογή</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="211"/>
@@ -11132,12 +11392,12 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="310"/>
         <source>The radio did not accept %1 via CAT (perhaps it does not have this band, or it does not answer on it).</source>
-        <translation type="unfinished"></translation>
+        <translation>Ο πομποδέκτης δεν δέχτηκε το %1 μέσω CAT (ίσως δεν έχει αυτή τη μπάντα ή δεν απαντά σε αυτήν).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="312"/>
         <source>You can change band or frequency right away: rig control restarts by itself with the new frequency.</source>
-        <translation type="unfinished"></translation>
+        <translation>Μπορείτε να αλλάξετε μπάντα ή συχνότητα αμέσως: ο έλεγχος του πομποδέκτη επανεκκινείται μόνος του με τη νέα συχνότητα.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="314"/>
@@ -11173,24 +11433,24 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="64"/>
         <source>Split operation is off (Settings › Radio): transmission will be refused while the crossband pair is active.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η λειτουργία split είναι ανενεργή (Ρυθμίσεις › Ραδιόφωνο): η εκπομπή θα απορρίπτεται όσο το ζεύγος crossband είναι ενεργό.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="67"/>
         <location filename="../widgets/mainwindow_crossband.cpp" line="140"/>
         <source>Inverting transponder: set Settings › Radio › Mode to “None” and transmit the uplink in LSB, otherwise transmission is refused.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αναστρέφων transponder: ορίστε Ρυθμίσεις › Ραδιόφωνο › Λειτουργία σε “Κανένα” και εκπέμψτε το uplink σε LSB, αλλιώς η εκπομπή απορρίπτεται.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="138"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="151"/>
         <source>Split operation is off (Settings › Radio): with a crossband pair RX and TX must be sent to the rig separately.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η λειτουργία split είναι ανενεργή (Ρυθμίσεις › Ραδιόφωνο): με ζεύγος crossband οι RX και TX πρέπει να στέλνονται χωριστά στον πομποδέκτη.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="142"/>
         <source>The rig is not on the TX frequency of the pair (%1 MHz) or the uplink is outside the transponder. Check that the rig/CAT can transmit on a different band in split, the transverter offsets and Tools › Crossband RX/TX.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ο πομποδέκτης δεν είναι στη συχνότητα TX του ζεύγους (%1 MHz) ή το uplink είναι εκτός του transponder. Ελέγξτε ότι ο πομποδέκτης/CAT μπορεί να εκπέμπει σε άλλη μπάντα σε split, τα offset των transverter και το Εργαλεία › Crossband RX/TX.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="146"/>
@@ -11214,7 +11474,10 @@ Check your antenna</source>
 RX (downlink) at the audio offset: %1 MHz
 TX (uplink) at the audio offset: %2 MHz
 TX dial sent to the rig: %3 MHz%4%5</source>
-        <translation type="unfinished"></translation>
+        <translation>Ενεργό ζεύγος crossband.
+RX (downlink) στη μετατόπιση ήχου: %1 MHz
+TX (uplink) στη μετατόπιση ήχου: %2 MHz
+Συχνότητα συντονισμού TX που στάλθηκε στον πομποδέκτη: %3 MHz%4%5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="211"/>
@@ -11233,32 +11496,32 @@ Split operation is off: transmission refused</source>
     <message>
         <location filename="../widgets/mainwindow_modes.cpp" line="367"/>
         <source>Stations calling DXpedition %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Σταθμοί που καλούν την DXpedition %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_modes.cpp" line="401"/>
         <source>Show Already Worked</source>
-        <translation type="unfinished"></translation>
+        <translation>Εμφάνιση ήδη εργασμένων</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_modes.cpp" line="828"/>
         <source>All Decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>Όλες οι αποκωδικοποιήσεις</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_modes.cpp" line="828"/>
         <source>QSO Frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Συχνότητα QSO</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_modes.cpp" line="915"/>
         <source>Tx Messages</source>
-        <translation type="unfinished"></translation>
+        <translation>Μηνύματα Tx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="179"/>
         <source>PTT dropped: JTTY was sending diddle with nothing to transmit. Press F9 to go back on the air.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το PTT έπεσε: το JTTY έστελνε diddle χωρίς τίποτα για εκπομπή. Πατήστε F9 για να επιστρέψετε στον αέρα.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="438"/>
@@ -11268,7 +11531,7 @@ Split operation is off: transmission refused</source>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="512"/>
         <source>JTTY text not sent: a line does not fit in one message once encoded; shorten it and send again</source>
-        <translation type="unfinished"></translation>
+        <translation>Το κείμενο JTTY δεν στάλθηκε: μια γραμμή δεν χωράει σε ένα μήνυμα μετά την κωδικοποίηση· συντομεύστε την και στείλτε ξανά</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="526"/>
@@ -11288,7 +11551,7 @@ Split operation is off: transmission refused</source>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="872"/>
         <source>F9 turns PTT on and off: on, the message is sent as you type and diddle fills any gap; off finishes what is queued, then drops PTT. Esc stops immediately and clears the box.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το F9 ενεργοποιεί και απενεργοποιεί το PTT: όταν είναι ενεργό, το μήνυμα στέλνεται καθώς πληκτρολογείτε και το diddle γεμίζει κάθε κενό· όταν απενεργοποιείται, ολοκληρώνει ό,τι είναι στην ουρά και μετά αφήνει το PTT. Το Esc σταματά αμέσως και καθαρίζει το πλαίσιο.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="874"/>
@@ -11369,50 +11632,51 @@ Split operation is off: transmission refused</source>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="117"/>
         <location filename="../LiveAudioTestController.cpp" line="1275"/>
         <source>JTTY review</source>
-        <translation type="unfinished"></translation>
+        <translation>Ανασκόπηση JTTY</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="194"/>
         <source>JTTY recording stopped: %1. Change the save setting to retry.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η εγγραφή JTTY σταμάτησε: %1. Αλλάξτε τη ρύθμιση αποθήκευσης για νέα προσπάθεια.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="518"/>
         <source>Finishing JTTY reception…</source>
-        <translation type="unfinished"></translation>
+        <translation>Ολοκλήρωση λήψης JTTY…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="541"/>
         <source>JTTY input did not acknowledge stopping; available audio was drained.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η είσοδος JTTY δεν επιβεβαίωσε τη διακοπή· ο διαθέσιμος ήχος αδειάστηκε.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="587"/>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="641"/>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="714"/>
         <source>JTTY receive audio was lost; decoding restarted.</source>
-        <translation type="unfinished"></translation>
+        <translation>Χάθηκε ήχος λήψης JTTY· η αποκωδικοποίηση επανεκκινήθηκε.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="757"/>
         <source>Wait for the recording to finish decoding before reviewing it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Περιμένετε να ολοκληρωθεί η αποκωδικοποίηση της εγγραφής πριν την επανεξετάσετε.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="777"/>
         <source>Audio for this waterfall row is no longer available.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ο ήχος για αυτή τη γραμμή του καταρράκτη δεν είναι πλέον διαθέσιμος.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="791"/>
         <source>Review uses retained audio; earlier message context may be missing.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η επανεξέταση χρησιμοποιεί τον διατηρημένο ήχο· μπορεί να λείπει το πλαίσιο των προηγούμενων μηνυμάτων.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1623"/>
         <source>Drag to make the Status / Queues / Decode column narrower or wider.
 Double-click: back to the automatic width.</source>
-        <translation type="unfinished"></translation>
+        <translation>Σύρετε για να στενέψετε ή να φαρδύνετε τη στήλη Κατάσταση / Ουρές / Αποκωδικοποίηση.
+Διπλό κλικ: επιστροφή στο αυτόματο πλάτος.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1656"/>
@@ -11428,7 +11692,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1677"/>
         <source>Decodes in the last period · when the decoder delivered them, counted from the end of the period (average) · average DT of the decoded stations</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποκωδικοποιήσεις στην τελευταία περίοδο · πότε τις παρέδωσε ο αποκωδικοποιητής, μετρημένο από το τέλος της περιόδου (μέσος όρος) · μέσο DT των σταθμών που αποκωδικοποιήθηκαν</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1737"/>
@@ -11458,7 +11722,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1794"/>
         <source>Clear</source>
-        <translation type="unfinished"></translation>
+        <translation>Καθαρισμός</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1798"/>
@@ -11479,7 +11743,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1888"/>
         <source>Dial frequency — turn the mouse wheel here to change it: over a digit it changes that digit, elsewhere ±1 kHz. Left click on a digit lowers it by one, right click raises it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Συχνότητα συντονισμού — γυρίστε εδώ τη ροδέλα του ποντικιού για να την αλλάξετε: πάνω από ένα ψηφίο αλλάζει αυτό το ψηφίο, αλλού ±1 kHz. Αριστερό κλικ σε ένα ψηφίο το μειώνει κατά ένα, δεξί κλικ το αυξάνει.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1910"/>
@@ -11581,7 +11845,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2402"/>
         <source>Hunt W&amp;P+ (from WSJT-Z): Pounce, priority queue, Auto Call Next, Auto CQ, Auto Answer. Off = NBMODES behaves as before</source>
-        <translation type="unfinished"></translation>
+        <translation>Κυνήγι W&amp;P+ (από το WSJT-Z): Pounce, ουρά προτεραιότητας, Auto Call Next, Auto CQ, Auto Answer. Ανενεργό = το NBMODES λειτουργεί όπως πριν</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2421"/>
@@ -11625,7 +11889,7 @@ Double-click: back to the automatic width.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2591"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2622"/>
         <source> dB</source>
-        <translation type="unfinished"></translation>
+        <translation> dB</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2565"/>
@@ -11641,7 +11905,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2590"/>
         <source>Software RX attenuation 0…−80 dB, stored per band: use it when the radio&apos;s AGC cannot be lowered over CAT</source>
-        <translation type="unfinished"></translation>
+        <translation>Εξασθένηση RX λογισμικού 0…−80 dB, αποθηκευμένη ανά μπάντα: χρησιμοποιήστε την όταν το AGC του πομποδέκτη δεν μπορεί να χαμηλώσει μέσω CAT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2592"/>
@@ -11662,7 +11926,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2844"/>
         <source>FT8: after the normal decode, impulses (sparks, power lines, ignition) are blanked in a copy of the audio and decoded again; only new messages are added.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8: μετά την κανονική αποκωδικοποίηση, οι παλμοί (σπινθήρες, γραμμές ρεύματος, ανάφλεξη) αποκόπτονται σε ένα αντίγραφο του ήχου και γίνεται νέα αποκωδικοποίηση· προστίθενται μόνο τα νέα μηνύματα.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2861"/>
@@ -11673,12 +11937,12 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2869"/>
         <source>Largest drift searched, in Hz per second. ±2 was the old limit: a wider one also recovers faster drifts and takes a little more time after each period.</source>
-        <translation type="unfinished"></translation>
+        <translation>Μεγαλύτερη ολίσθηση που αναζητείται, σε Hz ανά δευτερόλεπτο. Το ±2 ήταν το παλιό όριο: ένα ευρύτερο ανακτά και ταχύτερες ολισθήσεις και παίρνει λίγο περισσότερο χρόνο μετά από κάθε περίοδο.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2872"/>
         <source>FT8, from 144 MHz up: when the DX (or, without a DX call, a signal near the RX frequency) is not decoded, NBMODES looks for a linear drift up to ±%1 Hz/s, corrects it and decodes again. Lines recovered this way end with &quot;d&quot;. Method of MadModem by IZ6NNH.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8, από 144 MHz και πάνω: όταν ο DX (ή, χωρίς DX call, ένα σήμα κοντά στη συχνότητα RX) δεν αποκωδικοποιείται, το NBMODES αναζητά γραμμική ολίσθηση έως ±%1 Hz/s, τη διορθώνει και αποκωδικοποιεί ξανά. Οι γραμμές που ανακτώνται έτσι τελειώνουν με "d". Μέθοδος του MadModem από τον IZ6NNH.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2901"/>
@@ -11740,7 +12004,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2972"/>
         <source>A station worked on any HF band (1.8-28 MHz) counts as worked on all HF bands; the same for 50 MHz and up. Used by Hide/Ignore worked before and by the new-call colours. From 50 MHz up a station that is a new DXCC or a new locator on this band is never counted as worked. 8 m (40 MHz) stays band by band.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ένας σταθμός που έχει εργαστεί σε οποιαδήποτε μπάντα HF (1.8-28 MHz) μετρά ως εργασμένος σε όλες τις μπάντες HF· το ίδιο ισχύει για τα 50 MHz και πάνω. Χρησιμοποιείται από την απόκρυψη/αγνόηση όσων έχουν εργαστεί πριν και από τα χρώματα νέου σήματος κλήσης. Από τα 50 MHz και πάνω, ένας σταθμός που είναι νέο DXCC ή νέο locator σε αυτή τη μπάντα δεν μετρά ποτέ ως εργασμένος. Τα 8 m (40 MHz) μένουν μπάντα προς μπάντα.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2993"/>
@@ -11899,7 +12163,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3219"/>
         <source>Multi Answer: ▶ station in QSO, then the queue of who calls me (order chosen in the options). Double click: answer now · Ctrl+click: remove · right click: close slot, remove from the queue</source>
-        <translation type="unfinished"></translation>
+        <translation>Multi Answer: ▶ σταθμός σε QSO, μετά η ουρά όσων με καλούν (η σειρά επιλέγεται στις επιλογές). Διπλό κλικ: απάντηση τώρα · Ctrl+κλικ: αφαίρεση · δεξί κλικ: κλείσιμο slot, αφαίρεση από την ουρά</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3267"/>
@@ -11911,7 +12175,7 @@ Double-click: back to the automatic width.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5311"/>
         <location filename="../widgets/mainwindow_houndauto.cpp" line="262"/>
         <source>Lists: Q65 Pile-up (Decode menu), Multi Answer (Accessories › FT8/FT4) · Hound queue when you are Fox</source>
-        <translation type="unfinished"></translation>
+        <translation>Λίστες: Q65 Pile-up (μενού Αποκωδικοποίηση), Multi Answer (Βοηθήματα › FT8/FT4) · ουρά Hound όταν είστε Fox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3290"/>
@@ -11921,7 +12185,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3304"/>
         <source>Audio input level on the WSJT-X scale, averaged over a few seconds. Best on a quiet band: about 20-45 dB. Red: too low (weak signals lost) or too high (overload, decodes lost for everybody).</source>
-        <translation type="unfinished"></translation>
+        <translation>Στάθμη εισόδου ήχου στην κλίμακα του WSJT-X, κατά μέσο όρο σε λίγα δευτερόλεπτα. Ιδανικά σε ήσυχη μπάντα: περίπου 20-45 dB. Κόκκινο: πολύ χαμηλή (χάνονται τα ασθενή σήματα) ή πολύ υψηλή (υπερφόρτωση, χάνονται αποκωδικοποιήσεις για όλους).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3334"/>
@@ -11958,7 +12222,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3340"/>
         <source>Network</source>
-        <translation type="unfinished"></translation>
+        <translation>Δίκτυο</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3341"/>
@@ -12047,7 +12311,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3561"/>
         <source>End-of-line marker: red = the message is addressed to you, blue = it comes from the station of the QSO in progress. Turn it off in Settings › Notifications › Markers.</source>
-        <translation type="unfinished"></translation>
+        <translation>Σημάδι τέλους γραμμής: κόκκινο = το μήνυμα απευθύνεται σε εσάς, μπλε = προέρχεται από τον σταθμό του QSO σε εξέλιξη. Απενεργοποιήστε το στις Ρυθμίσεις › Ειδοποιήσεις › Σημάδια.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3565"/>
@@ -12082,7 +12346,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3602"/>
         <source>Creates a zip with the detailed log of the last 15 minutes, the recent ALL.TXT and a screenshot of every open window, to send to Claude. Nothing is sent automatically.</source>
-        <translation type="unfinished"></translation>
+        <translation>Δημιουργεί ένα zip με το λεπτομερές log των τελευταίων 15 λεπτών, το πρόσφατο ALL.TXT και ένα στιγμιότυπο κάθε ανοιχτού παραθύρου, για αποστολή στον Claude. Δεν στέλνεται τίποτα αυτόματα.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3613"/>
@@ -12117,7 +12381,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3684"/>
         <source>Worked before only since the start of the evening, no double slot or SMSG, CALL3.TXT check and all updates</source>
-        <translation type="unfinished"></translation>
+        <translation>«Έχουν εργαστεί πριν» μόνο από την έναρξη της βραδιάς, χωρίς διπλό slot ή SMSG, έλεγχος CALL3.TXT και όλες οι ενημερώσεις</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3698"/>
@@ -12157,7 +12421,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3771"/>
         <source>Loggers and other programs use Hamlib model 2 (NET rigctl) on this address: they read and set NBMODES&apos; frequency without opening the radio&apos;s CAT port. PTT stays with NBMODES.</source>
-        <translation type="unfinished"></translation>
+        <translation>Τα προγράμματα log και άλλα προγράμματα χρησιμοποιούν το μοντέλο Hamlib 2 (NET rigctl) σε αυτή τη διεύθυνση: διαβάζουν και ορίζουν τη συχνότητα του NBMODES χωρίς να ανοίγουν τη θύρα CAT του ραδιοφώνου. Το PTT μένει στο NBMODES.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3781"/>
@@ -12179,7 +12443,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3816"/>
         <source>Programs that only speak TCI connect here: they read and set NBMODES&apos; frequency. Transmission stays with NBMODES.</source>
-        <translation type="unfinished"></translation>
+        <translation>Τα προγράμματα που μιλούν μόνο TCI συνδέονται εδώ: διαβάζουν και ορίζουν τη συχνότητα του NBMODES. Η εκπομπή παραμένει στο NBMODES.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3825"/>
@@ -12201,7 +12465,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3903"/>
         <source>Runs alone, without the radio and never transmitting: decoders (also against JTDX), LIVETROPOVHF data, updates, windows with screenshots; report and zip in C:\nbtests.</source>
-        <translation type="unfinished"></translation>
+        <translation>Τρέχει μόνο του, χωρίς πομποδέκτη και χωρίς ποτέ να εκπέμπει: αποκωδικοποιητές (και σε σύγκριση με το JTDX), δεδομένα LIVETROPOVHF, ενημερώσεις, παράθυρα με στιγμιότυπα· αναφορά και zip στο C:\nbtests.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3906"/>
@@ -12231,7 +12495,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3963"/>
         <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)</source>
-        <translation type="unfinished"></translation>
+        <translation>Για κάθε περίοδο FT8: σύνολο αποκωδικοποιήσεων και πόσες προήλθαν από τα τρία περάσματα του WSJT-X beta8, τον αποκωδικοποιητή SD και το LDPC (superldpc, BP+OSD)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3972"/>
@@ -12241,7 +12505,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4013"/>
         <source>Warning: NBMODES is using %1% of the RAM and %2% of the CPU of this PC (alarm at %3%, see Help › Resources)</source>
-        <translation type="unfinished"></translation>
+        <translation>Προειδοποίηση: το NBMODES χρησιμοποιεί το %1% της RAM και το %2% της CPU αυτού του Η/Υ (συναγερμός στο %3%, δείτε Βοήθεια › Πόροι)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4110"/>
@@ -12306,7 +12570,9 @@ Double-click: back to the automatic width.</source>
         <source>On: the decoders also try the sum of 2 to 7 repeated frames of the same ping (as WSJT-X and MSHV).
 Off: single frames only.
 There is never an average between different pings or periods.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ενεργό: οι αποκωδικοποιητές δοκιμάζουν και το άθροισμα 2 έως 7 επαναλαμβανόμενων πλαισίων του ίδιου ping (όπως το WSJT-X και το MSHV).
+Ανενεργό: μόνο μεμονωμένα πλαίσια.
+Δεν γίνεται ποτέ μέσος όρος μεταξύ διαφορετικών ping ή περιόδων.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4284"/>
@@ -12344,7 +12610,7 @@ There is never an average between different pings or periods.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4336"/>
         <source>After the final decode, the same audio is decoded again during the next period by a separate decoder; new lines arrive marked L (late), only after the anti-false filter, and never start the auto-sequence. Skipped automatically when the PC has no spare time.</source>
-        <translation type="unfinished"></translation>
+        <translation>Μετά την τελική αποκωδικοποίηση, ο ίδιος ήχος αποκωδικοποιείται ξανά κατά την επόμενη περίοδο από ξεχωριστό αποκωδικοποιητή· οι νέες γραμμές φτάνουν με την ένδειξη L (late), μόνο μετά το φίλτρο κατά των ψευδών, και δεν ξεκινούν ποτέ την αυτόματη ακολουθία. Παραλείπεται αυτόματα όταν ο υπολογιστής δεν έχει ελεύθερο χρόνο.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4480"/>
@@ -12360,7 +12626,7 @@ There is never an average between different pings or periods.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
         <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation type="unfinished"></translation>
+        <translation>Μία καταχώριση ανά γραμμή: ένα σήμα κλήσης (K1ABC), ένα πρόθεμα με αστερίσκο (3Y*), μια οντότητα DXCC σε εισαγωγικά ("Bouvet") ή ένα locator 4 χαρακτήρων (JN70). Οι αποκωδικοποιήσεις τους παίρνουν το χρώμα Ζητούμενο ή DXpedition (Ρυθμίσεις › Χρώματα).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4494"/>
@@ -12375,7 +12641,7 @@ There is never an average between different pings or periods.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4506"/>
         <source>Remove an entry from the Wanted list when its QSO is logged (callsign, country, locator; prefixes with * stay)</source>
-        <translation type="unfinished"></translation>
+        <translation>Αφαίρεση καταχώρισης από τη λίστα Ζητούμενων όταν καταγραφεί το QSO της (σήμα κλήσης, χώρα, locator· τα προθέματα με * παραμένουν)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4542"/>
@@ -12425,7 +12691,7 @@ There is never an average between different pings or periods.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4557"/>
         <source>QSO log as in MSHV-IC8TEM: find, edit, add, delete, duplicates, statistics, ADIF/Cabrillo/EDI export</source>
-        <translation type="unfinished"></translation>
+        <translation>Log QSO όπως στο MSHV-IC8TEM: αναζήτηση, επεξεργασία, προσθήκη, διαγραφή, διπλά, στατιστικά, εξαγωγή ADIF/Cabrillo/EDI</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4571"/>
@@ -12452,7 +12718,7 @@ There is never an average between different pings or periods.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4662"/>
         <source>Opens JTDX with a copy of its settings without CAT and PTT, compares its decodes with NBMODES in the verbose log and restores everything on close</source>
-        <translation type="unfinished"></translation>
+        <translation>Ανοίγει το JTDX με αντίγραφο των ρυθμίσεών του χωρίς CAT και PTT, συγκρίνει τις αποκωδικοποιήσεις του με του NBMODES στο αναλυτικό log και επαναφέρει τα πάντα κατά το κλείσιμο</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4671"/>
@@ -12462,12 +12728,12 @@ There is never an average between different pings or periods.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4674"/>
         <source>Opens a copy of an MSHV installed on this PC without CAT and PTT, compares its decodes with NBMODES in the verbose log and deletes the copy on close</source>
-        <translation type="unfinished"></translation>
+        <translation>Ανοίγει αντίγραφο ενός MSHV εγκατεστημένου σε αυτόν τον Η/Υ χωρίς CAT και PTT, συγκρίνει τις αποκωδικοποιήσεις του με του NBMODES στο αναλυτικό log και διαγράφει το αντίγραφο κατά το κλείσιμο</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4935"/>
         <source>Go to the %1 band on the frequency of the current mode (frequencies: File › Settings › Frequencies)</source>
-        <translation type="unfinished"></translation>
+        <translation>Μετάβαση στη μπάντα %1 στη συχνότητα της τρέχουσας λειτουργίας (συχνότητες: Αρχείο › Ρυθμίσεις › Συχνότητες)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4936"/>
@@ -12554,7 +12820,9 @@ There is never an average between different pings or periods.</source>
         <source>In MS modes the radio&apos;s AGC must be off: it compresses pings and raises the noise.
 
 NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept the AGC command), or turn it off on the radio (Icom: AGC → OFF, by holding AGC). Then adjust Vol RX until the noise sits at 0 dB on the bar.</source>
-        <translation type="unfinished"></translation>
+        <translation>Στις λειτουργίες MS το AGC του ραδιοφώνου πρέπει να είναι ανενεργό: συμπιέζει τα pings και ανεβάζει τον θόρυβο.
+
+Το NBMODES μπορεί να το απενεργοποιήσει μέσω CAT (Hamlib: IC-7300, IC-9700, IC-7610 και άλλα ραδιόφωνα που δέχονται την εντολή AGC), ή απενεργοποιήστε το στο ραδιόφωνο (Icom: AGC → OFF, κρατώντας πατημένο το AGC). Μετά ρυθμίστε το Vol RX ώστε ο θόρυβος να βρίσκεται στα 0 dB στην μπάρα.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5170"/>
@@ -12704,12 +12972,12 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5384"/>
         <source>The radio has not answered the power/SWR readings for %1 times in a row, and %2 replies meant for another program arrived on the same CAT port (port splitter). Frequency and PTT keep working. To fix it, connect the other programs to the NBMODES rigctld server (Tools) instead of the splitter.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ο πομποδέκτης δεν απάντησε στις μετρήσεις ισχύος/SWR %1 φορές στη σειρά, και %2 απαντήσεις που προορίζονταν για άλλο πρόγραμμα έφτασαν στην ίδια θύρα CAT (διαχωριστής θύρας). Η συχνότητα και το PTT συνεχίζουν να λειτουργούν. Για να το διορθώσετε, συνδέστε τα άλλα προγράμματα στον διακομιστή rigctld του NBMODES (Εργαλεία) αντί για τον διαχωριστή.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5387"/>
         <source>The radio has not answered the power/SWR readings for %1 times in a row. Check the CAT cable and the CAT settings of the radio.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ο πομποδέκτης δεν απάντησε στις μετρήσεις ισχύος/SWR %1 φορές στη σειρά. Ελέγξτε το καλώδιο CAT και τις ρυθμίσεις CAT του πομποδέκτη.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5410"/>
@@ -12734,7 +13002,7 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5418"/>
         <source>No audio has arrived from %2 for %1 s. Check the input in Settings › Audio and that the radio or the virtual cable is sending audio.</source>
-        <translation type="unfinished"></translation>
+        <translation>Δεν φτάνει ήχος από %2 εδώ και %1 s. Ελέγξτε την είσοδο στις Ρυθμίσεις › Ήχος και ότι ο πομποδέκτης ή το εικονικό καλώδιο στέλνει ήχο.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5419"/>
@@ -12758,13 +13026,13 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5459"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11940"/>
         <source>Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Ρυθμίσεις</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5516"/>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="18"/>
         <source>Error in Sound Input</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα στην είσοδο ήχου</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5538"/>
@@ -12916,7 +13184,7 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6341"/>
         <source>Single window as in MSHV-IC8TEM: command row on top, meteor scatter display inside the window, mode and band pills, the two decode windows side by side and the command card below</source>
-        <translation type="unfinished"></translation>
+        <translation>Ενιαίο παράθυρο όπως στο MSHV-IC8TEM: γραμμή εντολών επάνω, οθόνη meteor scatter μέσα στο παράθυρο, κουμπιά λειτουργιών και μπαντών, τα δύο παράθυρα αποκωδικοποιήσεων δίπλα-δίπλα και η κάρτα εντολών από κάτω</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6345"/>
@@ -12926,7 +13194,7 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6346"/>
         <source>Layout as in JTDX: Band Activity on the left at full height, the commands above and below the RX frequency window, a narrow column on the right with power, Tune, Monitor and Stop</source>
-        <translation type="unfinished"></translation>
+        <translation>Διάταξη όπως στο JTDX: Δραστηριότητα μπάντας αριστερά σε πλήρες ύψος, οι εντολές πάνω και κάτω από το παράθυρο συχνότητας RX, μια στενή στήλη δεξιά με ισχύ, Tune, Monitor και Διακοπή</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6637"/>
@@ -13056,7 +13324,7 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6975"/>
         <source>Answer also the stations already worked on this band (off = Ignore stations worked before on band)</source>
-        <translation type="unfinished"></translation>
+        <translation>Απάντηση και στους σταθμούς που έχουν ήδη εργαστεί σε αυτή τη μπάντα (ανενεργό = Αγνόηση σταθμών που έχουν ήδη εργαστεί στη ζώνη)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7460"/>
@@ -13214,7 +13482,7 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8957"/>
         <source>%1 %2. The closest arrangement that fits is used. Widen the window or use a smaller decode font.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 %2. Χρησιμοποιείται η πλησιέστερη διάταξη που χωράει. Μεγαλώστε το παράθυρο ή χρησιμοποιήστε μικρότερη γραμματοσειρά αποκωδικοποιήσεων.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9468"/>
@@ -13292,7 +13560,7 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9700"/>
         <source>Revision %1 of the standard settings has been applied: %2 items changed (colours and choices of the Notifications tab). A copy of the previous settings file was kept next to it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Εφαρμόστηκε η αναθεώρηση %1 των τυπικών ρυθμίσεων: άλλαξαν %2 στοιχεία (χρώματα και επιλογές της καρτέλας Ειδοποιήσεις). Ένα αντίγραφο του προηγούμενου αρχείου ρυθμίσεων κρατήθηκε δίπλα του.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9855"/>
@@ -13309,7 +13577,7 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11634"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12678"/>
         <source>OK</source>
-        <translation type="unfinished"></translation>
+        <translation>OK</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9858"/>
@@ -13329,13 +13597,14 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9922"/>
         <source>CALL3.TXT: %1 callsigns, %2 invalid callsigns, %3 invalid locators, %4 without locator, %5 duplicates</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXT: %1 σήματα κλήσης, %2 μη έγκυρα σήματα κλήσης, %3 μη έγκυρα locator, %4 χωρίς locator, %5 διπλά</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10036"/>
         <source>Start of the evening (UTC): earlier QSOs do not count as worked before.
 The log is not changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Έναρξη της βραδιάς (UTC): τα προηγούμενα QSO δεν μετρούν ως «έχουν εργαστεί πριν».
+Το log δεν αλλάζει.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10070"/>
@@ -13514,7 +13783,7 @@ Details are in the verbose log (COLLAUDO lines).</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10252"/>
         <source>CQRLOG connection — leave empty for the default socket, or enter host:port (e.g. 127.0.0.1:3306) or a UNIX socket path. CQRLOG must be open.</source>
-        <translation type="unfinished"></translation>
+        <translation>Σύνδεση CQRLOG — αφήστε κενό για την προεπιλεγμένη υποδοχή, ή εισαγάγετε host:port (π.χ. 127.0.0.1:3306) ή διαδρομή υποδοχής UNIX. Το CQRLOG πρέπει να είναι ανοιχτό.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10260"/>
@@ -13549,7 +13818,13 @@ imported into the NBMODES log: %3
 skipped (no callsign or date): %4
 
 The source was opened read-only.</source>
-        <translation type="unfinished"></translation>
+        <translation>Από %1
+
+QSO που διαβάστηκαν: %2
+εισήχθησαν στο log του NBMODES: %3
+παραλείφθηκαν (χωρίς σήμα κλήσης ή ημερομηνία): %4
+
+Η πηγή άνοιξε μόνο για ανάγνωση.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10279"/>
@@ -13614,7 +13889,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10295"/>
         <source>Optional: import your QSOs from another logbook so &quot;worked before&quot; is right from the start. The source is only read, never changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Προαιρετικό: εισαγάγετε τα QSO σας από άλλο log ώστε το "έχουν εργαστεί πριν" να είναι σωστό από την αρχή. Η πηγή μόνο διαβάζεται, δεν αλλάζει ποτέ.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10303"/>
@@ -13649,7 +13924,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10348"/>
         <source>The NBMODES log starts empty. You can import QSOs from your station log (the database is only read, never changed), so &quot;worked before&quot; and the decode colours are right from the start.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το log του NBMODES ξεκινά κενό. Μπορείτε να εισαγάγετε QSO από το log του σταθμού σας (η βάση δεδομένων μόνο διαβάζεται, δεν αλλάζει ποτέ), ώστε το "έχουν εργαστεί πριν" και τα χρώματα των αποκωδικοποιήσεων να είναι σωστά από την αρχή.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10352"/>
@@ -13669,7 +13944,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10368"/>
         <source>Settings of other programs found on this computer: %1. You can import callsign, locator, audio, radio (CAT) and UDP from them: their files are only copied and read, nothing is deleted.</source>
-        <translation type="unfinished"></translation>
+        <translation>Βρέθηκαν ρυθμίσεις άλλων προγραμμάτων σε αυτόν τον υπολογιστή: %1. Μπορείτε να εισαγάγετε από αυτές σήμα κλήσης, locator, ήχο, πομποδέκτη (CAT) και UDP: τα αρχεία τους μόνο αντιγράφονται και διαβάζονται, τίποτα δεν διαγράφεται.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10372"/>
@@ -13679,7 +13954,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10388"/>
         <source>⚠ No input sound card has been chosen: without audio nothing is decoded. Choose it in Settings › Audio (or use the radio&apos;s TCI audio).</source>
-        <translation type="unfinished"></translation>
+        <translation>⚠ Δεν έχει επιλεγεί κάρτα ήχου εισόδου: χωρίς ήχο δεν αποκωδικοποιείται τίποτα. Επιλέξτε την στις Ρυθμίσεις › Ήχος (ή χρησιμοποιήστε τον ήχο TCI του πομποδέκτη).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10393"/>
@@ -13709,7 +13984,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10483"/>
         <source>read from WSPRnet (via wspr.live) after each of your transmissions (read only, can be turned off in View)</source>
-        <translation type="unfinished"></translation>
+        <translation>διαβάζονται από το WSPRnet (μέσω wspr.live) μετά από κάθε εκπομπή σας (μόνο ανάγνωση, απενεργοποιείται από το μενού Προβολή)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10491"/>
@@ -13740,7 +14015,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10606"/>
         <source>Prefer type 1 messages</source>
-        <translation type="unfinished"></translation>
+        <translation>Προτίμηση μηνυμάτων τύπου 1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10607"/>
@@ -13973,7 +14248,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11323"/>
         <source>With the filters on, only stations that are a new DXCC or a new grid on this band are shown: with many countries worked it can hide almost everything</source>
-        <translation type="unfinished"></translation>
+        <translation>Με ενεργά τα φίλτρα εμφανίζονται μόνο σταθμοί που είναι νέο DXCC ή νέο τετράγωνο σε αυτή τη μπάντα: με πολλές χώρες εργασμένες μπορεί να κρύψει σχεδόν τα πάντα</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11342"/>
@@ -14026,7 +14301,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11404"/>
         <source>Use the filters only to choose whom to call (Wait and Pounce, CQ: First…): Band activity still shows all the lines</source>
-        <translation type="unfinished"></translation>
+        <translation>Χρήση των φίλτρων μόνο για την επιλογή του ποιον θα καλέσετε (Wait and Pounce, CQ: Πρώτος…): η Δραστηριότητα μπάντας εξακολουθεί να δείχνει όλες τις γραμμές</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11413"/>
@@ -14046,7 +14321,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11455"/>
         <source>Hide the stations of your own continent (taken from your callsign); lines for you are always shown</source>
-        <translation type="unfinished"></translation>
+        <translation>Απόκρυψη των σταθμών της δικής σας ηπείρου (βάσει του σήματος κλήσης σας)· οι γραμμές για εσάς εμφανίζονται πάντα</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11481"/>
@@ -14093,12 +14368,12 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11518"/>
         <source>Hide messages containing the following callsigns or keywords:</source>
-        <translation type="unfinished"></translation>
+        <translation>Απόκρυψη μηνυμάτων που περιέχουν τα παρακάτω σήματα κλήσης ή λέξεις-κλειδιά:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11520"/>
         <source>Show only messages containing the following callsigns or keywords:</source>
-        <translation type="unfinished"></translation>
+        <translation>Εμφάνιση μόνο των μηνυμάτων που περιέχουν τα παρακάτω σήματα κλήσης ή λέξεις-κλειδιά:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11521"/>
@@ -14108,7 +14383,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11522"/>
         <source>Always pass messages with the following keywords:</source>
-        <translation type="unfinished"></translation>
+        <translation>Πάντα διέλευση μηνυμάτων με τις παρακάτω λέξεις-κλειδιά:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11523"/>
@@ -14118,7 +14393,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11525"/>
         <source>Apply the filters only to the callsign of the calling station: usually the second word of the message, the third for directional calls</source>
-        <translation type="unfinished"></translation>
+        <translation>Εφαρμογή των φίλτρων μόνο στο σήμα κλήσης του σταθμού που καλεί: συνήθως η δεύτερη λέξη του μηνύματος, η τρίτη για κατευθυντικές κλήσεις</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11554"/>
@@ -14210,7 +14485,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11626"/>
         <source>Grids with 4 or 6 characters, with * as wildcard. Filtered lines stay in ALL.TXT. «Filters» box on the main window to switch them on and off.</source>
-        <translation type="unfinished"></translation>
+        <translation>Τετράγωνα 4 ή 6 χαρακτήρων, με * ως μπαλαντέρ. Οι φιλτραρισμένες γραμμές μένουν στο ALL.TXT. Το πλαίσιο «Φίλτρα» στο κύριο παράθυρο τα ενεργοποιεί και απενεργοποιεί.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11798"/>
@@ -14352,7 +14627,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12095"/>
         <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
-        <translation type="unfinished"></translation>
+        <translation>Δεν βρέθηκε αλυσίδα κλειδιών συστήματος: ο κωδικός πρόσβασης ισχύει μόνο για αυτή τη συνεδρία και δεν γράφεται στο αρχείο ρυθμίσεων.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
@@ -14393,7 +14668,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12125"/>
         <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Προσθέτει το "Spot to DXSummit…" στο μενού δεξιού κλικ των αποκωδικοποιήσεων. Ένα spot στέλνεται στο dxsummit.fi μόνο αφού το επιβεβαιώσετε.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12132"/>
@@ -14650,7 +14925,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12542"/>
         <source>Settings will now open with the imported values already filled in (%1). Check them and press OK to keep them, Cancel to discard them. MSHV-IC8TEM&apos;s files have not been changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Οι Ρυθμίσεις θα ανοίξουν τώρα με τις εισαγόμενες τιμές ήδη συμπληρωμένες (%1). Ελέγξτε τες και πατήστε OK για να τις κρατήσετε ή Ακύρωση για να τις απορρίψετε. Τα αρχεία του MSHV-IC8TEM δεν άλλαξαν.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12587"/>
@@ -14660,7 +14935,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12592"/>
         <source>From 144 MHz up, with the DX locator: aircraft positions from airplanes.live (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
-        <translation type="unfinished"></translation>
+        <translation>Από 144 MHz και πάνω, με το locator του DX: θέσεις αεροσκαφών από το airplanes.live (με εφεδρικό το OpenSky) και ειδοποίηση όταν ένα αεροπλάνο διασχίζει τον κοινό όγκο.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12601"/>
@@ -14698,7 +14973,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9973"/>
         <source>Today is %1, not Wednesday, so FT8 Activity has been turned off — Multi Answer can use all its slots again. It will switch back on automatically next Wednesday.</source>
-        <translation type="unfinished"></translation>
+        <translation>Σήμερα είναι %1, όχι Τετάρτη, οπότε το FT8 Activity απενεργοποιήθηκε — το Multi Answer μπορεί ξανά να χρησιμοποιεί όλα τα slots του. Θα ενεργοποιηθεί ξανά αυτόματα την επόμενη Τετάρτη.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12666"/>
@@ -14714,7 +14989,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12672"/>
         <source>I continue with OpenSky anonymously (reduced limits). With OAuth2 credentials (client ID and secret) the limits go up.</source>
-        <translation type="unfinished"></translation>
+        <translation>Συνεχίζω με το OpenSky ανώνυμα (μειωμένα όρια). Με διαπιστευτήρια OAuth2 (client ID και secret) τα όρια αυξάνονται.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12679"/>
@@ -14815,7 +15090,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12903"/>
         <source>No aircraft scatter window towards the DX in the next 15 minutes (DX call and locator needed, Accessories › Aircraft scatter switched on).</source>
-        <translation type="unfinished"></translation>
+        <translation>Κανένα παράθυρο aircraft scatter προς τον DX τα επόμενα 15 λεπτά (απαιτούνται σήμα κλήσης και locator του DX, με το Βοηθήματα › Aircraft scatter ενεργό).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12908"/>
@@ -14897,7 +15172,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13091"/>
         <source>RAM % of PC = share of the %1 MB of RAM of this PC; CPU % of PC = share of all %2 cores together (CPU now = percentage of one core in the last 2 s). From %3% the value turns red: here it is the value of the last 2 s, so a short decoder burst is enough. The RISORSE ALLARME line in the verbose log (and the warning in the status bar) uses instead the average of the last 60 s, so it appears only when the load lasts. Every 5 minutes the same values go into the verbose log as RISORSE lines, for before/after comparisons.</source>
-        <translation type="unfinished"></translation>
+        <translation>RAM % του Η/Υ = μερίδιο των %1 MB RAM αυτού του Η/Υ· CPU % του Η/Υ = μερίδιο όλων των %2 πυρήνων μαζί (CPU τώρα = ποσοστό ενός πυρήνα στα τελευταία 2 s). Από %3% η τιμή γίνεται κόκκινη: εδώ μετράει η τιμή των τελευταίων 2 s, οπότε αρκεί μια σύντομη έξαρση των αποκωδικοποιητών. Η γραμμή RISORSE ALLARME στο αναλυτικό log (και η προειδοποίηση στη γραμμή κατάστασης) χρησιμοποιεί αντίθετα τον μέσο όρο των τελευταίων 60 s, οπότε εμφανίζεται μόνο όταν το φορτίο διαρκεί. Κάθε 5 λεπτά οι ίδιες τιμές γράφονται στο αναλυτικό log ως γραμμές RISORSE, για συγκρίσεις πριν/μετά.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13137"/>
@@ -14947,17 +15222,17 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13371"/>
         <source>SDRangel (all other SDRs; its program or start script in File or DLL, API 127.0.0.1:8091, I/Q on UDP 9998)</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRangel (όλα τα άλλα SDR· το πρόγραμμά του ή το σενάριο εκκίνησης στο Αρχείο ή DLL, API 127.0.0.1:8091, I/Q σε UDP 9998)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13373"/>
         <source>RTL-SDR via network (rtl_tcp; address in File or DLL, e.g. 192.168.1.20:1234 gain=30, empty = 127.0.0.1:1234)</source>
-        <translation type="unfinished"></translation>
+        <translation>RTL-SDR μέσω δικτύου (rtl_tcp· διεύθυνση στο Αρχείο ή DLL, π.χ. 192.168.1.20:1234 gain=30, κενό = 127.0.0.1:1234)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13376"/>
         <source>Source</source>
-        <translation type="unfinished"></translation>
+        <translation>Πηγή</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13378"/>
@@ -15032,7 +15307,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13448"/>
         <source>SDRs listed here are controlled directly by NBMODES-IC8TEM; all other SDRs through SDRangel (separate program, not included). The SDRplay API, the FTDI D3XX driver (Icom USB I/Q package) and ExtIO DLLs are not included: install them from &lt;a href=&quot;https://www.sdrplay.com/api/&quot;&gt;sdrplay.com&lt;/a&gt; and from the makers&apos; sites. Example for 144 MHz with a 28 MHz transverter: center 28.350 MHz, offset 116 MHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>Τα SDR αυτής της λίστας ελέγχονται απευθείας από το NBMODES-IC8TEM· όλα τα άλλα SDR μέσω του SDRangel (ξεχωριστό πρόγραμμα, δεν περιλαμβάνεται). Το SDRplay API, ο οδηγός FTDI D3XX (πακέτο USB I/Q της Icom) και τα ExtIO DLL δεν περιλαμβάνονται: εγκαταστήστε τα από το &lt;a href="https://www.sdrplay.com/api/"&gt;sdrplay.com&lt;/a&gt; και από τους ιστότοπους των κατασκευαστών. Παράδειγμα για 144 MHz με transverter 28 MHz: κέντρο 28.350 MHz, offset 116 MHz.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13599"/>
@@ -15114,7 +15389,7 @@ delivered %2 s (avg %3 s)</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13933"/>
         <source>PC clock offset from the NTP server: %1 · average DT of the last %2 FT8/FT4 periods: %3 · correction in use: %4 s</source>
-        <translation type="unfinished"></translation>
+        <translation>Απόκλιση ρολογιού του Η/Υ από τον διακομιστή NTP: %1 · μέσο DT των τελευταίων %2 περιόδων FT8/FT4: %3 · διόρθωση σε χρήση: %4 s</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13934"/>
@@ -15129,7 +15404,7 @@ delivered %2 s (avg %3 s)</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13938"/>
         <source>The correction shifts only the periods of NBMODES (receive, transmit, UTC time of the decodes); the Windows clock is not changed. Better still: keep Windows synchronized (e.g. Meinberg NTP). Right click: correct automatically.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η διόρθωση μετατοπίζει μόνο τις περιόδους του NBMODES (λήψη, εκπομπή, ώρα UTC των αποκωδικοποιήσεων)· το ρολόι των Windows δεν αλλάζει. Ακόμη καλύτερα: κρατήστε τα Windows συγχρονισμένα (π.χ. Meinberg NTP). Δεξί κλικ: αυτόματη διόρθωση.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13944"/>
@@ -15199,12 +15474,12 @@ delivered %2 s (avg %3 s)</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14084"/>
         <source>Recommended: Wednesday, 17:00–21:00 UTC (the FT8 Activity evening). Other days and times are allowed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Συνιστάται: Τετάρτη, 17:00–21:00 UTC (η βραδιά FT8 Activity). Επιτρέπονται και άλλες μέρες και ώρες.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14092"/>
         <source>Day</source>
-        <translation type="unfinished"></translation>
+        <translation>Ημέρα</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14097"/>
@@ -15230,7 +15505,8 @@ delivered %2 s (avg %3 s)</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14109"/>
         <source>Band rules: FT8/FT4 on 144 and 432 MHz; free mode on 1296 MHz.
 At the end time (or when you close the program) you are asked whether you want the ADIF extract of the log to send: you choose where to save it and it opens.</source>
-        <translation type="unfinished"></translation>
+        <translation>Κανόνες μπαντών: FT8/FT4 στα 144 και 432 MHz· ελεύθερη λειτουργία στα 1296 MHz.
+Στην ώρα λήξης (ή όταν κλείνετε το πρόγραμμα) ερωτάστε αν θέλετε το απόσπασμα ADIF του log για αποστολή: επιλέγετε πού να αποθηκευτεί και ανοίγει.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14163"/>
@@ -15345,7 +15621,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14296"/>
         <source>PstRotator: enable Setup → UDP control. Sent: &lt;PST&gt;&lt;TRACK&gt;0&lt;/TRACK&gt;&lt;AZIMUTH&gt;az&lt;/AZIMUTH&gt;&lt;ELEVATION&gt;el&lt;/ELEVATION&gt;&lt;/PST&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>PstRotator: ενεργοποιήστε Setup → UDP control. Αποστέλλεται: &lt;PST&gt;&lt;TRACK&gt;0&lt;/TRACK&gt;&lt;AZIMUTH&gt;az&lt;/AZIMUTH&gt;&lt;ELEVATION&gt;el&lt;/ELEVATION&gt;&lt;/PST&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14300"/>
@@ -15481,7 +15757,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14843"/>
         <source>%1 W</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 W</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14843"/>
@@ -15552,7 +15828,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14946"/>
         <source>Test versions are draft releases, visible only to the author and the collaborators. To see them NBMODES needs a personal GitHub token: github.com › Settings › Developer settings › Fine-grained tokens, repository NBMODES-IC8TEM only, permission Contents: Read and write (GitHub shows drafts only to those who can write). The token stays only in the system keychain.</source>
-        <translation type="unfinished"></translation>
+        <translation>Οι δοκιμαστικές εκδόσεις είναι πρόχειρες εκδόσεις, ορατές μόνο στον δημιουργό και στους συνεργάτες. Για να τις βλέπει, το NBMODES χρειάζεται ένα προσωπικό token GitHub: github.com › Settings › Developer settings › Fine-grained tokens, μόνο το αποθετήριο NBMODES-IC8TEM, δικαίωμα Contents: Read and write (το GitHub δείχνει τις πρόχειρες εκδόσεις μόνο σε όσους μπορούν να γράψουν). Το token μένει μόνο στην αλυσίδα κλειδιών του συστήματος.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14955"/>
@@ -15579,9 +15855,9 @@ At the end time (or when you close the program) you are asked whether you want t
     <message numerus="yes">
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15039"/>
         <source>COP30: %n Copernicus tile(s) (%1)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>COP30: %n πλακίδιο Copernicus (%1)</numerusform>
+            <numerusform>COP30: %n πλακίδια Copernicus (%1)</numerusform>
         </translation>
     </message>
     <message>
@@ -15638,7 +15914,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15082"/>
         <source>Do not use LIVETROPOVHF data: aircraft scatter keeps the smooth 4/3 earth (NBMODES&apos; own download of terrain and GFS is coming in the next versions).</source>
-        <translation type="unfinished"></translation>
+        <translation>Να μη χρησιμοποιούνται δεδομένα LIVETROPOVHF: η σκέδαση από αεροσκάφη κρατά την ομαλή γη 4/3 (η δική του λήψη ανάγλυφου και GFS από το NBMODES έρχεται στις επόμενες εκδόσεις).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15093"/>
@@ -15686,7 +15962,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15180"/>
         <source>Lit buttons appear in the Mode and Band strips; switched off ones disappear (the mode stays in the Mode menu, the band in the frequency list). Band buttons come in two sets, HF or VHF/UHF, switched in View › VHF / UHF Buttons; the frequency of each band and mode is in File › Settings › Frequencies.</source>
-        <translation type="unfinished"></translation>
+        <translation>Τα αναμμένα κουμπιά εμφανίζονται στις λωρίδες Λειτουργίας και Μπάντας· τα σβηστά εξαφανίζονται (η λειτουργία μένει στο μενού Λειτουργία, η μπάντα στη λίστα συχνοτήτων). Τα κουμπιά μπάντας έρχονται σε δύο σύνολα, HF ή VHF/UHF, που εναλλάσσονται στο Προβολή › Κουμπιά VHF / UHF· η συχνότητα κάθε μπάντας και λειτουργίας βρίσκεται στο Αρχείο › Ρυθμίσεις › Συχνότητες.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15230"/>
@@ -15701,7 +15977,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15248"/>
         <source>All</source>
-        <translation type="unfinished"></translation>
+        <translation>Όλα</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15250"/>
@@ -15726,7 +16002,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15455"/>
         <source>The KST chat is meant for 50 MHz and up, plus 160 and 80 m (Low Band room); on the other HF bands it stays off to save resources.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η συνομιλία KST προορίζεται για 50 MHz και πάνω, καθώς και για 160 και 80 m (αίθουσα Low Band)· στις άλλες μπάντες HF μένει ανενεργή για εξοικονόμηση πόρων.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15467"/>
@@ -15778,7 +16054,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15556"/>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>Όνομα</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15591"/>
@@ -15803,7 +16079,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15604"/>
         <source>If the EME chat says it cannot find msedge: reinstall the Microsoft Edge WebView2 runtime and check the Edge browser (asks for administrator rights).</source>
-        <translation type="unfinished"></translation>
+        <translation>Αν η συνομιλία EME λέει ότι δεν βρίσκει το msedge: επανεγκαταστήστε το runtime Microsoft Edge WebView2 και ελέγξτε τον browser Edge (ζητά δικαιώματα διαχειριστή).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15669"/>
@@ -15820,7 +16096,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15681"/>
         <source>The repair is starting in a separate window and will ask for administrator rights. When it finishes, close and reopen NBMODES, then try the EME chat again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η επισκευή ξεκινά σε ξεχωριστό παράθυρο και θα ζητήσει δικαιώματα διαχειριστή. Όταν τελειώσει, κλείστε και ανοίξτε ξανά το NBMODES και μετά δοκιμάστε ξανά τη συνομιλία EME.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15683"/>
@@ -15840,7 +16116,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15703"/>
         <source>System noise temperature Trx (K) per band. Default 80 K, as in WSJT-X and MSHV; raise it on the higher bands for a more accurate Dgrd in the Astronomical Data window.</source>
-        <translation type="unfinished"></translation>
+        <translation>Θερμοκρασία θορύβου συστήματος Trx (K) ανά μπάντα. Προεπιλογή 80 K, όπως στο WSJT-X και στο MSHV· αυξήστε την στις υψηλότερες μπάντες για ακριβέστερο Dgrd στο παράθυρο Αστρονομικά δεδομένα.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15800"/>
@@ -15890,7 +16166,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15833"/>
         <source>Refresh</source>
-        <translation type="unfinished"></translation>
+        <translation>Ανανέωση</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15889"/>
@@ -15930,7 +16206,7 @@ Send Claude the file:
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="451"/>
         <source>What happened? (optional; the zip will contain the detailed log of the last 15 minutes, the recent ALL.TXT and a screenshot of every open window)</source>
-        <translation type="unfinished"></translation>
+        <translation>Τι συνέβη; (προαιρετικό· το zip θα περιέχει το αναλυτικό log των τελευταίων 15 λεπτών, το πρόσφατο ALL.TXT και ένα στιγμιότυπο κάθε ανοιχτού παραθύρου)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="558"/>
@@ -15952,7 +16228,7 @@ Send Claude the file:
     <message>
         <location filename="../widgets/mainwindow_apfilter.cpp" line="37"/>
         <source>Statistics of the a-priori decodes (a1…a9, q1…q3), doubtful decodes and the a-priori filter switch</source>
-        <translation type="unfinished"></translation>
+        <translation>Στατιστικά των αποκωδικοποιήσεων a priori (a1…a9, q1…q3), των αμφίβολων αποκωδικοποιήσεων και του διακόπτη του φίλτρου a priori</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="157"/>
@@ -16102,7 +16378,10 @@ Send Claude the file:
 Step: %4 · try %5 of %6
 Last message sent: %7
 Click: select · right click: close, repeat, back to queue</source>
-        <translation type="unfinished"></translation>
+        <translation>Slot %1: %2%3
+Βήμα: %4 · προσπάθεια %5 από %6
+Τελευταίο σταλμένο μήνυμα: %7
+Κλικ: επιλογή · δεξί κλικ: κλείσιμο, επανάληψη, επιστροφή στην ουρά</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="689"/>
@@ -16131,12 +16410,12 @@ Click: select · right click: answer now, remove</source>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="748"/>
         <source>&lt;b style=&apos;color:#1F6FD1&apos;&gt;Multi Answer active&lt;/b&gt; · %1 slots of %2 in use · in queue &lt;b&gt;%3&lt;/b&gt; · QSOs in this session %4 · power per slot %5 dB</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b style='color:#1F6FD1'&gt;Multi Answer ενεργό&lt;/b&gt; · %1 slots από %2 σε χρήση · στην ουρά &lt;b&gt;%3&lt;/b&gt; · QSO σε αυτή τη συνεδρία %4 · ισχύς ανά slot %5 dB</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="751"/>
         <source>&lt;b style=&apos;color:#1F6FD1&apos;&gt;Multi Answer active&lt;/b&gt; · in queue &lt;b&gt;%1&lt;/b&gt; · QSOs in this session %2 · 1 slot (LZ2HV limits, FT8 Activity or 1 chosen)</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b style='color:#1F6FD1'&gt;Multi Answer ενεργό&lt;/b&gt; · στην ουρά &lt;b&gt;%1&lt;/b&gt; · QSO σε αυτή τη συνεδρία %2 · 1 slot (όρια LZ2HV, FT8 Activity ή επιλογή 1)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="756"/>
@@ -16176,40 +16455,41 @@ Click: select · right click: answer now, remove</source>
     <message>
         <location filename="../widgets/mainwindow_txswitch.cpp" line="113"/>
         <source>Tx message not changed: %1 s into the period the new message would no longer decode; it goes out in the next Tx period</source>
-        <translation type="unfinished"></translation>
+        <translation>Το μήνυμα Tx δεν άλλαξε: στα %1 s της περιόδου το νέο μήνυμα δεν θα αποκωδικοποιούνταν πια· θα σταλεί στην επόμενη περίοδο Tx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="43"/>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="44"/>
         <source>Error in Sound Output</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα στην έξοδο ήχου</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="93"/>
         <source>Subprocess Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα υποδιεργασίας</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="94"/>
         <source>Subprocess failed with exit code %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Η υποδιεργασία απέτυχε με κωδικό εξόδου %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="96"/>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="122"/>
         <source>Running: %1
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Εκτελείται: %1
+%2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="121"/>
         <source>Subprocess error</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα υποδιεργασίας</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_bandhopping.cpp" line="150"/>
         <source>Band hopping has no selected frequencies.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η αλλαγή μπαντών δεν έχει επιλεγμένες συχνότητες.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_bandhopping.cpp" line="209"/>
@@ -16219,7 +16499,7 @@ Click: select · right click: answer now, remove</source>
     <message>
         <location filename="../widgets/mainwindow_bandhopping.cpp" line="212"/>
         <source>At the start of each UTC hour moves to the FT8 band chosen for that hour, never while transmitting or in a QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>Στην αρχή κάθε ώρας UTC μεταβαίνει στη μπάντα FT8 που επιλέχθηκε για εκείνη την ώρα, ποτέ κατά την εκπομπή ή μέσα σε QSO</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_bandhopping.cpp" line="223"/>
@@ -16242,105 +16522,106 @@ Click: select · right click: answer now, remove</source>
         <location filename="../widgets/mainwindow_slots.cpp" line="473"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="500"/>
         <source>Add to CALL3.TXT</source>
-        <translation type="unfinished"></translation>
+        <translation>Προσθήκη στο CALL3.TXT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="437"/>
         <source>Please enter a valid grid locator</source>
-        <translation type="unfinished"></translation>
+        <translation>Εισαγάγετε ένα έγκυρο locator</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="456"/>
         <source>Cannot open &quot;%1&quot; for read/write: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Αδύνατο το άνοιγμα του "%1" για ανάγνωση/εγγραφή: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="498"/>
         <source>%1
 is already in CALL3.TXT, do you wish to replace it?</source>
-        <translation type="unfinished"></translation>
+        <translation>Το %1
+υπάρχει ήδη στο CALL3.TXT, θέλετε να το αντικαταστήσετε;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="822"/>
         <source>Are you sure you want to clear the QSO queues?</source>
-        <translation type="unfinished"></translation>
+        <translation>Θέλετε σίγουρα να καθαρίσετε τις ουρές QSO;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="833"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="836"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="849"/>
         <source>Free Text Message</source>
-        <translation type="unfinished"></translation>
+        <translation>Μήνυμα ελεύθερου κειμένου</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="834"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="837"/>
         <source>Message:</source>
-        <translation type="unfinished"></translation>
+        <translation>Μήνυμα:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="847"/>
         <source>SuperFox free text may only contain spaces, digits, uppercase letters, and + - . / ?.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το ελεύθερο κείμενο SuperFox μπορεί να περιέχει μόνο κενά, ψηφία, κεφαλαία γράμματα και + - . / ?.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="893"/>
         <location filename="../BestSPApplicationTestController.cpp" line="553"/>
         <source>Best S+P canceled: Wait &amp; Call is active.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το Best S+P ακυρώθηκε: το Wait &amp; Call είναι ενεργό.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="896"/>
         <location filename="../BestSPApplicationTestController.cpp" line="555"/>
         <location filename="../BestSPApplicationTestController.cpp" line="691"/>
         <source>Best S+P canceled: Wait &amp; Pounce is active.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το Best S+P ακυρώθηκε: το Wait &amp; Pounce είναι ενεργό.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="910"/>
         <source>Enable a selection category in Settings &gt; Advanced &gt; Best S+P.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ενεργοποιήστε μια κατηγορία επιλογής στις Ρυθμίσεις &gt; Για προχωρημένους &gt; Best S+P.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="916"/>
         <location filename="../BestSPApplicationTestController.cpp" line="850"/>
         <source>Best S+P is available in FT4 while receiving.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το Best S+P είναι διαθέσιμο στο FT4 κατά τη λήψη.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="921"/>
         <location filename="../BestSPApplicationTestController.cpp" line="848"/>
         <source>Best S+P is available before starting a QSO.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το Best S+P είναι διαθέσιμο πριν ξεκινήσει ένα QSO.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="928"/>
         <location filename="../BestSPApplicationTestController.cpp" line="549"/>
         <source>Turn off Wait &amp; Call before arming Best S+P.</source>
-        <translation type="unfinished"></translation>
+        <translation>Απενεργοποιήστε το Wait &amp; Call πριν οπλίσετε το Best S+P.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="932"/>
         <location filename="../BestSPApplicationTestController.cpp" line="551"/>
         <source>Turn off Wait &amp; Pounce before arming Best S+P.</source>
-        <translation type="unfinished"></translation>
+        <translation>Απενεργοποιήστε το Wait &amp; Pounce πριν οπλίσετε το Best S+P.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="946"/>
         <location filename="../BestSPApplicationTestController.cpp" line="895"/>
         <source>Best S+P armed. Waiting for decode completion.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το Best S+P οπλίστηκε. Αναμονή για την ολοκλήρωση της αποκωδικοποίησης.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="947"/>
         <location filename="../BestSPApplicationTestController.cpp" line="897"/>
         <source>Best S+P canceled.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το Best S+P ακυρώθηκε.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_qso.cpp" line="272"/>
         <source>Warning:  DX Call field is empty.</source>
-        <translation type="unfinished"></translation>
+        <translation>Προειδοποίηση:  το πεδίο DX Call είναι κενό.</translation>
     </message>
     <message>
         <source>Hunt W&amp;P+</source>
@@ -16443,7 +16724,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1859"/>
         <source>Several replies to my CQ: first a new DXCC, then a new DXCC on this band, then a call not yet worked on this band; on a tie the farthest station. With Multi Answer on it works like First.</source>
-        <translation type="unfinished"></translation>
+        <translation>Πολλές απαντήσεις στο CQ μου: πρώτα ένα νέο DXCC, μετά ένα νέο DXCC σε αυτή τη μπάντα, μετά ένα σήμα κλήσης που δεν έχει εργαστεί ακόμη σε αυτή τη μπάντα· σε ισοπαλία ο πιο μακρινός σταθμός. Με ενεργό το Multi Answer λειτουργεί όπως το «Πρώτος».</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_houndauto.cpp" line="80"/>
@@ -16538,7 +16819,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13412"/>
         <source>Removes short pulses (ignition, static crashes) that stand well above the noise floor before the audio is derived; the hit stretch is bridged, not zeroed. Strong signals are not touched.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αφαιρεί σύντομους παλμούς (ανάφλεξη, ατμοσφαιρικά) που ξεπερνούν αισθητά το επίπεδο θορύβου πριν εξαχθεί ο ήχος· το πληγέν τμήμα γεφυρώνεται, δεν μηδενίζεται. Τα ισχυρά σήματα δεν επηρεάζονται.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13414"/>
@@ -16827,12 +17108,12 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <location filename="../widgets/messageaveraging.ui" line="14"/>
         <location filename="../widgets/messageaveraging.cpp" line="19"/>
         <source>Message Averaging</source>
-        <translation type="unfinished"></translation>
+        <translation>Μέσος όρος μηνυμάτων</translation>
     </message>
     <message>
         <location filename="../widgets/messageaveraging.ui" line="29"/>
         <source>   UTC  Sync    DT  Freq   </source>
-        <translation type="unfinished"></translation>
+        <translation>   UTC  Sync    DT  Συχν.  </translation>
     </message>
 </context>
 <context>
@@ -16841,7 +17122,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <location filename="../models/Modes.cpp" line="55"/>
         <location filename="../models/Modes.cpp" line="82"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Λειτουργία</translation>
     </message>
 </context>
 <context>
@@ -16849,7 +17130,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../MultiSettings.cpp" line="38"/>
         <source>Default</source>
-        <translation type="unfinished"></translation>
+        <translation>Προεπιλογή</translation>
     </message>
 </context>
 <context>
@@ -16857,62 +17138,62 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../MultiSettings.cpp" line="499"/>
         <source>&amp;Switch To</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Μετάβαση σε</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="507"/>
         <source>&amp;Clone</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Κλωνοποίηση</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="518"/>
         <source>Clone &amp;Into ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Κλωνοποίηση &amp;σε ...</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="525"/>
         <source>R&amp;eset</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Επαναφορά</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="531"/>
         <source>&amp;Rename ...</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Μετονομασία ...</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="539"/>
         <source>&amp;Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Διαγραφή</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="686"/>
         <source>Clone Into Configuration</source>
-        <translation type="unfinished"></translation>
+        <translation>Κλωνοποίηση σε διαμόρφωση</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="687"/>
         <source>Confirm overwrite of all values for configuration &quot;%1&quot; with values from &quot;%2&quot;?</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιβεβαίωση αντικατάστασης όλων των τιμών της διαμόρφωσης "%1" με τις τιμές από "%2";</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="732"/>
         <source>Reset Configuration</source>
-        <translation type="unfinished"></translation>
+        <translation>Επαναφορά διαμόρφωσης</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="733"/>
         <source>Confirm reset to default values for configuration &quot;%1&quot;?</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιβεβαίωση επαναφοράς στις προεπιλεγμένες τιμές για τη διαμόρφωση "%1";</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="819"/>
         <source>Delete Configuration</source>
-        <translation type="unfinished"></translation>
+        <translation>Διαγραφή διαμόρφωσης</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="820"/>
         <source>Confirm deletion of configuration &quot;%1&quot;?</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιβεβαίωση διαγραφής της διαμόρφωσης "%1";</translation>
     </message>
 </context>
 <context>
@@ -16920,17 +17201,17 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../MultiSettings.cpp" line="75"/>
         <source>New Configuration Name</source>
-        <translation type="unfinished"></translation>
+        <translation>Όνομα νέας διαμόρφωσης</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="78"/>
         <source>Old name:</source>
-        <translation type="unfinished"></translation>
+        <translation>Παλιό όνομα:</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="80"/>
         <source>&amp;New name:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Νέο όνομα:</translation>
     </message>
 </context>
 <context>
@@ -16943,7 +17224,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="73"/>
         <source>Off</source>
-        <translation type="unfinished"></translation>
+        <translation>Ανενεργό</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="75"/>
@@ -16959,7 +17240,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="81"/>
         <source>Added to the receive frequency sent to the rig, e.g. to compensate the drift of a QO-100 LNB. The frequency shown does not change. Adjust it until the beacon or your own signal falls where it should.</source>
-        <translation type="unfinished"></translation>
+        <translation>Προστίθεται στη συχνότητα λήψης που στέλνεται στον πομποδέκτη, π.χ. για αντιστάθμιση της ολίσθησης ενός LNB του QO-100. Η εμφανιζόμενη συχνότητα δεν αλλάζει. Ρυθμίστε την έως ότου ο φάρος ή το δικό σας σήμα πέσει εκεί που πρέπει.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="83"/>
@@ -17054,17 +17335,17 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="206"/>
         <source>Warning: this TX frequency is invalid or outside the uplink range, transmission will be refused.</source>
-        <translation type="unfinished"></translation>
+        <translation>Προειδοποίηση: αυτή η συχνότητα TX δεν είναι έγκυρη ή είναι εκτός του εύρους uplink, η εκπομπή θα απορριφθεί.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="208"/>
         <source>Needs Settings › Radio › Split operation “Rig” or “Fake It”: RX and TX are sent to the rig separately, TX is never automatic and is refused if the rig is not on the computed TX frequency. With transverters, an upconverter or an LNB put the local oscillators in Settings › Frequencies › Station Information: the RX offset on the downlink band and the TX offset on the uplink band. The pair is active only while the RX dial is near its frequency; elsewhere everything works as usual. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; worked-before and new-band alerts use the uplink band.</source>
-        <translation type="unfinished"></translation>
+        <translation>Απαιτεί Ρυθμίσεις › Ραδιόφωνο › Λειτουργία split “Rig” ή “Fake It”: οι RX και TX στέλνονται χωριστά στον πομποδέκτη, το TX δεν είναι ποτέ αυτόματο και απορρίπτεται αν ο πομποδέκτης δεν είναι στην υπολογισμένη συχνότητα TX. Με transverter, upconverter ή LNB βάλτε τους τοπικούς ταλαντωτές στις Ρυθμίσεις › Συχνότητες › Πληροφορίες σταθμού: το offset RX στη μπάντα downlink και το offset TX στη μπάντα uplink. Το ζεύγος είναι ενεργό μόνο όσο η συχνότητα συντονισμού RX είναι κοντά στη συχνότητά του· αλλού όλα λειτουργούν κανονικά. Το QSO καταγράφεται στο uplink (FREQ/BAND) με το downlink στα FREQ_RX/BAND_RX· οι ειδοποιήσεις «έχουν εργαστεί πριν» και νέας μπάντας χρησιμοποιούν τη μπάντα uplink.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="217"/>
         <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αναστρέφων transponder: το uplink πρέπει να εκπέμπεται σε LSB (ορίστε Ρυθμίσεις › Ραδιόφωνο › Λειτουργία σε “Κανένα” και βάλτε το VFO TX σε LSB/LSB-D στον πομποδέκτη), αλλιώς οι τόνοι FT8 φτάνουν ανεστραμμένοι.</translation>
     </message>
 </context>
 <context>
@@ -17085,7 +17366,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmImport.cpp" line="207"/>
         <source>The Qt MySQL driver (QMYSQL) is not available, so CQRLOG&apos;s embedded database cannot be read here. In CQRLOG use File → Export → ADIF and import the .adi file.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ο οδηγός MySQL του Qt (QMYSQL) δεν είναι διαθέσιμος, οπότε η ενσωματωμένη βάση δεδομένων του CQRLOG δεν μπορεί να διαβαστεί εδώ. Στο CQRLOG χρησιμοποιήστε File → Export → ADIF και εισαγάγετε το αρχείο .adi.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmImport.cpp" line="243"/>
@@ -17108,7 +17389,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmTheme.cpp" line="236"/>
         <source>Night</source>
-        <translation type="unfinished"></translation>
+        <translation>Νύχτα</translation>
     </message>
     <message>
         <location filename="../widgets/NbmTheme.cpp" line="237"/>
@@ -17136,7 +17417,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../Network/NetworkAccessManager.cpp" line="38"/>
         <source>Network SSL/TLS Errors</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλματα δικτύου SSL/TLS</translation>
     </message>
 </context>
 <context>
@@ -17144,22 +17425,22 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../Transceiver/OmniRigTransceiver.cpp" line="53"/>
         <source>OmniRig: unrecognized mode</source>
-        <translation type="unfinished"></translation>
+        <translation>OmniRig: μη αναγνωρισμένη λειτουργία</translation>
     </message>
     <message>
         <location filename="../Transceiver/OmniRigTransceiver.cpp" line="134"/>
         <source>Failed to start OmniRig COM server</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποτυχία εκκίνησης του διακομιστή COM του OmniRig</translation>
     </message>
     <message>
         <location filename="../Transceiver/OmniRigTransceiver.cpp" line="359"/>
         <source>OmniRig COM/OLE error: %1 at %2: %3 (%4)</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα COM/OLE του OmniRig: %1 στο %2: %3 (%4)</translation>
     </message>
     <message>
         <location filename="../Transceiver/OmniRigTransceiver.cpp" line="739"/>
         <source>OmniRig: don&apos;t know how to set rig frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>OmniRig: δεν είναι γνωστό πώς να οριστεί η συχνότητα του πομποδέκτη</translation>
     </message>
 </context>
 <context>
@@ -17167,7 +17448,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../Transceiver/PollingTransceiver.cpp" line="182"/>
         <source>Unexpected rig error</source>
-        <translation type="unfinished"></translation>
+        <translation>Απροσδόκητο σφάλμα πομποδέκτη</translation>
     </message>
 </context>
 <context>
@@ -17175,32 +17456,32 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../WFPalette.cpp" line="56"/>
         <source>Too many colours in palette.</source>
-        <translation type="unfinished"></translation>
+        <translation>Πάρα πολλά χρώματα στην παλέτα.</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="79"/>
         <source>Error reading waterfall palette file &quot;%1:%2&quot; too many colors.</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα ανάγνωσης του αρχείου παλέτας καταρράκτη "%1:%2": πάρα πολλά χρώματα.</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="85"/>
         <source>Error reading waterfall palette file &quot;%1:%2&quot; invalid triplet.</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα ανάγνωσης του αρχείου παλέτας καταρράκτη "%1:%2": μη έγκυρη τριάδα.</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="97"/>
         <source>Error reading waterfall palette file &quot;%1:%2&quot; invalid color.</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα ανάγνωσης του αρχείου παλέτας καταρράκτη "%1:%2": μη έγκυρο χρώμα.</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="105"/>
         <source>Error opening waterfall palette file &quot;%1&quot;: %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα ανοίγματος του αρχείου παλέτας καταρράκτη "%1": %2.</translation>
     </message>
     <message>
         <location filename="../Network/LotWUsers.cpp" line="84"/>
         <source>Failed to open LotW users CSV file: &apos;%1&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποτυχία ανοίγματος του αρχείου CSV χρηστών LoTW: '%1'</translation>
     </message>
     <message>
         <location filename="../Network/LotWUsers.cpp" line="101"/>
@@ -17230,7 +17511,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="193"/>
         <source>no receiving device in SDRangel device set 0 (choose it in SDRangel and save the configuration)</source>
-        <translation type="unfinished"></translation>
+        <translation>καμία συσκευή λήψης στο device set 0 του SDRangel (επιλέξτε την στο SDRangel και αποθηκεύστε τη διαμόρφωση)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="200"/>
@@ -17350,7 +17631,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="221"/>
         <source>FT8 decoder: superldpc, SSE2 build for processors without AVX2 (same decodes, a little slower)</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποκωδικοποιητής FT8: superldpc, έκδοση SSE2 για επεξεργαστές χωρίς AVX2 (ίδιες αποκωδικοποιήσεις, λίγο πιο αργός)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="223"/>
@@ -17365,7 +17646,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="225"/>
         <source>Memory: audio buffers allocated only when needed; chat, aircraft and satellites loaded only when you open their window</source>
-        <translation type="unfinished"></translation>
+        <translation>Μνήμη: οι buffer ήχου δεσμεύονται μόνο όταν χρειάζονται· η συνομιλία, τα αεροσκάφη και οι δορυφόροι φορτώνονται μόνο όταν ανοίγετε το παράθυρό τους</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="226"/>
@@ -17380,7 +17661,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="231"/>
         <source>If free RAM drops below 500 MB: first the waterfall goes back to the CPU, then fewer FT8 threads, then G7VRD pauses</source>
-        <translation type="unfinished"></translation>
+        <translation>Αν η ελεύθερη RAM πέσει κάτω από 500 MB: πρώτα ο καταρράκτης επιστρέφει στην CPU, μετά λιγότερα νήματα FT8, μετά παύση του G7VRD</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="234"/>
@@ -17400,12 +17681,12 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="248"/>
         <source>You can change these choices in Configuration: your choices always take precedence. This notice reappears only if the computer or the monitors change.</source>
-        <translation type="unfinished"></translation>
+        <translation>Μπορείτε να αλλάξετε αυτές τις επιλογές στη Διαμόρφωση: οι επιλογές σας έχουν πάντα προτεραιότητα. Η ειδοποίηση αυτή επανεμφανίζεται μόνο αν αλλάξει ο υπολογιστής ή οι οθόνες.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="252"/>
         <source>OK</source>
-        <translation type="unfinished"></translation>
+        <translation>OK</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="263"/>
@@ -17540,7 +17821,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="306"/>
         <source>Receive level in MS modes: adjust Vol RX (or the radio&apos;s volume) until the noise sits at 0 dB, with the radio&apos;s AGC off</source>
-        <translation type="unfinished"></translation>
+        <translation>Στάθμη λήψης στις λειτουργίες MS: ρυθμίστε το Vol RX (ή την ένταση του πομποδέκτη) μέχρι ο θόρυβος να βρίσκεται στα 0 dB, με το AGC του πομποδέκτη ανενεργό</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3071"/>
@@ -17567,24 +17848,26 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/QSYMessage.ui" line="26"/>
         <source>WSJT-X Popup</source>
-        <translation type="unfinished"></translation>
+        <translation>Αναδυόμενο WSJT-X</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessage.ui" line="44"/>
         <source>TextLabel</source>
-        <translation type="unfinished"></translation>
+        <translation>Ετικέτα κειμένου</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessage.ui" line="72"/>
         <source>Reply 
 Yes</source>
-        <translation type="unfinished"></translation>
+        <translation>Απάντηση 
+Ναι</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessage.ui" line="92"/>
         <source>Reply 
 No</source>
-        <translation type="unfinished"></translation>
+        <translation>Απάντηση 
+Όχι</translation>
     </message>
 </context>
 <context>
@@ -17592,57 +17875,57 @@ No</source>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="32"/>
         <source>Message Creator</source>
-        <translation type="unfinished"></translation>
+        <translation>Δημιουργία μηνυμάτων</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="87"/>
         <source>HF</source>
-        <translation type="unfinished"></translation>
+        <translation>HF</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="143"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1042"/>
         <source>SSB</source>
-        <translation type="unfinished"></translation>
+        <translation>SSB</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="161"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1060"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1937"/>
         <source>CW</source>
-        <translation type="unfinished"></translation>
+        <translation>CW</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="176"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1075"/>
         <source>FM</source>
-        <translation type="unfinished"></translation>
+        <translation>FM</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="191"/>
         <source>FST4</source>
-        <translation type="unfinished"></translation>
+        <translation>FST4</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="206"/>
         <source>FT4</source>
-        <translation type="unfinished"></translation>
+        <translation>FT4</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="221"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1090"/>
         <source>FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="236"/>
         <source>JT9</source>
-        <translation type="unfinished"></translation>
+        <translation>JT9</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="251"/>
         <source>JT65</source>
-        <translation type="unfinished"></translation>
+        <translation>JT65</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="274"/>
@@ -17650,95 +17933,95 @@ No</source>
         <location filename="../widgets/QSYMessageCreator.ui" line="1772"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="2131"/>
         <source>Message</source>
-        <translation type="unfinished"></translation>
+        <translation>Μήνυμα</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="367"/>
         <source>630 M</source>
-        <translation type="unfinished"></translation>
+        <translation>630 M</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="385"/>
         <source>160 M</source>
-        <translation type="unfinished"></translation>
+        <translation>160 M</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="400"/>
         <source>80 M</source>
-        <translation type="unfinished"></translation>
+        <translation>80 M</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="415"/>
         <source>60 M</source>
-        <translation type="unfinished"></translation>
+        <translation>60 M</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="430"/>
         <source>40 M</source>
-        <translation type="unfinished"></translation>
+        <translation>40 M</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="445"/>
         <source>30 M</source>
-        <translation type="unfinished"></translation>
+        <translation>30 M</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="460"/>
         <source>20 M</source>
-        <translation type="unfinished"></translation>
+        <translation>20 M</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="475"/>
         <source>17 M</source>
-        <translation type="unfinished"></translation>
+        <translation>17 M</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="490"/>
         <source>15 M</source>
-        <translation type="unfinished"></translation>
+        <translation>15 M</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="505"/>
         <source>12 M</source>
-        <translation type="unfinished"></translation>
+        <translation>12 M</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="520"/>
         <source>28 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>28 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="538"/>
         <source>29 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>29 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="553"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="747"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1457"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Λειτουργία</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="574"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="726"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1958"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Μπάντα</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="614"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1126"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1710"/>
         <source>SAVE</source>
-        <translation type="unfinished"></translation>
+        <translation>ΑΠΟΘΗΚΕΥΣΗ</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="632"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1265"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1747"/>
         <source>kHz</source>
-        <translation type="unfinished"></translation>
+        <translation>kHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="659"/>
@@ -17746,223 +18029,224 @@ No</source>
         <location filename="../widgets/QSYMessageCreator.ui" line="1728"/>
         <source>Send
 Message</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποστολή
+μηνύματος</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="691"/>
         <source>VHF</source>
-        <translation type="unfinished"></translation>
+        <translation>VHF</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="792"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1502"/>
         <source>50 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>50 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="810"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1520"/>
         <source>144 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>144 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="825"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1535"/>
         <source>222 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>222 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="840"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1550"/>
         <source>432 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>432 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="855"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1565"/>
         <source>902 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>902 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="870"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1580"/>
         <source>903 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>903 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="885"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1595"/>
         <source>1296 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>1296 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="900"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1610"/>
         <source>2304 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>2304 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="915"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1625"/>
         <source>3400 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>3400 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="930"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1640"/>
         <source>5760 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>5760 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="945"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1655"/>
         <source>10368 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>10368 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="960"/>
         <source>24192 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>24192 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="982"/>
         <source>40 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>40 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1000"/>
         <source>70 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>70 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1105"/>
         <source>MSK144</source>
-        <translation type="unfinished"></translation>
+        <translation>MSK144</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1305"/>
         <source>FM MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>FM MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1422"/>
         <source>EME</source>
-        <translation type="unfinished"></translation>
+        <translation>EME</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1670"/>
         <source>24048 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>24048 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1859"/>
         <source>Q65-30B</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65-30B</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1877"/>
         <source>Q65-60C</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65-60C</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1892"/>
         <source>Q65-60D</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65-60D</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1907"/>
         <source>Q65-60E</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65-60E</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1922"/>
         <source>Q65-120D</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65-120D</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1969"/>
         <source>General</source>
-        <translation type="unfinished"></translation>
+        <translation>Γενικά</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2020"/>
         <source>Please call me by phone</source>
-        <translation type="unfinished"></translation>
+        <translation>Παρακαλώ καλέστε με στο τηλέφωνο</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2027"/>
         <source>Please check Ping Jockey</source>
-        <translation type="unfinished"></translation>
+        <translation>Παρακαλώ ελέγξτε το Ping Jockey</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2034"/>
         <source>You are in the log</source>
-        <translation type="unfinished"></translation>
+        <translation>Είστε στο log</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2044"/>
         <source>You are transmitting in the wrong time slot</source>
-        <translation type="unfinished"></translation>
+        <translation>Εκπέμπετε σε λάθος χρονικό διάστημα</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2051"/>
         <source>You are not in Contest Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Δεν είστε σε λειτουργία Contest</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2058"/>
         <source>Your audio is distorted</source>
-        <translation type="unfinished"></translation>
+        <translation>Ο ήχος σας είναι παραμορφωμένος</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2065"/>
         <source>Your transmitter is overmodulated</source>
-        <translation type="unfinished"></translation>
+        <translation>Ο πομπός σας είναι υπερδιαμορφωμένος</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2072"/>
         <source>Please check ON4KST</source>
-        <translation type="unfinished"></translation>
+        <translation>Παρακαλώ ελέγξτε το ON4KST</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2079"/>
         <source>Please transmit above 1000 Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>Παρακαλώ εκπέμψτε πάνω από τα 1000 Hz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2086"/>
         <source>Check your email</source>
-        <translation type="unfinished"></translation>
+        <translation>Ελέγξτε το email σας</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2093"/>
         <source>Please check HB9Q Logger</source>
-        <translation type="unfinished"></translation>
+        <translation>Παρακαλώ ελέγξτε το HB9Q Logger</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2100"/>
         <source>Please check your PC Clock</source>
-        <translation type="unfinished"></translation>
+        <translation>Παρακαλώ ελέγξτε το ρολόι του Η/Υ σας</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2107"/>
         <source>You are transmitting on top of a rare DX station</source>
-        <translation type="unfinished"></translation>
+        <translation>Εκπέμπετε πάνω σε σπάνιο σταθμό DX</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2114"/>
         <source>Please QSL via LoTW</source>
-        <translation type="unfinished"></translation>
+        <translation>Παρακαλώ QSL μέσω LoTW</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2198"/>
         <source>Send Message</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποστολή μηνύματος</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.cpp" line="35"/>
         <source>MessageCreator</source>
-        <translation type="unfinished"></translation>
+        <translation>Δημιουργία μηνυμάτων</translation>
     </message>
 </context>
 <context>
@@ -17970,17 +18254,17 @@ Message</source>
     <message>
         <location filename="../widgets/qsymonitor.ui" line="32"/>
         <source>QSYMonitor</source>
-        <translation type="unfinished"></translation>
+        <translation>Παρακολούθηση QSY</translation>
     </message>
     <message>
         <location filename="../widgets/qsymonitor.ui" line="60"/>
         <source>Clear</source>
-        <translation type="unfinished"></translation>
+        <translation>Καθαρισμός</translation>
     </message>
     <message>
         <location filename="../widgets/qsymonitor.cpp" line="24"/>
         <source>QSY Monitor</source>
-        <translation type="unfinished"></translation>
+        <translation>Παρακολούθηση QSY</translation>
     </message>
 </context>
 <context>
@@ -17988,107 +18272,107 @@ Message</source>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="38"/>
         <source>Timed out waiting for the full receive handoff. </source>
-        <translation type="unfinished"></translation>
+        <translation>Έληξε ο χρόνος αναμονής για την πλήρη μεταβίβαση λήψης. </translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="78"/>
         <source>Required FT8 or monitoring control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Δεν βρέθηκε το απαιτούμενο στοιχείο ελέγχου FT8 ή παρακολούθησης.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="96"/>
         <source>Unable to configure ordinary FT8 final start.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αδύνατη η ρύθμιση της κανονικής τελικής έναρξης FT8.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="108"/>
         <source>GUI consumed audio during the withheld second.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το γραφικό περιβάλλον κατανάλωσε ήχο κατά το δευτερόλεπτο που είχε κρατηθεί.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="110"/>
         <source>Backlog did not commit losslessly with a partial tail.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το backlog δεν καταχωρίστηκε χωρίς απώλειες με μερική ουρά.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="114"/>
         <source>Partial tail was not delivered exactly once.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η μερική ουρά δεν παραδόθηκε ακριβώς μία φορά.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="117"/>
         <source>Repeated flush duplicated the partial tail.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η επαναλαμβανόμενη εκκένωση δημιούργησε διπλότυπο της μερικής ουράς.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="127"/>
         <source>A was rejected or a final was submitted by 14.05 seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το A απορρίφθηκε ή υποβλήθηκε τελικό έως τα 14.05 δευτερόλεπτα.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="134"/>
         <source>Obsolete A entered DSP or submitted a final pass.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το παρωχημένο A μπήκε στο DSP ή υπέβαλε τελικό πέρασμα.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="140"/>
         <source>B did not begin with its first complete block at zero.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το B δεν ξεκίνησε με το πρώτο πλήρες μπλοκ του στο μηδέν.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="144"/>
         <source>B stopped advancing after rollover.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το B σταμάτησε να προχωρά μετά την αναδίπλωση.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="152"/>
         <source>Delayed A/B handoff did not reject A and commit B.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η καθυστερημένη μεταβίβαση A/B δεν απέρριψε το A και δεν καταχώρισε το B.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="156"/>
         <source>All three receive handoff stages passed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Και τα τρία στάδια μεταβίβασης λήψης πέρασαν.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="172"/>
         <source>scenario=%1 capture=%2 epoch=%3 obsolete=%4 committed=%5 accepted=%6 rejected=%7 rejected-end=%8 final-submissions=%9 generation=%10</source>
-        <translation type="unfinished"></translation>
+        <translation>scenario=%1 capture=%2 epoch=%3 obsolete=%4 committed=%5 accepted=%6 rejected=%7 rejected-end=%8 final-submissions=%9 generation=%10</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="196"/>
         <source>Unable to command the audio fixture.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αδύνατος ο χειρισμός του δοκιμαστικού εξαρτήματος ήχου.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="209"/>
         <source>Capture checkpoint failed: acknowledged=%1 error=%2</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποτυχία σημείου ελέγχου λήψης: acknowledged=%1 error=%2</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="223"/>
         <source>%1 range=[%2,%3) epoch=%4</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 range=[%2,%3) epoch=%4</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="230"/>
         <source>Current-period audio was rejected.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ο ήχος της τρέχουσας περιόδου απορρίφθηκε.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="232"/>
         <source>Rejected A ranges lost their epoch or continuity.</source>
-        <translation type="unfinished"></translation>
+        <translation>Τα απορριφθέντα εύρη A έχασαν την εποχή ή τη συνέχειά τους.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="240"/>
         <source>Accepted ranges changed epoch, duplicated, or skipped samples.</source>
-        <translation type="unfinished"></translation>
+        <translation>Τα αποδεκτά εύρη άλλαξαν εποχή, επανέλαβαν ή παρέλειψαν δείγματα.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="246"/>
         <source>Committed sample %1 was %2, expected %3.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το καταχωρισμένο δείγμα %1 ήταν %2, αναμενόταν %3.</translation>
     </message>
 </context>
 <context>
@@ -18101,7 +18385,7 @@ Message</source>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="303"/>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="314"/>
         <source>File System Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα συστήματος αρχείων</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="39"/>
@@ -18109,13 +18393,17 @@ Message</source>
 &quot;%1&quot;
 to: &quot;%2&quot;
 Error(%3): %4</source>
-        <translation type="unfinished"></translation>
+        <translation>Αδύνατη η μετονομασία του αρχείου:
+"%1"
+σε: "%2"
+Σφάλμα(%3): %4</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="110"/>
         <source>Cannot delete file:
 &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Αδύνατη η διαγραφή του αρχείου:
+"%1"</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="135"/>
@@ -18123,7 +18411,7 @@ Error(%3): %4</source>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="211"/>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="230"/>
         <source>Network Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα δικτύου</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="136"/>
@@ -18135,38 +18423,44 @@ Error(%3): %4</source>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="200"/>
         <source>Too many redirects: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Πάρα πολλές ανακατευθύνσεις: %1</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="212"/>
         <source>Redirect not followed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Η ανακατεύθυνση δεν ακολουθήθηκε: %1</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="241"/>
         <source>Cannot commit changes to:
 &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Αδύνατη η καταχώριση αλλαγών στο:
+"%1"</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="291"/>
         <source>Cannot open file:
 &quot;%1&quot;
 Error(%2): %3</source>
-        <translation type="unfinished"></translation>
+        <translation>Αδύνατο το άνοιγμα του αρχείου:
+"%1"
+Σφάλμα(%2): %3</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="304"/>
         <source>Cannot make path:
 &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Αδύνατη η δημιουργία της διαδρομής:
+"%1"</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="315"/>
         <source>Cannot write to file:
 &quot;%1&quot;
 Error(%2): %3</source>
-        <translation type="unfinished"></translation>
+        <translation>Αδύνατη η εγγραφή στο αρχείο:
+"%1"
+Σφάλμα(%2): %3</translation>
     </message>
 </context>
 <context>
@@ -18175,37 +18469,37 @@ Error(%2): %3</source>
         <location filename="../SampleDownloader.cpp" line="89"/>
         <location filename="../SampleDownloader.cpp" line="98"/>
         <source>Download Samples</source>
-        <translation type="unfinished"></translation>
+        <translation>Λήψη δειγμάτων</translation>
     </message>
     <message>
         <location filename="../SampleDownloader.cpp" line="101"/>
         <source>&amp;Abort</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Ματαίωση</translation>
     </message>
     <message>
         <location filename="../SampleDownloader.cpp" line="102"/>
         <source>&amp;Refresh</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Ανανέωση</translation>
     </message>
     <message>
         <location filename="../SampleDownloader.cpp" line="105"/>
         <source>&amp;Details</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Λεπτομέρειες</translation>
     </message>
     <message>
         <location filename="../SampleDownloader.cpp" line="109"/>
         <source>Base URL for samples:</source>
-        <translation type="unfinished"></translation>
+        <translation>Βασικό URL για τα δείγματα:</translation>
     </message>
     <message>
         <location filename="../SampleDownloader.cpp" line="127"/>
         <source>Input Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα εισόδου</translation>
     </message>
     <message>
         <location filename="../SampleDownloader.cpp" line="127"/>
         <source>Invalid URL format</source>
-        <translation type="unfinished"></translation>
+        <translation>Μη έγκυρη μορφή URL</translation>
     </message>
 </context>
 <context>
@@ -18213,62 +18507,62 @@ Error(%2): %3</source>
     <message>
         <location filename="../Audio/soundin.cpp" line="47"/>
         <source>An error opening the audio input device has occurred.</source>
-        <translation type="unfinished"></translation>
+        <translation>Παρουσιάστηκε σφάλμα κατά το άνοιγμα της συσκευής εισόδου ήχου.</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="53"/>
         <source>An error occurred during read from the audio input device.</source>
-        <translation type="unfinished"></translation>
+        <translation>Παρουσιάστηκε σφάλμα κατά την ανάγνωση από τη συσκευή εισόδου ήχου.</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="59"/>
         <source>Non-recoverable error, audio input device not usable at this time.</source>
-        <translation type="unfinished"></translation>
+        <translation>Μη ανακτήσιμο σφάλμα, η συσκευή εισόδου ήχου δεν είναι προς το παρόν χρησιμοποιήσιμη.</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="123"/>
         <source>Requested input audio format is not valid.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η ζητούμενη μορφή ήχου εισόδου δεν είναι έγκυρη.</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="131"/>
         <source>Requested input audio format is not supported on device.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η ζητούμενη μορφή ήχου εισόδου δεν υποστηρίζεται από τη συσκευή.</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="168"/>
         <source>Failed to initialize audio sink device</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποτυχία προετοιμασίας της συσκευής εξόδου ήχου</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="208"/>
         <source>Idle</source>
-        <translation type="unfinished"></translation>
+        <translation>Αδρανές</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="213"/>
         <source>Receiving</source>
-        <translation type="unfinished"></translation>
+        <translation>Λήψη</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="217"/>
         <source>Suspended</source>
-        <translation type="unfinished"></translation>
+        <translation>Σε αναστολή</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="222"/>
         <source>Interrupted</source>
-        <translation type="unfinished"></translation>
+        <translation>Διακόπηκε</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="229"/>
         <source>Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="233"/>
         <source>Stopped</source>
-        <translation type="unfinished"></translation>
+        <translation>Σταματημένο</translation>
     </message>
 </context>
 <context>
@@ -18276,72 +18570,72 @@ Error(%2): %3</source>
     <message>
         <location filename="../Audio/soundout.cpp" line="106"/>
         <source>An error opening the audio output device has occurred.</source>
-        <translation type="unfinished"></translation>
+        <translation>Παρουσιάστηκε σφάλμα κατά το άνοιγμα της συσκευής εξόδου ήχου.</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="110"/>
         <source>An error occurred during write to the audio output device.</source>
-        <translation type="unfinished"></translation>
+        <translation>Παρουσιάστηκε σφάλμα κατά την εγγραφή στη συσκευή εξόδου ήχου.</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="114"/>
         <source>Audio data not being fed to the audio output device fast enough.</source>
-        <translation type="unfinished"></translation>
+        <translation>Τα δεδομένα ήχου δεν τροφοδοτούνται αρκετά γρήγορα στη συσκευή εξόδου ήχου.</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="118"/>
         <source>Non-recoverable error, audio output device not usable at this time.</source>
-        <translation type="unfinished"></translation>
+        <translation>Μη ανακτήσιμο σφάλμα, η συσκευή εξόδου ήχου δεν είναι προς το παρόν χρησιμοποιήσιμη.</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="164"/>
         <source>Requested output audio format is not valid.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η ζητούμενη μορφή ήχου εξόδου δεν είναι έγκυρη.</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="168"/>
         <source>Requested output audio format is not supported on device.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η ζητούμενη μορφή ήχου εξόδου δεν υποστηρίζεται από τη συσκευή.</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="208"/>
         <source>No audio output device configured.</source>
-        <translation type="unfinished"></translation>
+        <translation>Δεν έχει ρυθμιστεί συσκευή εξόδου ήχου.</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="377"/>
         <source>No audio output stream is active.</source>
-        <translation type="unfinished"></translation>
+        <translation>Δεν υπάρχει ενεργή ροή εξόδου ήχου.</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="424"/>
         <source>Idle</source>
-        <translation type="unfinished"></translation>
+        <translation>Αδρανές</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="430"/>
         <source>Sending</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποστολή</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="436"/>
         <source>Suspended</source>
-        <translation type="unfinished"></translation>
+        <translation>Σε αναστολή</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="441"/>
         <source>Interrupted</source>
-        <translation type="unfinished"></translation>
+        <translation>Διακόπηκε</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="451"/>
         <source>Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="455"/>
         <source>Stopped</source>
-        <translation type="unfinished"></translation>
+        <translation>Σταματημένο</translation>
     </message>
 </context>
 <context>
@@ -18362,22 +18656,22 @@ Error(%2): %3</source>
     <message>
         <location filename="../Configuration.cpp" line="618"/>
         <source>Add Station</source>
-        <translation type="unfinished"></translation>
+        <translation>Προσθήκη σταθμού</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="623"/>
         <source>&amp;Band:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Μπάντα:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="624"/>
         <source>&amp;Offset (MHz):</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Offset (MHz):</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="625"/>
         <source>&amp;Antenna:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Κεραία:</translation>
     </message>
 </context>
 <context>
@@ -18385,7 +18679,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../models/StationList.cpp" line="347"/>
         <source>Band name</source>
-        <translation type="unfinished"></translation>
+        <translation>Όνομα μπάντας</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="374"/>
@@ -18404,27 +18698,27 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../models/StationList.cpp" line="402"/>
         <source>Transverter offset in transmission, when different from reception (used with Split Operation Rig or Fake It). Equal to the RX offset = same as RX.</source>
-        <translation type="unfinished"></translation>
+        <translation>Offset του transverter στην εκπομπή, όταν διαφέρει από τη λήψη (χρησιμοποιείται με Λειτουργία split Rig ή Fake It). Ίσο με το offset RX = όπως στο RX.</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="428"/>
         <source>Antenna description</source>
-        <translation type="unfinished"></translation>
+        <translation>Περιγραφή κεραίας</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="450"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Μπάντα</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="451"/>
         <source>Offset</source>
-        <translation type="unfinished"></translation>
+        <translation>Offset</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="452"/>
         <source>Antenna Description</source>
-        <translation type="unfinished"></translation>
+        <translation>Περιγραφή κεραίας</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="453"/>
@@ -18507,17 +18801,17 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="178"/>
         <source>Add</source>
-        <translation type="unfinished"></translation>
+        <translation>Προσθήκη</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="178"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Μπάντα</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="178"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Λειτουργία</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="178"/>
@@ -18532,7 +18826,7 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="179"/>
         <source>Description</source>
-        <translation type="unfinished"></translation>
+        <translation>Περιγραφή</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="179"/>
@@ -18552,7 +18846,7 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="231"/>
         <source> MHz</source>
-        <translation type="unfinished"></translation>
+        <translation> MHz</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="233"/>
@@ -18580,132 +18874,132 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="180"/>
         <source>ConnectionRefused</source>
-        <translation type="unfinished"></translation>
+        <translation>Η σύνδεση απορρίφθηκε</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="181"/>
         <source>RemoteHostClosed</source>
-        <translation type="unfinished"></translation>
+        <translation>Ο απομακρυσμένος υπολογιστής έκλεισε τη σύνδεση</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="182"/>
         <source>HostNotFound</source>
-        <translation type="unfinished"></translation>
+        <translation>Ο κεντρικός υπολογιστής δεν βρέθηκε</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="183"/>
         <source>SocketAccess</source>
-        <translation type="unfinished"></translation>
+        <translation>Πρόσβαση socket</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="184"/>
         <source>SocketResource</source>
-        <translation type="unfinished"></translation>
+        <translation>Πόρος socket</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="185"/>
         <source>SocketTimeout</source>
-        <translation type="unfinished"></translation>
+        <translation>Λήξη χρόνου socket</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="186"/>
         <source>DatagramTooLarge</source>
-        <translation type="unfinished"></translation>
+        <translation>Πολύ μεγάλο datagram</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="187"/>
         <source>Network</source>
-        <translation type="unfinished"></translation>
+        <translation>Δίκτυο</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="188"/>
         <source>AddressInUse</source>
-        <translation type="unfinished"></translation>
+        <translation>Η διεύθυνση χρησιμοποιείται</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="189"/>
         <source>SocketAddressNotAvailable</source>
-        <translation type="unfinished"></translation>
+        <translation>Η διεύθυνση socket δεν είναι διαθέσιμη</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="190"/>
         <source>UnsupportedSocketOperation</source>
-        <translation type="unfinished"></translation>
+        <translation>Μη υποστηριζόμενη λειτουργία socket</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="191"/>
         <source>UnfinishedSocketOperation</source>
-        <translation type="unfinished"></translation>
+        <translation>Μη ολοκληρωμένη λειτουργία socket</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="192"/>
         <source>ProxyAuthenticationRequired</source>
-        <translation type="unfinished"></translation>
+        <translation>Απαιτείται έλεγχος ταυτότητας διακομιστή μεσολάβησης</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="193"/>
         <source>SslHandshakeFailed</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποτυχία χειραψίας SSL</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="194"/>
         <source>ProxyConnectionRefused</source>
-        <translation type="unfinished"></translation>
+        <translation>Η σύνδεση με τον διακομιστή μεσολάβησης απορρίφθηκε</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="195"/>
         <source>ProxyConnectionClosed</source>
-        <translation type="unfinished"></translation>
+        <translation>Η σύνδεση με τον διακομιστή μεσολάβησης έκλεισε</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="196"/>
         <source>ProxyConnectionTimeout</source>
-        <translation type="unfinished"></translation>
+        <translation>Λήξη χρόνου σύνδεσης με τον διακομιστή μεσολάβησης</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="197"/>
         <source>ProxyNotFound</source>
-        <translation type="unfinished"></translation>
+        <translation>Ο διακομιστής μεσολάβησης δεν βρέθηκε</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="198"/>
         <source>ProxyProtocol</source>
-        <translation type="unfinished"></translation>
+        <translation>Πρωτόκολλο διακομιστή μεσολάβησης</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="199"/>
         <source>Operation</source>
-        <translation type="unfinished"></translation>
+        <translation>Λειτουργία</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="200"/>
         <source>SslInternal</source>
-        <translation type="unfinished"></translation>
+        <translation>Εσωτερικό σφάλμα SSL</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="201"/>
         <source>SslInvalidUserData</source>
-        <translation type="unfinished"></translation>
+        <translation>Μη έγκυρα δεδομένα χρήστη SSL</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="202"/>
         <source>Temporary</source>
-        <translation type="unfinished"></translation>
+        <translation>Προσωρινό</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="203"/>
         <source>UnknownSocket</source>
-        <translation type="unfinished"></translation>
+        <translation>Άγνωστο socket</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="374"/>
         <source>UnknownSocketError</source>
-        <translation type="unfinished"></translation>
+        <translation>Άγνωστο σφάλμα socket</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="382"/>
         <source>TCI websocket error: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα websocket TCI: %1</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="562"/>
@@ -18715,35 +19009,35 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="566"/>
         <source>TCI SDR could not be switched on</source>
-        <translation type="unfinished"></translation>
+        <translation>Το SDR TCI δεν μπόρεσε να ενεργοποιηθεί</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="567"/>
         <source>TCI SDR is not switched on</source>
-        <translation type="unfinished"></translation>
+        <translation>Το SDR TCI δεν είναι ενεργοποιημένο</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="575"/>
         <source>TCI RX2 could not be enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>Το TCI RX2 δεν μπόρεσε να ενεργοποιηθεί</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="583"/>
         <source>TCI Audio could not be switched on</source>
-        <translation type="unfinished"></translation>
+        <translation>Ο ήχος TCI δεν μπόρεσε να ενεργοποιηθεί</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="606"/>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1794"/>
         <source>TCI could not be opened</source>
-        <translation type="unfinished"></translation>
+        <translation>Το TCI δεν μπόρεσε να ανοίξει</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="831"/>
         <location filename="../Transceiver/TCITransceiver.cpp" line="838"/>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1899"/>
         <source>TCI sent an invalid VFO frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Το TCI έστειλε μη έγκυρη συχνότητα VFO</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1568"/>
@@ -18753,7 +19047,7 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1575"/>
         <source>TCI: not connected to the TCI server (ExpertSDR/Thetis): check the address and that TCI is enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI: δεν υπάρχει σύνδεση με τον διακομιστή TCI (ExpertSDR/Thetis): ελέγξτε τη διεύθυνση και ότι το TCI είναι ενεργοποιημένο</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1576"/>
@@ -18769,17 +19063,17 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1606"/>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1608"/>
         <source>TCI failed to set ptt</source>
-        <translation type="unfinished"></translation>
+        <translation>Το TCI απέτυχε να ορίσει το PTT</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1616"/>
         <source>TCI should use PTT via CAT</source>
-        <translation type="unfinished"></translation>
+        <translation>Το TCI πρέπει να χρησιμοποιεί PTT μέσω CAT</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1654"/>
         <source>TCI failed set rxfreq</source>
-        <translation type="unfinished"></translation>
+        <translation>Το TCI απέτυχε να ορίσει τη συχνότητα RX</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1726"/>
@@ -18799,17 +19093,17 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1959"/>
         <source>TCI modulator not Idle</source>
-        <translation type="unfinished"></translation>
+        <translation>Ο διαμορφωτής TCI δεν είναι αδρανής</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="2011"/>
         <source>TCI source commitment; playout evidence is protocol-send dead reckoning, not DAC confirmation</source>
-        <translation type="unfinished"></translation>
+        <translation>Δέσμευση πηγής TCI· η ένδειξη αναπαραγωγής είναι εκτίμηση από την αποστολή του πρωτοκόλλου, όχι επιβεβαίωση από το DAC</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="2081"/>
         <source>TCI WebSocket send progress; no radio DAC or RF playback confirmation</source>
-        <translation type="unfinished"></translation>
+        <translation>Πρόοδος αποστολής WebSocket TCI· καμία επιβεβαίωση αναπαραγωγής από το DAC του πομποδέκτη ή στο RF</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="2433"/>
@@ -18822,7 +19116,7 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../Transceiver/TransceiverBase.cpp" line="14"/>
         <source>Unexpected rig error</source>
-        <translation type="unfinished"></translation>
+        <translation>Απροσδόκητο σφάλμα πομποδέκτη</translation>
     </message>
 </context>
 <context>
@@ -18835,12 +19129,12 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="47"/>
         <source>Unexpected modal window: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Απροσδόκητο αποκλειστικό παράθυρο: %1</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="51"/>
         <source>Decoder backend failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποτυχία του backend του αποκωδικοποιητή: %1</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="62"/>
@@ -18993,231 +19287,231 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../widgets/widegraph.ui" line="14"/>
         <source>Dialog</source>
-        <translation type="unfinished"></translation>
+        <translation>Διάλογος</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="74"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Controls&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Χειριστήρια&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="140"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Frequency at left edge of waterfall&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Συχνότητα στο αριστερό άκρο του καταρράκτη&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="143"/>
         <source> Hz</source>
-        <translation type="unfinished"></translation>
+        <translation> Hz</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="146"/>
         <source>Start </source>
-        <translation type="unfinished"></translation>
+        <translation>Έναρξη </translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="159"/>
         <source>Number of FFTs averaged (controls waterfall scrolling rate)</source>
-        <translation type="unfinished"></translation>
+        <translation>Αριθμός FFT στον μέσο όρο (ελέγχει την ταχύτητα κύλισης του καταρράκτη)</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="162"/>
         <source>N Avg </source>
-        <translation type="unfinished"></translation>
+        <translation>N μ.ό. </translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="207"/>
         <source>Compression factor for frequency scale</source>
-        <translation type="unfinished"></translation>
+        <translation>Συντελεστής συμπίεσης της κλίμακας συχνοτήτων</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="213"/>
         <source>Bins/Pixel  </source>
-        <translation type="unfinished"></translation>
+        <translation>Bins/Pixel  </translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="238"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Decode JT9 only above this frequency&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Αποκωδικοποίηση JT9 μόνο πάνω από αυτή τη συχνότητα&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="241"/>
         <source>  Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>  Hz</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="244"/>
         <source>Split  </source>
-        <translation type="unfinished"></translation>
+        <translation>Split  </translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="262"/>
         <location filename="../widgets/widegraph.ui" line="272"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Position of time stamp above each interval line&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Θέση της χρονοσήμανσης πάνω από κάθε γραμμή διαστήματος&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="265"/>
         <source>Time stamp </source>
-        <translation type="unfinished"></translation>
+        <translation>Χρονοσήμανση </translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="275"/>
         <location filename="../widgets/widegraph.ui" line="279"/>
         <source>Off</source>
-        <translation type="unfinished"></translation>
+        <translation>Ανενεργό</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="284"/>
         <source>Left</source>
-        <translation type="unfinished"></translation>
+        <translation>Αριστερά</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="289"/>
         <source>Right</source>
-        <translation type="unfinished"></translation>
+        <translation>Δεξιά</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="308"/>
         <source> Palette </source>
-        <translation type="unfinished"></translation>
+        <translation> Παλέτα </translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="324"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enter definition for a new color palette.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Εισαγάγετε τον ορισμό για μια νέα παλέτα χρωμάτων.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="327"/>
         <source>Adjust...</source>
-        <translation type="unfinished"></translation>
+        <translation>Ρύθμιση...</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="339"/>
         <source>Select waterfall palette</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλογή παλέτας καταρράκτη</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="372"/>
         <source>Bars</source>
-        <translation type="unfinished"></translation>
+        <translation>Μπάρες</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="385"/>
         <source>Freq</source>
-        <translation type="unfinished"></translation>
+        <translation>Συχν.</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="401"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Flatten spectral baseline over the full displayed interval.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Εξομάλυνση της φασματικής γραμμής βάσης σε όλο το εμφανιζόμενο διάστημα.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="404"/>
         <source>Flatten</source>
-        <translation type="unfinished"></translation>
+        <translation>Εξομάλυνση</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="411"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Apply a saved reference spectrum to flatten the received passband. Available after a reference spectrum has been measured.  (Not yet fully implemented.)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Εφαρμογή ενός αποθηκευμένου φάσματος αναφοράς για την εξομάλυνση της ζώνης διέλευσης λήψης. Διαθέσιμο αφού μετρηθεί ένα φάσμα αναφοράς.  (Δεν έχει υλοποιηθεί ακόμη πλήρως.)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="414"/>
         <source>Ref Spec</source>
-        <translation type="unfinished"></translation>
+        <translation>Ref Spec</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="423"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select data for spectral display&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Επιλογή δεδομένων για την προβολή φάσματος&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="430"/>
         <source>Current</source>
-        <translation type="unfinished"></translation>
+        <translation>Τρέχον</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="435"/>
         <source>Cumulative</source>
-        <translation type="unfinished"></translation>
+        <translation>Αθροιστικό</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="440"/>
         <source>Linear Avg</source>
-        <translation type="unfinished"></translation>
+        <translation>Γραμμικός μ.ό.</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="445"/>
         <source>Reference</source>
-        <translation type="unfinished"></translation>
+        <translation>Αναφορά</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="450"/>
         <source>Q65_Sync</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65_Sync</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="455"/>
         <source>Total power (dB)</source>
-        <translation type="unfinished"></translation>
+        <translation>Συνολική ισχύς (dB)</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="488"/>
         <source>Waterfall gain</source>
-        <translation type="unfinished"></translation>
+        <translation>Ενίσχυση καταρράκτη</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="525"/>
         <source>Spectrum gain</source>
-        <translation type="unfinished"></translation>
+        <translation>Ενίσχυση φάσματος</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="569"/>
         <source>Waterfall zero</source>
-        <translation type="unfinished"></translation>
+        <translation>Μηδέν καταρράκτη</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="606"/>
         <source>Spectrum zero</source>
-        <translation type="unfinished"></translation>
+        <translation>Μηδέν φάσματος</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="638"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Set fractional size of spectrum in this window.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ορισμός του κλασματικού μεγέθους του φάσματος σε αυτό το παράθυρο.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="644"/>
         <source> %</source>
-        <translation type="unfinished"></translation>
+        <translation> %</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="647"/>
         <source>Spec </source>
-        <translation type="unfinished"></translation>
+        <translation>Φάσμα </translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="666"/>
         <source>Smoothing of Linear Average spectrum</source>
-        <translation type="unfinished"></translation>
+        <translation>Εξομάλυνση του φάσματος γραμμικού μέσου όρου</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="675"/>
         <source>Smooth  </source>
-        <translation type="unfinished"></translation>
+        <translation>Εξομάλυνση  </translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="36"/>
         <location filename="../widgets/widegraph.cpp" line="189"/>
         <location filename="../widgets/widegraph.cpp" line="191"/>
         <source>User Defined</source>
-        <translation type="unfinished"></translation>
+        <translation>Ορισμένη από τον χρήστη</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="57"/>
         <source>Click: RX frequency&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;Right-click: TX DF&lt;/b&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Ctrl+click: RX and TX&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Double-click: decode there (Deep)&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;MSK144/MS: DF tolerance at maximum, centred at mid band</source>
-        <translation type="unfinished"></translation>
+        <translation>Κλικ: συχνότητα RX&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;Δεξί κλικ: DF TX&lt;/b&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Ctrl+κλικ: RX και TX&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Διπλό κλικ: αποκωδικοποίηση εκεί (Βαθύ)&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;MSK144/MS: ανοχή DF στο μέγιστο, κεντραρισμένη στο μέσο της μπάντας</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="73"/>
@@ -19248,18 +19542,18 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../widgets/widegraph.cpp" line="212"/>
         <source>Gain</source>
-        <translation type="unfinished"></translation>
+        <translation>Ενίσχυση</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="212"/>
         <source>Zero</source>
-        <translation type="unfinished"></translation>
+        <translation>Μηδέν</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="586"/>
         <location filename="../widgets/widegraph.cpp" line="653"/>
         <source>Read Palette</source>
-        <translation type="unfinished"></translation>
+        <translation>Ανάγνωση παλέτας</translation>
     </message>
 </context>
 <context>
@@ -19412,12 +19706,12 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1523"/>
         <source>History loaded with warnings: %1 warnings; %2 contacts skipped; %3 partially imported; %4 unique worked-before entries.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το ιστορικό φορτώθηκε με προειδοποιήσεις: %1 προειδοποιήσεις· %2 επαφές παραλείφθηκαν· %3 εισήχθησαν εν μέρει· %4 μοναδικές καταχωρίσεις «έχουν εργαστεί πριν».</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1528"/>
         <source>Incomplete history: %1 unique worked-before entries; %2 of %3 files loaded completely; %4 incomplete; %5 failed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ελλιπές ιστορικό: %1 μοναδικές καταχωρίσεις «έχουν εργαστεί πριν»· %2 από %3 αρχεία φορτώθηκαν πλήρως· %4 ελλιπή· %5 απέτυχαν.</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1533"/>
@@ -19451,62 +19745,62 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../Configuration.ui" line="20"/>
         <source>Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Ρυθμίσεις</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="30"/>
         <source>Genera&amp;l</source>
-        <translation type="unfinished"></translation>
+        <translation>Γενικ&amp;ά</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="33"/>
         <source>General station details and settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>Γενικά στοιχεία και ρυθμίσεις σταθμού.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="39"/>
         <source>Station Details</source>
-        <translation type="unfinished"></translation>
+        <translation>Στοιχεία σταθμού</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="49"/>
         <source>My C&amp;all:</source>
-        <translation type="unfinished"></translation>
+        <translation>My C&amp;all:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="59"/>
         <source>Station callsign.</source>
-        <translation type="unfinished"></translation>
+        <translation>Σήμα κλήσης του σταθμού.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="70"/>
         <source>M&amp;y Grid:</source>
-        <translation type="unfinished"></translation>
+        <translation>M&amp;y Grid:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="82"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maidenhead locator, preferably 6 characters.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Locator Maidenhead, κατά προτίμηση 6 χαρακτήρων.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="89"/>
         <source>Check to allow grid changes from external programs</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλέξτε το για να επιτρέπονται αλλαγές τετραγώνου από εξωτερικά προγράμματα</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="92"/>
         <source>AutoGrid</source>
-        <translation type="unfinished"></translation>
+        <translation>AutoGrid</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="105"/>
         <source>IARU Region:</source>
-        <translation type="unfinished"></translation>
+        <translation>Περιοχή IARU:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="115"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select your IARU region.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Επιλέξτε την περιοχή IARU σας.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="125"/>
@@ -19531,32 +19825,32 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../Configuration.ui" line="137"/>
         <source>Message generation for type 2 compound callsign holders:</source>
-        <translation type="unfinished"></translation>
+        <translation>Παραγωγή μηνυμάτων για κατόχους σύνθετου σήματος κλήσης τύπου 2:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="153"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Type 2 compound callsigns are those with prefixes or suffixes not included in the allowed shortlist (See Help-&amp;gt;Add-on prefixes and suffixes).&lt;/p&gt;&lt;p&gt;This option determines which generated messages should contain your full type 2 compound call sign rather than your base callsign. It only applies if you have a type 2 compound callsign.&lt;/p&gt;&lt;p&gt;This option controls the way the messages that are used to answer CQ calls are generated. Generated messages 6 (CQ) and 5 (73) will always contain your full callsign. The JT65 and JT9 protocols allow for some standard messages with your full call at the expense of another piece of information such as the DX call or your locator.&lt;/p&gt;&lt;p&gt;Choosing message 1 omits the DX callsign which may be an issue when replying to CQ calls. Choosing message 3 also omits the DX callsign and many versions of this and other software will not extract the report. Choosing neither means that your full callsign only goes in your message 5 (73) so your QSO partner may log the wrong callsign.&lt;/p&gt;&lt;p&gt;None of these options are perfect, message 3 is usually best but be aware your QSO partner may not log the report you send them.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Σύνθετα σήματα κλήσης τύπου 2 είναι εκείνα με προθέματα ή επιθέματα που δεν περιλαμβάνονται στη σύντομη λίστα επιτρεπόμενων (δείτε Βοήθεια-&amp;gt;Πρόσθετα προθέματα και επιθέματα).&lt;/p&gt;&lt;p&gt;Αυτή η επιλογή καθορίζει ποια παραγόμενα μηνύματα πρέπει να περιέχουν το πλήρες σύνθετο σήμα κλήσης τύπου 2 αντί για το βασικό σας σήμα κλήσης. Ισχύει μόνο αν έχετε σύνθετο σήμα κλήσης τύπου 2.&lt;/p&gt;&lt;p&gt;Η επιλογή αυτή ελέγχει τον τρόπο παραγωγής των μηνυμάτων που χρησιμοποιούνται για απάντηση σε κλήσεις CQ. Τα παραγόμενα μηνύματα 6 (CQ) και 5 (73) θα περιέχουν πάντα το πλήρες σήμα κλήσης σας. Τα πρωτόκολλα JT65 και JT9 επιτρέπουν ορισμένα τυπικά μηνύματα με το πλήρες σήμα κλήσης σας εις βάρος μιας άλλης πληροφορίας, όπως το σήμα κλήσης του DX ή το locator σας.&lt;/p&gt;&lt;p&gt;Η επιλογή του μηνύματος 1 παραλείπει το σήμα κλήσης του DX, κάτι που μπορεί να είναι πρόβλημα όταν απαντάτε σε κλήσεις CQ. Η επιλογή του μηνύματος 3 παραλείπει επίσης το σήμα κλήσης του DX, και πολλές εκδόσεις αυτού και άλλων προγραμμάτων δεν θα εξαγάγουν την αναφορά. Αν δεν επιλέξετε κανένα, το πλήρες σήμα κλήσης σας μπαίνει μόνο στο μήνυμα 5 (73), οπότε ο ανταποκριτής σας μπορεί να καταγράψει λάθος σήμα κλήσης.&lt;/p&gt;&lt;p&gt;Καμία από αυτές τις επιλογές δεν είναι τέλεια· το μήνυμα 3 είναι συνήθως το καλύτερο, αλλά να έχετε υπόψη ότι ο ανταποκριτής σας μπορεί να μην καταγράψει την αναφορά που του στέλνετε.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="160"/>
         <source>Full call in Tx1</source>
-        <translation type="unfinished"></translation>
+        <translation>Πλήρες σήμα κλήσης στο Tx1</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="165"/>
         <source>Full call in Tx3</source>
-        <translation type="unfinished"></translation>
+        <translation>Πλήρες σήμα κλήσης στο Tx3</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="170"/>
         <source>Full call in Tx5 only</source>
-        <translation type="unfinished"></translation>
+        <translation>Πλήρες σήμα κλήσης μόνο στο Tx5</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="190"/>
         <source>Display</source>
-        <translation type="unfinished"></translation>
+        <translation>Εμφάνιση</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="196"/>
@@ -19576,7 +19870,7 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../Configuration.ui" line="218"/>
         <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
-        <translation type="unfinished"></translation>
+        <translation>Οι αλλαγές ισχύουν μετά την επανεκκίνηση του WSJT-X. Κοινές για όλες τις διαμορφώσεις σταθμού σε αυτή την παρουσία.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="231"/>
@@ -19586,142 +19880,142 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../Configuration.ui" line="241"/>
         <source>Show if decoded stations are new DXCC entities or worked before.</source>
-        <translation type="unfinished"></translation>
+        <translation>Εμφάνιση αν οι αποκωδικοποιημένοι σταθμοί είναι νέες οντότητες DXCC ή έχουν εργαστεί πριν.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="244"/>
         <source>Show &amp;DXCC, grid, and worked-before status    </source>
-        <translation type="unfinished"></translation>
+        <translation>Εμφάνιση &amp;DXCC, τετραγώνου και κατάστασης «έχουν εργαστεί πριν»    </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="254"/>
         <source>Include a separator line between periods in the band activity window.</source>
-        <translation type="unfinished"></translation>
+        <translation>Γραμμή διαχωρισμού μεταξύ των περιόδων στο παράθυρο δραστηριότητας μπάντας.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="257"/>
         <source>&amp;Blank line between decoding periods</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Κενή γραμμή μεταξύ των περιόδων αποκωδικοποίησης</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="264"/>
         <source>Set the font characteristics for the application.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ορισμός των χαρακτηριστικών γραμματοσειράς για την εφαρμογή.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="267"/>
         <source>Font...</source>
-        <translation type="unfinished"></translation>
+        <translation>Γραμματοσειρά...</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="274"/>
         <source>Highlight DX Grid in message</source>
-        <translation type="unfinished"></translation>
+        <translation>Επισήμανση DX Grid στο μήνυμα</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="281"/>
         <source>Show DXCC for all messages</source>
-        <translation type="unfinished"></translation>
+        <translation>Εμφάνιση DXCC για όλα τα μηνύματα</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="288"/>
         <source>Show distance to DX station in miles rather than kilometers.</source>
-        <translation type="unfinished"></translation>
+        <translation>Εμφάνιση της απόστασης προς τον σταθμό DX σε μίλια αντί για χιλιόμετρα.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="291"/>
         <source>Display dista&amp;nce in miles</source>
-        <translation type="unfinished"></translation>
+        <translation>Εμφάνιση απόστασης σε μί&amp;λια</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="298"/>
         <source>Set the font characteristics for the Band Activity and Rx Frequency areas.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ορισμός των χαρακτηριστικών γραμματοσειράς για τις περιοχές Δραστηριότητα μπάντας και Συχνότητα Rx.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="301"/>
         <source>Decoded Text Font...</source>
-        <translation type="unfinished"></translation>
+        <translation>Γραμματοσειρά αποκωδικοποιημένου κειμένου...</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="308"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to have decodes for a new period start at the top of the Band Activity window and not scroll off the top when the window is full.&lt;/p&gt;&lt;p&gt;This is to aid selecting decodes to double-click while decoding is still in progress. Use the Band Activity vertical scroll bar to reveal decodes past the bottom of the window.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Επιλέξτε το ώστε οι αποκωδικοποιήσεις μιας νέας περιόδου να ξεκινούν στην κορυφή του παραθύρου Δραστηριότητα μπάντας και να μη χάνονται από την κορυφή όταν το παράθυρο γεμίσει.&lt;/p&gt;&lt;p&gt;Αυτό διευκολύνει την επιλογή αποκωδικοποιήσεων με διπλό κλικ ενώ η αποκωδικοποίηση βρίσκεται ακόμη σε εξέλιξη. Χρησιμοποιήστε την κάθετη γραμμή κύλισης της Δραστηριότητας μπάντας για να δείτε αποκωδικοποιήσεις κάτω από το τέλος του παραθύρου.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="311"/>
         <source>Start new period decodes at top</source>
-        <translation type="unfinished"></translation>
+        <translation>Οι αποκωδικοποιήσεις νέας περιόδου ξεκινούν από επάνω</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="318"/>
         <source>Show the separator line between periods with time stamp of the decode period.</source>
-        <translation type="unfinished"></translation>
+        <translation>Εμφάνιση της γραμμής διαχωρισμού μεταξύ περιόδων με τη χρονοσήμανση της περιόδου αποκωδικοποίησης.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="321"/>
         <source>Show blank line with time stamp</source>
-        <translation type="unfinished"></translation>
+        <translation>Εμφάνιση κενής γραμμής με χρονοσήμανση</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="328"/>
         <source>Show principal prefix instead of country name        </source>
-        <translation type="unfinished"></translation>
+        <translation>Εμφάνιση του κύριου προθέματος αντί για το όνομα της χώρας        </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="335"/>
         <source>Show outgoing transmitted messages in the Rx frequency window.</source>
-        <translation type="unfinished"></translation>
+        <translation>Εμφάνιση των εξερχόμενων μηνυμάτων εκπομπής στο παράθυρο Συχνότητας Rx.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="338"/>
         <source>&amp;Tx messages to Rx frequency window</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Μηνύματα Tx στο παράθυρο Συχνότητας Rx</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="345"/>
         <source>Highlight DX Call in message</source>
-        <translation type="unfinished"></translation>
+        <translation>Επισήμανση DX Call στο μήνυμα</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="362"/>
         <source>Behavior</source>
-        <translation type="unfinished"></translation>
+        <translation>Συμπεριφορά</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="368"/>
         <source>Don&apos;t start decoding until the monitor button is clicked.</source>
-        <translation type="unfinished"></translation>
+        <translation>Να μην ξεκινά η αποκωδικοποίηση μέχρι να πατηθεί το κουμπί Monitor.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="371"/>
         <source>Mon&amp;itor off at startup</source>
-        <translation type="unfinished"></translation>
+        <translation>Mon&amp;itor ανενεργό κατά την εκκίνηση</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="381"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this if you wish to automatically return to the last monitored frequency when monitor is enabled, leave it unchecked if you wish to have the current rig frequency maintained.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Επιλέξτε το αν θέλετε να επιστρέφετε αυτόματα στην τελευταία συχνότητα παρακολούθησης όταν ενεργοποιείται το Monitor· αφήστε το ανενεργό αν θέλετε να διατηρείται η τρέχουσα συχνότητα του πομποδέκτη.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="384"/>
         <source>Monitor returns to last used frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Το Monitor επιστρέφει στην τελευταία συχνότητα που χρησιμοποιήθηκε</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="391"/>
         <source>Enable VHF and submode features</source>
-        <translation type="unfinished"></translation>
+        <translation>Ενεργοποίηση δυνατοτήτων VHF και υπολειτουργιών</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="398"/>
         <source>Alternate F1-F6 bindings</source>
-        <translation type="unfinished"></translation>
+        <translation>Εναλλακτική αντιστοίχιση F1-F6</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="406"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you double-click a decode, copy the clicked call to the clipboard, also when the double-click only puts it in the Multi Answer or Hunt queue. Automatic selections (Multi Answer, Hunt, auto-sequence) never copy.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Όταν κάνετε διπλό κλικ σε μια αποκωδικοποίηση, αντιγράφεται το σήμα κλήσης στο πρόχειρο, ακόμη κι όταν το διπλό κλικ απλώς το βάζει στην ουρά του Multi Answer ή του Hunt. Οι αυτόματες επιλογές (Multi Answer, Hunt, αυτόματη ακολουθία) δεν αντιγράφουν ποτέ.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="409"/>
@@ -19731,143 +20025,144 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../Configuration.ui" line="416"/>
         <source>Automatic transmission mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>Λειτουργία αυτόματης εκπομπής.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="419"/>
         <source>Doubl&amp;e-click on call sets Tx enable</source>
-        <translation type="unfinished"></translation>
+        <translation>Το διπλό κλικ σε σήμα κλήσης ενεργοποιεί το &amp;Tx</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="426"/>
         <source>Turns off automatic transmissions after sending a 73 or any other free
 text message.</source>
-        <translation type="unfinished"></translation>
+        <translation>Απενεργοποιεί τις αυτόματες εκπομπές μετά την αποστολή 73 ή οποιουδήποτε άλλου μηνύματος
+ελεύθερου κειμένου.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="430"/>
         <source>Di&amp;sable Tx after sending 73</source>
-        <translation type="unfinished"></translation>
+        <translation>Απε&amp;νεργοποίηση Tx μετά την αποστολή του 73</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="437"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Open the Astronomical Data window automatically when switching to Q65 or JT65 mode and Decode after EME delay is enabled, and close it when no longer needed.&lt;/p&gt;&lt;p&gt;Open the QSYMessage Creator automatically if the VHF Features are enabled and such QSY messages are applicable.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Αυτόματο άνοιγμα του παραθύρου Αστρονομικά δεδομένα κατά τη μετάβαση σε λειτουργία Q65 ή JT65 όταν είναι ενεργό το Αποκωδικοποίηση μετά την καθυστέρηση EME, και κλείσιμό του όταν δεν χρειάζεται πια.&lt;/p&gt;&lt;p&gt;Αυτόματο άνοιγμα της Δημιουργίας μηνυμάτων QSY αν είναι ενεργές οι Δυνατότητες VHF και τέτοια μηνύματα QSY είναι εφαρμόσιμα.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="440"/>
         <source>Auto-open/close Astronomical data window</source>
-        <translation type="unfinished"></translation>
+        <translation>Αυτόματο άνοιγμα/κλείσιμο του παραθύρου Αστρονομικά δεδομένα</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="447"/>
         <source>Calling CQ forces Call 1st</source>
-        <translation type="unfinished"></translation>
+        <translation>Η κλήση CQ επιβάλλει το «Κλήση πρώτος» (Call 1st)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="454"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tx until 73 is received when in MSK144 or Q65 mode. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Εκπομπή μέχρι να ληφθεί 73 στις λειτουργίες MSK144 ή Q65. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="457"/>
         <source>MSK144/Q65: Tx until 73 is received</source>
-        <translation type="unfinished"></translation>
+        <translation>MSK144/Q65: Tx μέχρι να ληφθεί 73</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="464"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Allow kHz frequency offset entry without &apos;k&apos; suffix.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Να επιτρέπεται η εισαγωγή μετατόπισης συχνότητας σε kHz χωρίς το επίθεμα 'k'.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="467"/>
         <source>kHz entry without k (restart required)</source>
-        <translation type="unfinished"></translation>
+        <translation>Εισαγωγή kHz χωρίς k (απαιτείται επανεκκίνηση)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="474"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Allow automatic Doppler tracking and split/Fake It/XIT to correct the transmit frequency while transmitting, including corrections of tens of kHz on microwave bands.&lt;/p&gt;&lt;p&gt;This option does not allow nominal dial or band changes while transmitting or tuning. Leave it unchecked if your rig cannot accept frequency-setting CAT commands while transmitting; WSJT-X will then make one midpoint Doppler correction before transmission starts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Επιτρέπει στην αυτόματη παρακολούθηση Doppler και στα split/Fake It/XIT να διορθώνουν τη συχνότητα εκπομπής κατά την εκπομπή, συμπεριλαμβανομένων διορθώσεων δεκάδων kHz στις μπάντες μικροκυμάτων.&lt;/p&gt;&lt;p&gt;Η επιλογή αυτή δεν επιτρέπει αλλαγές της ονομαστικής συχνότητας συντονισμού ή της μπάντας κατά την εκπομπή ή τον συντονισμό. Αφήστε την ανενεργή αν ο πομποδέκτης σας δεν δέχεται εντολές CAT ορισμού συχνότητας κατά την εκπομπή· τότε το WSJT-X θα κάνει μία διόρθωση Doppler για το μέσο της εκπομπής πριν αυτή ξεκινήσει.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="477"/>
         <source>Allow Tx-frequency corrections while transmitting</source>
-        <translation type="unfinished"></translation>
+        <translation>Να επιτρέπονται διορθώσεις συχνότητας Tx κατά την εκπομπή</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="484"/>
         <source>Decode after EME delay</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποκωδικοποίηση μετά την καθυστέρηση EME</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="491"/>
         <source>Single decode</source>
-        <translation type="unfinished"></translation>
+        <translation>Μεμονωμένη αποκωδικοποίηση</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="500"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Disable the Tune watchdog.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Απενεργοποίηση του επιτηρητή Tune.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="503"/>
         <source>Tune watchdog   </source>
-        <translation type="unfinished"></translation>
+        <translation>Επιτηρητής Tune   </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="510"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of seconds before Tune is aborted&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Δευτερόλεπτα μέχρι να διακοπεί το Tune&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="513"/>
         <source>Tune watchdog timeout</source>
-        <translation type="unfinished"></translation>
+        <translation>Χρονικό όριο επιτηρητή Tune</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="516"/>
         <source> seconds</source>
-        <translation type="unfinished"></translation>
+        <translation> δευτερόλεπτα</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="545"/>
         <source>Tx watchdog: </source>
-        <translation type="unfinished"></translation>
+        <translation>Επιτηρητής Tx: </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="555"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of minutes before unattended transmissions are aborted&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Λεπτά μέχρι να διακοπούν οι εκπομπές χωρίς επιτήρηση&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="558"/>
         <source>Tx watchdog timeout</source>
-        <translation type="unfinished"></translation>
+        <translation>Χρονικό όριο επιτηρητή Tx</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="561"/>
         <source>Disabled</source>
-        <translation type="unfinished"></translation>
+        <translation>Απενεργοποιημένο</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="564"/>
         <source> minutes</source>
-        <translation type="unfinished"></translation>
+        <translation> λεπτά</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="579"/>
         <source>Send a CW ID after every 73 or free text message.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποστολή CW ID μετά από κάθε 73 ή μήνυμα ελεύθερου κειμένου.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="582"/>
         <source>CW ID a&amp;fter 73</source>
-        <translation type="unfinished"></translation>
+        <translation>CW ID &amp;μετά το 73</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="597"/>
         <source>ID Inter&amp;val:</source>
-        <translation type="unfinished"></translation>
+        <translation>Διά&amp;στημα ID:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="607"/>
@@ -19875,87 +20170,90 @@ text message.</source>
 This might be required under your countries licence regulations.
 It will not interfere with other users as it is always sent in the
 quiet period when decoding is done.</source>
-        <translation type="unfinished"></translation>
+        <translation>Περιοδική αποστολή CW ID κάθε λίγα λεπτά.
+Μπορεί να απαιτείται από τους κανονισμούς αδειών της χώρας σας.
+Δεν θα ενοχλήσει άλλους χρήστες, καθώς στέλνεται πάντα στην
+ήσυχη περίοδο όταν γίνεται η αποκωδικοποίηση.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="613"/>
         <source>CW ID interval</source>
-        <translation type="unfinished"></translation>
+        <translation>Διάστημα CW ID</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="622"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Turn the progress bar red while transmitting.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Η γραμμή προόδου γίνεται κόκκινη κατά την εκπομπή.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="625"/>
         <source>Turn progress bar red while transmitting</source>
-        <translation type="unfinished"></translation>
+        <translation>Κόκκινη γραμμή προόδου κατά την εκπομπή</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="648"/>
         <source>Additional features</source>
-        <translation type="unfinished"></translation>
+        <translation>Πρόσθετες δυνατότητες</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="654"/>
         <source>Set Rx frequency to Tx frequency after QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>Ορισμός της συχνότητας Rx στη συχνότητα Tx μετά το QSO</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="661"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If a station sends locator, calculate and show the distance in Band Activity pane.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Αν ένας σταθμός στείλει locator, υπολογίζεται και εμφανίζεται η απόσταση στον πίνακα Δραστηριότητα μπάντας.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="664"/>
         <source>Show distance in messages with grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Εμφάνιση απόστασης σε μηνύματα με τετράγωνο</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="671"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Erase Band Activity and Rx frequency windows after band change.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Καθαρισμός των παραθύρων Δραστηριότητα μπάντας και Συχνότητα Rx μετά από αλλαγή μπάντας.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="674"/>
         <source>Erase decodes after band change</source>
-        <translation type="unfinished"></translation>
+        <translation>Καθαρισμός αποκωδικοποιήσεων μετά από αλλαγή μπάντας</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="681"/>
         <source>Clear DX Grid after QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>Καθαρισμός DX Grid μετά το QSO</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="688"/>
         <source>Show U.S. States in messages with grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Εμφάνιση πολιτειών ΗΠΑ σε μηνύματα με τετράγωνο</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="695"/>
         <source>Map Grid locator to U.S. State</source>
-        <translation type="unfinished"></translation>
+        <translation>Αντιστοίχιση locator σε πολιτεία ΗΠΑ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="702"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Align the text for DXCC, distance and azimuth.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Στοίχιση του κειμένου για DXCC, απόσταση και αζιμούθιο.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="705"/>
         <source>Align DXCC/distance/azimuth</source>
-        <translation type="unfinished"></translation>
+        <translation>Στοίχιση DXCC/απόστασης/αζιμουθίου</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="712"/>
         <source>Alternate Erase button behavior</source>
-        <translation type="unfinished"></translation>
+        <translation>Εναλλακτική συμπεριφορά του κουμπιού Καθαρισμός</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="720"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Κατά την έξοδο, να μη διατηρούνται τα DX Call και DX Grid: είναι κενά στην επόμενη εκκίνηση. Η αλλαγή διαμόρφωσης επανεκκινεί το πρόγραμμα, οπότε αδειάζουν και τότε.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
@@ -19965,140 +20263,142 @@ quiet period when decoding is done.</source>
     <message>
         <location filename="../Configuration.ui" line="730"/>
         <source>Clear DX Call after QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>Καθαρισμός DX Call μετά το QSO</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="737"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Increase or decrease the space between message text and DXCC.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Αύξηση ή μείωση του κενού μεταξύ του κειμένου του μηνύματος και του DXCC.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="740"/>
         <source>DXCC alignment spacing</source>
-        <translation type="unfinished"></translation>
+        <translation>Κενό στοίχισης DXCC</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="756"/>
         <source>Enable Wait features</source>
-        <translation type="unfinished"></translation>
+        <translation>Ενεργοποίηση δυνατοτήτων Wait</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="763"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If a station sends a valid Maidenhead locator, calculate and show the great-circle azimuth in Band Activity pane.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Αν ένας σταθμός στείλει έγκυρο locator Maidenhead, υπολογίζεται και εμφανίζεται το αζιμούθιο μεγίστου κύκλου στον πίνακα Δραστηριότητα μπάντας.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="766"/>
         <source>Show azimuth in messages with grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Εμφάνιση αζιμουθίου σε μηνύματα με τετράγωνο</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="773"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Increase or decrease the space between DXCC and distance/azimuth.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Αύξηση ή μείωση του κενού μεταξύ DXCC και απόστασης/αζιμουθίου.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="776"/>
         <source>Distance and azimuth alignment spacing</source>
-        <translation type="unfinished"></translation>
+        <translation>Κενό στοίχισης απόστασης και αζιμουθίου</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="789"/>
         <source>Less button coloring (restart required)</source>
-        <translation type="unfinished"></translation>
+        <translation>Λιγότερος χρωματισμός κουμπιών (απαιτείται επανεκκίνηση)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="813"/>
         <source>&amp;Radio</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Ραδιόφωνο</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="816"/>
         <source>Radio interface configuration settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ρυθμίσεις διαμόρφωσης της διασύνδεσης πομποδέκτη.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="835"/>
         <source>Split Operation</source>
-        <translation type="unfinished"></translation>
+        <translation>Λειτουργία split</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="841"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use only VFO A for split operation (the program temporarily changes the QRG of your rig during transmission).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Χρήση μόνο του VFO A για λειτουργία split (το πρόγραμμα αλλάζει προσωρινά τη συχνότητα του πομποδέκτη σας κατά την εκπομπή).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="844"/>
         <source>Fake It</source>
-        <translation type="unfinished"></translation>
+        <translation>Fake It</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="857"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use VFO A+B for split operation (works with many rigs, but requires the use of both VFOs).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Χρήση VFO A+B για λειτουργία split (λειτουργεί με πολλούς πομποδέκτες, αλλά απαιτεί τη χρήση και των δύο VFO).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="860"/>
         <source>Rig</source>
-        <translation type="unfinished"></translation>
+        <translation>Rig</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="870"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Don&apos;t use split (not recommended).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Να μη χρησιμοποιείται split (δεν συνιστάται).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="873"/>
         <location filename="../Configuration.ui" line="935"/>
         <source>None</source>
-        <translation type="unfinished"></translation>
+        <translation>Κανένα</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="905"/>
         <source>Modulation mode selected on radio.</source>
-        <translation type="unfinished"></translation>
+        <translation>Διαμόρφωση που έχει επιλεγεί στον πομποδέκτη.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="908"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Λειτουργία</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="914"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;USB is usually the correct modulation mode,&lt;/p&gt;&lt;p&gt;unless the radio has a special data or packet mode setting&lt;/p&gt;&lt;p&gt;for AFSK operation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Η USB είναι συνήθως η σωστή διαμόρφωση,&lt;/p&gt;&lt;p&gt;εκτός αν ο πομποδέκτης έχει ειδική ρύθμιση data ή packet&lt;/p&gt;&lt;p&gt;για λειτουργία AFSK.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="917"/>
         <source>US&amp;B</source>
-        <translation type="unfinished"></translation>
+        <translation>US&amp;B</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="930"/>
         <source>Don&apos;t allow the program to set the radio mode
 (not recommended but use if the wrong mode
 or bandwidth is selected).</source>
-        <translation type="unfinished"></translation>
+        <translation>Να μην επιτρέπεται στο πρόγραμμα να ορίζει τη λειτουργία του πομποδέκτη
+(δεν συνιστάται, αλλά χρησιμοποιήστε το αν επιλέγεται
+λάθος λειτουργία ή εύρος ζώνης).</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="945"/>
         <source>If this is available then it is usually the correct mode for this program.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αν είναι διαθέσιμη, είναι συνήθως η σωστή λειτουργία για αυτό το πρόγραμμα.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="948"/>
         <source>Data/P&amp;kt</source>
-        <translation type="unfinished"></translation>
+        <translation>Data/P&amp;kt</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="981"/>
         <source>Settings that control your CAT interface.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ρυθμίσεις που ελέγχουν τη διασύνδεση CAT σας.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="984"/>
         <source>CAT Control</source>
-        <translation type="unfinished"></translation>
+        <translation>Έλεγχος CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="995"/>
@@ -20107,170 +20407,172 @@ or bandwidth is selected).</source>
         <location filename="../Configuration.ui" line="2740"/>
         <location filename="../Configuration.ui" line="2903"/>
         <source>Port:</source>
-        <translation type="unfinished"></translation>
+        <translation>Θύρα:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1011"/>
         <source>Serial port used for CAT control.</source>
-        <translation type="unfinished"></translation>
+        <translation>Σειριακή θύρα που χρησιμοποιείται για τον έλεγχο CAT.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1035"/>
         <location filename="../Configuration.ui" line="1038"/>
         <source>Serial Port Parameters</source>
-        <translation type="unfinished"></translation>
+        <translation>Παράμετροι σειριακής θύρας</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1049"/>
         <source>Baud Rate:</source>
-        <translation type="unfinished"></translation>
+        <translation>Ρυθμός baud:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1065"/>
         <source>Serial port data rate which must match the setting of your radio.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ρυθμός δεδομένων σειριακής θύρας, που πρέπει να ταιριάζει με τη ρύθμιση του πομποδέκτη σας.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1117"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of data bits used to communicate with your radio&apos;s CAT interface (usually eight).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Αριθμός bit δεδομένων για την επικοινωνία με τη διασύνδεση CAT του πομποδέκτη σας (συνήθως οκτώ).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1120"/>
         <source>Data bits</source>
-        <translation type="unfinished"></translation>
+        <translation>Bit δεδομένων</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1123"/>
         <source>Data Bits</source>
-        <translation type="unfinished"></translation>
+        <translation>Bit δεδομένων</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1129"/>
         <source>D&amp;efault</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Προεπιλογή</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1142"/>
         <source>Se&amp;ven</source>
-        <translation type="unfinished"></translation>
+        <translation>Ε&amp;πτά</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1155"/>
         <source>E&amp;ight</source>
-        <translation type="unfinished"></translation>
+        <translation>Ο&amp;κτώ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1171"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of stop bits used when communicating with your radio&apos;s CAT interface&lt;/p&gt;&lt;p&gt;(consult you radio&apos;s manual for details).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Αριθμός bit τερματισμού για την επικοινωνία με τη διασύνδεση CAT του πομποδέκτη σας&lt;/p&gt;&lt;p&gt;(συμβουλευτείτε το εγχειρίδιο του πομποδέκτη σας για λεπτομέρειες).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1174"/>
         <source>Stop bits</source>
-        <translation type="unfinished"></translation>
+        <translation>Bit τερματισμού</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1177"/>
         <source>Stop Bits</source>
-        <translation type="unfinished"></translation>
+        <translation>Bit τερματισμού</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1183"/>
         <location filename="../Configuration.ui" line="1234"/>
         <source>Default</source>
-        <translation type="unfinished"></translation>
+        <translation>Προεπιλογή</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1196"/>
         <source>On&amp;e</source>
-        <translation type="unfinished"></translation>
+        <translation>Έν&amp;α</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1206"/>
         <source>T&amp;wo</source>
-        <translation type="unfinished"></translation>
+        <translation>Δ&amp;ύο</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1222"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Flow control protocol used between this computer and your radio&apos;s CAT interface (usually &amp;quot;None&amp;quot; but some require &amp;quot;Hardware&amp;quot;).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Πρωτόκολλο ελέγχου ροής μεταξύ αυτού του υπολογιστή και της διασύνδεσης CAT του πομποδέκτη σας (συνήθως &amp;quot;Κανένα&amp;quot;, αλλά ορισμένοι απαιτούν &amp;quot;Υλικό&amp;quot;).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1225"/>
         <location filename="../Configuration.ui" line="1228"/>
         <source>Handshake</source>
-        <translation type="unfinished"></translation>
+        <translation>Χειραψία</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1247"/>
         <source>&amp;None</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Κανένα</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1260"/>
         <source>Software flow control (very rare on CAT interfaces).</source>
-        <translation type="unfinished"></translation>
+        <translation>Έλεγχος ροής λογισμικού (πολύ σπάνιος στις διασυνδέσεις CAT).</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1263"/>
         <source>XON/XOFF</source>
-        <translation type="unfinished"></translation>
+        <translation>XON/XOFF</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1273"/>
         <source>Flow control using the RTS and CTS RS-232 control lines
 not often used but some radios have it as an option and 
 a few, particularly some Kenwood rigs, require it).</source>
-        <translation type="unfinished"></translation>
+        <translation>Έλεγχος ροής με τις γραμμές ελέγχου RTS και CTS του RS-232
+(δεν χρησιμοποιείται συχνά, αλλά ορισμένοι πομποδέκτες το έχουν ως επιλογή και 
+λίγοι, ιδίως κάποιοι Kenwood, το απαιτούν).</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1278"/>
         <source>&amp;Hardware</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Υλικό</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1291"/>
         <source>Special control of CAT port control lines.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ειδικός έλεγχος των γραμμών ελέγχου της θύρας CAT.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1294"/>
         <location filename="../Configuration.ui" line="1297"/>
         <source>Force Control Lines</source>
-        <translation type="unfinished"></translation>
+        <translation>Εξαναγκασμός γραμμών ελέγχου</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1314"/>
         <location filename="../Configuration.ui" line="1357"/>
         <source>High</source>
-        <translation type="unfinished"></translation>
+        <translation>Υψηλό</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1319"/>
         <location filename="../Configuration.ui" line="1362"/>
         <source>Low</source>
-        <translation type="unfinished"></translation>
+        <translation>Χαμηλό</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1327"/>
         <source>DTR:</source>
-        <translation type="unfinished"></translation>
+        <translation>DTR:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1341"/>
         <source>RTS:</source>
-        <translation type="unfinished"></translation>
+        <translation>RTS:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1392"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Attempt to connect to the radio with these settings.&lt;/p&gt;&lt;p&gt;The button will turn green if the connection is successful or red if there is a problem.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Δοκιμή σύνδεσης με τον πομποδέκτη με αυτές τις ρυθμίσεις.&lt;/p&gt;&lt;p&gt;Το κουμπί θα γίνει πράσινο αν η σύνδεση είναι επιτυχής ή κόκκινο αν υπάρχει πρόβλημα.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1395"/>
         <source>Test CAT</source>
-        <translation type="unfinished"></translation>
+        <translation>Δοκιμή CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1418"/>
@@ -20279,17 +20581,21 @@ Click again to deactivate. Normally no power should be
 output since there is no audio being generated at this time.
 Check that any Tx indication on your radio and/or your
 radio interface behave as expected.</source>
-        <translation type="unfinished"></translation>
+        <translation>Δοκιμή ενεργοποίησης του πομπού.
+Κάντε κλικ ξανά για απενεργοποίηση. Κανονικά δεν πρέπει να
+βγαίνει ισχύς, αφού αυτή τη στιγμή δεν παράγεται ήχος.
+Ελέγξτε ότι οι ενδείξεις Tx στον πομποδέκτη ή/και στη
+διασύνδεσή του συμπεριφέρονται όπως αναμένεται.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1436"/>
         <source>Test PTT</source>
-        <translation type="unfinished"></translation>
+        <translation>Δοκιμή PTT</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1483"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use a normally open footswitch wired to a serial port status line to switch between receive and transmit, as if clicking Tune but without sending a tone. Press to transmit, release to receive. Footswitch transmissions stop after 3 minutes.&lt;/p&gt;&lt;p&gt;Intended for manual CW EME with Doppler tracking: set Mode to None, put the rig in CW and turn its break-in off.&lt;/p&gt;&lt;p&gt;WSJT-X asserts DTR on this port, so the footswitch can connect DTR to the input pin, with a pull-down of about 10k to ground. Use a port that is not also used for CAT or PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Χρησιμοποιήστε ένα κανονικά ανοιχτό πετάλι συνδεδεμένο σε γραμμή κατάστασης σειριακής θύρας για εναλλαγή μεταξύ λήψης και εκπομπής, σαν να πατάτε Tune αλλά χωρίς αποστολή τόνου. Πατήστε για εκπομπή, αφήστε για λήψη. Οι εκπομπές με πετάλι σταματούν μετά από 3 λεπτά.&lt;/p&gt;&lt;p&gt;Προορίζεται για χειροκίνητο CW EME με παρακολούθηση Doppler: ορίστε τη Λειτουργία σε Κανένα, βάλτε τον πομποδέκτη σε CW και απενεργοποιήστε το break-in του.&lt;/p&gt;&lt;p&gt;Το WSJT-X ενεργοποιεί το DTR σε αυτή τη θύρα, ώστε το πετάλι να μπορεί να συνδέσει το DTR στον ακροδέκτη εισόδου, με αντίσταση pull-down περίπου 10k προς τη γείωση. Χρησιμοποιήστε θύρα που δεν χρησιμοποιείται και για CAT ή PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1486"/>
@@ -20319,192 +20625,196 @@ radio interface behave as expected.</source>
     <message>
         <location filename="../Configuration.ui" line="1554"/>
         <source>PTT Method</source>
-        <translation type="unfinished"></translation>
+        <translation>Μέθοδος PTT</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1560"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;No PTT activation, instead the radio&apos;s automatic VOX is used to key the transmitter.&lt;/p&gt;&lt;p&gt;Use this if you have no radio interface hardware.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Καμία ενεργοποίηση PTT· αντί γι' αυτό χρησιμοποιείται το αυτόματο VOX του πομποδέκτη για την ενεργοποίηση του πομπού.&lt;/p&gt;&lt;p&gt;Χρησιμοποιήστε το αν δεν έχετε υλικό διασύνδεσης πομποδέκτη.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1563"/>
         <source>VO&amp;X</source>
-        <translation type="unfinished"></translation>
+        <translation>VO&amp;X</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1573"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use the RS-232 DTR control line to toggle your radio&apos;s PTT, requires hardware to interface the line.&lt;/p&gt;&lt;p&gt;Some commercial interface units also use this method.&lt;/p&gt;&lt;p&gt;The DTR control line of the CAT serial port may be used for this or a DTR control line on a different serial port may be used.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Χρήση της γραμμής ελέγχου DTR του RS-232 για την εναλλαγή του PTT του πομποδέκτη σας· απαιτεί υλικό διασύνδεσης της γραμμής.&lt;/p&gt;&lt;p&gt;Ορισμένες εμπορικές μονάδες διασύνδεσης χρησιμοποιούν επίσης αυτή τη μέθοδο.&lt;/p&gt;&lt;p&gt;Μπορεί να χρησιμοποιηθεί η γραμμή ελέγχου DTR της σειριακής θύρας CAT ή η γραμμή ελέγχου DTR άλλης σειριακής θύρας.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1576"/>
         <source>&amp;DTR</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;DTR</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1589"/>
         <source>Some radios support PTT via CAT commands,
 use this option if your radio supports it and you have no
 other hardware interface for PTT.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ορισμένοι πομποδέκτες υποστηρίζουν PTT μέσω εντολών CAT·
+χρησιμοποιήστε αυτή την επιλογή αν ο πομποδέκτης σας το υποστηρίζει και δεν έχετε
+άλλη διασύνδεση υλικού για το PTT.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1594"/>
         <source>C&amp;AT</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1604"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use the RS-232 RTS control line to toggle your radio&apos;s PTT, requires hardware to interface the line.&lt;/p&gt;&lt;p&gt;Some commercial interface units also use this method.&lt;/p&gt;&lt;p&gt;The RTS control line of the CAT serial port may be used for this or a RTS control line on a different serial port may be used. Note that this option is not available on the CAT serial port when hardware flow control is used.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Χρήση της γραμμής ελέγχου RTS του RS-232 για την εναλλαγή του PTT του πομποδέκτη σας· απαιτεί υλικό διασύνδεσης της γραμμής.&lt;/p&gt;&lt;p&gt;Ορισμένες εμπορικές μονάδες διασύνδεσης χρησιμοποιούν επίσης αυτή τη μέθοδο.&lt;/p&gt;&lt;p&gt;Μπορεί να χρησιμοποιηθεί η γραμμή ελέγχου RTS της σειριακής θύρας CAT ή η γραμμή ελέγχου RTS άλλης σειριακής θύρας. Σημειώστε ότι αυτή η επιλογή δεν είναι διαθέσιμη στη σειριακή θύρα CAT όταν χρησιμοποιείται έλεγχος ροής υλικού.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1607"/>
         <source>R&amp;TS</source>
-        <translation type="unfinished"></translation>
+        <translation>R&amp;TS</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1638"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select the RS-232 serial port utilised for PTT control, this option is available when DTR or RTS is selected above as a transmit method.&lt;/p&gt;&lt;p&gt;This port can be the same one as the one used for CAT control.&lt;/p&gt;&lt;p&gt;For some interface types the special value CAT may be chosen, this is used for non-serial CAT interfaces that can control serial port control lines remotely (OmniRig for example).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Επιλέξτε τη σειριακή θύρα RS-232 που χρησιμοποιείται για τον έλεγχο PTT· η επιλογή είναι διαθέσιμη όταν έχει επιλεγεί παραπάνω DTR ή RTS ως μέθοδος εκπομπής.&lt;/p&gt;&lt;p&gt;Αυτή η θύρα μπορεί να είναι ίδια με αυτήν που χρησιμοποιείται για τον έλεγχο CAT.&lt;/p&gt;&lt;p&gt;Για ορισμένους τύπους διασύνδεσης μπορεί να επιλεγεί η ειδική τιμή CAT· χρησιμοποιείται για μη σειριακές διασυνδέσεις CAT που μπορούν να ελέγχουν εξ αποστάσεως τις γραμμές ελέγχου σειριακής θύρας (για παράδειγμα το OmniRig).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1662"/>
         <location filename="../Configuration.ui" line="1694"/>
         <source>Update Hamlib</source>
-        <translation type="unfinished"></translation>
+        <translation>Ενημέρωση Hamlib</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1668"/>
         <source>32-bit</source>
-        <translation type="unfinished"></translation>
+        <translation>32-bit</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1675"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Revert the last Hamlib update. &lt;/p&gt;&lt;p&gt;Note: This function is only available on Windows.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Αναίρεση της τελευταίας ενημέρωσης του Hamlib. &lt;/p&gt;&lt;p&gt;Σημείωση: αυτή η λειτουργία είναι διαθέσιμη μόνο στα Windows.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1678"/>
         <source>Revert Update</source>
-        <translation type="unfinished"></translation>
+        <translation>Αναίρεση ενημέρωσης</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1691"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Download the latest libhamlib-4.dll file from Hamlib SourceForge snapshots. &lt;/p&gt;&lt;p&gt;Note: This function is only available on Windows.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Λήψη του πιο πρόσφατου αρχείου libhamlib-4.dll από τα snapshots του Hamlib στο SourceForge. &lt;/p&gt;&lt;p&gt;Σημείωση: αυτή η λειτουργία είναι διαθέσιμη μόνο στα Windows.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1703"/>
         <source>In use:</source>
-        <translation type="unfinished"></translation>
+        <translation>Σε χρήση:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1723"/>
         <source>Backed up:</source>
-        <translation type="unfinished"></translation>
+        <translation>Αντίγραφο ασφαλείας:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1739"/>
         <source>64-bit</source>
-        <translation type="unfinished"></translation>
+        <translation>64-bit</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1754"/>
         <source>Rig:</source>
-        <translation type="unfinished"></translation>
+        <translation>Πομποδέκτης:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1774"/>
         <source>Poll Interval:</source>
-        <translation type="unfinished"></translation>
+        <translation>Διάστημα ερώτησης:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1784"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Interval to poll rig for status. Longer intervals will mean that changes to the rig will take longer to be detected.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Διάστημα ερώτησης της κατάστασης του πομποδέκτη. Μεγαλύτερα διαστήματα σημαίνουν ότι οι αλλαγές στον πομποδέκτη θα ανιχνεύονται πιο αργά.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1787"/>
         <source> s</source>
-        <translation type="unfinished"></translation>
+        <translation> s</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1830"/>
         <source>Rig Data</source>
-        <translation type="unfinished"></translation>
+        <translation>Δεδομένα πομποδέκτη</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1836"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Stop transmitting immediately when SWR exceeds 2.5.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Άμεση διακοπή εκπομπής όταν το SWR υπερβεί το 2.5.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1839"/>
         <source>Halt Tx when SWR &gt; 2.5</source>
-        <translation type="unfinished"></translation>
+        <translation>Διακοπή TX όταν SWR &gt; 2.5</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1859"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Read and display transmit PWR and SWR of your rig.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ανάγνωση και εμφάνιση της ισχύος εκπομπής (PWR) και του SWR του πομποδέκτη σας.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1862"/>
         <source>Read and display PWR and SWR</source>
-        <translation type="unfinished"></translation>
+        <translation>Ανάγνωση και εμφάνιση PWR και SWR</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1885"/>
         <source>Some radios can select the audio input using a CAT command,
 this setting allows you to select which audio input will be used
 (if it is available then generally the Rear/Data option is best).</source>
-        <translation type="unfinished"></translation>
+        <translation>Ορισμένοι πομποδέκτες μπορούν να επιλέξουν την είσοδο ήχου με εντολή CAT·
+αυτή η ρύθμιση σας επιτρέπει να επιλέξετε ποια είσοδος ήχου θα χρησιμοποιείται
+(αν είναι διαθέσιμη, γενικά η επιλογή Πίσω/Data είναι η καλύτερη).</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1890"/>
         <source>Transmit Audio Source</source>
-        <translation type="unfinished"></translation>
+        <translation>Πηγή ήχου εκπομπής</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1896"/>
         <source>Rear&amp;/Data</source>
-        <translation type="unfinished"></translation>
+        <translation>Πίσω&amp;/Data</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1906"/>
         <source>&amp;Front/Mic</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Εμπρός/Μικρόφωνο</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1923"/>
         <source>A&amp;udio</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Ήχος</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1926"/>
         <source>Audio interface settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Ρυθμίσεις διασύνδεσης ήχου</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1932"/>
         <source>Souncard</source>
-        <translation type="unfinished"></translation>
+        <translation>Κάρτα ήχου</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1935"/>
         <source>Soundcard</source>
-        <translation type="unfinished"></translation>
+        <translation>Κάρτα ήχου</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1941"/>
         <source>&amp;Input:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Είσοδος:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1951"/>
         <source>Ou&amp;tput:</source>
-        <translation type="unfinished"></translation>
+        <translation>Έ&amp;ξοδος:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1961"/>
@@ -20512,51 +20822,54 @@ this setting allows you to select which audio input will be used
 Unless you have multiple radios connected on different
 channels; then you will usually want to select mono or
 both here.</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλέξτε το κανάλι ήχου που χρησιμοποιείται για εκπομπή.
+Εκτός αν έχετε πολλούς πομποδέκτες συνδεδεμένους σε διαφορετικά
+κανάλια, συνήθως θα θέλετε να επιλέξετε μονοφωνικό ή
+και τα δύο εδώ.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1967"/>
         <source>Output audio channel</source>
-        <translation type="unfinished"></translation>
+        <translation>Κανάλι ήχου εξόδου</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1971"/>
         <location filename="../Configuration.ui" line="2001"/>
         <source>Mono</source>
-        <translation type="unfinished"></translation>
+        <translation>Μονοφωνικό</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1976"/>
         <location filename="../Configuration.ui" line="2006"/>
         <source>Left</source>
-        <translation type="unfinished"></translation>
+        <translation>Αριστερό</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1981"/>
         <location filename="../Configuration.ui" line="2011"/>
         <source>Right</source>
-        <translation type="unfinished"></translation>
+        <translation>Δεξί</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1986"/>
         <location filename="../Configuration.ui" line="2016"/>
         <source>Both</source>
-        <translation type="unfinished"></translation>
+        <translation>Και τα δύο</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1994"/>
         <source>Select the channel to use for receiving.</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλέξτε το κανάλι που θα χρησιμοποιείται για λήψη.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1997"/>
         <source>Input audio channel</source>
-        <translation type="unfinished"></translation>
+        <translation>Κανάλι ήχου εισόδου</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2030"/>
         <source>Select the audio CODEC to use for receiving.</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλέξτε το CODEC ήχου που θα χρησιμοποιείται για λήψη.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2043"/>
@@ -20565,22 +20878,26 @@ If this is your default device for system sounds then
 ensure that all system sounds are disabled otherwise
 you will broadcast any systems sounds generated during
 transmitting periods.</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλέξτε το CODEC ήχου που θα χρησιμοποιείται για εκπομπή.
+Αν αυτή είναι η προεπιλεγμένη συσκευή σας για ήχους συστήματος,
+βεβαιωθείτε ότι όλοι οι ήχοι συστήματος είναι απενεργοποιημένοι, αλλιώς
+θα εκπέμψετε όποιους ήχους συστήματος παραχθούν κατά
+τις περιόδους εκπομπής.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2054"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Refresh audio device list.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ανανέωση της λίστας συσκευών ήχου.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2057"/>
         <source>Refresh</source>
-        <translation type="unfinished"></translation>
+        <translation>Ανανέωση</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2066"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Receive audio via TCI. Unchecked: receive audio comes from the selected sound card.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Λήψη ήχου μέσω TCI. Ανενεργό: ο ήχος λήψης προέρχεται από την επιλεγμένη κάρτα ήχου.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2069"/>
@@ -20590,7 +20907,7 @@ transmitting periods.</source>
     <message>
         <location filename="../Configuration.ui" line="2076"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Transmit audio via TCI. Unchecked: transmit audio goes to the selected sound card (virtual audio cable) and the SDR transmits from its own audio source.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Εκπομπή ήχου μέσω TCI. Ανενεργό: ο ήχος εκπομπής πηγαίνει στην επιλεγμένη κάρτα ήχου (εικονικό καλώδιο ήχου) και το SDR εκπέμπει από τη δική του πηγή ήχου.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2079"/>
@@ -20600,126 +20917,126 @@ transmitting periods.</source>
     <message>
         <location filename="../Configuration.ui" line="2086"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Rx audio level&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Στάθμη ήχου Rx&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2089"/>
         <source>TCI receive audio level</source>
-        <translation type="unfinished"></translation>
+        <translation>Στάθμη ήχου λήψης TCI</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2095"/>
         <location filename="../Configuration.ui" line="4013"/>
         <source> dB</source>
-        <translation type="unfinished"></translation>
+        <translation> dB</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2098"/>
         <source>Rx </source>
-        <translation type="unfinished"></translation>
+        <translation>Rx </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2130"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sort audio device names alphabetically.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Αλφαβητική ταξινόμηση των ονομάτων συσκευών ήχου.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2133"/>
         <source>Sort alphabetically</source>
-        <translation type="unfinished"></translation>
+        <translation>Αλφαβητική ταξινόμηση</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2140"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hide the usually unusable ALSA CARD subdevices on Linux.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Απόκρυψη των συνήθως άχρηστων υποσυσκευών ALSA CARD στο Linux.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2143"/>
         <source>Hide ALSA CARD subdevices (Linux only)</source>
-        <translation type="unfinished"></translation>
+        <translation>Απόκρυψη υποσυσκευών ALSA CARD (μόνο Linux)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2155"/>
         <location filename="../Configuration.ui" line="2158"/>
         <source>Save Directory</source>
-        <translation type="unfinished"></translation>
+        <translation>Φάκελος αποθήκευσης</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2164"/>
         <source>Loc&amp;ation:</source>
-        <translation type="unfinished"></translation>
+        <translation>Τοπο&amp;θεσία:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2180"/>
         <source>Path to which .WAV files are saved.</source>
-        <translation type="unfinished"></translation>
+        <translation>Διαδρομή όπου αποθηκεύονται τα αρχεία .WAV.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2190"/>
         <location filename="../Configuration.ui" line="2244"/>
         <source>TextLabel</source>
-        <translation type="unfinished"></translation>
+        <translation>Ετικέτα κειμένου</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2197"/>
         <source>Click to select a different save directory for .WAV files.</source>
-        <translation type="unfinished"></translation>
+        <translation>Κάντε κλικ για να επιλέξετε άλλο φάκελο αποθήκευσης για τα αρχεία .WAV.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2200"/>
         <source>S&amp;elect</source>
-        <translation type="unfinished"></translation>
+        <translation>Ε&amp;πιλογή</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2210"/>
         <location filename="../Configuration.ui" line="2213"/>
         <source>AzEl Directory</source>
-        <translation type="unfinished"></translation>
+        <translation>Φάκελος AzEl</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2224"/>
         <source>Location:</source>
-        <translation type="unfinished"></translation>
+        <translation>Τοποθεσία:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2251"/>
         <source>Select</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλογή</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2260"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enables additional line in azel.dat for Dpol parameter.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ενεργοποιεί πρόσθετη γραμμή στο azel.dat για την παράμετρο Dpol.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2263"/>
         <source>Enable extra line in azel.dat</source>
-        <translation type="unfinished"></translation>
+        <translation>Ενεργοποίηση πρόσθετης γραμμής στο azel.dat</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2273"/>
         <source>Power Memory By Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Μνήμη ισχύος ανά μπάντα</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2276"/>
         <source>Remember power settings by band</source>
-        <translation type="unfinished"></translation>
+        <translation>Απομνημόνευση ρυθμίσεων ισχύος ανά μπάντα</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2282"/>
         <source>Enable power memory during transmit</source>
-        <translation type="unfinished"></translation>
+        <translation>Ενεργοποίηση μνήμης ισχύος κατά την εκπομπή</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2285"/>
         <source>Transmit</source>
-        <translation type="unfinished"></translation>
+        <translation>Εκπομπή</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2292"/>
         <source>Enable power memory during tuning</source>
-        <translation type="unfinished"></translation>
+        <translation>Ενεργοποίηση μνήμης ισχύος κατά τον συντονισμό</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2295"/>
@@ -20729,164 +21046,166 @@ transmitting periods.</source>
     <message>
         <location filename="../Configuration.ui" line="2319"/>
         <source>Tx &amp;Macros</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Μακροεντολές Tx</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2322"/>
         <source>Canned free text messages setup</source>
-        <translation type="unfinished"></translation>
+        <translation>Ρύθμιση έτοιμων μηνυμάτων ελεύθερου κειμένου</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2328"/>
         <source>New &amp;macro:</source>
-        <translation type="unfinished"></translation>
+        <translation>Νέα &amp;μακροεντολή:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2338"/>
         <source>&amp;Add</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Προσθήκη</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2341"/>
         <source>Add Tx macro</source>
-        <translation type="unfinished"></translation>
+        <translation>Προσθήκη μακροεντολής Tx</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2344"/>
         <source>Adds the entered message to the saved Tx macro list.</source>
-        <translation type="unfinished"></translation>
+        <translation>Προσθέτει το μήνυμα που εισαγάγατε στη λίστα αποθηκευμένων μακροεντολών Tx.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2351"/>
         <source>New Tx macro message</source>
-        <translation type="unfinished"></translation>
+        <translation>Νέο μήνυμα μακροεντολής Tx</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2354"/>
         <source>Enter a saved free-text message for the Tx5 dropdown. Free-text messages are limited to 13 characters including spaces.</source>
-        <translation type="unfinished"></translation>
+        <translation>Εισαγάγετε ένα αποθηκευμένο μήνυμα ελεύθερου κειμένου για την αναπτυσσόμενη λίστα του Tx5. Τα μηνύματα ελεύθερου κειμένου περιορίζονται σε 13 χαρακτήρες μαζί με τα κενά.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2361"/>
         <source>&amp;Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Διαγραφή</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2364"/>
         <source>Delete Tx macro</source>
-        <translation type="unfinished"></translation>
+        <translation>Διαγραφή μακροεντολής Tx</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2367"/>
         <source>Deletes the selected Tx macro, or the focused macro if no row is selected.</source>
-        <translation type="unfinished"></translation>
+        <translation>Διαγράφει την επιλεγμένη μακροεντολή Tx ή τη μακροεντολή που έχει την εστίαση αν δεν έχει επιλεγεί γραμμή.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2374"/>
         <source>Move &amp;Up</source>
-        <translation type="unfinished"></translation>
+        <translation>Μετακίνηση &amp;πάνω</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2377"/>
         <source>Move Tx macro up</source>
-        <translation type="unfinished"></translation>
+        <translation>Μετακίνηση μακροεντολής Tx πάνω</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2380"/>
         <source>Moves the selected Tx macro one position earlier in the list.</source>
-        <translation type="unfinished"></translation>
+        <translation>Μετακινεί την επιλεγμένη μακροεντολή Tx μία θέση νωρίτερα στη λίστα.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2387"/>
         <source>Move D&amp;own</source>
-        <translation type="unfinished"></translation>
+        <translation>Μετακίνηση &amp;κάτω</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2390"/>
         <source>Move Tx macro down</source>
-        <translation type="unfinished"></translation>
+        <translation>Μετακίνηση μακροεντολής Tx κάτω</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2393"/>
         <source>Moves the selected Tx macro one position later in the list.</source>
-        <translation type="unfinished"></translation>
+        <translation>Μετακινεί την επιλεγμένη μακροεντολή Tx μία θέση αργότερα στη λίστα.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2403"/>
         <source>Drag and drop items to rearrange order
 Right click for item specific actions
 Click, SHIFT+Click and, CTRL+Click to select items</source>
-        <translation type="unfinished"></translation>
+        <translation>Σύρετε και αφήστε στοιχεία για αλλαγή της σειράς
+Δεξί κλικ για ενέργειες του συγκεκριμένου στοιχείου
+Κλικ, SHIFT+κλικ και CTRL+κλικ για επιλογή στοιχείων</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2408"/>
         <source>Saved Tx macro messages</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποθηκευμένα μηνύματα μακροεντολών Tx</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2411"/>
         <source>Saved free-text messages for the main window Tx5 dropdown. Use Move Up and Move Down or drag and drop to reorder messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποθηκευμένα μηνύματα ελεύθερου κειμένου για την αναπτυσσόμενη λίστα Tx5 του κύριου παραθύρου. Χρησιμοποιήστε τα Μετακίνηση πάνω και Μετακίνηση κάτω ή σύρετε και αφήστε για αλλαγή της σειράς των μηνυμάτων.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2471"/>
         <source>Reportin&amp;g</source>
-        <translation type="unfinished"></translation>
+        <translation>Αναφ&amp;ορές</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2474"/>
         <source>Reporting and logging settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Ρυθμίσεις αναφορών και καταγραφής</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2480"/>
         <source>Logging</source>
-        <translation type="unfinished"></translation>
+        <translation>Καταγραφή</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2486"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this option to note any Special Operating Activity in the comments field.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Επιλέξτε αυτή την επιλογή για να σημειώνεται τυχόν Ειδική δραστηριότητα λειτουργίας στο πεδίο σχολίων.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2489"/>
         <source>Special operating activity to comments</source>
-        <translation type="unfinished"></translation>
+        <translation>Ειδική δραστηριότητα λειτουργίας στα σχόλια</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2509"/>
         <source>The program will pop up a partially completed Log QSO dialog when you send a 73 or free text message.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το πρόγραμμα θα εμφανίζει ένα μερικώς συμπληρωμένο παράθυρο «Καταγραφή QSO» όταν στέλνετε 73 ή μήνυμα ελεύθερου κειμένου.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2512"/>
         <source>Promp&amp;t me to log QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>Ερώτηση για καταγραφή του &amp;QSO</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2519"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The callsign of the operator, if different from the station callsign.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Το σήμα κλήσης του χειριστή, αν διαφέρει από το σήμα κλήσης του σταθμού.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2526"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Log &apos;ZZ00&apos; as grid if the other station doesn&apos;t send you a grid.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Καταγραφή του 'ZZ00' ως τετραγώνου αν ο άλλος σταθμός δεν σας στείλει τετράγωνο.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2529"/>
         <source>Fill missing grids with &apos;ZZ00&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation>Συμπλήρωση των τετραγώνων που λείπουν με 'ZZ00'</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2536"/>
         <source>Op Call:</source>
-        <translation type="unfinished"></translation>
+        <translation>Σήμα χειριστή:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2547"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Add the distance between your grid and the DX grid (km or miles, as set in Display) to the comments field of the logged QSO. Nothing is added if a grid is missing.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Προσθήκη της απόστασης μεταξύ του τετραγώνου σας και του τετραγώνου του DX (km ή μίλια, όπως έχει οριστεί στην Εμφάνιση) στο πεδίο σχολίων του καταγεγραμμένου QSO. Δεν προστίθεται τίποτα αν λείπει κάποιο τετράγωνο.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2550"/>
@@ -20899,52 +21218,55 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
 saved by this program.
 Check this option to save the sent and received reports in the
 comments field.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ορισμένα προγράμματα log δεν δέχονται τον τύπο αναφορών
+που αποθηκεύει αυτό το πρόγραμμα.
+Επιλέξτε αυτή την επιλογή για να αποθηκεύονται οι αναφορές που στάλθηκαν και ελήφθησαν στο
+πεδίο σχολίων.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2563"/>
         <source>d&amp;B reports to comments</source>
-        <translation type="unfinished"></translation>
+        <translation>Αναφορές d&amp;B στα σχόλια</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2572"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to have QSOs logged automatically, when complete.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Επιλέξτε το για να καταγράφονται τα QSO αυτόματα όταν ολοκληρωθούν.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2575"/>
         <source>Log automatically</source>
-        <translation type="unfinished"></translation>
+        <translation>Αυτόματη καταγραφή</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2582"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use &apos;Log automatically&apos; only for special operating activities.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Χρησιμοποιήστε την 'Αυτόματη καταγραφή' μόνο για ειδικές δραστηριότητες λειτουργίας.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2585"/>
         <source>Contesting only</source>
-        <translation type="unfinished"></translation>
+        <translation>Μόνο για contest</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2607"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Some logging programs will not accept WSJT-X mode names.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ορισμένα προγράμματα log δεν δέχονται τα ονόματα λειτουργιών του WSJT-X.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2610"/>
         <source>Con&amp;vert mode to RTTY</source>
-        <translation type="unfinished"></translation>
+        <translation>Μετα&amp;τροπή λειτουργίας σε RTTY</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2617"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Shorten 6-digit grid entries and log 4-digit grids instead.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Συντόμευση των τετραγώνων 6 ψηφίων και καταγραφή τετραγώνων 4 ψηφίων στη θέση τους.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2620"/>
         <source>Log 4-digit grids</source>
-        <translation type="unfinished"></translation>
+        <translation>Καταγραφή τετραγώνων 4 ψηφίων</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2637"/>
@@ -20954,22 +21276,22 @@ comments field.</source>
     <message>
         <location filename="../Configuration.ui" line="2643"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The program can send your station details and all decoded signals with grid squares as spots to the http://pskreporter.info web site.&lt;/p&gt;&lt;p&gt;This is used for reverse beacon analysis which is very useful for assessing propagation and system performance.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Το πρόγραμμα μπορεί να στέλνει τα στοιχεία του σταθμού σας και όλα τα αποκωδικοποιημένα σήματα με τετράγωνα ως spots στον ιστότοπο http://pskreporter.info.&lt;/p&gt;&lt;p&gt;Αυτό χρησιμοποιείται για ανάλυση reverse beacon, πολύ χρήσιμη για την εκτίμηση της διάδοσης και της απόδοσης του συστήματος.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2646"/>
         <source>Enable &amp;PSK Reporter Spotting</source>
-        <translation type="unfinished"></translation>
+        <translation>Ενεργοποίηση αναφορών στο &amp;PSK Reporter</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2653"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this option if a reliable connection is needed&lt;/p&gt;&lt;p&gt;Most users do not need this, the default uses UDP which is more efficient. Only check this if you have evidence that UDP traffic from you to PSK Reporter is being lost.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Επιλέξτε αυτή την επιλογή αν χρειάζεται αξιόπιστη σύνδεση&lt;/p&gt;&lt;p&gt;Οι περισσότεροι χρήστες δεν τη χρειάζονται· η προεπιλογή χρησιμοποιεί UDP, που είναι πιο αποδοτικό. Επιλέξτε την μόνο αν έχετε ενδείξεις ότι η κίνηση UDP από εσάς προς το PSK Reporter χάνεται.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2656"/>
         <source>Use TCP/IP connection</source>
-        <translation type="unfinished"></translation>
+        <translation>Χρήση σύνδεσης TCP/IP</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2666"/>
@@ -20990,73 +21312,73 @@ comments field.</source>
     <message>
         <location filename="../Configuration.ui" line="2697"/>
         <source>Hostname or IPv4/IPv6 address of an application that receives WSJT-X UDP messages. Multicast group addresses are supported. Use the address from your companion application&apos;s setup instructions. Leave blank to disable this connection. PSK Reporter is configured separately above.</source>
-        <translation type="unfinished"></translation>
+        <translation>Όνομα κεντρικού υπολογιστή ή διεύθυνση IPv4/IPv6 μιας εφαρμογής που λαμβάνει μηνύματα UDP του WSJT-X. Υποστηρίζονται διευθύνσεις ομάδων multicast. Χρησιμοποιήστε τη διεύθυνση από τις οδηγίες ρύθμισης της συνοδευτικής εφαρμογής σας. Αφήστε κενό για απενεργοποίηση αυτής της σύνδεσης. Το PSK Reporter ρυθμίζεται ξεχωριστά παραπάνω.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2715"/>
         <location filename="../Configuration.ui" line="2934"/>
         <source>This address is for PSK Reporter. Enable PSK Reporter spotting above. Enter your receiving application&apos;s address here, or leave this field blank.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αυτή η διεύθυνση είναι για το PSK Reporter. Ενεργοποιήστε τις αναφορές στο PSK Reporter παραπάνω. Εισαγάγετε εδώ τη διεύθυνση της εφαρμογής λήψης σας ή αφήστε το πεδίο κενό.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2750"/>
         <source>Port on which the companion application receives WSJT-X UDP messages. A port of zero disables this connection.</source>
-        <translation type="unfinished"></translation>
+        <translation>Θύρα στην οποία η συνοδευτική εφαρμογή λαμβάνει μηνύματα UDP του WSJT-X. Η θύρα μηδέν απενεργοποιεί αυτή τη σύνδεση.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2760"/>
         <source>Outgoing interfaces:</source>
-        <translation type="unfinished"></translation>
+        <translation>Εξερχόμενες διασυνδέσεις:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2770"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When sending updates to a multicast group address it is necessary to specify which network interface(s) to send them to. If the loop-back interface is multicast capable then at least that one will be selected.&lt;/p&gt;&lt;p&gt;For most users the loop-back interface is all that is needed, that will allow multiple other applications on the same machine to interoperate with WSJT-X. If applications running on other hosts are to receive status updates then a suitable network interface should be used.&lt;/p&gt;&lt;p&gt;On some Linux systems it may be necessary to enable multicast on the loop-back network interface.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Όταν στέλνονται ενημερώσεις σε διεύθυνση ομάδας multicast, πρέπει να καθοριστεί σε ποια διασύνδεση ή διασυνδέσεις δικτύου θα σταλούν. Αν η διασύνδεση loop-back υποστηρίζει multicast, θα επιλεγεί τουλάχιστον αυτή.&lt;/p&gt;&lt;p&gt;Για τους περισσότερους χρήστες αρκεί η διασύνδεση loop-back, που επιτρέπει σε πολλές άλλες εφαρμογές στον ίδιο υπολογιστή να συνεργάζονται με το WSJT-X. Αν εφαρμογές που τρέχουν σε άλλους υπολογιστές πρέπει να λαμβάνουν ενημερώσεις κατάστασης, πρέπει να χρησιμοποιηθεί κατάλληλη διασύνδεση δικτύου.&lt;/p&gt;&lt;p&gt;Σε ορισμένα συστήματα Linux μπορεί να χρειαστεί να ενεργοποιηθεί το multicast στη διασύνδεση δικτύου loop-back.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2777"/>
         <source>Multicast TTL:</source>
-        <translation type="unfinished"></translation>
+        <translation>TTL multicast:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2787"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sets the number or router hops that multicast datagrams are allowed to make. Almost everyone should set this to 1 to keep outgoing multicast traffic withn the local subnet.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ορίζει τον αριθμό αναπηδήσεων μέσω δρομολογητών που επιτρέπεται να κάνουν τα datagram πολλαπλής διανομής (multicast). Σχεδόν όλοι πρέπει να το ορίσουν σε 1 ώστε η εξερχόμενη κίνηση multicast να μένει εντός του τοπικού υποδικτύου.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2804"/>
         <source>Allow companion applications receiving WSJT-X UDP messages to send supported requests back to WSJT-X.</source>
-        <translation type="unfinished"></translation>
+        <translation>Να επιτρέπεται στις συνοδευτικές εφαρμογές που λαμβάνουν μηνύματα UDP του WSJT-X να στέλνουν πίσω στο WSJT-X υποστηριζόμενα αιτήματα.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2807"/>
         <source>Accept UDP requests</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποδοχή αιτημάτων UDP</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2814"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Indicate acceptance of an incoming UDP request. The effect of this option varies depending on the operating system and window manager, its intent is to notify the acceptance of an incoming UDP request even if this application is minimized or hidden.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ένδειξη αποδοχής ενός εισερχόμενου αιτήματος UDP. Το αποτέλεσμα αυτής της επιλογής διαφέρει ανάλογα με το λειτουργικό σύστημα και τον διαχειριστή παραθύρων· σκοπός της είναι να ειδοποιεί για την αποδοχή ενός εισερχόμενου αιτήματος UDP ακόμη κι αν η εφαρμογή είναι ελαχιστοποιημένη ή κρυφή.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2817"/>
         <source>Notify on accepted UDP request</source>
-        <translation type="unfinished"></translation>
+        <translation>Ειδοποίηση για αποδεκτό αίτημα UDP</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2824"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Restore the window from minimized if an UDP request is accepted.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Επαναφορά του παραθύρου από την ελαχιστοποίηση αν γίνει αποδεκτό ένα αίτημα UDP.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2827"/>
         <source>Accepted UDP request restores window</source>
-        <translation type="unfinished"></translation>
+        <translation>Το αποδεκτό αίτημα UDP επαναφέρει το παράθυρο</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2835"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Decodes marked with ? (low confidence) are shown here but not sent to the other programs over UDP.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Οι αποκωδικοποιήσεις με σήμανση ? (χαμηλή βεβαιότητα) εμφανίζονται εδώ αλλά δεν στέλνονται στα άλλα προγράμματα μέσω UDP.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2838"/>
@@ -21066,7 +21388,7 @@ comments field.</source>
     <message>
         <location filename="../Configuration.ui" line="2845"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send over UDP only CQ (and QRZ) calls and messages that contain my callsign; the other decodes stay in this program.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Αποστολή μέσω UDP μόνο των κλήσεων CQ (και QRZ) και των μηνυμάτων που περιέχουν το σήμα κλήσης μου· οι άλλες αποκωδικοποιήσεις μένουν σε αυτό το πρόγραμμα.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2848"/>
@@ -21086,7 +21408,7 @@ comments field.</source>
     <message>
         <location filename="../Configuration.ui" line="2876"/>
         <source>Send a plain ADIF record to the configured application whenever a contact is logged. This feed does not send decodes or status updates.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποστολή μιας απλής εγγραφής ADIF στη ρυθμισμένη εφαρμογή κάθε φορά που καταγράφεται μια επαφή. Αυτή η ροή δεν στέλνει αποκωδικοποιήσεις ή ενημερώσεις κατάστασης.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2879"/>
@@ -21096,167 +21418,168 @@ comments field.</source>
     <message>
         <location filename="../Configuration.ui" line="2896"/>
         <source>IPv4 or IPv6 address of a logging application that receives plain ADIF records over UDP. For an application on this computer, use 127.0.0.1. Leave blank to disable forwarding. PSK Reporter is configured separately above.</source>
-        <translation type="unfinished"></translation>
+        <translation>Διεύθυνση IPv4 ή IPv6 μιας εφαρμογής log που λαμβάνει απλές εγγραφές ADIF μέσω UDP. Για εφαρμογή σε αυτόν τον υπολογιστή, χρησιμοποιήστε 127.0.0.1. Αφήστε κενό για απενεργοποίηση της προώθησης. Το PSK Reporter ρυθμίζεται ξεχωριστά παραπάνω.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2913"/>
         <source>Port on which the logging application receives plain ADIF records over UDP. A port of zero disables forwarding.</source>
-        <translation type="unfinished"></translation>
+        <translation>Θύρα στην οποία η εφαρμογή log λαμβάνει απλές εγγραφές ADIF μέσω UDP. Η θύρα μηδέν απενεργοποιεί την προώθηση.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2976"/>
         <source>Frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>Συχνότητες</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2979"/>
         <source>Default frequencies and band specific station details setup</source>
-        <translation type="unfinished"></translation>
+        <translation>Ρύθμιση προεπιλεγμένων συχνοτήτων και στοιχείων σταθμού ανά μπάντα</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2985"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;See &amp;quot;Frequency Calibration&amp;quot; in the WSJT-X User Guide for details of how to determine these parameters for your radio.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Δείτε το &amp;quot;Frequency Calibration&amp;quot; στον Οδηγό χρήσης του WSJT-X για λεπτομέρειες σχετικά με τον προσδιορισμό αυτών των παραμέτρων για τον πομποδέκτη σας.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2988"/>
         <source>Frequency Calibration</source>
-        <translation type="unfinished"></translation>
+        <translation>Βαθμονόμηση συχνότητας</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2996"/>
         <source>Slope:</source>
-        <translation type="unfinished"></translation>
+        <translation>Κλίση:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3009"/>
         <source> ppm</source>
-        <translation type="unfinished"></translation>
+        <translation> ppm</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3035"/>
         <source>Intercept:</source>
-        <translation type="unfinished"></translation>
+        <translation>Σημείο τομής:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3048"/>
         <source> Hz</source>
-        <translation type="unfinished"></translation>
+        <translation> Hz</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3085"/>
         <source>Working Frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>Συχνότητες εργασίας</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3106"/>
         <location filename="../Configuration.ui" line="3112"/>
         <source>Insert, delete, load, save, merge, or reset working frequencies.</source>
-        <translation type="unfinished"></translation>
+        <translation>Εισαγωγή, διαγραφή, φόρτωση, αποθήκευση, συγχώνευση ή επαναφορά συχνοτήτων εργασίας.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3109"/>
         <source>Working frequencies actions</source>
-        <translation type="unfinished"></translation>
+        <translation>Ενέργειες συχνοτήτων εργασίας</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3124"/>
         <location filename="../Configuration.ui" line="3222"/>
         <location filename="../Configuration.ui" line="3315"/>
         <source>Actions...</source>
-        <translation type="unfinished"></translation>
+        <translation>Ενέργειες...</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3155"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Right click to maintain the working frequencies list.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Δεξί κλικ για διαχείριση της λίστας συχνοτήτων εργασίας.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3183"/>
         <source>Station Information</source>
-        <translation type="unfinished"></translation>
+        <translation>Πληροφορίες σταθμού</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3204"/>
         <location filename="../Configuration.ui" line="3210"/>
         <source>Insert or delete station information rows.</source>
-        <translation type="unfinished"></translation>
+        <translation>Εισαγωγή ή διαγραφή γραμμών πληροφοριών σταθμού.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3207"/>
         <source>Station information actions</source>
-        <translation type="unfinished"></translation>
+        <translation>Ενέργειες πληροφοριών σταθμού</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3250"/>
         <source>Items may be edited.
 Right click for insert and delete options.</source>
-        <translation type="unfinished"></translation>
+        <translation>Τα στοιχεία μπορούν να επεξεργαστούν.
+Δεξί κλικ για επιλογές εισαγωγής και διαγραφής.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3298"/>
         <source>Colors</source>
-        <translation type="unfinished"></translation>
+        <translation>Χρώματα</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3304"/>
         <source>Decode Highlightling</source>
-        <translation type="unfinished"></translation>
+        <translation>Επισήμανση αποκωδικοποιήσεων</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3312"/>
         <source>Change colors, or restore the selected highlighting rule to its Default 1 colors and enabled state.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αλλαγή χρωμάτων ή επαναφορά του επιλεγμένου κανόνα επισήμανσης στα χρώματα και την κατάσταση ενεργοποίησης της Προεπιλογής 1.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3325"/>
         <source>Move the selected highlighting rule earlier in priority order.</source>
-        <translation type="unfinished"></translation>
+        <translation>Μετακίνηση του επιλεγμένου κανόνα επισήμανσης νωρίτερα στη σειρά προτεραιότητας.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3328"/>
         <source>Move Up</source>
-        <translation type="unfinished"></translation>
+        <translation>Μετακίνηση πάνω</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3335"/>
         <source>Move the selected highlighting rule later in priority order.</source>
-        <translation type="unfinished"></translation>
+        <translation>Μετακίνηση του επιλεγμένου κανόνα επισήμανσης αργότερα στη σειρά προτεραιότητας.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3338"/>
         <source>Move Down</source>
-        <translation type="unfinished"></translation>
+        <translation>Μετακίνηση κάτω</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3362"/>
         <source>Apply a predefined color scheme without changing enabled rules or priority.</source>
-        <translation type="unfinished"></translation>
+        <translation>Εφαρμογή ενός προκαθορισμένου χρωματικού σχήματος χωρίς αλλαγή των ενεργών κανόνων ή της προτεραιότητας.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3365"/>
         <source>Color presets...</source>
-        <translation type="unfinished"></translation>
+        <translation>Προκαθορισμένα χρώματα...</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3375"/>
         <source>Restore colors, enabled rules, and priority order to a complete default configuration.</source>
-        <translation type="unfinished"></translation>
+        <translation>Επαναφορά χρωμάτων, ενεργών κανόνων και σειράς προτεραιότητας σε πλήρη προεπιλεγμένη διαμόρφωση.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3378"/>
         <source>Reset highlighting...</source>
-        <translation type="unfinished"></translation>
+        <translation>Επαναφορά επισήμανσης...</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3418"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use the check boxes to enable or disable rules. Right-click a rule to change or unset its foreground or background color, or restore its Default 1 colors and enabled state. Drag rules to change their priority; higher rules have higher priority.&lt;/p&gt;&lt;p&gt;Each foreground or background color can be set or unset. An unset color is not assigned by that rule, allowing a lower-priority rule to supply it.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Χρησιμοποιήστε τα πλαίσια ελέγχου για ενεργοποίηση ή απενεργοποίηση κανόνων. Δεξί κλικ σε έναν κανόνα για αλλαγή ή κατάργηση του χρώματος κειμένου ή φόντου του, ή για επαναφορά των χρωμάτων και της κατάστασης ενεργοποίησης της Προεπιλογής 1. Σύρετε τους κανόνες για να αλλάξετε την προτεραιότητά τους· οι υψηλότεροι κανόνες έχουν μεγαλύτερη προτεραιότητα.&lt;/p&gt;&lt;p&gt;Κάθε χρώμα κειμένου ή φόντου μπορεί να οριστεί ή να καταργηθεί. Ένα μη ορισμένο χρώμα δεν αποδίδεται από τον κανόνα αυτό, επιτρέποντας σε έναν κανόνα χαμηλότερης προτεραιότητας να το δώσει.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3445"/>
         <source>Select additional ADIF files and folders to read for worked-before history. Source changes take effect when Settings is accepted with OK.</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλέξτε πρόσθετα αρχεία και φακέλους ADIF προς ανάγνωση για το ιστορικό «έχουν εργαστεί πριν». Οι αλλαγές πηγών ισχύουν όταν οι Ρυθμίσεις γίνουν αποδεκτές με OK.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3448"/>
@@ -21266,12 +21589,12 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3458"/>
         <source>Reload the writable ADIF log and saved supplemental history sources. Pending source changes take effect after Settings OK.</source>
-        <translation type="unfinished"></translation>
+        <translation>Επαναφόρτωση του εγγράψιμου log ADIF και των αποθηκευμένων συμπληρωματικών πηγών ιστορικού. Οι εκκρεμείς αλλαγές πηγών ισχύουν μετά το OK στις Ρυθμίσεις.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3461"/>
         <source>Rescan ADIF Log</source>
-        <translation type="unfinished"></translation>
+        <translation>Επανασάρωση log ADIF</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3486"/>
@@ -21281,258 +21604,258 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3498"/>
         <source>Check to for grid highlighting to only apply to unworked grid fields</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλέξτε το ώστε η επισήμανση τετραγώνων να ισχύει μόνο για πεδία τετραγώνων που δεν έχουν εργαστεί</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3501"/>
         <source>Only grid Fields sought</source>
-        <translation type="unfinished"></translation>
+        <translation>Ζητούνται μόνο πεδία τετραγώνων</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3524"/>
         <source>Include extra WAE entities</source>
-        <translation type="unfinished"></translation>
+        <translation>Συμπερίληψη επιπλέον οντοτήτων WAE</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3531"/>
         <source>Highlight also messages with 73 or RR73</source>
-        <translation type="unfinished"></translation>
+        <translation>Επισήμανση και των μηνυμάτων με 73 ή RR73</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3538"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to indicate new DXCC entities, grid squares, and callsigns per mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Επιλέξτε το για ένδειξη νέων οντοτήτων DXCC, τετραγώνων και σημάτων κλήσης ανά λειτουργία.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3541"/>
         <source>Highlight by Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Επισήμανση ανά λειτουργία</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3548"/>
         <location filename="../Configuration.ui" line="3568"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Highlight callsigns, grids, prefixes, or directional CQ calls with orange background color. Separate callsigns, grids, and directional calls with commas; spaces after commas are allowed. Include a trailing comma after each callsign or grid, and end each prefix with a semicolon. A leading comma is not required, and a single directional call needs no comma. Wildcards (*) are allowed after single-character prefixes to match compound-prefix entities too (e.g. ;K*;); without the wildcard, a single-character prefix only matches calls whose 2nd character is a digit. To exclude a 2- or 3-character prefix even when a wildcard would otherwise match it, place an exclamation mark before and after it (e.g. ;K*;!KH6!KL!KP!).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Επισήμανση σημάτων κλήσης, τετραγώνων, προθεμάτων ή κατευθυντικών κλήσεων CQ με πορτοκαλί φόντο. Διαχωρίστε σήματα κλήσης, τετράγωνα και κατευθυντικές κλήσεις με κόμματα· επιτρέπονται κενά μετά τα κόμματα. Βάλτε κόμμα μετά από κάθε σήμα κλήσης ή τετράγωνο και τελειώστε κάθε πρόθεμα με ερωτηματικό (;). Δεν απαιτείται αρχικό κόμμα, και μία μεμονωμένη κατευθυντική κλήση δεν χρειάζεται κόμμα. Επιτρέπονται χαρακτήρες μπαλαντέρ (*) μετά από προθέματα ενός χαρακτήρα ώστε να ταιριάζουν και οντότητες με σύνθετο πρόθεμα (π.χ. ;K*;)· χωρίς μπαλαντέρ, ένα πρόθεμα ενός χαρακτήρα ταιριάζει μόνο σε σήματα κλήσης των οποίων ο 2ος χαρακτήρας είναι ψηφίο. Για να εξαιρέσετε ένα πρόθεμα 2 ή 3 χαρακτήρων ακόμη κι όταν θα ταίριαζε με μπαλαντέρ, βάλτε ένα θαυμαστικό πριν και μετά από αυτό (π.χ. ;K*;!KH6!KL!KP!).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3551"/>
         <source>Highlight orange:</source>
-        <translation type="unfinished"></translation>
+        <translation>Επισήμανση πορτοκαλί:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3558"/>
         <location filename="../Configuration.ui" line="3575"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Highlight callsigns, grids, prefixes, or directional CQ calls with blue background color. Separate callsigns, grids, and directional calls with commas; spaces after commas are allowed. Include a trailing comma after each callsign or grid, and end each prefix with a semicolon. A leading comma is not required, and a single directional call needs no comma. Wildcards (*) are allowed after single-character prefixes to match compound-prefix entities too (e.g. ;K*;); without the wildcard, a single-character prefix only matches calls whose 2nd character is a digit. To exclude a 2- or 3-character prefix even when a wildcard would otherwise match it, place an exclamation mark before and after it (e.g. ;K*;!KH6!KL!KP!).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Επισήμανση σημάτων κλήσης, τετραγώνων, προθεμάτων ή κατευθυντικών κλήσεων CQ με μπλε φόντο. Διαχωρίστε σήματα κλήσης, τετράγωνα και κατευθυντικές κλήσεις με κόμματα· επιτρέπονται κενά μετά τα κόμματα. Βάλτε κόμμα μετά από κάθε σήμα κλήσης ή τετράγωνο και τελειώστε κάθε πρόθεμα με ερωτηματικό (;). Δεν απαιτείται αρχικό κόμμα, και μία μεμονωμένη κατευθυντική κλήση δεν χρειάζεται κόμμα. Επιτρέπονται χαρακτήρες μπαλαντέρ (*) μετά από προθέματα ενός χαρακτήρα ώστε να ταιριάζουν και οντότητες με σύνθετο πρόθεμα (π.χ. ;K*;)· χωρίς μπαλαντέρ, ένα πρόθεμα ενός χαρακτήρα ταιριάζει μόνο σε σήματα κλήσης των οποίων ο 2ος χαρακτήρας είναι ψηφίο. Για να εξαιρέσετε ένα πρόθεμα 2 ή 3 χαρακτήρων ακόμη κι όταν θα ταίριαζε με μπαλαντέρ, βάλτε ένα θαυμαστικό πριν και μετά από αυτό (π.χ. ;K*;!KH6!KL!KP!).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3561"/>
         <source>Highlight blue:</source>
-        <translation type="unfinished"></translation>
+        <translation>Επισήμανση μπλε:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3587"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Controls for Logbook of the World user lookup.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ρυθμίσεις αναζήτησης χρηστών του Logbook of the World.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3590"/>
         <source>Logbook of the World User Validation</source>
-        <translation type="unfinished"></translation>
+        <translation>Επαλήθευση χρηστών Logbook of the World</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3596"/>
         <source>Users CSV file URL:</source>
-        <translation type="unfinished"></translation>
+        <translation>URL αρχείου CSV χρηστών:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3608"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;URL of the ARRL LotW user&apos;s last upload dates and times data file which is used to highlight decodes from stations that are known to upload their log file to LotW.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;URL του αρχείου δεδομένων ARRL με τις ημερομηνίες και ώρες της τελευταίας αποστολής των χρηστών LoTW, που χρησιμοποιείται για την επισήμανση αποκωδικοποιήσεων από σταθμούς που είναι γνωστό ότι ανεβάζουν το log τους στο LoTW.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3611"/>
         <source>LotW users CSV URL</source>
-        <translation type="unfinished"></translation>
+        <translation>URL του CSV χρηστών LoTW</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3614"/>
         <source>http://lotw.arrl.org/lotw-user-activity.csv</source>
-        <translation type="unfinished"></translation>
+        <translation>http://lotw.arrl.org/lotw-user-activity.csv</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3621"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Push this button to fetch the latest LotW user&apos;s upload date and time data file.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Πατήστε αυτό το κουμπί για λήψη του πιο πρόσφατου αρχείου με τις ημερομηνίες και ώρες αποστολής των χρηστών LoTW.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3624"/>
         <source>Fetch Now</source>
-        <translation type="unfinished"></translation>
+        <translation>Λήψη τώρα</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3635"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Adjust this spin box to set the age threshold of LotW user&apos;s last upload date that is accepted as a current LotW user.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ρυθμίστε αυτό το πεδίο για να ορίσετε το όριο ηλικίας της τελευταίας ημερομηνίας αποστολής ενός χρήστη LoTW ώστε να θεωρείται ενεργός χρήστης LoTW.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3638"/>
         <source>Days since last upload</source>
-        <translation type="unfinished"></translation>
+        <translation>Ημέρες από την τελευταία αποστολή</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3641"/>
         <source> days</source>
-        <translation type="unfinished"></translation>
+        <translation> ημέρες</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3685"/>
         <source>Age of last upload less than:</source>
-        <translation type="unfinished"></translation>
+        <translation>Ηλικία τελευταίας αποστολής μικρότερη από:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3711"/>
         <source>CTY File Download</source>
-        <translation type="unfinished"></translation>
+        <translation>Λήψη αρχείου CTY</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3717"/>
         <source>CTY File Version: </source>
-        <translation type="unfinished"></translation>
+        <translation>Έκδοση αρχείου CTY: </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3724"/>
         <source>Download Latest CTY.dat</source>
-        <translation type="unfinished"></translation>
+        <translation>Λήψη του πιο πρόσφατου CTY.dat</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3734"/>
         <source>CALL3 File Download</source>
-        <translation type="unfinished"></translation>
+        <translation>Λήψη αρχείου CALL3</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3740"/>
         <source>CALL3 File Version:</source>
-        <translation type="unfinished"></translation>
+        <translation>Έκδοση αρχείου CALL3:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3747"/>
         <source>Dowload latest CALL3.TXT file.</source>
-        <translation type="unfinished"></translation>
+        <translation>Λήψη του πιο πρόσφατου αρχείου CALL3.TXT.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3750"/>
         <source>Download CALL3.TXT for terrestrial use</source>
-        <translation type="unfinished"></translation>
+        <translation>Λήψη CALL3.TXT για επίγεια χρήση</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3757"/>
         <source>Dowload latest CALL3.TXT file for EME. This version is suitable for JT65 Deep Search.</source>
-        <translation type="unfinished"></translation>
+        <translation>Λήψη του πιο πρόσφατου αρχείου CALL3.TXT για EME. Αυτή η έκδοση είναι κατάλληλη για το JT65 Deep Search.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3760"/>
         <source>Download CALL3.TXT for EME</source>
-        <translation type="unfinished"></translation>
+        <translation>Λήψη CALL3.TXT για EME</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3771"/>
         <source>Advanced</source>
-        <translation type="unfinished"></translation>
+        <translation>Για προχωρημένους</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3777"/>
         <source>Best S+P</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3783"/>
         <source>New DXCC entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Νέα οντότητα DXCC</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3790"/>
         <source>Callsign not worked on this band</source>
-        <translation type="unfinished"></translation>
+        <translation>Σήμα κλήσης που δεν έχει εργαστεί σε αυτή τη μπάντα</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3797"/>
         <source>New DXCC entities have priority. Highlight colors, enabled rules, and rule order do not affect selection.</source>
-        <translation type="unfinished"></translation>
+        <translation>Οι νέες οντότητες DXCC έχουν προτεραιότητα. Τα χρώματα επισήμανσης, οι ενεργοί κανόνες και η σειρά των κανόνων δεν επηρεάζουν την επιλογή.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3807"/>
         <source>Worked-before matching follows &apos;Highlight by Mode&apos; and &apos;Include extra WAE entities&apos; on Colors.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η αντιστοίχιση «έχουν εργαστεί πριν» ακολουθεί τα 'Επισήμανση ανά λειτουργία' και 'Συμπερίληψη επιπλέον οντοτήτων WAE' στα Χρώματα.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3832"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Upload logged QSOs to Cloudlog or Wavelog.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Αποστολή των καταγεγραμμένων QSO στο Cloudlog ή Wavelog.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3835"/>
         <source>Cloudlog or Wavelog</source>
-        <translation type="unfinished"></translation>
+        <translation>Cloudlog ή Wavelog</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3841"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Upload logged QSOs to Cloudlog or Wavelog. Disable this if WaveLogGate already uploads these contacts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Αποστολή των καταγεγραμμένων QSO στο Cloudlog ή Wavelog. Απενεργοποιήστε το αν το WaveLogGate ήδη αποστέλλει αυτές τις επαφές.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3844"/>
         <location filename="../Configuration.ui" line="3847"/>
         <source>Upload QSOs to Cloudlog or Wavelog</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποστολή QSO στο Cloudlog ή Wavelog</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3856"/>
         <location filename="../Configuration.ui" line="3936"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;API URL for Cloudlog or Wavelog.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;URL του API για Cloudlog ή Wavelog.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3859"/>
         <source>API URL: </source>
-        <translation type="unfinished"></translation>
+        <translation>URL API: </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3869"/>
         <location filename="../Configuration.ui" line="3926"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Your API key.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Το κλειδί API σας.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3872"/>
         <source>API Key: </source>
-        <translation type="unfinished"></translation>
+        <translation>Κλειδί API: </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3882"/>
         <location filename="../Configuration.ui" line="3913"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Your Cloudlog or Wavelog station profile.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Το προφίλ σταθμού σας στο Cloudlog ή Wavelog.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3885"/>
         <source>Station profile: </source>
-        <translation type="unfinished"></translation>
+        <translation>Προφίλ σταθμού: </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3943"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check the Cloudlog or Wavelog connection, API key, station profile, and upload path where safe.&lt;/p&gt;&lt;p&gt;The button will turn green if the connection can upload QSOs, orange if the key is valid but read-only, and red if the configuration is unusable.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Έλεγχος της σύνδεσης Cloudlog ή Wavelog, του κλειδιού API, του προφίλ σταθμού και της διαδρομής αποστολής όπου είναι ασφαλές.&lt;/p&gt;&lt;p&gt;Το κουμπί θα γίνει πράσινο αν η σύνδεση μπορεί να αποστέλλει QSO, πορτοκαλί αν το κλειδί είναι έγκυρο αλλά μόνο για ανάγνωση και κόκκινο αν η διαμόρφωση δεν είναι χρησιμοποιήσιμη.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3946"/>
         <source>Check Connection</source>
-        <translation type="unfinished"></translation>
+        <translation>Έλεγχος σύνδεσης</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3953"/>
         <source>Send live frequency and mode changes to Cloudlog or Wavelog. Wavelog API v2 tokens also need the radio:write scope. Enable only one live-status publisher per radio. Disable this if WaveLogGate already reports this radio.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποστολή των αλλαγών συχνότητας και λειτουργίας σε πραγματικό χρόνο στο Cloudlog ή Wavelog. Τα token API v2 του Wavelog χρειάζονται επίσης το δικαίωμα radio:write. Ενεργοποιήστε μόνο έναν δημοσιευτή κατάστασης σε πραγματικό χρόνο ανά πομποδέκτη. Απενεργοποιήστε το αν το WaveLogGate ήδη αναφέρει αυτόν τον πομποδέκτη.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3956"/>
@@ -21552,7 +21875,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3976"/>
         <source>Name identifying this WSJT-X radio in Cloudlog or Wavelog. Use a different name for each running instance.</source>
-        <translation type="unfinished"></translation>
+        <translation>Όνομα που αναγνωρίζει αυτόν τον πομποδέκτη του WSJT-X στο Cloudlog ή Wavelog. Χρησιμοποιήστε διαφορετικό όνομα για κάθε παρουσία που τρέχει.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3982"/>
@@ -21562,713 +21885,714 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3994"/>
         <source>Miscellaneous</source>
-        <translation type="unfinished"></translation>
+        <translation>Διάφορα</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4000"/>
         <source>Degrade S/N of .wav file: </source>
-        <translation type="unfinished"></translation>
+        <translation>Υποβάθμιση S/N του αρχείου .wav: </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4010"/>
         <location filename="../Configuration.ui" line="4036"/>
         <source>For offline sensitivity tests</source>
-        <translation type="unfinished"></translation>
+        <translation>Για δοκιμές ευαισθησίας εκτός σύνδεσης</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4026"/>
         <source>Receiver bandwidth:</source>
-        <translation type="unfinished"></translation>
+        <translation>Εύρος ζώνης δέκτη:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4039"/>
         <source>  Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>  Hz</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4055"/>
         <source>Tx delay:</source>
-        <translation type="unfinished"></translation>
+        <translation>Καθυστέρηση Tx:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4065"/>
         <source>Minimum delay between assertion of PTT and start of Tx audio.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ελάχιστη καθυστέρηση μεταξύ ενεργοποίησης του PTT και έναρξης του ήχου Tx.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4068"/>
         <source>  s</source>
-        <translation type="unfinished"></translation>
+        <translation>  s</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4093"/>
         <location filename="../Configuration.ui" line="4096"/>
         <source>Tone spacing</source>
-        <translation type="unfinished"></translation>
+        <translation>Απόσταση τόνων</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4102"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Generate Tx audio with twice the normal tone spacing.  Intended for special LF/MF transmitters that use a divide-by-2 before generating RF.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Δημιουργία ήχου Tx με διπλάσια την κανονική απόσταση τόνων.  Προορίζεται για ειδικούς πομπούς LF/MF που χρησιμοποιούν διαίρεση με 2 πριν από τη δημιουργία RF.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4105"/>
         <source>2x tone spacing</source>
-        <translation type="unfinished"></translation>
+        <translation>Διπλή απόσταση τόνων</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4108"/>
         <source>x 2</source>
-        <translation type="unfinished"></translation>
+        <translation>x 2</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4118"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Generate Tx audio with four times the normal tone spacing. Intended for special LF/MF transmitters that use a divide-by-4 before generating RF.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Δημιουργία ήχου Tx με τετραπλάσια την κανονική απόσταση τόνων. Προορίζεται για ειδικούς πομπούς LF/MF που χρησιμοποιούν διαίρεση με 4 πριν από τη δημιουργία RF.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4121"/>
         <source>4x tone spacing</source>
-        <translation type="unfinished"></translation>
+        <translation>Τετραπλή απόσταση τόνων</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4124"/>
         <source>x 4 </source>
-        <translation type="unfinished"></translation>
+        <translation>x 4 </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4140"/>
         <location filename="../Configuration.ui" line="4143"/>
         <source>Waterfall spectra</source>
-        <translation type="unfinished"></translation>
+        <translation>Φάσματα καταρράκτη</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4149"/>
         <source>Low sidelobes</source>
-        <translation type="unfinished"></translation>
+        <translation>Χαμηλοί πλευρικοί λοβοί</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4159"/>
         <source>Most sensitive</source>
-        <translation type="unfinished"></translation>
+        <translation>Πιο ευαίσθητο</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4172"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;User-selectable parameters for JT65 VHF/UHF/Microwave decoding.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Παράμετροι επιλέξιμες από τον χρήστη για την αποκωδικοποίηση JT65 σε VHF/UHF/μικροκύματα.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4175"/>
         <source>JT65 VHF/UHF/Microwave decoding parameters</source>
-        <translation type="unfinished"></translation>
+        <translation>Παράμετροι αποκωδικοποίησης JT65 σε VHF/UHF/μικροκύματα</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4181"/>
         <source>Random erasure patterns:</source>
-        <translation type="unfinished"></translation>
+        <translation>Τυχαία μοτίβα διαγραφής:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4191"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maximum number of erasure patterns for stochastic soft-decision Reed Solomon decoder is 10^(n/2).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ο μέγιστος αριθμός μοτίβων διαγραφής για τον στοχαστικό αποκωδικοποιητή Reed Solomon ήπιας απόφασης είναι 10^(n/2).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4207"/>
         <source>Aggressive decoding level:</source>
-        <translation type="unfinished"></translation>
+        <translation>Επίπεδο επιθετικής αποκωδικοποίησης:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4217"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Higher levels will increase the probability of decoding, but will also increase probability of a false decode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Υψηλότερα επίπεδα αυξάνουν την πιθανότητα αποκωδικοποίησης, αλλά αυξάνουν και την πιθανότητα ψευδούς αποκωδικοποίησης.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4227"/>
         <source>Two-pass decoding</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποκωδικοποίηση δύο περασμάτων</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4252"/>
         <location filename="../Configuration.ui" line="4261"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Upload logged QSOs to eqsl.cc.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Αποστολή των καταγεγραμμένων QSO στο eqsl.cc.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4255"/>
         <source>eQSL.cc</source>
-        <translation type="unfinished"></translation>
+        <translation>eQSL.cc</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4264"/>
         <location filename="../Configuration.ui" line="4267"/>
         <source>Upload QSOs to eQSL.cc</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποστολή QSO στο eQSL.cc</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4276"/>
         <location filename="../Configuration.ui" line="4332"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Your username.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Το όνομα χρήστη σας.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4279"/>
         <source>Username:</source>
-        <translation type="unfinished"></translation>
+        <translation>Όνομα χρήστη:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4289"/>
         <location filename="../Configuration.ui" line="4322"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Your logon password.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ο κωδικός πρόσβασής σας.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4292"/>
         <source>Password:</source>
-        <translation type="unfinished"></translation>
+        <translation>Κωδικός πρόσβασης:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4302"/>
         <location filename="../Configuration.ui" line="4315"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Your QTH nickname, if you have more than one QTH.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Το ψευδώνυμο του QTH σας, αν έχετε περισσότερα από ένα QTH.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4305"/>
         <source>QTH:</source>
-        <translation type="unfinished"></translation>
+        <translation>QTH:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4344"/>
         <source>Special operating activity</source>
-        <translation type="unfinished"></translation>
+        <translation>Ειδική δραστηριότητα λειτουργίας</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4350"/>
         <location filename="../Configuration.ui" line="4353"/>
         <source>Enable special operating activity</source>
-        <translation type="unfinished"></translation>
+        <translation>Ενεργοποίηση ειδικής δραστηριότητας λειτουργίας</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4360"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;FT8 DXpedition mode:  Fox (DXpedition) operator.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Λειτουργία FT8 DXpedition:  χειριστής Fox (DXpedition).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4363"/>
         <location filename="../Configuration.ui" line="4366"/>
         <source>Fox</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4379"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this box to transmit (Fox) or receive (Hound) the SuperFox waveform.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Επιλέξτε αυτό το πλαίσιο για να εκπέμπετε (Fox) ή να λαμβάνετε (Hound) την κυματομορφή SuperFox.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4382"/>
         <source>SuperFox mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Λειτουργία SuperFox</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4391"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;FT8 DXpedition mode:  Hound operator calling the DX.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Λειτουργία FT8 DXpedition:  χειριστής Hound που καλεί τον DX.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4394"/>
         <location filename="../Configuration.ui" line="4397"/>
         <source>Hound</source>
-        <translation type="unfinished"></translation>
+        <translation>Hound</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4430"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Click to enable OTP method of Fox verification. Requires internet.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Κάντε κλικ για ενεργοποίηση της μεθόδου επαλήθευσης Fox με OTP. Απαιτεί internet.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4433"/>
         <source>Enable OTP verification</source>
-        <translation type="unfinished"></translation>
+        <translation>Ενεργοποίηση επαλήθευσης OTP</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4436"/>
         <source>OTP</source>
-        <translation type="unfinished"></translation>
+        <translation>OTP</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4462"/>
         <location filename="../Configuration.ui" line="4475"/>
         <source>OTP key</source>
-        <translation type="unfinished"></translation>
+        <translation>Κλειδί OTP</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4465"/>
         <source>Key:</source>
-        <translation type="unfinished"></translation>
+        <translation>Κλειδί:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4484"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Fox&apos;s key to generate OTP Codes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Κλειδί του Fox για τη δημιουργία κωδικών OTP.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4487"/>
         <source>M2ZUU5CW6EVOY2HU</source>
-        <translation type="unfinished"></translation>
+        <translation>M2ZUU5CW6EVOY2HU</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4510"/>
         <location filename="../Configuration.ui" line="4523"/>
         <source>OTP interval</source>
-        <translation type="unfinished"></translation>
+        <translation>Διάστημα OTP</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4513"/>
         <source>Interval</source>
-        <translation type="unfinished"></translation>
+        <translation>Διάστημα</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4526"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Interval at which the OTP messages are sent. Select 1 to sign every message.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Διάστημα αποστολής των μηνυμάτων OTP. Επιλέξτε 1 για υπογραφή κάθε μηνύματος.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4559"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Show OTP messages in the Band Activity window.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Εμφάνιση των μηνυμάτων OTP στο παράθυρο Δραστηριότητα μπάντας.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4562"/>
         <source>Show OTP messages</source>
-        <translation type="unfinished"></translation>
+        <translation>Εμφάνιση μηνυμάτων OTP</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4588"/>
         <location filename="../Configuration.ui" line="4617"/>
         <source>OTP URL</source>
-        <translation type="unfinished"></translation>
+        <translation>URL OTP</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4591"/>
         <source>OTP URL:</source>
-        <translation type="unfinished"></translation>
+        <translation>URL OTP:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4626"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;URL used to verify OTP codes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;URL που χρησιμοποιείται για την επαλήθευση των κωδικών OTP.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4629"/>
         <source>https://www.9dx.cc</source>
-        <translation type="unfinished"></translation>
+        <translation>https://www.9dx.cc</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4644"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;North American VHF/UHF/Microwave contests and others in which a 4-character grid locator is the required exchange.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Βορειοαμερικανικά contest VHF/UHF/μικροκυμάτων και άλλα στα οποία η απαιτούμενη ανταλλαγή είναι locator 4 χαρακτήρων.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4647"/>
         <source>NA VHF Contest</source>
-        <translation type="unfinished"></translation>
+        <translation>NA VHF Contest</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4650"/>
         <source>NA VHF</source>
-        <translation type="unfinished"></translation>
+        <translation>NA VHF</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4660"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle the NCCC Sprint FT4 short message protocol On/Off.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ενεργοποίηση/απενεργοποίηση του πρωτοκόλλου σύντομων μηνυμάτων NCCC Sprint FT4.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4663"/>
         <source>NCCC Sprint</source>
-        <translation type="unfinished"></translation>
+        <translation>NCCC Sprint</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4672"/>
         <location filename="../Configuration.ui" line="4725"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ARRL Field Day exchange: number of transmitters, Class, and ARRL/RAC section or &amp;quot;DX&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ανταλλαγή ARRL Field Day: αριθμός πομπών, κατηγορία και τμήμα ARRL/RAC ή &amp;quot;DX&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4675"/>
         <location filename="../Configuration.ui" line="4678"/>
         <source>ARRL Field Day</source>
-        <translation type="unfinished"></translation>
+        <translation>ARRL Field Day</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4703"/>
         <location filename="../Configuration.ui" line="4716"/>
         <source>Field Day exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>Ανταλλαγή Field Day</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4706"/>
         <source>FD Exch:</source>
-        <translation type="unfinished"></translation>
+        <translation>Ανταλλ. FD:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4728"/>
         <source>6A SNJ</source>
-        <translation type="unfinished"></translation>
+        <translation>6A SNJ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4748"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;European VHF+ contests requiring a signal report, serial number, and 6-character locator.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ευρωπαϊκά contest VHF+ που απαιτούν αναφορά σήματος, αύξοντα αριθμό και locator 6 χαρακτήρων.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4751"/>
         <location filename="../Configuration.ui" line="4754"/>
         <source>EU VHF Contest</source>
-        <translation type="unfinished"></translation>
+        <translation>EU VHF Contest</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4766"/>
         <location filename="../Configuration.ui" line="4819"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;FT Roundup and similar contests. Exchange is US state, Canadian province, or &amp;quot;DX&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;FT Roundup και παρόμοια contest. Η ανταλλαγή είναι πολιτεία ΗΠΑ, επαρχία Καναδά ή &amp;quot;DX&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4769"/>
         <location filename="../Configuration.ui" line="4772"/>
         <source>FT Roundup messages</source>
-        <translation type="unfinished"></translation>
+        <translation>Μηνύματα FT Roundup</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4797"/>
         <location filename="../Configuration.ui" line="4810"/>
         <source>FT Roundup exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>Ανταλλαγή FT Roundup</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4800"/>
         <source>FT RU Exch:</source>
-        <translation type="unfinished"></translation>
+        <translation>Ανταλλ. FT RU:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4822"/>
         <source>NJ</source>
-        <translation type="unfinished"></translation>
+        <translation>NJ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4842"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;World-Wide Digi-mode contest&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;World-Wide Digi-mode contest&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4845"/>
         <location filename="../Configuration.ui" line="4848"/>
         <source>WW Digi Contest</source>
-        <translation type="unfinished"></translation>
+        <translation>WW Digi Contest</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4858"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ARRL International Digital Contest&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ARRL International Digital Contest&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4861"/>
         <source>ARRL Digi Contest</source>
-        <translation type="unfinished"></translation>
+        <translation>ARRL Digi Contest</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4877"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Exchange 4-character locator instead of signal report.  Provides q3-level sensitivities for the DX operator.  Especially useful for 6m EME DXpeditions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ανταλλαγή locator 4 χαρακτήρων αντί για αναφορά σήματος.  Παρέχει ευαισθησίες επιπέδου q3 στον χειριστή DX.  Ιδιαίτερα χρήσιμο για DXpeditions EME στα 6m.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4880"/>
         <source>Q65 Pileup</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65 Pileup</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4892"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Call CQ with an individual contest name instead of TEST, RU, or WW (for example CQ PACC).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;
 </source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Κλήση CQ με το συγκεκριμένο όνομα του contest αντί για TEST, RU ή WW (για παράδειγμα CQ PACC).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;
+</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4896"/>
         <source>CQ with individual contest name</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ με συγκεκριμένο όνομα contest</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4918"/>
         <location filename="../Configuration.ui" line="4931"/>
         <source>Contest name</source>
-        <translation type="unfinished"></translation>
+        <translation>Όνομα contest</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4921"/>
         <source>Contest name:</source>
-        <translation type="unfinished"></translation>
+        <translation>Όνομα contest:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4977"/>
         <source>Alerts</source>
-        <translation type="unfinished"></translation>
+        <translation>Ειδοποιήσεις</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4983"/>
         <source>Ensure that you have made meaningful settings on the Colors tab, so that you see which message triggered the alert.</source>
-        <translation type="unfinished"></translation>
+        <translation>Βεβαιωθείτε ότι έχετε κάνει λογικές ρυθμίσεις στην καρτέλα Χρώματα, ώστε να βλέπετε ποιο μήνυμα προκάλεσε την ειδοποίηση.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5006"/>
         <source>NOTES</source>
-        <translation type="unfinished"></translation>
+        <translation>ΣΗΜΕΙΩΣΕΙΣ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5013"/>
         <source>Ensure that your rig is NOT connected via &quot;Default Device&quot;.</source>
-        <translation type="unfinished"></translation>
+        <translation>Βεβαιωθείτε ότι ο πομποδέκτης σας ΔΕΝ είναι συνδεδεμένος μέσω της "Προεπιλεγμένης συσκευής".</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5020"/>
         <source>Audio Alerts will be played on the default audio device (usually the loudspeaker of your PC).</source>
-        <translation type="unfinished"></translation>
+        <translation>Οι ηχητικές ειδοποιήσεις θα αναπαράγονται στην προεπιλεγμένη συσκευή ήχου (συνήθως το ηχείο του Η/Υ σας).</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5059"/>
         <source>&quot;Wanted callsigns, grids, prefixes and directional calls&quot; uses the entries from &quot;Highlight orange&quot; and &quot;Highlight blue&quot;.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το "Ζητούμενα σήματα κλήσης, τετράγωνα, προθέματα και κατευθυντικές κλήσεις" χρησιμοποιεί τις καταχωρίσεις από τα "Επισήμανση πορτοκαλί" και "Επισήμανση μπλε".</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5066"/>
         <source>This requirement is fulfilled when your rig is connected via USB audio.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η απαίτηση αυτή ικανοποιείται όταν ο πομποδέκτης σας είναι συνδεδεμένος μέσω ήχου USB.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5079"/>
         <source>Audio Alerts</source>
-        <translation type="unfinished"></translation>
+        <translation>Ηχητικές ειδοποιήσεις</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5100"/>
         <location filename="../Configuration.ui" line="5103"/>
         <source>New Continent</source>
-        <translation type="unfinished"></translation>
+        <translation>Νέα ήπειρος</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5110"/>
         <source>My Call in message</source>
-        <translation type="unfinished"></translation>
+        <translation>Το σήμα μου στο μήνυμα</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5113"/>
         <source>My Call</source>
-        <translation type="unfinished"></translation>
+        <translation>My Call</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5120"/>
         <location filename="../Configuration.ui" line="5123"/>
         <source>New CQ Zone</source>
-        <translation type="unfinished"></translation>
+        <translation>Νέα ζώνη CQ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5130"/>
         <source>Message received</source>
-        <translation type="unfinished"></translation>
+        <translation>Λήφθηκε μήνυμα</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5137"/>
         <location filename="../Configuration.ui" line="5140"/>
         <source>DX Call or DX Grid in message</source>
-        <translation type="unfinished"></translation>
+        <translation>DX Call ή DX Grid στο μήνυμα</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5147"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Wanted callsigns, grids, prefixes and directional calls. This alert category uses the entries from &amp;quot;Highlight orange&amp;quot; and &amp;quot;Highlight blue&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ζητούμενα σήματα κλήσης, τετράγωνα, προθέματα και κατευθυντικές κλήσεις. Αυτή η κατηγορία ειδοποιήσεων χρησιμοποιεί τις καταχωρίσεις από τα &amp;quot;Επισήμανση πορτοκαλί&amp;quot; και &amp;quot;Επισήμανση μπλε&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5150"/>
         <source>Wanted callsigns, grids, prefixes and directional calls</source>
-        <translation type="unfinished"></translation>
+        <translation>Ζητούμενα σήματα κλήσης, τετράγωνα, προθέματα και κατευθυντικές κλήσεις</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5157"/>
         <location filename="../Configuration.ui" line="5160"/>
         <source>New DXCC on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Νέο DXCC στη μπάντα</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5167"/>
         <location filename="../Configuration.ui" line="5170"/>
         <source>New Continent on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Νέα ήπειρος στη μπάντα</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5177"/>
         <location filename="../Configuration.ui" line="5180"/>
         <source>New Grid on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Νέο τετράγωνο στη μπάντα</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5187"/>
         <location filename="../Configuration.ui" line="5190"/>
         <source>New Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Νέο τετράγωνο</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5197"/>
         <location filename="../Configuration.ui" line="5200"/>
         <source>New DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>Νέο DXCC</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5207"/>
         <location filename="../Configuration.ui" line="5210"/>
         <source>New ITU Zone</source>
-        <translation type="unfinished"></translation>
+        <translation>Νέα ζώνη ITU</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5224"/>
         <location filename="../Configuration.ui" line="5227"/>
         <source>New ITU Zone on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Νέα ζώνη ITU στη μπάντα</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5234"/>
         <location filename="../Configuration.ui" line="5237"/>
         <source>New CQ Zone on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Νέα ζώνη CQ στη μπάντα</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5244"/>
         <location filename="../Configuration.ui" line="5247"/>
         <source>CQ in message</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ στο μήνυμα</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5257"/>
         <source>IMPORTANT </source>
-        <translation type="unfinished"></translation>
+        <translation>ΣΗΜΑΝΤΙΚΟ </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5266"/>
         <source>Voices:</source>
-        <translation type="unfinished"></translation>
+        <translation>Φωνές:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5283"/>
         <source>default</source>
-        <translation type="unfinished"></translation>
+        <translation>προεπιλογή</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5304"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Test the alert sounds.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Δοκιμή των ήχων ειδοποίησης.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5307"/>
         <source>Test</source>
-        <translation type="unfinished"></translation>
+        <translation>Δοκιμή</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5329"/>
         <source>Use of this feature requires that your computer is equipped with two sound cards.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η χρήση αυτής της δυνατότητας απαιτεί ο υπολογιστής σας να διαθέτει δύο κάρτες ήχου.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5336"/>
         <source>Alert categories above the line require to have the box &quot;Show DXCC, grid, and worked-before status&quot; on the General tab checked.</source>
-        <translation type="unfinished"></translation>
+        <translation>Οι κατηγορίες ειδοποιήσεων πάνω από τη γραμμή απαιτούν να είναι επιλεγμένο το πλαίσιο "Εμφάνιση DXCC, τετραγώνου και κατάστασης «έχουν εργαστεί πριν»" στην καρτέλα Γενικά.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5370"/>
         <source>Toggle Audio Alerts on/off. Alerts will be played on &quot;DefaultAudioDevice&quot;. DON&apos;T ENABLE AUDIO ALERTS WHEN YOUR RIG IS CONNECTED VIA THIS SOUNDCARD !!!</source>
-        <translation type="unfinished"></translation>
+        <translation>Ενεργοποίηση/απενεργοποίηση ηχητικών ειδοποιήσεων. Οι ειδοποιήσεις θα αναπαράγονται στη "DefaultAudioDevice". ΜΗΝ ΕΝΕΡΓΟΠΟΙΕΙΤΕ ΤΙΣ ΗΧΗΤΙΚΕΣ ΕΙΔΟΠΟΙΗΣΕΙΣ ΟΤΑΝ Ο ΠΟΜΠΟΔΕΚΤΗΣ ΣΑΣ ΕΙΝΑΙ ΣΥΝΔΕΔΕΜΕΝΟΣ ΜΕΣΩ ΑΥΤΗΣ ΤΗΣ ΚΑΡΤΑΣ ΗΧΟΥ !!!</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5385"/>
         <source>Enable Audio Alerts</source>
-        <translation type="unfinished"></translation>
+        <translation>Ενεργοποίηση ηχητικών ειδοποιήσεων</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5411"/>
         <source>Filters</source>
-        <translation type="unfinished"></translation>
+        <translation>Φίλτρα</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5440"/>
         <source>Territories 1-4 for the Hide checkboxes in the View menu</source>
-        <translation type="unfinished"></translation>
+        <translation>Περιοχές 1-4 για τα πλαίσια Απόκρυψης στο μενού Προβολή</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5447"/>
         <source>Blacklist</source>
-        <translation type="unfinished"></translation>
+        <translation>Μαύρη λίστα</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5466"/>
         <source>Filters for the Band Activity window</source>
-        <translation type="unfinished"></translation>
+        <translation>Φίλτρα για το παράθυρο Δραστηριότητα μπάντας</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5504"/>
         <source>Hide messages containing the following callsigns or keywords:</source>
-        <translation type="unfinished"></translation>
+        <translation>Απόκρυψη μηνυμάτων που περιέχουν τα παρακάτω σήματα κλήσης ή λέξεις-κλειδιά:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5523"/>
         <source>Show only messages containing the following callsigns or keywords:</source>
-        <translation type="unfinished"></translation>
+        <translation>Εμφάνιση μόνο των μηνυμάτων που περιέχουν τα παρακάτω σήματα κλήσης ή λέξεις-κλειδιά:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5539"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use filters for Wait and Pounce, CQ: First, etc. only (all messages are still displayed).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Χρήση των φίλτρων μόνο για Wait and Pounce, CQ: Πρώτος κ.λπ. (όλα τα μηνύματα εξακολουθούν να εμφανίζονται).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5542"/>
         <source>Use filters for Wait and Pounce, CQ: First, etc. only (all messages are still displayed)</source>
-        <translation type="unfinished"></translation>
+        <translation>Χρήση των φίλτρων μόνο για Wait and Pounce, CQ: Πρώτος κ.λπ. (όλα τα μηνύματα εξακολουθούν να εμφανίζονται)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5607"/>
         <source>Always pass messages with the following keywords:</source>
-        <translation type="unfinished"></translation>
+        <translation>Να περνούν πάντα τα μηνύματα με τις παρακάτω λέξεις-κλειδιά:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5632"/>
         <source>Whitelist</source>
-        <translation type="unfinished"></translation>
+        <translation>Λευκή λίστα</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5645"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Apply filters only to the callsigns of the calling stations. Usually the second word of the messages is analyzed, for directional calls the third word.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Εφαρμογή των φίλτρων μόνο στα σήματα κλήσης των σταθμών που καλούν. Συνήθως αναλύεται η δεύτερη λέξη των μηνυμάτων, για τις κατευθυντικές κλήσεις η τρίτη λέξη.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5648"/>
         <source>Apply filters only to the callsigns of the calling stations</source>
-        <translation type="unfinished"></translation>
+        <translation>Εφαρμογή των φίλτρων μόνο στα σήματα κλήσης των σταθμών που καλούν</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5667"/>
         <source>Always Pass</source>
-        <translation type="unfinished"></translation>
+        <translation>Πάντα διέλευση</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5683"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use “worked today and yesterday” instead of “worked today” for the 3 related Quick Filters.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Χρήση του «εργάστηκαν σήμερα και χθες» αντί για το «εργάστηκαν σήμερα» για τα 3 σχετικά Γρήγορα φίλτρα.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5686"/>
         <source>Quick Filters: Hide/Ignore/Highlight &quot;worked today and yesterday&quot; instead of &quot;worked today&quot; (UTC)</source>
-        <translation type="unfinished"></translation>
+        <translation>Γρήγορα φίλτρα: Απόκρυψη/Αγνόηση/Επισήμανση του "εργάστηκαν σήμερα και χθες" αντί για το "εργάστηκαν σήμερα" (UTC)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5699"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Discard (Cancel) or apply (OK) configuration changes including&lt;/p&gt;&lt;p&gt;resetting the radio interface and applying any soundcard changes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Απόρριψη (Ακύρωση) ή εφαρμογή (OK) των αλλαγών διαμόρφωσης, συμπεριλαμβανομένης&lt;/p&gt;&lt;p&gt;της επαναφοράς της διασύνδεσης πομποδέκτη και της εφαρμογής τυχόν αλλαγών κάρτας ήχου&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -22278,42 +22602,44 @@ Right click for insert and delete options.</source>
         <source>If you make fair use of any part of WSJT-X, MAP65, QMAP, or our associated utility programs under terms of the GNU General Public License, you must display the following copyright notice prominently in your derivative work:
 
 &quot;The algorithms, source code, look-and-feel of WSJT-X, MAP65, QMAP, and related programs, and protocol specifications for the modes FSK441, FST4, FST4W, FT4, FT8, ISCAT, JT4, JT6M, JT9, JT65, JTMS, JTTY, MSK144, QRA64, Q65, and WSPR are Copyright (C) 2001-2026 by one or more of the following authors: Joseph Taylor, K1JT; Bill Somerville, G4WJS; Steven Franke, K9AN; Nico Palermo, IV3NWV; Greg Beam, KI7MT; Michael Black, W9MDB; Edson Pereira, PY2SDR; Philip Karn, KA9Q; Uwe Risse, DG2YCB; Brian Moran, N9ADG; Roger Rehr, W3SZ; John Nelson, G4KLA; Charlie Suckling, DL3WDG; Terrell Deppe, KJ5HST; David Christle, KD0BTO; and other members of the WSJT™ Development Team.&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Αν κάνετε θεμιτή χρήση οποιουδήποτε μέρους του WSJT-X, του MAP65, του QMAP ή των σχετικών βοηθητικών προγραμμάτων μας σύμφωνα με τους όρους της GNU General Public License, πρέπει να εμφανίζετε ευδιάκριτα στο παράγωγο έργο σας την ακόλουθη σημείωση πνευματικών δικαιωμάτων:
+
+"The algorithms, source code, look-and-feel of WSJT-X, MAP65, QMAP, and related programs, and protocol specifications for the modes FSK441, FST4, FST4W, FT4, FT8, ISCAT, JT4, JT6M, JT9, JT65, JTMS, JTTY, MSK144, QRA64, Q65, and WSPR are Copyright (C) 2001-2026 by one or more of the following authors: Joseph Taylor, K1JT; Bill Somerville, G4WJS; Steven Franke, K9AN; Nico Palermo, IV3NWV; Greg Beam, KI7MT; Michael Black, W9MDB; Edson Pereira, PY2SDR; Philip Karn, KA9Q; Uwe Risse, DG2YCB; Brian Moran, N9ADG; Roger Rehr, W3SZ; John Nelson, G4KLA; Charlie Suckling, DL3WDG; Terrell Deppe, KJ5HST; David Christle, KD0BTO; and other members of the WSJT™ Development Team."</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="161"/>
         <source>Lock file: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Αρχείο κλειδώματος: %1</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="167"/>
         <source>Owner process: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Διεργασία-κάτοχος: %1</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="170"/>
         <source>Owner application: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Εφαρμογή-κάτοχος: %1</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="174"/>
         <source>Owner host: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Υπολογιστής-κάτοχος: %1</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="179"/>
         <source>Owner information is not available.</source>
-        <translation type="unfinished"></translation>
+        <translation>Δεν υπάρχουν διαθέσιμες πληροφορίες για τον κάτοχο.</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="257"/>
         <source>Remove error: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα αφαίρεσης: %1</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="263"/>
         <source>Another instance may be running</source>
-        <translation type="unfinished"></translation>
+        <translation>Μπορεί να τρέχει άλλη παρουσία</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="265"/>
@@ -22324,58 +22650,64 @@ Use a unique rig name to run more than one instance.
 
 If WSJT-X crashed or will not restart, choose Remove Lock File. 
 Choose Retry after closing the other instance.</source>
-        <translation type="unfinished"></translation>
+        <translation>Το WSJT-X δεν μπόρεσε να κλειδώσει το προσωρινό αρχείο παρουσίας του. 
+
+Αν κάποιο άλλο παράθυρο του WSJT-X τρέχει ακόμη, επιλέξτε Όχι. 
+Χρησιμοποιήστε μοναδικό όνομα πομποδέκτη για να τρέξετε περισσότερες από μία παρουσίες. 
+
+Αν το WSJT-X κατέρρευσε ή δεν επανεκκινείται, επιλέξτε Αφαίρεση αρχείου κλειδώματος. 
+Επιλέξτε Επανάληψη αφού κλείσετε την άλλη παρουσία.</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="272"/>
         <source>Remove Lock File</source>
-        <translation type="unfinished"></translation>
+        <translation>Αφαίρεση αρχείου κλειδώματος</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="985"/>
         <source>Unable to remove stale lock file</source>
-        <translation type="unfinished"></translation>
+        <translation>Αδύνατη η αφαίρεση του παλιού αρχείου κλειδώματος</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="986"/>
         <source>Close any running WSJT-X instance or remove the lock file manually after confirming WSJT-X is not running.</source>
-        <translation type="unfinished"></translation>
+        <translation>Κλείστε κάθε παρουσία του WSJT-X που τρέχει ή αφαιρέστε χειροκίνητα το αρχείο κλειδώματος αφού βεβαιωθείτε ότι το WSJT-X δεν τρέχει.</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="1035"/>
         <source>Failed to create a temporary directory</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποτυχία δημιουργίας προσωρινού φακέλου</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="1036"/>
         <location filename="../main.cpp" line="1044"/>
         <source>Path: &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Διαδρομή: "%1"</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="1042"/>
         <source>Failed to create a usable temporary directory</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποτυχία δημιουργίας χρησιμοποιήσιμου προσωρινού φακέλου</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="1043"/>
         <source>Another application may be locking the directory</source>
-        <translation type="unfinished"></translation>
+        <translation>Κάποια άλλη εφαρμογή μπορεί να κλειδώνει τον φάκελο</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="1083"/>
         <source>Failed to create data directory</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποτυχία δημιουργίας φακέλου δεδομένων</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="1084"/>
         <source>path: &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>διαδρομή: "%1"</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="1209"/>
         <source>Shared memory error</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα κοινόχρηστης μνήμης</translation>
     </message>
 </context>
 <context>
@@ -22383,7 +22715,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="52"/>
         <source>Hold a-priori decodes until confirmed (PSKReporter in the last 5 minutes or the same message in a later period)</source>
-        <translation type="unfinished"></translation>
+        <translation>Κράτηση των αποκωδικοποιήσεων a priori μέχρι να επιβεβαιωθούν (PSKReporter τα τελευταία 5 λεπτά ή το ίδιο μήνυμα σε μεταγενέστερη περίοδο)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="53"/>
@@ -22408,7 +22740,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="69"/>
         <source>When on, an a-priori decode (a1…a9, q1…q3) is only written to ALL.TXT until its sender is active on PSKReporter or the same message is decoded again; it is then shown with a mark ([PSK], [RIP]). Messages from the station you are in QSO with, addressed to you, are always shown at once.</source>
-        <translation type="unfinished"></translation>
+        <translation>Όταν είναι ενεργό, μια αποκωδικοποίηση a priori (a1…a9, q1…q3) γράφεται μόνο στο ALL.TXT μέχρι ο αποστολέας της να είναι ενεργός στο PSKReporter ή να αποκωδικοποιηθεί ξανά το ίδιο μήνυμα· τότε εμφανίζεται με σήμανση ([PSK], [RIP]). Τα μηνύματα από τον σταθμό με τον οποίο είστε σε QSO, που απευθύνονται σε εσάς, εμφανίζονται πάντα αμέσως.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="76"/>
@@ -22418,7 +22750,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="81"/>
         <source>A-priori decodes at this level or stronger are shown at once; weaker ones wait for PSKReporter or the repeat. 30 dB = hold them all.</source>
-        <translation type="unfinished"></translation>
+        <translation>Οι αποκωδικοποιήσεις a priori σε αυτό το επίπεδο ή ισχυρότερες εμφανίζονται αμέσως· οι ασθενέστερες περιμένουν το PSKReporter ή την επανάληψη. 30 dB = κρατούνται όλες.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="90"/>
@@ -22493,12 +22825,12 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="117"/>
         <source>Freq</source>
-        <translation type="unfinished"></translation>
+        <translation>Συχν.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="117"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Λειτουργία</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="117"/>
@@ -22508,7 +22840,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="117"/>
         <source>Message</source>
-        <translation type="unfinished"></translation>
+        <translation>Μήνυμα</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="117"/>
@@ -22528,12 +22860,12 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="129"/>
         <source>The selected lines are printed in Band Activity with the mark [MAN]; they are not passed to auto-sequence, Auto CQ or Multi Answer</source>
-        <translation type="unfinished"></translation>
+        <translation>Οι επιλεγμένες γραμμές τυπώνονται στη Δραστηριότητα μπάντας με τη σήμανση [MAN]· δεν περνούν στην αυτόματη ακολουθία, στο Auto CQ ή στο Multi Answer</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="130"/>
         <source>The selected lines are shown and the a-priori decodes of their senders are shown at once until the program is closed</source>
-        <translation type="unfinished"></translation>
+        <translation>Οι επιλεγμένες γραμμές εμφανίζονται και οι αποκωδικοποιήσεις a priori των αποστολέων τους εμφανίζονται αμέσως μέχρι να κλείσει το πρόγραμμα</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="133"/>
@@ -22603,7 +22935,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="227"/>
         <source>PSKReporter: last query %1 UTC (%2), %3 calls from %4 reports covering %5 s%6 · queries %7, errors %8%9</source>
-        <translation type="unfinished"></translation>
+        <translation>PSKReporter: τελευταίο ερώτημα %1 UTC (%2), %3 σήματα κλήσης από %4 αναφορές που καλύπτουν %5 s%6 · ερωτήματα %7, σφάλματα %8%9</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="233"/>
@@ -22641,7 +22973,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmBandSchedule.cpp" line="115"/>
         <source>At the start of each UTC hour the program moves to the chosen FT8 band, only when it is not transmitting and not in a QSO (otherwise it retries every minute).</source>
-        <translation type="unfinished"></translation>
+        <translation>Στην αρχή κάθε ώρας UTC το πρόγραμμα μεταβαίνει στην επιλεγμένη μπάντα FT8, μόνο όταν δεν εκπέμπει και δεν είναι σε QSO (αλλιώς ξαναδοκιμάζει κάθε λεπτό).</translation>
     </message>
     <message>
         <location filename="../widgets/NbmBandSchedule.cpp" line="128"/>
@@ -22878,12 +23210,12 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Continent</source>
-        <translation type="unfinished"></translation>
+        <translation>Ήπειρος</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Callsign</source>
-        <translation type="unfinished"></translation>
+        <translation>Σήμα κλήσης</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
@@ -22893,7 +23225,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>Όνομα</translation>
     </message>
 </context>
 <context>
@@ -22933,7 +23265,7 @@ Choose Retry after closing the other instance.</source>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
         <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation type="unfinished"></translation>
+        <translation>έκλεισε από τον διακομιστή: κάποιο άλλο πρόγραμμα μπορεί να χρησιμοποιεί το %1 σε αυτό το cluster (χρησιμοποιήστε SSID, π.χ. %1-2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>
@@ -22957,12 +23289,12 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="90"/>
         <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, superldpc, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
-        <translation type="unfinished"></translation>
+        <translation>Μία γραμμή ανά περίοδο FT8: από πού προήλθε κάθε αποκωδικοποίηση. Τα τρία περάσματα του WSJT-X 3.3.0-beta8 υπάρχουν μόνο με τον μονονηματικό αποκωδικοποιητή· τα SD, superldpc, BP+OSD και FT8S μόνο με τον πολυνηματικό αποκωδικοποιητή. «Άλλο» = ανάκτηση ολίσθησης, NB2, a7, a8.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="96"/>
         <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
-        <translation type="unfinished"></translation>
+        <translation>Οι στήλες ακολουθούν τη σειρά με την οποία μπαίνουν οι αποκωδικοποιητές (1°, 2°…): πολυνηματικός = BP+OSD (JTDX), μετά superldpc (Decodium) όταν αποτύχουν τα BP και OSD, μετά SD (MSHV), μετά FT8S (JTDX, μόνο σε QSO). Σε QSO, τα SD και FT8S ρίχνουν επίσης μια γρήγορη πρώτη ματιά στο σήμα του DX. Οι στήλες του αποκωδικοποιητή που δεν χρησιμοποιείται είναι δεξιά, με «—».</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
@@ -22977,7 +23309,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Μπάντα</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
@@ -22987,7 +23319,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Λειτουργία</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
@@ -23047,7 +23379,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="113"/>
         <source>Refresh</source>
-        <translation type="unfinished"></translation>
+        <translation>Ανανέωση</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="114"/>
@@ -23154,12 +23486,12 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
         <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation type="unfinished"></translation>
+        <translation>Δεν υπάρχει επιβεβαίωση LoTW στο log. Κατεβάστε την αναφορά σας από το LoTW (lotwreport.adi, με λεπτομέρειες QSL) και προσθέστε την στις Ρυθμίσεις › Χρώματα › Πηγές ιστορικού…: οι επιβεβαιώσεις διαβάζονται από εκεί χωρίς να μετρηθούν δύο φορές τα QSO.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Μπάντα</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>
@@ -23254,7 +23586,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="232"/>
         <source>New DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>Νέο DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="233"/>
@@ -23294,7 +23626,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="244"/>
         <source> dB</source>
-        <translation type="unfinished"></translation>
+        <translation> dB</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="245"/>
@@ -23418,7 +23750,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../Audio/NbmIcomLanAudio.cpp" line="71"/>
         <source>Failed to initialize audio sink device</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποτυχία προετοιμασίας της συσκευής εξόδου ήχου</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLanAudio.cpp" line="90"/>
@@ -23452,7 +23784,10 @@ Choose Retry after closing the other instance.</source>
 Write the address of the radio in Network Server (e.g. 192.168.1.50 or 192.168.1.50:50001).
 On the radio: Network Control ON and the same user and password.
 The model is recognised from the radio when connecting.</source>
-        <translation type="unfinished"></translation>
+        <translation>Σύνδεση δικτύου με πομποδέκτες Icom με θύρα LAN (IC-7300MK2, IC-705, IC-9700, IC-7610, IC-905).
+Γράψτε τη διεύθυνση του πομποδέκτη στο Server δικτύου (π.χ. 192.168.1.50 ή 192.168.1.50:50001).
+Στον πομποδέκτη: Network Control ON και ίδιο όνομα χρήστη και κωδικό.
+Το μοντέλο αναγνωρίζεται από τον πομποδέκτη κατά τη σύνδεση.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="39"/>
@@ -23473,13 +23808,15 @@ The model is recognised from the radio when connecting.</source>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="45"/>
         <source>Network password set on the radio. It is kept in the system keychain, never in the settings file.
 Leave it empty to keep the saved one.</source>
-        <translation type="unfinished"></translation>
+        <translation>Κωδικός δικτύου που έχει οριστεί στον πομποδέκτη. Φυλάσσεται στην αλυσίδα κλειδιών του συστήματος, ποτέ στο αρχείο ρυθμίσεων.
+Αφήστε τον κενό για να κρατηθεί ο αποθηκευμένος.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="48"/>
         <source>Receive and transmit audio over the network cable instead of the sound card.
 The PTT goes through CAT.</source>
-        <translation type="unfinished"></translation>
+        <translation>Λήψη και εκπομπή ήχου μέσω του καλωδίου δικτύου αντί για την κάρτα ήχου.
+Το PTT περνά μέσω CAT.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="53"/>
@@ -23499,7 +23836,7 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="56"/>
         <source>Password:</source>
-        <translation type="unfinished"></translation>
+        <translation>Κωδικός πρόσβασης:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="129"/>
@@ -23701,7 +24038,7 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="111"/>
         <source>All</source>
-        <translation type="unfinished"></translation>
+        <translation>Όλα</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="111"/>
@@ -23785,7 +24122,7 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="156"/>
         <source>Message</source>
-        <translation type="unfinished"></translation>
+        <translation>Μήνυμα</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="161"/>
@@ -23842,7 +24179,7 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="193"/>
         <source>Aircraft scatter</source>
-        <translation type="unfinished"></translation>
+        <translation>Aircraft scatter</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="193"/>
@@ -23883,7 +24220,7 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="255"/>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>Όνομα</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="255"/>
@@ -24161,12 +24498,12 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="42"/>
         <source>Start</source>
-        <translation type="unfinished"></translation>
+        <translation>Αρχή</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="43"/>
         <source>End</source>
-        <translation type="unfinished"></translation>
+        <translation>Τέλος</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="43"/>
@@ -24181,23 +24518,23 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="44"/>
         <source>Sent</source>
-        <translation type="unfinished"></translation>
+        <translation>Σταλθ.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="45"/>
         <source>Rcvd</source>
-        <translation type="unfinished"></translation>
+        <translation>Ληφθ.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="45"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Λειτουργία</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="46"/>
         <location filename="../widgets/NbmLogWindow.cpp" line="410"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Μπάντα</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="46"/>
@@ -24212,7 +24549,7 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="47"/>
         <source>Distance</source>
-        <translation type="unfinished"></translation>
+        <translation>Απόσταση</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="48"/>
@@ -24335,7 +24672,7 @@ without callsign or date: %4</source>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="137"/>
         <source>Show and count as worked only the QSOs from this UTC date and time (YYYYMMDDHHmmSS): older QSOs are shown as new again in the decodes. The log itself is not changed</source>
-        <translation type="unfinished"></translation>
+        <translation>Εμφάνιση και καταμέτρηση ως εργασμένων μόνο των QSO από αυτή την ημερομηνία και ώρα UTC (YYYYMMDDHHmmSS): τα παλαιότερα QSO εμφανίζονται ξανά ως νέα στις αποκωδικοποιήσεις. Το ίδιο το log δεν αλλάζει</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="167"/>
@@ -24410,7 +24747,7 @@ without callsign or date: %4</source>
         <location filename="../widgets/NbmLogWindow.cpp" line="320"/>
         <location filename="../widgets/NbmLogWindow.cpp" line="340"/>
         <source>Contest name:</source>
-        <translation type="unfinished"></translation>
+        <translation>Όνομα contest:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="324"/>
@@ -24462,7 +24799,7 @@ without callsign or date: %4</source>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="380"/>
         <source>In every group the most complete QSO is kept (locator, reports, comment); the others are deleted after confirmation.</source>
-        <translation type="unfinished"></translation>
+        <translation>Σε κάθε ομάδα κρατιέται το πιο πλήρες QSO (locator, αναφορές, σχόλιο)· τα άλλα διαγράφονται μετά από επιβεβαίωση.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="392"/>
@@ -24515,7 +24852,8 @@ A copy of the log is kept.</source>
         <location filename="../widgets/NbmLogWindow.cpp" line="143"/>
         <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored.
 Shown in red when it is not a valid date: then nothing is filtered</source>
-        <translation type="unfinished"></translation>
+        <translation>Ημερομηνία UTC YYYYMMDD, προαιρετικά ακολουθούμενη από hhmmss· τα διαχωριστικά αγνοούνται.
+Εμφανίζεται με κόκκινο όταν δεν είναι έγκυρη ημερομηνία: τότε δεν φιλτράρεται τίποτα</translation>
     </message>
 </context>
 <context>
@@ -24548,7 +24886,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmManualWindow.cpp" line="67"/>
         <source>Next</source>
-        <translation type="unfinished"></translation>
+        <translation>Επόμενο</translation>
     </message>
     <message>
         <location filename="../widgets/NbmManualWindow.cpp" line="68"/>
@@ -24690,7 +25028,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="116"/>
         <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «FT8 Activity» on: 1 slot and no SMSG. With more slots (FT8) the power is shared among them, like the Fox.</source>
-        <translation type="unfinished"></translation>
+        <translation>Χωρίς ξεκλείδωμα ισχύουν τα όρια του LZ2HV: μόνο 1 slot στις υπομπάντες HF, στο Q65 και στα VHF Ευρώπης, και μόνο τυπικό πρωτόκολλο. Με ενεργό το «FT8 Activity»: 1 slot και χωρίς SMSG. Με περισσότερα slots (FT8) η ισχύς μοιράζεται μεταξύ τους, όπως στο Fox.</translation>
     </message>
 </context>
 <context>
@@ -24753,7 +25091,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="67"/>
         <source>New DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>Νέο DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="68"/>
@@ -24773,7 +25111,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="71"/>
         <source>New Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Νέο τετράγωνο</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="72"/>
@@ -24793,7 +25131,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="75"/>
         <source>New Call</source>
-        <translation type="unfinished"></translation>
+        <translation>Νέο σήμα κλήσης</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="76"/>
@@ -24919,7 +25257,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="162"/>
         <source>Use a marker at the end of the line instead of the background colour for other standard messages</source>
-        <translation type="unfinished"></translation>
+        <translation>Χρήση σημαδιού στο τέλος της γραμμής αντί για χρώμα φόντου για τα άλλα τυπικά μηνύματα</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="163"/>
@@ -24944,7 +25282,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="207"/>
         <source>NBMODES uses by itself the set of the theme in use; the other one is kept for when you change theme</source>
-        <translation type="unfinished"></translation>
+        <translation>Το NBMODES χρησιμοποιεί μόνο του το σύνολο του θέματος σε χρήση· το άλλο κρατιέται για όταν αλλάξετε θέμα</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="209"/>
@@ -24965,7 +25303,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmNotifyPage.cpp" line="240"/>
         <location filename="../widgets/NbmNotifyPage.cpp" line="244"/>
         <source>Transmitted message</source>
-        <translation type="unfinished"></translation>
+        <translation>Μήνυμα που εκπέμφθηκε</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="249"/>
@@ -24982,7 +25320,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmNotifyPage.cpp" line="254"/>
         <location filename="../widgets/NbmNotifyPage.cpp" line="260"/>
         <source>My Call in message</source>
-        <translation type="unfinished"></translation>
+        <translation>Το σήμα μου στο μήνυμα</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="255"/>
@@ -24993,7 +25331,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="261"/>
         <source>CQ in message</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ στο μήνυμα</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="292"/>
@@ -25009,7 +25347,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="183"/>
         <source>A station of a DXCC never worked in the log appears in Band Activity: Windows notification and message in the status bar, without sound. The line keeps the New DXCC colour.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ένας σταθμός ενός DXCC που δεν έχει εργαστεί ποτέ στο log εμφανίζεται στη Δραστηριότητα μπάντας: ειδοποίηση των Windows και μήνυμα στη γραμμή κατάστασης, χωρίς ήχο. Η γραμμή διατηρεί το χρώμα του Νέο DXCC.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="185"/>
@@ -25019,7 +25357,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="186"/>
         <source>A DXCC already worked, but never on the band in use: same notification, with the bands worked and whether it is confirmed on LoTW</source>
-        <translation type="unfinished"></translation>
+        <translation>Ένα DXCC που έχει ήδη εργαστεί, αλλά ποτέ στη μπάντα που χρησιμοποιείται: ίδια ειδοποίηση, με τις μπάντες που έχουν εργαστεί και αν είναι επιβεβαιωμένο στο LoTW</translation>
     </message>
 </context>
 <context>
@@ -25046,7 +25384,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="288"/>
         <source>Reception and transmission with the MSHV decoder and generator (LZ2HV); the radio stays on the MSK144 frequency settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Λήψη και εκπομπή με τον αποκωδικοποιητή και τη γεννήτρια του MSHV (LZ2HV)· ο πομποδέκτης μένει στις ρυθμίσεις συχνότητας του MSK144</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="300"/>
@@ -25061,7 +25399,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="305"/>
         <source>Fixed carriers (birdies, spurs) inside the audio band are found from the average spectrum and removed with narrow notches before the decoder (MSK144).</source>
-        <translation type="unfinished"></translation>
+        <translation>Οι σταθεροί φέροντες (birdies, παρασιτικά) μέσα στη ζώνη ήχου εντοπίζονται από το μέσο φάσμα και αφαιρούνται με στενά φίλτρα εγκοπής πριν από τον αποκωδικοποιητή (MSK144).</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="307"/>
@@ -25071,7 +25409,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="308"/>
         <source>Only short impulses (up to about 8 ms) far above the noise are blanked; a longer rise like a ping is left untouched (MSK144).</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποκόπτονται μόνο σύντομοι παλμοί (έως περίπου 8 ms) πολύ πάνω από τον θόρυβο· μια μεγαλύτερη άνοδος, όπως ένα ping, μένει ανέγγιχτη (MSK144).</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="315"/>
@@ -25081,7 +25419,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="316"/>
         <source>N1: at the end of each period a small neural network finds meteor and aircraft pings (not sparks or carriers) and decodes those areas by itself, as with a left click.</source>
-        <translation type="unfinished"></translation>
+        <translation>N1: στο τέλος κάθε περιόδου ένα μικρό νευρωνικό δίκτυο εντοπίζει τα ping μετεωριτών και αεροσκαφών (όχι σπινθήρες ή φέροντες) και αποκωδικοποιεί αυτόματα αυτές τις περιοχές, όπως με αριστερό κλικ.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="323"/>
@@ -25102,7 +25440,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="372"/>
         <source>Raises or lowers only the drawing of the white power curve; decoding does not change. The «0 dB» button resets it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ανεβάζει ή κατεβάζει μόνο τη σχεδίαση της λευκής καμπύλης ισχύος· η αποκωδικοποίηση δεν αλλάζει. Το κουμπί «0 dB» την επαναφέρει.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="394"/>
@@ -25189,12 +25527,12 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="560"/>
         <source>How often the display is redrawn while the period comes in: 9 = at every audio block, 1 = slowest (less CPU)</source>
-        <translation type="unfinished"></translation>
+        <translation>Πόσο συχνά επανασχεδιάζεται η οθόνη ενώ φτάνει η περίοδος: 9 = σε κάθε μπλοκ ήχου, 1 = πιο αργά (λιγότερη CPU)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="565"/>
         <source>Start</source>
-        <translation type="unfinished"></translation>
+        <translation>Έναρξη</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="566"/>
@@ -25264,7 +25602,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="649"/>
         <source>At the end of each period the meteor and aircraft pings found on the display are decoded by themselves, as with a left click (N1 neural network; same switch as «Auto» in the meteor scatter window)</source>
-        <translation type="unfinished"></translation>
+        <translation>Στο τέλος κάθε περιόδου τα ping μετεωριτών και αεροσκαφών που βρίσκονται στην οθόνη αποκωδικοποιούνται αυτόματα, όπως με αριστερό κλικ (νευρωνικό δίκτυο N1· ίδιος διακόπτης με το «Αυτόματο» στο παράθυρο meteor scatter)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="653"/>
@@ -25274,7 +25612,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="654"/>
         <source>Each ping above the noise is decoded as soon as it ends, without waiting for the end of the period (MSK144)</source>
-        <translation type="unfinished"></translation>
+        <translation>Κάθε ping πάνω από τον θόρυβο αποκωδικοποιείται μόλις τελειώσει, χωρίς αναμονή για το τέλος της περιόδου (MSK144)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="667"/>
@@ -25335,12 +25673,12 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1165"/>
         <source>the Dec number matches the red line on the spectrum; the ms column is the ping length; — = ping not decoded</source>
-        <translation type="unfinished"></translation>
+        <translation>ο αριθμός Dec αντιστοιχεί στην κόκκινη γραμμή στο φάσμα· η στήλη ms είναι η διάρκεια του ping· — = ping που δεν αποκωδικοποιήθηκε</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1233"/>
         <source>Session: %1 periods with pings · %2 pings, %3 decoded (%4%) · %5 lines · average %6 ms, longest %7 ms · best +%8 dB</source>
-        <translation type="unfinished"></translation>
+        <translation>Συνεδρία: %1 περίοδοι με ping · %2 ping, %3 αποκωδικοποιημένα (%4%) · %5 γραμμές · μέσος όρος %6 ms, μεγαλύτερο %7 ms · καλύτερο +%8 dB</translation>
     </message>
     <message>
         <source>coming in the next versions</source>
@@ -25855,7 +26193,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../Audio/NbmSdrInput.cpp" line="369"/>
         <source>Failed to initialize audio sink device</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποτυχία προετοιμασίας της συσκευής εξόδου ήχου</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrInput.cpp" line="430"/>
@@ -25885,13 +26223,13 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmSettingsImport.cpp" line="287"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="292"/>
         <source>default</source>
-        <translation type="unfinished"></translation>
+        <translation>προεπιλογή</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="291"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="296"/>
         <source>None</source>
-        <translation type="unfinished"></translation>
+        <translation>Κανένα</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="292"/>
@@ -25901,17 +26239,17 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="296"/>
         <source>Rig</source>
-        <translation type="unfinished"></translation>
+        <translation>Rig</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="296"/>
         <source>Fake It</source>
-        <translation type="unfinished"></translation>
+        <translation>Fake It</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="304"/>
         <source>All</source>
-        <translation type="unfinished"></translation>
+        <translation>Όλα</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="304"/>
@@ -26026,22 +26364,22 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmSettingsImport.cpp" line="507"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="934"/>
         <source>CAT baud rate</source>
-        <translation type="unfinished"></translation>
+        <translation>Ρυθμός baud CAT</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="535"/>
         <source>Data bits</source>
-        <translation type="unfinished"></translation>
+        <translation>Bit δεδομένων</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="537"/>
         <source>Stop bits</source>
-        <translation type="unfinished"></translation>
+        <translation>Bit τερματισμού</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="539"/>
         <source>Handshake</source>
-        <translation type="unfinished"></translation>
+        <translation>Χειραψία</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="547"/>
@@ -26104,7 +26442,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmSettingsImport.cpp" line="636"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="987"/>
         <source>Prompt me to log QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>Ερώτηση για καταγραφή του QSO</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="649"/>
@@ -26417,7 +26755,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1215"/>
         <source>The files of the other program are only read: a copy is kept in %1. Before anything changes, the NBMODES settings are copied there too. Nothing is deleted. Nothing is ticked unless it is safe and different; the values are only saved when you press OK in Settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>Τα αρχεία του άλλου προγράμματος μόνο διαβάζονται: ένα αντίγραφο κρατιέται στο %1. Πριν αλλάξει οτιδήποτε, αντιγράφονται εκεί και οι ρυθμίσεις του NBMODES. Τίποτα δεν διαγράφεται. Τίποτα δεν επιλέγεται αν δεν είναι ασφαλές και διαφορετικό· οι τιμές αποθηκεύονται μόνο όταν πατήσετε OK στις Ρυθμίσεις.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1222"/>
@@ -26438,7 +26776,8 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1282"/>
         <source>%1: %2
 Values are read from the file as %3 last saved it: if %3 is open now, close it first to get the latest values.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: %2
+Οι τιμές διαβάζονται από το αρχείο όπως το αποθήκευσε τελευταία φορά το %3: αν το %3 είναι ανοιχτό τώρα, κλείστε το πρώτα για να πάρετε τις πιο πρόσφατες τιμές.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1296"/>
@@ -26474,13 +26813,15 @@ Values are read from the file as %3 last saved it: if %3 is open now, close it f
         <location filename="../widgets/NbmSettingsImport.cpp" line="1442"/>
         <source>The chosen values will be filled in Settings: press &quot;Open settings&quot;, check them and press OK to keep them (Cancel or &quot;Later&quot; discards them).
 The radio is reconnected when you press OK: check the PTT before transmitting.</source>
-        <translation type="unfinished"></translation>
+        <translation>Οι επιλεγμένες τιμές θα συμπληρωθούν στις Ρυθμίσεις: πατήστε "Άνοιγμα ρυθμίσεων", ελέγξτε τες και πατήστε OK για να τις κρατήσετε (το Ακύρωση ή το "Αργότερα" τις απορρίπτει).
+Ο πομποδέκτης επανασυνδέεται όταν πατήσετε OK: ελέγξτε το PTT πριν εκπέμψετε.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1443"/>
         <source>Settings opens now with the chosen values filled in: check them and press OK to keep them (Cancel discards them).
 The radio is reconnected when you press OK: check the PTT before transmitting.</source>
-        <translation type="unfinished"></translation>
+        <translation>Οι Ρυθμίσεις ανοίγουν τώρα με τις επιλεγμένες τιμές συμπληρωμένες: ελέγξτε τες και πατήστε OK για να τις κρατήσετε (το Ακύρωση τις απορρίπτει).
+Ο πομποδέκτης επανασυνδέεται όταν πατήσετε OK: ελέγξτε το PTT πριν εκπέμψετε.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1446"/>
@@ -26546,12 +26887,12 @@ by Costantino IC8TEM</source>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="125"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Λειτουργία</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="127"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Μπάντα</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="185"/>
@@ -26562,14 +26903,17 @@ by Costantino IC8TEM</source>
         <location filename="../widgets/NbmStrips.cpp" line="224"/>
         <source>Choose which mode buttons appear here (like the Mode Switcher Buttons of MSHV).
 Click, or View › Mode buttons.</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλέξτε ποια κουμπιά λειτουργιών εμφανίζονται εδώ (όπως τα Mode Switcher Buttons του MSHV).
+Κλικ, ή Προβολή › Κουμπιά λειτουργιών.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="263"/>
         <source>Two sets of band buttons: HF (160 m - 70 cm, with 8 m and 4 m) or VHF/UHF (8 m - 1,25 cm),
 switched in View › VHF / UHF Buttons. The frequency used on each band comes from
 File › Settings › Frequencies (click here to open it).</source>
-        <translation type="unfinished"></translation>
+        <translation>Δύο σύνολα κουμπιών μπαντών: HF (160 m - 70 cm, με 8 m και 4 m) ή VHF/UHF (8 m - 1,25 cm),
+εναλλάσσονται από Προβολή › Κουμπιά VHF / UHF. Η συχνότητα που χρησιμοποιείται σε κάθε μπάντα προέρχεται από
+Αρχείο › Ρυθμίσεις › Συχνότητες (κάντε κλικ εδώ για να το ανοίξετε).</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="317"/>
@@ -26612,12 +26956,12 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="56"/>
         <source>Comma separated dial frequencies in MHz; all must fall inside the SDR band. A frequency can be followed by its modes, e.g. 14.074, 14.080 FT4, 14.090 FT8+FT4; without a mode it uses the mode chosen on the right</source>
-        <translation type="unfinished"></translation>
+        <translation>Συχνότητες συντονισμού σε MHz χωρισμένες με κόμμα· όλες πρέπει να βρίσκονται μέσα στη ζώνη του SDR. Μια συχνότητα μπορεί να ακολουθείται από τις λειτουργίες της, π.χ. 14.074, 14.080 FT4, 14.090 FT8+FT4· χωρίς λειτουργία χρησιμοποιεί τη λειτουργία που επιλέγεται δεξιά</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="62"/>
         <source>Mode of the channels without their own mode in the list. With two or three modes every channel is decoded in each of them: the CPU load adds up (FT2 costs about twice FT8 or FT4)</source>
-        <translation type="unfinished"></translation>
+        <translation>Λειτουργία των καναλιών που δεν έχουν δική τους λειτουργία στη λίστα. Με δύο ή τρεις λειτουργίες κάθε κανάλι αποκωδικοποιείται σε καθεμία από αυτές: το φορτίο CPU αθροίζεται (το FT2 κοστίζει περίπου το διπλάσιο από FT8 ή FT4)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="67"/>
@@ -26637,7 +26981,7 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="88"/>
         <source>Puts in the list one channel every 2.8 kHz over the whole segment; then press Apply. Channels the decoder cannot follow in time are skipped, the status line says how many</source>
-        <translation type="unfinished"></translation>
+        <translation>Βάζει στη λίστα ένα κανάλι κάθε 2.8 kHz σε όλο το τμήμα· μετά πατήστε Εφαρμογή. Τα κανάλια που ο αποκωδικοποιητής δεν προλαβαίνει να παρακολουθήσει παραλείπονται· η γραμμή κατάστασης λέει πόσα</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
@@ -26655,7 +26999,7 @@ File › Settings › Frequencies (click here to open it).</source>
         <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
         <location filename="../widgets/NbmWideWatch.cpp" line="105"/>
         <source>dB</source>
-        <translation type="unfinished"></translation>
+        <translation>dB</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
@@ -26665,7 +27009,7 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
         <source>Message</source>
-        <translation type="unfinished"></translation>
+        <translation>Μήνυμα</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
@@ -26677,22 +27021,22 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="102"/>
         <source>Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster</source>
-        <translation type="unfinished"></translation>
+        <translation>Διπλό κλικ: συντονισμός του πομποδέκτη εκεί και τοποθέτηση του σήματος κλήσης στο DX Call · δεξί κλικ: spot στο DX cluster</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="105"/>
         <source>Call</source>
-        <translation type="unfinished"></translation>
+        <translation>Σήμα κλήσης</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="105"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Μπάντα</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="105"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Λειτουργία</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="105"/>
@@ -26707,7 +27051,7 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="106"/>
         <source>One row per call and band, the latest on top · double click: tune the radio there · right click: spot it (always with the confirmation window)</source>
-        <translation type="unfinished"></translation>
+        <translation>Μία γραμμή ανά σήμα κλήσης και μπάντα, η πιο πρόσφατη επάνω · διπλό κλικ: συντονισμός του πομποδέκτη εκεί · δεξί κλικ: spot (πάντα με το παράθυρο επιβεβαίωσης)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="131"/>
@@ -26727,7 +27071,7 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="138"/>
         <source>Sends the decodes with a locator or a CQ to PSK Reporter, on their real frequency. It also needs &quot;Enable PSK Reporter Spotting&quot; in Settings › Reporting. Leave it off if the SDR frequency is not exact: the spots would be public and wrong.</source>
-        <translation type="unfinished"></translation>
+        <translation>Στέλνει τις αποκωδικοποιήσεις με locator ή CQ στο PSK Reporter, στην πραγματική τους συχνότητα. Χρειάζεται επίσης το "Ενεργοποίηση αναφορών στο PSK Reporter" στις Ρυθμίσεις › Αναφορές. Αφήστε το ανενεργό αν η συχνότητα του SDR δεν είναι ακριβής: τα spots θα ήταν δημόσια και λανθασμένα.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="159"/>
@@ -26784,12 +27128,12 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../wf_palette_design_dialog.ui" line="14"/>
         <source>Palette Designer</source>
-        <translation type="unfinished"></translation>
+        <translation>Σχεδιαστής παλέτας</translation>
     </message>
     <message>
         <location filename="../wf_palette_design_dialog.ui" line="23"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Διπλό κλικ σε ένα χρώμα για επεξεργασία.&lt;/p&gt;&lt;p&gt;Δεξί κλικ για εισαγωγή ή διαγραφή χρωμάτων.&lt;/p&gt;&lt;p&gt;Τα χρώματα στο επάνω μέρος αντιστοιχούν σε ασθενή σήματα&lt;/p&gt;&lt;p&gt;και τα χρώματα στο κάτω μέρος σε ισχυρά&lt;/p&gt;&lt;p&gt;σήματα. Μπορείτε να έχετε έως 256 χρώματα.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 </TS>

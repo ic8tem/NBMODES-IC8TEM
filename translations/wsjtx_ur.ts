@@ -6,7 +6,7 @@
     <message>
         <location filename="../widgets/AbstractLogWindow.cpp" line="171"/>
         <source>&amp;Delete ...</source>
-        <translation type="unfinished"></translation>
+        <translation>حذف کریں(&amp;D) ...</translation>
     </message>
 </context>
 <context>
@@ -14,14 +14,14 @@
     <message>
         <location filename="../widgets/AbstractLogWindow.cpp" line="66"/>
         <source>Confirm Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>حذف کرنے کی تصدیق</translation>
     </message>
     <message numerus="yes">
         <location filename="../widgets/AbstractLogWindow.cpp" line="67"/>
         <source>Are you sure you want to delete the %n selected QSO(s) from the log?</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>کیا آپ واقعی %n منتخب QSO لاگ سے حذف کرنا چاہتے ہیں؟</numerusform>
+            <numerusform>کیا آپ واقعی %n منتخب QSOs لاگ سے حذف کرنا چاہتے ہیں؟</numerusform>
         </translation>
     </message>
 </context>
@@ -30,85 +30,85 @@
     <message>
         <location filename="../widgets/activeStations.ui" line="14"/>
         <source>Message Averaging</source>
-        <translation type="unfinished"></translation>
+        <translation>پیغامات کی اوسط</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="24"/>
         <source>Band Changes:</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ کی تبدیلیاں:</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="34"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Total score accumulated since most recent reset of Cabrillo log.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Cabrillo لاگ کے آخری ری سیٹ کے بعد سے جمع شدہ کل اسکور۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="37"/>
         <location filename="../widgets/activeStations.ui" line="59"/>
         <location filename="../widgets/activeStations.ui" line="186"/>
         <source>0</source>
-        <translation type="unfinished"></translation>
+        <translation>0</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="56"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Points logged during the past hour.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;پچھلے ایک گھنٹے میں لاگ کیے گئے پوائنٹس۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="72"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this box to show only stations ready to be called.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;صرف وہ اسٹیشن دکھانے کے لیے یہ خانہ نشان زد کریں جنہیں کال کیا جا سکتا ہے۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="75"/>
         <source>Ready only</source>
-        <translation type="unfinished"></translation>
+        <translation>صرف تیار</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="85"/>
         <location filename="../widgets/activeStations.cpp" line="123"/>
         <source># Wanted only</source>
-        <translation type="unfinished"></translation>
+        <translation># صرف مطلوب</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="92"/>
         <source>Score:</source>
-        <translation type="unfinished"></translation>
+        <translation>اسکور:</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="102"/>
         <source>Rate:</source>
-        <translation type="unfinished"></translation>
+        <translation>شرح:</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="130"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Set maximum elapsed number of T/R sequences.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;گزرے ہوئے T/R سلسلوں کی زیادہ سے زیادہ تعداد مقرر کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="136"/>
         <source>Max Age  </source>
-        <translation type="unfinished"></translation>
+        <translation>زیادہ سے زیادہ عمر  </translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="164"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Set maximum number of displayed lines.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;دکھائی جانے والی لائنوں کی زیادہ سے زیادہ تعداد مقرر کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="170"/>
         <source>Max N  </source>
-        <translation type="unfinished"></translation>
+        <translation>زیادہ سے زیادہ N  </translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="183"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of band changes during the past hour.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;پچھلے ایک گھنٹے میں بینڈ کی تبدیلیوں کی تعداد۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="201"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to count only QSOs made on the chosen days (UTC) as worked, for example the days of a contest. # and &lt;span style=&quot; font-style:italic;&quot;&gt;Wanted only&lt;/span&gt; then mean not worked on this band on those days.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;صرف منتخب دنوں (UTC) میں کیے گئے QSOs کو رابطہ شدہ شمار کرنے کے لیے نشان زد کریں، مثلاً کسی کنٹیسٹ کے دن۔ تب # اور &lt;span style=" font-style:italic;"&gt;صرف مطلوب&lt;/span&gt; کا مطلب ہے کہ ان دنوں میں اس بینڈ پر رابطہ نہیں ہوا۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="204"/>
@@ -118,7 +118,7 @@
     <message>
         <location filename="../widgets/activeStations.ui" line="211"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Choose the days (UTC) whose QSOs count as worked: click a day to add or remove it.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;وہ دن (UTC) منتخب کریں جن کے QSOs رابطہ شدہ شمار ہوں: کسی دن کو شامل کرنے یا ہٹانے کے لیے اس پر کلک کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="214"/>
@@ -129,22 +129,22 @@
     <message>
         <location filename="../widgets/activeStations.ui" line="231"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Click on a line to call that station. &lt;/p&gt;&lt;p&gt;When using QMAP, single click to transfer QSO data and sked frequency to WSJT-X, and double click to call that station.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;کسی اسٹیشن کو کال کرنے کے لیے اس کی لائن پر کلک کریں۔ &lt;/p&gt;&lt;p&gt;QMAP استعمال کرتے وقت، QSO ڈیٹا اور sked فریکوئنسی WSJT-X کو بھیجنے کے لیے ایک بار کلک کریں، اور اس اسٹیشن کو کال کرنے کے لیے ڈبل کلک کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.cpp" line="45"/>
         <source>Active Stations</source>
-        <translation type="unfinished"></translation>
+        <translation>فعال اسٹیشن</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.cpp" line="132"/>
         <source>Message</source>
-        <translation type="unfinished"></translation>
+        <translation>پیغام</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.cpp" line="133"/>
         <source>My call only</source>
-        <translation type="unfinished"></translation>
+        <translation>صرف میری کال</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.cpp" line="273"/>
@@ -173,153 +173,153 @@
         <location filename="../widgets/astro.ui" line="46"/>
         <location filename="../widgets/astro.ui" line="453"/>
         <source>Doppler tracking</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈاپلر ٹریکنگ</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="55"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;One station does all Doppler shift correction, their QSO partner receives and transmits on the sked frequency.&lt;/p&gt;&lt;p&gt;If the rig does not accept CAT QSY commands while transmitting a single correction is applied for the whole transmit period.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ایک اسٹیشن ڈاپلر شفٹ کی پوری اصلاح کرتا ہے، اس کا QSO پارٹنر sked فریکوئنسی پر وصول اور ٹرانسمٹ کرتا ہے۔&lt;/p&gt;&lt;p&gt;اگر ریڈیو ٹرانسمٹ کے دوران CAT QSY کمانڈز قبول نہیں کرتا تو پورے ٹرانسمٹ پیریڈ کے لیے ایک ہی اصلاح لاگو ہوتی ہے۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="58"/>
         <source>Full Doppler to DX Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>DX گرڈ کے لیے مکمل ڈاپلر</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="68"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Transmit takes place on sked frequency and receive frequency is  corrected for own echoes. &lt;/p&gt;&lt;p&gt;This mode can be used for calling CQ, or when using Echo mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ٹرانسمٹ sked فریکوئنسی پر ہوتا ہے اور وصولی کی فریکوئنسی اپنی ایکو کے لیے درست کی جاتی ہے۔ &lt;/p&gt;&lt;p&gt;یہ موڈ CQ کال کرنے کے لیے، یا Echo موڈ استعمال کرتے وقت استعمال ہو سکتا ہے۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="71"/>
         <source>Own Echo</source>
-        <translation type="unfinished"></translation>
+        <translation>اپنی ایکو</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="78"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Both stations correct for Doppler shift such that they would be heard on the moon at the sked frequency.&lt;/p&gt;&lt;p&gt;If the rig does not accept CAT QSY commands while transmitting a single correction is applied for the whole transmit period.&lt;/p&gt;&lt;p&gt;Use this option also for Echo mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;دونوں اسٹیشن ڈاپلر شفٹ کی اس طرح اصلاح کرتے ہیں کہ وہ چاند پر sked فریکوئنسی پر سنائی دیں۔&lt;/p&gt;&lt;p&gt;اگر ریڈیو ٹرانسمٹ کے دوران CAT QSY کمانڈز قبول نہیں کرتا تو پورے ٹرانسمٹ پیریڈ کے لیے ایک ہی اصلاح لاگو ہوتی ہے۔&lt;/p&gt;&lt;p&gt;یہ اختیار Echo موڈ کے لیے بھی استعمال کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="81"/>
         <source>Constant frequency on Moon</source>
-        <translation type="unfinished"></translation>
+        <translation>چاند پر مستقل فریکوئنسی</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="91"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DX station announces their TX Freq, which is entered as the Sked Freq. Correction applied to RX and TX so you appear on the DX&apos;s station&apos;s own echo Freq.&lt;/p&gt;&lt;p&gt;If the rig does not accept CAT QSY commands while transmitting a single correction is applied for the whole transmit period.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DX اسٹیشن اپنی TX فریکوئنسی بتاتا ہے، جو Sked فریکوئنسی کے طور پر درج کی جاتی ہے۔ اصلاح RX اور TX پر لاگو ہوتی ہے تاکہ آپ DX اسٹیشن کی اپنی ایکو فریکوئنسی پر نظر آئیں۔&lt;/p&gt;&lt;p&gt;اگر ریڈیو ٹرانسمٹ کے دوران CAT QSY کمانڈز قبول نہیں کرتا تو پورے ٹرانسمٹ پیریڈ کے لیے ایک ہی اصلاح لاگو ہوتی ہے۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="94"/>
         <source>On DX Echo</source>
-        <translation type="unfinished"></translation>
+        <translation>DX کی ایکو پر</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="104"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tune radio manually and select this mode to put your echo on the same frequency.&lt;/p&gt;&lt;p&gt;If the rig does not accept CAT QSY commands while transmitting a single correction is applied for the whole transmit period.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ریڈیو کو دستی طور پر ٹیون کریں اور اپنی ایکو کو اسی فریکوئنسی پر لانے کے لیے یہ موڈ منتخب کریں۔&lt;/p&gt;&lt;p&gt;اگر ریڈیو ٹرانسمٹ کے دوران CAT QSY کمانڈز قبول نہیں کرتا تو پورے ٹرانسمٹ پیریڈ کے لیے ایک ہی اصلاح لاگو ہوتی ہے۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="107"/>
         <source>Call DX</source>
-        <translation type="unfinished"></translation>
+        <translation>DX کو کال کریں</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="117"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;No Doppler shift correction is applied. This may be used when the QSO partner does full Doppler correction to your grid square.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ڈاپلر شفٹ کی کوئی اصلاح لاگو نہیں ہوتی۔ یہ اس وقت استعمال ہو سکتا ہے جب QSO پارٹنر آپ کے گرڈ اسکوائر کے لیے مکمل ڈاپلر اصلاح کرتا ہو۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="120"/>
         <source>None</source>
-        <translation type="unfinished"></translation>
+        <translation>کوئی نہیں</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="136"/>
         <source>Sked frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Sked فریکوئنسی</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="157"/>
         <source>Rx:</source>
-        <translation type="unfinished"></translation>
+        <translation>Rx:</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="177"/>
         <location filename="../widgets/astro.ui" line="214"/>
         <source>0</source>
-        <translation type="unfinished"></translation>
+        <translation>0</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="194"/>
         <source>Tx:</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx:</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="237"/>
         <source>  kHz</source>
-        <translation type="unfinished"></translation>
+        <translation>  kHz</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="259"/>
         <source>Set kHz</source>
-        <translation type="unfinished"></translation>
+        <translation>kHz مقرر کریں</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="276"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tx shift relative to Rx sked frequency&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Rx sked فریکوئنسی کے لحاظ سے Tx شفٹ&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="282"/>
         <source>  MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>  MHz</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="285"/>
         <source>Tx Shift  </source>
-        <translation type="unfinished"></translation>
+        <translation>Tx شفٹ  </translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="316"/>
         <source>Enable</source>
-        <translation type="unfinished"></translation>
+        <translation>فعال کریں</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="334"/>
         <source>Echo Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Echo موڈ</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="357"/>
         <source>  Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>  Hz</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="360"/>
         <source>RIT  </source>
-        <translation type="unfinished"></translation>
+        <translation>RIT  </translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="382"/>
         <source>Dither </source>
-        <translation type="unfinished"></translation>
+        <translation>ڈیتھر </translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="405"/>
         <source>Ctl-Lock Sked Freq</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctl سے Sked فریکوئنسی لاک</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="435"/>
         <source>Astro Data</source>
-        <translation type="unfinished"></translation>
+        <translation>فلکیاتی ڈیٹا</translation>
     </message>
     <message>
         <location filename="../widgets/astro.cpp" line="83"/>
         <source>Astronomical Data</source>
-        <translation type="unfinished"></translation>
+        <translation>فلکیاتی ڈیٹا</translation>
     </message>
 </context>
 <context>
@@ -327,32 +327,32 @@
     <message>
         <location filename="../models/Bands.cpp" line="148"/>
         <source>Band name</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ کا نام</translation>
     </message>
     <message>
         <location filename="../models/Bands.cpp" line="149"/>
         <source>Lower frequency limit</source>
-        <translation type="unfinished"></translation>
+        <translation>فریکوئنسی کی نچلی حد</translation>
     </message>
     <message>
         <location filename="../models/Bands.cpp" line="150"/>
         <source>Upper frequency limit</source>
-        <translation type="unfinished"></translation>
+        <translation>فریکوئنسی کی اوپری حد</translation>
     </message>
     <message>
         <location filename="../models/Bands.cpp" line="212"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ</translation>
     </message>
     <message>
         <location filename="../models/Bands.cpp" line="213"/>
         <source>Lower Limit</source>
-        <translation type="unfinished"></translation>
+        <translation>نچلی حد</translation>
     </message>
     <message>
         <location filename="../models/Bands.cpp" line="214"/>
         <source>Upper Limit</source>
-        <translation type="unfinished"></translation>
+        <translation>اوپری حد</translation>
     </message>
 </context>
 <context>
@@ -360,12 +360,12 @@
     <message>
         <location filename="../widgets/about.ui" line="9"/>
         <source>About WSJT-X™</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X™ کے بارے میں</translation>
     </message>
     <message>
         <location filename="../widgets/about.ui" line="60"/>
         <source>OK</source>
-        <translation type="unfinished"></translation>
+        <translation>ٹھیک ہے</translation>
     </message>
 </context>
 <context>
@@ -373,7 +373,7 @@
     <message>
         <location filename="../widgets/plotter.cpp" line="545"/>
         <source>Input interrupted</source>
-        <translation type="unfinished"></translation>
+        <translation>ان پٹ منقطع ہو گیا</translation>
     </message>
     <message>
         <location filename="../widgets/plotter.cpp" line="961"/>
@@ -386,37 +386,37 @@
     <message>
         <location filename="../models/CabrilloLog.cpp" line="93"/>
         <source>Freq(MHz)</source>
-        <translation type="unfinished"></translation>
+        <translation>فریکوئنسی (MHz)</translation>
     </message>
     <message>
         <location filename="../models/CabrilloLog.cpp" line="94"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>موڈ</translation>
     </message>
     <message>
         <location filename="../models/CabrilloLog.cpp" line="95"/>
         <source>Date &amp; Time(UTC)</source>
-        <translation type="unfinished"></translation>
+        <translation>تاریخ اور وقت (UTC)</translation>
     </message>
     <message>
         <location filename="../models/CabrilloLog.cpp" line="96"/>
         <source>Call</source>
-        <translation type="unfinished"></translation>
+        <translation>کال</translation>
     </message>
     <message>
         <location filename="../models/CabrilloLog.cpp" line="97"/>
         <source>Sent</source>
-        <translation type="unfinished"></translation>
+        <translation>بھیجا</translation>
     </message>
     <message>
         <location filename="../models/CabrilloLog.cpp" line="98"/>
         <source>Rcvd</source>
-        <translation type="unfinished"></translation>
+        <translation>موصول</translation>
     </message>
     <message>
         <location filename="../models/CabrilloLog.cpp" line="99"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ</translation>
     </message>
 </context>
 <context>
@@ -424,22 +424,22 @@
     <message>
         <location filename="../widgets/CabrilloLogWindow.ui" line="14"/>
         <source>Contest Log</source>
-        <translation type="unfinished"></translation>
+        <translation>کنٹیسٹ لاگ</translation>
     </message>
     <message>
         <location filename="../widgets/CabrilloLogWindow.ui" line="20"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Right-click here for available actions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;دستیاب کارروائیوں کے لیے یہاں دایاں کلک کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/CabrilloLogWindow.ui" line="23"/>
         <source>Right-click here for available actions.</source>
-        <translation type="unfinished"></translation>
+        <translation>دستیاب کارروائیوں کے لیے یہاں دایاں کلک کریں۔</translation>
     </message>
     <message>
         <location filename="../widgets/CabrilloLogWindow.ui" line="42"/>
         <source>0  QSOs</source>
-        <translation type="unfinished"></translation>
+        <translation>0  QSOs</translation>
     </message>
 </context>
 <context>
@@ -499,35 +499,35 @@
         <location filename="../Network/Cloudlog.cpp" line="493"/>
         <location filename="../Network/Cloudlog.cpp" line="525"/>
         <source>QSO could not be sent to Cloudlog.</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO کو Cloudlog پر نہیں بھیجا جا سکا۔</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="505"/>
         <location filename="../Network/Cloudlog.cpp" line="534"/>
         <source>QSO upload was rejected by Cloudlog.</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO اپ لوڈ Cloudlog نے مسترد کر دیا۔</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="506"/>
         <location filename="../Network/Cloudlog.cpp" line="560"/>
         <source>HTTP status %1. Response was not JSON.</source>
-        <translation type="unfinished"></translation>
+        <translation>HTTP حالت %1۔ جواب JSON نہیں تھا۔</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="510"/>
         <source>Cloudlog returned an unexpected upload response.</source>
-        <translation type="unfinished"></translation>
+        <translation>Cloudlog نے غیر متوقع اپ لوڈ جواب دیا۔</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="522"/>
         <source>Cloudlog reported upload status: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Cloudlog نے اپ لوڈ کی حالت بتائی: %1</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="532"/>
         <location filename="../Network/Cloudlog.cpp" line="570"/>
         <source>HTTP status %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>HTTP حالت %1۔</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="548"/>
@@ -556,12 +556,12 @@
     <message>
         <location filename="../Network/Cloudlog.cpp" line="667"/>
         <source>Enter a Cloudlog or Wavelog URL.</source>
-        <translation type="unfinished"></translation>
+        <translation>Cloudlog یا Wavelog کا URL درج کریں۔</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="668"/>
         <source>The connection check needs a base URL before it can contact the API.</source>
-        <translation type="unfinished"></translation>
+        <translation>کنکشن کی جانچ کو API سے رابطے سے پہلے بنیادی URL درکار ہے۔</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="772"/>
@@ -619,7 +619,7 @@
         <location filename="../Network/Cloudlog.cpp" line="1310"/>
         <location filename="../Network/Cloudlog.cpp" line="1335"/>
         <source>Connection check passed.</source>
-        <translation type="unfinished"></translation>
+        <translation>کنکشن کی جانچ کامیاب رہی۔</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="917"/>
@@ -659,12 +659,12 @@
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1113"/>
         <source>Cloudlog or Wavelog authentication endpoint was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Cloudlog یا Wavelog کا توثیقی endpoint نہیں ملا۔</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1114"/>
         <source>Tried /api/check_auth, /index.php/api/check_auth, and /index.php/api/auth.</source>
-        <translation type="unfinished"></translation>
+        <translation>/api/check_auth، /index.php/api/check_auth اور /index.php/api/auth آزمائے گئے۔</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1133"/>
@@ -674,7 +674,7 @@
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1139"/>
         <source>API key is valid but read-only.</source>
-        <translation type="unfinished"></translation>
+        <translation>API کلید درست ہے لیکن صرف پڑھنے کے لیے ہے۔</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1140"/>
@@ -684,78 +684,78 @@
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1145"/>
         <source>API key is invalid.</source>
-        <translation type="unfinished"></translation>
+        <translation>API کلید غلط ہے۔</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1151"/>
         <source>Authentication response was not usable.</source>
-        <translation type="unfinished"></translation>
+        <translation>توثیق کا جواب قابل استعمال نہیں تھا۔</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1191"/>
         <source>Station profile response was not JSON.</source>
-        <translation type="unfinished"></translation>
+        <translation>اسٹیشن پروفائل کا جواب JSON نہیں تھا۔</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1208"/>
         <source>Configured station profile was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>ترتیب شدہ اسٹیشن پروفائل نہیں ملا۔</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1210"/>
         <source>No station profiles were returned by the server.</source>
-        <translation type="unfinished"></translation>
+        <translation>سرور نے کوئی اسٹیشن پروفائل واپس نہیں کیا۔</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1211"/>
         <source>Available station profiles: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>دستیاب اسٹیشن پروفائلز: %1</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1254"/>
         <source>Wavelog dry-run QSO endpoint was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wavelog کا ڈرائی رن QSO endpoint نہیں ملا۔</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1255"/>
         <source>Tried /api/qso/true and /index.php/api/qso/true after Wavelog was identified.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wavelog کی شناخت کے بعد /api/qso/true اور /index.php/api/qso/true آزمائے گئے۔</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1297"/>
         <source>Dry-run upload response was not usable.</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈرائی رن اپ لوڈ کا جواب قابل استعمال نہیں تھا۔</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1311"/>
         <source>Writable API key, station profile, and dry-run QSO upload were validated.</source>
-        <translation type="unfinished"></translation>
+        <translation>قابل تحریر API کلید، اسٹیشن پروفائل اور ڈرائی رن QSO اپ لوڈ کی توثیق ہو گئی۔</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1319"/>
         <source>Dry-run QSO upload was rejected.</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈرائی رن QSO اپ لوڈ مسترد ہو گیا۔</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1320"/>
         <location filename="../Network/Cloudlog.cpp" line="1327"/>
         <source>The QSO dry-run upload was rejected.</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO کا ڈرائی رن اپ لوڈ مسترد ہو گیا۔</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1326"/>
         <source>Dry-run QSO upload returned an unexpected response.</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈرائی رن QSO اپ لوڈ نے غیر متوقع جواب دیا۔</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1336"/>
         <source>Writable API key and station profile were validated. No safe dry-run QSO endpoint was identified, so no test QSO was uploaded.</source>
-        <translation type="unfinished"></translation>
+        <translation>قابل تحریر API کلید اور اسٹیشن پروفائل کی توثیق ہو گئی۔ کوئی محفوظ ڈرائی رن QSO endpoint نہیں ملا، اس لیے کوئی ٹیسٹ QSO اپ لوڈ نہیں کیا گیا۔</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1355"/>
         <source>Network error while checking Cloudlog or Wavelog.</source>
-        <translation type="unfinished"></translation>
+        <translation>Cloudlog یا Wavelog کی جانچ کے دوران نیٹ ورک کی خرابی۔</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1377"/>
@@ -765,12 +765,12 @@
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1395"/>
         <source>Cloudlog Error!</source>
-        <translation type="unfinished"></translation>
+        <translation>Cloudlog خرابی!</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1399"/>
         <source>Reason: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>وجہ: %1</translation>
     </message>
 </context>
 <context>
@@ -793,87 +793,87 @@
         <location filename="../widgets/colorhighlighting.ui" line="272"/>
         <location filename="../widgets/colorhighlighting.ui" line="285"/>
         <source>K1ABC</source>
-        <translation type="unfinished"></translation>
+        <translation>K1ABC</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="43"/>
         <source>CQ in message</source>
-        <translation type="unfinished"></translation>
+        <translation>پیغام میں CQ</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="63"/>
         <source>My Call in message</source>
-        <translation type="unfinished"></translation>
+        <translation>پیغام میں میری کال</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="70"/>
         <source>Transmitted message</source>
-        <translation type="unfinished"></translation>
+        <translation>ٹرانسمٹ شدہ پیغام</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="90"/>
         <source>New DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>نیا DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="97"/>
         <source>New Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>نیا گرڈ</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="104"/>
         <source>New DXCC on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ پر نیا DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="150"/>
         <source>New Call</source>
-        <translation type="unfinished"></translation>
+        <translation>نئی کال</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="157"/>
         <source>New Grid on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ پر نیا گرڈ</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="203"/>
         <source>New Call on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ پر نئی کال</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="210"/>
         <source>Uploads to LotW</source>
-        <translation type="unfinished"></translation>
+        <translation>LotW پر اپ لوڈ کرتا ہے</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="295"/>
         <source>New Continent</source>
-        <translation type="unfinished"></translation>
+        <translation>نیا براعظم</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="302"/>
         <source>New Continent on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ پر نیا براعظم</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="309"/>
         <source>New CQ Zone</source>
-        <translation type="unfinished"></translation>
+        <translation>نیا CQ زون</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="316"/>
         <source>New CQ Zone on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ پر نیا CQ زون</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="323"/>
         <source>New ITU Zone</source>
-        <translation type="unfinished"></translation>
+        <translation>نیا ITU زون</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="330"/>
         <source>New ITU Zone on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ پر نیا ITU زون</translation>
     </message>
 </context>
 <context>
@@ -927,13 +927,13 @@
         <location filename="../Configuration.cpp" line="3623"/>
         <location filename="../Configuration.cpp" line="3661"/>
         <source>&amp;Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>حذف کریں(&amp;D)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2760"/>
         <location filename="../Configuration.cpp" line="3665"/>
         <source>&amp;Insert ...</source>
-        <translation type="unfinished"></translation>
+        <translation>داخل کریں(&amp;I) ...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2829"/>
@@ -944,7 +944,7 @@
     <message>
         <location filename="../Configuration.cpp" line="2830"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tries the serial ports, speeds, handshake and RTS line until the radio answers, then proposes the settings that work.&lt;/p&gt;&lt;p&gt;The radio must be on and connected. It never transmits.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;سیریل پورٹس، رفتار، ہینڈ شیک اور RTS لائن آزماتا ہے یہاں تک کہ ریڈیو جواب دے، پھر کام کرنے والی ترتیبات تجویز کرتا ہے۔&lt;/p&gt;&lt;p&gt;ریڈیو آن اور جڑا ہوا ہونا چاہیے۔ یہ کبھی ٹرانسمٹ نہیں کرتا۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2857"/>
@@ -959,162 +959,162 @@
     <message>
         <location filename="../Configuration.cpp" line="2954"/>
         <source>Wanted territory %1</source>
-        <translation type="unfinished"></translation>
+        <translation>مطلوب علاقہ %1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2968"/>
         <source>Blacklist keyword %1</source>
-        <translation type="unfinished"></translation>
+        <translation>کلیدی لفظ %1 کو بلیک لسٹ کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2982"/>
         <source>Whitelist keyword %1</source>
-        <translation type="unfinished"></translation>
+        <translation>کلیدی لفظ %1 کو وائٹ لسٹ کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2996"/>
         <source>Always pass keyword %1</source>
-        <translation type="unfinished"></translation>
+        <translation>کلیدی لفظ %1 کو ہمیشہ گزرنے دیں</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2998"/>
         <source>CAT control port</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT کنٹرول پورٹ</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2999"/>
         <source>CAT baud rate</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT بوڈ ریٹ</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3000"/>
         <source>Default CAT data bits</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈیفالٹ CAT ڈیٹا بٹس</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3001"/>
         <source>Seven CAT data bits</source>
-        <translation type="unfinished"></translation>
+        <translation>سات CAT ڈیٹا بٹس</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3002"/>
         <source>Eight CAT data bits</source>
-        <translation type="unfinished"></translation>
+        <translation>آٹھ CAT ڈیٹا بٹس</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3003"/>
         <source>Default CAT stop bits</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈیفالٹ CAT اسٹاپ بٹس</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3004"/>
         <source>One CAT stop bit</source>
-        <translation type="unfinished"></translation>
+        <translation>ایک CAT اسٹاپ بٹ</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3005"/>
         <source>Two CAT stop bits</source>
-        <translation type="unfinished"></translation>
+        <translation>دو CAT اسٹاپ بٹس</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3006"/>
         <source>Default CAT handshake</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈیفالٹ CAT ہینڈ شیک</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3007"/>
         <source>No CAT handshake</source>
-        <translation type="unfinished"></translation>
+        <translation>کوئی CAT ہینڈ شیک نہیں</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3008"/>
         <source>XON/XOFF CAT handshake</source>
-        <translation type="unfinished"></translation>
+        <translation>XON/XOFF CAT ہینڈ شیک</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3009"/>
         <source>Hardware CAT handshake</source>
-        <translation type="unfinished"></translation>
+        <translation>ہارڈویئر CAT ہینڈ شیک</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3010"/>
         <source>Force DTR control line</source>
-        <translation type="unfinished"></translation>
+        <translation>DTR کنٹرول لائن لازمی کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3011"/>
         <source>Force RTS control line</source>
-        <translation type="unfinished"></translation>
+        <translation>RTS کنٹرول لائن لازمی کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3012"/>
         <source>VOX PTT method</source>
-        <translation type="unfinished"></translation>
+        <translation>VOX PTT طریقہ</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3013"/>
         <source>DTR PTT method</source>
-        <translation type="unfinished"></translation>
+        <translation>DTR PTT طریقہ</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3014"/>
         <source>CAT PTT method</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT PTT طریقہ</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3015"/>
         <source>RTS PTT method</source>
-        <translation type="unfinished"></translation>
+        <translation>RTS PTT طریقہ</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3016"/>
         <source>PTT control port</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT کنٹرول پورٹ</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3017"/>
         <source>Rear or data transmit audio source</source>
-        <translation type="unfinished"></translation>
+        <translation>پچھلا یا ڈیٹا ٹرانسمٹ آڈیو ماخذ</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3018"/>
         <source>Front or mic transmit audio source</source>
-        <translation type="unfinished"></translation>
+        <translation>فرنٹ یا مائیک ٹرانسمٹ آڈیو ماخذ</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3019"/>
         <source>No radio mode control</source>
-        <translation type="unfinished"></translation>
+        <translation>ریڈیو موڈ کا کوئی کنٹرول نہیں</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3020"/>
         <source>USB radio mode</source>
-        <translation type="unfinished"></translation>
+        <translation>USB ریڈیو موڈ</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3021"/>
         <source>Data or packet radio mode</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈیٹا یا پیکٹ ریڈیو موڈ</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3022"/>
         <source>No split operation</source>
-        <translation type="unfinished"></translation>
+        <translation>کوئی split آپریشن نہیں</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3023"/>
         <source>Rig split operation</source>
-        <translation type="unfinished"></translation>
+        <translation>ریڈیو split آپریشن</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3024"/>
         <source>Fake It split operation</source>
-        <translation type="unfinished"></translation>
+        <translation>Fake It split آپریشن</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3025"/>
         <source>CAT poll interval</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT پول وقفہ</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3026"/>
@@ -1139,17 +1139,17 @@
     <message>
         <location filename="../Configuration.cpp" line="3030"/>
         <source>Frequency calibration slope</source>
-        <translation type="unfinished"></translation>
+        <translation>فریکوئنسی کیلیبریشن کی ڈھلان</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3031"/>
         <source>Frequency calibration intercept</source>
-        <translation type="unfinished"></translation>
+        <translation>فریکوئنسی کیلیبریشن کا انٹرسیپٹ</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3032"/>
         <source>Working frequencies table</source>
-        <translation type="unfinished"></translation>
+        <translation>ورکنگ فریکوئنسیز کی جدول</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3038"/>
@@ -1164,77 +1164,77 @@
     <message>
         <location filename="../Configuration.cpp" line="3049"/>
         <source>Station information table</source>
-        <translation type="unfinished"></translation>
+        <translation>اسٹیشن کی معلومات کی جدول</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3050"/>
         <source>Decode highlighting rules</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈی کوڈ نمایاں کرنے کے اصول</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3051"/>
         <source>Highlighting rules and priorities for decoded messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈی کوڈ شدہ پیغامات کے لیے نمایاں کرنے کے اصول اور ترجیحات۔</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3052"/>
         <source>Decode highlighting actions</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈی کوڈ نمایاں کرنے کی کارروائیاں</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3054"/>
         <source>Change colors or restore Default 1 colors and enabled state for the selected highlighting rule.</source>
-        <translation type="unfinished"></translation>
+        <translation>منتخب نمایاں کرنے کے اصول کے رنگ بدلیں یا Default 1 کے رنگ اور فعال حالت بحال کریں۔</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3055"/>
         <source>Move selected highlighting rule up</source>
-        <translation type="unfinished"></translation>
+        <translation>منتخب نمایاں کرنے کا اصول اوپر لے جائیں</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3056"/>
         <source>Move the selected highlighting rule earlier in priority order.</source>
-        <translation type="unfinished"></translation>
+        <translation>منتخب نمایاں کرنے کے اصول کو ترجیحی ترتیب میں پہلے لے جائیں۔</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3057"/>
         <source>Move selected highlighting rule down</source>
-        <translation type="unfinished"></translation>
+        <translation>منتخب نمایاں کرنے کا اصول نیچے لے جائیں</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3058"/>
         <source>Move the selected highlighting rule later in priority order.</source>
-        <translation type="unfinished"></translation>
+        <translation>منتخب نمایاں کرنے کے اصول کو ترجیحی ترتیب میں بعد میں لے جائیں۔</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3059"/>
         <source>Decode highlighting color presets</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈی کوڈ نمایاں کرنے کے رنگوں کے پری سیٹ</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3060"/>
         <source>Apply colors to all decode highlighting rules without changing which rules are enabled or their priority.</source>
-        <translation type="unfinished"></translation>
+        <translation>تمام ڈی کوڈ نمایاں کرنے کے اصولوں پر رنگ لاگو کریں، یہ بدلے بغیر کہ کون سے اصول فعال ہیں یا ان کی ترجیح کیا ہے۔</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3061"/>
         <source>Reset decode highlighting</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈی کوڈ نمایاں کرنا ری سیٹ کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3062"/>
         <source>Restore colors, enabled rules, and priority order to a complete default configuration.</source>
-        <translation type="unfinished"></translation>
+        <translation>رنگ، فعال اصول اور ترجیحی ترتیب کو مکمل ڈیفالٹ کنفیگریشن پر بحال کریں۔</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3063"/>
         <source>Orange highlight callsigns and grids</source>
-        <translation type="unfinished"></translation>
+        <translation>کال سائنز اور گرڈز کو نارنجی رنگ سے نمایاں کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3064"/>
         <source>Blue highlight callsigns and grids</source>
-        <translation type="unfinished"></translation>
+        <translation>کال سائنز اور گرڈز کو نیلے رنگ سے نمایاں کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3065"/>
@@ -1254,22 +1254,22 @@
     <message>
         <location filename="../Configuration.cpp" line="3405"/>
         <source>Failed to create save directory</source>
-        <translation type="unfinished"></translation>
+        <translation>محفوظ کرنے کی ڈائریکٹری بنانے میں ناکامی</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3406"/>
         <source>path: &quot;%1%</source>
-        <translation type="unfinished"></translation>
+        <translation>راستہ: "%1%</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3417"/>
         <source>Failed to create samples directory</source>
-        <translation type="unfinished"></translation>
+        <translation>نمونوں کی ڈائریکٹری بنانے میں ناکامی</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3418"/>
         <source>path: &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>راستہ: "%1"</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3669"/>
@@ -1279,22 +1279,22 @@
     <message>
         <location filename="../Configuration.cpp" line="3674"/>
         <source>&amp;Load ...</source>
-        <translation type="unfinished"></translation>
+        <translation>لوڈ کریں(&amp;L) ...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3678"/>
         <source>&amp;Save as ...</source>
-        <translation type="unfinished"></translation>
+        <translation>بطور محفوظ کریں(&amp;S) ...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3682"/>
         <source>&amp;Merge ...</source>
-        <translation type="unfinished"></translation>
+        <translation>ضم کریں(&amp;M) ...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3686"/>
         <source>&amp;Reset</source>
-        <translation type="unfinished"></translation>
+        <translation>ری سیٹ(&amp;R)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3707"/>
@@ -1359,7 +1359,7 @@
     <message>
         <location filename="../Configuration.cpp" line="3832"/>
         <source>Small screen: slimmer buttons and fields, default font MS Shell Dlg 2 at 10 pt. Takes effect at the next start.</source>
-        <translation type="unfinished"></translation>
+        <translation>چھوٹی اسکرین: پتلے بٹن اور خانے، ڈیفالٹ فونٹ MS Shell Dlg 2، 10 pt پر۔ اگلی بار شروع کرنے پر نافذ ہوگا۔</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3833"/>
@@ -1375,7 +1375,7 @@
     <message>
         <location filename="../Configuration.cpp" line="3845"/>
         <source>FT8/FT4/FT2 auto-sequence: after this many transmissions of the same message without an answer, stop transmitting, or go back to CQ if &quot;then CQ&quot; is ticked (0 = never; the watchdog still applies). Only with Auto Seq on; not used with Multi Answer and the special activities (Fox/Hound, contests).</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8/FT4/FT2 آٹو سیکوئنس: ایک ہی پیغام کی اتنی ترسیلات کے بعد جواب نہ ملے تو ٹرانسمٹ روک دیں، یا اگر "then CQ" نشان زد ہو تو واپس CQ پر جائیں (0 = کبھی نہیں؛ واچ ڈاگ پھر بھی لاگو رہتا ہے)۔ صرف Auto Seq آن ہونے پر؛ Multi Answer اور خصوصی سرگرمیوں (Fox/Hound، کنٹیسٹ) کے ساتھ استعمال نہیں ہوتا۔</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3846"/>
@@ -1390,7 +1390,7 @@
     <message>
         <location filename="../Configuration.cpp" line="3854"/>
         <source>Ticked: after the repeats without an answer NBMODES clears the DX and calls CQ. Not ticked (default): it stops transmitting (Enable TX off), the DX call stays.</source>
-        <translation type="unfinished"></translation>
+        <translation>نشان زد: جواب کے بغیر تکرار کے بعد NBMODES DX کو صاف کر کے CQ کال کرتا ہے۔ نشان زد نہیں (ڈیفالٹ): یہ ٹرانسمٹ روک دیتا ہے (Enable TX بند)، DX کال باقی رہتی ہے۔</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3863"/>
@@ -1400,7 +1400,7 @@
     <message>
         <location filename="../Configuration.cpp" line="3865"/>
         <source>Meteor scatter random QSO (MSK144, FSK441, JTMS, ISCAT, JT6M): with Auto on, after this many minutes without a ping from the station you are calling, go back to CQ (0 = never).</source>
-        <translation type="unfinished"></translation>
+        <translation>میٹیور اسکیٹر رینڈم QSO (MSK144، FSK441، JTMS، ISCAT، JT6M): Auto آن ہونے پر، جس اسٹیشن کو آپ کال کر رہے ہیں اس سے اتنے منٹ تک کوئی پنگ نہ آئے تو واپس CQ پر جائیں (0 = کبھی نہیں)۔</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3866"/>
@@ -1415,7 +1415,7 @@
     <message>
         <location filename="../Configuration.cpp" line="3886"/>
         <source>Calls whose last LoTW upload is older than this date are not counted as LoTW users (the days field is ignored)</source>
-        <translation type="unfinished"></translation>
+        <translation>جن کالز کا آخری LoTW اپ لوڈ اس تاریخ سے پرانا ہے انہیں LoTW صارف شمار نہیں کیا جاتا (دنوں والا خانہ نظرانداز ہوتا ہے)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3900"/>
@@ -1430,7 +1430,7 @@
     <message>
         <location filename="../Configuration.cpp" line="3903"/>
         <source>Worked before counts only the contacts made with My Call (ADIF STATION_CALLSIGN or OPERATOR); contacts without these fields still count</source>
-        <translation type="unfinished"></translation>
+        <translation>پہلے رابطہ صرف My Call سے کیے گئے رابطوں کو شمار کرتا ہے (ADIF STATION_CALLSIGN یا OPERATOR)؛ جن رابطوں میں یہ خانے نہیں وہ پھر بھی شمار ہوتے ہیں</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3906"/>
@@ -1480,12 +1480,12 @@
     <message>
         <location filename="../Configuration.cpp" line="4030"/>
         <source>Default 1 colors (original)</source>
-        <translation type="unfinished"></translation>
+        <translation>Default 1 کے رنگ (اصل)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4034"/>
         <source>Default 2 colors (alternative)</source>
-        <translation type="unfinished"></translation>
+        <translation>Default 2 کے رنگ (متبادل)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4039"/>
@@ -1500,62 +1500,62 @@
     <message>
         <location filename="../Configuration.cpp" line="4046"/>
         <source>Red/green color-vision friendly</source>
-        <translation type="unfinished"></translation>
+        <translation>سرخ/سبز، رنگ کی بینائی کے لیے موزوں</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4050"/>
         <source>Blue/yellow color-vision friendly</source>
-        <translation type="unfinished"></translation>
+        <translation>نیلا/پیلا، رنگ کی بینائی کے لیے موزوں</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4054"/>
         <source>High contrast</source>
-        <translation type="unfinished"></translation>
+        <translation>زیادہ کنٹراسٹ</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4059"/>
         <source>Dark shack</source>
-        <translation type="unfinished"></translation>
+        <translation>تاریک ریڈیو کمرہ</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4063"/>
         <source>Solarized</source>
-        <translation type="unfinished"></translation>
+        <translation>Solarized</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4067"/>
         <source>Monochrome</source>
-        <translation type="unfinished"></translation>
+        <translation>یک رنگی</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4074"/>
         <source>Default 1</source>
-        <translation type="unfinished"></translation>
+        <translation>Default 1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4076"/>
         <source>Reset all decode highlighting and priorities to Default 1 values</source>
-        <translation type="unfinished"></translation>
+        <translation>تمام ڈی کوڈ نمایاں کرنے اور ترجیحات کو Default 1 کی اقدار پر ری سیٹ کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4079"/>
         <source>Default 2</source>
-        <translation type="unfinished"></translation>
+        <translation>Default 2</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4081"/>
         <source>Reset all decode highlighting and priorities to Default 2 values</source>
-        <translation type="unfinished"></translation>
+        <translation>تمام ڈی کوڈ نمایاں کرنے اور ترجیحات کو Default 2 کی اقدار پر ری سیٹ کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5239"/>
         <source>Serial Port:</source>
-        <translation type="unfinished"></translation>
+        <translation>سیریل پورٹ:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5240"/>
         <source>Serial port used for CAT control</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT کنٹرول کے لیے استعمال ہونے والا سیریل پورٹ</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5248"/>
@@ -1569,12 +1569,16 @@ Empty = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Add #2 to use the second receiver (e.g. localhost:40001#2).
 TCI-client1 and TCI-client2 each remember their own address.</source>
-        <translation type="unfinished"></translation>
+        <translation>اس کنفیگریشن کے لیے TCI سرور کا پتہ اور پورٹ۔
+خالی = localhost:40001۔
+ExpertSDR3 / SunSDR: پورٹ 40001؛ Thetis: پورٹ 50001۔
+دوسرا ریسیور استعمال کرنے کے لیے #2 لگائیں (مثلاً localhost:40001#2)۔
+TCI-client1 اور TCI-client2 دونوں اپنا اپنا پتہ یاد رکھتے ہیں۔</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5256"/>
         <source>Network Server:</source>
-        <translation type="unfinished"></translation>
+        <translation>نیٹ ورک سرور:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5257"/>
@@ -1584,12 +1588,17 @@ Formats:
 	hostname:port
 	IPv4-address:port
 	[IPv6-address]:port</source>
-        <translation type="unfinished"></translation>
+        <translation>نیٹ ورک سروس کا اختیاری ہوسٹ نام اور پورٹ۔
+اس مشین پر مناسب ڈیفالٹ کے لیے خالی چھوڑ دیں۔
+فارمیٹس:
+	hostname:port
+	IPv4-address:port
+	[IPv6-address]:port</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5269"/>
         <source>USB Device:</source>
-        <translation type="unfinished"></translation>
+        <translation>USB ڈیوائس:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5270"/>
@@ -1597,7 +1606,10 @@ Formats:
 Leave blank for a sensible default for the rig.
 Format:
 	[VID[:PID[:VENDOR[:PRODUCT]]]]</source>
-        <translation type="unfinished"></translation>
+        <translation>اختیاری ڈیوائس شناخت۔
+ریڈیو کے لیے مناسب ڈیفالٹ کے لیے خالی چھوڑ دیں۔
+فارمیٹ:
+	[VID[:PID[:VENDOR[:PRODUCT]]]]</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5503"/>
@@ -1623,22 +1635,22 @@ Format:
         <location filename="../Configuration.cpp" line="5536"/>
         <location filename="../Configuration.cpp" line="5544"/>
         <source>Invalid audio input device</source>
-        <translation type="unfinished"></translation>
+        <translation>آڈیو ان پٹ ڈیوائس غلط ہے</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5552"/>
         <source>Invalid audio output device</source>
-        <translation type="unfinished"></translation>
+        <translation>آڈیو آؤٹ پٹ ڈیوائس غلط ہے</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5559"/>
         <source>Invalid PTT method</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT طریقہ غلط ہے</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5566"/>
         <source>Invalid PTT port</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT پورٹ غلط ہے</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5573"/>
@@ -1654,22 +1666,22 @@ Format:
         <location filename="../Configuration.cpp" line="5583"/>
         <location filename="../Configuration.cpp" line="5592"/>
         <source>Invalid Contest Exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>کنٹیسٹ exchange غلط ہے</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5584"/>
         <source>You must input a valid ARRL Field Day exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>آپ کو درست ARRL Field Day exchange درج کرنا ہوگا</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5593"/>
         <source>You must input a valid ARRL RTTY Roundup exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>آپ کو درست ARRL RTTY Roundup exchange درج کرنا ہوگا</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5600"/>
         <source>Pending DNS lookup, please try again later</source>
-        <translation type="unfinished"></translation>
+        <translation>DNS تلاش زیر التوا ہے، براہ کرم بعد میں دوبارہ کوشش کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5661"/>
@@ -1705,7 +1717,9 @@ PTT پورٹ %1 آزمایا نہیں جاتا، اس لیے ریڈیو ٹران
         <source>Ports to try: %1.
 
 Opening a serial port can move its RTS and DTR lines for an instant: if one of these ports keys a radio (for example a second USB port of the radio set for PTT), the radio could transmit for a moment. If in doubt, turn the power down or connect a dummy load first.%2</source>
-        <translation type="unfinished"></translation>
+        <translation>آزمانے کے لیے پورٹس: %1۔
+
+سیریل پورٹ کھولنے سے اس کی RTS اور DTR لائنیں ایک لمحے کے لیے حرکت کر سکتی ہیں: اگر ان میں سے کوئی پورٹ کسی ریڈیو کو کی کرتا ہے (مثلاً ریڈیو کا دوسرا USB پورٹ جو PTT کے لیے مقرر ہو)، تو ریڈیو ایک لمحے کے لیے ٹرانسمٹ کر سکتا ہے۔ اگر شک ہو تو پہلے پاور کم کریں یا ڈمی لوڈ لگائیں۔%2</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5735"/>
@@ -1715,7 +1729,7 @@ Opening a serial port can move its RTS and DTR lines for an instant: if one of t
     <message>
         <location filename="../Configuration.cpp" line="5736"/>
         <source>Up to %1 combinations of speed, handshake and RTS will be tried on %2 (at most a few minutes; you can stop at any time). The radio must be on and connected, and no other program may use its port. Radio control stays closed during the search. Nothing is transmitted.%3</source>
-        <translation type="unfinished"></translation>
+        <translation>%2 پر رفتار، ہینڈ شیک اور RTS کے زیادہ سے زیادہ %1 امتزاج آزمائے جائیں گے (زیادہ سے زیادہ چند منٹ؛ آپ کسی بھی وقت روک سکتے ہیں)۔ ریڈیو آن اور جڑا ہوا ہونا چاہیے، اور کوئی دوسرا پروگرام اس کا پورٹ استعمال نہ کرے۔ تلاش کے دوران ریڈیو کنٹرول بند رہتا ہے۔ کچھ بھی ٹرانسمٹ نہیں ہوتا۔%3</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5765"/>
@@ -1765,12 +1779,14 @@ Apply them?</source>
         <source>Windows refuses to open %1: another program is using it (or an earlier copy of this program did not release it). Close the other program, or restart the PC, and try again.
 
 </source>
-        <translation type="unfinished"></translation>
+        <translation>Windows %1 کھولنے سے انکار کرتا ہے: کوئی دوسرا پروگرام اسے استعمال کر رہا ہے (یا اس پروگرام کی پچھلی نقل نے اسے نہیں چھوڑا)۔ دوسرا پروگرام بند کریں، یا PC ری اسٹارٹ کریں، اور دوبارہ کوشش کریں۔
+
+</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5874"/>
         <source>Check on the radio: CAT speed (e.g. CAT RATE), CAT RTS (set it OFF), CAT time-out, that the USB cable is the radio&apos;s own and the radio is on. Then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>ریڈیو پر چیک کریں: CAT کی رفتار (مثلاً CAT RATE)، CAT RTS (اسے OFF کریں)، CAT time-out، کہ USB کیبل ریڈیو کی اپنی ہو اور ریڈیو آن ہو۔ پھر دوبارہ کوشش کریں۔</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5876"/>
@@ -1780,17 +1796,17 @@ Apply them?</source>
     <message>
         <location filename="../Configuration.cpp" line="6578"/>
         <source>Color Preset Error</source>
-        <translation type="unfinished"></translation>
+        <translation>رنگوں کے پری سیٹ کی خرابی</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6579"/>
         <source>The selected color preset could not be applied. Reset decode highlighting to a default configuration and try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>منتخب رنگوں کا پری سیٹ لاگو نہیں ہو سکا۔ ڈی کوڈ نمایاں کرنے کو ڈیفالٹ کنفیگریشن پر ری سیٹ کریں اور دوبارہ کوشش کریں۔</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6587"/>
         <source>Reset Decode Highlighting</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈی کوڈ نمایاں کرنا ری سیٹ کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6607"/>
@@ -1800,7 +1816,7 @@ Apply them?</source>
     <message>
         <location filename="../Configuration.cpp" line="6616"/>
         <source>The WSJT-X log receives new QSOs. Additional ADIF sources supply read-only worked-before history; contacts are not copied into the WSJT-X log. Aliases of the primary log refer to the same writable file. Source and log file changes take effect after Settings OK.</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X لاگ نئے QSOs وصول کرتا ہے۔ اضافی ADIF ماخذ صرف پڑھنے کے لیے پہلے رابطے کی ہسٹری فراہم کرتے ہیں؛ رابطے WSJT-X لاگ میں نقل نہیں ہوتے۔ بنیادی لاگ کے متبادل نام اسی قابل تحریر فائل کی طرف اشارہ کرتے ہیں۔ ماخذ اور لاگ فائل کی تبدیلیاں Settings میں OK کے بعد نافذ ہوتی ہیں۔</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6623"/>
@@ -1846,7 +1862,7 @@ Apply them?</source>
     <message>
         <location filename="../Configuration.cpp" line="6658"/>
         <source>Choose the file that receives new QSOs. To share one log between WSJT-X instances, choose the same file in each. Appends use a lock file next to it, so that folder must be writable.</source>
-        <translation type="unfinished"></translation>
+        <translation>وہ فائل منتخب کریں جس میں نئے QSOs جائیں۔ WSJT-X کے کئی انسٹینسز کے درمیان ایک لاگ بانٹنے کے لیے، ہر ایک میں وہی فائل منتخب کریں۔ اضافے اس کے ساتھ ایک لاک فائل استعمال کرتے ہیں، اس لیے وہ فولڈر قابل تحریر ہونا چاہیے۔</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6660"/>
@@ -1876,7 +1892,7 @@ Apply them?</source>
     <message>
         <location filename="../Configuration.cpp" line="6680"/>
         <source>File</source>
-        <translation type="unfinished"></translation>
+        <translation>فائل</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6683"/>
@@ -1911,7 +1927,7 @@ Apply them?</source>
     <message>
         <location filename="../Configuration.cpp" line="6736"/>
         <source>All .adi and .adif files in added folders are used for worked-before history. New files in added folders are included at startup, when you rescan, or when another change triggers a reload.</source>
-        <translation type="unfinished"></translation>
+        <translation>شامل کیے گئے فولڈرز کی تمام .adi اور .adif فائلیں پہلے رابطے کی ہسٹری کے لیے استعمال ہوتی ہیں۔ شامل کیے گئے فولڈرز کی نئی فائلیں شروع ہونے پر، دوبارہ اسکین کرنے پر، یا کسی اور تبدیلی سے دوبارہ لوڈ ہونے پر شامل ہوتی ہیں۔</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6740"/>
@@ -2008,62 +2024,66 @@ Apply them?</source>
     <message>
         <location filename="../Configuration.cpp" line="6879"/>
         <source>The previous log is no longer read for worked-before status unless you add it as a history source.</source>
-        <translation type="unfinished"></translation>
+        <translation>پچھلا لاگ اب پہلے رابطے کی حالت کے لیے نہیں پڑھا جاتا جب تک آپ اسے ہسٹری ماخذ کے طور پر شامل نہ کریں۔</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6945"/>
         <source>Error Loading CTY.DAT</source>
-        <translation type="unfinished"></translation>
+        <translation>CTY.DAT لوڈ کرنے میں خرابی</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6998"/>
         <source>Error Loading CALL3.TXT file</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXT فائل لوڈ کرنے میں خرابی</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7059"/>
         <source>WSJT-X Decoded Text Font Chooser</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X ڈی کوڈ شدہ متن کا فونٹ منتخب کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7096"/>
         <location filename="../Configuration.cpp" line="7153"/>
         <source>Hamlib update only available on Windows.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hamlib اپ ڈیٹ صرف Windows پر دستیاب ہے۔</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7103"/>
         <source>Error Loading libhamlib-4.dll</source>
-        <translation type="unfinished"></translation>
+        <translation>libhamlib-4.dll لوڈ کرنے میں خرابی</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7126"/>
         <source>Hamlib Update successful 
 
 New Hamlib will be used after restart</source>
-        <translation type="unfinished"></translation>
+        <translation>Hamlib کی اپ ڈیٹ کامیاب 
+
+نیا Hamlib ری اسٹارٹ کے بعد استعمال ہوگا</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7145"/>
         <source>Hamlib successfully reverted 
 
 Reverted Hamlib will be used after restart</source>
-        <translation type="unfinished"></translation>
+        <translation>Hamlib کامیابی سے واپس کر دیا گیا 
+
+واپس کیا گیا Hamlib ری اسٹارٹ کے بعد استعمال ہوگا</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7150"/>
         <source>No Hamlib update found that could be reverted</source>
-        <translation type="unfinished"></translation>
+        <translation>Hamlib کی کوئی ایسی اپ ڈیٹ نہیں ملی جسے واپس کیا جا سکے</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7389"/>
         <source>Cannot test PTT while TX inhibit is active</source>
-        <translation type="unfinished"></translation>
+        <translation>TX inhibit فعال ہونے کے دوران PTT کی جانچ نہیں ہو سکتی</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7390"/>
         <source>Wait for the current inhibit hold to clear before testing changed radio settings or changing PTT state.</source>
-        <translation type="unfinished"></translation>
+        <translation>بدلی ہوئی ریڈیو ترتیبات کی جانچ یا PTT کی حالت بدلنے سے پہلے موجودہ inhibit رکاوٹ ختم ہونے کا انتظار کریں۔</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7405"/>
@@ -2073,7 +2093,7 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="7408"/>
         <source>Cannot prepare the radio mode for the PTT test. Check CAT and wait for transmit activity to stop, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT ٹیسٹ کے لیے ریڈیو موڈ تیار نہیں کیا جا سکتا۔ CAT چیک کریں اور ٹرانسمٹ کی سرگرمی رکنے کا انتظار کریں، پھر دوبارہ کوشش کریں۔</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7421"/>
@@ -2083,12 +2103,12 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="7421"/>
         <source>Test PTT</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT کی جانچ</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7443"/>
         <source>The radio mode could not be confirmed. Check the radio mode and CAT settings, then try Test PTT again.</source>
-        <translation type="unfinished"></translation>
+        <translation>ریڈیو موڈ کی تصدیق نہیں ہو سکی۔ ریڈیو موڈ اور CAT کی ترتیبات چیک کریں، پھر دوبارہ PTT کی جانچ کریں۔</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7452"/>
@@ -2103,7 +2123,7 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="7560"/>
         <source>Centre of the My Grid locator; enter precise coordinates for more accurate astronomical calculations.</source>
-        <translation type="unfinished"></translation>
+        <translation>My Grid لوکیٹر کا مرکز؛ زیادہ درست فلکیاتی حسابات کے لیے درست نقاط درج کریں۔</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7561"/>
@@ -2123,29 +2143,29 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="7926"/>
         <source>Load Working Frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>ورکنگ فریکوئنسیز لوڈ کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7926"/>
         <location filename="../Configuration.cpp" line="7946"/>
         <location filename="../Configuration.cpp" line="8047"/>
         <source>Frequency files (*.qrg *.qrg.json);;All files (*.*)</source>
-        <translation type="unfinished"></translation>
+        <translation>فریکوئنسی فائلیں (*.qrg *.qrg.json);;تمام فائلیں (*.*)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7933"/>
         <source>Replace Working Frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>ورکنگ فریکوئنسیز بدلیں</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7934"/>
         <source>Are you sure you want to discard your current working frequencies and replace them with the loaded ones?</source>
-        <translation type="unfinished"></translation>
+        <translation>کیا آپ واقعی اپنی موجودہ ورکنگ فریکوئنسیز کو ترک کر کے لوڈ کی گئی فریکوئنسیز سے بدلنا چاہتے ہیں؟</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7946"/>
         <source>Merge Working Frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>ورکنگ فریکوئنسیز ضم کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7973"/>
@@ -2187,59 +2207,59 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="7998"/>
         <source>Error reading frequency file</source>
-        <translation type="unfinished"></translation>
+        <translation>فریکوئنسی فائل پڑھنے میں خرابی</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8007"/>
         <location filename="../Configuration.cpp" line="8016"/>
         <location filename="../Configuration.cpp" line="8038"/>
         <source>Not a valid frequencies file</source>
-        <translation type="unfinished"></translation>
+        <translation>درست فریکوئنسی فائل نہیں</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8007"/>
         <source>Incorrect file magic</source>
-        <translation type="unfinished"></translation>
+        <translation>فائل کا magic غلط ہے</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8016"/>
         <source>Version is too new</source>
-        <translation type="unfinished"></translation>
+        <translation>ورژن بہت نیا ہے</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8038"/>
         <source>Contents corrupt</source>
-        <translation type="unfinished"></translation>
+        <translation>مواد خراب ہے</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8047"/>
         <source>Save Working Frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>ورکنگ فریکوئنسیز محفوظ کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8060"/>
         <source>Only Save Selected  Working Frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>صرف منتخب ورکنگ فریکوئنسیز محفوظ کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8061"/>
         <source>Are you sure you want to save only the working frequencies that are currently selected? Click No to save all.</source>
-        <translation type="unfinished"></translation>
+        <translation>کیا آپ واقعی صرف وہ ورکنگ فریکوئنسیز محفوظ کرنا چاہتے ہیں جو اس وقت منتخب ہیں؟ سب محفوظ کرنے کے لیے نہیں پر کلک کریں۔</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8094"/>
         <source>Reset Working Frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>ورکنگ فریکوئنسیز ری سیٹ کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8095"/>
         <source>Are you sure you want to discard your current working frequencies and replace them with default ones?</source>
-        <translation type="unfinished"></translation>
+        <translation>کیا آپ واقعی اپنی موجودہ ورکنگ فریکوئنسیز کو ترک کر کے ڈیفالٹ فریکوئنسیز سے بدلنا چاہتے ہیں؟</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8124"/>
         <source>New suggested frequencies are available. Choose any you want to add without resetting your list.</source>
-        <translation type="unfinished"></translation>
+        <translation>نئی تجویز کردہ فریکوئنسیز دستیاب ہیں۔ اپنی فہرست ری سیٹ کیے بغیر جو چاہیں شامل کرنے کے لیے منتخب کریں۔</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8125"/>
@@ -2249,22 +2269,22 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="8194"/>
         <source>Save Directory</source>
-        <translation type="unfinished"></translation>
+        <translation>محفوظ کرنے کی ڈائریکٹری</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8208"/>
         <source>AzEl Directory</source>
-        <translation type="unfinished"></translation>
+        <translation>AzEl ڈائریکٹری</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8694"/>
         <source>Rig control error</source>
-        <translation type="unfinished"></translation>
+        <translation>ریڈیو کنٹرول کی خرابی</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8695"/>
         <source>Failed to open connection to rig</source>
-        <translation type="unfinished"></translation>
+        <translation>ریڈیو سے کنکشن کھولنے میں ناکامی</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8888"/>
@@ -2274,12 +2294,12 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="8956"/>
         <source>Cannot change radio settings while TX inhibit is active</source>
-        <translation type="unfinished"></translation>
+        <translation>TX inhibit فعال ہونے کے دوران ریڈیو کی ترتیبات نہیں بدلی جا سکتیں</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8957"/>
         <source>Wait for the current inhibit hold to clear before applying settings that require restarting the radio.</source>
-        <translation type="unfinished"></translation>
+        <translation>ایسی ترتیبات لاگو کرنے سے پہلے جن کے لیے ریڈیو دوبارہ شروع کرنا ضروری ہو، موجودہ inhibit رکاوٹ ختم ہونے کا انتظار کریں۔</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="9142"/>
@@ -2289,18 +2309,18 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="9150"/>
         <source>Frequency application could not be established. Retry rig control to restore the requested frequency.</source>
-        <translation type="unfinished"></translation>
+        <translation>فریکوئنسی لاگو نہیں ہو سکی۔ مطلوبہ فریکوئنسی بحال کرنے کے لیے ریڈیو کنٹرول دوبارہ آزمائیں۔</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="9449"/>
         <source>Rig failure</source>
-        <translation type="unfinished"></translation>
+        <translation>ریڈیو کی ناکامی</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="9525"/>
         <source>Not found</source>
         <comment>audio device missing</comment>
-        <translation type="unfinished"></translation>
+        <translation>نہیں ملا</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2817"/>
@@ -2352,87 +2372,93 @@ Reverted Hamlib will be used after restart</source>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="75"/>
         <source>Failed to connect to DX Lab Suite Commander
 </source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander سے جڑنے میں ناکامی
+</translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="131"/>
         <source>DX Lab Suite Commander didn&apos;t respond correctly reading frequency: </source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander نے فریکوئنسی پڑھتے وقت درست جواب نہیں دیا: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="178"/>
         <source>DX Lab Suite Commander sent an unrecognised TX state: </source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander نے نامعلوم TX حالت بھیجی: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="184"/>
         <source>DX Lab Suite Commander didn&apos;t respond correctly polling TX status: </source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander نے TX کی حالت پول کرتے وقت درست جواب نہیں دیا: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="192"/>
         <source>Transceiver did not respond to PTT On/Off quickly enough; 
 reduce DX Lab Suite Commander&apos;s &apos;Command Interval&apos; setting 
 or contact DXLab support at DXLab@groups.io.</source>
-        <translation type="unfinished"></translation>
+        <translation>ٹرانسیور نے PTT On/Off کا جواب کافی تیزی سے نہیں دیا؛ 
+DX Lab Suite Commander کی 'Command Interval' ترتیب کم کریں 
+یا DXLab سپورٹ سے DXLab@groups.io پر رابطہ کریں۔</translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="279"/>
         <source>DX Lab Suite Commander didn&apos;t respond correctly polling frequency: </source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander نے فریکوئنسی پول کرتے وقت درست جواب نہیں دیا: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="300"/>
         <source>DX Lab Suite Commander didn&apos;t respond correctly polling TX frequency: </source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander نے TX فریکوئنسی پول کرتے وقت درست جواب نہیں دیا: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="319"/>
         <source>DX Lab Suite Commander sent an unrecognised split state: </source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander نے نامعلوم split حالت بھیجی: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="325"/>
         <source>DX Lab Suite Commander didn&apos;t respond correctly polling split status: </source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander نے split کی حالت پول کرتے وقت درست جواب نہیں دیا: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="381"/>
         <source>DX Lab Suite Commander sent an unrecognised mode: &quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander نے نامعلوم موڈ بھیجا: "</translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="388"/>
         <source>DX Lab Suite Commander didn&apos;t respond correctly polling mode: </source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander نے موڈ پول کرتے وقت درست جواب نہیں دیا: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="402"/>
         <source>DX Lab Suite Commander send command failed
 </source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander کو کمانڈ بھیجنے میں ناکامی
+</translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="414"/>
         <source>DX Lab Suite Commander send command failed &quot;%1&quot;: %2
 </source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander کو کمانڈ "%1" بھیجنے میں ناکامی: %2
+</translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="431"/>
         <source>DX Lab Suite Commander send command &quot;%1&quot; read reply failed: %2
 </source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander کمانڈ "%1" بھیجنے کے بعد جواب پڑھنے میں ناکامی: %2
+</translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="442"/>
         <source>DX Lab Suite Commander retries exhausted sending command &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander کمانڈ "%1" بھیجنے کی کوششیں ختم ہو گئیں</translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="500"/>
         <source>DX Lab Suite Commander sent an unrecognized frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander نے نامعلوم فریکوئنسی بھیجی</translation>
     </message>
 </context>
 <context>
@@ -2440,7 +2466,7 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../widgets/DaysCalendar.cpp" line="78"/>
         <source>Clear</source>
-        <translation type="unfinished"></translation>
+        <translation>صاف کریں</translation>
     </message>
     <message>
         <location filename="../widgets/DaysCalendar.cpp" line="79"/>
@@ -2453,37 +2479,37 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../widgets/DecodeHighlightingListView.cpp" line="14"/>
         <source>&amp;Foreground color ...</source>
-        <translation type="unfinished"></translation>
+        <translation>پیش منظر کا رنگ(&amp;F) ...</translation>
     </message>
     <message>
         <location filename="../widgets/DecodeHighlightingListView.cpp" line="24"/>
         <source>Choose %1 Foreground Color</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 کا پیش منظر کا رنگ منتخب کریں</translation>
     </message>
     <message>
         <location filename="../widgets/DecodeHighlightingListView.cpp" line="32"/>
         <source>&amp;Unset foreground color</source>
-        <translation type="unfinished"></translation>
+        <translation>پیش منظر کا رنگ ہٹائیں(&amp;U)</translation>
     </message>
     <message>
         <location filename="../widgets/DecodeHighlightingListView.cpp" line="42"/>
         <source>&amp;Background color ...</source>
-        <translation type="unfinished"></translation>
+        <translation>پس منظر کا رنگ(&amp;B) ...</translation>
     </message>
     <message>
         <location filename="../widgets/DecodeHighlightingListView.cpp" line="52"/>
         <source>Choose %1 Background Color</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 کا پس منظر کا رنگ منتخب کریں</translation>
     </message>
     <message>
         <location filename="../widgets/DecodeHighlightingListView.cpp" line="60"/>
         <source>U&amp;nset background color</source>
-        <translation type="unfinished"></translation>
+        <translation>پس منظر کا رنگ ہٹائیں(&amp;N)</translation>
     </message>
     <message>
         <location filename="../widgets/DecodeHighlightingListView.cpp" line="70"/>
         <source>&amp;Reset this item to Default 1</source>
-        <translation type="unfinished"></translation>
+        <translation>اس آئٹم کو Default 1 پر ری سیٹ کریں(&amp;R)</translation>
     </message>
 </context>
 <context>
@@ -2491,82 +2517,82 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="432"/>
         <source>CQ in message</source>
-        <translation type="unfinished"></translation>
+        <translation>پیغام میں CQ</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="433"/>
         <source>My Call in message</source>
-        <translation type="unfinished"></translation>
+        <translation>پیغام میں میری کال</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="434"/>
         <source>Transmitted message</source>
-        <translation type="unfinished"></translation>
+        <translation>ٹرانسمٹ شدہ پیغام</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="435"/>
         <source>New DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>نیا DXCC</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="436"/>
         <source>New DXCC on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ پر نیا DXCC</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="437"/>
         <source>New Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>نیا گرڈ</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="438"/>
         <source>New Grid on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ پر نیا گرڈ</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="439"/>
         <source>New Call</source>
-        <translation type="unfinished"></translation>
+        <translation>نئی کال</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="440"/>
         <source>New Call on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ پر نئی کال</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="441"/>
         <source>New Continent</source>
-        <translation type="unfinished"></translation>
+        <translation>نیا براعظم</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="442"/>
         <source>New Continent on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ پر نیا براعظم</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="443"/>
         <source>New CQ Zone</source>
-        <translation type="unfinished"></translation>
+        <translation>نیا CQ زون</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="444"/>
         <source>New CQ Zone on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ پر نیا CQ زون</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="445"/>
         <source>New ITU Zone</source>
-        <translation type="unfinished"></translation>
+        <translation>نیا ITU زون</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="446"/>
         <source>New ITU Zone on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ پر نیا ITU زون</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="447"/>
         <source>LoTW User</source>
-        <translation type="unfinished"></translation>
+        <translation>LoTW صارف</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="448"/>
@@ -2621,17 +2647,17 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="729"/>
         <source>f/g unset</source>
-        <translation type="unfinished"></translation>
+        <translation>پیش منظر مقرر نہیں</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="731"/>
         <source>b/g unset</source>
-        <translation type="unfinished"></translation>
+        <translation>پس منظر مقرر نہیں</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="804"/>
         <source>Highlight Type</source>
-        <translation type="unfinished"></translation>
+        <translation>نمایاں کرنے کی قسم</translation>
     </message>
 </context>
 <context>
@@ -2639,48 +2665,48 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../WFPalette.cpp" line="190"/>
         <source>&amp;Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>حذف کریں(&amp;D)</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="199"/>
         <source>&amp;Insert ...</source>
-        <translation type="unfinished"></translation>
+        <translation>داخل کریں(&amp;I) ...</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="207"/>
         <source>Insert &amp;after ...</source>
-        <translation type="unfinished"></translation>
+        <translation>اس کے بعد داخل کریں(&amp;A) ...</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="222"/>
         <source>Import Palette</source>
-        <translation type="unfinished"></translation>
+        <translation>پیلیٹ درآمد کریں</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="222"/>
         <location filename="../WFPalette.cpp" line="240"/>
         <source>Palettes (*.pal)</source>
-        <translation type="unfinished"></translation>
+        <translation>پیلیٹس (*.pal)</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="232"/>
         <source>Import Palette Failed</source>
-        <translation type="unfinished"></translation>
+        <translation>پیلیٹ درآمد کرنے میں ناکامی</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="240"/>
         <source>Export Palette</source>
-        <translation type="unfinished"></translation>
+        <translation>پیلیٹ برآمد کریں</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="267"/>
         <source>Export Palette Failed</source>
-        <translation type="unfinished"></translation>
+        <translation>پیلیٹ برآمد کرنے میں ناکامی</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="268"/>
         <source>Error writing waterfall palette file &quot;%1&quot;: %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>واٹرفال پیلیٹ فائل "%1" لکھنے میں خرابی: %2۔</translation>
     </message>
 </context>
 <context>
@@ -2688,7 +2714,7 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../WSPR/WSPRBandHopping.cpp" line="117"/>
         <source>Gray time:</source>
-        <translation type="unfinished"></translation>
+        <translation>گرے لائن کا وقت:</translation>
     </message>
 </context>
 <context>
@@ -2696,40 +2722,41 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="50"/>
         <source>File</source>
-        <translation type="unfinished"></translation>
+        <translation>فائل</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="50"/>
         <source>Progress</source>
-        <translation type="unfinished"></translation>
+        <translation>پیش رفت</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="114"/>
         <source>URL Error</source>
-        <translation type="unfinished"></translation>
+        <translation>URL خرابی</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="115"/>
         <source>Invalid URL:
 &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>غلط URL:
+"%1"</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="133"/>
         <location filename="../SampleDownloader/Directory.cpp" line="140"/>
         <location filename="../SampleDownloader/Directory.cpp" line="151"/>
         <source>JSON Error</source>
-        <translation type="unfinished"></translation>
+        <translation>JSON خرابی</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="134"/>
         <source>Contents file syntax error %1 at character offset %2</source>
-        <translation type="unfinished"></translation>
+        <translation>مواد کی فائل میں نحوی خرابی %1، حرف نمبر %2 پر</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="141"/>
         <source>Contents file top level must be a JSON array</source>
-        <translation type="unfinished"></translation>
+        <translation>مواد کی فائل کی اعلیٰ سطح JSON array ہونی چاہیے</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="152"/>
@@ -2739,23 +2766,24 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="157"/>
         <source>File System Error</source>
-        <translation type="unfinished"></translation>
+        <translation>فائل سسٹم کی خرابی</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="158"/>
         <source>Failed to open &quot;%1&quot;
 Error: %2 - %3</source>
-        <translation type="unfinished"></translation>
+        <translation>"%1" کھولنے میں ناکامی
+خرابی: %2 - %3</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="320"/>
         <source>Network Error</source>
-        <translation type="unfinished"></translation>
+        <translation>نیٹ ورک کی خرابی</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="320"/>
         <source>Authentication required</source>
-        <translation type="unfinished"></translation>
+        <translation>توثیق درکار ہے</translation>
     </message>
 </context>
 <context>
@@ -2763,22 +2791,22 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/displaytext.cpp" line="116"/>
         <source>&amp;Erase</source>
-        <translation type="unfinished"></translation>
+        <translation>مٹائیں(&amp;E)</translation>
     </message>
     <message>
         <location filename="../widgets/displaytext.cpp" line="165"/>
         <source>Return to live activity</source>
-        <translation type="unfinished"></translation>
+        <translation>براہ راست سرگرمی پر واپس جائیں</translation>
     </message>
     <message>
         <location filename="../widgets/displaytext.cpp" line="170"/>
         <source>Return to the live activity position</source>
-        <translation type="unfinished"></translation>
+        <translation>براہ راست سرگرمی کی جگہ پر واپس جائیں</translation>
     </message>
     <message>
         <location filename="../widgets/displaytext.cpp" line="172"/>
         <source>Live activity is paused while earlier entries are visible.</source>
-        <translation type="unfinished"></translation>
+        <translation>پرانے اندراجات نظر آنے کے دوران براہ راست سرگرمی موقوف ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/displaytext.cpp" line="205"/>
@@ -2792,72 +2820,72 @@ Error: %2 - %3</source>
         <location filename="../widgets/echograph.ui" line="26"/>
         <location filename="../widgets/echograph.cpp" line="20"/>
         <source>Echo Graph</source>
-        <translation type="unfinished"></translation>
+        <translation>ایکو گراف</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="101"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Compression factor for frequency scale&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;فریکوئنسی اسکیل کا کمپریشن فیکٹر&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="104"/>
         <source>Bins/Pixel  </source>
-        <translation type="unfinished"></translation>
+        <translation>Bins/پکسل  </translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="117"/>
         <source>Gain</source>
-        <translation type="unfinished"></translation>
+        <translation>گین</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="124"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Echo spectrum gain&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ایکو اسپیکٹرم کا گین&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="156"/>
         <source>Zero</source>
-        <translation type="unfinished"></translation>
+        <translation>صفر</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="163"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Echo spectrum zero&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ایکو اسپیکٹرم کا صفر&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="195"/>
         <source>Baseline</source>
-        <translation type="unfinished"></translation>
+        <translation>بیس لائن</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="224"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Smoothing of echo spectrum&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ایکو اسپیکٹرم کی ہمواری&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="227"/>
         <source>Smooth  </source>
-        <translation type="unfinished"></translation>
+        <translation>ہموار  </translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="259"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of echo transmissions averaged&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;اوسط کی گئی ایکو ترسیلات کی تعداد&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="262"/>
         <source>N: 0</source>
-        <translation type="unfinished"></translation>
+        <translation>N: 0</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="278"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Click to cycle through a sequence of colors and line widths.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;رنگوں اور لائن کی چوڑائیوں کی ترتیب میں باری باری بدلنے کے لیے کلک کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="281"/>
         <source>Colors</source>
-        <translation type="unfinished"></translation>
+        <translation>رنگ</translation>
     </message>
 </context>
 <context>
@@ -2875,7 +2903,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="72"/>
         <source>The ADIF logs the entry is made from. Several are merged into one entry, and a QSO found in two of them counts once. Every log is only read.</source>
-        <translation type="unfinished"></translation>
+        <translation>وہ ADIF لاگز جن سے اندراج بنایا گیا ہے۔ کئی لاگز ایک اندراج میں ضم ہوتے ہیں، اور جو QSO ان میں سے دو میں ہو وہ ایک بار شمار ہوتا ہے۔ ہر لاگ صرف پڑھا جاتا ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="78"/>
@@ -2920,7 +2948,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="116"/>
         <source>50-1296 MHz and 2.3 GHz and up have their own contest weekends. A weekend&apos;s group is taken to be the one with more QSOs on it.</source>
-        <translation type="unfinished"></translation>
+        <translation>50-1296 MHz اور 2.3 GHz اور اس سے اوپر کے اپنے اپنے کنٹیسٹ ویک اینڈ ہیں۔ کسی ویک اینڈ کا گروپ وہ مانا جاتا ہے جس پر زیادہ QSOs ہوں۔</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="122"/>
@@ -2930,7 +2958,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="123"/>
         <source>QSOs logged without a grid, or whose grid needs checking. Type the grid and press Enter or Tab. The grids you type are remembered; the ADIF logs are not changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>وہ QSOs جو گرڈ کے بغیر لاگ ہوئے، یا جن کے گرڈ کی جانچ ضروری ہے۔ گرڈ ٹائپ کریں اور Enter یا Tab دبائیں۔ آپ کے ٹائپ کیے گئے گرڈ یاد رکھے جاتے ہیں؛ ADIF لاگز نہیں بدلتے۔</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="129"/>
@@ -2965,7 +2993,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="149"/>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>نام</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="150"/>
@@ -3160,7 +3188,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="538"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="539"/>
@@ -3292,7 +3320,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="782"/>
         <source>&quot;%1&quot; is one of the logs the entry is made from. Saving the Cabrillo file there would destroy that log: choose another name.</source>
-        <translation type="unfinished"></translation>
+        <translation>"%1" ان لاگز میں سے ایک ہے جن سے اندراج بنایا گیا ہے۔ Cabrillo فائل وہاں محفوظ کرنے سے وہ لاگ ضائع ہو جائے گا: کوئی اور نام منتخب کریں۔</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="797"/>
@@ -3332,7 +3360,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Transceiver/EmulateSplitTransceiver.cpp" line="133"/>
         <source>Emulated split mode requires rig to be in simplex mode</source>
-        <translation type="unfinished"></translation>
+        <translation>ایمولیٹڈ split موڈ کے لیے ریڈیو کا simplex موڈ میں ہونا ضروری ہے</translation>
     </message>
 </context>
 <context>
@@ -3340,78 +3368,78 @@ Error: %2 - %3</source>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="295"/>
         <source>Equalization Tools</source>
-        <translation type="unfinished"></translation>
+        <translation>ایکولائزیشن ٹولز</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="302"/>
         <source>Phase</source>
-        <translation type="unfinished"></translation>
+        <translation>فیز</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="307"/>
         <location filename="../EqualizationToolsDialog.cpp" line="348"/>
         <source>Freq (Hz)</source>
-        <translation type="unfinished"></translation>
+        <translation>فریکوئنسی (Hz)</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="309"/>
         <source>Phase (Π)</source>
-        <translation type="unfinished"></translation>
+        <translation>فیز (Π)</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="311"/>
         <source>Delay (ms)</source>
-        <translation type="unfinished"></translation>
+        <translation>تاخیر (ms)</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="320"/>
         <source>Measured</source>
-        <translation type="unfinished"></translation>
+        <translation>ناپا گیا</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="325"/>
         <source>Proposed</source>
-        <translation type="unfinished"></translation>
+        <translation>تجویز کردہ</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="330"/>
         <source>Current</source>
-        <translation type="unfinished"></translation>
+        <translation>موجودہ</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="333"/>
         <source>Group Delay</source>
-        <translation type="unfinished"></translation>
+        <translation>گروپ تاخیر</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="344"/>
         <source>Amplitude</source>
-        <translation type="unfinished"></translation>
+        <translation>ایمپلیٹیوڈ</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="350"/>
         <source>Relative Power (dB)</source>
-        <translation type="unfinished"></translation>
+        <translation>نسبتی پاور (dB)</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="356"/>
         <source>Reference</source>
-        <translation type="unfinished"></translation>
+        <translation>حوالہ</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="363"/>
         <source>Phase ...</source>
-        <translation type="unfinished"></translation>
+        <translation>فیز ...</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="364"/>
         <source>Refresh</source>
-        <translation type="unfinished"></translation>
+        <translation>تازہ کریں</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="365"/>
         <source>Discard Measured</source>
-        <translation type="unfinished"></translation>
+        <translation>ناپی گئی اقدار ترک کریں</translation>
     </message>
 </context>
 <context>
@@ -3419,12 +3447,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../MultiSettings.cpp" line="122"/>
         <source>Configuration to Clone From</source>
-        <translation type="unfinished"></translation>
+        <translation>جس کنفیگریشن کی نقل بنانی ہے</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="127"/>
         <source>&amp;Source Configuration Name:</source>
-        <translation type="unfinished"></translation>
+        <translation>ماخذ کنفیگریشن کا نام(&amp;S):</translation>
     </message>
 </context>
 <context>
@@ -3432,128 +3460,128 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="6"/>
         <source>Dialog</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈائیلاگ</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="14"/>
         <source>Location:</source>
-        <translation type="unfinished"></translation>
+        <translation>مقام:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="24"/>
         <source>SNJ</source>
-        <translation type="unfinished"></translation>
+        <translation>SNJ</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="34"/>
         <source>Contest:</source>
-        <translation type="unfinished"></translation>
+        <translation>کنٹیسٹ:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="44"/>
         <source>ARRL-RTTY</source>
-        <translation type="unfinished"></translation>
+        <translation>ARRL-RTTY</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="54"/>
         <source>Callsign:</source>
-        <translation type="unfinished"></translation>
+        <translation>کال سائن:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="74"/>
         <source>Category-Operator: </source>
-        <translation type="unfinished"></translation>
+        <translation>زمرہ - آپریٹر: </translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="84"/>
         <source>SINGLE-OP</source>
-        <translation type="unfinished"></translation>
+        <translation>SINGLE-OP</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="94"/>
         <source>Category-Transmitter:</source>
-        <translation type="unfinished"></translation>
+        <translation>زمرہ - ٹرانسمیٹر:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="104"/>
         <source>ONE</source>
-        <translation type="unfinished"></translation>
+        <translation>ONE</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="114"/>
         <source>Category-Power:</source>
-        <translation type="unfinished"></translation>
+        <translation>زمرہ - پاور:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="124"/>
         <source>LOW</source>
-        <translation type="unfinished"></translation>
+        <translation>LOW</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="134"/>
         <source>Category-Assisted:</source>
-        <translation type="unfinished"></translation>
+        <translation>زمرہ - معاونت:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="144"/>
         <source>NON-ASSISTED</source>
-        <translation type="unfinished"></translation>
+        <translation>NON-ASSISTED</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="154"/>
         <source>Category-Band:</source>
-        <translation type="unfinished"></translation>
+        <translation>زمرہ - بینڈ:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="164"/>
         <source>ALL</source>
-        <translation type="unfinished"></translation>
+        <translation>ALL</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="174"/>
         <source>Claimed-Score:</source>
-        <translation type="unfinished"></translation>
+        <translation>دعویٰ کردہ اسکور:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="194"/>
         <source>Operators:</source>
-        <translation type="unfinished"></translation>
+        <translation>آپریٹرز:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="214"/>
         <source>Club:</source>
-        <translation type="unfinished"></translation>
+        <translation>کلب:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="231"/>
         <source>Name:</source>
-        <translation type="unfinished"></translation>
+        <translation>نام:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="251"/>
         <location filename="../widgets/ExportCabrillo.ui" line="268"/>
         <source>Address:</source>
-        <translation type="unfinished"></translation>
+        <translation>پتہ:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.cpp" line="78"/>
         <source>Save Log File</source>
-        <translation type="unfinished"></translation>
+        <translation>لاگ فائل محفوظ کریں</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.cpp" line="80"/>
         <source>Cabrillo Log (*.cbr)</source>
-        <translation type="unfinished"></translation>
+        <translation>Cabrillo لاگ (*.cbr)</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.cpp" line="111"/>
         <source>Cannot open &quot;%1&quot; for writing: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>"%1" کو لکھنے کے لیے نہیں کھولا جا سکتا: %2</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.cpp" line="113"/>
         <source>Export Cabrillo File Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Cabrillo فائل برآمد کرنے میں خرابی</translation>
     </message>
 </context>
 <context>
@@ -3562,32 +3590,32 @@ Error: %2 - %3</source>
         <location filename="../widgets/fastgraph.ui" line="14"/>
         <location filename="../widgets/fastgraph.cpp" line="26"/>
         <source>Fast Graph</source>
-        <translation type="unfinished"></translation>
+        <translation>فاسٹ گراف</translation>
     </message>
     <message>
         <location filename="../widgets/fastgraph.ui" line="103"/>
         <source>Waterfall gain</source>
-        <translation type="unfinished"></translation>
+        <translation>واٹرفال گین</translation>
     </message>
     <message>
         <location filename="../widgets/fastgraph.ui" line="138"/>
         <source>Waterfall zero</source>
-        <translation type="unfinished"></translation>
+        <translation>واٹرفال کا صفر</translation>
     </message>
     <message>
         <location filename="../widgets/fastgraph.ui" line="173"/>
         <source>Spectrum zero</source>
-        <translation type="unfinished"></translation>
+        <translation>اسپیکٹرم کا صفر</translation>
     </message>
     <message>
         <location filename="../widgets/fastgraph.ui" line="208"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Set reasonable levels for gain and zero sliders.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;گین اور صفر کے سلائیڈرز کے لیے مناسب سطحیں مقرر کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/fastgraph.ui" line="211"/>
         <source>Auto Level</source>
-        <translation type="unfinished"></translation>
+        <translation>خودکار سطح</translation>
     </message>
 </context>
 <context>
@@ -3596,19 +3624,22 @@ Error: %2 - %3</source>
         <location filename="../Network/FileDownload.cpp" line="75"/>
         <source>Network Error - SSL/TLS support not installed, cannot fetch:
 &apos;%1&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation>نیٹ ورک کی خرابی - SSL/TLS سپورٹ انسٹال نہیں، حاصل نہیں کیا جا سکتا:
+'%1'</translation>
     </message>
     <message>
         <location filename="../Network/FileDownload.cpp" line="87"/>
         <source>Network Error - Too many redirects:
 &apos;%1&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation>نیٹ ورک کی خرابی - بہت زیادہ ری ڈائریکٹس:
+'%1'</translation>
     </message>
     <message>
         <location filename="../Network/FileDownload.cpp" line="101"/>
         <source>Network Error:
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation>نیٹ ورک کی خرابی:
+%1</translation>
     </message>
 </context>
 <context>
@@ -3616,132 +3647,132 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="38"/>
         <source>Synthetic audio input has no detector sink.</source>
-        <translation type="unfinished"></translation>
+        <translation>مصنوعی آڈیو ان پٹ کا کوئی ڈیٹیکٹر sink نہیں ہے۔</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="44"/>
         <source>Synthetic FT8 audio input requires a downsample factor of 1 or 4.</source>
-        <translation type="unfinished"></translation>
+        <translation>مصنوعی FT8 آڈیو ان پٹ کے لیے downsample فیکٹر 1 یا 4 ضروری ہے۔</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="50"/>
         <source>Synthetic JTTY audio input requires a downsample factor of 1 or 4.</source>
-        <translation type="unfinished"></translation>
+        <translation>مصنوعی JTTY آڈیو ان پٹ کے لیے downsample فیکٹر 1 یا 4 ضروری ہے۔</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="55"/>
         <source>Synthetic audio input requires the mono input channel.</source>
-        <translation type="unfinished"></translation>
+        <translation>مصنوعی آڈیو ان پٹ کے لیے مونو ان پٹ چینل ضروری ہے۔</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="63"/>
         <source>Receive handoff fixture requires a downsample factor of 1.</source>
-        <translation type="unfinished"></translation>
+        <translation>وصولی کی منتقلی کے fixture کے لیے downsample فیکٹر 1 ضروری ہے۔</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="68"/>
         <source>Unable to initialize the detector for receive handoff input.</source>
-        <translation type="unfinished"></translation>
+        <translation>وصولی منتقلی ان پٹ کے لیے ڈیٹیکٹر شروع نہیں کیا جا سکا۔</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="92"/>
         <source>Synthetic receive handoff fixture ready</source>
-        <translation type="unfinished"></translation>
+        <translation>مصنوعی وصولی منتقلی fixture تیار ہے</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="100"/>
         <source>Unable to open synthetic audio fixture %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>مصنوعی آڈیو fixture %1 نہیں کھولا جا سکا: %2</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="111"/>
         <source>Synthetic audio fixture must be mono, signed 16-bit little-endian PCM.</source>
-        <translation type="unfinished"></translation>
+        <translation>مصنوعی آڈیو fixture مونو، signed 16-bit little-endian PCM ہونا چاہیے۔</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="118"/>
         <source>Synthetic audio fixture must be %1 Hz for downsample factor %2; found %3 Hz.</source>
-        <translation type="unfinished"></translation>
+        <translation>downsample فیکٹر %2 کے لیے مصنوعی آڈیو fixture %1 Hz کا ہونا چاہیے؛ %3 Hz ملا۔</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="128"/>
         <source>Synthetic FT8 audio fixture must contain exactly %1 frames; found %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>مصنوعی FT8 آڈیو fixture میں ٹھیک %1 فریمز ہونے چاہییں؛ %2 ملے۔</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="135"/>
         <source>Synthetic JTTY audio fixture must contain complete PCM frames.</source>
-        <translation type="unfinished"></translation>
+        <translation>مصنوعی JTTY آڈیو fixture میں مکمل PCM فریمز ہونے چاہییں۔</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="142"/>
         <source>Unable to read all PCM data from synthetic audio fixture.</source>
-        <translation type="unfinished"></translation>
+        <translation>مصنوعی آڈیو fixture سے تمام PCM ڈیٹا نہیں پڑھا جا سکا۔</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="147"/>
         <source>Synthetic audio input does not yet support big-endian hosts.</source>
-        <translation type="unfinished"></translation>
+        <translation>مصنوعی آڈیو ان پٹ ابھی big-endian ہوسٹس کو سپورٹ نہیں کرتا۔</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="152"/>
         <source>Unable to initialize the detector for synthetic audio input.</source>
-        <translation type="unfinished"></translation>
+        <translation>مصنوعی آڈیو ان پٹ کے لیے ڈیٹیکٹر شروع نہیں کیا جا سکا۔</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="177"/>
         <source>Synthetic audio fixture ready</source>
-        <translation type="unfinished"></translation>
+        <translation>مصنوعی آڈیو fixture تیار ہے</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="186"/>
         <source>Synthetic audio input suspended</source>
-        <translation type="unfinished"></translation>
+        <translation>مصنوعی آڈیو ان پٹ معطل ہے</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="203"/>
         <source>Synthetic audio input receiving</source>
-        <translation type="unfinished"></translation>
+        <translation>مصنوعی آڈیو ان پٹ وصول کر رہا ہے</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="283"/>
         <source>Invalid receive handoff checkpoint %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>وصولی کی منتقلی کا چیک پوائنٹ %1 غلط ہے۔</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="301"/>
         <source>Receive handoff capture moved backwards: %1 to %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>وصولی کی منتقلی کی ریکارڈنگ پیچھے چلی گئی: %1 سے %2۔</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="314"/>
         <source>Detector did not accept handoff audio at %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈیٹیکٹر نے %1 پر منتقلی کا آڈیو قبول نہیں کیا۔</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="325"/>
         <source>Receive handoff sink is not a Detector.</source>
-        <translation type="unfinished"></translation>
+        <translation>وصولی کی منتقلی کا sink ڈیٹیکٹر نہیں ہے۔</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="338"/>
         <source>FT8 rollover requires exhausted period A: frames=%1 emitting=%2.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 rollover کے لیے پیریڈ A کا ختم ہونا ضروری ہے: frames=%1 emitting=%2۔</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="348"/>
         <source>FT8 rollover accepted %1 of %2 bytes.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 rollover نے %2 بائٹس میں سے %1 قبول کیے۔</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="474"/>
         <source>Detector accepted %1 of %2 synthetic PCM bytes.</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈیٹیکٹر نے %2 مصنوعی PCM بائٹس میں سے %1 قبول کیے۔</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="492"/>
         <source>Synthetic audio fixture exhausted</source>
-        <translation type="unfinished"></translation>
+        <translation>مصنوعی آڈیو fixture ختم ہو گیا</translation>
     </message>
 </context>
 <context>
@@ -3759,62 +3790,62 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="80"/>
         <source>Synthetic audio output requires a readable source.</source>
-        <translation type="unfinished"></translation>
+        <translation>مصنوعی آڈیو آؤٹ پٹ کے لیے قابل مطالعہ ماخذ ضروری ہے۔</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="85"/>
         <source>Synthetic audio output requires a capture path.</source>
-        <translation type="unfinished"></translation>
+        <translation>مصنوعی آڈیو آؤٹ پٹ کے لیے ریکارڈنگ کا راستہ ضروری ہے۔</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="90"/>
         <source>Synthetic audio output does not yet support big-endian hosts.</source>
-        <translation type="unfinished"></translation>
+        <translation>مصنوعی آڈیو آؤٹ پٹ ابھی big-endian ہوسٹس کو سپورٹ نہیں کرتا۔</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="107"/>
         <source>Synthetic audio output received an unsupported source frame size.</source>
-        <translation type="unfinished"></translation>
+        <translation>مصنوعی آڈیو آؤٹ پٹ کو غیر معاون ماخذ فریم سائز ملا۔</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="123"/>
         <source>Unable to open synthetic audio output capture %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>مصنوعی آڈیو آؤٹ پٹ کی ریکارڈنگ %1 نہیں کھولی جا سکی: %2</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="241"/>
         <source>Synthetic audio output received a partial captured frame.</source>
-        <translation type="unfinished"></translation>
+        <translation>مصنوعی آڈیو آؤٹ پٹ کو ادھورا ریکارڈ شدہ فریم ملا۔</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="247"/>
         <source>Synthetic FT8 audio output exceeded its 15-second capture period.</source>
-        <translation type="unfinished"></translation>
+        <translation>مصنوعی FT8 آڈیو آؤٹ پٹ اپنے 15 سیکنڈ کے ریکارڈنگ پیریڈ سے تجاوز کر گیا۔</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="253"/>
         <source>Synthetic audio output wrote %1 of %2 capture bytes: %3</source>
-        <translation type="unfinished"></translation>
+        <translation>مصنوعی آڈیو آؤٹ پٹ نے %2 ریکارڈنگ بائٹس میں سے %1 لکھے: %3</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="335"/>
         <source>Synthetic audio output source disappeared during capture.</source>
-        <translation type="unfinished"></translation>
+        <translation>ریکارڈنگ کے دوران مصنوعی آڈیو آؤٹ پٹ کا ماخذ غائب ہو گیا۔</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="343"/>
         <source>Synthetic FT8 audio output continued beyond its 15-second capture period.</source>
-        <translation type="unfinished"></translation>
+        <translation>مصنوعی FT8 آڈیو آؤٹ پٹ اپنے 15 سیکنڈ کے ریکارڈنگ پیریڈ کے بعد بھی جاری رہا۔</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="359"/>
         <source>Synthetic audio output received %1 of %2 source bytes.</source>
-        <translation type="unfinished"></translation>
+        <translation>مصنوعی آڈیو آؤٹ پٹ کو %2 ماخذ بائٹس میں سے %1 ملے۔</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="366"/>
         <source>Synthetic audio output received an invalid source byte count.</source>
-        <translation type="unfinished"></translation>
+        <translation>مصنوعی آڈیو آؤٹ پٹ کو ماخذ بائٹس کی غلط تعداد ملی۔</translation>
     </message>
 </context>
 <context>
@@ -3841,32 +3872,32 @@ Error: %2 - %3</source>
     <message>
         <location filename="../models/FoxLog.cpp" line="147"/>
         <source>Date &amp; Time(UTC)</source>
-        <translation type="unfinished"></translation>
+        <translation>تاریخ اور وقت (UTC)</translation>
     </message>
     <message>
         <location filename="../models/FoxLog.cpp" line="148"/>
         <source>Call</source>
-        <translation type="unfinished"></translation>
+        <translation>کال</translation>
     </message>
     <message>
         <location filename="../models/FoxLog.cpp" line="149"/>
         <source>Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>گرڈ</translation>
     </message>
     <message>
         <location filename="../models/FoxLog.cpp" line="150"/>
         <source>Sent</source>
-        <translation type="unfinished"></translation>
+        <translation>بھیجا</translation>
     </message>
     <message>
         <location filename="../models/FoxLog.cpp" line="151"/>
         <source>Rcvd</source>
-        <translation type="unfinished"></translation>
+        <translation>موصول</translation>
     </message>
     <message>
         <location filename="../models/FoxLog.cpp" line="152"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ</translation>
     </message>
 </context>
 <context>
@@ -3874,79 +3905,79 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/FoxLogWindow.ui" line="17"/>
         <source>Fox Log</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox لاگ</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.ui" line="26"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Right-click here for available actions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;دستیاب کارروائیوں کے لیے یہاں دایاں کلک کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.ui" line="51"/>
         <source>Callers:</source>
-        <translation type="unfinished"></translation>
+        <translation>کال کرنے والے:</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.ui" line="58"/>
         <location filename="../widgets/FoxLogWindow.ui" line="72"/>
         <location filename="../widgets/FoxLogWindow.ui" line="102"/>
         <source>N</source>
-        <translation type="unfinished"></translation>
+        <translation>N</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.ui" line="65"/>
         <source>In progress:</source>
-        <translation type="unfinished"></translation>
+        <translation>جاری:</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.ui" line="92"/>
         <source>Rate:</source>
-        <translation type="unfinished"></translation>
+        <translation>شرح:</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.ui" line="99"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Last 10: Average rate (QSOs/hour) for the last 10 QSOs.&lt;br/&gt;Last 100:  Average rate (QSOs/hour) for the last 100 QSOs. &lt;br/&gt;Last 60m: Average rate (QSOs/hour) for the last 60 minutes.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;آخری 10: آخری 10 QSOs کی اوسط شرح (QSOs/گھنٹہ)۔&lt;br/&gt;آخری 100: آخری 100 QSOs کی اوسط شرح (QSOs/گھنٹہ)۔ &lt;br/&gt;آخری 60 منٹ: آخری 60 منٹ کی اوسط شرح (QSOs/گھنٹہ)۔&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="55"/>
         <source>&amp;Export ADIF ...</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF برآمد کریں(&amp;E) ...</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="59"/>
         <source>Export ADIF Log File</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF لاگ فائل برآمد کریں</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="61"/>
         <source>ADIF Log (*.adi)</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF لاگ (*.adi)</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="73"/>
         <source>Export ADIF File Error</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF فائل برآمد کرنے میں خرابی</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="74"/>
         <source>Cannot open &quot;%1&quot; for writing: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>"%1" کو لکھنے کے لیے نہیں کھولا جا سکتا: %2</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="80"/>
         <source>&amp;Reset ...</source>
-        <translation type="unfinished"></translation>
+        <translation>ری سیٹ(&amp;R) ...</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="84"/>
         <source>Confirm Reset</source>
-        <translation type="unfinished"></translation>
+        <translation>ری سیٹ کی تصدیق</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="85"/>
         <source>Are you sure you want to erase file FoxQSO.txt and start a new Fox log?</source>
-        <translation type="unfinished"></translation>
+        <translation>کیا آپ واقعی فائل FoxQSO.txt مٹا کر نیا Fox لاگ شروع کرنا چاہتے ہیں؟</translation>
     </message>
 </context>
 <context>
@@ -3954,17 +3985,17 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/FrequencyDeltaLineEdit.cpp" line="49"/>
         <source>Offset in MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>MHz میں آفسیٹ</translation>
     </message>
     <message>
         <location filename="../widgets/FrequencyDeltaLineEdit.cpp" line="79"/>
         <source>Frequency offset in MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>MHz میں فریکوئنسی آفسیٹ</translation>
     </message>
     <message>
         <location filename="../widgets/FrequencyDeltaLineEdit.cpp" line="84"/>
         <source>Enter a frequency offset in MHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>MHz میں فریکوئنسی آفسیٹ درج کریں۔</translation>
     </message>
 </context>
 <context>
@@ -3972,62 +4003,62 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Configuration.cpp" line="513"/>
         <source>Add Frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>فریکوئنسی شامل کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="519"/>
         <source>IARU &amp;Region:</source>
-        <translation type="unfinished"></translation>
+        <translation>IARU ریجن(&amp;R):</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="520"/>
         <source>&amp;Mode:</source>
-        <translation type="unfinished"></translation>
+        <translation>موڈ(&amp;M):</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="521"/>
         <source>&amp;Frequency (MHz):</source>
-        <translation type="unfinished"></translation>
+        <translation>فریکوئنسی (MHz)(&amp;F):</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="522"/>
         <source>&amp;Preferred for Band/Mode:</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ/موڈ کے لیے ترجیحی(&amp;P):</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="523"/>
         <source>&amp;Description:</source>
-        <translation type="unfinished"></translation>
+        <translation>تفصیل(&amp;D):</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="524"/>
         <source>&amp;Enable Date Range:</source>
-        <translation type="unfinished"></translation>
+        <translation>تاریخ کی حد فعال کریں(&amp;E):</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="525"/>
         <source>S&amp;tart:</source>
-        <translation type="unfinished"></translation>
+        <translation>آغاز(&amp;T):</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="526"/>
         <source>&amp;End:</source>
-        <translation type="unfinished"></translation>
+        <translation>اختتام(&amp;E):</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="527"/>
         <source>&amp;Source:</source>
-        <translation type="unfinished"></translation>
+        <translation>ماخذ(&amp;S):</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="555"/>
         <source>Invalid Date Range</source>
-        <translation type="unfinished"></translation>
+        <translation>تاریخ کی غلط حد</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="555"/>
         <source>Start date must be before end date</source>
-        <translation type="unfinished"></translation>
+        <translation>آغاز کی تاریخ اختتام کی تاریخ سے پہلے ہونی چاہیے</translation>
     </message>
 </context>
 <context>
@@ -4036,12 +4067,12 @@ Error: %2 - %3</source>
         <location filename="../widgets/FrequencyLineEdit.cpp" line="49"/>
         <location filename="../widgets/FrequencyLineEdit.cpp" line="79"/>
         <source>Frequency in MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>MHz میں فریکوئنسی</translation>
     </message>
     <message>
         <location filename="../widgets/FrequencyLineEdit.cpp" line="84"/>
         <source>Enter a positive frequency in MHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>MHz میں مثبت فریکوئنسی درج کریں۔</translation>
     </message>
 </context>
 <context>
@@ -4050,78 +4081,78 @@ Error: %2 - %3</source>
         <location filename="../models/FrequencyList.cpp" line="821"/>
         <location filename="../models/FrequencyList.cpp" line="1252"/>
         <source>IARU Region</source>
-        <translation type="unfinished"></translation>
+        <translation>IARU ریجن</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="845"/>
         <location filename="../models/FrequencyList.cpp" line="1253"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>موڈ</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="873"/>
         <location filename="../models/FrequencyList.cpp" line="1254"/>
         <source>Frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>فریکوئنسی</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="906"/>
         <location filename="../models/FrequencyList.cpp" line="1255"/>
         <source>Frequency (MHz)</source>
-        <translation type="unfinished"></translation>
+        <translation>فریکوئنسی (MHz)</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="927"/>
         <location filename="../models/FrequencyList.cpp" line="1260"/>
         <source>Description</source>
-        <translation type="unfinished"></translation>
+        <translation>تفصیل</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="948"/>
         <location filename="../models/FrequencyList.cpp" line="1256"/>
         <source>Source</source>
-        <translation type="unfinished"></translation>
+        <translation>ماخذ</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="982"/>
         <source>Start Time</source>
-        <translation type="unfinished"></translation>
+        <translation>آغاز کا وقت</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="1016"/>
         <source>End Time</source>
-        <translation type="unfinished"></translation>
+        <translation>اختتام کا وقت</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="1039"/>
         <location filename="../models/FrequencyList.cpp" line="1259"/>
         <source>Pref</source>
-        <translation type="unfinished"></translation>
+        <translation>ترجیح</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="1257"/>
         <source>Start Date/Time</source>
-        <translation type="unfinished"></translation>
+        <translation>آغاز کی تاریخ/وقت</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="1258"/>
         <source>End Date/Time</source>
-        <translation type="unfinished"></translation>
+        <translation>اختتام کی تاریخ/وقت</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="1453"/>
         <source>Failed to parse JSON file</source>
-        <translation type="unfinished"></translation>
+        <translation>JSON فائل پارس کرنے میں ناکامی</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="1458"/>
         <source>Information Missing</source>
-        <translation type="unfinished"></translation>
+        <translation>معلومات موجود نہیں</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="1463"/>
         <source>No Frequencies were found</source>
-        <translation type="unfinished"></translation>
+        <translation>کوئی فریکوئنسی نہیں ملی</translation>
     </message>
 </context>
 <context>
@@ -4129,107 +4160,107 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="46"/>
         <source>Timed out after 60 seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>60 سیکنڈ کے بعد وقت ختم ہو گیا۔</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="69"/>
         <source>Synthetic output opened the wrong capture path: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>مصنوعی آؤٹ پٹ نے غلط ریکارڈنگ راستہ کھولا: %1</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="75"/>
         <source>The FT8 output stream did not start exactly once.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 آؤٹ پٹ اسٹریم ٹھیک ایک بار شروع نہیں ہوا۔</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="82"/>
         <source>The FT8 Auto control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 Auto کنٹرول نہیں ملا۔</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="90"/>
         <source>Disabling Auto stopped the active FT8 transmission.</source>
-        <translation type="unfinished"></translation>
+        <translation>Auto بند کرنے سے فعال FT8 ترسیل رک گئی۔</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="97"/>
         <source>Synthetic output reported non-silent FT8 audio more than once.</source>
-        <translation type="unfinished"></translation>
+        <translation>مصنوعی آؤٹ پٹ نے ایک سے زیادہ بار غیر خاموش FT8 آڈیو کی اطلاع دی۔</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="108"/>
         <source>The FT8 capture did not stop exactly once at the requested path.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 ریکارڈنگ مطلوبہ راستے پر ٹھیک ایک بار نہیں رکی۔</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="115"/>
         <source>Synthetic audio output failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>مصنوعی آڈیو آؤٹ پٹ ناکام: %1</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="138"/>
         <source>A required FT8 transmit GUI control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 ٹرانسمٹ کا ایک ضروری GUI کنٹرول نہیں ملا۔</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="150"/>
         <source>The application did not enter FT8 mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>ایپلیکیشن FT8 موڈ میں داخل نہیں ہوئی۔</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="188"/>
         <source>Unable to configure the requested FT8 transmission: Auto=%1 enabled=%2 frequency=%3 message=%4.</source>
-        <translation type="unfinished"></translation>
+        <translation>مطلوبہ FT8 ترسیل کنفیگر نہیں کی جا سکی: Auto=%1 enabled=%2 frequency=%3 message=%4۔</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="230"/>
         <source>The FT8 transmit controls disappeared before transmission.</source>
-        <translation type="unfinished"></translation>
+        <translation>ترسیل سے پہلے FT8 ٹرانسمٹ کنٹرولز غائب ہو گئے۔</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="241"/>
         <source>Unable to start the synthetic FT8 transmission.</source>
-        <translation type="unfinished"></translation>
+        <translation>مصنوعی FT8 ترسیل شروع نہیں کی جا سکی۔</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="274"/>
         <source>The FT8 Auto control disappeared before retry.</source>
-        <translation type="unfinished"></translation>
+        <translation>دوبارہ کوشش سے پہلے FT8 Auto کنٹرول غائب ہو گیا۔</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="295"/>
         <source>The FT8 output lifecycle was not one start, non-silent transmission, and natural stop.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 آؤٹ پٹ کا لائف سائیکل ایک آغاز، غیر خاموش ترسیل اور قدرتی اختتام پر مشتمل نہیں تھا۔</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="301"/>
         <source>FT8 audio began at frame %1; expected %2 +/- %3 frames.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 آڈیو فریم %1 پر شروع ہوا؛ متوقع %2 +/- %3 فریمز۔</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="339"/>
         <source>The FT8 capture file was not created or is empty: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 ریکارڈنگ فائل نہیں بنی یا خالی ہے: %1</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="346"/>
         <source>Unable to reopen FT8 capture %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 ریکارڈنگ %1 دوبارہ نہیں کھولی جا سکی: %2</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="357"/>
         <source>The FT8 capture is not 48 kHz mono signed 16-bit little-endian PCM.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 ریکارڈنگ 48 kHz مونو signed 16-bit little-endian PCM نہیں ہے۔</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="363"/>
         <source>The FT8 capture must contain exactly %1 frames; file=%2 reported=%3.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 ریکارڈنگ میں ٹھیک %1 فریمز ہونے چاہییں؛ فائل=%2 رپورٹ شدہ=%3۔</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="408"/>
         <source>Unexpected modal window: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>غیر متوقع موڈل ونڈو: %1</translation>
     </message>
 </context>
 <context>
@@ -4239,18 +4270,19 @@ Error: %2 - %3</source>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="156"/>
         <source>Failed to connect to Ham Radio Deluxe
 </source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe سے جڑنے میں ناکامی
+</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="165"/>
         <source>Failed to open file &quot;%1&quot;: %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>فائل "%1" کھولنے میں ناکامی: %2۔</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="180"/>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="212"/>
         <source>Ham Radio Deluxe: no rig found</source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe: کوئی ریڈیو نہیں ملا</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="198"/>
@@ -4259,60 +4291,62 @@ Error: %2 - %3</source>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1069"/>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1081"/>
         <source>Ham Radio Deluxe didn&apos;t respond as expected</source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe نے توقع کے مطابق جواب نہیں دیا</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="458"/>
         <source>Ham Radio Deluxe: rig doesn&apos;t support mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe: ریڈیو اس موڈ کو سپورٹ نہیں کرتا</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="525"/>
         <source>Ham Radio Deluxe: item not found in %1 dropdown list</source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe: آئٹم %1 ڈراپ ڈاؤن فہرست میں نہیں ملا</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="569"/>
         <source>Ham Radio Deluxe: button not available</source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe: بٹن دستیاب نہیں</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1110"/>
         <source>Ham Radio Deluxe: rig has disappeared or changed</source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe: ریڈیو غائب ہو گیا یا بدل گیا</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1125"/>
         <source>Ham Radio Deluxe send command &quot;%1&quot; failed %2
 </source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe کمانڈ "%1" بھیجنا ناکام %2
+</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1138"/>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1151"/>
         <source>Ham Radio Deluxe: failed to write command &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe: کمانڈ "%1" لکھنے میں ناکامی</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1178"/>
         <source>Ham Radio Deluxe sent an invalid reply to our command &quot;%1&quot;: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe نے ہماری کمانڈ "%1" کا غلط جواب بھیجا: %2</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1226"/>
         <source>Ham Radio Deluxe failed to reply to command &quot;%1&quot; %2
 </source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe کمانڈ "%1" کا جواب دینے میں ناکام %2
+</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1236"/>
         <source>Ham Radio Deluxe retries exhausted sending command &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe کمانڈ "%1" بھیجنے کی کوششیں ختم ہو گئیں</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1249"/>
         <source>Ham Radio Deluxe didn&apos;t respond to command &quot;%1&quot; as expected</source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe نے کمانڈ "%1" کا توقع کے مطابق جواب نہیں دیا</translation>
     </message>
 </context>
 <context>
@@ -4320,99 +4354,99 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="327"/>
         <source>Hamlib error: %1 while %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Hamlib خرابی: %1 (عمل: %2)</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="336"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="799"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1260"/>
         <source>getting current VFO</source>
-        <translation type="unfinished"></translation>
+        <translation>موجودہ VFO حاصل کرنا</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="348"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="769"/>
         <source>setting current VFO</source>
-        <translation type="unfinished"></translation>
+        <translation>موجودہ VFO مقرر کرنا</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="376"/>
         <source>setting a configuration item</source>
-        <translation type="unfinished"></translation>
+        <translation>کنفیگریشن کا ایک آئٹم مقرر کرنا</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="387"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="389"/>
         <source>getting a configuration item</source>
-        <translation type="unfinished"></translation>
+        <translation>کنفیگریشن کا ایک آئٹم حاصل کرنا</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="403"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="451"/>
         <source>Hamlib initialisation error</source>
-        <translation type="unfinished"></translation>
+        <translation>Hamlib شروع کرنے میں خرابی</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="515"/>
         <source>Unsupported CAT type</source>
-        <translation type="unfinished"></translation>
+        <translation>غیر معاون CAT قسم</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="594"/>
         <source>Hamlib settings file error: %1 at character offset %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Hamlib ترتیبات فائل کی خرابی: %1، حرف نمبر %2 پر</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="600"/>
         <source>Hamlib settings file error: top level must be a JSON object</source>
-        <translation type="unfinished"></translation>
+        <translation>Hamlib ترتیبات فائل کی خرابی: اعلیٰ سطح کا JSON object ہونا ضروری ہے</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="612"/>
         <source>Hamlib settings file error: config must be a JSON object</source>
-        <translation type="unfinished"></translation>
+        <translation>Hamlib ترتیبات فائل کی خرابی: config کا JSON object ہونا ضروری ہے</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="636"/>
         <source>opening connection to rig</source>
-        <translation type="unfinished"></translation>
+        <translation>ریڈیو سے کنکشن کھولنا</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="711"/>
         <source>getting current frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>موجودہ فریکوئنسی حاصل کرنا</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="715"/>
         <source>getting current mode</source>
-        <translation type="unfinished"></translation>
+        <translation>موجودہ موڈ حاصل کرنا</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="744"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="764"/>
         <source>exchanging VFOs</source>
-        <translation type="unfinished"></translation>
+        <translation>VFOs کا تبادلہ</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="752"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1313"/>
         <source>getting other VFO frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>دوسرے VFO کی فریکوئنسی حاصل کرنا</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="756"/>
         <source>getting other VFO mode</source>
-        <translation type="unfinished"></translation>
+        <translation>دوسرے VFO کا موڈ حاصل کرنا</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="778"/>
         <source>getting frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>فریکوئنسی حاصل کرنا</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="782"/>
         <source>getting mode</source>
-        <translation type="unfinished"></translation>
+        <translation>موڈ حاصل کرنا</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="850"/>
@@ -4420,7 +4454,7 @@ Error: %2 - %3</source>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="872"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1295"/>
         <source>getting current VFO frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>موجودہ VFO کی فریکوئنسی حاصل کرنا</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="856"/>
@@ -4430,7 +4464,7 @@ Error: %2 - %3</source>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="973"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1045"/>
         <source>setting frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>فریکوئنسی مقرر کرنا</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="963"/>
@@ -4438,7 +4472,7 @@ Error: %2 - %3</source>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1147"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1160"/>
         <source>getting current VFO mode</source>
-        <translation type="unfinished"></translation>
+        <translation>موجودہ VFO کا موڈ حاصل کرنا</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="969"/>
@@ -4447,55 +4481,55 @@ Error: %2 - %3</source>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1153"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1166"/>
         <source>setting current VFO mode</source>
-        <translation type="unfinished"></translation>
+        <translation>موجودہ VFO کا موڈ مقرر کرنا</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1032"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1117"/>
         <source>setting/unsetting split mode</source>
-        <translation type="unfinished"></translation>
+        <translation>split موڈ مقرر/ختم کرنا</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1043"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1098"/>
         <source>setting split mode</source>
-        <translation type="unfinished"></translation>
+        <translation>split موڈ مقرر کرنا</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1086"/>
         <source>setting split TX frequency and mode</source>
-        <translation type="unfinished"></translation>
+        <translation>split TX فریکوئنسی اور موڈ مقرر کرنا</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1091"/>
         <source>setting split TX frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>split TX فریکوئنسی مقرر کرنا</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1171"/>
         <source>getting split TX VFO mode</source>
-        <translation type="unfinished"></translation>
+        <translation>split TX VFO کا موڈ حاصل کرنا</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1178"/>
         <source>setting split TX VFO mode</source>
-        <translation type="unfinished"></translation>
+        <translation>split TX VFO کا موڈ مقرر کرنا</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1350"/>
         <source>getting PTT state</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT کی حالت حاصل کرنا</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1428"/>
         <source>setting PTT on</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT آن کرنا</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1437"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1466"/>
         <source>setting PTT off</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT بند کرنا</translation>
     </message>
 </context>
 <context>
@@ -4503,28 +4537,28 @@ Error: %2 - %3</source>
     <message>
         <location filename="../models/IARURegions.cpp" line="15"/>
         <source>All</source>
-        <translation type="unfinished"></translation>
+        <translation>تمام</translation>
     </message>
     <message>
         <location filename="../models/IARURegions.cpp" line="16"/>
         <source>Region 1</source>
-        <translation type="unfinished"></translation>
+        <translation>ریجن 1</translation>
     </message>
     <message>
         <location filename="../models/IARURegions.cpp" line="17"/>
         <source>Region 2</source>
-        <translation type="unfinished"></translation>
+        <translation>ریجن 2</translation>
     </message>
     <message>
         <location filename="../models/IARURegions.cpp" line="18"/>
         <source>Region 3</source>
-        <translation type="unfinished"></translation>
+        <translation>ریجن 3</translation>
     </message>
     <message>
         <location filename="../models/IARURegions.cpp" line="63"/>
         <location filename="../models/IARURegions.cpp" line="90"/>
         <source>IARU Region</source>
-        <translation type="unfinished"></translation>
+        <translation>IARU ریجن</translation>
     </message>
 </context>
 <context>
@@ -4656,7 +4690,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Transceiver/IcomLanTransceiver.cpp" line="100"/>
         <source>Icom LAN: the password for %1 is not in the system keychain, write it again in Settings &gt; Radio</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: %1 کا پاس ورڈ سسٹم کی keychain میں نہیں ہے، اسے Settings &gt; Radio میں دوبارہ لکھیں</translation>
     </message>
     <message>
         <location filename="../Transceiver/IcomLanTransceiver.cpp" line="110"/>
@@ -4765,7 +4799,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="52"/>
         <source>With Enter sends message checked, what Enter does while this set is in use: step through a contest QSO, or act like the Send message button.</source>
-        <translation type="unfinished"></translation>
+        <translation>جب "Enter پیغام بھیجتا ہے" نشان زد ہو، تو اس سیٹ کے استعمال کے دوران Enter کیا کرے: کنٹیسٹ QSO میں اگلے مرحلے پر جائے، یا پیغام بھیجیں بٹن کی طرح کام کرے۔</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="54"/>
@@ -4775,7 +4809,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="58"/>
         <source>%M my call · %H DX call · %Q call next · %N serial number · %E exchange · %G grid · %R report · %[ PTT on · %] PTT off · %L log QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>%M میری کال · %H DX کال · %Q اگلی کال · %N سیریل نمبر · %E exchange · %G گرڈ · %R رپورٹ · %[ PTT آن · %] PTT بند · %L QSO لاگ کریں</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="143"/>
@@ -4786,7 +4820,7 @@ Error: %2 - %3</source>
         <location filename="../widgets/JttyMacroEditor.cpp" line="143"/>
         <location filename="../widgets/JttyMacroEditor.cpp" line="155"/>
         <source>Name:</source>
-        <translation type="unfinished"></translation>
+        <translation>نام:</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="144"/>
@@ -4825,22 +4859,22 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyRecording.cpp" line="83"/>
         <source>JTTY recording received invalid audio coordinates.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY ریکارڈنگ کو آڈیو کے غلط کوآرڈینیٹس ملے۔</translation>
     </message>
     <message>
         <location filename="../JttyRecording.cpp" line="92"/>
         <source>JTTY recording received discontinuous audio.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY ریکارڈنگ کو منقطع آڈیو ملا۔</translation>
     </message>
     <message>
         <location filename="../JttyRecording.cpp" line="189"/>
         <source>JTTY recording stopped because the disk writer could not keep up.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY ریکارڈنگ رک گئی کیونکہ ڈسک پر لکھنے والا ساتھ نہیں چل سکا۔</translation>
     </message>
     <message>
         <location filename="../JttyRecording.cpp" line="203"/>
         <source>JTTY recording stopped because decoder finalization could not keep up.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY ریکارڈنگ رک گئی کیونکہ ڈی کوڈر کی تکمیل ساتھ نہیں چل سکی۔</translation>
     </message>
 </context>
 <context>
@@ -4853,7 +4887,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="64"/>
         <source>The programmatic mode-change probe was accepted after abort.</source>
-        <translation type="unfinished"></translation>
+        <translation>پروگرام کے ذریعے موڈ تبدیلی کا probe منسوخی کے بعد قبول ہو گیا۔</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="69"/>
@@ -4863,12 +4897,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="74"/>
         <source>JTTY request %1 was accepted more than once.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY درخواست %1 ایک سے زیادہ بار قبول ہوئی۔</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="113"/>
         <source>JTTY request %1 was rejected with reason %2 (probe=%3, probe_started=%4, decoder_busy=%5). %6</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY درخواست %1 وجہ %2 کے ساتھ مسترد ہوئی (probe=%3، probe_started=%4، decoder_busy=%5)۔ %6</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="123"/>
@@ -4878,27 +4912,27 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="128"/>
         <source>JTTY request %1 completed more than once.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY درخواست %1 ایک سے زیادہ بار مکمل ہوئی۔</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="141"/>
         <source>More than one JTTY transmit session drained.</source>
-        <translation type="unfinished"></translation>
+        <translation>ایک سے زیادہ JTTY ٹرانسمٹ سیشن خالی ہوئے۔</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="153"/>
         <source>Synthetic output opened the wrong capture path: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>مصنوعی آؤٹ پٹ نے غلط ریکارڈنگ راستہ کھولا: %1</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="159"/>
         <source>JTTY output stream restarted more than once.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY آؤٹ پٹ اسٹریم ایک سے زیادہ بار دوبارہ شروع ہوا۔</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="166"/>
         <source>Synthetic output reported non-silent playback more than once.</source>
-        <translation type="unfinished"></translation>
+        <translation>مصنوعی آؤٹ پٹ نے ایک سے زیادہ بار غیر خاموش پلے بیک کی اطلاع دی۔</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="179"/>
@@ -4908,42 +4942,42 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="190"/>
         <source>Synthetic output stopped the wrong capture path: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>مصنوعی آؤٹ پٹ نے غلط ریکارڈنگ راستہ بند کیا: %1</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="196"/>
         <source>JTTY output stream stopped more than once.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY آؤٹ پٹ اسٹریم ایک سے زیادہ بار رکا۔</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="203"/>
         <source>Synthetic audio output failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>مصنوعی آڈیو آؤٹ پٹ ناکام: %1</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="270"/>
         <source>The JTTY mode action was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY موڈ کی کارروائی نہیں ملی۔</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="303"/>
         <source>The FT8 mode action was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 موڈ کی کارروائی نہیں ملی۔</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="311"/>
         <source>The programmatic mode change did not enter FT8.</source>
-        <translation type="unfinished"></translation>
+        <translation>پروگرام کے ذریعے موڈ کی تبدیلی FT8 میں داخل نہیں ہوئی۔</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="330"/>
         <source>The JTTY stream remained active after a programmatic mode change.</source>
-        <translation type="unfinished"></translation>
+        <translation>پروگرام کے ذریعے موڈ بدلنے کے بعد بھی JTTY اسٹریم فعال رہا۔</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="337"/>
         <source>The application did not enter JTTY mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>ایپلیکیشن JTTY موڈ میں داخل نہیں ہوئی۔</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="348"/>
@@ -4958,7 +4992,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="367"/>
         <source>The JTTY encoder did not produce a valid test waveform extent.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY انکوڈر نے ٹیسٹ ویوفارم کی درست حد نہیں بنائی۔</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="373"/>
@@ -4973,17 +5007,17 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="387"/>
         <source>The first JTTY text request did not receive an identifier.</source>
-        <translation type="unfinished"></translation>
+        <translation>پہلی JTTY متن کی درخواست کو شناخت کنندہ نہیں ملا۔</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="409"/>
         <source>Non-silent playback began before the first request was accepted.</source>
-        <translation type="unfinished"></translation>
+        <translation>پہلی درخواست قبول ہونے سے پہلے غیر خاموش پلے بیک شروع ہو گیا۔</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="415"/>
         <source>The output stream restarted or stopped before the gapless append.</source>
-        <translation type="unfinished"></translation>
+        <translation>بغیر خلا کے اضافے سے پہلے آؤٹ پٹ اسٹریم دوبارہ شروع ہو گیا یا رک گیا۔</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="423"/>
@@ -5013,12 +5047,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="459"/>
         <source>Appending the second JTTY message restarted or stopped playback.</source>
-        <translation type="unfinished"></translation>
+        <translation>دوسرا JTTY پیغام شامل کرنے سے پلے بیک دوبارہ شروع ہو گیا یا رک گیا۔</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="491"/>
         <source>JTTY transmit segment %1 appeared out of order or outside its echo window (frame %2, window %3-%4).</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY ٹرانسمٹ حصہ %1 بے ترتیب یا اپنی ایکو ونڈو سے باہر ظاہر ہوا (فریم %2، ونڈو %3-%4)۔</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="507"/>
@@ -5058,32 +5092,32 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="607"/>
         <source>The accepted-request set did not contain exactly both submitted messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>قبول شدہ درخواستوں کے سیٹ میں ٹھیک دونوں جمع کرائے گئے پیغامات نہیں تھے۔</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="612"/>
         <source>JTTY text requests were not accepted in submission order.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY متن کی درخواستیں جمع کرانے کی ترتیب میں قبول نہیں ہوئیں۔</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="617"/>
         <source>The completed-request set did not contain exactly both submitted messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>مکمل شدہ درخواستوں کے سیٹ میں ٹھیک دونوں جمع کرائے گئے پیغامات نہیں تھے۔</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="622"/>
         <source>JTTY text requests did not complete in FIFO order.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY متن کی درخواستیں FIFO ترتیب میں مکمل نہیں ہوئیں۔</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="628"/>
         <source>The output stream lifecycle was not one start, one drain, and one stop.</source>
-        <translation type="unfinished"></translation>
+        <translation>آؤٹ پٹ اسٹریم کا لائف سائیکل ایک آغاز، ایک خالی ہونے اور ایک اختتام پر مشتمل نہیں تھا۔</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="633"/>
         <source>The captured JTTY session contains an unexpected internal audio gap.</source>
-        <translation type="unfinished"></translation>
+        <translation>ریکارڈ شدہ JTTY سیشن میں غیر متوقع اندرونی آڈیو خلا ہے۔</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="642"/>
@@ -5103,47 +5137,47 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="697"/>
         <source>Mode control %1 was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>موڈ کنٹرول %1 نہیں ملا۔</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="702"/>
         <source>Mode control %1 was unexpectedly %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>موڈ کنٹرول %1 غیر متوقع طور پر %2 تھا۔</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="703"/>
         <source>enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>فعال</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="703"/>
         <source>disabled</source>
-        <translation type="unfinished"></translation>
+        <translation>غیر فعال</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="715"/>
         <source>The JTTY capture file was not created or is empty: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY ریکارڈنگ فائل نہیں بنی یا خالی ہے: %1</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="723"/>
         <source>Unable to reopen JTTY capture %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY ریکارڈنگ %1 دوبارہ نہیں کھولی جا سکی: %2</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="734"/>
         <source>The JTTY capture is not 48 kHz mono signed 16-bit little-endian PCM.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY ریکارڈنگ 48 kHz مونو signed 16-bit little-endian PCM نہیں ہے۔</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="744"/>
         <source>The JTTY capture has an invalid PCM extent: file frames=%1, expected audio frames=%2, reported frames=%3.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY ریکارڈنگ کی PCM حد غلط ہے: فائل فریمز=%1، متوقع آڈیو فریمز=%2، رپورٹ شدہ فریمز=%3۔</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="792"/>
         <source>Unexpected modal window: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>غیر متوقع موڈل ونڈو: %1</translation>
     </message>
 </context>
 <context>
@@ -5151,7 +5185,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="97"/>
         <source>Timed out after 110 seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>110 سیکنڈ کے بعد وقت ختم ہو گیا۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="98"/>
@@ -5161,12 +5195,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="127"/>
         <source>JTTY post-input checks did not advance for 20 seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY ان پٹ کے بعد کی جانچیں 20 سیکنڈ تک آگے نہیں بڑھیں۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="135"/>
         <source>Decoder backend restarted after FT8 publication.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 اشاعت کے بعد ڈی کوڈر بیک اینڈ دوبارہ شروع ہو گیا۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="142"/>
@@ -5176,12 +5210,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="146"/>
         <source>Unexpected decoder cycle %1 after FT8 publication %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 اشاعت %2 کے بعد غیر متوقع ڈی کوڈر cycle %1۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="153"/>
         <source>Decoder backend failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈی کوڈر بیک اینڈ ناکام: %1</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="189"/>
@@ -5191,7 +5225,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="215"/>
         <source>Submitted FT8 completion mismatch: cycle=%1 expected=%2 count=%3 rollover=%4.</source>
-        <translation type="unfinished"></translation>
+        <translation>جمع کرائی گئی FT8 تکمیل میں عدم مطابقت: cycle=%1 expected=%2 count=%3 rollover=%4۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="298"/>
@@ -5201,47 +5235,47 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="306"/>
         <source>Submitted FT8 rollover rejected epoch=%1 range=[%2,%3).</source>
-        <translation type="unfinished"></translation>
+        <translation>جمع کرایا گیا FT8 rollover مسترد ہوا epoch=%1 range=[%2,%3)۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="316"/>
         <source>Submitted FT8 rollover mismatch: epoch=%1 expected_epoch=%2 range=[%3,%4) expected_start=%5 generation=%6.</source>
-        <translation type="unfinished"></translation>
+        <translation>جمع کرائے گئے FT8 rollover میں عدم مطابقت: epoch=%1 expected_epoch=%2 range=[%3,%4) expected_start=%5 generation=%6۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="340"/>
         <source>JTTY fixture did not begin at its boundary-crossing capture offset.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY fixture اپنی حد پار کرنے والے ریکارڈنگ آفسیٹ پر شروع نہیں ہوا۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="373"/>
         <source>Synthetic audio source failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>مصنوعی آڈیو ماخذ ناکام: %1</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="381"/>
         <source>FT8 rollover requires one final publication outside receive DSP.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 rollover کے لیے وصولی DSP سے باہر ایک آخری اشاعت ضروری ہے۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="390"/>
         <source>FT8 final invocation has no committed decoder publication.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 کی آخری invocation کی کوئی مکمل شدہ ڈی کوڈر اشاعت نہیں ہے۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="413"/>
         <source>Unable to queue the FT8 rollover prefix.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 rollover کا ابتدائی حصہ قطار میں نہیں لگایا جا سکا۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="422"/>
         <source>Timed out awaiting FT8 rollover: generation=%1 previous_epoch=%2.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 rollover کے انتظار میں وقت ختم ہو گیا: generation=%1 previous_epoch=%2۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="447"/>
         <source>FT8 rollover did not preserve active publication: epoch=%1 accepted=%2 end=%3 rejected=%4 generation=%5 active=%6.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 rollover نے فعال اشاعت محفوظ نہیں رکھی: epoch=%1 accepted=%2 end=%3 rejected=%4 generation=%5 active=%6۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="472"/>
@@ -5286,42 +5320,42 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="661"/>
         <source>Unable to open expected decode file %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>متوقع ڈی کوڈ فائل %1 نہیں کھولی جا سکی: %2</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="676"/>
         <source>Expected decode file %1 contains no messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>متوقع ڈی کوڈ فائل %1 میں کوئی پیغام نہیں ہے۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="687"/>
         <source>Unable to open expected JTTY text file %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>متوقع JTTY متن فائل %1 نہیں کھولی جا سکی: %2</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="701"/>
         <source>Expected JTTY text file %1 contains no messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>متوقع JTTY متن فائل %1 میں کوئی پیغام نہیں ہے۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="766"/>
         <source>A required FT8 decoder or monitoring GUI control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 ڈی کوڈر یا مانیٹرنگ کا ایک ضروری GUI کنٹرول نہیں ملا۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="784"/>
         <source>Unable to configure the %1-%2 Hz waterfall decode range.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1-%2 Hz واٹرفال ڈی کوڈ رینج کنفیگر نہیں کی جا سکی۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="791"/>
         <source>Unable to prepare the complete FT8 fixture decode.</source>
-        <translation type="unfinished"></translation>
+        <translation>مکمل FT8 fixture ڈی کوڈ تیار نہیں کیا جا سکا۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="805"/>
         <source>Unable to configure the FT8 multithreaded decoder as requested.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 ملٹی تھریڈ ڈی کوڈر مطلوبہ طریقے سے کنفیگر نہیں کیا جا سکا۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="815"/>
@@ -5336,47 +5370,47 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="832"/>
         <source>Monitor did not enter the active state.</source>
-        <translation type="unfinished"></translation>
+        <translation>مانیٹر فعال حالت میں داخل نہیں ہوا۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="837"/>
         <source>Synthetic input unexpectedly selected the disk-data path.</source>
-        <translation type="unfinished"></translation>
+        <translation>مصنوعی ان پٹ نے غیر متوقع طور پر ڈسک ڈیٹا کا راستہ منتخب کیا۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="845"/>
         <source>Unable to arm the synthetic audio source.</source>
-        <translation type="unfinished"></translation>
+        <translation>مصنوعی آڈیو ماخذ تیار نہیں کیا جا سکا۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="878"/>
         <source>A required JTTY mode, monitoring, or decode display control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY موڈ، مانیٹرنگ یا ڈی کوڈ ڈسپلے کا ایک ضروری کنٹرول نہیں ملا۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="890"/>
         <source>The JTTY GUI action did not select JTTY mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY GUI کارروائی نے JTTY موڈ منتخب نہیں کیا۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="896"/>
         <source>Monitor did not enter the active state for JTTY.</source>
-        <translation type="unfinished"></translation>
+        <translation>مانیٹر JTTY کے لیے فعال حالت میں داخل نہیں ہوا۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="901"/>
         <source>Synthetic JTTY input unexpectedly selected the disk-data path.</source>
-        <translation type="unfinished"></translation>
+        <translation>مصنوعی JTTY ان پٹ نے غیر متوقع طور پر ڈسک ڈیٹا کا راستہ منتخب کیا۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="910"/>
         <source>JTTY recording or logging controls were not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY ریکارڈنگ یا لاگنگ کے کنٹرولز نہیں ملے۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="919"/>
         <source>JTTY recording validation requires a save directory inside the isolated test data directory: save=%1 data=%2.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY ریکارڈنگ کی توثیق کے لیے محفوظ کرنے کی ڈائریکٹری الگ تھلگ ٹیسٹ ڈیٹا ڈائریکٹری کے اندر ہونی چاہیے: save=%1 data=%2۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="938"/>
@@ -5387,12 +5421,12 @@ Error: %2 - %3</source>
         <location filename="../LiveAudioTestController.cpp" line="954"/>
         <location filename="../LiveAudioTestController.cpp" line="1350"/>
         <source>JTTY display options were not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY ڈسپلے کے اختیارات نہیں ملے۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="965"/>
         <source>Unable to arm the synthetic JTTY audio source.</source>
-        <translation type="unfinished"></translation>
+        <translation>مصنوعی JTTY آڈیو ماخذ تیار نہیں کیا جا سکا۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1008"/>
@@ -5402,52 +5436,52 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1015"/>
         <source>The expected early standard and final configured MTD decoder invocations were not both observed.</source>
-        <translation type="unfinished"></translation>
+        <translation>متوقع ابتدائی معیاری اور آخری کنفیگر شدہ MTD ڈی کوڈر invocations دونوں نظر نہیں آئیں۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1021"/>
         <source>The configured MTD invocation produced no decoder output.</source>
-        <translation type="unfinished"></translation>
+        <translation>کنفیگر شدہ MTD invocation نے کوئی ڈی کوڈر آؤٹ پٹ نہیں دیا۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1047"/>
         <source>live MTD missing: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>براہ راست MTD میں موجود نہیں: %1</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1052"/>
         <source>processed missing: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>پروسیس شدہ میں موجود نہیں: %1</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1057"/>
         <source>display missing: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈسپلے میں موجود نہیں: %1</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1064"/>
         <source>Reference-message validation failed: %1; live MTD output: %2; processed output: %3</source>
-        <translation type="unfinished"></translation>
+        <translation>حوالہ پیغام کی توثیق ناکام: %1؛ براہ راست MTD آؤٹ پٹ: %2؛ پروسیس شدہ آؤٹ پٹ: %3</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1073"/>
         <source>Decoder messages were processed but none reached the GUI display path.</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈی کوڈر کے پیغامات پروسیس ہوئے لیکن کوئی بھی GUI ڈسپلے تک نہیں پہنچا۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1159"/>
         <source>The expected JTTY messages did not reach both panes in FIFO order.</source>
-        <translation type="unfinished"></translation>
+        <translation>متوقع JTTY پیغامات دونوں پینز تک FIFO ترتیب میں نہیں پہنچے۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1165"/>
         <source>The expected JTTY message reached both panes without an observed growing prefix.</source>
-        <translation type="unfinished"></translation>
+        <translation>متوقع JTTY پیغام دونوں پینز تک پہنچا لیکن بڑھتا ہوا ابتدائی حصہ نظر نہیں آیا۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1173"/>
         <source>A JTTY message appeared more than once across the receive boundary.</source>
-        <translation type="unfinished"></translation>
+        <translation>ایک JTTY پیغام وصولی کی حد کے پار ایک سے زیادہ بار ظاہر ہوا۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1178"/>
@@ -5458,32 +5492,32 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1183"/>
         <source>JTTY timestamps do not match the six-digit UTC column.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY کے ٹائم اسٹیمپ چھ ہندسوں والے UTC کالم سے مطابقت نہیں رکھتے۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1194"/>
         <source>A growing JTTY message changed display lines across the receive boundary.</source>
-        <translation type="unfinished"></translation>
+        <translation>بڑھتے ہوئے JTTY پیغام نے وصولی کی حد کے پار ڈسپلے لائنیں بدل دیں۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1202"/>
         <source>The JTTY fixture did not cross the artificial receive boundary.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY fixture نے مصنوعی وصولی کی حد پار نہیں کی۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1208"/>
         <source>JTTY still displays a cyclic progress indicator during reception.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY وصولی کے دوران اب بھی گردشی پیش رفت اشارہ دکھاتا ہے۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1213"/>
         <source>JTTY live reception did not create a readable ALL.TXT.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY براہ راست وصولی نے قابل مطالعہ ALL.TXT نہیں بنائی۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1220"/>
         <source>JTTY live reception did not log each expected message exactly once.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY براہ راست وصولی نے ہر متوقع پیغام ٹھیک ایک بار لاگ نہیں کیا۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1242"/>
@@ -5493,92 +5527,92 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1252"/>
         <source>JTTY historical review is not available after live reception.</source>
-        <translation type="unfinished"></translation>
+        <translation>براہ راست وصولی کے بعد JTTY تاریخی جائزہ دستیاب نہیں ہے۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1267"/>
         <source>The status progress control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>حالت کا پیش رفت کنٹرول نہیں ملا۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1280"/>
         <source>Historical JTTY review did not preserve live history in a separate review group.</source>
-        <translation type="unfinished"></translation>
+        <translation>تاریخی JTTY جائزے نے براہ راست ہسٹری کو الگ جائزہ گروپ میں محفوظ نہیں رکھا۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1288"/>
         <source>Historical JTTY review altered live message identity or produced duplicate review text.</source>
-        <translation type="unfinished"></translation>
+        <translation>تاریخی JTTY جائزے نے براہ راست پیغام کی شناخت بدل دی یا جائزے کا مکرر متن بنایا۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1294"/>
         <source>Historical JTTY review changed ALL.TXT.</source>
-        <translation type="unfinished"></translation>
+        <translation>تاریخی JTTY جائزے نے ALL.TXT بدل دی۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1299"/>
         <source>JTTY monitoring cannot be stopped after historical review.</source>
-        <translation type="unfinished"></translation>
+        <translation>تاریخی جائزے کے بعد JTTY مانیٹرنگ نہیں روکی جا سکتی۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1317"/>
         <source>Stopped JTTY reception did not retain its stopped status and hidden progress indicator.</source>
-        <translation type="unfinished"></translation>
+        <translation>رکی ہوئی JTTY وصولی نے اپنی رکی ہوئی حالت اور چھپا ہوا پیش رفت اشارہ برقرار نہیں رکھا۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1333"/>
         <source>Unable to decode the isolated JTTY recording.</source>
-        <translation type="unfinished"></translation>
+        <translation>الگ تھلگ JTTY ریکارڈنگ ڈی کوڈ نہیں کی جا سکی۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1339"/>
         <source>Cannot read JTTY replay log.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY ری پلے لاگ نہیں پڑھا جا سکتا۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1345"/>
         <source>Automatic JTTY WAV decoding did not log each message exactly once.</source>
-        <translation type="unfinished"></translation>
+        <translation>خودکار JTTY WAV ڈی کوڈنگ نے ہر پیغام ٹھیک ایک بار لاگ نہیں کیا۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1359"/>
         <source>Lowercase did not immediately refresh live, reviewed, and WAV JTTY history.</source>
-        <translation type="unfinished"></translation>
+        <translation>چھوٹے حروف نے براہ راست، جائزہ شدہ اور WAV JTTY ہسٹری کو فوراً تازہ نہیں کیا۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1367"/>
         <source>Refreshing JTTY display options changed message history or ALL.TXT.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY ڈسپلے کے اختیارات تازہ کرنے سے پیغامات کی ہسٹری یا ALL.TXT بدل گئی۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1373"/>
         <source>Cannot prepare the isolated fixture for the timed-mode UI check.</source>
-        <translation type="unfinished"></translation>
+        <translation>ٹائمڈ موڈ UI جانچ کے لیے الگ تھلگ fixture تیار نہیں کیا جا سکتا۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1383"/>
         <source>JTTY review is unavailable for cancellation validation.</source>
-        <translation type="unfinished"></translation>
+        <translation>منسوخی کی توثیق کے لیے JTTY جائزہ دستیاب نہیں ہے۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1388"/>
         <source>JTTY review did not start before mode-switch cancellation.</source>
-        <translation type="unfinished"></translation>
+        <translation>موڈ بدلنے کی منسوخی سے پہلے JTTY جائزہ شروع نہیں ہوا۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1397"/>
         <source>Switching modes did not cancel JTTY review and clear its Decode state.</source>
-        <translation type="unfinished"></translation>
+        <translation>موڈ بدلنے سے JTTY جائزہ منسوخ نہیں ہوا اور اس کی ڈی کوڈ حالت صاف نہیں ہوئی۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1403"/>
         <source>Switching from JTTY to FT8 did not restore timed-mode progress.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY سے FT8 پر جانے سے ٹائمڈ موڈ کی پیش رفت بحال نہیں ہوئی۔</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1505"/>
         <source>Unexpected modal window: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>غیر متوقع موڈل ونڈو: %1</translation>
     </message>
 </context>
 <context>
@@ -5586,73 +5620,73 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/logqso.ui" line="28"/>
         <source>Click OK to confirm the following QSO:</source>
-        <translation type="unfinished"></translation>
+        <translation>درج ذیل QSO کی تصدیق کے لیے OK پر کلک کریں:</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="44"/>
         <source>Call</source>
-        <translation type="unfinished"></translation>
+        <translation>کال</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="69"/>
         <source>Start</source>
-        <translation type="unfinished"></translation>
+        <translation>آغاز</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="88"/>
         <location filename="../widgets/logqso.ui" line="126"/>
         <source>dd/MM/yyyy HH:mm:ss</source>
-        <translation type="unfinished"></translation>
+        <translation>dd/MM/yyyy HH:mm:ss</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="107"/>
         <source>End</source>
-        <translation type="unfinished"></translation>
+        <translation>اختتام</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="149"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>موڈ</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="181"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="213"/>
         <source>Rpt Sent</source>
-        <translation type="unfinished"></translation>
+        <translation>بھیجی رپورٹ</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="245"/>
         <source>Rpt Rcvd</source>
-        <translation type="unfinished"></translation>
+        <translation>موصول رپورٹ</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="277"/>
         <source>Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>گرڈ</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="312"/>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>نام</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="338"/>
         <source>Tx power</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx پاور</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="354"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Add comment to the comments list.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;تبصرہ تبصروں کی فہرست میں شامل کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="357"/>
         <source>Add</source>
-        <translation type="unfinished"></translation>
+        <translation>شامل کریں</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="370"/>
@@ -5662,259 +5696,259 @@ Error: %2 - %3</source>
         <location filename="../widgets/logqso.ui" line="545"/>
         <location filename="../widgets/logqso.ui" line="562"/>
         <source>Retain</source>
-        <translation type="unfinished"></translation>
+        <translation>برقرار رکھیں</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="392"/>
         <source>Comments</source>
-        <translation type="unfinished"></translation>
+        <translation>تبصرے</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="404"/>
         <source>Operator</source>
-        <translation type="unfinished"></translation>
+        <translation>آپریٹر</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="414"/>
         <source>Exch sent</source>
-        <translation type="unfinished"></translation>
+        <translation>بھیجا exchange</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="452"/>
         <source>Rcvd</source>
-        <translation type="unfinished"></translation>
+        <translation>موصول</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="504"/>
         <source>Prop Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>پھیلاؤ کا موڈ</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="514"/>
         <location filename="../widgets/logqso.cpp" line="52"/>
         <source>Satellite</source>
-        <translation type="unfinished"></translation>
+        <translation>سیٹلائٹ</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="538"/>
         <source>Sat Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>سیٹلائٹ موڈ</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="555"/>
         <source>RX Frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>RX فریکوئنسی</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="37"/>
         <source>Aircraft scatter</source>
-        <translation type="unfinished"></translation>
+        <translation>ہوائی جہاز سے اسکیٹر</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="38"/>
         <source>Aurora-E</source>
-        <translation type="unfinished"></translation>
+        <translation>اورورا-E</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="39"/>
         <source>Aurora</source>
-        <translation type="unfinished"></translation>
+        <translation>اورورا</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="40"/>
         <source>Back scatter</source>
-        <translation type="unfinished"></translation>
+        <translation>بیک اسکیٹر</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="41"/>
         <source>Echolink</source>
-        <translation type="unfinished"></translation>
+        <translation>Echolink</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="42"/>
         <source>Earth-moon-earth</source>
-        <translation type="unfinished"></translation>
+        <translation>زمین-چاند-زمین</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="43"/>
         <source>Sporadic E</source>
-        <translation type="unfinished"></translation>
+        <translation>اسپوراڈک E</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="44"/>
         <source>F2 Reflection</source>
-        <translation type="unfinished"></translation>
+        <translation>F2 انعکاس</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="45"/>
         <source>Field aligned irregularities</source>
-        <translation type="unfinished"></translation>
+        <translation>مقناطیسی میدان کے ہم سمت بے قاعدگیاں</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="46"/>
         <source>Internet-assisted</source>
-        <translation type="unfinished"></translation>
+        <translation>انٹرنیٹ کی مدد سے</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="47"/>
         <source>Ionoscatter</source>
-        <translation type="unfinished"></translation>
+        <translation>آئنو اسکیٹر</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="48"/>
         <source>IRLP</source>
-        <translation type="unfinished"></translation>
+        <translation>IRLP</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="49"/>
         <source>Meteor scatter</source>
-        <translation type="unfinished"></translation>
+        <translation>میٹیور اسکیٹر</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="50"/>
         <source>Non-satellite repeater or transponder</source>
-        <translation type="unfinished"></translation>
+        <translation>غیر سیٹلائٹ ریپیٹر یا ٹرانسپونڈر</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="51"/>
         <source>Rain scatter</source>
-        <translation type="unfinished"></translation>
+        <translation>بارش اسکیٹر</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="53"/>
         <source>Trans-equatorial</source>
-        <translation type="unfinished"></translation>
+        <translation>خط استوا کے پار</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="54"/>
         <source>Tropospheric ducting</source>
-        <translation type="unfinished"></translation>
+        <translation>ٹروپوسفیرک ڈکٹنگ</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="64"/>
         <source>A</source>
-        <translation type="unfinished"></translation>
+        <translation>A</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="65"/>
         <source>B</source>
-        <translation type="unfinished"></translation>
+        <translation>B</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="66"/>
         <source>BS</source>
-        <translation type="unfinished"></translation>
+        <translation>BS</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="67"/>
         <source>JA</source>
-        <translation type="unfinished"></translation>
+        <translation>JA</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="68"/>
         <source>JD</source>
-        <translation type="unfinished"></translation>
+        <translation>JD</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="69"/>
         <source>K</source>
-        <translation type="unfinished"></translation>
+        <translation>K</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="70"/>
         <source>KA</source>
-        <translation type="unfinished"></translation>
+        <translation>KA</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="71"/>
         <source>KT</source>
-        <translation type="unfinished"></translation>
+        <translation>KT</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="72"/>
         <source>L</source>
-        <translation type="unfinished"></translation>
+        <translation>L</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="73"/>
         <source>LS</source>
-        <translation type="unfinished"></translation>
+        <translation>LS</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="74"/>
         <source>LU</source>
-        <translation type="unfinished"></translation>
+        <translation>LU</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="75"/>
         <source>LX</source>
-        <translation type="unfinished"></translation>
+        <translation>LX</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="76"/>
         <source>S</source>
-        <translation type="unfinished"></translation>
+        <translation>S</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="77"/>
         <source>SX</source>
-        <translation type="unfinished"></translation>
+        <translation>SX</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="78"/>
         <source>T</source>
-        <translation type="unfinished"></translation>
+        <translation>T</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="79"/>
         <source>US</source>
-        <translation type="unfinished"></translation>
+        <translation>US</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="80"/>
         <source>UV</source>
-        <translation type="unfinished"></translation>
+        <translation>UV</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="81"/>
         <source>VS</source>
-        <translation type="unfinished"></translation>
+        <translation>VS</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="82"/>
         <source>VU</source>
-        <translation type="unfinished"></translation>
+        <translation>VU</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="473"/>
         <location filename="../widgets/logqso.cpp" line="481"/>
         <source>Invalid QSO Data</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO کا غلط ڈیٹا</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="474"/>
         <source>Check exchange sent and received</source>
-        <translation type="unfinished"></translation>
+        <translation>بھیجا اور موصول exchange چیک کریں</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="482"/>
         <source>Check all fields</source>
-        <translation type="unfinished"></translation>
+        <translation>تمام خانے چیک کریں</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="513"/>
         <source>Log file error</source>
-        <translation type="unfinished"></translation>
+        <translation>لاگ فائل کی خرابی</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="514"/>
         <source>Cannot open &quot;%1&quot; for append</source>
-        <translation type="unfinished"></translation>
+        <translation>"%1" کو اضافے کے لیے نہیں کھولا جا سکتا</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="515"/>
         <source>Error: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>خرابی: %1</translation>
     </message>
 </context>
 <context>
@@ -5927,12 +5961,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="46"/>
         <source>Band Activity decode pane title</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ کی سرگرمی ڈی کوڈ پین کا عنوان</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="49"/>
         <source>Title for the Band Activity decoded messages pane.</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ کی سرگرمی کے ڈی کوڈ شدہ پیغامات کے پین کا عنوان۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="52"/>
@@ -5945,44 +5979,44 @@ Error: %2 - %3</source>
         <location filename="../widgets/mainwindow_modes.cpp" line="679"/>
         <location filename="../widgets/mainwindow_modes.cpp" line="915"/>
         <source>Band Activity</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ کی سرگرمی</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="138"/>
         <source>Band Activity decoded messages headings</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ کی سرگرمی کے ڈی کوڈ شدہ پیغامات کی سرخیاں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="141"/>
         <location filename="../widgets/mainwindow.ui" line="296"/>
         <source>Columns: UTC dB DT Freq Message.</source>
-        <translation type="unfinished"></translation>
+        <translation>کالم: UTC dB DT فریکوئنسی پیغام۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="147"/>
         <location filename="../widgets/mainwindow.ui" line="302"/>
         <source>UTC           dB            DT           Freq          Dr </source>
-        <translation type="unfinished"></translation>
+        <translation>UTC           dB            DT           Freq          Dr </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="160"/>
         <source>Band Activity decoded messages</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ کی سرگرمی کے ڈی کوڈ شدہ پیغامات</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="163"/>
         <source>Decoded messages in the Band Activity pane. Columns: UTC dB DT Freq Message.</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ کی سرگرمی پین میں ڈی کوڈ شدہ پیغامات۔ کالم: UTC dB DT فریکوئنسی پیغام۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="201"/>
         <source>Rx Frequency decode pane title</source>
-        <translation type="unfinished"></translation>
+        <translation>Rx فریکوئنسی ڈی کوڈ پین کا عنوان</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="204"/>
         <source>Title for the Rx Frequency decoded messages pane.</source>
-        <translation type="unfinished"></translation>
+        <translation>Rx فریکوئنسی ڈی کوڈ شدہ پیغامات کے پین کا عنوان۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="207"/>
@@ -5994,32 +6028,32 @@ Error: %2 - %3</source>
         <location filename="../widgets/mainwindow_modes.cpp" line="679"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5191"/>
         <source>Rx Frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Rx فریکوئنسی</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="293"/>
         <source>Rx Frequency decoded messages headings</source>
-        <translation type="unfinished"></translation>
+        <translation>Rx فریکوئنسی کے ڈی کوڈ شدہ پیغامات کی سرخیاں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="318"/>
         <source>Rx Frequency decoded messages</source>
-        <translation type="unfinished"></translation>
+        <translation>Rx فریکوئنسی کے ڈی کوڈ شدہ پیغامات</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="321"/>
         <source>Decoded messages in the Rx Frequency pane. Columns: UTC dB DT Freq Message.</source>
-        <translation type="unfinished"></translation>
+        <translation>Rx فریکوئنسی پین میں ڈی کوڈ شدہ پیغامات۔ کالم: UTC dB DT فریکوئنسی پیغام۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="343"/>
         <source>Check to display received messages in lower case.</source>
-        <translation type="unfinished"></translation>
+        <translation>موصول پیغامات چھوٹے حروف میں دکھانے کے لیے نشان زد کریں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="346"/>
         <source>  Lower case</source>
-        <translation type="unfinished"></translation>
+        <translation>  چھوٹے حروف</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="390"/>
@@ -6029,7 +6063,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="412"/>
         <source>Callsign being worked (the same as DX Call). F10 jumps here; double-click a callsign in a decode pane to fill it.</source>
-        <translation type="unfinished"></translation>
+        <translation>جس کال سائن سے رابطہ جاری ہے (DX Call کے برابر)۔ F10 یہاں لے آتا ہے؛ اسے بھرنے کے لیے ڈی کوڈ پین میں کسی کال سائن پر ڈبل کلک کریں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="435"/>
@@ -6039,7 +6073,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="451"/>
         <source>Exchange sent to this station, saved in the log. Filled in from the serial number or the contest exchange; edit it if needed.</source>
-        <translation type="unfinished"></translation>
+        <translation>اس اسٹیشن کو بھیجا گیا exchange، لاگ میں محفوظ۔ سیریل نمبر یا کنٹیسٹ exchange سے بھرا جاتا ہے؛ ضرورت ہو تو اس میں ترمیم کریں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="474"/>
@@ -6049,17 +6083,17 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="490"/>
         <source>Exchange received from this station, saved in the log. Shift+double-click a word in a decode pane to add it.</source>
-        <translation type="unfinished"></translation>
+        <translation>اس اسٹیشن سے موصول exchange، لاگ میں محفوظ۔ اسے شامل کرنے کے لیے ڈی کوڈ پین میں کسی لفظ پر Shift+ڈبل کلک کریں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="537"/>
         <source>15</source>
-        <translation type="unfinished"></translation>
+        <translation>15</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="553"/>
         <source>17</source>
-        <translation type="unfinished"></translation>
+        <translation>17</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="569"/>
@@ -6074,7 +6108,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="582"/>
         <source>23</source>
-        <translation type="unfinished"></translation>
+        <translation>23</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="611"/>
@@ -6094,33 +6128,33 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="637"/>
         <source>33</source>
-        <translation type="unfinished"></translation>
+        <translation>33</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="650"/>
         <location filename="../widgets/mainwindow.ui" line="802"/>
         <source>70</source>
-        <translation type="unfinished"></translation>
+        <translation>70</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="666"/>
         <source>80</source>
-        <translation type="unfinished"></translation>
+        <translation>80</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="679"/>
         <source>10G</source>
-        <translation type="unfinished"></translation>
+        <translation>10G</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="695"/>
         <source>40</source>
-        <translation type="unfinished"></translation>
+        <translation>40</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="708"/>
         <source>60</source>
-        <translation type="unfinished"></translation>
+        <translation>60</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="721"/>
@@ -6130,12 +6164,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="734"/>
         <source>13</source>
-        <translation type="unfinished"></translation>
+        <translation>13</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="747"/>
         <source>24G</source>
-        <translation type="unfinished"></translation>
+        <translation>24G</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="760"/>
@@ -6152,27 +6186,27 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="786"/>
         <source>1.25</source>
-        <translation type="unfinished"></translation>
+        <translation>1.25</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="818"/>
         <source>30</source>
-        <translation type="unfinished"></translation>
+        <translation>30</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="831"/>
         <source>160</source>
-        <translation type="unfinished"></translation>
+        <translation>160</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="847"/>
         <source>20</source>
-        <translation type="unfinished"></translation>
+        <translation>20</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="860"/>
         <source>5G</source>
-        <translation type="unfinished"></translation>
+        <translation>5G</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="873"/>
@@ -6190,77 +6224,77 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="922"/>
         <source>Enter this QSO in log</source>
-        <translation type="unfinished"></translation>
+        <translation>یہ QSO لاگ میں درج کریں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="925"/>
         <source>Log &amp;QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO لاگ کریں(&amp;Q)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="938"/>
         <source>Stop monitoring</source>
-        <translation type="unfinished"></translation>
+        <translation>مانیٹرنگ روکیں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="941"/>
         <source>&amp;Stop</source>
-        <translation type="unfinished"></translation>
+        <translation>روکیں(&amp;S)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="954"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle monitoring On/Off. &lt;br&gt;Yellow when saving .wav files.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;مانیٹرنگ آن/آف کریں۔ &lt;br&gt;.wav فائلیں محفوظ کرتے وقت پیلا۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="968"/>
         <source>&amp;Monitor</source>
-        <translation type="unfinished"></translation>
+        <translation>مانیٹر(&amp;M)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="990"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Erase right window. Double-click to erase both windows.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;دائیں ونڈو مٹائیں۔ دونوں ونڈوز مٹانے کے لیے ڈبل کلک کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="993"/>
         <source>Erase right window. Double-click to erase both windows.</source>
-        <translation type="unfinished"></translation>
+        <translation>دائیں ونڈو مٹائیں۔ دونوں ونڈوز مٹانے کے لیے ڈبل کلک کریں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="996"/>
         <source>&amp;Erase</source>
-        <translation type="unfinished"></translation>
+        <translation>مٹائیں(&amp;E)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1012"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Clear the accumulating message average.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;جمع ہوتی ہوئی پیغامات کی اوسط صاف کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1015"/>
         <source>Clear the accumulating message average.</source>
-        <translation type="unfinished"></translation>
+        <translation>جمع ہوتی ہوئی پیغامات کی اوسط صاف کریں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1018"/>
         <source>Clear Avg</source>
-        <translation type="unfinished"></translation>
+        <translation>اوسط صاف کریں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1025"/>
         <source>Avg </source>
-        <translation type="unfinished"></translation>
+        <translation>اوسط </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1050"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Decode most recent Rx period at QSO Frequency&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;QSO فریکوئنسی پر سب سے حالیہ Rx پیریڈ ڈی کوڈ کریں&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1053"/>
         <source>Decode most recent Rx period at QSO Frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO فریکوئنسی پر سب سے حالیہ Rx پیریڈ ڈی کوڈ کریں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1067"/>
@@ -6271,141 +6305,141 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1086"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle Auto-Tx On/Off&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Auto-Tx آن/آف کریں&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1089"/>
         <source>Toggle Auto-Tx On/Off</source>
-        <translation type="unfinished"></translation>
+        <translation>Auto-Tx آن/آف کریں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1103"/>
         <source>E&amp;nable Tx</source>
-        <translation type="unfinished"></translation>
+        <translation>TX فعال کریں(&amp;N)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1119"/>
         <source>Stop transmitting immediately</source>
-        <translation type="unfinished"></translation>
+        <translation>ٹرانسمٹ فوراً روکیں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1122"/>
         <source>&amp;Halt Tx</source>
-        <translation type="unfinished"></translation>
+        <translation>TX روکیں(&amp;H)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1138"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle a pure Tx tone On/Off &lt;br&gt;Right-click to tune rig&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;خالص Tx ٹون آن/آف کریں &lt;br&gt;ریڈیو ٹیون کرنے کے لیے دایاں کلک کریں&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1141"/>
         <source>Toggle a pure Tx tone On/Off</source>
-        <translation type="unfinished"></translation>
+        <translation>خالص Tx ٹون آن/آف کریں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1155"/>
         <source>&amp;Tune</source>
-        <translation type="unfinished"></translation>
+        <translation>ٹیون(&amp;T)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1165"/>
         <location filename="../widgets/mainwindow.cpp" line="13122"/>
         <source>Menus</source>
-        <translation type="unfinished"></translation>
+        <translation>مینو</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1223"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle Wait &amp;amp; Call On/Off. Right-click to clear the DX Call box.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Wait &amp;amp; Call آن/آف کریں۔ DX Call خانہ صاف کرنے کے لیے دایاں کلک کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1226"/>
         <source>DX Call</source>
-        <translation type="unfinished"></translation>
+        <translation>DX کال</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1236"/>
         <source>Locator of station to be worked</source>
-        <translation type="unfinished"></translation>
+        <translation>جس اسٹیشن سے رابطہ کرنا ہے اس کا لوکیٹر</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1255"/>
         <source>DX Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>DX گرڈ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1274"/>
         <source>Callsign of station to be worked</source>
-        <translation type="unfinished"></translation>
+        <translation>جس اسٹیشن سے رابطہ کرنا ہے اس کا کال سائن</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1298"/>
         <source>Az: 251     16553 km</source>
-        <translation type="unfinished"></translation>
+        <translation>Az: 251     16553 km</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1325"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Search for callsign in database. &lt;br&gt;Right-click searches for callsign on QRZ.com.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ڈیٹا بیس میں کال سائن تلاش کریں۔ &lt;br&gt;دایاں کلک QRZ.com پر کال سائن تلاش کرتا ہے۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1328"/>
         <source>&amp;Lookup</source>
-        <translation type="unfinished"></translation>
+        <translation>تلاش(&amp;L)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1344"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Add callsign and locator to database. &lt;br&gt;Right-click searches for callsign on hamqth.com.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;کال سائن اور لوکیٹر ڈیٹا بیس میں شامل کریں۔ &lt;br&gt;دایاں کلک hamqth.com پر کال سائن تلاش کرتا ہے۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1347"/>
         <source>Add</source>
-        <translation type="unfinished"></translation>
+        <translation>شامل کریں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1363"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Put callsign on the Ignore List.&lt;br&gt;Right-click searches for callsign on qrzcq.com.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;کال سائن کو نظرانداز فہرست میں ڈالیں۔&lt;br&gt;دایاں کلک qrzcq.com پر کال سائن تلاش کرتا ہے۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1366"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11561"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12875"/>
         <source>Ignore</source>
-        <translation type="unfinished"></translation>
+        <translation>نظرانداز</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1378"/>
         <source>Adjust transmit drive level</source>
-        <translation type="unfinished"></translation>
+        <translation>ٹرانسمٹ ڈرائیو کی سطح ایڈجسٹ کریں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1400"/>
         <source>Pwr</source>
-        <translation type="unfinished"></translation>
+        <translation>پاور</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1430"/>
         <location filename="../widgets/mainwindow.ui" line="4480"/>
         <source>  %</source>
-        <translation type="unfinished"></translation>
+        <translation>  %</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1433"/>
         <source>NB  </source>
-        <translation type="unfinished"></translation>
+        <translation>NB  </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1469"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;30dB recommended when only noise present&lt;br/&gt;Green when good&lt;br/&gt;Red when clipping may occur&lt;br/&gt;Yellow when too low&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;صرف شور موجود ہو تو 30dB تجویز کردہ&lt;br/&gt;اچھا ہو تو سبز&lt;br/&gt;کلپنگ کا امکان ہو تو سرخ&lt;br/&gt;بہت کم ہو تو پیلا&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1472"/>
         <source>Rx Signal</source>
-        <translation type="unfinished"></translation>
+        <translation>Rx سگنل</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1475"/>
@@ -6413,102 +6447,108 @@ Error: %2 - %3</source>
 Green when good
 Red when clipping may occur
 Yellow when too low</source>
-        <translation type="unfinished"></translation>
+        <translation>صرف شور موجود ہو تو 30dB تجویز کردہ
+اچھا ہو تو سبز
+کلپنگ کا امکان ہو تو سرخ
+بہت کم ہو تو پیلا</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1561"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Frequency to call CQ on in kHz above the current MHz&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;موجودہ MHz سے اوپر kHz میں وہ فریکوئنسی جس پر CQ کال کرنا ہے&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1564"/>
         <source>Frequency to call CQ on in kHz above the current MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>موجودہ MHz سے اوپر kHz میں وہ فریکوئنسی جس پر CQ کال کرنا ہے</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1567"/>
         <source>Tx CQ </source>
-        <translation type="unfinished"></translation>
+        <translation>Tx CQ </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1586"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this to call CQ on the &amp;quot;Tx CQ&amp;quot; frequency. Rx will be on the current frequency and the CQ message wiill include the current Rx frequency so callers know which frequency to reply on.&lt;/p&gt;&lt;p&gt;Not available to nonstandard callsign holders.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&amp;quot;Tx CQ&amp;quot; فریکوئنسی پر CQ کال کرنے کے لیے اسے نشان زد کریں۔ Rx موجودہ فریکوئنسی پر ہوگا اور CQ پیغام میں موجودہ Rx فریکوئنسی شامل ہوگی تاکہ کال کرنے والوں کو معلوم ہو کہ کس فریکوئنسی پر جواب دینا ہے۔&lt;/p&gt;&lt;p&gt;غیر معیاری کال سائن رکھنے والوں کے لیے دستیاب نہیں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1589"/>
         <source>Check this to call CQ on the &quot;Tx CQ&quot; frequency. Rx will be on the current frequency and the CQ message wiill include the current Rx frequency so callers know which frequency to reply on.
 Not available to nonstandard callsign holders.</source>
-        <translation type="unfinished"></translation>
+        <translation>"Tx CQ" فریکوئنسی پر CQ کال کرنے کے لیے اسے نشان زد کریں۔ Rx موجودہ فریکوئنسی پر ہوگا اور CQ پیغام میں موجودہ Rx فریکوئنسی شامل ہوگی تاکہ کال کرنے والوں کو معلوم ہو کہ کس فریکوئنسی پر جواب دینا ہے۔
+غیر معیاری کال سائن رکھنے والوں کے لیے دستیاب نہیں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1600"/>
         <source>Decode other Hounds calling above 1000 Hz audio offset</source>
-        <translation type="unfinished"></translation>
+        <translation>1000 Hz آڈیو آفسیٹ سے اوپر کال کرنے والے دوسرے Hounds ڈی کوڈ کریں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1603"/>
         <source>Rx All Freqs</source>
-        <translation type="unfinished"></translation>
+        <translation>Rx تمام فریکوئنسیاں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1626"/>
         <location filename="../widgets/SpecOpLabel.cpp" line="11"/>
         <source>Fox</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1636"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to monitor Sh messages.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sh پیغامات مانیٹر کرنے کے لیے نشان زد کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1639"/>
         <source>Check to monitor Sh messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>Sh پیغامات مانیٹر کرنے کے لیے نشان زد کریں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1642"/>
         <source>SWL</source>
-        <translation type="unfinished"></translation>
+        <translation>SWL</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1649"/>
         <source>After decoding finishes, select a new DXCC entity first, then a callsign not worked on this band. Arm before starting a QSO, with Wait &amp; Call and Wait &amp; Pounce inactive. Activating either cancels Best S+P; directed replies continue normally. Rx and Tx audio-frequency adjustments preserve arming. Configure selection in Settings &gt; Advanced &gt; Best S+P. Highlight colors, enabled rules, and rule order do not affect selection. Worked-before matching follows &apos;Highlight by Mode&apos; and &apos;Include extra WAE entities&apos; on Colors. Arming times out after two minutes.</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈی کوڈنگ ختم ہونے کے بعد، پہلے نیا DXCC ملک منتخب کریں، پھر ایسا کال سائن جس سے اس بینڈ پر رابطہ نہ ہوا ہو۔ QSO شروع کرنے سے پہلے تیار کریں، جب Wait &amp; Call اور Wait &amp; Pounce غیر فعال ہوں۔ ان میں سے کسی کو فعال کرنے سے Best S+P منسوخ ہو جاتا ہے؛ براہ راست جوابات معمول کے مطابق جاری رہتے ہیں۔ Rx اور Tx آڈیو فریکوئنسی کی تبدیلیاں تیاری کو برقرار رکھتی ہیں۔ انتخاب Settings &gt; Advanced &gt; Best S+P میں ترتیب دیں۔ نمایاں کرنے کے رنگ، فعال اصول اور اصولوں کی ترتیب انتخاب پر اثر نہیں ڈالتے۔ پہلے رابطے کی مطابقت Colors میں 'Highlight by Mode' اور 'Include extra WAE entities' کے مطابق ہوتی ہے۔ تیاری دو منٹ بعد ختم ہو جاتی ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1652"/>
         <location filename="../widgets/mainwindow.ui" line="1658"/>
         <source>Best S+P</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1655"/>
         <source>Best S+P is not armed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P تیار نہیں ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1668"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this to start recording calibration data.&lt;br/&gt;While measuring calibration correction is disabled.&lt;br/&gt;When not checked you can view the calibration results.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;کیلیبریشن ڈیٹا ریکارڈ کرنا شروع کرنے کے لیے اسے نشان زد کریں۔&lt;br/&gt;پیمائش کے دوران کیلیبریشن کی اصلاح غیر فعال رہتی ہے۔&lt;br/&gt;نشان زد نہ ہو تو آپ کیلیبریشن کے نتائج دیکھ سکتے ہیں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1671"/>
         <source>Check this to start recording calibration data.
 While measuring calibration correction is disabled.
 When not checked you can view the calibration results.</source>
-        <translation type="unfinished"></translation>
+        <translation>کیلیبریشن ڈیٹا ریکارڈ کرنا شروع کرنے کے لیے اسے نشان زد کریں۔
+پیمائش کے دوران کیلیبریشن کی اصلاح غیر فعال رہتی ہے۔
+نشان زد نہ ہو تو آپ کیلیبریشن کے نتائج دیکھ سکتے ہیں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1676"/>
         <source>Measure</source>
-        <translation type="unfinished"></translation>
+        <translation>ناپیں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1683"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Calibration skips reference frequencies outside the range that the rig reports.&lt;br/&gt;Check this if your radio can tune outside that range, for example an SDR that uses another radio&apos;s model.&lt;br/&gt;Checking or clearing it restarts calibration at the first usable reference.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;کیلیبریشن ان حوالہ فریکوئنسیز کو چھوڑ دیتی ہے جو ریڈیو کی بتائی ہوئی رینج سے باہر ہوں۔&lt;br/&gt;اگر آپ کا ریڈیو اس رینج سے باہر ٹیون کر سکتا ہے تو اسے نشان زد کریں، مثلاً ایسا SDR جو کسی دوسرے ریڈیو کا ماڈل استعمال کرتا ہو۔&lt;br/&gt;اسے نشان زد کرنے یا ہٹانے سے کیلیبریشن پہلی قابل استعمال حوالہ فریکوئنسی سے دوبارہ شروع ہوتی ہے۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1686"/>
@@ -6523,27 +6563,27 @@ When not checked you can view the calibration results.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1700"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to use short-format messages.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;مختصر فارمیٹ کے پیغامات استعمال کرنے کے لیے نشان زد کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1703"/>
         <source>Check to use short-format messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>مختصر فارمیٹ کے پیغامات استعمال کرنے کے لیے نشان زد کریں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1706"/>
         <source>Sh</source>
-        <translation type="unfinished"></translation>
+        <translation>Sh</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1713"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to enable JT9 fast modes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;JT9 کے تیز موڈز فعال کرنے کے لیے نشان زد کریں&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1716"/>
         <source>Check to enable JT9 fast modes</source>
-        <translation type="unfinished"></translation>
+        <translation>JT9 کے تیز موڈز فعال کرنے کے لیے نشان زد کریں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1719"/>
@@ -6554,49 +6594,49 @@ When not checked you can view the calibration results.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1726"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to enable automatic sequencing of Tx messages based on received messages.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;موصول پیغامات کی بنیاد پر Tx پیغامات کی خودکار ترتیب فعال کرنے کے لیے نشان زد کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1729"/>
         <source>Check to enable automatic sequencing of Tx messages based on received messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>موصول پیغامات کی بنیاد پر Tx پیغامات کی خودکار ترتیب فعال کرنے کے لیے نشان زد کریں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1732"/>
         <source>Auto Seq</source>
-        <translation type="unfinished"></translation>
+        <translation>Auto Seq</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1739"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; to choose callers manually.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; to respond automatically to the first decoded reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; to respond automatically to the reply yielding most points in the ARRL International Digital Contest, or in general to the most distant station, if its message has a valid grid.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; to respond automatically to the strongest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; to respond automatically to the weakest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;When CQ or QRZ is pending, Enable Tx may be armed before or during a receive period. Only eligible direct callers decoded after it is armed in that period can replace the pending transmission; earlier callers are not retained.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;کال کرنے والوں کو دستی طور پر منتخب کرنے کے لیے &lt;span style=" font-weight:600;"&gt;CQ: None&lt;/span&gt; منتخب کریں۔&lt;/p&gt;&lt;p&gt;آپ کے CQ کے پہلے ڈی کوڈ شدہ جواب کا خودکار جواب دینے کے لیے &lt;span style=" font-weight:600;"&gt;CQ: First&lt;/span&gt; منتخب کریں۔&lt;/p&gt;&lt;p&gt;اس جواب کا خودکار جواب دینے کے لیے جو ARRL International Digital Contest میں سب سے زیادہ پوائنٹس دے، یا عام طور پر سب سے دور اسٹیشن کو، اگر اس کے پیغام میں درست گرڈ ہو، &lt;span style=" font-weight:600;"&gt;CQ: Max Dist&lt;/span&gt; منتخب کریں۔&lt;/p&gt;&lt;p&gt;آپ کے CQ کے سب سے مضبوط اسٹیشن کے جواب کا خودکار جواب دینے کے لیے &lt;span style=" font-weight:600;"&gt;CQ: Max dB&lt;/span&gt; منتخب کریں۔&lt;/p&gt;&lt;p&gt;آپ کے CQ کے سب سے کمزور اسٹیشن کے جواب کا خودکار جواب دینے کے لیے &lt;span style=" font-weight:600;"&gt;CQ: Min dB&lt;/span&gt; منتخب کریں۔&lt;/p&gt;&lt;p&gt;جب CQ یا QRZ زیر التوا ہو، تو Enable Tx کو وصولی کے پیریڈ سے پہلے یا اس کے دوران تیار کیا جا سکتا ہے۔ صرف وہ اہل براہ راست کال کرنے والے جو اس پیریڈ میں تیار ہونے کے بعد ڈی کوڈ ہوں، زیر التوا ترسیل کی جگہ لے سکتے ہیں؛ پہلے والے کال کرنے والے برقرار نہیں رکھے جاتے۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1758"/>
         <source>Check to generate &quot;@1250  (SEND MSGS)&quot; in Tx6.</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx6 میں "@1250  (SEND MSGS)" بنانے کے لیے نشان زد کریں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1761"/>
         <source>Tx6</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1775"/>
         <location filename="../widgets/mainwindow.ui" line="1778"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to Tx in even-numbered minutes or sequences, starting at 0; uncheck for odd sequences. Right-click to toggle the checkbox enabled/disabled. Fox and Hound modes lock the required sequence.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;جفت منٹوں یا سلسلوں میں Tx کرنے کے لیے نشان زد کریں، 0 سے شروع؛ طاق سلسلوں کے لیے نشان ہٹائیں۔ چیک باکس کو فعال/غیر فعال کرنے کے لیے دایاں کلک کریں۔ Fox اور Hound موڈز مطلوبہ سلسلہ لاک کر دیتے ہیں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1781"/>
         <source>Tx even/1st</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx even/1st</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1788"/>
         <location filename="../widgets/mainwindow.ui" line="3803"/>
         <source>Audio Tx frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>آڈیو Tx فریکوئنسی</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1794"/>
@@ -6608,7 +6648,7 @@ When not checked you can view the calibration results.</source>
         <location filename="../widgets/mainwindow.ui" line="4439"/>
         <location filename="../widgets/mainwindow.ui" line="4750"/>
         <source>  Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>  Hz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1797"/>
@@ -6616,7 +6656,7 @@ When not checked you can view the calibration results.</source>
         <location filename="../widgets/mainwindow.ui" line="4395"/>
         <location filename="../widgets/mainwindow.cpp" line="2713"/>
         <source>Tx  </source>
-        <translation type="unfinished"></translation>
+        <translation>Tx  </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1833"/>
@@ -6624,19 +6664,19 @@ When not checked you can view the calibration results.</source>
         <location filename="../widgets/mainwindow.ui" line="3874"/>
         <location filename="../widgets/mainwindow.ui" line="3877"/>
         <source>Set Tx frequency to Rx Frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx فریکوئنسی کو Rx فریکوئنسی پر سیٹ کریں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1839"/>
         <location filename="../widgets/mainwindow.ui" line="3880"/>
         <source>▲</source>
-        <translation type="unfinished"></translation>
+        <translation>▲</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1852"/>
         <location filename="../widgets/mainwindow.ui" line="3834"/>
         <source>Frequency tolerance (Hz)</source>
-        <translation type="unfinished"></translation>
+        <translation>فریکوئنسی کی رواداری (Hz)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1858"/>
@@ -6644,7 +6684,7 @@ When not checked you can view the calibration results.</source>
         <location filename="../widgets/mainwindow.ui" line="4442"/>
         <location filename="../widgets/mainwindow.cpp" line="2715"/>
         <source>F Tol  </source>
-        <translation type="unfinished"></translation>
+        <translation>F رواداری  </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1892"/>
@@ -6652,19 +6692,19 @@ When not checked you can view the calibration results.</source>
         <location filename="../widgets/mainwindow.ui" line="3936"/>
         <location filename="../widgets/mainwindow.ui" line="3939"/>
         <source>Set Rx frequency to Tx Frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Rx فریکوئنسی کو Tx فریکوئنسی پر سیٹ کریں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1898"/>
         <location filename="../widgets/mainwindow.ui" line="3942"/>
         <source>▼</source>
-        <translation type="unfinished"></translation>
+        <translation>▼</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1907"/>
         <location filename="../widgets/mainwindow.ui" line="3893"/>
         <source>Audio Rx frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>آڈیو Rx فریکوئنسی</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1916"/>
@@ -6672,178 +6712,178 @@ When not checked you can view the calibration results.</source>
         <location filename="../widgets/mainwindow.ui" line="4417"/>
         <location filename="../widgets/mainwindow.cpp" line="2717"/>
         <source>Rx  </source>
-        <translation type="unfinished"></translation>
+        <translation>Rx  </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1932"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Signal report: Signal-to-noise ratio in 2500 Hz reference bandwidth (dB).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;سگنل رپورٹ: 2500 Hz حوالہ بینڈوڈتھ میں سگنل سے شور کا تناسب (dB)۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1935"/>
         <source>Signal report: Signal-to-noise ratio in 2500 Hz reference bandwidth (dB).</source>
-        <translation type="unfinished"></translation>
+        <translation>سگنل رپورٹ: 2500 Hz ریفرنس بینڈوڈتھ میں سگنل سے شور کا تناسب (dB)۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1941"/>
         <location filename="../widgets/mainwindow.cpp" line="2719"/>
         <source> Report </source>
-        <translation type="unfinished"></translation>
+        <translation> رپورٹ </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1957"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tx/Rx or Frequency calibration sequence length&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tx/Rx یا فریکوئنسی کیلیبریشن سلسلے کی لمبائی&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1960"/>
         <source>Tx/Rx or Frequency calibration sequence length</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx/Rx یا فریکوئنسی کیلیبریشن ترتیب کی لمبائی</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1966"/>
         <location filename="../widgets/mainwindow.ui" line="4496"/>
         <source>  s</source>
-        <translation type="unfinished"></translation>
+        <translation>  s</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1969"/>
         <location filename="../widgets/mainwindow.ui" line="4499"/>
         <location filename="../widgets/mainwindow.cpp" line="2721"/>
         <source>T/R  </source>
-        <translation type="unfinished"></translation>
+        <translation>T/R  </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2013"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 15 s and Submode C.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;T/R 15 s اور ذیلی موڈ C پر جائیں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2016"/>
         <source>15C</source>
-        <translation type="unfinished"></translation>
+        <translation>15C</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2029"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 15 s and Submode A.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;T/R 15 s اور ذیلی موڈ A پر جائیں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2032"/>
         <source>15A</source>
-        <translation type="unfinished"></translation>
+        <translation>15A</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2045"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 30 s and Submode B.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;T/R 30 s اور ذیلی موڈ B پر جائیں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2048"/>
         <source>30B</source>
-        <translation type="unfinished"></translation>
+        <translation>30B</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2061"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 60 s and Submode C.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;T/R 60 s اور ذیلی موڈ C پر جائیں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2064"/>
         <source>60C</source>
-        <translation type="unfinished"></translation>
+        <translation>60C</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2077"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 60 s and Submode D.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;T/R 60 s اور ذیلی موڈ D پر جائیں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2080"/>
         <source>60D</source>
-        <translation type="unfinished"></translation>
+        <translation>60D</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2093"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 60 s and Submode E.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;T/R 60 s اور ذیلی موڈ E پر جائیں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2096"/>
         <source>60E</source>
-        <translation type="unfinished"></translation>
+        <translation>60E</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2105"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to keep Tx frequency fixed when double-clicking on decoded text.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ڈی کوڈ شدہ متن پر ڈبل کلک کرتے وقت Tx فریکوئنسی مقرر رکھنے کے لیے نشان زد کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2108"/>
         <source>Check to keep Tx frequency fixed when double-clicking on decoded text.</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈی کوڈ شدہ متن پر ڈبل کلک کرتے وقت Tx فریکوئنسی مقرر رکھنے کے لیے نشان زد کریں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2111"/>
         <source>Hold Tx Freq</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx فریکوئنسی مقرر رکھیں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2140"/>
         <source>Tx# </source>
-        <translation type="unfinished"></translation>
+        <translation>Tx# </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2172"/>
         <source>F Low   </source>
-        <translation type="unfinished"></translation>
+        <translation>F ادنیٰ   </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2197"/>
         <source>F High </source>
-        <translation type="unfinished"></translation>
+        <translation>F اعلیٰ </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2220"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Submode determines tone spacing; A is narrowest.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ذیلی موڈ ٹونز کا فاصلہ طے کرتا ہے؛ A سب سے تنگ ہے۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2223"/>
         <source>Submode determines tone spacing; A is narrowest.</source>
-        <translation type="unfinished"></translation>
+        <translation>ذیلی موڈ ٹون کا وقفہ طے کرتا ہے؛ A سب سے تنگ ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2229"/>
         <location filename="../widgets/mainwindow.cpp" line="2723"/>
         <source>Submode </source>
-        <translation type="unfinished"></translation>
+        <translation>ذیلی موڈ </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2242"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Synchronizing threshold.  Lower numbers accept weaker sync signals.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ہم آہنگی کی حد۔  کم اعداد کمزور sync سگنلز قبول کرتے ہیں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2245"/>
         <source>Synchronizing threshold. Lower numbers accept weaker sync signals.</source>
-        <translation type="unfinished"></translation>
+        <translation>ہم آہنگی کی حد۔ کم نمبر کمزور sync سگنلز قبول کرتے ہیں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2251"/>
         <source>Sync   </source>
-        <translation type="unfinished"></translation>
+        <translation>Sync   </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2267"/>
         <source>Maximum drift rate in units of symbol rate per transmission.</source>
-        <translation type="unfinished"></translation>
+        <translation>فی ٹرانسمیشن، سمبل ریٹ کی اکائیوں میں ڈرفٹ کی زیادہ سے زیادہ شرح۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2273"/>
         <location filename="../widgets/mainwindow.cpp" line="2725"/>
         <source>Max Drift  </source>
-        <translation type="unfinished"></translation>
+        <translation>زیادہ سے زیادہ ڈرفٹ  </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2319"/>
@@ -6858,72 +6898,75 @@ When not checked you can view the calibration results.</source>
         <location filename="../widgets/mainwindow.ui" line="2591"/>
         <location filename="../widgets/mainwindow.cpp" line="11001"/>
         <source>Send this message in next Tx interval</source>
-        <translation type="unfinished"></translation>
+        <translation>یہ پیغام اگلے Tx وقفے میں بھیجیں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2342"/>
         <source>Ctrl+6</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2352"/>
         <source>Queue up the next Tx message</source>
-        <translation type="unfinished"></translation>
+        <translation>اگلا Tx پیغام قطار میں لگائیں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2355"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10308"/>
         <source>Next</source>
-        <translation type="unfinished"></translation>
+        <translation>اگلا</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2375"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send this message in next Tx interval&lt;/p&gt;&lt;p&gt;Double-click to toggle between RRR and RR73 messages in Tx4 when supported by the current mode&lt;/p&gt;&lt;p&gt;RR73 messages should only be used when you are reasonably confident that no message repetitions will be required&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;یہ پیغام اگلے Tx وقفے میں بھیجیں&lt;/p&gt;&lt;p&gt;جب موجودہ موڈ سپورٹ کرے تو Tx4 میں RRR اور RR73 پیغامات کے درمیان بدلنے کے لیے ڈبل کلک کریں&lt;/p&gt;&lt;p&gt;RR73 پیغامات صرف تب استعمال کریں جب آپ کو کافی یقین ہو کہ پیغامات دہرانے کی ضرورت نہیں پڑے گی&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2378"/>
         <source>Send this message in next Tx interval
 Double-click to toggle between RRR and RR73 messages in Tx4 when supported by the current mode
 RR73 messages should only be used when you are reasonably confident that no message repetitions will be required</source>
-        <translation type="unfinished"></translation>
+        <translation>یہ پیغام اگلے Tx وقفے میں بھیجیں
+جب موجودہ موڈ سپورٹ کرے تو Tx4 میں RRR اور RR73 پیغامات کے درمیان تبدیل کرنے کے لیے ڈبل کلک کریں
+RR73 پیغامات صرف تب استعمال کریں جب آپ کو کافی یقین ہو کہ پیغامات دہرانے کی ضرورت نہیں پڑے گی</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2389"/>
         <source>Ctrl+4</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2396"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send this message in next Tx interval&lt;/p&gt;&lt;p&gt;Double click to toggle the use of the Tx1 message to start a QSO with a station (not allowed for type 1 compound call holders)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;یہ پیغام اگلے Tx وقفے میں بھیجیں&lt;/p&gt;&lt;p&gt;کسی اسٹیشن کے ساتھ QSO شروع کرنے کے لیے Tx1 پیغام کا استعمال آن/آف کرنے کو ڈبل کلک کریں (type 1 مرکب کال رکھنے والوں کے لیے اجازت نہیں)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2399"/>
         <source>Send this message in next Tx interval
 Double click to toggle the use of the Tx1 message to start a QSO with a station (not allowed for type 1 compound call holders)</source>
-        <translation type="unfinished"></translation>
+        <translation>یہ پیغام اگلے Tx وقفے میں بھیجیں
+کسی اسٹیشن کے ساتھ QSO شروع کرنے کے لیے Tx1 پیغام کا استعمال آن/آف کرنے کو ڈبل کلک کریں (ٹائپ 1 مرکب کال رکھنے والوں کے لیے اجازت نہیں)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2409"/>
         <source>Ctrl+1</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2429"/>
         <location filename="../widgets/mainwindow.ui" line="2432"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to this Tx message NOW&lt;/p&gt;&lt;p&gt;Double-click to reset to the standard 73 message&lt;/p&gt;&lt;p&gt;Right-click to retain Tx5 free text&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ابھی اس Tx پیغام پر جائیں&lt;/p&gt;&lt;p&gt;معیاری 73 پیغام پر ری سیٹ کرنے کے لیے ڈبل کلک کریں&lt;/p&gt;&lt;p&gt;Tx5 کا آزاد متن برقرار رکھنے کے لیے دایاں کلک کریں&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2435"/>
         <source>Tx &amp;5</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx &amp;5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2438"/>
         <source>Alt+5</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2445"/>
@@ -6932,105 +6975,108 @@ Double click to toggle the use of the Tx1 message to start a QSO with a station 
         <location filename="../widgets/mainwindow.ui" line="2578"/>
         <location filename="../widgets/mainwindow.cpp" line="11000"/>
         <source>Switch to this Tx message NOW</source>
-        <translation type="unfinished"></translation>
+        <translation>ابھی اس Tx پیغام پر جائیں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2448"/>
         <source>Tx &amp;2</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx &amp;2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2451"/>
         <source>Alt+2</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2471"/>
         <source>Now</source>
-        <translation type="unfinished"></translation>
+        <translation>ابھی</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2490"/>
         <source>Ctrl+2</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2517"/>
         <source>Generate standard messages for minimal QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>مختصر ترین QSO کے لیے معیاری پیغامات بنائیں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2520"/>
         <source>Generate Std Msgs</source>
-        <translation type="unfinished"></translation>
+        <translation>معیاری پیغامات بنائیں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2530"/>
         <source>Tx &amp;3</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx &amp;3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2533"/>
         <source>Alt+3</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2540"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to this Tx message NOW&lt;/p&gt;&lt;p&gt;Double-click to toggle between RRR and RR73 messages in Tx4 when supported by the current mode&lt;/p&gt;&lt;p&gt;RR73 messages should only be used when you are reasonably confident that no message repetitions will be required&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ابھی اس Tx پیغام پر جائیں&lt;/p&gt;&lt;p&gt;جب موجودہ موڈ سپورٹ کرے تو Tx4 میں RRR اور RR73 پیغامات کے درمیان بدلنے کے لیے ڈبل کلک کریں&lt;/p&gt;&lt;p&gt;RR73 پیغامات صرف تب استعمال کریں جب آپ کو کافی یقین ہو کہ پیغامات دہرانے کی ضرورت نہیں پڑے گی&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2543"/>
         <source>Switch to this Tx message NOW
 Double-click to toggle between RRR and RR73 messages in Tx4 when supported by the current mode
 RR73 messages should only be used when you are reasonably confident that no message repetitions will be required</source>
-        <translation type="unfinished"></translation>
+        <translation>ابھی اس Tx پیغام پر جائیں
+جب موجودہ موڈ سپورٹ کرے تو Tx4 میں RRR اور RR73 پیغامات کے درمیان تبدیل کرنے کے لیے ڈبل کلک کریں
+RR73 پیغامات صرف تب استعمال کریں جب آپ کو کافی یقین ہو کہ پیغامات دہرانے کی ضرورت نہیں پڑے گی</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2548"/>
         <source>Tx &amp;4</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx &amp;4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2551"/>
         <source>Alt+4</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2558"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to this Tx message NOW&lt;/p&gt;&lt;p&gt;Double click to toggle the use of the Tx1 message to start a QSO with a station (not allowed for type 1 compound call holders)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ابھی اس Tx پیغام پر جائیں&lt;/p&gt;&lt;p&gt;کسی اسٹیشن کے ساتھ QSO شروع کرنے کے لیے Tx1 پیغام کا استعمال آن/آف کرنے کو ڈبل کلک کریں (type 1 مرکب کال رکھنے والوں کے لیے اجازت نہیں)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2561"/>
         <source>Switch to this Tx message NOW
 Double click to toggle the use of the Tx1 message to start a QSO with a station (not allowed for type 1 compound call holders)</source>
-        <translation type="unfinished"></translation>
+        <translation>ابھی اس Tx پیغام پر جائیں
+کسی اسٹیشن کے ساتھ QSO شروع کرنے کے لیے Tx1 پیغام کا استعمال آن/آف کرنے کو ڈبل کلک کریں (ٹائپ 1 مرکب کال رکھنے والوں کے لیے اجازت نہیں)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2568"/>
         <source>Tx &amp;1</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx &amp;1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2571"/>
         <source>Alt+1</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2581"/>
         <source>Tx &amp;6</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx &amp;6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2584"/>
         <source>Alt+6</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2600"/>
         <source>Ctrl+3</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2607"/>
@@ -7038,153 +7084,157 @@ Double click to toggle the use of the Tx1 message to start a QSO with a station 
 or select a predefined macro from the dropdown list.
 Press ENTER to add the current text to the predefined
 list. The list can be maintained in Settings (F2).</source>
-        <translation type="unfinished"></translation>
+        <translation>آزاد متن کا پیغام درج کریں (زیادہ سے زیادہ 13 حروف)
+یا ڈراپ ڈاؤن فہرست سے پہلے سے طے شدہ میکرو منتخب کریں۔
+موجودہ متن کو پہلے سے طے شدہ فہرست میں شامل کرنے کے لیے
+ENTER دبائیں۔ فہرست ترتیبات (F2) میں سنبھالی جا سکتی ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2623"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send this message in next Tx interval&lt;/p&gt;&lt;p&gt;Double-click to reset to the standard 73 message&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;یہ پیغام اگلے Tx وقفے میں بھیجیں&lt;/p&gt;&lt;p&gt;معیاری 73 پیغام پر ری سیٹ کرنے کے لیے ڈبل کلک کریں&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2626"/>
         <source>Send this message in next Tx interval
 Double-click to reset to the standard 73 message</source>
-        <translation type="unfinished"></translation>
+        <translation>یہ پیغام اگلے Tx وقفے میں بھیجیں
+معیاری 73 پیغام پر ری سیٹ کرنے کے لیے ڈبل کلک کریں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2636"/>
         <source>Ctrl+5</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2675"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Transmit free text message at the next opportunity.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;آزاد متن کا پیغام اگلے موقع پر ٹرانسمٹ کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2678"/>
         <source>Send msg</source>
-        <translation type="unfinished"></translation>
+        <translation>پیغام بھیجیں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2685"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enter a free text message.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;آزاد متن کا پیغام درج کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2688"/>
         <source>Free Text</source>
-        <translation type="unfinished"></translation>
+        <translation>آزاد متن</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2695"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select a specific CQ message.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;کوئی مخصوص CQ پیغام منتخب کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2795"/>
         <source>Queue</source>
-        <translation type="unfinished"></translation>
+        <translation>قطار</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2805"/>
         <source>Allow Dupes</source>
-        <translation type="unfinished"></translation>
+        <translation>مکرر کی اجازت دیں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2812"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Clear all queues.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;تمام قطاریں صاف کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2815"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3379"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11632"/>
         <source>Reset</source>
-        <translation type="unfinished"></translation>
+        <translation>ری سیٹ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2834"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maximum number of callsigns to be displayed in the queue.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;قطار میں دکھائے جانے والے کال سائنز کی زیادہ سے زیادہ تعداد۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2837"/>
         <source>N List     </source>
-        <translation type="unfinished"></translation>
+        <translation>N فہرست     </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2865"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select a desired sort order for callsigns in the queue.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;قطار میں کال سائنز کی مطلوبہ ترتیب منتخب کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2868"/>
         <location filename="../widgets/mainwindow.ui" line="2875"/>
         <location filename="../widgets/mainwindow.cpp" line="1893"/>
         <source>Random</source>
-        <translation type="unfinished"></translation>
+        <translation>بے ترتیب</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2880"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15819"/>
         <source>Call</source>
-        <translation type="unfinished"></translation>
+        <translation>کال</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2885"/>
         <source>Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>گرڈ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2890"/>
         <source>S/N (dB)</source>
-        <translation type="unfinished"></translation>
+        <translation>S/N (dB)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2895"/>
         <source>Distance</source>
-        <translation type="unfinished"></translation>
+        <translation>فاصلہ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2900"/>
         <source>Age</source>
-        <translation type="unfinished"></translation>
+        <translation>عمر</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2905"/>
         <source>Continent</source>
-        <translation type="unfinished"></translation>
+        <translation>براعظم</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2910"/>
         <source>Score</source>
-        <translation type="unfinished"></translation>
+        <translation>اسکور</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2918"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Include a CQ message along with other messages.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;دوسرے پیغامات کے ساتھ ایک CQ پیغام بھی شامل کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2921"/>
         <source>More CQs</source>
-        <translation type="unfinished"></translation>
+        <translation>مزید CQ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2928"/>
         <source>In Progress</source>
-        <translation type="unfinished"></translation>
+        <translation>جاری</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2950"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maximum number of concurrent streams for Fox transmissions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Fox ترسیلات کے لیے بیک وقت اسٹریمز کی زیادہ سے زیادہ تعداد۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2956"/>
         <source>N Slots    </source>
-        <translation type="unfinished"></translation>
+        <translation>N سلاٹس    </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3032"/>
@@ -7197,301 +7247,301 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3082"/>
         <source>70cm FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>70cm FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3085"/>
         <source>70cm</source>
-        <translation type="unfinished"></translation>
+        <translation>70cm</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3092"/>
         <source>30m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>30m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3095"/>
         <source>30m</source>
-        <translation type="unfinished"></translation>
+        <translation>30m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3111"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle band hopping On/Off. Band hopping occurs every other full minute. Changes to the checkboxes take effect immediately.&lt;br/&gt;Right-click to switch to the next selected band hopping frequency, or to test the default audio device, when band hopping is disabled.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;بینڈ ہاپنگ آن/آف کریں۔ بینڈ ہاپنگ ہر دوسرے پورے منٹ پر ہوتی ہے۔ چیک باکسز کی تبدیلیاں فوراً نافذ ہوتی ہیں۔&lt;br/&gt;جب بینڈ ہاپنگ غیر فعال ہو تو اگلی منتخب بینڈ ہاپنگ فریکوئنسی پر جانے، یا ڈیفالٹ آڈیو ڈیوائس کی جانچ کے لیے دایاں کلک کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3124"/>
         <source>  Band Hopping  </source>
-        <translation type="unfinished"></translation>
+        <translation>  بینڈ ہاپنگ  </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3134"/>
         <source>12m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>12m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3137"/>
         <source>12m</source>
-        <translation type="unfinished"></translation>
+        <translation>12m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3144"/>
         <source>40m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>40m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3147"/>
         <source>40m</source>
-        <translation type="unfinished"></translation>
+        <translation>40m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3154"/>
         <source>2m MSK144</source>
-        <translation type="unfinished"></translation>
+        <translation>2m MSK144</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3160"/>
         <source>2m MSK</source>
-        <translation type="unfinished"></translation>
+        <translation>2m MSK</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3167"/>
         <source>10m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>10m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3170"/>
         <source>10m</source>
-        <translation type="unfinished"></translation>
+        <translation>10m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3177"/>
         <source>6m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>6m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3180"/>
         <source>6m</source>
-        <translation type="unfinished"></translation>
+        <translation>6m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3187"/>
         <source>60m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>60m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3190"/>
         <source>60m</source>
-        <translation type="unfinished"></translation>
+        <translation>60m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3203"/>
         <source>160m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>160m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3206"/>
         <source>160m</source>
-        <translation type="unfinished"></translation>
+        <translation>160m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3213"/>
         <source>80m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>80m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3216"/>
         <source>80m</source>
-        <translation type="unfinished"></translation>
+        <translation>80m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3223"/>
         <source>20m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>20m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3226"/>
         <source>20m</source>
-        <translation type="unfinished"></translation>
+        <translation>20m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3233"/>
         <source>17m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>17m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3236"/>
         <source>17m</source>
-        <translation type="unfinished"></translation>
+        <translation>17m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3243"/>
         <source>4m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>4m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3246"/>
         <source>4m</source>
-        <translation type="unfinished"></translation>
+        <translation>4m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3253"/>
         <source>15m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>15m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3256"/>
         <source>15m</source>
-        <translation type="unfinished"></translation>
+        <translation>15m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3263"/>
         <source>2m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>2m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3266"/>
         <source>2m</source>
-        <translation type="unfinished"></translation>
+        <translation>2m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3273"/>
         <location filename="../widgets/mainwindow.ui" line="3276"/>
         <source>10m FT4</source>
-        <translation type="unfinished"></translation>
+        <translation>10m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3283"/>
         <location filename="../widgets/mainwindow.ui" line="3286"/>
         <source>12m FT4</source>
-        <translation type="unfinished"></translation>
+        <translation>12m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3293"/>
         <location filename="../widgets/mainwindow.ui" line="3296"/>
         <source>15m FT4</source>
-        <translation type="unfinished"></translation>
+        <translation>15m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3303"/>
         <location filename="../widgets/mainwindow.ui" line="3306"/>
         <source>17m FT4</source>
-        <translation type="unfinished"></translation>
+        <translation>17m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3313"/>
         <location filename="../widgets/mainwindow.ui" line="3316"/>
         <source>20m FT4</source>
-        <translation type="unfinished"></translation>
+        <translation>20m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3323"/>
         <location filename="../widgets/mainwindow.ui" line="3326"/>
         <source>30m FT4</source>
-        <translation type="unfinished"></translation>
+        <translation>30m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3333"/>
         <location filename="../widgets/mainwindow.ui" line="3336"/>
         <source>40m FT4</source>
-        <translation type="unfinished"></translation>
+        <translation>40m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3343"/>
         <location filename="../widgets/mainwindow.ui" line="3346"/>
         <source>80m FT4</source>
-        <translation type="unfinished"></translation>
+        <translation>80m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3373"/>
         <source>FT8 QRG6</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3395"/>
         <source>FT8 QRG1</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3411"/>
         <source>FT8 QRG2</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3421"/>
         <source>FT8 QRG7</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG7</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3449"/>
         <source>FT8 QRG8 in kHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG8، kHz میں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3474"/>
         <source>FT8 QRG5</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3490"/>
         <source>FT8 QRG3</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3506"/>
         <source>FT8 QRG4</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3522"/>
         <source>FT8 QRG8</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3550"/>
         <source>FT8 QRG7 in kHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG7، kHz میں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3584"/>
         <source>FT8 QRG6 in kHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG6، kHz میں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3618"/>
         <source>FT8 QRG5 in kHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG5، kHz میں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3652"/>
         <source>FT8 QRG4 in kHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG4، kHz میں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3686"/>
         <source>FT8 QRG3 in kHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG3، kHz میں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3720"/>
         <source>FT8 QRG2 in kHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG2، kHz میں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3754"/>
         <source>FT8 QRG1 in kHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG1، kHz میں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3952"/>
         <source>GroupBox</source>
-        <translation type="unfinished"></translation>
+        <translation>GroupBox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3960"/>
         <location filename="../widgets/mainwindow.ui" line="5946"/>
         <source>Shift+F1</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3967"/>
@@ -7516,7 +7566,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3995"/>
         <source>Shift+F6</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4002"/>
@@ -7531,82 +7581,82 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4016"/>
         <source>CQ</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4019"/>
         <source>F1</source>
-        <translation type="unfinished"></translation>
+        <translation>F1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4026"/>
         <source>HisCall Exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>HisCall Exchange</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4029"/>
         <source>F2</source>
-        <translation type="unfinished"></translation>
+        <translation>F2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4036"/>
         <source>TU CQ</source>
-        <translation type="unfinished"></translation>
+        <translation>TU CQ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4039"/>
         <source>F3</source>
-        <translation type="unfinished"></translation>
+        <translation>F3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4046"/>
         <source>MyCall</source>
-        <translation type="unfinished"></translation>
+        <translation>میری کال</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4049"/>
         <source>F4</source>
-        <translation type="unfinished"></translation>
+        <translation>F4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4056"/>
         <source>HisCall</source>
-        <translation type="unfinished"></translation>
+        <translation>HisCall</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4059"/>
         <source>F5</source>
-        <translation type="unfinished"></translation>
+        <translation>F5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4066"/>
         <source>Now QueuedCall Exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>ابھی قطار‌والی‌کال ایکسچینج</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4069"/>
         <source>F6</source>
-        <translation type="unfinished"></translation>
+        <translation>F6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4076"/>
         <source>HisCall AGN ?</source>
-        <translation type="unfinished"></translation>
+        <translation>HisCall AGN ?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4079"/>
         <source>F7</source>
-        <translation type="unfinished"></translation>
+        <translation>F7</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4086"/>
         <source>Exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>Exchange</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4089"/>
         <source>F8</source>
-        <translation type="unfinished"></translation>
+        <translation>F8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4103"/>
@@ -7631,7 +7681,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4149"/>
         <source>Enter sends, as chosen for the macro set in Edit macros. Run: CQ, then call + exchange, then TU and log. S&amp;P: my call, then exchange, then TU and log. Chat: like Send message, sending the Tx box with PTT off or ending the over with PTT on.</source>
-        <translation type="unfinished"></translation>
+        <translation>Enter بھیجتا ہے، جیسا کہ میکروز میں ترمیم میں میکرو سیٹ کے لیے منتخب ہو۔ Run: CQ، پھر کال + exchange، پھر TU اور لاگ۔ S&amp;P: میری کال، پھر exchange، پھر TU اور لاگ۔ Chat: پیغام بھیجیں کی طرح، PTT بند ہو تو Tx باکس بھیجتا ہے یا PTT آن ہو تو باری ختم کرتا ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4152"/>
@@ -7641,23 +7691,23 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4190"/>
         <source>Serial number of QSO for contest exchange.</source>
-        <translation type="unfinished"></translation>
+        <translation>کنٹیسٹ ایکسچینج کے لیے QSO کا سیریل نمبر۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4214"/>
         <source>Transmit state. Rx: receiving. Tx: sending text. Diddle: PTT on, nothing to send. Tx → Rx: finishing what is queued, then back to receive. F9 turns PTT on and off; Esc stops immediately and clears the message.</source>
-        <translation type="unfinished"></translation>
+        <translation>ٹرانسمٹ کی حالت۔ Rx: وصولی۔ Tx: متن بھیجا جا رہا ہے۔ Diddle: PTT آن، بھیجنے کو کچھ نہیں۔ Tx → Rx: قطار میں موجود کو ختم کر کے واپس وصولی پر۔ F9 سے PTT آن اور آف ہوتا ہے؛ Esc فوراً روکتا ہے اور پیغام صاف کرتا ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4227"/>
         <source>Send and clear the message. Press Enter in the field.</source>
-        <translation type="unfinished"></translation>
+        <translation>پیغام بھیجیں اور صاف کریں۔ فیلڈ میں Enter دبائیں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4230"/>
         <location filename="../widgets/mainwindow_jtty.cpp" line="871"/>
         <source>Send message</source>
-        <translation type="unfinished"></translation>
+        <translation>پیغام بھیجیں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4240"/>
@@ -7667,92 +7717,92 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4261"/>
         <source>Call next </source>
-        <translation type="unfinished"></translation>
+        <translation>اگلی کال </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4280"/>
         <source>Ctrl+K sends now (one-shot). Alt+J starts a live session that keeps sending as you type, until Alt+K signs off. Ctrl+Shift+K clears the box. Ctrl+H inserts a chat opener.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+K ابھی بھیجتا ہے (ایک بار)۔ Alt+J براہ راست سیشن شروع کرتا ہے جو ٹائپ کرتے ہوئے بھیجتا رہتا ہے، جب تک Alt+K اختتام نہ کرے۔ Ctrl+Shift+K خانہ صاف کرتا ہے۔ Ctrl+H گفتگو کا آغاز داخل کرتا ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4287"/>
         <source>Serial Number </source>
-        <translation type="unfinished"></translation>
+        <translation>سیریل نمبر </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4303"/>
         <source>Callsign to be worked next, sent by %Q. Ctrl+double-click a callsign in a decode pane to fill it. A macro with both %Q and %L (Run F6, TU NOW) logs the current QSO and makes this the new call.</source>
-        <translation type="unfinished"></translation>
+        <translation>اگلا کال سائن جس سے رابطہ کرنا ہے، %Q سے بھیجا جاتا ہے۔ اسے بھرنے کے لیے ڈی کوڈ پین میں کسی کال سائن پر Ctrl+ڈبل کلک کریں۔ %Q اور %L دونوں والا میکرو (Run F6، TU NOW) موجودہ QSO لاگ کرتا ہے اور اسے نئی کال بنا دیتا ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4468"/>
         <source>Percentage of minute sequences devoted to transmitting.</source>
-        <translation type="unfinished"></translation>
+        <translation>منٹ کی ترتیبوں کا وہ فیصد جو ٹرانسمٹ کے لیے مختص ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4483"/>
         <source>Tx Pct </source>
-        <translation type="unfinished"></translation>
+        <translation>Tx فیصد </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4512"/>
         <source>Band Hopping</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ ہاپنگ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4521"/>
         <source>Choose bands and times of day for band-hopping.</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ ہاپنگ کے لیے بینڈز اور دن کے اوقات منتخب کریں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4524"/>
         <source>Schedule ...</source>
-        <translation type="unfinished"></translation>
+        <translation>شیڈول ...</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4542"/>
         <source>Upload decoded messages to WSPRnet.org.</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈی کوڈ شدہ پیغامات WSPRnet.org پر اپ لوڈ کریں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4551"/>
         <source>Upload spots</source>
-        <translation type="unfinished"></translation>
+        <translation>اسپاٹس اپ لوڈ کریں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4560"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;6 digit locators cause 2 different messages to be sent, the second contains the full locator but only a hashed callsign, other stations must have decoded the first once before they can decode your call in the second. Check this option to only send 4 digit locators if it will avoid the two message protocol.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;6 ہندسوں والے لوکیٹرز کی وجہ سے 2 مختلف پیغامات بھیجے جاتے ہیں، دوسرے میں پورا لوکیٹر لیکن صرف hashed کال سائن ہوتا ہے، دوسرے اسٹیشنز کو آپ کی کال دوسرے پیغام میں ڈی کوڈ کرنے سے پہلے کم از کم ایک بار پہلا پیغام ڈی کوڈ کرنا ہوگا۔ اگر اس سے دو پیغامات والے پروٹوکول سے بچا جا سکے تو صرف 4 ہندسوں والے لوکیٹرز بھیجنے کے لیے یہ اختیار نشان زد کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4563"/>
         <source>6 digit locators cause 2 different messages to be sent, the second contains the full locator but only a hashed callsign, other stations must have decoded the first once before they can decode your call in the second. Check this option to only send 4 digit locators if it will avoid the two message protocol.</source>
-        <translation type="unfinished"></translation>
+        <translation>6 ہندسوں والے لوکیٹرز کی وجہ سے 2 مختلف پیغامات بھیجے جاتے ہیں، دوسرے میں پورا لوکیٹر لیکن صرف hashed کال سائن ہوتا ہے، دوسرے اسٹیشنز کو آپ کی کال دوسرے پیغام میں ڈی کوڈ کرنے سے پہلے کم از کم ایک بار پہلا پیغام ڈی کوڈ کرنا ہوگا۔ اگر اس سے دو پیغامات والے پروٹوکول سے بچا جا سکے تو صرف 4 ہندسوں والے لوکیٹرز بھیجنے کے لیے یہ اختیار نشان زد کریں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4566"/>
         <source>Prefer Type 1 messages</source>
-        <translation type="unfinished"></translation>
+        <translation>ٹائپ 1 پیغامات کو ترجیح دیں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4576"/>
         <source>No own call decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>اپنی کال کے ڈی کوڈز نہیں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4585"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Transmit during the next sequence.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;اگلے سلسلے کے دوران ٹرانسمٹ کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4599"/>
         <source>Tx Next</source>
-        <translation type="unfinished"></translation>
+        <translation>اگلا Tx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4626"/>
         <source>Set Tx power in dBm (dB above 1 mW) as part of your WSPR message.</source>
-        <translation type="unfinished"></translation>
+        <translation>اپنے WSPR پیغام کے حصے کے طور پر Tx پاور dBm میں سیٹ کریں (1 mW سے اوپر dB)۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4725"/>
@@ -7773,53 +7823,53 @@ Double-click to reset to the standard 73 message</source>
         <location filename="../widgets/mainwindow_jtty.cpp" line="90"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10579"/>
         <source>Message</source>
-        <translation type="unfinished"></translation>
+        <translation>پیغام</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4753"/>
         <source>Spacing  </source>
-        <translation type="unfinished"></translation>
+        <translation>وقفہ  </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4772"/>
         <source>Fixed Tone</source>
-        <translation type="unfinished"></translation>
+        <translation>مقررہ ٹون</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4791"/>
         <source>K1JT</source>
-        <translation type="unfinished"></translation>
+        <translation>K1JT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4816"/>
         <source>CW</source>
-        <translation type="unfinished"></translation>
+        <translation>CW</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4869"/>
         <location filename="../widgets/mainwindow.cpp" line="13125"/>
         <source>USB dial frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>USB ڈائل فریکوئنسی</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4881"/>
         <source>14.078 000</source>
-        <translation type="unfinished"></translation>
+        <translation>14.078 000</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4924"/>
         <source>Toggle FT8 hound mode On/Off.&lt;br&gt;Right-click to activate or deactivate SuperFox mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 hound موڈ آن/آف کریں۔&lt;br&gt;SuperFox موڈ فعال یا غیر فعال کرنے کے لیے دائیں کلک کریں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4927"/>
         <source>H</source>
-        <translation type="unfinished"></translation>
+        <translation>H</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4952"/>
         <source>Switch to FT8 mode.&lt;br&gt;Right-click to toggle last used contest mode On/Off.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 موڈ پر جائیں۔&lt;br&gt;آخری استعمال شدہ کنٹیسٹ موڈ آن/آف کرنے کے لیے دائیں کلک کریں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4955"/>
@@ -7830,7 +7880,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4974"/>
         <source>Switch to FT4 mode</source>
-        <translation type="unfinished"></translation>
+        <translation>FT4 موڈ پر جائیں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4977"/>
@@ -7841,17 +7891,17 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4999"/>
         <source>Switch to MSK144 mode</source>
-        <translation type="unfinished"></translation>
+        <translation>MSK144 موڈ پر جائیں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5002"/>
         <source>MSK</source>
-        <translation type="unfinished"></translation>
+        <translation>MSK</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5024"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to Q65 mode.&lt;br&gt; Ctrl+right-click to switch to Q65 Pileup mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Q65 موڈ پر جائیں۔&lt;br&gt; Q65 Pileup موڈ پر جانے کے لیے Ctrl+دایاں کلک کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5027"/>
@@ -7862,7 +7912,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5049"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to JT65 mode. &lt;br&gt;Right-click to switch to JT9 mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;JT65 موڈ پر جائیں۔ &lt;br&gt;JT9 موڈ پر جانے کے لیے دایاں کلک کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5052"/>
@@ -7873,7 +7923,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5065"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to Echo mode&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Echo موڈ پر جائیں&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5068"/>
@@ -7884,57 +7934,57 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5102"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt; 2015 Jun 17 &lt;/p&gt;&lt;p align=&quot;center&quot;&gt; 01:23:45 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align="center"&gt; 2015 Jun 17 &lt;/p&gt;&lt;p align="center"&gt; 01:23:45 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5147"/>
         <source>CQ messages only.</source>
-        <translation type="unfinished"></translation>
+        <translation>صرف CQ پیغامات۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5150"/>
         <source>CQ only</source>
-        <translation type="unfinished"></translation>
+        <translation>صرف CQ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5157"/>
         <source>Bypass Filters toggled via Settings or the Filters menu.</source>
-        <translation type="unfinished"></translation>
+        <translation>فلٹرز کو بائی پاس کرنا Settings یا Filters مینو سے بدلا گیا۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5160"/>
         <source>BP</source>
-        <translation type="unfinished"></translation>
+        <translation>BP</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5205"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select operating band or enter frequency in MHz or enter kHz increment followed by k.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;آپریٹنگ بینڈ منتخب کریں یا MHz میں فریکوئنسی درج کریں یا kHz اضافہ درج کر کے آخر میں k لگائیں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5208"/>
         <source>Frequency entry</source>
-        <translation type="unfinished"></translation>
+        <translation>فریکوئنسی کا اندراج</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5211"/>
         <source>Select operating band or enter frequency in MHz or enter kHz increment followed by k.</source>
-        <translation type="unfinished"></translation>
+        <translation>آپریٹنگ بینڈ منتخب کریں یا MHz میں فریکوئنسی درج کریں یا kHz میں اضافہ درج کر کے اس کے بعد k لکھیں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5233"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Orange or red indicates that rig control needs recovery. Click to retry rig control and restore the requested frequency. S implies split mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;نارنجی یا سرخ کا مطلب ہے کہ ریڈیو کنٹرول کو بحالی کی ضرورت ہے۔ ریڈیو کنٹرول دوبارہ آزمانے اور مطلوبہ فریکوئنسی بحال کرنے کے لیے کلک کریں۔ S کا مطلب split موڈ ہے۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5236"/>
         <source>Orange or red indicates that rig control needs recovery. Click to retry rig control and restore the requested frequency. S implies split mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>نارنجی یا سرخ کا مطلب ہے کہ رگ کنٹرول کو بحالی کی ضرورت ہے۔ رگ کنٹرول دوبارہ آزمانے اور مطلوبہ فریکوئنسی بحال کرنے کے لیے کلک کریں۔ S کا مطلب split موڈ ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5265"/>
         <source>?</source>
-        <translation type="unfinished"></translation>
+        <translation>?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5292"/>
@@ -8045,7 +8095,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5582"/>
         <source>Ctrl+O</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+O</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5587"/>
@@ -8055,7 +8105,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5590"/>
         <source>Ctrl+X</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+X</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5595"/>
@@ -8065,7 +8115,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5598"/>
         <source>Alt+X</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+X</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5603"/>
@@ -8211,7 +8261,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5820"/>
         <source>EME Echo mode</source>
-        <translation type="unfinished"></translation>
+        <translation>EME Echo موڈ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5828"/>
@@ -8231,7 +8281,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5841"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Download sample audio files demonstrating the various modes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;مختلف موڈز دکھانے والی نمونہ آڈیو فائلیں ڈاؤن لوڈ کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5849"/>
@@ -8337,7 +8387,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5987"/>
         <source>Cabrillo log for the ARRL EME contest from the ADIF log (or several logs, merged): the QSOs on the chosen days, with both grid squares on every line</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF لاگ (یا کئی لاگز، ضم شدہ) سے ARRL EME کنٹیسٹ کے لیے Cabrillo لاگ: منتخب دنوں کے QSOs، ہر لائن پر دونوں گرڈ اسکوائرز کے ساتھ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5992"/>
@@ -8372,7 +8422,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6045"/>
         <source>Hide lower panel controls to maximize deocde windows</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈی کوڈ ونڈوز کو زیادہ سے زیادہ کرنے کے لیے نچلے پینل کے کنٹرولز چھپائیں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6050"/>
@@ -8457,7 +8507,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6170"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How to deal with rig control errors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ریڈیو کنٹرول کی خرابیوں سے کیسے نمٹا جائے۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6175"/>
@@ -8732,7 +8782,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6718"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hide AP information&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;AP معلومات چھپائیں&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6726"/>
@@ -8797,7 +8847,57 @@ Double-click to reset to the standard 73 message</source>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Z    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Clear hung decoder status&lt;/td&gt;&lt;/tr&gt;
 
 &lt;/table&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;table cellspacing=1&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Esc      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Tx روکیں، QSO منسوخ کریں، اگلی کال کی قطار صاف کریں&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F1       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;آن لائن صارف گائیڈ (Alt: Tx6 ٹرانسمٹ کریں)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;کاپی رائٹ نوٹس&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;WSJT-X کے بارے میں&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F2       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;ترتیبات کی ونڈو کھولیں (Alt: Tx2 ٹرانسمٹ کریں)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F3       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;کی بورڈ شارٹ کٹس دکھائیں (Alt: Tx3 ٹرانسمٹ کریں)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F4       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;DX Call، DX Grid، Tx پیغامات 1-4 صاف کریں (Alt: Tx4 ٹرانسمٹ کریں)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+F4   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;پروگرام سے باہر نکلیں&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F5       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;ماؤس کے خصوصی کمانڈز دکھائیں (Alt: Tx5 ٹرانسمٹ کریں)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F6       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;ڈائریکٹری کی اگلی فائل کھولیں (Alt: CQ جواب موڈ باری باری بدلیں)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F6 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;ڈائریکٹری کی باقی تمام فائلیں ڈی کوڈ کریں&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F7       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;پیغامات کی اوسط ونڈو دکھائیں&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F11      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Rx فریکوئنسی 1 Hz نیچے کریں&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F11 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;یکساں Rx اور Tx فریکوئنسیز 1 Hz نیچے کریں&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F11 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Tx فریکوئنسی 60 Hz (FT8) یا 90 Hz (FT4) نیچے کریں&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+F11 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;ڈائل فریکوئنسی 1000 Hz نیچے کریں&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F12      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Rx فریکوئنسی 1 Hz اوپر کریں&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F12 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;یکساں Rx اور Tx فریکوئنسیز 1 Hz اوپر کریں&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F12 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Tx فریکوئنسی 60 Hz (FT8) یا 90 Hz (FT4) اوپر کریں&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+F12 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;ڈائل فریکوئنسی 1000 Hz اوپر کریں&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+1-6  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Tab 1 پر موجودہ ترسیل اس نمبر پر مقرر کریں&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctl+1-6  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Tab 1 پر اگلی ترسیل اس نمبر پر مقرر کریں&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+A    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;QMAP کے لیے فعال اسٹیشنز صاف کریں&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+B    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;"Best S+P" کی حالت بدلیں&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+C    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;CQ جواب موڈ باری باری بدلیں&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+D    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;QSO فریکوئنسی پر دوبارہ ڈی کوڈ کریں&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+D  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;مکمل ڈی کوڈ (دونوں ونڈوز)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+E   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;TX even/1st آن کریں&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+E  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;TX even/1st بند کریں&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+E    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;مٹائیں&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;آزاد متن کے پیغام کے خانے میں ترمیم کریں&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+G    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;معیاری پیغامات بنائیں&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+H    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;TX روکیں&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+I   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Dx Call کو نظرانداز فہرست میں شامل کریں&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+L   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;ڈیٹا بیس میں کال سائن تلاش کریں، معیاری پیغامات بنائیں&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+M    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;مانیٹر&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;"Enable Tx" بدلیں&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+O   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;ایک .wav فائل کھولیں&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+O    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;آپریٹر بدلیں&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Q    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;"Log QSO" ونڈو کھولیں&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+R   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Tx4 پیغام RRR پر مقرر کریں (FT4 میں نہیں)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+R    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Tx4 پیغام RR73 پر مقرر کریں&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+R  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;فعال اسٹیشنز کی ونڈو تازہ کریں&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+S    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;مانیٹرنگ روکیں&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+T    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;ٹیون کی حالت بدلیں&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+X       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;ڈائریکٹری کی اگلی فائل کھولیں&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+x &lt;/b&gt;&lt;/td&gt;&lt;td&gt;ڈائریکٹری کی باقی تمام فائلیں ڈی کوڈ کریں&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Z    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;اٹکے ہوئے ڈی کوڈر کی حالت صاف کریں&lt;/td&gt;&lt;/tr&gt;
+
+&lt;/table&gt;</translation>
     </message>
     <message>
         <location filename="../HelpText.cpp" line="69"/>
@@ -8913,7 +9013,118 @@ Double-click to reset to the standard 73 message</source>
     &lt;/td&gt;
   &lt;/tr&gt;
 &lt;/table&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;table cellpadding=5&gt;
+  &lt;tr&gt;
+    &lt;th align="right"&gt;کہاں کلک کریں&lt;/th&gt;
+    &lt;th align="left"&gt;کارروائی&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;واٹرفال:&lt;/td&gt;
+    &lt;td&gt;Rx فریکوئنسی مقرر کرنے کے لیے &lt;b&gt;کلک&lt;/b&gt; کریں۔&lt;br/&gt;
+        Tx فریکوئنسی مقرر کرنے کے لیے &lt;b&gt;دایاں کلک&lt;/b&gt; کریں۔&lt;br/&gt;
+        Rx اور Tx فریکوئنسیز مقرر کرنے کے لیے &lt;b&gt;دوہرا دایاں کلک&lt;/b&gt; کریں۔
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;ڈی کوڈ شدہ متن:&lt;/td&gt;
+    &lt;td&gt;دوسرا کال سائن Dx Call میں، لوکیٹر Dx Grid میں نقل کرنے، Rx&lt;br/&gt;
+        اور Tx فریکوئنسی کو ڈی کوڈ شدہ سگنل کی فریکوئنسی پر بدلنے، اور معیاری پیغامات بنانے کے لیے &lt;b&gt;ڈبل کلک&lt;/b&gt; کریں۔&lt;br/&gt;
+        &lt;b&gt;ڈبل کلک&lt;/b&gt; پر Tx فعال ہونے سے روکنے کے لیے &lt;b&gt;Alt&lt;/b&gt; دبائے رکھیں۔&lt;br/&gt;
+        اگر &lt;b&gt;Tx فریکوئنسی مقرر رکھیں&lt;/b&gt; نشان زد ہو یا پیغام میں پہلا کال سائن آپ کی&lt;br/&gt;
+        اپنی کال ہو، تو Tx فریکوئنسی نہیں بدلتی جب تک &lt;b&gt;Ctrl&lt;/b&gt; دبایا نہ جائے۔
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;ڈائل فریکوئنسی:&lt;/td&gt;
+    &lt;td&gt;kHz کی اقدار بدلنے کے لیے &lt;b&gt;ماؤس وہیل گھمائیں&lt;/b&gt;، یا:&lt;br/&gt;
+        فریکوئنسی 1 kHz بڑھانے کے لیے &lt;b&gt;دایاں کلک&lt;/b&gt; کریں۔&lt;br/&gt;
+        فریکوئنسی 1 kHz گھٹانے کے لیے &lt;b&gt;بایاں کلک&lt;/b&gt; کریں۔&lt;br/&gt;
+        ماؤس پوائنٹر ڈائل فریکوئنسی اشارے کے اوپر ہونا چاہیے۔
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;H بٹن:&lt;/td&gt;
+    &lt;td&gt;FT8 Hound موڈ آن/آف کرنے کے لیے &lt;b&gt;کلک&lt;/b&gt; کریں۔&lt;br/&gt;
+        SuperFox موڈ فعال یا غیر فعال کرنے کے لیے &lt;b&gt;دایاں کلک&lt;/b&gt; کریں۔
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;FT8 بٹن:&lt;/td&gt;
+    &lt;td&gt;FT8 Hound موڈ پر جانے کے لیے &lt;b&gt;کلک&lt;/b&gt; کریں۔&lt;br/&gt;
+        آخری استعمال شدہ خصوصی آپریٹنگ سرگرمی آن/آف کرنے کے لیے &lt;b&gt;دایاں کلک&lt;/b&gt; کریں۔
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;Q65 بٹن:&lt;/td&gt;
+    &lt;td&gt;Q65 موڈ پر جانے کے لیے &lt;b&gt;کلک&lt;/b&gt; کریں۔&lt;br/&gt;
+        Q65 Pileup موڈ پر جانے کے لیے &lt;b&gt;%1+دایاں کلک&lt;/b&gt; کریں۔
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;JT65 بٹن:&lt;/td&gt;
+    &lt;td&gt;JT65 موڈ پر جانے کے لیے &lt;b&gt;کلک&lt;/b&gt; کریں۔&lt;br/&gt;
+        JT9 موڈ پر جانے کے لیے &lt;b&gt;دایاں کلک&lt;/b&gt; کریں۔
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;Tx5 بٹن:&lt;/td&gt;
+    &lt;td&gt;Tx5 کا آزاد متن برقرار رکھنے کے لیے &lt;b&gt;دایاں کلک&lt;/b&gt; کریں۔
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;Tx Even/1st:&lt;/td&gt;
+    &lt;td&gt;چیک باکس فعال/غیر فعال کرنے کے لیے &lt;b&gt;دایاں کلک&lt;/b&gt; کریں۔&lt;br/&gt;
+        Fox اور Hound موڈز مطلوبہ سلسلہ لاک کر دیتے ہیں۔
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;Enable Tx بٹن:&lt;/td&gt;
+    &lt;td&gt;Auto-Tx موڈ آن/آف کرنے کے لیے &lt;b&gt;کلک&lt;/b&gt; کریں۔&lt;br/&gt;
+        CQ: None کے علاوہ کوئی بھی CQ جواب موڈ منتخب کرنے کے بعد&lt;br/&gt;
+        Wait &amp; Pounce آن/آف کرنے کے لیے &lt;b&gt;دایاں کلک&lt;/b&gt; کریں۔
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;مٹائیں بٹن:&lt;/td&gt;
+    &lt;td&gt;Rx فریکوئنسی ونڈو مٹانے کے لیے &lt;b&gt;کلک&lt;/b&gt; کریں۔&lt;br/&gt;
+        Rx فریکوئنسی اور بینڈ کی سرگرمی کی ونڈوز مٹانے کے لیے &lt;b&gt;ڈبل کلک&lt;/b&gt; کریں۔&lt;br/&gt;
+        اگر &lt;b&gt;Erase بٹن کا متبادل رویہ&lt;/b&gt; نشان زد ہو:&lt;br/&gt;
+        بینڈ کی سرگرمی کی ونڈو مٹانے کے لیے &lt;b&gt;کلک&lt;/b&gt; کریں۔&lt;br/&gt;
+        Rx فریکوئنسی ونڈو مٹانے کے لیے &lt;b&gt;دایاں کلک&lt;/b&gt; کریں۔&lt;br/&gt;
+        Rx فریکوئنسی اور بینڈ کی سرگرمی کی ونڈوز مٹانے کے لیے &lt;b&gt;ڈبل کلک&lt;/b&gt; کریں۔
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;DX Call بٹن:&lt;/td&gt;
+    &lt;td&gt;Wait &amp; Call آن/آف کرنے کے لیے &lt;b&gt;کلک&lt;/b&gt; کریں۔&lt;br/&gt;
+        Dx Call، Dx Grid اور معیاری پیغامات صاف کرنے کے لیے &lt;b&gt;دایاں کلک&lt;/b&gt; کریں۔
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;تلاش بٹن:&lt;/td&gt;
+    &lt;td&gt;ڈیٹا بیس میں کال سائن تلاش کرنے کے لیے &lt;b&gt;کلک&lt;/b&gt; کریں۔&lt;br/&gt;
+        qrz.com پر Dx Call تلاش کرنے کے لیے &lt;b&gt;دایاں کلک&lt;/b&gt; کریں۔
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;شامل کریں بٹن:&lt;/td&gt;
+    &lt;td&gt;کال سائن اور لوکیٹر ڈیٹا بیس میں شامل کرنے کے لیے &lt;b&gt;کلک&lt;/b&gt; کریں۔&lt;br/&gt;
+        hamqth.com پر Dx Call تلاش کرنے کے لیے &lt;b&gt;دایاں کلک&lt;/b&gt; کریں۔
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;نظرانداز بٹن:&lt;/td&gt;
+    &lt;td&gt;کال سائن نظرانداز فہرست میں شامل کرنے کے لیے &lt;b&gt;کلک&lt;/b&gt; کریں۔&lt;br/&gt;
+       qrzcq.com پر Dx Call تلاش کرنے کے لیے &lt;b&gt;دایاں کلک&lt;/b&gt; کریں۔
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+  &lt;td align="right"&gt;بینڈ بٹن:&lt;/td&gt;
+  &lt;td&gt;بینڈ / موڈ کی ڈیفالٹ فریکوئنسیز بدلنے کے لیے &lt;b&gt;کلک&lt;/b&gt; کریں۔&lt;br/&gt;
+      FT8 DXpedition فریکوئنسیز بدلنے کے لیے &lt;b&gt;دایاں کلک&lt;/b&gt; کریں۔
+    &lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</translation>
     </message>
     <message>
         <location filename="../HelpText.cpp" line="185"/>
@@ -8944,22 +9155,48 @@ Double-click to reset to the standard 73 message</source>
  ZL    ZL7   ZL8   ZL9   ZP    ZS    ZS8   KC4   E5   
 
 Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
-        <translation type="unfinished"></translation>
+        <translation>ٹائپ 1 پریفکسز:
+
+ 1A    1S    3A    3B6   3B8   3B9   3C    3C0   3D2   3D2C  3D2R  3DA   3V    3W    3X   
+ 3Y    3YB   3YP   4J    4L    4S    4U1I  4U1U  4W    4X    5A    5B    5H    5N    5R   
+ 5T    5U    5V    5W    5X    5Z    6W    6Y    7O    7P    7Q    7X    8P    8Q    8R   
+ 9A    9G    9H    9J    9K    9L    9M2   9M6   9N    9Q    9U    9V    9X    9Y    A2   
+ A3    A4    A5    A6    A7    A9    AP    BS7   BV    BV9   BY    C2    C3    C5    C6   
+ C9    CE    CE0X  CE0Y  CE0Z  CE9   CM    CN    CP    CT    CT3   CU    CX    CY0   CY9  
+ D2    D4    D6    DL    DU    E3    E4    EA    EA6   EA8   EA9   EI    EK    EL    EP   
+ ER    ES    ET    EU    EX    EY    EZ    F     FG    FH    FJ    FK    FKC   FM    FO   
+ FOA   FOC   FOM   FP    FR    FRG   FRJ   FRT   FT5W  FT5X  FT5Z  FW    FY    M     MD   
+ MI    MJ    MM    MU    MW    H4    H40   HA    HB    HB0   HC    HC8   HH    HI    HK   
+ HK0A  HK0M  HL    HM    HP    HR    HS    HV    HZ    I     IS    IS0   J2    J3    J5   
+ J6    J7    J8    JA    JDM   JDO   JT    JW    JX    JY    K     KG4   KH0   KH1   KH2  
+ KH3   KH4   KH5   KH5K  KH6   KH7   KH8   KH9   KL    KP1   KP2   KP4   KP5   LA    LU   
+ LX    LY    LZ    OA    OD    OE    OH    OH0   OJ0   OK    OM    ON    OX    OY    OZ   
+ P2    P4    PA    PJ2   PJ7   PY    PY0F  PT0S  PY0T  PZ    R1F   R1M   S0    S2    S5   
+ S7    S9    SM    SP    ST    SU    SV    SVA   SV5   SV9   T2    T30   T31   T32   T33  
+ T5    T7    T8    T9    TA    TF    TG    TI    TI9   TJ    TK    TL    TN    TR    TT   
+ TU    TY    TZ    UA    UA2   UA9   UK    UN    UR    V2    V3    V4    V5    V6    V7   
+ V8    VE    VK    VK0H  VK0M  VK9C  VK9L  VK9M  VK9N  VK9W  VK9X  VP2E  VP2M  VP2V  VP5  
+ VP6   VP6D  VP8   VP8G  VP8H  VP8O  VP8S  VP9   VQ9   VR    VU    VU4   VU7   XE    XF4  
+ XT    XU    XW    XX9   XZ    YA    YB    YI    YJ    YK    YL    YN    YO    YS    YU   
+ YV    YV0   Z2    Z3    ZA    ZB    ZC4   ZD7   ZD8   ZD9   ZF    ZK1N  ZK1S  ZK2   ZK3  
+ ZL    ZL7   ZL8   ZL9   ZP    ZS    ZS8   KC4   E5   
+
+ٹائپ 1 سفکسز:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
     </message>
     <message>
         <location filename="../widgets/SpecOpLabel.cpp" line="10"/>
         <source>Super Fox</source>
-        <translation type="unfinished"></translation>
+        <translation>Super Fox</translation>
     </message>
     <message>
         <location filename="../widgets/SpecOpLabel.cpp" line="14"/>
         <source>Super Hound</source>
-        <translation type="unfinished"></translation>
+        <translation>Super Hound</translation>
     </message>
     <message>
         <location filename="../widgets/SpecOpLabel.cpp" line="15"/>
         <source>Hound</source>
-        <translation type="unfinished"></translation>
+        <translation>Hound</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="604"/>
@@ -8967,7 +9204,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5451"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5472"/>
         <source>Rig Control Error</source>
-        <translation type="unfinished"></translation>
+        <translation>رگ کنٹرول کی خرابی</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="718"/>
@@ -8981,22 +9218,22 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="764"/>
         <source>Ctrl+K sends now (one-shot). Alt+J starts a live session that keeps sending as you type, until Alt+K signs off. Ctrl+Shift+K clears the box. Ctrl+H inserts a chat opener. Ctrl+Up and Ctrl+Down recall earlier overs. Ctrl+= and Ctrl+- change the JTTY font size; Ctrl+0 restores it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+K ابھی بھیجتا ہے (ایک بار)۔ Alt+J براہ راست سیشن شروع کرتا ہے جو ٹائپ کرتے ہوئے بھیجتا رہتا ہے، جب تک Alt+K اختتام نہ کرے۔ Ctrl+Shift+K خانہ صاف کرتا ہے۔ Ctrl+H گفتگو کا آغاز داخل کرتا ہے۔ Ctrl+Up اور Ctrl+Down پچھلی باریاں واپس لاتے ہیں۔ Ctrl+= اور Ctrl+- JTTY فونٹ سائز بدلتے ہیں؛ Ctrl+0 اسے بحال کرتا ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="768"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to Q65 mode.&lt;br&gt; Cmd+right-click to switch to Q65 Pileup mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Q65 موڈ پر جائیں۔&lt;br&gt; Q65 Pileup موڈ پر جانے کے لیے Cmd+دایاں کلک کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="879"/>
         <source>Do you want to reconfigure the radio interface?</source>
-        <translation type="unfinished"></translation>
+        <translation>کیا آپ ریڈیو انٹرفیس دوبارہ کنفیگر کرنا چاہتے ہیں؟</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1055"/>
         <source>Audio lost: the last period arrived late and was not decoded (%1% received). Causes: sound card or USB, PC too busy, or a mode/period change</source>
-        <translation type="unfinished"></translation>
+        <translation>آڈیو ضائع: آخری پیریڈ دیر سے پہنچا اور ڈی کوڈ نہیں ہوا (%1% موصول)۔ وجوہات: ساؤنڈ کارڈ یا USB، PC بہت مصروف، یا موڈ/پیریڈ کی تبدیلی</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1290"/>
@@ -9011,23 +9248,23 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1383"/>
         <source>Error Loading LotW Users Data</source>
-        <translation type="unfinished"></translation>
+        <translation>LotW صارفین کا ڈیٹا لوڈ کرنے میں خرابی</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1524"/>
         <location filename="../widgets/mainwindow.cpp" line="2885"/>
         <source>Error Writing WAV File</source>
-        <translation type="unfinished"></translation>
+        <translation>WAV فائل لکھنے میں خرابی</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1669"/>
         <source>Enumerating audio devices</source>
-        <translation type="unfinished"></translation>
+        <translation>آڈیو ڈیوائسز کی فہرست بنائی جا رہی ہے</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1702"/>
         <source>Configurations...</source>
-        <translation type="unfinished"></translation>
+        <translation>کنفیگریشنز...</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1704"/>
@@ -9081,37 +9318,37 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1852"/>
         <source>CQ: None</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ: None</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1853"/>
         <source>CQ: First</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ: First</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1854"/>
         <source>CQ: Max Dist</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ: Max Dist</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1855"/>
         <source>CQ: Max dB</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ: Max dB</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1856"/>
         <source>CQ: Min dB</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ: Min dB</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1927"/>
         <source>Error removing &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>"%1" ہٹانے میں خرابی</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1928"/>
         <source>Click OK to retry</source>
-        <translation type="unfinished"></translation>
+        <translation>دوبارہ کوشش کے لیے OK پر کلک کریں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2165"/>
@@ -9126,7 +9363,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
         <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation type="unfinished"></translation>
+        <translation>ان کال سائنز کو چھپاتا ہے جنہوں نے ترتیب شدہ دنوں کے اندر LoTW پر اپ لوڈ نہیں کیا (Settings › Colors)۔ آپ کو کال کرنے والے اسٹیشنز ہمیشہ نظر آتے رہتے ہیں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2201"/>
@@ -9146,7 +9383,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2205"/>
         <source>FT8/FT4: hides CQ FD/RU/TEST and contest exchanges (RST 5x9, Field Day class). Messages with your callsign always stay visible.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8/FT4: CQ FD/RU/TEST اور کنٹیسٹ exchanges (RST 5x9، Field Day کلاس) چھپاتا ہے۔ آپ کے کال سائن والے پیغامات ہمیشہ نظر آتے رہتے ہیں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2207"/>
@@ -9181,7 +9418,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2237"/>
         <source>Measures how long each decode takes: if the PC cannot finish in time it lowers sensitivity, cycles or depth by itself, and raises them again when there is headroom. Your settings are not changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>ہر ڈی کوڈ میں لگنے والا وقت ناپتا ہے: اگر PC وقت پر مکمل نہ کر سکے تو یہ خود ہی حساسیت، سائیکل یا گہرائی کم کر دیتا ہے، اور گنجائش ہونے پر انہیں دوبارہ بڑھا دیتا ہے۔ آپ کی ترتیبات تبدیل نہیں ہوتیں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2242"/>
@@ -9201,7 +9438,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2251"/>
         <source>As in JTDX (AGCc): evens out the start and end of the FT8 period when the radio&apos;s AGC lowered them (strong signals, end of your own transmission). Leave it off if the radio&apos;s AGC is off.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTDX (AGCc) کی طرح: جب ریڈیو کے AGC نے FT8 پیریڈ کا آغاز اور اختتام کم کر دیا ہو (مضبوط سگنلز، آپ کی اپنی ترسیل کا اختتام) تو انہیں برابر کرتا ہے۔ اگر ریڈیو کا AGC بند ہو تو اسے بند رکھیں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2262"/>
@@ -9211,7 +9448,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2264"/>
         <source>Fewer FT8 candidates per pass, chosen by sync strength and distance from DT 0. On 40 test periods: 40% = 13% less time for 0.2% fewer decodes; 25% = 26% less time for 0.9% fewer.</source>
-        <translation type="unfinished"></translation>
+        <translation>فی پاس کم FT8 امیدوار، sync کی طاقت اور DT 0 سے فاصلے کے لحاظ سے منتخب۔ 40 ٹیسٹ پیریڈز پر: 40% = 13% کم وقت، 0.2% کم ڈی کوڈز کے بدلے؛ 25% = 26% کم وقت، 0.9% کم کے بدلے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2268"/>
@@ -9231,7 +9468,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2299"/>
         <source>For decoded callsigns that are missing from CALL3.TXT or have only a 4-character locator, asks the public G7VRD API for the 6-character locator (at most 40 per minute, once a day per callsign) and writes it to CALL3.TXT.</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈی کوڈ شدہ کال سائنز کے لیے جو CALL3.TXT میں نہیں ہیں یا جن کا صرف 4 حروف کا لوکیٹر ہے، عوامی G7VRD API سے 6 حروف کا لوکیٹر مانگتا ہے (زیادہ سے زیادہ 40 فی منٹ، ہر کال سائن کے لیے دن میں ایک بار) اور اسے CALL3.TXT میں لکھتا ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2308"/>
@@ -9327,29 +9564,29 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
         <location filename="../widgets/mainwindow.cpp" line="2745"/>
         <location filename="../widgets/mainwindow.cpp" line="2747"/>
         <source> Hz</source>
-        <translation type="unfinished"></translation>
+        <translation> Hz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2751"/>
         <source> s</source>
-        <translation type="unfinished"></translation>
+        <translation> s</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2886"/>
         <source>%1.wav: invalid sample count %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1.wav: نمونوں کی غلط تعداد %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2964"/>
         <location filename="../widgets/mainwindow_modes.cpp" line="860"/>
         <source>Improper mode</source>
-        <translation type="unfinished"></translation>
+        <translation>نامناسب موڈ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="3432"/>
         <location filename="../widgets/mainwindow.cpp" line="17524"/>
         <source>File Open Error</source>
-        <translation type="unfinished"></translation>
+        <translation>فائل کھولنے میں خرابی</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="3433"/>
@@ -9358,12 +9595,12 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
         <location filename="../widgets/mainwindow.cpp" line="17525"/>
         <location filename="../widgets/mainwindow.cpp" line="17733"/>
         <source>Cannot open &quot;%1&quot; for append: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>"%1" کو اضافے کے لیے نہیں کھولا جا سکتا: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="3684"/>
         <source>Error saving c2 file</source>
-        <translation type="unfinished"></translation>
+        <translation>c2 فائل محفوظ کرنے میں خرابی</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="4546"/>
@@ -9374,70 +9611,70 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
         <location filename="../widgets/mainwindow.cpp" line="4701"/>
         <location filename="../widgets/mainwindow.cpp" line="5353"/>
         <source>Single-Period Decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>واحد پیریڈ کے ڈی کوڈز</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="4701"/>
         <location filename="../widgets/mainwindow.cpp" line="5353"/>
         <source>Average Decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>اوسط ڈی کوڈز</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5055"/>
         <source>Change Operator</source>
-        <translation type="unfinished"></translation>
+        <translation>آپریٹر بدلیں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5055"/>
         <source>New operator:</source>
-        <translation type="unfinished"></translation>
+        <translation>نیا آپریٹر:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5304"/>
         <source>Status File Error</source>
-        <translation type="unfinished"></translation>
+        <translation>اسٹیٹس فائل کی خرابی</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5305"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="474"/>
         <source>Cannot open &quot;%1&quot; for writing: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>"%1" کو لکھنے کے لیے نہیں کھولا جا سکتا: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5356"/>
         <source>Decodes containing My Call</source>
-        <translation type="unfinished"></translation>
+        <translation>میری کال والے ڈی کوڈز</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5654"/>
         <source>Application status</source>
-        <translation type="unfinished"></translation>
+        <translation>ایپلیکیشن کی حالت</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5655"/>
         <source>Current WSJT-X status messages and operating indicators.</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X کے موجودہ حالت کے پیغامات اور آپریٹنگ اشارے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5657"/>
         <location filename="../LiveAudioTestController.cpp" line="1313"/>
         <source>Transmit status</source>
-        <translation type="unfinished"></translation>
+        <translation>ٹرانسمٹ کی حالت</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5658"/>
         <source>Configuration</source>
-        <translation type="unfinished"></translation>
+        <translation>کنفیگریشن</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5660"/>
         <source>Decode count</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈی کوڈز کی تعداد</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5661"/>
         <source>Last transmitted message</source>
-        <translation type="unfinished"></translation>
+        <translation>آخری ٹرانسمٹ شدہ پیغام</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5662"/>
@@ -9452,27 +9689,27 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5664"/>
         <source>Decode progress</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈی کوڈ کی پیش رفت</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5665"/>
         <source>Progress for the current decode operation.</source>
-        <translation type="unfinished"></translation>
+        <translation>موجودہ ڈی کوڈ عمل کی پیش رفت۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5666"/>
         <source>Transmit watchdog</source>
-        <translation type="unfinished"></translation>
+        <translation>ٹرانسمٹ واچ ڈاگ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5684"/>
         <source>TX is inhibited by an external interlock controller.</source>
-        <translation type="unfinished"></translation>
+        <translation>TX کو ایک بیرونی انٹرلاک کنٹرولر نے روک دیا ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5685"/>
         <source>TX is inhibited by %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>TX کو %1 نے روک دیا ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5767"/>
@@ -9482,7 +9719,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5779"/>
         <source>The radio mode changed or could not be applied. Enable Tx or Tune to resume digital operation at the current dial frequency.</source>
-        <translation type="unfinished"></translation>
+        <translation>ریڈیو کا موڈ بدل گیا یا لاگو نہیں ہو سکا۔ موجودہ ڈائل فریکوئنسی پر ڈیجیٹل آپریشن دوبارہ شروع کرنے کے لیے Enable Tx یا Tune کریں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5781"/>
@@ -9502,12 +9739,12 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5824"/>
         <source>The selected transmit message cannot be encoded. Enable Tx has been turned off. Edit the selected message or check station settings before trying again.</source>
-        <translation type="unfinished"></translation>
+        <translation>منتخب ٹرانسمٹ پیغام انکوڈ نہیں ہو سکتا۔ Enable Tx بند کر دیا گیا ہے۔ دوبارہ کوشش سے پہلے منتخب پیغام میں ترمیم کریں یا اسٹیشن کی ترتیبات جانچیں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5829"/>
         <source>Tx message cannot be encoded; Enable Tx is off</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx پیغام انکوڈ نہیں ہو سکتا؛ Enable Tx بند ہے</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5898"/>
@@ -9517,12 +9754,12 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6045"/>
         <source>Invalid data in fmt.all at line %1</source>
-        <translation type="unfinished"></translation>
+        <translation>fmt.all میں لائن %1 پر غلط ڈیٹا</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6051"/>
         <source>Good Calibration Solution</source>
-        <translation type="unfinished"></translation>
+        <translation>اچھا کیلیبریشن حل</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6052"/>
@@ -9531,58 +9768,62 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
 
 %7%L8
 %9%L10 Hz&lt;/pre&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;pre&gt;%1%L2 ±%L3 ppm
+%4%L5 ±%L6 Hz
+
+%7%L8
+%9%L10 Hz&lt;/pre&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6066"/>
         <source>Delete Calibration Measurements</source>
-        <translation type="unfinished"></translation>
+        <translation>کیلیبریشن کی پیمائشیں حذف کریں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6067"/>
         <source>The &quot;fmt.all&quot; file will be renamed as &quot;fmt.bak&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>"fmt.all" فائل کا نام بدل کر "fmt.bak" کر دیا جائے گا</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6576"/>
         <source>No data read from disk. Wrong file format?</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈسک سے کوئی ڈیٹا نہیں پڑھا گیا۔ کیا فائل فارمیٹ غلط ہے؟</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6583"/>
         <source>Confirm Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>حذف کرنے کی تصدیق</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6584"/>
         <source>Are you sure you want to delete all *.wav and *.c2 files in &quot;%1&quot;?</source>
-        <translation type="unfinished"></translation>
+        <translation>کیا آپ واقعی "%1" میں تمام *.wav اور *.c2 فائلیں حذف کرنا چاہتے ہیں؟</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6597"/>
         <source>EME Chart</source>
-        <translation type="unfinished"></translation>
+        <translation>EME چارٹ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6598"/>
         <source>Select Year</source>
-        <translation type="unfinished"></translation>
+        <translation>سال منتخب کریں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6636"/>
         <source>Keyboard Shortcuts</source>
-        <translation type="unfinished"></translation>
+        <translation>کی بورڈ شارٹ کٹس</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6649"/>
         <source>Special Mouse Commands</source>
-        <translation type="unfinished"></translation>
+        <translation>ماؤس کے خصوصی کمانڈز</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6708"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="301"/>
         <source>Decoder is starting; decode request skipped.</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈی کوڈر شروع ہو رہا ہے؛ ڈی کوڈ کی درخواست چھوڑ دی گئی۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6725"/>
@@ -9600,17 +9841,17 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7155"/>
         <source>FT8 input completion was rejected: automated=%1 awaiting=%2 frames=%3.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 ان پٹ کی تکمیل مسترد ہوئی: automated=%1 awaiting=%2 frames=%3۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7165"/>
         <source>Unable to flush the final FT8 audio block.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 کا آخری آڈیو بلاک فلش نہیں ہو سکا۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7176"/>
         <source>FT8 input completed with %1 of %2 samples in the decode buffer.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 ان پٹ ڈی کوڈ بفر میں %2 میں سے %1 نمونوں کے ساتھ مکمل ہوا۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7199"/>
@@ -9687,7 +9928,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
         <location filename="../widgets/mainwindow.cpp" line="7555"/>
         <location filename="../widgets/mainwindow.cpp" line="7569"/>
         <source>Decoder Error</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈی کوڈر کی خرابی</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7523"/>
@@ -9716,17 +9957,17 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7556"/>
         <source>The decoder subprocess exited unexpectedly.</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈی کوڈر کا ذیلی عمل غیر متوقع طور پر بند ہو گیا۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7561"/>
         <source>jt9 exited unexpectedly with code %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>jt9 غیر متوقع طور پر کوڈ %1 کے ساتھ بند ہو گیا۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7570"/>
         <source>The decoder subprocess could not be stopped.</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈی کوڈر کا ذیلی عمل روکا نہیں جا سکا۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7691"/>
@@ -9736,34 +9977,34 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7742"/>
         <source>FT8 decoding is running behind; early passes are temporarily reduced.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 ڈی کوڈنگ پیچھے چل رہی ہے؛ ابتدائی پاسز عارضی طور پر کم کر دیے گئے ہیں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7759"/>
         <source>FT8 decoding caught up; configured early passes restored.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 ڈی کوڈنگ برابر آ گئی؛ ترتیب شدہ ابتدائی پاسز بحال ہو گئے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="8276"/>
         <source>No more files to open.</source>
-        <translation type="unfinished"></translation>
+        <translation>کھولنے کے لیے مزید فائلیں نہیں ہیں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9273"/>
         <location filename="../widgets/mainwindow.cpp" line="16378"/>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="141"/>
         <source>PSK Reporter spot queue full; oldest spot dropped</source>
-        <translation type="unfinished"></translation>
+        <translation>PSK Reporter اسپاٹ قطار بھر گئی؛ سب سے پرانا اسپاٹ ہٹا دیا گیا</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9396"/>
         <source>Please choose another Tx frequency. WSJT-X will not knowingly transmit another mode in the WSPR sub-band on 30m.</source>
-        <translation type="unfinished"></translation>
+        <translation>براہ کرم کوئی اور Tx فریکوئنسی منتخب کریں۔ WSJT-X جان بوجھ کر 30m پر WSPR ذیلی بینڈ میں کوئی دوسرا موڈ ٹرانسمٹ نہیں کرے گا۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9400"/>
         <source>WSPR Guard Band</source>
-        <translation type="unfinished"></translation>
+        <translation>WSPR گارڈ بینڈ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9414"/>
@@ -9771,24 +10012,29 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
 Must be 3Khz away from %1.
 WSJT-X will not operate in Fox mode
 overlapping the standard FT8 sub-bands.</source>
-        <translation type="unfinished"></translation>
+        <translation>براہ کرم کوئی اور ڈائل فریکوئنسی منتخب کریں۔
+%1 سے 3Khz دور ہونی چاہیے۔
+WSJT-X معیاری FT8 ذیلی بینڈز پر
+چڑھ کر Fox موڈ میں کام نہیں کرے گا۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9419"/>
         <source>Please choose another dial frequency.
 WSJT-X will not operate in Fox mode
 overlapping the WSPR sub-bands.</source>
-        <translation type="unfinished"></translation>
+        <translation>براہ کرم کوئی اور ڈائل فریکوئنسی منتخب کریں۔
+WSJT-X WSPR ذیلی بینڈز پر چڑھ کر
+Fox موڈ میں کام نہیں کرے گا۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9425"/>
         <source>Fox Mode warning</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox موڈ کی تنبیہ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9461"/>
         <source>Tx not started: %1 s into the period would cut the start of the message; it starts in the next Tx period</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx شروع نہیں ہوا: پیریڈ کے %1 s بعد پیغام کا آغاز کٹ جائے گا؛ یہ اگلے Tx پیریڈ میں شروع ہوگا</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10064"/>
@@ -9810,19 +10056,19 @@ overlapping the WSPR sub-bands.</source>
         <location filename="../widgets/mainwindow.cpp" line="10425"/>
         <location filename="../LiveAudioTestController.cpp" line="1314"/>
         <source>Stopped</source>
-        <translation type="unfinished"></translation>
+        <translation>رکا ہوا</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10430"/>
         <source>TX inhibited</source>
-        <translation type="unfinished"></translation>
+        <translation>TX روکا گیا</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10439"/>
         <location filename="../widgets/mainwindow.cpp" line="19271"/>
         <location filename="../BestSPApplicationTestController.cpp" line="898"/>
         <source>Best S+P timed out.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P کا وقت ختم ہو گیا۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10751"/>
@@ -9834,12 +10080,12 @@ overlapping the WSPR sub-bands.</source>
         <location filename="../widgets/mainwindow.cpp" line="10824"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14874"/>
         <source>Last Tx: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>آخری Tx: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10986"/>
         <source>Double-click: start QSOs with Tx1 (his call, my call and my locator) or directly with the report (Tx2). Tx1 cannot be skipped with compound or nonstandard callsigns.</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈبل کلک: QSOs کو Tx1 (اس کی کال، میری کال اور میرا لوکیٹر) سے یا براہ راست رپورٹ (Tx2) سے شروع کریں۔ مرکب یا غیر معیاری کال سائنز کے ساتھ Tx1 چھوڑا نہیں جا سکتا۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10988"/>
@@ -9900,14 +10146,16 @@ overlapping the WSPR sub-bands.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11270"/>
         <source>Hound: select a Fox at :00 or :30.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hound: :00 یا :30 پر کوئی Fox منتخب کریں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11314"/>
         <source>A QSO between two stations with nonstandard callsigns won&apos;t work.
 
 Auto Seq would get stuck in an endless loop.</source>
-        <translation type="unfinished"></translation>
+        <translation>غیر معیاری کال سائنز والے دو اسٹیشنز کے درمیان QSO کام نہیں کرے گا۔
+
+Auto Seq ایک نہ ختم ہونے والے چکر میں پھنس جائے گا۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11326"/>
@@ -9918,7 +10166,13 @@ or Tx odd/2nd, while the Tx even/1st checkbox is disabled.
 
 Click the MSK144 mode button to re-enable the Tx even/1st
 checkbox, or choose another station.</source>
-        <translation type="unfinished"></translation>
+        <translation>یہ اسٹیشن اسی ٹائم سلاٹ میں ٹرانسمٹ کرتا ہے جس میں آپ۔
+
+اگر دونوں اسٹیشنز Tx even/1st یا Tx odd/2nd ہوں تو آپ QSO شروع نہیں کر سکتے،
+جبکہ Tx even/1st چیک باکس غیر فعال ہے۔
+
+Tx even/1st چیک باکس دوبارہ فعال کرنے کے لیے MSK144 موڈ بٹن پر کلک کریں،
+یا کوئی اور اسٹیشن منتخب کریں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11375"/>
@@ -9931,17 +10185,20 @@ checkbox, or choose another station.</source>
 
 To do so, check &apos;Special operating activity&apos; and
 &apos;EU VHF Contest&apos; on the Settings | Advanced tab.</source>
-        <translation type="unfinished"></translation>
+        <translation>کیا آپ کو EU VHF Contest موڈ پر جانا چاہیے؟
+
+ایسا کرنے کے لیے Settings | Advanced ٹیب پر 'Special operating activity' اور
+'EU VHF Contest' منتخب کریں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11798"/>
         <source>Should you switch to ARRL Field Day mode?</source>
-        <translation type="unfinished"></translation>
+        <translation>کیا آپ کو ARRL Field Day موڈ پر جانا چاہیے؟</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11800"/>
         <source>Should you switch to RTTY contest mode?</source>
-        <translation type="unfinished"></translation>
+        <translation>کیا آپ کو RTTY کنٹیسٹ موڈ پر جانا چاہیے؟</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11844"/>
@@ -9956,23 +10213,24 @@ To do so, check &apos;Special operating activity&apos; and
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11979"/>
         <source>%1 shorthand-message mode</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 مختصر پیغام موڈ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11980"/>
         <source>RR73 is not available in %1. Tx4 uses RRR in this mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>RR73 %1 میں دستیاب نہیں۔ اس موڈ میں Tx4 RRR استعمال کرتا ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="58"/>
         <source>Wait &amp; Pounce requires a CQ response mode.
 Change CQ: None to another option.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wait &amp; Pounce کے لیے CQ جواب موڈ درکار ہے۔
+CQ: None کو کسی دوسرے آپشن میں تبدیل کریں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12846"/>
         <source>Log file error</source>
-        <translation type="unfinished"></translation>
+        <translation>لاگ فائل کی خرابی</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12847"/>
@@ -9982,149 +10240,149 @@ Change CQ: None to another option.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13099"/>
         <source>DX call</source>
-        <translation type="unfinished"></translation>
+        <translation>DX کال</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13100"/>
         <source>Callsign of station to be worked.</source>
-        <translation type="unfinished"></translation>
+        <translation>جس اسٹیشن سے رابطہ کرنا ہے اس کا کال سائن۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13101"/>
         <source>DX grid</source>
-        <translation type="unfinished"></translation>
+        <translation>DX گرڈ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13102"/>
         <source>Locator of station to be worked.</source>
-        <translation type="unfinished"></translation>
+        <translation>جس اسٹیشن سے رابطہ کرنا ہے اس کا لوکیٹر۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13103"/>
         <source>Wait and Call</source>
-        <translation type="unfinished"></translation>
+        <translation>Wait and Call</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13105"/>
         <source>Lookup DX call</source>
-        <translation type="unfinished"></translation>
+        <translation>DX کال تلاش کریں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13106"/>
         <source>Add DX call</source>
-        <translation type="unfinished"></translation>
+        <translation>DX کال شامل کریں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13107"/>
         <source>Ignore DX call</source>
-        <translation type="unfinished"></translation>
+        <translation>DX کال نظرانداز کریں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13109"/>
         <source>CQ response mode</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ جواب موڈ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13110"/>
         <source>Selects a station automatically from replies to your pending CQ after Enable Tx is armed in the current receive period, or from CQ messages for Wait &amp; Pounce.</source>
-        <translation type="unfinished"></translation>
+        <translation>Enable Tx فعال ہونے کے بعد موجودہ وصولی پیریڈ میں آپ کے زیر التوا CQ کے جوابات میں سے، یا Wait &amp; Pounce کے لیے CQ پیغامات میں سے، خودکار طور پر ایک اسٹیشن منتخب کرتا ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13111"/>
         <source>Transmit audio frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>ٹرانسمٹ آڈیو فریکوئنسی</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13112"/>
         <source>Receive audio frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>وصولی آڈیو فریکوئنسی</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13113"/>
         <source>Frequency tolerance</source>
-        <translation type="unfinished"></translation>
+        <translation>فریکوئنسی کی رواداری</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13114"/>
         <source>Signal report</source>
-        <translation type="unfinished"></translation>
+        <translation>سگنل رپورٹ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13115"/>
         <source>Transmit and receive period</source>
-        <translation type="unfinished"></translation>
+        <translation>ٹرانسمٹ اور وصولی کا پیریڈ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13116"/>
         <source>Submode</source>
-        <translation type="unfinished"></translation>
+        <translation>ذیلی موڈ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13117"/>
         <source>Maximum drift</source>
-        <translation type="unfinished"></translation>
+        <translation>زیادہ سے زیادہ ڈرفٹ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13118"/>
         <source>Operating band</source>
-        <translation type="unfinished"></translation>
+        <translation>آپریٹنگ بینڈ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13119"/>
         <source>Operating band text</source>
-        <translation type="unfinished"></translation>
+        <translation>آپریٹنگ بینڈ کا متن</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13120"/>
         <source>Transmit power attenuation</source>
-        <translation type="unfinished"></translation>
+        <translation>ٹرانسمٹ پاور کی اٹینیوایشن</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13121"/>
         <source>Adjust transmit drive attenuation.</source>
-        <translation type="unfinished"></translation>
+        <translation>ٹرانسمٹ ڈرائیو کی کمی (attenuation) ایڈجسٹ کریں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13123"/>
         <source>Show or hide the menu bar.</source>
-        <translation type="unfinished"></translation>
+        <translation>مینو بار دکھائیں یا چھپائیں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13124"/>
         <source>Rig control status</source>
-        <translation type="unfinished"></translation>
+        <translation>رگ کنٹرول کی حالت</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13126"/>
         <source>Hound mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Hound موڈ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13127"/>
         <source>Toggle FT8 hound mode. Right-click to toggle SuperFox mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 hound موڈ آن/آف کریں۔ SuperFox موڈ آن/آف کرنے کے لیے دائیں کلک کریں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13129"/>
         <source>Message panel selector</source>
-        <translation type="unfinished"></translation>
+        <translation>پیغام پینل کا انتخاب</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13130"/>
         <source>Switches between standard messages, Fox queue, and band hopping pages. Press 1, 2, or 3 while focused to select a page.</source>
-        <translation type="unfinished"></translation>
+        <translation>معیاری پیغامات، Fox قطار اور بینڈ ہاپنگ کے صفحات کے درمیان تبدیل کرتا ہے۔ فوکس ہونے پر صفحہ منتخب کرنے کے لیے 1، 2 یا 3 دبائیں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13140"/>
         <source>Standard messages</source>
-        <translation type="unfinished"></translation>
+        <translation>معیاری پیغامات</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13141"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9540"/>
         <location filename="../widgets/mainwindow_houndauto.cpp" line="103"/>
         <source>Fox queue</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox قطار</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13142"/>
@@ -10132,257 +10390,257 @@ Change CQ: None to another option.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9540"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10625"/>
         <source>Band hopping</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ ہاپنگ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13143"/>
         <source>Standard messages page</source>
-        <translation type="unfinished"></translation>
+        <translation>معیاری پیغامات کا صفحہ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13144"/>
         <source>Fox queue page</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox قطار کا صفحہ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13145"/>
         <source>Band hopping page</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ ہاپنگ کا صفحہ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13146"/>
         <source>Hound queue</source>
-        <translation type="unfinished"></translation>
+        <translation>Hound قطار</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13147"/>
         <source>Queued Hound callers available for Fox transmissions.</source>
-        <translation type="unfinished"></translation>
+        <translation>قطار میں موجود Hound کالرز جو Fox ٹرانسمیشنز کے لیے دستیاب ہیں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13148"/>
         <source>Fox transmissions in progress</source>
-        <translation type="unfinished"></translation>
+        <translation>جاری Fox ترسیلات</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13149"/>
         <source>Hound callers currently in progress for Fox transmissions.</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox ترسیلات کے لیے اس وقت جاری Hound کال کرنے والے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13150"/>
         <source>Hound queue sort order</source>
-        <translation type="unfinished"></translation>
+        <translation>Hound قطار کی ترتیب</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13151"/>
         <source>Hound queue list size</source>
-        <translation type="unfinished"></translation>
+        <translation>Hound قطار کی فہرست کا سائز</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13152"/>
         <source>Fox transmission slots</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox ترسیل کے سلاٹس</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13153"/>
         <source>Fox CQ message</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox CQ پیغام</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13154"/>
         <source>Reset Fox queues</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox قطاریں ری سیٹ کریں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13155"/>
         <source>Fox free text</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox آزاد متن</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13156"/>
         <source>Send Fox free text</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox کا آزاد متن بھیجیں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13158"/>
         <source>Enable FT8 QRG 1</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG 1 فعال کریں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13159"/>
         <source>Enable FT8 QRG 2</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG 2 فعال کریں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13160"/>
         <source>Enable FT8 QRG 3</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG 3 فعال کریں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13161"/>
         <source>Enable FT8 QRG 4</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG 4 فعال کریں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13162"/>
         <source>Enable FT8 QRG 5</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG 5 فعال کریں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13163"/>
         <source>Enable FT8 QRG 6</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG 6 فعال کریں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13164"/>
         <source>Enable FT8 QRG 7</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG 7 فعال کریں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13165"/>
         <source>Enable FT8 QRG 8</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG 8 فعال کریں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13166"/>
         <source>FT8 QRG 1 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG 1 فریکوئنسی</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13167"/>
         <source>FT8 QRG 2 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG 2 فریکوئنسی</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13168"/>
         <source>FT8 QRG 3 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG 3 فریکوئنسی</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13169"/>
         <source>FT8 QRG 4 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG 4 فریکوئنسی</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13170"/>
         <source>FT8 QRG 5 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG 5 فریکوئنسی</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13171"/>
         <source>FT8 QRG 6 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG 6 فریکوئنسی</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13172"/>
         <source>FT8 QRG 7 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG 7 فریکوئنسی</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13173"/>
         <source>FT8 QRG 8 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG 8 فریکوئنسی</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13175"/>
         <source>Tx1 message</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx1 پیغام</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13176"/>
         <source>Tx2 message</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx2 پیغام</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13177"/>
         <source>Tx3 message</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx3 پیغام</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13178"/>
         <source>Tx4 message</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx4 پیغام</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13179"/>
         <source>Tx5 message macro</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx5 پیغام میکرو</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13180"/>
         <source>Tx6 message</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx6 پیغام</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13181"/>
         <source>Tx5 message macro text</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx5 پیغام میکرو کا متن</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13183"/>
         <source>Select Tx1 for next transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>اگلی ٹرانسمیشن کے لیے Tx1 منتخب کریں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13184"/>
         <source>Select Tx2 for next transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>اگلی ٹرانسمیشن کے لیے Tx2 منتخب کریں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13185"/>
         <source>Select Tx3 for next transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>اگلی ٹرانسمیشن کے لیے Tx3 منتخب کریں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13186"/>
         <source>Select Tx4 for next transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>اگلی ٹرانسمیشن کے لیے Tx4 منتخب کریں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13187"/>
         <source>Select Tx5 for next transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>اگلی ٹرانسمیشن کے لیے Tx5 منتخب کریں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13188"/>
         <source>Select Tx6 for next transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>اگلی ٹرانسمیشن کے لیے Tx6 منتخب کریں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13189"/>
         <source>Transmit Tx1 now</source>
-        <translation type="unfinished"></translation>
+        <translation>ابھی Tx1 ٹرانسمٹ کریں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13190"/>
         <source>Transmit Tx2 now</source>
-        <translation type="unfinished"></translation>
+        <translation>ابھی Tx2 ٹرانسمٹ کریں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13191"/>
         <source>Transmit Tx3 now</source>
-        <translation type="unfinished"></translation>
+        <translation>ابھی Tx3 ٹرانسمٹ کریں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13192"/>
         <source>Transmit Tx4 now</source>
-        <translation type="unfinished"></translation>
+        <translation>ابھی Tx4 ٹرانسمٹ کریں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13193"/>
         <source>Transmit Tx5 now</source>
-        <translation type="unfinished"></translation>
+        <translation>ابھی Tx5 ٹرانسمٹ کریں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13194"/>
         <source>Transmit Tx6 now</source>
-        <translation type="unfinished"></translation>
+        <translation>ابھی Tx6 ٹرانسمٹ کریں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13633"/>
         <source>Rx %1 Hz would put the dial at %2 MHz, outside the radio&apos;s range; Rx was not changed (check Ignore range to allow it).</source>
-        <translation type="unfinished"></translation>
+        <translation>Rx %1 Hz سے ڈائل %2 MHz پر چلا جائے گا، جو ریڈیو کی حد سے باہر ہے؛ Rx تبدیل نہیں کیا گیا (اجازت دینے کے لیے Ignore range منتخب کریں)۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13786"/>
@@ -10392,45 +10650,47 @@ Change CQ: None to another option.</source>
         <location filename="../widgets/mainwindow.cpp" line="18899"/>
         <location filename="../widgets/mainwindow.cpp" line="18946"/>
         <source>Confirm Erase</source>
-        <translation type="unfinished"></translation>
+        <translation>مٹانے کی تصدیق</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13787"/>
         <source>Are you sure you want to erase file ALL.TXT?</source>
-        <translation type="unfinished"></translation>
+        <translation>کیا آپ واقعی فائل ALL.TXT مٹانا چاہتے ہیں؟</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13803"/>
         <source>Are you sure you want to erase the list of Q65 callers?</source>
-        <translation type="unfinished"></translation>
+        <translation>کیا آپ واقعی Q65 کال کرنے والوں کی فہرست مٹانا چاہتے ہیں؟</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13812"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="821"/>
         <source>Confirm Reset</source>
-        <translation type="unfinished"></translation>
+        <translation>ری سیٹ کی تصدیق</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13813"/>
         <source>Are you sure you want to erase your contest log?</source>
-        <translation type="unfinished"></translation>
+        <translation>کیا آپ واقعی اپنا کنٹیسٹ لاگ مٹانا چاہتے ہیں؟</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13814"/>
         <source>Doing this will remove all QSO records for the current contest. They will be kept in the ADIF log file but will not be available for export in your Cabrillo log.</source>
-        <translation type="unfinished"></translation>
+        <translation>ایسا کرنے سے موجودہ کنٹیسٹ کے تمام QSO ریکارڈز ہٹ جائیں گے۔ وہ ADIF لاگ فائل میں رہیں گے لیکن آپ کے Cabrillo لاگ میں برآمد کے لیے دستیاب نہیں ہوں گے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13834"/>
         <source>Cabrillo Log saved</source>
-        <translation type="unfinished"></translation>
+        <translation>Cabrillo لاگ محفوظ ہو گیا</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13868"/>
         <source>Are you sure you want to erase file %1?
 
 If other WSJT-X instances share this log, they lose these contacts too.</source>
-        <translation type="unfinished"></translation>
+        <translation>کیا آپ واقعی فائل %1 مٹانا چاہتے ہیں؟
+
+اگر WSJT-X کے دوسرے انسٹینس یہ لاگ بانٹتے ہیں تو وہ بھی یہ رابطے کھو دیں گے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13873"/>
@@ -10440,12 +10700,12 @@ If other WSJT-X instances share this log, they lose these contacts too.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13874"/>
         <source>The log file could not be erased. It may be in use by another program or another WSJT-X instance.</source>
-        <translation type="unfinished"></translation>
+        <translation>لاگ فائل مٹائی نہیں جا سکی۔ ہو سکتا ہے یہ کسی دوسرے پروگرام یا WSJT-X کے کسی دوسرے انسٹینس کے استعمال میں ہو۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13882"/>
         <source>Are you sure you want to erase the WSPR hashtable?</source>
-        <translation type="unfinished"></translation>
+        <translation>کیا آپ واقعی WSPR ہیش ٹیبل مٹانا چاہتے ہیں؟</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="14099"/>
@@ -10513,65 +10773,65 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="14857"/>
         <source>Tune drive </source>
-        <translation type="unfinished"></translation>
+        <translation>ٹیون ڈرائیو </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="14859"/>
         <source>Transmit drive </source>
-        <translation type="unfinished"></translation>
+        <translation>ٹرانسمٹ ڈرائیو </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="14890"/>
         <source>Prefixes</source>
-        <translation type="unfinished"></translation>
+        <translation>پریفکسز</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15604"/>
         <location filename="../widgets/mainwindow.cpp" line="16069"/>
         <source>File Error</source>
-        <translation type="unfinished"></translation>
+        <translation>فائل کی خرابی</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15882"/>
         <location filename="../widgets/mainwindow.cpp" line="15904"/>
         <source>Stop transmitting or tuning before changing the dial frequency.</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈائل فریکوئنسی بدلنے سے پہلے ٹرانسمٹ یا ٹیوننگ روکیں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16005"/>
         <location filename="../widgets/mainwindow.cpp" line="16048"/>
         <source>Measuring reference spectrum: %1 s remaining</source>
-        <translation type="unfinished"></translation>
+        <translation>ریفرنس اسپیکٹرم ناپا جا رہا ہے: %1 s باقی</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16024"/>
         <source>Reference spectrum measurement stopped; Ref Spec is available</source>
-        <translation type="unfinished"></translation>
+        <translation>ریفرنس اسپیکٹرم کی پیمائش روک دی گئی؛ Ref Spec دستیاب ہے</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16025"/>
         <source>Reference spectrum saved; Ref Spec is available</source>
-        <translation type="unfinished"></translation>
+        <translation>ریفرنس اسپیکٹرم محفوظ ہو گیا؛ Ref Spec دستیاب ہے</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16026"/>
         <source>Reference spectrum measurement stopped; no reference spectrum is available</source>
-        <translation type="unfinished"></translation>
+        <translation>ریفرنس اسپیکٹرم کی پیمائش روک دی گئی؛ کوئی ریفرنس اسپیکٹرم دستیاب نہیں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16056"/>
         <source>Phase Training Disabled</source>
-        <translation type="unfinished"></translation>
+        <translation>فیز ٹریننگ غیر فعال</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16059"/>
         <source>Phase Training Enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>فیز ٹریننگ فعال</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16070"/>
         <source>Cannot remove &quot;%1&quot;: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>"%1" کو ہٹایا نہیں جا سکتا: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16099"/>
@@ -10581,78 +10841,78 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16217"/>
         <source> WD:0m </source>
-        <translation type="unfinished"></translation>
+        <translation> WD:0m </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16220"/>
         <source> Runaway Tx watchdog </source>
-        <translation type="unfinished"></translation>
+        <translation> بے قابو Tx کا واچ ڈاگ </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16241"/>
         <source> WD:%1m </source>
-        <translation type="unfinished"></translation>
+        <translation> WD:%1m </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16334"/>
         <location filename="../widgets/mainwindow.cpp" line="17736"/>
         <source>Log File Error</source>
-        <translation type="unfinished"></translation>
+        <translation>لاگ فائل کی خرابی</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16547"/>
         <source>Directional calls not yet supported in SuperFox mode</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox موڈ میں سمتی کالز ابھی سپورٹ نہیں ہیں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16566"/>
         <source>TOTP: No seed entered in fox configuration to generate verification code.</source>
-        <translation type="unfinished"></translation>
+        <translation>TOTP: تصدیقی کوڈ بنانے کے لیے fox کنفیگریشن میں کوئی seed درج نہیں کیا گیا۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16771"/>
         <source>SuperFox cannot queue %1: unsupported callsign.</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox %1 کو قطار میں نہیں لگا سکتا: غیر معاون کال سائن۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17967"/>
         <source>TOTP SF: seed not long enough.</source>
-        <translation type="unfinished"></translation>
+        <translation>TOTP SF: seed کافی لمبا نہیں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17977"/>
         <source>SuperFox Tx stopped: invalid message tokens.</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox Tx روک دیا گیا: پیغام کے ٹوکنز غلط ہیں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17980"/>
         <source>SuperFox Tx stopped: invalid verification code.</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox Tx روک دیا گیا: تصدیقی کوڈ غلط ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17983"/>
         <source>SuperFox Tx stopped: invalid CQ call or grid.</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox Tx روک دیا گیا: غلط CQ کال یا گرڈ۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17986"/>
         <source>SuperFox Tx stopped: invalid callsign.</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox Tx روک دیا گیا: غلط کال سائن۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17989"/>
         <source>SuperFox Tx stopped: report is outside the SuperFox range.</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox Tx روک دیا گیا: رپورٹ SuperFox کی حد سے باہر ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17993"/>
         <source>SuperFox Tx stopped: free text contains unsupported characters.</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox Tx روک دیا گیا: آزاد متن میں غیر معاون حروف ہیں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17997"/>
         <source>SuperFox Tx stopped: message could not be packed.</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox Tx روک دیا گیا: پیغام پیک نہیں ہو سکا۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18299"/>
@@ -10688,34 +10948,34 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18900"/>
         <source>Are you sure you want to erase the Tx Log?</source>
-        <translation type="unfinished"></translation>
+        <translation>کیا آپ واقعی Tx لاگ مٹانا چاہتے ہیں؟</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18926"/>
         <source>&quot;%1&quot; added to Ignore List</source>
-        <translation type="unfinished"></translation>
+        <translation>"%1" نظرانداز فہرست میں شامل کیا گیا</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18947"/>
         <source>Are you sure you want to erase the Ignore List?</source>
-        <translation type="unfinished"></translation>
+        <translation>کیا آپ واقعی نظرانداز فہرست مٹانا چاہتے ہیں؟</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19309"/>
         <location filename="../BestSPApplicationTestController.cpp" line="900"/>
         <source>new DXCC entity</source>
-        <translation type="unfinished"></translation>
+        <translation>نئی DXCC اینٹیٹی</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19309"/>
         <source>callsign not worked on this band</source>
-        <translation type="unfinished"></translation>
+        <translation>اس بینڈ پر غیر رابطہ شدہ کال سائن</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19310"/>
         <location filename="../BestSPApplicationTestController.cpp" line="899"/>
         <source>Best S+P selected %1: %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P نے %1 منتخب کیا: %2۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19806"/>
@@ -10725,7 +10985,7 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19808"/>
         <source>One callsign per line. You can add, remove or paste a list: commas and spaces also work as separators. Matching is exact (ignoring K1ABC does not hide WK1ABC). No length limit. Portable callsigns are allowed: IC8TEM also hides IC8TEM/P and F/IC8TEM, IC8TEM/P hides only IC8TEM/P.</source>
-        <translation type="unfinished"></translation>
+        <translation>ہر لائن میں ایک کال سائن۔ آپ فہرست شامل کر سکتے ہیں، ہٹا سکتے ہیں یا پیسٹ کر سکتے ہیں: کوما اور اسپیس بھی الگ کرنے والے کے طور پر کام کرتے ہیں۔ مطابقت بالکل درست ہوتی ہے (K1ABC کو نظرانداز کرنے سے WK1ABC نہیں چھپتا)۔ لمبائی کی کوئی حد نہیں۔ پورٹیبل کال سائنز کی اجازت ہے: IC8TEM سے IC8TEM/P اور F/IC8TEM بھی چھپ جاتے ہیں، IC8TEM/P سے صرف IC8TEM/P چھپتا ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19815"/>
@@ -10897,7 +11157,7 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="361"/>
         <source>The folder %1 is not writable: install once by hand a version from rc4r on, then updates are silent</source>
-        <translation type="unfinished"></translation>
+        <translation>فولڈر %1 قابل تحریر نہیں: ایک بار rc4r یا بعد کا کوئی ورژن ہاتھ سے انسٹال کریں، پھر اپ ڈیٹس خاموشی سے ہوں گی</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="367"/>
@@ -10937,7 +11197,7 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="75"/>
         <source>Countries that received me in the last 30 minutes, by band: stations, max distance, mean SNR, direction. Reads PSK Reporter.</source>
-        <translation type="unfinished"></translation>
+        <translation>وہ ممالک جنہوں نے پچھلے 30 منٹ میں مجھے وصول کیا، بینڈ کے لحاظ سے: اسٹیشنز، زیادہ سے زیادہ فاصلہ، اوسط SNR، سمت۔ PSK Reporter سے پڑھتا ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="96"/>
@@ -11046,7 +11306,7 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="187"/>
         <source>Default</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈیفالٹ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="211"/>
@@ -11132,12 +11392,12 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="310"/>
         <source>The radio did not accept %1 via CAT (perhaps it does not have this band, or it does not answer on it).</source>
-        <translation type="unfinished"></translation>
+        <translation>ریڈیو نے بذریعہ CAT %1 قبول نہیں کیا (شاید اس میں یہ بینڈ نہیں، یا یہ اس پر جواب نہیں دیتا)۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="312"/>
         <source>You can change band or frequency right away: rig control restarts by itself with the new frequency.</source>
-        <translation type="unfinished"></translation>
+        <translation>آپ فوراً بینڈ یا فریکوئنسی بدل سکتے ہیں: رگ کنٹرول نئی فریکوئنسی کے ساتھ خود دوبارہ شروع ہو جاتا ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="314"/>
@@ -11173,24 +11433,24 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="64"/>
         <source>Split operation is off (Settings › Radio): transmission will be refused while the crossband pair is active.</source>
-        <translation type="unfinished"></translation>
+        <translation>Split آپریشن بند ہے (Settings › Radio): کراس بینڈ جوڑا فعال ہونے تک ٹرانسمیشن مسترد کی جائے گی۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="67"/>
         <location filename="../widgets/mainwindow_crossband.cpp" line="140"/>
         <source>Inverting transponder: set Settings › Radio › Mode to “None” and transmit the uplink in LSB, otherwise transmission is refused.</source>
-        <translation type="unfinished"></translation>
+        <translation>الٹا ٹرانسپونڈر: Settings › Radio › Mode کو “None” پر مقرر کریں اور uplink کو LSB میں ٹرانسمٹ کریں، ورنہ ترسیل مسترد ہو جاتی ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="138"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="151"/>
         <source>Split operation is off (Settings › Radio): with a crossband pair RX and TX must be sent to the rig separately.</source>
-        <translation type="unfinished"></translation>
+        <translation>Split آپریشن بند ہے (Settings › Radio): کراس بینڈ جوڑے کے ساتھ RX اور TX کو رگ پر الگ الگ بھیجنا ضروری ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="142"/>
         <source>The rig is not on the TX frequency of the pair (%1 MHz) or the uplink is outside the transponder. Check that the rig/CAT can transmit on a different band in split, the transverter offsets and Tools › Crossband RX/TX.</source>
-        <translation type="unfinished"></translation>
+        <translation>رگ جوڑے کی TX فریکوئنسی (%1 MHz) پر نہیں ہے یا اپ لنک ٹرانسپونڈر سے باہر ہے۔ جانچیں کہ رگ/CAT split میں کسی دوسرے بینڈ پر ٹرانسمٹ کر سکتا ہے، ٹرانسورٹر آفسیٹس، اور Tools › Crossband RX/TX۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="146"/>
@@ -11214,7 +11474,10 @@ Check your antenna</source>
 RX (downlink) at the audio offset: %1 MHz
 TX (uplink) at the audio offset: %2 MHz
 TX dial sent to the rig: %3 MHz%4%5</source>
-        <translation type="unfinished"></translation>
+        <translation>کراس بینڈ جوڑی فعال۔
+آڈیو آفسیٹ پر RX (downlink): %1 MHz
+آڈیو آفسیٹ پر TX (uplink): %2 MHz
+ریڈیو کو بھیجا گیا TX ڈائل: %3 MHz%4%5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="211"/>
@@ -11233,32 +11496,32 @@ Split آپریشن بند ہے: ترسیل مسترد</translation>
     <message>
         <location filename="../widgets/mainwindow_modes.cpp" line="367"/>
         <source>Stations calling DXpedition %1</source>
-        <translation type="unfinished"></translation>
+        <translation>DXpedition %1 کو کال کرنے والے اسٹیشنز</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_modes.cpp" line="401"/>
         <source>Show Already Worked</source>
-        <translation type="unfinished"></translation>
+        <translation>پہلے سے رابطہ شدہ دکھائیں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_modes.cpp" line="828"/>
         <source>All Decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>تمام ڈی کوڈز</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_modes.cpp" line="828"/>
         <source>QSO Frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO فریکوئنسی</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_modes.cpp" line="915"/>
         <source>Tx Messages</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx پیغامات</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="179"/>
         <source>PTT dropped: JTTY was sending diddle with nothing to transmit. Press F9 to go back on the air.</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT چھوڑ دیا گیا: JTTY کے پاس ٹرانسمٹ کرنے کو کچھ نہیں تھا اور وہ diddle بھیج رہا تھا۔ دوبارہ آن ایئر جانے کے لیے F9 دبائیں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="438"/>
@@ -11268,7 +11531,7 @@ Split آپریشن بند ہے: ترسیل مسترد</translation>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="512"/>
         <source>JTTY text not sent: a line does not fit in one message once encoded; shorten it and send again</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY متن نہیں بھیجا گیا: انکوڈ ہونے کے بعد ایک لائن ایک پیغام میں نہیں سماتی؛ اسے مختصر کر کے دوبارہ بھیجیں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="526"/>
@@ -11288,7 +11551,7 @@ Split آپریشن بند ہے: ترسیل مسترد</translation>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="872"/>
         <source>F9 turns PTT on and off: on, the message is sent as you type and diddle fills any gap; off finishes what is queued, then drops PTT. Esc stops immediately and clears the box.</source>
-        <translation type="unfinished"></translation>
+        <translation>F9 سے PTT آن اور بند ہوتا ہے: آن ہو تو پیغام ٹائپ کرتے ہی بھیجا جاتا ہے اور diddle کسی بھی خلا کو بھرتا ہے؛ بند کرنے پر جو قطار میں ہے وہ مکمل ہوتا ہے، پھر PTT چھوڑ دیا جاتا ہے۔ Esc فوراً روکتا ہے اور خانہ صاف کرتا ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="874"/>
@@ -11369,50 +11632,51 @@ Split آپریشن بند ہے: ترسیل مسترد</translation>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="117"/>
         <location filename="../LiveAudioTestController.cpp" line="1275"/>
         <source>JTTY review</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY جائزہ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="194"/>
         <source>JTTY recording stopped: %1. Change the save setting to retry.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY ریکارڈنگ رک گئی: %1۔ دوبارہ کوشش کے لیے محفوظ کرنے کی ترتیب بدلیں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="518"/>
         <source>Finishing JTTY reception…</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY وصولی مکمل ہو رہی ہے…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="541"/>
         <source>JTTY input did not acknowledge stopping; available audio was drained.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY ان پٹ نے رکنے کی تصدیق نہیں کی؛ دستیاب آڈیو خالی کر دیا گیا۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="587"/>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="641"/>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="714"/>
         <source>JTTY receive audio was lost; decoding restarted.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY وصولی کا آڈیو ضائع ہو گیا؛ ڈی کوڈنگ دوبارہ شروع ہوئی۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="757"/>
         <source>Wait for the recording to finish decoding before reviewing it.</source>
-        <translation type="unfinished"></translation>
+        <translation>جائزہ لینے سے پہلے ریکارڈنگ کی ڈی کوڈنگ مکمل ہونے کا انتظار کریں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="777"/>
         <source>Audio for this waterfall row is no longer available.</source>
-        <translation type="unfinished"></translation>
+        <translation>واٹرفال کی اس قطار کا آڈیو اب دستیاب نہیں ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="791"/>
         <source>Review uses retained audio; earlier message context may be missing.</source>
-        <translation type="unfinished"></translation>
+        <translation>جائزہ محفوظ کردہ آڈیو استعمال کرتا ہے؛ پچھلے پیغامات کا سیاق و سباق غائب ہو سکتا ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1623"/>
         <source>Drag to make the Status / Queues / Decode column narrower or wider.
 Double-click: back to the automatic width.</source>
-        <translation type="unfinished"></translation>
+        <translation>حالت / قطاریں / ڈی کوڈ کالم کو تنگ یا چوڑا کرنے کے لیے گھسیٹیں۔
+ڈبل کلک: واپس خودکار چوڑائی پر۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1656"/>
@@ -11428,7 +11692,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1677"/>
         <source>Decodes in the last period · when the decoder delivered them, counted from the end of the period (average) · average DT of the decoded stations</source>
-        <translation type="unfinished"></translation>
+        <translation>آخری پیریڈ میں ڈی کوڈز · ڈی کوڈر نے انہیں کب دیا، پیریڈ کے اختتام سے شمار (اوسط) · ڈی کوڈ شدہ اسٹیشنز کا اوسط DT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1737"/>
@@ -11458,7 +11722,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1794"/>
         <source>Clear</source>
-        <translation type="unfinished"></translation>
+        <translation>صاف کریں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1798"/>
@@ -11479,7 +11743,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1888"/>
         <source>Dial frequency — turn the mouse wheel here to change it: over a digit it changes that digit, elsewhere ±1 kHz. Left click on a digit lowers it by one, right click raises it.</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈائل فریکوئنسی — اسے بدلنے کے لیے یہاں ماؤس وہیل گھمائیں: کسی ہندسے پر وہ ہندسہ بدلتا ہے، کہیں اور ±1 kHz۔ کسی ہندسے پر بایاں کلک اسے ایک کم کرتا ہے، دایاں کلک ایک بڑھاتا ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1910"/>
@@ -11581,7 +11845,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2402"/>
         <source>Hunt W&amp;P+ (from WSJT-Z): Pounce, priority queue, Auto Call Next, Auto CQ, Auto Answer. Off = NBMODES behaves as before</source>
-        <translation type="unfinished"></translation>
+        <translation>Hunt W&amp;P+ (WSJT-Z سے): Pounce، ترجیحی قطار، Auto Call Next، Auto CQ، Auto Answer۔ بند = NBMODES پہلے کی طرح کام کرتا ہے</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2421"/>
@@ -11625,7 +11889,7 @@ Double-click: back to the automatic width.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2591"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2622"/>
         <source> dB</source>
-        <translation type="unfinished"></translation>
+        <translation> dB</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2565"/>
@@ -11641,7 +11905,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2590"/>
         <source>Software RX attenuation 0…−80 dB, stored per band: use it when the radio&apos;s AGC cannot be lowered over CAT</source>
-        <translation type="unfinished"></translation>
+        <translation>سافٹ ویئر RX اٹینیوایشن 0…−80 dB، ہر بینڈ کے لیے محفوظ: اسے تب استعمال کریں جب ریڈیو کا AGC بذریعہ CAT کم نہ کیا جا سکے</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2592"/>
@@ -11662,7 +11926,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2844"/>
         <source>FT8: after the normal decode, impulses (sparks, power lines, ignition) are blanked in a copy of the audio and decoded again; only new messages are added.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8: عام ڈی کوڈ کے بعد، آڈیو کی ایک نقل میں جھٹکے (چنگاریاں، بجلی کی لائنیں، اگنیشن) خاموش کر کے دوبارہ ڈی کوڈ کیا جاتا ہے؛ صرف نئے پیغامات شامل ہوتے ہیں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2861"/>
@@ -11673,12 +11937,12 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2869"/>
         <source>Largest drift searched, in Hz per second. ±2 was the old limit: a wider one also recovers faster drifts and takes a little more time after each period.</source>
-        <translation type="unfinished"></translation>
+        <translation>سب سے بڑا تلاش کیا جانے والا بہاؤ، Hz فی سیکنڈ میں۔ ±2 پرانی حد تھی: زیادہ وسیع حد تیز بہاؤ بھی بحال کرتی ہے اور ہر پیریڈ کے بعد تھوڑا زیادہ وقت لیتی ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2872"/>
         <source>FT8, from 144 MHz up: when the DX (or, without a DX call, a signal near the RX frequency) is not decoded, NBMODES looks for a linear drift up to ±%1 Hz/s, corrects it and decodes again. Lines recovered this way end with &quot;d&quot;. Method of MadModem by IZ6NNH.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8، 144 MHz اور اوپر: جب DX (یا، DX کال کے بغیر، RX فریکوئنسی کے قریب کوئی سگنل) ڈی کوڈ نہ ہو، تو NBMODES ±%1 Hz/s تک لکیری بہاؤ (drift) تلاش کرتا ہے، اسے درست کرتا ہے اور دوبارہ ڈی کوڈ کرتا ہے۔ اس طرح بحال ہونے والی لائنیں "d" پر ختم ہوتی ہیں۔ IZ6NNH کے MadModem کا طریقہ۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2901"/>
@@ -11740,7 +12004,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2972"/>
         <source>A station worked on any HF band (1.8-28 MHz) counts as worked on all HF bands; the same for 50 MHz and up. Used by Hide/Ignore worked before and by the new-call colours. From 50 MHz up a station that is a new DXCC or a new locator on this band is never counted as worked. 8 m (40 MHz) stays band by band.</source>
-        <translation type="unfinished"></translation>
+        <translation>کسی بھی HF بینڈ (1.8-28 MHz) پر رابطہ شدہ اسٹیشن تمام HF بینڈز پر رابطہ شدہ شمار ہوتا ہے؛ 50 MHz اور اوپر کے لیے بھی یہی ہے۔ یہ پہلے رابطہ شدہ کو چھپانے/نظرانداز کرنے اور نئی کال کے رنگوں میں استعمال ہوتا ہے۔ 50 MHz سے اوپر، جو اسٹیشن اس بینڈ پر نیا DXCC یا نیا لوکیٹر ہو وہ کبھی رابطہ شدہ شمار نہیں ہوتا۔ 8 m (40 MHz) بینڈ بہ بینڈ رہتا ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2993"/>
@@ -11899,7 +12163,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3219"/>
         <source>Multi Answer: ▶ station in QSO, then the queue of who calls me (order chosen in the options). Double click: answer now · Ctrl+click: remove · right click: close slot, remove from the queue</source>
-        <translation type="unfinished"></translation>
+        <translation>Multi Answer: ▶ QSO میں موجود اسٹیشن، پھر مجھے کال کرنے والوں کی قطار (ترتیب اختیارات میں منتخب ہوتی ہے)۔ ڈبل کلک: ابھی جواب دیں · Ctrl+کلک: ہٹائیں · دائیں کلک: سلاٹ بند کریں، قطار سے ہٹائیں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3267"/>
@@ -11911,7 +12175,7 @@ Double-click: back to the automatic width.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5311"/>
         <location filename="../widgets/mainwindow_houndauto.cpp" line="262"/>
         <source>Lists: Q65 Pile-up (Decode menu), Multi Answer (Accessories › FT8/FT4) · Hound queue when you are Fox</source>
-        <translation type="unfinished"></translation>
+        <translation>فہرستیں: Q65 Pile-up (Decode مینو)، Multi Answer (Accessories › FT8/FT4) · جب آپ Fox ہوں تو Hound قطار</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3290"/>
@@ -11921,7 +12185,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3304"/>
         <source>Audio input level on the WSJT-X scale, averaged over a few seconds. Best on a quiet band: about 20-45 dB. Red: too low (weak signals lost) or too high (overload, decodes lost for everybody).</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X پیمانے پر آڈیو ان پٹ کی سطح، چند سیکنڈز کی اوسط۔ خاموش بینڈ پر بہترین: تقریباً 20-45 dB۔ سرخ: بہت کم (کمزور سگنلز ضائع) یا بہت زیادہ (اوورلوڈ، سب کے ڈی کوڈز ضائع)۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3334"/>
@@ -11958,7 +12222,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3340"/>
         <source>Network</source>
-        <translation type="unfinished"></translation>
+        <translation>نیٹ ورک</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3341"/>
@@ -12047,7 +12311,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3561"/>
         <source>End-of-line marker: red = the message is addressed to you, blue = it comes from the station of the QSO in progress. Turn it off in Settings › Notifications › Markers.</source>
-        <translation type="unfinished"></translation>
+        <translation>لائن کے آخر کا نشان: سرخ = پیغام آپ کے نام ہے، نیلا = یہ جاری QSO کے اسٹیشن سے آیا ہے۔ اسے Settings › Notifications › Markers میں بند کریں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3565"/>
@@ -12082,7 +12346,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3602"/>
         <source>Creates a zip with the detailed log of the last 15 minutes, the recent ALL.TXT and a screenshot of every open window, to send to Claude. Nothing is sent automatically.</source>
-        <translation type="unfinished"></translation>
+        <translation>پچھلے 15 منٹ کے تفصیلی لاگ، حالیہ ALL.TXT اور ہر کھلی ونڈو کے اسکرین شاٹ کے ساتھ ایک zip بناتا ہے، Claude کو بھیجنے کے لیے۔ کچھ بھی خود بخود نہیں بھیجا جاتا۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3613"/>
@@ -12117,7 +12381,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3684"/>
         <source>Worked before only since the start of the evening, no double slot or SMSG, CALL3.TXT check and all updates</source>
-        <translation type="unfinished"></translation>
+        <translation>پہلے رابطہ صرف شام کے آغاز سے، ڈبل سلاٹ یا SMSG نہیں، CALL3.TXT کی جانچ اور تمام اپ ڈیٹس</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3698"/>
@@ -12157,7 +12421,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3771"/>
         <source>Loggers and other programs use Hamlib model 2 (NET rigctl) on this address: they read and set NBMODES&apos; frequency without opening the radio&apos;s CAT port. PTT stays with NBMODES.</source>
-        <translation type="unfinished"></translation>
+        <translation>لاگرز اور دوسرے پروگرام اس پتے پر Hamlib ماڈل 2 (NET rigctl) استعمال کرتے ہیں: وہ ریڈیو کا CAT پورٹ کھولے بغیر NBMODES کی فریکوئنسی پڑھتے اور مقرر کرتے ہیں۔ PTT، NBMODES کے پاس رہتا ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3781"/>
@@ -12179,7 +12443,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3816"/>
         <source>Programs that only speak TCI connect here: they read and set NBMODES&apos; frequency. Transmission stays with NBMODES.</source>
-        <translation type="unfinished"></translation>
+        <translation>جو پروگرام صرف TCI بولتے ہیں وہ یہاں جڑتے ہیں: وہ NBMODES کی فریکوئنسی پڑھتے اور سیٹ کرتے ہیں۔ ٹرانسمیشن NBMODES کے پاس رہتی ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3825"/>
@@ -12201,7 +12465,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3903"/>
         <source>Runs alone, without the radio and never transmitting: decoders (also against JTDX), LIVETROPOVHF data, updates, windows with screenshots; report and zip in C:\nbtests.</source>
-        <translation type="unfinished"></translation>
+        <translation>اکیلا چلتا ہے، ریڈیو کے بغیر اور کبھی ٹرانسمٹ کیے بغیر: ڈی کوڈرز (JTDX کے مقابلے میں بھی)، LIVETROPOVHF ڈیٹا، اپ ڈیٹس، اسکرین شاٹس کے ساتھ کھڑکیاں؛ رپورٹ اور zip فائل C:\nbtests میں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3906"/>
@@ -12231,7 +12495,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3963"/>
         <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)</source>
-        <translation type="unfinished"></translation>
+        <translation>ہر FT8 پیریڈ کے لیے: کل ڈی کوڈز اور ان میں سے کتنے WSJT-X beta8 کے تین پاسز، SD ڈی کوڈر اور LDPC (superldpc، BP+OSD) سے آئے</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3972"/>
@@ -12241,7 +12505,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4013"/>
         <source>Warning: NBMODES is using %1% of the RAM and %2% of the CPU of this PC (alarm at %3%, see Help › Resources)</source>
-        <translation type="unfinished"></translation>
+        <translation>انتباہ: NBMODES اس PC کی %1% RAM اور %2% CPU استعمال کر رہا ہے (الارم %3% پر، Help › Resources دیکھیں)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4110"/>
@@ -12306,7 +12570,9 @@ Double-click: back to the automatic width.</source>
         <source>On: the decoders also try the sum of 2 to 7 repeated frames of the same ping (as WSJT-X and MSHV).
 Off: single frames only.
 There is never an average between different pings or periods.</source>
-        <translation type="unfinished"></translation>
+        <translation>آن: ڈی کوڈرز اسی پنگ کے 2 سے 7 دہرائے گئے فریمز کا مجموعہ بھی آزماتے ہیں (WSJT-X اور MSHV کی طرح)۔
+آف: صرف اکیلے فریمز۔
+مختلف پنگز یا پیریڈز کے درمیان کبھی اوسط نہیں لیا جاتا۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4284"/>
@@ -12344,7 +12610,7 @@ There is never an average between different pings or periods.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4336"/>
         <source>After the final decode, the same audio is decoded again during the next period by a separate decoder; new lines arrive marked L (late), only after the anti-false filter, and never start the auto-sequence. Skipped automatically when the PC has no spare time.</source>
-        <translation type="unfinished"></translation>
+        <translation>آخری ڈی کوڈ کے بعد، وہی آڈیو اگلے پیریڈ کے دوران ایک الگ ڈی کوڈر سے دوبارہ ڈی کوڈ ہوتا ہے؛ نئی لائنیں L (دیر سے) کے نشان کے ساتھ آتی ہیں، صرف غلط ڈی کوڈ کے فلٹر کے بعد، اور کبھی آٹو سیکوئنس شروع نہیں کرتیں۔ جب PC کے پاس فالتو وقت نہ ہو تو خود بخود چھوڑ دیا جاتا ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4480"/>
@@ -12360,7 +12626,7 @@ There is never an average between different pings or periods.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
         <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation type="unfinished"></translation>
+        <translation>ہر لائن میں ایک اندراج: کال سائن (K1ABC)، ستارے کے ساتھ پریفکس (3Y*)، کوٹیشن میں DXCC اینٹیٹی ("Bouvet") یا 4 حروف کا لوکیٹر (JN70)۔ ان کے ڈی کوڈز کو مطلوب یا DXpedition کا رنگ ملتا ہے (Settings › Colors)۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4494"/>
@@ -12375,7 +12641,7 @@ There is never an average between different pings or periods.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4506"/>
         <source>Remove an entry from the Wanted list when its QSO is logged (callsign, country, locator; prefixes with * stay)</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO لاگ ہونے پر اندراج کو مطلوب فہرست سے ہٹا دیں (کال سائن، ملک، لوکیٹر؛ * والے پریفکسز رہتے ہیں)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4542"/>
@@ -12425,7 +12691,7 @@ There is never an average between different pings or periods.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4557"/>
         <source>QSO log as in MSHV-IC8TEM: find, edit, add, delete, duplicates, statistics, ADIF/Cabrillo/EDI export</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV-IC8TEM جیسا QSO لاگ: تلاش، ترمیم، شامل کرنا، حذف کرنا، ڈپلیکیٹ، اعداد و شمار، ADIF/Cabrillo/EDI ایکسپورٹ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4571"/>
@@ -12452,7 +12718,7 @@ There is never an average between different pings or periods.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4662"/>
         <source>Opens JTDX with a copy of its settings without CAT and PTT, compares its decodes with NBMODES in the verbose log and restores everything on close</source>
-        <translation type="unfinished"></translation>
+        <translation>JTDX کو اس کی ترتیبات کی ایک نقل کے ساتھ CAT اور PTT کے بغیر کھولتا ہے، اس کے ڈی کوڈز کا NBMODES سے verbose لاگ میں موازنہ کرتا ہے اور بند ہونے پر سب کچھ بحال کر دیتا ہے</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4671"/>
@@ -12462,12 +12728,12 @@ There is never an average between different pings or periods.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4674"/>
         <source>Opens a copy of an MSHV installed on this PC without CAT and PTT, compares its decodes with NBMODES in the verbose log and deletes the copy on close</source>
-        <translation type="unfinished"></translation>
+        <translation>اس PC پر انسٹال شدہ MSHV کی ایک نقل CAT اور PTT کے بغیر کھولتا ہے، اس کے ڈی کوڈز کا NBMODES سے verbose لاگ میں موازنہ کرتا ہے اور بند ہونے پر نقل حذف کر دیتا ہے</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4935"/>
         <source>Go to the %1 band on the frequency of the current mode (frequencies: File › Settings › Frequencies)</source>
-        <translation type="unfinished"></translation>
+        <translation>موجودہ موڈ کی فریکوئنسی پر %1 بینڈ پر جائیں (فریکوئنسیاں: File › Settings › Frequencies)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4936"/>
@@ -12554,7 +12820,9 @@ There is never an average between different pings or periods.</source>
         <source>In MS modes the radio&apos;s AGC must be off: it compresses pings and raises the noise.
 
 NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept the AGC command), or turn it off on the radio (Icom: AGC → OFF, by holding AGC). Then adjust Vol RX until the noise sits at 0 dB on the bar.</source>
-        <translation type="unfinished"></translation>
+        <translation>MS موڈز میں ریڈیو کا AGC بند ہونا چاہیے: یہ پنگز کو دباتا ہے اور شور بڑھاتا ہے۔
+
+NBMODES اسے CAT کے ذریعے بند کر سکتا ہے (Hamlib: IC-7300، IC-9700، IC-7610 اور دوسرے ریڈیو جو AGC کمانڈ قبول کرتے ہیں)، یا اسے ریڈیو پر بند کریں (Icom: AGC → OFF، AGC دبائے رکھ کر)۔ پھر Vol RX ایڈجسٹ کریں یہاں تک کہ شور بار پر 0 dB پر آ جائے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5170"/>
@@ -12704,12 +12972,12 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5384"/>
         <source>The radio has not answered the power/SWR readings for %1 times in a row, and %2 replies meant for another program arrived on the same CAT port (port splitter). Frequency and PTT keep working. To fix it, connect the other programs to the NBMODES rigctld server (Tools) instead of the splitter.</source>
-        <translation type="unfinished"></translation>
+        <translation>ریڈیو نے پاور/SWR ریڈنگز کا %1 بار مسلسل جواب نہیں دیا، اور اسی CAT پورٹ پر کسی دوسرے پروگرام کے لیے %2 جوابات آئے (پورٹ اسپلٹر)۔ فریکوئنسی اور PTT کام کرتے رہتے ہیں۔ اسے ٹھیک کرنے کے لیے دوسرے پروگراموں کو اسپلٹر کے بجائے NBMODES کے rigctld سرور (Tools) سے جوڑیں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5387"/>
         <source>The radio has not answered the power/SWR readings for %1 times in a row. Check the CAT cable and the CAT settings of the radio.</source>
-        <translation type="unfinished"></translation>
+        <translation>ریڈیو نے پاور/SWR ریڈنگز کا %1 بار مسلسل جواب نہیں دیا۔ CAT کیبل اور ریڈیو کی CAT ترتیبات جانچیں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5410"/>
@@ -12734,7 +13002,7 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5418"/>
         <source>No audio has arrived from %2 for %1 s. Check the input in Settings › Audio and that the radio or the virtual cable is sending audio.</source>
-        <translation type="unfinished"></translation>
+        <translation>%2 سے %1 s سے کوئی آڈیو نہیں آئی۔ Settings › Audio میں ان پٹ جانچیں اور دیکھیں کہ ریڈیو یا ورچوئل کیبل آڈیو بھیج رہی ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5419"/>
@@ -12758,13 +13026,13 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5459"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11940"/>
         <source>Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>ترتیبات</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5516"/>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="18"/>
         <source>Error in Sound Input</source>
-        <translation type="unfinished"></translation>
+        <translation>ساؤنڈ ان پٹ میں خرابی</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5538"/>
@@ -12916,7 +13184,7 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6341"/>
         <source>Single window as in MSHV-IC8TEM: command row on top, meteor scatter display inside the window, mode and band pills, the two decode windows side by side and the command card below</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV-IC8TEM جیسی واحد کھڑکی: اوپر کمانڈ قطار، کھڑکی کے اندر meteor scatter ڈسپلے، موڈ اور بینڈ کے بٹن، دونوں ڈی کوڈ کھڑکیاں ساتھ ساتھ اور نیچے کمانڈ کارڈ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6345"/>
@@ -12926,7 +13194,7 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6346"/>
         <source>Layout as in JTDX: Band Activity on the left at full height, the commands above and below the RX frequency window, a narrow column on the right with power, Tune, Monitor and Stop</source>
-        <translation type="unfinished"></translation>
+        <translation>JTDX جیسی ترتیب: بائیں طرف پوری اونچائی پر بینڈ کی سرگرمی، RX فریکوئنسی ونڈو کے اوپر اور نیچے کمانڈز، دائیں طرف پاور، ٹیون، مانیٹر اور روکیں کے ساتھ ایک تنگ کالم</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6637"/>
@@ -13056,7 +13324,7 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6975"/>
         <source>Answer also the stations already worked on this band (off = Ignore stations worked before on band)</source>
-        <translation type="unfinished"></translation>
+        <translation>اس بینڈ پر پہلے سے رابطہ شدہ اسٹیشنز کو بھی جواب دیں (بند = بینڈ پر پہلے رابطہ کیے گئے اسٹیشن نظرانداز کریں)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7460"/>
@@ -13214,7 +13482,7 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8957"/>
         <source>%1 %2. The closest arrangement that fits is used. Widen the window or use a smaller decode font.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 %2۔ سب سے قریبی موزوں ترتیب استعمال کی جاتی ہے۔ ونڈو چوڑی کریں یا چھوٹا ڈی کوڈ فونٹ استعمال کریں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9468"/>
@@ -13292,7 +13560,7 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9700"/>
         <source>Revision %1 of the standard settings has been applied: %2 items changed (colours and choices of the Notifications tab). A copy of the previous settings file was kept next to it.</source>
-        <translation type="unfinished"></translation>
+        <translation>معیاری ترتیبات کی نظرثانی %1 لاگو کر دی گئی ہے: %2 اشیاء تبدیل ہوئیں (Notifications ٹیب کے رنگ اور انتخاب)۔ پچھلی ترتیبات کی فائل کی ایک نقل اس کے ساتھ رکھی گئی ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9855"/>
@@ -13309,7 +13577,7 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11634"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12678"/>
         <source>OK</source>
-        <translation type="unfinished"></translation>
+        <translation>ٹھیک ہے</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9858"/>
@@ -13329,13 +13597,14 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9922"/>
         <source>CALL3.TXT: %1 callsigns, %2 invalid callsigns, %3 invalid locators, %4 without locator, %5 duplicates</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXT: %1 کال سائنز، %2 غلط کال سائنز، %3 غلط لوکیٹرز، %4 بغیر لوکیٹر، %5 مکرر</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10036"/>
         <source>Start of the evening (UTC): earlier QSOs do not count as worked before.
 The log is not changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>شام کا آغاز (UTC): اس سے پہلے کے QSOs پہلے رابطہ شدہ شمار نہیں ہوتے۔
+لاگ تبدیل نہیں ہوتا۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10070"/>
@@ -13514,7 +13783,7 @@ Details are in the verbose log (COLLAUDO lines).</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10252"/>
         <source>CQRLOG connection — leave empty for the default socket, or enter host:port (e.g. 127.0.0.1:3306) or a UNIX socket path. CQRLOG must be open.</source>
-        <translation type="unfinished"></translation>
+        <translation>CQRLOG کنکشن — ڈیفالٹ ساکٹ کے لیے خالی چھوڑ دیں، یا host:port (مثلاً 127.0.0.1:3306) یا UNIX ساکٹ کا راستہ درج کریں۔ CQRLOG کھلا ہونا چاہیے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10260"/>
@@ -13549,7 +13818,13 @@ imported into the NBMODES log: %3
 skipped (no callsign or date): %4
 
 The source was opened read-only.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 سے
+
+پڑھے گئے QSOs: %2
+NBMODES لاگ میں درآمد: %3
+چھوڑے گئے (کال سائن یا تاریخ نہیں): %4
+
+ماخذ صرف پڑھنے کے لیے کھولا گیا تھا۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10279"/>
@@ -13614,7 +13889,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10295"/>
         <source>Optional: import your QSOs from another logbook so &quot;worked before&quot; is right from the start. The source is only read, never changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>اختیاری: کسی دوسری لاگ بک سے اپنے QSOs درآمد کریں تاکہ "پہلے رابطہ ہوا" شروع سے ہی درست ہو۔ ماخذ صرف پڑھا جاتا ہے، کبھی تبدیل نہیں ہوتا۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10303"/>
@@ -13649,7 +13924,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10348"/>
         <source>The NBMODES log starts empty. You can import QSOs from your station log (the database is only read, never changed), so &quot;worked before&quot; and the decode colours are right from the start.</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES لاگ خالی شروع ہوتا ہے۔ آپ اپنے اسٹیشن لاگ سے QSOs درآمد کر سکتے ہیں (ڈیٹا بیس صرف پڑھا جاتا ہے، کبھی تبدیل نہیں ہوتا)، تاکہ "پہلے رابطہ ہوا" اور ڈی کوڈز کے رنگ شروع سے ہی درست ہوں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10352"/>
@@ -13669,7 +13944,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10368"/>
         <source>Settings of other programs found on this computer: %1. You can import callsign, locator, audio, radio (CAT) and UDP from them: their files are only copied and read, nothing is deleted.</source>
-        <translation type="unfinished"></translation>
+        <translation>اس کمپیوٹر پر دوسرے پروگراموں کی ترتیبات ملیں: %1۔ آپ ان سے کال سائن، لوکیٹر، آڈیو، ریڈیو (CAT) اور UDP درآمد کر سکتے ہیں: ان کی فائلیں صرف کاپی کی جاتی اور پڑھی جاتی ہیں، کچھ بھی حذف نہیں ہوتا۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10372"/>
@@ -13679,7 +13954,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10388"/>
         <source>⚠ No input sound card has been chosen: without audio nothing is decoded. Choose it in Settings › Audio (or use the radio&apos;s TCI audio).</source>
-        <translation type="unfinished"></translation>
+        <translation>⚠ کوئی ان پٹ ساؤنڈ کارڈ منتخب نہیں کیا گیا: آڈیو کے بغیر کچھ ڈی کوڈ نہیں ہوتا۔ اسے Settings › Audio میں منتخب کریں (یا ریڈیو کا TCI آڈیو استعمال کریں)۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10393"/>
@@ -13709,7 +13984,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10483"/>
         <source>read from WSPRnet (via wspr.live) after each of your transmissions (read only, can be turned off in View)</source>
-        <translation type="unfinished"></translation>
+        <translation>آپ کی ہر ٹرانسمیشن کے بعد WSPRnet سے پڑھا جاتا ہے (wspr.live کے ذریعے) (صرف پڑھنا، View میں بند کیا جا سکتا ہے)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10491"/>
@@ -13740,7 +14015,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10606"/>
         <source>Prefer type 1 messages</source>
-        <translation type="unfinished"></translation>
+        <translation>ٹائپ 1 پیغامات کو ترجیح دیں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10607"/>
@@ -13973,7 +14248,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11323"/>
         <source>With the filters on, only stations that are a new DXCC or a new grid on this band are shown: with many countries worked it can hide almost everything</source>
-        <translation type="unfinished"></translation>
+        <translation>فلٹرز آن ہونے پر صرف وہ اسٹیشنز دکھائے جاتے ہیں جو اس بینڈ پر نیا DXCC یا نیا گرڈ ہوں: بہت سے ممالک سے رابطہ ہو چکا ہو تو یہ تقریباً سب کچھ چھپا سکتا ہے</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11342"/>
@@ -14026,7 +14301,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11404"/>
         <source>Use the filters only to choose whom to call (Wait and Pounce, CQ: First…): Band activity still shows all the lines</source>
-        <translation type="unfinished"></translation>
+        <translation>فلٹرز صرف یہ منتخب کرنے کے لیے استعمال کریں کہ کسے کال کرنا ہے (Wait and Pounce، CQ: First…): بینڈ کی سرگرمی پھر بھی تمام لائنیں دکھاتی ہے</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11413"/>
@@ -14046,7 +14321,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11455"/>
         <source>Hide the stations of your own continent (taken from your callsign); lines for you are always shown</source>
-        <translation type="unfinished"></translation>
+        <translation>اپنے براعظم کے اسٹیشنز چھپائیں (آپ کے کال سائن سے اخذ)؛ آپ کے لیے لائنیں ہمیشہ دکھائی جاتی ہیں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11481"/>
@@ -14093,12 +14368,12 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11518"/>
         <source>Hide messages containing the following callsigns or keywords:</source>
-        <translation type="unfinished"></translation>
+        <translation>درج ذیل کال سائنز یا کلیدی الفاظ والے پیغامات چھپائیں:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11520"/>
         <source>Show only messages containing the following callsigns or keywords:</source>
-        <translation type="unfinished"></translation>
+        <translation>صرف وہ پیغامات دکھائیں جن میں درج ذیل کال سائنز یا کلیدی الفاظ ہوں:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11521"/>
@@ -14108,7 +14383,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11522"/>
         <source>Always pass messages with the following keywords:</source>
-        <translation type="unfinished"></translation>
+        <translation>درج ذیل کلیدی الفاظ والے پیغامات ہمیشہ گزرنے دیں:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11523"/>
@@ -14118,7 +14393,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11525"/>
         <source>Apply the filters only to the callsign of the calling station: usually the second word of the message, the third for directional calls</source>
-        <translation type="unfinished"></translation>
+        <translation>فلٹرز صرف کال کرنے والے اسٹیشن کے کال سائن پر لاگو کریں: عام طور پر پیغام کا دوسرا لفظ، سمتی کالز کے لیے تیسرا</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11554"/>
@@ -14210,7 +14485,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11626"/>
         <source>Grids with 4 or 6 characters, with * as wildcard. Filtered lines stay in ALL.TXT. «Filters» box on the main window to switch them on and off.</source>
-        <translation type="unfinished"></translation>
+        <translation>4 یا 6 حروف والے گرڈز، * بطور وائلڈ کارڈ۔ فلٹر شدہ لائنیں ALL.TXT میں رہتی ہیں۔ انہیں آن اور بند کرنے کے لیے مرکزی ونڈو پر «فلٹرز» خانہ۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11798"/>
@@ -14352,7 +14627,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12095"/>
         <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
-        <translation type="unfinished"></translation>
+        <translation>سسٹم کی کی چین نہیں ملی: پاس ورڈ صرف اس سیشن کے لیے استعمال ہوگا اور ترتیبات کی فائل میں نہیں لکھا جائے گا۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
@@ -14393,7 +14668,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12125"/>
         <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈی کوڈز کے دائیں کلک مینو میں "Spot to DXSummit…" شامل کرتا ہے۔ اسپاٹ dxsummit.fi کو صرف آپ کی تصدیق کے بعد بھیجا جاتا ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12132"/>
@@ -14650,7 +14925,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12542"/>
         <source>Settings will now open with the imported values already filled in (%1). Check them and press OK to keep them, Cancel to discard them. MSHV-IC8TEM&apos;s files have not been changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>ترتیبات اب درآمد شدہ قدروں کے ساتھ پہلے سے بھری ہوئی کھلیں گی (%1)۔ انہیں جانچیں اور رکھنے کے لیے OK دبائیں، رد کرنے کے لیے Cancel۔ MSHV-IC8TEM کی فائلیں تبدیل نہیں کی گئیں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12587"/>
@@ -14660,7 +14935,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12592"/>
         <source>From 144 MHz up, with the DX locator: aircraft positions from airplanes.live (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
-        <translation type="unfinished"></translation>
+        <translation>144 MHz اور اوپر، DX لوکیٹر کے ساتھ: airplanes.live سے ہوائی جہازوں کی پوزیشنز (OpenSky بطور متبادل) اور جب کوئی جہاز مشترکہ حجم کو پار کرے تو انتباہ۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12601"/>
@@ -14698,7 +14973,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9973"/>
         <source>Today is %1, not Wednesday, so FT8 Activity has been turned off — Multi Answer can use all its slots again. It will switch back on automatically next Wednesday.</source>
-        <translation type="unfinished"></translation>
+        <translation>آج %1 ہے، بدھ نہیں، اس لیے FT8 Activity بند کر دی گئی ہے — Multi Answer دوبارہ اپنے تمام سلاٹس استعمال کر سکتا ہے۔ یہ اگلے بدھ کو خودکار طور پر دوبارہ آن ہو جائے گی۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12666"/>
@@ -14714,7 +14989,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12672"/>
         <source>I continue with OpenSky anonymously (reduced limits). With OAuth2 credentials (client ID and secret) the limits go up.</source>
-        <translation type="unfinished"></translation>
+        <translation>میں OpenSky کے ساتھ گمنام طور پر جاری رکھتا ہوں (کم حدود)۔ OAuth2 اسناد (client ID اور secret) کے ساتھ حدود بڑھ جاتی ہیں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12679"/>
@@ -14815,7 +15090,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12903"/>
         <source>No aircraft scatter window towards the DX in the next 15 minutes (DX call and locator needed, Accessories › Aircraft scatter switched on).</source>
-        <translation type="unfinished"></translation>
+        <translation>اگلے 15 منٹ میں DX کی طرف ایئرکرافٹ اسکیٹر کی کوئی کھڑکی نہیں (DX کال اور لوکیٹر درکار ہیں، Accessories › Aircraft scatter آن ہونا چاہیے)۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12908"/>
@@ -14897,7 +15172,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13091"/>
         <source>RAM % of PC = share of the %1 MB of RAM of this PC; CPU % of PC = share of all %2 cores together (CPU now = percentage of one core in the last 2 s). From %3% the value turns red: here it is the value of the last 2 s, so a short decoder burst is enough. The RISORSE ALLARME line in the verbose log (and the warning in the status bar) uses instead the average of the last 60 s, so it appears only when the load lasts. Every 5 minutes the same values go into the verbose log as RISORSE lines, for before/after comparisons.</source>
-        <translation type="unfinished"></translation>
+        <translation>PC کا RAM % = اس PC کی %1 MB RAM کا حصہ؛ PC کا CPU % = تمام %2 کورز کا مشترکہ حصہ (CPU اب = آخری 2 s میں ایک کور کا فیصد)۔ %3% سے قدر سرخ ہو جاتی ہے: یہاں یہ آخری 2 s کی قدر ہے، اس لیے ڈی کوڈر کا ایک مختصر جھٹکا ہی کافی ہے۔ verbose لاگ میں RISORSE ALLARME لائن (اور اسٹیٹس بار میں انتباہ) اس کے بجائے آخری 60 s کا اوسط استعمال کرتی ہے، اس لیے یہ صرف تب ظاہر ہوتی ہے جب لوڈ برقرار رہے۔ ہر 5 منٹ بعد یہی قدریں RISORSE لائنوں کی صورت میں verbose لاگ میں جاتی ہیں، پہلے/بعد کے موازنے کے لیے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13137"/>
@@ -14947,17 +15222,17 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13371"/>
         <source>SDRangel (all other SDRs; its program or start script in File or DLL, API 127.0.0.1:8091, I/Q on UDP 9998)</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRangel (باقی تمام SDRs؛ اس کا پروگرام یا اسٹارٹ اسکرپٹ File or DLL میں، API 127.0.0.1:8091، I/Q بذریعہ UDP 9998)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13373"/>
         <source>RTL-SDR via network (rtl_tcp; address in File or DLL, e.g. 192.168.1.20:1234 gain=30, empty = 127.0.0.1:1234)</source>
-        <translation type="unfinished"></translation>
+        <translation>نیٹ ورک کے ذریعے RTL-SDR (rtl_tcp؛ ایڈریس File or DLL میں، مثلاً 192.168.1.20:1234 gain=30، خالی = 127.0.0.1:1234)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13376"/>
         <source>Source</source>
-        <translation type="unfinished"></translation>
+        <translation>ماخذ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13378"/>
@@ -15032,7 +15307,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13448"/>
         <source>SDRs listed here are controlled directly by NBMODES-IC8TEM; all other SDRs through SDRangel (separate program, not included). The SDRplay API, the FTDI D3XX driver (Icom USB I/Q package) and ExtIO DLLs are not included: install them from &lt;a href=&quot;https://www.sdrplay.com/api/&quot;&gt;sdrplay.com&lt;/a&gt; and from the makers&apos; sites. Example for 144 MHz with a 28 MHz transverter: center 28.350 MHz, offset 116 MHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>یہاں درج SDRs کو NBMODES-IC8TEM براہ راست کنٹرول کرتا ہے؛ باقی تمام SDRs کو SDRangel کے ذریعے (الگ پروگرام، شامل نہیں)۔ SDRplay API، FTDI D3XX ڈرائیور (Icom USB I/Q پیکیج) اور ExtIO DLLs شامل نہیں ہیں: انہیں &lt;a href="https://www.sdrplay.com/api/"&gt;sdrplay.com&lt;/a&gt; اور بنانے والوں کی سائٹس سے انسٹال کریں۔ 28 MHz ٹرانسورٹر کے ساتھ 144 MHz کی مثال: سینٹر 28.350 MHz، آفسیٹ 116 MHz۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13599"/>
@@ -15114,7 +15389,7 @@ delivered %2 s (avg %3 s)</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13933"/>
         <source>PC clock offset from the NTP server: %1 · average DT of the last %2 FT8/FT4 periods: %3 · correction in use: %4 s</source>
-        <translation type="unfinished"></translation>
+        <translation>NTP سرور سے PC کی گھڑی کا فرق: %1 · آخری %2 FT8/FT4 پیریڈز کا اوسط DT: %3 · استعمال میں تصحیح: %4 s</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13934"/>
@@ -15129,7 +15404,7 @@ delivered %2 s (avg %3 s)</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13938"/>
         <source>The correction shifts only the periods of NBMODES (receive, transmit, UTC time of the decodes); the Windows clock is not changed. Better still: keep Windows synchronized (e.g. Meinberg NTP). Right click: correct automatically.</source>
-        <translation type="unfinished"></translation>
+        <translation>تصحیح صرف NBMODES کے پیریڈز (وصولی، ٹرانسمٹ، ڈی کوڈز کا UTC وقت) کو کھسکاتی ہے؛ Windows کی گھڑی تبدیل نہیں ہوتی۔ اس سے بھی بہتر: Windows کو ہم آہنگ رکھیں (مثلاً Meinberg NTP)۔ دائیں کلک: خودکار تصحیح کریں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13944"/>
@@ -15199,12 +15474,12 @@ delivered %2 s (avg %3 s)</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14084"/>
         <source>Recommended: Wednesday, 17:00–21:00 UTC (the FT8 Activity evening). Other days and times are allowed.</source>
-        <translation type="unfinished"></translation>
+        <translation>تجویز کردہ: بدھ، 17:00–21:00 UTC (FT8 Activity کی شام)۔ دوسرے دنوں اور اوقات کی بھی اجازت ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14092"/>
         <source>Day</source>
-        <translation type="unfinished"></translation>
+        <translation>دن</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14097"/>
@@ -15230,7 +15505,8 @@ delivered %2 s (avg %3 s)</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14109"/>
         <source>Band rules: FT8/FT4 on 144 and 432 MHz; free mode on 1296 MHz.
 At the end time (or when you close the program) you are asked whether you want the ADIF extract of the log to send: you choose where to save it and it opens.</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ کے اصول: 144 اور 432 MHz پر FT8/FT4؛ 1296 MHz پر آزاد موڈ۔
+اختتامی وقت پر (یا جب آپ پروگرام بند کریں) آپ سے پوچھا جاتا ہے کہ کیا آپ بھیجنے کے لیے لاگ کا ADIF اقتباس چاہتے ہیں: آپ اسے محفوظ کرنے کی جگہ منتخب کرتے ہیں اور وہ کھل جاتا ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14163"/>
@@ -15345,7 +15621,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14296"/>
         <source>PstRotator: enable Setup → UDP control. Sent: &lt;PST&gt;&lt;TRACK&gt;0&lt;/TRACK&gt;&lt;AZIMUTH&gt;az&lt;/AZIMUTH&gt;&lt;ELEVATION&gt;el&lt;/ELEVATION&gt;&lt;/PST&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>PstRotator: Setup → UDP control فعال کریں۔ بھیجا گیا: &lt;PST&gt;&lt;TRACK&gt;0&lt;/TRACK&gt;&lt;AZIMUTH&gt;az&lt;/AZIMUTH&gt;&lt;ELEVATION&gt;el&lt;/ELEVATION&gt;&lt;/PST&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14300"/>
@@ -15481,7 +15757,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14843"/>
         <source>%1 W</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 W</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14843"/>
@@ -15552,7 +15828,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14946"/>
         <source>Test versions are draft releases, visible only to the author and the collaborators. To see them NBMODES needs a personal GitHub token: github.com › Settings › Developer settings › Fine-grained tokens, repository NBMODES-IC8TEM only, permission Contents: Read and write (GitHub shows drafts only to those who can write). The token stays only in the system keychain.</source>
-        <translation type="unfinished"></translation>
+        <translation>ٹیسٹ ورژنز ڈرافٹ ریلیزز ہیں، جو صرف مصنف اور ساتھیوں کو نظر آتی ہیں۔ انہیں دیکھنے کے لیے NBMODES کو ایک ذاتی GitHub ٹوکن درکار ہے: github.com › Settings › Developer settings › Fine-grained tokens، صرف NBMODES-IC8TEM ریپوزیٹری، اجازت Contents: Read and write (GitHub ڈرافٹ صرف انہیں دکھاتا ہے جو لکھ سکتے ہیں)۔ ٹوکن صرف سسٹم کی کی چین میں رہتا ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14955"/>
@@ -15579,9 +15855,9 @@ At the end time (or when you close the program) you are asked whether you want t
     <message numerus="yes">
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15039"/>
         <source>COP30: %n Copernicus tile(s) (%1)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>COP30: %n Copernicus ٹائل (%1)</numerusform>
+            <numerusform>COP30: %n Copernicus ٹائلز (%1)</numerusform>
         </translation>
     </message>
     <message>
@@ -15638,7 +15914,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15082"/>
         <source>Do not use LIVETROPOVHF data: aircraft scatter keeps the smooth 4/3 earth (NBMODES&apos; own download of terrain and GFS is coming in the next versions).</source>
-        <translation type="unfinished"></translation>
+        <translation>LIVETROPOVHF ڈیٹا استعمال نہ کریں: ہوائی جہاز سے اسکیٹر ہموار 4/3 زمین ہی استعمال کرتا ہے (NBMODES کی اپنی زمینی خدوخال اور GFS کی ڈاؤن لوڈ اگلے ورژنز میں آ رہی ہے)۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15093"/>
@@ -15686,7 +15962,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15180"/>
         <source>Lit buttons appear in the Mode and Band strips; switched off ones disappear (the mode stays in the Mode menu, the band in the frequency list). Band buttons come in two sets, HF or VHF/UHF, switched in View › VHF / UHF Buttons; the frequency of each band and mode is in File › Settings › Frequencies.</source>
-        <translation type="unfinished"></translation>
+        <translation>روشن بٹن Mode اور Band پٹیوں میں نظر آتے ہیں؛ بند کیے گئے غائب ہو جاتے ہیں (موڈ Mode مینو میں رہتا ہے، بینڈ فریکوئنسی فہرست میں)۔ بینڈ بٹن دو سیٹوں میں آتے ہیں، HF یا VHF/UHF، جو View › VHF / UHF Buttons میں بدلے جاتے ہیں؛ ہر بینڈ اور موڈ کی فریکوئنسی File › Settings › Frequencies میں ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15230"/>
@@ -15701,7 +15977,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15248"/>
         <source>All</source>
-        <translation type="unfinished"></translation>
+        <translation>تمام</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15250"/>
@@ -15726,7 +16002,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15455"/>
         <source>The KST chat is meant for 50 MHz and up, plus 160 and 80 m (Low Band room); on the other HF bands it stays off to save resources.</source>
-        <translation type="unfinished"></translation>
+        <translation>KST چیٹ 50 MHz اور اس سے اوپر، نیز 160 اور 80 m (Low Band روم) کے لیے ہے؛ دوسرے HF بینڈز پر وسائل بچانے کے لیے یہ بند رہتی ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15467"/>
@@ -15778,7 +16054,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15556"/>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>نام</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15591"/>
@@ -15803,7 +16079,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15604"/>
         <source>If the EME chat says it cannot find msedge: reinstall the Microsoft Edge WebView2 runtime and check the Edge browser (asks for administrator rights).</source>
-        <translation type="unfinished"></translation>
+        <translation>اگر EME چیٹ کہے کہ msedge نہیں مل رہا: Microsoft Edge WebView2 runtime دوبارہ انسٹال کریں اور Edge براؤزر چیک کریں (ایڈمنسٹریٹر کے حقوق مانگتا ہے)۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15669"/>
@@ -15820,7 +16096,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15681"/>
         <source>The repair is starting in a separate window and will ask for administrator rights. When it finishes, close and reopen NBMODES, then try the EME chat again.</source>
-        <translation type="unfinished"></translation>
+        <translation>مرمت ایک الگ کھڑکی میں شروع ہو رہی ہے اور ایڈمنسٹریٹر حقوق مانگے گی۔ مکمل ہونے پر NBMODES بند کر کے دوبارہ کھولیں، پھر EME چیٹ دوبارہ آزمائیں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15683"/>
@@ -15840,7 +16116,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15703"/>
         <source>System noise temperature Trx (K) per band. Default 80 K, as in WSJT-X and MSHV; raise it on the higher bands for a more accurate Dgrd in the Astronomical Data window.</source>
-        <translation type="unfinished"></translation>
+        <translation>ہر بینڈ کے لیے سسٹم نوائز ٹمپریچر Trx (K)۔ طے شدہ 80 K، جیسا کہ WSJT-X اور MSHV میں؛ فلکیاتی ڈیٹا کی کھڑکی میں زیادہ درست Dgrd کے لیے اونچے بینڈز پر اسے بڑھائیں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15800"/>
@@ -15890,7 +16166,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15833"/>
         <source>Refresh</source>
-        <translation type="unfinished"></translation>
+        <translation>تازہ کریں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15889"/>
@@ -15930,7 +16206,7 @@ Claude کو فائل بھیجیں:
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="451"/>
         <source>What happened? (optional; the zip will contain the detailed log of the last 15 minutes, the recent ALL.TXT and a screenshot of every open window)</source>
-        <translation type="unfinished"></translation>
+        <translation>کیا ہوا؟ (اختیاری؛ zip میں آخری 15 منٹ کا تفصیلی لاگ، حالیہ ALL.TXT اور ہر کھلی کھڑکی کا اسکرین شاٹ ہوگا)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="558"/>
@@ -15952,7 +16228,7 @@ Claude کو فائل بھیجیں:
     <message>
         <location filename="../widgets/mainwindow_apfilter.cpp" line="37"/>
         <source>Statistics of the a-priori decodes (a1…a9, q1…q3), doubtful decodes and the a-priori filter switch</source>
-        <translation type="unfinished"></translation>
+        <translation>a-priori ڈی کوڈز (a1…a9، q1…q3)، مشکوک ڈی کوڈز اور a-priori فلٹر سوئچ کے اعداد و شمار</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="157"/>
@@ -16102,7 +16378,10 @@ Claude کو فائل بھیجیں:
 Step: %4 · try %5 of %6
 Last message sent: %7
 Click: select · right click: close, repeat, back to queue</source>
-        <translation type="unfinished"></translation>
+        <translation>سلاٹ %1: %2%3
+مرحلہ: %4 · کوشش %5 از %6
+آخری بھیجا گیا پیغام: %7
+کلک: منتخب کریں · دائیں کلک: بند کریں، دہرائیں، قطار میں واپس</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="689"/>
@@ -16131,12 +16410,12 @@ Click: select · right click: answer now, remove</source>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="748"/>
         <source>&lt;b style=&apos;color:#1F6FD1&apos;&gt;Multi Answer active&lt;/b&gt; · %1 slots of %2 in use · in queue &lt;b&gt;%3&lt;/b&gt; · QSOs in this session %4 · power per slot %5 dB</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b style='color:#1F6FD1'&gt;Multi Answer فعال&lt;/b&gt; · %2 میں سے %1 سلاٹس استعمال میں · قطار میں &lt;b&gt;%3&lt;/b&gt; · اس سیشن میں QSOs %4 · فی سلاٹ پاور %5 dB</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="751"/>
         <source>&lt;b style=&apos;color:#1F6FD1&apos;&gt;Multi Answer active&lt;/b&gt; · in queue &lt;b&gt;%1&lt;/b&gt; · QSOs in this session %2 · 1 slot (LZ2HV limits, FT8 Activity or 1 chosen)</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b style='color:#1F6FD1'&gt;Multi Answer فعال&lt;/b&gt; · قطار میں &lt;b&gt;%1&lt;/b&gt; · اس سیشن میں QSOs %2 · 1 سلاٹ (LZ2HV کی حدود، FT8 ایکٹیویٹی یا 1 منتخب)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="756"/>
@@ -16176,40 +16455,41 @@ Click: select · right click: answer now, remove</source>
     <message>
         <location filename="../widgets/mainwindow_txswitch.cpp" line="113"/>
         <source>Tx message not changed: %1 s into the period the new message would no longer decode; it goes out in the next Tx period</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx پیغام تبدیل نہیں ہوا: پیریڈ کے %1 s بعد نیا پیغام ڈی کوڈ نہیں ہو سکے گا؛ یہ اگلے Tx پیریڈ میں جائے گا</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="43"/>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="44"/>
         <source>Error in Sound Output</source>
-        <translation type="unfinished"></translation>
+        <translation>ساؤنڈ آؤٹ پٹ میں خرابی</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="93"/>
         <source>Subprocess Error</source>
-        <translation type="unfinished"></translation>
+        <translation>ذیلی عمل کی خرابی</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="94"/>
         <source>Subprocess failed with exit code %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ذیلی عمل ایگزٹ کوڈ %1 کے ساتھ ناکام ہوا</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="96"/>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="122"/>
         <source>Running: %1
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation>چل رہا ہے: %1
+%2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="121"/>
         <source>Subprocess error</source>
-        <translation type="unfinished"></translation>
+        <translation>ذیلی عمل کی خرابی</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_bandhopping.cpp" line="150"/>
         <source>Band hopping has no selected frequencies.</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ ہاپنگ کے لیے کوئی فریکوئنسی منتخب نہیں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_bandhopping.cpp" line="209"/>
@@ -16219,7 +16499,7 @@ Click: select · right click: answer now, remove</source>
     <message>
         <location filename="../widgets/mainwindow_bandhopping.cpp" line="212"/>
         <source>At the start of each UTC hour moves to the FT8 band chosen for that hour, never while transmitting or in a QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>ہر UTC گھنٹے کے آغاز پر اس گھنٹے کے لیے منتخب FT8 بینڈ پر چلا جاتا ہے، کبھی ٹرانسمٹ کے دوران یا QSO میں نہیں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_bandhopping.cpp" line="223"/>
@@ -16242,105 +16522,106 @@ Click: select · right click: answer now, remove</source>
         <location filename="../widgets/mainwindow_slots.cpp" line="473"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="500"/>
         <source>Add to CALL3.TXT</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXT میں شامل کریں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="437"/>
         <source>Please enter a valid grid locator</source>
-        <translation type="unfinished"></translation>
+        <translation>براہ کرم درست گرڈ لوکیٹر درج کریں</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="456"/>
         <source>Cannot open &quot;%1&quot; for read/write: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>"%1" کو پڑھنے/لکھنے کے لیے نہیں کھولا جا سکتا: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="498"/>
         <source>%1
 is already in CALL3.TXT, do you wish to replace it?</source>
-        <translation type="unfinished"></translation>
+        <translation>%1
+پہلے سے CALL3.TXT میں ہے، کیا آپ اسے بدلنا چاہتے ہیں؟</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="822"/>
         <source>Are you sure you want to clear the QSO queues?</source>
-        <translation type="unfinished"></translation>
+        <translation>کیا آپ واقعی QSO قطاریں صاف کرنا چاہتے ہیں؟</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="833"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="836"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="849"/>
         <source>Free Text Message</source>
-        <translation type="unfinished"></translation>
+        <translation>آزاد متن کا پیغام</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="834"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="837"/>
         <source>Message:</source>
-        <translation type="unfinished"></translation>
+        <translation>پیغام:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="847"/>
         <source>SuperFox free text may only contain spaces, digits, uppercase letters, and + - . / ?.</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox کے آزاد متن میں صرف اسپیس، ہندسے، بڑے حروف اور + - . / ? ہو سکتے ہیں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="893"/>
         <location filename="../BestSPApplicationTestController.cpp" line="553"/>
         <source>Best S+P canceled: Wait &amp; Call is active.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P منسوخ: Wait &amp; Call فعال ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="896"/>
         <location filename="../BestSPApplicationTestController.cpp" line="555"/>
         <location filename="../BestSPApplicationTestController.cpp" line="691"/>
         <source>Best S+P canceled: Wait &amp; Pounce is active.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P منسوخ: Wait &amp; Pounce فعال ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="910"/>
         <source>Enable a selection category in Settings &gt; Advanced &gt; Best S+P.</source>
-        <translation type="unfinished"></translation>
+        <translation>Settings &gt; Advanced &gt; Best S+P میں انتخاب کا کوئی زمرہ فعال کریں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="916"/>
         <location filename="../BestSPApplicationTestController.cpp" line="850"/>
         <source>Best S+P is available in FT4 while receiving.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P، FT4 میں وصولی کے دوران دستیاب ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="921"/>
         <location filename="../BestSPApplicationTestController.cpp" line="848"/>
         <source>Best S+P is available before starting a QSO.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P کسی QSO کے آغاز سے پہلے دستیاب ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="928"/>
         <location filename="../BestSPApplicationTestController.cpp" line="549"/>
         <source>Turn off Wait &amp; Call before arming Best S+P.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P فعال کرنے سے پہلے Wait &amp; Call بند کریں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="932"/>
         <location filename="../BestSPApplicationTestController.cpp" line="551"/>
         <source>Turn off Wait &amp; Pounce before arming Best S+P.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P فعال کرنے سے پہلے Wait &amp; Pounce بند کریں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="946"/>
         <location filename="../BestSPApplicationTestController.cpp" line="895"/>
         <source>Best S+P armed. Waiting for decode completion.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P تیار ہے۔ ڈی کوڈ مکمل ہونے کا انتظار۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="947"/>
         <location filename="../BestSPApplicationTestController.cpp" line="897"/>
         <source>Best S+P canceled.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P منسوخ ہو گیا۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_qso.cpp" line="272"/>
         <source>Warning:  DX Call field is empty.</source>
-        <translation type="unfinished"></translation>
+        <translation>انتباہ:  DX Call فیلڈ خالی ہے۔</translation>
     </message>
     <message>
         <source>Hunt W&amp;P+</source>
@@ -16443,7 +16724,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1859"/>
         <source>Several replies to my CQ: first a new DXCC, then a new DXCC on this band, then a call not yet worked on this band; on a tie the farthest station. With Multi Answer on it works like First.</source>
-        <translation type="unfinished"></translation>
+        <translation>میرے CQ کے کئی جوابات: پہلے نیا DXCC، پھر اس بینڈ پر نیا DXCC، پھر وہ کال جس سے اس بینڈ پر ابھی رابطہ نہیں ہوا؛ برابری کی صورت میں سب سے دور کا اسٹیشن۔ Multi Answer آن ہو تو یہ First کی طرح کام کرتا ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_houndauto.cpp" line="80"/>
@@ -16538,7 +16819,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13412"/>
         <source>Removes short pulses (ignition, static crashes) that stand well above the noise floor before the audio is derived; the hit stretch is bridged, not zeroed. Strong signals are not touched.</source>
-        <translation type="unfinished"></translation>
+        <translation>آڈیو حاصل کرنے سے پہلے مختصر جھٹکے (اگنیشن، اسٹیٹک کی کڑک) ہٹاتا ہے جو نوائز فلور سے کافی اوپر ہوں؛ متاثرہ حصے کو صفر کرنے کے بجائے پُل کیا جاتا ہے۔ طاقتور سگنلز کو نہیں چھیڑا جاتا۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13414"/>
@@ -16827,12 +17108,12 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <location filename="../widgets/messageaveraging.ui" line="14"/>
         <location filename="../widgets/messageaveraging.cpp" line="19"/>
         <source>Message Averaging</source>
-        <translation type="unfinished"></translation>
+        <translation>پیغامات کی اوسط</translation>
     </message>
     <message>
         <location filename="../widgets/messageaveraging.ui" line="29"/>
         <source>   UTC  Sync    DT  Freq   </source>
-        <translation type="unfinished"></translation>
+        <translation>   UTC  Sync    DT  Freq   </translation>
     </message>
 </context>
 <context>
@@ -16841,7 +17122,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <location filename="../models/Modes.cpp" line="55"/>
         <location filename="../models/Modes.cpp" line="82"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>موڈ</translation>
     </message>
 </context>
 <context>
@@ -16849,7 +17130,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../MultiSettings.cpp" line="38"/>
         <source>Default</source>
-        <translation type="unfinished"></translation>
+        <translation>طے شدہ</translation>
     </message>
 </context>
 <context>
@@ -16857,62 +17138,62 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../MultiSettings.cpp" line="499"/>
         <source>&amp;Switch To</source>
-        <translation type="unfinished"></translation>
+        <translation>اس پر جائیں(&amp;S)</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="507"/>
         <source>&amp;Clone</source>
-        <translation type="unfinished"></translation>
+        <translation>کلون کریں(&amp;C)</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="518"/>
         <source>Clone &amp;Into ...</source>
-        <translation type="unfinished"></translation>
+        <translation>اس میں کلون کریں(&amp;I) ...</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="525"/>
         <source>R&amp;eset</source>
-        <translation type="unfinished"></translation>
+        <translation>ری سیٹ(&amp;E)</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="531"/>
         <source>&amp;Rename ...</source>
-        <translation type="unfinished"></translation>
+        <translation>نام بدلیں(&amp;R) ...</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="539"/>
         <source>&amp;Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>حذف کریں(&amp;D)</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="686"/>
         <source>Clone Into Configuration</source>
-        <translation type="unfinished"></translation>
+        <translation>کنفیگریشن میں کلون کریں</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="687"/>
         <source>Confirm overwrite of all values for configuration &quot;%1&quot; with values from &quot;%2&quot;?</source>
-        <translation type="unfinished"></translation>
+        <translation>کنفیگریشن "%1" کی تمام قدروں کو "%2" کی قدروں سے اوور رائٹ کرنے کی تصدیق کریں؟</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="732"/>
         <source>Reset Configuration</source>
-        <translation type="unfinished"></translation>
+        <translation>کنفیگریشن ری سیٹ کریں</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="733"/>
         <source>Confirm reset to default values for configuration &quot;%1&quot;?</source>
-        <translation type="unfinished"></translation>
+        <translation>کنفیگریشن "%1" کو طے شدہ قدروں پر ری سیٹ کرنے کی تصدیق کریں؟</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="819"/>
         <source>Delete Configuration</source>
-        <translation type="unfinished"></translation>
+        <translation>کنفیگریشن حذف کریں</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="820"/>
         <source>Confirm deletion of configuration &quot;%1&quot;?</source>
-        <translation type="unfinished"></translation>
+        <translation>کنفیگریشن "%1" کو حذف کرنے کی تصدیق کریں؟</translation>
     </message>
 </context>
 <context>
@@ -16920,17 +17201,17 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../MultiSettings.cpp" line="75"/>
         <source>New Configuration Name</source>
-        <translation type="unfinished"></translation>
+        <translation>نئی کنفیگریشن کا نام</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="78"/>
         <source>Old name:</source>
-        <translation type="unfinished"></translation>
+        <translation>پرانا نام:</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="80"/>
         <source>&amp;New name:</source>
-        <translation type="unfinished"></translation>
+        <translation>نیا نام(&amp;N):</translation>
     </message>
 </context>
 <context>
@@ -16943,7 +17224,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="73"/>
         <source>Off</source>
-        <translation type="unfinished"></translation>
+        <translation>بند</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="75"/>
@@ -16959,7 +17240,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="81"/>
         <source>Added to the receive frequency sent to the rig, e.g. to compensate the drift of a QO-100 LNB. The frequency shown does not change. Adjust it until the beacon or your own signal falls where it should.</source>
-        <translation type="unfinished"></translation>
+        <translation>رگ کو بھیجی گئی وصولی فریکوئنسی میں جمع کیا جاتا ہے، مثلاً QO-100 LNB کے ڈرفٹ کی تلافی کے لیے۔ دکھائی گئی فریکوئنسی نہیں بدلتی۔ اسے تب تک ایڈجسٹ کریں جب تک بیکن یا آپ کا اپنا سگنل صحیح جگہ پر نہ آ جائے۔</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="83"/>
@@ -17054,17 +17335,17 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="206"/>
         <source>Warning: this TX frequency is invalid or outside the uplink range, transmission will be refused.</source>
-        <translation type="unfinished"></translation>
+        <translation>انتباہ: یہ TX فریکوئنسی غلط ہے یا اپ لنک کی حد سے باہر ہے، ٹرانسمیشن مسترد کر دی جائے گی۔</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="208"/>
         <source>Needs Settings › Radio › Split operation “Rig” or “Fake It”: RX and TX are sent to the rig separately, TX is never automatic and is refused if the rig is not on the computed TX frequency. With transverters, an upconverter or an LNB put the local oscillators in Settings › Frequencies › Station Information: the RX offset on the downlink band and the TX offset on the uplink band. The pair is active only while the RX dial is near its frequency; elsewhere everything works as usual. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; worked-before and new-band alerts use the uplink band.</source>
-        <translation type="unfinished"></translation>
+        <translation>Settings › Radio › Split operation “Rig” یا “Fake It” درکار ہے: RX اور TX رگ کو الگ الگ بھیجے جاتے ہیں، TX کبھی خودکار نہیں ہوتا اور اگر رگ حساب شدہ TX فریکوئنسی پر نہ ہو تو مسترد کر دیا جاتا ہے۔ ٹرانسورٹرز، اپ کنورٹر یا LNB کے ساتھ لوکل آسیلیٹرز کو Settings › Frequencies › Station Information میں درج کریں: ڈاؤن لنک بینڈ پر RX آفسیٹ اور اپ لنک بینڈ پر TX آفسیٹ۔ جوڑا صرف تب فعال ہوتا ہے جب RX ڈائل اس کی فریکوئنسی کے قریب ہو؛ دوسری جگہ سب کچھ معمول کے مطابق کام کرتا ہے۔ QSO اپ لنک (FREQ/BAND) پر لاگ ہوتا ہے اور ڈاؤن لنک FREQ_RX/BAND_RX میں؛ پہلے رابطہ اور نئے بینڈ کے الرٹس اپ لنک بینڈ استعمال کرتے ہیں۔</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="217"/>
         <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
-        <translation type="unfinished"></translation>
+        <translation>الٹا ٹرانسپونڈر: اپ لنک LSB میں ٹرانسمٹ ہونا چاہیے (Settings › Radio › Mode کو “None” پر سیٹ کریں اور رگ پر TX VFO کو LSB/LSB-D میں رکھیں)، ورنہ FT8 ٹونز الٹے پہنچیں گے۔</translation>
     </message>
 </context>
 <context>
@@ -17085,7 +17366,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmImport.cpp" line="207"/>
         <source>The Qt MySQL driver (QMYSQL) is not available, so CQRLOG&apos;s embedded database cannot be read here. In CQRLOG use File → Export → ADIF and import the .adi file.</source>
-        <translation type="unfinished"></translation>
+        <translation>Qt MySQL ڈرائیور (QMYSQL) دستیاب نہیں، اس لیے CQRLOG کا اندرونی ڈیٹا بیس یہاں نہیں پڑھا جا سکتا۔ CQRLOG میں File → Export → ADIF استعمال کریں اور .adi فائل درآمد کریں۔</translation>
     </message>
     <message>
         <location filename="../widgets/NbmImport.cpp" line="243"/>
@@ -17108,7 +17389,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmTheme.cpp" line="236"/>
         <source>Night</source>
-        <translation type="unfinished"></translation>
+        <translation>رات</translation>
     </message>
     <message>
         <location filename="../widgets/NbmTheme.cpp" line="237"/>
@@ -17136,7 +17417,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../Network/NetworkAccessManager.cpp" line="38"/>
         <source>Network SSL/TLS Errors</source>
-        <translation type="unfinished"></translation>
+        <translation>نیٹ ورک SSL/TLS کی خرابیاں</translation>
     </message>
 </context>
 <context>
@@ -17144,22 +17425,22 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../Transceiver/OmniRigTransceiver.cpp" line="53"/>
         <source>OmniRig: unrecognized mode</source>
-        <translation type="unfinished"></translation>
+        <translation>OmniRig: نامعلوم موڈ</translation>
     </message>
     <message>
         <location filename="../Transceiver/OmniRigTransceiver.cpp" line="134"/>
         <source>Failed to start OmniRig COM server</source>
-        <translation type="unfinished"></translation>
+        <translation>OmniRig COM سرور شروع نہیں ہو سکا</translation>
     </message>
     <message>
         <location filename="../Transceiver/OmniRigTransceiver.cpp" line="359"/>
         <source>OmniRig COM/OLE error: %1 at %2: %3 (%4)</source>
-        <translation type="unfinished"></translation>
+        <translation>OmniRig COM/OLE خرابی: %1 بمقام %2: %3 (%4)</translation>
     </message>
     <message>
         <location filename="../Transceiver/OmniRigTransceiver.cpp" line="739"/>
         <source>OmniRig: don&apos;t know how to set rig frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>OmniRig: رگ کی فریکوئنسی سیٹ کرنے کا طریقہ معلوم نہیں</translation>
     </message>
 </context>
 <context>
@@ -17167,7 +17448,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../Transceiver/PollingTransceiver.cpp" line="182"/>
         <source>Unexpected rig error</source>
-        <translation type="unfinished"></translation>
+        <translation>رگ کی غیر متوقع خرابی</translation>
     </message>
 </context>
 <context>
@@ -17175,32 +17456,32 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../WFPalette.cpp" line="56"/>
         <source>Too many colours in palette.</source>
-        <translation type="unfinished"></translation>
+        <translation>پیلیٹ میں بہت زیادہ رنگ ہیں۔</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="79"/>
         <source>Error reading waterfall palette file &quot;%1:%2&quot; too many colors.</source>
-        <translation type="unfinished"></translation>
+        <translation>واٹرفال پیلیٹ فائل "%1:%2" پڑھنے میں خرابی: بہت زیادہ رنگ۔</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="85"/>
         <source>Error reading waterfall palette file &quot;%1:%2&quot; invalid triplet.</source>
-        <translation type="unfinished"></translation>
+        <translation>واٹرفال پیلیٹ فائل "%1:%2" پڑھنے میں خرابی: غلط تین قدری مجموعہ۔</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="97"/>
         <source>Error reading waterfall palette file &quot;%1:%2&quot; invalid color.</source>
-        <translation type="unfinished"></translation>
+        <translation>واٹرفال پیلیٹ فائل "%1:%2" پڑھنے میں خرابی: غلط رنگ۔</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="105"/>
         <source>Error opening waterfall palette file &quot;%1&quot;: %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>واٹرفال پیلیٹ فائل "%1" کھولنے میں خرابی: %2۔</translation>
     </message>
     <message>
         <location filename="../Network/LotWUsers.cpp" line="84"/>
         <source>Failed to open LotW users CSV file: &apos;%1&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation>LotW صارفین کی CSV فائل کھولی نہیں جا سکی: '%1'</translation>
     </message>
     <message>
         <location filename="../Network/LotWUsers.cpp" line="101"/>
@@ -17230,7 +17511,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="193"/>
         <source>no receiving device in SDRangel device set 0 (choose it in SDRangel and save the configuration)</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRangel ڈیوائس سیٹ 0 میں کوئی وصولی ڈیوائس نہیں (اسے SDRangel میں منتخب کریں اور کنفیگریشن محفوظ کریں)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="200"/>
@@ -17350,7 +17631,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="221"/>
         <source>FT8 decoder: superldpc, SSE2 build for processors without AVX2 (same decodes, a little slower)</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 ڈی کوڈر: superldpc، AVX2 کے بغیر پروسیسرز کے لیے SSE2 بلڈ (وہی ڈی کوڈز، تھوڑا سست)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="223"/>
@@ -17365,7 +17646,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="225"/>
         <source>Memory: audio buffers allocated only when needed; chat, aircraft and satellites loaded only when you open their window</source>
-        <translation type="unfinished"></translation>
+        <translation>میموری: آڈیو بفرز صرف ضرورت پر مختص ہوتے ہیں؛ چیٹ، ہوائی جہاز اور سیٹلائٹس صرف تب لوڈ ہوتے ہیں جب آپ ان کی کھڑکی کھولیں</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="226"/>
@@ -17380,7 +17661,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="231"/>
         <source>If free RAM drops below 500 MB: first the waterfall goes back to the CPU, then fewer FT8 threads, then G7VRD pauses</source>
-        <translation type="unfinished"></translation>
+        <translation>اگر خالی RAM 500 MB سے کم ہو جائے: پہلے واٹرفال واپس CPU پر جاتا ہے، پھر FT8 تھریڈز کم ہوتے ہیں، پھر G7VRD رک جاتا ہے</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="234"/>
@@ -17400,12 +17681,12 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="248"/>
         <source>You can change these choices in Configuration: your choices always take precedence. This notice reappears only if the computer or the monitors change.</source>
-        <translation type="unfinished"></translation>
+        <translation>آپ یہ انتخاب Configuration میں بدل سکتے ہیں: آپ کے انتخاب ہمیشہ مقدم رہتے ہیں۔ یہ اطلاع صرف تب دوبارہ ظاہر ہوگی جب کمپیوٹر یا مانیٹرز بدلیں۔</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="252"/>
         <source>OK</source>
-        <translation type="unfinished"></translation>
+        <translation>ٹھیک ہے</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="263"/>
@@ -17540,7 +17821,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="306"/>
         <source>Receive level in MS modes: adjust Vol RX (or the radio&apos;s volume) until the noise sits at 0 dB, with the radio&apos;s AGC off</source>
-        <translation type="unfinished"></translation>
+        <translation>MS موڈز میں وصولی کی سطح: ریڈیو کا AGC بند رکھ کر Vol RX (یا ریڈیو کا والیوم) تب تک ایڈجسٹ کریں جب تک شور 0 dB پر نہ آ جائے</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3071"/>
@@ -17567,24 +17848,26 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/QSYMessage.ui" line="26"/>
         <source>WSJT-X Popup</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X پاپ اپ</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessage.ui" line="44"/>
         <source>TextLabel</source>
-        <translation type="unfinished"></translation>
+        <translation>ٹیکسٹ لیبل</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessage.ui" line="72"/>
         <source>Reply 
 Yes</source>
-        <translation type="unfinished"></translation>
+        <translation>جواب 
+ہاں</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessage.ui" line="92"/>
         <source>Reply 
 No</source>
-        <translation type="unfinished"></translation>
+        <translation>جواب 
+نہیں</translation>
     </message>
 </context>
 <context>
@@ -17592,57 +17875,57 @@ No</source>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="32"/>
         <source>Message Creator</source>
-        <translation type="unfinished"></translation>
+        <translation>میسج کری ایٹر</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="87"/>
         <source>HF</source>
-        <translation type="unfinished"></translation>
+        <translation>HF</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="143"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1042"/>
         <source>SSB</source>
-        <translation type="unfinished"></translation>
+        <translation>SSB</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="161"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1060"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1937"/>
         <source>CW</source>
-        <translation type="unfinished"></translation>
+        <translation>CW</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="176"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1075"/>
         <source>FM</source>
-        <translation type="unfinished"></translation>
+        <translation>FM</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="191"/>
         <source>FST4</source>
-        <translation type="unfinished"></translation>
+        <translation>FST4</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="206"/>
         <source>FT4</source>
-        <translation type="unfinished"></translation>
+        <translation>FT4</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="221"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1090"/>
         <source>FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="236"/>
         <source>JT9</source>
-        <translation type="unfinished"></translation>
+        <translation>JT9</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="251"/>
         <source>JT65</source>
-        <translation type="unfinished"></translation>
+        <translation>JT65</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="274"/>
@@ -17650,95 +17933,95 @@ No</source>
         <location filename="../widgets/QSYMessageCreator.ui" line="1772"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="2131"/>
         <source>Message</source>
-        <translation type="unfinished"></translation>
+        <translation>پیغام</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="367"/>
         <source>630 M</source>
-        <translation type="unfinished"></translation>
+        <translation>630 M</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="385"/>
         <source>160 M</source>
-        <translation type="unfinished"></translation>
+        <translation>160 M</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="400"/>
         <source>80 M</source>
-        <translation type="unfinished"></translation>
+        <translation>80 M</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="415"/>
         <source>60 M</source>
-        <translation type="unfinished"></translation>
+        <translation>60 M</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="430"/>
         <source>40 M</source>
-        <translation type="unfinished"></translation>
+        <translation>40 M</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="445"/>
         <source>30 M</source>
-        <translation type="unfinished"></translation>
+        <translation>30 M</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="460"/>
         <source>20 M</source>
-        <translation type="unfinished"></translation>
+        <translation>20 M</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="475"/>
         <source>17 M</source>
-        <translation type="unfinished"></translation>
+        <translation>17 M</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="490"/>
         <source>15 M</source>
-        <translation type="unfinished"></translation>
+        <translation>15 M</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="505"/>
         <source>12 M</source>
-        <translation type="unfinished"></translation>
+        <translation>12 M</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="520"/>
         <source>28 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>28 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="538"/>
         <source>29 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>29 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="553"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="747"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1457"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>موڈ</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="574"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="726"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1958"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="614"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1126"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1710"/>
         <source>SAVE</source>
-        <translation type="unfinished"></translation>
+        <translation>محفوظ کریں</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="632"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1265"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1747"/>
         <source>kHz</source>
-        <translation type="unfinished"></translation>
+        <translation>kHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="659"/>
@@ -17746,223 +18029,224 @@ No</source>
         <location filename="../widgets/QSYMessageCreator.ui" line="1728"/>
         <source>Send
 Message</source>
-        <translation type="unfinished"></translation>
+        <translation>پیغام
+بھیجیں</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="691"/>
         <source>VHF</source>
-        <translation type="unfinished"></translation>
+        <translation>VHF</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="792"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1502"/>
         <source>50 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>50 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="810"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1520"/>
         <source>144 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>144 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="825"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1535"/>
         <source>222 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>222 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="840"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1550"/>
         <source>432 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>432 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="855"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1565"/>
         <source>902 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>902 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="870"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1580"/>
         <source>903 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>903 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="885"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1595"/>
         <source>1296 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>1296 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="900"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1610"/>
         <source>2304 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>2304 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="915"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1625"/>
         <source>3400 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>3400 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="930"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1640"/>
         <source>5760 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>5760 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="945"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1655"/>
         <source>10368 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>10368 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="960"/>
         <source>24192 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>24192 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="982"/>
         <source>40 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>40 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1000"/>
         <source>70 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>70 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1105"/>
         <source>MSK144</source>
-        <translation type="unfinished"></translation>
+        <translation>MSK144</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1305"/>
         <source>FM MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>FM MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1422"/>
         <source>EME</source>
-        <translation type="unfinished"></translation>
+        <translation>EME</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1670"/>
         <source>24048 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>24048 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1859"/>
         <source>Q65-30B</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65-30B</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1877"/>
         <source>Q65-60C</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65-60C</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1892"/>
         <source>Q65-60D</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65-60D</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1907"/>
         <source>Q65-60E</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65-60E</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1922"/>
         <source>Q65-120D</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65-120D</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1969"/>
         <source>General</source>
-        <translation type="unfinished"></translation>
+        <translation>عمومی</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2020"/>
         <source>Please call me by phone</source>
-        <translation type="unfinished"></translation>
+        <translation>براہ کرم مجھے فون کریں</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2027"/>
         <source>Please check Ping Jockey</source>
-        <translation type="unfinished"></translation>
+        <translation>براہ کرم Ping Jockey دیکھیں</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2034"/>
         <source>You are in the log</source>
-        <translation type="unfinished"></translation>
+        <translation>آپ لاگ میں ہیں</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2044"/>
         <source>You are transmitting in the wrong time slot</source>
-        <translation type="unfinished"></translation>
+        <translation>آپ غلط ٹائم سلاٹ میں ٹرانسمٹ کر رہے ہیں</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2051"/>
         <source>You are not in Contest Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>آپ کنٹیسٹ موڈ میں نہیں ہیں</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2058"/>
         <source>Your audio is distorted</source>
-        <translation type="unfinished"></translation>
+        <translation>آپ کا آڈیو بگڑا ہوا ہے</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2065"/>
         <source>Your transmitter is overmodulated</source>
-        <translation type="unfinished"></translation>
+        <translation>آپ کا ٹرانسمیٹر اوور ماڈیولیٹڈ ہے</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2072"/>
         <source>Please check ON4KST</source>
-        <translation type="unfinished"></translation>
+        <translation>براہ کرم ON4KST دیکھیں</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2079"/>
         <source>Please transmit above 1000 Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>براہ کرم 1000 Hz سے اوپر ٹرانسمٹ کریں</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2086"/>
         <source>Check your email</source>
-        <translation type="unfinished"></translation>
+        <translation>اپنی ای میل دیکھیں</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2093"/>
         <source>Please check HB9Q Logger</source>
-        <translation type="unfinished"></translation>
+        <translation>براہ کرم HB9Q Logger دیکھیں</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2100"/>
         <source>Please check your PC Clock</source>
-        <translation type="unfinished"></translation>
+        <translation>براہ کرم اپنے PC کی گھڑی جانچیں</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2107"/>
         <source>You are transmitting on top of a rare DX station</source>
-        <translation type="unfinished"></translation>
+        <translation>آپ ایک نایاب DX اسٹیشن کے اوپر ٹرانسمٹ کر رہے ہیں</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2114"/>
         <source>Please QSL via LoTW</source>
-        <translation type="unfinished"></translation>
+        <translation>براہ کرم LoTW کے ذریعے QSL کریں</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2198"/>
         <source>Send Message</source>
-        <translation type="unfinished"></translation>
+        <translation>پیغام بھیجیں</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.cpp" line="35"/>
         <source>MessageCreator</source>
-        <translation type="unfinished"></translation>
+        <translation>میسج کری ایٹر</translation>
     </message>
 </context>
 <context>
@@ -17970,17 +18254,17 @@ Message</source>
     <message>
         <location filename="../widgets/qsymonitor.ui" line="32"/>
         <source>QSYMonitor</source>
-        <translation type="unfinished"></translation>
+        <translation>QSY مانیٹر</translation>
     </message>
     <message>
         <location filename="../widgets/qsymonitor.ui" line="60"/>
         <source>Clear</source>
-        <translation type="unfinished"></translation>
+        <translation>صاف کریں</translation>
     </message>
     <message>
         <location filename="../widgets/qsymonitor.cpp" line="24"/>
         <source>QSY Monitor</source>
-        <translation type="unfinished"></translation>
+        <translation>QSY مانیٹر</translation>
     </message>
 </context>
 <context>
@@ -17988,107 +18272,107 @@ Message</source>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="38"/>
         <source>Timed out waiting for the full receive handoff. </source>
-        <translation type="unfinished"></translation>
+        <translation>وصولی کی مکمل منتقلی کے انتظار میں وقت ختم ہو گیا۔ </translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="78"/>
         <source>Required FT8 or monitoring control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>درکار FT8 یا مانیٹرنگ کنٹرول نہیں ملا۔</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="96"/>
         <source>Unable to configure ordinary FT8 final start.</source>
-        <translation type="unfinished"></translation>
+        <translation>عام FT8 فائنل آغاز کنفیگر نہیں ہو سکا۔</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="108"/>
         <source>GUI consumed audio during the withheld second.</source>
-        <translation type="unfinished"></translation>
+        <translation>روکے گئے سیکنڈ کے دوران GUI نے آڈیو استعمال کیا۔</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="110"/>
         <source>Backlog did not commit losslessly with a partial tail.</source>
-        <translation type="unfinished"></translation>
+        <translation>ادھورے آخری حصے کے ساتھ بیک لاگ بغیر نقصان کے کمٹ نہیں ہوا۔</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="114"/>
         <source>Partial tail was not delivered exactly once.</source>
-        <translation type="unfinished"></translation>
+        <translation>ادھورا آخری حصہ ٹھیک ایک بار نہیں پہنچایا گیا۔</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="117"/>
         <source>Repeated flush duplicated the partial tail.</source>
-        <translation type="unfinished"></translation>
+        <translation>بار بار فلش نے ادھورے آخری حصے کو دہرا دیا۔</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="127"/>
         <source>A was rejected or a final was submitted by 14.05 seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>A مسترد ہوا یا 14.05 سیکنڈ تک فائنل جمع کرا دیا گیا۔</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="134"/>
         <source>Obsolete A entered DSP or submitted a final pass.</source>
-        <translation type="unfinished"></translation>
+        <translation>متروک A، DSP میں داخل ہوا یا فائنل پاس جمع کرایا۔</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="140"/>
         <source>B did not begin with its first complete block at zero.</source>
-        <translation type="unfinished"></translation>
+        <translation>B اپنے پہلے مکمل بلاک کے ساتھ صفر سے شروع نہیں ہوا۔</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="144"/>
         <source>B stopped advancing after rollover.</source>
-        <translation type="unfinished"></translation>
+        <translation>رول اوور کے بعد B آگے بڑھنا بند ہو گیا۔</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="152"/>
         <source>Delayed A/B handoff did not reject A and commit B.</source>
-        <translation type="unfinished"></translation>
+        <translation>تاخیر سے A/B منتقلی نے A کو مسترد اور B کو کمٹ نہیں کیا۔</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="156"/>
         <source>All three receive handoff stages passed.</source>
-        <translation type="unfinished"></translation>
+        <translation>وصولی کی منتقلی کے تینوں مراحل کامیاب رہے۔</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="172"/>
         <source>scenario=%1 capture=%2 epoch=%3 obsolete=%4 committed=%5 accepted=%6 rejected=%7 rejected-end=%8 final-submissions=%9 generation=%10</source>
-        <translation type="unfinished"></translation>
+        <translation>scenario=%1 capture=%2 epoch=%3 obsolete=%4 committed=%5 accepted=%6 rejected=%7 rejected-end=%8 final-submissions=%9 generation=%10</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="196"/>
         <source>Unable to command the audio fixture.</source>
-        <translation type="unfinished"></translation>
+        <translation>آڈیو فکسچر کو کمانڈ نہیں دی جا سکی۔</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="209"/>
         <source>Capture checkpoint failed: acknowledged=%1 error=%2</source>
-        <translation type="unfinished"></translation>
+        <translation>کیپچر چیک پوائنٹ ناکام: acknowledged=%1 error=%2</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="223"/>
         <source>%1 range=[%2,%3) epoch=%4</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 range=[%2,%3) epoch=%4</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="230"/>
         <source>Current-period audio was rejected.</source>
-        <translation type="unfinished"></translation>
+        <translation>موجودہ پیریڈ کا آڈیو مسترد کر دیا گیا۔</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="232"/>
         <source>Rejected A ranges lost their epoch or continuity.</source>
-        <translation type="unfinished"></translation>
+        <translation>مسترد A رینجز نے اپنا epoch یا تسلسل کھو دیا۔</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="240"/>
         <source>Accepted ranges changed epoch, duplicated, or skipped samples.</source>
-        <translation type="unfinished"></translation>
+        <translation>قبول شدہ رینجز نے epoch بدلا، یا نمونے دہرائے یا چھوڑے گئے۔</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="246"/>
         <source>Committed sample %1 was %2, expected %3.</source>
-        <translation type="unfinished"></translation>
+        <translation>کمٹ شدہ نمونہ %1 کی قدر %2 تھی، متوقع %3۔</translation>
     </message>
 </context>
 <context>
@@ -18101,7 +18385,7 @@ Message</source>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="303"/>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="314"/>
         <source>File System Error</source>
-        <translation type="unfinished"></translation>
+        <translation>فائل سسٹم کی خرابی</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="39"/>
@@ -18109,13 +18393,17 @@ Message</source>
 &quot;%1&quot;
 to: &quot;%2&quot;
 Error(%3): %4</source>
-        <translation type="unfinished"></translation>
+        <translation>فائل کا نام نہیں بدلا جا سکا:
+"%1"
+بنام: "%2"
+خرابی(%3): %4</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="110"/>
         <source>Cannot delete file:
 &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>فائل حذف نہیں ہو سکی:
+"%1"</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="135"/>
@@ -18123,7 +18411,7 @@ Error(%3): %4</source>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="211"/>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="230"/>
         <source>Network Error</source>
-        <translation type="unfinished"></translation>
+        <translation>نیٹ ورک کی خرابی</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="136"/>
@@ -18135,38 +18423,44 @@ Error(%3): %4</source>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="200"/>
         <source>Too many redirects: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>بہت زیادہ ری ڈائریکٹس: %1</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="212"/>
         <source>Redirect not followed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ری ڈائریکٹ پر عمل نہیں کیا گیا: %1</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="241"/>
         <source>Cannot commit changes to:
 &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>تبدیلیاں کمٹ نہیں ہو سکیں:
+"%1"</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="291"/>
         <source>Cannot open file:
 &quot;%1&quot;
 Error(%2): %3</source>
-        <translation type="unfinished"></translation>
+        <translation>فائل نہیں کھل سکی:
+"%1"
+خرابی(%2): %3</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="304"/>
         <source>Cannot make path:
 &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>راستہ نہیں بنایا جا سکا:
+"%1"</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="315"/>
         <source>Cannot write to file:
 &quot;%1&quot;
 Error(%2): %3</source>
-        <translation type="unfinished"></translation>
+        <translation>فائل میں لکھا نہیں جا سکا:
+"%1"
+خرابی(%2): %3</translation>
     </message>
 </context>
 <context>
@@ -18175,37 +18469,37 @@ Error(%2): %3</source>
         <location filename="../SampleDownloader.cpp" line="89"/>
         <location filename="../SampleDownloader.cpp" line="98"/>
         <source>Download Samples</source>
-        <translation type="unfinished"></translation>
+        <translation>نمونے ڈاؤن لوڈ کریں</translation>
     </message>
     <message>
         <location filename="../SampleDownloader.cpp" line="101"/>
         <source>&amp;Abort</source>
-        <translation type="unfinished"></translation>
+        <translation>منسوخ کریں(&amp;A)</translation>
     </message>
     <message>
         <location filename="../SampleDownloader.cpp" line="102"/>
         <source>&amp;Refresh</source>
-        <translation type="unfinished"></translation>
+        <translation>تازہ کریں(&amp;R)</translation>
     </message>
     <message>
         <location filename="../SampleDownloader.cpp" line="105"/>
         <source>&amp;Details</source>
-        <translation type="unfinished"></translation>
+        <translation>تفصیلات(&amp;D)</translation>
     </message>
     <message>
         <location filename="../SampleDownloader.cpp" line="109"/>
         <source>Base URL for samples:</source>
-        <translation type="unfinished"></translation>
+        <translation>نمونوں کا بنیادی URL:</translation>
     </message>
     <message>
         <location filename="../SampleDownloader.cpp" line="127"/>
         <source>Input Error</source>
-        <translation type="unfinished"></translation>
+        <translation>ان پٹ کی خرابی</translation>
     </message>
     <message>
         <location filename="../SampleDownloader.cpp" line="127"/>
         <source>Invalid URL format</source>
-        <translation type="unfinished"></translation>
+        <translation>غلط URL فارمیٹ</translation>
     </message>
 </context>
 <context>
@@ -18213,62 +18507,62 @@ Error(%2): %3</source>
     <message>
         <location filename="../Audio/soundin.cpp" line="47"/>
         <source>An error opening the audio input device has occurred.</source>
-        <translation type="unfinished"></translation>
+        <translation>آڈیو ان پٹ ڈیوائس کھولتے وقت خرابی پیش آئی۔</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="53"/>
         <source>An error occurred during read from the audio input device.</source>
-        <translation type="unfinished"></translation>
+        <translation>آڈیو ان پٹ ڈیوائس سے پڑھتے وقت خرابی پیش آئی۔</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="59"/>
         <source>Non-recoverable error, audio input device not usable at this time.</source>
-        <translation type="unfinished"></translation>
+        <translation>ناقابل بحالی خرابی، آڈیو ان پٹ ڈیوائس اس وقت قابل استعمال نہیں۔</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="123"/>
         <source>Requested input audio format is not valid.</source>
-        <translation type="unfinished"></translation>
+        <translation>مطلوبہ ان پٹ آڈیو فارمیٹ درست نہیں۔</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="131"/>
         <source>Requested input audio format is not supported on device.</source>
-        <translation type="unfinished"></translation>
+        <translation>مطلوبہ ان پٹ آڈیو فارمیٹ ڈیوائس پر سپورٹ نہیں ہوتا۔</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="168"/>
         <source>Failed to initialize audio sink device</source>
-        <translation type="unfinished"></translation>
+        <translation>آڈیو سنک ڈیوائس شروع نہیں ہو سکی</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="208"/>
         <source>Idle</source>
-        <translation type="unfinished"></translation>
+        <translation>فارغ</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="213"/>
         <source>Receiving</source>
-        <translation type="unfinished"></translation>
+        <translation>وصول ہو رہا ہے</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="217"/>
         <source>Suspended</source>
-        <translation type="unfinished"></translation>
+        <translation>معطل</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="222"/>
         <source>Interrupted</source>
-        <translation type="unfinished"></translation>
+        <translation>منقطع</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="229"/>
         <source>Error</source>
-        <translation type="unfinished"></translation>
+        <translation>خرابی</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="233"/>
         <source>Stopped</source>
-        <translation type="unfinished"></translation>
+        <translation>رکا ہوا</translation>
     </message>
 </context>
 <context>
@@ -18276,72 +18570,72 @@ Error(%2): %3</source>
     <message>
         <location filename="../Audio/soundout.cpp" line="106"/>
         <source>An error opening the audio output device has occurred.</source>
-        <translation type="unfinished"></translation>
+        <translation>آڈیو آؤٹ پٹ ڈیوائس کھولتے وقت خرابی پیش آئی۔</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="110"/>
         <source>An error occurred during write to the audio output device.</source>
-        <translation type="unfinished"></translation>
+        <translation>آڈیو آؤٹ پٹ ڈیوائس پر لکھتے وقت خرابی پیش آئی۔</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="114"/>
         <source>Audio data not being fed to the audio output device fast enough.</source>
-        <translation type="unfinished"></translation>
+        <translation>آڈیو ڈیٹا آؤٹ پٹ ڈیوائس کو کافی تیزی سے نہیں پہنچ رہا۔</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="118"/>
         <source>Non-recoverable error, audio output device not usable at this time.</source>
-        <translation type="unfinished"></translation>
+        <translation>ناقابل بحالی خرابی، آڈیو آؤٹ پٹ ڈیوائس اس وقت قابل استعمال نہیں۔</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="164"/>
         <source>Requested output audio format is not valid.</source>
-        <translation type="unfinished"></translation>
+        <translation>مطلوبہ آؤٹ پٹ آڈیو فارمیٹ درست نہیں۔</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="168"/>
         <source>Requested output audio format is not supported on device.</source>
-        <translation type="unfinished"></translation>
+        <translation>مطلوبہ آؤٹ پٹ آڈیو فارمیٹ ڈیوائس پر سپورٹ نہیں ہوتا۔</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="208"/>
         <source>No audio output device configured.</source>
-        <translation type="unfinished"></translation>
+        <translation>کوئی آڈیو آؤٹ پٹ ڈیوائس کنفیگر نہیں کی گئی۔</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="377"/>
         <source>No audio output stream is active.</source>
-        <translation type="unfinished"></translation>
+        <translation>کوئی آڈیو آؤٹ پٹ اسٹریم فعال نہیں۔</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="424"/>
         <source>Idle</source>
-        <translation type="unfinished"></translation>
+        <translation>فارغ</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="430"/>
         <source>Sending</source>
-        <translation type="unfinished"></translation>
+        <translation>بھیجا جا رہا ہے</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="436"/>
         <source>Suspended</source>
-        <translation type="unfinished"></translation>
+        <translation>معطل</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="441"/>
         <source>Interrupted</source>
-        <translation type="unfinished"></translation>
+        <translation>منقطع</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="451"/>
         <source>Error</source>
-        <translation type="unfinished"></translation>
+        <translation>خرابی</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="455"/>
         <source>Stopped</source>
-        <translation type="unfinished"></translation>
+        <translation>رکا ہوا</translation>
     </message>
 </context>
 <context>
@@ -18362,22 +18656,22 @@ Error(%2): %3</source>
     <message>
         <location filename="../Configuration.cpp" line="618"/>
         <source>Add Station</source>
-        <translation type="unfinished"></translation>
+        <translation>اسٹیشن شامل کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="623"/>
         <source>&amp;Band:</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ(&amp;B):</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="624"/>
         <source>&amp;Offset (MHz):</source>
-        <translation type="unfinished"></translation>
+        <translation>آفسیٹ (MHz)(&amp;O):</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="625"/>
         <source>&amp;Antenna:</source>
-        <translation type="unfinished"></translation>
+        <translation>اینٹینا(&amp;A):</translation>
     </message>
 </context>
 <context>
@@ -18385,7 +18679,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../models/StationList.cpp" line="347"/>
         <source>Band name</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ کا نام</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="374"/>
@@ -18404,27 +18698,27 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../models/StationList.cpp" line="402"/>
         <source>Transverter offset in transmission, when different from reception (used with Split Operation Rig or Fake It). Equal to the RX offset = same as RX.</source>
-        <translation type="unfinished"></translation>
+        <translation>ٹرانسمیشن میں ٹرانسورٹر آفسیٹ، جب وصولی سے مختلف ہو (Split Operation Rig یا Fake It کے ساتھ استعمال ہوتا ہے)۔ RX آفسیٹ کے برابر = RX جیسا۔</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="428"/>
         <source>Antenna description</source>
-        <translation type="unfinished"></translation>
+        <translation>اینٹینا کی تفصیل</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="450"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="451"/>
         <source>Offset</source>
-        <translation type="unfinished"></translation>
+        <translation>آفسیٹ</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="452"/>
         <source>Antenna Description</source>
-        <translation type="unfinished"></translation>
+        <translation>اینٹینا کی تفصیل</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="453"/>
@@ -18507,17 +18801,17 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="178"/>
         <source>Add</source>
-        <translation type="unfinished"></translation>
+        <translation>شامل کریں</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="178"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="178"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>موڈ</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="178"/>
@@ -18532,7 +18826,7 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="179"/>
         <source>Description</source>
-        <translation type="unfinished"></translation>
+        <translation>تفصیل</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="179"/>
@@ -18552,7 +18846,7 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="231"/>
         <source> MHz</source>
-        <translation type="unfinished"></translation>
+        <translation> MHz</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="233"/>
@@ -18580,132 +18874,132 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="180"/>
         <source>ConnectionRefused</source>
-        <translation type="unfinished"></translation>
+        <translation>کنکشن مسترد</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="181"/>
         <source>RemoteHostClosed</source>
-        <translation type="unfinished"></translation>
+        <translation>ریموٹ ہوسٹ نے بند کر دیا</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="182"/>
         <source>HostNotFound</source>
-        <translation type="unfinished"></translation>
+        <translation>ہوسٹ نہیں ملا</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="183"/>
         <source>SocketAccess</source>
-        <translation type="unfinished"></translation>
+        <translation>ساکٹ تک رسائی</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="184"/>
         <source>SocketResource</source>
-        <translation type="unfinished"></translation>
+        <translation>ساکٹ وسائل</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="185"/>
         <source>SocketTimeout</source>
-        <translation type="unfinished"></translation>
+        <translation>ساکٹ کا وقت ختم</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="186"/>
         <source>DatagramTooLarge</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈیٹاگرام بہت بڑا ہے</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="187"/>
         <source>Network</source>
-        <translation type="unfinished"></translation>
+        <translation>نیٹ ورک</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="188"/>
         <source>AddressInUse</source>
-        <translation type="unfinished"></translation>
+        <translation>ایڈریس استعمال میں ہے</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="189"/>
         <source>SocketAddressNotAvailable</source>
-        <translation type="unfinished"></translation>
+        <translation>ساکٹ ایڈریس دستیاب نہیں</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="190"/>
         <source>UnsupportedSocketOperation</source>
-        <translation type="unfinished"></translation>
+        <translation>ساکٹ عمل غیر معاون</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="191"/>
         <source>UnfinishedSocketOperation</source>
-        <translation type="unfinished"></translation>
+        <translation>ساکٹ عمل نامکمل</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="192"/>
         <source>ProxyAuthenticationRequired</source>
-        <translation type="unfinished"></translation>
+        <translation>پراکسی تصدیق درکار</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="193"/>
         <source>SslHandshakeFailed</source>
-        <translation type="unfinished"></translation>
+        <translation>SSL ہینڈ شیک ناکام</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="194"/>
         <source>ProxyConnectionRefused</source>
-        <translation type="unfinished"></translation>
+        <translation>پراکسی کنکشن مسترد</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="195"/>
         <source>ProxyConnectionClosed</source>
-        <translation type="unfinished"></translation>
+        <translation>پراکسی کنکشن بند ہو گیا</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="196"/>
         <source>ProxyConnectionTimeout</source>
-        <translation type="unfinished"></translation>
+        <translation>پراکسی کنکشن کا وقت ختم</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="197"/>
         <source>ProxyNotFound</source>
-        <translation type="unfinished"></translation>
+        <translation>پراکسی نہیں ملی</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="198"/>
         <source>ProxyProtocol</source>
-        <translation type="unfinished"></translation>
+        <translation>پراکسی پروٹوکول</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="199"/>
         <source>Operation</source>
-        <translation type="unfinished"></translation>
+        <translation>عمل</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="200"/>
         <source>SslInternal</source>
-        <translation type="unfinished"></translation>
+        <translation>SSL اندرونی</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="201"/>
         <source>SslInvalidUserData</source>
-        <translation type="unfinished"></translation>
+        <translation>SSL صارف ڈیٹا غلط</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="202"/>
         <source>Temporary</source>
-        <translation type="unfinished"></translation>
+        <translation>عارضی</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="203"/>
         <source>UnknownSocket</source>
-        <translation type="unfinished"></translation>
+        <translation>نامعلوم ساکٹ</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="374"/>
         <source>UnknownSocketError</source>
-        <translation type="unfinished"></translation>
+        <translation>ساکٹ کی نامعلوم خرابی</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="382"/>
         <source>TCI websocket error: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI websocket خرابی: %1</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="562"/>
@@ -18715,35 +19009,35 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="566"/>
         <source>TCI SDR could not be switched on</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI SDR آن نہیں ہو سکا</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="567"/>
         <source>TCI SDR is not switched on</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI SDR آن نہیں ہے</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="575"/>
         <source>TCI RX2 could not be enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI RX2 فعال نہیں ہو سکا</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="583"/>
         <source>TCI Audio could not be switched on</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI آڈیو آن نہیں ہو سکا</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="606"/>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1794"/>
         <source>TCI could not be opened</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI نہیں کھل سکا</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="831"/>
         <location filename="../Transceiver/TCITransceiver.cpp" line="838"/>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1899"/>
         <source>TCI sent an invalid VFO frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI نے غلط VFO فریکوئنسی بھیجی</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1568"/>
@@ -18753,7 +19047,7 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1575"/>
         <source>TCI: not connected to the TCI server (ExpertSDR/Thetis): check the address and that TCI is enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI: TCI سرور (ExpertSDR/Thetis) سے جڑا نہیں: ایڈریس جانچیں اور یہ کہ TCI فعال ہے</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1576"/>
@@ -18769,17 +19063,17 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1606"/>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1608"/>
         <source>TCI failed to set ptt</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI، PTT سیٹ کرنے میں ناکام</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1616"/>
         <source>TCI should use PTT via CAT</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI کو PTT بذریعہ CAT استعمال کرنا چاہیے</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1654"/>
         <source>TCI failed set rxfreq</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI، rxfreq سیٹ کرنے میں ناکام</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1726"/>
@@ -18799,17 +19093,17 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1959"/>
         <source>TCI modulator not Idle</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI ماڈیولیٹر فارغ نہیں</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="2011"/>
         <source>TCI source commitment; playout evidence is protocol-send dead reckoning, not DAC confirmation</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI ماخذ کی وابستگی؛ پلے آؤٹ کا ثبوت پروٹوکول بھیجنے کا اندازہ ہے، DAC کی تصدیق نہیں</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="2081"/>
         <source>TCI WebSocket send progress; no radio DAC or RF playback confirmation</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI WebSocket بھیجنے کی پیش رفت؛ ریڈیو DAC یا RF پلے بیک کی تصدیق نہیں</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="2433"/>
@@ -18822,7 +19116,7 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../Transceiver/TransceiverBase.cpp" line="14"/>
         <source>Unexpected rig error</source>
-        <translation type="unfinished"></translation>
+        <translation>رگ کی غیر متوقع خرابی</translation>
     </message>
 </context>
 <context>
@@ -18835,12 +19129,12 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="47"/>
         <source>Unexpected modal window: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>غیر متوقع موڈل کھڑکی: %1</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="51"/>
         <source>Decoder backend failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈی کوڈر بیک اینڈ ناکام: %1</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="62"/>
@@ -18993,231 +19287,231 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../widgets/widegraph.ui" line="14"/>
         <source>Dialog</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈائیلاگ</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="74"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Controls&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;کنٹرولز&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="140"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Frequency at left edge of waterfall&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;واٹرفال کے بائیں کنارے کی فریکوئنسی&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="143"/>
         <source> Hz</source>
-        <translation type="unfinished"></translation>
+        <translation> Hz</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="146"/>
         <source>Start </source>
-        <translation type="unfinished"></translation>
+        <translation>آغاز </translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="159"/>
         <source>Number of FFTs averaged (controls waterfall scrolling rate)</source>
-        <translation type="unfinished"></translation>
+        <translation>اوسط کیے گئے FFTs کی تعداد (واٹرفال کے اسکرول کی رفتار کنٹرول کرتی ہے)</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="162"/>
         <source>N Avg </source>
-        <translation type="unfinished"></translation>
+        <translation>N اوسط </translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="207"/>
         <source>Compression factor for frequency scale</source>
-        <translation type="unfinished"></translation>
+        <translation>فریکوئنسی اسکیل کا کمپریشن فیکٹر</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="213"/>
         <source>Bins/Pixel  </source>
-        <translation type="unfinished"></translation>
+        <translation>بنز/پکسل  </translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="238"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Decode JT9 only above this frequency&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;JT9 صرف اس فریکوئنسی سے اوپر ڈی کوڈ کریں&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="241"/>
         <source>  Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>  Hz</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="244"/>
         <source>Split  </source>
-        <translation type="unfinished"></translation>
+        <translation>تقسیم  </translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="262"/>
         <location filename="../widgets/widegraph.ui" line="272"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Position of time stamp above each interval line&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ہر وقفے کی لائن کے اوپر ٹائم اسٹیمپ کی جگہ&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="265"/>
         <source>Time stamp </source>
-        <translation type="unfinished"></translation>
+        <translation>ٹائم اسٹیمپ </translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="275"/>
         <location filename="../widgets/widegraph.ui" line="279"/>
         <source>Off</source>
-        <translation type="unfinished"></translation>
+        <translation>بند</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="284"/>
         <source>Left</source>
-        <translation type="unfinished"></translation>
+        <translation>بائیں</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="289"/>
         <source>Right</source>
-        <translation type="unfinished"></translation>
+        <translation>دائیں</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="308"/>
         <source> Palette </source>
-        <translation type="unfinished"></translation>
+        <translation> پیلیٹ </translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="324"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enter definition for a new color palette.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;نئے رنگ پیلیٹ کی تعریف درج کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="327"/>
         <source>Adjust...</source>
-        <translation type="unfinished"></translation>
+        <translation>ایڈجسٹ کریں...</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="339"/>
         <source>Select waterfall palette</source>
-        <translation type="unfinished"></translation>
+        <translation>واٹرفال پیلیٹ منتخب کریں</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="372"/>
         <source>Bars</source>
-        <translation type="unfinished"></translation>
+        <translation>بارز</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="385"/>
         <source>Freq</source>
-        <translation type="unfinished"></translation>
+        <translation>فریکوئنسی</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="401"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Flatten spectral baseline over the full displayed interval.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;پورے دکھائے گئے وقفے پر اسپیکٹرل بیس لائن کو ہموار کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="404"/>
         <source>Flatten</source>
-        <translation type="unfinished"></translation>
+        <translation>ہموار کریں</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="411"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Apply a saved reference spectrum to flatten the received passband. Available after a reference spectrum has been measured.  (Not yet fully implemented.)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;موصولہ پاس بینڈ کو ہموار کرنے کے لیے محفوظ کردہ ریفرنس اسپیکٹرم لاگو کریں۔ ریفرنس اسپیکٹرم ناپنے کے بعد دستیاب ہے۔  (ابھی مکمل طور پر نافذ نہیں۔)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="414"/>
         <source>Ref Spec</source>
-        <translation type="unfinished"></translation>
+        <translation>Ref Spec</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="423"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select data for spectral display&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;اسپیکٹرل ڈسپلے کے لیے ڈیٹا منتخب کریں&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="430"/>
         <source>Current</source>
-        <translation type="unfinished"></translation>
+        <translation>موجودہ</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="435"/>
         <source>Cumulative</source>
-        <translation type="unfinished"></translation>
+        <translation>مجموعی</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="440"/>
         <source>Linear Avg</source>
-        <translation type="unfinished"></translation>
+        <translation>لکیری اوسط</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="445"/>
         <source>Reference</source>
-        <translation type="unfinished"></translation>
+        <translation>ریفرنس</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="450"/>
         <source>Q65_Sync</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65_Sync</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="455"/>
         <source>Total power (dB)</source>
-        <translation type="unfinished"></translation>
+        <translation>کل پاور (dB)</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="488"/>
         <source>Waterfall gain</source>
-        <translation type="unfinished"></translation>
+        <translation>واٹرفال گین</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="525"/>
         <source>Spectrum gain</source>
-        <translation type="unfinished"></translation>
+        <translation>اسپیکٹرم گین</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="569"/>
         <source>Waterfall zero</source>
-        <translation type="unfinished"></translation>
+        <translation>واٹرفال زیرو</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="606"/>
         <source>Spectrum zero</source>
-        <translation type="unfinished"></translation>
+        <translation>اسپیکٹرم زیرو</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="638"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Set fractional size of spectrum in this window.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;اس کھڑکی میں اسپیکٹرم کا جزوی سائز سیٹ کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="644"/>
         <source> %</source>
-        <translation type="unfinished"></translation>
+        <translation> %</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="647"/>
         <source>Spec </source>
-        <translation type="unfinished"></translation>
+        <translation>اسپیکٹرم </translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="666"/>
         <source>Smoothing of Linear Average spectrum</source>
-        <translation type="unfinished"></translation>
+        <translation>لکیری اوسط اسپیکٹرم کی ہمواری</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="675"/>
         <source>Smooth  </source>
-        <translation type="unfinished"></translation>
+        <translation>ہمواری  </translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="36"/>
         <location filename="../widgets/widegraph.cpp" line="189"/>
         <location filename="../widgets/widegraph.cpp" line="191"/>
         <source>User Defined</source>
-        <translation type="unfinished"></translation>
+        <translation>صارف کی طے کردہ</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="57"/>
         <source>Click: RX frequency&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;Right-click: TX DF&lt;/b&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Ctrl+click: RX and TX&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Double-click: decode there (Deep)&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;MSK144/MS: DF tolerance at maximum, centred at mid band</source>
-        <translation type="unfinished"></translation>
+        <translation>کلک: RX فریکوئنسی&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;دائیں کلک: TX DF&lt;/b&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Ctrl+کلک: RX اور TX&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;ڈبل کلک: وہاں ڈی کوڈ کریں (Deep)&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;MSK144/MS: DF ٹالرنس زیادہ سے زیادہ، بینڈ کے وسط پر مرکوز</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="73"/>
@@ -19248,18 +19542,18 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../widgets/widegraph.cpp" line="212"/>
         <source>Gain</source>
-        <translation type="unfinished"></translation>
+        <translation>گین</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="212"/>
         <source>Zero</source>
-        <translation type="unfinished"></translation>
+        <translation>زیرو</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="586"/>
         <location filename="../widgets/widegraph.cpp" line="653"/>
         <source>Read Palette</source>
-        <translation type="unfinished"></translation>
+        <translation>پیلیٹ پڑھیں</translation>
     </message>
 </context>
 <context>
@@ -19412,12 +19706,12 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1523"/>
         <source>History loaded with warnings: %1 warnings; %2 contacts skipped; %3 partially imported; %4 unique worked-before entries.</source>
-        <translation type="unfinished"></translation>
+        <translation>ہسٹری انتباہات کے ساتھ لوڈ ہوئی: %1 انتباہات؛ %2 رابطے چھوڑے گئے؛ %3 جزوی طور پر درآمد ہوئے؛ پہلے رابطے کے %4 منفرد اندراجات۔</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1528"/>
         <source>Incomplete history: %1 unique worked-before entries; %2 of %3 files loaded completely; %4 incomplete; %5 failed.</source>
-        <translation type="unfinished"></translation>
+        <translation>نامکمل ہسٹری: پہلے رابطے کے %1 منفرد اندراجات؛ %3 میں سے %2 فائلیں مکمل لوڈ ہوئیں؛ %4 نامکمل؛ %5 ناکام۔</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1533"/>
@@ -19451,62 +19745,62 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../Configuration.ui" line="20"/>
         <source>Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>ترتیبات</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="30"/>
         <source>Genera&amp;l</source>
-        <translation type="unfinished"></translation>
+        <translation>عمومی(&amp;L)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="33"/>
         <source>General station details and settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>اسٹیشن کی عمومی تفصیلات اور ترتیبات۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="39"/>
         <source>Station Details</source>
-        <translation type="unfinished"></translation>
+        <translation>اسٹیشن کی تفصیلات</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="49"/>
         <source>My C&amp;all:</source>
-        <translation type="unfinished"></translation>
+        <translation>میری کال(&amp;A):</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="59"/>
         <source>Station callsign.</source>
-        <translation type="unfinished"></translation>
+        <translation>اسٹیشن کا کال سائن۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="70"/>
         <source>M&amp;y Grid:</source>
-        <translation type="unfinished"></translation>
+        <translation>میرا گرڈ(&amp;Y):</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="82"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maidenhead locator, preferably 6 characters.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maidenhead لوکیٹر، ترجیحاً 6 حروف۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="89"/>
         <source>Check to allow grid changes from external programs</source>
-        <translation type="unfinished"></translation>
+        <translation>بیرونی پروگراموں سے گرڈ تبدیلیوں کی اجازت دینے کے لیے منتخب کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="92"/>
         <source>AutoGrid</source>
-        <translation type="unfinished"></translation>
+        <translation>AutoGrid</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="105"/>
         <source>IARU Region:</source>
-        <translation type="unfinished"></translation>
+        <translation>IARU علاقہ:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="115"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select your IARU region.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;اپنا IARU علاقہ منتخب کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="125"/>
@@ -19531,32 +19825,32 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../Configuration.ui" line="137"/>
         <source>Message generation for type 2 compound callsign holders:</source>
-        <translation type="unfinished"></translation>
+        <translation>ٹائپ 2 مرکب کال سائن رکھنے والوں کے لیے پیغام سازی:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="153"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Type 2 compound callsigns are those with prefixes or suffixes not included in the allowed shortlist (See Help-&amp;gt;Add-on prefixes and suffixes).&lt;/p&gt;&lt;p&gt;This option determines which generated messages should contain your full type 2 compound call sign rather than your base callsign. It only applies if you have a type 2 compound callsign.&lt;/p&gt;&lt;p&gt;This option controls the way the messages that are used to answer CQ calls are generated. Generated messages 6 (CQ) and 5 (73) will always contain your full callsign. The JT65 and JT9 protocols allow for some standard messages with your full call at the expense of another piece of information such as the DX call or your locator.&lt;/p&gt;&lt;p&gt;Choosing message 1 omits the DX callsign which may be an issue when replying to CQ calls. Choosing message 3 also omits the DX callsign and many versions of this and other software will not extract the report. Choosing neither means that your full callsign only goes in your message 5 (73) so your QSO partner may log the wrong callsign.&lt;/p&gt;&lt;p&gt;None of these options are perfect, message 3 is usually best but be aware your QSO partner may not log the report you send them.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ٹائپ 2 مرکب کال سائنز وہ ہیں جن کے پریفکس یا سفکس اجازت یافتہ مختصر فہرست میں شامل نہیں (Help-&amp;gt;Add-on prefixes and suffixes دیکھیں)۔&lt;/p&gt;&lt;p&gt;یہ آپشن طے کرتا ہے کہ کن بنائے گئے پیغامات میں آپ کے بنیادی کال سائن کے بجائے آپ کا پورا ٹائپ 2 مرکب کال سائن ہونا چاہیے۔ یہ صرف تب لاگو ہوتا ہے جب آپ کا کال سائن ٹائپ 2 مرکب ہو۔&lt;/p&gt;&lt;p&gt;یہ آپشن کنٹرول کرتا ہے کہ CQ کالز کا جواب دینے والے پیغامات کیسے بنائے جائیں۔ بنائے گئے پیغامات 6 (CQ) اور 5 (73) میں ہمیشہ آپ کا پورا کال سائن ہوگا۔ JT65 اور JT9 پروٹوکولز کچھ معیاری پیغامات میں آپ کی پوری کال کی اجازت دیتے ہیں، کسی دوسری معلومات جیسے DX کال یا آپ کے لوکیٹر کی قیمت پر۔&lt;/p&gt;&lt;p&gt;پیغام 1 منتخب کرنے سے DX کال سائن نکل جاتا ہے جو CQ کالز کا جواب دیتے وقت مسئلہ ہو سکتا ہے۔ پیغام 3 منتخب کرنے سے بھی DX کال سائن نکل جاتا ہے اور اس اور دوسرے سافٹ ویئر کے کئی ورژنز رپورٹ نہیں نکالیں گے۔ کوئی بھی منتخب نہ کرنے کا مطلب ہے کہ آپ کا پورا کال سائن صرف آپ کے پیغام 5 (73) میں جاتا ہے، اس لیے آپ کا QSO پارٹنر غلط کال سائن لاگ کر سکتا ہے۔&lt;/p&gt;&lt;p&gt;ان میں سے کوئی آپشن کامل نہیں، پیغام 3 عام طور پر بہترین ہے لیکن آگاہ رہیں کہ آپ کا QSO پارٹنر شاید آپ کی بھیجی ہوئی رپورٹ لاگ نہ کرے۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="160"/>
         <source>Full call in Tx1</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx1 میں پوری کال</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="165"/>
         <source>Full call in Tx3</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx3 میں پوری کال</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="170"/>
         <source>Full call in Tx5 only</source>
-        <translation type="unfinished"></translation>
+        <translation>پوری کال صرف Tx5 میں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="190"/>
         <source>Display</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈسپلے</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="196"/>
@@ -19576,7 +19870,7 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../Configuration.ui" line="218"/>
         <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
-        <translation type="unfinished"></translation>
+        <translation>تبدیلیاں WSJT-X دوبارہ شروع کرنے کے بعد مؤثر ہوں گی۔ اس انسٹینس میں تمام اسٹیشن کنفیگریشنز میں مشترک۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="231"/>
@@ -19586,142 +19880,142 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../Configuration.ui" line="241"/>
         <source>Show if decoded stations are new DXCC entities or worked before.</source>
-        <translation type="unfinished"></translation>
+        <translation>دکھائیں کہ آیا ڈی کوڈ شدہ اسٹیشنز نئی DXCC اینٹیٹیز ہیں یا ان سے پہلے رابطہ ہو چکا ہے۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="244"/>
         <source>Show &amp;DXCC, grid, and worked-before status    </source>
-        <translation type="unfinished"></translation>
+        <translation>DXCC، گرڈ اور پہلے رابطے کی حالت دکھائیں(&amp;D)    </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="254"/>
         <source>Include a separator line between periods in the band activity window.</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ کی سرگرمی کی کھڑکی میں پیریڈز کے درمیان الگ کرنے والی لائن شامل کریں۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="257"/>
         <source>&amp;Blank line between decoding periods</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈی کوڈنگ پیریڈز کے درمیان خالی لائن(&amp;B)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="264"/>
         <source>Set the font characteristics for the application.</source>
-        <translation type="unfinished"></translation>
+        <translation>ایپلیکیشن کے لیے فونٹ کی خصوصیات سیٹ کریں۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="267"/>
         <source>Font...</source>
-        <translation type="unfinished"></translation>
+        <translation>فونٹ...</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="274"/>
         <source>Highlight DX Grid in message</source>
-        <translation type="unfinished"></translation>
+        <translation>پیغام میں DX Grid نمایاں کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="281"/>
         <source>Show DXCC for all messages</source>
-        <translation type="unfinished"></translation>
+        <translation>تمام پیغامات کے لیے DXCC دکھائیں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="288"/>
         <source>Show distance to DX station in miles rather than kilometers.</source>
-        <translation type="unfinished"></translation>
+        <translation>DX اسٹیشن تک فاصلہ کلومیٹر کے بجائے میل میں دکھائیں۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="291"/>
         <source>Display dista&amp;nce in miles</source>
-        <translation type="unfinished"></translation>
+        <translation>فاصلہ میل میں دکھائیں(&amp;N)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="298"/>
         <source>Set the font characteristics for the Band Activity and Rx Frequency areas.</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ کی سرگرمی اور Rx فریکوئنسی حصوں کے لیے فونٹ کی خصوصیات سیٹ کریں۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="301"/>
         <source>Decoded Text Font...</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈی کوڈ شدہ متن کا فونٹ...</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="308"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to have decodes for a new period start at the top of the Band Activity window and not scroll off the top when the window is full.&lt;/p&gt;&lt;p&gt;This is to aid selecting decodes to double-click while decoding is still in progress. Use the Band Activity vertical scroll bar to reveal decodes past the bottom of the window.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;منتخب کریں تاکہ نئے پیریڈ کے ڈی کوڈز بینڈ کی سرگرمی کی کھڑکی کے اوپر سے شروع ہوں اور کھڑکی بھر جانے پر اوپر سے باہر نہ کھسکیں۔&lt;/p&gt;&lt;p&gt;یہ ڈی کوڈنگ جاری رہتے ہوئے ڈبل کلک کے لیے ڈی کوڈز منتخب کرنے میں مدد کے لیے ہے۔ کھڑکی کے نیچے سے آگے کے ڈی کوڈز دیکھنے کے لیے بینڈ کی سرگرمی کی عمودی اسکرول بار استعمال کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="311"/>
         <source>Start new period decodes at top</source>
-        <translation type="unfinished"></translation>
+        <translation>نئے پیریڈ کے ڈی کوڈز اوپر سے شروع کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="318"/>
         <source>Show the separator line between periods with time stamp of the decode period.</source>
-        <translation type="unfinished"></translation>
+        <translation>پیریڈز کے درمیان الگ کرنے والی لائن ڈی کوڈ پیریڈ کے ٹائم اسٹیمپ کے ساتھ دکھائیں۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="321"/>
         <source>Show blank line with time stamp</source>
-        <translation type="unfinished"></translation>
+        <translation>ٹائم اسٹیمپ کے ساتھ خالی لائن دکھائیں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="328"/>
         <source>Show principal prefix instead of country name        </source>
-        <translation type="unfinished"></translation>
+        <translation>ملک کے نام کے بجائے مرکزی پریفکس دکھائیں        </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="335"/>
         <source>Show outgoing transmitted messages in the Rx frequency window.</source>
-        <translation type="unfinished"></translation>
+        <translation>باہر جانے والے ٹرانسمٹ شدہ پیغامات Rx فریکوئنسی کھڑکی میں دکھائیں۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="338"/>
         <source>&amp;Tx messages to Rx frequency window</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx پیغامات Rx فریکوئنسی کھڑکی میں(&amp;T)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="345"/>
         <source>Highlight DX Call in message</source>
-        <translation type="unfinished"></translation>
+        <translation>پیغام میں DX Call نمایاں کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="362"/>
         <source>Behavior</source>
-        <translation type="unfinished"></translation>
+        <translation>رویہ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="368"/>
         <source>Don&apos;t start decoding until the monitor button is clicked.</source>
-        <translation type="unfinished"></translation>
+        <translation>مانیٹر بٹن پر کلک ہونے تک ڈی کوڈنگ شروع نہ کریں۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="371"/>
         <source>Mon&amp;itor off at startup</source>
-        <translation type="unfinished"></translation>
+        <translation>آغاز پر مانیٹر بند(&amp;I)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="381"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this if you wish to automatically return to the last monitored frequency when monitor is enabled, leave it unchecked if you wish to have the current rig frequency maintained.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;اگر آپ چاہتے ہیں کہ مانیٹر فعال ہونے پر خودکار طور پر آخری مانیٹر کی گئی فریکوئنسی پر واپس جائیں تو اسے منتخب کریں، اگر آپ رگ کی موجودہ فریکوئنسی برقرار رکھنا چاہتے ہیں تو غیر منتخب رہنے دیں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="384"/>
         <source>Monitor returns to last used frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>مانیٹر آخری استعمال شدہ فریکوئنسی پر واپس جاتا ہے</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="391"/>
         <source>Enable VHF and submode features</source>
-        <translation type="unfinished"></translation>
+        <translation>VHF اور ذیلی موڈ کی خصوصیات فعال کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="398"/>
         <source>Alternate F1-F6 bindings</source>
-        <translation type="unfinished"></translation>
+        <translation>F1-F6 کی متبادل ترتیب</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="406"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you double-click a decode, copy the clicked call to the clipboard, also when the double-click only puts it in the Multi Answer or Hunt queue. Automatic selections (Multi Answer, Hunt, auto-sequence) never copy.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;جب آپ کسی ڈی کوڈ پر ڈبل کلک کریں تو کلک کی گئی کال کلپ بورڈ پر کاپی کریں، تب بھی جب ڈبل کلک اسے صرف Multi Answer یا Hunt قطار میں ڈالتا ہے۔ خودکار انتخاب (Multi Answer، Hunt، auto-sequence) کبھی کاپی نہیں کرتے۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="409"/>
@@ -19731,143 +20025,144 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../Configuration.ui" line="416"/>
         <source>Automatic transmission mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>خودکار ٹرانسمیشن موڈ۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="419"/>
         <source>Doubl&amp;e-click on call sets Tx enable</source>
-        <translation type="unfinished"></translation>
+        <translation>کال پر ڈبل کلک سے Tx فعال ہوتا ہے(&amp;E)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="426"/>
         <source>Turns off automatic transmissions after sending a 73 or any other free
 text message.</source>
-        <translation type="unfinished"></translation>
+        <translation>73 یا کوئی دوسرا آزاد متن پیغام بھیجنے کے بعد خودکار
+ٹرانسمیشنز بند کر دیتا ہے۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="430"/>
         <source>Di&amp;sable Tx after sending 73</source>
-        <translation type="unfinished"></translation>
+        <translation>73 بھیجنے کے بعد Tx غیر فعال کریں(&amp;S)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="437"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Open the Astronomical Data window automatically when switching to Q65 or JT65 mode and Decode after EME delay is enabled, and close it when no longer needed.&lt;/p&gt;&lt;p&gt;Open the QSYMessage Creator automatically if the VHF Features are enabled and such QSY messages are applicable.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Q65 یا JT65 موڈ پر جانے پر اور Decode after EME delay فعال ہونے پر فلکیاتی ڈیٹا کی کھڑکی خودکار طور پر کھولیں، اور ضرورت نہ رہنے پر بند کریں۔&lt;/p&gt;&lt;p&gt;اگر VHF Features فعال ہوں اور ایسے QSY پیغامات قابل اطلاق ہوں تو QSYMessage Creator خودکار طور پر کھولیں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="440"/>
         <source>Auto-open/close Astronomical data window</source>
-        <translation type="unfinished"></translation>
+        <translation>فلکیاتی ڈیٹا کی کھڑکی خودکار کھولیں/بند کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="447"/>
         <source>Calling CQ forces Call 1st</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ کال کرنے سے Call 1st لازمی ہو جاتا ہے</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="454"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tx until 73 is received when in MSK144 or Q65 mode. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;MSK144 یا Q65 موڈ میں 73 موصول ہونے تک Tx کریں۔ &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="457"/>
         <source>MSK144/Q65: Tx until 73 is received</source>
-        <translation type="unfinished"></translation>
+        <translation>MSK144/Q65: 73 موصول ہونے تک Tx</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="464"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Allow kHz frequency offset entry without &apos;k&apos; suffix.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;'k' لاحقے کے بغیر kHz فریکوئنسی آفسیٹ درج کرنے کی اجازت دیں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="467"/>
         <source>kHz entry without k (restart required)</source>
-        <translation type="unfinished"></translation>
+        <translation>k کے بغیر kHz اندراج (دوبارہ آغاز درکار)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="474"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Allow automatic Doppler tracking and split/Fake It/XIT to correct the transmit frequency while transmitting, including corrections of tens of kHz on microwave bands.&lt;/p&gt;&lt;p&gt;This option does not allow nominal dial or band changes while transmitting or tuning. Leave it unchecked if your rig cannot accept frequency-setting CAT commands while transmitting; WSJT-X will then make one midpoint Doppler correction before transmission starts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ٹرانسمٹ کے دوران خودکار Doppler ٹریکنگ اور split/Fake It/XIT کو ٹرانسمٹ فریکوئنسی درست کرنے دیں، بشمول مائیکرو ویو بینڈز پر دسیوں kHz کی تصحیحات۔&lt;/p&gt;&lt;p&gt;یہ آپشن ٹرانسمٹ یا ٹیوننگ کے دوران معمول کی ڈائل یا بینڈ تبدیلی کی اجازت نہیں دیتا۔ اگر آپ کا رگ ٹرانسمٹ کے دوران فریکوئنسی سیٹ کرنے والی CAT کمانڈز قبول نہیں کر سکتا تو اسے غیر منتخب رہنے دیں؛ تب WSJT-X ٹرانسمیشن شروع ہونے سے پہلے درمیانی نقطے کی ایک Doppler تصحیح کرے گا۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="477"/>
         <source>Allow Tx-frequency corrections while transmitting</source>
-        <translation type="unfinished"></translation>
+        <translation>ٹرانسمٹ کے دوران Tx فریکوئنسی کی تصحیح کی اجازت دیں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="484"/>
         <source>Decode after EME delay</source>
-        <translation type="unfinished"></translation>
+        <translation>EME تاخیر کے بعد ڈی کوڈ کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="491"/>
         <source>Single decode</source>
-        <translation type="unfinished"></translation>
+        <translation>واحد ڈی کوڈ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="500"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Disable the Tune watchdog.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tune واچ ڈاگ غیر فعال کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="503"/>
         <source>Tune watchdog   </source>
-        <translation type="unfinished"></translation>
+        <translation>Tune واچ ڈاگ   </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="510"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of seconds before Tune is aborted&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tune منسوخ ہونے سے پہلے سیکنڈز کی تعداد&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="513"/>
         <source>Tune watchdog timeout</source>
-        <translation type="unfinished"></translation>
+        <translation>Tune واچ ڈاگ کا ٹائم آؤٹ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="516"/>
         <source> seconds</source>
-        <translation type="unfinished"></translation>
+        <translation> سیکنڈ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="545"/>
         <source>Tx watchdog: </source>
-        <translation type="unfinished"></translation>
+        <translation>Tx واچ ڈاگ: </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="555"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of minutes before unattended transmissions are aborted&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;بغیر نگرانی ٹرانسمیشنز منسوخ ہونے سے پہلے منٹوں کی تعداد&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="558"/>
         <source>Tx watchdog timeout</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx واچ ڈاگ کا ٹائم آؤٹ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="561"/>
         <source>Disabled</source>
-        <translation type="unfinished"></translation>
+        <translation>غیر فعال</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="564"/>
         <source> minutes</source>
-        <translation type="unfinished"></translation>
+        <translation> منٹ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="579"/>
         <source>Send a CW ID after every 73 or free text message.</source>
-        <translation type="unfinished"></translation>
+        <translation>ہر 73 یا آزاد متن پیغام کے بعد CW ID بھیجیں۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="582"/>
         <source>CW ID a&amp;fter 73</source>
-        <translation type="unfinished"></translation>
+        <translation>73 کے بعد CW ID(&amp;F)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="597"/>
         <source>ID Inter&amp;val:</source>
-        <translation type="unfinished"></translation>
+        <translation>ID وقفہ(&amp;V):</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="607"/>
@@ -19875,87 +20170,90 @@ text message.</source>
 This might be required under your countries licence regulations.
 It will not interfere with other users as it is always sent in the
 quiet period when decoding is done.</source>
-        <translation type="unfinished"></translation>
+        <translation>ہر چند منٹ بعد وقتاً فوقتاً CW ID بھیجیں۔
+آپ کے ملک کے لائسنس قواعد کے تحت یہ ضروری ہو سکتا ہے۔
+یہ دوسرے صارفین میں مداخلت نہیں کرے گا کیونکہ یہ ہمیشہ اس
+خاموش پیریڈ میں بھیجا جاتا ہے جب ڈی کوڈنگ مکمل ہو چکی ہو۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="613"/>
         <source>CW ID interval</source>
-        <translation type="unfinished"></translation>
+        <translation>CW ID کا وقفہ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="622"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Turn the progress bar red while transmitting.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ٹرانسمٹ کے دوران پروگریس بار کو سرخ کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="625"/>
         <source>Turn progress bar red while transmitting</source>
-        <translation type="unfinished"></translation>
+        <translation>ٹرانسمٹ کے دوران پروگریس بار سرخ کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="648"/>
         <source>Additional features</source>
-        <translation type="unfinished"></translation>
+        <translation>اضافی خصوصیات</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="654"/>
         <source>Set Rx frequency to Tx frequency after QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO کے بعد Rx فریکوئنسی کو Tx فریکوئنسی پر سیٹ کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="661"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If a station sends locator, calculate and show the distance in Band Activity pane.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;اگر کوئی اسٹیشن لوکیٹر بھیجے تو بینڈ کی سرگرمی کے پین میں فاصلہ حساب کر کے دکھائیں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="664"/>
         <source>Show distance in messages with grid</source>
-        <translation type="unfinished"></translation>
+        <translation>گرڈ والے پیغامات میں فاصلہ دکھائیں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="671"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Erase Band Activity and Rx frequency windows after band change.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;بینڈ بدلنے کے بعد بینڈ کی سرگرمی اور Rx فریکوئنسی کھڑکیاں مٹائیں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="674"/>
         <source>Erase decodes after band change</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ بدلنے کے بعد ڈی کوڈز مٹائیں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="681"/>
         <source>Clear DX Grid after QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO کے بعد DX Grid صاف کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="688"/>
         <source>Show U.S. States in messages with grid</source>
-        <translation type="unfinished"></translation>
+        <translation>گرڈ والے پیغامات میں امریکی ریاستیں دکھائیں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="695"/>
         <source>Map Grid locator to U.S. State</source>
-        <translation type="unfinished"></translation>
+        <translation>گرڈ لوکیٹر کو امریکی ریاست سے ملائیں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="702"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Align the text for DXCC, distance and azimuth.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DXCC، فاصلہ اور ایزیمتھ کا متن سیدھ میں کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="705"/>
         <source>Align DXCC/distance/azimuth</source>
-        <translation type="unfinished"></translation>
+        <translation>DXCC/فاصلہ/ایزیمتھ سیدھ میں کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="712"/>
         <source>Alternate Erase button behavior</source>
-        <translation type="unfinished"></translation>
+        <translation>Erase بٹن کا متبادل رویہ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="720"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;باہر نکلتے وقت DX Call اور DX Grid نہ رکھیں: اگلے آغاز پر یہ خالی ہوں گے۔ کنفیگریشن بدلنے سے پروگرام دوبارہ شروع ہوتا ہے، اس لیے تب بھی یہ خالی ہو جاتے ہیں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
@@ -19965,140 +20263,142 @@ quiet period when decoding is done.</source>
     <message>
         <location filename="../Configuration.ui" line="730"/>
         <source>Clear DX Call after QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO کے بعد DX Call صاف کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="737"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Increase or decrease the space between message text and DXCC.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;پیغام کے متن اور DXCC کے درمیان جگہ بڑھائیں یا گھٹائیں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="740"/>
         <source>DXCC alignment spacing</source>
-        <translation type="unfinished"></translation>
+        <translation>DXCC سیدھ کا وقفہ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="756"/>
         <source>Enable Wait features</source>
-        <translation type="unfinished"></translation>
+        <translation>Wait خصوصیات فعال کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="763"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If a station sends a valid Maidenhead locator, calculate and show the great-circle azimuth in Band Activity pane.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;اگر کوئی اسٹیشن درست Maidenhead لوکیٹر بھیجے تو بینڈ کی سرگرمی کے پین میں عظیم دائرے کا ایزیمتھ حساب کر کے دکھائیں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="766"/>
         <source>Show azimuth in messages with grid</source>
-        <translation type="unfinished"></translation>
+        <translation>گرڈ والے پیغامات میں ایزیمتھ دکھائیں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="773"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Increase or decrease the space between DXCC and distance/azimuth.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DXCC اور فاصلہ/ایزیمتھ کے درمیان جگہ بڑھائیں یا گھٹائیں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="776"/>
         <source>Distance and azimuth alignment spacing</source>
-        <translation type="unfinished"></translation>
+        <translation>فاصلہ اور ایزیمتھ کی سیدھ کا وقفہ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="789"/>
         <source>Less button coloring (restart required)</source>
-        <translation type="unfinished"></translation>
+        <translation>بٹنوں پر کم رنگ (دوبارہ آغاز درکار)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="813"/>
         <source>&amp;Radio</source>
-        <translation type="unfinished"></translation>
+        <translation>ریڈیو(&amp;R)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="816"/>
         <source>Radio interface configuration settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>ریڈیو انٹرفیس کنفیگریشن کی ترتیبات۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="835"/>
         <source>Split Operation</source>
-        <translation type="unfinished"></translation>
+        <translation>Split آپریشن</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="841"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use only VFO A for split operation (the program temporarily changes the QRG of your rig during transmission).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;split آپریشن کے لیے صرف VFO A استعمال کریں (پروگرام ٹرانسمیشن کے دوران آپ کے رگ کی QRG عارضی طور پر بدل دیتا ہے)۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="844"/>
         <source>Fake It</source>
-        <translation type="unfinished"></translation>
+        <translation>Fake It</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="857"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use VFO A+B for split operation (works with many rigs, but requires the use of both VFOs).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;split آپریشن کے لیے VFO A+B استعمال کریں (بہت سے رگز کے ساتھ کام کرتا ہے، لیکن دونوں VFOs کا استعمال درکار ہے)۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="860"/>
         <source>Rig</source>
-        <translation type="unfinished"></translation>
+        <translation>رگ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="870"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Don&apos;t use split (not recommended).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;split استعمال نہ کریں (تجویز نہیں کیا جاتا)۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="873"/>
         <location filename="../Configuration.ui" line="935"/>
         <source>None</source>
-        <translation type="unfinished"></translation>
+        <translation>کوئی نہیں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="905"/>
         <source>Modulation mode selected on radio.</source>
-        <translation type="unfinished"></translation>
+        <translation>ریڈیو پر منتخب ماڈیولیشن موڈ۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="908"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>موڈ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="914"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;USB is usually the correct modulation mode,&lt;/p&gt;&lt;p&gt;unless the radio has a special data or packet mode setting&lt;/p&gt;&lt;p&gt;for AFSK operation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;USB عام طور پر درست ماڈیولیشن موڈ ہے،&lt;/p&gt;&lt;p&gt;جب تک کہ ریڈیو میں AFSK آپریشن کے لیے&lt;/p&gt;&lt;p&gt;کوئی خاص ڈیٹا یا پیکٹ موڈ سیٹنگ نہ ہو۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="917"/>
         <source>US&amp;B</source>
-        <translation type="unfinished"></translation>
+        <translation>US&amp;B</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="930"/>
         <source>Don&apos;t allow the program to set the radio mode
 (not recommended but use if the wrong mode
 or bandwidth is selected).</source>
-        <translation type="unfinished"></translation>
+        <translation>پروگرام کو ریڈیو کا موڈ سیٹ کرنے کی اجازت نہ دیں
+(تجویز نہیں کیا جاتا لیکن اگر غلط موڈ
+یا بینڈوڈتھ منتخب ہو تو استعمال کریں)۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="945"/>
         <source>If this is available then it is usually the correct mode for this program.</source>
-        <translation type="unfinished"></translation>
+        <translation>اگر یہ دستیاب ہو تو عام طور پر اس پروگرام کے لیے یہی درست موڈ ہے۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="948"/>
         <source>Data/P&amp;kt</source>
-        <translation type="unfinished"></translation>
+        <translation>Data/Pkt(&amp;K)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="981"/>
         <source>Settings that control your CAT interface.</source>
-        <translation type="unfinished"></translation>
+        <translation>وہ ترتیبات جو آپ کے CAT انٹرفیس کو کنٹرول کرتی ہیں۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="984"/>
         <source>CAT Control</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT کنٹرول</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="995"/>
@@ -20107,170 +20407,172 @@ or bandwidth is selected).</source>
         <location filename="../Configuration.ui" line="2740"/>
         <location filename="../Configuration.ui" line="2903"/>
         <source>Port:</source>
-        <translation type="unfinished"></translation>
+        <translation>پورٹ:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1011"/>
         <source>Serial port used for CAT control.</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT کنٹرول کے لیے استعمال ہونے والا سیریل پورٹ۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1035"/>
         <location filename="../Configuration.ui" line="1038"/>
         <source>Serial Port Parameters</source>
-        <translation type="unfinished"></translation>
+        <translation>سیریل پورٹ کے پیرامیٹرز</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1049"/>
         <source>Baud Rate:</source>
-        <translation type="unfinished"></translation>
+        <translation>Baud ریٹ:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1065"/>
         <source>Serial port data rate which must match the setting of your radio.</source>
-        <translation type="unfinished"></translation>
+        <translation>سیریل پورٹ کی ڈیٹا ریٹ جو آپ کے ریڈیو کی ترتیب سے مطابقت رکھنی چاہیے۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1117"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of data bits used to communicate with your radio&apos;s CAT interface (usually eight).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;آپ کے ریڈیو کے CAT انٹرفیس سے رابطے کے لیے استعمال ہونے والے ڈیٹا بٹس کی تعداد (عام طور پر آٹھ)۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1120"/>
         <source>Data bits</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈیٹا بٹس</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1123"/>
         <source>Data Bits</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈیٹا بٹس</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1129"/>
         <source>D&amp;efault</source>
-        <translation type="unfinished"></translation>
+        <translation>طے شدہ(&amp;E)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1142"/>
         <source>Se&amp;ven</source>
-        <translation type="unfinished"></translation>
+        <translation>سات(&amp;V)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1155"/>
         <source>E&amp;ight</source>
-        <translation type="unfinished"></translation>
+        <translation>آٹھ(&amp;I)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1171"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of stop bits used when communicating with your radio&apos;s CAT interface&lt;/p&gt;&lt;p&gt;(consult you radio&apos;s manual for details).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;آپ کے ریڈیو کے CAT انٹرفیس سے رابطے میں استعمال ہونے والے اسٹاپ بٹس کی تعداد&lt;/p&gt;&lt;p&gt;(تفصیلات کے لیے اپنے ریڈیو کا مینوئل دیکھیں)۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1174"/>
         <source>Stop bits</source>
-        <translation type="unfinished"></translation>
+        <translation>اسٹاپ بٹس</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1177"/>
         <source>Stop Bits</source>
-        <translation type="unfinished"></translation>
+        <translation>اسٹاپ بٹس</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1183"/>
         <location filename="../Configuration.ui" line="1234"/>
         <source>Default</source>
-        <translation type="unfinished"></translation>
+        <translation>طے شدہ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1196"/>
         <source>On&amp;e</source>
-        <translation type="unfinished"></translation>
+        <translation>ایک(&amp;E)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1206"/>
         <source>T&amp;wo</source>
-        <translation type="unfinished"></translation>
+        <translation>دو(&amp;W)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1222"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Flow control protocol used between this computer and your radio&apos;s CAT interface (usually &amp;quot;None&amp;quot; but some require &amp;quot;Hardware&amp;quot;).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;اس کمپیوٹر اور آپ کے ریڈیو کے CAT انٹرفیس کے درمیان استعمال ہونے والا فلو کنٹرول پروٹوکول (عام طور پر &amp;quot;None&amp;quot;، لیکن کچھ کو &amp;quot;Hardware&amp;quot; درکار ہوتا ہے)۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1225"/>
         <location filename="../Configuration.ui" line="1228"/>
         <source>Handshake</source>
-        <translation type="unfinished"></translation>
+        <translation>ہینڈ شیک</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1247"/>
         <source>&amp;None</source>
-        <translation type="unfinished"></translation>
+        <translation>کوئی نہیں(&amp;N)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1260"/>
         <source>Software flow control (very rare on CAT interfaces).</source>
-        <translation type="unfinished"></translation>
+        <translation>سافٹ ویئر فلو کنٹرول (CAT انٹرفیسز پر بہت کم)۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1263"/>
         <source>XON/XOFF</source>
-        <translation type="unfinished"></translation>
+        <translation>XON/XOFF</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1273"/>
         <source>Flow control using the RTS and CTS RS-232 control lines
 not often used but some radios have it as an option and 
 a few, particularly some Kenwood rigs, require it).</source>
-        <translation type="unfinished"></translation>
+        <translation>RTS اور CTS RS-232 کنٹرول لائنوں کے ذریعے فلو کنٹرول
+زیادہ استعمال نہیں ہوتا لیکن کچھ ریڈیوز میں یہ آپشن ہوتا ہے اور 
+چند، خاص طور پر کچھ Kenwood رگز، کو یہ درکار ہوتا ہے)۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1278"/>
         <source>&amp;Hardware</source>
-        <translation type="unfinished"></translation>
+        <translation>ہارڈویئر(&amp;H)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1291"/>
         <source>Special control of CAT port control lines.</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT پورٹ کی کنٹرول لائنوں کا خاص کنٹرول۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1294"/>
         <location filename="../Configuration.ui" line="1297"/>
         <source>Force Control Lines</source>
-        <translation type="unfinished"></translation>
+        <translation>کنٹرول لائنیں لازمی کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1314"/>
         <location filename="../Configuration.ui" line="1357"/>
         <source>High</source>
-        <translation type="unfinished"></translation>
+        <translation>زیادہ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1319"/>
         <location filename="../Configuration.ui" line="1362"/>
         <source>Low</source>
-        <translation type="unfinished"></translation>
+        <translation>کم</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1327"/>
         <source>DTR:</source>
-        <translation type="unfinished"></translation>
+        <translation>DTR:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1341"/>
         <source>RTS:</source>
-        <translation type="unfinished"></translation>
+        <translation>RTS:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1392"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Attempt to connect to the radio with these settings.&lt;/p&gt;&lt;p&gt;The button will turn green if the connection is successful or red if there is a problem.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ان ترتیبات کے ساتھ ریڈیو سے جڑنے کی کوشش کریں۔&lt;/p&gt;&lt;p&gt;کنکشن کامیاب ہونے پر بٹن سبز ہو جائے گا اور کوئی مسئلہ ہونے پر سرخ۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1395"/>
         <source>Test CAT</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT ٹیسٹ کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1418"/>
@@ -20279,17 +20581,21 @@ Click again to deactivate. Normally no power should be
 output since there is no audio being generated at this time.
 Check that any Tx indication on your radio and/or your
 radio interface behave as expected.</source>
-        <translation type="unfinished"></translation>
+        <translation>ٹرانسمیٹر فعال کرنے کی کوشش کریں۔
+غیر فعال کرنے کے لیے دوبارہ کلک کریں۔ عام طور پر کوئی پاور
+نہیں نکلنی چاہیے کیونکہ اس وقت کوئی آڈیو نہیں بن رہا۔
+جانچیں کہ آپ کے ریڈیو اور/یا ریڈیو انٹرفیس پر Tx کا ہر اشارہ
+توقع کے مطابق کام کرتا ہے۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1436"/>
         <source>Test PTT</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT ٹیسٹ کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1483"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use a normally open footswitch wired to a serial port status line to switch between receive and transmit, as if clicking Tune but without sending a tone. Press to transmit, release to receive. Footswitch transmissions stop after 3 minutes.&lt;/p&gt;&lt;p&gt;Intended for manual CW EME with Doppler tracking: set Mode to None, put the rig in CW and turn its break-in off.&lt;/p&gt;&lt;p&gt;WSJT-X asserts DTR on this port, so the footswitch can connect DTR to the input pin, with a pull-down of about 10k to ground. Use a port that is not also used for CAT or PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;وصولی اور ٹرانسمٹ کے درمیان تبدیل کرنے کے لیے سیریل پورٹ کی اسٹیٹس لائن سے جڑا ایک عام طور پر کھلا فٹ سوئچ استعمال کریں، جیسے Tune پر کلک کرنا مگر ٹون بھیجے بغیر۔ ٹرانسمٹ کے لیے دبائیں، وصولی کے لیے چھوڑیں۔ فٹ سوئچ ٹرانسمیشنز 3 منٹ بعد رک جاتی ہیں۔&lt;/p&gt;&lt;p&gt;Doppler ٹریکنگ کے ساتھ دستی CW EME کے لیے: Mode کو None پر سیٹ کریں، رگ کو CW میں رکھیں اور اس کا break-in بند کریں۔&lt;/p&gt;&lt;p&gt;WSJT-X اس پورٹ پر DTR فعال کرتا ہے، اس لیے فٹ سوئچ DTR کو ان پٹ پن سے جوڑ سکتا ہے، تقریباً 10k کے pull-down کے ساتھ گراؤنڈ تک۔ ایسا پورٹ استعمال کریں جو CAT یا PTT کے لیے بھی استعمال نہ ہوتا ہو۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1486"/>
@@ -20319,192 +20625,196 @@ radio interface behave as expected.</source>
     <message>
         <location filename="../Configuration.ui" line="1554"/>
         <source>PTT Method</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT طریقہ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1560"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;No PTT activation, instead the radio&apos;s automatic VOX is used to key the transmitter.&lt;/p&gt;&lt;p&gt;Use this if you have no radio interface hardware.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;PTT فعال نہیں ہوتا، اس کے بجائے ٹرانسمیٹر کو کی کرنے کے لیے ریڈیو کا خودکار VOX استعمال ہوتا ہے۔&lt;/p&gt;&lt;p&gt;اگر آپ کے پاس ریڈیو انٹرفیس ہارڈویئر نہیں ہے تو یہ استعمال کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1563"/>
         <source>VO&amp;X</source>
-        <translation type="unfinished"></translation>
+        <translation>VO&amp;X</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1573"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use the RS-232 DTR control line to toggle your radio&apos;s PTT, requires hardware to interface the line.&lt;/p&gt;&lt;p&gt;Some commercial interface units also use this method.&lt;/p&gt;&lt;p&gt;The DTR control line of the CAT serial port may be used for this or a DTR control line on a different serial port may be used.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;اپنے ریڈیو کا PTT آن/آف کرنے کے لیے RS-232 DTR کنٹرول لائن استعمال کریں، لائن کو جوڑنے کے لیے ہارڈویئر درکار ہے۔&lt;/p&gt;&lt;p&gt;کچھ تجارتی انٹرفیس یونٹس بھی یہی طریقہ استعمال کرتے ہیں۔&lt;/p&gt;&lt;p&gt;اس کے لیے CAT سیریل پورٹ کی DTR کنٹرول لائن یا کسی دوسرے سیریل پورٹ کی DTR کنٹرول لائن استعمال کی جا سکتی ہے۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1576"/>
         <source>&amp;DTR</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;DTR</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1589"/>
         <source>Some radios support PTT via CAT commands,
 use this option if your radio supports it and you have no
 other hardware interface for PTT.</source>
-        <translation type="unfinished"></translation>
+        <translation>کچھ ریڈیو CAT کمانڈز کے ذریعے PTT سپورٹ کرتے ہیں،
+اگر آپ کا ریڈیو اسے سپورٹ کرتا ہے اور PTT کے لیے آپ کے پاس کوئی
+دوسرا ہارڈویئر انٹرفیس نہیں تو یہ آپشن استعمال کریں۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1594"/>
         <source>C&amp;AT</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT(&amp;A)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1604"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use the RS-232 RTS control line to toggle your radio&apos;s PTT, requires hardware to interface the line.&lt;/p&gt;&lt;p&gt;Some commercial interface units also use this method.&lt;/p&gt;&lt;p&gt;The RTS control line of the CAT serial port may be used for this or a RTS control line on a different serial port may be used. Note that this option is not available on the CAT serial port when hardware flow control is used.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;اپنے ریڈیو کا PTT آن/آف کرنے کے لیے RS-232 RTS کنٹرول لائن استعمال کریں، لائن کو جوڑنے کے لیے ہارڈویئر درکار ہے۔&lt;/p&gt;&lt;p&gt;کچھ تجارتی انٹرفیس یونٹس بھی یہی طریقہ استعمال کرتے ہیں۔&lt;/p&gt;&lt;p&gt;اس کے لیے CAT سیریل پورٹ کی RTS کنٹرول لائن یا کسی دوسرے سیریل پورٹ کی RTS کنٹرول لائن استعمال کی جا سکتی ہے۔ نوٹ کریں کہ ہارڈویئر فلو کنٹرول استعمال ہونے پر یہ آپشن CAT سیریل پورٹ پر دستیاب نہیں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1607"/>
         <source>R&amp;TS</source>
-        <translation type="unfinished"></translation>
+        <translation>R&amp;TS</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1638"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select the RS-232 serial port utilised for PTT control, this option is available when DTR or RTS is selected above as a transmit method.&lt;/p&gt;&lt;p&gt;This port can be the same one as the one used for CAT control.&lt;/p&gt;&lt;p&gt;For some interface types the special value CAT may be chosen, this is used for non-serial CAT interfaces that can control serial port control lines remotely (OmniRig for example).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;PTT کنٹرول کے لیے استعمال ہونے والا RS-232 سیریل پورٹ منتخب کریں، یہ آپشن تب دستیاب ہے جب اوپر ٹرانسمٹ طریقے کے طور پر DTR یا RTS منتخب ہو۔&lt;/p&gt;&lt;p&gt;یہ پورٹ وہی ہو سکتا ہے جو CAT کنٹرول کے لیے استعمال ہوتا ہے۔&lt;/p&gt;&lt;p&gt;کچھ انٹرفیس اقسام کے لیے خاص قدر CAT منتخب کی جا سکتی ہے، یہ غیر سیریل CAT انٹرفیسز کے لیے ہے جو سیریل پورٹ کی کنٹرول لائنوں کو دور سے کنٹرول کر سکتے ہیں (مثلاً OmniRig)۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1662"/>
         <location filename="../Configuration.ui" line="1694"/>
         <source>Update Hamlib</source>
-        <translation type="unfinished"></translation>
+        <translation>Hamlib اپ ڈیٹ کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1668"/>
         <source>32-bit</source>
-        <translation type="unfinished"></translation>
+        <translation>32-bit</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1675"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Revert the last Hamlib update. &lt;/p&gt;&lt;p&gt;Note: This function is only available on Windows.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;آخری Hamlib اپ ڈیٹ واپس لیں۔ &lt;/p&gt;&lt;p&gt;نوٹ: یہ فنکشن صرف Windows پر دستیاب ہے۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1678"/>
         <source>Revert Update</source>
-        <translation type="unfinished"></translation>
+        <translation>اپ ڈیٹ واپس لیں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1691"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Download the latest libhamlib-4.dll file from Hamlib SourceForge snapshots. &lt;/p&gt;&lt;p&gt;Note: This function is only available on Windows.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hamlib SourceForge snapshots سے تازہ ترین libhamlib-4.dll فائل ڈاؤن لوڈ کریں۔ &lt;/p&gt;&lt;p&gt;نوٹ: یہ فنکشن صرف Windows پر دستیاب ہے۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1703"/>
         <source>In use:</source>
-        <translation type="unfinished"></translation>
+        <translation>استعمال میں:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1723"/>
         <source>Backed up:</source>
-        <translation type="unfinished"></translation>
+        <translation>بیک اپ ہوا:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1739"/>
         <source>64-bit</source>
-        <translation type="unfinished"></translation>
+        <translation>64-bit</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1754"/>
         <source>Rig:</source>
-        <translation type="unfinished"></translation>
+        <translation>رگ:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1774"/>
         <source>Poll Interval:</source>
-        <translation type="unfinished"></translation>
+        <translation>پول وقفہ:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1784"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Interval to poll rig for status. Longer intervals will mean that changes to the rig will take longer to be detected.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;رگ سے حالت پوچھنے کا وقفہ۔ لمبے وقفوں کا مطلب ہے کہ رگ میں تبدیلیوں کا پتا لگنے میں زیادہ وقت لگے گا۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1787"/>
         <source> s</source>
-        <translation type="unfinished"></translation>
+        <translation> s</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1830"/>
         <source>Rig Data</source>
-        <translation type="unfinished"></translation>
+        <translation>رگ ڈیٹا</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1836"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Stop transmitting immediately when SWR exceeds 2.5.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SWR کے 2.5 سے بڑھنے پر فوراً ٹرانسمٹ روک دیں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1839"/>
         <source>Halt Tx when SWR &gt; 2.5</source>
-        <translation type="unfinished"></translation>
+        <translation>SWR &gt; 2.5 ہونے پر Tx روکیں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1859"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Read and display transmit PWR and SWR of your rig.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;اپنے رگ کی ٹرانسمٹ PWR اور SWR پڑھیں اور دکھائیں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1862"/>
         <source>Read and display PWR and SWR</source>
-        <translation type="unfinished"></translation>
+        <translation>PWR اور SWR پڑھیں اور دکھائیں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1885"/>
         <source>Some radios can select the audio input using a CAT command,
 this setting allows you to select which audio input will be used
 (if it is available then generally the Rear/Data option is best).</source>
-        <translation type="unfinished"></translation>
+        <translation>کچھ ریڈیو CAT کمانڈ کے ذریعے آڈیو ان پٹ منتخب کر سکتے ہیں،
+یہ ترتیب آپ کو منتخب کرنے دیتی ہے کہ کون سا آڈیو ان پٹ استعمال ہوگا
+(اگر دستیاب ہو تو عام طور پر Rear/Data آپشن بہترین ہے)۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1890"/>
         <source>Transmit Audio Source</source>
-        <translation type="unfinished"></translation>
+        <translation>ٹرانسمٹ آڈیو کا ماخذ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1896"/>
         <source>Rear&amp;/Data</source>
-        <translation type="unfinished"></translation>
+        <translation>پیچھے&amp;/ڈیٹا</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1906"/>
         <source>&amp;Front/Mic</source>
-        <translation type="unfinished"></translation>
+        <translation>سامنے/مائیک(&amp;F)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1923"/>
         <source>A&amp;udio</source>
-        <translation type="unfinished"></translation>
+        <translation>آڈیو(&amp;U)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1926"/>
         <source>Audio interface settings</source>
-        <translation type="unfinished"></translation>
+        <translation>آڈیو انٹرفیس کی ترتیبات</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1932"/>
         <source>Souncard</source>
-        <translation type="unfinished"></translation>
+        <translation>ساؤنڈ کارڈ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1935"/>
         <source>Soundcard</source>
-        <translation type="unfinished"></translation>
+        <translation>ساؤنڈ کارڈ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1941"/>
         <source>&amp;Input:</source>
-        <translation type="unfinished"></translation>
+        <translation>ان پٹ(&amp;I):</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1951"/>
         <source>Ou&amp;tput:</source>
-        <translation type="unfinished"></translation>
+        <translation>آؤٹ پٹ(&amp;T):</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1961"/>
@@ -20512,51 +20822,54 @@ this setting allows you to select which audio input will be used
 Unless you have multiple radios connected on different
 channels; then you will usually want to select mono or
 both here.</source>
-        <translation type="unfinished"></translation>
+        <translation>ٹرانسمیشن کے لیے استعمال ہونے والا آڈیو چینل منتخب کریں۔
+جب تک آپ کے مختلف چینلز پر کئی ریڈیو جڑے نہ ہوں،
+عام طور پر آپ یہاں مونو یا
+دونوں منتخب کرنا چاہیں گے۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1967"/>
         <source>Output audio channel</source>
-        <translation type="unfinished"></translation>
+        <translation>آؤٹ پٹ آڈیو چینل</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1971"/>
         <location filename="../Configuration.ui" line="2001"/>
         <source>Mono</source>
-        <translation type="unfinished"></translation>
+        <translation>مونو</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1976"/>
         <location filename="../Configuration.ui" line="2006"/>
         <source>Left</source>
-        <translation type="unfinished"></translation>
+        <translation>بائیں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1981"/>
         <location filename="../Configuration.ui" line="2011"/>
         <source>Right</source>
-        <translation type="unfinished"></translation>
+        <translation>دائیں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1986"/>
         <location filename="../Configuration.ui" line="2016"/>
         <source>Both</source>
-        <translation type="unfinished"></translation>
+        <translation>دونوں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1994"/>
         <source>Select the channel to use for receiving.</source>
-        <translation type="unfinished"></translation>
+        <translation>وصولی کے لیے استعمال ہونے والا چینل منتخب کریں۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1997"/>
         <source>Input audio channel</source>
-        <translation type="unfinished"></translation>
+        <translation>ان پٹ آڈیو چینل</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2030"/>
         <source>Select the audio CODEC to use for receiving.</source>
-        <translation type="unfinished"></translation>
+        <translation>وصولی کے لیے استعمال ہونے والا آڈیو CODEC منتخب کریں۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2043"/>
@@ -20565,22 +20878,26 @@ If this is your default device for system sounds then
 ensure that all system sounds are disabled otherwise
 you will broadcast any systems sounds generated during
 transmitting periods.</source>
-        <translation type="unfinished"></translation>
+        <translation>ٹرانسمٹ کے لیے استعمال ہونے والا آڈیو CODEC منتخب کریں۔
+اگر یہ سسٹم آوازوں کے لیے آپ کی طے شدہ ڈیوائس ہے تو
+یقینی بنائیں کہ تمام سسٹم آوازیں غیر فعال ہیں، ورنہ
+ٹرانسمٹ پیریڈز کے دوران بننے والی ہر سسٹم آواز
+آپ نشر کر دیں گے۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2054"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Refresh audio device list.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;آڈیو ڈیوائسز کی فہرست تازہ کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2057"/>
         <source>Refresh</source>
-        <translation type="unfinished"></translation>
+        <translation>تازہ کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2066"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Receive audio via TCI. Unchecked: receive audio comes from the selected sound card.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;آڈیو بذریعہ TCI وصول کریں۔ غیر منتخب: وصولی آڈیو منتخب ساؤنڈ کارڈ سے آتا ہے۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2069"/>
@@ -20590,7 +20907,7 @@ transmitting periods.</source>
     <message>
         <location filename="../Configuration.ui" line="2076"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Transmit audio via TCI. Unchecked: transmit audio goes to the selected sound card (virtual audio cable) and the SDR transmits from its own audio source.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;آڈیو بذریعہ TCI ٹرانسمٹ کریں۔ غیر منتخب: ٹرانسمٹ آڈیو منتخب ساؤنڈ کارڈ (ورچوئل آڈیو کیبل) پر جاتا ہے اور SDR اپنے آڈیو ماخذ سے ٹرانسمٹ کرتا ہے۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2079"/>
@@ -20600,126 +20917,126 @@ transmitting periods.</source>
     <message>
         <location filename="../Configuration.ui" line="2086"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Rx audio level&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Rx آڈیو لیول&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2089"/>
         <source>TCI receive audio level</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI وصولی آڈیو لیول</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2095"/>
         <location filename="../Configuration.ui" line="4013"/>
         <source> dB</source>
-        <translation type="unfinished"></translation>
+        <translation> dB</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2098"/>
         <source>Rx </source>
-        <translation type="unfinished"></translation>
+        <translation>Rx </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2130"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sort audio device names alphabetically.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;آڈیو ڈیوائسز کے نام حروف تہجی کے لحاظ سے ترتیب دیں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2133"/>
         <source>Sort alphabetically</source>
-        <translation type="unfinished"></translation>
+        <translation>حروف تہجی کے لحاظ سے ترتیب دیں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2140"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hide the usually unusable ALSA CARD subdevices on Linux.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Linux پر عام طور پر ناقابل استعمال ALSA CARD ذیلی ڈیوائسز چھپائیں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2143"/>
         <source>Hide ALSA CARD subdevices (Linux only)</source>
-        <translation type="unfinished"></translation>
+        <translation>ALSA CARD ذیلی ڈیوائسز چھپائیں (صرف Linux)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2155"/>
         <location filename="../Configuration.ui" line="2158"/>
         <source>Save Directory</source>
-        <translation type="unfinished"></translation>
+        <translation>محفوظ کرنے کی ڈائریکٹری</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2164"/>
         <source>Loc&amp;ation:</source>
-        <translation type="unfinished"></translation>
+        <translation>مقام(&amp;A):</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2180"/>
         <source>Path to which .WAV files are saved.</source>
-        <translation type="unfinished"></translation>
+        <translation>وہ راستہ جہاں .WAV فائلیں محفوظ ہوتی ہیں۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2190"/>
         <location filename="../Configuration.ui" line="2244"/>
         <source>TextLabel</source>
-        <translation type="unfinished"></translation>
+        <translation>ٹیکسٹ لیبل</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2197"/>
         <source>Click to select a different save directory for .WAV files.</source>
-        <translation type="unfinished"></translation>
+        <translation>.WAV فائلوں کے لیے محفوظ کرنے کی دوسری ڈائریکٹری منتخب کرنے کے لیے کلک کریں۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2200"/>
         <source>S&amp;elect</source>
-        <translation type="unfinished"></translation>
+        <translation>منتخب کریں(&amp;E)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2210"/>
         <location filename="../Configuration.ui" line="2213"/>
         <source>AzEl Directory</source>
-        <translation type="unfinished"></translation>
+        <translation>AzEl ڈائریکٹری</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2224"/>
         <source>Location:</source>
-        <translation type="unfinished"></translation>
+        <translation>مقام:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2251"/>
         <source>Select</source>
-        <translation type="unfinished"></translation>
+        <translation>منتخب کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2260"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enables additional line in azel.dat for Dpol parameter.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Dpol پیرامیٹر کے لیے azel.dat میں اضافی لائن فعال کرتا ہے۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2263"/>
         <source>Enable extra line in azel.dat</source>
-        <translation type="unfinished"></translation>
+        <translation>azel.dat میں اضافی لائن فعال کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2273"/>
         <source>Power Memory By Band</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ کے لحاظ سے پاور میموری</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2276"/>
         <source>Remember power settings by band</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ کے لحاظ سے پاور کی ترتیبات یاد رکھیں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2282"/>
         <source>Enable power memory during transmit</source>
-        <translation type="unfinished"></translation>
+        <translation>ٹرانسمٹ کے دوران پاور میموری فعال کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2285"/>
         <source>Transmit</source>
-        <translation type="unfinished"></translation>
+        <translation>ٹرانسمٹ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2292"/>
         <source>Enable power memory during tuning</source>
-        <translation type="unfinished"></translation>
+        <translation>ٹیوننگ کے دوران پاور میموری فعال کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2295"/>
@@ -20729,164 +21046,166 @@ transmitting periods.</source>
     <message>
         <location filename="../Configuration.ui" line="2319"/>
         <source>Tx &amp;Macros</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx میکروز(&amp;M)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2322"/>
         <source>Canned free text messages setup</source>
-        <translation type="unfinished"></translation>
+        <translation>تیار شدہ آزاد متن پیغامات کی ترتیب</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2328"/>
         <source>New &amp;macro:</source>
-        <translation type="unfinished"></translation>
+        <translation>نیا میکرو(&amp;M):</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2338"/>
         <source>&amp;Add</source>
-        <translation type="unfinished"></translation>
+        <translation>شامل کریں(&amp;A)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2341"/>
         <source>Add Tx macro</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx میکرو شامل کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2344"/>
         <source>Adds the entered message to the saved Tx macro list.</source>
-        <translation type="unfinished"></translation>
+        <translation>درج کیا گیا پیغام محفوظ Tx میکروز کی فہرست میں شامل کرتا ہے۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2351"/>
         <source>New Tx macro message</source>
-        <translation type="unfinished"></translation>
+        <translation>نیا Tx میکرو پیغام</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2354"/>
         <source>Enter a saved free-text message for the Tx5 dropdown. Free-text messages are limited to 13 characters including spaces.</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx5 ڈراپ ڈاؤن کے لیے محفوظ آزاد متن پیغام درج کریں۔ آزاد متن پیغامات اسپیس سمیت 13 حروف تک محدود ہیں۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2361"/>
         <source>&amp;Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>حذف کریں(&amp;D)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2364"/>
         <source>Delete Tx macro</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx میکرو حذف کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2367"/>
         <source>Deletes the selected Tx macro, or the focused macro if no row is selected.</source>
-        <translation type="unfinished"></translation>
+        <translation>منتخب Tx میکرو حذف کرتا ہے، یا اگر کوئی قطار منتخب نہ ہو تو فوکس والا میکرو۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2374"/>
         <source>Move &amp;Up</source>
-        <translation type="unfinished"></translation>
+        <translation>اوپر لے جائیں(&amp;U)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2377"/>
         <source>Move Tx macro up</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx میکرو اوپر لے جائیں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2380"/>
         <source>Moves the selected Tx macro one position earlier in the list.</source>
-        <translation type="unfinished"></translation>
+        <translation>منتخب Tx میکرو کو فہرست میں ایک جگہ اوپر لے جاتا ہے۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2387"/>
         <source>Move D&amp;own</source>
-        <translation type="unfinished"></translation>
+        <translation>نیچے لے جائیں(&amp;O)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2390"/>
         <source>Move Tx macro down</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx میکرو نیچے لے جائیں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2393"/>
         <source>Moves the selected Tx macro one position later in the list.</source>
-        <translation type="unfinished"></translation>
+        <translation>منتخب Tx میکرو کو فہرست میں ایک جگہ نیچے لے جاتا ہے۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2403"/>
         <source>Drag and drop items to rearrange order
 Right click for item specific actions
 Click, SHIFT+Click and, CTRL+Click to select items</source>
-        <translation type="unfinished"></translation>
+        <translation>ترتیب بدلنے کے لیے اشیاء کو گھسیٹ کر چھوڑیں
+شے کے مخصوص اعمال کے لیے دائیں کلک کریں
+اشیاء منتخب کرنے کے لیے کلک، SHIFT+کلک اور CTRL+کلک کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2408"/>
         <source>Saved Tx macro messages</source>
-        <translation type="unfinished"></translation>
+        <translation>محفوظ Tx میکرو پیغامات</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2411"/>
         <source>Saved free-text messages for the main window Tx5 dropdown. Use Move Up and Move Down or drag and drop to reorder messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>مرکزی کھڑکی کے Tx5 ڈراپ ڈاؤن کے لیے محفوظ آزاد متن پیغامات۔ پیغامات کی ترتیب بدلنے کے لیے Move Up اور Move Down یا گھسیٹ کر چھوڑنا استعمال کریں۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2471"/>
         <source>Reportin&amp;g</source>
-        <translation type="unfinished"></translation>
+        <translation>رپورٹنگ(&amp;G)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2474"/>
         <source>Reporting and logging settings</source>
-        <translation type="unfinished"></translation>
+        <translation>رپورٹنگ اور لاگنگ کی ترتیبات</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2480"/>
         <source>Logging</source>
-        <translation type="unfinished"></translation>
+        <translation>لاگنگ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2486"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this option to note any Special Operating Activity in the comments field.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;تبصرے کے فیلڈ میں کسی بھی Special Operating Activity کو نوٹ کرنے کے لیے یہ آپشن منتخب کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2489"/>
         <source>Special operating activity to comments</source>
-        <translation type="unfinished"></translation>
+        <translation>خاص آپریٹنگ سرگرمی تبصروں میں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2509"/>
         <source>The program will pop up a partially completed Log QSO dialog when you send a 73 or free text message.</source>
-        <translation type="unfinished"></translation>
+        <translation>جب آپ 73 یا آزاد متن پیغام بھیجیں گے تو پروگرام جزوی طور پر مکمل Log QSO ڈائیلاگ کھول دے گا۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2512"/>
         <source>Promp&amp;t me to log QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>مجھ سے QSO لاگ کرنے کا پوچھیں(&amp;T)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2519"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The callsign of the operator, if different from the station callsign.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;آپریٹر کا کال سائن، اگر اسٹیشن کے کال سائن سے مختلف ہو۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2526"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Log &apos;ZZ00&apos; as grid if the other station doesn&apos;t send you a grid.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;اگر دوسرا اسٹیشن آپ کو گرڈ نہ بھیجے تو گرڈ کے طور پر 'ZZ00' لاگ کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2529"/>
         <source>Fill missing grids with &apos;ZZ00&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation>غائب گرڈز کو 'ZZ00' سے بھریں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2536"/>
         <source>Op Call:</source>
-        <translation type="unfinished"></translation>
+        <translation>آپریٹر کال:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2547"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Add the distance between your grid and the DX grid (km or miles, as set in Display) to the comments field of the logged QSO. Nothing is added if a grid is missing.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;لاگ کیے گئے QSO کے تبصرے کے فیلڈ میں آپ کے گرڈ اور DX گرڈ کے درمیان فاصلہ شامل کریں (km یا میل، جیسا Display میں سیٹ ہے)۔ اگر کوئی گرڈ غائب ہو تو کچھ شامل نہیں ہوتا۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2550"/>
@@ -20899,52 +21218,55 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
 saved by this program.
 Check this option to save the sent and received reports in the
 comments field.</source>
-        <translation type="unfinished"></translation>
+        <translation>کچھ لاگنگ پروگرام اس پروگرام کی محفوظ کردہ رپورٹس کی قسم
+قبول نہیں کرتے۔
+بھیجی اور موصول ہونے والی رپورٹس کو تبصرے کے فیلڈ میں محفوظ کرنے کے لیے
+یہ آپشن منتخب کریں۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2563"/>
         <source>d&amp;B reports to comments</source>
-        <translation type="unfinished"></translation>
+        <translation>dB رپورٹس تبصروں میں(&amp;B)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2572"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to have QSOs logged automatically, when complete.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;مکمل ہونے پر QSOs خودکار طور پر لاگ کرنے کے لیے منتخب کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2575"/>
         <source>Log automatically</source>
-        <translation type="unfinished"></translation>
+        <translation>خودکار لاگ کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2582"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use &apos;Log automatically&apos; only for special operating activities.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;'Log automatically' صرف خاص آپریٹنگ سرگرمیوں کے لیے استعمال کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2585"/>
         <source>Contesting only</source>
-        <translation type="unfinished"></translation>
+        <translation>صرف کنٹیسٹ میں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2607"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Some logging programs will not accept WSJT-X mode names.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;کچھ لاگنگ پروگرام WSJT-X کے موڈ نام قبول نہیں کرتے۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2610"/>
         <source>Con&amp;vert mode to RTTY</source>
-        <translation type="unfinished"></translation>
+        <translation>موڈ کو RTTY میں تبدیل کریں(&amp;V)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2617"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Shorten 6-digit grid entries and log 4-digit grids instead.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;6 ہندسوں والے گرڈ اندراجات مختصر کریں اور ان کی جگہ 4 ہندسوں والے گرڈ لاگ کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2620"/>
         <source>Log 4-digit grids</source>
-        <translation type="unfinished"></translation>
+        <translation>4 ہندسوں والے گرڈ لاگ کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2637"/>
@@ -20954,22 +21276,22 @@ comments field.</source>
     <message>
         <location filename="../Configuration.ui" line="2643"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The program can send your station details and all decoded signals with grid squares as spots to the http://pskreporter.info web site.&lt;/p&gt;&lt;p&gt;This is used for reverse beacon analysis which is very useful for assessing propagation and system performance.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;پروگرام آپ کے اسٹیشن کی تفصیلات اور گرڈ اسکوائرز والے تمام ڈی کوڈ شدہ سگنلز کو اسپاٹس کے طور پر http://pskreporter.info ویب سائٹ پر بھیج سکتا ہے۔&lt;/p&gt;&lt;p&gt;یہ ریورس بیکن تجزیے کے لیے استعمال ہوتا ہے جو پروپیگیشن اور سسٹم کی کارکردگی جانچنے کے لیے بہت مفید ہے۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2646"/>
         <source>Enable &amp;PSK Reporter Spotting</source>
-        <translation type="unfinished"></translation>
+        <translation>PSK Reporter اسپاٹنگ فعال کریں(&amp;P)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2653"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this option if a reliable connection is needed&lt;/p&gt;&lt;p&gt;Most users do not need this, the default uses UDP which is more efficient. Only check this if you have evidence that UDP traffic from you to PSK Reporter is being lost.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;اگر قابل اعتماد کنکشن درکار ہو تو یہ آپشن منتخب کریں&lt;/p&gt;&lt;p&gt;زیادہ تر صارفین کو اس کی ضرورت نہیں، طے شدہ طور پر UDP استعمال ہوتا ہے جو زیادہ مؤثر ہے۔ اسے صرف تب منتخب کریں جب آپ کے پاس ثبوت ہو کہ آپ سے PSK Reporter کی طرف UDP ٹریفک ضائع ہو رہی ہے۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2656"/>
         <source>Use TCP/IP connection</source>
-        <translation type="unfinished"></translation>
+        <translation>TCP/IP کنکشن استعمال کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2666"/>
@@ -20990,73 +21312,73 @@ comments field.</source>
     <message>
         <location filename="../Configuration.ui" line="2697"/>
         <source>Hostname or IPv4/IPv6 address of an application that receives WSJT-X UDP messages. Multicast group addresses are supported. Use the address from your companion application&apos;s setup instructions. Leave blank to disable this connection. PSK Reporter is configured separately above.</source>
-        <translation type="unfinished"></translation>
+        <translation>اس ایپلیکیشن کا ہوسٹ نام یا IPv4/IPv6 ایڈریس جو WSJT-X UDP پیغامات وصول کرتی ہے۔ multicast گروپ ایڈریسز سپورٹ ہوتے ہیں۔ اپنی ساتھی ایپلیکیشن کی سیٹ اپ ہدایات والا ایڈریس استعمال کریں۔ یہ کنکشن غیر فعال کرنے کے لیے خالی چھوڑیں۔ PSK Reporter اوپر الگ سے کنفیگر ہوتا ہے۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2715"/>
         <location filename="../Configuration.ui" line="2934"/>
         <source>This address is for PSK Reporter. Enable PSK Reporter spotting above. Enter your receiving application&apos;s address here, or leave this field blank.</source>
-        <translation type="unfinished"></translation>
+        <translation>یہ ایڈریس PSK Reporter کے لیے ہے۔ اوپر PSK Reporter اسپاٹنگ فعال کریں۔ اپنی وصول کرنے والی ایپلیکیشن کا ایڈریس یہاں درج کریں، یا یہ فیلڈ خالی چھوڑ دیں۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2750"/>
         <source>Port on which the companion application receives WSJT-X UDP messages. A port of zero disables this connection.</source>
-        <translation type="unfinished"></translation>
+        <translation>وہ پورٹ جس پر ساتھی ایپلیکیشن WSJT-X UDP پیغامات وصول کرتی ہے۔ صفر پورٹ یہ کنکشن غیر فعال کر دیتا ہے۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2760"/>
         <source>Outgoing interfaces:</source>
-        <translation type="unfinished"></translation>
+        <translation>باہر جانے والے انٹرفیسز:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2770"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When sending updates to a multicast group address it is necessary to specify which network interface(s) to send them to. If the loop-back interface is multicast capable then at least that one will be selected.&lt;/p&gt;&lt;p&gt;For most users the loop-back interface is all that is needed, that will allow multiple other applications on the same machine to interoperate with WSJT-X. If applications running on other hosts are to receive status updates then a suitable network interface should be used.&lt;/p&gt;&lt;p&gt;On some Linux systems it may be necessary to enable multicast on the loop-back network interface.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;multicast گروپ ایڈریس پر اپ ڈیٹس بھیجتے وقت یہ بتانا ضروری ہے کہ انہیں کس نیٹ ورک انٹرفیس (یا انٹرفیسز) پر بھیجنا ہے۔ اگر loop-back انٹرفیس multicast کے قابل ہو تو کم از کم وہ منتخب ہوگا۔&lt;/p&gt;&lt;p&gt;زیادہ تر صارفین کے لیے loop-back انٹرفیس ہی کافی ہے، جس سے اسی مشین پر کئی دوسری ایپلیکیشنز WSJT-X کے ساتھ مل کر کام کر سکتی ہیں۔ اگر دوسرے ہوسٹس پر چلنے والی ایپلیکیشنز کو اسٹیٹس اپ ڈیٹس وصول کرنی ہوں تو مناسب نیٹ ورک انٹرفیس استعمال کرنا چاہیے۔&lt;/p&gt;&lt;p&gt;کچھ Linux سسٹمز پر loop-back نیٹ ورک انٹرفیس پر multicast فعال کرنا ضروری ہو سکتا ہے۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2777"/>
         <source>Multicast TTL:</source>
-        <translation type="unfinished"></translation>
+        <translation>Multicast TTL:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2787"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sets the number or router hops that multicast datagrams are allowed to make. Almost everyone should set this to 1 to keep outgoing multicast traffic withn the local subnet.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;راؤٹر ہاپس کی وہ تعداد سیٹ کرتا ہے جتنے multicast ڈیٹاگرامز کو کرنے کی اجازت ہے۔ تقریباً سب کو اسے 1 پر سیٹ کرنا چاہیے تاکہ باہر جانے والی multicast ٹریفک مقامی سب نیٹ کے اندر رہے۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2804"/>
         <source>Allow companion applications receiving WSJT-X UDP messages to send supported requests back to WSJT-X.</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X UDP پیغامات وصول کرنے والی ساتھی ایپلیکیشنز کو WSJT-X کو معاون درخواستیں واپس بھیجنے کی اجازت دیں۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2807"/>
         <source>Accept UDP requests</source>
-        <translation type="unfinished"></translation>
+        <translation>UDP درخواستیں قبول کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2814"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Indicate acceptance of an incoming UDP request. The effect of this option varies depending on the operating system and window manager, its intent is to notify the acceptance of an incoming UDP request even if this application is minimized or hidden.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;آنے والی UDP درخواست کی قبولیت ظاہر کریں۔ اس آپشن کا اثر آپریٹنگ سسٹم اور ونڈو مینیجر کے لحاظ سے مختلف ہوتا ہے، اس کا مقصد آنے والی UDP درخواست کی قبولیت کی اطلاع دینا ہے چاہے یہ ایپلیکیشن چھوٹی یا چھپی ہوئی ہو۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2817"/>
         <source>Notify on accepted UDP request</source>
-        <translation type="unfinished"></translation>
+        <translation>قبول شدہ UDP درخواست پر اطلاع دیں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2824"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Restore the window from minimized if an UDP request is accepted.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;اگر UDP درخواست قبول ہو تو چھوٹی کی گئی کھڑکی بحال کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2827"/>
         <source>Accepted UDP request restores window</source>
-        <translation type="unfinished"></translation>
+        <translation>قبول شدہ UDP درخواست کھڑکی بحال کرتی ہے</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2835"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Decodes marked with ? (low confidence) are shown here but not sent to the other programs over UDP.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;? (کم اعتماد) سے نشان زد ڈی کوڈز یہاں دکھائے جاتے ہیں مگر UDP کے ذریعے دوسرے پروگراموں کو نہیں بھیجے جاتے۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2838"/>
@@ -21066,7 +21388,7 @@ comments field.</source>
     <message>
         <location filename="../Configuration.ui" line="2845"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send over UDP only CQ (and QRZ) calls and messages that contain my callsign; the other decodes stay in this program.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;UDP پر صرف CQ (اور QRZ) کالز اور وہ پیغامات بھیجیں جن میں میرا کال سائن ہو؛ باقی ڈی کوڈز اسی پروگرام میں رہتے ہیں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2848"/>
@@ -21086,7 +21408,7 @@ comments field.</source>
     <message>
         <location filename="../Configuration.ui" line="2876"/>
         <source>Send a plain ADIF record to the configured application whenever a contact is logged. This feed does not send decodes or status updates.</source>
-        <translation type="unfinished"></translation>
+        <translation>جب بھی کوئی رابطہ لاگ ہو، کنفیگر شدہ ایپلیکیشن کو سادہ ADIF ریکارڈ بھیجیں۔ یہ فیڈ ڈی کوڈز یا اسٹیٹس اپ ڈیٹس نہیں بھیجتی۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2879"/>
@@ -21096,167 +21418,168 @@ comments field.</source>
     <message>
         <location filename="../Configuration.ui" line="2896"/>
         <source>IPv4 or IPv6 address of a logging application that receives plain ADIF records over UDP. For an application on this computer, use 127.0.0.1. Leave blank to disable forwarding. PSK Reporter is configured separately above.</source>
-        <translation type="unfinished"></translation>
+        <translation>اس لاگنگ ایپلیکیشن کا IPv4 یا IPv6 ایڈریس جو UDP کے ذریعے سادہ ADIF ریکارڈز وصول کرتی ہے۔ اس کمپیوٹر پر کسی ایپلیکیشن کے لیے 127.0.0.1 استعمال کریں۔ فارورڈنگ غیر فعال کرنے کے لیے خالی چھوڑیں۔ PSK Reporter اوپر الگ سے کنفیگر ہوتا ہے۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2913"/>
         <source>Port on which the logging application receives plain ADIF records over UDP. A port of zero disables forwarding.</source>
-        <translation type="unfinished"></translation>
+        <translation>وہ پورٹ جس پر لاگنگ ایپلیکیشن UDP کے ذریعے سادہ ADIF ریکارڈز وصول کرتی ہے۔ صفر پورٹ فارورڈنگ غیر فعال کر دیتا ہے۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2976"/>
         <source>Frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>فریکوئنسیاں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2979"/>
         <source>Default frequencies and band specific station details setup</source>
-        <translation type="unfinished"></translation>
+        <translation>طے شدہ فریکوئنسیوں اور بینڈ کے لحاظ سے اسٹیشن کی تفصیلات کی ترتیب</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2985"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;See &amp;quot;Frequency Calibration&amp;quot; in the WSJT-X User Guide for details of how to determine these parameters for your radio.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;اپنے ریڈیو کے لیے یہ پیرامیٹرز معلوم کرنے کی تفصیلات کے لیے WSJT-X یوزر گائیڈ میں &amp;quot;Frequency Calibration&amp;quot; دیکھیں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2988"/>
         <source>Frequency Calibration</source>
-        <translation type="unfinished"></translation>
+        <translation>فریکوئنسی کیلیبریشن</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2996"/>
         <source>Slope:</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈھلوان:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3009"/>
         <source> ppm</source>
-        <translation type="unfinished"></translation>
+        <translation> ppm</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3035"/>
         <source>Intercept:</source>
-        <translation type="unfinished"></translation>
+        <translation>انٹرسیپٹ:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3048"/>
         <source> Hz</source>
-        <translation type="unfinished"></translation>
+        <translation> Hz</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3085"/>
         <source>Working Frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>ورکنگ فریکوئنسیاں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3106"/>
         <location filename="../Configuration.ui" line="3112"/>
         <source>Insert, delete, load, save, merge, or reset working frequencies.</source>
-        <translation type="unfinished"></translation>
+        <translation>ورکنگ فریکوئنسیاں داخل، حذف، لوڈ، محفوظ، ضم یا ری سیٹ کریں۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3109"/>
         <source>Working frequencies actions</source>
-        <translation type="unfinished"></translation>
+        <translation>ورکنگ فریکوئنسیوں کے اعمال</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3124"/>
         <location filename="../Configuration.ui" line="3222"/>
         <location filename="../Configuration.ui" line="3315"/>
         <source>Actions...</source>
-        <translation type="unfinished"></translation>
+        <translation>کارروائیاں...</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3155"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Right click to maintain the working frequencies list.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ورکنگ فریکوئنسیوں کی فہرست کا نظم کرنے کے لیے دائیں کلک کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3183"/>
         <source>Station Information</source>
-        <translation type="unfinished"></translation>
+        <translation>اسٹیشن کی معلومات</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3204"/>
         <location filename="../Configuration.ui" line="3210"/>
         <source>Insert or delete station information rows.</source>
-        <translation type="unfinished"></translation>
+        <translation>اسٹیشن معلومات کی قطاریں داخل یا حذف کریں۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3207"/>
         <source>Station information actions</source>
-        <translation type="unfinished"></translation>
+        <translation>اسٹیشن کی معلومات کے اعمال</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3250"/>
         <source>Items may be edited.
 Right click for insert and delete options.</source>
-        <translation type="unfinished"></translation>
+        <translation>اشیاء میں ترمیم کی جا سکتی ہے۔
+داخل کرنے اور حذف کرنے کے آپشنز کے لیے دائیں کلک کریں۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3298"/>
         <source>Colors</source>
-        <translation type="unfinished"></translation>
+        <translation>رنگ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3304"/>
         <source>Decode Highlightling</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈی کوڈ کی نمایاں کاری</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3312"/>
         <source>Change colors, or restore the selected highlighting rule to its Default 1 colors and enabled state.</source>
-        <translation type="unfinished"></translation>
+        <translation>رنگ بدلیں، یا منتخب نمایاں کرنے کے قاعدے کو اس کے Default 1 رنگوں اور فعال حالت پر بحال کریں۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3325"/>
         <source>Move the selected highlighting rule earlier in priority order.</source>
-        <translation type="unfinished"></translation>
+        <translation>منتخب نمایاں کرنے کے قاعدے کو ترجیحی ترتیب میں اوپر لے جائیں۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3328"/>
         <source>Move Up</source>
-        <translation type="unfinished"></translation>
+        <translation>اوپر لے جائیں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3335"/>
         <source>Move the selected highlighting rule later in priority order.</source>
-        <translation type="unfinished"></translation>
+        <translation>منتخب نمایاں کرنے کے قاعدے کو ترجیحی ترتیب میں نیچے لے جائیں۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3338"/>
         <source>Move Down</source>
-        <translation type="unfinished"></translation>
+        <translation>نیچے لے جائیں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3362"/>
         <source>Apply a predefined color scheme without changing enabled rules or priority.</source>
-        <translation type="unfinished"></translation>
+        <translation>فعال قواعد یا ترجیح بدلے بغیر پہلے سے طے شدہ رنگ اسکیم لاگو کریں۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3365"/>
         <source>Color presets...</source>
-        <translation type="unfinished"></translation>
+        <translation>پہلے سے طے شدہ رنگ...</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3375"/>
         <source>Restore colors, enabled rules, and priority order to a complete default configuration.</source>
-        <translation type="unfinished"></translation>
+        <translation>رنگ، فعال قواعد اور ترجیحی ترتیب کو مکمل طے شدہ کنفیگریشن پر بحال کریں۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3378"/>
         <source>Reset highlighting...</source>
-        <translation type="unfinished"></translation>
+        <translation>نمایاں کاری ری سیٹ کریں...</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3418"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use the check boxes to enable or disable rules. Right-click a rule to change or unset its foreground or background color, or restore its Default 1 colors and enabled state. Drag rules to change their priority; higher rules have higher priority.&lt;/p&gt;&lt;p&gt;Each foreground or background color can be set or unset. An unset color is not assigned by that rule, allowing a lower-priority rule to supply it.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;قواعد فعال یا غیر فعال کرنے کے لیے چیک باکسز استعمال کریں۔ کسی قاعدے کا پیش منظر یا پس منظر رنگ بدلنے یا ہٹانے، یا اس کے Default 1 رنگ اور فعال حالت بحال کرنے کے لیے اس پر دائیں کلک کریں۔ ترجیح بدلنے کے لیے قواعد کو گھسیٹیں؛ اوپر والے قواعد کی ترجیح زیادہ ہے۔&lt;/p&gt;&lt;p&gt;ہر پیش منظر یا پس منظر رنگ سیٹ یا ہٹایا جا سکتا ہے۔ ہٹایا گیا رنگ وہ قاعدہ تفویض نہیں کرتا، جس سے کم ترجیح والا قاعدہ اسے فراہم کر سکتا ہے۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3445"/>
         <source>Select additional ADIF files and folders to read for worked-before history. Source changes take effect when Settings is accepted with OK.</source>
-        <translation type="unfinished"></translation>
+        <translation>پہلے رابطے کی ہسٹری کے لیے پڑھنے کو اضافی ADIF فائلیں اور فولڈرز منتخب کریں۔ ماخذ کی تبدیلیاں تب مؤثر ہوتی ہیں جب Settings کو OK سے قبول کیا جائے۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3448"/>
@@ -21266,12 +21589,12 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3458"/>
         <source>Reload the writable ADIF log and saved supplemental history sources. Pending source changes take effect after Settings OK.</source>
-        <translation type="unfinished"></translation>
+        <translation>قابل تحریر ADIF لاگ اور محفوظ ضمنی ہسٹری ماخذ دوبارہ لوڈ کریں۔ ماخذ کی زیر التوا تبدیلیاں Settings OK کے بعد مؤثر ہوتی ہیں۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3461"/>
         <source>Rescan ADIF Log</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF لاگ دوبارہ اسکین کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3486"/>
@@ -21281,258 +21604,258 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3498"/>
         <source>Check to for grid highlighting to only apply to unworked grid fields</source>
-        <translation type="unfinished"></translation>
+        <translation>منتخب کریں تاکہ گرڈ کی نمایاں کاری صرف غیر رابطہ شدہ گرڈ فیلڈز پر لاگو ہو</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3501"/>
         <source>Only grid Fields sought</source>
-        <translation type="unfinished"></translation>
+        <translation>صرف مطلوبہ گرڈ فیلڈز</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3524"/>
         <source>Include extra WAE entities</source>
-        <translation type="unfinished"></translation>
+        <translation>اضافی WAE اینٹیٹیز شامل کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3531"/>
         <source>Highlight also messages with 73 or RR73</source>
-        <translation type="unfinished"></translation>
+        <translation>73 یا RR73 والے پیغامات بھی نمایاں کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3538"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to indicate new DXCC entities, grid squares, and callsigns per mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ہر موڈ کے لیے نئی DXCC اینٹیٹیز، گرڈ اسکوائرز اور کال سائنز ظاہر کرنے کے لیے منتخب کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3541"/>
         <source>Highlight by Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>موڈ کے لحاظ سے نمایاں کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3548"/>
         <location filename="../Configuration.ui" line="3568"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Highlight callsigns, grids, prefixes, or directional CQ calls with orange background color. Separate callsigns, grids, and directional calls with commas; spaces after commas are allowed. Include a trailing comma after each callsign or grid, and end each prefix with a semicolon. A leading comma is not required, and a single directional call needs no comma. Wildcards (*) are allowed after single-character prefixes to match compound-prefix entities too (e.g. ;K*;); without the wildcard, a single-character prefix only matches calls whose 2nd character is a digit. To exclude a 2- or 3-character prefix even when a wildcard would otherwise match it, place an exclamation mark before and after it (e.g. ;K*;!KH6!KL!KP!).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;کال سائنز، گرڈز، پریفکسز یا سمتی CQ کالز کو نارنجی پس منظر کے رنگ سے نمایاں کریں۔ کال سائنز، گرڈز اور سمتی کالز کو کوما سے الگ کریں؛ کوما کے بعد اسپیس کی اجازت ہے۔ ہر کال سائن یا گرڈ کے بعد کوما لگائیں، اور ہر پریفکس کو سیمی کولن پر ختم کریں۔ شروع میں کوما ضروری نہیں، اور اکیلی سمتی کال کو کوما کی ضرورت نہیں۔ ایک حرفی پریفکسز کے بعد وائلڈ کارڈ (*) کی اجازت ہے تاکہ مرکب پریفکس والی اینٹیٹیز بھی مل جائیں (مثلاً ;K*;)؛ وائلڈ کارڈ کے بغیر ایک حرفی پریفکس صرف ان کالز سے ملتا ہے جن کا دوسرا حرف ہندسہ ہو۔ کسی 2 یا 3 حرفی پریفکس کو خارج کرنے کے لیے، چاہے وائلڈ کارڈ ورنہ اس سے مل جاتا، اس کے پہلے اور بعد میں فجائیہ نشان لگائیں (مثلاً ;K*;!KH6!KL!KP!)۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3551"/>
         <source>Highlight orange:</source>
-        <translation type="unfinished"></translation>
+        <translation>نارنجی نمایاں کریں:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3558"/>
         <location filename="../Configuration.ui" line="3575"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Highlight callsigns, grids, prefixes, or directional CQ calls with blue background color. Separate callsigns, grids, and directional calls with commas; spaces after commas are allowed. Include a trailing comma after each callsign or grid, and end each prefix with a semicolon. A leading comma is not required, and a single directional call needs no comma. Wildcards (*) are allowed after single-character prefixes to match compound-prefix entities too (e.g. ;K*;); without the wildcard, a single-character prefix only matches calls whose 2nd character is a digit. To exclude a 2- or 3-character prefix even when a wildcard would otherwise match it, place an exclamation mark before and after it (e.g. ;K*;!KH6!KL!KP!).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;کال سائنز، گرڈز، پریفکسز یا سمتی CQ کالز کو نیلے پس منظر کے رنگ سے نمایاں کریں۔ کال سائنز، گرڈز اور سمتی کالز کو کوما سے الگ کریں؛ کوما کے بعد اسپیس کی اجازت ہے۔ ہر کال سائن یا گرڈ کے بعد کوما لگائیں، اور ہر پریفکس کو سیمی کولن پر ختم کریں۔ شروع میں کوما ضروری نہیں، اور اکیلی سمتی کال کو کوما کی ضرورت نہیں۔ ایک حرفی پریفکسز کے بعد وائلڈ کارڈ (*) کی اجازت ہے تاکہ مرکب پریفکس والی اینٹیٹیز بھی مل جائیں (مثلاً ;K*;)؛ وائلڈ کارڈ کے بغیر ایک حرفی پریفکس صرف ان کالز سے ملتا ہے جن کا دوسرا حرف ہندسہ ہو۔ کسی 2 یا 3 حرفی پریفکس کو خارج کرنے کے لیے، چاہے وائلڈ کارڈ ورنہ اس سے مل جاتا، اس کے پہلے اور بعد میں فجائیہ نشان لگائیں (مثلاً ;K*;!KH6!KL!KP!)۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3561"/>
         <source>Highlight blue:</source>
-        <translation type="unfinished"></translation>
+        <translation>نیلا نمایاں کریں:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3587"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Controls for Logbook of the World user lookup.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Logbook of the World صارف تلاش کے کنٹرولز۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3590"/>
         <source>Logbook of the World User Validation</source>
-        <translation type="unfinished"></translation>
+        <translation>Logbook of the World صارف کی توثیق</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3596"/>
         <source>Users CSV file URL:</source>
-        <translation type="unfinished"></translation>
+        <translation>صارفین CSV فائل URL:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3608"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;URL of the ARRL LotW user&apos;s last upload dates and times data file which is used to highlight decodes from stations that are known to upload their log file to LotW.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ARRL LotW صارفین کی آخری اپ لوڈ تاریخوں اور اوقات کی ڈیٹا فائل کا URL، جو ان اسٹیشنز کے ڈی کوڈز نمایاں کرنے کے لیے استعمال ہوتی ہے جو اپنی لاگ فائل LotW پر اپ لوڈ کرنے کے لیے معروف ہیں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3611"/>
         <source>LotW users CSV URL</source>
-        <translation type="unfinished"></translation>
+        <translation>LotW صارفین CSV URL</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3614"/>
         <source>http://lotw.arrl.org/lotw-user-activity.csv</source>
-        <translation type="unfinished"></translation>
+        <translation>http://lotw.arrl.org/lotw-user-activity.csv</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3621"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Push this button to fetch the latest LotW user&apos;s upload date and time data file.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;LotW صارفین کی تازہ ترین اپ لوڈ تاریخ اور وقت کی ڈیٹا فائل حاصل کرنے کے لیے یہ بٹن دبائیں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3624"/>
         <source>Fetch Now</source>
-        <translation type="unfinished"></translation>
+        <translation>ابھی حاصل کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3635"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Adjust this spin box to set the age threshold of LotW user&apos;s last upload date that is accepted as a current LotW user.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;اس اسپن باکس سے LotW صارف کی آخری اپ لوڈ تاریخ کی عمر کی حد سیٹ کریں جسے موجودہ LotW صارف کے طور پر قبول کیا جائے۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3638"/>
         <source>Days since last upload</source>
-        <translation type="unfinished"></translation>
+        <translation>آخری اپ لوڈ کے بعد دن</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3641"/>
         <source> days</source>
-        <translation type="unfinished"></translation>
+        <translation> دن</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3685"/>
         <source>Age of last upload less than:</source>
-        <translation type="unfinished"></translation>
+        <translation>آخری اپ لوڈ کی عمر اس سے کم:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3711"/>
         <source>CTY File Download</source>
-        <translation type="unfinished"></translation>
+        <translation>CTY فائل ڈاؤن لوڈ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3717"/>
         <source>CTY File Version: </source>
-        <translation type="unfinished"></translation>
+        <translation>CTY فائل ورژن: </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3724"/>
         <source>Download Latest CTY.dat</source>
-        <translation type="unfinished"></translation>
+        <translation>تازہ ترین CTY.dat ڈاؤن لوڈ کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3734"/>
         <source>CALL3 File Download</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3 فائل ڈاؤن لوڈ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3740"/>
         <source>CALL3 File Version:</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3 فائل ورژن:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3747"/>
         <source>Dowload latest CALL3.TXT file.</source>
-        <translation type="unfinished"></translation>
+        <translation>تازہ ترین CALL3.TXT فائل ڈاؤن لوڈ کریں۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3750"/>
         <source>Download CALL3.TXT for terrestrial use</source>
-        <translation type="unfinished"></translation>
+        <translation>زمینی استعمال کے لیے CALL3.TXT ڈاؤن لوڈ کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3757"/>
         <source>Dowload latest CALL3.TXT file for EME. This version is suitable for JT65 Deep Search.</source>
-        <translation type="unfinished"></translation>
+        <translation>EME کے لیے تازہ ترین CALL3.TXT فائل ڈاؤن لوڈ کریں۔ یہ ورژن JT65 Deep Search کے لیے موزوں ہے۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3760"/>
         <source>Download CALL3.TXT for EME</source>
-        <translation type="unfinished"></translation>
+        <translation>EME کے لیے CALL3.TXT ڈاؤن لوڈ کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3771"/>
         <source>Advanced</source>
-        <translation type="unfinished"></translation>
+        <translation>اعلیٰ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3777"/>
         <source>Best S+P</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3783"/>
         <source>New DXCC entity</source>
-        <translation type="unfinished"></translation>
+        <translation>نئی DXCC اینٹیٹی</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3790"/>
         <source>Callsign not worked on this band</source>
-        <translation type="unfinished"></translation>
+        <translation>اس بینڈ پر غیر رابطہ شدہ کال سائن</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3797"/>
         <source>New DXCC entities have priority. Highlight colors, enabled rules, and rule order do not affect selection.</source>
-        <translation type="unfinished"></translation>
+        <translation>نئی DXCC اینٹیٹیز کو ترجیح حاصل ہے۔ نمایاں کرنے کے رنگ، فعال قواعد اور قواعد کی ترتیب انتخاب پر اثر انداز نہیں ہوتے۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3807"/>
         <source>Worked-before matching follows &apos;Highlight by Mode&apos; and &apos;Include extra WAE entities&apos; on Colors.</source>
-        <translation type="unfinished"></translation>
+        <translation>پہلے رابطے کی مطابقت Colors پر 'Highlight by Mode' اور 'Include extra WAE entities' کی پیروی کرتی ہے۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3832"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Upload logged QSOs to Cloudlog or Wavelog.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;لاگ کیے گئے QSOs کو Cloudlog یا Wavelog پر اپ لوڈ کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3835"/>
         <source>Cloudlog or Wavelog</source>
-        <translation type="unfinished"></translation>
+        <translation>Cloudlog یا Wavelog</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3841"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Upload logged QSOs to Cloudlog or Wavelog. Disable this if WaveLogGate already uploads these contacts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;لاگ کیے گئے QSOs کو Cloudlog یا Wavelog پر اپ لوڈ کریں۔ اگر WaveLogGate پہلے ہی یہ رابطے اپ لوڈ کرتا ہے تو اسے غیر فعال کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3844"/>
         <location filename="../Configuration.ui" line="3847"/>
         <source>Upload QSOs to Cloudlog or Wavelog</source>
-        <translation type="unfinished"></translation>
+        <translation>QSOs کو Cloudlog یا Wavelog پر اپ لوڈ کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3856"/>
         <location filename="../Configuration.ui" line="3936"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;API URL for Cloudlog or Wavelog.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Cloudlog یا Wavelog کا API URL۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3859"/>
         <source>API URL: </source>
-        <translation type="unfinished"></translation>
+        <translation>API URL: </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3869"/>
         <location filename="../Configuration.ui" line="3926"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Your API key.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;آپ کی API کلید۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3872"/>
         <source>API Key: </source>
-        <translation type="unfinished"></translation>
+        <translation>API کلید: </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3882"/>
         <location filename="../Configuration.ui" line="3913"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Your Cloudlog or Wavelog station profile.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;آپ کا Cloudlog یا Wavelog اسٹیشن پروفائل۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3885"/>
         <source>Station profile: </source>
-        <translation type="unfinished"></translation>
+        <translation>اسٹیشن پروفائل: </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3943"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check the Cloudlog or Wavelog connection, API key, station profile, and upload path where safe.&lt;/p&gt;&lt;p&gt;The button will turn green if the connection can upload QSOs, orange if the key is valid but read-only, and red if the configuration is unusable.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Cloudlog یا Wavelog کنکشن، API کلید، اسٹیشن پروفائل اور جہاں محفوظ ہو وہاں اپ لوڈ کا راستہ جانچیں۔&lt;/p&gt;&lt;p&gt;اگر کنکشن QSOs اپ لوڈ کر سکتا ہو تو بٹن سبز ہو جائے گا، اگر کلید درست مگر صرف پڑھنے والی ہو تو نارنجی، اور اگر کنفیگریشن ناقابل استعمال ہو تو سرخ۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3946"/>
         <source>Check Connection</source>
-        <translation type="unfinished"></translation>
+        <translation>کنکشن جانچیں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3953"/>
         <source>Send live frequency and mode changes to Cloudlog or Wavelog. Wavelog API v2 tokens also need the radio:write scope. Enable only one live-status publisher per radio. Disable this if WaveLogGate already reports this radio.</source>
-        <translation type="unfinished"></translation>
+        <translation>فریکوئنسی اور موڈ کی براہ راست تبدیلیاں Cloudlog یا Wavelog کو بھیجیں۔ Wavelog API v2 ٹوکنز کو radio:write اسکوپ بھی درکار ہے۔ ہر ریڈیو کے لیے صرف ایک لائیو اسٹیٹس پبلشر فعال کریں۔ اگر WaveLogGate پہلے ہی اس ریڈیو کی رپورٹ کرتا ہے تو اسے غیر فعال کریں۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3956"/>
@@ -21552,7 +21875,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3976"/>
         <source>Name identifying this WSJT-X radio in Cloudlog or Wavelog. Use a different name for each running instance.</source>
-        <translation type="unfinished"></translation>
+        <translation>Cloudlog یا Wavelog میں اس WSJT-X ریڈیو کی شناخت کرنے والا نام۔ ہر چلتے انسٹینس کے لیے مختلف نام استعمال کریں۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3982"/>
@@ -21562,713 +21885,714 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3994"/>
         <source>Miscellaneous</source>
-        <translation type="unfinished"></translation>
+        <translation>متفرق</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4000"/>
         <source>Degrade S/N of .wav file: </source>
-        <translation type="unfinished"></translation>
+        <translation>.wav فائل کا S/N کم کریں: </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4010"/>
         <location filename="../Configuration.ui" line="4036"/>
         <source>For offline sensitivity tests</source>
-        <translation type="unfinished"></translation>
+        <translation>آف لائن حساسیت ٹیسٹوں کے لیے</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4026"/>
         <source>Receiver bandwidth:</source>
-        <translation type="unfinished"></translation>
+        <translation>ریسیور بینڈوڈتھ:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4039"/>
         <source>  Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>  Hz</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4055"/>
         <source>Tx delay:</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx تاخیر:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4065"/>
         <source>Minimum delay between assertion of PTT and start of Tx audio.</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT فعال ہونے اور Tx آڈیو شروع ہونے کے درمیان کم از کم تاخیر۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4068"/>
         <source>  s</source>
-        <translation type="unfinished"></translation>
+        <translation>  s</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4093"/>
         <location filename="../Configuration.ui" line="4096"/>
         <source>Tone spacing</source>
-        <translation type="unfinished"></translation>
+        <translation>ٹون کا وقفہ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4102"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Generate Tx audio with twice the normal tone spacing.  Intended for special LF/MF transmitters that use a divide-by-2 before generating RF.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;عام ٹون وقفے سے دگنے وقفے کے ساتھ Tx آڈیو بنائیں۔  ان خاص LF/MF ٹرانسمیٹرز کے لیے جو RF بنانے سے پہلے 2 سے تقسیم کرتے ہیں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4105"/>
         <source>2x tone spacing</source>
-        <translation type="unfinished"></translation>
+        <translation>ٹون کا دگنا وقفہ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4108"/>
         <source>x 2</source>
-        <translation type="unfinished"></translation>
+        <translation>x 2</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4118"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Generate Tx audio with four times the normal tone spacing. Intended for special LF/MF transmitters that use a divide-by-4 before generating RF.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;عام ٹون وقفے سے چار گنا وقفے کے ساتھ Tx آڈیو بنائیں۔ ان خاص LF/MF ٹرانسمیٹرز کے لیے جو RF بنانے سے پہلے 4 سے تقسیم کرتے ہیں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4121"/>
         <source>4x tone spacing</source>
-        <translation type="unfinished"></translation>
+        <translation>ٹون کا 4 گنا وقفہ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4124"/>
         <source>x 4 </source>
-        <translation type="unfinished"></translation>
+        <translation>x 4 </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4140"/>
         <location filename="../Configuration.ui" line="4143"/>
         <source>Waterfall spectra</source>
-        <translation type="unfinished"></translation>
+        <translation>واٹرفال اسپیکٹرا</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4149"/>
         <source>Low sidelobes</source>
-        <translation type="unfinished"></translation>
+        <translation>کم سائیڈ لوبز</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4159"/>
         <source>Most sensitive</source>
-        <translation type="unfinished"></translation>
+        <translation>سب سے حساس</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4172"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;User-selectable parameters for JT65 VHF/UHF/Microwave decoding.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;JT65 VHF/UHF/مائیکرو ویو ڈی کوڈنگ کے لیے صارف کے منتخب کردہ پیرامیٹرز۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4175"/>
         <source>JT65 VHF/UHF/Microwave decoding parameters</source>
-        <translation type="unfinished"></translation>
+        <translation>JT65 VHF/UHF/مائیکرو ویو ڈی کوڈنگ پیرامیٹرز</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4181"/>
         <source>Random erasure patterns:</source>
-        <translation type="unfinished"></translation>
+        <translation>بے ترتیب erasure پیٹرنز:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4191"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maximum number of erasure patterns for stochastic soft-decision Reed Solomon decoder is 10^(n/2).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;stochastic soft-decision Reed Solomon ڈی کوڈر کے لیے erasure پیٹرنز کی زیادہ سے زیادہ تعداد 10^(n/2) ہے۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4207"/>
         <source>Aggressive decoding level:</source>
-        <translation type="unfinished"></translation>
+        <translation>جارحانہ ڈی کوڈنگ کی سطح:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4217"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Higher levels will increase the probability of decoding, but will also increase probability of a false decode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;زیادہ سطحیں ڈی کوڈنگ کا امکان بڑھائیں گی، لیکن غلط ڈی کوڈ کا امکان بھی بڑھائیں گی۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4227"/>
         <source>Two-pass decoding</source>
-        <translation type="unfinished"></translation>
+        <translation>دو مرحلہ ڈی کوڈنگ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4252"/>
         <location filename="../Configuration.ui" line="4261"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Upload logged QSOs to eqsl.cc.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;لاگ کیے گئے QSOs کو eqsl.cc پر اپ لوڈ کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4255"/>
         <source>eQSL.cc</source>
-        <translation type="unfinished"></translation>
+        <translation>eQSL.cc</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4264"/>
         <location filename="../Configuration.ui" line="4267"/>
         <source>Upload QSOs to eQSL.cc</source>
-        <translation type="unfinished"></translation>
+        <translation>QSOs کو eQSL.cc پر اپ لوڈ کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4276"/>
         <location filename="../Configuration.ui" line="4332"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Your username.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;آپ کا صارف نام۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4279"/>
         <source>Username:</source>
-        <translation type="unfinished"></translation>
+        <translation>صارف نام:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4289"/>
         <location filename="../Configuration.ui" line="4322"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Your logon password.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;آپ کا لاگ ان پاس ورڈ۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4292"/>
         <source>Password:</source>
-        <translation type="unfinished"></translation>
+        <translation>پاس ورڈ:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4302"/>
         <location filename="../Configuration.ui" line="4315"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Your QTH nickname, if you have more than one QTH.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;آپ کے QTH کا عرفی نام، اگر آپ کے ایک سے زیادہ QTH ہیں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4305"/>
         <source>QTH:</source>
-        <translation type="unfinished"></translation>
+        <translation>QTH:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4344"/>
         <source>Special operating activity</source>
-        <translation type="unfinished"></translation>
+        <translation>خاص آپریٹنگ سرگرمی</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4350"/>
         <location filename="../Configuration.ui" line="4353"/>
         <source>Enable special operating activity</source>
-        <translation type="unfinished"></translation>
+        <translation>خاص آپریٹنگ سرگرمی فعال کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4360"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;FT8 DXpedition mode:  Fox (DXpedition) operator.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;FT8 DXpedition موڈ:  Fox (DXpedition) آپریٹر۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4363"/>
         <location filename="../Configuration.ui" line="4366"/>
         <source>Fox</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4379"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this box to transmit (Fox) or receive (Hound) the SuperFox waveform.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SuperFox ویوفارم ٹرانسمٹ (Fox) یا وصول (Hound) کرنے کے لیے یہ باکس منتخب کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4382"/>
         <source>SuperFox mode</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox موڈ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4391"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;FT8 DXpedition mode:  Hound operator calling the DX.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;FT8 DXpedition موڈ:  DX کو کال کرنے والا Hound آپریٹر۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4394"/>
         <location filename="../Configuration.ui" line="4397"/>
         <source>Hound</source>
-        <translation type="unfinished"></translation>
+        <translation>Hound</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4430"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Click to enable OTP method of Fox verification. Requires internet.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Fox کی تصدیق کا OTP طریقہ فعال کرنے کے لیے کلک کریں۔ انٹرنیٹ درکار ہے۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4433"/>
         <source>Enable OTP verification</source>
-        <translation type="unfinished"></translation>
+        <translation>OTP تصدیق فعال کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4436"/>
         <source>OTP</source>
-        <translation type="unfinished"></translation>
+        <translation>OTP</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4462"/>
         <location filename="../Configuration.ui" line="4475"/>
         <source>OTP key</source>
-        <translation type="unfinished"></translation>
+        <translation>OTP کلید</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4465"/>
         <source>Key:</source>
-        <translation type="unfinished"></translation>
+        <translation>کلید:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4484"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Fox&apos;s key to generate OTP Codes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;OTP کوڈز بنانے کے لیے Fox کی کلید۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4487"/>
         <source>M2ZUU5CW6EVOY2HU</source>
-        <translation type="unfinished"></translation>
+        <translation>M2ZUU5CW6EVOY2HU</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4510"/>
         <location filename="../Configuration.ui" line="4523"/>
         <source>OTP interval</source>
-        <translation type="unfinished"></translation>
+        <translation>OTP وقفہ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4513"/>
         <source>Interval</source>
-        <translation type="unfinished"></translation>
+        <translation>وقفہ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4526"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Interval at which the OTP messages are sent. Select 1 to sign every message.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;وہ وقفہ جس پر OTP پیغامات بھیجے جاتے ہیں۔ ہر پیغام پر دستخط کے لیے 1 منتخب کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4559"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Show OTP messages in the Band Activity window.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;OTP پیغامات بینڈ کی سرگرمی کی کھڑکی میں دکھائیں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4562"/>
         <source>Show OTP messages</source>
-        <translation type="unfinished"></translation>
+        <translation>OTP پیغامات دکھائیں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4588"/>
         <location filename="../Configuration.ui" line="4617"/>
         <source>OTP URL</source>
-        <translation type="unfinished"></translation>
+        <translation>OTP URL</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4591"/>
         <source>OTP URL:</source>
-        <translation type="unfinished"></translation>
+        <translation>OTP URL:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4626"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;URL used to verify OTP codes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;OTP کوڈز کی تصدیق کے لیے استعمال ہونے والا URL۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4629"/>
         <source>https://www.9dx.cc</source>
-        <translation type="unfinished"></translation>
+        <translation>https://www.9dx.cc</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4644"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;North American VHF/UHF/Microwave contests and others in which a 4-character grid locator is the required exchange.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;شمالی امریکہ کے VHF/UHF/مائیکرو ویو کنٹیسٹس اور دوسرے جن میں 4 حروف کا گرڈ لوکیٹر مطلوبہ ایکسچینج ہے۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4647"/>
         <source>NA VHF Contest</source>
-        <translation type="unfinished"></translation>
+        <translation>NA VHF Contest</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4650"/>
         <source>NA VHF</source>
-        <translation type="unfinished"></translation>
+        <translation>NA VHF</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4660"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle the NCCC Sprint FT4 short message protocol On/Off.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;NCCC Sprint FT4 مختصر پیغام پروٹوکول آن/آف کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4663"/>
         <source>NCCC Sprint</source>
-        <translation type="unfinished"></translation>
+        <translation>NCCC Sprint</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4672"/>
         <location filename="../Configuration.ui" line="4725"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ARRL Field Day exchange: number of transmitters, Class, and ARRL/RAC section or &amp;quot;DX&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ARRL Field Day ایکسچینج: ٹرانسمیٹرز کی تعداد، کلاس، اور ARRL/RAC سیکشن یا &amp;quot;DX&amp;quot;۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4675"/>
         <location filename="../Configuration.ui" line="4678"/>
         <source>ARRL Field Day</source>
-        <translation type="unfinished"></translation>
+        <translation>ARRL Field Day</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4703"/>
         <location filename="../Configuration.ui" line="4716"/>
         <source>Field Day exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>Field Day ایکسچینج</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4706"/>
         <source>FD Exch:</source>
-        <translation type="unfinished"></translation>
+        <translation>FD ایکسچینج:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4728"/>
         <source>6A SNJ</source>
-        <translation type="unfinished"></translation>
+        <translation>6A SNJ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4748"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;European VHF+ contests requiring a signal report, serial number, and 6-character locator.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;یورپی VHF+ کنٹیسٹس جن میں سگنل رپورٹ، سیریل نمبر اور 6 حروف کا لوکیٹر درکار ہوتا ہے۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4751"/>
         <location filename="../Configuration.ui" line="4754"/>
         <source>EU VHF Contest</source>
-        <translation type="unfinished"></translation>
+        <translation>EU VHF Contest</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4766"/>
         <location filename="../Configuration.ui" line="4819"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;FT Roundup and similar contests. Exchange is US state, Canadian province, or &amp;quot;DX&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;FT Roundup اور اسی طرح کے کنٹیسٹس۔ ایکسچینج امریکی ریاست، کینیڈین صوبہ یا &amp;quot;DX&amp;quot; ہے۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4769"/>
         <location filename="../Configuration.ui" line="4772"/>
         <source>FT Roundup messages</source>
-        <translation type="unfinished"></translation>
+        <translation>FT Roundup پیغامات</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4797"/>
         <location filename="../Configuration.ui" line="4810"/>
         <source>FT Roundup exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>FT Roundup ایکسچینج</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4800"/>
         <source>FT RU Exch:</source>
-        <translation type="unfinished"></translation>
+        <translation>FT RU ایکسچینج:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4822"/>
         <source>NJ</source>
-        <translation type="unfinished"></translation>
+        <translation>NJ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4842"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;World-Wide Digi-mode contest&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;World-Wide Digi-mode کنٹیسٹ&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4845"/>
         <location filename="../Configuration.ui" line="4848"/>
         <source>WW Digi Contest</source>
-        <translation type="unfinished"></translation>
+        <translation>WW Digi Contest</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4858"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ARRL International Digital Contest&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ARRL International Digital Contest&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4861"/>
         <source>ARRL Digi Contest</source>
-        <translation type="unfinished"></translation>
+        <translation>ARRL Digi کنٹیسٹ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4877"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Exchange 4-character locator instead of signal report.  Provides q3-level sensitivities for the DX operator.  Especially useful for 6m EME DXpeditions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;سگنل رپورٹ کے بجائے 4 حروف کا لوکیٹر ایکسچینج کریں۔  DX آپریٹر کو q3 سطح کی حساسیت فراہم کرتا ہے۔  خاص طور پر 6m EME DXpeditions کے لیے مفید۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4880"/>
         <source>Q65 Pileup</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65 Pileup</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4892"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Call CQ with an individual contest name instead of TEST, RU, or WW (for example CQ PACC).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;
 </source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;TEST، RU یا WW کے بجائے کسی انفرادی کنٹیسٹ نام کے ساتھ CQ کال کریں (مثلاً CQ PACC)۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;
+</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4896"/>
         <source>CQ with individual contest name</source>
-        <translation type="unfinished"></translation>
+        <translation>انفرادی کنٹیسٹ نام کے ساتھ CQ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4918"/>
         <location filename="../Configuration.ui" line="4931"/>
         <source>Contest name</source>
-        <translation type="unfinished"></translation>
+        <translation>کنٹیسٹ کا نام</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4921"/>
         <source>Contest name:</source>
-        <translation type="unfinished"></translation>
+        <translation>کنٹیسٹ کا نام:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4977"/>
         <source>Alerts</source>
-        <translation type="unfinished"></translation>
+        <translation>الرٹس</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4983"/>
         <source>Ensure that you have made meaningful settings on the Colors tab, so that you see which message triggered the alert.</source>
-        <translation type="unfinished"></translation>
+        <translation>یقینی بنائیں کہ آپ نے Colors ٹیب پر بامعنی ترتیبات کی ہیں، تاکہ آپ دیکھ سکیں کہ کس پیغام نے الرٹ چلایا۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5006"/>
         <source>NOTES</source>
-        <translation type="unfinished"></translation>
+        <translation>نوٹس</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5013"/>
         <source>Ensure that your rig is NOT connected via &quot;Default Device&quot;.</source>
-        <translation type="unfinished"></translation>
+        <translation>یقینی بنائیں کہ آپ کا رگ "Default Device" کے ذریعے جڑا ہوا نہیں ہے۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5020"/>
         <source>Audio Alerts will be played on the default audio device (usually the loudspeaker of your PC).</source>
-        <translation type="unfinished"></translation>
+        <translation>آڈیو الرٹس طے شدہ آڈیو ڈیوائس (عام طور پر آپ کے PC کا اسپیکر) پر چلائے جائیں گے۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5059"/>
         <source>&quot;Wanted callsigns, grids, prefixes and directional calls&quot; uses the entries from &quot;Highlight orange&quot; and &quot;Highlight blue&quot;.</source>
-        <translation type="unfinished"></translation>
+        <translation>"مطلوبہ کال سائنز، گرڈز، پریفکسز اور سمتی کالز" "Highlight orange" اور "Highlight blue" کے اندراجات استعمال کرتا ہے۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5066"/>
         <source>This requirement is fulfilled when your rig is connected via USB audio.</source>
-        <translation type="unfinished"></translation>
+        <translation>یہ شرط تب پوری ہوتی ہے جب آپ کا رگ USB آڈیو کے ذریعے جڑا ہو۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5079"/>
         <source>Audio Alerts</source>
-        <translation type="unfinished"></translation>
+        <translation>آڈیو الرٹس</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5100"/>
         <location filename="../Configuration.ui" line="5103"/>
         <source>New Continent</source>
-        <translation type="unfinished"></translation>
+        <translation>نیا براعظم</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5110"/>
         <source>My Call in message</source>
-        <translation type="unfinished"></translation>
+        <translation>پیغام میں میری کال</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5113"/>
         <source>My Call</source>
-        <translation type="unfinished"></translation>
+        <translation>میری کال</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5120"/>
         <location filename="../Configuration.ui" line="5123"/>
         <source>New CQ Zone</source>
-        <translation type="unfinished"></translation>
+        <translation>نیا CQ زون</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5130"/>
         <source>Message received</source>
-        <translation type="unfinished"></translation>
+        <translation>پیغام موصول ہوا</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5137"/>
         <location filename="../Configuration.ui" line="5140"/>
         <source>DX Call or DX Grid in message</source>
-        <translation type="unfinished"></translation>
+        <translation>پیغام میں DX Call یا DX Grid</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5147"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Wanted callsigns, grids, prefixes and directional calls. This alert category uses the entries from &amp;quot;Highlight orange&amp;quot; and &amp;quot;Highlight blue&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;مطلوبہ کال سائنز، گرڈز، پریفکسز اور سمتی کالز۔ یہ الرٹ زمرہ &amp;quot;Highlight orange&amp;quot; اور &amp;quot;Highlight blue&amp;quot; کے اندراجات استعمال کرتا ہے۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5150"/>
         <source>Wanted callsigns, grids, prefixes and directional calls</source>
-        <translation type="unfinished"></translation>
+        <translation>مطلوبہ کال سائنز، گرڈز، پریفکسز اور سمتی کالز</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5157"/>
         <location filename="../Configuration.ui" line="5160"/>
         <source>New DXCC on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ پر نیا DXCC</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5167"/>
         <location filename="../Configuration.ui" line="5170"/>
         <source>New Continent on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ پر نیا براعظم</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5177"/>
         <location filename="../Configuration.ui" line="5180"/>
         <source>New Grid on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ پر نیا گرڈ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5187"/>
         <location filename="../Configuration.ui" line="5190"/>
         <source>New Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>نیا گرڈ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5197"/>
         <location filename="../Configuration.ui" line="5200"/>
         <source>New DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>نیا DXCC</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5207"/>
         <location filename="../Configuration.ui" line="5210"/>
         <source>New ITU Zone</source>
-        <translation type="unfinished"></translation>
+        <translation>نیا ITU زون</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5224"/>
         <location filename="../Configuration.ui" line="5227"/>
         <source>New ITU Zone on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ پر نیا ITU زون</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5234"/>
         <location filename="../Configuration.ui" line="5237"/>
         <source>New CQ Zone on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ پر نیا CQ زون</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5244"/>
         <location filename="../Configuration.ui" line="5247"/>
         <source>CQ in message</source>
-        <translation type="unfinished"></translation>
+        <translation>پیغام میں CQ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5257"/>
         <source>IMPORTANT </source>
-        <translation type="unfinished"></translation>
+        <translation>اہم </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5266"/>
         <source>Voices:</source>
-        <translation type="unfinished"></translation>
+        <translation>آوازیں:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5283"/>
         <source>default</source>
-        <translation type="unfinished"></translation>
+        <translation>طے شدہ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5304"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Test the alert sounds.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;الرٹ آوازیں آزمائیں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5307"/>
         <source>Test</source>
-        <translation type="unfinished"></translation>
+        <translation>ٹیسٹ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5329"/>
         <source>Use of this feature requires that your computer is equipped with two sound cards.</source>
-        <translation type="unfinished"></translation>
+        <translation>اس خصوصیت کے استعمال کے لیے آپ کے کمپیوٹر میں دو ساؤنڈ کارڈز ہونا ضروری ہے۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5336"/>
         <source>Alert categories above the line require to have the box &quot;Show DXCC, grid, and worked-before status&quot; on the General tab checked.</source>
-        <translation type="unfinished"></translation>
+        <translation>لائن کے اوپر والے الرٹ زمروں کے لیے General ٹیب پر "Show DXCC, grid, and worked-before status" باکس منتخب ہونا ضروری ہے۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5370"/>
         <source>Toggle Audio Alerts on/off. Alerts will be played on &quot;DefaultAudioDevice&quot;. DON&apos;T ENABLE AUDIO ALERTS WHEN YOUR RIG IS CONNECTED VIA THIS SOUNDCARD !!!</source>
-        <translation type="unfinished"></translation>
+        <translation>آڈیو الرٹس آن/آف کریں۔ الرٹس "DefaultAudioDevice" پر چلائے جائیں گے۔ جب آپ کا رگ اس ساؤنڈ کارڈ کے ذریعے جڑا ہو تو آڈیو الرٹس فعال نہ کریں !!!</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5385"/>
         <source>Enable Audio Alerts</source>
-        <translation type="unfinished"></translation>
+        <translation>آڈیو الرٹس فعال کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5411"/>
         <source>Filters</source>
-        <translation type="unfinished"></translation>
+        <translation>فلٹرز</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5440"/>
         <source>Territories 1-4 for the Hide checkboxes in the View menu</source>
-        <translation type="unfinished"></translation>
+        <translation>View مینو میں Hide چیک باکسز کے لیے علاقے 1-4</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5447"/>
         <source>Blacklist</source>
-        <translation type="unfinished"></translation>
+        <translation>بلیک لسٹ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5466"/>
         <source>Filters for the Band Activity window</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ کی سرگرمی کی کھڑکی کے فلٹرز</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5504"/>
         <source>Hide messages containing the following callsigns or keywords:</source>
-        <translation type="unfinished"></translation>
+        <translation>وہ پیغامات چھپائیں جن میں درج ذیل کال سائنز یا کلیدی الفاظ ہوں:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5523"/>
         <source>Show only messages containing the following callsigns or keywords:</source>
-        <translation type="unfinished"></translation>
+        <translation>صرف وہ پیغامات دکھائیں جن میں درج ذیل کال سائنز یا کلیدی الفاظ ہوں:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5539"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use filters for Wait and Pounce, CQ: First, etc. only (all messages are still displayed).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;فلٹرز صرف Wait and Pounce، CQ: First وغیرہ کے لیے استعمال کریں (تمام پیغامات پھر بھی دکھائے جاتے ہیں)۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5542"/>
         <source>Use filters for Wait and Pounce, CQ: First, etc. only (all messages are still displayed)</source>
-        <translation type="unfinished"></translation>
+        <translation>فلٹرز صرف Wait and Pounce، CQ: First وغیرہ کے لیے استعمال کریں (تمام پیغامات پھر بھی دکھائے جاتے ہیں)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5607"/>
         <source>Always pass messages with the following keywords:</source>
-        <translation type="unfinished"></translation>
+        <translation>درج ذیل کلیدی الفاظ والے پیغامات ہمیشہ گزرنے دیں:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5632"/>
         <source>Whitelist</source>
-        <translation type="unfinished"></translation>
+        <translation>وائٹ لسٹ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5645"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Apply filters only to the callsigns of the calling stations. Usually the second word of the messages is analyzed, for directional calls the third word.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;فلٹرز صرف کال کرنے والے اسٹیشنز کے کال سائنز پر لاگو کریں۔ عام طور پر پیغامات کا دوسرا لفظ جانچا جاتا ہے، سمتی کالز کے لیے تیسرا لفظ۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5648"/>
         <source>Apply filters only to the callsigns of the calling stations</source>
-        <translation type="unfinished"></translation>
+        <translation>فلٹرز صرف کال کرنے والے اسٹیشنز کے کال سائنز پر لاگو کریں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5667"/>
         <source>Always Pass</source>
-        <translation type="unfinished"></translation>
+        <translation>ہمیشہ گزرنے دیں</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5683"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use “worked today and yesterday” instead of “worked today” for the 3 related Quick Filters.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;متعلقہ 3 Quick Filters کے لیے “آج رابطہ ہوا” کے بجائے “آج اور کل رابطہ ہوا” استعمال کریں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5686"/>
         <source>Quick Filters: Hide/Ignore/Highlight &quot;worked today and yesterday&quot; instead of &quot;worked today&quot; (UTC)</source>
-        <translation type="unfinished"></translation>
+        <translation>Quick Filters: "آج رابطہ ہوا" کے بجائے "آج اور کل رابطہ ہوا" کو چھپائیں/نظرانداز کریں/نمایاں کریں (UTC)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5699"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Discard (Cancel) or apply (OK) configuration changes including&lt;/p&gt;&lt;p&gt;resetting the radio interface and applying any soundcard changes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;کنفیگریشن کی تبدیلیاں رد (Cancel) یا لاگو (OK) کریں، بشمول&lt;/p&gt;&lt;p&gt;ریڈیو انٹرفیس کو ری سیٹ کرنا اور ساؤنڈ کارڈ کی کوئی بھی تبدیلی لاگو کرنا&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -22278,42 +22602,44 @@ Right click for insert and delete options.</source>
         <source>If you make fair use of any part of WSJT-X, MAP65, QMAP, or our associated utility programs under terms of the GNU General Public License, you must display the following copyright notice prominently in your derivative work:
 
 &quot;The algorithms, source code, look-and-feel of WSJT-X, MAP65, QMAP, and related programs, and protocol specifications for the modes FSK441, FST4, FST4W, FT4, FT8, ISCAT, JT4, JT6M, JT9, JT65, JTMS, JTTY, MSK144, QRA64, Q65, and WSPR are Copyright (C) 2001-2026 by one or more of the following authors: Joseph Taylor, K1JT; Bill Somerville, G4WJS; Steven Franke, K9AN; Nico Palermo, IV3NWV; Greg Beam, KI7MT; Michael Black, W9MDB; Edson Pereira, PY2SDR; Philip Karn, KA9Q; Uwe Risse, DG2YCB; Brian Moran, N9ADG; Roger Rehr, W3SZ; John Nelson, G4KLA; Charlie Suckling, DL3WDG; Terrell Deppe, KJ5HST; David Christle, KD0BTO; and other members of the WSJT™ Development Team.&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>اگر آپ GNU General Public License کی شرائط کے تحت WSJT-X، MAP65، QMAP یا ہمارے متعلقہ معاون پروگراموں کے کسی بھی حصے کا جائز استعمال کرتے ہیں، تو آپ کو اپنے ماخوذ کام میں درج ذیل کاپی رائٹ نوٹس نمایاں طور پر دکھانا ہوگا:
+
+"The algorithms, source code, look-and-feel of WSJT-X, MAP65, QMAP, and related programs, and protocol specifications for the modes FSK441, FST4, FST4W, FT4, FT8, ISCAT, JT4, JT6M, JT9, JT65, JTMS, JTTY, MSK144, QRA64, Q65, and WSPR are Copyright (C) 2001-2026 by one or more of the following authors: Joseph Taylor, K1JT; Bill Somerville, G4WJS; Steven Franke, K9AN; Nico Palermo, IV3NWV; Greg Beam, KI7MT; Michael Black, W9MDB; Edson Pereira, PY2SDR; Philip Karn, KA9Q; Uwe Risse, DG2YCB; Brian Moran, N9ADG; Roger Rehr, W3SZ; John Nelson, G4KLA; Charlie Suckling, DL3WDG; Terrell Deppe, KJ5HST; David Christle, KD0BTO; and other members of the WSJT™ Development Team."</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="161"/>
         <source>Lock file: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>لاک فائل: %1</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="167"/>
         <source>Owner process: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>مالک پروسیس: %1</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="170"/>
         <source>Owner application: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>مالک ایپلیکیشن: %1</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="174"/>
         <source>Owner host: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>مالک ہوسٹ: %1</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="179"/>
         <source>Owner information is not available.</source>
-        <translation type="unfinished"></translation>
+        <translation>مالک کی معلومات دستیاب نہیں۔</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="257"/>
         <source>Remove error: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ہٹانے میں خرابی: %1</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="263"/>
         <source>Another instance may be running</source>
-        <translation type="unfinished"></translation>
+        <translation>ہو سکتا ہے کوئی دوسرا انسٹینس چل رہا ہو</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="265"/>
@@ -22324,58 +22650,64 @@ Use a unique rig name to run more than one instance.
 
 If WSJT-X crashed or will not restart, choose Remove Lock File. 
 Choose Retry after closing the other instance.</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X اپنی عارضی انسٹینس فائل لاک نہیں کر سکا۔ 
+
+اگر WSJT-X کی کوئی دوسری کھڑکی ابھی چل رہی ہے تو No منتخب کریں۔ 
+ایک سے زیادہ انسٹینسز چلانے کے لیے منفرد رگ نام استعمال کریں۔ 
+
+اگر WSJT-X کریش ہو گیا یا دوبارہ شروع نہیں ہوتا تو Remove Lock File منتخب کریں۔ 
+دوسرا انسٹینس بند کرنے کے بعد Retry منتخب کریں۔</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="272"/>
         <source>Remove Lock File</source>
-        <translation type="unfinished"></translation>
+        <translation>لاک فائل ہٹائیں</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="985"/>
         <source>Unable to remove stale lock file</source>
-        <translation type="unfinished"></translation>
+        <translation>پرانی لاک فائل ہٹائی نہیں جا سکی</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="986"/>
         <source>Close any running WSJT-X instance or remove the lock file manually after confirming WSJT-X is not running.</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X کا کوئی بھی چلتا انسٹینس بند کریں، یا تصدیق کرنے کے بعد کہ WSJT-X نہیں چل رہا، لاک فائل ہاتھ سے ہٹا دیں۔</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="1035"/>
         <source>Failed to create a temporary directory</source>
-        <translation type="unfinished"></translation>
+        <translation>عارضی ڈائریکٹری نہیں بن سکی</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="1036"/>
         <location filename="../main.cpp" line="1044"/>
         <source>Path: &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>راستہ: "%1"</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="1042"/>
         <source>Failed to create a usable temporary directory</source>
-        <translation type="unfinished"></translation>
+        <translation>قابل استعمال عارضی ڈائریکٹری نہیں بن سکی</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="1043"/>
         <source>Another application may be locking the directory</source>
-        <translation type="unfinished"></translation>
+        <translation>ہو سکتا ہے کوئی دوسری ایپلیکیشن ڈائریکٹری کو لاک کر رہی ہو</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="1083"/>
         <source>Failed to create data directory</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈیٹا ڈائریکٹری نہیں بن سکی</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="1084"/>
         <source>path: &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>راستہ: "%1"</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="1209"/>
         <source>Shared memory error</source>
-        <translation type="unfinished"></translation>
+        <translation>مشترکہ میموری کی خرابی</translation>
     </message>
 </context>
 <context>
@@ -22383,7 +22715,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="52"/>
         <source>Hold a-priori decodes until confirmed (PSKReporter in the last 5 minutes or the same message in a later period)</source>
-        <translation type="unfinished"></translation>
+        <translation>a-priori ڈی کوڈز کو تصدیق تک روکے رکھیں (آخری 5 منٹ میں PSKReporter یا بعد کے پیریڈ میں وہی پیغام)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="53"/>
@@ -22408,7 +22740,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="69"/>
         <source>When on, an a-priori decode (a1…a9, q1…q3) is only written to ALL.TXT until its sender is active on PSKReporter or the same message is decoded again; it is then shown with a mark ([PSK], [RIP]). Messages from the station you are in QSO with, addressed to you, are always shown at once.</source>
-        <translation type="unfinished"></translation>
+        <translation>آن ہونے پر a-priori ڈی کوڈ (a1…a9، q1…q3) صرف ALL.TXT میں لکھا جاتا ہے جب تک کہ اس کا بھیجنے والا PSKReporter پر فعال نہ ہو یا وہی پیغام دوبارہ ڈی کوڈ نہ ہو؛ پھر اسے نشان ([PSK]، [RIP]) کے ساتھ دکھایا جاتا ہے۔ جس اسٹیشن سے آپ QSO میں ہیں اس کے آپ کو بھیجے گئے پیغامات ہمیشہ فوراً دکھائے جاتے ہیں۔</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="76"/>
@@ -22418,7 +22750,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="81"/>
         <source>A-priori decodes at this level or stronger are shown at once; weaker ones wait for PSKReporter or the repeat. 30 dB = hold them all.</source>
-        <translation type="unfinished"></translation>
+        <translation>اس سطح یا اس سے مضبوط a-priori ڈی کوڈز فوراً دکھائے جاتے ہیں؛ کمزور ڈی کوڈز PSKReporter یا تکرار کا انتظار کرتے ہیں۔ 30 dB = سب کو روک رکھیں۔</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="90"/>
@@ -22493,12 +22825,12 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="117"/>
         <source>Freq</source>
-        <translation type="unfinished"></translation>
+        <translation>فریکوئنسی</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="117"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>موڈ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="117"/>
@@ -22508,7 +22840,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="117"/>
         <source>Message</source>
-        <translation type="unfinished"></translation>
+        <translation>پیغام</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="117"/>
@@ -22528,12 +22860,12 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="129"/>
         <source>The selected lines are printed in Band Activity with the mark [MAN]; they are not passed to auto-sequence, Auto CQ or Multi Answer</source>
-        <translation type="unfinished"></translation>
+        <translation>منتخب لائنیں بینڈ کی سرگرمی میں [MAN] نشان کے ساتھ چھاپی جاتی ہیں؛ انہیں auto-sequence، Auto CQ یا Multi Answer کو نہیں دیا جاتا</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="130"/>
         <source>The selected lines are shown and the a-priori decodes of their senders are shown at once until the program is closed</source>
-        <translation type="unfinished"></translation>
+        <translation>منتخب لائنیں دکھائی جاتی ہیں اور پروگرام بند ہونے تک ان کے بھیجنے والوں کے a-priori ڈی کوڈز فوراً دکھائے جاتے ہیں</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="133"/>
@@ -22603,7 +22935,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="227"/>
         <source>PSKReporter: last query %1 UTC (%2), %3 calls from %4 reports covering %5 s%6 · queries %7, errors %8%9</source>
-        <translation type="unfinished"></translation>
+        <translation>PSKReporter: آخری استفسار %1 UTC (%2)، %4 رپورٹس سے %3 کالز جو %5 s کا احاطہ کرتی ہیں%6 · استفسارات %7، خرابیاں %8%9</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="233"/>
@@ -22641,7 +22973,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmBandSchedule.cpp" line="115"/>
         <source>At the start of each UTC hour the program moves to the chosen FT8 band, only when it is not transmitting and not in a QSO (otherwise it retries every minute).</source>
-        <translation type="unfinished"></translation>
+        <translation>ہر UTC گھنٹے کے آغاز پر پروگرام منتخب FT8 بینڈ پر چلا جاتا ہے، صرف تب جب وہ ٹرانسمٹ نہ کر رہا ہو اور QSO میں نہ ہو (ورنہ ہر منٹ دوبارہ کوشش کرتا ہے)۔</translation>
     </message>
     <message>
         <location filename="../widgets/NbmBandSchedule.cpp" line="128"/>
@@ -22878,12 +23210,12 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Continent</source>
-        <translation type="unfinished"></translation>
+        <translation>براعظم</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Callsign</source>
-        <translation type="unfinished"></translation>
+        <translation>کال سائن</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
@@ -22893,7 +23225,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>نام</translation>
     </message>
 </context>
 <context>
@@ -22933,7 +23265,7 @@ Choose Retry after closing the other instance.</source>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
         <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation type="unfinished"></translation>
+        <translation>سرور نے بند کر دیا: ہو سکتا ہے کوئی دوسرا پروگرام اس کلسٹر پر %1 استعمال کر رہا ہو (SSID استعمال کریں، مثلاً %1-2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>
@@ -22957,12 +23289,12 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="90"/>
         <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, superldpc, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
-        <translation type="unfinished"></translation>
+        <translation>ہر FT8 پیریڈ کے لیے ایک قطار: ہر ڈی کوڈ کہاں سے آیا۔ WSJT-X 3.3.0-beta8 کے تین پاس صرف سنگل تھریڈ ڈی کوڈر کے ساتھ ہوتے ہیں؛ SD، superldpc، BP+OSD اور FT8S صرف ملٹی تھریڈڈ ڈی کوڈر کے ساتھ۔ «دیگر» = ڈرفٹ کی بحالی، NB2، a7، a8۔</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="96"/>
         <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
-        <translation type="unfinished"></translation>
+        <translation>کالم اس ترتیب کی پیروی کرتے ہیں جس میں ڈی کوڈرز کام میں آتے ہیں (1°، 2°…): multithread = BP+OSD (JTDX)، پھر BP اور OSD ناکام ہونے پر superldpc (Decodium)، پھر SD (MSHV)، پھر FT8S (JTDX، صرف QSO میں)۔ QSO میں SD اور FT8S بھی DX سگنل پر ایک تیز ابتدائی نظر ڈالتے ہیں۔ غیر استعمال شدہ ڈی کوڈر کے کالم دائیں طرف «—» کے ساتھ ہوتے ہیں۔</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
@@ -22977,7 +23309,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
@@ -22987,7 +23319,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>موڈ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
@@ -23047,7 +23379,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="113"/>
         <source>Refresh</source>
-        <translation type="unfinished"></translation>
+        <translation>تازہ کریں</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="114"/>
@@ -23154,12 +23486,12 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
         <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation type="unfinished"></translation>
+        <translation>لاگ میں LoTW کی کوئی تصدیق نہیں۔ LoTW سے اپنی رپورٹ ڈاؤن لوڈ کریں (lotwreport.adi، QSL تفصیلات کے ساتھ) اور اسے Settings › Colors › History sources… میں شامل کریں: تصدیقات اس سے پڑھی جاتی ہیں، QSOs کو دو بار گنے بغیر۔</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>
@@ -23254,7 +23586,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="232"/>
         <source>New DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>نیا DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="233"/>
@@ -23294,7 +23626,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="244"/>
         <source> dB</source>
-        <translation type="unfinished"></translation>
+        <translation> dB</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="245"/>
@@ -23418,7 +23750,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../Audio/NbmIcomLanAudio.cpp" line="71"/>
         <source>Failed to initialize audio sink device</source>
-        <translation type="unfinished"></translation>
+        <translation>آڈیو سنک ڈیوائس شروع نہیں ہو سکی</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLanAudio.cpp" line="90"/>
@@ -23452,7 +23784,10 @@ Choose Retry after closing the other instance.</source>
 Write the address of the radio in Network Server (e.g. 192.168.1.50 or 192.168.1.50:50001).
 On the radio: Network Control ON and the same user and password.
 The model is recognised from the radio when connecting.</source>
-        <translation type="unfinished"></translation>
+        <translation>LAN پورٹ والے Icom ریڈیوز (IC-7300MK2، IC-705، IC-9700، IC-7610، IC-905) سے نیٹ ورک کنکشن۔
+ریڈیو کا ایڈریس Network Server میں لکھیں (مثلاً 192.168.1.50 یا 192.168.1.50:50001)۔
+ریڈیو پر: Network Control ON اور وہی صارف اور پاس ورڈ۔
+جڑتے وقت ماڈل ریڈیو سے پہچان لیا جاتا ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="39"/>
@@ -23473,13 +23808,15 @@ The model is recognised from the radio when connecting.</source>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="45"/>
         <source>Network password set on the radio. It is kept in the system keychain, never in the settings file.
 Leave it empty to keep the saved one.</source>
-        <translation type="unfinished"></translation>
+        <translation>ریڈیو پر سیٹ کیا گیا نیٹ ورک پاس ورڈ۔ یہ سسٹم کی کی چین میں رکھا جاتا ہے، کبھی ترتیبات کی فائل میں نہیں۔
+محفوظ شدہ رکھنے کے لیے اسے خالی چھوڑیں۔</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="48"/>
         <source>Receive and transmit audio over the network cable instead of the sound card.
 The PTT goes through CAT.</source>
-        <translation type="unfinished"></translation>
+        <translation>ساؤنڈ کارڈ کے بجائے نیٹ ورک کیبل پر آڈیو وصول اور ٹرانسمٹ کریں۔
+PTT بذریعہ CAT جاتا ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="53"/>
@@ -23499,7 +23836,7 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="56"/>
         <source>Password:</source>
-        <translation type="unfinished"></translation>
+        <translation>پاس ورڈ:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="129"/>
@@ -23701,7 +24038,7 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="111"/>
         <source>All</source>
-        <translation type="unfinished"></translation>
+        <translation>سب</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="111"/>
@@ -23785,7 +24122,7 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="156"/>
         <source>Message</source>
-        <translation type="unfinished"></translation>
+        <translation>پیغام</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="161"/>
@@ -23842,7 +24179,7 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="193"/>
         <source>Aircraft scatter</source>
-        <translation type="unfinished"></translation>
+        <translation>ایئرکرافٹ اسکیٹر</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="193"/>
@@ -23883,7 +24220,7 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="255"/>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>نام</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="255"/>
@@ -24161,12 +24498,12 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="42"/>
         <source>Start</source>
-        <translation type="unfinished"></translation>
+        <translation>آغاز</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="43"/>
         <source>End</source>
-        <translation type="unfinished"></translation>
+        <translation>اختتام</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="43"/>
@@ -24181,23 +24518,23 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="44"/>
         <source>Sent</source>
-        <translation type="unfinished"></translation>
+        <translation>بھیجا</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="45"/>
         <source>Rcvd</source>
-        <translation type="unfinished"></translation>
+        <translation>موصول</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="45"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>موڈ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="46"/>
         <location filename="../widgets/NbmLogWindow.cpp" line="410"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="46"/>
@@ -24212,7 +24549,7 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="47"/>
         <source>Distance</source>
-        <translation type="unfinished"></translation>
+        <translation>فاصلہ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="48"/>
@@ -24335,7 +24672,7 @@ without callsign or date: %4</source>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="137"/>
         <source>Show and count as worked only the QSOs from this UTC date and time (YYYYMMDDHHmmSS): older QSOs are shown as new again in the decodes. The log itself is not changed</source>
-        <translation type="unfinished"></translation>
+        <translation>صرف اس UTC تاریخ اور وقت (YYYYMMDDHHmmSS) کے بعد کے QSOs دکھائیں اور رابطہ شدہ شمار کریں: پرانے QSOs ڈی کوڈز میں دوبارہ نئے دکھائے جاتے ہیں۔ لاگ خود تبدیل نہیں ہوتا</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="167"/>
@@ -24410,7 +24747,7 @@ without callsign or date: %4</source>
         <location filename="../widgets/NbmLogWindow.cpp" line="320"/>
         <location filename="../widgets/NbmLogWindow.cpp" line="340"/>
         <source>Contest name:</source>
-        <translation type="unfinished"></translation>
+        <translation>کنٹیسٹ کا نام:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="324"/>
@@ -24462,7 +24799,7 @@ without callsign or date: %4</source>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="380"/>
         <source>In every group the most complete QSO is kept (locator, reports, comment); the others are deleted after confirmation.</source>
-        <translation type="unfinished"></translation>
+        <translation>ہر گروپ میں سب سے مکمل QSO رکھا جاتا ہے (لوکیٹر، رپورٹس، تبصرہ)؛ باقی تصدیق کے بعد حذف کر دیے جاتے ہیں۔</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="392"/>
@@ -24515,7 +24852,8 @@ A copy of the log is kept.</source>
         <location filename="../widgets/NbmLogWindow.cpp" line="143"/>
         <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored.
 Shown in red when it is not a valid date: then nothing is filtered</source>
-        <translation type="unfinished"></translation>
+        <translation>UTC تاریخ YYYYMMDD، اختیاری طور پر اس کے بعد hhmmss؛ الگ کرنے والے نشانات نظرانداز ہوتے ہیں۔
+درست تاریخ نہ ہو تو سرخ دکھائی جاتی ہے: تب کچھ فلٹر نہیں ہوتا</translation>
     </message>
 </context>
 <context>
@@ -24548,7 +24886,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmManualWindow.cpp" line="67"/>
         <source>Next</source>
-        <translation type="unfinished"></translation>
+        <translation>اگلا</translation>
     </message>
     <message>
         <location filename="../widgets/NbmManualWindow.cpp" line="68"/>
@@ -24690,7 +25028,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="116"/>
         <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «FT8 Activity» on: 1 slot and no SMSG. With more slots (FT8) the power is shared among them, like the Fox.</source>
-        <translation type="unfinished"></translation>
+        <translation>ان لاک کے بغیر LZ2HV کی حدیں لاگو ہوتی ہیں: HF ذیلی بینڈز میں، Q65 میں اور VHF یورپ میں صرف 1 سلاٹ، اور صرف معیاری پروٹوکول۔ «FT8 Activity» آن ہو تو: 1 سلاٹ اور SMSG نہیں۔ زیادہ سلاٹس (FT8) کے ساتھ پاور ان میں تقسیم ہوتی ہے، Fox کی طرح۔</translation>
     </message>
 </context>
 <context>
@@ -24753,7 +25091,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="67"/>
         <source>New DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>نیا DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="68"/>
@@ -24773,7 +25111,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="71"/>
         <source>New Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>نیا گرڈ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="72"/>
@@ -24793,7 +25131,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="75"/>
         <source>New Call</source>
-        <translation type="unfinished"></translation>
+        <translation>نئی کال</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="76"/>
@@ -24919,7 +25257,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="162"/>
         <source>Use a marker at the end of the line instead of the background colour for other standard messages</source>
-        <translation type="unfinished"></translation>
+        <translation>دوسرے معیاری پیغامات کے لیے پس منظر کے رنگ کے بجائے لائن کے آخر میں نشان استعمال کریں</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="163"/>
@@ -24944,7 +25282,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="207"/>
         <source>NBMODES uses by itself the set of the theme in use; the other one is kept for when you change theme</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES خود استعمال میں موجود تھیم کا سیٹ استعمال کرتا ہے؛ دوسرا سیٹ تھیم بدلنے کے وقت کے لیے رکھا جاتا ہے</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="209"/>
@@ -24965,7 +25303,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmNotifyPage.cpp" line="240"/>
         <location filename="../widgets/NbmNotifyPage.cpp" line="244"/>
         <source>Transmitted message</source>
-        <translation type="unfinished"></translation>
+        <translation>ٹرانسمٹ شدہ پیغام</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="249"/>
@@ -24982,7 +25320,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmNotifyPage.cpp" line="254"/>
         <location filename="../widgets/NbmNotifyPage.cpp" line="260"/>
         <source>My Call in message</source>
-        <translation type="unfinished"></translation>
+        <translation>پیغام میں میری کال</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="255"/>
@@ -24993,7 +25331,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="261"/>
         <source>CQ in message</source>
-        <translation type="unfinished"></translation>
+        <translation>پیغام میں CQ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="292"/>
@@ -25009,7 +25347,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="183"/>
         <source>A station of a DXCC never worked in the log appears in Band Activity: Windows notification and message in the status bar, without sound. The line keeps the New DXCC colour.</source>
-        <translation type="unfinished"></translation>
+        <translation>لاگ میں کبھی رابطہ نہ کیے گئے DXCC کا کوئی اسٹیشن بینڈ کی سرگرمی میں ظاہر ہوتا ہے: Windows اطلاع اور اسٹیٹس بار میں پیغام، آواز کے بغیر۔ لائن نئے DXCC کا رنگ برقرار رکھتی ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="185"/>
@@ -25019,7 +25357,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="186"/>
         <source>A DXCC already worked, but never on the band in use: same notification, with the bands worked and whether it is confirmed on LoTW</source>
-        <translation type="unfinished"></translation>
+        <translation>ایک DXCC جس سے پہلے رابطہ ہو چکا ہے، مگر استعمال میں موجود بینڈ پر کبھی نہیں: وہی اطلاع، رابطہ شدہ بینڈز کے ساتھ اور یہ کہ آیا LoTW پر تصدیق شدہ ہے</translation>
     </message>
 </context>
 <context>
@@ -25046,7 +25384,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="288"/>
         <source>Reception and transmission with the MSHV decoder and generator (LZ2HV); the radio stays on the MSK144 frequency settings</source>
-        <translation type="unfinished"></translation>
+        <translation>MSHV ڈی کوڈر اور جنریٹر (LZ2HV) کے ساتھ وصولی اور ٹرانسمیشن؛ ریڈیو MSK144 فریکوئنسی ترتیبات پر رہتا ہے</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="300"/>
@@ -25061,7 +25399,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="305"/>
         <source>Fixed carriers (birdies, spurs) inside the audio band are found from the average spectrum and removed with narrow notches before the decoder (MSK144).</source>
-        <translation type="unfinished"></translation>
+        <translation>آڈیو بینڈ کے اندر مستقل کیریئرز (birdies، spurs) اوسط اسپیکٹرم سے تلاش کیے جاتے ہیں اور ڈی کوڈر سے پہلے تنگ notches سے ہٹا دیے جاتے ہیں (MSK144)۔</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="307"/>
@@ -25071,7 +25409,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="308"/>
         <source>Only short impulses (up to about 8 ms) far above the noise are blanked; a longer rise like a ping is left untouched (MSK144).</source>
-        <translation type="unfinished"></translation>
+        <translation>صرف شور سے بہت اوپر مختصر جھٹکے (تقریباً 8 ms تک) خالی کیے جاتے ہیں؛ پنگ جیسا لمبا اُبھار نہیں چھیڑا جاتا (MSK144)۔</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="315"/>
@@ -25081,7 +25419,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="316"/>
         <source>N1: at the end of each period a small neural network finds meteor and aircraft pings (not sparks or carriers) and decodes those areas by itself, as with a left click.</source>
-        <translation type="unfinished"></translation>
+        <translation>N1: ہر پیریڈ کے اختتام پر ایک چھوٹا نیورل نیٹ ورک meteor اور ہوائی جہاز کے پنگز تلاش کرتا ہے (چنگاریاں یا کیریئرز نہیں) اور ان حصوں کو خود ڈی کوڈ کرتا ہے، جیسے بائیں کلک سے۔</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="323"/>
@@ -25102,7 +25440,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="372"/>
         <source>Raises or lowers only the drawing of the white power curve; decoding does not change. The «0 dB» button resets it.</source>
-        <translation type="unfinished"></translation>
+        <translation>صرف سفید پاور منحنی کی ڈرائنگ اوپر یا نیچے کرتا ہے؛ ڈی کوڈنگ نہیں بدلتی۔ «0 dB» بٹن اسے ری سیٹ کرتا ہے۔</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="394"/>
@@ -25189,12 +25527,12 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="560"/>
         <source>How often the display is redrawn while the period comes in: 9 = at every audio block, 1 = slowest (less CPU)</source>
-        <translation type="unfinished"></translation>
+        <translation>پیریڈ آتے ہوئے ڈسپلے کتنی بار دوبارہ بنایا جاتا ہے: 9 = ہر آڈیو بلاک پر، 1 = سب سے سست (کم CPU)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="565"/>
         <source>Start</source>
-        <translation type="unfinished"></translation>
+        <translation>آغاز</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="566"/>
@@ -25264,7 +25602,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="649"/>
         <source>At the end of each period the meteor and aircraft pings found on the display are decoded by themselves, as with a left click (N1 neural network; same switch as «Auto» in the meteor scatter window)</source>
-        <translation type="unfinished"></translation>
+        <translation>ہر پیریڈ کے اختتام پر ڈسپلے پر ملنے والے meteor اور ہوائی جہاز کے پنگز خود بخود ڈی کوڈ ہوتے ہیں، جیسے بائیں کلک سے (N1 نیورل نیٹ ورک؛ وہی سوئچ جو meteor scatter کھڑکی میں «Auto» ہے)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="653"/>
@@ -25274,7 +25612,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="654"/>
         <source>Each ping above the noise is decoded as soon as it ends, without waiting for the end of the period (MSK144)</source>
-        <translation type="unfinished"></translation>
+        <translation>شور سے اوپر ہر پنگ ختم ہوتے ہی ڈی کوڈ ہو جاتا ہے، پیریڈ کے اختتام کا انتظار کیے بغیر (MSK144)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="667"/>
@@ -25335,12 +25673,12 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1165"/>
         <source>the Dec number matches the red line on the spectrum; the ms column is the ping length; — = ping not decoded</source>
-        <translation type="unfinished"></translation>
+        <translation>Dec نمبر اسپیکٹرم پر سرخ لائن سے مطابقت رکھتا ہے؛ ms کالم پنگ کی لمبائی ہے؛ — = پنگ ڈی کوڈ نہیں ہوا</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1233"/>
         <source>Session: %1 periods with pings · %2 pings, %3 decoded (%4%) · %5 lines · average %6 ms, longest %7 ms · best +%8 dB</source>
-        <translation type="unfinished"></translation>
+        <translation>سیشن: پنگز والے %1 پیریڈز · %2 پنگز، %3 ڈی کوڈ ہوئے (%4%) · %5 لائنیں · اوسط %6 ms، سب سے لمبا %7 ms · بہترین +%8 dB</translation>
     </message>
     <message>
         <source>coming in the next versions</source>
@@ -25855,7 +26193,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../Audio/NbmSdrInput.cpp" line="369"/>
         <source>Failed to initialize audio sink device</source>
-        <translation type="unfinished"></translation>
+        <translation>آڈیو سنک ڈیوائس شروع نہیں ہو سکی</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrInput.cpp" line="430"/>
@@ -25885,13 +26223,13 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmSettingsImport.cpp" line="287"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="292"/>
         <source>default</source>
-        <translation type="unfinished"></translation>
+        <translation>طے شدہ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="291"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="296"/>
         <source>None</source>
-        <translation type="unfinished"></translation>
+        <translation>کوئی نہیں</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="292"/>
@@ -25901,17 +26239,17 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="296"/>
         <source>Rig</source>
-        <translation type="unfinished"></translation>
+        <translation>رگ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="296"/>
         <source>Fake It</source>
-        <translation type="unfinished"></translation>
+        <translation>Fake It</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="304"/>
         <source>All</source>
-        <translation type="unfinished"></translation>
+        <translation>سب</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="304"/>
@@ -26026,22 +26364,22 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmSettingsImport.cpp" line="507"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="934"/>
         <source>CAT baud rate</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT baud ریٹ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="535"/>
         <source>Data bits</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈیٹا بٹس</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="537"/>
         <source>Stop bits</source>
-        <translation type="unfinished"></translation>
+        <translation>اسٹاپ بٹس</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="539"/>
         <source>Handshake</source>
-        <translation type="unfinished"></translation>
+        <translation>ہینڈ شیک</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="547"/>
@@ -26104,7 +26442,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmSettingsImport.cpp" line="636"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="987"/>
         <source>Prompt me to log QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>مجھ سے QSO لاگ کرنے کا پوچھیں</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="649"/>
@@ -26417,7 +26755,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1215"/>
         <source>The files of the other program are only read: a copy is kept in %1. Before anything changes, the NBMODES settings are copied there too. Nothing is deleted. Nothing is ticked unless it is safe and different; the values are only saved when you press OK in Settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>دوسرے پروگرام کی فائلیں صرف پڑھی جاتی ہیں: ایک نقل %1 میں رکھی جاتی ہے۔ کچھ بھی بدلنے سے پہلے NBMODES کی ترتیبات بھی وہاں کاپی کی جاتی ہیں۔ کچھ بھی حذف نہیں ہوتا۔ کچھ بھی منتخب نہیں ہوتا جب تک وہ محفوظ اور مختلف نہ ہو؛ قدریں صرف تب محفوظ ہوتی ہیں جب آپ Settings میں OK دبائیں۔</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1222"/>
@@ -26438,7 +26776,8 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1282"/>
         <source>%1: %2
 Values are read from the file as %3 last saved it: if %3 is open now, close it first to get the latest values.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: %2
+قدریں فائل سے اس طرح پڑھی جاتی ہیں جیسے %3 نے آخری بار محفوظ کیں: اگر %3 ابھی کھلا ہے تو تازہ ترین قدریں حاصل کرنے کے لیے پہلے اسے بند کریں۔</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1296"/>
@@ -26474,13 +26813,15 @@ Values are read from the file as %3 last saved it: if %3 is open now, close it f
         <location filename="../widgets/NbmSettingsImport.cpp" line="1442"/>
         <source>The chosen values will be filled in Settings: press &quot;Open settings&quot;, check them and press OK to keep them (Cancel or &quot;Later&quot; discards them).
 The radio is reconnected when you press OK: check the PTT before transmitting.</source>
-        <translation type="unfinished"></translation>
+        <translation>منتخب قدریں Settings میں بھری جائیں گی: "Open settings" دبائیں، انہیں جانچیں اور رکھنے کے لیے OK دبائیں (Cancel یا "Later" انہیں رد کرتا ہے)۔
+OK دبانے پر ریڈیو دوبارہ جوڑا جاتا ہے: ٹرانسمٹ کرنے سے پہلے PTT جانچیں۔</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1443"/>
         <source>Settings opens now with the chosen values filled in: check them and press OK to keep them (Cancel discards them).
 The radio is reconnected when you press OK: check the PTT before transmitting.</source>
-        <translation type="unfinished"></translation>
+        <translation>ترتیبات اب منتخب قدروں کے ساتھ بھری ہوئی کھلتی ہیں: انہیں جانچیں اور رکھنے کے لیے OK دبائیں (Cancel انہیں رد کرتا ہے)۔
+OK دبانے پر ریڈیو دوبارہ جوڑا جاتا ہے: ٹرانسمٹ کرنے سے پہلے PTT جانچیں۔</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1446"/>
@@ -26546,12 +26887,12 @@ by Costantino IC8TEM</source>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="125"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>موڈ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="127"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="185"/>
@@ -26562,14 +26903,17 @@ by Costantino IC8TEM</source>
         <location filename="../widgets/NbmStrips.cpp" line="224"/>
         <source>Choose which mode buttons appear here (like the Mode Switcher Buttons of MSHV).
 Click, or View › Mode buttons.</source>
-        <translation type="unfinished"></translation>
+        <translation>منتخب کریں کہ یہاں کون سے موڈ بٹن ظاہر ہوں (MSHV کے Mode Switcher Buttons کی طرح)۔
+کلک کریں، یا View › Mode buttons۔</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="263"/>
         <source>Two sets of band buttons: HF (160 m - 70 cm, with 8 m and 4 m) or VHF/UHF (8 m - 1,25 cm),
 switched in View › VHF / UHF Buttons. The frequency used on each band comes from
 File › Settings › Frequencies (click here to open it).</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ بٹنوں کے دو سیٹ: HF (160 m - 70 cm، 8 m اور 4 m کے ساتھ) یا VHF/UHF (8 m - 1,25 cm)،
+جو View › VHF / UHF Buttons میں بدلے جاتے ہیں۔ ہر بینڈ پر استعمال ہونے والی فریکوئنسی
+File › Settings › Frequencies سے آتی ہے (اسے کھولنے کے لیے یہاں کلک کریں)۔</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="317"/>
@@ -26612,12 +26956,12 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="56"/>
         <source>Comma separated dial frequencies in MHz; all must fall inside the SDR band. A frequency can be followed by its modes, e.g. 14.074, 14.080 FT4, 14.090 FT8+FT4; without a mode it uses the mode chosen on the right</source>
-        <translation type="unfinished"></translation>
+        <translation>MHz میں کوما سے الگ ڈائل فریکوئنسیاں؛ سب کا SDR بینڈ کے اندر ہونا ضروری ہے۔ کسی فریکوئنسی کے بعد اس کے موڈز لکھے جا سکتے ہیں، مثلاً 14.074, 14.080 FT4, 14.090 FT8+FT4؛ موڈ کے بغیر یہ دائیں طرف منتخب موڈ استعمال کرتی ہے</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="62"/>
         <source>Mode of the channels without their own mode in the list. With two or three modes every channel is decoded in each of them: the CPU load adds up (FT2 costs about twice FT8 or FT4)</source>
-        <translation type="unfinished"></translation>
+        <translation>ان چینلز کا موڈ جن کا فہرست میں اپنا موڈ نہیں۔ دو یا تین موڈز کے ساتھ ہر چینل ان میں سے ہر ایک میں ڈی کوڈ ہوتا ہے: CPU لوڈ جمع ہوتا جاتا ہے (FT2 کی لاگت FT8 یا FT4 سے تقریباً دگنی ہے)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="67"/>
@@ -26637,7 +26981,7 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="88"/>
         <source>Puts in the list one channel every 2.8 kHz over the whole segment; then press Apply. Channels the decoder cannot follow in time are skipped, the status line says how many</source>
-        <translation type="unfinished"></translation>
+        <translation>پورے حصے پر ہر 2.8 kHz پر ایک چینل فہرست میں ڈالتا ہے؛ پھر Apply دبائیں۔ جن چینلز کو ڈی کوڈر وقت پر نہیں سنبھال سکتا وہ چھوڑ دیے جاتے ہیں، اسٹیٹس لائن بتاتی ہے کتنے</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
@@ -26655,7 +26999,7 @@ File › Settings › Frequencies (click here to open it).</source>
         <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
         <location filename="../widgets/NbmWideWatch.cpp" line="105"/>
         <source>dB</source>
-        <translation type="unfinished"></translation>
+        <translation>dB</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
@@ -26665,7 +27009,7 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
         <source>Message</source>
-        <translation type="unfinished"></translation>
+        <translation>پیغام</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
@@ -26677,22 +27021,22 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="102"/>
         <source>Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster</source>
-        <translation type="unfinished"></translation>
+        <translation>ڈبل کلک: ریڈیو کو وہاں ٹیون کریں اور کال DX Call میں ڈالیں · دائیں کلک: DX کلسٹر پر اسپاٹ کریں</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="105"/>
         <source>Call</source>
-        <translation type="unfinished"></translation>
+        <translation>کال</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="105"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>بینڈ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="105"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>موڈ</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="105"/>
@@ -26707,7 +27051,7 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="106"/>
         <source>One row per call and band, the latest on top · double click: tune the radio there · right click: spot it (always with the confirmation window)</source>
-        <translation type="unfinished"></translation>
+        <translation>ہر کال اور بینڈ کے لیے ایک قطار، تازہ ترین اوپر · ڈبل کلک: ریڈیو کو وہاں ٹیون کریں · دائیں کلک: اسے اسپاٹ کریں (ہمیشہ تصدیقی کھڑکی کے ساتھ)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="131"/>
@@ -26727,7 +27071,7 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="138"/>
         <source>Sends the decodes with a locator or a CQ to PSK Reporter, on their real frequency. It also needs &quot;Enable PSK Reporter Spotting&quot; in Settings › Reporting. Leave it off if the SDR frequency is not exact: the spots would be public and wrong.</source>
-        <translation type="unfinished"></translation>
+        <translation>لوکیٹر یا CQ والے ڈی کوڈز ان کی اصل فریکوئنسی پر PSK Reporter کو بھیجتا ہے۔ اس کے لیے Settings › Reporting میں "Enable PSK Reporter Spotting" بھی درکار ہے۔ اگر SDR فریکوئنسی درست نہیں تو اسے بند رکھیں: اسپاٹس عوامی اور غلط ہوں گے۔</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="159"/>
@@ -26784,12 +27128,12 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../wf_palette_design_dialog.ui" line="14"/>
         <source>Palette Designer</source>
-        <translation type="unfinished"></translation>
+        <translation>پیلیٹ ڈیزائنر</translation>
     </message>
     <message>
         <location filename="../wf_palette_design_dialog.ui" line="23"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;کسی رنگ میں ترمیم کے لیے اس پر ڈبل کلک کریں۔&lt;/p&gt;&lt;p&gt;رنگ داخل یا حذف کرنے کے لیے دائیں کلک کریں۔&lt;/p&gt;&lt;p&gt;اوپر کے رنگ کمزور سگنلز کو ظاہر کرتے ہیں&lt;/p&gt;&lt;p&gt;اور نیچے کے رنگ طاقتور&lt;/p&gt;&lt;p&gt;سگنلز کو۔ آپ 256 رنگ تک رکھ سکتے ہیں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 </TS>

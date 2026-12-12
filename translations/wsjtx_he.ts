@@ -6,7 +6,7 @@
     <message>
         <location filename="../widgets/AbstractLogWindow.cpp" line="171"/>
         <source>&amp;Delete ...</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;מחק ...</translation>
     </message>
 </context>
 <context>
@@ -14,14 +14,14 @@
     <message>
         <location filename="../widgets/AbstractLogWindow.cpp" line="66"/>
         <source>Confirm Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>אישור מחיקה</translation>
     </message>
     <message numerus="yes">
         <location filename="../widgets/AbstractLogWindow.cpp" line="67"/>
         <source>Are you sure you want to delete the %n selected QSO(s) from the log?</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>האם אתה בטוח שברצונך למחוק מהיומן %n QSO נבחר?</numerusform>
+            <numerusform>האם אתה בטוח שברצונך למחוק מהיומן %n QSO נבחרים?</numerusform>
         </translation>
     </message>
 </context>
@@ -30,85 +30,85 @@
     <message>
         <location filename="../widgets/activeStations.ui" line="14"/>
         <source>Message Averaging</source>
-        <translation type="unfinished"></translation>
+        <translation>ממוצע הודעות</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="24"/>
         <source>Band Changes:</source>
-        <translation type="unfinished"></translation>
+        <translation>החלפות פס:</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="34"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Total score accumulated since most recent reset of Cabrillo log.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;הניקוד הכולל שנצבר מאז האיפוס האחרון של יומן ה-Cabrillo.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="37"/>
         <location filename="../widgets/activeStations.ui" line="59"/>
         <location filename="../widgets/activeStations.ui" line="186"/>
         <source>0</source>
-        <translation type="unfinished"></translation>
+        <translation>0</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="56"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Points logged during the past hour.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;נקודות שנרשמו ביומן בשעה האחרונה.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="72"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this box to show only stations ready to be called.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;סמן תיבה זו כדי להציג רק תחנות שמוכנות לקריאה.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="75"/>
         <source>Ready only</source>
-        <translation type="unfinished"></translation>
+        <translation>מוכנים בלבד</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="85"/>
         <location filename="../widgets/activeStations.cpp" line="123"/>
         <source># Wanted only</source>
-        <translation type="unfinished"></translation>
+        <translation># מבוקשים בלבד</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="92"/>
         <source>Score:</source>
-        <translation type="unfinished"></translation>
+        <translation>ניקוד:</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="102"/>
         <source>Rate:</source>
-        <translation type="unfinished"></translation>
+        <translation>קצב:</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="130"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Set maximum elapsed number of T/R sequences.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;הגדר את המספר המרבי של רצפי T/R שחלפו.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="136"/>
         <source>Max Age  </source>
-        <translation type="unfinished"></translation>
+        <translation>גיל מרבי  </translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="164"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Set maximum number of displayed lines.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;הגדר את המספר המרבי של שורות מוצגות.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="170"/>
         <source>Max N  </source>
-        <translation type="unfinished"></translation>
+        <translation>N מרבי  </translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="183"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of band changes during the past hour.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;מספר החלפות הפס בשעה האחרונה.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="201"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to count only QSOs made on the chosen days (UTC) as worked, for example the days of a contest. # and &lt;span style=&quot; font-style:italic;&quot;&gt;Wanted only&lt;/span&gt; then mean not worked on this band on those days.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;סמן כדי לספור כנעבדים רק QSO שנערכו בימים שנבחרו (UTC), למשל ימי תחרות. אז # ו-&lt;span style=" font-style:italic;"&gt;מבוקשים בלבד&lt;/span&gt; פירושם שלא נעבדו בפס זה באותם ימים.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="204"/>
@@ -118,7 +118,7 @@
     <message>
         <location filename="../widgets/activeStations.ui" line="211"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Choose the days (UTC) whose QSOs count as worked: click a day to add or remove it.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;בחר את הימים (UTC) שה-QSO שלהם נחשבים כנעבדים: לחץ על יום כדי להוסיף או להסיר אותו.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="214"/>
@@ -129,22 +129,22 @@
     <message>
         <location filename="../widgets/activeStations.ui" line="231"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Click on a line to call that station. &lt;/p&gt;&lt;p&gt;When using QMAP, single click to transfer QSO data and sked frequency to WSJT-X, and double click to call that station.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;לחץ על שורה כדי לקרוא לתחנה זו. &lt;/p&gt;&lt;p&gt;בשימוש ב-QMAP, לחיצה אחת מעבירה את נתוני ה-QSO ואת תדר ה-sked ל-WSJT-X, ולחיצה כפולה קוראת לתחנה זו.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.cpp" line="45"/>
         <source>Active Stations</source>
-        <translation type="unfinished"></translation>
+        <translation>תחנות פעילות</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.cpp" line="132"/>
         <source>Message</source>
-        <translation type="unfinished"></translation>
+        <translation>הודעה</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.cpp" line="133"/>
         <source>My call only</source>
-        <translation type="unfinished"></translation>
+        <translation>רק אות הקריאה שלי</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.cpp" line="273"/>
@@ -173,153 +173,153 @@
         <location filename="../widgets/astro.ui" line="46"/>
         <location filename="../widgets/astro.ui" line="453"/>
         <source>Doppler tracking</source>
-        <translation type="unfinished"></translation>
+        <translation>מעקב Doppler</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="55"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;One station does all Doppler shift correction, their QSO partner receives and transmits on the sked frequency.&lt;/p&gt;&lt;p&gt;If the rig does not accept CAT QSY commands while transmitting a single correction is applied for the whole transmit period.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;תחנה אחת מבצעת את כל תיקון היסט ה-Doppler, ושותף ה-QSO שלה קולט ומשדר בתדר ה-sked.&lt;/p&gt;&lt;p&gt;אם הרדיו אינו מקבל פקודות QSY דרך CAT בזמן שידור, מוחל תיקון יחיד לכל תקופת השידור.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="58"/>
         <source>Full Doppler to DX Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Doppler מלא ללוקטור DX</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="68"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Transmit takes place on sked frequency and receive frequency is  corrected for own echoes. &lt;/p&gt;&lt;p&gt;This mode can be used for calling CQ, or when using Echo mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;השידור מתבצע בתדר ה-sked ותדר הקליטה  מתוקן עבור ה-echo שלך. &lt;/p&gt;&lt;p&gt;ניתן להשתמש במצב זה לקריאת CQ, או בשימוש במצב Echo.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="71"/>
         <source>Own Echo</source>
-        <translation type="unfinished"></translation>
+        <translation>Echo עצמי</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="78"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Both stations correct for Doppler shift such that they would be heard on the moon at the sked frequency.&lt;/p&gt;&lt;p&gt;If the rig does not accept CAT QSY commands while transmitting a single correction is applied for the whole transmit period.&lt;/p&gt;&lt;p&gt;Use this option also for Echo mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;שתי התחנות מתקנות את היסט ה-Doppler כך שהן יישמעו על הירח בתדר ה-sked.&lt;/p&gt;&lt;p&gt;אם הרדיו אינו מקבל פקודות QSY דרך CAT בזמן שידור, מוחל תיקון יחיד לכל תקופת השידור.&lt;/p&gt;&lt;p&gt;השתמש באפשרות זו גם במצב Echo.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="81"/>
         <source>Constant frequency on Moon</source>
-        <translation type="unfinished"></translation>
+        <translation>תדר קבוע על הירח</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="91"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DX station announces their TX Freq, which is entered as the Sked Freq. Correction applied to RX and TX so you appear on the DX&apos;s station&apos;s own echo Freq.&lt;/p&gt;&lt;p&gt;If the rig does not accept CAT QSY commands while transmitting a single correction is applied for the whole transmit period.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;תחנת ה-DX מכריזה על תדר ה-TX שלה, שמוזן כתדר ה-Sked. התיקון מוחל על RX ועל TX כך שתופיע בתדר ה-echo של תחנת ה-DX עצמה.&lt;/p&gt;&lt;p&gt;אם הרדיו אינו מקבל פקודות QSY דרך CAT בזמן שידור, מוחל תיקון יחיד לכל תקופת השידור.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="94"/>
         <source>On DX Echo</source>
-        <translation type="unfinished"></translation>
+        <translation>על ה-Echo של DX</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="104"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tune radio manually and select this mode to put your echo on the same frequency.&lt;/p&gt;&lt;p&gt;If the rig does not accept CAT QSY commands while transmitting a single correction is applied for the whole transmit period.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;כוונן את הרדיו ידנית ובחר מצב זה כדי למקם את ה-echo שלך באותו תדר.&lt;/p&gt;&lt;p&gt;אם הרדיו אינו מקבל פקודות QSY דרך CAT בזמן שידור, מוחל תיקון יחיד לכל תקופת השידור.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="107"/>
         <source>Call DX</source>
-        <translation type="unfinished"></translation>
+        <translation>קרא ל-DX</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="117"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;No Doppler shift correction is applied. This may be used when the QSO partner does full Doppler correction to your grid square.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;לא מוחל תיקון היסט Doppler. ניתן להשתמש בזה כאשר שותף ה-QSO מבצע תיקון Doppler מלא לריבוע הלוקטור שלך.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="120"/>
         <source>None</source>
-        <translation type="unfinished"></translation>
+        <translation>ללא</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="136"/>
         <source>Sked frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>תדר Sked</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="157"/>
         <source>Rx:</source>
-        <translation type="unfinished"></translation>
+        <translation>Rx:</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="177"/>
         <location filename="../widgets/astro.ui" line="214"/>
         <source>0</source>
-        <translation type="unfinished"></translation>
+        <translation>0</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="194"/>
         <source>Tx:</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx:</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="237"/>
         <source>  kHz</source>
-        <translation type="unfinished"></translation>
+        <translation>  kHz</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="259"/>
         <source>Set kHz</source>
-        <translation type="unfinished"></translation>
+        <translation>קבע kHz</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="276"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tx shift relative to Rx sked frequency&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;היסט Tx ביחס לתדר ה-sked של Rx&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="282"/>
         <source>  MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>  MHz</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="285"/>
         <source>Tx Shift  </source>
-        <translation type="unfinished"></translation>
+        <translation>היסט Tx  </translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="316"/>
         <source>Enable</source>
-        <translation type="unfinished"></translation>
+        <translation>אפשר</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="334"/>
         <source>Echo Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>מצב Echo</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="357"/>
         <source>  Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>  Hz</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="360"/>
         <source>RIT  </source>
-        <translation type="unfinished"></translation>
+        <translation>RIT  </translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="382"/>
         <source>Dither </source>
-        <translation type="unfinished"></translation>
+        <translation>Dither </translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="405"/>
         <source>Ctl-Lock Sked Freq</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctl-נעילת תדר Sked</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="435"/>
         <source>Astro Data</source>
-        <translation type="unfinished"></translation>
+        <translation>נתוני אסטרו</translation>
     </message>
     <message>
         <location filename="../widgets/astro.cpp" line="83"/>
         <source>Astronomical Data</source>
-        <translation type="unfinished"></translation>
+        <translation>נתונים אסטרונומיים</translation>
     </message>
 </context>
 <context>
@@ -327,32 +327,32 @@
     <message>
         <location filename="../models/Bands.cpp" line="148"/>
         <source>Band name</source>
-        <translation type="unfinished"></translation>
+        <translation>שם הפס</translation>
     </message>
     <message>
         <location filename="../models/Bands.cpp" line="149"/>
         <source>Lower frequency limit</source>
-        <translation type="unfinished"></translation>
+        <translation>גבול תדר תחתון</translation>
     </message>
     <message>
         <location filename="../models/Bands.cpp" line="150"/>
         <source>Upper frequency limit</source>
-        <translation type="unfinished"></translation>
+        <translation>גבול תדר עליון</translation>
     </message>
     <message>
         <location filename="../models/Bands.cpp" line="212"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>פס</translation>
     </message>
     <message>
         <location filename="../models/Bands.cpp" line="213"/>
         <source>Lower Limit</source>
-        <translation type="unfinished"></translation>
+        <translation>גבול תחתון</translation>
     </message>
     <message>
         <location filename="../models/Bands.cpp" line="214"/>
         <source>Upper Limit</source>
-        <translation type="unfinished"></translation>
+        <translation>גבול עליון</translation>
     </message>
 </context>
 <context>
@@ -360,12 +360,12 @@
     <message>
         <location filename="../widgets/about.ui" line="9"/>
         <source>About WSJT-X™</source>
-        <translation type="unfinished"></translation>
+        <translation>אודות WSJT-X™</translation>
     </message>
     <message>
         <location filename="../widgets/about.ui" line="60"/>
         <source>OK</source>
-        <translation type="unfinished"></translation>
+        <translation>אישור</translation>
     </message>
 </context>
 <context>
@@ -373,7 +373,7 @@
     <message>
         <location filename="../widgets/plotter.cpp" line="545"/>
         <source>Input interrupted</source>
-        <translation type="unfinished"></translation>
+        <translation>הקלט נקטע</translation>
     </message>
     <message>
         <location filename="../widgets/plotter.cpp" line="961"/>
@@ -386,37 +386,37 @@
     <message>
         <location filename="../models/CabrilloLog.cpp" line="93"/>
         <source>Freq(MHz)</source>
-        <translation type="unfinished"></translation>
+        <translation>תדר (MHz)</translation>
     </message>
     <message>
         <location filename="../models/CabrilloLog.cpp" line="94"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>מצב</translation>
     </message>
     <message>
         <location filename="../models/CabrilloLog.cpp" line="95"/>
         <source>Date &amp; Time(UTC)</source>
-        <translation type="unfinished"></translation>
+        <translation>תאריך ושעה (UTC)</translation>
     </message>
     <message>
         <location filename="../models/CabrilloLog.cpp" line="96"/>
         <source>Call</source>
-        <translation type="unfinished"></translation>
+        <translation>אות קריאה</translation>
     </message>
     <message>
         <location filename="../models/CabrilloLog.cpp" line="97"/>
         <source>Sent</source>
-        <translation type="unfinished"></translation>
+        <translation>נשלח</translation>
     </message>
     <message>
         <location filename="../models/CabrilloLog.cpp" line="98"/>
         <source>Rcvd</source>
-        <translation type="unfinished"></translation>
+        <translation>התקבל</translation>
     </message>
     <message>
         <location filename="../models/CabrilloLog.cpp" line="99"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>פס</translation>
     </message>
 </context>
 <context>
@@ -424,22 +424,22 @@
     <message>
         <location filename="../widgets/CabrilloLogWindow.ui" line="14"/>
         <source>Contest Log</source>
-        <translation type="unfinished"></translation>
+        <translation>יומן תחרות</translation>
     </message>
     <message>
         <location filename="../widgets/CabrilloLogWindow.ui" line="20"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Right-click here for available actions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;לחץ כאן לחיצה ימנית לפעולות זמינות.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/CabrilloLogWindow.ui" line="23"/>
         <source>Right-click here for available actions.</source>
-        <translation type="unfinished"></translation>
+        <translation>לחץ כאן לחיצה ימנית לפעולות זמינות.</translation>
     </message>
     <message>
         <location filename="../widgets/CabrilloLogWindow.ui" line="42"/>
         <source>0  QSOs</source>
-        <translation type="unfinished"></translation>
+        <translation>0  QSO</translation>
     </message>
 </context>
 <context>
@@ -499,35 +499,35 @@
         <location filename="../Network/Cloudlog.cpp" line="493"/>
         <location filename="../Network/Cloudlog.cpp" line="525"/>
         <source>QSO could not be sent to Cloudlog.</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן היה לשלוח את ה-QSO ל-Cloudlog.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="505"/>
         <location filename="../Network/Cloudlog.cpp" line="534"/>
         <source>QSO upload was rejected by Cloudlog.</source>
-        <translation type="unfinished"></translation>
+        <translation>העלאת ה-QSO נדחתה על ידי Cloudlog.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="506"/>
         <location filename="../Network/Cloudlog.cpp" line="560"/>
         <source>HTTP status %1. Response was not JSON.</source>
-        <translation type="unfinished"></translation>
+        <translation>מצב HTTP %1. התגובה לא הייתה JSON.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="510"/>
         <source>Cloudlog returned an unexpected upload response.</source>
-        <translation type="unfinished"></translation>
+        <translation>Cloudlog החזיר תגובת העלאה בלתי צפויה.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="522"/>
         <source>Cloudlog reported upload status: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Cloudlog דיווח על מצב העלאה: %1</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="532"/>
         <location filename="../Network/Cloudlog.cpp" line="570"/>
         <source>HTTP status %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>מצב HTTP %1.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="548"/>
@@ -556,12 +556,12 @@
     <message>
         <location filename="../Network/Cloudlog.cpp" line="667"/>
         <source>Enter a Cloudlog or Wavelog URL.</source>
-        <translation type="unfinished"></translation>
+        <translation>הזן כתובת URL של Cloudlog או Wavelog.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="668"/>
         <source>The connection check needs a base URL before it can contact the API.</source>
-        <translation type="unfinished"></translation>
+        <translation>בדיקת החיבור זקוקה לכתובת URL בסיסית לפני שתוכל לפנות ל-API.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="772"/>
@@ -619,7 +619,7 @@
         <location filename="../Network/Cloudlog.cpp" line="1310"/>
         <location filename="../Network/Cloudlog.cpp" line="1335"/>
         <source>Connection check passed.</source>
-        <translation type="unfinished"></translation>
+        <translation>בדיקת החיבור עברה בהצלחה.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="917"/>
@@ -659,12 +659,12 @@
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1113"/>
         <source>Cloudlog or Wavelog authentication endpoint was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>נקודת הקצה לאימות של Cloudlog או Wavelog לא נמצאה.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1114"/>
         <source>Tried /api/check_auth, /index.php/api/check_auth, and /index.php/api/auth.</source>
-        <translation type="unfinished"></translation>
+        <translation>נוסו /api/check_auth, /index.php/api/check_auth ו-/index.php/api/auth.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1133"/>
@@ -674,7 +674,7 @@
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1139"/>
         <source>API key is valid but read-only.</source>
-        <translation type="unfinished"></translation>
+        <translation>מפתח ה-API תקף אך לקריאה בלבד.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1140"/>
@@ -684,78 +684,78 @@
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1145"/>
         <source>API key is invalid.</source>
-        <translation type="unfinished"></translation>
+        <translation>מפתח ה-API אינו תקף.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1151"/>
         <source>Authentication response was not usable.</source>
-        <translation type="unfinished"></translation>
+        <translation>תגובת האימות לא הייתה שמישה.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1191"/>
         <source>Station profile response was not JSON.</source>
-        <translation type="unfinished"></translation>
+        <translation>תגובת פרופיל התחנה לא הייתה JSON.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1208"/>
         <source>Configured station profile was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>פרופיל התחנה שהוגדר לא נמצא.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1210"/>
         <source>No station profiles were returned by the server.</source>
-        <translation type="unfinished"></translation>
+        <translation>השרת לא החזיר פרופילי תחנה.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1211"/>
         <source>Available station profiles: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>פרופילי תחנה זמינים: %1</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1254"/>
         <source>Wavelog dry-run QSO endpoint was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>נקודת הקצה של Wavelog להעלאת QSO ניסיונית לא נמצאה.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1255"/>
         <source>Tried /api/qso/true and /index.php/api/qso/true after Wavelog was identified.</source>
-        <translation type="unfinished"></translation>
+        <translation>נוסו /api/qso/true ו-/index.php/api/qso/true לאחר ש-Wavelog זוהה.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1297"/>
         <source>Dry-run upload response was not usable.</source>
-        <translation type="unfinished"></translation>
+        <translation>תגובת ההעלאה הניסיונית לא הייתה שמישה.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1311"/>
         <source>Writable API key, station profile, and dry-run QSO upload were validated.</source>
-        <translation type="unfinished"></translation>
+        <translation>מפתח API עם הרשאת כתיבה, פרופיל התחנה והעלאת QSO ניסיונית אומתו.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1319"/>
         <source>Dry-run QSO upload was rejected.</source>
-        <translation type="unfinished"></translation>
+        <translation>העלאת QSO ניסיונית נדחתה.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1320"/>
         <location filename="../Network/Cloudlog.cpp" line="1327"/>
         <source>The QSO dry-run upload was rejected.</source>
-        <translation type="unfinished"></translation>
+        <translation>העלאת ה-QSO הניסיונית נדחתה.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1326"/>
         <source>Dry-run QSO upload returned an unexpected response.</source>
-        <translation type="unfinished"></translation>
+        <translation>העלאת QSO ניסיונית החזירה תגובה בלתי צפויה.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1336"/>
         <source>Writable API key and station profile were validated. No safe dry-run QSO endpoint was identified, so no test QSO was uploaded.</source>
-        <translation type="unfinished"></translation>
+        <translation>מפתח API עם הרשאת כתיבה ופרופיל התחנה אומתו. לא זוהתה נקודת קצה בטוחה להעלאת QSO ניסיונית, ולכן לא הועלה QSO בדיקה.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1355"/>
         <source>Network error while checking Cloudlog or Wavelog.</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאת רשת בעת בדיקת Cloudlog או Wavelog.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1377"/>
@@ -765,12 +765,12 @@
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1395"/>
         <source>Cloudlog Error!</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאת Cloudlog!</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1399"/>
         <source>Reason: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>סיבה: %1</translation>
     </message>
 </context>
 <context>
@@ -793,87 +793,87 @@
         <location filename="../widgets/colorhighlighting.ui" line="272"/>
         <location filename="../widgets/colorhighlighting.ui" line="285"/>
         <source>K1ABC</source>
-        <translation type="unfinished"></translation>
+        <translation>K1ABC</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="43"/>
         <source>CQ in message</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ בהודעה</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="63"/>
         <source>My Call in message</source>
-        <translation type="unfinished"></translation>
+        <translation>My Call בהודעה</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="70"/>
         <source>Transmitted message</source>
-        <translation type="unfinished"></translation>
+        <translation>הודעה ששודרה</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="90"/>
         <source>New DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>DXCC חדש</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="97"/>
         <source>New Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>ריבוע חדש</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="104"/>
         <source>New DXCC on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>DXCC חדש בפס</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="150"/>
         <source>New Call</source>
-        <translation type="unfinished"></translation>
+        <translation>אות קריאה חדש</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="157"/>
         <source>New Grid on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>ריבוע חדש בפס</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="203"/>
         <source>New Call on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>אות קריאה חדש בפס</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="210"/>
         <source>Uploads to LotW</source>
-        <translation type="unfinished"></translation>
+        <translation>מעלה ל-LotW</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="295"/>
         <source>New Continent</source>
-        <translation type="unfinished"></translation>
+        <translation>יבשת חדשה</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="302"/>
         <source>New Continent on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>יבשת חדשה בפס</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="309"/>
         <source>New CQ Zone</source>
-        <translation type="unfinished"></translation>
+        <translation>אזור CQ חדש</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="316"/>
         <source>New CQ Zone on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>אזור CQ חדש בפס</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="323"/>
         <source>New ITU Zone</source>
-        <translation type="unfinished"></translation>
+        <translation>אזור ITU חדש</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="330"/>
         <source>New ITU Zone on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>אזור ITU חדש בפס</translation>
     </message>
 </context>
 <context>
@@ -927,13 +927,13 @@
         <location filename="../Configuration.cpp" line="3623"/>
         <location filename="../Configuration.cpp" line="3661"/>
         <source>&amp;Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;מחק</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2760"/>
         <location filename="../Configuration.cpp" line="3665"/>
         <source>&amp;Insert ...</source>
-        <translation type="unfinished"></translation>
+        <translation>ה&amp;וסף ...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2829"/>
@@ -944,7 +944,7 @@
     <message>
         <location filename="../Configuration.cpp" line="2830"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tries the serial ports, speeds, handshake and RTS line until the radio answers, then proposes the settings that work.&lt;/p&gt;&lt;p&gt;The radio must be on and connected. It never transmits.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;מנסה את היציאות הטוריות, המהירויות, ה-handshake וקו ה-RTS עד שהרדיו עונה, ואז מציע את ההגדרות שעובדות.&lt;/p&gt;&lt;p&gt;הרדיו חייב להיות דלוק ומחובר. הוא לעולם אינו משדר.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2857"/>
@@ -959,162 +959,162 @@
     <message>
         <location filename="../Configuration.cpp" line="2954"/>
         <source>Wanted territory %1</source>
-        <translation type="unfinished"></translation>
+        <translation>טריטוריה מבוקשת %1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2968"/>
         <source>Blacklist keyword %1</source>
-        <translation type="unfinished"></translation>
+        <translation>מילת מפתח ברשימה השחורה %1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2982"/>
         <source>Whitelist keyword %1</source>
-        <translation type="unfinished"></translation>
+        <translation>מילת מפתח ברשימה הלבנה %1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2996"/>
         <source>Always pass keyword %1</source>
-        <translation type="unfinished"></translation>
+        <translation>תמיד העבר מילת מפתח %1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2998"/>
         <source>CAT control port</source>
-        <translation type="unfinished"></translation>
+        <translation>יציאת בקרת CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2999"/>
         <source>CAT baud rate</source>
-        <translation type="unfinished"></translation>
+        <translation>קצב באוד של CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3000"/>
         <source>Default CAT data bits</source>
-        <translation type="unfinished"></translation>
+        <translation>סיביות נתונים CAT ברירת מחדל</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3001"/>
         <source>Seven CAT data bits</source>
-        <translation type="unfinished"></translation>
+        <translation>שבע סיביות נתונים CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3002"/>
         <source>Eight CAT data bits</source>
-        <translation type="unfinished"></translation>
+        <translation>שמונה סיביות נתונים CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3003"/>
         <source>Default CAT stop bits</source>
-        <translation type="unfinished"></translation>
+        <translation>סיביות עצירה CAT ברירת מחדל</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3004"/>
         <source>One CAT stop bit</source>
-        <translation type="unfinished"></translation>
+        <translation>סיבית עצירה CAT אחת</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3005"/>
         <source>Two CAT stop bits</source>
-        <translation type="unfinished"></translation>
+        <translation>שתי סיביות עצירה CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3006"/>
         <source>Default CAT handshake</source>
-        <translation type="unfinished"></translation>
+        <translation>handshake CAT ברירת מחדל</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3007"/>
         <source>No CAT handshake</source>
-        <translation type="unfinished"></translation>
+        <translation>ללא handshake CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3008"/>
         <source>XON/XOFF CAT handshake</source>
-        <translation type="unfinished"></translation>
+        <translation>handshake CAT XON/XOFF</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3009"/>
         <source>Hardware CAT handshake</source>
-        <translation type="unfinished"></translation>
+        <translation>handshake CAT חומרה</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3010"/>
         <source>Force DTR control line</source>
-        <translation type="unfinished"></translation>
+        <translation>אלץ את קו הבקרה DTR</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3011"/>
         <source>Force RTS control line</source>
-        <translation type="unfinished"></translation>
+        <translation>אלץ את קו הבקרה RTS</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3012"/>
         <source>VOX PTT method</source>
-        <translation type="unfinished"></translation>
+        <translation>שיטת PTT דרך VOX</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3013"/>
         <source>DTR PTT method</source>
-        <translation type="unfinished"></translation>
+        <translation>שיטת PTT דרך DTR</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3014"/>
         <source>CAT PTT method</source>
-        <translation type="unfinished"></translation>
+        <translation>שיטת PTT דרך CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3015"/>
         <source>RTS PTT method</source>
-        <translation type="unfinished"></translation>
+        <translation>שיטת PTT דרך RTS</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3016"/>
         <source>PTT control port</source>
-        <translation type="unfinished"></translation>
+        <translation>יציאת בקרת PTT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3017"/>
         <source>Rear or data transmit audio source</source>
-        <translation type="unfinished"></translation>
+        <translation>מקור שמע השידור מאחור או מכניסת נתונים</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3018"/>
         <source>Front or mic transmit audio source</source>
-        <translation type="unfinished"></translation>
+        <translation>מקור שמע השידור מלפנים או מהמיקרופון</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3019"/>
         <source>No radio mode control</source>
-        <translation type="unfinished"></translation>
+        <translation>ללא בקרת מצב הרדיו</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3020"/>
         <source>USB radio mode</source>
-        <translation type="unfinished"></translation>
+        <translation>מצב רדיו USB</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3021"/>
         <source>Data or packet radio mode</source>
-        <translation type="unfinished"></translation>
+        <translation>מצב רדיו נתונים או packet</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3022"/>
         <source>No split operation</source>
-        <translation type="unfinished"></translation>
+        <translation>ללא פעולת split</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3023"/>
         <source>Rig split operation</source>
-        <translation type="unfinished"></translation>
+        <translation>פעולת split ברדיו</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3024"/>
         <source>Fake It split operation</source>
-        <translation type="unfinished"></translation>
+        <translation>פעולת split מסוג Fake It</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3025"/>
         <source>CAT poll interval</source>
-        <translation type="unfinished"></translation>
+        <translation>מרווח שאילתת CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3026"/>
@@ -1139,17 +1139,17 @@
     <message>
         <location filename="../Configuration.cpp" line="3030"/>
         <source>Frequency calibration slope</source>
-        <translation type="unfinished"></translation>
+        <translation>שיפוע כיול התדר</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3031"/>
         <source>Frequency calibration intercept</source>
-        <translation type="unfinished"></translation>
+        <translation>נקודת החיתוך של כיול התדר</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3032"/>
         <source>Working frequencies table</source>
-        <translation type="unfinished"></translation>
+        <translation>טבלת תדרי עבודה</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3038"/>
@@ -1164,77 +1164,77 @@
     <message>
         <location filename="../Configuration.cpp" line="3049"/>
         <source>Station information table</source>
-        <translation type="unfinished"></translation>
+        <translation>טבלת מידע על התחנה</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3050"/>
         <source>Decode highlighting rules</source>
-        <translation type="unfinished"></translation>
+        <translation>כללי הדגשת פענוחים</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3051"/>
         <source>Highlighting rules and priorities for decoded messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>כללי הדגשה ועדיפויות להודעות שפוענחו.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3052"/>
         <source>Decode highlighting actions</source>
-        <translation type="unfinished"></translation>
+        <translation>פעולות הדגשת פענוחים</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3054"/>
         <source>Change colors or restore Default 1 colors and enabled state for the selected highlighting rule.</source>
-        <translation type="unfinished"></translation>
+        <translation>שנה צבעים או שחזר את צבעי Default 1 ואת מצב ההפעלה עבור כלל ההדגשה שנבחר.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3055"/>
         <source>Move selected highlighting rule up</source>
-        <translation type="unfinished"></translation>
+        <translation>הזז את כלל ההדגשה שנבחר למעלה</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3056"/>
         <source>Move the selected highlighting rule earlier in priority order.</source>
-        <translation type="unfinished"></translation>
+        <translation>הקדם את כלל ההדגשה שנבחר בסדר העדיפויות.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3057"/>
         <source>Move selected highlighting rule down</source>
-        <translation type="unfinished"></translation>
+        <translation>הזז את כלל ההדגשה שנבחר למטה</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3058"/>
         <source>Move the selected highlighting rule later in priority order.</source>
-        <translation type="unfinished"></translation>
+        <translation>אחר את כלל ההדגשה שנבחר בסדר העדיפויות.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3059"/>
         <source>Decode highlighting color presets</source>
-        <translation type="unfinished"></translation>
+        <translation>ערכות צבעים להדגשת פענוחים</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3060"/>
         <source>Apply colors to all decode highlighting rules without changing which rules are enabled or their priority.</source>
-        <translation type="unfinished"></translation>
+        <translation>החל צבעים על כל כללי הדגשת הפענוחים בלי לשנות אילו כללים מופעלים או את העדיפות שלהם.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3061"/>
         <source>Reset decode highlighting</source>
-        <translation type="unfinished"></translation>
+        <translation>אפס את הדגשת הפענוחים</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3062"/>
         <source>Restore colors, enabled rules, and priority order to a complete default configuration.</source>
-        <translation type="unfinished"></translation>
+        <translation>שחזר צבעים, כללים מופעלים וסדר עדיפויות לתצורת ברירת מחדל מלאה.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3063"/>
         <source>Orange highlight callsigns and grids</source>
-        <translation type="unfinished"></translation>
+        <translation>הדגשה בכתום של אותות קריאה ולוקטורים</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3064"/>
         <source>Blue highlight callsigns and grids</source>
-        <translation type="unfinished"></translation>
+        <translation>הדגשה בכחול של אותות קריאה ולוקטורים</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3065"/>
@@ -1254,22 +1254,22 @@
     <message>
         <location filename="../Configuration.cpp" line="3405"/>
         <source>Failed to create save directory</source>
-        <translation type="unfinished"></translation>
+        <translation>יצירת תיקיית השמירה נכשלה</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3406"/>
         <source>path: &quot;%1%</source>
-        <translation type="unfinished"></translation>
+        <translation>נתיב: "%1%</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3417"/>
         <source>Failed to create samples directory</source>
-        <translation type="unfinished"></translation>
+        <translation>יצירת תיקיית הדוגמאות נכשלה</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3418"/>
         <source>path: &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>נתיב: "%1"</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3669"/>
@@ -1279,22 +1279,22 @@
     <message>
         <location filename="../Configuration.cpp" line="3674"/>
         <source>&amp;Load ...</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;טען ...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3678"/>
         <source>&amp;Save as ...</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;שמור בשם ...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3682"/>
         <source>&amp;Merge ...</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;מזג ...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3686"/>
         <source>&amp;Reset</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;אפס</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3707"/>
@@ -1359,7 +1359,7 @@
     <message>
         <location filename="../Configuration.cpp" line="3832"/>
         <source>Small screen: slimmer buttons and fields, default font MS Shell Dlg 2 at 10 pt. Takes effect at the next start.</source>
-        <translation type="unfinished"></translation>
+        <translation>מסך קטן: כפתורים ושדות צרים יותר, גופן ברירת מחדל MS Shell Dlg 2 בגודל 10 pt. ייכנס לתוקף בהפעלה הבאה.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3833"/>
@@ -1375,7 +1375,7 @@
     <message>
         <location filename="../Configuration.cpp" line="3845"/>
         <source>FT8/FT4/FT2 auto-sequence: after this many transmissions of the same message without an answer, stop transmitting, or go back to CQ if &quot;then CQ&quot; is ticked (0 = never; the watchdog still applies). Only with Auto Seq on; not used with Multi Answer and the special activities (Fox/Hound, contests).</source>
-        <translation type="unfinished"></translation>
+        <translation>רצף אוטומטי FT8/FT4/FT2: לאחר מספר זה של שידורים של אותה הודעה ללא תשובה, הפסק לשדר, או חזור ל-CQ אם "ואז CQ" מסומן (0 = אף פעם; ה-watchdog עדיין חל). רק כאשר רצף אוטומטי פעיל; לא בשימוש עם Multi Answer ועם הפעילויות המיוחדות (Fox/Hound, תחרויות).</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3846"/>
@@ -1390,7 +1390,7 @@
     <message>
         <location filename="../Configuration.cpp" line="3854"/>
         <source>Ticked: after the repeats without an answer NBMODES clears the DX and calls CQ. Not ticked (default): it stops transmitting (Enable TX off), the DX call stays.</source>
-        <translation type="unfinished"></translation>
+        <translation>מסומן: לאחר החזרות ללא תשובה NBMODES מנקה את ה-DX וקורא CQ. לא מסומן (ברירת מחדל): מפסיק לשדר (אפשר Tx כבוי), ה-DX call נשאר.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3863"/>
@@ -1400,7 +1400,7 @@
     <message>
         <location filename="../Configuration.cpp" line="3865"/>
         <source>Meteor scatter random QSO (MSK144, FSK441, JTMS, ISCAT, JT6M): with Auto on, after this many minutes without a ping from the station you are calling, go back to CQ (0 = never).</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO אקראי ב-Meteor scatter (MSK144, FSK441, JTMS, ISCAT, JT6M): כאשר Auto פעיל, לאחר מספר דקות זה ללא ping מהתחנה שאתה קורא לה, חזור ל-CQ (0 = אף פעם).</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3866"/>
@@ -1415,7 +1415,7 @@
     <message>
         <location filename="../Configuration.cpp" line="3886"/>
         <source>Calls whose last LoTW upload is older than this date are not counted as LoTW users (the days field is ignored)</source>
-        <translation type="unfinished"></translation>
+        <translation>אותות קריאה שהעלאת ה-LoTW האחרונה שלהם ישנה מתאריך זה אינם נספרים כמשתמשי LoTW (שדה הימים מתעלם)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3900"/>
@@ -1430,7 +1430,7 @@
     <message>
         <location filename="../Configuration.cpp" line="3903"/>
         <source>Worked before counts only the contacts made with My Call (ADIF STATION_CALLSIGN or OPERATOR); contacts without these fields still count</source>
-        <translation type="unfinished"></translation>
+        <translation>נעבדו בעבר סופר רק את הקשרים שנערכו עם My Call (ADIF STATION_CALLSIGN או OPERATOR); קשרים ללא שדות אלה עדיין נספרים</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3906"/>
@@ -1480,12 +1480,12 @@
     <message>
         <location filename="../Configuration.cpp" line="4030"/>
         <source>Default 1 colors (original)</source>
-        <translation type="unfinished"></translation>
+        <translation>צבעי Default 1 (מקוריים)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4034"/>
         <source>Default 2 colors (alternative)</source>
-        <translation type="unfinished"></translation>
+        <translation>צבעי Default 2 (חלופיים)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4039"/>
@@ -1500,62 +1500,62 @@
     <message>
         <location filename="../Configuration.cpp" line="4046"/>
         <source>Red/green color-vision friendly</source>
-        <translation type="unfinished"></translation>
+        <translation>אדום/ירוק ידידותי לעיוורון צבעים</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4050"/>
         <source>Blue/yellow color-vision friendly</source>
-        <translation type="unfinished"></translation>
+        <translation>כחול/צהוב ידידותי לעיוורון צבעים</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4054"/>
         <source>High contrast</source>
-        <translation type="unfinished"></translation>
+        <translation>ניגודיות גבוהה</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4059"/>
         <source>Dark shack</source>
-        <translation type="unfinished"></translation>
+        <translation>שאק חשוך</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4063"/>
         <source>Solarized</source>
-        <translation type="unfinished"></translation>
+        <translation>Solarized</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4067"/>
         <source>Monochrome</source>
-        <translation type="unfinished"></translation>
+        <translation>מונוכרום</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4074"/>
         <source>Default 1</source>
-        <translation type="unfinished"></translation>
+        <translation>Default 1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4076"/>
         <source>Reset all decode highlighting and priorities to Default 1 values</source>
-        <translation type="unfinished"></translation>
+        <translation>אפס את כל הדגשות הפענוחים והעדיפויות לערכי Default 1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4079"/>
         <source>Default 2</source>
-        <translation type="unfinished"></translation>
+        <translation>Default 2</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4081"/>
         <source>Reset all decode highlighting and priorities to Default 2 values</source>
-        <translation type="unfinished"></translation>
+        <translation>אפס את כל הדגשות הפענוחים והעדיפויות לערכי Default 2</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5239"/>
         <source>Serial Port:</source>
-        <translation type="unfinished"></translation>
+        <translation>יציאה טורית:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5240"/>
         <source>Serial port used for CAT control</source>
-        <translation type="unfinished"></translation>
+        <translation>יציאה טורית המשמשת לבקרת CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5248"/>
@@ -1569,12 +1569,16 @@ Empty = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Add #2 to use the second receiver (e.g. localhost:40001#2).
 TCI-client1 and TCI-client2 each remember their own address.</source>
-        <translation type="unfinished"></translation>
+        <translation>כתובת ויציאה של שרת ה-TCI עבור תצורה זו.
+ריק = localhost:40001.
+ExpertSDR3 / SunSDR: יציאה 40001; Thetis: יציאה 50001.
+הוסף #2 כדי להשתמש במקלט השני (למשל localhost:40001#2).
+TCI-client1 ו-TCI-client2 זוכרים כל אחד את הכתובת שלו.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5256"/>
         <source>Network Server:</source>
-        <translation type="unfinished"></translation>
+        <translation>שרת רשת:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5257"/>
@@ -1584,12 +1588,17 @@ Formats:
 	hostname:port
 	IPv4-address:port
 	[IPv6-address]:port</source>
-        <translation type="unfinished"></translation>
+        <translation>שם מארח ויציאה אופציונליים של שירות הרשת.
+השאר ריק לברירת מחדל סבירה במחשב זה.
+תבניות:
+	hostname:port
+	IPv4-address:port
+	[IPv6-address]:port</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5269"/>
         <source>USB Device:</source>
-        <translation type="unfinished"></translation>
+        <translation>התקן USB:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5270"/>
@@ -1597,7 +1606,10 @@ Formats:
 Leave blank for a sensible default for the rig.
 Format:
 	[VID[:PID[:VENDOR[:PRODUCT]]]]</source>
-        <translation type="unfinished"></translation>
+        <translation>זיהוי התקן אופציונלי.
+השאר ריק לברירת מחדל סבירה עבור הרדיו.
+תבנית:
+	[VID[:PID[:VENDOR[:PRODUCT]]]]</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5503"/>
@@ -1623,22 +1635,22 @@ Format:
         <location filename="../Configuration.cpp" line="5536"/>
         <location filename="../Configuration.cpp" line="5544"/>
         <source>Invalid audio input device</source>
-        <translation type="unfinished"></translation>
+        <translation>התקן קלט שמע לא תקין</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5552"/>
         <source>Invalid audio output device</source>
-        <translation type="unfinished"></translation>
+        <translation>התקן פלט שמע לא תקין</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5559"/>
         <source>Invalid PTT method</source>
-        <translation type="unfinished"></translation>
+        <translation>שיטת PTT לא תקינה</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5566"/>
         <source>Invalid PTT port</source>
-        <translation type="unfinished"></translation>
+        <translation>יציאת PTT לא תקינה</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5573"/>
@@ -1654,22 +1666,22 @@ Format:
         <location filename="../Configuration.cpp" line="5583"/>
         <location filename="../Configuration.cpp" line="5592"/>
         <source>Invalid Contest Exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>החלפת תחרות לא תקינה</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5584"/>
         <source>You must input a valid ARRL Field Day exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>עליך להזין החלפת ARRL Field Day תקינה</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5593"/>
         <source>You must input a valid ARRL RTTY Roundup exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>עליך להזין החלפת ARRL RTTY Roundup תקינה</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5600"/>
         <source>Pending DNS lookup, please try again later</source>
-        <translation type="unfinished"></translation>
+        <translation>חיפוש DNS בהמתנה, נסה שוב מאוחר יותר</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5661"/>
@@ -1705,7 +1717,9 @@ The PTT port %1 is not tried, so the radio cannot transmit.</source>
         <source>Ports to try: %1.
 
 Opening a serial port can move its RTS and DTR lines for an instant: if one of these ports keys a radio (for example a second USB port of the radio set for PTT), the radio could transmit for a moment. If in doubt, turn the power down or connect a dummy load first.%2</source>
-        <translation type="unfinished"></translation>
+        <translation>יציאות לניסיון: %1.
+
+פתיחת יציאה טורית עלולה להזיז את קווי ה-RTS וה-DTR שלה לרגע: אם אחת מהיציאות האלה מפעילה רדיו (למשל יציאת USB שנייה של הרדיו שהוגדרה ל-PTT), הרדיו עלול לשדר לרגע. אם יש ספק, הורד תחילה את ההספק או חבר עומס דמה.%2</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5735"/>
@@ -1715,7 +1729,7 @@ Opening a serial port can move its RTS and DTR lines for an instant: if one of t
     <message>
         <location filename="../Configuration.cpp" line="5736"/>
         <source>Up to %1 combinations of speed, handshake and RTS will be tried on %2 (at most a few minutes; you can stop at any time). The radio must be on and connected, and no other program may use its port. Radio control stays closed during the search. Nothing is transmitted.%3</source>
-        <translation type="unfinished"></translation>
+        <translation>ינוסו עד %1 צירופים של מהירות, handshake ו-RTS ב-%2 (לכל היותר כמה דקות; ניתן לעצור בכל עת). הרדיו חייב להיות דלוק ומחובר, ואף תוכנה אחרת לא יכולה להשתמש ביציאה שלו. בקרת הרדיו נשארת סגורה במהלך החיפוש. דבר אינו משודר.%3</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5765"/>
@@ -1765,12 +1779,14 @@ Apply them?</source>
         <source>Windows refuses to open %1: another program is using it (or an earlier copy of this program did not release it). Close the other program, or restart the PC, and try again.
 
 </source>
-        <translation type="unfinished"></translation>
+        <translation>Windows מסרבת לפתוח את %1: תוכנה אחרת משתמשת בה (או שעותק קודם של תוכנה זו לא שחרר אותה). סגור את התוכנה האחרת, או הפעל מחדש את המחשב, ונסה שוב.
+
+</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5874"/>
         <source>Check on the radio: CAT speed (e.g. CAT RATE), CAT RTS (set it OFF), CAT time-out, that the USB cable is the radio&apos;s own and the radio is on. Then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>בדוק ברדיו: מהירות CAT (למשל CAT RATE), CAT RTS (העבר ל-OFF), CAT time-out, שכבל ה-USB הוא של הרדיו עצמו ושהרדיו דלוק. ואז נסה שוב.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5876"/>
@@ -1780,17 +1796,17 @@ Apply them?</source>
     <message>
         <location filename="../Configuration.cpp" line="6578"/>
         <source>Color Preset Error</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאה בערכת צבעים</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6579"/>
         <source>The selected color preset could not be applied. Reset decode highlighting to a default configuration and try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן היה להחיל את ערכת הצבעים שנבחרה. אפס את הדגשת הפענוחים לתצורת ברירת מחדל ונסה שוב.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6587"/>
         <source>Reset Decode Highlighting</source>
-        <translation type="unfinished"></translation>
+        <translation>איפוס הדגשת פענוחים</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6607"/>
@@ -1800,7 +1816,7 @@ Apply them?</source>
     <message>
         <location filename="../Configuration.cpp" line="6616"/>
         <source>The WSJT-X log receives new QSOs. Additional ADIF sources supply read-only worked-before history; contacts are not copied into the WSJT-X log. Aliases of the primary log refer to the same writable file. Source and log file changes take effect after Settings OK.</source>
-        <translation type="unfinished"></translation>
+        <translation>יומן WSJT-X מקבל QSO חדשים. מקורות ADIF נוספים מספקים היסטוריית נעבדו לקריאה בלבד; הקשרים אינם מועתקים ליומן WSJT-X. כינויים של היומן הראשי מתייחסים לאותו קובץ הניתן לכתיבה. שינויים במקורות ובקובץ היומן נכנסים לתוקף לאחר אישור בהגדרות.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6623"/>
@@ -1846,7 +1862,7 @@ Apply them?</source>
     <message>
         <location filename="../Configuration.cpp" line="6658"/>
         <source>Choose the file that receives new QSOs. To share one log between WSJT-X instances, choose the same file in each. Appends use a lock file next to it, so that folder must be writable.</source>
-        <translation type="unfinished"></translation>
+        <translation>בחר את הקובץ שמקבל QSO חדשים. כדי לשתף יומן אחד בין מופעי WSJT-X, בחר את אותו קובץ בכל אחד. הוספות משתמשות בקובץ נעילה לידו, ולכן התיקייה חייבת להיות ניתנת לכתיבה.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6660"/>
@@ -1876,7 +1892,7 @@ Apply them?</source>
     <message>
         <location filename="../Configuration.cpp" line="6680"/>
         <source>File</source>
-        <translation type="unfinished"></translation>
+        <translation>קובץ</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6683"/>
@@ -1911,7 +1927,7 @@ Apply them?</source>
     <message>
         <location filename="../Configuration.cpp" line="6736"/>
         <source>All .adi and .adif files in added folders are used for worked-before history. New files in added folders are included at startup, when you rescan, or when another change triggers a reload.</source>
-        <translation type="unfinished"></translation>
+        <translation>כל קבצי ה-.adi וה-.adif בתיקיות שנוספו משמשים להיסטוריית נעבדו. קבצים חדשים בתיקיות שנוספו נכללים בהפעלה, כשאתה סורק מחדש, או כששינוי אחר גורם לטעינה מחדש.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6740"/>
@@ -2008,62 +2024,66 @@ Apply them?</source>
     <message>
         <location filename="../Configuration.cpp" line="6879"/>
         <source>The previous log is no longer read for worked-before status unless you add it as a history source.</source>
-        <translation type="unfinished"></translation>
+        <translation>היומן הקודם כבר אינו נקרא לצורך מצב נעבד, אלא אם תוסיף אותו כמקור היסטוריה.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6945"/>
         <source>Error Loading CTY.DAT</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאה בטעינת CTY.DAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6998"/>
         <source>Error Loading CALL3.TXT file</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאה בטעינת הקובץ CALL3.TXT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7059"/>
         <source>WSJT-X Decoded Text Font Chooser</source>
-        <translation type="unfinished"></translation>
+        <translation>בחירת גופן לטקסט המפוענח של WSJT-X</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7096"/>
         <location filename="../Configuration.cpp" line="7153"/>
         <source>Hamlib update only available on Windows.</source>
-        <translation type="unfinished"></translation>
+        <translation>עדכון Hamlib זמין רק ב-Windows.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7103"/>
         <source>Error Loading libhamlib-4.dll</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאה בטעינת libhamlib-4.dll</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7126"/>
         <source>Hamlib Update successful 
 
 New Hamlib will be used after restart</source>
-        <translation type="unfinished"></translation>
+        <translation>עדכון Hamlib הצליח 
+
+Hamlib החדש ישמש לאחר הפעלה מחדש</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7145"/>
         <source>Hamlib successfully reverted 
 
 Reverted Hamlib will be used after restart</source>
-        <translation type="unfinished"></translation>
+        <translation>Hamlib הוחזר לגרסה הקודמת בהצלחה 
+
+Hamlib שהוחזר ישמש לאחר הפעלה מחדש</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7150"/>
         <source>No Hamlib update found that could be reverted</source>
-        <translation type="unfinished"></translation>
+        <translation>לא נמצא עדכון Hamlib שניתן להחזיר</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7389"/>
         <source>Cannot test PTT while TX inhibit is active</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן לבדוק PTT בזמן שחסימת TX פעילה</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7390"/>
         <source>Wait for the current inhibit hold to clear before testing changed radio settings or changing PTT state.</source>
-        <translation type="unfinished"></translation>
+        <translation>המתן לשחרור החסימה הנוכחית לפני בדיקת הגדרות רדיו ששונו או שינוי מצב ה-PTT.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7405"/>
@@ -2073,7 +2093,7 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="7408"/>
         <source>Cannot prepare the radio mode for the PTT test. Check CAT and wait for transmit activity to stop, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן להכין את מצב הרדיו לבדיקת PTT. בדוק את ה-CAT והמתן לסיום פעילות השידור, ואז נסה שוב.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7421"/>
@@ -2083,12 +2103,12 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="7421"/>
         <source>Test PTT</source>
-        <translation type="unfinished"></translation>
+        <translation>בדוק PTT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7443"/>
         <source>The radio mode could not be confirmed. Check the radio mode and CAT settings, then try Test PTT again.</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן היה לאשר את מצב הרדיו. בדוק את מצב הרדיו ואת הגדרות ה-CAT, ואז נסה שוב את בדוק PTT.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7452"/>
@@ -2103,7 +2123,7 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="7560"/>
         <source>Centre of the My Grid locator; enter precise coordinates for more accurate astronomical calculations.</source>
-        <translation type="unfinished"></translation>
+        <translation>מרכז לוקטור My Grid; הזן קואורדינטות מדויקות לחישובים אסטרונומיים מדויקים יותר.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7561"/>
@@ -2123,29 +2143,29 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="7926"/>
         <source>Load Working Frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>טען תדרי עבודה</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7926"/>
         <location filename="../Configuration.cpp" line="7946"/>
         <location filename="../Configuration.cpp" line="8047"/>
         <source>Frequency files (*.qrg *.qrg.json);;All files (*.*)</source>
-        <translation type="unfinished"></translation>
+        <translation>קבצי תדרים (*.qrg *.qrg.json);;כל הקבצים (*.*)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7933"/>
         <source>Replace Working Frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>החלף תדרי עבודה</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7934"/>
         <source>Are you sure you want to discard your current working frequencies and replace them with the loaded ones?</source>
-        <translation type="unfinished"></translation>
+        <translation>האם אתה בטוח שברצונך לבטל את תדרי העבודה הנוכחיים ולהחליף אותם בתדרים שנטענו?</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7946"/>
         <source>Merge Working Frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>מזג תדרי עבודה</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7973"/>
@@ -2187,59 +2207,59 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="7998"/>
         <source>Error reading frequency file</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאה בקריאת קובץ התדרים</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8007"/>
         <location filename="../Configuration.cpp" line="8016"/>
         <location filename="../Configuration.cpp" line="8038"/>
         <source>Not a valid frequencies file</source>
-        <translation type="unfinished"></translation>
+        <translation>אינו קובץ תדרים תקין</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8007"/>
         <source>Incorrect file magic</source>
-        <translation type="unfinished"></translation>
+        <translation>חתימת קובץ שגויה</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8016"/>
         <source>Version is too new</source>
-        <translation type="unfinished"></translation>
+        <translation>הגרסה חדשה מדי</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8038"/>
         <source>Contents corrupt</source>
-        <translation type="unfinished"></translation>
+        <translation>התוכן פגום</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8047"/>
         <source>Save Working Frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>שמור תדרי עבודה</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8060"/>
         <source>Only Save Selected  Working Frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>שמור רק תדרי עבודה  נבחרים</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8061"/>
         <source>Are you sure you want to save only the working frequencies that are currently selected? Click No to save all.</source>
-        <translation type="unfinished"></translation>
+        <translation>האם אתה בטוח שברצונך לשמור רק את תדרי העבודה שנבחרו כעת? לחץ לא כדי לשמור הכל.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8094"/>
         <source>Reset Working Frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>איפוס תדרי עבודה</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8095"/>
         <source>Are you sure you want to discard your current working frequencies and replace them with default ones?</source>
-        <translation type="unfinished"></translation>
+        <translation>האם אתה בטוח שברצונך לבטל את תדרי העבודה הנוכחיים ולהחליף אותם בתדרי ברירת המחדל?</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8124"/>
         <source>New suggested frequencies are available. Choose any you want to add without resetting your list.</source>
-        <translation type="unfinished"></translation>
+        <translation>זמינים תדרים מוצעים חדשים. בחר את אלה שברצונך להוסיף בלי לאפס את הרשימה שלך.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8125"/>
@@ -2249,22 +2269,22 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="8194"/>
         <source>Save Directory</source>
-        <translation type="unfinished"></translation>
+        <translation>תיקיית שמירה</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8208"/>
         <source>AzEl Directory</source>
-        <translation type="unfinished"></translation>
+        <translation>תיקיית AzEl</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8694"/>
         <source>Rig control error</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאת בקרת רדיו</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8695"/>
         <source>Failed to open connection to rig</source>
-        <translation type="unfinished"></translation>
+        <translation>פתיחת החיבור לרדיו נכשלה</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8888"/>
@@ -2274,12 +2294,12 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="8956"/>
         <source>Cannot change radio settings while TX inhibit is active</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן לשנות הגדרות רדיו בזמן שחסימת TX פעילה</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8957"/>
         <source>Wait for the current inhibit hold to clear before applying settings that require restarting the radio.</source>
-        <translation type="unfinished"></translation>
+        <translation>המתן לשחרור החסימה הנוכחית לפני החלת הגדרות הדורשות הפעלה מחדש של הרדיו.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="9142"/>
@@ -2289,18 +2309,18 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="9150"/>
         <source>Frequency application could not be established. Retry rig control to restore the requested frequency.</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן היה לוודא את החלת התדר. נסה שוב את בקרת הרדיו כדי לשחזר את התדר המבוקש.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="9449"/>
         <source>Rig failure</source>
-        <translation type="unfinished"></translation>
+        <translation>תקלת רדיו</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="9525"/>
         <source>Not found</source>
         <comment>audio device missing</comment>
-        <translation type="unfinished"></translation>
+        <translation>לא נמצא</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2817"/>
@@ -2352,87 +2372,93 @@ Reverted Hamlib will be used after restart</source>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="75"/>
         <source>Failed to connect to DX Lab Suite Commander
 </source>
-        <translation type="unfinished"></translation>
+        <translation>ההתחברות ל-DX Lab Suite Commander נכשלה
+</translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="131"/>
         <source>DX Lab Suite Commander didn&apos;t respond correctly reading frequency: </source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander לא הגיב כראוי לקריאת התדר: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="178"/>
         <source>DX Lab Suite Commander sent an unrecognised TX state: </source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander שלח מצב TX לא מוכר: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="184"/>
         <source>DX Lab Suite Commander didn&apos;t respond correctly polling TX status: </source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander לא הגיב כראוי לשאילתת מצב ה-TX: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="192"/>
         <source>Transceiver did not respond to PTT On/Off quickly enough; 
 reduce DX Lab Suite Commander&apos;s &apos;Command Interval&apos; setting 
 or contact DXLab support at DXLab@groups.io.</source>
-        <translation type="unfinished"></translation>
+        <translation>המקמ"ש לא הגיב ל-PTT On/Off מהר מספיק; 
+הקטן את ההגדרה 'Command Interval' של DX Lab Suite Commander 
+או פנה לתמיכת DXLab בכתובת DXLab@groups.io.</translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="279"/>
         <source>DX Lab Suite Commander didn&apos;t respond correctly polling frequency: </source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander לא הגיב כראוי לשאילתת התדר: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="300"/>
         <source>DX Lab Suite Commander didn&apos;t respond correctly polling TX frequency: </source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander לא הגיב כראוי לשאילתת תדר ה-TX: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="319"/>
         <source>DX Lab Suite Commander sent an unrecognised split state: </source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander שלח מצב split לא מוכר: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="325"/>
         <source>DX Lab Suite Commander didn&apos;t respond correctly polling split status: </source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander לא הגיב כראוי לשאילתת מצב ה-split: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="381"/>
         <source>DX Lab Suite Commander sent an unrecognised mode: &quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander שלח מצב לא מוכר: "</translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="388"/>
         <source>DX Lab Suite Commander didn&apos;t respond correctly polling mode: </source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander לא הגיב כראוי לשאילתת המצב: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="402"/>
         <source>DX Lab Suite Commander send command failed
 </source>
-        <translation type="unfinished"></translation>
+        <translation>שליחת הפקודה ל-DX Lab Suite Commander נכשלה
+</translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="414"/>
         <source>DX Lab Suite Commander send command failed &quot;%1&quot;: %2
 </source>
-        <translation type="unfinished"></translation>
+        <translation>שליחת הפקודה ל-DX Lab Suite Commander נכשלה "%1": %2
+</translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="431"/>
         <source>DX Lab Suite Commander send command &quot;%1&quot; read reply failed: %2
 </source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander: קריאת התשובה לפקודה "%1" נכשלה: %2
+</translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="442"/>
         <source>DX Lab Suite Commander retries exhausted sending command &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander מיצה את הניסיונות לשליחת הפקודה "%1"</translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="500"/>
         <source>DX Lab Suite Commander sent an unrecognized frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander שלח תדר לא מוכר</translation>
     </message>
 </context>
 <context>
@@ -2440,7 +2466,7 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../widgets/DaysCalendar.cpp" line="78"/>
         <source>Clear</source>
-        <translation type="unfinished"></translation>
+        <translation>נקה</translation>
     </message>
     <message>
         <location filename="../widgets/DaysCalendar.cpp" line="79"/>
@@ -2453,37 +2479,37 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../widgets/DecodeHighlightingListView.cpp" line="14"/>
         <source>&amp;Foreground color ...</source>
-        <translation type="unfinished"></translation>
+        <translation>צבע &amp;חזית ...</translation>
     </message>
     <message>
         <location filename="../widgets/DecodeHighlightingListView.cpp" line="24"/>
         <source>Choose %1 Foreground Color</source>
-        <translation type="unfinished"></translation>
+        <translation>בחר צבע חזית עבור %1</translation>
     </message>
     <message>
         <location filename="../widgets/DecodeHighlightingListView.cpp" line="32"/>
         <source>&amp;Unset foreground color</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;בטל צבע חזית</translation>
     </message>
     <message>
         <location filename="../widgets/DecodeHighlightingListView.cpp" line="42"/>
         <source>&amp;Background color ...</source>
-        <translation type="unfinished"></translation>
+        <translation>צבע &amp;רקע ...</translation>
     </message>
     <message>
         <location filename="../widgets/DecodeHighlightingListView.cpp" line="52"/>
         <source>Choose %1 Background Color</source>
-        <translation type="unfinished"></translation>
+        <translation>בחר צבע רקע עבור %1</translation>
     </message>
     <message>
         <location filename="../widgets/DecodeHighlightingListView.cpp" line="60"/>
         <source>U&amp;nset background color</source>
-        <translation type="unfinished"></translation>
+        <translation>ב&amp;טל צבע רקע</translation>
     </message>
     <message>
         <location filename="../widgets/DecodeHighlightingListView.cpp" line="70"/>
         <source>&amp;Reset this item to Default 1</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;אפס פריט זה ל-Default 1</translation>
     </message>
 </context>
 <context>
@@ -2491,82 +2517,82 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="432"/>
         <source>CQ in message</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ בהודעה</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="433"/>
         <source>My Call in message</source>
-        <translation type="unfinished"></translation>
+        <translation>My Call בהודעה</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="434"/>
         <source>Transmitted message</source>
-        <translation type="unfinished"></translation>
+        <translation>הודעה ששודרה</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="435"/>
         <source>New DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>DXCC חדש</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="436"/>
         <source>New DXCC on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>DXCC חדש בפס</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="437"/>
         <source>New Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>ריבוע חדש</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="438"/>
         <source>New Grid on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>ריבוע חדש בפס</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="439"/>
         <source>New Call</source>
-        <translation type="unfinished"></translation>
+        <translation>אות קריאה חדש</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="440"/>
         <source>New Call on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>אות קריאה חדש בפס</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="441"/>
         <source>New Continent</source>
-        <translation type="unfinished"></translation>
+        <translation>יבשת חדשה</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="442"/>
         <source>New Continent on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>יבשת חדשה בפס</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="443"/>
         <source>New CQ Zone</source>
-        <translation type="unfinished"></translation>
+        <translation>אזור CQ חדש</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="444"/>
         <source>New CQ Zone on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>אזור CQ חדש בפס</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="445"/>
         <source>New ITU Zone</source>
-        <translation type="unfinished"></translation>
+        <translation>אזור ITU חדש</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="446"/>
         <source>New ITU Zone on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>אזור ITU חדש בפס</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="447"/>
         <source>LoTW User</source>
-        <translation type="unfinished"></translation>
+        <translation>משתמש LoTW</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="448"/>
@@ -2621,17 +2647,17 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="729"/>
         <source>f/g unset</source>
-        <translation type="unfinished"></translation>
+        <translation>חזית לא מוגדרת</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="731"/>
         <source>b/g unset</source>
-        <translation type="unfinished"></translation>
+        <translation>רקע לא מוגדר</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="804"/>
         <source>Highlight Type</source>
-        <translation type="unfinished"></translation>
+        <translation>סוג הדגשה</translation>
     </message>
 </context>
 <context>
@@ -2639,48 +2665,48 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../WFPalette.cpp" line="190"/>
         <source>&amp;Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;מחק</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="199"/>
         <source>&amp;Insert ...</source>
-        <translation type="unfinished"></translation>
+        <translation>ה&amp;וסף ...</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="207"/>
         <source>Insert &amp;after ...</source>
-        <translation type="unfinished"></translation>
+        <translation>הוסף &amp;אחרי ...</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="222"/>
         <source>Import Palette</source>
-        <translation type="unfinished"></translation>
+        <translation>ייבוא פלטה</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="222"/>
         <location filename="../WFPalette.cpp" line="240"/>
         <source>Palettes (*.pal)</source>
-        <translation type="unfinished"></translation>
+        <translation>פלטות (*.pal)</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="232"/>
         <source>Import Palette Failed</source>
-        <translation type="unfinished"></translation>
+        <translation>ייבוא הפלטה נכשל</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="240"/>
         <source>Export Palette</source>
-        <translation type="unfinished"></translation>
+        <translation>ייצוא פלטה</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="267"/>
         <source>Export Palette Failed</source>
-        <translation type="unfinished"></translation>
+        <translation>ייצוא הפלטה נכשל</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="268"/>
         <source>Error writing waterfall palette file &quot;%1&quot;: %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאה בכתיבת קובץ פלטת המפל "%1": %2.</translation>
     </message>
 </context>
 <context>
@@ -2688,7 +2714,7 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../WSPR/WSPRBandHopping.cpp" line="117"/>
         <source>Gray time:</source>
-        <translation type="unfinished"></translation>
+        <translation>זמן Grayline:</translation>
     </message>
 </context>
 <context>
@@ -2696,40 +2722,41 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="50"/>
         <source>File</source>
-        <translation type="unfinished"></translation>
+        <translation>קובץ</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="50"/>
         <source>Progress</source>
-        <translation type="unfinished"></translation>
+        <translation>התקדמות</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="114"/>
         <source>URL Error</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאת URL</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="115"/>
         <source>Invalid URL:
 &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>כתובת URL לא תקינה:
+"%1"</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="133"/>
         <location filename="../SampleDownloader/Directory.cpp" line="140"/>
         <location filename="../SampleDownloader/Directory.cpp" line="151"/>
         <source>JSON Error</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאת JSON</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="134"/>
         <source>Contents file syntax error %1 at character offset %2</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאת תחביר בקובץ התוכן %1 בהיסט תו %2</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="141"/>
         <source>Contents file top level must be a JSON array</source>
-        <translation type="unfinished"></translation>
+        <translation>הרמה העליונה של קובץ התוכן חייבת להיות מערך JSON</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="152"/>
@@ -2739,23 +2766,24 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="157"/>
         <source>File System Error</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאת מערכת קבצים</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="158"/>
         <source>Failed to open &quot;%1&quot;
 Error: %2 - %3</source>
-        <translation type="unfinished"></translation>
+        <translation>פתיחת "%1" נכשלה
+שגיאה: %2 - %3</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="320"/>
         <source>Network Error</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאת רשת</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="320"/>
         <source>Authentication required</source>
-        <translation type="unfinished"></translation>
+        <translation>נדרש אימות</translation>
     </message>
 </context>
 <context>
@@ -2763,22 +2791,22 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/displaytext.cpp" line="116"/>
         <source>&amp;Erase</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;נקה</translation>
     </message>
     <message>
         <location filename="../widgets/displaytext.cpp" line="165"/>
         <source>Return to live activity</source>
-        <translation type="unfinished"></translation>
+        <translation>חזור לפעילות החיה</translation>
     </message>
     <message>
         <location filename="../widgets/displaytext.cpp" line="170"/>
         <source>Return to the live activity position</source>
-        <translation type="unfinished"></translation>
+        <translation>חזור למיקום הפעילות החיה</translation>
     </message>
     <message>
         <location filename="../widgets/displaytext.cpp" line="172"/>
         <source>Live activity is paused while earlier entries are visible.</source>
-        <translation type="unfinished"></translation>
+        <translation>הפעילות החיה מושהית בזמן שרשומות קודמות מוצגות.</translation>
     </message>
     <message>
         <location filename="../widgets/displaytext.cpp" line="205"/>
@@ -2792,72 +2820,72 @@ Error: %2 - %3</source>
         <location filename="../widgets/echograph.ui" line="26"/>
         <location filename="../widgets/echograph.cpp" line="20"/>
         <source>Echo Graph</source>
-        <translation type="unfinished"></translation>
+        <translation>גרף Echo</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="101"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Compression factor for frequency scale&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;מקדם דחיסה לסקאלת התדר&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="104"/>
         <source>Bins/Pixel  </source>
-        <translation type="unfinished"></translation>
+        <translation>Bins/פיקסל  </translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="117"/>
         <source>Gain</source>
-        <translation type="unfinished"></translation>
+        <translation>הגבר</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="124"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Echo spectrum gain&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;הגבר ספקטרום ה-echo&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="156"/>
         <source>Zero</source>
-        <translation type="unfinished"></translation>
+        <translation>אפס</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="163"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Echo spectrum zero&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;אפס ספקטרום ה-echo&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="195"/>
         <source>Baseline</source>
-        <translation type="unfinished"></translation>
+        <translation>קו בסיס</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="224"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Smoothing of echo spectrum&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;החלקת ספקטרום ה-echo&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="227"/>
         <source>Smooth  </source>
-        <translation type="unfinished"></translation>
+        <translation>החלקה  </translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="259"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of echo transmissions averaged&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;מספר שידורי ה-echo שמוצעו&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="262"/>
         <source>N: 0</source>
-        <translation type="unfinished"></translation>
+        <translation>N: 0</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="278"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Click to cycle through a sequence of colors and line widths.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;לחץ כדי לעבור בין רצף של צבעים ועוביי קו.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="281"/>
         <source>Colors</source>
-        <translation type="unfinished"></translation>
+        <translation>צבעים</translation>
     </message>
 </context>
 <context>
@@ -2875,7 +2903,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="72"/>
         <source>The ADIF logs the entry is made from. Several are merged into one entry, and a QSO found in two of them counts once. Every log is only read.</source>
-        <translation type="unfinished"></translation>
+        <translation>יומני ה-ADIF שמהם נבנית ההגשה. כמה יומנים ממוזגים להגשה אחת, ו-QSO שנמצא בשניים מהם נספר פעם אחת. כל יומן נקרא בלבד.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="78"/>
@@ -2920,7 +2948,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="116"/>
         <source>50-1296 MHz and 2.3 GHz and up have their own contest weekends. A weekend&apos;s group is taken to be the one with more QSOs on it.</source>
-        <translation type="unfinished"></translation>
+        <translation>ל-50-1296 MHz ול-2.3 GHz ומעלה יש סופי שבוע תחרות משלהם. הקבוצה של סוף שבוע נחשבת לזו שבה נערכו יותר QSO.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="122"/>
@@ -2930,7 +2958,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="123"/>
         <source>QSOs logged without a grid, or whose grid needs checking. Type the grid and press Enter or Tab. The grids you type are remembered; the ADIF logs are not changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO שנרשמו ללא לוקטור, או שהלוקטור שלהם דורש בדיקה. הקלד את הלוקטור ולחץ Enter או Tab. הלוקטורים שאתה מקליד נזכרים; יומני ה-ADIF אינם משתנים.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="129"/>
@@ -2965,7 +2993,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="149"/>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>שם</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="150"/>
@@ -3160,7 +3188,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="538"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>פס</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="539"/>
@@ -3292,7 +3320,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="782"/>
         <source>&quot;%1&quot; is one of the logs the entry is made from. Saving the Cabrillo file there would destroy that log: choose another name.</source>
-        <translation type="unfinished"></translation>
+        <translation>"%1" הוא אחד היומנים שמהם נבנית ההגשה. שמירת קובץ ה-Cabrillo שם תהרוס את היומן הזה: בחר שם אחר.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="797"/>
@@ -3332,7 +3360,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Transceiver/EmulateSplitTransceiver.cpp" line="133"/>
         <source>Emulated split mode requires rig to be in simplex mode</source>
-        <translation type="unfinished"></translation>
+        <translation>מצב split מדומה דורש שהרדיו יהיה במצב simplex</translation>
     </message>
 </context>
 <context>
@@ -3340,78 +3368,78 @@ Error: %2 - %3</source>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="295"/>
         <source>Equalization Tools</source>
-        <translation type="unfinished"></translation>
+        <translation>כלי השוואה (Equalization)</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="302"/>
         <source>Phase</source>
-        <translation type="unfinished"></translation>
+        <translation>מופע</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="307"/>
         <location filename="../EqualizationToolsDialog.cpp" line="348"/>
         <source>Freq (Hz)</source>
-        <translation type="unfinished"></translation>
+        <translation>תדר (Hz)</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="309"/>
         <source>Phase (Π)</source>
-        <translation type="unfinished"></translation>
+        <translation>מופע (Π)</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="311"/>
         <source>Delay (ms)</source>
-        <translation type="unfinished"></translation>
+        <translation>השהיה (ms)</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="320"/>
         <source>Measured</source>
-        <translation type="unfinished"></translation>
+        <translation>נמדד</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="325"/>
         <source>Proposed</source>
-        <translation type="unfinished"></translation>
+        <translation>מוצע</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="330"/>
         <source>Current</source>
-        <translation type="unfinished"></translation>
+        <translation>נוכחי</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="333"/>
         <source>Group Delay</source>
-        <translation type="unfinished"></translation>
+        <translation>השהיית קבוצה</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="344"/>
         <source>Amplitude</source>
-        <translation type="unfinished"></translation>
+        <translation>משרעת</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="350"/>
         <source>Relative Power (dB)</source>
-        <translation type="unfinished"></translation>
+        <translation>הספק יחסי (dB)</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="356"/>
         <source>Reference</source>
-        <translation type="unfinished"></translation>
+        <translation>ייחוס</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="363"/>
         <source>Phase ...</source>
-        <translation type="unfinished"></translation>
+        <translation>מופע ...</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="364"/>
         <source>Refresh</source>
-        <translation type="unfinished"></translation>
+        <translation>רענן</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="365"/>
         <source>Discard Measured</source>
-        <translation type="unfinished"></translation>
+        <translation>בטל את הנמדד</translation>
     </message>
 </context>
 <context>
@@ -3419,12 +3447,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../MultiSettings.cpp" line="122"/>
         <source>Configuration to Clone From</source>
-        <translation type="unfinished"></translation>
+        <translation>תצורה לשכפול ממנה</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="127"/>
         <source>&amp;Source Configuration Name:</source>
-        <translation type="unfinished"></translation>
+        <translation>שם תצורת ה&amp;מקור:</translation>
     </message>
 </context>
 <context>
@@ -3432,128 +3460,128 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="6"/>
         <source>Dialog</source>
-        <translation type="unfinished"></translation>
+        <translation>דו-שיח</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="14"/>
         <source>Location:</source>
-        <translation type="unfinished"></translation>
+        <translation>מיקום:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="24"/>
         <source>SNJ</source>
-        <translation type="unfinished"></translation>
+        <translation>SNJ</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="34"/>
         <source>Contest:</source>
-        <translation type="unfinished"></translation>
+        <translation>תחרות:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="44"/>
         <source>ARRL-RTTY</source>
-        <translation type="unfinished"></translation>
+        <translation>ARRL-RTTY</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="54"/>
         <source>Callsign:</source>
-        <translation type="unfinished"></translation>
+        <translation>אות קריאה:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="74"/>
         <source>Category-Operator: </source>
-        <translation type="unfinished"></translation>
+        <translation>קטגוריה - מפעיל: </translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="84"/>
         <source>SINGLE-OP</source>
-        <translation type="unfinished"></translation>
+        <translation>SINGLE-OP</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="94"/>
         <source>Category-Transmitter:</source>
-        <translation type="unfinished"></translation>
+        <translation>קטגוריה - משדר:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="104"/>
         <source>ONE</source>
-        <translation type="unfinished"></translation>
+        <translation>ONE</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="114"/>
         <source>Category-Power:</source>
-        <translation type="unfinished"></translation>
+        <translation>קטגוריה - הספק:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="124"/>
         <source>LOW</source>
-        <translation type="unfinished"></translation>
+        <translation>LOW</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="134"/>
         <source>Category-Assisted:</source>
-        <translation type="unfinished"></translation>
+        <translation>קטגוריה - בסיוע:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="144"/>
         <source>NON-ASSISTED</source>
-        <translation type="unfinished"></translation>
+        <translation>NON-ASSISTED</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="154"/>
         <source>Category-Band:</source>
-        <translation type="unfinished"></translation>
+        <translation>קטגוריה - פס:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="164"/>
         <source>ALL</source>
-        <translation type="unfinished"></translation>
+        <translation>ALL</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="174"/>
         <source>Claimed-Score:</source>
-        <translation type="unfinished"></translation>
+        <translation>ניקוד מוצהר:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="194"/>
         <source>Operators:</source>
-        <translation type="unfinished"></translation>
+        <translation>מפעילים:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="214"/>
         <source>Club:</source>
-        <translation type="unfinished"></translation>
+        <translation>מועדון:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="231"/>
         <source>Name:</source>
-        <translation type="unfinished"></translation>
+        <translation>שם:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="251"/>
         <location filename="../widgets/ExportCabrillo.ui" line="268"/>
         <source>Address:</source>
-        <translation type="unfinished"></translation>
+        <translation>כתובת:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.cpp" line="78"/>
         <source>Save Log File</source>
-        <translation type="unfinished"></translation>
+        <translation>שמור קובץ יומן</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.cpp" line="80"/>
         <source>Cabrillo Log (*.cbr)</source>
-        <translation type="unfinished"></translation>
+        <translation>יומן Cabrillo (*.cbr)</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.cpp" line="111"/>
         <source>Cannot open &quot;%1&quot; for writing: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן לפתוח את "%1" לכתיבה: %2</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.cpp" line="113"/>
         <source>Export Cabrillo File Error</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאה בייצוא קובץ Cabrillo</translation>
     </message>
 </context>
 <context>
@@ -3562,32 +3590,32 @@ Error: %2 - %3</source>
         <location filename="../widgets/fastgraph.ui" line="14"/>
         <location filename="../widgets/fastgraph.cpp" line="26"/>
         <source>Fast Graph</source>
-        <translation type="unfinished"></translation>
+        <translation>גרף מהיר</translation>
     </message>
     <message>
         <location filename="../widgets/fastgraph.ui" line="103"/>
         <source>Waterfall gain</source>
-        <translation type="unfinished"></translation>
+        <translation>הגבר מפל</translation>
     </message>
     <message>
         <location filename="../widgets/fastgraph.ui" line="138"/>
         <source>Waterfall zero</source>
-        <translation type="unfinished"></translation>
+        <translation>אפס מפל</translation>
     </message>
     <message>
         <location filename="../widgets/fastgraph.ui" line="173"/>
         <source>Spectrum zero</source>
-        <translation type="unfinished"></translation>
+        <translation>אפס ספקטרום</translation>
     </message>
     <message>
         <location filename="../widgets/fastgraph.ui" line="208"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Set reasonable levels for gain and zero sliders.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;הגדר רמות סבירות למחווני ההגבר והאפס.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/fastgraph.ui" line="211"/>
         <source>Auto Level</source>
-        <translation type="unfinished"></translation>
+        <translation>רמה אוטומטית</translation>
     </message>
 </context>
 <context>
@@ -3596,19 +3624,22 @@ Error: %2 - %3</source>
         <location filename="../Network/FileDownload.cpp" line="75"/>
         <source>Network Error - SSL/TLS support not installed, cannot fetch:
 &apos;%1&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאת רשת - תמיכת SSL/TLS אינה מותקנת, לא ניתן להוריד:
+'%1'</translation>
     </message>
     <message>
         <location filename="../Network/FileDownload.cpp" line="87"/>
         <source>Network Error - Too many redirects:
 &apos;%1&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאת רשת - יותר מדי הפניות:
+'%1'</translation>
     </message>
     <message>
         <location filename="../Network/FileDownload.cpp" line="101"/>
         <source>Network Error:
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאת רשת:
+%1</translation>
     </message>
 </context>
 <context>
@@ -3616,132 +3647,132 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="38"/>
         <source>Synthetic audio input has no detector sink.</source>
-        <translation type="unfinished"></translation>
+        <translation>לקלט השמע הסינתטי אין יעד גלאי.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="44"/>
         <source>Synthetic FT8 audio input requires a downsample factor of 1 or 4.</source>
-        <translation type="unfinished"></translation>
+        <translation>קלט השמע הסינתטי של FT8 דורש מקדם דגימה מופחתת 1 או 4.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="50"/>
         <source>Synthetic JTTY audio input requires a downsample factor of 1 or 4.</source>
-        <translation type="unfinished"></translation>
+        <translation>קלט השמע הסינתטי של JTTY דורש מקדם דגימה מופחתת 1 או 4.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="55"/>
         <source>Synthetic audio input requires the mono input channel.</source>
-        <translation type="unfinished"></translation>
+        <translation>קלט השמע הסינתטי דורש את ערוץ הקלט המונו.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="63"/>
         <source>Receive handoff fixture requires a downsample factor of 1.</source>
-        <translation type="unfinished"></translation>
+        <translation>מתקן מסירת הקליטה דורש מקדם דגימה מופחתת 1.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="68"/>
         <source>Unable to initialize the detector for receive handoff input.</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן לאתחל את הגלאי עבור קלט מסירת הקליטה.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="92"/>
         <source>Synthetic receive handoff fixture ready</source>
-        <translation type="unfinished"></translation>
+        <translation>מתקן מסירת הקליטה הסינתטי מוכן</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="100"/>
         <source>Unable to open synthetic audio fixture %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן לפתוח את מתקן השמע הסינתטי %1: %2</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="111"/>
         <source>Synthetic audio fixture must be mono, signed 16-bit little-endian PCM.</source>
-        <translation type="unfinished"></translation>
+        <translation>מתקן השמע הסינתטי חייב להיות PCM מונו, 16 סיביות עם סימן, little-endian.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="118"/>
         <source>Synthetic audio fixture must be %1 Hz for downsample factor %2; found %3 Hz.</source>
-        <translation type="unfinished"></translation>
+        <translation>מתקן השמע הסינתטי חייב להיות %1 Hz עבור מקדם דגימה מופחתת %2; נמצא %3 Hz.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="128"/>
         <source>Synthetic FT8 audio fixture must contain exactly %1 frames; found %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>מתקן השמע הסינתטי של FT8 חייב להכיל בדיוק %1 מסגרות; נמצאו %2.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="135"/>
         <source>Synthetic JTTY audio fixture must contain complete PCM frames.</source>
-        <translation type="unfinished"></translation>
+        <translation>מתקן השמע הסינתטי של JTTY חייב להכיל מסגרות PCM שלמות.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="142"/>
         <source>Unable to read all PCM data from synthetic audio fixture.</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן לקרוא את כל נתוני ה-PCM ממתקן השמע הסינתטי.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="147"/>
         <source>Synthetic audio input does not yet support big-endian hosts.</source>
-        <translation type="unfinished"></translation>
+        <translation>קלט השמע הסינתטי עדיין אינו תומך במארחים big-endian.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="152"/>
         <source>Unable to initialize the detector for synthetic audio input.</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן לאתחל את הגלאי עבור קלט שמע סינתטי.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="177"/>
         <source>Synthetic audio fixture ready</source>
-        <translation type="unfinished"></translation>
+        <translation>מתקן השמע הסינתטי מוכן</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="186"/>
         <source>Synthetic audio input suspended</source>
-        <translation type="unfinished"></translation>
+        <translation>קלט השמע הסינתטי מושהה</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="203"/>
         <source>Synthetic audio input receiving</source>
-        <translation type="unfinished"></translation>
+        <translation>קלט השמע הסינתטי קולט</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="283"/>
         <source>Invalid receive handoff checkpoint %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>נקודת ביקורת לא תקינה של מסירת הקליטה %1.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="301"/>
         <source>Receive handoff capture moved backwards: %1 to %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>לכידת מסירת הקליטה זזה אחורה: מ-%1 ל-%2.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="314"/>
         <source>Detector did not accept handoff audio at %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>הגלאי לא קיבל את שמע המסירה ב-%1.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="325"/>
         <source>Receive handoff sink is not a Detector.</source>
-        <translation type="unfinished"></translation>
+        <translation>יעד מסירת הקליטה אינו Detector.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="338"/>
         <source>FT8 rollover requires exhausted period A: frames=%1 emitting=%2.</source>
-        <translation type="unfinished"></translation>
+        <translation>מעבר התקופה של FT8 דורש שתקופה A תמוצה: frames=%1 emitting=%2.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="348"/>
         <source>FT8 rollover accepted %1 of %2 bytes.</source>
-        <translation type="unfinished"></translation>
+        <translation>מעבר התקופה של FT8 קיבל %1 מתוך %2 בתים.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="474"/>
         <source>Detector accepted %1 of %2 synthetic PCM bytes.</source>
-        <translation type="unfinished"></translation>
+        <translation>הגלאי קיבל %1 מתוך %2 בתים של PCM סינתטי.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="492"/>
         <source>Synthetic audio fixture exhausted</source>
-        <translation type="unfinished"></translation>
+        <translation>מתקן השמע הסינתטי מוצה</translation>
     </message>
 </context>
 <context>
@@ -3759,62 +3790,62 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="80"/>
         <source>Synthetic audio output requires a readable source.</source>
-        <translation type="unfinished"></translation>
+        <translation>פלט השמע הסינתטי דורש מקור קריא.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="85"/>
         <source>Synthetic audio output requires a capture path.</source>
-        <translation type="unfinished"></translation>
+        <translation>פלט השמע הסינתטי דורש נתיב לכידה.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="90"/>
         <source>Synthetic audio output does not yet support big-endian hosts.</source>
-        <translation type="unfinished"></translation>
+        <translation>פלט השמע הסינתטי עדיין אינו תומך במארחים big-endian.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="107"/>
         <source>Synthetic audio output received an unsupported source frame size.</source>
-        <translation type="unfinished"></translation>
+        <translation>פלט השמע הסינתטי קיבל גודל מסגרת מקור שאינו נתמך.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="123"/>
         <source>Unable to open synthetic audio output capture %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן לפתוח את לכידת פלט השמע הסינתטי %1: %2</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="241"/>
         <source>Synthetic audio output received a partial captured frame.</source>
-        <translation type="unfinished"></translation>
+        <translation>פלט השמע הסינתטי קיבל מסגרת לכודה חלקית.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="247"/>
         <source>Synthetic FT8 audio output exceeded its 15-second capture period.</source>
-        <translation type="unfinished"></translation>
+        <translation>פלט השמע הסינתטי של FT8 חרג מתקופת הלכידה של 15 שניות.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="253"/>
         <source>Synthetic audio output wrote %1 of %2 capture bytes: %3</source>
-        <translation type="unfinished"></translation>
+        <translation>פלט השמע הסינתטי כתב %1 מתוך %2 בתי לכידה: %3</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="335"/>
         <source>Synthetic audio output source disappeared during capture.</source>
-        <translation type="unfinished"></translation>
+        <translation>מקור פלט השמע הסינתטי נעלם במהלך הלכידה.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="343"/>
         <source>Synthetic FT8 audio output continued beyond its 15-second capture period.</source>
-        <translation type="unfinished"></translation>
+        <translation>פלט השמע הסינתטי של FT8 המשיך מעבר לתקופת הלכידה של 15 שניות.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="359"/>
         <source>Synthetic audio output received %1 of %2 source bytes.</source>
-        <translation type="unfinished"></translation>
+        <translation>פלט השמע הסינתטי קיבל %1 מתוך %2 בתי מקור.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="366"/>
         <source>Synthetic audio output received an invalid source byte count.</source>
-        <translation type="unfinished"></translation>
+        <translation>פלט השמע הסינתטי קיבל מספר בתי מקור לא תקין.</translation>
     </message>
 </context>
 <context>
@@ -3841,32 +3872,32 @@ Error: %2 - %3</source>
     <message>
         <location filename="../models/FoxLog.cpp" line="147"/>
         <source>Date &amp; Time(UTC)</source>
-        <translation type="unfinished"></translation>
+        <translation>תאריך ושעה (UTC)</translation>
     </message>
     <message>
         <location filename="../models/FoxLog.cpp" line="148"/>
         <source>Call</source>
-        <translation type="unfinished"></translation>
+        <translation>אות קריאה</translation>
     </message>
     <message>
         <location filename="../models/FoxLog.cpp" line="149"/>
         <source>Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>לוקטור</translation>
     </message>
     <message>
         <location filename="../models/FoxLog.cpp" line="150"/>
         <source>Sent</source>
-        <translation type="unfinished"></translation>
+        <translation>נשלח</translation>
     </message>
     <message>
         <location filename="../models/FoxLog.cpp" line="151"/>
         <source>Rcvd</source>
-        <translation type="unfinished"></translation>
+        <translation>התקבל</translation>
     </message>
     <message>
         <location filename="../models/FoxLog.cpp" line="152"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>פס</translation>
     </message>
 </context>
 <context>
@@ -3874,79 +3905,79 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/FoxLogWindow.ui" line="17"/>
         <source>Fox Log</source>
-        <translation type="unfinished"></translation>
+        <translation>יומן Fox</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.ui" line="26"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Right-click here for available actions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;לחץ כאן לחיצה ימנית לפעולות זמינות.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.ui" line="51"/>
         <source>Callers:</source>
-        <translation type="unfinished"></translation>
+        <translation>קוראים:</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.ui" line="58"/>
         <location filename="../widgets/FoxLogWindow.ui" line="72"/>
         <location filename="../widgets/FoxLogWindow.ui" line="102"/>
         <source>N</source>
-        <translation type="unfinished"></translation>
+        <translation>N</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.ui" line="65"/>
         <source>In progress:</source>
-        <translation type="unfinished"></translation>
+        <translation>בתהליך:</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.ui" line="92"/>
         <source>Rate:</source>
-        <translation type="unfinished"></translation>
+        <translation>קצב:</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.ui" line="99"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Last 10: Average rate (QSOs/hour) for the last 10 QSOs.&lt;br/&gt;Last 100:  Average rate (QSOs/hour) for the last 100 QSOs. &lt;br/&gt;Last 60m: Average rate (QSOs/hour) for the last 60 minutes.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;אחרונים 10: קצב ממוצע (QSO לשעה) עבור 10 ה-QSO האחרונים.&lt;br/&gt;אחרונים 100:  קצב ממוצע (QSO לשעה) עבור 100 ה-QSO האחרונים. &lt;br/&gt;60 דק' אחרונות: קצב ממוצע (QSO לשעה) עבור 60 הדקות האחרונות.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="55"/>
         <source>&amp;Export ADIF ...</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;ייצוא ADIF ...</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="59"/>
         <source>Export ADIF Log File</source>
-        <translation type="unfinished"></translation>
+        <translation>ייצוא קובץ יומן ADIF</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="61"/>
         <source>ADIF Log (*.adi)</source>
-        <translation type="unfinished"></translation>
+        <translation>יומן ADIF (*.adi)</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="73"/>
         <source>Export ADIF File Error</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאה בייצוא קובץ ADIF</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="74"/>
         <source>Cannot open &quot;%1&quot; for writing: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן לפתוח את "%1" לכתיבה: %2</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="80"/>
         <source>&amp;Reset ...</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;אפס ...</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="84"/>
         <source>Confirm Reset</source>
-        <translation type="unfinished"></translation>
+        <translation>אישור איפוס</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="85"/>
         <source>Are you sure you want to erase file FoxQSO.txt and start a new Fox log?</source>
-        <translation type="unfinished"></translation>
+        <translation>האם אתה בטוח שברצונך למחוק את הקובץ FoxQSO.txt ולהתחיל יומן Fox חדש?</translation>
     </message>
 </context>
 <context>
@@ -3954,17 +3985,17 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/FrequencyDeltaLineEdit.cpp" line="49"/>
         <source>Offset in MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>היסט ב-MHz</translation>
     </message>
     <message>
         <location filename="../widgets/FrequencyDeltaLineEdit.cpp" line="79"/>
         <source>Frequency offset in MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>היסט תדר ב-MHz</translation>
     </message>
     <message>
         <location filename="../widgets/FrequencyDeltaLineEdit.cpp" line="84"/>
         <source>Enter a frequency offset in MHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>הזן היסט תדר ב-MHz.</translation>
     </message>
 </context>
 <context>
@@ -3972,62 +4003,62 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Configuration.cpp" line="513"/>
         <source>Add Frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>הוסף תדר</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="519"/>
         <source>IARU &amp;Region:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;אזור IARU:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="520"/>
         <source>&amp;Mode:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;מצב:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="521"/>
         <source>&amp;Frequency (MHz):</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;תדר (MHz):</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="522"/>
         <source>&amp;Preferred for Band/Mode:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;מועדף לפס/מצב:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="523"/>
         <source>&amp;Description:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;תיאור:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="524"/>
         <source>&amp;Enable Date Range:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;אפשר טווח תאריכים:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="525"/>
         <source>S&amp;tart:</source>
-        <translation type="unfinished"></translation>
+        <translation>ה&amp;תחלה:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="526"/>
         <source>&amp;End:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;סיום:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="527"/>
         <source>&amp;Source:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;מקור:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="555"/>
         <source>Invalid Date Range</source>
-        <translation type="unfinished"></translation>
+        <translation>טווח תאריכים לא תקין</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="555"/>
         <source>Start date must be before end date</source>
-        <translation type="unfinished"></translation>
+        <translation>תאריך ההתחלה חייב להיות לפני תאריך הסיום</translation>
     </message>
 </context>
 <context>
@@ -4036,12 +4067,12 @@ Error: %2 - %3</source>
         <location filename="../widgets/FrequencyLineEdit.cpp" line="49"/>
         <location filename="../widgets/FrequencyLineEdit.cpp" line="79"/>
         <source>Frequency in MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>תדר ב-MHz</translation>
     </message>
     <message>
         <location filename="../widgets/FrequencyLineEdit.cpp" line="84"/>
         <source>Enter a positive frequency in MHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>הזן תדר חיובי ב-MHz.</translation>
     </message>
 </context>
 <context>
@@ -4050,78 +4081,78 @@ Error: %2 - %3</source>
         <location filename="../models/FrequencyList.cpp" line="821"/>
         <location filename="../models/FrequencyList.cpp" line="1252"/>
         <source>IARU Region</source>
-        <translation type="unfinished"></translation>
+        <translation>אזור IARU</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="845"/>
         <location filename="../models/FrequencyList.cpp" line="1253"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>מצב</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="873"/>
         <location filename="../models/FrequencyList.cpp" line="1254"/>
         <source>Frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>תדר</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="906"/>
         <location filename="../models/FrequencyList.cpp" line="1255"/>
         <source>Frequency (MHz)</source>
-        <translation type="unfinished"></translation>
+        <translation>תדר (MHz)</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="927"/>
         <location filename="../models/FrequencyList.cpp" line="1260"/>
         <source>Description</source>
-        <translation type="unfinished"></translation>
+        <translation>תיאור</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="948"/>
         <location filename="../models/FrequencyList.cpp" line="1256"/>
         <source>Source</source>
-        <translation type="unfinished"></translation>
+        <translation>מקור</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="982"/>
         <source>Start Time</source>
-        <translation type="unfinished"></translation>
+        <translation>שעת התחלה</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="1016"/>
         <source>End Time</source>
-        <translation type="unfinished"></translation>
+        <translation>שעת סיום</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="1039"/>
         <location filename="../models/FrequencyList.cpp" line="1259"/>
         <source>Pref</source>
-        <translation type="unfinished"></translation>
+        <translation>מועדף</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="1257"/>
         <source>Start Date/Time</source>
-        <translation type="unfinished"></translation>
+        <translation>תאריך/שעת התחלה</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="1258"/>
         <source>End Date/Time</source>
-        <translation type="unfinished"></translation>
+        <translation>תאריך/שעת סיום</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="1453"/>
         <source>Failed to parse JSON file</source>
-        <translation type="unfinished"></translation>
+        <translation>ניתוח קובץ ה-JSON נכשל</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="1458"/>
         <source>Information Missing</source>
-        <translation type="unfinished"></translation>
+        <translation>חסר מידע</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="1463"/>
         <source>No Frequencies were found</source>
-        <translation type="unfinished"></translation>
+        <translation>לא נמצאו תדרים</translation>
     </message>
 </context>
 <context>
@@ -4129,107 +4160,107 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="46"/>
         <source>Timed out after 60 seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>תם הזמן לאחר 60 שניות.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="69"/>
         <source>Synthetic output opened the wrong capture path: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>הפלט הסינתטי פתח נתיב לכידה שגוי: %1</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="75"/>
         <source>The FT8 output stream did not start exactly once.</source>
-        <translation type="unfinished"></translation>
+        <translation>זרם הפלט של FT8 לא התחיל בדיוק פעם אחת.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="82"/>
         <source>The FT8 Auto control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>פקד ה-Auto של FT8 לא נמצא.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="90"/>
         <source>Disabling Auto stopped the active FT8 transmission.</source>
-        <translation type="unfinished"></translation>
+        <translation>ביטול Auto עצר את שידור ה-FT8 הפעיל.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="97"/>
         <source>Synthetic output reported non-silent FT8 audio more than once.</source>
-        <translation type="unfinished"></translation>
+        <translation>הפלט הסינתטי דיווח על שמע FT8 לא שקט יותר מפעם אחת.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="108"/>
         <source>The FT8 capture did not stop exactly once at the requested path.</source>
-        <translation type="unfinished"></translation>
+        <translation>לכידת ה-FT8 לא נעצרה בדיוק פעם אחת בנתיב המבוקש.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="115"/>
         <source>Synthetic audio output failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>פלט השמע הסינתטי נכשל: %1</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="138"/>
         <source>A required FT8 transmit GUI control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>פקד ממשק נדרש לשידור FT8 לא נמצא.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="150"/>
         <source>The application did not enter FT8 mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>היישום לא נכנס למצב FT8.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="188"/>
         <source>Unable to configure the requested FT8 transmission: Auto=%1 enabled=%2 frequency=%3 message=%4.</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן להגדיר את שידור ה-FT8 המבוקש: Auto=%1 enabled=%2 frequency=%3 message=%4.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="230"/>
         <source>The FT8 transmit controls disappeared before transmission.</source>
-        <translation type="unfinished"></translation>
+        <translation>פקדי שידור ה-FT8 נעלמו לפני השידור.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="241"/>
         <source>Unable to start the synthetic FT8 transmission.</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן להתחיל את שידור ה-FT8 הסינתטי.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="274"/>
         <source>The FT8 Auto control disappeared before retry.</source>
-        <translation type="unfinished"></translation>
+        <translation>פקד ה-Auto של FT8 נעלם לפני הניסיון החוזר.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="295"/>
         <source>The FT8 output lifecycle was not one start, non-silent transmission, and natural stop.</source>
-        <translation type="unfinished"></translation>
+        <translation>מחזור החיים של פלט ה-FT8 לא היה התחלה אחת, שידור לא שקט ועצירה טבעית.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="301"/>
         <source>FT8 audio began at frame %1; expected %2 +/- %3 frames.</source>
-        <translation type="unfinished"></translation>
+        <translation>שמע ה-FT8 התחיל במסגרת %1; צפוי %2 +/- %3 מסגרות.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="339"/>
         <source>The FT8 capture file was not created or is empty: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>קובץ הלכידה של FT8 לא נוצר או שהוא ריק: %1</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="346"/>
         <source>Unable to reopen FT8 capture %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן לפתוח מחדש את לכידת ה-FT8 %1: %2</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="357"/>
         <source>The FT8 capture is not 48 kHz mono signed 16-bit little-endian PCM.</source>
-        <translation type="unfinished"></translation>
+        <translation>לכידת ה-FT8 אינה PCM של 48 kHz מונו, 16 סיביות עם סימן, little-endian.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="363"/>
         <source>The FT8 capture must contain exactly %1 frames; file=%2 reported=%3.</source>
-        <translation type="unfinished"></translation>
+        <translation>לכידת ה-FT8 חייבת להכיל בדיוק %1 מסגרות; file=%2 reported=%3.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="408"/>
         <source>Unexpected modal window: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>חלון מודאלי בלתי צפוי: %1</translation>
     </message>
 </context>
 <context>
@@ -4239,18 +4270,19 @@ Error: %2 - %3</source>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="156"/>
         <source>Failed to connect to Ham Radio Deluxe
 </source>
-        <translation type="unfinished"></translation>
+        <translation>ההתחברות ל-Ham Radio Deluxe נכשלה
+</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="165"/>
         <source>Failed to open file &quot;%1&quot;: %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>פתיחת הקובץ "%1" נכשלה: %2.</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="180"/>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="212"/>
         <source>Ham Radio Deluxe: no rig found</source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe: לא נמצא רדיו</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="198"/>
@@ -4259,60 +4291,62 @@ Error: %2 - %3</source>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1069"/>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1081"/>
         <source>Ham Radio Deluxe didn&apos;t respond as expected</source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe לא הגיב כצפוי</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="458"/>
         <source>Ham Radio Deluxe: rig doesn&apos;t support mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe: הרדיו אינו תומך במצב</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="525"/>
         <source>Ham Radio Deluxe: item not found in %1 dropdown list</source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe: הפריט לא נמצא ברשימה הנפתחת %1</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="569"/>
         <source>Ham Radio Deluxe: button not available</source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe: הכפתור אינו זמין</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1110"/>
         <source>Ham Radio Deluxe: rig has disappeared or changed</source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe: הרדיו נעלם או השתנה</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1125"/>
         <source>Ham Radio Deluxe send command &quot;%1&quot; failed %2
 </source>
-        <translation type="unfinished"></translation>
+        <translation>שליחת הפקודה "%1" ל-Ham Radio Deluxe נכשלה %2
+</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1138"/>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1151"/>
         <source>Ham Radio Deluxe: failed to write command &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe: כתיבת הפקודה "%1" נכשלה</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1178"/>
         <source>Ham Radio Deluxe sent an invalid reply to our command &quot;%1&quot;: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe שלח תשובה לא תקינה לפקודה שלנו "%1": %2</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1226"/>
         <source>Ham Radio Deluxe failed to reply to command &quot;%1&quot; %2
 </source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe לא השיב לפקודה "%1" %2
+</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1236"/>
         <source>Ham Radio Deluxe retries exhausted sending command &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe מיצה את הניסיונות לשליחת הפקודה "%1"</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1249"/>
         <source>Ham Radio Deluxe didn&apos;t respond to command &quot;%1&quot; as expected</source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe לא הגיב לפקודה "%1" כצפוי</translation>
     </message>
 </context>
 <context>
@@ -4320,99 +4354,99 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="327"/>
         <source>Hamlib error: %1 while %2</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאת Hamlib: %1 בעת %2</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="336"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="799"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1260"/>
         <source>getting current VFO</source>
-        <translation type="unfinished"></translation>
+        <translation>קבלת ה-VFO הנוכחי</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="348"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="769"/>
         <source>setting current VFO</source>
-        <translation type="unfinished"></translation>
+        <translation>הגדרת ה-VFO הנוכחי</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="376"/>
         <source>setting a configuration item</source>
-        <translation type="unfinished"></translation>
+        <translation>הגדרת פריט תצורה</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="387"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="389"/>
         <source>getting a configuration item</source>
-        <translation type="unfinished"></translation>
+        <translation>קבלת פריט תצורה</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="403"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="451"/>
         <source>Hamlib initialisation error</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאת אתחול Hamlib</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="515"/>
         <source>Unsupported CAT type</source>
-        <translation type="unfinished"></translation>
+        <translation>סוג CAT שאינו נתמך</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="594"/>
         <source>Hamlib settings file error: %1 at character offset %2</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאה בקובץ הגדרות Hamlib: %1 בהיסט תו %2</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="600"/>
         <source>Hamlib settings file error: top level must be a JSON object</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאה בקובץ הגדרות Hamlib: הרמה העליונה חייבת להיות אובייקט JSON</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="612"/>
         <source>Hamlib settings file error: config must be a JSON object</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאה בקובץ הגדרות Hamlib: config חייב להיות אובייקט JSON</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="636"/>
         <source>opening connection to rig</source>
-        <translation type="unfinished"></translation>
+        <translation>פתיחת החיבור לרדיו</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="711"/>
         <source>getting current frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>קבלת התדר הנוכחי</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="715"/>
         <source>getting current mode</source>
-        <translation type="unfinished"></translation>
+        <translation>קבלת המצב הנוכחי</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="744"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="764"/>
         <source>exchanging VFOs</source>
-        <translation type="unfinished"></translation>
+        <translation>החלפת VFO</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="752"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1313"/>
         <source>getting other VFO frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>קבלת תדר ה-VFO האחר</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="756"/>
         <source>getting other VFO mode</source>
-        <translation type="unfinished"></translation>
+        <translation>קבלת מצב ה-VFO האחר</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="778"/>
         <source>getting frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>קבלת התדר</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="782"/>
         <source>getting mode</source>
-        <translation type="unfinished"></translation>
+        <translation>קבלת המצב</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="850"/>
@@ -4420,7 +4454,7 @@ Error: %2 - %3</source>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="872"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1295"/>
         <source>getting current VFO frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>קבלת תדר ה-VFO הנוכחי</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="856"/>
@@ -4430,7 +4464,7 @@ Error: %2 - %3</source>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="973"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1045"/>
         <source>setting frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>הגדרת התדר</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="963"/>
@@ -4438,7 +4472,7 @@ Error: %2 - %3</source>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1147"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1160"/>
         <source>getting current VFO mode</source>
-        <translation type="unfinished"></translation>
+        <translation>קבלת מצב ה-VFO הנוכחי</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="969"/>
@@ -4447,55 +4481,55 @@ Error: %2 - %3</source>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1153"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1166"/>
         <source>setting current VFO mode</source>
-        <translation type="unfinished"></translation>
+        <translation>הגדרת מצב ה-VFO הנוכחי</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1032"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1117"/>
         <source>setting/unsetting split mode</source>
-        <translation type="unfinished"></translation>
+        <translation>הפעלה/ביטול של מצב split</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1043"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1098"/>
         <source>setting split mode</source>
-        <translation type="unfinished"></translation>
+        <translation>הגדרת מצב split</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1086"/>
         <source>setting split TX frequency and mode</source>
-        <translation type="unfinished"></translation>
+        <translation>הגדרת תדר ומצב שידור ה-split</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1091"/>
         <source>setting split TX frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>הגדרת תדר שידור ה-split</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1171"/>
         <source>getting split TX VFO mode</source>
-        <translation type="unfinished"></translation>
+        <translation>קבלת מצב VFO שידור ה-split</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1178"/>
         <source>setting split TX VFO mode</source>
-        <translation type="unfinished"></translation>
+        <translation>הגדרת מצב VFO שידור ה-split</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1350"/>
         <source>getting PTT state</source>
-        <translation type="unfinished"></translation>
+        <translation>קבלת מצב PTT</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1428"/>
         <source>setting PTT on</source>
-        <translation type="unfinished"></translation>
+        <translation>הפעלת PTT</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1437"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1466"/>
         <source>setting PTT off</source>
-        <translation type="unfinished"></translation>
+        <translation>כיבוי PTT</translation>
     </message>
 </context>
 <context>
@@ -4503,28 +4537,28 @@ Error: %2 - %3</source>
     <message>
         <location filename="../models/IARURegions.cpp" line="15"/>
         <source>All</source>
-        <translation type="unfinished"></translation>
+        <translation>הכל</translation>
     </message>
     <message>
         <location filename="../models/IARURegions.cpp" line="16"/>
         <source>Region 1</source>
-        <translation type="unfinished"></translation>
+        <translation>אזור 1</translation>
     </message>
     <message>
         <location filename="../models/IARURegions.cpp" line="17"/>
         <source>Region 2</source>
-        <translation type="unfinished"></translation>
+        <translation>אזור 2</translation>
     </message>
     <message>
         <location filename="../models/IARURegions.cpp" line="18"/>
         <source>Region 3</source>
-        <translation type="unfinished"></translation>
+        <translation>אזור 3</translation>
     </message>
     <message>
         <location filename="../models/IARURegions.cpp" line="63"/>
         <location filename="../models/IARURegions.cpp" line="90"/>
         <source>IARU Region</source>
-        <translation type="unfinished"></translation>
+        <translation>אזור IARU</translation>
     </message>
 </context>
 <context>
@@ -4656,7 +4690,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Transceiver/IcomLanTransceiver.cpp" line="100"/>
         <source>Icom LAN: the password for %1 is not in the system keychain, write it again in Settings &gt; Radio</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: הסיסמה עבור %1 אינה בצרור המפתחות של המערכת, כתוב אותה שוב בהגדרות &gt; רדיו</translation>
     </message>
     <message>
         <location filename="../Transceiver/IcomLanTransceiver.cpp" line="110"/>
@@ -4765,7 +4799,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="52"/>
         <source>With Enter sends message checked, what Enter does while this set is in use: step through a contest QSO, or act like the Send message button.</source>
-        <translation type="unfinished"></translation>
+        <translation>כאשר «Enter שולח הודעה» מסומן, מה ש-Enter עושה בזמן שערכה זו בשימוש: התקדמות שלב אחר שלב ב-QSO של תחרות, או פעולה כמו הכפתור «שלח הודעה».</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="54"/>
@@ -4775,7 +4809,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="58"/>
         <source>%M my call · %H DX call · %Q call next · %N serial number · %E exchange · %G grid · %R report · %[ PTT on · %] PTT off · %L log QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>%M אות הקריאה שלי · %H אות קריאת ה-DX · %Q הבא בתור · %N מספר סידורי · %E החלפה · %G לוקטור · %R דוח · %[ PTT מופעל · %] PTT כבוי · %L רישום QSO</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="143"/>
@@ -4786,7 +4820,7 @@ Error: %2 - %3</source>
         <location filename="../widgets/JttyMacroEditor.cpp" line="143"/>
         <location filename="../widgets/JttyMacroEditor.cpp" line="155"/>
         <source>Name:</source>
-        <translation type="unfinished"></translation>
+        <translation>שם:</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="144"/>
@@ -4825,22 +4859,22 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyRecording.cpp" line="83"/>
         <source>JTTY recording received invalid audio coordinates.</source>
-        <translation type="unfinished"></translation>
+        <translation>הקלטת JTTY קיבלה קואורדינטות שמע לא תקינות.</translation>
     </message>
     <message>
         <location filename="../JttyRecording.cpp" line="92"/>
         <source>JTTY recording received discontinuous audio.</source>
-        <translation type="unfinished"></translation>
+        <translation>הקלטת JTTY קיבלה שמע לא רציף.</translation>
     </message>
     <message>
         <location filename="../JttyRecording.cpp" line="189"/>
         <source>JTTY recording stopped because the disk writer could not keep up.</source>
-        <translation type="unfinished"></translation>
+        <translation>הקלטת JTTY נעצרה כי הכתיבה לדיסק לא עמדה בקצב.</translation>
     </message>
     <message>
         <location filename="../JttyRecording.cpp" line="203"/>
         <source>JTTY recording stopped because decoder finalization could not keep up.</source>
-        <translation type="unfinished"></translation>
+        <translation>הקלטת JTTY נעצרה כי סיום הפענוח לא עמד בקצב.</translation>
     </message>
 </context>
 <context>
@@ -4853,7 +4887,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="64"/>
         <source>The programmatic mode-change probe was accepted after abort.</source>
-        <translation type="unfinished"></translation>
+        <translation>בדיקת שינוי המצב התכנותי התקבלה לאחר הביטול.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="69"/>
@@ -4863,12 +4897,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="74"/>
         <source>JTTY request %1 was accepted more than once.</source>
-        <translation type="unfinished"></translation>
+        <translation>בקשת JTTY %1 התקבלה יותר מפעם אחת.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="113"/>
         <source>JTTY request %1 was rejected with reason %2 (probe=%3, probe_started=%4, decoder_busy=%5). %6</source>
-        <translation type="unfinished"></translation>
+        <translation>בקשת JTTY %1 נדחתה מהסיבה %2 (probe=%3, probe_started=%4, decoder_busy=%5). %6</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="123"/>
@@ -4878,27 +4912,27 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="128"/>
         <source>JTTY request %1 completed more than once.</source>
-        <translation type="unfinished"></translation>
+        <translation>בקשת JTTY %1 הושלמה יותר מפעם אחת.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="141"/>
         <source>More than one JTTY transmit session drained.</source>
-        <translation type="unfinished"></translation>
+        <translation>יותר מהפעלת שידור JTTY אחת התרוקנה.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="153"/>
         <source>Synthetic output opened the wrong capture path: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>הפלט הסינתטי פתח נתיב לכידה שגוי: %1</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="159"/>
         <source>JTTY output stream restarted more than once.</source>
-        <translation type="unfinished"></translation>
+        <translation>זרם הפלט של JTTY הופעל מחדש יותר מפעם אחת.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="166"/>
         <source>Synthetic output reported non-silent playback more than once.</source>
-        <translation type="unfinished"></translation>
+        <translation>הפלט הסינתטי דיווח על השמעה לא שקטה יותר מפעם אחת.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="179"/>
@@ -4908,42 +4942,42 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="190"/>
         <source>Synthetic output stopped the wrong capture path: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>הפלט הסינתטי עצר נתיב לכידה שגוי: %1</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="196"/>
         <source>JTTY output stream stopped more than once.</source>
-        <translation type="unfinished"></translation>
+        <translation>זרם הפלט של JTTY נעצר יותר מפעם אחת.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="203"/>
         <source>Synthetic audio output failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>פלט השמע הסינתטי נכשל: %1</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="270"/>
         <source>The JTTY mode action was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>פעולת מצב JTTY לא נמצאה.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="303"/>
         <source>The FT8 mode action was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>פעולת מצב FT8 לא נמצאה.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="311"/>
         <source>The programmatic mode change did not enter FT8.</source>
-        <translation type="unfinished"></translation>
+        <translation>שינוי המצב התכנותי לא נכנס ל-FT8.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="330"/>
         <source>The JTTY stream remained active after a programmatic mode change.</source>
-        <translation type="unfinished"></translation>
+        <translation>זרם ה-JTTY נשאר פעיל לאחר שינוי מצב תכנותי.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="337"/>
         <source>The application did not enter JTTY mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>היישום לא נכנס למצב JTTY.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="348"/>
@@ -4958,7 +4992,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="367"/>
         <source>The JTTY encoder did not produce a valid test waveform extent.</source>
-        <translation type="unfinished"></translation>
+        <translation>מקודד ה-JTTY לא הפיק היקף צורת גל בדיקה תקין.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="373"/>
@@ -4973,17 +5007,17 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="387"/>
         <source>The first JTTY text request did not receive an identifier.</source>
-        <translation type="unfinished"></translation>
+        <translation>בקשת הטקסט הראשונה של JTTY לא קיבלה מזהה.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="409"/>
         <source>Non-silent playback began before the first request was accepted.</source>
-        <translation type="unfinished"></translation>
+        <translation>השמעה לא שקטה התחילה לפני שהבקשה הראשונה התקבלה.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="415"/>
         <source>The output stream restarted or stopped before the gapless append.</source>
-        <translation type="unfinished"></translation>
+        <translation>זרם הפלט הופעל מחדש או נעצר לפני ההוספה ללא פער.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="423"/>
@@ -5013,12 +5047,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="459"/>
         <source>Appending the second JTTY message restarted or stopped playback.</source>
-        <translation type="unfinished"></translation>
+        <translation>הוספת הודעת ה-JTTY השנייה הפעילה מחדש או עצרה את ההשמעה.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="491"/>
         <source>JTTY transmit segment %1 appeared out of order or outside its echo window (frame %2, window %3-%4).</source>
-        <translation type="unfinished"></translation>
+        <translation>מקטע השידור של JTTY %1 הופיע שלא לפי הסדר או מחוץ לחלון ה-echo שלו (מסגרת %2, חלון %3-%4).</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="507"/>
@@ -5058,32 +5092,32 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="607"/>
         <source>The accepted-request set did not contain exactly both submitted messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>קבוצת הבקשות שהתקבלו לא הכילה בדיוק את שתי ההודעות שנשלחו.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="612"/>
         <source>JTTY text requests were not accepted in submission order.</source>
-        <translation type="unfinished"></translation>
+        <translation>בקשות הטקסט של JTTY לא התקבלו בסדר ההגשה.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="617"/>
         <source>The completed-request set did not contain exactly both submitted messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>קבוצת הבקשות שהושלמו לא הכילה בדיוק את שתי ההודעות שנשלחו.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="622"/>
         <source>JTTY text requests did not complete in FIFO order.</source>
-        <translation type="unfinished"></translation>
+        <translation>בקשות הטקסט של JTTY לא הושלמו בסדר FIFO.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="628"/>
         <source>The output stream lifecycle was not one start, one drain, and one stop.</source>
-        <translation type="unfinished"></translation>
+        <translation>מחזור החיים של זרם הפלט לא היה התחלה אחת, ריקון אחד ועצירה אחת.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="633"/>
         <source>The captured JTTY session contains an unexpected internal audio gap.</source>
-        <translation type="unfinished"></translation>
+        <translation>הפעלת ה-JTTY שנלכדה מכילה פער שמע פנימי בלתי צפוי.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="642"/>
@@ -5103,47 +5137,47 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="697"/>
         <source>Mode control %1 was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>פקד המצב %1 לא נמצא.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="702"/>
         <source>Mode control %1 was unexpectedly %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>פקד המצב %1 היה באופן בלתי צפוי %2.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="703"/>
         <source>enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>מופעל</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="703"/>
         <source>disabled</source>
-        <translation type="unfinished"></translation>
+        <translation>מושבת</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="715"/>
         <source>The JTTY capture file was not created or is empty: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>קובץ הלכידה של JTTY לא נוצר או שהוא ריק: %1</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="723"/>
         <source>Unable to reopen JTTY capture %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן לפתוח מחדש את לכידת ה-JTTY %1: %2</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="734"/>
         <source>The JTTY capture is not 48 kHz mono signed 16-bit little-endian PCM.</source>
-        <translation type="unfinished"></translation>
+        <translation>לכידת ה-JTTY אינה PCM של 48 kHz מונו, 16 סיביות עם סימן, little-endian.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="744"/>
         <source>The JTTY capture has an invalid PCM extent: file frames=%1, expected audio frames=%2, reported frames=%3.</source>
-        <translation type="unfinished"></translation>
+        <translation>ללכידת ה-JTTY יש היקף PCM לא תקין: file frames=%1, expected audio frames=%2, reported frames=%3.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="792"/>
         <source>Unexpected modal window: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>חלון מודאלי בלתי צפוי: %1</translation>
     </message>
 </context>
 <context>
@@ -5151,7 +5185,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="97"/>
         <source>Timed out after 110 seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>תם הזמן לאחר 110 שניות.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="98"/>
@@ -5161,12 +5195,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="127"/>
         <source>JTTY post-input checks did not advance for 20 seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>הבדיקות של JTTY לאחר הקלט לא התקדמו במשך 20 שניות.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="135"/>
         <source>Decoder backend restarted after FT8 publication.</source>
-        <translation type="unfinished"></translation>
+        <translation>מנוע המפענח הופעל מחדש לאחר פרסום FT8.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="142"/>
@@ -5176,12 +5210,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="146"/>
         <source>Unexpected decoder cycle %1 after FT8 publication %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>מחזור מפענח בלתי צפוי %1 לאחר פרסום FT8 %2.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="153"/>
         <source>Decoder backend failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>מנוע המפענח נכשל: %1</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="189"/>
@@ -5191,7 +5225,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="215"/>
         <source>Submitted FT8 completion mismatch: cycle=%1 expected=%2 count=%3 rollover=%4.</source>
-        <translation type="unfinished"></translation>
+        <translation>אי-התאמה בהשלמת FT8 שנשלחה: cycle=%1 expected=%2 count=%3 rollover=%4.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="298"/>
@@ -5201,47 +5235,47 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="306"/>
         <source>Submitted FT8 rollover rejected epoch=%1 range=[%2,%3).</source>
-        <translation type="unfinished"></translation>
+        <translation>מעבר התקופה של FT8 שנשלח נדחה epoch=%1 range=[%2,%3).</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="316"/>
         <source>Submitted FT8 rollover mismatch: epoch=%1 expected_epoch=%2 range=[%3,%4) expected_start=%5 generation=%6.</source>
-        <translation type="unfinished"></translation>
+        <translation>אי-התאמה במעבר התקופה של FT8 שנשלח: epoch=%1 expected_epoch=%2 range=[%3,%4) expected_start=%5 generation=%6.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="340"/>
         <source>JTTY fixture did not begin at its boundary-crossing capture offset.</source>
-        <translation type="unfinished"></translation>
+        <translation>מתקן ה-JTTY לא התחיל בהיסט הלכידה שלו שחוצה את הגבול.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="373"/>
         <source>Synthetic audio source failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>מקור השמע הסינתטי נכשל: %1</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="381"/>
         <source>FT8 rollover requires one final publication outside receive DSP.</source>
-        <translation type="unfinished"></translation>
+        <translation>מעבר התקופה של FT8 דורש פרסום סופי אחד מחוץ ל-DSP של הקליטה.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="390"/>
         <source>FT8 final invocation has no committed decoder publication.</source>
-        <translation type="unfinished"></translation>
+        <translation>להפעלה הסופית של FT8 אין פרסום מפענח שאושר.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="413"/>
         <source>Unable to queue the FT8 rollover prefix.</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן להכניס לתור את תחילית מעבר התקופה של FT8.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="422"/>
         <source>Timed out awaiting FT8 rollover: generation=%1 previous_epoch=%2.</source>
-        <translation type="unfinished"></translation>
+        <translation>תם הזמן בהמתנה למעבר התקופה של FT8: generation=%1 previous_epoch=%2.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="447"/>
         <source>FT8 rollover did not preserve active publication: epoch=%1 accepted=%2 end=%3 rejected=%4 generation=%5 active=%6.</source>
-        <translation type="unfinished"></translation>
+        <translation>מעבר התקופה של FT8 לא שימר את הפרסום הפעיל: epoch=%1 accepted=%2 end=%3 rejected=%4 generation=%5 active=%6.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="472"/>
@@ -5286,42 +5320,42 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="661"/>
         <source>Unable to open expected decode file %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן לפתוח את קובץ הפענוח הצפוי %1: %2</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="676"/>
         <source>Expected decode file %1 contains no messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>קובץ הפענוח הצפוי %1 אינו מכיל הודעות.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="687"/>
         <source>Unable to open expected JTTY text file %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן לפתוח את קובץ הטקסט הצפוי של JTTY %1: %2</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="701"/>
         <source>Expected JTTY text file %1 contains no messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>קובץ הטקסט הצפוי של JTTY %1 אינו מכיל הודעות.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="766"/>
         <source>A required FT8 decoder or monitoring GUI control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>פקד ממשק נדרש של מפענח FT8 או של הניטור לא נמצא.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="784"/>
         <source>Unable to configure the %1-%2 Hz waterfall decode range.</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן להגדיר את טווח הפענוח %1-%2 Hz במפל.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="791"/>
         <source>Unable to prepare the complete FT8 fixture decode.</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן להכין את הפענוח המלא של מתקן ה-FT8.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="805"/>
         <source>Unable to configure the FT8 multithreaded decoder as requested.</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן להגדיר את מפענח ה-FT8 מרובה התהליכונים כפי שהתבקש.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="815"/>
@@ -5336,47 +5370,47 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="832"/>
         <source>Monitor did not enter the active state.</source>
-        <translation type="unfinished"></translation>
+        <translation>המוניטור לא נכנס למצב פעיל.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="837"/>
         <source>Synthetic input unexpectedly selected the disk-data path.</source>
-        <translation type="unfinished"></translation>
+        <translation>הקלט הסינתטי בחר באופן בלתי צפוי את נתיב נתוני הדיסק.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="845"/>
         <source>Unable to arm the synthetic audio source.</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן לדרוך את מקור השמע הסינתטי.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="878"/>
         <source>A required JTTY mode, monitoring, or decode display control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>פקד נדרש של מצב JTTY, של הניטור או של תצוגת הפענוח לא נמצא.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="890"/>
         <source>The JTTY GUI action did not select JTTY mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>פעולת הממשק של JTTY לא בחרה את מצב JTTY.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="896"/>
         <source>Monitor did not enter the active state for JTTY.</source>
-        <translation type="unfinished"></translation>
+        <translation>המוניטור לא נכנס למצב פעיל עבור JTTY.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="901"/>
         <source>Synthetic JTTY input unexpectedly selected the disk-data path.</source>
-        <translation type="unfinished"></translation>
+        <translation>קלט ה-JTTY הסינתטי בחר באופן בלתי צפוי את נתיב נתוני הדיסק.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="910"/>
         <source>JTTY recording or logging controls were not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>פקדי ההקלטה או הרישום של JTTY לא נמצאו.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="919"/>
         <source>JTTY recording validation requires a save directory inside the isolated test data directory: save=%1 data=%2.</source>
-        <translation type="unfinished"></translation>
+        <translation>אימות הקלטת JTTY דורש תיקיית שמירה בתוך תיקיית נתוני הבדיקה המבודדת: save=%1 data=%2.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="938"/>
@@ -5387,12 +5421,12 @@ Error: %2 - %3</source>
         <location filename="../LiveAudioTestController.cpp" line="954"/>
         <location filename="../LiveAudioTestController.cpp" line="1350"/>
         <source>JTTY display options were not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>אפשרויות התצוגה של JTTY לא נמצאו.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="965"/>
         <source>Unable to arm the synthetic JTTY audio source.</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן לדרוך את מקור השמע הסינתטי של JTTY.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1008"/>
@@ -5402,52 +5436,52 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1015"/>
         <source>The expected early standard and final configured MTD decoder invocations were not both observed.</source>
-        <translation type="unfinished"></translation>
+        <translation>לא נצפו שתיהן: הפעלת המפענח הסטנדרטית המוקדמת והפעלת מפענח ה-MTD הסופית שהוגדרה.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1021"/>
         <source>The configured MTD invocation produced no decoder output.</source>
-        <translation type="unfinished"></translation>
+        <translation>הפעלת ה-MTD שהוגדרה לא הפיקה פלט מפענח.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1047"/>
         <source>live MTD missing: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>חסר ב-MTD החי: %1</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1052"/>
         <source>processed missing: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>חסר בפלט המעובד: %1</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1057"/>
         <source>display missing: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>חסר בתצוגה: %1</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1064"/>
         <source>Reference-message validation failed: %1; live MTD output: %2; processed output: %3</source>
-        <translation type="unfinished"></translation>
+        <translation>אימות הודעת הייחוס נכשל: %1; פלט MTD חי: %2; פלט מעובד: %3</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1073"/>
         <source>Decoder messages were processed but none reached the GUI display path.</source>
-        <translation type="unfinished"></translation>
+        <translation>הודעות המפענח עובדו אך אף אחת לא הגיעה לנתיב התצוגה בממשק.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1159"/>
         <source>The expected JTTY messages did not reach both panes in FIFO order.</source>
-        <translation type="unfinished"></translation>
+        <translation>הודעות ה-JTTY הצפויות לא הגיעו לשתי החלוניות בסדר FIFO.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1165"/>
         <source>The expected JTTY message reached both panes without an observed growing prefix.</source>
-        <translation type="unfinished"></translation>
+        <translation>הודעת ה-JTTY הצפויה הגיעה לשתי החלוניות בלי שנצפתה תחילית מתארכת.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1173"/>
         <source>A JTTY message appeared more than once across the receive boundary.</source>
-        <translation type="unfinished"></translation>
+        <translation>הודעת JTTY הופיעה יותר מפעם אחת מעבר לגבול הקליטה.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1178"/>
@@ -5458,32 +5492,32 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1183"/>
         <source>JTTY timestamps do not match the six-digit UTC column.</source>
-        <translation type="unfinished"></translation>
+        <translation>חותמות הזמן של JTTY אינן תואמות את עמודת ה-UTC בת שש הספרות.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1194"/>
         <source>A growing JTTY message changed display lines across the receive boundary.</source>
-        <translation type="unfinished"></translation>
+        <translation>הודעת JTTY מתארכת שינתה שורות תצוגה מעבר לגבול הקליטה.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1202"/>
         <source>The JTTY fixture did not cross the artificial receive boundary.</source>
-        <translation type="unfinished"></translation>
+        <translation>מתקן ה-JTTY לא חצה את גבול הקליטה המלאכותי.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1208"/>
         <source>JTTY still displays a cyclic progress indicator during reception.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY עדיין מציג מחוון התקדמות מחזורי במהלך הקליטה.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1213"/>
         <source>JTTY live reception did not create a readable ALL.TXT.</source>
-        <translation type="unfinished"></translation>
+        <translation>קליטה חיה של JTTY לא יצרה ALL.TXT קריא.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1220"/>
         <source>JTTY live reception did not log each expected message exactly once.</source>
-        <translation type="unfinished"></translation>
+        <translation>קליטה חיה של JTTY לא רשמה כל הודעה צפויה בדיוק פעם אחת.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1242"/>
@@ -5493,92 +5527,92 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1252"/>
         <source>JTTY historical review is not available after live reception.</source>
-        <translation type="unfinished"></translation>
+        <translation>סקירה היסטורית של JTTY אינה זמינה לאחר קליטה חיה.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1267"/>
         <source>The status progress control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>פקד ההתקדמות בשורת המצב לא נמצא.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1280"/>
         <source>Historical JTTY review did not preserve live history in a separate review group.</source>
-        <translation type="unfinished"></translation>
+        <translation>סקירה היסטורית של JTTY לא שימרה את ההיסטוריה החיה בקבוצת סקירה נפרדת.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1288"/>
         <source>Historical JTTY review altered live message identity or produced duplicate review text.</source>
-        <translation type="unfinished"></translation>
+        <translation>סקירה היסטורית של JTTY שינתה את זהות ההודעה החיה או הפיקה טקסט סקירה כפול.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1294"/>
         <source>Historical JTTY review changed ALL.TXT.</source>
-        <translation type="unfinished"></translation>
+        <translation>סקירה היסטורית של JTTY שינתה את ALL.TXT.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1299"/>
         <source>JTTY monitoring cannot be stopped after historical review.</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן לעצור את ניטור ה-JTTY לאחר סקירה היסטורית.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1317"/>
         <source>Stopped JTTY reception did not retain its stopped status and hidden progress indicator.</source>
-        <translation type="unfinished"></translation>
+        <translation>קליטת JTTY שנעצרה לא שמרה על מצב העצירה ועל מחוון ההתקדמות המוסתר.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1333"/>
         <source>Unable to decode the isolated JTTY recording.</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן לפענח את הקלטת ה-JTTY המבודדת.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1339"/>
         <source>Cannot read JTTY replay log.</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן לקרוא את יומן ההשמעה החוזרת של JTTY.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1345"/>
         <source>Automatic JTTY WAV decoding did not log each message exactly once.</source>
-        <translation type="unfinished"></translation>
+        <translation>פענוח ה-WAV האוטומטי של JTTY לא רשם כל הודעה בדיוק פעם אחת.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1359"/>
         <source>Lowercase did not immediately refresh live, reviewed, and WAV JTTY history.</source>
-        <translation type="unfinished"></translation>
+        <translation>אותיות קטנות לא רעננו מיד את היסטוריית ה-JTTY החיה, הנסקרת וה-WAV.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1367"/>
         <source>Refreshing JTTY display options changed message history or ALL.TXT.</source>
-        <translation type="unfinished"></translation>
+        <translation>רענון אפשרויות התצוגה של JTTY שינה את היסטוריית ההודעות או את ALL.TXT.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1373"/>
         <source>Cannot prepare the isolated fixture for the timed-mode UI check.</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן להכין את המתקן המבודד לבדיקת הממשק של מצב מתוזמן.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1383"/>
         <source>JTTY review is unavailable for cancellation validation.</source>
-        <translation type="unfinished"></translation>
+        <translation>סקירת ה-JTTY אינה זמינה לאימות הביטול.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1388"/>
         <source>JTTY review did not start before mode-switch cancellation.</source>
-        <translation type="unfinished"></translation>
+        <translation>סקירת ה-JTTY לא התחילה לפני הביטול בשל החלפת מצב.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1397"/>
         <source>Switching modes did not cancel JTTY review and clear its Decode state.</source>
-        <translation type="unfinished"></translation>
+        <translation>החלפת מצבים לא ביטלה את סקירת ה-JTTY ולא ניקתה את מצב הפענוח שלה.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1403"/>
         <source>Switching from JTTY to FT8 did not restore timed-mode progress.</source>
-        <translation type="unfinished"></translation>
+        <translation>המעבר מ-JTTY ל-FT8 לא שחזר את התקדמות המצב המתוזמן.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1505"/>
         <source>Unexpected modal window: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>חלון מודאלי בלתי צפוי: %1</translation>
     </message>
 </context>
 <context>
@@ -5586,73 +5620,73 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/logqso.ui" line="28"/>
         <source>Click OK to confirm the following QSO:</source>
-        <translation type="unfinished"></translation>
+        <translation>לחץ אישור כדי לאשר את ה-QSO הבא:</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="44"/>
         <source>Call</source>
-        <translation type="unfinished"></translation>
+        <translation>אות קריאה</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="69"/>
         <source>Start</source>
-        <translation type="unfinished"></translation>
+        <translation>התחלה</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="88"/>
         <location filename="../widgets/logqso.ui" line="126"/>
         <source>dd/MM/yyyy HH:mm:ss</source>
-        <translation type="unfinished"></translation>
+        <translation>dd/MM/yyyy HH:mm:ss</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="107"/>
         <source>End</source>
-        <translation type="unfinished"></translation>
+        <translation>סיום</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="149"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>מצב</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="181"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>פס</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="213"/>
         <source>Rpt Sent</source>
-        <translation type="unfinished"></translation>
+        <translation>דוח שנשלח</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="245"/>
         <source>Rpt Rcvd</source>
-        <translation type="unfinished"></translation>
+        <translation>דוח שהתקבל</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="277"/>
         <source>Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>לוקטור</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="312"/>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>שם</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="338"/>
         <source>Tx power</source>
-        <translation type="unfinished"></translation>
+        <translation>הספק Tx</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="354"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Add comment to the comments list.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;הוסף הערה לרשימת ההערות.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="357"/>
         <source>Add</source>
-        <translation type="unfinished"></translation>
+        <translation>הוסף</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="370"/>
@@ -5662,259 +5696,259 @@ Error: %2 - %3</source>
         <location filename="../widgets/logqso.ui" line="545"/>
         <location filename="../widgets/logqso.ui" line="562"/>
         <source>Retain</source>
-        <translation type="unfinished"></translation>
+        <translation>שמור</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="392"/>
         <source>Comments</source>
-        <translation type="unfinished"></translation>
+        <translation>הערות</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="404"/>
         <source>Operator</source>
-        <translation type="unfinished"></translation>
+        <translation>מפעיל</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="414"/>
         <source>Exch sent</source>
-        <translation type="unfinished"></translation>
+        <translation>החלפה שנשלחה</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="452"/>
         <source>Rcvd</source>
-        <translation type="unfinished"></translation>
+        <translation>התקבל</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="504"/>
         <source>Prop Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>מצב התפשטות</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="514"/>
         <location filename="../widgets/logqso.cpp" line="52"/>
         <source>Satellite</source>
-        <translation type="unfinished"></translation>
+        <translation>לוויין</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="538"/>
         <source>Sat Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>מצב לוויין</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="555"/>
         <source>RX Frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>תדר RX</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="37"/>
         <source>Aircraft scatter</source>
-        <translation type="unfinished"></translation>
+        <translation>פיזור ממטוסים</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="38"/>
         <source>Aurora-E</source>
-        <translation type="unfinished"></translation>
+        <translation>Aurora-E</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="39"/>
         <source>Aurora</source>
-        <translation type="unfinished"></translation>
+        <translation>זוהר קוטבי</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="40"/>
         <source>Back scatter</source>
-        <translation type="unfinished"></translation>
+        <translation>פיזור לאחור</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="41"/>
         <source>Echolink</source>
-        <translation type="unfinished"></translation>
+        <translation>Echolink</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="42"/>
         <source>Earth-moon-earth</source>
-        <translation type="unfinished"></translation>
+        <translation>ארץ-ירח-ארץ</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="43"/>
         <source>Sporadic E</source>
-        <translation type="unfinished"></translation>
+        <translation>Sporadic E</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="44"/>
         <source>F2 Reflection</source>
-        <translation type="unfinished"></translation>
+        <translation>החזרה משכבת F2</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="45"/>
         <source>Field aligned irregularities</source>
-        <translation type="unfinished"></translation>
+        <translation>אי-סדירויות מיושרות לשדה</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="46"/>
         <source>Internet-assisted</source>
-        <translation type="unfinished"></translation>
+        <translation>בסיוע אינטרנט</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="47"/>
         <source>Ionoscatter</source>
-        <translation type="unfinished"></translation>
+        <translation>פיזור יונוספרי</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="48"/>
         <source>IRLP</source>
-        <translation type="unfinished"></translation>
+        <translation>IRLP</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="49"/>
         <source>Meteor scatter</source>
-        <translation type="unfinished"></translation>
+        <translation>Meteor scatter</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="50"/>
         <source>Non-satellite repeater or transponder</source>
-        <translation type="unfinished"></translation>
+        <translation>ממסר או טרנספונדר שאינו לווייני</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="51"/>
         <source>Rain scatter</source>
-        <translation type="unfinished"></translation>
+        <translation>פיזור מגשם</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="53"/>
         <source>Trans-equatorial</source>
-        <translation type="unfinished"></translation>
+        <translation>טרנס-משווני</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="54"/>
         <source>Tropospheric ducting</source>
-        <translation type="unfinished"></translation>
+        <translation>תעלות טרופוספריות</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="64"/>
         <source>A</source>
-        <translation type="unfinished"></translation>
+        <translation>A</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="65"/>
         <source>B</source>
-        <translation type="unfinished"></translation>
+        <translation>B</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="66"/>
         <source>BS</source>
-        <translation type="unfinished"></translation>
+        <translation>BS</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="67"/>
         <source>JA</source>
-        <translation type="unfinished"></translation>
+        <translation>JA</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="68"/>
         <source>JD</source>
-        <translation type="unfinished"></translation>
+        <translation>JD</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="69"/>
         <source>K</source>
-        <translation type="unfinished"></translation>
+        <translation>K</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="70"/>
         <source>KA</source>
-        <translation type="unfinished"></translation>
+        <translation>KA</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="71"/>
         <source>KT</source>
-        <translation type="unfinished"></translation>
+        <translation>KT</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="72"/>
         <source>L</source>
-        <translation type="unfinished"></translation>
+        <translation>L</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="73"/>
         <source>LS</source>
-        <translation type="unfinished"></translation>
+        <translation>LS</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="74"/>
         <source>LU</source>
-        <translation type="unfinished"></translation>
+        <translation>LU</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="75"/>
         <source>LX</source>
-        <translation type="unfinished"></translation>
+        <translation>LX</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="76"/>
         <source>S</source>
-        <translation type="unfinished"></translation>
+        <translation>S</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="77"/>
         <source>SX</source>
-        <translation type="unfinished"></translation>
+        <translation>SX</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="78"/>
         <source>T</source>
-        <translation type="unfinished"></translation>
+        <translation>T</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="79"/>
         <source>US</source>
-        <translation type="unfinished"></translation>
+        <translation>US</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="80"/>
         <source>UV</source>
-        <translation type="unfinished"></translation>
+        <translation>UV</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="81"/>
         <source>VS</source>
-        <translation type="unfinished"></translation>
+        <translation>VS</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="82"/>
         <source>VU</source>
-        <translation type="unfinished"></translation>
+        <translation>VU</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="473"/>
         <location filename="../widgets/logqso.cpp" line="481"/>
         <source>Invalid QSO Data</source>
-        <translation type="unfinished"></translation>
+        <translation>נתוני QSO לא תקינים</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="474"/>
         <source>Check exchange sent and received</source>
-        <translation type="unfinished"></translation>
+        <translation>בדוק את ההחלפה שנשלחה והתקבלה</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="482"/>
         <source>Check all fields</source>
-        <translation type="unfinished"></translation>
+        <translation>בדוק את כל השדות</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="513"/>
         <source>Log file error</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאה בקובץ היומן</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="514"/>
         <source>Cannot open &quot;%1&quot; for append</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן לפתוח את "%1" להוספה</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="515"/>
         <source>Error: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאה: %1</translation>
     </message>
 </context>
 <context>
@@ -5927,12 +5961,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="46"/>
         <source>Band Activity decode pane title</source>
-        <translation type="unfinished"></translation>
+        <translation>כותרת חלונית הפענוח של פעילות בפס</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="49"/>
         <source>Title for the Band Activity decoded messages pane.</source>
-        <translation type="unfinished"></translation>
+        <translation>כותרת חלונית ההודעות המפוענחות של פעילות בפס.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="52"/>
@@ -5945,44 +5979,44 @@ Error: %2 - %3</source>
         <location filename="../widgets/mainwindow_modes.cpp" line="679"/>
         <location filename="../widgets/mainwindow_modes.cpp" line="915"/>
         <source>Band Activity</source>
-        <translation type="unfinished"></translation>
+        <translation>פעילות בפס</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="138"/>
         <source>Band Activity decoded messages headings</source>
-        <translation type="unfinished"></translation>
+        <translation>כותרות ההודעות המפוענחות בפעילות בפס</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="141"/>
         <location filename="../widgets/mainwindow.ui" line="296"/>
         <source>Columns: UTC dB DT Freq Message.</source>
-        <translation type="unfinished"></translation>
+        <translation>עמודות: UTC dB DT תדר הודעה.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="147"/>
         <location filename="../widgets/mainwindow.ui" line="302"/>
         <source>UTC           dB            DT           Freq          Dr </source>
-        <translation type="unfinished"></translation>
+        <translation>UTC           dB            DT           תדר           Dr </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="160"/>
         <source>Band Activity decoded messages</source>
-        <translation type="unfinished"></translation>
+        <translation>הודעות מפוענחות בפעילות בפס</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="163"/>
         <source>Decoded messages in the Band Activity pane. Columns: UTC dB DT Freq Message.</source>
-        <translation type="unfinished"></translation>
+        <translation>הודעות מפוענחות בחלונית פעילות בפס. עמודות: UTC dB DT תדר הודעה.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="201"/>
         <source>Rx Frequency decode pane title</source>
-        <translation type="unfinished"></translation>
+        <translation>כותרת חלונית הפענוח של תדר Rx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="204"/>
         <source>Title for the Rx Frequency decoded messages pane.</source>
-        <translation type="unfinished"></translation>
+        <translation>כותרת חלונית ההודעות המפוענחות של תדר Rx.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="207"/>
@@ -5994,32 +6028,32 @@ Error: %2 - %3</source>
         <location filename="../widgets/mainwindow_modes.cpp" line="679"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5191"/>
         <source>Rx Frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>תדר Rx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="293"/>
         <source>Rx Frequency decoded messages headings</source>
-        <translation type="unfinished"></translation>
+        <translation>כותרות ההודעות המפוענחות בתדר Rx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="318"/>
         <source>Rx Frequency decoded messages</source>
-        <translation type="unfinished"></translation>
+        <translation>הודעות מפוענחות בתדר Rx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="321"/>
         <source>Decoded messages in the Rx Frequency pane. Columns: UTC dB DT Freq Message.</source>
-        <translation type="unfinished"></translation>
+        <translation>הודעות מפוענחות בחלונית תדר Rx. עמודות: UTC dB DT תדר הודעה.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="343"/>
         <source>Check to display received messages in lower case.</source>
-        <translation type="unfinished"></translation>
+        <translation>סמן כדי להציג הודעות שהתקבלו באותיות קטנות.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="346"/>
         <source>  Lower case</source>
-        <translation type="unfinished"></translation>
+        <translation>  אותיות קטנות</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="390"/>
@@ -6029,7 +6063,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="412"/>
         <source>Callsign being worked (the same as DX Call). F10 jumps here; double-click a callsign in a decode pane to fill it.</source>
-        <translation type="unfinished"></translation>
+        <translation>אות הקריאה שעובדים איתו (זהה ל-DX Call). F10 קופץ לכאן; לחיצה כפולה על אות קריאה בחלונית פענוח ממלאת אותו.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="435"/>
@@ -6039,7 +6073,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="451"/>
         <source>Exchange sent to this station, saved in the log. Filled in from the serial number or the contest exchange; edit it if needed.</source>
-        <translation type="unfinished"></translation>
+        <translation>ההחלפה שנשלחה לתחנה זו, נשמרת ביומן. ממולאת מהמספר הסידורי או מהחלפת התחרות; ערוך אותה במידת הצורך.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="474"/>
@@ -6049,17 +6083,17 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="490"/>
         <source>Exchange received from this station, saved in the log. Shift+double-click a word in a decode pane to add it.</source>
-        <translation type="unfinished"></translation>
+        <translation>ההחלפה שהתקבלה מתחנה זו, נשמרת ביומן. Shift+לחיצה כפולה על מילה בחלונית פענוח מוסיפה אותה.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="537"/>
         <source>15</source>
-        <translation type="unfinished"></translation>
+        <translation>15</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="553"/>
         <source>17</source>
-        <translation type="unfinished"></translation>
+        <translation>17</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="569"/>
@@ -6074,7 +6108,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="582"/>
         <source>23</source>
-        <translation type="unfinished"></translation>
+        <translation>23</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="611"/>
@@ -6094,33 +6128,33 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="637"/>
         <source>33</source>
-        <translation type="unfinished"></translation>
+        <translation>33</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="650"/>
         <location filename="../widgets/mainwindow.ui" line="802"/>
         <source>70</source>
-        <translation type="unfinished"></translation>
+        <translation>70</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="666"/>
         <source>80</source>
-        <translation type="unfinished"></translation>
+        <translation>80</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="679"/>
         <source>10G</source>
-        <translation type="unfinished"></translation>
+        <translation>10G</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="695"/>
         <source>40</source>
-        <translation type="unfinished"></translation>
+        <translation>40</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="708"/>
         <source>60</source>
-        <translation type="unfinished"></translation>
+        <translation>60</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="721"/>
@@ -6130,12 +6164,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="734"/>
         <source>13</source>
-        <translation type="unfinished"></translation>
+        <translation>13</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="747"/>
         <source>24G</source>
-        <translation type="unfinished"></translation>
+        <translation>24G</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="760"/>
@@ -6152,27 +6186,27 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="786"/>
         <source>1.25</source>
-        <translation type="unfinished"></translation>
+        <translation>1.25</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="818"/>
         <source>30</source>
-        <translation type="unfinished"></translation>
+        <translation>30</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="831"/>
         <source>160</source>
-        <translation type="unfinished"></translation>
+        <translation>160</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="847"/>
         <source>20</source>
-        <translation type="unfinished"></translation>
+        <translation>20</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="860"/>
         <source>5G</source>
-        <translation type="unfinished"></translation>
+        <translation>5G</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="873"/>
@@ -6190,77 +6224,77 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="922"/>
         <source>Enter this QSO in log</source>
-        <translation type="unfinished"></translation>
+        <translation>רשום QSO זה ביומן</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="925"/>
         <source>Log &amp;QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>רשום &amp;QSO</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="938"/>
         <source>Stop monitoring</source>
-        <translation type="unfinished"></translation>
+        <translation>הפסק את המוניטור</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="941"/>
         <source>&amp;Stop</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;עצור</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="954"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle monitoring On/Off. &lt;br&gt;Yellow when saving .wav files.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;הפעל/כבה ניטור. &lt;br&gt;צהוב בזמן שמירת קבצי .wav.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="968"/>
         <source>&amp;Monitor</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;מוניטור</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="990"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Erase right window. Double-click to erase both windows.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;נקה את החלון הימני. לחיצה כפולה מנקה את שני החלונות.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="993"/>
         <source>Erase right window. Double-click to erase both windows.</source>
-        <translation type="unfinished"></translation>
+        <translation>נקה את החלון הימני. לחיצה כפולה מנקה את שני החלונות.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="996"/>
         <source>&amp;Erase</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;נקה</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1012"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Clear the accumulating message average.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;נקה את ממוצע ההודעות המצטבר.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1015"/>
         <source>Clear the accumulating message average.</source>
-        <translation type="unfinished"></translation>
+        <translation>נקה את ממוצע ההודעות המצטבר.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1018"/>
         <source>Clear Avg</source>
-        <translation type="unfinished"></translation>
+        <translation>נקה ממוצע</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1025"/>
         <source>Avg </source>
-        <translation type="unfinished"></translation>
+        <translation>ממוצע </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1050"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Decode most recent Rx period at QSO Frequency&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;פענח את תקופת ה-Rx האחרונה בתדר ה-QSO&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1053"/>
         <source>Decode most recent Rx period at QSO Frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>פענח את תקופת ה-Rx האחרונה בתדר ה-QSO</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1067"/>
@@ -6271,141 +6305,141 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1086"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle Auto-Tx On/Off&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;הפעל/כבה Auto-Tx&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1089"/>
         <source>Toggle Auto-Tx On/Off</source>
-        <translation type="unfinished"></translation>
+        <translation>הפעל/כבה Auto-Tx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1103"/>
         <source>E&amp;nable Tx</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;אפשר Tx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1119"/>
         <source>Stop transmitting immediately</source>
-        <translation type="unfinished"></translation>
+        <translation>הפסק לשדר מיד</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1122"/>
         <source>&amp;Halt Tx</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;עצור Tx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1138"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle a pure Tx tone On/Off &lt;br&gt;Right-click to tune rig&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;הפעל/כבה טון Tx טהור &lt;br&gt;לחיצה ימנית לכוונון הרדיו&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1141"/>
         <source>Toggle a pure Tx tone On/Off</source>
-        <translation type="unfinished"></translation>
+        <translation>הפעל/כבה טון Tx נקי</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1155"/>
         <source>&amp;Tune</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;כוונון</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1165"/>
         <location filename="../widgets/mainwindow.cpp" line="13122"/>
         <source>Menus</source>
-        <translation type="unfinished"></translation>
+        <translation>תפריטים</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1223"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle Wait &amp;amp; Call On/Off. Right-click to clear the DX Call box.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;הפעל/כבה Wait &amp;amp; Call. לחיצה ימנית מנקה את תיבת DX Call.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1226"/>
         <source>DX Call</source>
-        <translation type="unfinished"></translation>
+        <translation>DX Call</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1236"/>
         <source>Locator of station to be worked</source>
-        <translation type="unfinished"></translation>
+        <translation>הלוקטור של התחנה שעובדים איתה</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1255"/>
         <source>DX Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>DX Grid</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1274"/>
         <source>Callsign of station to be worked</source>
-        <translation type="unfinished"></translation>
+        <translation>אות הקריאה של התחנה שעובדים איתה</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1298"/>
         <source>Az: 251     16553 km</source>
-        <translation type="unfinished"></translation>
+        <translation>Az: 251     16553 km</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1325"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Search for callsign in database. &lt;br&gt;Right-click searches for callsign on QRZ.com.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;חפש את אות הקריאה במסד הנתונים. &lt;br&gt;לחיצה ימנית מחפשת את אות הקריאה ב-QRZ.com.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1328"/>
         <source>&amp;Lookup</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;חיפוש</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1344"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Add callsign and locator to database. &lt;br&gt;Right-click searches for callsign on hamqth.com.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;הוסף אות קריאה ולוקטור למסד הנתונים. &lt;br&gt;לחיצה ימנית מחפשת את אות הקריאה ב-hamqth.com.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1347"/>
         <source>Add</source>
-        <translation type="unfinished"></translation>
+        <translation>הוסף</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1363"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Put callsign on the Ignore List.&lt;br&gt;Right-click searches for callsign on qrzcq.com.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;הוסף את אות הקריאה לרשימת ההתעלמות.&lt;br&gt;לחיצה ימנית מחפשת את אות הקריאה ב-qrzcq.com.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1366"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11561"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12875"/>
         <source>Ignore</source>
-        <translation type="unfinished"></translation>
+        <translation>התעלם</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1378"/>
         <source>Adjust transmit drive level</source>
-        <translation type="unfinished"></translation>
+        <translation>כוונן את רמת עוצמת השידור</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1400"/>
         <source>Pwr</source>
-        <translation type="unfinished"></translation>
+        <translation>הספק</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1430"/>
         <location filename="../widgets/mainwindow.ui" line="4480"/>
         <source>  %</source>
-        <translation type="unfinished"></translation>
+        <translation>  %</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1433"/>
         <source>NB  </source>
-        <translation type="unfinished"></translation>
+        <translation>NB  </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1469"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;30dB recommended when only noise present&lt;br/&gt;Green when good&lt;br/&gt;Red when clipping may occur&lt;br/&gt;Yellow when too low&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;30dB מומלץ כאשר קיים רק רעש&lt;br/&gt;ירוק כשהרמה טובה&lt;br/&gt;אדום כשעלול להתרחש קיטוע&lt;br/&gt;צהוב כשהרמה נמוכה מדי&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1472"/>
         <source>Rx Signal</source>
-        <translation type="unfinished"></translation>
+        <translation>אות Rx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1475"/>
@@ -6413,102 +6447,108 @@ Error: %2 - %3</source>
 Green when good
 Red when clipping may occur
 Yellow when too low</source>
-        <translation type="unfinished"></translation>
+        <translation>30dB מומלץ כאשר קיים רק רעש
+ירוק כשהרמה טובה
+אדום כשעלול להתרחש קיטוע
+צהוב כשהרמה נמוכה מדי</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1561"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Frequency to call CQ on in kHz above the current MHz&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;התדר לקריאת CQ ב-kHz מעל ה-MHz הנוכחי&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1564"/>
         <source>Frequency to call CQ on in kHz above the current MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>התדר לקריאת CQ ב-kHz מעל ה-MHz הנוכחי</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1567"/>
         <source>Tx CQ </source>
-        <translation type="unfinished"></translation>
+        <translation>Tx CQ </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1586"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this to call CQ on the &amp;quot;Tx CQ&amp;quot; frequency. Rx will be on the current frequency and the CQ message wiill include the current Rx frequency so callers know which frequency to reply on.&lt;/p&gt;&lt;p&gt;Not available to nonstandard callsign holders.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;סמן זאת כדי לקרוא CQ בתדר &amp;quot;Tx CQ&amp;quot;. ה-Rx יהיה בתדר הנוכחי והודעת ה-CQ תכלול את תדר ה-Rx הנוכחי כדי שהקוראים יידעו באיזה תדר לענות.&lt;/p&gt;&lt;p&gt;לא זמין לבעלי אותות קריאה לא סטנדרטיים.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1589"/>
         <source>Check this to call CQ on the &quot;Tx CQ&quot; frequency. Rx will be on the current frequency and the CQ message wiill include the current Rx frequency so callers know which frequency to reply on.
 Not available to nonstandard callsign holders.</source>
-        <translation type="unfinished"></translation>
+        <translation>סמן זאת כדי לקרוא CQ בתדר "Tx CQ". ה-Rx יהיה בתדר הנוכחי והודעת ה-CQ תכלול את תדר ה-Rx הנוכחי כדי שהקוראים יידעו באיזה תדר לענות.
+לא זמין לבעלי אותות קריאה לא סטנדרטיים.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1600"/>
         <source>Decode other Hounds calling above 1000 Hz audio offset</source>
-        <translation type="unfinished"></translation>
+        <translation>פענח Hounds אחרים הקוראים מעל היסט שמע של 1000 Hz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1603"/>
         <source>Rx All Freqs</source>
-        <translation type="unfinished"></translation>
+        <translation>Rx כל התדרים</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1626"/>
         <location filename="../widgets/SpecOpLabel.cpp" line="11"/>
         <source>Fox</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1636"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to monitor Sh messages.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;סמן כדי לנטר הודעות Sh.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1639"/>
         <source>Check to monitor Sh messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>סמן כדי לנטר הודעות Sh.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1642"/>
         <source>SWL</source>
-        <translation type="unfinished"></translation>
+        <translation>SWL</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1649"/>
         <source>After decoding finishes, select a new DXCC entity first, then a callsign not worked on this band. Arm before starting a QSO, with Wait &amp; Call and Wait &amp; Pounce inactive. Activating either cancels Best S+P; directed replies continue normally. Rx and Tx audio-frequency adjustments preserve arming. Configure selection in Settings &gt; Advanced &gt; Best S+P. Highlight colors, enabled rules, and rule order do not affect selection. Worked-before matching follows &apos;Highlight by Mode&apos; and &apos;Include extra WAE entities&apos; on Colors. Arming times out after two minutes.</source>
-        <translation type="unfinished"></translation>
+        <translation>לאחר סיום הפענוח, בחר תחילה ישות DXCC חדשה, ואז אות קריאה שלא נעבד בפס זה. דרוך לפני תחילת QSO, כאשר Wait &amp; Call ו-Wait &amp; Pounce אינם פעילים. הפעלת אחד מהם מבטלת את Best S+P; תשובות ישירות ממשיכות כרגיל. שינויים בתדרי השמע של Rx ו-Tx שומרים על הדריכה. הגדר את הבחירה בהגדרות &gt; מתקדם &gt; Best S+P. צבעי ההדגשה, הכללים המופעלים וסדר הכללים אינם משפיעים על הבחירה. התאמת נעבדו בעבר פועלת לפי 'הדגשה לפי מצב' ו-'כלול ישויות WAE נוספות' בלשונית צבעים. הדריכה פגה לאחר שתי דקות.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1652"/>
         <location filename="../widgets/mainwindow.ui" line="1658"/>
         <source>Best S+P</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1655"/>
         <source>Best S+P is not armed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P אינו דרוך.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1668"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this to start recording calibration data.&lt;br/&gt;While measuring calibration correction is disabled.&lt;br/&gt;When not checked you can view the calibration results.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;סמן זאת כדי להתחיל להקליט נתוני כיול.&lt;br/&gt;במהלך המדידה תיקון הכיול מושבת.&lt;br/&gt;כשאינו מסומן ניתן לצפות בתוצאות הכיול.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1671"/>
         <source>Check this to start recording calibration data.
 While measuring calibration correction is disabled.
 When not checked you can view the calibration results.</source>
-        <translation type="unfinished"></translation>
+        <translation>סמן זאת כדי להתחיל להקליט נתוני כיול.
+במהלך המדידה תיקון הכיול מושבת.
+כשאינו מסומן ניתן לצפות בתוצאות הכיול.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1676"/>
         <source>Measure</source>
-        <translation type="unfinished"></translation>
+        <translation>מדידה</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1683"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Calibration skips reference frequencies outside the range that the rig reports.&lt;br/&gt;Check this if your radio can tune outside that range, for example an SDR that uses another radio&apos;s model.&lt;br/&gt;Checking or clearing it restarts calibration at the first usable reference.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;הכיול מדלג על תדרי ייחוס שמחוץ לטווח שהרדיו מדווח.&lt;br/&gt;סמן זאת אם הרדיו שלך יכול לכוונן מחוץ לטווח הזה, למשל SDR שמשתמש בדגם של רדיו אחר.&lt;br/&gt;סימון או ביטול הסימון מתחיל את הכיול מחדש מתדר הייחוס השמיש הראשון.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1686"/>
@@ -6523,27 +6563,27 @@ When not checked you can view the calibration results.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1700"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to use short-format messages.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;סמן כדי להשתמש בהודעות בתבנית מקוצרת.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1703"/>
         <source>Check to use short-format messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>סמן כדי להשתמש בהודעות בתבנית מקוצרת.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1706"/>
         <source>Sh</source>
-        <translation type="unfinished"></translation>
+        <translation>Sh</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1713"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to enable JT9 fast modes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;סמן כדי לאפשר את המצבים המהירים של JT9&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1716"/>
         <source>Check to enable JT9 fast modes</source>
-        <translation type="unfinished"></translation>
+        <translation>סמן כדי לאפשר את המצבים המהירים של JT9</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1719"/>
@@ -6554,49 +6594,49 @@ When not checked you can view the calibration results.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1726"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to enable automatic sequencing of Tx messages based on received messages.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;סמן כדי לאפשר רצף אוטומטי של הודעות Tx על סמך ההודעות שהתקבלו.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1729"/>
         <source>Check to enable automatic sequencing of Tx messages based on received messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>סמן כדי לאפשר רצף אוטומטי של הודעות Tx על סמך ההודעות שהתקבלו.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1732"/>
         <source>Auto Seq</source>
-        <translation type="unfinished"></translation>
+        <translation>רצף אוטומטי</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1739"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; to choose callers manually.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; to respond automatically to the first decoded reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; to respond automatically to the reply yielding most points in the ARRL International Digital Contest, or in general to the most distant station, if its message has a valid grid.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; to respond automatically to the strongest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; to respond automatically to the weakest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;When CQ or QRZ is pending, Enable Tx may be armed before or during a receive period. Only eligible direct callers decoded after it is armed in that period can replace the pending transmission; earlier callers are not retained.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;בחר &lt;span style=" font-weight:600;"&gt;CQ: None&lt;/span&gt; כדי לבחור קוראים ידנית.&lt;/p&gt;&lt;p&gt;בחר &lt;span style=" font-weight:600;"&gt;CQ: First&lt;/span&gt; כדי להגיב אוטומטית לתשובה הראשונה שפוענחה ל-CQ שלך.&lt;/p&gt;&lt;p&gt;בחר &lt;span style=" font-weight:600;"&gt;CQ: Max Dist&lt;/span&gt; כדי להגיב אוטומטית לתשובה שמניבה הכי הרבה נקודות ב-ARRL International Digital Contest, או באופן כללי לתחנה הרחוקה ביותר, אם ההודעה שלה מכילה לוקטור תקין.&lt;/p&gt;&lt;p&gt;בחר &lt;span style=" font-weight:600;"&gt;CQ: Max dB&lt;/span&gt; כדי להגיב אוטומטית לתשובה של התחנה החזקה ביותר ל-CQ שלך.&lt;/p&gt;&lt;p&gt;בחר &lt;span style=" font-weight:600;"&gt;CQ: Min dB&lt;/span&gt; כדי להגיב אוטומטית לתשובה של התחנה החלשה ביותר ל-CQ שלך.&lt;/p&gt;&lt;p&gt;כאשר CQ או QRZ ממתינים, ניתן לדרוך את אפשר Tx לפני תקופת קליטה או במהלכה. רק קוראים ישירים מתאימים שפוענחו לאחר הדריכה באותה תקופה יכולים להחליף את השידור הממתין; קוראים מוקדמים יותר אינם נשמרים.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1758"/>
         <source>Check to generate &quot;@1250  (SEND MSGS)&quot; in Tx6.</source>
-        <translation type="unfinished"></translation>
+        <translation>סמן כדי להפיק "@1250  (SEND MSGS)" ב-Tx6.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1761"/>
         <source>Tx6</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1775"/>
         <location filename="../widgets/mainwindow.ui" line="1778"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to Tx in even-numbered minutes or sequences, starting at 0; uncheck for odd sequences. Right-click to toggle the checkbox enabled/disabled. Fox and Hound modes lock the required sequence.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;סמן כדי לשדר בדקות או ברצפים זוגיים, החל מ-0; בטל את הסימון לרצפים אי-זוגיים. לחיצה ימנית מאפשרת/משביתה את תיבת הסימון. מצבי Fox ו-Hound נועלים את הרצף הנדרש.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1781"/>
         <source>Tx even/1st</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx זוגי/ראשון</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1788"/>
         <location filename="../widgets/mainwindow.ui" line="3803"/>
         <source>Audio Tx frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>תדר שמע Tx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1794"/>
@@ -6608,7 +6648,7 @@ When not checked you can view the calibration results.</source>
         <location filename="../widgets/mainwindow.ui" line="4439"/>
         <location filename="../widgets/mainwindow.ui" line="4750"/>
         <source>  Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>  Hz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1797"/>
@@ -6616,7 +6656,7 @@ When not checked you can view the calibration results.</source>
         <location filename="../widgets/mainwindow.ui" line="4395"/>
         <location filename="../widgets/mainwindow.cpp" line="2713"/>
         <source>Tx  </source>
-        <translation type="unfinished"></translation>
+        <translation>Tx  </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1833"/>
@@ -6624,19 +6664,19 @@ When not checked you can view the calibration results.</source>
         <location filename="../widgets/mainwindow.ui" line="3874"/>
         <location filename="../widgets/mainwindow.ui" line="3877"/>
         <source>Set Tx frequency to Rx Frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>קבע את תדר ה-Tx לתדר ה-Rx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1839"/>
         <location filename="../widgets/mainwindow.ui" line="3880"/>
         <source>▲</source>
-        <translation type="unfinished"></translation>
+        <translation>▲</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1852"/>
         <location filename="../widgets/mainwindow.ui" line="3834"/>
         <source>Frequency tolerance (Hz)</source>
-        <translation type="unfinished"></translation>
+        <translation>סבולת תדר (Hz)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1858"/>
@@ -6644,7 +6684,7 @@ When not checked you can view the calibration results.</source>
         <location filename="../widgets/mainwindow.ui" line="4442"/>
         <location filename="../widgets/mainwindow.cpp" line="2715"/>
         <source>F Tol  </source>
-        <translation type="unfinished"></translation>
+        <translation>סבולת F  </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1892"/>
@@ -6652,19 +6692,19 @@ When not checked you can view the calibration results.</source>
         <location filename="../widgets/mainwindow.ui" line="3936"/>
         <location filename="../widgets/mainwindow.ui" line="3939"/>
         <source>Set Rx frequency to Tx Frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>קבע את תדר ה-Rx לתדר ה-Tx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1898"/>
         <location filename="../widgets/mainwindow.ui" line="3942"/>
         <source>▼</source>
-        <translation type="unfinished"></translation>
+        <translation>▼</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1907"/>
         <location filename="../widgets/mainwindow.ui" line="3893"/>
         <source>Audio Rx frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>תדר שמע Rx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1916"/>
@@ -6672,178 +6712,178 @@ When not checked you can view the calibration results.</source>
         <location filename="../widgets/mainwindow.ui" line="4417"/>
         <location filename="../widgets/mainwindow.cpp" line="2717"/>
         <source>Rx  </source>
-        <translation type="unfinished"></translation>
+        <translation>Rx  </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1932"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Signal report: Signal-to-noise ratio in 2500 Hz reference bandwidth (dB).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;דוח אות: יחס אות לרעש ברוחב פס ייחוס של 2500 Hz (dB).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1935"/>
         <source>Signal report: Signal-to-noise ratio in 2500 Hz reference bandwidth (dB).</source>
-        <translation type="unfinished"></translation>
+        <translation>דוח אות: יחס אות לרעש ברוחב פס ייחוס של 2500 Hz (dB).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1941"/>
         <location filename="../widgets/mainwindow.cpp" line="2719"/>
         <source> Report </source>
-        <translation type="unfinished"></translation>
+        <translation> דוח </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1957"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tx/Rx or Frequency calibration sequence length&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;אורך רצף Tx/Rx או רצף כיול התדר&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1960"/>
         <source>Tx/Rx or Frequency calibration sequence length</source>
-        <translation type="unfinished"></translation>
+        <translation>אורך רצף Tx/Rx או רצף כיול התדר</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1966"/>
         <location filename="../widgets/mainwindow.ui" line="4496"/>
         <source>  s</source>
-        <translation type="unfinished"></translation>
+        <translation>  s</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1969"/>
         <location filename="../widgets/mainwindow.ui" line="4499"/>
         <location filename="../widgets/mainwindow.cpp" line="2721"/>
         <source>T/R  </source>
-        <translation type="unfinished"></translation>
+        <translation>T/R  </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2013"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 15 s and Submode C.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;עבור ל-T/R 15 s ולתת-מצב C.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2016"/>
         <source>15C</source>
-        <translation type="unfinished"></translation>
+        <translation>15C</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2029"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 15 s and Submode A.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;עבור ל-T/R 15 s ולתת-מצב A.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2032"/>
         <source>15A</source>
-        <translation type="unfinished"></translation>
+        <translation>15A</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2045"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 30 s and Submode B.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;עבור ל-T/R 30 s ולתת-מצב B.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2048"/>
         <source>30B</source>
-        <translation type="unfinished"></translation>
+        <translation>30B</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2061"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 60 s and Submode C.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;עבור ל-T/R 60 s ולתת-מצב C.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2064"/>
         <source>60C</source>
-        <translation type="unfinished"></translation>
+        <translation>60C</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2077"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 60 s and Submode D.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;עבור ל-T/R 60 s ולתת-מצב D.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2080"/>
         <source>60D</source>
-        <translation type="unfinished"></translation>
+        <translation>60D</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2093"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 60 s and Submode E.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;עבור ל-T/R 60 s ולתת-מצב E.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2096"/>
         <source>60E</source>
-        <translation type="unfinished"></translation>
+        <translation>60E</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2105"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to keep Tx frequency fixed when double-clicking on decoded text.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;סמן כדי לשמור על תדר ה-Tx קבוע בלחיצה כפולה על טקסט מפוענח.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2108"/>
         <source>Check to keep Tx frequency fixed when double-clicking on decoded text.</source>
-        <translation type="unfinished"></translation>
+        <translation>סמן כדי לשמור על תדר ה-Tx קבוע בלחיצה כפולה על טקסט מפוענח.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2111"/>
         <source>Hold Tx Freq</source>
-        <translation type="unfinished"></translation>
+        <translation>החזק תדר Tx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2140"/>
         <source>Tx# </source>
-        <translation type="unfinished"></translation>
+        <translation>Tx# </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2172"/>
         <source>F Low   </source>
-        <translation type="unfinished"></translation>
+        <translation>F נמוך   </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2197"/>
         <source>F High </source>
-        <translation type="unfinished"></translation>
+        <translation>F גבוה </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2220"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Submode determines tone spacing; A is narrowest.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;תת-המצב קובע את מרווח הטונים; A הוא הצר ביותר.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2223"/>
         <source>Submode determines tone spacing; A is narrowest.</source>
-        <translation type="unfinished"></translation>
+        <translation>תת-המצב קובע את מרווח הטונים; A הוא הצר ביותר.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2229"/>
         <location filename="../widgets/mainwindow.cpp" line="2723"/>
         <source>Submode </source>
-        <translation type="unfinished"></translation>
+        <translation>תת-מצב </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2242"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Synchronizing threshold.  Lower numbers accept weaker sync signals.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;סף סנכרון.  מספרים נמוכים יותר מקבלים אותות סנכרון חלשים יותר.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2245"/>
         <source>Synchronizing threshold. Lower numbers accept weaker sync signals.</source>
-        <translation type="unfinished"></translation>
+        <translation>סף סנכרון. מספרים נמוכים יותר מקבלים אותות סנכרון חלשים יותר.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2251"/>
         <source>Sync   </source>
-        <translation type="unfinished"></translation>
+        <translation>סנכרון   </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2267"/>
         <source>Maximum drift rate in units of symbol rate per transmission.</source>
-        <translation type="unfinished"></translation>
+        <translation>קצב סחיפה מרבי ביחידות של קצב הסמלים לכל שידור.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2273"/>
         <location filename="../widgets/mainwindow.cpp" line="2725"/>
         <source>Max Drift  </source>
-        <translation type="unfinished"></translation>
+        <translation>סחיפה מרבית  </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2319"/>
@@ -6858,72 +6898,75 @@ When not checked you can view the calibration results.</source>
         <location filename="../widgets/mainwindow.ui" line="2591"/>
         <location filename="../widgets/mainwindow.cpp" line="11001"/>
         <source>Send this message in next Tx interval</source>
-        <translation type="unfinished"></translation>
+        <translation>שלח הודעה זו במרווח ה-Tx הבא</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2342"/>
         <source>Ctrl+6</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2352"/>
         <source>Queue up the next Tx message</source>
-        <translation type="unfinished"></translation>
+        <translation>הכנס לתור את הודעת ה-Tx הבאה</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2355"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10308"/>
         <source>Next</source>
-        <translation type="unfinished"></translation>
+        <translation>הבא</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2375"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send this message in next Tx interval&lt;/p&gt;&lt;p&gt;Double-click to toggle between RRR and RR73 messages in Tx4 when supported by the current mode&lt;/p&gt;&lt;p&gt;RR73 messages should only be used when you are reasonably confident that no message repetitions will be required&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;שלח הודעה זו במרווח ה-Tx הבא&lt;/p&gt;&lt;p&gt;לחיצה כפולה מחליפה בין הודעות RRR ו-RR73 ב-Tx4 כאשר המצב הנוכחי תומך בכך&lt;/p&gt;&lt;p&gt;יש להשתמש בהודעות RR73 רק כשאתה בטוח באופן סביר שלא יידרשו חזרות על הודעות&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2378"/>
         <source>Send this message in next Tx interval
 Double-click to toggle between RRR and RR73 messages in Tx4 when supported by the current mode
 RR73 messages should only be used when you are reasonably confident that no message repetitions will be required</source>
-        <translation type="unfinished"></translation>
+        <translation>שלח הודעה זו במרווח ה-Tx הבא
+לחיצה כפולה מחליפה בין הודעות RRR ו-RR73 ב-Tx4 כאשר המצב הנוכחי תומך בכך
+יש להשתמש בהודעות RR73 רק כאשר אתה בטוח במידה סבירה שלא יידרשו חזרות על ההודעה</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2389"/>
         <source>Ctrl+4</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2396"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send this message in next Tx interval&lt;/p&gt;&lt;p&gt;Double click to toggle the use of the Tx1 message to start a QSO with a station (not allowed for type 1 compound call holders)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;שלח הודעה זו במרווח ה-Tx הבא&lt;/p&gt;&lt;p&gt;לחיצה כפולה מחליפה את השימוש בהודעת Tx1 לפתיחת QSO עם תחנה (לא מותר לבעלי אותות קריאה מורכבים מסוג 1)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2399"/>
         <source>Send this message in next Tx interval
 Double click to toggle the use of the Tx1 message to start a QSO with a station (not allowed for type 1 compound call holders)</source>
-        <translation type="unfinished"></translation>
+        <translation>שלח הודעה זו במרווח ה-Tx הבא
+לחיצה כפולה מחליפה את השימוש בהודעת Tx1 לפתיחת QSO עם תחנה (אסור לבעלי אות קריאה מורכב מסוג 1)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2409"/>
         <source>Ctrl+1</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2429"/>
         <location filename="../widgets/mainwindow.ui" line="2432"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to this Tx message NOW&lt;/p&gt;&lt;p&gt;Double-click to reset to the standard 73 message&lt;/p&gt;&lt;p&gt;Right-click to retain Tx5 free text&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;עבור להודעת Tx זו עכשיו&lt;/p&gt;&lt;p&gt;לחיצה כפולה מאפסת להודעת 73 הסטנדרטית&lt;/p&gt;&lt;p&gt;לחיצה ימנית שומרת את הטקסט החופשי של Tx5&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2435"/>
         <source>Tx &amp;5</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx &amp;5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2438"/>
         <source>Alt+5</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2445"/>
@@ -6932,105 +6975,108 @@ Double click to toggle the use of the Tx1 message to start a QSO with a station 
         <location filename="../widgets/mainwindow.ui" line="2578"/>
         <location filename="../widgets/mainwindow.cpp" line="11000"/>
         <source>Switch to this Tx message NOW</source>
-        <translation type="unfinished"></translation>
+        <translation>עבור להודעת Tx זו עכשיו</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2448"/>
         <source>Tx &amp;2</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx &amp;2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2451"/>
         <source>Alt+2</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2471"/>
         <source>Now</source>
-        <translation type="unfinished"></translation>
+        <translation>עכשיו</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2490"/>
         <source>Ctrl+2</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2517"/>
         <source>Generate standard messages for minimal QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>הפק הודעות סטנדרטיות ל-QSO מינימלי</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2520"/>
         <source>Generate Std Msgs</source>
-        <translation type="unfinished"></translation>
+        <translation>הפק הודעות סטנדרטיות</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2530"/>
         <source>Tx &amp;3</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx &amp;3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2533"/>
         <source>Alt+3</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2540"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to this Tx message NOW&lt;/p&gt;&lt;p&gt;Double-click to toggle between RRR and RR73 messages in Tx4 when supported by the current mode&lt;/p&gt;&lt;p&gt;RR73 messages should only be used when you are reasonably confident that no message repetitions will be required&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;עבור להודעת Tx זו עכשיו&lt;/p&gt;&lt;p&gt;לחיצה כפולה מחליפה בין הודעות RRR ו-RR73 ב-Tx4 כאשר המצב הנוכחי תומך בכך&lt;/p&gt;&lt;p&gt;יש להשתמש בהודעות RR73 רק כשאתה בטוח באופן סביר שלא יידרשו חזרות על הודעות&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2543"/>
         <source>Switch to this Tx message NOW
 Double-click to toggle between RRR and RR73 messages in Tx4 when supported by the current mode
 RR73 messages should only be used when you are reasonably confident that no message repetitions will be required</source>
-        <translation type="unfinished"></translation>
+        <translation>עבור להודעת Tx זו עכשיו
+לחיצה כפולה מחליפה בין הודעות RRR ו-RR73 ב-Tx4 כאשר המצב הנוכחי תומך בכך
+יש להשתמש בהודעות RR73 רק כאשר אתה בטוח במידה סבירה שלא יידרשו חזרות על ההודעה</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2548"/>
         <source>Tx &amp;4</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx &amp;4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2551"/>
         <source>Alt+4</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2558"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to this Tx message NOW&lt;/p&gt;&lt;p&gt;Double click to toggle the use of the Tx1 message to start a QSO with a station (not allowed for type 1 compound call holders)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;עבור להודעת Tx זו עכשיו&lt;/p&gt;&lt;p&gt;לחיצה כפולה מחליפה את השימוש בהודעת Tx1 לפתיחת QSO עם תחנה (לא מותר לבעלי אותות קריאה מורכבים מסוג 1)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2561"/>
         <source>Switch to this Tx message NOW
 Double click to toggle the use of the Tx1 message to start a QSO with a station (not allowed for type 1 compound call holders)</source>
-        <translation type="unfinished"></translation>
+        <translation>עבור להודעת Tx זו עכשיו
+לחיצה כפולה מחליפה את השימוש בהודעת Tx1 לפתיחת QSO עם תחנה (אסור לבעלי אות קריאה מורכב מסוג 1)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2568"/>
         <source>Tx &amp;1</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx &amp;1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2571"/>
         <source>Alt+1</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2581"/>
         <source>Tx &amp;6</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx &amp;6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2584"/>
         <source>Alt+6</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2600"/>
         <source>Ctrl+3</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2607"/>
@@ -7038,153 +7084,157 @@ Double click to toggle the use of the Tx1 message to start a QSO with a station 
 or select a predefined macro from the dropdown list.
 Press ENTER to add the current text to the predefined
 list. The list can be maintained in Settings (F2).</source>
-        <translation type="unfinished"></translation>
+        <translation>הזן הודעת טקסט חופשי (עד 13 תווים)
+או בחר מאקרו מוגדר מראש מהרשימה הנפתחת.
+לחץ ENTER כדי להוסיף את הטקסט הנוכחי לרשימה
+המוגדרת מראש. ניתן לתחזק את הרשימה בהגדרות (F2).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2623"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send this message in next Tx interval&lt;/p&gt;&lt;p&gt;Double-click to reset to the standard 73 message&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;שלח הודעה זו במרווח ה-Tx הבא&lt;/p&gt;&lt;p&gt;לחיצה כפולה מאפסת להודעת 73 הסטנדרטית&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2626"/>
         <source>Send this message in next Tx interval
 Double-click to reset to the standard 73 message</source>
-        <translation type="unfinished"></translation>
+        <translation>שלח הודעה זו במרווח ה-Tx הבא
+לחיצה כפולה מאפסת להודעת 73 הרגילה</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2636"/>
         <source>Ctrl+5</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2675"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Transmit free text message at the next opportunity.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;שדר הודעת טקסט חופשי בהזדמנות הבאה.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2678"/>
         <source>Send msg</source>
-        <translation type="unfinished"></translation>
+        <translation>שלח הודעה</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2685"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enter a free text message.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;הזן הודעת טקסט חופשי.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2688"/>
         <source>Free Text</source>
-        <translation type="unfinished"></translation>
+        <translation>טקסט חופשי</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2695"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select a specific CQ message.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;בחר הודעת CQ מסוימת.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2795"/>
         <source>Queue</source>
-        <translation type="unfinished"></translation>
+        <translation>תור</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2805"/>
         <source>Allow Dupes</source>
-        <translation type="unfinished"></translation>
+        <translation>אפשר כפולים</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2812"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Clear all queues.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;נקה את כל התורים.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2815"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3379"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11632"/>
         <source>Reset</source>
-        <translation type="unfinished"></translation>
+        <translation>איפוס</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2834"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maximum number of callsigns to be displayed in the queue.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;המספר המרבי של אותות קריאה שיוצגו בתור.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2837"/>
         <source>N List     </source>
-        <translation type="unfinished"></translation>
+        <translation>N ברשימה     </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2865"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select a desired sort order for callsigns in the queue.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;בחר את סדר המיון הרצוי לאותות הקריאה בתור.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2868"/>
         <location filename="../widgets/mainwindow.ui" line="2875"/>
         <location filename="../widgets/mainwindow.cpp" line="1893"/>
         <source>Random</source>
-        <translation type="unfinished"></translation>
+        <translation>אקראי</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2880"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15819"/>
         <source>Call</source>
-        <translation type="unfinished"></translation>
+        <translation>אות קריאה</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2885"/>
         <source>Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>לוקטור</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2890"/>
         <source>S/N (dB)</source>
-        <translation type="unfinished"></translation>
+        <translation>S/N (dB)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2895"/>
         <source>Distance</source>
-        <translation type="unfinished"></translation>
+        <translation>מרחק</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2900"/>
         <source>Age</source>
-        <translation type="unfinished"></translation>
+        <translation>גיל</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2905"/>
         <source>Continent</source>
-        <translation type="unfinished"></translation>
+        <translation>יבשת</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2910"/>
         <source>Score</source>
-        <translation type="unfinished"></translation>
+        <translation>ניקוד</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2918"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Include a CQ message along with other messages.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;כלול הודעת CQ יחד עם הודעות אחרות.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2921"/>
         <source>More CQs</source>
-        <translation type="unfinished"></translation>
+        <translation>עוד CQ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2928"/>
         <source>In Progress</source>
-        <translation type="unfinished"></translation>
+        <translation>בתהליך</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2950"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maximum number of concurrent streams for Fox transmissions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;המספר המרבי של זרמים בו-זמניים לשידורי Fox.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2956"/>
         <source>N Slots    </source>
-        <translation type="unfinished"></translation>
+        <translation>N חריצים    </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3032"/>
@@ -7197,301 +7247,301 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3082"/>
         <source>70cm FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>70cm FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3085"/>
         <source>70cm</source>
-        <translation type="unfinished"></translation>
+        <translation>70cm</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3092"/>
         <source>30m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>30m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3095"/>
         <source>30m</source>
-        <translation type="unfinished"></translation>
+        <translation>30m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3111"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle band hopping On/Off. Band hopping occurs every other full minute. Changes to the checkboxes take effect immediately.&lt;br/&gt;Right-click to switch to the next selected band hopping frequency, or to test the default audio device, when band hopping is disabled.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;הפעל/כבה דילוג בין פסים. הדילוג מתרחש כל דקה שלמה שנייה. שינויים בתיבות הסימון נכנסים לתוקף מיד.&lt;br/&gt;לחיצה ימנית עוברת לתדר דילוג הפסים הנבחר הבא, או בודקת את התקן השמע ברירת המחדל, כאשר דילוג הפסים מושבת.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3124"/>
         <source>  Band Hopping  </source>
-        <translation type="unfinished"></translation>
+        <translation>  דילוג בין פסים  </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3134"/>
         <source>12m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>12m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3137"/>
         <source>12m</source>
-        <translation type="unfinished"></translation>
+        <translation>12m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3144"/>
         <source>40m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>40m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3147"/>
         <source>40m</source>
-        <translation type="unfinished"></translation>
+        <translation>40m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3154"/>
         <source>2m MSK144</source>
-        <translation type="unfinished"></translation>
+        <translation>2m MSK144</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3160"/>
         <source>2m MSK</source>
-        <translation type="unfinished"></translation>
+        <translation>2m MSK</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3167"/>
         <source>10m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>10m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3170"/>
         <source>10m</source>
-        <translation type="unfinished"></translation>
+        <translation>10m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3177"/>
         <source>6m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>6m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3180"/>
         <source>6m</source>
-        <translation type="unfinished"></translation>
+        <translation>6m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3187"/>
         <source>60m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>60m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3190"/>
         <source>60m</source>
-        <translation type="unfinished"></translation>
+        <translation>60m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3203"/>
         <source>160m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>160m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3206"/>
         <source>160m</source>
-        <translation type="unfinished"></translation>
+        <translation>160m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3213"/>
         <source>80m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>80m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3216"/>
         <source>80m</source>
-        <translation type="unfinished"></translation>
+        <translation>80m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3223"/>
         <source>20m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>20m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3226"/>
         <source>20m</source>
-        <translation type="unfinished"></translation>
+        <translation>20m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3233"/>
         <source>17m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>17m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3236"/>
         <source>17m</source>
-        <translation type="unfinished"></translation>
+        <translation>17m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3243"/>
         <source>4m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>4m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3246"/>
         <source>4m</source>
-        <translation type="unfinished"></translation>
+        <translation>4m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3253"/>
         <source>15m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>15m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3256"/>
         <source>15m</source>
-        <translation type="unfinished"></translation>
+        <translation>15m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3263"/>
         <source>2m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>2m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3266"/>
         <source>2m</source>
-        <translation type="unfinished"></translation>
+        <translation>2m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3273"/>
         <location filename="../widgets/mainwindow.ui" line="3276"/>
         <source>10m FT4</source>
-        <translation type="unfinished"></translation>
+        <translation>10m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3283"/>
         <location filename="../widgets/mainwindow.ui" line="3286"/>
         <source>12m FT4</source>
-        <translation type="unfinished"></translation>
+        <translation>12m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3293"/>
         <location filename="../widgets/mainwindow.ui" line="3296"/>
         <source>15m FT4</source>
-        <translation type="unfinished"></translation>
+        <translation>15m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3303"/>
         <location filename="../widgets/mainwindow.ui" line="3306"/>
         <source>17m FT4</source>
-        <translation type="unfinished"></translation>
+        <translation>17m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3313"/>
         <location filename="../widgets/mainwindow.ui" line="3316"/>
         <source>20m FT4</source>
-        <translation type="unfinished"></translation>
+        <translation>20m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3323"/>
         <location filename="../widgets/mainwindow.ui" line="3326"/>
         <source>30m FT4</source>
-        <translation type="unfinished"></translation>
+        <translation>30m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3333"/>
         <location filename="../widgets/mainwindow.ui" line="3336"/>
         <source>40m FT4</source>
-        <translation type="unfinished"></translation>
+        <translation>40m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3343"/>
         <location filename="../widgets/mainwindow.ui" line="3346"/>
         <source>80m FT4</source>
-        <translation type="unfinished"></translation>
+        <translation>80m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3373"/>
         <source>FT8 QRG6</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3395"/>
         <source>FT8 QRG1</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3411"/>
         <source>FT8 QRG2</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3421"/>
         <source>FT8 QRG7</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG7</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3449"/>
         <source>FT8 QRG8 in kHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG8 ב-kHz.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3474"/>
         <source>FT8 QRG5</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3490"/>
         <source>FT8 QRG3</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3506"/>
         <source>FT8 QRG4</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3522"/>
         <source>FT8 QRG8</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3550"/>
         <source>FT8 QRG7 in kHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG7 ב-kHz.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3584"/>
         <source>FT8 QRG6 in kHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG6 ב-kHz.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3618"/>
         <source>FT8 QRG5 in kHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG5 ב-kHz.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3652"/>
         <source>FT8 QRG4 in kHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG4 ב-kHz.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3686"/>
         <source>FT8 QRG3 in kHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG3 ב-kHz.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3720"/>
         <source>FT8 QRG2 in kHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG2 ב-kHz.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3754"/>
         <source>FT8 QRG1 in kHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG1 ב-kHz.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3952"/>
         <source>GroupBox</source>
-        <translation type="unfinished"></translation>
+        <translation>GroupBox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3960"/>
         <location filename="../widgets/mainwindow.ui" line="5946"/>
         <source>Shift+F1</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3967"/>
@@ -7516,7 +7566,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3995"/>
         <source>Shift+F6</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4002"/>
@@ -7531,82 +7581,82 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4016"/>
         <source>CQ</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4019"/>
         <source>F1</source>
-        <translation type="unfinished"></translation>
+        <translation>F1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4026"/>
         <source>HisCall Exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>HisCall Exchange</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4029"/>
         <source>F2</source>
-        <translation type="unfinished"></translation>
+        <translation>F2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4036"/>
         <source>TU CQ</source>
-        <translation type="unfinished"></translation>
+        <translation>TU CQ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4039"/>
         <source>F3</source>
-        <translation type="unfinished"></translation>
+        <translation>F3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4046"/>
         <source>MyCall</source>
-        <translation type="unfinished"></translation>
+        <translation>MyCall</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4049"/>
         <source>F4</source>
-        <translation type="unfinished"></translation>
+        <translation>F4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4056"/>
         <source>HisCall</source>
-        <translation type="unfinished"></translation>
+        <translation>HisCall</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4059"/>
         <source>F5</source>
-        <translation type="unfinished"></translation>
+        <translation>F5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4066"/>
         <source>Now QueuedCall Exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>עכשיו QueuedCall Exchange</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4069"/>
         <source>F6</source>
-        <translation type="unfinished"></translation>
+        <translation>F6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4076"/>
         <source>HisCall AGN ?</source>
-        <translation type="unfinished"></translation>
+        <translation>HisCall AGN ?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4079"/>
         <source>F7</source>
-        <translation type="unfinished"></translation>
+        <translation>F7</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4086"/>
         <source>Exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>החלפה</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4089"/>
         <source>F8</source>
-        <translation type="unfinished"></translation>
+        <translation>F8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4103"/>
@@ -7631,7 +7681,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4149"/>
         <source>Enter sends, as chosen for the macro set in Edit macros. Run: CQ, then call + exchange, then TU and log. S&amp;P: my call, then exchange, then TU and log. Chat: like Send message, sending the Tx box with PTT off or ending the over with PTT on.</source>
-        <translation type="unfinished"></translation>
+        <translation>Enter שולח, כפי שנבחר עבור ערכת המאקרו בעריכת מאקרו. Run: CQ, ואז אות קריאה + החלפה, ואז TU ורישום. S&amp;P: אות הקריאה שלי, ואז החלפה, ואז TU ורישום. Chat: כמו «שלח הודעה», שולח את תיבת ה-Tx כש-PTT כבוי או מסיים את התור כש-PTT מופעל.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4152"/>
@@ -7641,23 +7691,23 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4190"/>
         <source>Serial number of QSO for contest exchange.</source>
-        <translation type="unfinished"></translation>
+        <translation>המספר הסידורי של ה-QSO עבור החלפת התחרות.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4214"/>
         <source>Transmit state. Rx: receiving. Tx: sending text. Diddle: PTT on, nothing to send. Tx → Rx: finishing what is queued, then back to receive. F9 turns PTT on and off; Esc stops immediately and clears the message.</source>
-        <translation type="unfinished"></translation>
+        <translation>מצב השידור. Rx: קולט. Tx: שולח טקסט. Diddle: PTT מופעל, אין מה לשלוח. Tx → Rx: מסיים את מה שבתור, ואז חוזר לקליטה. F9 מפעיל ומכבה את ה-PTT; Esc עוצר מיד ומנקה את ההודעה.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4227"/>
         <source>Send and clear the message. Press Enter in the field.</source>
-        <translation type="unfinished"></translation>
+        <translation>שלח ונקה את ההודעה. לחץ Enter בשדה.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4230"/>
         <location filename="../widgets/mainwindow_jtty.cpp" line="871"/>
         <source>Send message</source>
-        <translation type="unfinished"></translation>
+        <translation>שלח הודעה</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4240"/>
@@ -7667,92 +7717,92 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4261"/>
         <source>Call next </source>
-        <translation type="unfinished"></translation>
+        <translation>הקריאה הבאה </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4280"/>
         <source>Ctrl+K sends now (one-shot). Alt+J starts a live session that keeps sending as you type, until Alt+K signs off. Ctrl+Shift+K clears the box. Ctrl+H inserts a chat opener.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+K שולח עכשיו (חד-פעמי). Alt+J מתחיל הפעלה חיה שממשיכה לשלוח תוך כדי הקלדה, עד ש-Alt+K מסיים. Ctrl+Shift+K מנקה את התיבה. Ctrl+H מוסיף פתיח לשיחה.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4287"/>
         <source>Serial Number </source>
-        <translation type="unfinished"></translation>
+        <translation>מספר סידורי </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4303"/>
         <source>Callsign to be worked next, sent by %Q. Ctrl+double-click a callsign in a decode pane to fill it. A macro with both %Q and %L (Run F6, TU NOW) logs the current QSO and makes this the new call.</source>
-        <translation type="unfinished"></translation>
+        <translation>אות הקריאה שיעבדו איתו בהמשך, נשלח על ידי %Q. Ctrl+לחיצה כפולה על אות קריאה בחלונית פענוח ממלאת אותו. מאקרו עם %Q וגם %L (Run F6, TU NOW) רושם את ה-QSO הנוכחי והופך אותו לקריאה החדשה.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4468"/>
         <source>Percentage of minute sequences devoted to transmitting.</source>
-        <translation type="unfinished"></translation>
+        <translation>אחוז רצפי הדקות המוקדשים לשידור.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4483"/>
         <source>Tx Pct </source>
-        <translation type="unfinished"></translation>
+        <translation>אחוז Tx </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4512"/>
         <source>Band Hopping</source>
-        <translation type="unfinished"></translation>
+        <translation>דילוג בין פסים</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4521"/>
         <source>Choose bands and times of day for band-hopping.</source>
-        <translation type="unfinished"></translation>
+        <translation>בחר פסים ושעות ביום לדילוג בין פסים.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4524"/>
         <source>Schedule ...</source>
-        <translation type="unfinished"></translation>
+        <translation>לוח זמנים ...</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4542"/>
         <source>Upload decoded messages to WSPRnet.org.</source>
-        <translation type="unfinished"></translation>
+        <translation>העלה הודעות מפוענחות ל-WSPRnet.org.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4551"/>
         <source>Upload spots</source>
-        <translation type="unfinished"></translation>
+        <translation>העלה דיווחים</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4560"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;6 digit locators cause 2 different messages to be sent, the second contains the full locator but only a hashed callsign, other stations must have decoded the first once before they can decode your call in the second. Check this option to only send 4 digit locators if it will avoid the two message protocol.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;לוקטורים בני 6 תווים גורמים לשליחת 2 הודעות שונות; השנייה מכילה את הלוקטור המלא אך רק אות קריאה מגובב (hash), ותחנות אחרות חייבות לפענח את הראשונה פעם אחת לפני שיוכלו לפענח את אות הקריאה שלך בשנייה. סמן אפשרות זו כדי לשלוח רק לוקטורים בני 4 תווים אם זה ימנע את פרוטוקול שתי ההודעות.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4563"/>
         <source>6 digit locators cause 2 different messages to be sent, the second contains the full locator but only a hashed callsign, other stations must have decoded the first once before they can decode your call in the second. Check this option to only send 4 digit locators if it will avoid the two message protocol.</source>
-        <translation type="unfinished"></translation>
+        <translation>לוקטורים בני 6 תווים גורמים לשליחת 2 הודעות שונות; השנייה מכילה את הלוקטור המלא אך רק אות קריאה מגובב (hash), ותחנות אחרות חייבות לפענח את הראשונה פעם אחת לפני שיוכלו לפענח את אות הקריאה שלך בשנייה. סמן אפשרות זו כדי לשלוח רק לוקטורים בני 4 תווים אם זה ימנע את פרוטוקול שתי ההודעות.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4566"/>
         <source>Prefer Type 1 messages</source>
-        <translation type="unfinished"></translation>
+        <translation>העדף הודעות מסוג 1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4576"/>
         <source>No own call decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>אין פענוחים של אות הקריאה שלי</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4585"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Transmit during the next sequence.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;שדר ברצף הבא.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4599"/>
         <source>Tx Next</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx הבא</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4626"/>
         <source>Set Tx power in dBm (dB above 1 mW) as part of your WSPR message.</source>
-        <translation type="unfinished"></translation>
+        <translation>קבע את הספק ה-Tx ב-dBm (dB מעל 1 mW) כחלק מהודעת ה-WSPR שלך.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4725"/>
@@ -7773,53 +7823,53 @@ Double-click to reset to the standard 73 message</source>
         <location filename="../widgets/mainwindow_jtty.cpp" line="90"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10579"/>
         <source>Message</source>
-        <translation type="unfinished"></translation>
+        <translation>הודעה</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4753"/>
         <source>Spacing  </source>
-        <translation type="unfinished"></translation>
+        <translation>מרווח  </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4772"/>
         <source>Fixed Tone</source>
-        <translation type="unfinished"></translation>
+        <translation>טון קבוע</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4791"/>
         <source>K1JT</source>
-        <translation type="unfinished"></translation>
+        <translation>K1JT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4816"/>
         <source>CW</source>
-        <translation type="unfinished"></translation>
+        <translation>CW</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4869"/>
         <location filename="../widgets/mainwindow.cpp" line="13125"/>
         <source>USB dial frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>תדר החוגה USB</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4881"/>
         <source>14.078 000</source>
-        <translation type="unfinished"></translation>
+        <translation>14.078 000</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4924"/>
         <source>Toggle FT8 hound mode On/Off.&lt;br&gt;Right-click to activate or deactivate SuperFox mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>הפעל/כבה מצב Hound של FT8.&lt;br&gt;לחיצה ימנית מפעילה או מכבה את מצב SuperFox.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4927"/>
         <source>H</source>
-        <translation type="unfinished"></translation>
+        <translation>H</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4952"/>
         <source>Switch to FT8 mode.&lt;br&gt;Right-click to toggle last used contest mode On/Off.</source>
-        <translation type="unfinished"></translation>
+        <translation>עבור למצב FT8.&lt;br&gt;לחיצה ימנית מפעילה/מכבה את מצב התחרות האחרון שהיה בשימוש.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4955"/>
@@ -7830,7 +7880,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4974"/>
         <source>Switch to FT4 mode</source>
-        <translation type="unfinished"></translation>
+        <translation>עבור למצב FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4977"/>
@@ -7841,17 +7891,17 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4999"/>
         <source>Switch to MSK144 mode</source>
-        <translation type="unfinished"></translation>
+        <translation>עבור למצב MSK144</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5002"/>
         <source>MSK</source>
-        <translation type="unfinished"></translation>
+        <translation>MSK</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5024"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to Q65 mode.&lt;br&gt; Ctrl+right-click to switch to Q65 Pileup mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;עבור למצב Q65.&lt;br&gt; Ctrl+לחיצה ימנית עוברת למצב Q65 Pileup.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5027"/>
@@ -7862,7 +7912,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5049"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to JT65 mode. &lt;br&gt;Right-click to switch to JT9 mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;עבור למצב JT65. &lt;br&gt;לחיצה ימנית עוברת למצב JT9.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5052"/>
@@ -7873,7 +7923,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5065"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to Echo mode&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;עבור למצב Echo&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5068"/>
@@ -7884,57 +7934,57 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5102"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt; 2015 Jun 17 &lt;/p&gt;&lt;p align=&quot;center&quot;&gt; 01:23:45 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align="center"&gt; 2015 Jun 17 &lt;/p&gt;&lt;p align="center"&gt; 01:23:45 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5147"/>
         <source>CQ messages only.</source>
-        <translation type="unfinished"></translation>
+        <translation>הודעות CQ בלבד.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5150"/>
         <source>CQ only</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ בלבד</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5157"/>
         <source>Bypass Filters toggled via Settings or the Filters menu.</source>
-        <translation type="unfinished"></translation>
+        <translation>עקיפת המסננים הופעלה/כובתה דרך ההגדרות או תפריט המסננים.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5160"/>
         <source>BP</source>
-        <translation type="unfinished"></translation>
+        <translation>BP</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5205"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select operating band or enter frequency in MHz or enter kHz increment followed by k.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;בחר פס עבודה או הזן תדר ב-MHz או הזן תוספת ב-kHz ואחריה k.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5208"/>
         <source>Frequency entry</source>
-        <translation type="unfinished"></translation>
+        <translation>הזנת תדר</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5211"/>
         <source>Select operating band or enter frequency in MHz or enter kHz increment followed by k.</source>
-        <translation type="unfinished"></translation>
+        <translation>בחר פס עבודה, או הזן תדר ב-MHz, או הזן צעד ב-kHz ואחריו k.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5233"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Orange or red indicates that rig control needs recovery. Click to retry rig control and restore the requested frequency. S implies split mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;כתום או אדום מציין שבקרת הרדיו זקוקה לשחזור. לחץ כדי לנסות שוב את בקרת הרדיו ולשחזר את התדר המבוקש. S מציין מצב split.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5236"/>
         <source>Orange or red indicates that rig control needs recovery. Click to retry rig control and restore the requested frequency. S implies split mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>כתום או אדום מציין ששליטת המכשיר צריכה שחזור. לחץ כדי לנסות שוב את שליטת המכשיר ולשחזר את התדר המבוקש. S מציין מצב split.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5265"/>
         <source>?</source>
-        <translation type="unfinished"></translation>
+        <translation>?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5292"/>
@@ -8045,7 +8095,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5582"/>
         <source>Ctrl+O</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+O</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5587"/>
@@ -8055,7 +8105,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5590"/>
         <source>Ctrl+X</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+X</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5595"/>
@@ -8065,7 +8115,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5598"/>
         <source>Alt+X</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+X</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5603"/>
@@ -8211,7 +8261,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5820"/>
         <source>EME Echo mode</source>
-        <translation type="unfinished"></translation>
+        <translation>מצב EME Echo</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5828"/>
@@ -8231,7 +8281,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5841"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Download sample audio files demonstrating the various modes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;הורד קובצי שמע לדוגמה המדגימים את המצבים השונים.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5849"/>
@@ -8337,7 +8387,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5987"/>
         <source>Cabrillo log for the ARRL EME contest from the ADIF log (or several logs, merged): the QSOs on the chosen days, with both grid squares on every line</source>
-        <translation type="unfinished"></translation>
+        <translation>יומן Cabrillo לתחרות ARRL EME מתוך יומן ה-ADIF (או כמה יומנים, ממוזגים): ה-QSO בימים שנבחרו, עם שני הלוקטורים בכל שורה</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5992"/>
@@ -8372,7 +8422,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6045"/>
         <source>Hide lower panel controls to maximize deocde windows</source>
-        <translation type="unfinished"></translation>
+        <translation>הסתר את פקדי החלונית התחתונה כדי להגדיל את חלונות הפענוח</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6050"/>
@@ -8457,7 +8507,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6170"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How to deal with rig control errors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;כיצד לטפל בשגיאות בקרת רדיו.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6175"/>
@@ -8732,7 +8782,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6718"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hide AP information&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;הסתר מידע AP&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6726"/>
@@ -8797,7 +8847,57 @@ Double-click to reset to the standard 73 message</source>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Z    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Clear hung decoder status&lt;/td&gt;&lt;/tr&gt;
 
 &lt;/table&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;table cellspacing=1&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Esc      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;עצור Tx, בטל QSO, נקה את תור הקריאה הבאה&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F1       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;מדריך למשתמש מקוון (Alt: שדר Tx6)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;הודעת זכויות יוצרים&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;אודות WSJT-X&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F2       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;פתח את חלון ההגדרות (Alt: שדר Tx2)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F3       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;הצג קיצורי מקלדת (Alt: שדר Tx3)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F4       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;נקה DX Call, DX Grid, הודעות Tx 1-4 (Alt: שדר Tx4)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+F4   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;יציאה מהתוכנה&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F5       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;הצג פקודות עכבר מיוחדות (Alt: שדר Tx5)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F6       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;פתח את הקובץ הבא בתיקייה (Alt: החלף מצב תגובה ל-CQ)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F6 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;פענח את כל הקבצים הנותרים בתיקייה&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F7       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;הצג את חלון ממוצע הודעות&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F11      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;הורד את תדר ה-Rx ב-1 Hz&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F11 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;הורד תדרי Rx ו-Tx זהים ב-1 Hz&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F11 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;הורד את תדר ה-Tx ב-60 Hz (FT8) או ב-90 Hz (FT4)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+F11 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;הורד את תדר החוגה ב-1000 Hz&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F12      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;העלה את תדר ה-Rx ב-1 Hz&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F12 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;העלה תדרי Rx ו-Tx זהים ב-1 Hz&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F12 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;העלה את תדר ה-Tx ב-60 Hz (FT8) או ב-90 Hz (FT4)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+F12 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;העלה את תדר החוגה ב-1000 Hz&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+1-6  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;קבע את השידור הנוכחי למספר זה בלשונית 1&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctl+1-6  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;קבע את השידור הבא למספר זה בלשונית 1&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+A    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;נקה את התחנות הפעילות עבור QMAP&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+B    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;החלף את מצב "Best S+P"&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+C    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;החלף מצב תגובה ל-CQ&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+D    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;פענח שוב בתדר ה-QSO&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+D  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;פענוח מלא (שני החלונות)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+E   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;הפעל TX זוגי/ראשון&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+E  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;כבה TX זוגי/ראשון&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+E    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;נקה&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;ערוך את תיבת ההודעה החופשית&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+G    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;הפק הודעות סטנדרטיות&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+H    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;עצור Tx&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+I   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;הוסף את ה-Dx Call לרשימת ההתעלמות&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+L   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;חפש את אות הקריאה במסד הנתונים, הפק הודעות סטנדרטיות&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+M    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;מוניטור&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;החלף "אפשר Tx"&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+O   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;פתח קובץ .wav&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+O    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;החלף מפעיל&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Q    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;פתח את חלון "רשום QSO"&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+R   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;קבע את הודעת Tx4 ל-RRR (לא ב-FT4)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+R    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;קבע את הודעת Tx4 ל-RR73&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+R  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;רענן את חלון התחנות הפעילות&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+S    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;עצור את הניטור&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+T    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;החלף את מצב הכוונון&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+X       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;פתח את הקובץ הבא בתיקייה&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+x &lt;/b&gt;&lt;/td&gt;&lt;td&gt;פענח את כל הקבצים הנותרים בתיקייה&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Z    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;נקה מצב מפענח תקוע&lt;/td&gt;&lt;/tr&gt;
+
+&lt;/table&gt;</translation>
     </message>
     <message>
         <location filename="../HelpText.cpp" line="69"/>
@@ -8913,7 +9013,118 @@ Double-click to reset to the standard 73 message</source>
     &lt;/td&gt;
   &lt;/tr&gt;
 &lt;/table&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;table cellpadding=5&gt;
+  &lt;tr&gt;
+    &lt;th align="right"&gt;לחיצה על&lt;/th&gt;
+    &lt;th align="left"&gt;פעולה&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;מפל:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;לחיצה&lt;/b&gt; קובעת את תדר ה-Rx.&lt;br/&gt;
+        &lt;b&gt;לחיצה ימנית&lt;/b&gt; קובעת את תדר ה-Tx.&lt;br/&gt;
+        &lt;b&gt;לחיצה ימנית כפולה&lt;/b&gt; קובעת את תדרי ה-Rx וה-Tx.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;טקסט מפוענח:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;לחיצה כפולה&lt;/b&gt; מעתיקה את אות הקריאה השני ל-Dx Call, את הלוקטור ל-Dx Grid, משנה את תדר ה-Rx&lt;br/&gt;
+        וה-Tx לתדר האות שפוענח, ומפיקה הודעות סטנדרטיות.&lt;br/&gt;
+        החזק את &lt;b&gt;Alt&lt;/b&gt; כדי למנוע הפעלת Tx ב&lt;b&gt;לחיצה כפולה&lt;/b&gt;.&lt;br/&gt;
+        אם &lt;b&gt;החזק תדר Tx&lt;/b&gt; מסומן או שאות הקריאה הראשון בהודעה הוא&lt;br/&gt;
+        אות הקריאה שלך, תדר ה-Tx אינו משתנה אלא אם מחזיקים את &lt;b&gt;Ctrl&lt;/b&gt;.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;תדר החוגה:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;סובב את גלגלת העכבר&lt;/b&gt; כדי לשנות את ערכי ה-kHz, או:&lt;br/&gt;
+        &lt;b&gt;לחיצה ימנית&lt;/b&gt; מעלה את התדר ב-1 kHz.&lt;br/&gt;
+        &lt;b&gt;לחיצה שמאלית&lt;/b&gt; מורידה את התדר ב-1 kHz.&lt;br/&gt;
+        סמן העכבר חייב להיות מעל מחוון תדר החוגה.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;כפתור H:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;לחיצה&lt;/b&gt; מפעילה/מכבה את מצב FT8 Hound.&lt;br/&gt;
+        &lt;b&gt;לחיצה ימנית&lt;/b&gt; מפעילה או מבטלת את מצב SuperFox.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;כפתור FT8:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;לחיצה&lt;/b&gt; עוברת למצב FT8 Hound.&lt;br/&gt;
+        &lt;b&gt;לחיצה ימנית&lt;/b&gt; מפעילה/מכבה את הפעילות המיוחדת האחרונה שבשימוש.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;כפתור Q65:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;לחיצה&lt;/b&gt; עוברת למצב Q65.&lt;br/&gt;
+        &lt;b&gt;%1+לחיצה ימנית&lt;/b&gt; עוברת למצב Q65 Pileup.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;כפתור JT65:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;לחיצה&lt;/b&gt; עוברת למצב JT65.&lt;br/&gt;
+        &lt;b&gt;לחיצה ימנית&lt;/b&gt; עוברת למצב JT9.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;כפתור Tx5:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;לחיצה ימנית&lt;/b&gt; שומרת את הטקסט החופשי של Tx5.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;Tx זוגי/ראשון:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;לחיצה ימנית&lt;/b&gt; מאפשרת/משביתה את תיבת הסימון.&lt;br/&gt;
+        מצבי Fox ו-Hound נועלים את הרצף הנדרש.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;כפתור אפשר Tx:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;לחיצה&lt;/b&gt; מפעילה/מכבה את מצב Auto-Tx.&lt;br/&gt;
+        &lt;b&gt;לחיצה ימנית&lt;/b&gt; מפעילה/מכבה את Wait &amp; Pounce לאחר בחירת&lt;br/&gt;
+        מצב תגובה ל-CQ כלשהו מלבד CQ: None.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;כפתור נקה:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;לחיצה&lt;/b&gt; מנקה את חלון תדר Rx.&lt;br/&gt;
+        &lt;b&gt;לחיצה כפולה&lt;/b&gt; מנקה את חלונות תדר Rx ופעילות בפס.&lt;br/&gt;
+        אם &lt;b&gt;התנהגות חלופית של כפתור נקה&lt;/b&gt; מסומן:&lt;br/&gt;
+        &lt;b&gt;לחיצה&lt;/b&gt; מנקה את חלון פעילות בפס.&lt;br/&gt;
+        &lt;b&gt;לחיצה ימנית&lt;/b&gt; מנקה את חלון תדר Rx.&lt;br/&gt;
+        &lt;b&gt;לחיצה כפולה&lt;/b&gt; מנקה את חלונות תדר Rx ופעילות בפס.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;כפתור DX Call:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;לחיצה&lt;/b&gt; מפעילה/מכבה את Wait &amp; Call.&lt;br/&gt;
+        &lt;b&gt;לחיצה ימנית&lt;/b&gt; מנקה את Dx Call, את Dx Grid ואת ההודעות הסטנדרטיות.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;כפתור חיפוש:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;לחיצה&lt;/b&gt; מחפשת את אות הקריאה במסד הנתונים.&lt;br/&gt;
+        &lt;b&gt;לחיצה ימנית&lt;/b&gt; מחפשת את ה-Dx Call ב-qrz.com.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;כפתור הוסף:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;לחיצה&lt;/b&gt; מוסיפה את אות הקריאה והלוקטור למסד הנתונים.&lt;br/&gt;
+        &lt;b&gt;לחיצה ימנית&lt;/b&gt; מחפשת את ה-Dx Call ב-hamqth.com.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;כפתור התעלם:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;לחיצה&lt;/b&gt; מוסיפה את אות הקריאה לרשימת ההתעלמות.&lt;br/&gt;
+       &lt;b&gt;לחיצה ימנית&lt;/b&gt; מחפשת את ה-Dx Call ב-qrzcq.com.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+  &lt;td align="right"&gt;כפתורי פסים:&lt;/td&gt;
+  &lt;td&gt;&lt;b&gt;לחיצה&lt;/b&gt; מחליפה בין תדרי ברירת המחדל של פס / מצב.&lt;br/&gt;
+      &lt;b&gt;לחיצה ימנית&lt;/b&gt; מחליפה לתדרי FT8 DXpedition.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</translation>
     </message>
     <message>
         <location filename="../HelpText.cpp" line="185"/>
@@ -8944,22 +9155,48 @@ Double-click to reset to the standard 73 message</source>
  ZL    ZL7   ZL8   ZL9   ZP    ZS    ZS8   KC4   E5   
 
 Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
-        <translation type="unfinished"></translation>
+        <translation>קידומות מסוג 1:
+
+ 1A    1S    3A    3B6   3B8   3B9   3C    3C0   3D2   3D2C  3D2R  3DA   3V    3W    3X   
+ 3Y    3YB   3YP   4J    4L    4S    4U1I  4U1U  4W    4X    5A    5B    5H    5N    5R   
+ 5T    5U    5V    5W    5X    5Z    6W    6Y    7O    7P    7Q    7X    8P    8Q    8R   
+ 9A    9G    9H    9J    9K    9L    9M2   9M6   9N    9Q    9U    9V    9X    9Y    A2   
+ A3    A4    A5    A6    A7    A9    AP    BS7   BV    BV9   BY    C2    C3    C5    C6   
+ C9    CE    CE0X  CE0Y  CE0Z  CE9   CM    CN    CP    CT    CT3   CU    CX    CY0   CY9  
+ D2    D4    D6    DL    DU    E3    E4    EA    EA6   EA8   EA9   EI    EK    EL    EP   
+ ER    ES    ET    EU    EX    EY    EZ    F     FG    FH    FJ    FK    FKC   FM    FO   
+ FOA   FOC   FOM   FP    FR    FRG   FRJ   FRT   FT5W  FT5X  FT5Z  FW    FY    M     MD   
+ MI    MJ    MM    MU    MW    H4    H40   HA    HB    HB0   HC    HC8   HH    HI    HK   
+ HK0A  HK0M  HL    HM    HP    HR    HS    HV    HZ    I     IS    IS0   J2    J3    J5   
+ J6    J7    J8    JA    JDM   JDO   JT    JW    JX    JY    K     KG4   KH0   KH1   KH2  
+ KH3   KH4   KH5   KH5K  KH6   KH7   KH8   KH9   KL    KP1   KP2   KP4   KP5   LA    LU   
+ LX    LY    LZ    OA    OD    OE    OH    OH0   OJ0   OK    OM    ON    OX    OY    OZ   
+ P2    P4    PA    PJ2   PJ7   PY    PY0F  PT0S  PY0T  PZ    R1F   R1M   S0    S2    S5   
+ S7    S9    SM    SP    ST    SU    SV    SVA   SV5   SV9   T2    T30   T31   T32   T33  
+ T5    T7    T8    T9    TA    TF    TG    TI    TI9   TJ    TK    TL    TN    TR    TT   
+ TU    TY    TZ    UA    UA2   UA9   UK    UN    UR    V2    V3    V4    V5    V6    V7   
+ V8    VE    VK    VK0H  VK0M  VK9C  VK9L  VK9M  VK9N  VK9W  VK9X  VP2E  VP2M  VP2V  VP5  
+ VP6   VP6D  VP8   VP8G  VP8H  VP8O  VP8S  VP9   VQ9   VR    VU    VU4   VU7   XE    XF4  
+ XT    XU    XW    XX9   XZ    YA    YB    YI    YJ    YK    YL    YN    YO    YS    YU   
+ YV    YV0   Z2    Z3    ZA    ZB    ZC4   ZD7   ZD8   ZD9   ZF    ZK1N  ZK1S  ZK2   ZK3  
+ ZL    ZL7   ZL8   ZL9   ZP    ZS    ZS8   KC4   E5   
+
+סיומות מסוג 1:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
     </message>
     <message>
         <location filename="../widgets/SpecOpLabel.cpp" line="10"/>
         <source>Super Fox</source>
-        <translation type="unfinished"></translation>
+        <translation>Super Fox</translation>
     </message>
     <message>
         <location filename="../widgets/SpecOpLabel.cpp" line="14"/>
         <source>Super Hound</source>
-        <translation type="unfinished"></translation>
+        <translation>Super Hound</translation>
     </message>
     <message>
         <location filename="../widgets/SpecOpLabel.cpp" line="15"/>
         <source>Hound</source>
-        <translation type="unfinished"></translation>
+        <translation>Hound</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="604"/>
@@ -8967,7 +9204,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5451"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5472"/>
         <source>Rig Control Error</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאת שליטה במכשיר</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="718"/>
@@ -8981,22 +9218,22 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="764"/>
         <source>Ctrl+K sends now (one-shot). Alt+J starts a live session that keeps sending as you type, until Alt+K signs off. Ctrl+Shift+K clears the box. Ctrl+H inserts a chat opener. Ctrl+Up and Ctrl+Down recall earlier overs. Ctrl+= and Ctrl+- change the JTTY font size; Ctrl+0 restores it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+K שולח עכשיו (חד-פעמי). Alt+J מתחיל הפעלה חיה שממשיכה לשלוח תוך כדי הקלדה, עד ש-Alt+K מסיים. Ctrl+Shift+K מנקה את התיבה. Ctrl+H מוסיף פתיח לשיחה. Ctrl+Up ו-Ctrl+Down מחזירים תורות קודמים. Ctrl+= ו-Ctrl+- משנים את גודל הגופן של JTTY; Ctrl+0 משחזר אותו.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="768"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to Q65 mode.&lt;br&gt; Cmd+right-click to switch to Q65 Pileup mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;עבור למצב Q65.&lt;br&gt; Cmd+לחיצה ימנית עוברת למצב Q65 Pileup.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="879"/>
         <source>Do you want to reconfigure the radio interface?</source>
-        <translation type="unfinished"></translation>
+        <translation>האם ברצונך להגדיר מחדש את ממשק הרדיו?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1055"/>
         <source>Audio lost: the last period arrived late and was not decoded (%1% received). Causes: sound card or USB, PC too busy, or a mode/period change</source>
-        <translation type="unfinished"></translation>
+        <translation>השמע אבד: התקופה האחרונה הגיעה באיחור ולא פוענחה (%1% התקבל). סיבות: כרטיס הקול או USB, מחשב עמוס מדי, או שינוי מצב/תקופה</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1290"/>
@@ -9011,23 +9248,23 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1383"/>
         <source>Error Loading LotW Users Data</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאה בטעינת נתוני משתמשי LotW</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1524"/>
         <location filename="../widgets/mainwindow.cpp" line="2885"/>
         <source>Error Writing WAV File</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאה בכתיבת קובץ WAV</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1669"/>
         <source>Enumerating audio devices</source>
-        <translation type="unfinished"></translation>
+        <translation>מונה התקני שמע</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1702"/>
         <source>Configurations...</source>
-        <translation type="unfinished"></translation>
+        <translation>תצורות...</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1704"/>
@@ -9081,37 +9318,37 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1852"/>
         <source>CQ: None</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ: None</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1853"/>
         <source>CQ: First</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ: First</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1854"/>
         <source>CQ: Max Dist</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ: Max Dist</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1855"/>
         <source>CQ: Max dB</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ: Max dB</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1856"/>
         <source>CQ: Min dB</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ: Min dB</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1927"/>
         <source>Error removing &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאה בהסרת "%1"</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1928"/>
         <source>Click OK to retry</source>
-        <translation type="unfinished"></translation>
+        <translation>לחץ אישור כדי לנסות שוב</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2165"/>
@@ -9126,7 +9363,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
         <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation type="unfinished"></translation>
+        <translation>מסתיר אותות קריאה שלא העלו ל-LoTW במספר הימים שהוגדר (הגדרות › צבעים). תחנות הקוראות לך תמיד נשארות גלויות.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2201"/>
@@ -9146,7 +9383,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2205"/>
         <source>FT8/FT4: hides CQ FD/RU/TEST and contest exchanges (RST 5x9, Field Day class). Messages with your callsign always stay visible.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8/FT4: מסתיר CQ FD/RU/TEST והחלפות תחרות (RST 5x9, קטגוריית Field Day). הודעות עם אות הקריאה שלך תמיד נשארות גלויות.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2207"/>
@@ -9181,7 +9418,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2237"/>
         <source>Measures how long each decode takes: if the PC cannot finish in time it lowers sensitivity, cycles or depth by itself, and raises them again when there is headroom. Your settings are not changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>מודד כמה זמן לוקח כל פענוח: אם המחשב לא מסיים בזמן, הוא מוריד בעצמו את הרגישות, המחזורים או העומק, ומעלה אותם שוב כשיש מרווח. ההגדרות שלך אינן משתנות.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2242"/>
@@ -9201,7 +9438,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2251"/>
         <source>As in JTDX (AGCc): evens out the start and end of the FT8 period when the radio&apos;s AGC lowered them (strong signals, end of your own transmission). Leave it off if the radio&apos;s AGC is off.</source>
-        <translation type="unfinished"></translation>
+        <translation>כמו ב-JTDX (AGCc): מאזן את תחילת וסוף תקופת ה-FT8 כאשר ה-AGC של הרדיו הנמיך אותם (אותות חזקים, סוף השידור שלך). השאר כבוי אם ה-AGC של הרדיו כבוי.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2262"/>
@@ -9211,7 +9448,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2264"/>
         <source>Fewer FT8 candidates per pass, chosen by sync strength and distance from DT 0. On 40 test periods: 40% = 13% less time for 0.2% fewer decodes; 25% = 26% less time for 0.9% fewer.</source>
-        <translation type="unfinished"></translation>
+        <translation>פחות מועמדי FT8 בכל מעבר, שנבחרים לפי עוצמת הסנכרון והמרחק מ-DT 0. ב-40 תקופות בדיקה: 40% = 13% פחות זמן תמורת 0.2% פחות פענוחים; 25% = 26% פחות זמן תמורת 0.9% פחות.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2268"/>
@@ -9231,7 +9468,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2299"/>
         <source>For decoded callsigns that are missing from CALL3.TXT or have only a 4-character locator, asks the public G7VRD API for the 6-character locator (at most 40 per minute, once a day per callsign) and writes it to CALL3.TXT.</source>
-        <translation type="unfinished"></translation>
+        <translation>עבור אותות קריאה מפוענחים שחסרים ב-CALL3.TXT או שיש להם רק לוקטור בן 4 תווים, שואל את ה-API הציבורי של G7VRD על הלוקטור בן 6 התווים (לכל היותר 40 בדקה, פעם ביום לכל אות קריאה) וכותב אותו ל-CALL3.TXT.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2308"/>
@@ -9327,29 +9564,29 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
         <location filename="../widgets/mainwindow.cpp" line="2745"/>
         <location filename="../widgets/mainwindow.cpp" line="2747"/>
         <source> Hz</source>
-        <translation type="unfinished"></translation>
+        <translation> Hz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2751"/>
         <source> s</source>
-        <translation type="unfinished"></translation>
+        <translation> s</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2886"/>
         <source>%1.wav: invalid sample count %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1.wav: מספר דגימות לא תקין %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2964"/>
         <location filename="../widgets/mainwindow_modes.cpp" line="860"/>
         <source>Improper mode</source>
-        <translation type="unfinished"></translation>
+        <translation>מצב לא מתאים</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="3432"/>
         <location filename="../widgets/mainwindow.cpp" line="17524"/>
         <source>File Open Error</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאה בפתיחת קובץ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="3433"/>
@@ -9358,12 +9595,12 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
         <location filename="../widgets/mainwindow.cpp" line="17525"/>
         <location filename="../widgets/mainwindow.cpp" line="17733"/>
         <source>Cannot open &quot;%1&quot; for append: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן לפתוח את "%1" להוספה: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="3684"/>
         <source>Error saving c2 file</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאה בשמירת קובץ c2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="4546"/>
@@ -9374,70 +9611,70 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
         <location filename="../widgets/mainwindow.cpp" line="4701"/>
         <location filename="../widgets/mainwindow.cpp" line="5353"/>
         <source>Single-Period Decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>פענוחים של תקופה יחידה</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="4701"/>
         <location filename="../widgets/mainwindow.cpp" line="5353"/>
         <source>Average Decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>פענוחים ממוצעים</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5055"/>
         <source>Change Operator</source>
-        <translation type="unfinished"></translation>
+        <translation>החלף מפעיל</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5055"/>
         <source>New operator:</source>
-        <translation type="unfinished"></translation>
+        <translation>מפעיל חדש:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5304"/>
         <source>Status File Error</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאת קובץ מצב</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5305"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="474"/>
         <source>Cannot open &quot;%1&quot; for writing: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן לפתוח את "%1" לכתיבה: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5356"/>
         <source>Decodes containing My Call</source>
-        <translation type="unfinished"></translation>
+        <translation>פענוחים המכילים את אות הקריאה שלי</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5654"/>
         <source>Application status</source>
-        <translation type="unfinished"></translation>
+        <translation>מצב היישום</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5655"/>
         <source>Current WSJT-X status messages and operating indicators.</source>
-        <translation type="unfinished"></translation>
+        <translation>הודעות המצב הנוכחיות של WSJT-X ומחווני הפעולה.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5657"/>
         <location filename="../LiveAudioTestController.cpp" line="1313"/>
         <source>Transmit status</source>
-        <translation type="unfinished"></translation>
+        <translation>מצב השידור</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5658"/>
         <source>Configuration</source>
-        <translation type="unfinished"></translation>
+        <translation>תצורה</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5660"/>
         <source>Decode count</source>
-        <translation type="unfinished"></translation>
+        <translation>מספר פענוחים</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5661"/>
         <source>Last transmitted message</source>
-        <translation type="unfinished"></translation>
+        <translation>ההודעה האחרונה ששודרה</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5662"/>
@@ -9452,27 +9689,27 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5664"/>
         <source>Decode progress</source>
-        <translation type="unfinished"></translation>
+        <translation>התקדמות הפענוח</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5665"/>
         <source>Progress for the current decode operation.</source>
-        <translation type="unfinished"></translation>
+        <translation>התקדמות פעולת הפענוח הנוכחית.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5666"/>
         <source>Transmit watchdog</source>
-        <translation type="unfinished"></translation>
+        <translation>Watchdog השידור</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5684"/>
         <source>TX is inhibited by an external interlock controller.</source>
-        <translation type="unfinished"></translation>
+        <translation>TX חסום על ידי בקר נעילה חיצוני.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5685"/>
         <source>TX is inhibited by %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>TX חסום על ידי %1.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5767"/>
@@ -9482,7 +9719,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5779"/>
         <source>The radio mode changed or could not be applied. Enable Tx or Tune to resume digital operation at the current dial frequency.</source>
-        <translation type="unfinished"></translation>
+        <translation>מצב הרדיו השתנה או שלא ניתן היה להחיל אותו. אפשר Tx או כוונון כדי לחדש את הפעולה הדיגיטלית בתדר החוגה הנוכחי.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5781"/>
@@ -9502,12 +9739,12 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5824"/>
         <source>The selected transmit message cannot be encoded. Enable Tx has been turned off. Edit the selected message or check station settings before trying again.</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן לקודד את הודעת השידור שנבחרה. אפשר Tx כובה. ערוך את ההודעה שנבחרה או בדוק את הגדרות התחנה לפני שתנסה שוב.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5829"/>
         <source>Tx message cannot be encoded; Enable Tx is off</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן לקודד את הודעת ה-Tx; אפשר Tx כבוי</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5898"/>
@@ -9517,12 +9754,12 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6045"/>
         <source>Invalid data in fmt.all at line %1</source>
-        <translation type="unfinished"></translation>
+        <translation>נתונים לא תקינים ב-fmt.all בשורה %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6051"/>
         <source>Good Calibration Solution</source>
-        <translation type="unfinished"></translation>
+        <translation>פתרון כיול טוב</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6052"/>
@@ -9531,58 +9768,62 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
 
 %7%L8
 %9%L10 Hz&lt;/pre&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;pre&gt;%1%L2 ±%L3 ppm
+%4%L5 ±%L6 Hz
+
+%7%L8
+%9%L10 Hz&lt;/pre&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6066"/>
         <source>Delete Calibration Measurements</source>
-        <translation type="unfinished"></translation>
+        <translation>מחק מדידות כיול</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6067"/>
         <source>The &quot;fmt.all&quot; file will be renamed as &quot;fmt.bak&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>הקובץ "fmt.all" ישנה את שמו ל-"fmt.bak"</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6576"/>
         <source>No data read from disk. Wrong file format?</source>
-        <translation type="unfinished"></translation>
+        <translation>לא נקראו נתונים מהדיסק. תבנית קובץ שגויה?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6583"/>
         <source>Confirm Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>אישור מחיקה</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6584"/>
         <source>Are you sure you want to delete all *.wav and *.c2 files in &quot;%1&quot;?</source>
-        <translation type="unfinished"></translation>
+        <translation>האם אתה בטוח שברצונך למחוק את כל קבצי ה-*.wav וה-*.c2 ב-"%1"?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6597"/>
         <source>EME Chart</source>
-        <translation type="unfinished"></translation>
+        <translation>תרשים EME</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6598"/>
         <source>Select Year</source>
-        <translation type="unfinished"></translation>
+        <translation>בחר שנה</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6636"/>
         <source>Keyboard Shortcuts</source>
-        <translation type="unfinished"></translation>
+        <translation>קיצורי מקלדת</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6649"/>
         <source>Special Mouse Commands</source>
-        <translation type="unfinished"></translation>
+        <translation>פקודות עכבר מיוחדות</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6708"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="301"/>
         <source>Decoder is starting; decode request skipped.</source>
-        <translation type="unfinished"></translation>
+        <translation>המפענח מתחיל; בקשת הפענוח דולגה.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6725"/>
@@ -9600,17 +9841,17 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7155"/>
         <source>FT8 input completion was rejected: automated=%1 awaiting=%2 frames=%3.</source>
-        <translation type="unfinished"></translation>
+        <translation>השלמת קלט ה-FT8 נדחתה: automated=%1 awaiting=%2 frames=%3.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7165"/>
         <source>Unable to flush the final FT8 audio block.</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן לרוקן את גוש השמע האחרון של FT8.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7176"/>
         <source>FT8 input completed with %1 of %2 samples in the decode buffer.</source>
-        <translation type="unfinished"></translation>
+        <translation>קלט ה-FT8 הושלם עם %1 מתוך %2 דגימות במאגר הפענוח.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7199"/>
@@ -9687,7 +9928,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
         <location filename="../widgets/mainwindow.cpp" line="7555"/>
         <location filename="../widgets/mainwindow.cpp" line="7569"/>
         <source>Decoder Error</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאת מפענח</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7523"/>
@@ -9716,17 +9957,17 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7556"/>
         <source>The decoder subprocess exited unexpectedly.</source>
-        <translation type="unfinished"></translation>
+        <translation>תהליך המשנה של המפענח הסתיים באופן בלתי צפוי.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7561"/>
         <source>jt9 exited unexpectedly with code %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>jt9 הסתיים באופן בלתי צפוי עם קוד %1.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7570"/>
         <source>The decoder subprocess could not be stopped.</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן היה לעצור את תהליך המשנה של המפענח.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7691"/>
@@ -9736,34 +9977,34 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7742"/>
         <source>FT8 decoding is running behind; early passes are temporarily reduced.</source>
-        <translation type="unfinished"></translation>
+        <translation>פענוח ה-FT8 מפגר; המעברים המוקדמים מצומצמים זמנית.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7759"/>
         <source>FT8 decoding caught up; configured early passes restored.</source>
-        <translation type="unfinished"></translation>
+        <translation>פענוח ה-FT8 השלים את הפיגור; המעברים המוקדמים שהוגדרו שוחזרו.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="8276"/>
         <source>No more files to open.</source>
-        <translation type="unfinished"></translation>
+        <translation>אין עוד קבצים לפתיחה.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9273"/>
         <location filename="../widgets/mainwindow.cpp" line="16378"/>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="141"/>
         <source>PSK Reporter spot queue full; oldest spot dropped</source>
-        <translation type="unfinished"></translation>
+        <translation>תור הדיווחים של PSK Reporter מלא; הדיווח הישן ביותר הושמט</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9396"/>
         <source>Please choose another Tx frequency. WSJT-X will not knowingly transmit another mode in the WSPR sub-band on 30m.</source>
-        <translation type="unfinished"></translation>
+        <translation>בחר תדר Tx אחר. WSJT-X לא ישדר ביודעין מצב אחר בתת-הפס של WSPR ב-30m.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9400"/>
         <source>WSPR Guard Band</source>
-        <translation type="unfinished"></translation>
+        <translation>פס מגן של WSPR</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9414"/>
@@ -9771,24 +10012,29 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
 Must be 3Khz away from %1.
 WSJT-X will not operate in Fox mode
 overlapping the standard FT8 sub-bands.</source>
-        <translation type="unfinished"></translation>
+        <translation>בחר תדר חוגה אחר.
+חייב להיות במרחק 3Khz מ-%1.
+WSJT-X לא יפעל במצב Fox
+בחפיפה לתת-הפסים הרגילים של FT8.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9419"/>
         <source>Please choose another dial frequency.
 WSJT-X will not operate in Fox mode
 overlapping the WSPR sub-bands.</source>
-        <translation type="unfinished"></translation>
+        <translation>בחר תדר חוגה אחר.
+WSJT-X לא יפעל במצב Fox
+בחפיפה לתת-הפסים של WSPR.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9425"/>
         <source>Fox Mode warning</source>
-        <translation type="unfinished"></translation>
+        <translation>אזהרת מצב Fox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9461"/>
         <source>Tx not started: %1 s into the period would cut the start of the message; it starts in the next Tx period</source>
-        <translation type="unfinished"></translation>
+        <translation>ה-Tx לא התחיל: %1 ש' לתוך התקופה היו קוטעים את תחילת ההודעה; הוא יתחיל בתקופת ה-Tx הבאה</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10064"/>
@@ -9810,19 +10056,19 @@ overlapping the WSPR sub-bands.</source>
         <location filename="../widgets/mainwindow.cpp" line="10425"/>
         <location filename="../LiveAudioTestController.cpp" line="1314"/>
         <source>Stopped</source>
-        <translation type="unfinished"></translation>
+        <translation>נעצר</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10430"/>
         <source>TX inhibited</source>
-        <translation type="unfinished"></translation>
+        <translation>TX חסום</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10439"/>
         <location filename="../widgets/mainwindow.cpp" line="19271"/>
         <location filename="../BestSPApplicationTestController.cpp" line="898"/>
         <source>Best S+P timed out.</source>
-        <translation type="unfinished"></translation>
+        <translation>פג הזמן של Best S+P.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10751"/>
@@ -9834,12 +10080,12 @@ overlapping the WSPR sub-bands.</source>
         <location filename="../widgets/mainwindow.cpp" line="10824"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14874"/>
         <source>Last Tx: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx אחרון: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10986"/>
         <source>Double-click: start QSOs with Tx1 (his call, my call and my locator) or directly with the report (Tx2). Tx1 cannot be skipped with compound or nonstandard callsigns.</source>
-        <translation type="unfinished"></translation>
+        <translation>לחיצה כפולה: התחל QSO עם Tx1 (אות הקריאה שלו, אות הקריאה שלי והלוקטור שלי) או ישירות עם הדוח (Tx2). לא ניתן לדלג על Tx1 עם אותות קריאה מורכבים או לא סטנדרטיים.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10988"/>
@@ -9900,14 +10146,16 @@ overlapping the WSPR sub-bands.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11270"/>
         <source>Hound: select a Fox at :00 or :30.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hound: בחר Fox ב-:00 או ב-:30.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11314"/>
         <source>A QSO between two stations with nonstandard callsigns won&apos;t work.
 
 Auto Seq would get stuck in an endless loop.</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO בין שתי תחנות עם אותות קריאה לא סטנדרטיים לא יעבוד.
+
+הרצף האוטומטי ייתקע בלולאה אינסופית.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11326"/>
@@ -9918,7 +10166,13 @@ or Tx odd/2nd, while the Tx even/1st checkbox is disabled.
 
 Click the MSK144 mode button to re-enable the Tx even/1st
 checkbox, or choose another station.</source>
-        <translation type="unfinished"></translation>
+        <translation>תחנה זו משדרת באותו חריץ זמן כמוך.
+
+אסור להתחיל QSO אם שתי התחנות הן Tx זוגי/ראשון
+או Tx אי-זוגי/שני, כאשר תיבת הסימון Tx זוגי/ראשון מושבתת.
+
+לחץ על כפתור מצב MSK144 כדי להפעיל מחדש את תיבת הסימון Tx זוגי/ראשון
+או בחר תחנה אחרת.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11375"/>
@@ -9931,17 +10185,20 @@ checkbox, or choose another station.</source>
 
 To do so, check &apos;Special operating activity&apos; and
 &apos;EU VHF Contest&apos; on the Settings | Advanced tab.</source>
-        <translation type="unfinished"></translation>
+        <translation>האם לעבור למצב תחרות EU VHF?
+
+כדי לעשות זאת, סמן 'פעילות תפעול מיוחדת' ו-
+'EU VHF Contest' בלשונית הגדרות | מתקדם.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11798"/>
         <source>Should you switch to ARRL Field Day mode?</source>
-        <translation type="unfinished"></translation>
+        <translation>האם לעבור למצב ARRL Field Day?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11800"/>
         <source>Should you switch to RTTY contest mode?</source>
-        <translation type="unfinished"></translation>
+        <translation>האם לעבור למצב תחרות RTTY?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11844"/>
@@ -9956,23 +10213,24 @@ To do so, check &apos;Special operating activity&apos; and
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11979"/>
         <source>%1 shorthand-message mode</source>
-        <translation type="unfinished"></translation>
+        <translation>מצב הודעות מקוצרות %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11980"/>
         <source>RR73 is not available in %1. Tx4 uses RRR in this mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>RR73 אינו זמין ב-%1. Tx4 משתמש ב-RRR במצב זה.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="58"/>
         <source>Wait &amp; Pounce requires a CQ response mode.
 Change CQ: None to another option.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wait &amp; Pounce דורש מצב תגובה ל-CQ.
+שנה את CQ: None לאפשרות אחרת.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12846"/>
         <source>Log file error</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאה בקובץ היומן</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12847"/>
@@ -9982,149 +10240,149 @@ Change CQ: None to another option.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13099"/>
         <source>DX call</source>
-        <translation type="unfinished"></translation>
+        <translation>DX call</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13100"/>
         <source>Callsign of station to be worked.</source>
-        <translation type="unfinished"></translation>
+        <translation>אות הקריאה של התחנה שעובדים איתה.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13101"/>
         <source>DX grid</source>
-        <translation type="unfinished"></translation>
+        <translation>DX grid</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13102"/>
         <source>Locator of station to be worked.</source>
-        <translation type="unfinished"></translation>
+        <translation>הלוקטור של התחנה שעובדים איתה.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13103"/>
         <source>Wait and Call</source>
-        <translation type="unfinished"></translation>
+        <translation>Wait and Call</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13105"/>
         <source>Lookup DX call</source>
-        <translation type="unfinished"></translation>
+        <translation>חפש DX call</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13106"/>
         <source>Add DX call</source>
-        <translation type="unfinished"></translation>
+        <translation>הוסף DX call</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13107"/>
         <source>Ignore DX call</source>
-        <translation type="unfinished"></translation>
+        <translation>התעלם מה-DX call</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13109"/>
         <source>CQ response mode</source>
-        <translation type="unfinished"></translation>
+        <translation>מצב תגובה ל-CQ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13110"/>
         <source>Selects a station automatically from replies to your pending CQ after Enable Tx is armed in the current receive period, or from CQ messages for Wait &amp; Pounce.</source>
-        <translation type="unfinished"></translation>
+        <translation>בוחר תחנה אוטומטית מתוך התשובות ל-CQ הממתין שלך אחרי שאפשר Tx נדרך בתקופת הקליטה הנוכחית, או מתוך הודעות CQ עבור Wait &amp; Pounce.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13111"/>
         <source>Transmit audio frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>תדר שמע השידור</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13112"/>
         <source>Receive audio frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>תדר שמע של הקליטה</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13113"/>
         <source>Frequency tolerance</source>
-        <translation type="unfinished"></translation>
+        <translation>סבולת תדר</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13114"/>
         <source>Signal report</source>
-        <translation type="unfinished"></translation>
+        <translation>דוח אות</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13115"/>
         <source>Transmit and receive period</source>
-        <translation type="unfinished"></translation>
+        <translation>תקופת שידור וקליטה</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13116"/>
         <source>Submode</source>
-        <translation type="unfinished"></translation>
+        <translation>תת-מצב</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13117"/>
         <source>Maximum drift</source>
-        <translation type="unfinished"></translation>
+        <translation>סחיפה מרבית</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13118"/>
         <source>Operating band</source>
-        <translation type="unfinished"></translation>
+        <translation>פס העבודה</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13119"/>
         <source>Operating band text</source>
-        <translation type="unfinished"></translation>
+        <translation>טקסט פס העבודה</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13120"/>
         <source>Transmit power attenuation</source>
-        <translation type="unfinished"></translation>
+        <translation>הנחתת הספק השידור</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13121"/>
         <source>Adjust transmit drive attenuation.</source>
-        <translation type="unfinished"></translation>
+        <translation>כוונן את ניחות עוצמת השידור.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13123"/>
         <source>Show or hide the menu bar.</source>
-        <translation type="unfinished"></translation>
+        <translation>הצג או הסתר את שורת התפריטים.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13124"/>
         <source>Rig control status</source>
-        <translation type="unfinished"></translation>
+        <translation>מצב שליטה במכשיר</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13126"/>
         <source>Hound mode</source>
-        <translation type="unfinished"></translation>
+        <translation>מצב Hound</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13127"/>
         <source>Toggle FT8 hound mode. Right-click to toggle SuperFox mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>הפעל/כבה מצב Hound של FT8. לחיצה ימנית מפעילה/מכבה את מצב SuperFox.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13129"/>
         <source>Message panel selector</source>
-        <translation type="unfinished"></translation>
+        <translation>בורר לוח ההודעות</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13130"/>
         <source>Switches between standard messages, Fox queue, and band hopping pages. Press 1, 2, or 3 while focused to select a page.</source>
-        <translation type="unfinished"></translation>
+        <translation>מחליף בין הדפים של ההודעות הרגילות, תור Fox ודילוג בין פסים. לחץ 1, 2 או 3 כשהמיקוד כאן כדי לבחור דף.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13140"/>
         <source>Standard messages</source>
-        <translation type="unfinished"></translation>
+        <translation>הודעות רגילות</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13141"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9540"/>
         <location filename="../widgets/mainwindow_houndauto.cpp" line="103"/>
         <source>Fox queue</source>
-        <translation type="unfinished"></translation>
+        <translation>תור Fox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13142"/>
@@ -10132,257 +10390,257 @@ Change CQ: None to another option.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9540"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10625"/>
         <source>Band hopping</source>
-        <translation type="unfinished"></translation>
+        <translation>דילוג בין פסים</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13143"/>
         <source>Standard messages page</source>
-        <translation type="unfinished"></translation>
+        <translation>דף ההודעות הרגילות</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13144"/>
         <source>Fox queue page</source>
-        <translation type="unfinished"></translation>
+        <translation>דף תור Fox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13145"/>
         <source>Band hopping page</source>
-        <translation type="unfinished"></translation>
+        <translation>דף דילוג בין פסים</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13146"/>
         <source>Hound queue</source>
-        <translation type="unfinished"></translation>
+        <translation>תור Hound</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13147"/>
         <source>Queued Hound callers available for Fox transmissions.</source>
-        <translation type="unfinished"></translation>
+        <translation>קוראי Hound בתור הזמינים לשידורי Fox.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13148"/>
         <source>Fox transmissions in progress</source>
-        <translation type="unfinished"></translation>
+        <translation>שידורי Fox בתהליך</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13149"/>
         <source>Hound callers currently in progress for Fox transmissions.</source>
-        <translation type="unfinished"></translation>
+        <translation>קוראי Hound שנמצאים כעת בתהליך עבור שידורי Fox.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13150"/>
         <source>Hound queue sort order</source>
-        <translation type="unfinished"></translation>
+        <translation>סדר המיון של תור Hound</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13151"/>
         <source>Hound queue list size</source>
-        <translation type="unfinished"></translation>
+        <translation>גודל רשימת תור Hound</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13152"/>
         <source>Fox transmission slots</source>
-        <translation type="unfinished"></translation>
+        <translation>חריצי שידור של Fox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13153"/>
         <source>Fox CQ message</source>
-        <translation type="unfinished"></translation>
+        <translation>הודעת CQ של Fox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13154"/>
         <source>Reset Fox queues</source>
-        <translation type="unfinished"></translation>
+        <translation>אפס את תורי Fox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13155"/>
         <source>Fox free text</source>
-        <translation type="unfinished"></translation>
+        <translation>טקסט חופשי של Fox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13156"/>
         <source>Send Fox free text</source>
-        <translation type="unfinished"></translation>
+        <translation>שלח טקסט חופשי של Fox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13158"/>
         <source>Enable FT8 QRG 1</source>
-        <translation type="unfinished"></translation>
+        <translation>אפשר FT8 QRG 1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13159"/>
         <source>Enable FT8 QRG 2</source>
-        <translation type="unfinished"></translation>
+        <translation>אפשר FT8 QRG 2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13160"/>
         <source>Enable FT8 QRG 3</source>
-        <translation type="unfinished"></translation>
+        <translation>אפשר FT8 QRG 3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13161"/>
         <source>Enable FT8 QRG 4</source>
-        <translation type="unfinished"></translation>
+        <translation>אפשר FT8 QRG 4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13162"/>
         <source>Enable FT8 QRG 5</source>
-        <translation type="unfinished"></translation>
+        <translation>אפשר FT8 QRG 5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13163"/>
         <source>Enable FT8 QRG 6</source>
-        <translation type="unfinished"></translation>
+        <translation>אפשר FT8 QRG 6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13164"/>
         <source>Enable FT8 QRG 7</source>
-        <translation type="unfinished"></translation>
+        <translation>אפשר FT8 QRG 7</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13165"/>
         <source>Enable FT8 QRG 8</source>
-        <translation type="unfinished"></translation>
+        <translation>אפשר FT8 QRG 8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13166"/>
         <source>FT8 QRG 1 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>תדר FT8 QRG 1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13167"/>
         <source>FT8 QRG 2 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>תדר FT8 QRG 2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13168"/>
         <source>FT8 QRG 3 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>תדר FT8 QRG 3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13169"/>
         <source>FT8 QRG 4 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>תדר FT8 QRG 4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13170"/>
         <source>FT8 QRG 5 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>תדר FT8 QRG 5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13171"/>
         <source>FT8 QRG 6 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>תדר FT8 QRG 6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13172"/>
         <source>FT8 QRG 7 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>תדר FT8 QRG 7</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13173"/>
         <source>FT8 QRG 8 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>תדר FT8 QRG 8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13175"/>
         <source>Tx1 message</source>
-        <translation type="unfinished"></translation>
+        <translation>הודעת Tx1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13176"/>
         <source>Tx2 message</source>
-        <translation type="unfinished"></translation>
+        <translation>הודעת Tx2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13177"/>
         <source>Tx3 message</source>
-        <translation type="unfinished"></translation>
+        <translation>הודעת Tx3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13178"/>
         <source>Tx4 message</source>
-        <translation type="unfinished"></translation>
+        <translation>הודעת Tx4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13179"/>
         <source>Tx5 message macro</source>
-        <translation type="unfinished"></translation>
+        <translation>מאקרו הודעת Tx5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13180"/>
         <source>Tx6 message</source>
-        <translation type="unfinished"></translation>
+        <translation>הודעת Tx6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13181"/>
         <source>Tx5 message macro text</source>
-        <translation type="unfinished"></translation>
+        <translation>טקסט מאקרו הודעת Tx5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13183"/>
         <source>Select Tx1 for next transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>בחר Tx1 לשידור הבא</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13184"/>
         <source>Select Tx2 for next transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>בחר Tx2 לשידור הבא</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13185"/>
         <source>Select Tx3 for next transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>בחר Tx3 לשידור הבא</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13186"/>
         <source>Select Tx4 for next transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>בחר Tx4 לשידור הבא</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13187"/>
         <source>Select Tx5 for next transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>בחר Tx5 לשידור הבא</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13188"/>
         <source>Select Tx6 for next transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>בחר Tx6 לשידור הבא</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13189"/>
         <source>Transmit Tx1 now</source>
-        <translation type="unfinished"></translation>
+        <translation>שדר Tx1 עכשיו</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13190"/>
         <source>Transmit Tx2 now</source>
-        <translation type="unfinished"></translation>
+        <translation>שדר Tx2 עכשיו</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13191"/>
         <source>Transmit Tx3 now</source>
-        <translation type="unfinished"></translation>
+        <translation>שדר Tx3 עכשיו</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13192"/>
         <source>Transmit Tx4 now</source>
-        <translation type="unfinished"></translation>
+        <translation>שדר Tx4 עכשיו</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13193"/>
         <source>Transmit Tx5 now</source>
-        <translation type="unfinished"></translation>
+        <translation>שדר Tx5 עכשיו</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13194"/>
         <source>Transmit Tx6 now</source>
-        <translation type="unfinished"></translation>
+        <translation>שדר Tx6 עכשיו</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13633"/>
         <source>Rx %1 Hz would put the dial at %2 MHz, outside the radio&apos;s range; Rx was not changed (check Ignore range to allow it).</source>
-        <translation type="unfinished"></translation>
+        <translation>Rx %1 Hz היה מציב את החוגה על %2 MHz, מחוץ לטווח הרדיו; Rx לא שונה (סמן התעלם מהטווח כדי לאפשר זאת).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13786"/>
@@ -10392,45 +10650,47 @@ Change CQ: None to another option.</source>
         <location filename="../widgets/mainwindow.cpp" line="18899"/>
         <location filename="../widgets/mainwindow.cpp" line="18946"/>
         <source>Confirm Erase</source>
-        <translation type="unfinished"></translation>
+        <translation>אישור ניקוי</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13787"/>
         <source>Are you sure you want to erase file ALL.TXT?</source>
-        <translation type="unfinished"></translation>
+        <translation>האם אתה בטוח שברצונך למחוק את הקובץ ALL.TXT?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13803"/>
         <source>Are you sure you want to erase the list of Q65 callers?</source>
-        <translation type="unfinished"></translation>
+        <translation>האם אתה בטוח שברצונך למחוק את רשימת הקוראים של Q65?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13812"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="821"/>
         <source>Confirm Reset</source>
-        <translation type="unfinished"></translation>
+        <translation>אישור איפוס</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13813"/>
         <source>Are you sure you want to erase your contest log?</source>
-        <translation type="unfinished"></translation>
+        <translation>האם אתה בטוח שברצונך למחוק את יומן התחרות שלך?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13814"/>
         <source>Doing this will remove all QSO records for the current contest. They will be kept in the ADIF log file but will not be available for export in your Cabrillo log.</source>
-        <translation type="unfinished"></translation>
+        <translation>פעולה זו תסיר את כל רשומות ה-QSO של התחרות הנוכחית. הן יישמרו בקובץ יומן ה-ADIF אך לא יהיו זמינות לייצוא ביומן ה-Cabrillo שלך.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13834"/>
         <source>Cabrillo Log saved</source>
-        <translation type="unfinished"></translation>
+        <translation>יומן Cabrillo נשמר</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13868"/>
         <source>Are you sure you want to erase file %1?
 
 If other WSJT-X instances share this log, they lose these contacts too.</source>
-        <translation type="unfinished"></translation>
+        <translation>האם אתה בטוח שברצונך למחוק את הקובץ %1?
+
+אם מופעים אחרים של WSJT-X משתפים יומן זה, גם הם יאבדו את הקשרים האלה.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13873"/>
@@ -10440,12 +10700,12 @@ If other WSJT-X instances share this log, they lose these contacts too.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13874"/>
         <source>The log file could not be erased. It may be in use by another program or another WSJT-X instance.</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן היה למחוק את קובץ היומן. ייתכן שהוא בשימוש על ידי תוכנה אחרת או מופע אחר של WSJT-X.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13882"/>
         <source>Are you sure you want to erase the WSPR hashtable?</source>
-        <translation type="unfinished"></translation>
+        <translation>האם אתה בטוח שברצונך למחוק את טבלת הגיבוב של WSPR?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="14099"/>
@@ -10513,65 +10773,65 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="14857"/>
         <source>Tune drive </source>
-        <translation type="unfinished"></translation>
+        <translation>עוצמת כוונון </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="14859"/>
         <source>Transmit drive </source>
-        <translation type="unfinished"></translation>
+        <translation>עוצמת שידור </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="14890"/>
         <source>Prefixes</source>
-        <translation type="unfinished"></translation>
+        <translation>קידומות</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15604"/>
         <location filename="../widgets/mainwindow.cpp" line="16069"/>
         <source>File Error</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאת קובץ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15882"/>
         <location filename="../widgets/mainwindow.cpp" line="15904"/>
         <source>Stop transmitting or tuning before changing the dial frequency.</source>
-        <translation type="unfinished"></translation>
+        <translation>הפסק לשדר או לכוונן לפני שינוי תדר החוגה.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16005"/>
         <location filename="../widgets/mainwindow.cpp" line="16048"/>
         <source>Measuring reference spectrum: %1 s remaining</source>
-        <translation type="unfinished"></translation>
+        <translation>מודד ספקטרום ייחוס: נותרו %1 ש'</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16024"/>
         <source>Reference spectrum measurement stopped; Ref Spec is available</source>
-        <translation type="unfinished"></translation>
+        <translation>מדידת ספקטרום הייחוס נעצרה; Ref Spec זמין</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16025"/>
         <source>Reference spectrum saved; Ref Spec is available</source>
-        <translation type="unfinished"></translation>
+        <translation>ספקטרום הייחוס נשמר; Ref Spec זמין</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16026"/>
         <source>Reference spectrum measurement stopped; no reference spectrum is available</source>
-        <translation type="unfinished"></translation>
+        <translation>מדידת ספקטרום הייחוס נעצרה; אין ספקטרום ייחוס זמין</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16056"/>
         <source>Phase Training Disabled</source>
-        <translation type="unfinished"></translation>
+        <translation>אימון פאזה מושבת</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16059"/>
         <source>Phase Training Enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>אימון פאזה מופעל</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16070"/>
         <source>Cannot remove &quot;%1&quot;: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן להסיר את "%1": %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16099"/>
@@ -10581,78 +10841,78 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16217"/>
         <source> WD:0m </source>
-        <translation type="unfinished"></translation>
+        <translation> WD:0m </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16220"/>
         <source> Runaway Tx watchdog </source>
-        <translation type="unfinished"></translation>
+        <translation> watchdog לשידור בורח </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16241"/>
         <source> WD:%1m </source>
-        <translation type="unfinished"></translation>
+        <translation> WD:%1m </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16334"/>
         <location filename="../widgets/mainwindow.cpp" line="17736"/>
         <source>Log File Error</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאה בקובץ היומן</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16547"/>
         <source>Directional calls not yet supported in SuperFox mode</source>
-        <translation type="unfinished"></translation>
+        <translation>קריאות מכוונות עדיין אינן נתמכות במצב SuperFox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16566"/>
         <source>TOTP: No seed entered in fox configuration to generate verification code.</source>
-        <translation type="unfinished"></translation>
+        <translation>TOTP: לא הוזן זרע בתצורת Fox ליצירת קוד אימות.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16771"/>
         <source>SuperFox cannot queue %1: unsupported callsign.</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox אינו יכול להכניס לתור את %1: אות קריאה שאינו נתמך.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17967"/>
         <source>TOTP SF: seed not long enough.</source>
-        <translation type="unfinished"></translation>
+        <translation>TOTP SF: הזרע אינו ארוך מספיק.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17977"/>
         <source>SuperFox Tx stopped: invalid message tokens.</source>
-        <translation type="unfinished"></translation>
+        <translation>שידור SuperFox נעצר: אסימוני הודעה לא תקינים.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17980"/>
         <source>SuperFox Tx stopped: invalid verification code.</source>
-        <translation type="unfinished"></translation>
+        <translation>שידור SuperFox נעצר: קוד אימות לא תקין.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17983"/>
         <source>SuperFox Tx stopped: invalid CQ call or grid.</source>
-        <translation type="unfinished"></translation>
+        <translation>שידור SuperFox נעצר: אות קריאה או לוקטור של CQ אינם תקינים.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17986"/>
         <source>SuperFox Tx stopped: invalid callsign.</source>
-        <translation type="unfinished"></translation>
+        <translation>שידור SuperFox נעצר: אות קריאה לא תקין.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17989"/>
         <source>SuperFox Tx stopped: report is outside the SuperFox range.</source>
-        <translation type="unfinished"></translation>
+        <translation>שידור SuperFox נעצר: הדוח מחוץ לטווח של SuperFox.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17993"/>
         <source>SuperFox Tx stopped: free text contains unsupported characters.</source>
-        <translation type="unfinished"></translation>
+        <translation>שידור SuperFox נעצר: הטקסט החופשי מכיל תווים שאינם נתמכים.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17997"/>
         <source>SuperFox Tx stopped: message could not be packed.</source>
-        <translation type="unfinished"></translation>
+        <translation>שידור SuperFox נעצר: לא ניתן היה לארוז את ההודעה.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18299"/>
@@ -10688,34 +10948,34 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18900"/>
         <source>Are you sure you want to erase the Tx Log?</source>
-        <translation type="unfinished"></translation>
+        <translation>האם אתה בטוח שברצונך למחוק את יומן ה-Tx?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18926"/>
         <source>&quot;%1&quot; added to Ignore List</source>
-        <translation type="unfinished"></translation>
+        <translation>"%1" נוסף לרשימת ההתעלמות</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18947"/>
         <source>Are you sure you want to erase the Ignore List?</source>
-        <translation type="unfinished"></translation>
+        <translation>האם אתה בטוח שברצונך למחוק את רשימת ההתעלמות?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19309"/>
         <location filename="../BestSPApplicationTestController.cpp" line="900"/>
         <source>new DXCC entity</source>
-        <translation type="unfinished"></translation>
+        <translation>ישות DXCC חדשה</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19309"/>
         <source>callsign not worked on this band</source>
-        <translation type="unfinished"></translation>
+        <translation>אות קריאה שלא נעבד בפס זה</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19310"/>
         <location filename="../BestSPApplicationTestController.cpp" line="899"/>
         <source>Best S+P selected %1: %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P בחר את %1: %2.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19806"/>
@@ -10725,7 +10985,7 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19808"/>
         <source>One callsign per line. You can add, remove or paste a list: commas and spaces also work as separators. Matching is exact (ignoring K1ABC does not hide WK1ABC). No length limit. Portable callsigns are allowed: IC8TEM also hides IC8TEM/P and F/IC8TEM, IC8TEM/P hides only IC8TEM/P.</source>
-        <translation type="unfinished"></translation>
+        <translation>אות קריאה אחד בכל שורה. אפשר להוסיף, להסיר או להדביק רשימה: גם פסיקים ורווחים משמשים כמפרידים. ההתאמה מדויקת (התעלמות מ-K1ABC אינה מסתירה את WK1ABC). אין הגבלת אורך. מותרים אותות קריאה ניידים: IC8TEM מסתיר גם את IC8TEM/P ואת F/IC8TEM, ו-IC8TEM/P מסתיר רק את IC8TEM/P.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19815"/>
@@ -10897,7 +11157,7 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="361"/>
         <source>The folder %1 is not writable: install once by hand a version from rc4r on, then updates are silent</source>
-        <translation type="unfinished"></translation>
+        <translation>התיקייה %1 אינה ניתנת לכתיבה: התקן פעם אחת ידנית גרסה מ-rc4r ואילך, ואז העדכונים יהיו שקטים</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="367"/>
@@ -10937,7 +11197,7 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="75"/>
         <source>Countries that received me in the last 30 minutes, by band: stations, max distance, mean SNR, direction. Reads PSK Reporter.</source>
-        <translation type="unfinished"></translation>
+        <translation>מדינות שקלטו אותי ב-30 הדקות האחרונות, לפי פס: תחנות, מרחק מרבי, SNR ממוצע, כיוון. קורא מ-PSK Reporter.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="96"/>
@@ -11046,7 +11306,7 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="187"/>
         <source>Default</source>
-        <translation type="unfinished"></translation>
+        <translation>ברירת מחדל</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="211"/>
@@ -11132,12 +11392,12 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="310"/>
         <source>The radio did not accept %1 via CAT (perhaps it does not have this band, or it does not answer on it).</source>
-        <translation type="unfinished"></translation>
+        <translation>הרדיו לא קיבל את %1 דרך CAT (אולי אין לו פס זה, או שהוא לא עונה בו).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="312"/>
         <source>You can change band or frequency right away: rig control restarts by itself with the new frequency.</source>
-        <translation type="unfinished"></translation>
+        <translation>אפשר לשנות פס או תדר מיד: שליטת המכשיר מופעלת מחדש בעצמה עם התדר החדש.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="314"/>
@@ -11173,24 +11433,24 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="64"/>
         <source>Split operation is off (Settings › Radio): transmission will be refused while the crossband pair is active.</source>
-        <translation type="unfinished"></translation>
+        <translation>פעולת split כבויה (הגדרות › רדיו): השידור יידחה כל עוד זוג ה-crossband פעיל.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="67"/>
         <location filename="../widgets/mainwindow_crossband.cpp" line="140"/>
         <source>Inverting transponder: set Settings › Radio › Mode to “None” and transmit the uplink in LSB, otherwise transmission is refused.</source>
-        <translation type="unfinished"></translation>
+        <translation>טרנספונדר מהפך: קבע בהגדרות › רדיו › מצב את “ללא” ושדר את ה-uplink ב-LSB, אחרת השידור נדחה.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="138"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="151"/>
         <source>Split operation is off (Settings › Radio): with a crossband pair RX and TX must be sent to the rig separately.</source>
-        <translation type="unfinished"></translation>
+        <translation>פעולת split כבויה (הגדרות › רדיו): עם זוג crossband יש לשלוח את RX ו-TX למכשיר בנפרד.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="142"/>
         <source>The rig is not on the TX frequency of the pair (%1 MHz) or the uplink is outside the transponder. Check that the rig/CAT can transmit on a different band in split, the transverter offsets and Tools › Crossband RX/TX.</source>
-        <translation type="unfinished"></translation>
+        <translation>המכשיר אינו על תדר ה-TX של הזוג (%1 MHz) או שה-uplink מחוץ למשדר-המשיב. בדוק שהמכשיר/CAT יכולים לשדר בפס אחר ב-split, את היסטי ה-transverter ואת כלים › Crossband RX/TX.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="146"/>
@@ -11214,7 +11474,10 @@ Check your antenna</source>
 RX (downlink) at the audio offset: %1 MHz
 TX (uplink) at the audio offset: %2 MHz
 TX dial sent to the rig: %3 MHz%4%5</source>
-        <translation type="unfinished"></translation>
+        <translation>צמד crossband פעיל.
+RX (downlink) בהיסט השמע: %1 MHz
+TX (uplink) בהיסט השמע: %2 MHz
+חוגת TX שנשלחה לרדיו: %3 MHz%4%5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="211"/>
@@ -11233,32 +11496,32 @@ Split operation is off: transmission refused</source>
     <message>
         <location filename="../widgets/mainwindow_modes.cpp" line="367"/>
         <source>Stations calling DXpedition %1</source>
-        <translation type="unfinished"></translation>
+        <translation>תחנות הקוראות ל-DXpedition %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_modes.cpp" line="401"/>
         <source>Show Already Worked</source>
-        <translation type="unfinished"></translation>
+        <translation>הצג כאלה שכבר נעבדו</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_modes.cpp" line="828"/>
         <source>All Decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>כל הפענוחים</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_modes.cpp" line="828"/>
         <source>QSO Frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>תדר QSO</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_modes.cpp" line="915"/>
         <source>Tx Messages</source>
-        <translation type="unfinished"></translation>
+        <translation>הודעות Tx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="179"/>
         <source>PTT dropped: JTTY was sending diddle with nothing to transmit. Press F9 to go back on the air.</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT שוחרר: JTTY שלח diddle בלי שום דבר לשדר. לחץ F9 כדי לחזור לאוויר.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="438"/>
@@ -11268,7 +11531,7 @@ Split operation is off: transmission refused</source>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="512"/>
         <source>JTTY text not sent: a line does not fit in one message once encoded; shorten it and send again</source>
-        <translation type="unfinished"></translation>
+        <translation>טקסט ה-JTTY לא נשלח: שורה אינה נכנסת בהודעה אחת לאחר הקידוד; קצר אותה ושלח שוב</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="526"/>
@@ -11288,7 +11551,7 @@ Split operation is off: transmission refused</source>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="872"/>
         <source>F9 turns PTT on and off: on, the message is sent as you type and diddle fills any gap; off finishes what is queued, then drops PTT. Esc stops immediately and clears the box.</source>
-        <translation type="unfinished"></translation>
+        <translation>F9 מפעיל ומכבה את ה-PTT: כשהוא מופעל, ההודעה נשלחת תוך כדי הקלדה ו-diddle ממלא כל פער; כשהוא כבוי, מסיים את מה שבתור ואז משחרר את ה-PTT. Esc עוצר מיד ומנקה את התיבה.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="874"/>
@@ -11369,50 +11632,51 @@ Split operation is off: transmission refused</source>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="117"/>
         <location filename="../LiveAudioTestController.cpp" line="1275"/>
         <source>JTTY review</source>
-        <translation type="unfinished"></translation>
+        <translation>סקירת JTTY</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="194"/>
         <source>JTTY recording stopped: %1. Change the save setting to retry.</source>
-        <translation type="unfinished"></translation>
+        <translation>הקלטת JTTY נעצרה: %1. שנה את הגדרת השמירה כדי לנסות שוב.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="518"/>
         <source>Finishing JTTY reception…</source>
-        <translation type="unfinished"></translation>
+        <translation>מסיים את קליטת ה-JTTY…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="541"/>
         <source>JTTY input did not acknowledge stopping; available audio was drained.</source>
-        <translation type="unfinished"></translation>
+        <translation>קלט ה-JTTY לא אישר את העצירה; השמע הזמין רוקן.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="587"/>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="641"/>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="714"/>
         <source>JTTY receive audio was lost; decoding restarted.</source>
-        <translation type="unfinished"></translation>
+        <translation>שמע הקליטה של JTTY אבד; הפענוח התחיל מחדש.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="757"/>
         <source>Wait for the recording to finish decoding before reviewing it.</source>
-        <translation type="unfinished"></translation>
+        <translation>המתן עד שההקלטה תסיים את הפענוח לפני שתסקור אותה.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="777"/>
         <source>Audio for this waterfall row is no longer available.</source>
-        <translation type="unfinished"></translation>
+        <translation>השמע עבור שורת מפל זו כבר אינו זמין.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="791"/>
         <source>Review uses retained audio; earlier message context may be missing.</source>
-        <translation type="unfinished"></translation>
+        <translation>הסקירה משתמשת בשמע שנשמר; ייתכן שהקשר ההודעות הקודם חסר.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1623"/>
         <source>Drag to make the Status / Queues / Decode column narrower or wider.
 Double-click: back to the automatic width.</source>
-        <translation type="unfinished"></translation>
+        <translation>גרור כדי להצר או להרחיב את עמודת מצב / תורים / פענוח.
+לחיצה כפולה: חזרה לרוחב האוטומטי.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1656"/>
@@ -11428,7 +11692,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1677"/>
         <source>Decodes in the last period · when the decoder delivered them, counted from the end of the period (average) · average DT of the decoded stations</source>
-        <translation type="unfinished"></translation>
+        <translation>פענוחים בתקופה האחרונה · מתי המפענח מסר אותם, נספר מסוף התקופה (ממוצע) · DT ממוצע של התחנות שפוענחו</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1737"/>
@@ -11458,7 +11722,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1794"/>
         <source>Clear</source>
-        <translation type="unfinished"></translation>
+        <translation>נקה</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1798"/>
@@ -11479,7 +11743,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1888"/>
         <source>Dial frequency — turn the mouse wheel here to change it: over a digit it changes that digit, elsewhere ±1 kHz. Left click on a digit lowers it by one, right click raises it.</source>
-        <translation type="unfinished"></translation>
+        <translation>תדר החוגה — סובב כאן את גלגלת העכבר כדי לשנות אותו: מעל ספרה הוא משנה את הספרה הזו, במקום אחר ±1 kHz. לחיצה שמאלית על ספרה מורידה אותה באחד, לחיצה ימנית מעלה אותה.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1910"/>
@@ -11581,7 +11845,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2402"/>
         <source>Hunt W&amp;P+ (from WSJT-Z): Pounce, priority queue, Auto Call Next, Auto CQ, Auto Answer. Off = NBMODES behaves as before</source>
-        <translation type="unfinished"></translation>
+        <translation>Hunt W&amp;P+ (מתוך WSJT-Z): Pounce, תור עדיפויות, Auto Call Next, Auto CQ, Auto Answer. כבוי = NBMODES מתנהג כמו קודם</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2421"/>
@@ -11625,7 +11889,7 @@ Double-click: back to the automatic width.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2591"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2622"/>
         <source> dB</source>
-        <translation type="unfinished"></translation>
+        <translation> dB</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2565"/>
@@ -11641,7 +11905,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2590"/>
         <source>Software RX attenuation 0…−80 dB, stored per band: use it when the radio&apos;s AGC cannot be lowered over CAT</source>
-        <translation type="unfinished"></translation>
+        <translation>הנחתת RX בתוכנה 0…−80 dB, נשמרת לכל פס: השתמש בה כאשר אי אפשר להוריד את ה-AGC של הרדיו דרך CAT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2592"/>
@@ -11662,7 +11926,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2844"/>
         <source>FT8: after the normal decode, impulses (sparks, power lines, ignition) are blanked in a copy of the audio and decoded again; only new messages are added.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8: לאחר הפענוח הרגיל, פולסים (ניצוצות, קווי חשמל, הצתה) מושתקים בעותק של השמע והוא מפוענח שוב; רק הודעות חדשות מתווספות.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2861"/>
@@ -11673,12 +11937,12 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2869"/>
         <source>Largest drift searched, in Hz per second. ±2 was the old limit: a wider one also recovers faster drifts and takes a little more time after each period.</source>
-        <translation type="unfinished"></translation>
+        <translation>הסחיפה הגדולה ביותר שנבדקת, ב-Hz לשנייה. ±2 הייתה המגבלה הישנה: מגבלה רחבה יותר משחזרת גם סחיפות מהירות יותר ולוקחת מעט יותר זמן אחרי כל תקופה.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2872"/>
         <source>FT8, from 144 MHz up: when the DX (or, without a DX call, a signal near the RX frequency) is not decoded, NBMODES looks for a linear drift up to ±%1 Hz/s, corrects it and decodes again. Lines recovered this way end with &quot;d&quot;. Method of MadModem by IZ6NNH.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8, מ-144 MHz ומעלה: כאשר ה-DX (או, ללא DX call, אות קרוב לתדר ה-RX) אינו מפוענח, NBMODES מחפש סחיפה ליניארית של עד ±%1 Hz/s, מתקן אותה ומפענח שוב. שורות ששוחזרו כך מסתיימות ב-"d". השיטה של MadModem מאת IZ6NNH.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2901"/>
@@ -11740,7 +12004,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2972"/>
         <source>A station worked on any HF band (1.8-28 MHz) counts as worked on all HF bands; the same for 50 MHz and up. Used by Hide/Ignore worked before and by the new-call colours. From 50 MHz up a station that is a new DXCC or a new locator on this band is never counted as worked. 8 m (40 MHz) stays band by band.</source>
-        <translation type="unfinished"></translation>
+        <translation>תחנה שנעבדה בפס HF כלשהו (1.8-28 MHz) נחשבת כנעבדה בכל פסי ה-HF; כך גם ל-50 MHz ומעלה. משמש את הסתר/התעלם מנעבדו בעבר ואת צבעי אות הקריאה החדש. מ-50 MHz ומעלה, תחנה שהיא DXCC חדש או לוקטור חדש בפס זה לעולם אינה נחשבת כנעבדה. 8 m (40 MHz) נשאר פס אחר פס.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2993"/>
@@ -11899,7 +12163,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3219"/>
         <source>Multi Answer: ▶ station in QSO, then the queue of who calls me (order chosen in the options). Double click: answer now · Ctrl+click: remove · right click: close slot, remove from the queue</source>
-        <translation type="unfinished"></translation>
+        <translation>Multi Answer: ▶ תחנה ב-QSO, ואחריה התור של מי שקורא לי (הסדר נבחר באפשרויות). לחיצה כפולה: ענה עכשיו · Ctrl+לחיצה: הסר · לחיצה ימנית: סגור חריץ, הסר מהתור</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3267"/>
@@ -11911,7 +12175,7 @@ Double-click: back to the automatic width.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5311"/>
         <location filename="../widgets/mainwindow_houndauto.cpp" line="262"/>
         <source>Lists: Q65 Pile-up (Decode menu), Multi Answer (Accessories › FT8/FT4) · Hound queue when you are Fox</source>
-        <translation type="unfinished"></translation>
+        <translation>רשימות: Q65 Pile-up (תפריט פענוח), Multi Answer (אביזרים › FT8/FT4) · תור Hound כשאתה Fox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3290"/>
@@ -11921,7 +12185,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3304"/>
         <source>Audio input level on the WSJT-X scale, averaged over a few seconds. Best on a quiet band: about 20-45 dB. Red: too low (weak signals lost) or too high (overload, decodes lost for everybody).</source>
-        <translation type="unfinished"></translation>
+        <translation>רמת קלט השמע בסקאלה של WSJT-X, בממוצע על פני כמה שניות. הטוב ביותר בפס שקט: כ-20-45 dB. אדום: נמוך מדי (אותות חלשים אובדים) או גבוה מדי (עומס יתר, פענוחים אובדים לכולם).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3334"/>
@@ -11958,7 +12222,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3340"/>
         <source>Network</source>
-        <translation type="unfinished"></translation>
+        <translation>רשת</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3341"/>
@@ -12047,7 +12311,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3561"/>
         <source>End-of-line marker: red = the message is addressed to you, blue = it comes from the station of the QSO in progress. Turn it off in Settings › Notifications › Markers.</source>
-        <translation type="unfinished"></translation>
+        <translation>סימון בסוף השורה: אדום = ההודעה מופנית אליך, כחול = היא מגיעה מהתחנה של ה-QSO הנוכחי. כבה אותו בהגדרות › התראות › סימונים.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3565"/>
@@ -12082,7 +12346,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3602"/>
         <source>Creates a zip with the detailed log of the last 15 minutes, the recent ALL.TXT and a screenshot of every open window, to send to Claude. Nothing is sent automatically.</source>
-        <translation type="unfinished"></translation>
+        <translation>יוצר קובץ zip עם היומן המפורט של 15 הדקות האחרונות, ALL.TXT האחרון וצילום מסך של כל חלון פתוח, לשליחה ל-Claude. דבר אינו נשלח אוטומטית.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3613"/>
@@ -12117,7 +12381,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3684"/>
         <source>Worked before only since the start of the evening, no double slot or SMSG, CALL3.TXT check and all updates</source>
-        <translation type="unfinished"></translation>
+        <translation>נעבדו בעבר רק מתחילת הערב, ללא חריץ כפול או SMSG, בדיקת CALL3.TXT וכל העדכונים</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3698"/>
@@ -12157,7 +12421,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3771"/>
         <source>Loggers and other programs use Hamlib model 2 (NET rigctl) on this address: they read and set NBMODES&apos; frequency without opening the radio&apos;s CAT port. PTT stays with NBMODES.</source>
-        <translation type="unfinished"></translation>
+        <translation>תוכנות יומן ותוכנות אחרות משתמשות ב-Hamlib model 2 (NET rigctl) בכתובת זו: הן קוראות וקובעות את התדר של NBMODES בלי לפתוח את יציאת ה-CAT של הרדיו. ה-PTT נשאר אצל NBMODES.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3781"/>
@@ -12179,7 +12443,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3816"/>
         <source>Programs that only speak TCI connect here: they read and set NBMODES&apos; frequency. Transmission stays with NBMODES.</source>
-        <translation type="unfinished"></translation>
+        <translation>תוכנות שמדברות רק TCI מתחברות כאן: הן קוראות וקובעות את התדר של NBMODES. השידור נשאר בידי NBMODES.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3825"/>
@@ -12201,7 +12465,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3903"/>
         <source>Runs alone, without the radio and never transmitting: decoders (also against JTDX), LIVETROPOVHF data, updates, windows with screenshots; report and zip in C:\nbtests.</source>
-        <translation type="unfinished"></translation>
+        <translation>רץ לבד, בלי הרדיו ובלי לשדר אף פעם: מפענחים (גם מול JTDX), נתוני LIVETROPOVHF, עדכונים, חלונות עם צילומי מסך; דוח ו-zip ב-C:\nbtests.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3906"/>
@@ -12231,7 +12495,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3963"/>
         <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)</source>
-        <translation type="unfinished"></translation>
+        <translation>עבור כל תקופת FT8: סך הפענוחים וכמה מהם הגיעו משלושת המעברים של WSJT-X beta8, ממפענח ה-SD ומ-LDPC (superldpc, BP+OSD)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3972"/>
@@ -12241,7 +12505,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4013"/>
         <source>Warning: NBMODES is using %1% of the RAM and %2% of the CPU of this PC (alarm at %3%, see Help › Resources)</source>
-        <translation type="unfinished"></translation>
+        <translation>אזהרה: NBMODES משתמש ב-%1% מה-RAM וב-%2% מה-CPU של מחשב זה (התראה ב-%3%, ראה עזרה › משאבים)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4110"/>
@@ -12306,7 +12570,9 @@ Double-click: back to the automatic width.</source>
         <source>On: the decoders also try the sum of 2 to 7 repeated frames of the same ping (as WSJT-X and MSHV).
 Off: single frames only.
 There is never an average between different pings or periods.</source>
-        <translation type="unfinished"></translation>
+        <translation>מופעל: המפענחים מנסים גם את הסכום של 2 עד 7 מסגרות חוזרות של אותו פינג (כמו WSJT-X ו-MSHV).
+כבוי: מסגרות בודדות בלבד.
+לעולם אין ממוצע בין פינגים או תקופות שונים.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4284"/>
@@ -12344,7 +12610,7 @@ There is never an average between different pings or periods.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4336"/>
         <source>After the final decode, the same audio is decoded again during the next period by a separate decoder; new lines arrive marked L (late), only after the anti-false filter, and never start the auto-sequence. Skipped automatically when the PC has no spare time.</source>
-        <translation type="unfinished"></translation>
+        <translation>לאחר הפענוח הסופי, אותו שמע מפוענח שוב במהלך התקופה הבאה על ידי מפענח נפרד; שורות חדשות מגיעות מסומנות L (מאוחר), רק לאחר מסנן נגד שגיאות, ולעולם אינן מתחילות את הרצף האוטומטי. מדולג אוטומטית כשאין למחשב זמן פנוי.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4480"/>
@@ -12360,7 +12626,7 @@ There is never an average between different pings or periods.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
         <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation type="unfinished"></translation>
+        <translation>רשומה אחת בכל שורה: אות קריאה (K1ABC), קידומת עם כוכבית (3Y*), ישות DXCC במירכאות ("Bouvet") או לוקטור בן 4 תווים (JN70). הפענוחים שלהם מקבלים את צבע המבוקש או ה-DXpedition (הגדרות › צבעים).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4494"/>
@@ -12375,7 +12641,7 @@ There is never an average between different pings or periods.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4506"/>
         <source>Remove an entry from the Wanted list when its QSO is logged (callsign, country, locator; prefixes with * stay)</source>
-        <translation type="unfinished"></translation>
+        <translation>הסר רשומה מרשימת המבוקשים כאשר ה-QSO שלה נרשם (אות קריאה, מדינה, לוקטור; קידומות עם * נשארות)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4542"/>
@@ -12425,7 +12691,7 @@ There is never an average between different pings or periods.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4557"/>
         <source>QSO log as in MSHV-IC8TEM: find, edit, add, delete, duplicates, statistics, ADIF/Cabrillo/EDI export</source>
-        <translation type="unfinished"></translation>
+        <translation>יומן QSO כמו ב-MSHV-IC8TEM: חיפוש, עריכה, הוספה, מחיקה, כפולים, סטטיסטיקה, ייצוא ADIF/Cabrillo/EDI</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4571"/>
@@ -12452,7 +12718,7 @@ There is never an average between different pings or periods.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4662"/>
         <source>Opens JTDX with a copy of its settings without CAT and PTT, compares its decodes with NBMODES in the verbose log and restores everything on close</source>
-        <translation type="unfinished"></translation>
+        <translation>פותח את JTDX עם עותק של ההגדרות שלו ללא CAT ו-PTT, משווה את הפענוחים שלו עם NBMODES ביומן המפורט ומשחזר הכול בסגירה</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4671"/>
@@ -12462,12 +12728,12 @@ There is never an average between different pings or periods.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4674"/>
         <source>Opens a copy of an MSHV installed on this PC without CAT and PTT, compares its decodes with NBMODES in the verbose log and deletes the copy on close</source>
-        <translation type="unfinished"></translation>
+        <translation>פותח עותק של MSHV המותקן במחשב זה ללא CAT ו-PTT, משווה את הפענוחים שלו עם NBMODES ביומן המפורט ומוחק את העותק בסגירה</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4935"/>
         <source>Go to the %1 band on the frequency of the current mode (frequencies: File › Settings › Frequencies)</source>
-        <translation type="unfinished"></translation>
+        <translation>עבור לפס %1 בתדר של המצב הנוכחי (תדרים: קובץ › הגדרות › תדרים)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4936"/>
@@ -12554,7 +12820,9 @@ There is never an average between different pings or periods.</source>
         <source>In MS modes the radio&apos;s AGC must be off: it compresses pings and raises the noise.
 
 NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept the AGC command), or turn it off on the radio (Icom: AGC → OFF, by holding AGC). Then adjust Vol RX until the noise sits at 0 dB on the bar.</source>
-        <translation type="unfinished"></translation>
+        <translation>במצבי MS ה-AGC של הרדיו חייב להיות כבוי: הוא דוחס את ה-pings ומעלה את הרעש.
+
+NBMODES יכול לכבות אותו דרך CAT (Hamlib: IC-7300, IC-9700, IC-7610 ומכשירי רדיו אחרים שמקבלים את פקודת ה-AGC), או שתכבה אותו ברדיו (Icom: AGC → OFF, בלחיצה ממושכת על AGC). לאחר מכן כוונן את Vol RX עד שהרעש יעמוד על 0 dB בפס המחוון.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5170"/>
@@ -12704,12 +12972,12 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5384"/>
         <source>The radio has not answered the power/SWR readings for %1 times in a row, and %2 replies meant for another program arrived on the same CAT port (port splitter). Frequency and PTT keep working. To fix it, connect the other programs to the NBMODES rigctld server (Tools) instead of the splitter.</source>
-        <translation type="unfinished"></translation>
+        <translation>הרדיו לא ענה לקריאות ההספק/SWR %1 פעמים ברציפות, ו-%2 תשובות שיועדו לתוכנה אחרת הגיעו לאותו פורט CAT (מפצל פורטים). התדר וה-PTT ממשיכים לעבוד. כדי לתקן זאת, חבר את התוכנות האחרות לשרת rigctld של NBMODES (כלים) במקום למפצל.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5387"/>
         <source>The radio has not answered the power/SWR readings for %1 times in a row. Check the CAT cable and the CAT settings of the radio.</source>
-        <translation type="unfinished"></translation>
+        <translation>הרדיו לא ענה לקריאות ההספק/SWR %1 פעמים ברציפות. בדוק את כבל ה-CAT ואת הגדרות ה-CAT של הרדיו.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5410"/>
@@ -12734,7 +13002,7 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5418"/>
         <source>No audio has arrived from %2 for %1 s. Check the input in Settings › Audio and that the radio or the virtual cable is sending audio.</source>
-        <translation type="unfinished"></translation>
+        <translation>לא הגיע שמע מ-%2 במשך %1 ש'. בדוק את הכניסה בהגדרות › שמע ושהרדיו או הכבל הווירטואלי שולחים שמע.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5419"/>
@@ -12758,13 +13026,13 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5459"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11940"/>
         <source>Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>הגדרות</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5516"/>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="18"/>
         <source>Error in Sound Input</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאה בקלט הקול</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5538"/>
@@ -12916,7 +13184,7 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6341"/>
         <source>Single window as in MSHV-IC8TEM: command row on top, meteor scatter display inside the window, mode and band pills, the two decode windows side by side and the command card below</source>
-        <translation type="unfinished"></translation>
+        <translation>חלון יחיד כמו ב-MSHV-IC8TEM: שורת פקודות למעלה, תצוגת meteor scatter בתוך החלון, כפתורי מצב ופס, שני חלונות הפענוח זה לצד זה וכרטיס הפקודות מתחת</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6345"/>
@@ -12926,7 +13194,7 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6346"/>
         <source>Layout as in JTDX: Band Activity on the left at full height, the commands above and below the RX frequency window, a narrow column on the right with power, Tune, Monitor and Stop</source>
-        <translation type="unfinished"></translation>
+        <translation>פריסה כמו ב-JTDX: פעילות בפס משמאל בגובה מלא, הפקודות מעל ומתחת לחלון תדר ה-RX, עמודה צרה מימין עם הספק, כוונון, מוניטור ועצור</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6637"/>
@@ -13056,7 +13324,7 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6975"/>
         <source>Answer also the stations already worked on this band (off = Ignore stations worked before on band)</source>
-        <translation type="unfinished"></translation>
+        <translation>ענה גם לתחנות שכבר נעבדו בפס זה (כבוי = התעלם מתחנות שנעשה איתן קשר בעבר בפס)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7460"/>
@@ -13214,7 +13482,7 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8957"/>
         <source>%1 %2. The closest arrangement that fits is used. Widen the window or use a smaller decode font.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 %2. נעשה שימוש בסידור הקרוב ביותר שמתאים. הרחב את החלון או השתמש בגופן פענוח קטן יותר.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9468"/>
@@ -13292,7 +13560,7 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9700"/>
         <source>Revision %1 of the standard settings has been applied: %2 items changed (colours and choices of the Notifications tab). A copy of the previous settings file was kept next to it.</source>
-        <translation type="unfinished"></translation>
+        <translation>גרסה %1 של ההגדרות הסטנדרטיות הוחלה: %2 פריטים שונו (צבעים ובחירות של לשונית ההתראות). עותק של קובץ ההגדרות הקודם נשמר לידו.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9855"/>
@@ -13309,7 +13577,7 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11634"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12678"/>
         <source>OK</source>
-        <translation type="unfinished"></translation>
+        <translation>אישור</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9858"/>
@@ -13329,13 +13597,14 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9922"/>
         <source>CALL3.TXT: %1 callsigns, %2 invalid callsigns, %3 invalid locators, %4 without locator, %5 duplicates</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXT: %1 אותות קריאה, %2 אותות קריאה לא תקינים, %3 לוקטורים לא תקינים, %4 ללא לוקטור, %5 כפולים</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10036"/>
         <source>Start of the evening (UTC): earlier QSOs do not count as worked before.
 The log is not changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>תחילת הערב (UTC): QSO מוקדמים יותר אינם נחשבים כנעבדו בעבר.
+היומן אינו משתנה.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10070"/>
@@ -13514,7 +13783,7 @@ Details are in the verbose log (COLLAUDO lines).</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10252"/>
         <source>CQRLOG connection — leave empty for the default socket, or enter host:port (e.g. 127.0.0.1:3306) or a UNIX socket path. CQRLOG must be open.</source>
-        <translation type="unfinished"></translation>
+        <translation>חיבור CQRLOG — השאר ריק לשקע ברירת המחדל, או הזן host:port (למשל 127.0.0.1:3306) או נתיב שקע UNIX. CQRLOG חייב להיות פתוח.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10260"/>
@@ -13549,7 +13818,13 @@ imported into the NBMODES log: %3
 skipped (no callsign or date): %4
 
 The source was opened read-only.</source>
-        <translation type="unfinished"></translation>
+        <translation>מ-%1
+
+QSO שנקראו: %2
+יובאו ליומן NBMODES: %3
+דולגו (ללא אות קריאה או תאריך): %4
+
+המקור נפתח לקריאה בלבד.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10279"/>
@@ -13614,7 +13889,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10295"/>
         <source>Optional: import your QSOs from another logbook so &quot;worked before&quot; is right from the start. The source is only read, never changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>אופציונלי: ייבא את ה-QSO שלך מיומן אחר כדי ש"נעבדו בעבר" יהיה נכון מההתחלה. המקור נקרא בלבד ולעולם אינו משתנה.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10303"/>
@@ -13649,7 +13924,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10348"/>
         <source>The NBMODES log starts empty. You can import QSOs from your station log (the database is only read, never changed), so &quot;worked before&quot; and the decode colours are right from the start.</source>
-        <translation type="unfinished"></translation>
+        <translation>יומן NBMODES מתחיל ריק. אפשר לייבא QSO מיומן התחנה שלך (מסד הנתונים נקרא בלבד ולעולם אינו משתנה), כך ש"נעבדו בעבר" וצבעי הפענוח יהיו נכונים מההתחלה.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10352"/>
@@ -13669,7 +13944,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10368"/>
         <source>Settings of other programs found on this computer: %1. You can import callsign, locator, audio, radio (CAT) and UDP from them: their files are only copied and read, nothing is deleted.</source>
-        <translation type="unfinished"></translation>
+        <translation>נמצאו במחשב זה הגדרות של תוכנות אחרות: %1. אפשר לייבא מהן אות קריאה, לוקטור, שמע, רדיו (CAT) ו-UDP: הקבצים שלהן רק מועתקים ונקראים, דבר אינו נמחק.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10372"/>
@@ -13679,7 +13954,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10388"/>
         <source>⚠ No input sound card has been chosen: without audio nothing is decoded. Choose it in Settings › Audio (or use the radio&apos;s TCI audio).</source>
-        <translation type="unfinished"></translation>
+        <translation>⚠ לא נבחר כרטיס קול לכניסה: בלי שמע שום דבר לא מפוענח. בחר אותו בהגדרות › שמע (או השתמש בשמע TCI של הרדיו).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10393"/>
@@ -13709,7 +13984,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10483"/>
         <source>read from WSPRnet (via wspr.live) after each of your transmissions (read only, can be turned off in View)</source>
-        <translation type="unfinished"></translation>
+        <translation>נקרא מ-WSPRnet (דרך wspr.live) אחרי כל אחד מהשידורים שלך (קריאה בלבד, ניתן לכבות בתצוגה)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10491"/>
@@ -13740,7 +14015,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10606"/>
         <source>Prefer type 1 messages</source>
-        <translation type="unfinished"></translation>
+        <translation>העדף הודעות מסוג 1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10607"/>
@@ -13973,7 +14248,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11323"/>
         <source>With the filters on, only stations that are a new DXCC or a new grid on this band are shown: with many countries worked it can hide almost everything</source>
-        <translation type="unfinished"></translation>
+        <translation>כשהמסננים מופעלים, מוצגות רק תחנות שהן DXCC חדש או ריבוע חדש בפס זה: עם הרבה מדינות שנעבדו זה עלול להסתיר כמעט הכול</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11342"/>
@@ -14026,7 +14301,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11404"/>
         <source>Use the filters only to choose whom to call (Wait and Pounce, CQ: First…): Band activity still shows all the lines</source>
-        <translation type="unfinished"></translation>
+        <translation>השתמש במסננים רק כדי לבחור למי לקרוא (Wait and Pounce, CQ: First…): פעילות בפס עדיין מציגה את כל השורות</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11413"/>
@@ -14046,7 +14321,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11455"/>
         <source>Hide the stations of your own continent (taken from your callsign); lines for you are always shown</source>
-        <translation type="unfinished"></translation>
+        <translation>הסתר את התחנות של היבשת שלך (נלקחת מאות הקריאה שלך); שורות המיועדות לך תמיד מוצגות</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11481"/>
@@ -14093,12 +14368,12 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11518"/>
         <source>Hide messages containing the following callsigns or keywords:</source>
-        <translation type="unfinished"></translation>
+        <translation>הסתר הודעות המכילות את אותות הקריאה או מילות המפתח הבאים:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11520"/>
         <source>Show only messages containing the following callsigns or keywords:</source>
-        <translation type="unfinished"></translation>
+        <translation>הצג רק הודעות המכילות את אותות הקריאה או מילות המפתח הבאים:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11521"/>
@@ -14108,7 +14383,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11522"/>
         <source>Always pass messages with the following keywords:</source>
-        <translation type="unfinished"></translation>
+        <translation>תמיד העבר הודעות עם מילות המפתח הבאות:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11523"/>
@@ -14118,7 +14393,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11525"/>
         <source>Apply the filters only to the callsign of the calling station: usually the second word of the message, the third for directional calls</source>
-        <translation type="unfinished"></translation>
+        <translation>החל את המסננים רק על אות הקריאה של התחנה הקוראת: בדרך כלל המילה השנייה בהודעה, השלישית בקריאות מכוונות</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11554"/>
@@ -14210,7 +14485,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11626"/>
         <source>Grids with 4 or 6 characters, with * as wildcard. Filtered lines stay in ALL.TXT. «Filters» box on the main window to switch them on and off.</source>
-        <translation type="unfinished"></translation>
+        <translation>לוקטורים בני 4 או 6 תווים, עם * כתו כללי. שורות מסוננות נשארות ב-ALL.TXT. התיבה «מסננים» בחלון הראשי מפעילה ומכבה אותם.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11798"/>
@@ -14352,7 +14627,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12095"/>
         <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
-        <translation type="unfinished"></translation>
+        <translation>לא נמצא מחזיק מפתחות של המערכת: הסיסמה משמשת להפעלה זו בלבד ואינה נכתבת בקובץ ההגדרות.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
@@ -14393,7 +14668,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12125"/>
         <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
-        <translation type="unfinished"></translation>
+        <translation>מוסיף את "שלח Spot ל-DXSummit…" לתפריט הלחיצה הימנית של הפענוחים. Spot נשלח ל-dxsummit.fi רק לאחר שתאשר אותו.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12132"/>
@@ -14650,7 +14925,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12542"/>
         <source>Settings will now open with the imported values already filled in (%1). Check them and press OK to keep them, Cancel to discard them. MSHV-IC8TEM&apos;s files have not been changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>ההגדרות ייפתחו עכשיו עם הערכים המיובאים כבר ממולאים (%1). בדוק אותם ולחץ אישור כדי לשמור אותם, ביטול כדי לבטלם. הקבצים של MSHV-IC8TEM לא שונו.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12587"/>
@@ -14660,7 +14935,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12592"/>
         <source>From 144 MHz up, with the DX locator: aircraft positions from airplanes.live (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
-        <translation type="unfinished"></translation>
+        <translation>מ-144 MHz ומעלה, עם הלוקטור של ה-DX: מיקומי מטוסים מ-airplanes.live (OpenSky כגיבוי) והתראה כשמטוס חוצה את הנפח המשותף.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12601"/>
@@ -14698,7 +14973,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9973"/>
         <source>Today is %1, not Wednesday, so FT8 Activity has been turned off — Multi Answer can use all its slots again. It will switch back on automatically next Wednesday.</source>
-        <translation type="unfinished"></translation>
+        <translation>היום %1, לא יום רביעי, ולכן פעילות FT8 כובתה — Multi Answer יכול שוב להשתמש בכל החריצים שלו. היא תופעל מחדש אוטומטית ביום רביעי הבא.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12666"/>
@@ -14714,7 +14989,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12672"/>
         <source>I continue with OpenSky anonymously (reduced limits). With OAuth2 credentials (client ID and secret) the limits go up.</source>
-        <translation type="unfinished"></translation>
+        <translation>אני ממשיך עם OpenSky באופן אנונימי (מגבלות מופחתות). עם פרטי OAuth2 (מזהה לקוח וסוד) המגבלות עולות.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12679"/>
@@ -14815,7 +15090,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12903"/>
         <source>No aircraft scatter window towards the DX in the next 15 minutes (DX call and locator needed, Accessories › Aircraft scatter switched on).</source>
-        <translation type="unfinished"></translation>
+        <translation>אין חלון פיזור ממטוסים לכיוון ה-DX ב-15 הדקות הקרובות (נדרשים אות קריאה ולוקטור של ה-DX, ואביזרים › פיזור ממטוסים מופעל).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12908"/>
@@ -14897,7 +15172,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13091"/>
         <source>RAM % of PC = share of the %1 MB of RAM of this PC; CPU % of PC = share of all %2 cores together (CPU now = percentage of one core in the last 2 s). From %3% the value turns red: here it is the value of the last 2 s, so a short decoder burst is enough. The RISORSE ALLARME line in the verbose log (and the warning in the status bar) uses instead the average of the last 60 s, so it appears only when the load lasts. Every 5 minutes the same values go into the verbose log as RISORSE lines, for before/after comparisons.</source>
-        <translation type="unfinished"></translation>
+        <translation>RAM % מהמחשב = החלק מתוך %1 MB של זיכרון ה-RAM של מחשב זה; CPU % מהמחשב = החלק מכל %2 הליבות יחד (CPU עכשיו = אחוז של ליבה אחת ב-2 השניות האחרונות). מ-%3% הערך הופך לאדום: כאן זה הערך של 2 השניות האחרונות, כך שפרץ קצר של המפענח מספיק. שורת RISORSE ALLARME ביומן המפורט (והאזהרה בשורת המצב) משתמשת במקום זאת בממוצע של 60 השניות האחרונות, כך שהיא מופיעה רק כשהעומס נמשך. כל 5 דקות אותם ערכים נכתבים ביומן המפורט כשורות RISORSE, להשוואות לפני/אחרי.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13137"/>
@@ -14947,17 +15222,17 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13371"/>
         <source>SDRangel (all other SDRs; its program or start script in File or DLL, API 127.0.0.1:8091, I/Q on UDP 9998)</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRangel (כל שאר ה-SDR; התוכנה או סקריפט ההפעלה שלה ב-קובץ או DLL, API 127.0.0.1:8091, I/Q ב-UDP 9998)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13373"/>
         <source>RTL-SDR via network (rtl_tcp; address in File or DLL, e.g. 192.168.1.20:1234 gain=30, empty = 127.0.0.1:1234)</source>
-        <translation type="unfinished"></translation>
+        <translation>RTL-SDR דרך הרשת (rtl_tcp; כתובת ב-קובץ או DLL, למשל 192.168.1.20:1234 gain=30, ריק = 127.0.0.1:1234)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13376"/>
         <source>Source</source>
-        <translation type="unfinished"></translation>
+        <translation>מקור</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13378"/>
@@ -15032,7 +15307,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13448"/>
         <source>SDRs listed here are controlled directly by NBMODES-IC8TEM; all other SDRs through SDRangel (separate program, not included). The SDRplay API, the FTDI D3XX driver (Icom USB I/Q package) and ExtIO DLLs are not included: install them from &lt;a href=&quot;https://www.sdrplay.com/api/&quot;&gt;sdrplay.com&lt;/a&gt; and from the makers&apos; sites. Example for 144 MHz with a 28 MHz transverter: center 28.350 MHz, offset 116 MHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>מכשירי ה-SDR הרשומים כאן נשלטים ישירות על ידי NBMODES-IC8TEM; כל שאר ה-SDR דרך SDRangel (תוכנה נפרדת, לא כלולה). ה-SDRplay API, מנהל ההתקן FTDI D3XX (חבילת Icom USB I/Q) וקובצי ExtIO DLL אינם כלולים: התקן אותם מ-&lt;a href="https://www.sdrplay.com/api/"&gt;sdrplay.com&lt;/a&gt; ומאתרי היצרנים. דוגמה ל-144 MHz עם transverter של 28 MHz: מרכז 28.350 MHz, היסט 116 MHz.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13599"/>
@@ -15114,7 +15389,7 @@ delivered %2 s (avg %3 s)</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13933"/>
         <source>PC clock offset from the NTP server: %1 · average DT of the last %2 FT8/FT4 periods: %3 · correction in use: %4 s</source>
-        <translation type="unfinished"></translation>
+        <translation>היסט שעון המחשב משרת ה-NTP: %1 · DT ממוצע של %2 תקופות FT8/FT4 האחרונות: %3 · תיקון בשימוש: %4 ש'</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13934"/>
@@ -15129,7 +15404,7 @@ delivered %2 s (avg %3 s)</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13938"/>
         <source>The correction shifts only the periods of NBMODES (receive, transmit, UTC time of the decodes); the Windows clock is not changed. Better still: keep Windows synchronized (e.g. Meinberg NTP). Right click: correct automatically.</source>
-        <translation type="unfinished"></translation>
+        <translation>התיקון מזיז רק את התקופות של NBMODES (קליטה, שידור, שעת UTC של הפענוחים); שעון Windows אינו משתנה. עדיף עוד יותר: שמור על Windows מסונכרן (למשל Meinberg NTP). לחיצה ימנית: תקן אוטומטית.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13944"/>
@@ -15199,12 +15474,12 @@ delivered %2 s (avg %3 s)</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14084"/>
         <source>Recommended: Wednesday, 17:00–21:00 UTC (the FT8 Activity evening). Other days and times are allowed.</source>
-        <translation type="unfinished"></translation>
+        <translation>מומלץ: יום רביעי, 17:00–21:00 UTC (ערב הפעילות של FT8). ימים ושעות אחרים מותרים.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14092"/>
         <source>Day</source>
-        <translation type="unfinished"></translation>
+        <translation>יום</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14097"/>
@@ -15230,7 +15505,8 @@ delivered %2 s (avg %3 s)</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14109"/>
         <source>Band rules: FT8/FT4 on 144 and 432 MHz; free mode on 1296 MHz.
 At the end time (or when you close the program) you are asked whether you want the ADIF extract of the log to send: you choose where to save it and it opens.</source>
-        <translation type="unfinished"></translation>
+        <translation>כללי פסים: FT8/FT4 ב-144 וב-432 MHz; מצב חופשי ב-1296 MHz.
+בשעת הסיום (או כשאתה סוגר את התוכנה) תישאל אם ברצונך לשלוח את קטע ה-ADIF של היומן: אתה בוחר היכן לשמור אותו והוא נפתח.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14163"/>
@@ -15345,7 +15621,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14296"/>
         <source>PstRotator: enable Setup → UDP control. Sent: &lt;PST&gt;&lt;TRACK&gt;0&lt;/TRACK&gt;&lt;AZIMUTH&gt;az&lt;/AZIMUTH&gt;&lt;ELEVATION&gt;el&lt;/ELEVATION&gt;&lt;/PST&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>PstRotator: הפעל Setup → UDP control. נשלח: &lt;PST&gt;&lt;TRACK&gt;0&lt;/TRACK&gt;&lt;AZIMUTH&gt;az&lt;/AZIMUTH&gt;&lt;ELEVATION&gt;el&lt;/ELEVATION&gt;&lt;/PST&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14300"/>
@@ -15481,7 +15757,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14843"/>
         <source>%1 W</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 W</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14843"/>
@@ -15552,7 +15828,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14946"/>
         <source>Test versions are draft releases, visible only to the author and the collaborators. To see them NBMODES needs a personal GitHub token: github.com › Settings › Developer settings › Fine-grained tokens, repository NBMODES-IC8TEM only, permission Contents: Read and write (GitHub shows drafts only to those who can write). The token stays only in the system keychain.</source>
-        <translation type="unfinished"></translation>
+        <translation>גרסאות ניסיון הן מהדורות טיוטה, הגלויות רק למחבר ולמשתפי הפעולה. כדי לראות אותן NBMODES צריך אסימון GitHub אישי: github.com › Settings › Developer settings › Fine-grained tokens, המאגר NBMODES-IC8TEM בלבד, הרשאה Contents: Read and write (GitHub מציג טיוטות רק למי שיכול לכתוב). האסימון נשמר רק במחזיק המפתחות של המערכת.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14955"/>
@@ -15579,9 +15855,9 @@ At the end time (or when you close the program) you are asked whether you want t
     <message numerus="yes">
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15039"/>
         <source>COP30: %n Copernicus tile(s) (%1)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>COP30: %n אריח Copernicus (%1)</numerusform>
+            <numerusform>COP30: %n אריחי Copernicus (%1)</numerusform>
         </translation>
     </message>
     <message>
@@ -15638,7 +15914,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15082"/>
         <source>Do not use LIVETROPOVHF data: aircraft scatter keeps the smooth 4/3 earth (NBMODES&apos; own download of terrain and GFS is coming in the next versions).</source>
-        <translation type="unfinished"></translation>
+        <translation>אל תשתמש בנתוני LIVETROPOVHF: פיזור ממטוסים שומר על כדור הארץ החלק 4/3 (ההורדה של NBMODES עצמו לנתוני פני השטח ו-GFS תגיע בגרסאות הבאות).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15093"/>
@@ -15686,7 +15962,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15180"/>
         <source>Lit buttons appear in the Mode and Band strips; switched off ones disappear (the mode stays in the Mode menu, the band in the frequency list). Band buttons come in two sets, HF or VHF/UHF, switched in View › VHF / UHF Buttons; the frequency of each band and mode is in File › Settings › Frequencies.</source>
-        <translation type="unfinished"></translation>
+        <translation>כפתורים מוארים מופיעים ברצועות המצב והפס; כפתורים כבויים נעלמים (המצב נשאר בתפריט מצב, הפס ברשימת התדרים). כפתורי הפסים מגיעים בשתי ערכות, HF או VHF/UHF, שמוחלפות בתצוגה › לחצני VHF / UHF; התדר של כל פס ומצב נמצא בקובץ › הגדרות › תדרים.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15230"/>
@@ -15701,7 +15977,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15248"/>
         <source>All</source>
-        <translation type="unfinished"></translation>
+        <translation>הכל</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15250"/>
@@ -15726,7 +16002,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15455"/>
         <source>The KST chat is meant for 50 MHz and up, plus 160 and 80 m (Low Band room); on the other HF bands it stays off to save resources.</source>
-        <translation type="unfinished"></translation>
+        <translation>צ'אט KST מיועד ל-50 MHz ומעלה, וגם ל-160 ו-80 m (חדר Low Band); בשאר פסי ה-HF הוא נשאר כבוי כדי לחסוך משאבים.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15467"/>
@@ -15778,7 +16054,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15556"/>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>שם</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15591"/>
@@ -15803,7 +16079,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15604"/>
         <source>If the EME chat says it cannot find msedge: reinstall the Microsoft Edge WebView2 runtime and check the Edge browser (asks for administrator rights).</source>
-        <translation type="unfinished"></translation>
+        <translation>אם צ'אט ה-EME אומר שאינו מוצא את msedge: התקן מחדש את סביבת הריצה Microsoft Edge WebView2 ובדוק את דפדפן Edge (דורש הרשאות מנהל).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15669"/>
@@ -15820,7 +16096,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15681"/>
         <source>The repair is starting in a separate window and will ask for administrator rights. When it finishes, close and reopen NBMODES, then try the EME chat again.</source>
-        <translation type="unfinished"></translation>
+        <translation>התיקון מתחיל בחלון נפרד ויבקש הרשאות מנהל. כשיסתיים, סגור ופתח מחדש את NBMODES, ואז נסה שוב את צ'אט ה-EME.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15683"/>
@@ -15840,7 +16116,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15703"/>
         <source>System noise temperature Trx (K) per band. Default 80 K, as in WSJT-X and MSHV; raise it on the higher bands for a more accurate Dgrd in the Astronomical Data window.</source>
-        <translation type="unfinished"></translation>
+        <translation>טמפרטורת רעש המערכת Trx (K) לכל פס. ברירת מחדל 80 K, כמו ב-WSJT-X וב-MSHV; העלה אותה בפסים הגבוהים לקבלת Dgrd מדויק יותר בחלון הנתונים האסטרונומיים.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15800"/>
@@ -15890,7 +16166,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15833"/>
         <source>Refresh</source>
-        <translation type="unfinished"></translation>
+        <translation>רענן</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15889"/>
@@ -15930,7 +16206,7 @@ Send Claude the file:
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="451"/>
         <source>What happened? (optional; the zip will contain the detailed log of the last 15 minutes, the recent ALL.TXT and a screenshot of every open window)</source>
-        <translation type="unfinished"></translation>
+        <translation>מה קרה? (אופציונלי; ה-zip יכיל את היומן המפורט של 15 הדקות האחרונות, את ALL.TXT האחרון וצילום מסך של כל חלון פתוח)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="558"/>
@@ -15952,7 +16228,7 @@ Send Claude the file:
     <message>
         <location filename="../widgets/mainwindow_apfilter.cpp" line="37"/>
         <source>Statistics of the a-priori decodes (a1…a9, q1…q3), doubtful decodes and the a-priori filter switch</source>
-        <translation type="unfinished"></translation>
+        <translation>סטטיסטיקה של הפענוחים עם ידע מוקדם (a1…a9, q1…q3), פענוחים מפוקפקים ומתג מסנן הידע המוקדם</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="157"/>
@@ -16102,7 +16378,10 @@ Send Claude the file:
 Step: %4 · try %5 of %6
 Last message sent: %7
 Click: select · right click: close, repeat, back to queue</source>
-        <translation type="unfinished"></translation>
+        <translation>חריץ %1: %2%3
+שלב: %4 · ניסיון %5 מתוך %6
+ההודעה האחרונה שנשלחה: %7
+לחיצה: בחר · לחיצה ימנית: סגור, חזור, החזר לתור</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="689"/>
@@ -16131,12 +16410,12 @@ Click: select · right click: answer now, remove</source>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="748"/>
         <source>&lt;b style=&apos;color:#1F6FD1&apos;&gt;Multi Answer active&lt;/b&gt; · %1 slots of %2 in use · in queue &lt;b&gt;%3&lt;/b&gt; · QSOs in this session %4 · power per slot %5 dB</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b style='color:#1F6FD1'&gt;Multi Answer פעיל&lt;/b&gt; · %1 חריצים מתוך %2 בשימוש · בתור &lt;b&gt;%3&lt;/b&gt; · QSO בהפעלה זו %4 · הספק לכל חריץ %5 dB</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="751"/>
         <source>&lt;b style=&apos;color:#1F6FD1&apos;&gt;Multi Answer active&lt;/b&gt; · in queue &lt;b&gt;%1&lt;/b&gt; · QSOs in this session %2 · 1 slot (LZ2HV limits, FT8 Activity or 1 chosen)</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b style='color:#1F6FD1'&gt;Multi Answer פעיל&lt;/b&gt; · בתור &lt;b&gt;%1&lt;/b&gt; · QSO בהפעלה זו %2 · חריץ אחד (מגבלות LZ2HV, FT8 Activity או 1 שנבחרה)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="756"/>
@@ -16176,40 +16455,41 @@ Click: select · right click: answer now, remove</source>
     <message>
         <location filename="../widgets/mainwindow_txswitch.cpp" line="113"/>
         <source>Tx message not changed: %1 s into the period the new message would no longer decode; it goes out in the next Tx period</source>
-        <translation type="unfinished"></translation>
+        <translation>הודעת ה-Tx לא שונתה: %1 ש' לתוך התקופה ההודעה החדשה כבר לא תפוענח; היא תצא בתקופת ה-Tx הבאה</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="43"/>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="44"/>
         <source>Error in Sound Output</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאה בפלט הקול</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="93"/>
         <source>Subprocess Error</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאת תהליך משנה</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="94"/>
         <source>Subprocess failed with exit code %1</source>
-        <translation type="unfinished"></translation>
+        <translation>תהליך המשנה נכשל עם קוד יציאה %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="96"/>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="122"/>
         <source>Running: %1
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation>פועל: %1
+%2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="121"/>
         <source>Subprocess error</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאת תהליך משנה</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_bandhopping.cpp" line="150"/>
         <source>Band hopping has no selected frequencies.</source>
-        <translation type="unfinished"></translation>
+        <translation>לדילוג בין פסים אין תדרים נבחרים.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_bandhopping.cpp" line="209"/>
@@ -16219,7 +16499,7 @@ Click: select · right click: answer now, remove</source>
     <message>
         <location filename="../widgets/mainwindow_bandhopping.cpp" line="212"/>
         <source>At the start of each UTC hour moves to the FT8 band chosen for that hour, never while transmitting or in a QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>בתחילת כל שעת UTC עובר לפס ה-FT8 שנבחר לאותה שעה, לעולם לא בזמן שידור או במהלך QSO</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_bandhopping.cpp" line="223"/>
@@ -16242,105 +16522,106 @@ Click: select · right click: answer now, remove</source>
         <location filename="../widgets/mainwindow_slots.cpp" line="473"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="500"/>
         <source>Add to CALL3.TXT</source>
-        <translation type="unfinished"></translation>
+        <translation>הוסף ל-CALL3.TXT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="437"/>
         <source>Please enter a valid grid locator</source>
-        <translation type="unfinished"></translation>
+        <translation>הזן לוקטור תקין</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="456"/>
         <source>Cannot open &quot;%1&quot; for read/write: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן לפתוח את "%1" לקריאה/כתיבה: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="498"/>
         <source>%1
 is already in CALL3.TXT, do you wish to replace it?</source>
-        <translation type="unfinished"></translation>
+        <translation>%1
+כבר נמצא ב-CALL3.TXT, האם ברצונך להחליף אותו?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="822"/>
         <source>Are you sure you want to clear the QSO queues?</source>
-        <translation type="unfinished"></translation>
+        <translation>האם אתה בטוח שברצונך לנקות את תורי ה-QSO?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="833"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="836"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="849"/>
         <source>Free Text Message</source>
-        <translation type="unfinished"></translation>
+        <translation>הודעת טקסט חופשי</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="834"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="837"/>
         <source>Message:</source>
-        <translation type="unfinished"></translation>
+        <translation>הודעה:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="847"/>
         <source>SuperFox free text may only contain spaces, digits, uppercase letters, and + - . / ?.</source>
-        <translation type="unfinished"></translation>
+        <translation>הטקסט החופשי של SuperFox יכול להכיל רק רווחים, ספרות, אותיות לטיניות גדולות ו-+ - . / ?.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="893"/>
         <location filename="../BestSPApplicationTestController.cpp" line="553"/>
         <source>Best S+P canceled: Wait &amp; Call is active.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P בוטל: Wait &amp; Call פעיל.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="896"/>
         <location filename="../BestSPApplicationTestController.cpp" line="555"/>
         <location filename="../BestSPApplicationTestController.cpp" line="691"/>
         <source>Best S+P canceled: Wait &amp; Pounce is active.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P בוטל: Wait &amp; Pounce פעיל.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="910"/>
         <source>Enable a selection category in Settings &gt; Advanced &gt; Best S+P.</source>
-        <translation type="unfinished"></translation>
+        <translation>אפשר קטגוריית בחירה בהגדרות &gt; מתקדם &gt; Best S+P.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="916"/>
         <location filename="../BestSPApplicationTestController.cpp" line="850"/>
         <source>Best S+P is available in FT4 while receiving.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P זמין ב-FT4 בזמן קליטה.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="921"/>
         <location filename="../BestSPApplicationTestController.cpp" line="848"/>
         <source>Best S+P is available before starting a QSO.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P זמין לפני תחילת QSO.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="928"/>
         <location filename="../BestSPApplicationTestController.cpp" line="549"/>
         <source>Turn off Wait &amp; Call before arming Best S+P.</source>
-        <translation type="unfinished"></translation>
+        <translation>כבה את Wait &amp; Call לפני דריכת Best S+P.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="932"/>
         <location filename="../BestSPApplicationTestController.cpp" line="551"/>
         <source>Turn off Wait &amp; Pounce before arming Best S+P.</source>
-        <translation type="unfinished"></translation>
+        <translation>כבה את Wait &amp; Pounce לפני דריכת Best S+P.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="946"/>
         <location filename="../BestSPApplicationTestController.cpp" line="895"/>
         <source>Best S+P armed. Waiting for decode completion.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P דרוך. ממתין לסיום הפענוח.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="947"/>
         <location filename="../BestSPApplicationTestController.cpp" line="897"/>
         <source>Best S+P canceled.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P בוטל.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_qso.cpp" line="272"/>
         <source>Warning:  DX Call field is empty.</source>
-        <translation type="unfinished"></translation>
+        <translation>אזהרה: שדה DX Call ריק.</translation>
     </message>
     <message>
         <source>Hunt W&amp;P+</source>
@@ -16443,7 +16724,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1859"/>
         <source>Several replies to my CQ: first a new DXCC, then a new DXCC on this band, then a call not yet worked on this band; on a tie the farthest station. With Multi Answer on it works like First.</source>
-        <translation type="unfinished"></translation>
+        <translation>כמה תשובות ל-CQ שלי: קודם DXCC חדש, אחר כך DXCC חדש בפס זה, אחר כך אות קריאה שעוד לא נעבד בפס זה; בתיקו התחנה הרחוקה ביותר. כאשר Multi Answer מופעל זה פועל כמו CQ: First.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_houndauto.cpp" line="80"/>
@@ -16538,7 +16819,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13412"/>
         <source>Removes short pulses (ignition, static crashes) that stand well above the noise floor before the audio is derived; the hit stretch is bridged, not zeroed. Strong signals are not touched.</source>
-        <translation type="unfinished"></translation>
+        <translation>מסיר פולסים קצרים (הצתה, התפרקויות סטטיות) הבולטים הרבה מעל רצפת הרעש לפני הפקת השמע; הקטע שנפגע מגושר, לא מאופס. אותות חזקים אינם מושפעים.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13414"/>
@@ -16827,12 +17108,12 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <location filename="../widgets/messageaveraging.ui" line="14"/>
         <location filename="../widgets/messageaveraging.cpp" line="19"/>
         <source>Message Averaging</source>
-        <translation type="unfinished"></translation>
+        <translation>ממוצע הודעות</translation>
     </message>
     <message>
         <location filename="../widgets/messageaveraging.ui" line="29"/>
         <source>   UTC  Sync    DT  Freq   </source>
-        <translation type="unfinished"></translation>
+        <translation>   UTC  סנכרון    DT  תדר   </translation>
     </message>
 </context>
 <context>
@@ -16841,7 +17122,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <location filename="../models/Modes.cpp" line="55"/>
         <location filename="../models/Modes.cpp" line="82"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>מצב</translation>
     </message>
 </context>
 <context>
@@ -16849,7 +17130,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../MultiSettings.cpp" line="38"/>
         <source>Default</source>
-        <translation type="unfinished"></translation>
+        <translation>ברירת מחדל</translation>
     </message>
 </context>
 <context>
@@ -16857,62 +17138,62 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../MultiSettings.cpp" line="499"/>
         <source>&amp;Switch To</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;עבור אל</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="507"/>
         <source>&amp;Clone</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;שכפל</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="518"/>
         <source>Clone &amp;Into ...</source>
-        <translation type="unfinished"></translation>
+        <translation>שכפל &amp;אל ...</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="525"/>
         <source>R&amp;eset</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;אפס</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="531"/>
         <source>&amp;Rename ...</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;שנה שם ...</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="539"/>
         <source>&amp;Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;מחק</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="686"/>
         <source>Clone Into Configuration</source>
-        <translation type="unfinished"></translation>
+        <translation>שכפל אל תצורה</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="687"/>
         <source>Confirm overwrite of all values for configuration &quot;%1&quot; with values from &quot;%2&quot;?</source>
-        <translation type="unfinished"></translation>
+        <translation>לאשר דריסה של כל הערכים של התצורה "%1" בערכים מ-"%2"?</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="732"/>
         <source>Reset Configuration</source>
-        <translation type="unfinished"></translation>
+        <translation>אפס תצורה</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="733"/>
         <source>Confirm reset to default values for configuration &quot;%1&quot;?</source>
-        <translation type="unfinished"></translation>
+        <translation>לאשר איפוס לערכי ברירת המחדל של התצורה "%1"?</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="819"/>
         <source>Delete Configuration</source>
-        <translation type="unfinished"></translation>
+        <translation>מחק תצורה</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="820"/>
         <source>Confirm deletion of configuration &quot;%1&quot;?</source>
-        <translation type="unfinished"></translation>
+        <translation>לאשר מחיקה של התצורה "%1"?</translation>
     </message>
 </context>
 <context>
@@ -16920,17 +17201,17 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../MultiSettings.cpp" line="75"/>
         <source>New Configuration Name</source>
-        <translation type="unfinished"></translation>
+        <translation>שם תצורה חדש</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="78"/>
         <source>Old name:</source>
-        <translation type="unfinished"></translation>
+        <translation>שם ישן:</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="80"/>
         <source>&amp;New name:</source>
-        <translation type="unfinished"></translation>
+        <translation>שם &amp;חדש:</translation>
     </message>
 </context>
 <context>
@@ -16943,7 +17224,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="73"/>
         <source>Off</source>
-        <translation type="unfinished"></translation>
+        <translation>כבוי</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="75"/>
@@ -16959,7 +17240,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="81"/>
         <source>Added to the receive frequency sent to the rig, e.g. to compensate the drift of a QO-100 LNB. The frequency shown does not change. Adjust it until the beacon or your own signal falls where it should.</source>
-        <translation type="unfinished"></translation>
+        <translation>מתווסף לתדר הקליטה הנשלח למכשיר, למשל כדי לפצות על הסחיפה של LNB של QO-100. התדר המוצג אינו משתנה. כוונן אותו עד שהמשואה או האות שלך נופלים במקום הנכון.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="83"/>
@@ -17054,17 +17335,17 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="206"/>
         <source>Warning: this TX frequency is invalid or outside the uplink range, transmission will be refused.</source>
-        <translation type="unfinished"></translation>
+        <translation>אזהרה: תדר TX זה אינו תקין או מחוץ לטווח ה-uplink, השידור יידחה.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="208"/>
         <source>Needs Settings › Radio › Split operation “Rig” or “Fake It”: RX and TX are sent to the rig separately, TX is never automatic and is refused if the rig is not on the computed TX frequency. With transverters, an upconverter or an LNB put the local oscillators in Settings › Frequencies › Station Information: the RX offset on the downlink band and the TX offset on the uplink band. The pair is active only while the RX dial is near its frequency; elsewhere everything works as usual. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; worked-before and new-band alerts use the uplink band.</source>
-        <translation type="unfinished"></translation>
+        <translation>דורש הגדרות › רדיו › פעולת split “מכשיר” או “Fake It”: RX ו-TX נשלחים למכשיר בנפרד, TX לעולם אינו אוטומטי ונדחה אם המכשיר אינו על תדר ה-TX המחושב. עם transverters, ממיר מעלה או LNB, הזן את המתנדים המקומיים בהגדרות › תדרים › מידע על התחנה: היסט ה-RX בפס ה-downlink והיסט ה-TX בפס ה-uplink. הזוג פעיל רק כאשר חוגת ה-RX קרובה לתדר שלו; בכל מקום אחר הכול עובד כרגיל. ה-QSO נרשם על ה-uplink (FREQ/BAND) עם ה-downlink ב-FREQ_RX/BAND_RX; התראות נעבדו בעבר ופס חדש משתמשות בפס ה-uplink.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="217"/>
         <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
-        <translation type="unfinished"></translation>
+        <translation>משדר-משיב מהפך: יש לשדר את ה-uplink ב-LSB (קבע את הגדרות › רדיו › מצב ל-“ללא” והעבר את ה-VFO של TX ל-LSB/LSB-D במכשיר), אחרת טוני ה-FT8 מגיעים הפוכים.</translation>
     </message>
 </context>
 <context>
@@ -17085,7 +17366,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmImport.cpp" line="207"/>
         <source>The Qt MySQL driver (QMYSQL) is not available, so CQRLOG&apos;s embedded database cannot be read here. In CQRLOG use File → Export → ADIF and import the .adi file.</source>
-        <translation type="unfinished"></translation>
+        <translation>מנהל ההתקן של Qt MySQL ‏(QMYSQL) אינו זמין, ולכן אי אפשר לקרוא כאן את מסד הנתונים המשובץ של CQRLOG. ב-CQRLOG השתמש ב-File → Export → ADIF וייבא את קובץ ה-.adi.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmImport.cpp" line="243"/>
@@ -17108,7 +17389,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmTheme.cpp" line="236"/>
         <source>Night</source>
-        <translation type="unfinished"></translation>
+        <translation>לילה</translation>
     </message>
     <message>
         <location filename="../widgets/NbmTheme.cpp" line="237"/>
@@ -17136,7 +17417,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../Network/NetworkAccessManager.cpp" line="38"/>
         <source>Network SSL/TLS Errors</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאות SSL/TLS ברשת</translation>
     </message>
 </context>
 <context>
@@ -17144,22 +17425,22 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../Transceiver/OmniRigTransceiver.cpp" line="53"/>
         <source>OmniRig: unrecognized mode</source>
-        <translation type="unfinished"></translation>
+        <translation>OmniRig: מצב לא מזוהה</translation>
     </message>
     <message>
         <location filename="../Transceiver/OmniRigTransceiver.cpp" line="134"/>
         <source>Failed to start OmniRig COM server</source>
-        <translation type="unfinished"></translation>
+        <translation>הפעלת שרת ה-COM של OmniRig נכשלה</translation>
     </message>
     <message>
         <location filename="../Transceiver/OmniRigTransceiver.cpp" line="359"/>
         <source>OmniRig COM/OLE error: %1 at %2: %3 (%4)</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאת COM/OLE של OmniRig: %1 ב-%2: %3 (%4)</translation>
     </message>
     <message>
         <location filename="../Transceiver/OmniRigTransceiver.cpp" line="739"/>
         <source>OmniRig: don&apos;t know how to set rig frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>OmniRig: לא ידוע כיצד לקבוע את תדר המכשיר</translation>
     </message>
 </context>
 <context>
@@ -17167,7 +17448,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../Transceiver/PollingTransceiver.cpp" line="182"/>
         <source>Unexpected rig error</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאת מכשיר בלתי צפויה</translation>
     </message>
 </context>
 <context>
@@ -17175,32 +17456,32 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../WFPalette.cpp" line="56"/>
         <source>Too many colours in palette.</source>
-        <translation type="unfinished"></translation>
+        <translation>יותר מדי צבעים בפלטה.</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="79"/>
         <source>Error reading waterfall palette file &quot;%1:%2&quot; too many colors.</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאה בקריאת קובץ פלטת המפל "%1:%2" יותר מדי צבעים.</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="85"/>
         <source>Error reading waterfall palette file &quot;%1:%2&quot; invalid triplet.</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאה בקריאת קובץ פלטת המפל "%1:%2" שלישייה לא תקינה.</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="97"/>
         <source>Error reading waterfall palette file &quot;%1:%2&quot; invalid color.</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאה בקריאת קובץ פלטת המפל "%1:%2" צבע לא תקין.</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="105"/>
         <source>Error opening waterfall palette file &quot;%1&quot;: %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאה בפתיחת קובץ פלטת המפל "%1": %2.</translation>
     </message>
     <message>
         <location filename="../Network/LotWUsers.cpp" line="84"/>
         <source>Failed to open LotW users CSV file: &apos;%1&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation>פתיחת קובץ ה-CSV של משתמשי LotW נכשלה: '%1'</translation>
     </message>
     <message>
         <location filename="../Network/LotWUsers.cpp" line="101"/>
@@ -17230,7 +17511,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="193"/>
         <source>no receiving device in SDRangel device set 0 (choose it in SDRangel and save the configuration)</source>
-        <translation type="unfinished"></translation>
+        <translation>אין התקן קליטה בסט ההתקנים 0 של SDRangel (בחר אותו ב-SDRangel ושמור את התצורה)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="200"/>
@@ -17350,7 +17631,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="221"/>
         <source>FT8 decoder: superldpc, SSE2 build for processors without AVX2 (same decodes, a little slower)</source>
-        <translation type="unfinished"></translation>
+        <translation>מפענח FT8: superldpc, גרסת SSE2 למעבדים ללא AVX2 (אותם פענוחים, מעט איטי יותר)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="223"/>
@@ -17365,7 +17646,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="225"/>
         <source>Memory: audio buffers allocated only when needed; chat, aircraft and satellites loaded only when you open their window</source>
-        <translation type="unfinished"></translation>
+        <translation>זיכרון: מאגרי שמע מוקצים רק כשצריך; צ'אט, מטוסים ולוויינים נטענים רק כשאתה פותח את החלון שלהם</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="226"/>
@@ -17380,7 +17661,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="231"/>
         <source>If free RAM drops below 500 MB: first the waterfall goes back to the CPU, then fewer FT8 threads, then G7VRD pauses</source>
-        <translation type="unfinished"></translation>
+        <translation>אם ה-RAM הפנוי יורד מתחת ל-500 MB: קודם המפל חוזר ל-CPU, אחר כך פחות תהליכוני FT8, ואז G7VRD מושהה</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="234"/>
@@ -17400,12 +17681,12 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="248"/>
         <source>You can change these choices in Configuration: your choices always take precedence. This notice reappears only if the computer or the monitors change.</source>
-        <translation type="unfinished"></translation>
+        <translation>אפשר לשנות בחירות אלה בתצורה: הבחירות שלך תמיד קודמות. הודעה זו תופיע שוב רק אם המחשב או המסכים ישתנו.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="252"/>
         <source>OK</source>
-        <translation type="unfinished"></translation>
+        <translation>אישור</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="263"/>
@@ -17540,7 +17821,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="306"/>
         <source>Receive level in MS modes: adjust Vol RX (or the radio&apos;s volume) until the noise sits at 0 dB, with the radio&apos;s AGC off</source>
-        <translation type="unfinished"></translation>
+        <translation>רמת הקליטה במצבי MS: כוונן את Vol RX (או את עוצמת הרדיו) עד שהרעש עומד על 0 dB, כשה-AGC של הרדיו כבוי</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3071"/>
@@ -17567,24 +17848,26 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/QSYMessage.ui" line="26"/>
         <source>WSJT-X Popup</source>
-        <translation type="unfinished"></translation>
+        <translation>חלון קופץ של WSJT-X</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessage.ui" line="44"/>
         <source>TextLabel</source>
-        <translation type="unfinished"></translation>
+        <translation>TextLabel</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessage.ui" line="72"/>
         <source>Reply 
 Yes</source>
-        <translation type="unfinished"></translation>
+        <translation>השב 
+כן</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessage.ui" line="92"/>
         <source>Reply 
 No</source>
-        <translation type="unfinished"></translation>
+        <translation>השב 
+לא</translation>
     </message>
 </context>
 <context>
@@ -17592,57 +17875,57 @@ No</source>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="32"/>
         <source>Message Creator</source>
-        <translation type="unfinished"></translation>
+        <translation>יוצר הודעות</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="87"/>
         <source>HF</source>
-        <translation type="unfinished"></translation>
+        <translation>HF</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="143"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1042"/>
         <source>SSB</source>
-        <translation type="unfinished"></translation>
+        <translation>SSB</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="161"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1060"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1937"/>
         <source>CW</source>
-        <translation type="unfinished"></translation>
+        <translation>CW</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="176"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1075"/>
         <source>FM</source>
-        <translation type="unfinished"></translation>
+        <translation>FM</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="191"/>
         <source>FST4</source>
-        <translation type="unfinished"></translation>
+        <translation>FST4</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="206"/>
         <source>FT4</source>
-        <translation type="unfinished"></translation>
+        <translation>FT4</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="221"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1090"/>
         <source>FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="236"/>
         <source>JT9</source>
-        <translation type="unfinished"></translation>
+        <translation>JT9</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="251"/>
         <source>JT65</source>
-        <translation type="unfinished"></translation>
+        <translation>JT65</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="274"/>
@@ -17650,95 +17933,95 @@ No</source>
         <location filename="../widgets/QSYMessageCreator.ui" line="1772"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="2131"/>
         <source>Message</source>
-        <translation type="unfinished"></translation>
+        <translation>הודעה</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="367"/>
         <source>630 M</source>
-        <translation type="unfinished"></translation>
+        <translation>630 M</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="385"/>
         <source>160 M</source>
-        <translation type="unfinished"></translation>
+        <translation>160 M</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="400"/>
         <source>80 M</source>
-        <translation type="unfinished"></translation>
+        <translation>80 M</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="415"/>
         <source>60 M</source>
-        <translation type="unfinished"></translation>
+        <translation>60 M</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="430"/>
         <source>40 M</source>
-        <translation type="unfinished"></translation>
+        <translation>40 M</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="445"/>
         <source>30 M</source>
-        <translation type="unfinished"></translation>
+        <translation>30 M</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="460"/>
         <source>20 M</source>
-        <translation type="unfinished"></translation>
+        <translation>20 M</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="475"/>
         <source>17 M</source>
-        <translation type="unfinished"></translation>
+        <translation>17 M</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="490"/>
         <source>15 M</source>
-        <translation type="unfinished"></translation>
+        <translation>15 M</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="505"/>
         <source>12 M</source>
-        <translation type="unfinished"></translation>
+        <translation>12 M</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="520"/>
         <source>28 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>28 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="538"/>
         <source>29 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>29 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="553"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="747"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1457"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>מצב</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="574"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="726"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1958"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>פס</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="614"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1126"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1710"/>
         <source>SAVE</source>
-        <translation type="unfinished"></translation>
+        <translation>שמור</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="632"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1265"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1747"/>
         <source>kHz</source>
-        <translation type="unfinished"></translation>
+        <translation>kHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="659"/>
@@ -17746,223 +18029,224 @@ No</source>
         <location filename="../widgets/QSYMessageCreator.ui" line="1728"/>
         <source>Send
 Message</source>
-        <translation type="unfinished"></translation>
+        <translation>שלח
+הודעה</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="691"/>
         <source>VHF</source>
-        <translation type="unfinished"></translation>
+        <translation>VHF</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="792"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1502"/>
         <source>50 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>50 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="810"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1520"/>
         <source>144 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>144 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="825"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1535"/>
         <source>222 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>222 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="840"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1550"/>
         <source>432 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>432 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="855"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1565"/>
         <source>902 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>902 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="870"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1580"/>
         <source>903 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>903 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="885"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1595"/>
         <source>1296 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>1296 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="900"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1610"/>
         <source>2304 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>2304 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="915"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1625"/>
         <source>3400 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>3400 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="930"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1640"/>
         <source>5760 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>5760 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="945"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1655"/>
         <source>10368 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>10368 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="960"/>
         <source>24192 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>24192 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="982"/>
         <source>40 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>40 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1000"/>
         <source>70 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>70 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1105"/>
         <source>MSK144</source>
-        <translation type="unfinished"></translation>
+        <translation>MSK144</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1305"/>
         <source>FM MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>FM MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1422"/>
         <source>EME</source>
-        <translation type="unfinished"></translation>
+        <translation>EME</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1670"/>
         <source>24048 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>24048 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1859"/>
         <source>Q65-30B</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65-30B</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1877"/>
         <source>Q65-60C</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65-60C</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1892"/>
         <source>Q65-60D</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65-60D</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1907"/>
         <source>Q65-60E</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65-60E</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1922"/>
         <source>Q65-120D</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65-120D</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1969"/>
         <source>General</source>
-        <translation type="unfinished"></translation>
+        <translation>כללי</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2020"/>
         <source>Please call me by phone</source>
-        <translation type="unfinished"></translation>
+        <translation>נא להתקשר אליי בטלפון</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2027"/>
         <source>Please check Ping Jockey</source>
-        <translation type="unfinished"></translation>
+        <translation>נא לבדוק את Ping Jockey</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2034"/>
         <source>You are in the log</source>
-        <translation type="unfinished"></translation>
+        <translation>אתה ביומן</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2044"/>
         <source>You are transmitting in the wrong time slot</source>
-        <translation type="unfinished"></translation>
+        <translation>אתה משדר בחריץ הזמן הלא נכון</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2051"/>
         <source>You are not in Contest Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>אינך במצב תחרות</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2058"/>
         <source>Your audio is distorted</source>
-        <translation type="unfinished"></translation>
+        <translation>השמע שלך מעוות</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2065"/>
         <source>Your transmitter is overmodulated</source>
-        <translation type="unfinished"></translation>
+        <translation>המשדר שלך במודולציית יתר</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2072"/>
         <source>Please check ON4KST</source>
-        <translation type="unfinished"></translation>
+        <translation>נא לבדוק את ON4KST</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2079"/>
         <source>Please transmit above 1000 Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>נא לשדר מעל 1000 Hz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2086"/>
         <source>Check your email</source>
-        <translation type="unfinished"></translation>
+        <translation>בדוק את הדוא"ל שלך</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2093"/>
         <source>Please check HB9Q Logger</source>
-        <translation type="unfinished"></translation>
+        <translation>נא לבדוק את HB9Q Logger</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2100"/>
         <source>Please check your PC Clock</source>
-        <translation type="unfinished"></translation>
+        <translation>נא לבדוק את שעון המחשב שלך</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2107"/>
         <source>You are transmitting on top of a rare DX station</source>
-        <translation type="unfinished"></translation>
+        <translation>אתה משדר על גבי תחנת DX נדירה</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2114"/>
         <source>Please QSL via LoTW</source>
-        <translation type="unfinished"></translation>
+        <translation>נא לשלוח QSL דרך LoTW</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2198"/>
         <source>Send Message</source>
-        <translation type="unfinished"></translation>
+        <translation>שלח הודעה</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.cpp" line="35"/>
         <source>MessageCreator</source>
-        <translation type="unfinished"></translation>
+        <translation>יוצר הודעות</translation>
     </message>
 </context>
 <context>
@@ -17970,17 +18254,17 @@ Message</source>
     <message>
         <location filename="../widgets/qsymonitor.ui" line="32"/>
         <source>QSYMonitor</source>
-        <translation type="unfinished"></translation>
+        <translation>מוניטור QSY</translation>
     </message>
     <message>
         <location filename="../widgets/qsymonitor.ui" line="60"/>
         <source>Clear</source>
-        <translation type="unfinished"></translation>
+        <translation>נקה</translation>
     </message>
     <message>
         <location filename="../widgets/qsymonitor.cpp" line="24"/>
         <source>QSY Monitor</source>
-        <translation type="unfinished"></translation>
+        <translation>מוניטור QSY</translation>
     </message>
 </context>
 <context>
@@ -17988,107 +18272,107 @@ Message</source>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="38"/>
         <source>Timed out waiting for the full receive handoff. </source>
-        <translation type="unfinished"></translation>
+        <translation>הזמן הקצוב פג בהמתנה להעברת הקליטה המלאה. </translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="78"/>
         <source>Required FT8 or monitoring control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>לא נמצא פקד FT8 או מוניטור נדרש.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="96"/>
         <source>Unable to configure ordinary FT8 final start.</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן להגדיר התחלה סופית רגילה של FT8.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="108"/>
         <source>GUI consumed audio during the withheld second.</source>
-        <translation type="unfinished"></translation>
+        <translation>הממשק צרך שמע במהלך השנייה שעוכבה.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="110"/>
         <source>Backlog did not commit losslessly with a partial tail.</source>
-        <translation type="unfinished"></translation>
+        <translation>הצבר לא נשמר ללא אובדן עם זנב חלקי.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="114"/>
         <source>Partial tail was not delivered exactly once.</source>
-        <translation type="unfinished"></translation>
+        <translation>הזנב החלקי לא נמסר בדיוק פעם אחת.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="117"/>
         <source>Repeated flush duplicated the partial tail.</source>
-        <translation type="unfinished"></translation>
+        <translation>ריקון חוזר שכפל את הזנב החלקי.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="127"/>
         <source>A was rejected or a final was submitted by 14.05 seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>A נדחה או שמעבר סופי הוגש עד 14.05 שניות.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="134"/>
         <source>Obsolete A entered DSP or submitted a final pass.</source>
-        <translation type="unfinished"></translation>
+        <translation>A מיושן נכנס ל-DSP או הגיש מעבר סופי.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="140"/>
         <source>B did not begin with its first complete block at zero.</source>
-        <translation type="unfinished"></translation>
+        <translation>B לא התחיל עם הגוש השלם הראשון שלו באפס.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="144"/>
         <source>B stopped advancing after rollover.</source>
-        <translation type="unfinished"></translation>
+        <translation>B הפסיק להתקדם אחרי הגלישה.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="152"/>
         <source>Delayed A/B handoff did not reject A and commit B.</source>
-        <translation type="unfinished"></translation>
+        <translation>העברת A/B מושהית לא דחתה את A ולא שמרה את B.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="156"/>
         <source>All three receive handoff stages passed.</source>
-        <translation type="unfinished"></translation>
+        <translation>כל שלושת שלבי העברת הקליטה עברו בהצלחה.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="172"/>
         <source>scenario=%1 capture=%2 epoch=%3 obsolete=%4 committed=%5 accepted=%6 rejected=%7 rejected-end=%8 final-submissions=%9 generation=%10</source>
-        <translation type="unfinished"></translation>
+        <translation>scenario=%1 capture=%2 epoch=%3 obsolete=%4 committed=%5 accepted=%6 rejected=%7 rejected-end=%8 final-submissions=%9 generation=%10</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="196"/>
         <source>Unable to command the audio fixture.</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן לשלוח פקודה למתקן השמע.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="209"/>
         <source>Capture checkpoint failed: acknowledged=%1 error=%2</source>
-        <translation type="unfinished"></translation>
+        <translation>נקודת הביקורת של הלכידה נכשלה: acknowledged=%1 error=%2</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="223"/>
         <source>%1 range=[%2,%3) epoch=%4</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 range=[%2,%3) epoch=%4</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="230"/>
         <source>Current-period audio was rejected.</source>
-        <translation type="unfinished"></translation>
+        <translation>השמע של התקופה הנוכחית נדחה.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="232"/>
         <source>Rejected A ranges lost their epoch or continuity.</source>
-        <translation type="unfinished"></translation>
+        <translation>טווחי A שנדחו איבדו את ה-epoch או את הרציפות שלהם.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="240"/>
         <source>Accepted ranges changed epoch, duplicated, or skipped samples.</source>
-        <translation type="unfinished"></translation>
+        <translation>טווחים שהתקבלו שינו epoch, שוכפלו או דילגו על דגימות.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="246"/>
         <source>Committed sample %1 was %2, expected %3.</source>
-        <translation type="unfinished"></translation>
+        <translation>הדגימה השמורה %1 הייתה %2, צפוי %3.</translation>
     </message>
 </context>
 <context>
@@ -18101,7 +18385,7 @@ Message</source>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="303"/>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="314"/>
         <source>File System Error</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאת מערכת קבצים</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="39"/>
@@ -18109,13 +18393,17 @@ Message</source>
 &quot;%1&quot;
 to: &quot;%2&quot;
 Error(%3): %4</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן לשנות שם קובץ:
+"%1"
+ל: "%2"
+שגיאה(%3): %4</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="110"/>
         <source>Cannot delete file:
 &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן למחוק קובץ:
+"%1"</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="135"/>
@@ -18123,7 +18411,7 @@ Error(%3): %4</source>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="211"/>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="230"/>
         <source>Network Error</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאת רשת</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="136"/>
@@ -18135,38 +18423,44 @@ Error(%3): %4</source>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="200"/>
         <source>Too many redirects: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>יותר מדי הפניות: %1</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="212"/>
         <source>Redirect not followed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ההפניה לא נעקבה: %1</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="241"/>
         <source>Cannot commit changes to:
 &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן לשמור שינויים ב:
+"%1"</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="291"/>
         <source>Cannot open file:
 &quot;%1&quot;
 Error(%2): %3</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן לפתוח קובץ:
+"%1"
+שגיאה(%2): %3</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="304"/>
         <source>Cannot make path:
 &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן ליצור נתיב:
+"%1"</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="315"/>
         <source>Cannot write to file:
 &quot;%1&quot;
 Error(%2): %3</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן לכתוב לקובץ:
+"%1"
+שגיאה(%2): %3</translation>
     </message>
 </context>
 <context>
@@ -18175,37 +18469,37 @@ Error(%2): %3</source>
         <location filename="../SampleDownloader.cpp" line="89"/>
         <location filename="../SampleDownloader.cpp" line="98"/>
         <source>Download Samples</source>
-        <translation type="unfinished"></translation>
+        <translation>הורד דוגמאות</translation>
     </message>
     <message>
         <location filename="../SampleDownloader.cpp" line="101"/>
         <source>&amp;Abort</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;בטל</translation>
     </message>
     <message>
         <location filename="../SampleDownloader.cpp" line="102"/>
         <source>&amp;Refresh</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;רענן</translation>
     </message>
     <message>
         <location filename="../SampleDownloader.cpp" line="105"/>
         <source>&amp;Details</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;פרטים</translation>
     </message>
     <message>
         <location filename="../SampleDownloader.cpp" line="109"/>
         <source>Base URL for samples:</source>
-        <translation type="unfinished"></translation>
+        <translation>כתובת URL בסיסית לדוגמאות:</translation>
     </message>
     <message>
         <location filename="../SampleDownloader.cpp" line="127"/>
         <source>Input Error</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאת קלט</translation>
     </message>
     <message>
         <location filename="../SampleDownloader.cpp" line="127"/>
         <source>Invalid URL format</source>
-        <translation type="unfinished"></translation>
+        <translation>תבנית URL לא תקינה</translation>
     </message>
 </context>
 <context>
@@ -18213,62 +18507,62 @@ Error(%2): %3</source>
     <message>
         <location filename="../Audio/soundin.cpp" line="47"/>
         <source>An error opening the audio input device has occurred.</source>
-        <translation type="unfinished"></translation>
+        <translation>אירעה שגיאה בפתיחת התקן כניסת השמע.</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="53"/>
         <source>An error occurred during read from the audio input device.</source>
-        <translation type="unfinished"></translation>
+        <translation>אירעה שגיאה בקריאה מהתקן כניסת השמע.</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="59"/>
         <source>Non-recoverable error, audio input device not usable at this time.</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאה בלתי הפיכה, התקן כניסת השמע אינו שמיש כרגע.</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="123"/>
         <source>Requested input audio format is not valid.</source>
-        <translation type="unfinished"></translation>
+        <translation>תבנית שמע הכניסה המבוקשת אינה תקינה.</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="131"/>
         <source>Requested input audio format is not supported on device.</source>
-        <translation type="unfinished"></translation>
+        <translation>תבנית שמע הכניסה המבוקשת אינה נתמכת בהתקן.</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="168"/>
         <source>Failed to initialize audio sink device</source>
-        <translation type="unfinished"></translation>
+        <translation>אתחול התקן קליטת השמע נכשל</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="208"/>
         <source>Idle</source>
-        <translation type="unfinished"></translation>
+        <translation>במנוחה</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="213"/>
         <source>Receiving</source>
-        <translation type="unfinished"></translation>
+        <translation>קולט</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="217"/>
         <source>Suspended</source>
-        <translation type="unfinished"></translation>
+        <translation>מושהה</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="222"/>
         <source>Interrupted</source>
-        <translation type="unfinished"></translation>
+        <translation>הופרע</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="229"/>
         <source>Error</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאה</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="233"/>
         <source>Stopped</source>
-        <translation type="unfinished"></translation>
+        <translation>נעצר</translation>
     </message>
 </context>
 <context>
@@ -18276,72 +18570,72 @@ Error(%2): %3</source>
     <message>
         <location filename="../Audio/soundout.cpp" line="106"/>
         <source>An error opening the audio output device has occurred.</source>
-        <translation type="unfinished"></translation>
+        <translation>אירעה שגיאה בפתיחת התקן יציאת השמע.</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="110"/>
         <source>An error occurred during write to the audio output device.</source>
-        <translation type="unfinished"></translation>
+        <translation>אירעה שגיאה בכתיבה להתקן יציאת השמע.</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="114"/>
         <source>Audio data not being fed to the audio output device fast enough.</source>
-        <translation type="unfinished"></translation>
+        <translation>נתוני השמע אינם מוזנים להתקן יציאת השמע מהר מספיק.</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="118"/>
         <source>Non-recoverable error, audio output device not usable at this time.</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאה בלתי הפיכה, התקן יציאת השמע אינו שמיש כרגע.</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="164"/>
         <source>Requested output audio format is not valid.</source>
-        <translation type="unfinished"></translation>
+        <translation>תבנית שמע היציאה המבוקשת אינה תקינה.</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="168"/>
         <source>Requested output audio format is not supported on device.</source>
-        <translation type="unfinished"></translation>
+        <translation>תבנית שמע היציאה המבוקשת אינה נתמכת בהתקן.</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="208"/>
         <source>No audio output device configured.</source>
-        <translation type="unfinished"></translation>
+        <translation>לא הוגדר התקן יציאת שמע.</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="377"/>
         <source>No audio output stream is active.</source>
-        <translation type="unfinished"></translation>
+        <translation>אין זרם יציאת שמע פעיל.</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="424"/>
         <source>Idle</source>
-        <translation type="unfinished"></translation>
+        <translation>במנוחה</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="430"/>
         <source>Sending</source>
-        <translation type="unfinished"></translation>
+        <translation>שולח</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="436"/>
         <source>Suspended</source>
-        <translation type="unfinished"></translation>
+        <translation>מושהה</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="441"/>
         <source>Interrupted</source>
-        <translation type="unfinished"></translation>
+        <translation>הופרע</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="451"/>
         <source>Error</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאה</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="455"/>
         <source>Stopped</source>
-        <translation type="unfinished"></translation>
+        <translation>נעצר</translation>
     </message>
 </context>
 <context>
@@ -18362,22 +18656,22 @@ Error(%2): %3</source>
     <message>
         <location filename="../Configuration.cpp" line="618"/>
         <source>Add Station</source>
-        <translation type="unfinished"></translation>
+        <translation>הוסף תחנה</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="623"/>
         <source>&amp;Band:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;פס:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="624"/>
         <source>&amp;Offset (MHz):</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;היסט (MHz):</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="625"/>
         <source>&amp;Antenna:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;אנטנה:</translation>
     </message>
 </context>
 <context>
@@ -18385,7 +18679,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../models/StationList.cpp" line="347"/>
         <source>Band name</source>
-        <translation type="unfinished"></translation>
+        <translation>שם הפס</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="374"/>
@@ -18404,27 +18698,27 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../models/StationList.cpp" line="402"/>
         <source>Transverter offset in transmission, when different from reception (used with Split Operation Rig or Fake It). Equal to the RX offset = same as RX.</source>
-        <translation type="unfinished"></translation>
+        <translation>היסט ה-transverter בשידור, כאשר הוא שונה מהקליטה (משמש עם פעולת split במצב מכשיר או Fake It). שווה להיסט ה-RX = זהה ל-RX.</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="428"/>
         <source>Antenna description</source>
-        <translation type="unfinished"></translation>
+        <translation>תיאור האנטנה</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="450"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>פס</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="451"/>
         <source>Offset</source>
-        <translation type="unfinished"></translation>
+        <translation>היסט</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="452"/>
         <source>Antenna Description</source>
-        <translation type="unfinished"></translation>
+        <translation>תיאור האנטנה</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="453"/>
@@ -18507,17 +18801,17 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="178"/>
         <source>Add</source>
-        <translation type="unfinished"></translation>
+        <translation>הוסף</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="178"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>פס</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="178"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>מצב</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="178"/>
@@ -18532,7 +18826,7 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="179"/>
         <source>Description</source>
-        <translation type="unfinished"></translation>
+        <translation>תיאור</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="179"/>
@@ -18552,7 +18846,7 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="231"/>
         <source> MHz</source>
-        <translation type="unfinished"></translation>
+        <translation> MHz</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="233"/>
@@ -18580,132 +18874,132 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="180"/>
         <source>ConnectionRefused</source>
-        <translation type="unfinished"></translation>
+        <translation>החיבור נדחה</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="181"/>
         <source>RemoteHostClosed</source>
-        <translation type="unfinished"></translation>
+        <translation>המארח המרוחק סגר</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="182"/>
         <source>HostNotFound</source>
-        <translation type="unfinished"></translation>
+        <translation>המארח לא נמצא</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="183"/>
         <source>SocketAccess</source>
-        <translation type="unfinished"></translation>
+        <translation>גישה לשקע</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="184"/>
         <source>SocketResource</source>
-        <translation type="unfinished"></translation>
+        <translation>משאב שקע</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="185"/>
         <source>SocketTimeout</source>
-        <translation type="unfinished"></translation>
+        <translation>הזמן הקצוב של השקע פג</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="186"/>
         <source>DatagramTooLarge</source>
-        <translation type="unfinished"></translation>
+        <translation>הדאטגרם גדול מדי</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="187"/>
         <source>Network</source>
-        <translation type="unfinished"></translation>
+        <translation>רשת</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="188"/>
         <source>AddressInUse</source>
-        <translation type="unfinished"></translation>
+        <translation>הכתובת בשימוש</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="189"/>
         <source>SocketAddressNotAvailable</source>
-        <translation type="unfinished"></translation>
+        <translation>כתובת השקע אינה זמינה</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="190"/>
         <source>UnsupportedSocketOperation</source>
-        <translation type="unfinished"></translation>
+        <translation>פעולת שקע שאינה נתמכת</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="191"/>
         <source>UnfinishedSocketOperation</source>
-        <translation type="unfinished"></translation>
+        <translation>פעולת שקע שלא הושלמה</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="192"/>
         <source>ProxyAuthenticationRequired</source>
-        <translation type="unfinished"></translation>
+        <translation>נדרש אימות proxy</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="193"/>
         <source>SslHandshakeFailed</source>
-        <translation type="unfinished"></translation>
+        <translation>לחיצת היד של SSL נכשלה</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="194"/>
         <source>ProxyConnectionRefused</source>
-        <translation type="unfinished"></translation>
+        <translation>חיבור ה-proxy נדחה</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="195"/>
         <source>ProxyConnectionClosed</source>
-        <translation type="unfinished"></translation>
+        <translation>חיבור ה-proxy נסגר</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="196"/>
         <source>ProxyConnectionTimeout</source>
-        <translation type="unfinished"></translation>
+        <translation>הזמן הקצוב לחיבור ה-proxy פג</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="197"/>
         <source>ProxyNotFound</source>
-        <translation type="unfinished"></translation>
+        <translation>ה-proxy לא נמצא</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="198"/>
         <source>ProxyProtocol</source>
-        <translation type="unfinished"></translation>
+        <translation>פרוטוקול proxy</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="199"/>
         <source>Operation</source>
-        <translation type="unfinished"></translation>
+        <translation>פעולה</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="200"/>
         <source>SslInternal</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאת SSL פנימית</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="201"/>
         <source>SslInvalidUserData</source>
-        <translation type="unfinished"></translation>
+        <translation>נתוני משתמש SSL לא תקינים</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="202"/>
         <source>Temporary</source>
-        <translation type="unfinished"></translation>
+        <translation>זמני</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="203"/>
         <source>UnknownSocket</source>
-        <translation type="unfinished"></translation>
+        <translation>שקע לא ידוע</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="374"/>
         <source>UnknownSocketError</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאת שקע לא ידועה</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="382"/>
         <source>TCI websocket error: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאת websocket של TCI: %1</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="562"/>
@@ -18715,35 +19009,35 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="566"/>
         <source>TCI SDR could not be switched on</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן היה להפעיל את TCI SDR</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="567"/>
         <source>TCI SDR is not switched on</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI SDR אינו מופעל</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="575"/>
         <source>TCI RX2 could not be enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן היה לאפשר TCI RX2</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="583"/>
         <source>TCI Audio could not be switched on</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן היה להפעיל את שמע ה-TCI</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="606"/>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1794"/>
         <source>TCI could not be opened</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן היה לפתוח את TCI</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="831"/>
         <location filename="../Transceiver/TCITransceiver.cpp" line="838"/>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1899"/>
         <source>TCI sent an invalid VFO frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI שלח תדר VFO לא תקין</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1568"/>
@@ -18753,7 +19047,7 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1575"/>
         <source>TCI: not connected to the TCI server (ExpertSDR/Thetis): check the address and that TCI is enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI: לא מחובר לשרת ה-TCI ‏(ExpertSDR/Thetis): בדוק את הכתובת ושה-TCI מופעל</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1576"/>
@@ -18769,17 +19063,17 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1606"/>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1608"/>
         <source>TCI failed to set ptt</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI נכשל בקביעת ה-PTT</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1616"/>
         <source>TCI should use PTT via CAT</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI צריך להשתמש ב-PTT דרך CAT</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1654"/>
         <source>TCI failed set rxfreq</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI נכשל בקביעת תדר ה-RX</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1726"/>
@@ -18799,17 +19093,17 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1959"/>
         <source>TCI modulator not Idle</source>
-        <translation type="unfinished"></translation>
+        <translation>מאפנן ה-TCI אינו במנוחה</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="2011"/>
         <source>TCI source commitment; playout evidence is protocol-send dead reckoning, not DAC confirmation</source>
-        <translation type="unfinished"></translation>
+        <translation>התחייבות מקור TCI; ההשמעה מוערכת לפי שליחת הפרוטוקול, לא מאושרת על ידי ה-DAC</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="2081"/>
         <source>TCI WebSocket send progress; no radio DAC or RF playback confirmation</source>
-        <translation type="unfinished"></translation>
+        <translation>התקדמות שליחה ב-WebSocket של TCI; אין אישור השמעה מה-DAC או ה-RF של הרדיו</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="2433"/>
@@ -18822,7 +19116,7 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../Transceiver/TransceiverBase.cpp" line="14"/>
         <source>Unexpected rig error</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאת מכשיר בלתי צפויה</translation>
     </message>
 </context>
 <context>
@@ -18835,12 +19129,12 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="47"/>
         <source>Unexpected modal window: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>חלון מודאלי בלתי צפוי: %1</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="51"/>
         <source>Decoder backend failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>מנגנון המפענח נכשל: %1</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="62"/>
@@ -18993,231 +19287,231 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../widgets/widegraph.ui" line="14"/>
         <source>Dialog</source>
-        <translation type="unfinished"></translation>
+        <translation>דו-שיח</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="74"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Controls&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;פקדים&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="140"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Frequency at left edge of waterfall&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;התדר בקצה השמאלי של המפל&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="143"/>
         <source> Hz</source>
-        <translation type="unfinished"></translation>
+        <translation> Hz</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="146"/>
         <source>Start </source>
-        <translation type="unfinished"></translation>
+        <translation>התחלה </translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="159"/>
         <source>Number of FFTs averaged (controls waterfall scrolling rate)</source>
-        <translation type="unfinished"></translation>
+        <translation>מספר ה-FFT הממוצעים (שולט בקצב הגלילה של המפל)</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="162"/>
         <source>N Avg </source>
-        <translation type="unfinished"></translation>
+        <translation>N ממוצע </translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="207"/>
         <source>Compression factor for frequency scale</source>
-        <translation type="unfinished"></translation>
+        <translation>מקדם דחיסה של סקאלת התדר</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="213"/>
         <source>Bins/Pixel  </source>
-        <translation type="unfinished"></translation>
+        <translation>Bins/פיקסל  </translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="238"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Decode JT9 only above this frequency&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;פענח JT9 רק מעל תדר זה&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="241"/>
         <source>  Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>  Hz</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="244"/>
         <source>Split  </source>
-        <translation type="unfinished"></translation>
+        <translation>פיצול  </translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="262"/>
         <location filename="../widgets/widegraph.ui" line="272"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Position of time stamp above each interval line&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;מיקום חותמת הזמן מעל כל קו מרווח&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="265"/>
         <source>Time stamp </source>
-        <translation type="unfinished"></translation>
+        <translation>חותמת זמן </translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="275"/>
         <location filename="../widgets/widegraph.ui" line="279"/>
         <source>Off</source>
-        <translation type="unfinished"></translation>
+        <translation>כבוי</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="284"/>
         <source>Left</source>
-        <translation type="unfinished"></translation>
+        <translation>שמאל</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="289"/>
         <source>Right</source>
-        <translation type="unfinished"></translation>
+        <translation>ימין</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="308"/>
         <source> Palette </source>
-        <translation type="unfinished"></translation>
+        <translation> פלטה </translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="324"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enter definition for a new color palette.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;הזן הגדרה לפלטת צבעים חדשה.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="327"/>
         <source>Adjust...</source>
-        <translation type="unfinished"></translation>
+        <translation>כוונון...</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="339"/>
         <source>Select waterfall palette</source>
-        <translation type="unfinished"></translation>
+        <translation>בחר פלטת מפל</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="372"/>
         <source>Bars</source>
-        <translation type="unfinished"></translation>
+        <translation>עמודות</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="385"/>
         <source>Freq</source>
-        <translation type="unfinished"></translation>
+        <translation>תדר</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="401"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Flatten spectral baseline over the full displayed interval.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;שטח את קו הבסיס הספקטרלי על פני כל המרווח המוצג.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="404"/>
         <source>Flatten</source>
-        <translation type="unfinished"></translation>
+        <translation>שטח</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="411"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Apply a saved reference spectrum to flatten the received passband. Available after a reference spectrum has been measured.  (Not yet fully implemented.)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;החל ספקטרום ייחוס שמור כדי לשטח את פס המעבר של הקליטה. זמין אחרי שנמדד ספקטרום ייחוס.  (עדיין לא מיושם במלואו.)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="414"/>
         <source>Ref Spec</source>
-        <translation type="unfinished"></translation>
+        <translation>Ref Spec</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="423"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select data for spectral display&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;בחר נתונים לתצוגה הספקטרלית&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="430"/>
         <source>Current</source>
-        <translation type="unfinished"></translation>
+        <translation>נוכחי</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="435"/>
         <source>Cumulative</source>
-        <translation type="unfinished"></translation>
+        <translation>מצטבר</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="440"/>
         <source>Linear Avg</source>
-        <translation type="unfinished"></translation>
+        <translation>ממוצע ליניארי</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="445"/>
         <source>Reference</source>
-        <translation type="unfinished"></translation>
+        <translation>ייחוס</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="450"/>
         <source>Q65_Sync</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65_Sync</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="455"/>
         <source>Total power (dB)</source>
-        <translation type="unfinished"></translation>
+        <translation>הספק כולל (dB)</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="488"/>
         <source>Waterfall gain</source>
-        <translation type="unfinished"></translation>
+        <translation>הגבר המפל</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="525"/>
         <source>Spectrum gain</source>
-        <translation type="unfinished"></translation>
+        <translation>הגבר הספקטרום</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="569"/>
         <source>Waterfall zero</source>
-        <translation type="unfinished"></translation>
+        <translation>אפס המפל</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="606"/>
         <source>Spectrum zero</source>
-        <translation type="unfinished"></translation>
+        <translation>אפס הספקטרום</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="638"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Set fractional size of spectrum in this window.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;קבע את הגודל היחסי של הספקטרום בחלון זה.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="644"/>
         <source> %</source>
-        <translation type="unfinished"></translation>
+        <translation> %</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="647"/>
         <source>Spec </source>
-        <translation type="unfinished"></translation>
+        <translation>ספקטרום </translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="666"/>
         <source>Smoothing of Linear Average spectrum</source>
-        <translation type="unfinished"></translation>
+        <translation>החלקה של ספקטרום הממוצע הליניארי</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="675"/>
         <source>Smooth  </source>
-        <translation type="unfinished"></translation>
+        <translation>החלקה  </translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="36"/>
         <location filename="../widgets/widegraph.cpp" line="189"/>
         <location filename="../widgets/widegraph.cpp" line="191"/>
         <source>User Defined</source>
-        <translation type="unfinished"></translation>
+        <translation>מוגדר על ידי המשתמש</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="57"/>
         <source>Click: RX frequency&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;Right-click: TX DF&lt;/b&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Ctrl+click: RX and TX&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Double-click: decode there (Deep)&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;MSK144/MS: DF tolerance at maximum, centred at mid band</source>
-        <translation type="unfinished"></translation>
+        <translation>לחיצה: תדר RX&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;לחיצה ימנית: TX DF&lt;/b&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Ctrl+לחיצה: RX ו-TX&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;לחיצה כפולה: פענח שם (עמוק)&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;MSK144/MS: סבולת DF במקסימום, ממורכזת באמצע הפס</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="73"/>
@@ -19248,18 +19542,18 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../widgets/widegraph.cpp" line="212"/>
         <source>Gain</source>
-        <translation type="unfinished"></translation>
+        <translation>הגבר</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="212"/>
         <source>Zero</source>
-        <translation type="unfinished"></translation>
+        <translation>אפס</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="586"/>
         <location filename="../widgets/widegraph.cpp" line="653"/>
         <source>Read Palette</source>
-        <translation type="unfinished"></translation>
+        <translation>קרא פלטה</translation>
     </message>
 </context>
 <context>
@@ -19412,12 +19706,12 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1523"/>
         <source>History loaded with warnings: %1 warnings; %2 contacts skipped; %3 partially imported; %4 unique worked-before entries.</source>
-        <translation type="unfinished"></translation>
+        <translation>ההיסטוריה נטענה עם אזהרות: %1 אזהרות; %2 קשרים דולגו; %3 יובאו חלקית; %4 רשומות נעבדו בעבר ייחודיות.</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1528"/>
         <source>Incomplete history: %1 unique worked-before entries; %2 of %3 files loaded completely; %4 incomplete; %5 failed.</source>
-        <translation type="unfinished"></translation>
+        <translation>היסטוריה חלקית: %1 רשומות נעבדו בעבר ייחודיות; %2 מתוך %3 קבצים נטענו במלואם; %4 חלקיים; %5 נכשלו.</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1533"/>
@@ -19451,62 +19745,62 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../Configuration.ui" line="20"/>
         <source>Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>הגדרות</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="30"/>
         <source>Genera&amp;l</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;כללי</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="33"/>
         <source>General station details and settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>פרטי תחנה והגדרות כלליים.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="39"/>
         <source>Station Details</source>
-        <translation type="unfinished"></translation>
+        <translation>פרטי התחנה</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="49"/>
         <source>My C&amp;all:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;My Call:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="59"/>
         <source>Station callsign.</source>
-        <translation type="unfinished"></translation>
+        <translation>אות הקריאה של התחנה.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="70"/>
         <source>M&amp;y Grid:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;My Grid:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="82"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maidenhead locator, preferably 6 characters.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;לוקטור Maidenhead, רצוי בן 6 תווים.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="89"/>
         <source>Check to allow grid changes from external programs</source>
-        <translation type="unfinished"></translation>
+        <translation>סמן כדי לאפשר שינויי לוקטור מתוכנות חיצוניות</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="92"/>
         <source>AutoGrid</source>
-        <translation type="unfinished"></translation>
+        <translation>AutoGrid</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="105"/>
         <source>IARU Region:</source>
-        <translation type="unfinished"></translation>
+        <translation>אזור IARU:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="115"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select your IARU region.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;בחר את אזור ה-IARU שלך.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="125"/>
@@ -19531,32 +19825,32 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../Configuration.ui" line="137"/>
         <source>Message generation for type 2 compound callsign holders:</source>
-        <translation type="unfinished"></translation>
+        <translation>יצירת הודעות לבעלי אות קריאה מורכב מסוג 2:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="153"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Type 2 compound callsigns are those with prefixes or suffixes not included in the allowed shortlist (See Help-&amp;gt;Add-on prefixes and suffixes).&lt;/p&gt;&lt;p&gt;This option determines which generated messages should contain your full type 2 compound call sign rather than your base callsign. It only applies if you have a type 2 compound callsign.&lt;/p&gt;&lt;p&gt;This option controls the way the messages that are used to answer CQ calls are generated. Generated messages 6 (CQ) and 5 (73) will always contain your full callsign. The JT65 and JT9 protocols allow for some standard messages with your full call at the expense of another piece of information such as the DX call or your locator.&lt;/p&gt;&lt;p&gt;Choosing message 1 omits the DX callsign which may be an issue when replying to CQ calls. Choosing message 3 also omits the DX callsign and many versions of this and other software will not extract the report. Choosing neither means that your full callsign only goes in your message 5 (73) so your QSO partner may log the wrong callsign.&lt;/p&gt;&lt;p&gt;None of these options are perfect, message 3 is usually best but be aware your QSO partner may not log the report you send them.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;אותות קריאה מורכבים מסוג 2 הם אלה עם קידומות או סיומות שאינן כלולות ברשימה הקצרה המותרת (ראה עזרה-&amp;gt;קידומות וסיומות נוספות).&lt;/p&gt;&lt;p&gt;אפשרות זו קובעת אילו הודעות שנוצרו צריכות להכיל את אות הקריאה המורכב המלא שלך מסוג 2 במקום אות הקריאה הבסיסי שלך. היא חלה רק אם יש לך אות קריאה מורכב מסוג 2.&lt;/p&gt;&lt;p&gt;אפשרות זו שולטת באופן יצירת ההודעות המשמשות לענות לקריאות CQ. הודעות 6 (CQ) ו-5 (73) שנוצרות תמיד יכילו את אות הקריאה המלא שלך. הפרוטוקולים JT65 ו-JT9 מאפשרים כמה הודעות רגילות עם אות הקריאה המלא שלך על חשבון פיסת מידע אחרת, כמו אות הקריאה של ה-DX או הלוקטור שלך.&lt;/p&gt;&lt;p&gt;בחירה בהודעה 1 משמיטה את אות הקריאה של ה-DX, מה שעלול להוות בעיה כשעונים לקריאות CQ. בחירה בהודעה 3 משמיטה גם היא את אות הקריאה של ה-DX, וגרסאות רבות של תוכנה זו ושל תוכנות אחרות לא יחלצו את הדוח. אי-בחירה באף אחת פירושה שאות הקריאה המלא שלך נכנס רק להודעה 5 (73), כך שהצד השני ב-QSO עלול לרשום אות קריאה שגוי.&lt;/p&gt;&lt;p&gt;אף אחת מהאפשרויות אינה מושלמת; הודעה 3 היא בדרך כלל הטובה ביותר, אך שים לב שהצד השני ב-QSO עלול לא לרשום את הדוח שאתה שולח לו.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="160"/>
         <source>Full call in Tx1</source>
-        <translation type="unfinished"></translation>
+        <translation>אות קריאה מלא ב-Tx1</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="165"/>
         <source>Full call in Tx3</source>
-        <translation type="unfinished"></translation>
+        <translation>אות קריאה מלא ב-Tx3</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="170"/>
         <source>Full call in Tx5 only</source>
-        <translation type="unfinished"></translation>
+        <translation>אות קריאה מלא רק ב-Tx5</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="190"/>
         <source>Display</source>
-        <translation type="unfinished"></translation>
+        <translation>תצוגה</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="196"/>
@@ -19576,7 +19870,7 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../Configuration.ui" line="218"/>
         <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
-        <translation type="unfinished"></translation>
+        <translation>השינויים נכנסים לתוקף אחרי הפעלה מחדש של WSJT-X. משותף לכל תצורות התחנה במופע זה.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="231"/>
@@ -19586,142 +19880,142 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../Configuration.ui" line="241"/>
         <source>Show if decoded stations are new DXCC entities or worked before.</source>
-        <translation type="unfinished"></translation>
+        <translation>הצג אם התחנות המפוענחות הן ישויות DXCC חדשות או נעבדו בעבר.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="244"/>
         <source>Show &amp;DXCC, grid, and worked-before status    </source>
-        <translation type="unfinished"></translation>
+        <translation>הצג &amp;DXCC, לוקטור ומצב נעבדו בעבר    </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="254"/>
         <source>Include a separator line between periods in the band activity window.</source>
-        <translation type="unfinished"></translation>
+        <translation>כלול קו מפריד בין תקופות בחלון פעילות בפס.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="257"/>
         <source>&amp;Blank line between decoding periods</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;שורה ריקה בין תקופות פענוח</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="264"/>
         <source>Set the font characteristics for the application.</source>
-        <translation type="unfinished"></translation>
+        <translation>קבע את מאפייני הגופן של היישום.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="267"/>
         <source>Font...</source>
-        <translation type="unfinished"></translation>
+        <translation>גופן...</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="274"/>
         <source>Highlight DX Grid in message</source>
-        <translation type="unfinished"></translation>
+        <translation>הדגש DX Grid בהודעה</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="281"/>
         <source>Show DXCC for all messages</source>
-        <translation type="unfinished"></translation>
+        <translation>הצג DXCC לכל ההודעות</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="288"/>
         <source>Show distance to DX station in miles rather than kilometers.</source>
-        <translation type="unfinished"></translation>
+        <translation>הצג את המרחק לתחנת ה-DX במיילים במקום בקילומטרים.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="291"/>
         <source>Display dista&amp;nce in miles</source>
-        <translation type="unfinished"></translation>
+        <translation>הצג מרח&amp;ק במיילים</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="298"/>
         <source>Set the font characteristics for the Band Activity and Rx Frequency areas.</source>
-        <translation type="unfinished"></translation>
+        <translation>קבע את מאפייני הגופן של אזורי פעילות בפס ותדר Rx.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="301"/>
         <source>Decoded Text Font...</source>
-        <translation type="unfinished"></translation>
+        <translation>גופן הטקסט המפוענח...</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="308"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to have decodes for a new period start at the top of the Band Activity window and not scroll off the top when the window is full.&lt;/p&gt;&lt;p&gt;This is to aid selecting decodes to double-click while decoding is still in progress. Use the Band Activity vertical scroll bar to reveal decodes past the bottom of the window.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;סמן כדי שפענוחים של תקופה חדשה יתחילו בראש חלון פעילות בפס ולא ייגללו מעבר לראש כשהחלון מלא.&lt;/p&gt;&lt;p&gt;זה מסייע לבחור פענוחים ללחיצה כפולה בזמן שהפענוח עדיין מתבצע. השתמש בפס הגלילה האנכי של פעילות בפס כדי לחשוף פענוחים מתחת לתחתית החלון.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="311"/>
         <source>Start new period decodes at top</source>
-        <translation type="unfinished"></translation>
+        <translation>התחל פענוחים של תקופה חדשה למעלה</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="318"/>
         <source>Show the separator line between periods with time stamp of the decode period.</source>
-        <translation type="unfinished"></translation>
+        <translation>הצג את קו ההפרדה בין התקופות עם חותמת הזמן של תקופת הפענוח.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="321"/>
         <source>Show blank line with time stamp</source>
-        <translation type="unfinished"></translation>
+        <translation>הצג שורה ריקה עם חותמת זמן</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="328"/>
         <source>Show principal prefix instead of country name        </source>
-        <translation type="unfinished"></translation>
+        <translation>הצג את הקידומת העיקרית במקום שם המדינה        </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="335"/>
         <source>Show outgoing transmitted messages in the Rx frequency window.</source>
-        <translation type="unfinished"></translation>
+        <translation>הצג את ההודעות המשודרות היוצאות בחלון תדר Rx.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="338"/>
         <source>&amp;Tx messages to Rx frequency window</source>
-        <translation type="unfinished"></translation>
+        <translation>הודעות &amp;Tx לחלון תדר Rx</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="345"/>
         <source>Highlight DX Call in message</source>
-        <translation type="unfinished"></translation>
+        <translation>הדגש DX Call בהודעה</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="362"/>
         <source>Behavior</source>
-        <translation type="unfinished"></translation>
+        <translation>התנהגות</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="368"/>
         <source>Don&apos;t start decoding until the monitor button is clicked.</source>
-        <translation type="unfinished"></translation>
+        <translation>אל תתחיל לפענח עד שלוחצים על כפתור המוניטור.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="371"/>
         <source>Mon&amp;itor off at startup</source>
-        <translation type="unfinished"></translation>
+        <translation>מוניטור &amp;כבוי בהפעלה</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="381"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this if you wish to automatically return to the last monitored frequency when monitor is enabled, leave it unchecked if you wish to have the current rig frequency maintained.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;סמן זאת אם ברצונך לחזור אוטומטית לתדר האחרון שהיה במוניטור כאשר המוניטור מופעל; השאר לא מסומן אם ברצונך לשמור על תדר המכשיר הנוכחי.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="384"/>
         <source>Monitor returns to last used frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>המוניטור חוזר לתדר האחרון שהיה בשימוש</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="391"/>
         <source>Enable VHF and submode features</source>
-        <translation type="unfinished"></translation>
+        <translation>הפעל תכונות VHF ותת-מצבים</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="398"/>
         <source>Alternate F1-F6 bindings</source>
-        <translation type="unfinished"></translation>
+        <translation>שיוך חלופי של F1-F6</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="406"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you double-click a decode, copy the clicked call to the clipboard, also when the double-click only puts it in the Multi Answer or Hunt queue. Automatic selections (Multi Answer, Hunt, auto-sequence) never copy.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;כאשר אתה לוחץ לחיצה כפולה על פענוח, העתק את אות הקריאה שנלחץ ללוח, גם כאשר הלחיצה הכפולה רק מכניסה אותו לתור Multi Answer או Hunt. בחירות אוטומטיות (Multi Answer,‏ Hunt, רצף אוטומטי) לעולם אינן מעתיקות.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="409"/>
@@ -19731,143 +20025,144 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../Configuration.ui" line="416"/>
         <source>Automatic transmission mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>מצב שידור אוטומטי.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="419"/>
         <source>Doubl&amp;e-click on call sets Tx enable</source>
-        <translation type="unfinished"></translation>
+        <translation>לחיצה &amp;כפולה על אות קריאה מפעילה את אפשר Tx</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="426"/>
         <source>Turns off automatic transmissions after sending a 73 or any other free
 text message.</source>
-        <translation type="unfinished"></translation>
+        <translation>מכבה שידורים אוטומטיים אחרי שליחת 73 או כל הודעת טקסט
+חופשי אחרת.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="430"/>
         <source>Di&amp;sable Tx after sending 73</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;השבת Tx אחרי שליחת 73</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="437"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Open the Astronomical Data window automatically when switching to Q65 or JT65 mode and Decode after EME delay is enabled, and close it when no longer needed.&lt;/p&gt;&lt;p&gt;Open the QSYMessage Creator automatically if the VHF Features are enabled and such QSY messages are applicable.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;פתח את חלון הנתונים האסטרונומיים אוטומטית כשעוברים למצב Q65 או JT65 ו“פענוח אחרי השהיית EME” מופעל, וסגור אותו כשאין בו עוד צורך.&lt;/p&gt;&lt;p&gt;פתח את יוצר הודעות QSY אוטומטית אם תכונות ה-VHF מופעלות והודעות QSY כאלה רלוונטיות.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="440"/>
         <source>Auto-open/close Astronomical data window</source>
-        <translation type="unfinished"></translation>
+        <translation>פתח/סגור אוטומטית את חלון הנתונים האסטרונומיים</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="447"/>
         <source>Calling CQ forces Call 1st</source>
-        <translation type="unfinished"></translation>
+        <translation>קריאת CQ מאלצת Call 1st</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="454"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tx until 73 is received when in MSK144 or Q65 mode. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;שדר עד שמתקבל 73 במצב MSK144 או Q65. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="457"/>
         <source>MSK144/Q65: Tx until 73 is received</source>
-        <translation type="unfinished"></translation>
+        <translation>MSK144/Q65: שדר עד שמתקבל 73</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="464"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Allow kHz frequency offset entry without &apos;k&apos; suffix.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;אפשר הזנת היסט תדר ב-kHz ללא הסיומת 'k'.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="467"/>
         <source>kHz entry without k (restart required)</source>
-        <translation type="unfinished"></translation>
+        <translation>הזנת kHz ללא k (נדרשת הפעלה מחדש)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="474"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Allow automatic Doppler tracking and split/Fake It/XIT to correct the transmit frequency while transmitting, including corrections of tens of kHz on microwave bands.&lt;/p&gt;&lt;p&gt;This option does not allow nominal dial or band changes while transmitting or tuning. Leave it unchecked if your rig cannot accept frequency-setting CAT commands while transmitting; WSJT-X will then make one midpoint Doppler correction before transmission starts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;אפשר מעקב Doppler אוטומטי ו-split/Fake It/XIT לתקן את תדר השידור במהלך השידור, כולל תיקונים של עשרות kHz בפסי המיקרוגל.&lt;/p&gt;&lt;p&gt;אפשרות זו אינה מאפשרת שינויי חוגה נומינלית או פס במהלך שידור או כוונון. השאר אותה לא מסומנת אם המכשיר שלך אינו יכול לקבל פקודות CAT לקביעת תדר במהלך שידור; WSJT-X יבצע אז תיקון Doppler אחד לנקודת האמצע לפני תחילת השידור.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="477"/>
         <source>Allow Tx-frequency corrections while transmitting</source>
-        <translation type="unfinished"></translation>
+        <translation>אפשר תיקוני תדר Tx במהלך שידור</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="484"/>
         <source>Decode after EME delay</source>
-        <translation type="unfinished"></translation>
+        <translation>פענוח אחרי השהיית EME</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="491"/>
         <source>Single decode</source>
-        <translation type="unfinished"></translation>
+        <translation>פענוח יחיד</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="500"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Disable the Tune watchdog.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;השבת את ה-watchdog של הכוונון.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="503"/>
         <source>Tune watchdog   </source>
-        <translation type="unfinished"></translation>
+        <translation>Watchdog כוונון   </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="510"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of seconds before Tune is aborted&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;מספר השניות לפני שהכוונון מופסק&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="513"/>
         <source>Tune watchdog timeout</source>
-        <translation type="unfinished"></translation>
+        <translation>זמן קצוב ל-watchdog של הכוונון</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="516"/>
         <source> seconds</source>
-        <translation type="unfinished"></translation>
+        <translation> שניות</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="545"/>
         <source>Tx watchdog: </source>
-        <translation type="unfinished"></translation>
+        <translation>Watchdog Tx: </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="555"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of minutes before unattended transmissions are aborted&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;מספר הדקות לפני ששידורים ללא השגחה מופסקים&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="558"/>
         <source>Tx watchdog timeout</source>
-        <translation type="unfinished"></translation>
+        <translation>זמן קצוב ל-watchdog של ה-Tx</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="561"/>
         <source>Disabled</source>
-        <translation type="unfinished"></translation>
+        <translation>מושבת</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="564"/>
         <source> minutes</source>
-        <translation type="unfinished"></translation>
+        <translation> דקות</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="579"/>
         <source>Send a CW ID after every 73 or free text message.</source>
-        <translation type="unfinished"></translation>
+        <translation>שלח CW ID אחרי כל 73 או הודעת טקסט חופשי.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="582"/>
         <source>CW ID a&amp;fter 73</source>
-        <translation type="unfinished"></translation>
+        <translation>CW ID &amp;אחרי 73</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="597"/>
         <source>ID Inter&amp;val:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;מרווח ID:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="607"/>
@@ -19875,87 +20170,90 @@ text message.</source>
 This might be required under your countries licence regulations.
 It will not interfere with other users as it is always sent in the
 quiet period when decoding is done.</source>
-        <translation type="unfinished"></translation>
+        <translation>שלח CW ID מעת לעת כל כמה דקות.
+ייתכן שהדבר נדרש לפי תקנות הרישיון במדינתך.
+הוא לא יפריע למשתמשים אחרים כי הוא תמיד נשלח
+בתקופה השקטה שבה מתבצע הפענוח.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="613"/>
         <source>CW ID interval</source>
-        <translation type="unfinished"></translation>
+        <translation>מרווח CW ID</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="622"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Turn the progress bar red while transmitting.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;צבע את פס ההתקדמות באדום בזמן שידור.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="625"/>
         <source>Turn progress bar red while transmitting</source>
-        <translation type="unfinished"></translation>
+        <translation>צבע את פס ההתקדמות באדום בזמן שידור</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="648"/>
         <source>Additional features</source>
-        <translation type="unfinished"></translation>
+        <translation>תכונות נוספות</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="654"/>
         <source>Set Rx frequency to Tx frequency after QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>קבע את תדר ה-Rx לתדר ה-Tx אחרי QSO</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="661"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If a station sends locator, calculate and show the distance in Band Activity pane.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;אם תחנה שולחת לוקטור, חשב והצג את המרחק בחלונית פעילות בפס.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="664"/>
         <source>Show distance in messages with grid</source>
-        <translation type="unfinished"></translation>
+        <translation>הצג מרחק בהודעות עם לוקטור</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="671"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Erase Band Activity and Rx frequency windows after band change.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;נקה את חלונות פעילות בפס ותדר Rx אחרי החלפת פס.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="674"/>
         <source>Erase decodes after band change</source>
-        <translation type="unfinished"></translation>
+        <translation>נקה פענוחים אחרי החלפת פס</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="681"/>
         <source>Clear DX Grid after QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>נקה DX Grid אחרי QSO</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="688"/>
         <source>Show U.S. States in messages with grid</source>
-        <translation type="unfinished"></translation>
+        <translation>הצג מדינות ארה"ב בהודעות עם לוקטור</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="695"/>
         <source>Map Grid locator to U.S. State</source>
-        <translation type="unfinished"></translation>
+        <translation>מפה לוקטור למדינה בארה"ב</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="702"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Align the text for DXCC, distance and azimuth.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;יישר את הטקסט של DXCC, מרחק ואזימוט.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="705"/>
         <source>Align DXCC/distance/azimuth</source>
-        <translation type="unfinished"></translation>
+        <translation>יישור DXCC/מרחק/אזימוט</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="712"/>
         <source>Alternate Erase button behavior</source>
-        <translation type="unfinished"></translation>
+        <translation>התנהגות חלופית של כפתור נקה</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="720"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ביציאה, אל תשמור את DX Call ואת DX Grid: הם ריקים בהפעלה הבאה. החלפת תצורה מפעילה מחדש את התוכנה, ולכן הם מתרוקנים גם אז.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
@@ -19965,140 +20263,142 @@ quiet period when decoding is done.</source>
     <message>
         <location filename="../Configuration.ui" line="730"/>
         <source>Clear DX Call after QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>נקה DX Call אחרי QSO</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="737"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Increase or decrease the space between message text and DXCC.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;הגדל או הקטן את הרווח בין טקסט ההודעה ל-DXCC.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="740"/>
         <source>DXCC alignment spacing</source>
-        <translation type="unfinished"></translation>
+        <translation>מרווח יישור DXCC</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="756"/>
         <source>Enable Wait features</source>
-        <translation type="unfinished"></translation>
+        <translation>הפעל תכונות Wait</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="763"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If a station sends a valid Maidenhead locator, calculate and show the great-circle azimuth in Band Activity pane.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;אם תחנה שולחת לוקטור Maidenhead תקין, חשב והצג את אזימוט המעגל הגדול בחלונית פעילות בפס.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="766"/>
         <source>Show azimuth in messages with grid</source>
-        <translation type="unfinished"></translation>
+        <translation>הצג אזימוט בהודעות עם לוקטור</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="773"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Increase or decrease the space between DXCC and distance/azimuth.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;הגדל או הקטן את הרווח בין DXCC למרחק/אזימוט.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="776"/>
         <source>Distance and azimuth alignment spacing</source>
-        <translation type="unfinished"></translation>
+        <translation>מרווח יישור מרחק ואזימוט</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="789"/>
         <source>Less button coloring (restart required)</source>
-        <translation type="unfinished"></translation>
+        <translation>פחות צביעת כפתורים (נדרשת הפעלה מחדש)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="813"/>
         <source>&amp;Radio</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;רדיו</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="816"/>
         <source>Radio interface configuration settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>הגדרות תצורת ממשק הרדיו.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="835"/>
         <source>Split Operation</source>
-        <translation type="unfinished"></translation>
+        <translation>פעולת split</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="841"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use only VFO A for split operation (the program temporarily changes the QRG of your rig during transmission).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;השתמש רק ב-VFO A לפעולת split (התוכנה משנה זמנית את ה-QRG של המכשיר שלך במהלך השידור).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="844"/>
         <source>Fake It</source>
-        <translation type="unfinished"></translation>
+        <translation>Fake It</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="857"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use VFO A+B for split operation (works with many rigs, but requires the use of both VFOs).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;השתמש ב-VFO A+B לפעולת split (עובד עם מכשירים רבים, אך דורש שימוש בשני ה-VFO).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="860"/>
         <source>Rig</source>
-        <translation type="unfinished"></translation>
+        <translation>מכשיר</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="870"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Don&apos;t use split (not recommended).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;אל תשתמש ב-split (לא מומלץ).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="873"/>
         <location filename="../Configuration.ui" line="935"/>
         <source>None</source>
-        <translation type="unfinished"></translation>
+        <translation>ללא</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="905"/>
         <source>Modulation mode selected on radio.</source>
-        <translation type="unfinished"></translation>
+        <translation>מצב האפנון שנבחר ברדיו.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="908"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>מצב</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="914"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;USB is usually the correct modulation mode,&lt;/p&gt;&lt;p&gt;unless the radio has a special data or packet mode setting&lt;/p&gt;&lt;p&gt;for AFSK operation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;USB הוא בדרך כלל מצב האפנון הנכון,&lt;/p&gt;&lt;p&gt;אלא אם לרדיו יש הגדרת מצב data או packet מיוחדת&lt;/p&gt;&lt;p&gt;לפעולת AFSK.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="917"/>
         <source>US&amp;B</source>
-        <translation type="unfinished"></translation>
+        <translation>US&amp;B</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="930"/>
         <source>Don&apos;t allow the program to set the radio mode
 (not recommended but use if the wrong mode
 or bandwidth is selected).</source>
-        <translation type="unfinished"></translation>
+        <translation>אל תאפשר לתוכנה לקבוע את מצב הרדיו
+(לא מומלץ, אך השתמש בזה אם נבחרים
+מצב או רוחב פס שגויים).</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="945"/>
         <source>If this is available then it is usually the correct mode for this program.</source>
-        <translation type="unfinished"></translation>
+        <translation>אם זה זמין, זה בדרך כלל המצב הנכון לתוכנה זו.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="948"/>
         <source>Data/P&amp;kt</source>
-        <translation type="unfinished"></translation>
+        <translation>Data/P&amp;kt</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="981"/>
         <source>Settings that control your CAT interface.</source>
-        <translation type="unfinished"></translation>
+        <translation>הגדרות השולטות בממשק ה-CAT שלך.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="984"/>
         <source>CAT Control</source>
-        <translation type="unfinished"></translation>
+        <translation>שליטת CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="995"/>
@@ -20107,170 +20407,172 @@ or bandwidth is selected).</source>
         <location filename="../Configuration.ui" line="2740"/>
         <location filename="../Configuration.ui" line="2903"/>
         <source>Port:</source>
-        <translation type="unfinished"></translation>
+        <translation>פורט:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1011"/>
         <source>Serial port used for CAT control.</source>
-        <translation type="unfinished"></translation>
+        <translation>הפורט הטורי המשמש לשליטת CAT.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1035"/>
         <location filename="../Configuration.ui" line="1038"/>
         <source>Serial Port Parameters</source>
-        <translation type="unfinished"></translation>
+        <translation>פרמטרי הפורט הטורי</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1049"/>
         <source>Baud Rate:</source>
-        <translation type="unfinished"></translation>
+        <translation>קצב Baud:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1065"/>
         <source>Serial port data rate which must match the setting of your radio.</source>
-        <translation type="unfinished"></translation>
+        <translation>קצב הנתונים של הפורט הטורי, שחייב להתאים להגדרה של הרדיו שלך.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1117"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of data bits used to communicate with your radio&apos;s CAT interface (usually eight).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;מספר סיביות הנתונים המשמשות לתקשורת עם ממשק ה-CAT של הרדיו שלך (בדרך כלל שמונה).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1120"/>
         <source>Data bits</source>
-        <translation type="unfinished"></translation>
+        <translation>סיביות נתונים</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1123"/>
         <source>Data Bits</source>
-        <translation type="unfinished"></translation>
+        <translation>סיביות נתונים</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1129"/>
         <source>D&amp;efault</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;ברירת מחדל</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1142"/>
         <source>Se&amp;ven</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;שבע</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1155"/>
         <source>E&amp;ight</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;שמונה</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1171"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of stop bits used when communicating with your radio&apos;s CAT interface&lt;/p&gt;&lt;p&gt;(consult you radio&apos;s manual for details).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;מספר סיביות העצירה המשמשות בתקשורת עם ממשק ה-CAT של הרדיו שלך&lt;/p&gt;&lt;p&gt;(עיין במדריך של הרדיו לפרטים).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1174"/>
         <source>Stop bits</source>
-        <translation type="unfinished"></translation>
+        <translation>סיביות עצירה</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1177"/>
         <source>Stop Bits</source>
-        <translation type="unfinished"></translation>
+        <translation>סיביות עצירה</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1183"/>
         <location filename="../Configuration.ui" line="1234"/>
         <source>Default</source>
-        <translation type="unfinished"></translation>
+        <translation>ברירת מחדל</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1196"/>
         <source>On&amp;e</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;אחד</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1206"/>
         <source>T&amp;wo</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;שתיים</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1222"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Flow control protocol used between this computer and your radio&apos;s CAT interface (usually &amp;quot;None&amp;quot; but some require &amp;quot;Hardware&amp;quot;).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;פרוטוקול בקרת הזרימה בין מחשב זה לממשק ה-CAT של הרדיו שלך (בדרך כלל &amp;quot;ללא&amp;quot; אך חלק דורשים &amp;quot;חומרה&amp;quot;).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1225"/>
         <location filename="../Configuration.ui" line="1228"/>
         <source>Handshake</source>
-        <translation type="unfinished"></translation>
+        <translation>Handshake</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1247"/>
         <source>&amp;None</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;ללא</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1260"/>
         <source>Software flow control (very rare on CAT interfaces).</source>
-        <translation type="unfinished"></translation>
+        <translation>בקרת זרימה בתוכנה (נדירה מאוד בממשקי CAT).</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1263"/>
         <source>XON/XOFF</source>
-        <translation type="unfinished"></translation>
+        <translation>XON/XOFF</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1273"/>
         <source>Flow control using the RTS and CTS RS-232 control lines
 not often used but some radios have it as an option and 
 a few, particularly some Kenwood rigs, require it).</source>
-        <translation type="unfinished"></translation>
+        <translation>בקרת זרימה באמצעות קווי הבקרה RTS ו-CTS של RS-232
+אינה בשימוש נפוץ, אך בחלק מהרדיו היא קיימת כאפשרות ו-
+כמה מהם, במיוחד חלק ממכשירי Kenwood, דורשים אותה).</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1278"/>
         <source>&amp;Hardware</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;חומרה</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1291"/>
         <source>Special control of CAT port control lines.</source>
-        <translation type="unfinished"></translation>
+        <translation>שליטה מיוחדת בקווי הבקרה של פורט ה-CAT.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1294"/>
         <location filename="../Configuration.ui" line="1297"/>
         <source>Force Control Lines</source>
-        <translation type="unfinished"></translation>
+        <translation>אלץ קווי בקרה</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1314"/>
         <location filename="../Configuration.ui" line="1357"/>
         <source>High</source>
-        <translation type="unfinished"></translation>
+        <translation>גבוה</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1319"/>
         <location filename="../Configuration.ui" line="1362"/>
         <source>Low</source>
-        <translation type="unfinished"></translation>
+        <translation>נמוך</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1327"/>
         <source>DTR:</source>
-        <translation type="unfinished"></translation>
+        <translation>DTR:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1341"/>
         <source>RTS:</source>
-        <translation type="unfinished"></translation>
+        <translation>RTS:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1392"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Attempt to connect to the radio with these settings.&lt;/p&gt;&lt;p&gt;The button will turn green if the connection is successful or red if there is a problem.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;נסה להתחבר לרדיו עם הגדרות אלה.&lt;/p&gt;&lt;p&gt;הכפתור יהפוך לירוק אם החיבור הצליח או לאדום אם יש בעיה.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1395"/>
         <source>Test CAT</source>
-        <translation type="unfinished"></translation>
+        <translation>בדוק CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1418"/>
@@ -20279,17 +20581,21 @@ Click again to deactivate. Normally no power should be
 output since there is no audio being generated at this time.
 Check that any Tx indication on your radio and/or your
 radio interface behave as expected.</source>
-        <translation type="unfinished"></translation>
+        <translation>נסה להפעיל את המשדר.
+לחץ שוב כדי לכבות. בדרך כלל לא אמור לצאת הספק
+כי כרגע לא נוצר שמע.
+בדוק שכל חיווי Tx ברדיו שלך ו/או בממשק
+הרדיו מתנהג כצפוי.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1436"/>
         <source>Test PTT</source>
-        <translation type="unfinished"></translation>
+        <translation>בדוק PTT</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1483"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use a normally open footswitch wired to a serial port status line to switch between receive and transmit, as if clicking Tune but without sending a tone. Press to transmit, release to receive. Footswitch transmissions stop after 3 minutes.&lt;/p&gt;&lt;p&gt;Intended for manual CW EME with Doppler tracking: set Mode to None, put the rig in CW and turn its break-in off.&lt;/p&gt;&lt;p&gt;WSJT-X asserts DTR on this port, so the footswitch can connect DTR to the input pin, with a pull-down of about 10k to ground. Use a port that is not also used for CAT or PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;השתמש בדוושה פתוחה בדרך כלל, המחוברת לקו מצב של פורט טורי, כדי לעבור בין קליטה לשידור, כאילו לוחצים על כוונון אך בלי לשלוח טון. לחץ כדי לשדר, שחרר כדי לקלוט. שידורי הדוושה נעצרים אחרי 3 דקות.&lt;/p&gt;&lt;p&gt;מיועד ל-CW EME ידני עם מעקב Doppler: קבע את המצב ל“ללא”, העבר את המכשיר ל-CW וכבה את ה-break-in שלו.&lt;/p&gt;&lt;p&gt;WSJT-X מפעיל את DTR בפורט זה, כך שהדוושה יכולה לחבר את DTR לפין הכניסה, עם נגד pull-down של כ-10k לאדמה. השתמש בפורט שאינו משמש גם ל-CAT או ל-PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1486"/>
@@ -20319,192 +20625,196 @@ radio interface behave as expected.</source>
     <message>
         <location filename="../Configuration.ui" line="1554"/>
         <source>PTT Method</source>
-        <translation type="unfinished"></translation>
+        <translation>שיטת PTT</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1560"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;No PTT activation, instead the radio&apos;s automatic VOX is used to key the transmitter.&lt;/p&gt;&lt;p&gt;Use this if you have no radio interface hardware.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ללא הפעלת PTT; במקום זאת משמש ה-VOX האוטומטי של הרדיו להפעלת המשדר.&lt;/p&gt;&lt;p&gt;השתמש בזה אם אין לך חומרת ממשק לרדיו.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1563"/>
         <source>VO&amp;X</source>
-        <translation type="unfinished"></translation>
+        <translation>VO&amp;X</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1573"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use the RS-232 DTR control line to toggle your radio&apos;s PTT, requires hardware to interface the line.&lt;/p&gt;&lt;p&gt;Some commercial interface units also use this method.&lt;/p&gt;&lt;p&gt;The DTR control line of the CAT serial port may be used for this or a DTR control line on a different serial port may be used.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;השתמש בקו הבקרה DTR של RS-232 כדי להפעיל את ה-PTT של הרדיו; דורש חומרה לחיבור הקו.&lt;/p&gt;&lt;p&gt;גם חלק מיחידות הממשק המסחריות משתמשות בשיטה זו.&lt;/p&gt;&lt;p&gt;ניתן להשתמש לשם כך בקו הבקרה DTR של הפורט הטורי של CAT, או בקו בקרה DTR בפורט טורי אחר.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1576"/>
         <source>&amp;DTR</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;DTR</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1589"/>
         <source>Some radios support PTT via CAT commands,
 use this option if your radio supports it and you have no
 other hardware interface for PTT.</source>
-        <translation type="unfinished"></translation>
+        <translation>חלק ממכשירי הרדיו תומכים ב-PTT באמצעות פקודות CAT;
+השתמש באפשרות זו אם הרדיו שלך תומך בכך ואין לך
+ממשק חומרה אחר ל-PTT.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1594"/>
         <source>C&amp;AT</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1604"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use the RS-232 RTS control line to toggle your radio&apos;s PTT, requires hardware to interface the line.&lt;/p&gt;&lt;p&gt;Some commercial interface units also use this method.&lt;/p&gt;&lt;p&gt;The RTS control line of the CAT serial port may be used for this or a RTS control line on a different serial port may be used. Note that this option is not available on the CAT serial port when hardware flow control is used.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;השתמש בקו הבקרה RTS של RS-232 כדי להפעיל את ה-PTT של הרדיו; דורש חומרה לחיבור הקו.&lt;/p&gt;&lt;p&gt;גם חלק מיחידות הממשק המסחריות משתמשות בשיטה זו.&lt;/p&gt;&lt;p&gt;ניתן להשתמש לשם כך בקו הבקרה RTS של הפורט הטורי של CAT, או בקו בקרה RTS בפורט טורי אחר. שים לב שאפשרות זו אינה זמינה בפורט הטורי של CAT כאשר משתמשים בבקרת זרימה בחומרה.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1607"/>
         <source>R&amp;TS</source>
-        <translation type="unfinished"></translation>
+        <translation>R&amp;TS</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1638"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select the RS-232 serial port utilised for PTT control, this option is available when DTR or RTS is selected above as a transmit method.&lt;/p&gt;&lt;p&gt;This port can be the same one as the one used for CAT control.&lt;/p&gt;&lt;p&gt;For some interface types the special value CAT may be chosen, this is used for non-serial CAT interfaces that can control serial port control lines remotely (OmniRig for example).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;בחר את הפורט הטורי RS-232 המשמש לשליטה ב-PTT; אפשרות זו זמינה כאשר DTR או RTS נבחרו למעלה כשיטת שידור.&lt;/p&gt;&lt;p&gt;פורט זה יכול להיות אותו פורט המשמש לשליטת CAT.&lt;/p&gt;&lt;p&gt;בחלק מסוגי הממשקים ניתן לבחור בערך המיוחד CAT; הוא משמש לממשקי CAT לא טוריים שיכולים לשלוט מרחוק בקווי הבקרה של הפורט הטורי (למשל OmniRig).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1662"/>
         <location filename="../Configuration.ui" line="1694"/>
         <source>Update Hamlib</source>
-        <translation type="unfinished"></translation>
+        <translation>עדכן Hamlib</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1668"/>
         <source>32-bit</source>
-        <translation type="unfinished"></translation>
+        <translation>32 סיביות</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1675"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Revert the last Hamlib update. &lt;/p&gt;&lt;p&gt;Note: This function is only available on Windows.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;בטל את עדכון ה-Hamlib האחרון. &lt;/p&gt;&lt;p&gt;הערה: פונקציה זו זמינה רק ב-Windows.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1678"/>
         <source>Revert Update</source>
-        <translation type="unfinished"></translation>
+        <translation>בטל עדכון</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1691"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Download the latest libhamlib-4.dll file from Hamlib SourceForge snapshots. &lt;/p&gt;&lt;p&gt;Note: This function is only available on Windows.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;הורד את קובץ libhamlib-4.dll העדכני ביותר מתמונות המצב של Hamlib ב-SourceForge. &lt;/p&gt;&lt;p&gt;הערה: פונקציה זו זמינה רק ב-Windows.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1703"/>
         <source>In use:</source>
-        <translation type="unfinished"></translation>
+        <translation>בשימוש:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1723"/>
         <source>Backed up:</source>
-        <translation type="unfinished"></translation>
+        <translation>גיבוי:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1739"/>
         <source>64-bit</source>
-        <translation type="unfinished"></translation>
+        <translation>64 סיביות</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1754"/>
         <source>Rig:</source>
-        <translation type="unfinished"></translation>
+        <translation>מכשיר:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1774"/>
         <source>Poll Interval:</source>
-        <translation type="unfinished"></translation>
+        <translation>מרווח תשאול:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1784"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Interval to poll rig for status. Longer intervals will mean that changes to the rig will take longer to be detected.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;מרווח הזמן לתשאול מצב המכשיר. מרווחים ארוכים יותר פירושם ששינויים במכשיר יתגלו לאחר זמן רב יותר.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1787"/>
         <source> s</source>
-        <translation type="unfinished"></translation>
+        <translation> s</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1830"/>
         <source>Rig Data</source>
-        <translation type="unfinished"></translation>
+        <translation>נתוני מכשיר</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1836"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Stop transmitting immediately when SWR exceeds 2.5.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;הפסק לשדר מיד כאשר ה-SWR עולה על 2.5.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1839"/>
         <source>Halt Tx when SWR &gt; 2.5</source>
-        <translation type="unfinished"></translation>
+        <translation>עצור Tx כאשר SWR &gt; 2.5</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1859"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Read and display transmit PWR and SWR of your rig.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;קרא והצג את PWR ו-SWR של השידור במכשיר שלך.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1862"/>
         <source>Read and display PWR and SWR</source>
-        <translation type="unfinished"></translation>
+        <translation>קרא והצג PWR ו-SWR</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1885"/>
         <source>Some radios can select the audio input using a CAT command,
 this setting allows you to select which audio input will be used
 (if it is available then generally the Rear/Data option is best).</source>
-        <translation type="unfinished"></translation>
+        <translation>חלק ממכשירי הרדיו יכולים לבחור את כניסת השמע באמצעות פקודת CAT;
+הגדרה זו מאפשרת לך לבחור באיזו כניסת שמע ייעשה שימוש
+(אם היא זמינה, בדרך כלל האפשרות אחורי/נתונים היא הטובה ביותר).</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1890"/>
         <source>Transmit Audio Source</source>
-        <translation type="unfinished"></translation>
+        <translation>מקור שמע השידור</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1896"/>
         <source>Rear&amp;/Data</source>
-        <translation type="unfinished"></translation>
+        <translation>אחורי&amp;/נתונים</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1906"/>
         <source>&amp;Front/Mic</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;קדמי/מיקרופון</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1923"/>
         <source>A&amp;udio</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;שמע</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1926"/>
         <source>Audio interface settings</source>
-        <translation type="unfinished"></translation>
+        <translation>הגדרות ממשק השמע</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1932"/>
         <source>Souncard</source>
-        <translation type="unfinished"></translation>
+        <translation>כרטיס קול</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1935"/>
         <source>Soundcard</source>
-        <translation type="unfinished"></translation>
+        <translation>כרטיס קול</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1941"/>
         <source>&amp;Input:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;כניסה:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1951"/>
         <source>Ou&amp;tput:</source>
-        <translation type="unfinished"></translation>
+        <translation>י&amp;ציאה:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1961"/>
@@ -20512,51 +20822,54 @@ this setting allows you to select which audio input will be used
 Unless you have multiple radios connected on different
 channels; then you will usually want to select mono or
 both here.</source>
-        <translation type="unfinished"></translation>
+        <translation>בחר את ערוץ השמע המשמש לשידור.
+אלא אם יש לך כמה מכשירי רדיו המחוברים לערוצים
+שונים; אז בדרך כלל תרצה לבחור כאן מונו או
+שניהם.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1967"/>
         <source>Output audio channel</source>
-        <translation type="unfinished"></translation>
+        <translation>ערוץ שמע היציאה</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1971"/>
         <location filename="../Configuration.ui" line="2001"/>
         <source>Mono</source>
-        <translation type="unfinished"></translation>
+        <translation>מונו</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1976"/>
         <location filename="../Configuration.ui" line="2006"/>
         <source>Left</source>
-        <translation type="unfinished"></translation>
+        <translation>שמאל</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1981"/>
         <location filename="../Configuration.ui" line="2011"/>
         <source>Right</source>
-        <translation type="unfinished"></translation>
+        <translation>ימין</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1986"/>
         <location filename="../Configuration.ui" line="2016"/>
         <source>Both</source>
-        <translation type="unfinished"></translation>
+        <translation>שניהם</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1994"/>
         <source>Select the channel to use for receiving.</source>
-        <translation type="unfinished"></translation>
+        <translation>בחר את הערוץ לשימוש בקליטה.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1997"/>
         <source>Input audio channel</source>
-        <translation type="unfinished"></translation>
+        <translation>ערוץ שמע הכניסה</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2030"/>
         <source>Select the audio CODEC to use for receiving.</source>
-        <translation type="unfinished"></translation>
+        <translation>בחר את ה-CODEC של השמע לשימוש בקליטה.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2043"/>
@@ -20565,22 +20878,26 @@ If this is your default device for system sounds then
 ensure that all system sounds are disabled otherwise
 you will broadcast any systems sounds generated during
 transmitting periods.</source>
-        <translation type="unfinished"></translation>
+        <translation>בחר את ה-CODEC של השמע לשימוש בשידור.
+אם זהו התקן ברירת המחדל שלך לצלילי מערכת,
+ודא שכל צלילי המערכת מושבתים, אחרת
+תשדר כל צליל מערכת שנוצר במהלך
+תקופות השידור.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2054"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Refresh audio device list.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;רענן את רשימת התקני השמע.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2057"/>
         <source>Refresh</source>
-        <translation type="unfinished"></translation>
+        <translation>רענן</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2066"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Receive audio via TCI. Unchecked: receive audio comes from the selected sound card.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;קלוט שמע דרך TCI. לא מסומן: שמע הקליטה מגיע מכרטיס הקול שנבחר.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2069"/>
@@ -20590,7 +20907,7 @@ transmitting periods.</source>
     <message>
         <location filename="../Configuration.ui" line="2076"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Transmit audio via TCI. Unchecked: transmit audio goes to the selected sound card (virtual audio cable) and the SDR transmits from its own audio source.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;שדר שמע דרך TCI. לא מסומן: שמע השידור הולך לכרטיס הקול שנבחר (כבל שמע וירטואלי) וה-SDR משדר ממקור השמע שלו.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2079"/>
@@ -20600,126 +20917,126 @@ transmitting periods.</source>
     <message>
         <location filename="../Configuration.ui" line="2086"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Rx audio level&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;רמת שמע Rx&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2089"/>
         <source>TCI receive audio level</source>
-        <translation type="unfinished"></translation>
+        <translation>רמת שמע הקליטה של TCI</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2095"/>
         <location filename="../Configuration.ui" line="4013"/>
         <source> dB</source>
-        <translation type="unfinished"></translation>
+        <translation> dB</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2098"/>
         <source>Rx </source>
-        <translation type="unfinished"></translation>
+        <translation>Rx </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2130"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sort audio device names alphabetically.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;מיין את שמות התקני השמע לפי סדר האלף-בית.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2133"/>
         <source>Sort alphabetically</source>
-        <translation type="unfinished"></translation>
+        <translation>מיין לפי סדר האלף-בית</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2140"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hide the usually unusable ALSA CARD subdevices on Linux.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;הסתר את התקני המשנה ALSA CARD שבדרך כלל אינם שמישים ב-Linux.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2143"/>
         <source>Hide ALSA CARD subdevices (Linux only)</source>
-        <translation type="unfinished"></translation>
+        <translation>הסתר התקני משנה ALSA CARD ‏(Linux בלבד)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2155"/>
         <location filename="../Configuration.ui" line="2158"/>
         <source>Save Directory</source>
-        <translation type="unfinished"></translation>
+        <translation>תיקיית שמירה</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2164"/>
         <source>Loc&amp;ation:</source>
-        <translation type="unfinished"></translation>
+        <translation>מי&amp;קום:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2180"/>
         <source>Path to which .WAV files are saved.</source>
-        <translation type="unfinished"></translation>
+        <translation>הנתיב שבו נשמרים קובצי .WAV.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2190"/>
         <location filename="../Configuration.ui" line="2244"/>
         <source>TextLabel</source>
-        <translation type="unfinished"></translation>
+        <translation>TextLabel</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2197"/>
         <source>Click to select a different save directory for .WAV files.</source>
-        <translation type="unfinished"></translation>
+        <translation>לחץ כדי לבחור תיקיית שמירה אחרת לקובצי .WAV.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2200"/>
         <source>S&amp;elect</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;בחר</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2210"/>
         <location filename="../Configuration.ui" line="2213"/>
         <source>AzEl Directory</source>
-        <translation type="unfinished"></translation>
+        <translation>תיקיית AzEl</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2224"/>
         <source>Location:</source>
-        <translation type="unfinished"></translation>
+        <translation>מיקום:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2251"/>
         <source>Select</source>
-        <translation type="unfinished"></translation>
+        <translation>בחר</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2260"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enables additional line in azel.dat for Dpol parameter.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;מאפשר שורה נוספת ב-azel.dat עבור הפרמטר Dpol.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2263"/>
         <source>Enable extra line in azel.dat</source>
-        <translation type="unfinished"></translation>
+        <translation>הפעל שורה נוספת ב-azel.dat</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2273"/>
         <source>Power Memory By Band</source>
-        <translation type="unfinished"></translation>
+        <translation>זיכרון הספק לפי פס</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2276"/>
         <source>Remember power settings by band</source>
-        <translation type="unfinished"></translation>
+        <translation>זכור הגדרות הספק לפי פס</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2282"/>
         <source>Enable power memory during transmit</source>
-        <translation type="unfinished"></translation>
+        <translation>הפעל זיכרון הספק בזמן שידור</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2285"/>
         <source>Transmit</source>
-        <translation type="unfinished"></translation>
+        <translation>שידור</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2292"/>
         <source>Enable power memory during tuning</source>
-        <translation type="unfinished"></translation>
+        <translation>הפעל זיכרון הספק בזמן כוונון</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2295"/>
@@ -20729,164 +21046,166 @@ transmitting periods.</source>
     <message>
         <location filename="../Configuration.ui" line="2319"/>
         <source>Tx &amp;Macros</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;מאקרו Tx</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2322"/>
         <source>Canned free text messages setup</source>
-        <translation type="unfinished"></translation>
+        <translation>הגדרת הודעות טקסט חופשי מוכנות</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2328"/>
         <source>New &amp;macro:</source>
-        <translation type="unfinished"></translation>
+        <translation>מאקרו &amp;חדש:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2338"/>
         <source>&amp;Add</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;הוסף</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2341"/>
         <source>Add Tx macro</source>
-        <translation type="unfinished"></translation>
+        <translation>הוסף מאקרו Tx</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2344"/>
         <source>Adds the entered message to the saved Tx macro list.</source>
-        <translation type="unfinished"></translation>
+        <translation>מוסיף את ההודעה שהוזנה לרשימת מאקרו ה-Tx השמורים.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2351"/>
         <source>New Tx macro message</source>
-        <translation type="unfinished"></translation>
+        <translation>הודעת מאקרו Tx חדשה</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2354"/>
         <source>Enter a saved free-text message for the Tx5 dropdown. Free-text messages are limited to 13 characters including spaces.</source>
-        <translation type="unfinished"></translation>
+        <translation>הזן הודעת טקסט חופשי שמורה לרשימה הנפתחת של Tx5. הודעות טקסט חופשי מוגבלות ל-13 תווים כולל רווחים.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2361"/>
         <source>&amp;Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;מחק</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2364"/>
         <source>Delete Tx macro</source>
-        <translation type="unfinished"></translation>
+        <translation>מחק מאקרו Tx</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2367"/>
         <source>Deletes the selected Tx macro, or the focused macro if no row is selected.</source>
-        <translation type="unfinished"></translation>
+        <translation>מוחק את מאקרו ה-Tx שנבחר, או את המאקרו שבמיקוד אם לא נבחרה שורה.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2374"/>
         <source>Move &amp;Up</source>
-        <translation type="unfinished"></translation>
+        <translation>הזז למ&amp;עלה</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2377"/>
         <source>Move Tx macro up</source>
-        <translation type="unfinished"></translation>
+        <translation>הזז מאקרו Tx למעלה</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2380"/>
         <source>Moves the selected Tx macro one position earlier in the list.</source>
-        <translation type="unfinished"></translation>
+        <translation>מזיז את מאקרו ה-Tx שנבחר מקום אחד קדימה ברשימה.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2387"/>
         <source>Move D&amp;own</source>
-        <translation type="unfinished"></translation>
+        <translation>הזז למ&amp;טה</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2390"/>
         <source>Move Tx macro down</source>
-        <translation type="unfinished"></translation>
+        <translation>הזז מאקרו Tx למטה</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2393"/>
         <source>Moves the selected Tx macro one position later in the list.</source>
-        <translation type="unfinished"></translation>
+        <translation>מזיז את מאקרו ה-Tx שנבחר מקום אחד אחורה ברשימה.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2403"/>
         <source>Drag and drop items to rearrange order
 Right click for item specific actions
 Click, SHIFT+Click and, CTRL+Click to select items</source>
-        <translation type="unfinished"></translation>
+        <translation>גרור ושחרר פריטים כדי לסדר אותם מחדש
+לחיצה ימנית לפעולות ספציפיות לפריט
+לחיצה, SHIFT+לחיצה ו-CTRL+לחיצה לבחירת פריטים</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2408"/>
         <source>Saved Tx macro messages</source>
-        <translation type="unfinished"></translation>
+        <translation>הודעות מאקרו Tx שמורות</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2411"/>
         <source>Saved free-text messages for the main window Tx5 dropdown. Use Move Up and Move Down or drag and drop to reorder messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>הודעות טקסט חופשי שמורות לרשימה הנפתחת של Tx5 בחלון הראשי. השתמש בהזז למעלה ובהזז למטה או בגרירה ושחרור כדי לסדר את ההודעות מחדש.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2471"/>
         <source>Reportin&amp;g</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;דיווח</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2474"/>
         <source>Reporting and logging settings</source>
-        <translation type="unfinished"></translation>
+        <translation>הגדרות דיווח ורישום</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2480"/>
         <source>Logging</source>
-        <translation type="unfinished"></translation>
+        <translation>רישום</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2486"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this option to note any Special Operating Activity in the comments field.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;סמן אפשרות זו כדי לציין כל פעילות תפעול מיוחדת בשדה ההערות.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2489"/>
         <source>Special operating activity to comments</source>
-        <translation type="unfinished"></translation>
+        <translation>פעילות תפעול מיוחדת להערות</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2509"/>
         <source>The program will pop up a partially completed Log QSO dialog when you send a 73 or free text message.</source>
-        <translation type="unfinished"></translation>
+        <translation>התוכנה תציג חלון רשום QSO ממולא חלקית כאשר אתה שולח 73 או הודעת טקסט חופשי.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2512"/>
         <source>Promp&amp;t me to log QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;בקש ממני לרשום QSO</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2519"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The callsign of the operator, if different from the station callsign.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;אות הקריאה של המפעיל, אם הוא שונה מאות הקריאה של התחנה.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2526"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Log &apos;ZZ00&apos; as grid if the other station doesn&apos;t send you a grid.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;רשום 'ZZ00' כלוקטור אם התחנה השנייה אינה שולחת לך לוקטור.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2529"/>
         <source>Fill missing grids with &apos;ZZ00&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation>מלא לוקטורים חסרים ב-'ZZ00'</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2536"/>
         <source>Op Call:</source>
-        <translation type="unfinished"></translation>
+        <translation>אות קריאת המפעיל:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2547"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Add the distance between your grid and the DX grid (km or miles, as set in Display) to the comments field of the logged QSO. Nothing is added if a grid is missing.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;הוסף את המרחק בין הלוקטור שלך ללוקטור ה-DX (ק״מ או מיילים, כפי שנקבע בתצוגה) לשדה ההערות של ה-QSO הרשום. דבר אינו מתווסף אם חסר לוקטור.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2550"/>
@@ -20899,52 +21218,55 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
 saved by this program.
 Check this option to save the sent and received reports in the
 comments field.</source>
-        <translation type="unfinished"></translation>
+        <translation>חלק מתוכנות הרישום לא יקבלו את סוג הדוחות
+שנשמרים על ידי תוכנה זו.
+סמן אפשרות זו כדי לשמור את הדוחות שנשלחו והתקבלו
+בשדה ההערות.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2563"/>
         <source>d&amp;B reports to comments</source>
-        <translation type="unfinished"></translation>
+        <translation>דוחות d&amp;B להערות</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2572"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to have QSOs logged automatically, when complete.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;סמן כדי ש-QSO יירשמו אוטומטית כשהם מסתיימים.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2575"/>
         <source>Log automatically</source>
-        <translation type="unfinished"></translation>
+        <translation>רשום אוטומטית</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2582"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use &apos;Log automatically&apos; only for special operating activities.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;השתמש ב'רשום אוטומטית' רק לפעילויות תפעול מיוחדות.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2585"/>
         <source>Contesting only</source>
-        <translation type="unfinished"></translation>
+        <translation>בתחרויות בלבד</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2607"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Some logging programs will not accept WSJT-X mode names.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;חלק מתוכנות הרישום לא יקבלו את שמות המצבים של WSJT-X.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2610"/>
         <source>Con&amp;vert mode to RTTY</source>
-        <translation type="unfinished"></translation>
+        <translation>המר &amp;מצב ל-RTTY</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2617"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Shorten 6-digit grid entries and log 4-digit grids instead.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;קצר לוקטורים בני 6 תווים ורשום במקומם לוקטורים בני 4 תווים.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2620"/>
         <source>Log 4-digit grids</source>
-        <translation type="unfinished"></translation>
+        <translation>רשום לוקטורים בני 4 תווים</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2637"/>
@@ -20954,22 +21276,22 @@ comments field.</source>
     <message>
         <location filename="../Configuration.ui" line="2643"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The program can send your station details and all decoded signals with grid squares as spots to the http://pskreporter.info web site.&lt;/p&gt;&lt;p&gt;This is used for reverse beacon analysis which is very useful for assessing propagation and system performance.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;התוכנה יכולה לשלוח את פרטי התחנה שלך ואת כל האותות המפוענחים עם לוקטורים כדיווחים לאתר http://pskreporter.info.&lt;/p&gt;&lt;p&gt;הדבר משמש לניתוח reverse beacon, שימושי מאוד להערכת ההתפשטות וביצועי המערכת.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2646"/>
         <source>Enable &amp;PSK Reporter Spotting</source>
-        <translation type="unfinished"></translation>
+        <translation>הפעל דיווח ל-&amp;PSK Reporter</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2653"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this option if a reliable connection is needed&lt;/p&gt;&lt;p&gt;Most users do not need this, the default uses UDP which is more efficient. Only check this if you have evidence that UDP traffic from you to PSK Reporter is being lost.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;סמן אפשרות זו אם נדרש חיבור אמין&lt;/p&gt;&lt;p&gt;רוב המשתמשים אינם צריכים זאת; ברירת המחדל משתמשת ב-UDP שהוא יעיל יותר. סמן זאת רק אם יש לך ראיות שתעבורת UDP ממך ל-PSK Reporter הולכת לאיבוד.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2656"/>
         <source>Use TCP/IP connection</source>
-        <translation type="unfinished"></translation>
+        <translation>השתמש בחיבור TCP/IP</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2666"/>
@@ -20990,73 +21312,73 @@ comments field.</source>
     <message>
         <location filename="../Configuration.ui" line="2697"/>
         <source>Hostname or IPv4/IPv6 address of an application that receives WSJT-X UDP messages. Multicast group addresses are supported. Use the address from your companion application&apos;s setup instructions. Leave blank to disable this connection. PSK Reporter is configured separately above.</source>
-        <translation type="unfinished"></translation>
+        <translation>שם מארח או כתובת IPv4/IPv6 של יישום המקבל הודעות UDP של WSJT-X. כתובות קבוצת multicast נתמכות. השתמש בכתובת מהוראות ההתקנה של היישום הנלווה שלך. השאר ריק כדי להשבית חיבור זה. PSK Reporter מוגדר בנפרד למעלה.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2715"/>
         <location filename="../Configuration.ui" line="2934"/>
         <source>This address is for PSK Reporter. Enable PSK Reporter spotting above. Enter your receiving application&apos;s address here, or leave this field blank.</source>
-        <translation type="unfinished"></translation>
+        <translation>כתובת זו מיועדת ל-PSK Reporter. הפעל את הדיווח ל-PSK Reporter למעלה. הזן כאן את כתובת יישום הקליטה שלך, או השאר שדה זה ריק.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2750"/>
         <source>Port on which the companion application receives WSJT-X UDP messages. A port of zero disables this connection.</source>
-        <translation type="unfinished"></translation>
+        <translation>הפורט שבו היישום הנלווה מקבל הודעות UDP של WSJT-X. פורט אפס משבית חיבור זה.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2760"/>
         <source>Outgoing interfaces:</source>
-        <translation type="unfinished"></translation>
+        <translation>ממשקים יוצאים:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2770"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When sending updates to a multicast group address it is necessary to specify which network interface(s) to send them to. If the loop-back interface is multicast capable then at least that one will be selected.&lt;/p&gt;&lt;p&gt;For most users the loop-back interface is all that is needed, that will allow multiple other applications on the same machine to interoperate with WSJT-X. If applications running on other hosts are to receive status updates then a suitable network interface should be used.&lt;/p&gt;&lt;p&gt;On some Linux systems it may be necessary to enable multicast on the loop-back network interface.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;כאשר שולחים עדכונים לכתובת קבוצת multicast, יש לציין לאילו ממשקי רשת לשלוח אותם. אם ממשק ה-loop-back תומך ב-multicast, לפחות הוא ייבחר.&lt;/p&gt;&lt;p&gt;עבור רוב המשתמשים ממשק ה-loop-back הוא כל מה שנדרש; הוא יאפשר ליישומים רבים אחרים באותו מחשב לפעול יחד עם WSJT-X. אם יישומים הפועלים במחשבים אחרים אמורים לקבל עדכוני מצב, יש להשתמש בממשק רשת מתאים.&lt;/p&gt;&lt;p&gt;בחלק ממערכות Linux ייתכן שיהיה צורך להפעיל multicast בממשק הרשת loop-back.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2777"/>
         <source>Multicast TTL:</source>
-        <translation type="unfinished"></translation>
+        <translation>Multicast TTL:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2787"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sets the number or router hops that multicast datagrams are allowed to make. Almost everyone should set this to 1 to keep outgoing multicast traffic withn the local subnet.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;קובע את מספר הקפיצות בין נתבים שמותר לדאטגרמות multicast לבצע. כמעט כולם צריכים לקבוע זאת ל-1 כדי להשאיר את תעבורת ה-multicast היוצאת בתוך תת-הרשת המקומית.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2804"/>
         <source>Allow companion applications receiving WSJT-X UDP messages to send supported requests back to WSJT-X.</source>
-        <translation type="unfinished"></translation>
+        <translation>אפשר ליישומים נלווים המקבלים הודעות UDP של WSJT-X לשלוח בחזרה ל-WSJT-X בקשות נתמכות.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2807"/>
         <source>Accept UDP requests</source>
-        <translation type="unfinished"></translation>
+        <translation>קבל בקשות UDP</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2814"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Indicate acceptance of an incoming UDP request. The effect of this option varies depending on the operating system and window manager, its intent is to notify the acceptance of an incoming UDP request even if this application is minimized or hidden.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ציין קבלה של בקשת UDP נכנסת. ההשפעה של אפשרות זו משתנה בהתאם למערכת ההפעלה ולמנהל החלונות; מטרתה להודיע על קבלת בקשת UDP נכנסת גם אם יישום זה ממוזער או מוסתר.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2817"/>
         <source>Notify on accepted UDP request</source>
-        <translation type="unfinished"></translation>
+        <translation>הודע על בקשת UDP שהתקבלה</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2824"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Restore the window from minimized if an UDP request is accepted.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;שחזר את החלון ממצב ממוזער אם בקשת UDP מתקבלת.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2827"/>
         <source>Accepted UDP request restores window</source>
-        <translation type="unfinished"></translation>
+        <translation>בקשת UDP שהתקבלה משחזרת את החלון</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2835"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Decodes marked with ? (low confidence) are shown here but not sent to the other programs over UDP.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;פענוחים המסומנים ב-? (ביטחון נמוך) מוצגים כאן אך אינם נשלחים לתוכנות האחרות דרך UDP.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2838"/>
@@ -21066,7 +21388,7 @@ comments field.</source>
     <message>
         <location filename="../Configuration.ui" line="2845"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send over UDP only CQ (and QRZ) calls and messages that contain my callsign; the other decodes stay in this program.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;שלח דרך UDP רק קריאות CQ (ו-QRZ) והודעות המכילות את אות הקריאה שלי; שאר הפענוחים נשארים בתוכנה זו.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2848"/>
@@ -21086,7 +21408,7 @@ comments field.</source>
     <message>
         <location filename="../Configuration.ui" line="2876"/>
         <source>Send a plain ADIF record to the configured application whenever a contact is logged. This feed does not send decodes or status updates.</source>
-        <translation type="unfinished"></translation>
+        <translation>שלח רשומת ADIF פשוטה ליישום המוגדר בכל פעם שקשר נרשם. ערוץ זה אינו שולח פענוחים או עדכוני מצב.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2879"/>
@@ -21096,167 +21418,168 @@ comments field.</source>
     <message>
         <location filename="../Configuration.ui" line="2896"/>
         <source>IPv4 or IPv6 address of a logging application that receives plain ADIF records over UDP. For an application on this computer, use 127.0.0.1. Leave blank to disable forwarding. PSK Reporter is configured separately above.</source>
-        <translation type="unfinished"></translation>
+        <translation>כתובת IPv4 או IPv6 של תוכנת רישום המקבלת רשומות ADIF פשוטות דרך UDP. עבור יישום במחשב זה, השתמש ב-127.0.0.1. השאר ריק כדי להשבית את ההעברה. PSK Reporter מוגדר בנפרד למעלה.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2913"/>
         <source>Port on which the logging application receives plain ADIF records over UDP. A port of zero disables forwarding.</source>
-        <translation type="unfinished"></translation>
+        <translation>הפורט שבו תוכנת הרישום מקבלת רשומות ADIF פשוטות דרך UDP. פורט אפס משבית את ההעברה.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2976"/>
         <source>Frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>תדרים</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2979"/>
         <source>Default frequencies and band specific station details setup</source>
-        <translation type="unfinished"></translation>
+        <translation>הגדרת תדרי ברירת מחדל ופרטי תחנה לפי פס</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2985"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;See &amp;quot;Frequency Calibration&amp;quot; in the WSJT-X User Guide for details of how to determine these parameters for your radio.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ראה &amp;quot;Frequency Calibration&amp;quot; במדריך למשתמש של WSJT-X לפרטים כיצד לקבוע פרמטרים אלה עבור הרדיו שלך.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2988"/>
         <source>Frequency Calibration</source>
-        <translation type="unfinished"></translation>
+        <translation>כיול תדר</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2996"/>
         <source>Slope:</source>
-        <translation type="unfinished"></translation>
+        <translation>שיפוע:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3009"/>
         <source> ppm</source>
-        <translation type="unfinished"></translation>
+        <translation> ppm</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3035"/>
         <source>Intercept:</source>
-        <translation type="unfinished"></translation>
+        <translation>נקודת חיתוך:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3048"/>
         <source> Hz</source>
-        <translation type="unfinished"></translation>
+        <translation> Hz</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3085"/>
         <source>Working Frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>תדרי עבודה</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3106"/>
         <location filename="../Configuration.ui" line="3112"/>
         <source>Insert, delete, load, save, merge, or reset working frequencies.</source>
-        <translation type="unfinished"></translation>
+        <translation>הוסף, מחק, טען, שמור, מזג או אפס תדרי עבודה.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3109"/>
         <source>Working frequencies actions</source>
-        <translation type="unfinished"></translation>
+        <translation>פעולות תדרי עבודה</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3124"/>
         <location filename="../Configuration.ui" line="3222"/>
         <location filename="../Configuration.ui" line="3315"/>
         <source>Actions...</source>
-        <translation type="unfinished"></translation>
+        <translation>פעולות...</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3155"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Right click to maintain the working frequencies list.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;לחיצה ימנית לתחזוקת רשימת תדרי העבודה.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3183"/>
         <source>Station Information</source>
-        <translation type="unfinished"></translation>
+        <translation>מידע על התחנה</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3204"/>
         <location filename="../Configuration.ui" line="3210"/>
         <source>Insert or delete station information rows.</source>
-        <translation type="unfinished"></translation>
+        <translation>הוסף או מחק שורות מידע על התחנה.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3207"/>
         <source>Station information actions</source>
-        <translation type="unfinished"></translation>
+        <translation>פעולות מידע על התחנה</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3250"/>
         <source>Items may be edited.
 Right click for insert and delete options.</source>
-        <translation type="unfinished"></translation>
+        <translation>ניתן לערוך פריטים.
+לחיצה ימנית לאפשרויות הוספה ומחיקה.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3298"/>
         <source>Colors</source>
-        <translation type="unfinished"></translation>
+        <translation>צבעים</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3304"/>
         <source>Decode Highlightling</source>
-        <translation type="unfinished"></translation>
+        <translation>הדגשת פענוחים</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3312"/>
         <source>Change colors, or restore the selected highlighting rule to its Default 1 colors and enabled state.</source>
-        <translation type="unfinished"></translation>
+        <translation>שנה צבעים, או שחזר את כלל ההדגשה שנבחר לצבעי Default 1 ולמצב ההפעלה שלו.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3325"/>
         <source>Move the selected highlighting rule earlier in priority order.</source>
-        <translation type="unfinished"></translation>
+        <translation>הקדם את כלל ההדגשה שנבחר בסדר העדיפויות.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3328"/>
         <source>Move Up</source>
-        <translation type="unfinished"></translation>
+        <translation>הזז למעלה</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3335"/>
         <source>Move the selected highlighting rule later in priority order.</source>
-        <translation type="unfinished"></translation>
+        <translation>הזז את כלל ההדגשה שנבחר מאוחר יותר בסדר העדיפויות.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3338"/>
         <source>Move Down</source>
-        <translation type="unfinished"></translation>
+        <translation>הזז למטה</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3362"/>
         <source>Apply a predefined color scheme without changing enabled rules or priority.</source>
-        <translation type="unfinished"></translation>
+        <translation>החל ערכת צבעים מוגדרת מראש בלי לשנות את הכללים המופעלים או את העדיפות.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3365"/>
         <source>Color presets...</source>
-        <translation type="unfinished"></translation>
+        <translation>ערכות צבע מוגדרות...</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3375"/>
         <source>Restore colors, enabled rules, and priority order to a complete default configuration.</source>
-        <translation type="unfinished"></translation>
+        <translation>שחזר צבעים, כללים מופעלים וסדר עדיפויות לתצורת ברירת מחדל מלאה.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3378"/>
         <source>Reset highlighting...</source>
-        <translation type="unfinished"></translation>
+        <translation>אפס הדגשה...</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3418"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use the check boxes to enable or disable rules. Right-click a rule to change or unset its foreground or background color, or restore its Default 1 colors and enabled state. Drag rules to change their priority; higher rules have higher priority.&lt;/p&gt;&lt;p&gt;Each foreground or background color can be set or unset. An unset color is not assigned by that rule, allowing a lower-priority rule to supply it.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;השתמש בתיבות הסימון כדי להפעיל או להשבית כללים. לחץ לחיצה ימנית על כלל כדי לשנות או לבטל את צבע החזית או הרקע שלו, או לשחזר את צבעי Default 1 ואת מצב ההפעלה שלו. גרור כללים כדי לשנות את העדיפות שלהם; לכללים גבוהים יותר יש עדיפות גבוהה יותר.&lt;/p&gt;&lt;p&gt;ניתן לקבוע או לבטל כל צבע חזית או רקע. צבע שלא נקבע אינו מוקצה על ידי אותו כלל, וכך כלל בעדיפות נמוכה יותר יכול לספק אותו.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3445"/>
         <source>Select additional ADIF files and folders to read for worked-before history. Source changes take effect when Settings is accepted with OK.</source>
-        <translation type="unfinished"></translation>
+        <translation>בחר קובצי ADIF ותיקיות נוספים לקריאה עבור היסטוריית נעבדו בעבר. שינויי מקורות נכנסים לתוקף כאשר ההגדרות מאושרות באישור.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3448"/>
@@ -21266,12 +21589,12 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3458"/>
         <source>Reload the writable ADIF log and saved supplemental history sources. Pending source changes take effect after Settings OK.</source>
-        <translation type="unfinished"></translation>
+        <translation>טען מחדש את יומן ה-ADIF הניתן לכתיבה ואת מקורות ההיסטוריה המשלימים השמורים. שינויי מקורות ממתינים נכנסים לתוקף אחרי אישור בהגדרות.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3461"/>
         <source>Rescan ADIF Log</source>
-        <translation type="unfinished"></translation>
+        <translation>קרא מחדש את יומן ADIF</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3486"/>
@@ -21281,258 +21604,258 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3498"/>
         <source>Check to for grid highlighting to only apply to unworked grid fields</source>
-        <translation type="unfinished"></translation>
+        <translation>סמן כדי שהדגשת הלוקטורים תחול רק על שדות לוקטור שלא נעבדו</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3501"/>
         <source>Only grid Fields sought</source>
-        <translation type="unfinished"></translation>
+        <translation>רק שדות לוקטור מבוקשים</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3524"/>
         <source>Include extra WAE entities</source>
-        <translation type="unfinished"></translation>
+        <translation>כלול ישויות WAE נוספות</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3531"/>
         <source>Highlight also messages with 73 or RR73</source>
-        <translation type="unfinished"></translation>
+        <translation>הדגש גם הודעות עם 73 או RR73</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3538"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to indicate new DXCC entities, grid squares, and callsigns per mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;סמן כדי לציין ישויות DXCC, ריבועים ואותות קריאה חדשים לכל מצב.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3541"/>
         <source>Highlight by Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>הדגשה לפי מצב</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3548"/>
         <location filename="../Configuration.ui" line="3568"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Highlight callsigns, grids, prefixes, or directional CQ calls with orange background color. Separate callsigns, grids, and directional calls with commas; spaces after commas are allowed. Include a trailing comma after each callsign or grid, and end each prefix with a semicolon. A leading comma is not required, and a single directional call needs no comma. Wildcards (*) are allowed after single-character prefixes to match compound-prefix entities too (e.g. ;K*;); without the wildcard, a single-character prefix only matches calls whose 2nd character is a digit. To exclude a 2- or 3-character prefix even when a wildcard would otherwise match it, place an exclamation mark before and after it (e.g. ;K*;!KH6!KL!KP!).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;הדגש אותות קריאה, ריבועים, קידומות או קריאות CQ כיווניות ברקע כתום. הפרד אותות קריאה, ריבועים וקריאות כיווניות בפסיקים; מותרים רווחים אחרי פסיקים. הוסף פסיק בסוף אחרי כל אות קריאה או ריבוע, וסיים כל קידומת בנקודה-פסיק. אין צורך בפסיק בהתחלה, וקריאה כיוונית בודדת אינה צריכה פסיק. מותרים תווים כלליים (*) אחרי קידומות בנות תו אחד כדי להתאים גם לישויות עם קידומת מורכבת (למשל ;K*;); בלי התו הכללי, קידומת בת תו אחד מתאימה רק לאותות קריאה שהתו השני שלהם הוא ספרה. כדי להחריג קידומת בת 2 או 3 תווים גם כאשר תו כללי היה מתאים לה, הצב סימן קריאה לפניה ואחריה (למשל ;K*;!KH6!KL!KP!).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3551"/>
         <source>Highlight orange:</source>
-        <translation type="unfinished"></translation>
+        <translation>הדגשה בכתום:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3558"/>
         <location filename="../Configuration.ui" line="3575"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Highlight callsigns, grids, prefixes, or directional CQ calls with blue background color. Separate callsigns, grids, and directional calls with commas; spaces after commas are allowed. Include a trailing comma after each callsign or grid, and end each prefix with a semicolon. A leading comma is not required, and a single directional call needs no comma. Wildcards (*) are allowed after single-character prefixes to match compound-prefix entities too (e.g. ;K*;); without the wildcard, a single-character prefix only matches calls whose 2nd character is a digit. To exclude a 2- or 3-character prefix even when a wildcard would otherwise match it, place an exclamation mark before and after it (e.g. ;K*;!KH6!KL!KP!).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;הדגש אותות קריאה, ריבועים, קידומות או קריאות CQ כיווניות ברקע כחול. הפרד אותות קריאה, ריבועים וקריאות כיווניות בפסיקים; מותרים רווחים אחרי פסיקים. הוסף פסיק בסוף אחרי כל אות קריאה או ריבוע, וסיים כל קידומת בנקודה-פסיק. אין צורך בפסיק בהתחלה, וקריאה כיוונית בודדת אינה צריכה פסיק. מותרים תווים כלליים (*) אחרי קידומות בנות תו אחד כדי להתאים גם לישויות עם קידומת מורכבת (למשל ;K*;); בלי התו הכללי, קידומת בת תו אחד מתאימה רק לאותות קריאה שהתו השני שלהם הוא ספרה. כדי להחריג קידומת בת 2 או 3 תווים גם כאשר תו כללי היה מתאים לה, הצב סימן קריאה לפניה ואחריה (למשל ;K*;!KH6!KL!KP!).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3561"/>
         <source>Highlight blue:</source>
-        <translation type="unfinished"></translation>
+        <translation>הדגשה בכחול:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3587"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Controls for Logbook of the World user lookup.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;פקדים לחיפוש משתמשי Logbook of the World.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3590"/>
         <source>Logbook of the World User Validation</source>
-        <translation type="unfinished"></translation>
+        <translation>אימות משתמשי Logbook of the World</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3596"/>
         <source>Users CSV file URL:</source>
-        <translation type="unfinished"></translation>
+        <translation>כתובת קובץ ה-CSV של המשתמשים:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3608"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;URL of the ARRL LotW user&apos;s last upload dates and times data file which is used to highlight decodes from stations that are known to upload their log file to LotW.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;כתובת ה-URL של קובץ הנתונים של ARRL עם תאריכי ושעות ההעלאה האחרונים של משתמשי LotW, המשמש להדגשת פענוחים מתחנות שידוע שהן מעלות את קובץ היומן שלהן ל-LotW.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3611"/>
         <source>LotW users CSV URL</source>
-        <translation type="unfinished"></translation>
+        <translation>כתובת ה-CSV של משתמשי LotW</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3614"/>
         <source>http://lotw.arrl.org/lotw-user-activity.csv</source>
-        <translation type="unfinished"></translation>
+        <translation>http://lotw.arrl.org/lotw-user-activity.csv</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3621"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Push this button to fetch the latest LotW user&apos;s upload date and time data file.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;לחץ על כפתור זה כדי להביא את קובץ הנתונים העדכני של תאריכי ושעות ההעלאה של משתמשי LotW.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3624"/>
         <source>Fetch Now</source>
-        <translation type="unfinished"></translation>
+        <translation>הבא עכשיו</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3635"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Adjust this spin box to set the age threshold of LotW user&apos;s last upload date that is accepted as a current LotW user.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;כוונן תיבה זו כדי לקבוע את סף הגיל של תאריך ההעלאה האחרון של משתמש LotW שמתקבל כמשתמש LotW פעיל.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3638"/>
         <source>Days since last upload</source>
-        <translation type="unfinished"></translation>
+        <translation>ימים מאז ההעלאה האחרונה</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3641"/>
         <source> days</source>
-        <translation type="unfinished"></translation>
+        <translation> ימים</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3685"/>
         <source>Age of last upload less than:</source>
-        <translation type="unfinished"></translation>
+        <translation>גיל ההעלאה האחרונה פחות מ:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3711"/>
         <source>CTY File Download</source>
-        <translation type="unfinished"></translation>
+        <translation>הורדת קובץ CTY</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3717"/>
         <source>CTY File Version: </source>
-        <translation type="unfinished"></translation>
+        <translation>גרסת קובץ CTY: </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3724"/>
         <source>Download Latest CTY.dat</source>
-        <translation type="unfinished"></translation>
+        <translation>הורד את CTY.dat העדכני</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3734"/>
         <source>CALL3 File Download</source>
-        <translation type="unfinished"></translation>
+        <translation>הורדת קובץ CALL3</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3740"/>
         <source>CALL3 File Version:</source>
-        <translation type="unfinished"></translation>
+        <translation>גרסת קובץ CALL3:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3747"/>
         <source>Dowload latest CALL3.TXT file.</source>
-        <translation type="unfinished"></translation>
+        <translation>הורד את קובץ CALL3.TXT העדכני.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3750"/>
         <source>Download CALL3.TXT for terrestrial use</source>
-        <translation type="unfinished"></translation>
+        <translation>הורד CALL3.TXT לשימוש יבשתי</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3757"/>
         <source>Dowload latest CALL3.TXT file for EME. This version is suitable for JT65 Deep Search.</source>
-        <translation type="unfinished"></translation>
+        <translation>הורד את קובץ CALL3.TXT העדכני ל-EME. גרסה זו מתאימה ל-JT65 Deep Search.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3760"/>
         <source>Download CALL3.TXT for EME</source>
-        <translation type="unfinished"></translation>
+        <translation>הורד CALL3.TXT ל-EME</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3771"/>
         <source>Advanced</source>
-        <translation type="unfinished"></translation>
+        <translation>מתקדם</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3777"/>
         <source>Best S+P</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3783"/>
         <source>New DXCC entity</source>
-        <translation type="unfinished"></translation>
+        <translation>ישות DXCC חדשה</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3790"/>
         <source>Callsign not worked on this band</source>
-        <translation type="unfinished"></translation>
+        <translation>אות קריאה שלא נעבד בפס זה</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3797"/>
         <source>New DXCC entities have priority. Highlight colors, enabled rules, and rule order do not affect selection.</source>
-        <translation type="unfinished"></translation>
+        <translation>לישויות DXCC חדשות יש עדיפות. צבעי ההדגשה, הכללים המופעלים וסדר הכללים אינם משפיעים על הבחירה.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3807"/>
         <source>Worked-before matching follows &apos;Highlight by Mode&apos; and &apos;Include extra WAE entities&apos; on Colors.</source>
-        <translation type="unfinished"></translation>
+        <translation>התאמת נעבדו בעבר פועלת לפי 'הדגשה לפי מצב' ו-'כלול ישויות WAE נוספות' בלשונית צבעים.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3832"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Upload logged QSOs to Cloudlog or Wavelog.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;העלה QSO רשומים ל-Cloudlog או Wavelog.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3835"/>
         <source>Cloudlog or Wavelog</source>
-        <translation type="unfinished"></translation>
+        <translation>Cloudlog או Wavelog</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3841"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Upload logged QSOs to Cloudlog or Wavelog. Disable this if WaveLogGate already uploads these contacts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;העלה QSO רשומים ל-Cloudlog או Wavelog. השבת זאת אם WaveLogGate כבר מעלה קשרים אלה.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3844"/>
         <location filename="../Configuration.ui" line="3847"/>
         <source>Upload QSOs to Cloudlog or Wavelog</source>
-        <translation type="unfinished"></translation>
+        <translation>העלה QSO ל-Cloudlog או Wavelog</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3856"/>
         <location filename="../Configuration.ui" line="3936"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;API URL for Cloudlog or Wavelog.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;כתובת ה-API של Cloudlog או Wavelog.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3859"/>
         <source>API URL: </source>
-        <translation type="unfinished"></translation>
+        <translation>כתובת API: </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3869"/>
         <location filename="../Configuration.ui" line="3926"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Your API key.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;מפתח ה-API שלך.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3872"/>
         <source>API Key: </source>
-        <translation type="unfinished"></translation>
+        <translation>מפתח API: </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3882"/>
         <location filename="../Configuration.ui" line="3913"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Your Cloudlog or Wavelog station profile.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;פרופיל התחנה שלך ב-Cloudlog או Wavelog.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3885"/>
         <source>Station profile: </source>
-        <translation type="unfinished"></translation>
+        <translation>פרופיל תחנה: </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3943"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check the Cloudlog or Wavelog connection, API key, station profile, and upload path where safe.&lt;/p&gt;&lt;p&gt;The button will turn green if the connection can upload QSOs, orange if the key is valid but read-only, and red if the configuration is unusable.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;בדוק את החיבור ל-Cloudlog או Wavelog, מפתח ה-API, פרופיל התחנה ונתיב ההעלאה כאשר הדבר בטוח.&lt;/p&gt;&lt;p&gt;הכפתור יהפוך לירוק אם החיבור יכול להעלות QSO, לכתום אם המפתח תקין אך לקריאה בלבד, ולאדום אם התצורה אינה שמישה.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3946"/>
         <source>Check Connection</source>
-        <translation type="unfinished"></translation>
+        <translation>בדוק חיבור</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3953"/>
         <source>Send live frequency and mode changes to Cloudlog or Wavelog. Wavelog API v2 tokens also need the radio:write scope. Enable only one live-status publisher per radio. Disable this if WaveLogGate already reports this radio.</source>
-        <translation type="unfinished"></translation>
+        <translation>שלח שינויי תדר ומצב בזמן אמת ל-Cloudlog או Wavelog. אסימוני Wavelog API v2 צריכים גם את ההרשאה radio:write. הפעל רק מפרסם מצב חי אחד לכל רדיו. השבת זאת אם WaveLogGate כבר מדווח על רדיו זה.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3956"/>
@@ -21552,7 +21875,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3976"/>
         <source>Name identifying this WSJT-X radio in Cloudlog or Wavelog. Use a different name for each running instance.</source>
-        <translation type="unfinished"></translation>
+        <translation>שם המזהה את רדיו WSJT-X זה ב-Cloudlog או Wavelog. השתמש בשם שונה לכל מופע פועל.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3982"/>
@@ -21562,713 +21885,714 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3994"/>
         <source>Miscellaneous</source>
-        <translation type="unfinished"></translation>
+        <translation>שונות</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4000"/>
         <source>Degrade S/N of .wav file: </source>
-        <translation type="unfinished"></translation>
+        <translation>הורד S/N של קובץ ה-.wav: </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4010"/>
         <location filename="../Configuration.ui" line="4036"/>
         <source>For offline sensitivity tests</source>
-        <translation type="unfinished"></translation>
+        <translation>לבדיקות רגישות לא מקוונות</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4026"/>
         <source>Receiver bandwidth:</source>
-        <translation type="unfinished"></translation>
+        <translation>רוחב פס המקלט:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4039"/>
         <source>  Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>  Hz</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4055"/>
         <source>Tx delay:</source>
-        <translation type="unfinished"></translation>
+        <translation>השהיית Tx:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4065"/>
         <source>Minimum delay between assertion of PTT and start of Tx audio.</source>
-        <translation type="unfinished"></translation>
+        <translation>השהיה מינימלית בין הפעלת ה-PTT לתחילת שמע ה-Tx.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4068"/>
         <source>  s</source>
-        <translation type="unfinished"></translation>
+        <translation>  s</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4093"/>
         <location filename="../Configuration.ui" line="4096"/>
         <source>Tone spacing</source>
-        <translation type="unfinished"></translation>
+        <translation>מרווח טונים</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4102"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Generate Tx audio with twice the normal tone spacing.  Intended for special LF/MF transmitters that use a divide-by-2 before generating RF.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;צור שמע Tx עם מרווח טונים כפול מהרגיל.  מיועד למשדרי LF/MF מיוחדים המשתמשים בחלוקה ב-2 לפני יצירת ה-RF.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4105"/>
         <source>2x tone spacing</source>
-        <translation type="unfinished"></translation>
+        <translation>מרווח טונים כפול</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4108"/>
         <source>x 2</source>
-        <translation type="unfinished"></translation>
+        <translation>x 2</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4118"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Generate Tx audio with four times the normal tone spacing. Intended for special LF/MF transmitters that use a divide-by-4 before generating RF.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;צור שמע Tx עם מרווח טונים פי ארבעה מהרגיל. מיועד למשדרי LF/MF מיוחדים המשתמשים בחלוקה ב-4 לפני יצירת ה-RF.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4121"/>
         <source>4x tone spacing</source>
-        <translation type="unfinished"></translation>
+        <translation>מרווח טונים פי 4</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4124"/>
         <source>x 4 </source>
-        <translation type="unfinished"></translation>
+        <translation>x 4 </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4140"/>
         <location filename="../Configuration.ui" line="4143"/>
         <source>Waterfall spectra</source>
-        <translation type="unfinished"></translation>
+        <translation>ספקטרום המפל</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4149"/>
         <source>Low sidelobes</source>
-        <translation type="unfinished"></translation>
+        <translation>אונות צד נמוכות</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4159"/>
         <source>Most sensitive</source>
-        <translation type="unfinished"></translation>
+        <translation>הרגיש ביותר</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4172"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;User-selectable parameters for JT65 VHF/UHF/Microwave decoding.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;פרמטרים לבחירת המשתמש לפענוח JT65 ב-VHF/UHF/מיקרוגל.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4175"/>
         <source>JT65 VHF/UHF/Microwave decoding parameters</source>
-        <translation type="unfinished"></translation>
+        <translation>פרמטרי פענוח JT65 ב-VHF/UHF/מיקרוגל</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4181"/>
         <source>Random erasure patterns:</source>
-        <translation type="unfinished"></translation>
+        <translation>תבניות מחיקה אקראיות:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4191"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maximum number of erasure patterns for stochastic soft-decision Reed Solomon decoder is 10^(n/2).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;המספר המרבי של תבניות מחיקה עבור מפענח Reed Solomon הסטוכסטי עם החלטה רכה הוא 10^(n/2).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4207"/>
         <source>Aggressive decoding level:</source>
-        <translation type="unfinished"></translation>
+        <translation>רמת פענוח אגרסיבית:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4217"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Higher levels will increase the probability of decoding, but will also increase probability of a false decode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;רמות גבוהות יותר יגדילו את הסיכוי לפענוח, אך גם את הסיכוי לפענוח שווא.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4227"/>
         <source>Two-pass decoding</source>
-        <translation type="unfinished"></translation>
+        <translation>פענוח בשני מעברים</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4252"/>
         <location filename="../Configuration.ui" line="4261"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Upload logged QSOs to eqsl.cc.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;העלה QSO רשומים ל-eqsl.cc.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4255"/>
         <source>eQSL.cc</source>
-        <translation type="unfinished"></translation>
+        <translation>eQSL.cc</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4264"/>
         <location filename="../Configuration.ui" line="4267"/>
         <source>Upload QSOs to eQSL.cc</source>
-        <translation type="unfinished"></translation>
+        <translation>העלה QSO ל-eQSL.cc</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4276"/>
         <location filename="../Configuration.ui" line="4332"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Your username.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;שם המשתמש שלך.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4279"/>
         <source>Username:</source>
-        <translation type="unfinished"></translation>
+        <translation>שם משתמש:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4289"/>
         <location filename="../Configuration.ui" line="4322"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Your logon password.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;סיסמת הכניסה שלך.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4292"/>
         <source>Password:</source>
-        <translation type="unfinished"></translation>
+        <translation>סיסמה:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4302"/>
         <location filename="../Configuration.ui" line="4315"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Your QTH nickname, if you have more than one QTH.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;הכינוי של ה-QTH שלך, אם יש לך יותר מ-QTH אחד.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4305"/>
         <source>QTH:</source>
-        <translation type="unfinished"></translation>
+        <translation>QTH:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4344"/>
         <source>Special operating activity</source>
-        <translation type="unfinished"></translation>
+        <translation>פעילות תפעול מיוחדת</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4350"/>
         <location filename="../Configuration.ui" line="4353"/>
         <source>Enable special operating activity</source>
-        <translation type="unfinished"></translation>
+        <translation>הפעל פעילות תפעול מיוחדת</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4360"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;FT8 DXpedition mode:  Fox (DXpedition) operator.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;מצב DXpedition של FT8:  מפעיל Fox (DXpedition).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4363"/>
         <location filename="../Configuration.ui" line="4366"/>
         <source>Fox</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4379"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this box to transmit (Fox) or receive (Hound) the SuperFox waveform.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;סמן תיבה זו כדי לשדר (Fox) או לקלוט (Hound) את צורת הגל של SuperFox.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4382"/>
         <source>SuperFox mode</source>
-        <translation type="unfinished"></translation>
+        <translation>מצב SuperFox</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4391"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;FT8 DXpedition mode:  Hound operator calling the DX.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;מצב DXpedition של FT8:  מפעיל Hound הקורא ל-DX.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4394"/>
         <location filename="../Configuration.ui" line="4397"/>
         <source>Hound</source>
-        <translation type="unfinished"></translation>
+        <translation>Hound</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4430"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Click to enable OTP method of Fox verification. Requires internet.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;לחץ כדי להפעיל את שיטת OTP לאימות Fox. דורש אינטרנט.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4433"/>
         <source>Enable OTP verification</source>
-        <translation type="unfinished"></translation>
+        <translation>הפעל אימות OTP</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4436"/>
         <source>OTP</source>
-        <translation type="unfinished"></translation>
+        <translation>OTP</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4462"/>
         <location filename="../Configuration.ui" line="4475"/>
         <source>OTP key</source>
-        <translation type="unfinished"></translation>
+        <translation>מפתח OTP</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4465"/>
         <source>Key:</source>
-        <translation type="unfinished"></translation>
+        <translation>מפתח:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4484"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Fox&apos;s key to generate OTP Codes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;המפתח של ה-Fox ליצירת קודי OTP.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4487"/>
         <source>M2ZUU5CW6EVOY2HU</source>
-        <translation type="unfinished"></translation>
+        <translation>M2ZUU5CW6EVOY2HU</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4510"/>
         <location filename="../Configuration.ui" line="4523"/>
         <source>OTP interval</source>
-        <translation type="unfinished"></translation>
+        <translation>מרווח OTP</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4513"/>
         <source>Interval</source>
-        <translation type="unfinished"></translation>
+        <translation>מרווח</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4526"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Interval at which the OTP messages are sent. Select 1 to sign every message.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;המרווח שבו נשלחות הודעות ה-OTP. בחר 1 כדי לחתום על כל הודעה.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4559"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Show OTP messages in the Band Activity window.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;הצג הודעות OTP בחלון פעילות בפס.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4562"/>
         <source>Show OTP messages</source>
-        <translation type="unfinished"></translation>
+        <translation>הצג הודעות OTP</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4588"/>
         <location filename="../Configuration.ui" line="4617"/>
         <source>OTP URL</source>
-        <translation type="unfinished"></translation>
+        <translation>כתובת OTP</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4591"/>
         <source>OTP URL:</source>
-        <translation type="unfinished"></translation>
+        <translation>כתובת OTP:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4626"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;URL used to verify OTP codes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;כתובת URL המשמשת לאימות קודי OTP.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4629"/>
         <source>https://www.9dx.cc</source>
-        <translation type="unfinished"></translation>
+        <translation>https://www.9dx.cc</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4644"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;North American VHF/UHF/Microwave contests and others in which a 4-character grid locator is the required exchange.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;תחרויות VHF/UHF/מיקרוגל של צפון אמריקה ואחרות שבהן לוקטור בן 4 תווים הוא ההחלפה הנדרשת.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4647"/>
         <source>NA VHF Contest</source>
-        <translation type="unfinished"></translation>
+        <translation>NA VHF Contest</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4650"/>
         <source>NA VHF</source>
-        <translation type="unfinished"></translation>
+        <translation>NA VHF</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4660"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle the NCCC Sprint FT4 short message protocol On/Off.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;הפעל/כבה את פרוטוקול ההודעות הקצרות NCCC Sprint FT4.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4663"/>
         <source>NCCC Sprint</source>
-        <translation type="unfinished"></translation>
+        <translation>NCCC Sprint</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4672"/>
         <location filename="../Configuration.ui" line="4725"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ARRL Field Day exchange: number of transmitters, Class, and ARRL/RAC section or &amp;quot;DX&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;החלפת ARRL Field Day: מספר המשדרים, Class, ומחוז ARRL/RAC או &amp;quot;DX&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4675"/>
         <location filename="../Configuration.ui" line="4678"/>
         <source>ARRL Field Day</source>
-        <translation type="unfinished"></translation>
+        <translation>ARRL Field Day</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4703"/>
         <location filename="../Configuration.ui" line="4716"/>
         <source>Field Day exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>החלפת Field Day</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4706"/>
         <source>FD Exch:</source>
-        <translation type="unfinished"></translation>
+        <translation>החלפת FD:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4728"/>
         <source>6A SNJ</source>
-        <translation type="unfinished"></translation>
+        <translation>6A SNJ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4748"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;European VHF+ contests requiring a signal report, serial number, and 6-character locator.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;תחרויות VHF+ אירופיות הדורשות דוח אות, מספר סידורי ולוקטור בן 6 תווים.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4751"/>
         <location filename="../Configuration.ui" line="4754"/>
         <source>EU VHF Contest</source>
-        <translation type="unfinished"></translation>
+        <translation>EU VHF Contest</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4766"/>
         <location filename="../Configuration.ui" line="4819"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;FT Roundup and similar contests. Exchange is US state, Canadian province, or &amp;quot;DX&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;FT Roundup ותחרויות דומות. ההחלפה היא מדינה בארה״ב, מחוז בקנדה, או &amp;quot;DX&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4769"/>
         <location filename="../Configuration.ui" line="4772"/>
         <source>FT Roundup messages</source>
-        <translation type="unfinished"></translation>
+        <translation>הודעות FT Roundup</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4797"/>
         <location filename="../Configuration.ui" line="4810"/>
         <source>FT Roundup exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>החלפת FT Roundup</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4800"/>
         <source>FT RU Exch:</source>
-        <translation type="unfinished"></translation>
+        <translation>החלפת FT RU:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4822"/>
         <source>NJ</source>
-        <translation type="unfinished"></translation>
+        <translation>NJ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4842"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;World-Wide Digi-mode contest&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;תחרות World-Wide Digi-mode&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4845"/>
         <location filename="../Configuration.ui" line="4848"/>
         <source>WW Digi Contest</source>
-        <translation type="unfinished"></translation>
+        <translation>WW Digi Contest</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4858"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ARRL International Digital Contest&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ARRL International Digital Contest&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4861"/>
         <source>ARRL Digi Contest</source>
-        <translation type="unfinished"></translation>
+        <translation>ARRL Digi Contest</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4877"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Exchange 4-character locator instead of signal report.  Provides q3-level sensitivities for the DX operator.  Especially useful for 6m EME DXpeditions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;החלף לוקטור בן 4 תווים במקום דוח אות.  מספק רגישויות ברמת q3 למפעיל ה-DX.  שימושי במיוחד ל-DXpeditions של EME ב-6m.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4880"/>
         <source>Q65 Pileup</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65 Pileup</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4892"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Call CQ with an individual contest name instead of TEST, RU, or WW (for example CQ PACC).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;
 </source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;קרא CQ עם שם תחרות ספציפי במקום TEST,‏ RU או WW (למשל CQ PACC).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;
+</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4896"/>
         <source>CQ with individual contest name</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ עם שם תחרות ספציפי</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4918"/>
         <location filename="../Configuration.ui" line="4931"/>
         <source>Contest name</source>
-        <translation type="unfinished"></translation>
+        <translation>שם התחרות</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4921"/>
         <source>Contest name:</source>
-        <translation type="unfinished"></translation>
+        <translation>שם התחרות:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4977"/>
         <source>Alerts</source>
-        <translation type="unfinished"></translation>
+        <translation>התראות</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4983"/>
         <source>Ensure that you have made meaningful settings on the Colors tab, so that you see which message triggered the alert.</source>
-        <translation type="unfinished"></translation>
+        <translation>ודא שביצעת הגדרות משמעותיות בלשונית צבעים, כדי שתראה איזו הודעה הפעילה את ההתראה.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5006"/>
         <source>NOTES</source>
-        <translation type="unfinished"></translation>
+        <translation>הערות</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5013"/>
         <source>Ensure that your rig is NOT connected via &quot;Default Device&quot;.</source>
-        <translation type="unfinished"></translation>
+        <translation>ודא שהמכשיר שלך אינו מחובר דרך "Default Device".</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5020"/>
         <source>Audio Alerts will be played on the default audio device (usually the loudspeaker of your PC).</source>
-        <translation type="unfinished"></translation>
+        <translation>ההתראות הקוליות יושמעו בהתקן השמע ברירת המחדל (בדרך כלל הרמקול של המחשב).</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5059"/>
         <source>&quot;Wanted callsigns, grids, prefixes and directional calls&quot; uses the entries from &quot;Highlight orange&quot; and &quot;Highlight blue&quot;.</source>
-        <translation type="unfinished"></translation>
+        <translation>"אותות קריאה, ריבועים, קידומות וקריאות כיווניות מבוקשים" משתמש ברשומות מ-"הדגשה בכתום" ו-"הדגשה בכחול".</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5066"/>
         <source>This requirement is fulfilled when your rig is connected via USB audio.</source>
-        <translation type="unfinished"></translation>
+        <translation>דרישה זו מתקיימת כאשר המכשיר שלך מחובר דרך שמע USB.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5079"/>
         <source>Audio Alerts</source>
-        <translation type="unfinished"></translation>
+        <translation>התראות קוליות</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5100"/>
         <location filename="../Configuration.ui" line="5103"/>
         <source>New Continent</source>
-        <translation type="unfinished"></translation>
+        <translation>יבשת חדשה</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5110"/>
         <source>My Call in message</source>
-        <translation type="unfinished"></translation>
+        <translation>My Call בהודעה</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5113"/>
         <source>My Call</source>
-        <translation type="unfinished"></translation>
+        <translation>My Call</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5120"/>
         <location filename="../Configuration.ui" line="5123"/>
         <source>New CQ Zone</source>
-        <translation type="unfinished"></translation>
+        <translation>אזור CQ חדש</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5130"/>
         <source>Message received</source>
-        <translation type="unfinished"></translation>
+        <translation>התקבלה הודעה</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5137"/>
         <location filename="../Configuration.ui" line="5140"/>
         <source>DX Call or DX Grid in message</source>
-        <translation type="unfinished"></translation>
+        <translation>DX Call או DX Grid בהודעה</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5147"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Wanted callsigns, grids, prefixes and directional calls. This alert category uses the entries from &amp;quot;Highlight orange&amp;quot; and &amp;quot;Highlight blue&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;אותות קריאה, ריבועים, קידומות וקריאות כיווניות מבוקשים. קטגוריית התראה זו משתמשת ברשומות מ-&amp;quot;הדגשה בכתום&amp;quot; ו-&amp;quot;הדגשה בכחול&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5150"/>
         <source>Wanted callsigns, grids, prefixes and directional calls</source>
-        <translation type="unfinished"></translation>
+        <translation>אותות קריאה, ריבועים, קידומות וקריאות כיווניות מבוקשים</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5157"/>
         <location filename="../Configuration.ui" line="5160"/>
         <source>New DXCC on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>DXCC חדש בפס</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5167"/>
         <location filename="../Configuration.ui" line="5170"/>
         <source>New Continent on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>יבשת חדשה בפס</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5177"/>
         <location filename="../Configuration.ui" line="5180"/>
         <source>New Grid on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>ריבוע חדש בפס</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5187"/>
         <location filename="../Configuration.ui" line="5190"/>
         <source>New Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>ריבוע חדש</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5197"/>
         <location filename="../Configuration.ui" line="5200"/>
         <source>New DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>DXCC חדש</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5207"/>
         <location filename="../Configuration.ui" line="5210"/>
         <source>New ITU Zone</source>
-        <translation type="unfinished"></translation>
+        <translation>אזור ITU חדש</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5224"/>
         <location filename="../Configuration.ui" line="5227"/>
         <source>New ITU Zone on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>אזור ITU חדש בפס</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5234"/>
         <location filename="../Configuration.ui" line="5237"/>
         <source>New CQ Zone on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>אזור CQ חדש בפס</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5244"/>
         <location filename="../Configuration.ui" line="5247"/>
         <source>CQ in message</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ בהודעה</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5257"/>
         <source>IMPORTANT </source>
-        <translation type="unfinished"></translation>
+        <translation>חשוב </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5266"/>
         <source>Voices:</source>
-        <translation type="unfinished"></translation>
+        <translation>קולות:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5283"/>
         <source>default</source>
-        <translation type="unfinished"></translation>
+        <translation>ברירת מחדל</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5304"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Test the alert sounds.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;בדוק את צלילי ההתראה.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5307"/>
         <source>Test</source>
-        <translation type="unfinished"></translation>
+        <translation>בדיקה</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5329"/>
         <source>Use of this feature requires that your computer is equipped with two sound cards.</source>
-        <translation type="unfinished"></translation>
+        <translation>השימוש בתכונה זו דורש שבמחשב שלך יהיו שני כרטיסי קול.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5336"/>
         <source>Alert categories above the line require to have the box &quot;Show DXCC, grid, and worked-before status&quot; on the General tab checked.</source>
-        <translation type="unfinished"></translation>
+        <translation>קטגוריות ההתראה שמעל הקו דורשות שהתיבה "הצג DXCC, לוקטור ומצב נעבדו בעבר" בלשונית כללי תהיה מסומנת.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5370"/>
         <source>Toggle Audio Alerts on/off. Alerts will be played on &quot;DefaultAudioDevice&quot;. DON&apos;T ENABLE AUDIO ALERTS WHEN YOUR RIG IS CONNECTED VIA THIS SOUNDCARD !!!</source>
-        <translation type="unfinished"></translation>
+        <translation>הפעל/כבה התראות קוליות. ההתראות יושמעו ב-"DefaultAudioDevice". אל תפעיל התראות קוליות כאשר המכשיר שלך מחובר דרך כרטיס קול זה !!!</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5385"/>
         <source>Enable Audio Alerts</source>
-        <translation type="unfinished"></translation>
+        <translation>הפעל התראות קוליות</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5411"/>
         <source>Filters</source>
-        <translation type="unfinished"></translation>
+        <translation>מסננים</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5440"/>
         <source>Territories 1-4 for the Hide checkboxes in the View menu</source>
-        <translation type="unfinished"></translation>
+        <translation>אזורים 1-4 עבור תיבות הסימון "הסתר" בתפריט תצוגה</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5447"/>
         <source>Blacklist</source>
-        <translation type="unfinished"></translation>
+        <translation>רשימה שחורה</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5466"/>
         <source>Filters for the Band Activity window</source>
-        <translation type="unfinished"></translation>
+        <translation>מסננים לחלון פעילות בפס</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5504"/>
         <source>Hide messages containing the following callsigns or keywords:</source>
-        <translation type="unfinished"></translation>
+        <translation>הסתר הודעות המכילות את אותות הקריאה או מילות המפתח הבאים:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5523"/>
         <source>Show only messages containing the following callsigns or keywords:</source>
-        <translation type="unfinished"></translation>
+        <translation>הצג רק הודעות המכילות את אותות הקריאה או מילות המפתח הבאים:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5539"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use filters for Wait and Pounce, CQ: First, etc. only (all messages are still displayed).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;השתמש במסננים רק עבור Wait and Pounce,‏ CQ: First וכו' (כל ההודעות עדיין מוצגות).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5542"/>
         <source>Use filters for Wait and Pounce, CQ: First, etc. only (all messages are still displayed)</source>
-        <translation type="unfinished"></translation>
+        <translation>השתמש במסננים רק עבור Wait and Pounce, CQ: First וכו' (כל ההודעות עדיין מוצגות)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5607"/>
         <source>Always pass messages with the following keywords:</source>
-        <translation type="unfinished"></translation>
+        <translation>העבר תמיד הודעות עם מילות המפתח הבאות:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5632"/>
         <source>Whitelist</source>
-        <translation type="unfinished"></translation>
+        <translation>רשימה לבנה</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5645"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Apply filters only to the callsigns of the calling stations. Usually the second word of the messages is analyzed, for directional calls the third word.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;החל מסננים רק על אותות הקריאה של התחנות הקוראות. בדרך כלל נבחנת המילה השנייה בהודעות, ובקריאות כיווניות המילה השלישית.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5648"/>
         <source>Apply filters only to the callsigns of the calling stations</source>
-        <translation type="unfinished"></translation>
+        <translation>החל מסננים רק על אותות הקריאה של התחנות הקוראות</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5667"/>
         <source>Always Pass</source>
-        <translation type="unfinished"></translation>
+        <translation>העבר תמיד</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5683"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use “worked today and yesterday” instead of “worked today” for the 3 related Quick Filters.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;השתמש ב-“נעבדו היום ואתמול” במקום “נעבדו היום” עבור 3 המסננים המהירים הקשורים.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5686"/>
         <source>Quick Filters: Hide/Ignore/Highlight &quot;worked today and yesterday&quot; instead of &quot;worked today&quot; (UTC)</source>
-        <translation type="unfinished"></translation>
+        <translation>מסננים מהירים: הסתר/התעלם/הדגש "נעבדו היום ואתמול" במקום "נעבדו היום" (UTC)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5699"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Discard (Cancel) or apply (OK) configuration changes including&lt;/p&gt;&lt;p&gt;resetting the radio interface and applying any soundcard changes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;בטל (ביטול) או החל (אישור) את שינויי התצורה, כולל&lt;/p&gt;&lt;p&gt;איפוס ממשק הרדיו והחלת שינויים בכרטיס הקול&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -22278,42 +22602,44 @@ Right click for insert and delete options.</source>
         <source>If you make fair use of any part of WSJT-X, MAP65, QMAP, or our associated utility programs under terms of the GNU General Public License, you must display the following copyright notice prominently in your derivative work:
 
 &quot;The algorithms, source code, look-and-feel of WSJT-X, MAP65, QMAP, and related programs, and protocol specifications for the modes FSK441, FST4, FST4W, FT4, FT8, ISCAT, JT4, JT6M, JT9, JT65, JTMS, JTTY, MSK144, QRA64, Q65, and WSPR are Copyright (C) 2001-2026 by one or more of the following authors: Joseph Taylor, K1JT; Bill Somerville, G4WJS; Steven Franke, K9AN; Nico Palermo, IV3NWV; Greg Beam, KI7MT; Michael Black, W9MDB; Edson Pereira, PY2SDR; Philip Karn, KA9Q; Uwe Risse, DG2YCB; Brian Moran, N9ADG; Roger Rehr, W3SZ; John Nelson, G4KLA; Charlie Suckling, DL3WDG; Terrell Deppe, KJ5HST; David Christle, KD0BTO; and other members of the WSJT™ Development Team.&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>אם אתה עושה שימוש הוגן בחלק כלשהו של WSJT-X,‏ MAP65,‏ QMAP או תוכניות העזר הקשורות שלנו לפי תנאי הרישיון הציבורי הכללי של GNU, עליך להציג את הודעת זכויות היוצרים הבאה במקום בולט ביצירה הנגזרת שלך:
+
+"The algorithms, source code, look-and-feel of WSJT-X, MAP65, QMAP, and related programs, and protocol specifications for the modes FSK441, FST4, FST4W, FT4, FT8, ISCAT, JT4, JT6M, JT9, JT65, JTMS, JTTY, MSK144, QRA64, Q65, and WSPR are Copyright (C) 2001-2026 by one or more of the following authors: Joseph Taylor, K1JT; Bill Somerville, G4WJS; Steven Franke, K9AN; Nico Palermo, IV3NWV; Greg Beam, KI7MT; Michael Black, W9MDB; Edson Pereira, PY2SDR; Philip Karn, KA9Q; Uwe Risse, DG2YCB; Brian Moran, N9ADG; Roger Rehr, W3SZ; John Nelson, G4KLA; Charlie Suckling, DL3WDG; Terrell Deppe, KJ5HST; David Christle, KD0BTO; and other members of the WSJT™ Development Team."</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="161"/>
         <source>Lock file: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>קובץ נעילה: %1</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="167"/>
         <source>Owner process: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>תהליך בעלים: %1</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="170"/>
         <source>Owner application: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>יישום בעלים: %1</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="174"/>
         <source>Owner host: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>מחשב בעלים: %1</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="179"/>
         <source>Owner information is not available.</source>
-        <translation type="unfinished"></translation>
+        <translation>מידע על הבעלים אינו זמין.</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="257"/>
         <source>Remove error: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאת הסרה: %1</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="263"/>
         <source>Another instance may be running</source>
-        <translation type="unfinished"></translation>
+        <translation>ייתכן שמופע אחר פועל</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="265"/>
@@ -22324,58 +22650,64 @@ Use a unique rig name to run more than one instance.
 
 If WSJT-X crashed or will not restart, choose Remove Lock File. 
 Choose Retry after closing the other instance.</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X לא הצליח לנעול את קובץ המופע הזמני שלו. 
+
+אם חלון WSJT-X אחר עדיין פועל, בחר לא. 
+השתמש בשם מכשיר ייחודי כדי להפעיל יותר ממופע אחד. 
+
+אם WSJT-X קרס או לא מופעל מחדש, בחר הסר קובץ נעילה. 
+בחר נסה שוב אחרי סגירת המופע האחר.</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="272"/>
         <source>Remove Lock File</source>
-        <translation type="unfinished"></translation>
+        <translation>הסר קובץ נעילה</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="985"/>
         <source>Unable to remove stale lock file</source>
-        <translation type="unfinished"></translation>
+        <translation>לא ניתן להסיר קובץ נעילה ישן</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="986"/>
         <source>Close any running WSJT-X instance or remove the lock file manually after confirming WSJT-X is not running.</source>
-        <translation type="unfinished"></translation>
+        <translation>סגור כל מופע פועל של WSJT-X, או הסר את קובץ הנעילה ידנית אחרי שווידאת ש-WSJT-X אינו פועל.</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="1035"/>
         <source>Failed to create a temporary directory</source>
-        <translation type="unfinished"></translation>
+        <translation>יצירת תיקייה זמנית נכשלה</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="1036"/>
         <location filename="../main.cpp" line="1044"/>
         <source>Path: &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>נתיב: "%1"</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="1042"/>
         <source>Failed to create a usable temporary directory</source>
-        <translation type="unfinished"></translation>
+        <translation>יצירת תיקייה זמנית שמישה נכשלה</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="1043"/>
         <source>Another application may be locking the directory</source>
-        <translation type="unfinished"></translation>
+        <translation>ייתכן שיישום אחר נועל את התיקייה</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="1083"/>
         <source>Failed to create data directory</source>
-        <translation type="unfinished"></translation>
+        <translation>יצירת תיקיית הנתונים נכשלה</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="1084"/>
         <source>path: &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>נתיב: "%1"</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="1209"/>
         <source>Shared memory error</source>
-        <translation type="unfinished"></translation>
+        <translation>שגיאת זיכרון משותף</translation>
     </message>
 </context>
 <context>
@@ -22383,7 +22715,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="52"/>
         <source>Hold a-priori decodes until confirmed (PSKReporter in the last 5 minutes or the same message in a later period)</source>
-        <translation type="unfinished"></translation>
+        <translation>החזק פענוחים עם ידע מוקדם עד לאישור (PSKReporter ב-5 הדקות האחרונות או אותה הודעה בתקופה מאוחרת יותר)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="53"/>
@@ -22408,7 +22740,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="69"/>
         <source>When on, an a-priori decode (a1…a9, q1…q3) is only written to ALL.TXT until its sender is active on PSKReporter or the same message is decoded again; it is then shown with a mark ([PSK], [RIP]). Messages from the station you are in QSO with, addressed to you, are always shown at once.</source>
-        <translation type="unfinished"></translation>
+        <translation>כשמופעל, פענוח עם ידע מוקדם (a1…a9, q1…q3) נכתב רק ל-ALL.TXT עד שהשולח שלו פעיל ב-PSKReporter או שאותה הודעה מפוענחת שוב; אז הוא מוצג עם סימון ([PSK], [RIP]). הודעות מהתחנה שאיתה אתה ב-QSO, הממוענות אליך, מוצגות תמיד מיד.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="76"/>
@@ -22418,7 +22750,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="81"/>
         <source>A-priori decodes at this level or stronger are shown at once; weaker ones wait for PSKReporter or the repeat. 30 dB = hold them all.</source>
-        <translation type="unfinished"></translation>
+        <translation>פענוחים עם ידע מוקדם ברמה זו או חזקים יותר מוצגים מיד; חלשים יותר ממתינים ל-PSKReporter או לחזרה. 30 dB = החזק את כולם.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="90"/>
@@ -22493,12 +22825,12 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="117"/>
         <source>Freq</source>
-        <translation type="unfinished"></translation>
+        <translation>תדר</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="117"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>מצב</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="117"/>
@@ -22508,7 +22840,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="117"/>
         <source>Message</source>
-        <translation type="unfinished"></translation>
+        <translation>הודעה</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="117"/>
@@ -22528,12 +22860,12 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="129"/>
         <source>The selected lines are printed in Band Activity with the mark [MAN]; they are not passed to auto-sequence, Auto CQ or Multi Answer</source>
-        <translation type="unfinished"></translation>
+        <translation>השורות שנבחרו מודפסות בפעילות בפס עם הסימון [MAN]; הן אינן מועברות לרצף האוטומטי, ל-Auto CQ או ל-Multi Answer</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="130"/>
         <source>The selected lines are shown and the a-priori decodes of their senders are shown at once until the program is closed</source>
-        <translation type="unfinished"></translation>
+        <translation>השורות שנבחרו מוצגות, והפענוחים עם ידע מוקדם של השולחים שלהן מוצגים מיד עד לסגירת התוכנה</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="133"/>
@@ -22603,7 +22935,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="227"/>
         <source>PSKReporter: last query %1 UTC (%2), %3 calls from %4 reports covering %5 s%6 · queries %7, errors %8%9</source>
-        <translation type="unfinished"></translation>
+        <translation>PSKReporter: שאילתה אחרונה %1 UTC ‏(%2), %3 אותות קריאה מתוך %4 דיווחים המכסים %5 ש'%6 · שאילתות %7, שגיאות %8%9</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="233"/>
@@ -22641,7 +22973,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmBandSchedule.cpp" line="115"/>
         <source>At the start of each UTC hour the program moves to the chosen FT8 band, only when it is not transmitting and not in a QSO (otherwise it retries every minute).</source>
-        <translation type="unfinished"></translation>
+        <translation>בתחילת כל שעה UTC התוכנה עוברת לפס ה-FT8 שנבחר, רק כשהיא לא משדרת ולא באמצע QSO (אחרת היא מנסה שוב כל דקה).</translation>
     </message>
     <message>
         <location filename="../widgets/NbmBandSchedule.cpp" line="128"/>
@@ -22878,12 +23210,12 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Continent</source>
-        <translation type="unfinished"></translation>
+        <translation>יבשת</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Callsign</source>
-        <translation type="unfinished"></translation>
+        <translation>אות קריאה</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
@@ -22893,7 +23225,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>שם</translation>
     </message>
 </context>
 <context>
@@ -22933,7 +23265,7 @@ Choose Retry after closing the other instance.</source>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
         <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation type="unfinished"></translation>
+        <translation>נסגר על ידי השרת: ייתכן שתוכנה אחרת משתמשת ב-%1 בקלאסטר זה (השתמש ב-SSID, למשל %1-2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>
@@ -22957,12 +23289,12 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="90"/>
         <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, superldpc, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
-        <translation type="unfinished"></translation>
+        <translation>שורה אחת לכל תקופת FT8: מהיכן הגיע כל פענוח. שלושת המעברים של WSJT-X 3.3.0-beta8 קיימים רק עם המפענח החד-תהליכי; SD,‏ superldpc,‏ BP+OSD ו-FT8S רק עם המפענח הרב-תהליכי. «אחר» = שחזור סחיפה, NB2,‏ a7,‏ a8.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="96"/>
         <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
-        <translation type="unfinished"></translation>
+        <translation>העמודות עוקבות אחר הסדר שבו המפענחים נכנסים לפעולה (1°, 2°…): רב-תהליכי = BP+OSD ‏(JTDX), אחר כך superldpc ‏(Decodium) כאשר BP ו-OSD נכשלים, אחר כך SD ‏(MSHV), ואז FT8S ‏(JTDX, רק ב-QSO). ב-QSO, גם SD ו-FT8S מעיפים מבט ראשון מהיר באות ה-DX. העמודות של המפענח שאינו בשימוש נמצאות מימין, עם «—».</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
@@ -22977,7 +23309,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>פס</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
@@ -22987,7 +23319,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>מצב</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
@@ -23047,7 +23379,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="113"/>
         <source>Refresh</source>
-        <translation type="unfinished"></translation>
+        <translation>רענן</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="114"/>
@@ -23154,12 +23486,12 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
         <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation type="unfinished"></translation>
+        <translation>אין אישורי LoTW ביומן. הורד את הדוח שלך מ-LoTW ‏(lotwreport.adi, עם פרטי QSL) והוסף אותו בהגדרות › צבעים › מקורות היסטוריה…: האישורים נקראים ממנו בלי לספור את ה-QSO פעמיים.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>פס</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>
@@ -23254,7 +23586,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="232"/>
         <source>New DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>DXCC חדש</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="233"/>
@@ -23294,7 +23626,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="244"/>
         <source> dB</source>
-        <translation type="unfinished"></translation>
+        <translation> dB</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="245"/>
@@ -23418,7 +23750,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../Audio/NbmIcomLanAudio.cpp" line="71"/>
         <source>Failed to initialize audio sink device</source>
-        <translation type="unfinished"></translation>
+        <translation>אתחול התקן קליטת השמע נכשל</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLanAudio.cpp" line="90"/>
@@ -23452,7 +23784,10 @@ Choose Retry after closing the other instance.</source>
 Write the address of the radio in Network Server (e.g. 192.168.1.50 or 192.168.1.50:50001).
 On the radio: Network Control ON and the same user and password.
 The model is recognised from the radio when connecting.</source>
-        <translation type="unfinished"></translation>
+        <translation>חיבור רשת למכשירי Icom עם פורט LAN ‏(IC-7300MK2, IC-705, IC-9700, IC-7610, IC-905).
+כתוב את כתובת הרדיו בשרת רשת (למשל 192.168.1.50 או 192.168.1.50:50001).
+ברדיו: Network Control ON ואותם משתמש וסיסמה.
+הדגם מזוהה מהרדיו בעת ההתחברות.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="39"/>
@@ -23473,13 +23808,15 @@ The model is recognised from the radio when connecting.</source>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="45"/>
         <source>Network password set on the radio. It is kept in the system keychain, never in the settings file.
 Leave it empty to keep the saved one.</source>
-        <translation type="unfinished"></translation>
+        <translation>סיסמת הרשת שהוגדרה ברדיו. היא נשמרת במחזיק המפתחות של המערכת, לעולם לא בקובץ ההגדרות.
+השאר ריק כדי לשמור את הסיסמה השמורה.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="48"/>
         <source>Receive and transmit audio over the network cable instead of the sound card.
 The PTT goes through CAT.</source>
-        <translation type="unfinished"></translation>
+        <translation>קלוט ושדר שמע דרך כבל הרשת במקום כרטיס הקול.
+ה-PTT עובר דרך CAT.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="53"/>
@@ -23499,7 +23836,7 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="56"/>
         <source>Password:</source>
-        <translation type="unfinished"></translation>
+        <translation>סיסמה:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="129"/>
@@ -23701,7 +24038,7 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="111"/>
         <source>All</source>
-        <translation type="unfinished"></translation>
+        <translation>הכול</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="111"/>
@@ -23785,7 +24122,7 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="156"/>
         <source>Message</source>
-        <translation type="unfinished"></translation>
+        <translation>הודעה</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="161"/>
@@ -23842,7 +24179,7 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="193"/>
         <source>Aircraft scatter</source>
-        <translation type="unfinished"></translation>
+        <translation>פיזור ממטוסים</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="193"/>
@@ -23883,7 +24220,7 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="255"/>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>שם</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="255"/>
@@ -24161,12 +24498,12 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="42"/>
         <source>Start</source>
-        <translation type="unfinished"></translation>
+        <translation>התחלה</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="43"/>
         <source>End</source>
-        <translation type="unfinished"></translation>
+        <translation>סיום</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="43"/>
@@ -24181,23 +24518,23 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="44"/>
         <source>Sent</source>
-        <translation type="unfinished"></translation>
+        <translation>נשלח</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="45"/>
         <source>Rcvd</source>
-        <translation type="unfinished"></translation>
+        <translation>התקבל</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="45"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>מצב</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="46"/>
         <location filename="../widgets/NbmLogWindow.cpp" line="410"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>פס</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="46"/>
@@ -24212,7 +24549,7 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="47"/>
         <source>Distance</source>
-        <translation type="unfinished"></translation>
+        <translation>מרחק</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="48"/>
@@ -24335,7 +24672,7 @@ without callsign or date: %4</source>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="137"/>
         <source>Show and count as worked only the QSOs from this UTC date and time (YYYYMMDDHHmmSS): older QSOs are shown as new again in the decodes. The log itself is not changed</source>
-        <translation type="unfinished"></translation>
+        <translation>הצג וספור כנעבדו רק QSO מתאריך ושעה UTC זה (YYYYMMDDHHmmSS): QSO ישנים יותר מוצגים שוב כחדשים בפענוחים. היומן עצמו אינו משתנה</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="167"/>
@@ -24410,7 +24747,7 @@ without callsign or date: %4</source>
         <location filename="../widgets/NbmLogWindow.cpp" line="320"/>
         <location filename="../widgets/NbmLogWindow.cpp" line="340"/>
         <source>Contest name:</source>
-        <translation type="unfinished"></translation>
+        <translation>שם התחרות:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="324"/>
@@ -24462,7 +24799,7 @@ without callsign or date: %4</source>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="380"/>
         <source>In every group the most complete QSO is kept (locator, reports, comment); the others are deleted after confirmation.</source>
-        <translation type="unfinished"></translation>
+        <translation>בכל קבוצה נשמר ה-QSO השלם ביותר (לוקטור, דוחות, הערה); האחרים נמחקים אחרי אישור.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="392"/>
@@ -24515,7 +24852,8 @@ A copy of the log is kept.</source>
         <location filename="../widgets/NbmLogWindow.cpp" line="143"/>
         <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored.
 Shown in red when it is not a valid date: then nothing is filtered</source>
-        <translation type="unfinished"></translation>
+        <translation>תאריך UTC בתבנית YYYYMMDD, ואחריו אופציונלית hhmmss; מפרידים מתעלמים מהם.
+מוצג באדום כאשר אינו תאריך תקין: אז שום דבר אינו מסונן</translation>
     </message>
 </context>
 <context>
@@ -24548,7 +24886,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmManualWindow.cpp" line="67"/>
         <source>Next</source>
-        <translation type="unfinished"></translation>
+        <translation>הבא</translation>
     </message>
     <message>
         <location filename="../widgets/NbmManualWindow.cpp" line="68"/>
@@ -24690,7 +25028,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="116"/>
         <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «FT8 Activity» on: 1 slot and no SMSG. With more slots (FT8) the power is shared among them, like the Fox.</source>
-        <translation type="unfinished"></translation>
+        <translation>ללא שחרור חלות המגבלות של LZ2HV: חריץ אחד בלבד בתת-הפסים של HF, ב-Q65 וב-VHF אירופה, ופרוטוקול רגיל בלבד. כאשר «פעילות FT8» מופעל: חריץ אחד וללא SMSG. עם יותר חריצים (FT8) ההספק מתחלק ביניהם, כמו ב-Fox.</translation>
     </message>
 </context>
 <context>
@@ -24753,7 +25091,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="67"/>
         <source>New DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>DXCC חדש</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="68"/>
@@ -24773,7 +25111,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="71"/>
         <source>New Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>ריבוע חדש</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="72"/>
@@ -24793,7 +25131,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="75"/>
         <source>New Call</source>
-        <translation type="unfinished"></translation>
+        <translation>אות קריאה חדש</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="76"/>
@@ -24919,7 +25257,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="162"/>
         <source>Use a marker at the end of the line instead of the background colour for other standard messages</source>
-        <translation type="unfinished"></translation>
+        <translation>השתמש בסמן בסוף השורה במקום בצבע רקע עבור הודעות רגילות אחרות</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="163"/>
@@ -24944,7 +25282,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="207"/>
         <source>NBMODES uses by itself the set of the theme in use; the other one is kept for when you change theme</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES משתמש בעצמו בסט של ערכת הנושא שבשימוש; הסט האחר נשמר לכשתחליף ערכת נושא</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="209"/>
@@ -24965,7 +25303,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmNotifyPage.cpp" line="240"/>
         <location filename="../widgets/NbmNotifyPage.cpp" line="244"/>
         <source>Transmitted message</source>
-        <translation type="unfinished"></translation>
+        <translation>הודעה משודרת</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="249"/>
@@ -24982,7 +25320,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmNotifyPage.cpp" line="254"/>
         <location filename="../widgets/NbmNotifyPage.cpp" line="260"/>
         <source>My Call in message</source>
-        <translation type="unfinished"></translation>
+        <translation>My Call בהודעה</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="255"/>
@@ -24993,7 +25331,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="261"/>
         <source>CQ in message</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ בהודעה</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="292"/>
@@ -25009,7 +25347,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="183"/>
         <source>A station of a DXCC never worked in the log appears in Band Activity: Windows notification and message in the status bar, without sound. The line keeps the New DXCC colour.</source>
-        <translation type="unfinished"></translation>
+        <translation>תחנה של DXCC שמעולם לא נעבד ביומן מופיעה בפעילות בפס: התראת Windows והודעה בשורת המצב, ללא צליל. השורה שומרת על צבע ה-DXCC החדש.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="185"/>
@@ -25019,7 +25357,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="186"/>
         <source>A DXCC already worked, but never on the band in use: same notification, with the bands worked and whether it is confirmed on LoTW</source>
-        <translation type="unfinished"></translation>
+        <translation>DXCC שכבר נעבד, אך אף פעם לא בפס שבשימוש: אותה התראה, עם הפסים שנעבדו והאם הוא מאושר ב-LoTW</translation>
     </message>
 </context>
 <context>
@@ -25046,7 +25384,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="288"/>
         <source>Reception and transmission with the MSHV decoder and generator (LZ2HV); the radio stays on the MSK144 frequency settings</source>
-        <translation type="unfinished"></translation>
+        <translation>קליטה ושידור עם המפענח והמחולל של MSHV ‏(LZ2HV); הרדיו נשאר על הגדרות התדר של MSK144</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="300"/>
@@ -25061,7 +25399,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="305"/>
         <source>Fixed carriers (birdies, spurs) inside the audio band are found from the average spectrum and removed with narrow notches before the decoder (MSK144).</source>
-        <translation type="unfinished"></translation>
+        <translation>נשאים קבועים (birdies, אותות שווא) בתוך פס השמע מזוהים מהספקטרום הממוצע ומוסרים במסנני חריץ צרים לפני המפענח (MSK144).</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="307"/>
@@ -25071,7 +25409,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="308"/>
         <source>Only short impulses (up to about 8 ms) far above the noise are blanked; a longer rise like a ping is left untouched (MSK144).</source>
-        <translation type="unfinished"></translation>
+        <translation>רק פולסים קצרים (עד כ-8 ms) הרחק מעל הרעש מושתקים; עלייה ארוכה יותר כמו פינג נשארת ללא שינוי (MSK144).</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="315"/>
@@ -25081,7 +25419,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="316"/>
         <source>N1: at the end of each period a small neural network finds meteor and aircraft pings (not sparks or carriers) and decodes those areas by itself, as with a left click.</source>
-        <translation type="unfinished"></translation>
+        <translation>N1: בסוף כל תקופה רשת נוירונים קטנה מוצאת פינגים של מטאורים ומטוסים (לא ניצוצות או נשאים) ומפענחת את האזורים האלה מעצמה, כמו בלחיצה שמאלית.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="323"/>
@@ -25102,7 +25440,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="372"/>
         <source>Raises or lowers only the drawing of the white power curve; decoding does not change. The «0 dB» button resets it.</source>
-        <translation type="unfinished"></translation>
+        <translation>מעלה או מוריד רק את ציור עקומת ההספק הלבנה; הפענוח אינו משתנה. הכפתור «0 dB» מאפס אותה.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="394"/>
@@ -25189,12 +25527,12 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="560"/>
         <source>How often the display is redrawn while the period comes in: 9 = at every audio block, 1 = slowest (less CPU)</source>
-        <translation type="unfinished"></translation>
+        <translation>באיזו תדירות התצוגה מצוירת מחדש בזמן שהתקופה נקלטת: 9 = בכל גוש שמע, 1 = האיטי ביותר (פחות CPU)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="565"/>
         <source>Start</source>
-        <translation type="unfinished"></translation>
+        <translation>התחלה</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="566"/>
@@ -25264,7 +25602,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="649"/>
         <source>At the end of each period the meteor and aircraft pings found on the display are decoded by themselves, as with a left click (N1 neural network; same switch as «Auto» in the meteor scatter window)</source>
-        <translation type="unfinished"></translation>
+        <translation>בסוף כל תקופה, פינגים של מטאורים ומטוסים שנמצאו בתצוגה מפוענחים מעצמם, כמו בלחיצה שמאלית (רשת נוירונים N1; אותו מתג כמו «אוטומטי» בחלון meteor scatter)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="653"/>
@@ -25274,7 +25612,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="654"/>
         <source>Each ping above the noise is decoded as soon as it ends, without waiting for the end of the period (MSK144)</source>
-        <translation type="unfinished"></translation>
+        <translation>כל פינג מעל הרעש מפוענח מיד כשהוא מסתיים, בלי לחכות לסוף התקופה (MSK144)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="667"/>
@@ -25335,12 +25673,12 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1165"/>
         <source>the Dec number matches the red line on the spectrum; the ms column is the ping length; — = ping not decoded</source>
-        <translation type="unfinished"></translation>
+        <translation>מספר ה-Dec תואם לקו האדום בספקטרום; עמודת ה-ms היא אורך הפינג; — = פינג שלא פוענח</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1233"/>
         <source>Session: %1 periods with pings · %2 pings, %3 decoded (%4%) · %5 lines · average %6 ms, longest %7 ms · best +%8 dB</source>
-        <translation type="unfinished"></translation>
+        <translation>סשן: %1 תקופות עם פינגים · %2 פינגים, %3 פוענחו (%4%) · %5 שורות · ממוצע %6 ms, הארוך ביותר %7 ms · הטוב ביותר +%8 dB</translation>
     </message>
     <message>
         <source>coming in the next versions</source>
@@ -25855,7 +26193,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../Audio/NbmSdrInput.cpp" line="369"/>
         <source>Failed to initialize audio sink device</source>
-        <translation type="unfinished"></translation>
+        <translation>אתחול התקן קליטת השמע נכשל</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrInput.cpp" line="430"/>
@@ -25885,13 +26223,13 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmSettingsImport.cpp" line="287"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="292"/>
         <source>default</source>
-        <translation type="unfinished"></translation>
+        <translation>ברירת מחדל</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="291"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="296"/>
         <source>None</source>
-        <translation type="unfinished"></translation>
+        <translation>ללא</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="292"/>
@@ -25901,17 +26239,17 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="296"/>
         <source>Rig</source>
-        <translation type="unfinished"></translation>
+        <translation>מכשיר</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="296"/>
         <source>Fake It</source>
-        <translation type="unfinished"></translation>
+        <translation>Fake It</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="304"/>
         <source>All</source>
-        <translation type="unfinished"></translation>
+        <translation>הכול</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="304"/>
@@ -26026,22 +26364,22 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmSettingsImport.cpp" line="507"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="934"/>
         <source>CAT baud rate</source>
-        <translation type="unfinished"></translation>
+        <translation>קצב Baud של CAT</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="535"/>
         <source>Data bits</source>
-        <translation type="unfinished"></translation>
+        <translation>סיביות נתונים</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="537"/>
         <source>Stop bits</source>
-        <translation type="unfinished"></translation>
+        <translation>סיביות עצירה</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="539"/>
         <source>Handshake</source>
-        <translation type="unfinished"></translation>
+        <translation>Handshake</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="547"/>
@@ -26104,7 +26442,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmSettingsImport.cpp" line="636"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="987"/>
         <source>Prompt me to log QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>בקש ממני לרשום QSO</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="649"/>
@@ -26417,7 +26755,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1215"/>
         <source>The files of the other program are only read: a copy is kept in %1. Before anything changes, the NBMODES settings are copied there too. Nothing is deleted. Nothing is ticked unless it is safe and different; the values are only saved when you press OK in Settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>הקבצים של התוכנה האחרת רק נקראים: עותק נשמר ב-%1. לפני שמשהו משתנה, גם הגדרות NBMODES מועתקות לשם. דבר אינו נמחק. שום דבר אינו מסומן אלא אם הוא בטוח ושונה; הערכים נשמרים רק כשאתה לוחץ אישור בהגדרות.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1222"/>
@@ -26438,7 +26776,8 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1282"/>
         <source>%1: %2
 Values are read from the file as %3 last saved it: if %3 is open now, close it first to get the latest values.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: %2
+הערכים נקראים מהקובץ כפי ש-%3 שמר אותו לאחרונה: אם %3 פתוח עכשיו, סגור אותו קודם כדי לקבל את הערכים העדכניים.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1296"/>
@@ -26474,13 +26813,15 @@ Values are read from the file as %3 last saved it: if %3 is open now, close it f
         <location filename="../widgets/NbmSettingsImport.cpp" line="1442"/>
         <source>The chosen values will be filled in Settings: press &quot;Open settings&quot;, check them and press OK to keep them (Cancel or &quot;Later&quot; discards them).
 The radio is reconnected when you press OK: check the PTT before transmitting.</source>
-        <translation type="unfinished"></translation>
+        <translation>הערכים שנבחרו ימולאו בהגדרות: לחץ "פתח הגדרות", בדוק אותם ולחץ אישור כדי לשמור אותם (ביטול או "מאוחר יותר" מבטלים אותם).
+הרדיו מתחבר מחדש כשאתה לוחץ אישור: בדוק את ה-PTT לפני שאתה משדר.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1443"/>
         <source>Settings opens now with the chosen values filled in: check them and press OK to keep them (Cancel discards them).
 The radio is reconnected when you press OK: check the PTT before transmitting.</source>
-        <translation type="unfinished"></translation>
+        <translation>ההגדרות נפתחות עכשיו עם הערכים שנבחרו כבר ממולאים: בדוק אותם ולחץ אישור כדי לשמור אותם (ביטול מבטל אותם).
+הרדיו מתחבר מחדש כשאתה לוחץ אישור: בדוק את ה-PTT לפני שאתה משדר.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1446"/>
@@ -26546,12 +26887,12 @@ by Costantino IC8TEM</source>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="125"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>מצב</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="127"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>פס</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="185"/>
@@ -26562,14 +26903,17 @@ by Costantino IC8TEM</source>
         <location filename="../widgets/NbmStrips.cpp" line="224"/>
         <source>Choose which mode buttons appear here (like the Mode Switcher Buttons of MSHV).
 Click, or View › Mode buttons.</source>
-        <translation type="unfinished"></translation>
+        <translation>בחר אילו כפתורי מצב יופיעו כאן (כמו Mode Switcher Buttons של MSHV).
+לחץ, או תצוגה › כפתורי מצבים ופסים.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="263"/>
         <source>Two sets of band buttons: HF (160 m - 70 cm, with 8 m and 4 m) or VHF/UHF (8 m - 1,25 cm),
 switched in View › VHF / UHF Buttons. The frequency used on each band comes from
 File › Settings › Frequencies (click here to open it).</source>
-        <translation type="unfinished"></translation>
+        <translation>שתי ערכות של כפתורי פסים: HF ‏(160 m - 70 cm, עם 8 m ו-4 m) או VHF/UHF ‏(8 m - 1,25 cm),
+מוחלפות בתצוגה › לחצני VHF / UHF. התדר המשמש בכל פס מגיע מ-
+קובץ › הגדרות › תדרים (לחץ כאן כדי לפתוח אותו).</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="317"/>
@@ -26612,12 +26956,12 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="56"/>
         <source>Comma separated dial frequencies in MHz; all must fall inside the SDR band. A frequency can be followed by its modes, e.g. 14.074, 14.080 FT4, 14.090 FT8+FT4; without a mode it uses the mode chosen on the right</source>
-        <translation type="unfinished"></translation>
+        <translation>תדרי חוגה ב-MHz מופרדים בפסיקים; כולם חייבים ליפול בתוך פס ה-SDR. אחרי תדר אפשר לכתוב את המצבים שלו, למשל 14.074, 14.080 FT4, 14.090 FT8+FT4; ללא מצב הוא משתמש במצב שנבחר מימין</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="62"/>
         <source>Mode of the channels without their own mode in the list. With two or three modes every channel is decoded in each of them: the CPU load adds up (FT2 costs about twice FT8 or FT4)</source>
-        <translation type="unfinished"></translation>
+        <translation>מצב הערוצים שאין להם מצב משלהם ברשימה. עם שניים או שלושה מצבים כל ערוץ מפוענח בכל אחד מהם: עומס ה-CPU מצטבר (FT2 עולה בערך פי שניים מ-FT8 או FT4)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="67"/>
@@ -26637,7 +26981,7 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="88"/>
         <source>Puts in the list one channel every 2.8 kHz over the whole segment; then press Apply. Channels the decoder cannot follow in time are skipped, the status line says how many</source>
-        <translation type="unfinished"></translation>
+        <translation>מכניס לרשימה ערוץ אחד כל 2.8 kHz על פני כל המקטע; ואז לחץ החל. ערוצים שהמפענח אינו מספיק לעקוב אחריהם בזמן מדולגים, ושורת המצב מציינת כמה</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
@@ -26655,7 +26999,7 @@ File › Settings › Frequencies (click here to open it).</source>
         <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
         <location filename="../widgets/NbmWideWatch.cpp" line="105"/>
         <source>dB</source>
-        <translation type="unfinished"></translation>
+        <translation>dB</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
@@ -26665,7 +27009,7 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
         <source>Message</source>
-        <translation type="unfinished"></translation>
+        <translation>הודעה</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
@@ -26677,22 +27021,22 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="102"/>
         <source>Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster</source>
-        <translation type="unfinished"></translation>
+        <translation>לחיצה כפולה: כוונן את הרדיו לשם והכנס את אות הקריאה ל-DX Call · לחיצה ימנית: דווח לקלאסטר ה-DX</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="105"/>
         <source>Call</source>
-        <translation type="unfinished"></translation>
+        <translation>אות קריאה</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="105"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>פס</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="105"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>מצב</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="105"/>
@@ -26707,7 +27051,7 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="106"/>
         <source>One row per call and band, the latest on top · double click: tune the radio there · right click: spot it (always with the confirmation window)</source>
-        <translation type="unfinished"></translation>
+        <translation>שורה אחת לכל אות קריאה ופס, האחרונה למעלה · לחיצה כפולה: כוונן את הרדיו לשם · לחיצה ימנית: דווח עליה (תמיד עם חלון האישור)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="131"/>
@@ -26727,7 +27071,7 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="138"/>
         <source>Sends the decodes with a locator or a CQ to PSK Reporter, on their real frequency. It also needs &quot;Enable PSK Reporter Spotting&quot; in Settings › Reporting. Leave it off if the SDR frequency is not exact: the spots would be public and wrong.</source>
-        <translation type="unfinished"></translation>
+        <translation>שולח ל-PSK Reporter את הפענוחים עם לוקטור או CQ, בתדר האמיתי שלהם. נדרש גם "הפעל דיווח ל-PSK Reporter" בהגדרות › דיווח. השאר כבוי אם תדר ה-SDR אינו מדויק: הדיווחים יהיו פומביים ושגויים.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="159"/>
@@ -26784,12 +27128,12 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../wf_palette_design_dialog.ui" line="14"/>
         <source>Palette Designer</source>
-        <translation type="unfinished"></translation>
+        <translation>מעצב הפלטות</translation>
     </message>
     <message>
         <location filename="../wf_palette_design_dialog.ui" line="23"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;לחץ לחיצה כפולה על צבע כדי לערוך אותו.&lt;/p&gt;&lt;p&gt;לחיצה ימנית להוספה או מחיקה של צבעים.&lt;/p&gt;&lt;p&gt;הצבעים למעלה מייצגים אותות חלשים&lt;/p&gt;&lt;p&gt;והצבעים למטה מייצגים אותות&lt;/p&gt;&lt;p&gt;חזקים. אפשר עד 256 צבעים.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 </TS>

@@ -6,7 +6,7 @@
     <message>
         <location filename="../widgets/AbstractLogWindow.cpp" line="171"/>
         <source>&amp;Delete ...</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Eyða ...</translation>
     </message>
 </context>
 <context>
@@ -14,14 +14,14 @@
     <message>
         <location filename="../widgets/AbstractLogWindow.cpp" line="66"/>
         <source>Confirm Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>Staðfesta eyðingu</translation>
     </message>
     <message numerus="yes">
         <location filename="../widgets/AbstractLogWindow.cpp" line="67"/>
         <source>Are you sure you want to delete the %n selected QSO(s) from the log?</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Ertu viss um að þú viljir eyða %n völdu QSO úr logginu?</numerusform>
+            <numerusform>Ertu viss um að þú viljir eyða %n völdum QSO úr logginu?</numerusform>
         </translation>
     </message>
 </context>
@@ -30,85 +30,85 @@
     <message>
         <location filename="../widgets/activeStations.ui" line="14"/>
         <source>Message Averaging</source>
-        <translation type="unfinished"></translation>
+        <translation>Meðaltal skeyta</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="24"/>
         <source>Band Changes:</source>
-        <translation type="unfinished"></translation>
+        <translation>Bandaskipti:</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="34"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Total score accumulated since most recent reset of Cabrillo log.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Heildarstig frá síðustu endurstillingu Cabrillo-loggsins.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="37"/>
         <location filename="../widgets/activeStations.ui" line="59"/>
         <location filename="../widgets/activeStations.ui" line="186"/>
         <source>0</source>
-        <translation type="unfinished"></translation>
+        <translation>0</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="56"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Points logged during the past hour.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Stig skráð á síðustu klukkustund.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="72"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this box to show only stations ready to be called.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hakaðu hér til að sýna aðeins stöðvar sem eru tilbúnar til að kalla í.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="75"/>
         <source>Ready only</source>
-        <translation type="unfinished"></translation>
+        <translation>Aðeins tilbúnar</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="85"/>
         <location filename="../widgets/activeStations.cpp" line="123"/>
         <source># Wanted only</source>
-        <translation type="unfinished"></translation>
+        <translation># Aðeins eftirsótt</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="92"/>
         <source>Score:</source>
-        <translation type="unfinished"></translation>
+        <translation>Stig:</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="102"/>
         <source>Rate:</source>
-        <translation type="unfinished"></translation>
+        <translation>Hraði:</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="130"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Set maximum elapsed number of T/R sequences.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Stilla hámarksfjölda liðinna T/R-tímabila.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="136"/>
         <source>Max Age  </source>
-        <translation type="unfinished"></translation>
+        <translation>Hám. aldur  </translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="164"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Set maximum number of displayed lines.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Stilla hámarksfjölda birtra lína.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="170"/>
         <source>Max N  </source>
-        <translation type="unfinished"></translation>
+        <translation>Hám. N  </translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="183"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of band changes during the past hour.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Fjöldi bandaskipta á síðustu klukkustund.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="201"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to count only QSOs made on the chosen days (UTC) as worked, for example the days of a contest. # and &lt;span style=&quot; font-style:italic;&quot;&gt;Wanted only&lt;/span&gt; then mean not worked on this band on those days.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hakaðu til að telja aðeins QSO sem gerð voru á völdum dögum (UTC) sem unnin, til dæmis daga keppni. # og &lt;span style=" font-style:italic;"&gt;Aðeins eftirsótt&lt;/span&gt; merkja þá ekki unnið á þessu bandi á þeim dögum.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="204"/>
@@ -118,7 +118,7 @@
     <message>
         <location filename="../widgets/activeStations.ui" line="211"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Choose the days (UTC) whose QSOs count as worked: click a day to add or remove it.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Veldu dagana (UTC) þar sem QSO teljast unnin: smelltu á dag til að bæta honum við eða fjarlægja hann.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.ui" line="214"/>
@@ -129,22 +129,22 @@
     <message>
         <location filename="../widgets/activeStations.ui" line="231"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Click on a line to call that station. &lt;/p&gt;&lt;p&gt;When using QMAP, single click to transfer QSO data and sked frequency to WSJT-X, and double click to call that station.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Smelltu á línu til að kalla í þá stöð. &lt;/p&gt;&lt;p&gt;Þegar QMAP er notað: einn smellur flytur QSO-gögn og sked-tíðni yfir í WSJT-X, tvísmellur kallar í stöðina.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.cpp" line="45"/>
         <source>Active Stations</source>
-        <translation type="unfinished"></translation>
+        <translation>Virkar stöðvar</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.cpp" line="132"/>
         <source>Message</source>
-        <translation type="unfinished"></translation>
+        <translation>Skilaboð</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.cpp" line="133"/>
         <source>My call only</source>
-        <translation type="unfinished"></translation>
+        <translation>Aðeins mitt kallmerki</translation>
     </message>
     <message>
         <location filename="../widgets/activeStations.cpp" line="273"/>
@@ -173,153 +173,153 @@
         <location filename="../widgets/astro.ui" line="46"/>
         <location filename="../widgets/astro.ui" line="453"/>
         <source>Doppler tracking</source>
-        <translation type="unfinished"></translation>
+        <translation>Doppler-eltun</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="55"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;One station does all Doppler shift correction, their QSO partner receives and transmits on the sked frequency.&lt;/p&gt;&lt;p&gt;If the rig does not accept CAT QSY commands while transmitting a single correction is applied for the whole transmit period.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ein stöð sér um alla Doppler-leiðréttingu, QSO-félagi hennar tekur á móti og sendir á sked-tíðninni.&lt;/p&gt;&lt;p&gt;Ef talstöðin tekur ekki við CAT QSY-skipunum meðan sent er, er ein leiðrétting notuð fyrir allt sendingartímabilið.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="58"/>
         <source>Full Doppler to DX Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Fullur Doppler að reit DX</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="68"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Transmit takes place on sked frequency and receive frequency is  corrected for own echoes. &lt;/p&gt;&lt;p&gt;This mode can be used for calling CQ, or when using Echo mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sent er á sked-tíðni og móttökutíðnin er leiðrétt fyrir eigin bergmál. &lt;/p&gt;&lt;p&gt;Þennan ham má nota til að kalla CQ eða í Echo-ham.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="71"/>
         <source>Own Echo</source>
-        <translation type="unfinished"></translation>
+        <translation>Eigið bergmál</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="78"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Both stations correct for Doppler shift such that they would be heard on the moon at the sked frequency.&lt;/p&gt;&lt;p&gt;If the rig does not accept CAT QSY commands while transmitting a single correction is applied for the whole transmit period.&lt;/p&gt;&lt;p&gt;Use this option also for Echo mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Báðar stöðvar leiðrétta fyrir Doppler-hliðrun þannig að þær myndu heyrast á tunglinu á sked-tíðninni.&lt;/p&gt;&lt;p&gt;Ef talstöðin tekur ekki við CAT QSY-skipunum meðan sent er, er ein leiðrétting notuð fyrir allt sendingartímabilið.&lt;/p&gt;&lt;p&gt;Notaðu þennan valkost líka fyrir Echo-ham.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="81"/>
         <source>Constant frequency on Moon</source>
-        <translation type="unfinished"></translation>
+        <translation>Föst tíðni á tunglinu</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="91"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DX station announces their TX Freq, which is entered as the Sked Freq. Correction applied to RX and TX so you appear on the DX&apos;s station&apos;s own echo Freq.&lt;/p&gt;&lt;p&gt;If the rig does not accept CAT QSY commands while transmitting a single correction is applied for the whole transmit period.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DX-stöðin tilkynnir TX-tíðni sína, sem er slegin inn sem sked-tíðni. Leiðrétting er notuð á RX og TX svo þú birtist á eigin bergmálstíðni DX-stöðvarinnar.&lt;/p&gt;&lt;p&gt;Ef talstöðin tekur ekki við CAT QSY-skipunum meðan sent er, er ein leiðrétting notuð fyrir allt sendingartímabilið.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="94"/>
         <source>On DX Echo</source>
-        <translation type="unfinished"></translation>
+        <translation>Á bergmáli DX</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="104"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tune radio manually and select this mode to put your echo on the same frequency.&lt;/p&gt;&lt;p&gt;If the rig does not accept CAT QSY commands while transmitting a single correction is applied for the whole transmit period.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Stilltu talstöðina handvirkt og veldu þennan ham til að setja bergmálið þitt á sömu tíðni.&lt;/p&gt;&lt;p&gt;Ef talstöðin tekur ekki við CAT QSY-skipunum meðan sent er, er ein leiðrétting notuð fyrir allt sendingartímabilið.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="107"/>
         <source>Call DX</source>
-        <translation type="unfinished"></translation>
+        <translation>Kalla í DX</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="117"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;No Doppler shift correction is applied. This may be used when the QSO partner does full Doppler correction to your grid square.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Engin Doppler-leiðrétting er notuð. Þetta má nota þegar QSO-félaginn gerir fulla Doppler-leiðréttingu að reitnum þínum.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="120"/>
         <source>None</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekkert</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="136"/>
         <source>Sked frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Sked-tíðni</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="157"/>
         <source>Rx:</source>
-        <translation type="unfinished"></translation>
+        <translation>Rx:</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="177"/>
         <location filename="../widgets/astro.ui" line="214"/>
         <source>0</source>
-        <translation type="unfinished"></translation>
+        <translation>0</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="194"/>
         <source>Tx:</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx:</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="237"/>
         <source>  kHz</source>
-        <translation type="unfinished"></translation>
+        <translation>  kHz</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="259"/>
         <source>Set kHz</source>
-        <translation type="unfinished"></translation>
+        <translation>Stilla kHz</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="276"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tx shift relative to Rx sked frequency&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tx-hliðrun miðað við Rx sked-tíðni&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="282"/>
         <source>  MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>  MHz</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="285"/>
         <source>Tx Shift  </source>
-        <translation type="unfinished"></translation>
+        <translation>Tx-hliðrun  </translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="316"/>
         <source>Enable</source>
-        <translation type="unfinished"></translation>
+        <translation>Virkja</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="334"/>
         <source>Echo Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Echo-hamur</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="357"/>
         <source>  Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>  Hz</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="360"/>
         <source>RIT  </source>
-        <translation type="unfinished"></translation>
+        <translation>RIT  </translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="382"/>
         <source>Dither </source>
-        <translation type="unfinished"></translation>
+        <translation>Flökt </translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="405"/>
         <source>Ctl-Lock Sked Freq</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctl-læsa sked-tíðni</translation>
     </message>
     <message>
         <location filename="../widgets/astro.ui" line="435"/>
         <source>Astro Data</source>
-        <translation type="unfinished"></translation>
+        <translation>Stjarnfræðigögn</translation>
     </message>
     <message>
         <location filename="../widgets/astro.cpp" line="83"/>
         <source>Astronomical Data</source>
-        <translation type="unfinished"></translation>
+        <translation>Stjarnfræðileg gögn</translation>
     </message>
 </context>
 <context>
@@ -327,32 +327,32 @@
     <message>
         <location filename="../models/Bands.cpp" line="148"/>
         <source>Band name</source>
-        <translation type="unfinished"></translation>
+        <translation>Heiti bands</translation>
     </message>
     <message>
         <location filename="../models/Bands.cpp" line="149"/>
         <source>Lower frequency limit</source>
-        <translation type="unfinished"></translation>
+        <translation>Neðri tíðnimörk</translation>
     </message>
     <message>
         <location filename="../models/Bands.cpp" line="150"/>
         <source>Upper frequency limit</source>
-        <translation type="unfinished"></translation>
+        <translation>Efri tíðnimörk</translation>
     </message>
     <message>
         <location filename="../models/Bands.cpp" line="212"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Band</translation>
     </message>
     <message>
         <location filename="../models/Bands.cpp" line="213"/>
         <source>Lower Limit</source>
-        <translation type="unfinished"></translation>
+        <translation>Neðri mörk</translation>
     </message>
     <message>
         <location filename="../models/Bands.cpp" line="214"/>
         <source>Upper Limit</source>
-        <translation type="unfinished"></translation>
+        <translation>Efri mörk</translation>
     </message>
 </context>
 <context>
@@ -360,12 +360,12 @@
     <message>
         <location filename="../widgets/about.ui" line="9"/>
         <source>About WSJT-X™</source>
-        <translation type="unfinished"></translation>
+        <translation>Um WSJT-X™</translation>
     </message>
     <message>
         <location filename="../widgets/about.ui" line="60"/>
         <source>OK</source>
-        <translation type="unfinished"></translation>
+        <translation>Í lagi</translation>
     </message>
 </context>
 <context>
@@ -373,7 +373,7 @@
     <message>
         <location filename="../widgets/plotter.cpp" line="545"/>
         <source>Input interrupted</source>
-        <translation type="unfinished"></translation>
+        <translation>Inntak rofnaði</translation>
     </message>
     <message>
         <location filename="../widgets/plotter.cpp" line="961"/>
@@ -386,37 +386,37 @@
     <message>
         <location filename="../models/CabrilloLog.cpp" line="93"/>
         <source>Freq(MHz)</source>
-        <translation type="unfinished"></translation>
+        <translation>Tíðni (MHz)</translation>
     </message>
     <message>
         <location filename="../models/CabrilloLog.cpp" line="94"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Hamur</translation>
     </message>
     <message>
         <location filename="../models/CabrilloLog.cpp" line="95"/>
         <source>Date &amp; Time(UTC)</source>
-        <translation type="unfinished"></translation>
+        <translation>Dags. og tími (UTC)</translation>
     </message>
     <message>
         <location filename="../models/CabrilloLog.cpp" line="96"/>
         <source>Call</source>
-        <translation type="unfinished"></translation>
+        <translation>Kallmerki</translation>
     </message>
     <message>
         <location filename="../models/CabrilloLog.cpp" line="97"/>
         <source>Sent</source>
-        <translation type="unfinished"></translation>
+        <translation>Sent</translation>
     </message>
     <message>
         <location filename="../models/CabrilloLog.cpp" line="98"/>
         <source>Rcvd</source>
-        <translation type="unfinished"></translation>
+        <translation>Móttekið</translation>
     </message>
     <message>
         <location filename="../models/CabrilloLog.cpp" line="99"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Band</translation>
     </message>
 </context>
 <context>
@@ -424,22 +424,22 @@
     <message>
         <location filename="../widgets/CabrilloLogWindow.ui" line="14"/>
         <source>Contest Log</source>
-        <translation type="unfinished"></translation>
+        <translation>Keppnislogg</translation>
     </message>
     <message>
         <location filename="../widgets/CabrilloLogWindow.ui" line="20"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Right-click here for available actions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hægrismelltu hér til að sjá tiltækar aðgerðir.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/CabrilloLogWindow.ui" line="23"/>
         <source>Right-click here for available actions.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hægrismelltu hér til að sjá tiltækar aðgerðir.</translation>
     </message>
     <message>
         <location filename="../widgets/CabrilloLogWindow.ui" line="42"/>
         <source>0  QSOs</source>
-        <translation type="unfinished"></translation>
+        <translation>0  QSO</translation>
     </message>
 </context>
 <context>
@@ -499,35 +499,35 @@
         <location filename="../Network/Cloudlog.cpp" line="493"/>
         <location filename="../Network/Cloudlog.cpp" line="525"/>
         <source>QSO could not be sent to Cloudlog.</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO var ekki sent til Cloudlog.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="505"/>
         <location filename="../Network/Cloudlog.cpp" line="534"/>
         <source>QSO upload was rejected by Cloudlog.</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO upphleðslu var hafnað af Cloudlog.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="506"/>
         <location filename="../Network/Cloudlog.cpp" line="560"/>
         <source>HTTP status %1. Response was not JSON.</source>
-        <translation type="unfinished"></translation>
+        <translation>HTTP staða %1. Svarið var ekki JSON.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="510"/>
         <source>Cloudlog returned an unexpected upload response.</source>
-        <translation type="unfinished"></translation>
+        <translation>Cloudlog skilaði óvæntu svari við upphleðslu.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="522"/>
         <source>Cloudlog reported upload status: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Cloudlog gaf upp stöðu upphleðslu: %1</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="532"/>
         <location filename="../Network/Cloudlog.cpp" line="570"/>
         <source>HTTP status %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>HTTP staða %1.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="548"/>
@@ -556,12 +556,12 @@
     <message>
         <location filename="../Network/Cloudlog.cpp" line="667"/>
         <source>Enter a Cloudlog or Wavelog URL.</source>
-        <translation type="unfinished"></translation>
+        <translation>Sláðu inn slóð Cloudlog eða Wavelog.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="668"/>
         <source>The connection check needs a base URL before it can contact the API.</source>
-        <translation type="unfinished"></translation>
+        <translation>Tengingarathugunin þarf grunnslóð áður en hún getur haft samband við API.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="772"/>
@@ -619,7 +619,7 @@
         <location filename="../Network/Cloudlog.cpp" line="1310"/>
         <location filename="../Network/Cloudlog.cpp" line="1335"/>
         <source>Connection check passed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Tengingarathugun tókst.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="917"/>
@@ -659,12 +659,12 @@
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1113"/>
         <source>Cloudlog or Wavelog authentication endpoint was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Auðkenningarendapunktur Cloudlog eða Wavelog fannst ekki.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1114"/>
         <source>Tried /api/check_auth, /index.php/api/check_auth, and /index.php/api/auth.</source>
-        <translation type="unfinished"></translation>
+        <translation>Reynt var /api/check_auth, /index.php/api/check_auth og /index.php/api/auth.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1133"/>
@@ -674,7 +674,7 @@
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1139"/>
         <source>API key is valid but read-only.</source>
-        <translation type="unfinished"></translation>
+        <translation>API lykill er gildur en aðeins til lestrar.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1140"/>
@@ -684,78 +684,78 @@
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1145"/>
         <source>API key is invalid.</source>
-        <translation type="unfinished"></translation>
+        <translation>API lykill er ógildur.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1151"/>
         <source>Authentication response was not usable.</source>
-        <translation type="unfinished"></translation>
+        <translation>Svar auðkenningar var ónothæft.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1191"/>
         <source>Station profile response was not JSON.</source>
-        <translation type="unfinished"></translation>
+        <translation>Svar stöðvarsniðs var ekki JSON.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1208"/>
         <source>Configured station profile was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Stillt stöðvarsnið fannst ekki.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1210"/>
         <source>No station profiles were returned by the server.</source>
-        <translation type="unfinished"></translation>
+        <translation>Þjónninn skilaði engum stöðvarsniðum.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1211"/>
         <source>Available station profiles: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Tiltæk stöðvarsnið: %1</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1254"/>
         <source>Wavelog dry-run QSO endpoint was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO prufuendapunktur Wavelog fannst ekki.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1255"/>
         <source>Tried /api/qso/true and /index.php/api/qso/true after Wavelog was identified.</source>
-        <translation type="unfinished"></translation>
+        <translation>Reynt var /api/qso/true og /index.php/api/qso/true eftir að Wavelog var greint.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1297"/>
         <source>Dry-run upload response was not usable.</source>
-        <translation type="unfinished"></translation>
+        <translation>Svar prufuupphleðslu var ónothæft.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1311"/>
         <source>Writable API key, station profile, and dry-run QSO upload were validated.</source>
-        <translation type="unfinished"></translation>
+        <translation>Skrifanlegur API lykill, stöðvarsnið og QSO prufuupphleðsla voru staðfest.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1319"/>
         <source>Dry-run QSO upload was rejected.</source>
-        <translation type="unfinished"></translation>
+        <translation>Prufuupphleðslu QSO var hafnað.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1320"/>
         <location filename="../Network/Cloudlog.cpp" line="1327"/>
         <source>The QSO dry-run upload was rejected.</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO prufuupphleðslu var hafnað.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1326"/>
         <source>Dry-run QSO upload returned an unexpected response.</source>
-        <translation type="unfinished"></translation>
+        <translation>Prufuupphleðsla QSO skilaði óvæntu svari.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1336"/>
         <source>Writable API key and station profile were validated. No safe dry-run QSO endpoint was identified, so no test QSO was uploaded.</source>
-        <translation type="unfinished"></translation>
+        <translation>Skrifanlegur API lykill og stöðvarsnið voru staðfest. Enginn öruggur QSO prufuendapunktur fannst, svo ekkert prufu-QSO var hlaðið upp.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1355"/>
         <source>Network error while checking Cloudlog or Wavelog.</source>
-        <translation type="unfinished"></translation>
+        <translation>Netvilla við athugun Cloudlog eða Wavelog.</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1377"/>
@@ -765,12 +765,12 @@
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1395"/>
         <source>Cloudlog Error!</source>
-        <translation type="unfinished"></translation>
+        <translation>Cloudlog villa!</translation>
     </message>
     <message>
         <location filename="../Network/Cloudlog.cpp" line="1399"/>
         <source>Reason: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Ástæða: %1</translation>
     </message>
 </context>
 <context>
@@ -793,87 +793,87 @@
         <location filename="../widgets/colorhighlighting.ui" line="272"/>
         <location filename="../widgets/colorhighlighting.ui" line="285"/>
         <source>K1ABC</source>
-        <translation type="unfinished"></translation>
+        <translation>K1ABC</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="43"/>
         <source>CQ in message</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ í skilaboðum</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="63"/>
         <source>My Call in message</source>
-        <translation type="unfinished"></translation>
+        <translation>Mitt kallmerki í skilaboðum</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="70"/>
         <source>Transmitted message</source>
-        <translation type="unfinished"></translation>
+        <translation>Send skilaboð</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="90"/>
         <source>New DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>Nýtt DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="97"/>
         <source>New Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Nýr reitur</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="104"/>
         <source>New DXCC on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Nýtt DXCC á bandi</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="150"/>
         <source>New Call</source>
-        <translation type="unfinished"></translation>
+        <translation>Nýtt kallmerki</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="157"/>
         <source>New Grid on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Nýr reitur á bandi</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="203"/>
         <source>New Call on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Nýtt kallmerki á bandi</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="210"/>
         <source>Uploads to LotW</source>
-        <translation type="unfinished"></translation>
+        <translation>Hleður upp í LoTW</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="295"/>
         <source>New Continent</source>
-        <translation type="unfinished"></translation>
+        <translation>Ný heimsálfa</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="302"/>
         <source>New Continent on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Ný heimsálfa á bandi</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="309"/>
         <source>New CQ Zone</source>
-        <translation type="unfinished"></translation>
+        <translation>Nýtt CQ-svæði</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="316"/>
         <source>New CQ Zone on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Nýtt CQ-svæði á bandi</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="323"/>
         <source>New ITU Zone</source>
-        <translation type="unfinished"></translation>
+        <translation>Nýtt ITU-svæði</translation>
     </message>
     <message>
         <location filename="../widgets/colorhighlighting.ui" line="330"/>
         <source>New ITU Zone on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Nýtt ITU-svæði á bandi</translation>
     </message>
 </context>
 <context>
@@ -927,13 +927,13 @@
         <location filename="../Configuration.cpp" line="3623"/>
         <location filename="../Configuration.cpp" line="3661"/>
         <source>&amp;Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Eyða</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2760"/>
         <location filename="../Configuration.cpp" line="3665"/>
         <source>&amp;Insert ...</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Setja inn ...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2829"/>
@@ -944,7 +944,7 @@
     <message>
         <location filename="../Configuration.cpp" line="2830"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tries the serial ports, speeds, handshake and RTS line until the radio answers, then proposes the settings that work.&lt;/p&gt;&lt;p&gt;The radio must be on and connected. It never transmits.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Prófar raðtengin, hraða, handshake og RTS-línu þar til talstöðin svarar og leggur svo til stillingarnar sem virka.&lt;/p&gt;&lt;p&gt;Talstöðin verður að vera kveikt og tengd. Hún sendir aldrei.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2857"/>
@@ -959,162 +959,162 @@
     <message>
         <location filename="../Configuration.cpp" line="2954"/>
         <source>Wanted territory %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Eftirsótt svæði %1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2968"/>
         <source>Blacklist keyword %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Bannlista leitarorð %1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2982"/>
         <source>Whitelist keyword %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Hvítlista leitarorð %1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2996"/>
         <source>Always pass keyword %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Hleypa alltaf leitarorði %1 í gegn</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2998"/>
         <source>CAT control port</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT stjórntengi</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2999"/>
         <source>CAT baud rate</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT flutningshraði</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3000"/>
         <source>Default CAT data bits</source>
-        <translation type="unfinished"></translation>
+        <translation>Sjálfgefnir CAT gagnabitar</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3001"/>
         <source>Seven CAT data bits</source>
-        <translation type="unfinished"></translation>
+        <translation>Sjö CAT gagnabitar</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3002"/>
         <source>Eight CAT data bits</source>
-        <translation type="unfinished"></translation>
+        <translation>Átta CAT gagnabitar</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3003"/>
         <source>Default CAT stop bits</source>
-        <translation type="unfinished"></translation>
+        <translation>Sjálfgefnir CAT stöðvabitar</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3004"/>
         <source>One CAT stop bit</source>
-        <translation type="unfinished"></translation>
+        <translation>Einn CAT stöðvabiti</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3005"/>
         <source>Two CAT stop bits</source>
-        <translation type="unfinished"></translation>
+        <translation>Tveir CAT stöðvabitar</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3006"/>
         <source>Default CAT handshake</source>
-        <translation type="unfinished"></translation>
+        <translation>Sjálfgefið CAT handshake</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3007"/>
         <source>No CAT handshake</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekkert CAT handshake</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3008"/>
         <source>XON/XOFF CAT handshake</source>
-        <translation type="unfinished"></translation>
+        <translation>XON/XOFF CAT handshake</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3009"/>
         <source>Hardware CAT handshake</source>
-        <translation type="unfinished"></translation>
+        <translation>Vélbúnaðar CAT handshake</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3010"/>
         <source>Force DTR control line</source>
-        <translation type="unfinished"></translation>
+        <translation>Þvinga DTR stýrilínu</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3011"/>
         <source>Force RTS control line</source>
-        <translation type="unfinished"></translation>
+        <translation>Þvinga RTS stýrilínu</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3012"/>
         <source>VOX PTT method</source>
-        <translation type="unfinished"></translation>
+        <translation>VOX PTT aðferð</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3013"/>
         <source>DTR PTT method</source>
-        <translation type="unfinished"></translation>
+        <translation>DTR PTT aðferð</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3014"/>
         <source>CAT PTT method</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT PTT aðferð</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3015"/>
         <source>RTS PTT method</source>
-        <translation type="unfinished"></translation>
+        <translation>RTS PTT aðferð</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3016"/>
         <source>PTT control port</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT stjórntengi</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3017"/>
         <source>Rear or data transmit audio source</source>
-        <translation type="unfinished"></translation>
+        <translation>Hljóðgjafi sendingar að aftan eða gagnatengi</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3018"/>
         <source>Front or mic transmit audio source</source>
-        <translation type="unfinished"></translation>
+        <translation>Hljóðgjafi sendingar að framan eða frá hljóðnema</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3019"/>
         <source>No radio mode control</source>
-        <translation type="unfinished"></translation>
+        <translation>Engin stjórnun á ham talstöðvar</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3020"/>
         <source>USB radio mode</source>
-        <translation type="unfinished"></translation>
+        <translation>USB hamur talstöðvar</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3021"/>
         <source>Data or packet radio mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Gagna- eða pakkahamur talstöðvar</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3022"/>
         <source>No split operation</source>
-        <translation type="unfinished"></translation>
+        <translation>Engin split-notkun</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3023"/>
         <source>Rig split operation</source>
-        <translation type="unfinished"></translation>
+        <translation>Split-notkun talstöðvar</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3024"/>
         <source>Fake It split operation</source>
-        <translation type="unfinished"></translation>
+        <translation>Fake It split-notkun</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3025"/>
         <source>CAT poll interval</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT fyrirspurnabil</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3026"/>
@@ -1139,17 +1139,17 @@
     <message>
         <location filename="../Configuration.cpp" line="3030"/>
         <source>Frequency calibration slope</source>
-        <translation type="unfinished"></translation>
+        <translation>Halli tíðnikvörðunar</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3031"/>
         <source>Frequency calibration intercept</source>
-        <translation type="unfinished"></translation>
+        <translation>Skurðpunktur tíðnikvörðunar</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3032"/>
         <source>Working frequencies table</source>
-        <translation type="unfinished"></translation>
+        <translation>Tafla vinnutíðna</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3038"/>
@@ -1164,77 +1164,77 @@
     <message>
         <location filename="../Configuration.cpp" line="3049"/>
         <source>Station information table</source>
-        <translation type="unfinished"></translation>
+        <translation>Tafla stöðvarupplýsinga</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3050"/>
         <source>Decode highlighting rules</source>
-        <translation type="unfinished"></translation>
+        <translation>Áherslureglur afkóðana</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3051"/>
         <source>Highlighting rules and priorities for decoded messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>Áherslureglur og forgangur fyrir afkóðuð skilaboð.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3052"/>
         <source>Decode highlighting actions</source>
-        <translation type="unfinished"></translation>
+        <translation>Aðgerðir fyrir áherslu afkóðana</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3054"/>
         <source>Change colors or restore Default 1 colors and enabled state for the selected highlighting rule.</source>
-        <translation type="unfinished"></translation>
+        <translation>Breyta litum eða endurheimta liti Sjálfgefið 1 og virkt ástand fyrir valda áherslureglu.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3055"/>
         <source>Move selected highlighting rule up</source>
-        <translation type="unfinished"></translation>
+        <translation>Færa valda áherslureglu upp</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3056"/>
         <source>Move the selected highlighting rule earlier in priority order.</source>
-        <translation type="unfinished"></translation>
+        <translation>Færa völdu áhersluregluna framar í forgangsröð.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3057"/>
         <source>Move selected highlighting rule down</source>
-        <translation type="unfinished"></translation>
+        <translation>Færa valda áherslureglu niður</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3058"/>
         <source>Move the selected highlighting rule later in priority order.</source>
-        <translation type="unfinished"></translation>
+        <translation>Færa völdu áhersluregluna aftar í forgangsröð.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3059"/>
         <source>Decode highlighting color presets</source>
-        <translation type="unfinished"></translation>
+        <translation>Litasniðmát fyrir áherslu afkóðana</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3060"/>
         <source>Apply colors to all decode highlighting rules without changing which rules are enabled or their priority.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nota liti á allar áherslureglur afkóðana án þess að breyta hvaða reglur eru virkar eða forgangi þeirra.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3061"/>
         <source>Reset decode highlighting</source>
-        <translation type="unfinished"></translation>
+        <translation>Endurstilla áherslu afkóðana</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3062"/>
         <source>Restore colors, enabled rules, and priority order to a complete default configuration.</source>
-        <translation type="unfinished"></translation>
+        <translation>Endurheimta liti, virkar reglur og forgangsröð í heildstæða sjálfgefna uppsetningu.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3063"/>
         <source>Orange highlight callsigns and grids</source>
-        <translation type="unfinished"></translation>
+        <translation>Appelsínugul áhersla á kallmerki og reiti</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3064"/>
         <source>Blue highlight callsigns and grids</source>
-        <translation type="unfinished"></translation>
+        <translation>Blá áhersla á kallmerki og reiti</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3065"/>
@@ -1254,22 +1254,22 @@
     <message>
         <location filename="../Configuration.cpp" line="3405"/>
         <source>Failed to create save directory</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki tókst að búa til vistunarmöppu</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3406"/>
         <source>path: &quot;%1%</source>
-        <translation type="unfinished"></translation>
+        <translation>slóð: "%1%</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3417"/>
         <source>Failed to create samples directory</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki tókst að búa til möppu fyrir sýnishorn</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3418"/>
         <source>path: &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>slóð: "%1"</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3669"/>
@@ -1279,22 +1279,22 @@
     <message>
         <location filename="../Configuration.cpp" line="3674"/>
         <source>&amp;Load ...</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Hlaða ...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3678"/>
         <source>&amp;Save as ...</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Vista sem ...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3682"/>
         <source>&amp;Merge ...</source>
-        <translation type="unfinished"></translation>
+        <translation>S&amp;ameina ...</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3686"/>
         <source>&amp;Reset</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Endurstilla</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3707"/>
@@ -1359,7 +1359,7 @@
     <message>
         <location filename="../Configuration.cpp" line="3832"/>
         <source>Small screen: slimmer buttons and fields, default font MS Shell Dlg 2 at 10 pt. Takes effect at the next start.</source>
-        <translation type="unfinished"></translation>
+        <translation>Lítill skjár: grennri hnappar og reitir, sjálfgefið letur MS Shell Dlg 2 í 10 pt. Tekur gildi við næstu ræsingu.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3833"/>
@@ -1375,7 +1375,7 @@
     <message>
         <location filename="../Configuration.cpp" line="3845"/>
         <source>FT8/FT4/FT2 auto-sequence: after this many transmissions of the same message without an answer, stop transmitting, or go back to CQ if &quot;then CQ&quot; is ticked (0 = never; the watchdog still applies). Only with Auto Seq on; not used with Multi Answer and the special activities (Fox/Hound, contests).</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8/FT4/FT2 sjálfvirk röð: eftir þennan fjölda sendinga sömu skilaboða án svars er hætt að senda, eða farið aftur í CQ ef hakað er við "svo CQ" (0 = aldrei; vöktunin gildir áfram). Aðeins með Auto Seq á; ekki notað með Multi Answer og sérstakri starfsemi (Fox/Hound, keppnir).</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3846"/>
@@ -1390,7 +1390,7 @@
     <message>
         <location filename="../Configuration.cpp" line="3854"/>
         <source>Ticked: after the repeats without an answer NBMODES clears the DX and calls CQ. Not ticked (default): it stops transmitting (Enable TX off), the DX call stays.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hakað: eftir endurtekningar án svars hreinsar NBMODES DX og kallar CQ. Ekki hakað (sjálfgefið): það hættir að senda (Leyfa TX slökkt), DX kallmerkið helst.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3863"/>
@@ -1400,7 +1400,7 @@
     <message>
         <location filename="../Configuration.cpp" line="3865"/>
         <source>Meteor scatter random QSO (MSK144, FSK441, JTMS, ISCAT, JT6M): with Auto on, after this many minutes without a ping from the station you are calling, go back to CQ (0 = never).</source>
-        <translation type="unfinished"></translation>
+        <translation>Meteor scatter handahófs-QSO (MSK144, FSK441, JTMS, ISCAT, JT6M): með Auto á, eftir þennan mínútufjölda án pings frá stöðinni sem þú kallar í er farið aftur í CQ (0 = aldrei).</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3866"/>
@@ -1415,7 +1415,7 @@
     <message>
         <location filename="../Configuration.cpp" line="3886"/>
         <source>Calls whose last LoTW upload is older than this date are not counted as LoTW users (the days field is ignored)</source>
-        <translation type="unfinished"></translation>
+        <translation>Kallmerki þar sem síðasta LoTW upphleðsla er eldri en þessi dagsetning teljast ekki LoTW notendur (dagafjöldinn er hunsaður)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3900"/>
@@ -1430,7 +1430,7 @@
     <message>
         <location filename="../Configuration.cpp" line="3903"/>
         <source>Worked before counts only the contacts made with My Call (ADIF STATION_CALLSIGN or OPERATOR); contacts without these fields still count</source>
-        <translation type="unfinished"></translation>
+        <translation>Unnið áður telur aðeins sambönd gerð með My Call (ADIF STATION_CALLSIGN eða OPERATOR); sambönd án þessara reita teljast samt</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3906"/>
@@ -1480,12 +1480,12 @@
     <message>
         <location filename="../Configuration.cpp" line="4030"/>
         <source>Default 1 colors (original)</source>
-        <translation type="unfinished"></translation>
+        <translation>Litir Sjálfgefið 1 (upprunalegir)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4034"/>
         <source>Default 2 colors (alternative)</source>
-        <translation type="unfinished"></translation>
+        <translation>Litir Sjálfgefið 2 (annar kostur)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4039"/>
@@ -1500,62 +1500,62 @@
     <message>
         <location filename="../Configuration.cpp" line="4046"/>
         <source>Red/green color-vision friendly</source>
-        <translation type="unfinished"></translation>
+        <translation>Rautt/grænt, hentar litblindum</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4050"/>
         <source>Blue/yellow color-vision friendly</source>
-        <translation type="unfinished"></translation>
+        <translation>Blátt/gult, hentar litblindum</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4054"/>
         <source>High contrast</source>
-        <translation type="unfinished"></translation>
+        <translation>Mikil birtuskil</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4059"/>
         <source>Dark shack</source>
-        <translation type="unfinished"></translation>
+        <translation>Dimmt fjarskiptaherbergi</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4063"/>
         <source>Solarized</source>
-        <translation type="unfinished"></translation>
+        <translation>Solarized</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4067"/>
         <source>Monochrome</source>
-        <translation type="unfinished"></translation>
+        <translation>Einlitt</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4074"/>
         <source>Default 1</source>
-        <translation type="unfinished"></translation>
+        <translation>Sjálfgefið 1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4076"/>
         <source>Reset all decode highlighting and priorities to Default 1 values</source>
-        <translation type="unfinished"></translation>
+        <translation>Endurstilla alla áherslu afkóðana og forgang á gildi Sjálfgefið 1</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4079"/>
         <source>Default 2</source>
-        <translation type="unfinished"></translation>
+        <translation>Sjálfgefið 2</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="4081"/>
         <source>Reset all decode highlighting and priorities to Default 2 values</source>
-        <translation type="unfinished"></translation>
+        <translation>Endurstilla alla áherslu afkóðana og forgang á gildi Sjálfgefið 2</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5239"/>
         <source>Serial Port:</source>
-        <translation type="unfinished"></translation>
+        <translation>Raðtengi:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5240"/>
         <source>Serial port used for CAT control</source>
-        <translation type="unfinished"></translation>
+        <translation>Raðtengi notað fyrir CAT stjórnun</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5248"/>
@@ -1569,12 +1569,16 @@ Empty = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Add #2 to use the second receiver (e.g. localhost:40001#2).
 TCI-client1 and TCI-client2 each remember their own address.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vistfang og gátt TCI þjónsins fyrir þetta stillingasnið.
+Autt = localhost:40001.
+ExpertSDR3 / SunSDR: gátt 40001; Thetis: gátt 50001.
+Bættu við #2 til að nota seinni móttakarann (t.d. localhost:40001#2).
+TCI-client1 og TCI-client2 muna hvor sitt vistfang.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5256"/>
         <source>Network Server:</source>
-        <translation type="unfinished"></translation>
+        <translation>Netþjónn:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5257"/>
@@ -1584,12 +1588,17 @@ Formats:
 	hostname:port
 	IPv4-address:port
 	[IPv6-address]:port</source>
-        <translation type="unfinished"></translation>
+        <translation>Valfrjálst hýsilnafn og gátt netþjónustu.
+Skildu eftir autt fyrir hentugt sjálfgildi á þessari vél.
+Snið:
+	hýsilnafn:gátt
+	IPv4-vistfang:gátt
+	[IPv6-vistfang]:gátt</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5269"/>
         <source>USB Device:</source>
-        <translation type="unfinished"></translation>
+        <translation>USB tæki:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5270"/>
@@ -1597,7 +1606,10 @@ Formats:
 Leave blank for a sensible default for the rig.
 Format:
 	[VID[:PID[:VENDOR[:PRODUCT]]]]</source>
-        <translation type="unfinished"></translation>
+        <translation>Valfrjálst auðkenni tækis.
+Skildu eftir autt fyrir hentugt sjálfgildi talstöðvarinnar.
+Snið:
+	[VID[:PID[:VENDOR[:PRODUCT]]]]</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5503"/>
@@ -1623,22 +1635,22 @@ Format:
         <location filename="../Configuration.cpp" line="5536"/>
         <location filename="../Configuration.cpp" line="5544"/>
         <source>Invalid audio input device</source>
-        <translation type="unfinished"></translation>
+        <translation>Ógilt hljóðinntakstæki</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5552"/>
         <source>Invalid audio output device</source>
-        <translation type="unfinished"></translation>
+        <translation>Ógilt hljóðúttakstæki</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5559"/>
         <source>Invalid PTT method</source>
-        <translation type="unfinished"></translation>
+        <translation>Ógild PTT aðferð</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5566"/>
         <source>Invalid PTT port</source>
-        <translation type="unfinished"></translation>
+        <translation>Ógilt PTT tengi</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5573"/>
@@ -1654,22 +1666,22 @@ Format:
         <location filename="../Configuration.cpp" line="5583"/>
         <location filename="../Configuration.cpp" line="5592"/>
         <source>Invalid Contest Exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>Ógild keppnisskipti</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5584"/>
         <source>You must input a valid ARRL Field Day exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>Þú verður að slá inn gild ARRL Field Day skipti</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5593"/>
         <source>You must input a valid ARRL RTTY Roundup exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>Þú verður að slá inn gild ARRL RTTY Roundup skipti</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5600"/>
         <source>Pending DNS lookup, please try again later</source>
-        <translation type="unfinished"></translation>
+        <translation>DNS uppfletting í gangi, reyndu aftur síðar</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5661"/>
@@ -1705,7 +1717,9 @@ PTT tengið %1 er ekki prófað, svo talstöðin getur ekki sent.</translation>
         <source>Ports to try: %1.
 
 Opening a serial port can move its RTS and DTR lines for an instant: if one of these ports keys a radio (for example a second USB port of the radio set for PTT), the radio could transmit for a moment. If in doubt, turn the power down or connect a dummy load first.%2</source>
-        <translation type="unfinished"></translation>
+        <translation>Tengi sem verða prófuð: %1.
+
+Þegar raðtengi er opnað geta RTS og DTR línur þess hreyfst í augnablik: ef eitt þessara tengja lyklar talstöð (til dæmis annað USB tengi talstöðvarinnar stillt fyrir PTT) gæti talstöðin sent í augnablik. Ef þú ert í vafa skaltu lækka aflið eða tengja gerviálag fyrst.%2</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5735"/>
@@ -1715,7 +1729,7 @@ Opening a serial port can move its RTS and DTR lines for an instant: if one of t
     <message>
         <location filename="../Configuration.cpp" line="5736"/>
         <source>Up to %1 combinations of speed, handshake and RTS will be tried on %2 (at most a few minutes; you can stop at any time). The radio must be on and connected, and no other program may use its port. Radio control stays closed during the search. Nothing is transmitted.%3</source>
-        <translation type="unfinished"></translation>
+        <translation>Allt að %1 samsetningar af hraða, handshake og RTS verða prófaðar á %2 (í mesta lagi nokkrar mínútur; þú getur stöðvað hvenær sem er). Talstöðin verður að vera kveikt og tengd og ekkert annað forrit má nota tengi hennar. Stjórnun talstöðvar er lokuð meðan leitað er. Ekkert er sent.%3</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5765"/>
@@ -1765,12 +1779,14 @@ Beita þeim?</translation>
         <source>Windows refuses to open %1: another program is using it (or an earlier copy of this program did not release it). Close the other program, or restart the PC, and try again.
 
 </source>
-        <translation type="unfinished"></translation>
+        <translation>Windows neitar að opna %1: annað forrit er að nota það (eða fyrra eintak þessa forrits sleppti því ekki). Lokaðu hinu forritinu eða endurræstu tölvuna og reyndu aftur.
+
+</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5874"/>
         <source>Check on the radio: CAT speed (e.g. CAT RATE), CAT RTS (set it OFF), CAT time-out, that the USB cable is the radio&apos;s own and the radio is on. Then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Athugaðu á talstöðinni: CAT hraða (t.d. CAT RATE), CAT RTS (stilltu á OFF), CAT tímamörk, að USB-snúran sé snúra talstöðvarinnar sjálfrar og að kveikt sé á talstöðinni. Reyndu svo aftur.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5876"/>
@@ -1780,17 +1796,17 @@ Beita þeim?</translation>
     <message>
         <location filename="../Configuration.cpp" line="6578"/>
         <source>Color Preset Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Villa í litasniðmáti</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6579"/>
         <source>The selected color preset could not be applied. Reset decode highlighting to a default configuration and try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki tókst að nota valið litasniðmát. Endurstilltu áherslu afkóðana í sjálfgefna uppsetningu og reyndu aftur.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6587"/>
         <source>Reset Decode Highlighting</source>
-        <translation type="unfinished"></translation>
+        <translation>Endurstilla áherslu afkóðana</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6607"/>
@@ -1800,7 +1816,7 @@ Beita þeim?</translation>
     <message>
         <location filename="../Configuration.cpp" line="6616"/>
         <source>The WSJT-X log receives new QSOs. Additional ADIF sources supply read-only worked-before history; contacts are not copied into the WSJT-X log. Aliases of the primary log refer to the same writable file. Source and log file changes take effect after Settings OK.</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X loggið tekur við nýjum QSO. Viðbótar ADIF heimildir veita sögu um unnin áður til lestrar eingöngu; sambönd eru ekki afrituð í WSJT-X loggið. Samheiti aðalloggsins vísa á sömu skrifanlegu skrána. Breytingar á heimildum og logskrá taka gildi eftir OK í Stillingum.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6623"/>
@@ -1846,7 +1862,7 @@ Beita þeim?</translation>
     <message>
         <location filename="../Configuration.cpp" line="6658"/>
         <source>Choose the file that receives new QSOs. To share one log between WSJT-X instances, choose the same file in each. Appends use a lock file next to it, so that folder must be writable.</source>
-        <translation type="unfinished"></translation>
+        <translation>Veldu skrána sem tekur við nýjum QSO. Til að deila einu loggi milli WSJT-X tilvika skaltu velja sömu skrá í hverju þeirra. Viðbætur nota læsiskrá við hliðina á henni, svo sú mappa verður að vera skrifanleg.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6660"/>
@@ -1876,7 +1892,7 @@ Beita þeim?</translation>
     <message>
         <location filename="../Configuration.cpp" line="6680"/>
         <source>File</source>
-        <translation type="unfinished"></translation>
+        <translation>Skrá</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6683"/>
@@ -1911,7 +1927,7 @@ Beita þeim?</translation>
     <message>
         <location filename="../Configuration.cpp" line="6736"/>
         <source>All .adi and .adif files in added folders are used for worked-before history. New files in added folders are included at startup, when you rescan, or when another change triggers a reload.</source>
-        <translation type="unfinished"></translation>
+        <translation>Allar .adi og .adif skrár í viðbættum möppum eru notaðar fyrir sögu um unnin áður. Nýjar skrár í viðbættum möppum eru teknar með við ræsingu, þegar þú lest aftur, eða þegar önnur breyting veldur endurhleðslu.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6740"/>
@@ -2008,62 +2024,66 @@ Beita þeim?</translation>
     <message>
         <location filename="../Configuration.cpp" line="6879"/>
         <source>The previous log is no longer read for worked-before status unless you add it as a history source.</source>
-        <translation type="unfinished"></translation>
+        <translation>Fyrra loggið er ekki lengur lesið fyrir stöðu unnið áður nema þú bætir því við sem söguheimild.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6945"/>
         <source>Error Loading CTY.DAT</source>
-        <translation type="unfinished"></translation>
+        <translation>Villa við hleðslu CTY.DAT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="6998"/>
         <source>Error Loading CALL3.TXT file</source>
-        <translation type="unfinished"></translation>
+        <translation>Villa við hleðslu CALL3.TXT skrár</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7059"/>
         <source>WSJT-X Decoded Text Font Chooser</source>
-        <translation type="unfinished"></translation>
+        <translation>Val leturs fyrir afkóðaðan texta í WSJT-X</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7096"/>
         <location filename="../Configuration.cpp" line="7153"/>
         <source>Hamlib update only available on Windows.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hamlib uppfærsla er aðeins í boði á Windows.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7103"/>
         <source>Error Loading libhamlib-4.dll</source>
-        <translation type="unfinished"></translation>
+        <translation>Villa við hleðslu libhamlib-4.dll</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7126"/>
         <source>Hamlib Update successful 
 
 New Hamlib will be used after restart</source>
-        <translation type="unfinished"></translation>
+        <translation>Hamlib uppfærsla tókst 
+
+Nýja Hamlib verður notað eftir endurræsingu</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7145"/>
         <source>Hamlib successfully reverted 
 
 Reverted Hamlib will be used after restart</source>
-        <translation type="unfinished"></translation>
+        <translation>Hamlib var fært til baka 
+
+Fyrra Hamlib verður notað eftir endurræsingu</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7150"/>
         <source>No Hamlib update found that could be reverted</source>
-        <translation type="unfinished"></translation>
+        <translation>Engin Hamlib uppfærsla fannst sem hægt er að færa til baka</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7389"/>
         <source>Cannot test PTT while TX inhibit is active</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki er hægt að prófa PTT meðan TX-bann er virkt</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7390"/>
         <source>Wait for the current inhibit hold to clear before testing changed radio settings or changing PTT state.</source>
-        <translation type="unfinished"></translation>
+        <translation>Bíddu þar til núverandi bann losnar áður en breyttar stillingar talstöðvar eru prófaðar eða PTT ástandi er breytt.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7405"/>
@@ -2073,7 +2093,7 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="7408"/>
         <source>Cannot prepare the radio mode for the PTT test. Check CAT and wait for transmit activity to stop, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki tókst að undirbúa ham talstöðvarinnar fyrir PTT prófið. Athugaðu CAT og bíddu þar til sendingu lýkur, reyndu svo aftur.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7421"/>
@@ -2083,12 +2103,12 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="7421"/>
         <source>Test PTT</source>
-        <translation type="unfinished"></translation>
+        <translation>Prófa PTT</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7443"/>
         <source>The radio mode could not be confirmed. Check the radio mode and CAT settings, then try Test PTT again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki tókst að staðfesta ham talstöðvarinnar. Athugaðu ham talstöðvarinnar og CAT stillingar og reyndu svo Prófa PTT aftur.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7452"/>
@@ -2103,7 +2123,7 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="7560"/>
         <source>Centre of the My Grid locator; enter precise coordinates for more accurate astronomical calculations.</source>
-        <translation type="unfinished"></translation>
+        <translation>Miðja My Grid reitsins; sláðu inn nákvæm hnit fyrir nákvæmari stjarnfræðilega útreikninga.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7561"/>
@@ -2123,29 +2143,29 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="7926"/>
         <source>Load Working Frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>Hlaða vinnutíðnum</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7926"/>
         <location filename="../Configuration.cpp" line="7946"/>
         <location filename="../Configuration.cpp" line="8047"/>
         <source>Frequency files (*.qrg *.qrg.json);;All files (*.*)</source>
-        <translation type="unfinished"></translation>
+        <translation>Tíðniskrár (*.qrg *.qrg.json);;Allar skrár (*.*)</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7933"/>
         <source>Replace Working Frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>Skipta út vinnutíðnum</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7934"/>
         <source>Are you sure you want to discard your current working frequencies and replace them with the loaded ones?</source>
-        <translation type="unfinished"></translation>
+        <translation>Ertu viss um að þú viljir henda núverandi vinnutíðnum og setja þær sem hlaðnar voru í staðinn?</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7946"/>
         <source>Merge Working Frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>Sameina vinnutíðnir</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="7973"/>
@@ -2187,59 +2207,59 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="7998"/>
         <source>Error reading frequency file</source>
-        <translation type="unfinished"></translation>
+        <translation>Villa við lestur tíðniskrár</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8007"/>
         <location filename="../Configuration.cpp" line="8016"/>
         <location filename="../Configuration.cpp" line="8038"/>
         <source>Not a valid frequencies file</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki gild tíðniskrá</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8007"/>
         <source>Incorrect file magic</source>
-        <translation type="unfinished"></translation>
+        <translation>Röng auðkennisbæti skrár</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8016"/>
         <source>Version is too new</source>
-        <translation type="unfinished"></translation>
+        <translation>Útgáfan er of ný</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8038"/>
         <source>Contents corrupt</source>
-        <translation type="unfinished"></translation>
+        <translation>Innihald skemmt</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8047"/>
         <source>Save Working Frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>Vista vinnutíðnir</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8060"/>
         <source>Only Save Selected  Working Frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>Vista aðeins valdar  vinnutíðnir</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8061"/>
         <source>Are you sure you want to save only the working frequencies that are currently selected? Click No to save all.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ertu viss um að þú viljir aðeins vista þær vinnutíðnir sem nú eru valdar? Smelltu á Nei til að vista allar.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8094"/>
         <source>Reset Working Frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>Endurstilla vinnutíðnir</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8095"/>
         <source>Are you sure you want to discard your current working frequencies and replace them with default ones?</source>
-        <translation type="unfinished"></translation>
+        <translation>Ertu viss um að þú viljir henda núverandi vinnutíðnum og setja sjálfgefnar í staðinn?</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8124"/>
         <source>New suggested frequencies are available. Choose any you want to add without resetting your list.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nýjar tillögur að tíðnum eru í boði. Veldu þær sem þú vilt bæta við án þess að endurstilla listann þinn.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8125"/>
@@ -2249,22 +2269,22 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="8194"/>
         <source>Save Directory</source>
-        <translation type="unfinished"></translation>
+        <translation>Vistunarmappa</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8208"/>
         <source>AzEl Directory</source>
-        <translation type="unfinished"></translation>
+        <translation>AzEl mappa</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8694"/>
         <source>Rig control error</source>
-        <translation type="unfinished"></translation>
+        <translation>Villa í stjórnun talstöðvar</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8695"/>
         <source>Failed to open connection to rig</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki tókst að opna tengingu við talstöðina</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8888"/>
@@ -2274,12 +2294,12 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="8956"/>
         <source>Cannot change radio settings while TX inhibit is active</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki er hægt að breyta stillingum talstöðvar meðan TX-bann er virkt</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="8957"/>
         <source>Wait for the current inhibit hold to clear before applying settings that require restarting the radio.</source>
-        <translation type="unfinished"></translation>
+        <translation>Bíddu þar til núverandi bann losnar áður en stillingar sem krefjast endurræsingar talstöðvar eru notaðar.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="9142"/>
@@ -2289,18 +2309,18 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="9150"/>
         <source>Frequency application could not be established. Retry rig control to restore the requested frequency.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki tókst að staðfesta að tíðnin væri sett. Reyndu stjórnun talstöðvar aftur til að endurheimta umbeðna tíðni.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="9449"/>
         <source>Rig failure</source>
-        <translation type="unfinished"></translation>
+        <translation>Bilun í talstöð</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="9525"/>
         <source>Not found</source>
         <comment>audio device missing</comment>
-        <translation type="unfinished"></translation>
+        <translation>Fannst ekki</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="2817"/>
@@ -2352,87 +2372,93 @@ Reverted Hamlib will be used after restart</source>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="75"/>
         <source>Failed to connect to DX Lab Suite Commander
 </source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki tókst að tengjast DX Lab Suite Commander
+</translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="131"/>
         <source>DX Lab Suite Commander didn&apos;t respond correctly reading frequency: </source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander svaraði ekki rétt við lestur tíðni: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="178"/>
         <source>DX Lab Suite Commander sent an unrecognised TX state: </source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander sendi óþekkt TX ástand: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="184"/>
         <source>DX Lab Suite Commander didn&apos;t respond correctly polling TX status: </source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander svaraði ekki rétt við fyrirspurn um TX stöðu: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="192"/>
         <source>Transceiver did not respond to PTT On/Off quickly enough; 
 reduce DX Lab Suite Commander&apos;s &apos;Command Interval&apos; setting 
 or contact DXLab support at DXLab@groups.io.</source>
-        <translation type="unfinished"></translation>
+        <translation>Senditækið svaraði PTT á/af ekki nógu hratt; 
+lækkaðu stillinguna 'Command Interval' í DX Lab Suite Commander 
+eða hafðu samband við DXLab aðstoð á DXLab@groups.io.</translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="279"/>
         <source>DX Lab Suite Commander didn&apos;t respond correctly polling frequency: </source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander svaraði ekki rétt við fyrirspurn um tíðni: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="300"/>
         <source>DX Lab Suite Commander didn&apos;t respond correctly polling TX frequency: </source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander svaraði ekki rétt við fyrirspurn um TX tíðni: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="319"/>
         <source>DX Lab Suite Commander sent an unrecognised split state: </source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander sendi óþekkt split ástand: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="325"/>
         <source>DX Lab Suite Commander didn&apos;t respond correctly polling split status: </source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander svaraði ekki rétt við fyrirspurn um split stöðu: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="381"/>
         <source>DX Lab Suite Commander sent an unrecognised mode: &quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander sendi óþekktan ham: "</translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="388"/>
         <source>DX Lab Suite Commander didn&apos;t respond correctly polling mode: </source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander svaraði ekki rétt við fyrirspurn um ham: </translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="402"/>
         <source>DX Lab Suite Commander send command failed
 </source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander: sending skipunar mistókst
+</translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="414"/>
         <source>DX Lab Suite Commander send command failed &quot;%1&quot;: %2
 </source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander: sending skipunar mistókst "%1": %2
+</translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="431"/>
         <source>DX Lab Suite Commander send command &quot;%1&quot; read reply failed: %2
 </source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander: lestur svars við skipun "%1" mistókst: %2
+</translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="442"/>
         <source>DX Lab Suite Commander retries exhausted sending command &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander: endurtilraunir uppurnar við sendingu skipunar "%1"</translation>
     </message>
     <message>
         <location filename="../Transceiver/DXLabSuiteCommanderTransceiver.cpp" line="500"/>
         <source>DX Lab Suite Commander sent an unrecognized frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>DX Lab Suite Commander sendi óþekkta tíðni</translation>
     </message>
 </context>
 <context>
@@ -2440,7 +2466,7 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../widgets/DaysCalendar.cpp" line="78"/>
         <source>Clear</source>
-        <translation type="unfinished"></translation>
+        <translation>Hreinsa</translation>
     </message>
     <message>
         <location filename="../widgets/DaysCalendar.cpp" line="79"/>
@@ -2453,37 +2479,37 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../widgets/DecodeHighlightingListView.cpp" line="14"/>
         <source>&amp;Foreground color ...</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Forgrunnslitur ...</translation>
     </message>
     <message>
         <location filename="../widgets/DecodeHighlightingListView.cpp" line="24"/>
         <source>Choose %1 Foreground Color</source>
-        <translation type="unfinished"></translation>
+        <translation>Veldu forgrunnslit fyrir %1</translation>
     </message>
     <message>
         <location filename="../widgets/DecodeHighlightingListView.cpp" line="32"/>
         <source>&amp;Unset foreground color</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Fjarlægja forgrunnslit</translation>
     </message>
     <message>
         <location filename="../widgets/DecodeHighlightingListView.cpp" line="42"/>
         <source>&amp;Background color ...</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Bakgrunnslitur ...</translation>
     </message>
     <message>
         <location filename="../widgets/DecodeHighlightingListView.cpp" line="52"/>
         <source>Choose %1 Background Color</source>
-        <translation type="unfinished"></translation>
+        <translation>Veldu bakgrunnslit fyrir %1</translation>
     </message>
     <message>
         <location filename="../widgets/DecodeHighlightingListView.cpp" line="60"/>
         <source>U&amp;nset background color</source>
-        <translation type="unfinished"></translation>
+        <translation>F&amp;jarlægja bakgrunnslit</translation>
     </message>
     <message>
         <location filename="../widgets/DecodeHighlightingListView.cpp" line="70"/>
         <source>&amp;Reset this item to Default 1</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Endurstilla þetta atriði á Sjálfgefið 1</translation>
     </message>
 </context>
 <context>
@@ -2491,82 +2517,82 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="432"/>
         <source>CQ in message</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ í skilaboðum</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="433"/>
         <source>My Call in message</source>
-        <translation type="unfinished"></translation>
+        <translation>Mitt kallmerki í skilaboðum</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="434"/>
         <source>Transmitted message</source>
-        <translation type="unfinished"></translation>
+        <translation>Send skilaboð</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="435"/>
         <source>New DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>Nýtt DXCC</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="436"/>
         <source>New DXCC on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Nýtt DXCC á bandi</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="437"/>
         <source>New Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Nýr reitur</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="438"/>
         <source>New Grid on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Nýr reitur á bandi</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="439"/>
         <source>New Call</source>
-        <translation type="unfinished"></translation>
+        <translation>Nýtt kallmerki</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="440"/>
         <source>New Call on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Nýtt kallmerki á bandi</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="441"/>
         <source>New Continent</source>
-        <translation type="unfinished"></translation>
+        <translation>Ný heimsálfa</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="442"/>
         <source>New Continent on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Ný heimsálfa á bandi</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="443"/>
         <source>New CQ Zone</source>
-        <translation type="unfinished"></translation>
+        <translation>Nýtt CQ-svæði</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="444"/>
         <source>New CQ Zone on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Nýtt CQ-svæði á bandi</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="445"/>
         <source>New ITU Zone</source>
-        <translation type="unfinished"></translation>
+        <translation>Nýtt ITU-svæði</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="446"/>
         <source>New ITU Zone on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Nýtt ITU-svæði á bandi</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="447"/>
         <source>LoTW User</source>
-        <translation type="unfinished"></translation>
+        <translation>LoTW notandi</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="448"/>
@@ -2621,17 +2647,17 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="729"/>
         <source>f/g unset</source>
-        <translation type="unfinished"></translation>
+        <translation>forgr. ekki stilltur</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="731"/>
         <source>b/g unset</source>
-        <translation type="unfinished"></translation>
+        <translation>bakgr. ekki stilltur</translation>
     </message>
     <message>
         <location filename="../models/DecodeHighlightingModel.cpp" line="804"/>
         <source>Highlight Type</source>
-        <translation type="unfinished"></translation>
+        <translation>Gerð áherslu</translation>
     </message>
 </context>
 <context>
@@ -2639,48 +2665,48 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../WFPalette.cpp" line="190"/>
         <source>&amp;Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Eyða</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="199"/>
         <source>&amp;Insert ...</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Setja inn ...</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="207"/>
         <source>Insert &amp;after ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Setja inn &amp;á eftir ...</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="222"/>
         <source>Import Palette</source>
-        <translation type="unfinished"></translation>
+        <translation>Flytja inn litaspjald</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="222"/>
         <location filename="../WFPalette.cpp" line="240"/>
         <source>Palettes (*.pal)</source>
-        <translation type="unfinished"></translation>
+        <translation>Litaspjöld (*.pal)</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="232"/>
         <source>Import Palette Failed</source>
-        <translation type="unfinished"></translation>
+        <translation>Innflutningur litaspjalds mistókst</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="240"/>
         <source>Export Palette</source>
-        <translation type="unfinished"></translation>
+        <translation>Flytja út litaspjald</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="267"/>
         <source>Export Palette Failed</source>
-        <translation type="unfinished"></translation>
+        <translation>Útflutningur litaspjalds mistókst</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="268"/>
         <source>Error writing waterfall palette file &quot;%1&quot;: %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Villa við skrif litaspjaldsskrár fossafalls "%1": %2.</translation>
     </message>
 </context>
 <context>
@@ -2688,7 +2714,7 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../WSPR/WSPRBandHopping.cpp" line="117"/>
         <source>Gray time:</source>
-        <translation type="unfinished"></translation>
+        <translation>Grár tími:</translation>
     </message>
 </context>
 <context>
@@ -2696,40 +2722,41 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="50"/>
         <source>File</source>
-        <translation type="unfinished"></translation>
+        <translation>Skrá</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="50"/>
         <source>Progress</source>
-        <translation type="unfinished"></translation>
+        <translation>Framvinda</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="114"/>
         <source>URL Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Villa í slóð</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="115"/>
         <source>Invalid URL:
 &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Ógild slóð:
+"%1"</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="133"/>
         <location filename="../SampleDownloader/Directory.cpp" line="140"/>
         <location filename="../SampleDownloader/Directory.cpp" line="151"/>
         <source>JSON Error</source>
-        <translation type="unfinished"></translation>
+        <translation>JSON villa</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="134"/>
         <source>Contents file syntax error %1 at character offset %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Málskipunarvilla %1 í innihaldsskrá við stafastöðu %2</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="141"/>
         <source>Contents file top level must be a JSON array</source>
-        <translation type="unfinished"></translation>
+        <translation>Efsta stig innihaldsskrár verður að vera JSON fylki</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="152"/>
@@ -2739,23 +2766,24 @@ or contact DXLab support at DXLab@groups.io.</source>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="157"/>
         <source>File System Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Villa í skráakerfi</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="158"/>
         <source>Failed to open &quot;%1&quot;
 Error: %2 - %3</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki tókst að opna "%1"
+Villa: %2 - %3</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="320"/>
         <source>Network Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Netvilla</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/Directory.cpp" line="320"/>
         <source>Authentication required</source>
-        <translation type="unfinished"></translation>
+        <translation>Auðkenningar krafist</translation>
     </message>
 </context>
 <context>
@@ -2763,22 +2791,22 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/displaytext.cpp" line="116"/>
         <source>&amp;Erase</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Eyða</translation>
     </message>
     <message>
         <location filename="../widgets/displaytext.cpp" line="165"/>
         <source>Return to live activity</source>
-        <translation type="unfinished"></translation>
+        <translation>Aftur í lifandi virkni</translation>
     </message>
     <message>
         <location filename="../widgets/displaytext.cpp" line="170"/>
         <source>Return to the live activity position</source>
-        <translation type="unfinished"></translation>
+        <translation>Aftur á staðsetningu lifandi virkni</translation>
     </message>
     <message>
         <location filename="../widgets/displaytext.cpp" line="172"/>
         <source>Live activity is paused while earlier entries are visible.</source>
-        <translation type="unfinished"></translation>
+        <translation>Lifandi virkni er í bið meðan eldri færslur eru sýnilegar.</translation>
     </message>
     <message>
         <location filename="../widgets/displaytext.cpp" line="205"/>
@@ -2792,72 +2820,72 @@ Error: %2 - %3</source>
         <location filename="../widgets/echograph.ui" line="26"/>
         <location filename="../widgets/echograph.cpp" line="20"/>
         <source>Echo Graph</source>
-        <translation type="unfinished"></translation>
+        <translation>Bergmálsrit</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="101"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Compression factor for frequency scale&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Þjöppunarstuðull tíðnikvarða&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="104"/>
         <source>Bins/Pixel  </source>
-        <translation type="unfinished"></translation>
+        <translation>Hólf/díll  </translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="117"/>
         <source>Gain</source>
-        <translation type="unfinished"></translation>
+        <translation>Mögnun</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="124"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Echo spectrum gain&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Mögnun bergmálsrófs&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="156"/>
         <source>Zero</source>
-        <translation type="unfinished"></translation>
+        <translation>Núll</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="163"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Echo spectrum zero&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Núllpunktur bergmálsrófs&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="195"/>
         <source>Baseline</source>
-        <translation type="unfinished"></translation>
+        <translation>Grunnlína</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="224"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Smoothing of echo spectrum&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Jöfnun bergmálsrófs&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="227"/>
         <source>Smooth  </source>
-        <translation type="unfinished"></translation>
+        <translation>Jöfnun  </translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="259"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of echo transmissions averaged&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Fjöldi bergmálssendinga í meðaltali&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="262"/>
         <source>N: 0</source>
-        <translation type="unfinished"></translation>
+        <translation>N: 0</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="278"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Click to cycle through a sequence of colors and line widths.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Smelltu til að fletta í gegnum röð lita og línubreidda.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/echograph.ui" line="281"/>
         <source>Colors</source>
-        <translation type="unfinished"></translation>
+        <translation>Litir</translation>
     </message>
 </context>
 <context>
@@ -2875,7 +2903,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="72"/>
         <source>The ADIF logs the entry is made from. Several are merged into one entry, and a QSO found in two of them counts once. Every log is only read.</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF loggin sem keppnisskilin eru gerð úr. Mörg eru sameinuð í ein skil og QSO sem finnst í tveimur þeirra telst einu sinni. Öll logg eru aðeins lesin.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="78"/>
@@ -2920,7 +2948,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="116"/>
         <source>50-1296 MHz and 2.3 GHz and up have their own contest weekends. A weekend&apos;s group is taken to be the one with more QSOs on it.</source>
-        <translation type="unfinished"></translation>
+        <translation>50-1296 MHz og 2,3 GHz og ofar hafa eigin keppnishelgar. Hópur helgar er talinn sá sem hefur fleiri QSO á henni.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="122"/>
@@ -2930,7 +2958,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="123"/>
         <source>QSOs logged without a grid, or whose grid needs checking. Type the grid and press Enter or Tab. The grids you type are remembered; the ADIF logs are not changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO skráð án reits, eða þar sem athuga þarf reitinn. Sláðu inn reitinn og ýttu á Enter eða Tab. Reitirnir sem þú slærð inn eru munaðir; ADIF loggunum er ekki breytt.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="129"/>
@@ -2965,7 +2993,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="149"/>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>Nafn</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="150"/>
@@ -3160,7 +3188,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="538"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Band</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="539"/>
@@ -3292,7 +3320,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="782"/>
         <source>&quot;%1&quot; is one of the logs the entry is made from. Saving the Cabrillo file there would destroy that log: choose another name.</source>
-        <translation type="unfinished"></translation>
+        <translation>"%1" er eitt af loggunum sem keppnisskilin eru gerð úr. Ef Cabrillo skráin væri vistuð þar myndi það logg eyðileggjast: veldu annað nafn.</translation>
     </message>
     <message>
         <location filename="../widgets/EmeCabrilloDialog.cpp" line="797"/>
@@ -3332,7 +3360,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Transceiver/EmulateSplitTransceiver.cpp" line="133"/>
         <source>Emulated split mode requires rig to be in simplex mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Hermdur split-hamur krefst þess að talstöðin sé í simplex-ham</translation>
     </message>
 </context>
 <context>
@@ -3340,78 +3368,78 @@ Error: %2 - %3</source>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="295"/>
         <source>Equalization Tools</source>
-        <translation type="unfinished"></translation>
+        <translation>Jöfnunarverkfæri</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="302"/>
         <source>Phase</source>
-        <translation type="unfinished"></translation>
+        <translation>Fasi</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="307"/>
         <location filename="../EqualizationToolsDialog.cpp" line="348"/>
         <source>Freq (Hz)</source>
-        <translation type="unfinished"></translation>
+        <translation>Tíðni (Hz)</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="309"/>
         <source>Phase (Π)</source>
-        <translation type="unfinished"></translation>
+        <translation>Fasi (Π)</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="311"/>
         <source>Delay (ms)</source>
-        <translation type="unfinished"></translation>
+        <translation>Seinkun (ms)</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="320"/>
         <source>Measured</source>
-        <translation type="unfinished"></translation>
+        <translation>Mælt</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="325"/>
         <source>Proposed</source>
-        <translation type="unfinished"></translation>
+        <translation>Tillaga</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="330"/>
         <source>Current</source>
-        <translation type="unfinished"></translation>
+        <translation>Núverandi</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="333"/>
         <source>Group Delay</source>
-        <translation type="unfinished"></translation>
+        <translation>Hópseinkun</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="344"/>
         <source>Amplitude</source>
-        <translation type="unfinished"></translation>
+        <translation>Útslag</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="350"/>
         <source>Relative Power (dB)</source>
-        <translation type="unfinished"></translation>
+        <translation>Hlutfallslegt afl (dB)</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="356"/>
         <source>Reference</source>
-        <translation type="unfinished"></translation>
+        <translation>Viðmið</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="363"/>
         <source>Phase ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Fasi ...</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="364"/>
         <source>Refresh</source>
-        <translation type="unfinished"></translation>
+        <translation>Uppfæra</translation>
     </message>
     <message>
         <location filename="../EqualizationToolsDialog.cpp" line="365"/>
         <source>Discard Measured</source>
-        <translation type="unfinished"></translation>
+        <translation>Henda mældu</translation>
     </message>
 </context>
 <context>
@@ -3419,12 +3447,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../MultiSettings.cpp" line="122"/>
         <source>Configuration to Clone From</source>
-        <translation type="unfinished"></translation>
+        <translation>Stillingasnið til að afrita frá</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="127"/>
         <source>&amp;Source Configuration Name:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Heiti upprunastillingasniðs:</translation>
     </message>
 </context>
 <context>
@@ -3432,128 +3460,128 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="6"/>
         <source>Dialog</source>
-        <translation type="unfinished"></translation>
+        <translation>Gluggi</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="14"/>
         <source>Location:</source>
-        <translation type="unfinished"></translation>
+        <translation>Staðsetning:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="24"/>
         <source>SNJ</source>
-        <translation type="unfinished"></translation>
+        <translation>SNJ</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="34"/>
         <source>Contest:</source>
-        <translation type="unfinished"></translation>
+        <translation>Keppni:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="44"/>
         <source>ARRL-RTTY</source>
-        <translation type="unfinished"></translation>
+        <translation>ARRL-RTTY</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="54"/>
         <source>Callsign:</source>
-        <translation type="unfinished"></translation>
+        <translation>Kallmerki:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="74"/>
         <source>Category-Operator: </source>
-        <translation type="unfinished"></translation>
+        <translation>Category-Operator: </translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="84"/>
         <source>SINGLE-OP</source>
-        <translation type="unfinished"></translation>
+        <translation>SINGLE-OP</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="94"/>
         <source>Category-Transmitter:</source>
-        <translation type="unfinished"></translation>
+        <translation>Category-Transmitter:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="104"/>
         <source>ONE</source>
-        <translation type="unfinished"></translation>
+        <translation>ONE</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="114"/>
         <source>Category-Power:</source>
-        <translation type="unfinished"></translation>
+        <translation>Category-Power:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="124"/>
         <source>LOW</source>
-        <translation type="unfinished"></translation>
+        <translation>LOW</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="134"/>
         <source>Category-Assisted:</source>
-        <translation type="unfinished"></translation>
+        <translation>Category-Assisted:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="144"/>
         <source>NON-ASSISTED</source>
-        <translation type="unfinished"></translation>
+        <translation>NON-ASSISTED</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="154"/>
         <source>Category-Band:</source>
-        <translation type="unfinished"></translation>
+        <translation>Category-Band:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="164"/>
         <source>ALL</source>
-        <translation type="unfinished"></translation>
+        <translation>ALL</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="174"/>
         <source>Claimed-Score:</source>
-        <translation type="unfinished"></translation>
+        <translation>Claimed-Score:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="194"/>
         <source>Operators:</source>
-        <translation type="unfinished"></translation>
+        <translation>Stjórnendur:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="214"/>
         <source>Club:</source>
-        <translation type="unfinished"></translation>
+        <translation>Klúbbur:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="231"/>
         <source>Name:</source>
-        <translation type="unfinished"></translation>
+        <translation>Nafn:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.ui" line="251"/>
         <location filename="../widgets/ExportCabrillo.ui" line="268"/>
         <source>Address:</source>
-        <translation type="unfinished"></translation>
+        <translation>Heimilisfang:</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.cpp" line="78"/>
         <source>Save Log File</source>
-        <translation type="unfinished"></translation>
+        <translation>Vista logskrá</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.cpp" line="80"/>
         <source>Cabrillo Log (*.cbr)</source>
-        <translation type="unfinished"></translation>
+        <translation>Cabrillo log (*.cbr)</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.cpp" line="111"/>
         <source>Cannot open &quot;%1&quot; for writing: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Get ekki opnað "%1" til skrifa: %2</translation>
     </message>
     <message>
         <location filename="../widgets/ExportCabrillo.cpp" line="113"/>
         <source>Export Cabrillo File Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Villa við útflutning Cabrillo skrár</translation>
     </message>
 </context>
 <context>
@@ -3562,32 +3590,32 @@ Error: %2 - %3</source>
         <location filename="../widgets/fastgraph.ui" line="14"/>
         <location filename="../widgets/fastgraph.cpp" line="26"/>
         <source>Fast Graph</source>
-        <translation type="unfinished"></translation>
+        <translation>Hraðrit</translation>
     </message>
     <message>
         <location filename="../widgets/fastgraph.ui" line="103"/>
         <source>Waterfall gain</source>
-        <translation type="unfinished"></translation>
+        <translation>Mögnun fossafalls</translation>
     </message>
     <message>
         <location filename="../widgets/fastgraph.ui" line="138"/>
         <source>Waterfall zero</source>
-        <translation type="unfinished"></translation>
+        <translation>Núllpunktur fossafalls</translation>
     </message>
     <message>
         <location filename="../widgets/fastgraph.ui" line="173"/>
         <source>Spectrum zero</source>
-        <translation type="unfinished"></translation>
+        <translation>Núllpunktur rófs</translation>
     </message>
     <message>
         <location filename="../widgets/fastgraph.ui" line="208"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Set reasonable levels for gain and zero sliders.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Stilla hæfileg gildi fyrir sleða mögnunar og núllpunkts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/fastgraph.ui" line="211"/>
         <source>Auto Level</source>
-        <translation type="unfinished"></translation>
+        <translation>Sjálfvirkt stig</translation>
     </message>
 </context>
 <context>
@@ -3596,19 +3624,22 @@ Error: %2 - %3</source>
         <location filename="../Network/FileDownload.cpp" line="75"/>
         <source>Network Error - SSL/TLS support not installed, cannot fetch:
 &apos;%1&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation>Netvilla - SSL/TLS stuðningur ekki uppsettur, get ekki sótt:
+'%1'</translation>
     </message>
     <message>
         <location filename="../Network/FileDownload.cpp" line="87"/>
         <source>Network Error - Too many redirects:
 &apos;%1&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation>Netvilla - Of margar framsendingar:
+'%1'</translation>
     </message>
     <message>
         <location filename="../Network/FileDownload.cpp" line="101"/>
         <source>Network Error:
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Netvilla:
+%1</translation>
     </message>
 </context>
 <context>
@@ -3616,132 +3647,132 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="38"/>
         <source>Synthetic audio input has no detector sink.</source>
-        <translation type="unfinished"></translation>
+        <translation>Gervi hljóðinntak hefur engan skynjara sem viðtakanda.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="44"/>
         <source>Synthetic FT8 audio input requires a downsample factor of 1 or 4.</source>
-        <translation type="unfinished"></translation>
+        <translation>Gervi FT8 hljóðinntak krefst niðurtökustuðuls 1 eða 4.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="50"/>
         <source>Synthetic JTTY audio input requires a downsample factor of 1 or 4.</source>
-        <translation type="unfinished"></translation>
+        <translation>Gervi JTTY hljóðinntak krefst niðurtökustuðuls 1 eða 4.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="55"/>
         <source>Synthetic audio input requires the mono input channel.</source>
-        <translation type="unfinished"></translation>
+        <translation>Gervi hljóðinntak krefst mónó inntaksrásar.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="63"/>
         <source>Receive handoff fixture requires a downsample factor of 1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Prófunargögn móttökuafhendingar krefjast niðurtökustuðuls 1.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="68"/>
         <source>Unable to initialize the detector for receive handoff input.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki tókst að frumstilla skynjarann fyrir inntak móttökuafhendingar.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="92"/>
         <source>Synthetic receive handoff fixture ready</source>
-        <translation type="unfinished"></translation>
+        <translation>Gervi prófunargögn móttökuafhendingar tilbúin</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="100"/>
         <source>Unable to open synthetic audio fixture %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Get ekki opnað gervi hljóðprófunargögn %1: %2</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="111"/>
         <source>Synthetic audio fixture must be mono, signed 16-bit little-endian PCM.</source>
-        <translation type="unfinished"></translation>
+        <translation>Gervi hljóðprófunargögn verða að vera mónó, 16 bita PCM með formerki, little-endian.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="118"/>
         <source>Synthetic audio fixture must be %1 Hz for downsample factor %2; found %3 Hz.</source>
-        <translation type="unfinished"></translation>
+        <translation>Gervi hljóðprófunargögn verða að vera %1 Hz fyrir niðurtökustuðul %2; fannst %3 Hz.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="128"/>
         <source>Synthetic FT8 audio fixture must contain exactly %1 frames; found %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Gervi FT8 hljóðprófunargögn verða að innihalda nákvæmlega %1 ramma; fundust %2.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="135"/>
         <source>Synthetic JTTY audio fixture must contain complete PCM frames.</source>
-        <translation type="unfinished"></translation>
+        <translation>Gervi JTTY hljóðprófunargögn verða að innihalda heila PCM ramma.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="142"/>
         <source>Unable to read all PCM data from synthetic audio fixture.</source>
-        <translation type="unfinished"></translation>
+        <translation>Get ekki lesið öll PCM gögn úr gervi hljóðprófunargögnum.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="147"/>
         <source>Synthetic audio input does not yet support big-endian hosts.</source>
-        <translation type="unfinished"></translation>
+        <translation>Gervi hljóðinntak styður ekki enn big-endian vélar.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="152"/>
         <source>Unable to initialize the detector for synthetic audio input.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki tókst að frumstilla skynjarann fyrir gervi hljóðinntak.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="177"/>
         <source>Synthetic audio fixture ready</source>
-        <translation type="unfinished"></translation>
+        <translation>Gervi hljóðprófunargögn tilbúin</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="186"/>
         <source>Synthetic audio input suspended</source>
-        <translation type="unfinished"></translation>
+        <translation>Gervi hljóðinntak í bið</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="203"/>
         <source>Synthetic audio input receiving</source>
-        <translation type="unfinished"></translation>
+        <translation>Gervi hljóðinntak tekur á móti</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="283"/>
         <source>Invalid receive handoff checkpoint %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ógildur eftirlitspunktur móttökuafhendingar %1.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="301"/>
         <source>Receive handoff capture moved backwards: %1 to %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Upptaka móttökuafhendingar færðist aftur á bak: %1 í %2.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="314"/>
         <source>Detector did not accept handoff audio at %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Skynjarinn tók ekki við afhendingarhljóði við %1.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="325"/>
         <source>Receive handoff sink is not a Detector.</source>
-        <translation type="unfinished"></translation>
+        <translation>Viðtakandi móttökuafhendingar er ekki Detector.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="338"/>
         <source>FT8 rollover requires exhausted period A: frames=%1 emitting=%2.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 yfirfærsla krefst þess að tímabil A sé tæmt: rammar=%1 sending=%2.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="348"/>
         <source>FT8 rollover accepted %1 of %2 bytes.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 yfirfærsla tók við %1 af %2 bætum.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="474"/>
         <source>Detector accepted %1 of %2 synthetic PCM bytes.</source>
-        <translation type="unfinished"></translation>
+        <translation>Skynjarinn tók við %1 af %2 gervi-PCM bætum.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="492"/>
         <source>Synthetic audio fixture exhausted</source>
-        <translation type="unfinished"></translation>
+        <translation>Gervi hljóðprófunargögn uppurin</translation>
     </message>
 </context>
 <context>
@@ -3759,62 +3790,62 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="80"/>
         <source>Synthetic audio output requires a readable source.</source>
-        <translation type="unfinished"></translation>
+        <translation>Gervi hljóðúttak krefst læsilegs uppruna.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="85"/>
         <source>Synthetic audio output requires a capture path.</source>
-        <translation type="unfinished"></translation>
+        <translation>Gervi hljóðúttak krefst upptökuslóðar.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="90"/>
         <source>Synthetic audio output does not yet support big-endian hosts.</source>
-        <translation type="unfinished"></translation>
+        <translation>Gervi hljóðúttak styður ekki enn big-endian vélar.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="107"/>
         <source>Synthetic audio output received an unsupported source frame size.</source>
-        <translation type="unfinished"></translation>
+        <translation>Gervi hljóðúttak tók við óstuddri rammastærð uppruna.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="123"/>
         <source>Unable to open synthetic audio output capture %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Get ekki opnað upptöku gervi hljóðúttaks %1: %2</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="241"/>
         <source>Synthetic audio output received a partial captured frame.</source>
-        <translation type="unfinished"></translation>
+        <translation>Gervi hljóðúttak tók við hluta af uppteknum ramma.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="247"/>
         <source>Synthetic FT8 audio output exceeded its 15-second capture period.</source>
-        <translation type="unfinished"></translation>
+        <translation>Gervi FT8 hljóðúttak fór yfir 15 sekúndna upptökutímabil sitt.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="253"/>
         <source>Synthetic audio output wrote %1 of %2 capture bytes: %3</source>
-        <translation type="unfinished"></translation>
+        <translation>Gervi hljóðúttak skrifaði %1 af %2 upptökubætum: %3</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="335"/>
         <source>Synthetic audio output source disappeared during capture.</source>
-        <translation type="unfinished"></translation>
+        <translation>Uppruni gervi hljóðúttaks hvarf meðan á upptöku stóð.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="343"/>
         <source>Synthetic FT8 audio output continued beyond its 15-second capture period.</source>
-        <translation type="unfinished"></translation>
+        <translation>Gervi FT8 hljóðúttak hélt áfram eftir 15 sekúndna upptökutímabil sitt.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="359"/>
         <source>Synthetic audio output received %1 of %2 source bytes.</source>
-        <translation type="unfinished"></translation>
+        <translation>Gervi hljóðúttak tók við %1 af %2 upprunabætum.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureSoundOutput.cpp" line="366"/>
         <source>Synthetic audio output received an invalid source byte count.</source>
-        <translation type="unfinished"></translation>
+        <translation>Gervi hljóðúttak tók við ógildum fjölda upprunabæta.</translation>
     </message>
 </context>
 <context>
@@ -3841,32 +3872,32 @@ Error: %2 - %3</source>
     <message>
         <location filename="../models/FoxLog.cpp" line="147"/>
         <source>Date &amp; Time(UTC)</source>
-        <translation type="unfinished"></translation>
+        <translation>Dags. og tími (UTC)</translation>
     </message>
     <message>
         <location filename="../models/FoxLog.cpp" line="148"/>
         <source>Call</source>
-        <translation type="unfinished"></translation>
+        <translation>Kallmerki</translation>
     </message>
     <message>
         <location filename="../models/FoxLog.cpp" line="149"/>
         <source>Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Reitur</translation>
     </message>
     <message>
         <location filename="../models/FoxLog.cpp" line="150"/>
         <source>Sent</source>
-        <translation type="unfinished"></translation>
+        <translation>Sent</translation>
     </message>
     <message>
         <location filename="../models/FoxLog.cpp" line="151"/>
         <source>Rcvd</source>
-        <translation type="unfinished"></translation>
+        <translation>Móttekið</translation>
     </message>
     <message>
         <location filename="../models/FoxLog.cpp" line="152"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Band</translation>
     </message>
 </context>
 <context>
@@ -3874,79 +3905,79 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/FoxLogWindow.ui" line="17"/>
         <source>Fox Log</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox-logg</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.ui" line="26"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Right-click here for available actions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hægrismelltu hér til að sjá tiltækar aðgerðir.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.ui" line="51"/>
         <source>Callers:</source>
-        <translation type="unfinished"></translation>
+        <translation>Kallendur:</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.ui" line="58"/>
         <location filename="../widgets/FoxLogWindow.ui" line="72"/>
         <location filename="../widgets/FoxLogWindow.ui" line="102"/>
         <source>N</source>
-        <translation type="unfinished"></translation>
+        <translation>N</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.ui" line="65"/>
         <source>In progress:</source>
-        <translation type="unfinished"></translation>
+        <translation>Í gangi:</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.ui" line="92"/>
         <source>Rate:</source>
-        <translation type="unfinished"></translation>
+        <translation>Hraði:</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.ui" line="99"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Last 10: Average rate (QSOs/hour) for the last 10 QSOs.&lt;br/&gt;Last 100:  Average rate (QSOs/hour) for the last 100 QSOs. &lt;br/&gt;Last 60m: Average rate (QSOs/hour) for the last 60 minutes.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Síðustu 10: Meðalhraði (QSO/klst.) fyrir síðustu 10 QSO.&lt;br/&gt;Síðustu 100:  Meðalhraði (QSO/klst.) fyrir síðustu 100 QSO. &lt;br/&gt;Síðustu 60m: Meðalhraði (QSO/klst.) síðustu 60 mínútur.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="55"/>
         <source>&amp;Export ADIF ...</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Flytja út ADIF ...</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="59"/>
         <source>Export ADIF Log File</source>
-        <translation type="unfinished"></translation>
+        <translation>Flytja út ADIF logskrá</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="61"/>
         <source>ADIF Log (*.adi)</source>
-        <translation type="unfinished"></translation>
+        <translation>ADIF log (*.adi)</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="73"/>
         <source>Export ADIF File Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Villa við útflutning ADIF skrár</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="74"/>
         <source>Cannot open &quot;%1&quot; for writing: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Get ekki opnað "%1" til skrifa: %2</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="80"/>
         <source>&amp;Reset ...</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Endurstilla ...</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="84"/>
         <source>Confirm Reset</source>
-        <translation type="unfinished"></translation>
+        <translation>Staðfesta endurstillingu</translation>
     </message>
     <message>
         <location filename="../widgets/FoxLogWindow.cpp" line="85"/>
         <source>Are you sure you want to erase file FoxQSO.txt and start a new Fox log?</source>
-        <translation type="unfinished"></translation>
+        <translation>Ertu viss um að þú viljir eyða skránni FoxQSO.txt og hefja nýtt Fox-logg?</translation>
     </message>
 </context>
 <context>
@@ -3954,17 +3985,17 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/FrequencyDeltaLineEdit.cpp" line="49"/>
         <source>Offset in MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>Hliðrun í MHz</translation>
     </message>
     <message>
         <location filename="../widgets/FrequencyDeltaLineEdit.cpp" line="79"/>
         <source>Frequency offset in MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>Tíðnihliðrun í MHz</translation>
     </message>
     <message>
         <location filename="../widgets/FrequencyDeltaLineEdit.cpp" line="84"/>
         <source>Enter a frequency offset in MHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>Sláðu inn tíðnihliðrun í MHz.</translation>
     </message>
 </context>
 <context>
@@ -3972,62 +4003,62 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Configuration.cpp" line="513"/>
         <source>Add Frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Bæta við tíðni</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="519"/>
         <source>IARU &amp;Region:</source>
-        <translation type="unfinished"></translation>
+        <translation>IARU &amp;svæði:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="520"/>
         <source>&amp;Mode:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Hamur:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="521"/>
         <source>&amp;Frequency (MHz):</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Tíðni (MHz):</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="522"/>
         <source>&amp;Preferred for Band/Mode:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Æskileg fyrir band/ham:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="523"/>
         <source>&amp;Description:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Lýsing:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="524"/>
         <source>&amp;Enable Date Range:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Virkja dagsetningabil:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="525"/>
         <source>S&amp;tart:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Upphaf:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="526"/>
         <source>&amp;End:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Lok:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="527"/>
         <source>&amp;Source:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Uppruni:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="555"/>
         <source>Invalid Date Range</source>
-        <translation type="unfinished"></translation>
+        <translation>Ógilt dagsetningabil</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="555"/>
         <source>Start date must be before end date</source>
-        <translation type="unfinished"></translation>
+        <translation>Upphafsdagsetning verður að vera á undan lokadagsetningu</translation>
     </message>
 </context>
 <context>
@@ -4036,12 +4067,12 @@ Error: %2 - %3</source>
         <location filename="../widgets/FrequencyLineEdit.cpp" line="49"/>
         <location filename="../widgets/FrequencyLineEdit.cpp" line="79"/>
         <source>Frequency in MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>Tíðni í MHz</translation>
     </message>
     <message>
         <location filename="../widgets/FrequencyLineEdit.cpp" line="84"/>
         <source>Enter a positive frequency in MHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>Sláðu inn jákvæða tíðni í MHz.</translation>
     </message>
 </context>
 <context>
@@ -4050,78 +4081,78 @@ Error: %2 - %3</source>
         <location filename="../models/FrequencyList.cpp" line="821"/>
         <location filename="../models/FrequencyList.cpp" line="1252"/>
         <source>IARU Region</source>
-        <translation type="unfinished"></translation>
+        <translation>IARU svæði</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="845"/>
         <location filename="../models/FrequencyList.cpp" line="1253"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Hamur</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="873"/>
         <location filename="../models/FrequencyList.cpp" line="1254"/>
         <source>Frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Tíðni</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="906"/>
         <location filename="../models/FrequencyList.cpp" line="1255"/>
         <source>Frequency (MHz)</source>
-        <translation type="unfinished"></translation>
+        <translation>Tíðni (MHz)</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="927"/>
         <location filename="../models/FrequencyList.cpp" line="1260"/>
         <source>Description</source>
-        <translation type="unfinished"></translation>
+        <translation>Lýsing</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="948"/>
         <location filename="../models/FrequencyList.cpp" line="1256"/>
         <source>Source</source>
-        <translation type="unfinished"></translation>
+        <translation>Uppruni</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="982"/>
         <source>Start Time</source>
-        <translation type="unfinished"></translation>
+        <translation>Upphafstími</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="1016"/>
         <source>End Time</source>
-        <translation type="unfinished"></translation>
+        <translation>Lokatími</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="1039"/>
         <location filename="../models/FrequencyList.cpp" line="1259"/>
         <source>Pref</source>
-        <translation type="unfinished"></translation>
+        <translation>Æsk.</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="1257"/>
         <source>Start Date/Time</source>
-        <translation type="unfinished"></translation>
+        <translation>Upphafsdags./-tími</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="1258"/>
         <source>End Date/Time</source>
-        <translation type="unfinished"></translation>
+        <translation>Lokadags./-tími</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="1453"/>
         <source>Failed to parse JSON file</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki tókst að þátta JSON skrá</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="1458"/>
         <source>Information Missing</source>
-        <translation type="unfinished"></translation>
+        <translation>Upplýsingar vantar</translation>
     </message>
     <message>
         <location filename="../models/FrequencyList.cpp" line="1463"/>
         <source>No Frequencies were found</source>
-        <translation type="unfinished"></translation>
+        <translation>Engar tíðnir fundust</translation>
     </message>
 </context>
 <context>
@@ -4129,107 +4160,107 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="46"/>
         <source>Timed out after 60 seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>Tíminn rann út eftir 60 sekúndur.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="69"/>
         <source>Synthetic output opened the wrong capture path: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Gervi úttak opnaði ranga upptökuslóð: %1</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="75"/>
         <source>The FT8 output stream did not start exactly once.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 úttaksstraumurinn ræstist ekki nákvæmlega einu sinni.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="82"/>
         <source>The FT8 Auto control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 Auto stýringin fannst ekki.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="90"/>
         <source>Disabling Auto stopped the active FT8 transmission.</source>
-        <translation type="unfinished"></translation>
+        <translation>Að slökkva á Auto stöðvaði virku FT8 sendinguna.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="97"/>
         <source>Synthetic output reported non-silent FT8 audio more than once.</source>
-        <translation type="unfinished"></translation>
+        <translation>Gervi úttak tilkynnti oftar en einu sinni um FT8 hljóð sem ekki var þögn.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="108"/>
         <source>The FT8 capture did not stop exactly once at the requested path.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 upptakan stöðvaðist ekki nákvæmlega einu sinni á umbeðinni slóð.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="115"/>
         <source>Synthetic audio output failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Gervi hljóðúttak mistókst: %1</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="138"/>
         <source>A required FT8 transmit GUI control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nauðsynleg stýring fyrir FT8 sendingu í viðmótinu fannst ekki.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="150"/>
         <source>The application did not enter FT8 mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>Forritið fór ekki í FT8 ham.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="188"/>
         <source>Unable to configure the requested FT8 transmission: Auto=%1 enabled=%2 frequency=%3 message=%4.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki tókst að stilla umbeðna FT8 sendingu: Auto=%1 virkt=%2 tíðni=%3 skilaboð=%4.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="230"/>
         <source>The FT8 transmit controls disappeared before transmission.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 sendingarstýringarnar hurfu fyrir sendingu.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="241"/>
         <source>Unable to start the synthetic FT8 transmission.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki tókst að ræsa gervi FT8 sendinguna.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="274"/>
         <source>The FT8 Auto control disappeared before retry.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 Auto stýringin hvarf áður en reynt var aftur.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="295"/>
         <source>The FT8 output lifecycle was not one start, non-silent transmission, and natural stop.</source>
-        <translation type="unfinished"></translation>
+        <translation>Lífsferill FT8 úttaks var ekki ein ræsing, sending sem ekki var þögn og eðlileg stöðvun.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="301"/>
         <source>FT8 audio began at frame %1; expected %2 +/- %3 frames.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 hljóð hófst við ramma %1; búist var við %2 +/- %3 römmum.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="339"/>
         <source>The FT8 capture file was not created or is empty: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 upptökuskráin var ekki búin til eða er tóm: %1</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="346"/>
         <source>Unable to reopen FT8 capture %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Get ekki opnað FT8 upptöku %1 aftur: %2</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="357"/>
         <source>The FT8 capture is not 48 kHz mono signed 16-bit little-endian PCM.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 upptakan er ekki 48 kHz mónó 16 bita PCM með formerki, little-endian.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="363"/>
         <source>The FT8 capture must contain exactly %1 frames; file=%2 reported=%3.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 upptakan verður að innihalda nákvæmlega %1 ramma; skrá=%2 tilkynnt=%3.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="408"/>
         <source>Unexpected modal window: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Óvæntur gluggi (modal): %1</translation>
     </message>
 </context>
 <context>
@@ -4239,18 +4270,19 @@ Error: %2 - %3</source>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="156"/>
         <source>Failed to connect to Ham Radio Deluxe
 </source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki tókst að tengjast Ham Radio Deluxe
+</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="165"/>
         <source>Failed to open file &quot;%1&quot;: %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki tókst að opna skrána "%1": %2.</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="180"/>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="212"/>
         <source>Ham Radio Deluxe: no rig found</source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe: engin talstöð fannst</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="198"/>
@@ -4259,60 +4291,62 @@ Error: %2 - %3</source>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1069"/>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1081"/>
         <source>Ham Radio Deluxe didn&apos;t respond as expected</source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe svaraði ekki eins og búist var við</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="458"/>
         <source>Ham Radio Deluxe: rig doesn&apos;t support mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe: talstöðin styður ekki haminn</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="525"/>
         <source>Ham Radio Deluxe: item not found in %1 dropdown list</source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe: atriði fannst ekki í fellilistanum %1</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="569"/>
         <source>Ham Radio Deluxe: button not available</source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe: hnappur ekki tiltækur</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1110"/>
         <source>Ham Radio Deluxe: rig has disappeared or changed</source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe: talstöðin er horfin eða hefur breyst</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1125"/>
         <source>Ham Radio Deluxe send command &quot;%1&quot; failed %2
 </source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe: sending skipunar "%1" mistókst %2
+</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1138"/>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1151"/>
         <source>Ham Radio Deluxe: failed to write command &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe: ekki tókst að skrifa skipunina "%1"</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1178"/>
         <source>Ham Radio Deluxe sent an invalid reply to our command &quot;%1&quot;: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe sendi ógilt svar við skipun okkar "%1": %2</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1226"/>
         <source>Ham Radio Deluxe failed to reply to command &quot;%1&quot; %2
 </source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe svaraði ekki skipuninni "%1" %2
+</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1236"/>
         <source>Ham Radio Deluxe retries exhausted sending command &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe: endurtilraunir uppurnar við sendingu skipunar "%1"</translation>
     </message>
     <message>
         <location filename="../Transceiver/HRDTransceiver.cpp" line="1249"/>
         <source>Ham Radio Deluxe didn&apos;t respond to command &quot;%1&quot; as expected</source>
-        <translation type="unfinished"></translation>
+        <translation>Ham Radio Deluxe svaraði ekki skipuninni "%1" eins og búist var við</translation>
     </message>
 </context>
 <context>
@@ -4320,99 +4354,99 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="327"/>
         <source>Hamlib error: %1 while %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Hamlib villa: %1 við aðgerðina: %2</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="336"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="799"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1260"/>
         <source>getting current VFO</source>
-        <translation type="unfinished"></translation>
+        <translation>sækja núverandi VFO</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="348"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="769"/>
         <source>setting current VFO</source>
-        <translation type="unfinished"></translation>
+        <translation>stilla núverandi VFO</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="376"/>
         <source>setting a configuration item</source>
-        <translation type="unfinished"></translation>
+        <translation>stilla stillingaratriði</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="387"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="389"/>
         <source>getting a configuration item</source>
-        <translation type="unfinished"></translation>
+        <translation>sækja stillingaratriði</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="403"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="451"/>
         <source>Hamlib initialisation error</source>
-        <translation type="unfinished"></translation>
+        <translation>Villa við frumstillingu Hamlib</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="515"/>
         <source>Unsupported CAT type</source>
-        <translation type="unfinished"></translation>
+        <translation>Óstudd CAT gerð</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="594"/>
         <source>Hamlib settings file error: %1 at character offset %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Villa í stillingaskrá Hamlib: %1 við stafastöðu %2</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="600"/>
         <source>Hamlib settings file error: top level must be a JSON object</source>
-        <translation type="unfinished"></translation>
+        <translation>Villa í stillingaskrá Hamlib: efsta stig verður að vera JSON hlutur</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="612"/>
         <source>Hamlib settings file error: config must be a JSON object</source>
-        <translation type="unfinished"></translation>
+        <translation>Villa í stillingaskrá Hamlib: config verður að vera JSON hlutur</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="636"/>
         <source>opening connection to rig</source>
-        <translation type="unfinished"></translation>
+        <translation>opna tengingu við talstöð</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="711"/>
         <source>getting current frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>sækja núverandi tíðni</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="715"/>
         <source>getting current mode</source>
-        <translation type="unfinished"></translation>
+        <translation>sækja núverandi ham</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="744"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="764"/>
         <source>exchanging VFOs</source>
-        <translation type="unfinished"></translation>
+        <translation>skipta á VFO</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="752"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1313"/>
         <source>getting other VFO frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>sækja tíðni hins VFO</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="756"/>
         <source>getting other VFO mode</source>
-        <translation type="unfinished"></translation>
+        <translation>sækja ham hins VFO</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="778"/>
         <source>getting frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>sækja tíðni</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="782"/>
         <source>getting mode</source>
-        <translation type="unfinished"></translation>
+        <translation>sækja ham</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="850"/>
@@ -4420,7 +4454,7 @@ Error: %2 - %3</source>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="872"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1295"/>
         <source>getting current VFO frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>sækja tíðni núverandi VFO</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="856"/>
@@ -4430,7 +4464,7 @@ Error: %2 - %3</source>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="973"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1045"/>
         <source>setting frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>stilla tíðni</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="963"/>
@@ -4438,7 +4472,7 @@ Error: %2 - %3</source>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1147"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1160"/>
         <source>getting current VFO mode</source>
-        <translation type="unfinished"></translation>
+        <translation>sækja ham núverandi VFO</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="969"/>
@@ -4447,55 +4481,55 @@ Error: %2 - %3</source>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1153"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1166"/>
         <source>setting current VFO mode</source>
-        <translation type="unfinished"></translation>
+        <translation>stilla ham núverandi VFO</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1032"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1117"/>
         <source>setting/unsetting split mode</source>
-        <translation type="unfinished"></translation>
+        <translation>kveikja/slökkva á split ham</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1043"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1098"/>
         <source>setting split mode</source>
-        <translation type="unfinished"></translation>
+        <translation>stilla split ham</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1086"/>
         <source>setting split TX frequency and mode</source>
-        <translation type="unfinished"></translation>
+        <translation>stilla split TX tíðni og ham</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1091"/>
         <source>setting split TX frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>stilla split TX tíðni</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1171"/>
         <source>getting split TX VFO mode</source>
-        <translation type="unfinished"></translation>
+        <translation>sækja ham split TX VFO</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1178"/>
         <source>setting split TX VFO mode</source>
-        <translation type="unfinished"></translation>
+        <translation>stilla ham split TX VFO</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1350"/>
         <source>getting PTT state</source>
-        <translation type="unfinished"></translation>
+        <translation>sækja PTT stöðu</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1428"/>
         <source>setting PTT on</source>
-        <translation type="unfinished"></translation>
+        <translation>kveikja á PTT</translation>
     </message>
     <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1437"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1466"/>
         <source>setting PTT off</source>
-        <translation type="unfinished"></translation>
+        <translation>slökkva á PTT</translation>
     </message>
 </context>
 <context>
@@ -4503,28 +4537,28 @@ Error: %2 - %3</source>
     <message>
         <location filename="../models/IARURegions.cpp" line="15"/>
         <source>All</source>
-        <translation type="unfinished"></translation>
+        <translation>Öll</translation>
     </message>
     <message>
         <location filename="../models/IARURegions.cpp" line="16"/>
         <source>Region 1</source>
-        <translation type="unfinished"></translation>
+        <translation>Svæði 1</translation>
     </message>
     <message>
         <location filename="../models/IARURegions.cpp" line="17"/>
         <source>Region 2</source>
-        <translation type="unfinished"></translation>
+        <translation>Svæði 2</translation>
     </message>
     <message>
         <location filename="../models/IARURegions.cpp" line="18"/>
         <source>Region 3</source>
-        <translation type="unfinished"></translation>
+        <translation>Svæði 3</translation>
     </message>
     <message>
         <location filename="../models/IARURegions.cpp" line="63"/>
         <location filename="../models/IARURegions.cpp" line="90"/>
         <source>IARU Region</source>
-        <translation type="unfinished"></translation>
+        <translation>IARU svæði</translation>
     </message>
 </context>
 <context>
@@ -4656,7 +4690,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Transceiver/IcomLanTransceiver.cpp" line="100"/>
         <source>Icom LAN: the password for %1 is not in the system keychain, write it again in Settings &gt; Radio</source>
-        <translation type="unfinished"></translation>
+        <translation>Icom LAN: lykilorðið fyrir %1 er ekki í lyklakippu kerfisins, skrifaðu það aftur í Stillingar &gt; Talstöð</translation>
     </message>
     <message>
         <location filename="../Transceiver/IcomLanTransceiver.cpp" line="110"/>
@@ -4765,7 +4799,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="52"/>
         <source>With Enter sends message checked, what Enter does while this set is in use: step through a contest QSO, or act like the Send message button.</source>
-        <translation type="unfinished"></translation>
+        <translation>Þegar hakað er við Enter sendir skilaboð, hvað Enter gerir meðan þetta sett er í notkun: fara skref fyrir skref í gegnum keppnis-QSO, eða virka eins og hnappurinn Senda skilaboð.</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="54"/>
@@ -4775,7 +4809,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="58"/>
         <source>%M my call · %H DX call · %Q call next · %N serial number · %E exchange · %G grid · %R report · %[ PTT on · %] PTT off · %L log QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>%M mitt kallmerki · %H DX kallmerki · %Q næsta kallmerki · %N raðnúmer · %E skipti · %G reitur · %R skýrsla · %[ PTT á · %] PTT af · %L skrá QSO</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="143"/>
@@ -4786,7 +4820,7 @@ Error: %2 - %3</source>
         <location filename="../widgets/JttyMacroEditor.cpp" line="143"/>
         <location filename="../widgets/JttyMacroEditor.cpp" line="155"/>
         <source>Name:</source>
-        <translation type="unfinished"></translation>
+        <translation>Nafn:</translation>
     </message>
     <message>
         <location filename="../widgets/JttyMacroEditor.cpp" line="144"/>
@@ -4825,22 +4859,22 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyRecording.cpp" line="83"/>
         <source>JTTY recording received invalid audio coordinates.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY upptaka fékk ógild hljóðhnit.</translation>
     </message>
     <message>
         <location filename="../JttyRecording.cpp" line="92"/>
         <source>JTTY recording received discontinuous audio.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY upptaka fékk ósamfellt hljóð.</translation>
     </message>
     <message>
         <location filename="../JttyRecording.cpp" line="189"/>
         <source>JTTY recording stopped because the disk writer could not keep up.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY upptaka stöðvaðist vegna þess að diskritarinn hafði ekki undan.</translation>
     </message>
     <message>
         <location filename="../JttyRecording.cpp" line="203"/>
         <source>JTTY recording stopped because decoder finalization could not keep up.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY upptaka stöðvaðist vegna þess að frágangur afkóðara hafði ekki undan.</translation>
     </message>
 </context>
 <context>
@@ -4853,7 +4887,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="64"/>
         <source>The programmatic mode-change probe was accepted after abort.</source>
-        <translation type="unfinished"></translation>
+        <translation>Prófun hambreytingar úr forriti var samþykkt eftir að hætt var við.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="69"/>
@@ -4863,12 +4897,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="74"/>
         <source>JTTY request %1 was accepted more than once.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY beiðni %1 var samþykkt oftar en einu sinni.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="113"/>
         <source>JTTY request %1 was rejected with reason %2 (probe=%3, probe_started=%4, decoder_busy=%5). %6</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY beiðni %1 var hafnað með ástæðu %2 (probe=%3, probe_started=%4, decoder_busy=%5). %6</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="123"/>
@@ -4878,27 +4912,27 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="128"/>
         <source>JTTY request %1 completed more than once.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY beiðni %1 lauk oftar en einu sinni.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="141"/>
         <source>More than one JTTY transmit session drained.</source>
-        <translation type="unfinished"></translation>
+        <translation>Fleiri en ein JTTY sendingarlota tæmdist.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="153"/>
         <source>Synthetic output opened the wrong capture path: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Gervi úttak opnaði ranga upptökuslóð: %1</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="159"/>
         <source>JTTY output stream restarted more than once.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY úttaksstraumurinn endurræstist oftar en einu sinni.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="166"/>
         <source>Synthetic output reported non-silent playback more than once.</source>
-        <translation type="unfinished"></translation>
+        <translation>Gervi úttak tilkynnti oftar en einu sinni um spilun sem ekki var þögn.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="179"/>
@@ -4908,42 +4942,42 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="190"/>
         <source>Synthetic output stopped the wrong capture path: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Gervi úttak stöðvaði ranga upptökuslóð: %1</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="196"/>
         <source>JTTY output stream stopped more than once.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY úttaksstraumurinn stöðvaðist oftar en einu sinni.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="203"/>
         <source>Synthetic audio output failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Gervi hljóðúttak mistókst: %1</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="270"/>
         <source>The JTTY mode action was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY hamaðgerðin fannst ekki.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="303"/>
         <source>The FT8 mode action was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 hamaðgerðin fannst ekki.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="311"/>
         <source>The programmatic mode change did not enter FT8.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hambreytingin úr forriti fór ekki í FT8.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="330"/>
         <source>The JTTY stream remained active after a programmatic mode change.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY straumurinn var áfram virkur eftir hambreytingu úr forriti.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="337"/>
         <source>The application did not enter JTTY mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>Forritið fór ekki í JTTY ham.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="348"/>
@@ -4958,7 +4992,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="367"/>
         <source>The JTTY encoder did not produce a valid test waveform extent.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY kóðarinn bjó ekki til gilt umfang prófunarbylgjuforms.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="373"/>
@@ -4973,17 +5007,17 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="387"/>
         <source>The first JTTY text request did not receive an identifier.</source>
-        <translation type="unfinished"></translation>
+        <translation>Fyrsta JTTY textabeiðnin fékk ekkert auðkenni.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="409"/>
         <source>Non-silent playback began before the first request was accepted.</source>
-        <translation type="unfinished"></translation>
+        <translation>Spilun sem ekki var þögn hófst áður en fyrsta beiðnin var samþykkt.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="415"/>
         <source>The output stream restarted or stopped before the gapless append.</source>
-        <translation type="unfinished"></translation>
+        <translation>Úttaksstraumurinn endurræstist eða stöðvaðist fyrir samfellda viðbót.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="423"/>
@@ -5013,12 +5047,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="459"/>
         <source>Appending the second JTTY message restarted or stopped playback.</source>
-        <translation type="unfinished"></translation>
+        <translation>Þegar seinni JTTY skilaboðunum var bætt við endurræstist eða stöðvaðist spilun.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="491"/>
         <source>JTTY transmit segment %1 appeared out of order or outside its echo window (frame %2, window %3-%4).</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY sendingarhluti %1 birtist í rangri röð eða utan bergmálsglugga síns (rammi %2, gluggi %3-%4).</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="507"/>
@@ -5058,32 +5092,32 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="607"/>
         <source>The accepted-request set did not contain exactly both submitted messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>Mengi samþykktra beiðna innihélt ekki nákvæmlega þau tvenn skilaboð sem send voru inn.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="612"/>
         <source>JTTY text requests were not accepted in submission order.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY textabeiðnir voru ekki samþykktar í innsendingarröð.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="617"/>
         <source>The completed-request set did not contain exactly both submitted messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>Mengi lokinna beiðna innihélt ekki nákvæmlega þau tvenn skilaboð sem send voru inn.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="622"/>
         <source>JTTY text requests did not complete in FIFO order.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY textabeiðnir luku ekki í FIFO röð.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="628"/>
         <source>The output stream lifecycle was not one start, one drain, and one stop.</source>
-        <translation type="unfinished"></translation>
+        <translation>Lífsferill úttaksstraums var ekki ein ræsing, ein tæming og ein stöðvun.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="633"/>
         <source>The captured JTTY session contains an unexpected internal audio gap.</source>
-        <translation type="unfinished"></translation>
+        <translation>Upptekna JTTY lotan inniheldur óvænt innra hljóðbil.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="642"/>
@@ -5103,47 +5137,47 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="697"/>
         <source>Mode control %1 was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hamstýring %1 fannst ekki.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="702"/>
         <source>Mode control %1 was unexpectedly %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hamstýring %1 var óvænt %2.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="703"/>
         <source>enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>virkt</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="703"/>
         <source>disabled</source>
-        <translation type="unfinished"></translation>
+        <translation>óvirkt</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="715"/>
         <source>The JTTY capture file was not created or is empty: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY upptökuskráin var ekki búin til eða er tóm: %1</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="723"/>
         <source>Unable to reopen JTTY capture %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Get ekki opnað JTTY upptöku %1 aftur: %2</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="734"/>
         <source>The JTTY capture is not 48 kHz mono signed 16-bit little-endian PCM.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY upptakan er ekki 48 kHz mónó 16 bita PCM með formerki, little-endian.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="744"/>
         <source>The JTTY capture has an invalid PCM extent: file frames=%1, expected audio frames=%2, reported frames=%3.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY upptakan hefur ógilt PCM umfang: rammar skrár=%1, væntir hljóðrammar=%2, tilkynntir rammar=%3.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="792"/>
         <source>Unexpected modal window: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Óvæntur gluggi (modal): %1</translation>
     </message>
 </context>
 <context>
@@ -5151,7 +5185,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="97"/>
         <source>Timed out after 110 seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>Tíminn rann út eftir 110 sekúndur.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="98"/>
@@ -5161,12 +5195,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="127"/>
         <source>JTTY post-input checks did not advance for 20 seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY athuganir eftir inntak héldu ekki áfram í 20 sekúndur.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="135"/>
         <source>Decoder backend restarted after FT8 publication.</source>
-        <translation type="unfinished"></translation>
+        <translation>Bakendi afkóðara endurræstist eftir FT8 birtingu.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="142"/>
@@ -5176,12 +5210,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="146"/>
         <source>Unexpected decoder cycle %1 after FT8 publication %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Óvænt afkóðunarlota %1 eftir FT8 birtingu %2.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="153"/>
         <source>Decoder backend failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Bakendi afkóðara mistókst: %1</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="189"/>
@@ -5191,7 +5225,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="215"/>
         <source>Submitted FT8 completion mismatch: cycle=%1 expected=%2 count=%3 rollover=%4.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ósamræmi í lokun innsends FT8: cycle=%1 expected=%2 count=%3 rollover=%4.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="298"/>
@@ -5201,47 +5235,47 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="306"/>
         <source>Submitted FT8 rollover rejected epoch=%1 range=[%2,%3).</source>
-        <translation type="unfinished"></translation>
+        <translation>Innsendri FT8 yfirfærslu hafnað epoch=%1 range=[%2,%3).</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="316"/>
         <source>Submitted FT8 rollover mismatch: epoch=%1 expected_epoch=%2 range=[%3,%4) expected_start=%5 generation=%6.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ósamræmi í innsendri FT8 yfirfærslu: epoch=%1 expected_epoch=%2 range=[%3,%4) expected_start=%5 generation=%6.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="340"/>
         <source>JTTY fixture did not begin at its boundary-crossing capture offset.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY prófunargögn hófust ekki við upptökuhliðrun sína sem fer yfir mörkin.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="373"/>
         <source>Synthetic audio source failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Gervi hljóðgjafi mistókst: %1</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="381"/>
         <source>FT8 rollover requires one final publication outside receive DSP.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 yfirfærsla krefst einnar lokabirtingar utan móttöku-DSP.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="390"/>
         <source>FT8 final invocation has no committed decoder publication.</source>
-        <translation type="unfinished"></translation>
+        <translation>Lokakall FT8 hefur enga staðfesta birtingu afkóðara.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="413"/>
         <source>Unable to queue the FT8 rollover prefix.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki tókst að setja forskeyti FT8 yfirfærslu í biðröð.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="422"/>
         <source>Timed out awaiting FT8 rollover: generation=%1 previous_epoch=%2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Tíminn rann út meðan beðið var eftir FT8 yfirfærslu: generation=%1 previous_epoch=%2.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="447"/>
         <source>FT8 rollover did not preserve active publication: epoch=%1 accepted=%2 end=%3 rejected=%4 generation=%5 active=%6.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 yfirfærsla varðveitti ekki virka birtingu: epoch=%1 accepted=%2 end=%3 rejected=%4 generation=%5 active=%6.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="472"/>
@@ -5286,42 +5320,42 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="661"/>
         <source>Unable to open expected decode file %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Get ekki opnað vænta afkóðunarskrá %1: %2</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="676"/>
         <source>Expected decode file %1 contains no messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vænt afkóðunarskrá %1 inniheldur engin skilaboð.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="687"/>
         <source>Unable to open expected JTTY text file %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Get ekki opnað vænta JTTY textaskrá %1: %2</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="701"/>
         <source>Expected JTTY text file %1 contains no messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vænt JTTY textaskrá %1 inniheldur engin skilaboð.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="766"/>
         <source>A required FT8 decoder or monitoring GUI control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nauðsynleg stýring fyrir FT8 afkóðara eða vöktun í viðmótinu fannst ekki.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="784"/>
         <source>Unable to configure the %1-%2 Hz waterfall decode range.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki tókst að stilla afkóðunarbil fossafalls %1-%2 Hz.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="791"/>
         <source>Unable to prepare the complete FT8 fixture decode.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki tókst að undirbúa afkóðun allra FT8 prófunargagna.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="805"/>
         <source>Unable to configure the FT8 multithreaded decoder as requested.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki tókst að stilla fjölþráða FT8 afkóðarann eins og beðið var um.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="815"/>
@@ -5336,47 +5370,47 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="832"/>
         <source>Monitor did not enter the active state.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vöktun fór ekki í virkt ástand.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="837"/>
         <source>Synthetic input unexpectedly selected the disk-data path.</source>
-        <translation type="unfinished"></translation>
+        <translation>Gervi inntak valdi óvænt diskgagnaleiðina.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="845"/>
         <source>Unable to arm the synthetic audio source.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki tókst að virkja gervi hljóðgjafann.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="878"/>
         <source>A required JTTY mode, monitoring, or decode display control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nauðsynleg stýring fyrir JTTY ham, vöktun eða birtingu afkóðana fannst ekki.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="890"/>
         <source>The JTTY GUI action did not select JTTY mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY aðgerðin í viðmótinu valdi ekki JTTY ham.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="896"/>
         <source>Monitor did not enter the active state for JTTY.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vöktun fór ekki í virkt ástand fyrir JTTY.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="901"/>
         <source>Synthetic JTTY input unexpectedly selected the disk-data path.</source>
-        <translation type="unfinished"></translation>
+        <translation>Gervi JTTY inntak valdi óvænt diskgagnaleiðina.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="910"/>
         <source>JTTY recording or logging controls were not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Stýringar fyrir JTTY upptöku eða skráningu fundust ekki.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="919"/>
         <source>JTTY recording validation requires a save directory inside the isolated test data directory: save=%1 data=%2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Staðfesting JTTY upptöku krefst vistunarmöppu innan einangruðu prófunargagnamöppunnar: save=%1 data=%2.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="938"/>
@@ -5387,12 +5421,12 @@ Error: %2 - %3</source>
         <location filename="../LiveAudioTestController.cpp" line="954"/>
         <location filename="../LiveAudioTestController.cpp" line="1350"/>
         <source>JTTY display options were not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY birtingarvalkostir fundust ekki.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="965"/>
         <source>Unable to arm the synthetic JTTY audio source.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki tókst að virkja gervi JTTY hljóðgjafann.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1008"/>
@@ -5402,52 +5436,52 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1015"/>
         <source>The expected early standard and final configured MTD decoder invocations were not both observed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki sáust bæði vænta snemmbúna staðlaða kallið og lokakall stillta MTD afkóðarans.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1021"/>
         <source>The configured MTD invocation produced no decoder output.</source>
-        <translation type="unfinished"></translation>
+        <translation>Stillta MTD kallið skilaði engu úttaki afkóðara.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1047"/>
         <source>live MTD missing: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>vantar í lifandi MTD: %1</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1052"/>
         <source>processed missing: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>vantar í unnið: %1</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1057"/>
         <source>display missing: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>vantar í birtingu: %1</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1064"/>
         <source>Reference-message validation failed: %1; live MTD output: %2; processed output: %3</source>
-        <translation type="unfinished"></translation>
+        <translation>Staðfesting viðmiðunarskilaboða mistókst: %1; lifandi MTD úttak: %2; unnið úttak: %3</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1073"/>
         <source>Decoder messages were processed but none reached the GUI display path.</source>
-        <translation type="unfinished"></translation>
+        <translation>Skilaboð afkóðara voru unnin en engin þeirra náðu birtingarleið viðmótsins.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1159"/>
         <source>The expected JTTY messages did not reach both panes in FIFO order.</source>
-        <translation type="unfinished"></translation>
+        <translation>Væntanlegu JTTY skilaboðin náðu ekki báðum gluggahlutum í FIFO röð.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1165"/>
         <source>The expected JTTY message reached both panes without an observed growing prefix.</source>
-        <translation type="unfinished"></translation>
+        <translation>Væntanlegu JTTY skilaboðin náðu báðum gluggahlutum án þess að vaxandi forskeyti sæist.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1173"/>
         <source>A JTTY message appeared more than once across the receive boundary.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY skilaboð birtust oftar en einu sinni yfir móttökumörkin.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1178"/>
@@ -5458,32 +5492,32 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1183"/>
         <source>JTTY timestamps do not match the six-digit UTC column.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY tímastimplar passa ekki við sex stafa UTC dálkinn.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1194"/>
         <source>A growing JTTY message changed display lines across the receive boundary.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vaxandi JTTY skilaboð skiptu um birtingarlínu yfir móttökumörkin.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1202"/>
         <source>The JTTY fixture did not cross the artificial receive boundary.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY prófunargögnin fóru ekki yfir gervi móttökumörkin.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1208"/>
         <source>JTTY still displays a cyclic progress indicator during reception.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY sýnir enn hringlaga framvinduvísi meðan á móttöku stendur.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1213"/>
         <source>JTTY live reception did not create a readable ALL.TXT.</source>
-        <translation type="unfinished"></translation>
+        <translation>Lifandi JTTY móttaka bjó ekki til læsilega ALL.TXT.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1220"/>
         <source>JTTY live reception did not log each expected message exactly once.</source>
-        <translation type="unfinished"></translation>
+        <translation>Lifandi JTTY móttaka skráði ekki hver vænt skilaboð nákvæmlega einu sinni.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1242"/>
@@ -5493,92 +5527,92 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1252"/>
         <source>JTTY historical review is not available after live reception.</source>
-        <translation type="unfinished"></translation>
+        <translation>Söguleg JTTY yfirferð er ekki tiltæk eftir lifandi móttöku.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1267"/>
         <source>The status progress control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Stýring framvindu í stöðustiku fannst ekki.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1280"/>
         <source>Historical JTTY review did not preserve live history in a separate review group.</source>
-        <translation type="unfinished"></translation>
+        <translation>Söguleg JTTY yfirferð varðveitti ekki lifandi sögu í sérstökum yfirferðarhópi.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1288"/>
         <source>Historical JTTY review altered live message identity or produced duplicate review text.</source>
-        <translation type="unfinished"></translation>
+        <translation>Söguleg JTTY yfirferð breytti auðkenni lifandi skilaboða eða bjó til tvítekinn yfirferðartexta.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1294"/>
         <source>Historical JTTY review changed ALL.TXT.</source>
-        <translation type="unfinished"></translation>
+        <translation>Söguleg JTTY yfirferð breytti ALL.TXT.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1299"/>
         <source>JTTY monitoring cannot be stopped after historical review.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki er hægt að stöðva JTTY vöktun eftir sögulega yfirferð.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1317"/>
         <source>Stopped JTTY reception did not retain its stopped status and hidden progress indicator.</source>
-        <translation type="unfinished"></translation>
+        <translation>Stöðvuð JTTY móttaka hélt ekki stöðvuðu ástandi sínu og földum framvinduvísi.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1333"/>
         <source>Unable to decode the isolated JTTY recording.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki tókst að afkóða einangruðu JTTY upptökuna.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1339"/>
         <source>Cannot read JTTY replay log.</source>
-        <translation type="unfinished"></translation>
+        <translation>Get ekki lesið JTTY endurspilunarskrá.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1345"/>
         <source>Automatic JTTY WAV decoding did not log each message exactly once.</source>
-        <translation type="unfinished"></translation>
+        <translation>Sjálfvirk JTTY WAV afkóðun skráði ekki hver skilaboð nákvæmlega einu sinni.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1359"/>
         <source>Lowercase did not immediately refresh live, reviewed, and WAV JTTY history.</source>
-        <translation type="unfinished"></translation>
+        <translation>Lágstafir uppfærðu ekki strax lifandi, yfirfarna og WAV JTTY sögu.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1367"/>
         <source>Refreshing JTTY display options changed message history or ALL.TXT.</source>
-        <translation type="unfinished"></translation>
+        <translation>Uppfærsla JTTY birtingarvalkosta breytti skilaboðasögu eða ALL.TXT.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1373"/>
         <source>Cannot prepare the isolated fixture for the timed-mode UI check.</source>
-        <translation type="unfinished"></translation>
+        <translation>Get ekki undirbúið einangruð prófunargögn fyrir athugun viðmóts í tímasettum ham.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1383"/>
         <source>JTTY review is unavailable for cancellation validation.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY yfirferð er ekki tiltæk til staðfestingar á hættu við.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1388"/>
         <source>JTTY review did not start before mode-switch cancellation.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY yfirferð hófst ekki áður en hætt var við vegna hamskipta.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1397"/>
         <source>Switching modes did not cancel JTTY review and clear its Decode state.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hamskipti hættu ekki við JTTY yfirferð og hreinsuðu ekki Afkóða-ástand hennar.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1403"/>
         <source>Switching from JTTY to FT8 did not restore timed-mode progress.</source>
-        <translation type="unfinished"></translation>
+        <translation>Skipti úr JTTY í FT8 endurheimtu ekki framvindu tímasetts hams.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="1505"/>
         <source>Unexpected modal window: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Óvæntur gluggi (modal): %1</translation>
     </message>
 </context>
 <context>
@@ -5586,73 +5620,73 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/logqso.ui" line="28"/>
         <source>Click OK to confirm the following QSO:</source>
-        <translation type="unfinished"></translation>
+        <translation>Smelltu á OK til að staðfesta eftirfarandi QSO:</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="44"/>
         <source>Call</source>
-        <translation type="unfinished"></translation>
+        <translation>Kallmerki</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="69"/>
         <source>Start</source>
-        <translation type="unfinished"></translation>
+        <translation>Upphaf</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="88"/>
         <location filename="../widgets/logqso.ui" line="126"/>
         <source>dd/MM/yyyy HH:mm:ss</source>
-        <translation type="unfinished"></translation>
+        <translation>dd/MM/yyyy HH:mm:ss</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="107"/>
         <source>End</source>
-        <translation type="unfinished"></translation>
+        <translation>Lok</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="149"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Hamur</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="181"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Band</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="213"/>
         <source>Rpt Sent</source>
-        <translation type="unfinished"></translation>
+        <translation>Skýrsla send</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="245"/>
         <source>Rpt Rcvd</source>
-        <translation type="unfinished"></translation>
+        <translation>Skýrsla mótt.</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="277"/>
         <source>Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Reitur</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="312"/>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>Nafn</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="338"/>
         <source>Tx power</source>
-        <translation type="unfinished"></translation>
+        <translation>Sendiafl</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="354"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Add comment to the comments list.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Bæta athugasemd við athugasemdalistann.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="357"/>
         <source>Add</source>
-        <translation type="unfinished"></translation>
+        <translation>Bæta við</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="370"/>
@@ -5662,259 +5696,259 @@ Error: %2 - %3</source>
         <location filename="../widgets/logqso.ui" line="545"/>
         <location filename="../widgets/logqso.ui" line="562"/>
         <source>Retain</source>
-        <translation type="unfinished"></translation>
+        <translation>Halda</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="392"/>
         <source>Comments</source>
-        <translation type="unfinished"></translation>
+        <translation>Athugasemdir</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="404"/>
         <source>Operator</source>
-        <translation type="unfinished"></translation>
+        <translation>Stjórnandi</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="414"/>
         <source>Exch sent</source>
-        <translation type="unfinished"></translation>
+        <translation>Skipti send</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="452"/>
         <source>Rcvd</source>
-        <translation type="unfinished"></translation>
+        <translation>Móttekið</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="504"/>
         <source>Prop Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Útbreiðsluháttur</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="514"/>
         <location filename="../widgets/logqso.cpp" line="52"/>
         <source>Satellite</source>
-        <translation type="unfinished"></translation>
+        <translation>Gervitungl</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="538"/>
         <source>Sat Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Gervitunglahamur</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.ui" line="555"/>
         <source>RX Frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>RX tíðni</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="37"/>
         <source>Aircraft scatter</source>
-        <translation type="unfinished"></translation>
+        <translation>Flugvélaendurkast</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="38"/>
         <source>Aurora-E</source>
-        <translation type="unfinished"></translation>
+        <translation>Norðurljós-E</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="39"/>
         <source>Aurora</source>
-        <translation type="unfinished"></translation>
+        <translation>Norðurljós</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="40"/>
         <source>Back scatter</source>
-        <translation type="unfinished"></translation>
+        <translation>Bakdreifing</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="41"/>
         <source>Echolink</source>
-        <translation type="unfinished"></translation>
+        <translation>Echolink</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="42"/>
         <source>Earth-moon-earth</source>
-        <translation type="unfinished"></translation>
+        <translation>Jörð-tungl-jörð</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="43"/>
         <source>Sporadic E</source>
-        <translation type="unfinished"></translation>
+        <translation>Sporadic E</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="44"/>
         <source>F2 Reflection</source>
-        <translation type="unfinished"></translation>
+        <translation>F2 endurkast</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="45"/>
         <source>Field aligned irregularities</source>
-        <translation type="unfinished"></translation>
+        <translation>Segulsviðslægar óreglur (FAI)</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="46"/>
         <source>Internet-assisted</source>
-        <translation type="unfinished"></translation>
+        <translation>Með aðstoð internets</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="47"/>
         <source>Ionoscatter</source>
-        <translation type="unfinished"></translation>
+        <translation>Jónhvolfsdreifing</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="48"/>
         <source>IRLP</source>
-        <translation type="unfinished"></translation>
+        <translation>IRLP</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="49"/>
         <source>Meteor scatter</source>
-        <translation type="unfinished"></translation>
+        <translation>Meteor scatter</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="50"/>
         <source>Non-satellite repeater or transponder</source>
-        <translation type="unfinished"></translation>
+        <translation>Endurvarpi eða svarviti sem ekki er gervitungl</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="51"/>
         <source>Rain scatter</source>
-        <translation type="unfinished"></translation>
+        <translation>Regndreifing</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="53"/>
         <source>Trans-equatorial</source>
-        <translation type="unfinished"></translation>
+        <translation>Þvert yfir miðbaug</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="54"/>
         <source>Tropospheric ducting</source>
-        <translation type="unfinished"></translation>
+        <translation>Veðrahvolfsrásir</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="64"/>
         <source>A</source>
-        <translation type="unfinished"></translation>
+        <translation>A</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="65"/>
         <source>B</source>
-        <translation type="unfinished"></translation>
+        <translation>B</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="66"/>
         <source>BS</source>
-        <translation type="unfinished"></translation>
+        <translation>BS</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="67"/>
         <source>JA</source>
-        <translation type="unfinished"></translation>
+        <translation>JA</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="68"/>
         <source>JD</source>
-        <translation type="unfinished"></translation>
+        <translation>JD</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="69"/>
         <source>K</source>
-        <translation type="unfinished"></translation>
+        <translation>K</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="70"/>
         <source>KA</source>
-        <translation type="unfinished"></translation>
+        <translation>KA</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="71"/>
         <source>KT</source>
-        <translation type="unfinished"></translation>
+        <translation>KT</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="72"/>
         <source>L</source>
-        <translation type="unfinished"></translation>
+        <translation>L</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="73"/>
         <source>LS</source>
-        <translation type="unfinished"></translation>
+        <translation>LS</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="74"/>
         <source>LU</source>
-        <translation type="unfinished"></translation>
+        <translation>LU</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="75"/>
         <source>LX</source>
-        <translation type="unfinished"></translation>
+        <translation>LX</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="76"/>
         <source>S</source>
-        <translation type="unfinished"></translation>
+        <translation>S</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="77"/>
         <source>SX</source>
-        <translation type="unfinished"></translation>
+        <translation>SX</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="78"/>
         <source>T</source>
-        <translation type="unfinished"></translation>
+        <translation>T</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="79"/>
         <source>US</source>
-        <translation type="unfinished"></translation>
+        <translation>US</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="80"/>
         <source>UV</source>
-        <translation type="unfinished"></translation>
+        <translation>UV</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="81"/>
         <source>VS</source>
-        <translation type="unfinished"></translation>
+        <translation>VS</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="82"/>
         <source>VU</source>
-        <translation type="unfinished"></translation>
+        <translation>VU</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="473"/>
         <location filename="../widgets/logqso.cpp" line="481"/>
         <source>Invalid QSO Data</source>
-        <translation type="unfinished"></translation>
+        <translation>Ógild QSO gögn</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="474"/>
         <source>Check exchange sent and received</source>
-        <translation type="unfinished"></translation>
+        <translation>Athugaðu send og móttekin skipti</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="482"/>
         <source>Check all fields</source>
-        <translation type="unfinished"></translation>
+        <translation>Athugaðu alla reiti</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="513"/>
         <source>Log file error</source>
-        <translation type="unfinished"></translation>
+        <translation>Villa í logskrá</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="514"/>
         <source>Cannot open &quot;%1&quot; for append</source>
-        <translation type="unfinished"></translation>
+        <translation>Get ekki opnað "%1" til að bæta við</translation>
     </message>
     <message>
         <location filename="../widgets/logqso.cpp" line="515"/>
         <source>Error: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Villa: %1</translation>
     </message>
 </context>
 <context>
@@ -5927,12 +5961,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="46"/>
         <source>Band Activity decode pane title</source>
-        <translation type="unfinished"></translation>
+        <translation>Titill afkóðunarglugga Virkni á bandi</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="49"/>
         <source>Title for the Band Activity decoded messages pane.</source>
-        <translation type="unfinished"></translation>
+        <translation>Titill spjalds afkóðaðra skilaboða í glugganum Virkni á bandi.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="52"/>
@@ -5945,44 +5979,44 @@ Error: %2 - %3</source>
         <location filename="../widgets/mainwindow_modes.cpp" line="679"/>
         <location filename="../widgets/mainwindow_modes.cpp" line="915"/>
         <source>Band Activity</source>
-        <translation type="unfinished"></translation>
+        <translation>Virkni á bandi</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="138"/>
         <source>Band Activity decoded messages headings</source>
-        <translation type="unfinished"></translation>
+        <translation>Dálkafyrirsagnir afkóðaðra skilaboða í Virkni á bandi</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="141"/>
         <location filename="../widgets/mainwindow.ui" line="296"/>
         <source>Columns: UTC dB DT Freq Message.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dálkar: UTC dB DT Tíðni Skilaboð.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="147"/>
         <location filename="../widgets/mainwindow.ui" line="302"/>
         <source>UTC           dB            DT           Freq          Dr </source>
-        <translation type="unfinished"></translation>
+        <translation>UTC           dB            DT           Tíðni         Rek </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="160"/>
         <source>Band Activity decoded messages</source>
-        <translation type="unfinished"></translation>
+        <translation>Afkóðuð skilaboð í Virkni á bandi</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="163"/>
         <source>Decoded messages in the Band Activity pane. Columns: UTC dB DT Freq Message.</source>
-        <translation type="unfinished"></translation>
+        <translation>Afkóðuð skilaboð í glugganum Virkni á bandi. Dálkar: UTC dB DT Tíðni Skilaboð.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="201"/>
         <source>Rx Frequency decode pane title</source>
-        <translation type="unfinished"></translation>
+        <translation>Titill afkóðunarspjalds RX tíðni</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="204"/>
         <source>Title for the Rx Frequency decoded messages pane.</source>
-        <translation type="unfinished"></translation>
+        <translation>Titill spjalds afkóðaðra skilaboða á RX tíðni.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="207"/>
@@ -5994,32 +6028,32 @@ Error: %2 - %3</source>
         <location filename="../widgets/mainwindow_modes.cpp" line="679"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5191"/>
         <source>Rx Frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>RX tíðni</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="293"/>
         <source>Rx Frequency decoded messages headings</source>
-        <translation type="unfinished"></translation>
+        <translation>Fyrirsagnir afkóðaðra skilaboða á RX tíðni</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="318"/>
         <source>Rx Frequency decoded messages</source>
-        <translation type="unfinished"></translation>
+        <translation>Afkóðuð skilaboð á RX tíðni</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="321"/>
         <source>Decoded messages in the Rx Frequency pane. Columns: UTC dB DT Freq Message.</source>
-        <translation type="unfinished"></translation>
+        <translation>Afkóðuð skilaboð í glugganum RX tíðni. Dálkar: UTC dB DT Tíðni Skilaboð.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="343"/>
         <source>Check to display received messages in lower case.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hakaðu til að birta móttekin skilaboð með lágstöfum.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="346"/>
         <source>  Lower case</source>
-        <translation type="unfinished"></translation>
+        <translation>  Lágstafir</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="390"/>
@@ -6029,7 +6063,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="412"/>
         <source>Callsign being worked (the same as DX Call). F10 jumps here; double-click a callsign in a decode pane to fill it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kallmerkið sem verið er að vinna (sama og DX Call). F10 hoppar hingað; tvísmelltu á kallmerki í afkóðunarglugga til að fylla það inn.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="435"/>
@@ -6039,7 +6073,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="451"/>
         <source>Exchange sent to this station, saved in the log. Filled in from the serial number or the contest exchange; edit it if needed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Skipti send til þessarar stöðvar, vistuð í logginu. Fyllt út úr raðnúmerinu eða keppnisskiptunum; breyttu ef þarf.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="474"/>
@@ -6049,17 +6083,17 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="490"/>
         <source>Exchange received from this station, saved in the log. Shift+double-click a word in a decode pane to add it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Skipti móttekin frá þessari stöð, vistuð í logginu. Shift+tvísmelltu á orð í afkóðunarglugga til að bæta því við.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="537"/>
         <source>15</source>
-        <translation type="unfinished"></translation>
+        <translation>15</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="553"/>
         <source>17</source>
-        <translation type="unfinished"></translation>
+        <translation>17</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="569"/>
@@ -6074,7 +6108,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="582"/>
         <source>23</source>
-        <translation type="unfinished"></translation>
+        <translation>23</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="611"/>
@@ -6094,33 +6128,33 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="637"/>
         <source>33</source>
-        <translation type="unfinished"></translation>
+        <translation>33</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="650"/>
         <location filename="../widgets/mainwindow.ui" line="802"/>
         <source>70</source>
-        <translation type="unfinished"></translation>
+        <translation>70</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="666"/>
         <source>80</source>
-        <translation type="unfinished"></translation>
+        <translation>80</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="679"/>
         <source>10G</source>
-        <translation type="unfinished"></translation>
+        <translation>10G</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="695"/>
         <source>40</source>
-        <translation type="unfinished"></translation>
+        <translation>40</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="708"/>
         <source>60</source>
-        <translation type="unfinished"></translation>
+        <translation>60</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="721"/>
@@ -6130,12 +6164,12 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="734"/>
         <source>13</source>
-        <translation type="unfinished"></translation>
+        <translation>13</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="747"/>
         <source>24G</source>
-        <translation type="unfinished"></translation>
+        <translation>24G</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="760"/>
@@ -6152,27 +6186,27 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="786"/>
         <source>1.25</source>
-        <translation type="unfinished"></translation>
+        <translation>1.25</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="818"/>
         <source>30</source>
-        <translation type="unfinished"></translation>
+        <translation>30</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="831"/>
         <source>160</source>
-        <translation type="unfinished"></translation>
+        <translation>160</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="847"/>
         <source>20</source>
-        <translation type="unfinished"></translation>
+        <translation>20</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="860"/>
         <source>5G</source>
-        <translation type="unfinished"></translation>
+        <translation>5G</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="873"/>
@@ -6190,77 +6224,77 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="922"/>
         <source>Enter this QSO in log</source>
-        <translation type="unfinished"></translation>
+        <translation>Skrá þetta QSO í loggið</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="925"/>
         <source>Log &amp;QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>Skrá &amp;QSO</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="938"/>
         <source>Stop monitoring</source>
-        <translation type="unfinished"></translation>
+        <translation>Hætta vöktun</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="941"/>
         <source>&amp;Stop</source>
-        <translation type="unfinished"></translation>
+        <translation>S&amp;töðva</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="954"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle monitoring On/Off. &lt;br&gt;Yellow when saving .wav files.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kveikja/slökkva á vöktun. &lt;br&gt;Gult þegar .wav skrár eru vistaðar.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="968"/>
         <source>&amp;Monitor</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Vöktun</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="990"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Erase right window. Double-click to erase both windows.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Eyða hægri glugga. Tvísmelltu til að eyða báðum gluggum.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="993"/>
         <source>Erase right window. Double-click to erase both windows.</source>
-        <translation type="unfinished"></translation>
+        <translation>Eyða hægri glugga. Tvísmelltu til að eyða báðum gluggum.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="996"/>
         <source>&amp;Erase</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Eyða</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1012"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Clear the accumulating message average.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hreinsa uppsafnað meðaltal skeyta.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1015"/>
         <source>Clear the accumulating message average.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hreinsa uppsafnað meðaltal skeyta.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1018"/>
         <source>Clear Avg</source>
-        <translation type="unfinished"></translation>
+        <translation>Hreinsa meðalt.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1025"/>
         <source>Avg </source>
-        <translation type="unfinished"></translation>
+        <translation>Meðalt. </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1050"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Decode most recent Rx period at QSO Frequency&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Afkóða nýjasta Rx tímabil á QSO tíðni&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1053"/>
         <source>Decode most recent Rx period at QSO Frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Afkóða nýjasta Rx tímabil á QSO tíðni</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1067"/>
@@ -6271,141 +6305,141 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1086"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle Auto-Tx On/Off&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kveikja/slökkva á Auto-Tx&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1089"/>
         <source>Toggle Auto-Tx On/Off</source>
-        <translation type="unfinished"></translation>
+        <translation>Kveikja/slökkva á sjálfvirkri Tx</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1103"/>
         <source>E&amp;nable Tx</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Leyfa TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1119"/>
         <source>Stop transmitting immediately</source>
-        <translation type="unfinished"></translation>
+        <translation>Hætta sendingu strax</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1122"/>
         <source>&amp;Halt Tx</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Stöðva TX</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1138"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle a pure Tx tone On/Off &lt;br&gt;Right-click to tune rig&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kveikja/slökkva á hreinum Tx tóni &lt;br&gt;Hægrismelltu til að stilla talstöðina&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1141"/>
         <source>Toggle a pure Tx tone On/Off</source>
-        <translation type="unfinished"></translation>
+        <translation>Kveikja/slökkva á hreinum Tx tóni</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1155"/>
         <source>&amp;Tune</source>
-        <translation type="unfinished"></translation>
+        <translation>Sti&amp;lla</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1165"/>
         <location filename="../widgets/mainwindow.cpp" line="13122"/>
         <source>Menus</source>
-        <translation type="unfinished"></translation>
+        <translation>Valmyndir</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1223"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle Wait &amp;amp; Call On/Off. Right-click to clear the DX Call box.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kveikja/slökkva á Wait &amp;amp; Call. Hægrismelltu til að hreinsa DX Call reitinn.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1226"/>
         <source>DX Call</source>
-        <translation type="unfinished"></translation>
+        <translation>DX Call</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1236"/>
         <source>Locator of station to be worked</source>
-        <translation type="unfinished"></translation>
+        <translation>Reitur stöðvar sem á að vinna</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1255"/>
         <source>DX Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>DX Grid</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1274"/>
         <source>Callsign of station to be worked</source>
-        <translation type="unfinished"></translation>
+        <translation>Kallmerki stöðvar sem á að vinna</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1298"/>
         <source>Az: 251     16553 km</source>
-        <translation type="unfinished"></translation>
+        <translation>Az: 251     16553 km</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1325"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Search for callsign in database. &lt;br&gt;Right-click searches for callsign on QRZ.com.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Leita að kallmerki í gagnagrunni. &lt;br&gt;Hægrismellur leitar að kallmerkinu á QRZ.com.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1328"/>
         <source>&amp;Lookup</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Fletta upp</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1344"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Add callsign and locator to database. &lt;br&gt;Right-click searches for callsign on hamqth.com.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Bæta kallmerki og reit í gagnagrunninn. &lt;br&gt;Hægrismellur leitar að kallmerkinu á hamqth.com.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1347"/>
         <source>Add</source>
-        <translation type="unfinished"></translation>
+        <translation>Bæta við</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1363"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Put callsign on the Ignore List.&lt;br&gt;Right-click searches for callsign on qrzcq.com.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Setja kallmerki á hunsunarlista.&lt;br&gt;Hægrismellur leitar að kallmerkinu á qrzcq.com.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1366"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11561"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12875"/>
         <source>Ignore</source>
-        <translation type="unfinished"></translation>
+        <translation>Hunsa</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1378"/>
         <source>Adjust transmit drive level</source>
-        <translation type="unfinished"></translation>
+        <translation>Stilla styrk sendiaksturs</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1400"/>
         <source>Pwr</source>
-        <translation type="unfinished"></translation>
+        <translation>Afl</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1430"/>
         <location filename="../widgets/mainwindow.ui" line="4480"/>
         <source>  %</source>
-        <translation type="unfinished"></translation>
+        <translation>  %</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1433"/>
         <source>NB  </source>
-        <translation type="unfinished"></translation>
+        <translation>NB  </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1469"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;30dB recommended when only noise present&lt;br/&gt;Green when good&lt;br/&gt;Red when clipping may occur&lt;br/&gt;Yellow when too low&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;30dB mælt með þegar aðeins suð er til staðar&lt;br/&gt;Grænt þegar gott&lt;br/&gt;Rautt þegar yfirstýring getur orðið&lt;br/&gt;Gult þegar of lágt&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1472"/>
         <source>Rx Signal</source>
-        <translation type="unfinished"></translation>
+        <translation>Rx merki</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1475"/>
@@ -6413,102 +6447,108 @@ Error: %2 - %3</source>
 Green when good
 Red when clipping may occur
 Yellow when too low</source>
-        <translation type="unfinished"></translation>
+        <translation>30dB mælt með þegar aðeins suð er til staðar
+Grænt þegar gott
+Rautt þegar yfirstýring getur orðið
+Gult þegar of lágt</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1561"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Frequency to call CQ on in kHz above the current MHz&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tíðni til að kalla CQ á, í kHz ofan við núverandi MHz&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1564"/>
         <source>Frequency to call CQ on in kHz above the current MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>Tíðni til að kalla CQ á, í kHz ofan við núverandi MHz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1567"/>
         <source>Tx CQ </source>
-        <translation type="unfinished"></translation>
+        <translation>Tx CQ </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1586"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this to call CQ on the &amp;quot;Tx CQ&amp;quot; frequency. Rx will be on the current frequency and the CQ message wiill include the current Rx frequency so callers know which frequency to reply on.&lt;/p&gt;&lt;p&gt;Not available to nonstandard callsign holders.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hakaðu við þetta til að kalla CQ á &amp;quot;Tx CQ&amp;quot; tíðninni. Rx verður á núverandi tíðni og CQ skilaboðin munu innihalda núverandi Rx tíðni svo kallendur viti á hvaða tíðni þeir eiga að svara.&lt;/p&gt;&lt;p&gt;Ekki í boði fyrir handhafa óstaðlaðra kallmerkja.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1589"/>
         <source>Check this to call CQ on the &quot;Tx CQ&quot; frequency. Rx will be on the current frequency and the CQ message wiill include the current Rx frequency so callers know which frequency to reply on.
 Not available to nonstandard callsign holders.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hakaðu við þetta til að kalla CQ á "Tx CQ" tíðninni. Rx verður á núverandi tíðni og CQ skilaboðin munu innihalda núverandi Rx tíðni svo kallendur viti á hvaða tíðni þeir eiga að svara.
+Ekki í boði fyrir handhafa óstaðlaðra kallmerkja.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1600"/>
         <source>Decode other Hounds calling above 1000 Hz audio offset</source>
-        <translation type="unfinished"></translation>
+        <translation>Afkóða aðra Hounds sem kalla ofan við 1000 Hz hljóðhliðrun</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1603"/>
         <source>Rx All Freqs</source>
-        <translation type="unfinished"></translation>
+        <translation>Rx allar tíðnir</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1626"/>
         <location filename="../widgets/SpecOpLabel.cpp" line="11"/>
         <source>Fox</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1636"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to monitor Sh messages.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hakaðu til að vakta Sh skilaboð.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1639"/>
         <source>Check to monitor Sh messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hakaðu til að vakta Sh skilaboð.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1642"/>
         <source>SWL</source>
-        <translation type="unfinished"></translation>
+        <translation>SWL</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1649"/>
         <source>After decoding finishes, select a new DXCC entity first, then a callsign not worked on this band. Arm before starting a QSO, with Wait &amp; Call and Wait &amp; Pounce inactive. Activating either cancels Best S+P; directed replies continue normally. Rx and Tx audio-frequency adjustments preserve arming. Configure selection in Settings &gt; Advanced &gt; Best S+P. Highlight colors, enabled rules, and rule order do not affect selection. Worked-before matching follows &apos;Highlight by Mode&apos; and &apos;Include extra WAE entities&apos; on Colors. Arming times out after two minutes.</source>
-        <translation type="unfinished"></translation>
+        <translation>Þegar afkóðun lýkur er fyrst valin ný DXCC eining, síðan kallmerki sem ekki hefur verið unnið á þessu bandi. Virkjaðu áður en QSO hefst, með Wait &amp; Call og Wait &amp; Pounce óvirk. Ef annað hvort er virkjað hættir Best S+P við; bein svör halda áfram eðlilega. Breytingar á Rx og Tx hljóðtíðni halda virkjuninni. Stilltu valið í Stillingar &gt; Ítarlegt &gt; Best S+P. Áherslulitir, virkar reglur og röð reglna hafa ekki áhrif á valið. Samsvörun unnið áður fylgir 'Auðkenna eftir ham' og 'Taka með auka WAE einingar' á Litir. Virkjun rennur út eftir tvær mínútur.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1652"/>
         <location filename="../widgets/mainwindow.ui" line="1658"/>
         <source>Best S+P</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1655"/>
         <source>Best S+P is not armed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P er ekki virkjað.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1668"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this to start recording calibration data.&lt;br/&gt;While measuring calibration correction is disabled.&lt;br/&gt;When not checked you can view the calibration results.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hakaðu við þetta til að hefja skráningu kvörðunargagna.&lt;br/&gt;Meðan mælt er er kvörðunarleiðrétting óvirk.&lt;br/&gt;Þegar ekki er hakað geturðu skoðað niðurstöður kvörðunar.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1671"/>
         <source>Check this to start recording calibration data.
 While measuring calibration correction is disabled.
 When not checked you can view the calibration results.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hakaðu við þetta til að hefja skráningu kvörðunargagna.
+Meðan mælt er er kvörðunarleiðrétting óvirk.
+Þegar ekki er hakað geturðu skoðað niðurstöður kvörðunar.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1676"/>
         <source>Measure</source>
-        <translation type="unfinished"></translation>
+        <translation>Mæla</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1683"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Calibration skips reference frequencies outside the range that the rig reports.&lt;br/&gt;Check this if your radio can tune outside that range, for example an SDR that uses another radio&apos;s model.&lt;br/&gt;Checking or clearing it restarts calibration at the first usable reference.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kvörðun sleppir viðmiðunartíðnum utan þess sviðs sem talstöðin gefur upp.&lt;br/&gt;Hakaðu við þetta ef talstöðin þín getur stillt utan þess sviðs, til dæmis SDR sem notar líkan annarrar talstöðvar.&lt;br/&gt;Ef hakað er við eða hakið tekið af hefst kvörðun aftur við fyrstu nothæfu viðmiðun.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1686"/>
@@ -6523,27 +6563,27 @@ When not checked you can view the calibration results.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1700"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to use short-format messages.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hakaðu til að nota stutt skilaboð.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1703"/>
         <source>Check to use short-format messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hakaðu til að nota stutt skilaboð.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1706"/>
         <source>Sh</source>
-        <translation type="unfinished"></translation>
+        <translation>Sh</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1713"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to enable JT9 fast modes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hakaðu til að virkja hraða JT9 hami&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1716"/>
         <source>Check to enable JT9 fast modes</source>
-        <translation type="unfinished"></translation>
+        <translation>Hakaðu til að virkja hraða JT9 hami</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1719"/>
@@ -6554,49 +6594,49 @@ When not checked you can view the calibration results.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1726"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to enable automatic sequencing of Tx messages based on received messages.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hakaðu til að virkja sjálfvirka röðun Tx skilaboða út frá mótteknum skilaboðum.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1729"/>
         <source>Check to enable automatic sequencing of Tx messages based on received messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hakaðu til að virkja sjálfvirka röðun Tx skilaboða út frá mótteknum skilaboðum.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1732"/>
         <source>Auto Seq</source>
-        <translation type="unfinished"></translation>
+        <translation>Auto Seq</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1739"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: None&lt;/span&gt; to choose callers manually.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: First&lt;/span&gt; to respond automatically to the first decoded reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max Dist&lt;/span&gt; to respond automatically to the reply yielding most points in the ARRL International Digital Contest, or in general to the most distant station, if its message has a valid grid.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Max dB&lt;/span&gt; to respond automatically to the strongest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;Select &lt;span style=&quot; font-weight:600;&quot;&gt;CQ: Min dB&lt;/span&gt; to respond automatically to the weakest station&apos;s reply to your CQ.&lt;/p&gt;&lt;p&gt;When CQ or QRZ is pending, Enable Tx may be armed before or during a receive period. Only eligible direct callers decoded after it is armed in that period can replace the pending transmission; earlier callers are not retained.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Veldu &lt;span style=" font-weight:600;"&gt;CQ: Ekkert&lt;/span&gt; til að velja kallendur handvirkt.&lt;/p&gt;&lt;p&gt;Veldu &lt;span style=" font-weight:600;"&gt;CQ: Fyrsti&lt;/span&gt; til að svara sjálfkrafa fyrsta afkóðaða svarinu við CQ þínu.&lt;/p&gt;&lt;p&gt;Veldu &lt;span style=" font-weight:600;"&gt;CQ: Mesta fjarl.&lt;/span&gt; til að svara sjálfkrafa því svari sem gefur flest stig í ARRL International Digital Contest, eða almennt fjarlægustu stöðinni, ef skilaboð hennar innihalda gildan reit.&lt;/p&gt;&lt;p&gt;Veldu &lt;span style=" font-weight:600;"&gt;CQ: Mest dB&lt;/span&gt; til að svara sjálfkrafa svari sterkustu stöðvarinnar við CQ þínu.&lt;/p&gt;&lt;p&gt;Veldu &lt;span style=" font-weight:600;"&gt;CQ: Minnst dB&lt;/span&gt; til að svara sjálfkrafa svari veikustu stöðvarinnar við CQ þínu.&lt;/p&gt;&lt;p&gt;Þegar CQ eða QRZ bíður má virkja Leyfa TX fyrir eða á móttökutímabili. Aðeins gjaldgengir beinir kallendur sem afkóðaðir eru eftir að það er virkjað á því tímabili geta komið í stað sendingarinnar sem bíður; fyrri kallendum er ekki haldið.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1758"/>
         <source>Check to generate &quot;@1250  (SEND MSGS)&quot; in Tx6.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hakaðu til að búa til "@1250  (SEND MSGS)" í Tx6.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1761"/>
         <source>Tx6</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1775"/>
         <location filename="../widgets/mainwindow.ui" line="1778"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to Tx in even-numbered minutes or sequences, starting at 0; uncheck for odd sequences. Right-click to toggle the checkbox enabled/disabled. Fox and Hound modes lock the required sequence.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hakaðu til að senda á sléttum mínútum eða tímabilum, frá 0; taktu hakið af fyrir oddatölutímabil. Hægrismelltu til að virkja/afvirkja gátreitinn. Fox og Hound hamir læsa nauðsynlegu tímabili.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1781"/>
         <source>Tx even/1st</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx jafnt/1.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1788"/>
         <location filename="../widgets/mainwindow.ui" line="3803"/>
         <source>Audio Tx frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx hljóðtíðni</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1794"/>
@@ -6608,7 +6648,7 @@ When not checked you can view the calibration results.</source>
         <location filename="../widgets/mainwindow.ui" line="4439"/>
         <location filename="../widgets/mainwindow.ui" line="4750"/>
         <source>  Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>  Hz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1797"/>
@@ -6616,7 +6656,7 @@ When not checked you can view the calibration results.</source>
         <location filename="../widgets/mainwindow.ui" line="4395"/>
         <location filename="../widgets/mainwindow.cpp" line="2713"/>
         <source>Tx  </source>
-        <translation type="unfinished"></translation>
+        <translation>Tx  </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1833"/>
@@ -6624,19 +6664,19 @@ When not checked you can view the calibration results.</source>
         <location filename="../widgets/mainwindow.ui" line="3874"/>
         <location filename="../widgets/mainwindow.ui" line="3877"/>
         <source>Set Tx frequency to Rx Frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Stilla Tx tíðni á Rx tíðni</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1839"/>
         <location filename="../widgets/mainwindow.ui" line="3880"/>
         <source>▲</source>
-        <translation type="unfinished"></translation>
+        <translation>▲</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1852"/>
         <location filename="../widgets/mainwindow.ui" line="3834"/>
         <source>Frequency tolerance (Hz)</source>
-        <translation type="unfinished"></translation>
+        <translation>Tíðnivik (Hz)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1858"/>
@@ -6644,7 +6684,7 @@ When not checked you can view the calibration results.</source>
         <location filename="../widgets/mainwindow.ui" line="4442"/>
         <location filename="../widgets/mainwindow.cpp" line="2715"/>
         <source>F Tol  </source>
-        <translation type="unfinished"></translation>
+        <translation>F vik  </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1892"/>
@@ -6652,19 +6692,19 @@ When not checked you can view the calibration results.</source>
         <location filename="../widgets/mainwindow.ui" line="3936"/>
         <location filename="../widgets/mainwindow.ui" line="3939"/>
         <source>Set Rx frequency to Tx Frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Stilla Rx tíðni á Tx tíðni</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1898"/>
         <location filename="../widgets/mainwindow.ui" line="3942"/>
         <source>▼</source>
-        <translation type="unfinished"></translation>
+        <translation>▼</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1907"/>
         <location filename="../widgets/mainwindow.ui" line="3893"/>
         <source>Audio Rx frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Rx hljóðtíðni</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1916"/>
@@ -6672,178 +6712,178 @@ When not checked you can view the calibration results.</source>
         <location filename="../widgets/mainwindow.ui" line="4417"/>
         <location filename="../widgets/mainwindow.cpp" line="2717"/>
         <source>Rx  </source>
-        <translation type="unfinished"></translation>
+        <translation>Rx  </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1932"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Signal report: Signal-to-noise ratio in 2500 Hz reference bandwidth (dB).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Merkjaskýrsla: hlutfall merkis og suðs í 2500 Hz viðmiðunarbandbreidd (dB).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1935"/>
         <source>Signal report: Signal-to-noise ratio in 2500 Hz reference bandwidth (dB).</source>
-        <translation type="unfinished"></translation>
+        <translation>Merkjaskýrsla: hlutfall merkis og suðs í 2500 Hz viðmiðunarbandvídd (dB).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1941"/>
         <location filename="../widgets/mainwindow.cpp" line="2719"/>
         <source> Report </source>
-        <translation type="unfinished"></translation>
+        <translation> Skýrsla </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1957"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tx/Rx or Frequency calibration sequence length&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Lengd Tx/Rx tímabils eða tíðnikvörðunarlotu&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1960"/>
         <source>Tx/Rx or Frequency calibration sequence length</source>
-        <translation type="unfinished"></translation>
+        <translation>Lengd Tx/Rx eða tíðnikvörðunarraðar</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1966"/>
         <location filename="../widgets/mainwindow.ui" line="4496"/>
         <source>  s</source>
-        <translation type="unfinished"></translation>
+        <translation>  s</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1969"/>
         <location filename="../widgets/mainwindow.ui" line="4499"/>
         <location filename="../widgets/mainwindow.cpp" line="2721"/>
         <source>T/R  </source>
-        <translation type="unfinished"></translation>
+        <translation>T/R  </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2013"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 15 s and Submode C.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Skipta í T/R 15 s og undirham C.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2016"/>
         <source>15C</source>
-        <translation type="unfinished"></translation>
+        <translation>15C</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2029"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 15 s and Submode A.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Skipta í T/R 15 s og undirham A.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2032"/>
         <source>15A</source>
-        <translation type="unfinished"></translation>
+        <translation>15A</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2045"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 30 s and Submode B.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Skipta í T/R 30 s og undirham B.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2048"/>
         <source>30B</source>
-        <translation type="unfinished"></translation>
+        <translation>30B</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2061"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 60 s and Submode C.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Skipta í T/R 60 s og undirham C.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2064"/>
         <source>60C</source>
-        <translation type="unfinished"></translation>
+        <translation>60C</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2077"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 60 s and Submode D.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Skipta í T/R 60 s og undirham D.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2080"/>
         <source>60D</source>
-        <translation type="unfinished"></translation>
+        <translation>60D</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2093"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 60 s and Submode E.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Skipta í T/R 60 s og undirham E.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2096"/>
         <source>60E</source>
-        <translation type="unfinished"></translation>
+        <translation>60E</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2105"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to keep Tx frequency fixed when double-clicking on decoded text.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hakaðu til að halda Tx tíðni fastri þegar tvísmellt er á afkóðaðan texta.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2108"/>
         <source>Check to keep Tx frequency fixed when double-clicking on decoded text.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hakaðu til að halda Tx tíðni fastri þegar tvísmellt er á afkóðaðan texta.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2111"/>
         <source>Hold Tx Freq</source>
-        <translation type="unfinished"></translation>
+        <translation>Halda Tx tíðni</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2140"/>
         <source>Tx# </source>
-        <translation type="unfinished"></translation>
+        <translation>Tx# </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2172"/>
         <source>F Low   </source>
-        <translation type="unfinished"></translation>
+        <translation>F lágt   </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2197"/>
         <source>F High </source>
-        <translation type="unfinished"></translation>
+        <translation>F hátt </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2220"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Submode determines tone spacing; A is narrowest.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Undirhamur ákvarðar tónabil; A er þrengstur.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2223"/>
         <source>Submode determines tone spacing; A is narrowest.</source>
-        <translation type="unfinished"></translation>
+        <translation>Undirhamur ákvarðar tónabil; A er þrengst.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2229"/>
         <location filename="../widgets/mainwindow.cpp" line="2723"/>
         <source>Submode </source>
-        <translation type="unfinished"></translation>
+        <translation>Undirhamur </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2242"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Synchronizing threshold.  Lower numbers accept weaker sync signals.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Samstillingarþröskuldur.  Lægri tölur samþykkja veikari samstillingarmerki.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2245"/>
         <source>Synchronizing threshold. Lower numbers accept weaker sync signals.</source>
-        <translation type="unfinished"></translation>
+        <translation>Þröskuldur samstillingar. Lægri tölur samþykkja veikari samstillingarmerki.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2251"/>
         <source>Sync   </source>
-        <translation type="unfinished"></translation>
+        <translation>Samst.   </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2267"/>
         <source>Maximum drift rate in units of symbol rate per transmission.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hámarkshraði reks í einingum táknhraða á hverja sendingu.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2273"/>
         <location filename="../widgets/mainwindow.cpp" line="2725"/>
         <source>Max Drift  </source>
-        <translation type="unfinished"></translation>
+        <translation>Hámarksrek  </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2319"/>
@@ -6858,72 +6898,75 @@ When not checked you can view the calibration results.</source>
         <location filename="../widgets/mainwindow.ui" line="2591"/>
         <location filename="../widgets/mainwindow.cpp" line="11001"/>
         <source>Send this message in next Tx interval</source>
-        <translation type="unfinished"></translation>
+        <translation>Senda þessi skilaboð í næsta Tx bili</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2342"/>
         <source>Ctrl+6</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2352"/>
         <source>Queue up the next Tx message</source>
-        <translation type="unfinished"></translation>
+        <translation>Setja næstu Tx skilaboð í biðröð</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2355"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10308"/>
         <source>Next</source>
-        <translation type="unfinished"></translation>
+        <translation>Næsta</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2375"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send this message in next Tx interval&lt;/p&gt;&lt;p&gt;Double-click to toggle between RRR and RR73 messages in Tx4 when supported by the current mode&lt;/p&gt;&lt;p&gt;RR73 messages should only be used when you are reasonably confident that no message repetitions will be required&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Senda þessi skilaboð í næsta Tx bili&lt;/p&gt;&lt;p&gt;Tvísmelltu til að skipta á milli RRR og RR73 skilaboða í Tx4 þegar núverandi hamur styður það&lt;/p&gt;&lt;p&gt;RR73 skilaboð ætti aðeins að nota þegar þú ert nokkuð viss um að ekki þurfi að endurtaka skilaboð&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2378"/>
         <source>Send this message in next Tx interval
 Double-click to toggle between RRR and RR73 messages in Tx4 when supported by the current mode
 RR73 messages should only be used when you are reasonably confident that no message repetitions will be required</source>
-        <translation type="unfinished"></translation>
+        <translation>Senda þessi skilaboð í næsta Tx bili
+Tvísmelltu til að skipta milli RRR og RR73 skilaboða í Tx4 þegar núverandi hamur styður það
+RR73 skilaboð ætti aðeins að nota þegar þú ert nokkuð viss um að ekki þurfi að endurtaka skilaboð</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2389"/>
         <source>Ctrl+4</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2396"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send this message in next Tx interval&lt;/p&gt;&lt;p&gt;Double click to toggle the use of the Tx1 message to start a QSO with a station (not allowed for type 1 compound call holders)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Senda þessi skilaboð í næsta Tx bili&lt;/p&gt;&lt;p&gt;Tvísmelltu til að kveikja/slökkva á notkun Tx1 skilaboðanna til að hefja QSO við stöð (ekki leyft fyrir handhafa samsettra kallmerkja af gerð 1)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2399"/>
         <source>Send this message in next Tx interval
 Double click to toggle the use of the Tx1 message to start a QSO with a station (not allowed for type 1 compound call holders)</source>
-        <translation type="unfinished"></translation>
+        <translation>Senda þessi skilaboð í næsta Tx bili
+Tvísmelltu til að kveikja/slökkva á notkun Tx1 skilaboða til að hefja QSO við stöð (ekki leyft fyrir handhafa samsettra kallmerkja af gerð 1)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2409"/>
         <source>Ctrl+1</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2429"/>
         <location filename="../widgets/mainwindow.ui" line="2432"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to this Tx message NOW&lt;/p&gt;&lt;p&gt;Double-click to reset to the standard 73 message&lt;/p&gt;&lt;p&gt;Right-click to retain Tx5 free text&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Skipta í þessi Tx skilaboð NÚNA&lt;/p&gt;&lt;p&gt;Tvísmelltu til að endurstilla á stöðluðu 73 skilaboðin&lt;/p&gt;&lt;p&gt;Hægrismelltu til að halda frjálsum texta Tx5&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2435"/>
         <source>Tx &amp;5</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx &amp;5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2438"/>
         <source>Alt+5</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2445"/>
@@ -6932,105 +6975,108 @@ Double click to toggle the use of the Tx1 message to start a QSO with a station 
         <location filename="../widgets/mainwindow.ui" line="2578"/>
         <location filename="../widgets/mainwindow.cpp" line="11000"/>
         <source>Switch to this Tx message NOW</source>
-        <translation type="unfinished"></translation>
+        <translation>Skipta yfir í þessi Tx skilaboð NÚNA</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2448"/>
         <source>Tx &amp;2</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx &amp;2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2451"/>
         <source>Alt+2</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2471"/>
         <source>Now</source>
-        <translation type="unfinished"></translation>
+        <translation>Núna</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2490"/>
         <source>Ctrl+2</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2517"/>
         <source>Generate standard messages for minimal QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>Búa til stöðluð skilaboð fyrir lágmarks QSO</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2520"/>
         <source>Generate Std Msgs</source>
-        <translation type="unfinished"></translation>
+        <translation>Búa til stöðluð skilaboð</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2530"/>
         <source>Tx &amp;3</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx &amp;3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2533"/>
         <source>Alt+3</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2540"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to this Tx message NOW&lt;/p&gt;&lt;p&gt;Double-click to toggle between RRR and RR73 messages in Tx4 when supported by the current mode&lt;/p&gt;&lt;p&gt;RR73 messages should only be used when you are reasonably confident that no message repetitions will be required&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Skipta í þessi Tx skilaboð NÚNA&lt;/p&gt;&lt;p&gt;Tvísmelltu til að skipta á milli RRR og RR73 skilaboða í Tx4 þegar núverandi hamur styður það&lt;/p&gt;&lt;p&gt;RR73 skilaboð ætti aðeins að nota þegar þú ert nokkuð viss um að ekki þurfi að endurtaka skilaboð&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2543"/>
         <source>Switch to this Tx message NOW
 Double-click to toggle between RRR and RR73 messages in Tx4 when supported by the current mode
 RR73 messages should only be used when you are reasonably confident that no message repetitions will be required</source>
-        <translation type="unfinished"></translation>
+        <translation>Skipta yfir í þessi Tx skilaboð NÚNA
+Tvísmelltu til að skipta milli RRR og RR73 skilaboða í Tx4 þegar núverandi hamur styður það
+RR73 skilaboð ætti aðeins að nota þegar þú ert nokkuð viss um að ekki þurfi að endurtaka skilaboð</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2548"/>
         <source>Tx &amp;4</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx &amp;4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2551"/>
         <source>Alt+4</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2558"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to this Tx message NOW&lt;/p&gt;&lt;p&gt;Double click to toggle the use of the Tx1 message to start a QSO with a station (not allowed for type 1 compound call holders)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Skipta í þessi Tx skilaboð NÚNA&lt;/p&gt;&lt;p&gt;Tvísmelltu til að kveikja/slökkva á notkun Tx1 skilaboðanna til að hefja QSO við stöð (ekki leyft fyrir handhafa samsettra kallmerkja af gerð 1)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2561"/>
         <source>Switch to this Tx message NOW
 Double click to toggle the use of the Tx1 message to start a QSO with a station (not allowed for type 1 compound call holders)</source>
-        <translation type="unfinished"></translation>
+        <translation>Skipta yfir í þessi Tx skilaboð NÚNA
+Tvísmelltu til að kveikja/slökkva á notkun Tx1 skilaboða til að hefja QSO við stöð (ekki leyft fyrir handhafa samsettra kallmerkja af gerð 1)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2568"/>
         <source>Tx &amp;1</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx &amp;1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2571"/>
         <source>Alt+1</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2581"/>
         <source>Tx &amp;6</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx &amp;6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2584"/>
         <source>Alt+6</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2600"/>
         <source>Ctrl+3</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2607"/>
@@ -7038,153 +7084,157 @@ Double click to toggle the use of the Tx1 message to start a QSO with a station 
 or select a predefined macro from the dropdown list.
 Press ENTER to add the current text to the predefined
 list. The list can be maintained in Settings (F2).</source>
-        <translation type="unfinished"></translation>
+        <translation>Sláðu inn skilaboð með frjálsum texta (í mesta lagi 13 stafir)
+eða veldu fyrirfram skilgreindan fjölva úr fellilistanum.
+Ýttu á ENTER til að bæta núverandi texta við fyrirfram skilgreinda
+listann. Listanum má viðhalda í Stillingum (F2).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2623"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send this message in next Tx interval&lt;/p&gt;&lt;p&gt;Double-click to reset to the standard 73 message&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Senda þessi skilaboð í næsta Tx bili&lt;/p&gt;&lt;p&gt;Tvísmelltu til að endurstilla á stöðluðu 73 skilaboðin&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2626"/>
         <source>Send this message in next Tx interval
 Double-click to reset to the standard 73 message</source>
-        <translation type="unfinished"></translation>
+        <translation>Senda þessi skilaboð í næsta Tx bili
+Tvísmelltu til að endurstilla í stöðluðu 73 skilaboðin</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2636"/>
         <source>Ctrl+5</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2675"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Transmit free text message at the next opportunity.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Senda skilaboð með frjálsum texta við næsta tækifæri.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2678"/>
         <source>Send msg</source>
-        <translation type="unfinished"></translation>
+        <translation>Senda skb.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2685"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enter a free text message.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sláðu inn skilaboð með frjálsum texta.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2688"/>
         <source>Free Text</source>
-        <translation type="unfinished"></translation>
+        <translation>Frjáls texti</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2695"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select a specific CQ message.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Veldu tiltekin CQ skilaboð.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2795"/>
         <source>Queue</source>
-        <translation type="unfinished"></translation>
+        <translation>Biðröð</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2805"/>
         <source>Allow Dupes</source>
-        <translation type="unfinished"></translation>
+        <translation>Leyfa tvítekningar</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2812"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Clear all queues.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hreinsa allar biðraðir.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2815"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3379"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11632"/>
         <source>Reset</source>
-        <translation type="unfinished"></translation>
+        <translation>Endurstilla</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2834"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maximum number of callsigns to be displayed in the queue.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hámarksfjöldi kallmerkja sem birtast í biðröðinni.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2837"/>
         <source>N List     </source>
-        <translation type="unfinished"></translation>
+        <translation>N listi     </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2865"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select a desired sort order for callsigns in the queue.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Veldu æskilega röðun kallmerkja í biðröðinni.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2868"/>
         <location filename="../widgets/mainwindow.ui" line="2875"/>
         <location filename="../widgets/mainwindow.cpp" line="1893"/>
         <source>Random</source>
-        <translation type="unfinished"></translation>
+        <translation>Handahófskennt</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2880"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15819"/>
         <source>Call</source>
-        <translation type="unfinished"></translation>
+        <translation>Kalla</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2885"/>
         <source>Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Reitur</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2890"/>
         <source>S/N (dB)</source>
-        <translation type="unfinished"></translation>
+        <translation>S/N (dB)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2895"/>
         <source>Distance</source>
-        <translation type="unfinished"></translation>
+        <translation>Fjarlægð</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2900"/>
         <source>Age</source>
-        <translation type="unfinished"></translation>
+        <translation>Aldur</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2905"/>
         <source>Continent</source>
-        <translation type="unfinished"></translation>
+        <translation>Heimsálfa</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2910"/>
         <source>Score</source>
-        <translation type="unfinished"></translation>
+        <translation>Stig</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2918"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Include a CQ message along with other messages.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Taka CQ skilaboð með ásamt öðrum skilaboðum.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2921"/>
         <source>More CQs</source>
-        <translation type="unfinished"></translation>
+        <translation>Fleiri CQ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2928"/>
         <source>In Progress</source>
-        <translation type="unfinished"></translation>
+        <translation>Í gangi</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2950"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maximum number of concurrent streams for Fox transmissions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hámarksfjöldi samtímis strauma fyrir Fox sendingar.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2956"/>
         <source>N Slots    </source>
-        <translation type="unfinished"></translation>
+        <translation>N raufar    </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3032"/>
@@ -7197,301 +7247,301 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3082"/>
         <source>70cm FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>70cm FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3085"/>
         <source>70cm</source>
-        <translation type="unfinished"></translation>
+        <translation>70cm</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3092"/>
         <source>30m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>30m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3095"/>
         <source>30m</source>
-        <translation type="unfinished"></translation>
+        <translation>30m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3111"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle band hopping On/Off. Band hopping occurs every other full minute. Changes to the checkboxes take effect immediately.&lt;br/&gt;Right-click to switch to the next selected band hopping frequency, or to test the default audio device, when band hopping is disabled.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kveikja/slökkva á bandaskiptum. Bandaskipti verða aðra hverja heila mínútu. Breytingar á gátreitunum taka strax gildi.&lt;br/&gt;Hægrismelltu til að skipta yfir á næstu valdu bandaskiptatíðni, eða til að prófa sjálfgefna hljóðtækið, þegar bandaskipti eru óvirk.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3124"/>
         <source>  Band Hopping  </source>
-        <translation type="unfinished"></translation>
+        <translation>  Bandaskipti  </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3134"/>
         <source>12m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>12m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3137"/>
         <source>12m</source>
-        <translation type="unfinished"></translation>
+        <translation>12m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3144"/>
         <source>40m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>40m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3147"/>
         <source>40m</source>
-        <translation type="unfinished"></translation>
+        <translation>40m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3154"/>
         <source>2m MSK144</source>
-        <translation type="unfinished"></translation>
+        <translation>2m MSK144</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3160"/>
         <source>2m MSK</source>
-        <translation type="unfinished"></translation>
+        <translation>2m MSK</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3167"/>
         <source>10m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>10m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3170"/>
         <source>10m</source>
-        <translation type="unfinished"></translation>
+        <translation>10m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3177"/>
         <source>6m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>6m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3180"/>
         <source>6m</source>
-        <translation type="unfinished"></translation>
+        <translation>6m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3187"/>
         <source>60m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>60m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3190"/>
         <source>60m</source>
-        <translation type="unfinished"></translation>
+        <translation>60m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3203"/>
         <source>160m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>160m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3206"/>
         <source>160m</source>
-        <translation type="unfinished"></translation>
+        <translation>160m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3213"/>
         <source>80m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>80m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3216"/>
         <source>80m</source>
-        <translation type="unfinished"></translation>
+        <translation>80m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3223"/>
         <source>20m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>20m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3226"/>
         <source>20m</source>
-        <translation type="unfinished"></translation>
+        <translation>20m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3233"/>
         <source>17m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>17m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3236"/>
         <source>17m</source>
-        <translation type="unfinished"></translation>
+        <translation>17m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3243"/>
         <source>4m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>4m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3246"/>
         <source>4m</source>
-        <translation type="unfinished"></translation>
+        <translation>4m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3253"/>
         <source>15m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>15m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3256"/>
         <source>15m</source>
-        <translation type="unfinished"></translation>
+        <translation>15m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3263"/>
         <source>2m FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>2m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3266"/>
         <source>2m</source>
-        <translation type="unfinished"></translation>
+        <translation>2m</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3273"/>
         <location filename="../widgets/mainwindow.ui" line="3276"/>
         <source>10m FT4</source>
-        <translation type="unfinished"></translation>
+        <translation>10m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3283"/>
         <location filename="../widgets/mainwindow.ui" line="3286"/>
         <source>12m FT4</source>
-        <translation type="unfinished"></translation>
+        <translation>12m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3293"/>
         <location filename="../widgets/mainwindow.ui" line="3296"/>
         <source>15m FT4</source>
-        <translation type="unfinished"></translation>
+        <translation>15m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3303"/>
         <location filename="../widgets/mainwindow.ui" line="3306"/>
         <source>17m FT4</source>
-        <translation type="unfinished"></translation>
+        <translation>17m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3313"/>
         <location filename="../widgets/mainwindow.ui" line="3316"/>
         <source>20m FT4</source>
-        <translation type="unfinished"></translation>
+        <translation>20m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3323"/>
         <location filename="../widgets/mainwindow.ui" line="3326"/>
         <source>30m FT4</source>
-        <translation type="unfinished"></translation>
+        <translation>30m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3333"/>
         <location filename="../widgets/mainwindow.ui" line="3336"/>
         <source>40m FT4</source>
-        <translation type="unfinished"></translation>
+        <translation>40m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3343"/>
         <location filename="../widgets/mainwindow.ui" line="3346"/>
         <source>80m FT4</source>
-        <translation type="unfinished"></translation>
+        <translation>80m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3373"/>
         <source>FT8 QRG6</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3395"/>
         <source>FT8 QRG1</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3411"/>
         <source>FT8 QRG2</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3421"/>
         <source>FT8 QRG7</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG7</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3449"/>
         <source>FT8 QRG8 in kHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG8 í kHz.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3474"/>
         <source>FT8 QRG5</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3490"/>
         <source>FT8 QRG3</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3506"/>
         <source>FT8 QRG4</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3522"/>
         <source>FT8 QRG8</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3550"/>
         <source>FT8 QRG7 in kHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG7 í kHz.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3584"/>
         <source>FT8 QRG6 in kHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG6 í kHz.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3618"/>
         <source>FT8 QRG5 in kHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG5 í kHz.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3652"/>
         <source>FT8 QRG4 in kHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG4 í kHz.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3686"/>
         <source>FT8 QRG3 in kHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG3 í kHz.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3720"/>
         <source>FT8 QRG2 in kHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG2 í kHz.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3754"/>
         <source>FT8 QRG1 in kHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 QRG1 í kHz.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3952"/>
         <source>GroupBox</source>
-        <translation type="unfinished"></translation>
+        <translation>GroupBox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3960"/>
         <location filename="../widgets/mainwindow.ui" line="5946"/>
         <source>Shift+F1</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3967"/>
@@ -7516,7 +7566,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3995"/>
         <source>Shift+F6</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4002"/>
@@ -7531,82 +7581,82 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4016"/>
         <source>CQ</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4019"/>
         <source>F1</source>
-        <translation type="unfinished"></translation>
+        <translation>F1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4026"/>
         <source>HisCall Exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>HisCall skipti</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4029"/>
         <source>F2</source>
-        <translation type="unfinished"></translation>
+        <translation>F2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4036"/>
         <source>TU CQ</source>
-        <translation type="unfinished"></translation>
+        <translation>TU CQ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4039"/>
         <source>F3</source>
-        <translation type="unfinished"></translation>
+        <translation>F3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4046"/>
         <source>MyCall</source>
-        <translation type="unfinished"></translation>
+        <translation>MyCall</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4049"/>
         <source>F4</source>
-        <translation type="unfinished"></translation>
+        <translation>F4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4056"/>
         <source>HisCall</source>
-        <translation type="unfinished"></translation>
+        <translation>HisCall</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4059"/>
         <source>F5</source>
-        <translation type="unfinished"></translation>
+        <translation>F5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4066"/>
         <source>Now QueuedCall Exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>Núna QueuedCall Exchange</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4069"/>
         <source>F6</source>
-        <translation type="unfinished"></translation>
+        <translation>F6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4076"/>
         <source>HisCall AGN ?</source>
-        <translation type="unfinished"></translation>
+        <translation>HisCall AGN ?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4079"/>
         <source>F7</source>
-        <translation type="unfinished"></translation>
+        <translation>F7</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4086"/>
         <source>Exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>Skipti</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4089"/>
         <source>F8</source>
-        <translation type="unfinished"></translation>
+        <translation>F8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4103"/>
@@ -7631,7 +7681,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4149"/>
         <source>Enter sends, as chosen for the macro set in Edit macros. Run: CQ, then call + exchange, then TU and log. S&amp;P: my call, then exchange, then TU and log. Chat: like Send message, sending the Tx box with PTT off or ending the over with PTT on.</source>
-        <translation type="unfinished"></translation>
+        <translation>Enter sendir, eins og valið er fyrir fjölvasettið í Breyta fjölvum. Run: CQ, síðan kallmerki + skipti, síðan TU og skráning. S&amp;P: mitt kallmerki, síðan skipti, síðan TU og skráning. Spjall: eins og Senda skilaboð, sendir Tx reitinn með PTT slökkt eða lýkur sendingunni með PTT á.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4152"/>
@@ -7641,23 +7691,23 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4190"/>
         <source>Serial number of QSO for contest exchange.</source>
-        <translation type="unfinished"></translation>
+        <translation>Raðnúmer QSO fyrir keppnisskipti.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4214"/>
         <source>Transmit state. Rx: receiving. Tx: sending text. Diddle: PTT on, nothing to send. Tx → Rx: finishing what is queued, then back to receive. F9 turns PTT on and off; Esc stops immediately and clears the message.</source>
-        <translation type="unfinished"></translation>
+        <translation>Sendistaða. Rx: móttaka. Tx: sendir texta. Diddle: PTT á, ekkert að senda. Tx → Rx: lýkur því sem er í biðröð, síðan aftur í móttöku. F9 kveikir og slekkur á PTT; Esc stöðvar strax og hreinsar skilaboðin.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4227"/>
         <source>Send and clear the message. Press Enter in the field.</source>
-        <translation type="unfinished"></translation>
+        <translation>Senda og hreinsa skilaboðin. Ýttu á Enter í reitnum.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4230"/>
         <location filename="../widgets/mainwindow_jtty.cpp" line="871"/>
         <source>Send message</source>
-        <translation type="unfinished"></translation>
+        <translation>Senda skilaboð</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4240"/>
@@ -7667,92 +7717,92 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4261"/>
         <source>Call next </source>
-        <translation type="unfinished"></translation>
+        <translation>Kalla næst </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4280"/>
         <source>Ctrl+K sends now (one-shot). Alt+J starts a live session that keeps sending as you type, until Alt+K signs off. Ctrl+Shift+K clears the box. Ctrl+H inserts a chat opener.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+K sendir núna (einu sinni). Alt+J hefur lifandi lotu sem heldur áfram að senda meðan þú skrifar, þar til Alt+K lýkur. Ctrl+Shift+K hreinsar reitinn. Ctrl+H setur inn upphafskveðju spjalls.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4287"/>
         <source>Serial Number </source>
-        <translation type="unfinished"></translation>
+        <translation>Raðnúmer </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4303"/>
         <source>Callsign to be worked next, sent by %Q. Ctrl+double-click a callsign in a decode pane to fill it. A macro with both %Q and %L (Run F6, TU NOW) logs the current QSO and makes this the new call.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kallmerki sem á að vinna næst, sent með %Q. Ctrl+tvísmelltu á kallmerki í afkóðunarglugga til að fylla það inn. Fjölvi með bæði %Q og %L (Run F6, TU NOW) skráir núverandi QSO og gerir þetta að nýja kallmerkinu.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4468"/>
         <source>Percentage of minute sequences devoted to transmitting.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hlutfall mínútulota sem varið er í sendingu.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4483"/>
         <source>Tx Pct </source>
-        <translation type="unfinished"></translation>
+        <translation>Tx hlutf. </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4512"/>
         <source>Band Hopping</source>
-        <translation type="unfinished"></translation>
+        <translation>Bandaskipti</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4521"/>
         <source>Choose bands and times of day for band-hopping.</source>
-        <translation type="unfinished"></translation>
+        <translation>Veldu bönd og tíma dags fyrir bandaskipti.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4524"/>
         <source>Schedule ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Tímaáætlun ...</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4542"/>
         <source>Upload decoded messages to WSPRnet.org.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hlaða upp afkóðuðum skilaboðum á WSPRnet.org.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4551"/>
         <source>Upload spots</source>
-        <translation type="unfinished"></translation>
+        <translation>Hlaða upp tilkynningum</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4560"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;6 digit locators cause 2 different messages to be sent, the second contains the full locator but only a hashed callsign, other stations must have decoded the first once before they can decode your call in the second. Check this option to only send 4 digit locators if it will avoid the two message protocol.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;6 stafa reitir valda því að 2 mismunandi skilaboð eru send; hin seinni innihalda allan reitinn en aðeins hakkað kallmerki, og aðrar stöðvar verða að hafa afkóðað hin fyrri einu sinni áður en þær geta afkóðað kallmerkið þitt í þeim seinni. Hakaðu við þennan valkost til að senda aðeins 4 stafa reiti ef það kemur í veg fyrir tveggja skilaboða samskiptin.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4563"/>
         <source>6 digit locators cause 2 different messages to be sent, the second contains the full locator but only a hashed callsign, other stations must have decoded the first once before they can decode your call in the second. Check this option to only send 4 digit locators if it will avoid the two message protocol.</source>
-        <translation type="unfinished"></translation>
+        <translation>6 stafa reitir valda því að 2 mismunandi skilaboð eru send; hin seinni innihalda allan reitinn en aðeins hakkað kallmerki, og aðrar stöðvar verða að hafa afkóðað hin fyrri einu sinni áður en þær geta afkóðað kallmerkið þitt í þeim seinni. Hakaðu við þennan valkost til að senda aðeins 4 stafa reiti ef það kemur í veg fyrir tveggja skilaboða samskiptin.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4566"/>
         <source>Prefer Type 1 messages</source>
-        <translation type="unfinished"></translation>
+        <translation>Kjósa skilaboð af gerð 1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4576"/>
         <source>No own call decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>Engar afkóðanir með eigin kallmerki</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4585"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Transmit during the next sequence.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Senda á næsta tímabili.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4599"/>
         <source>Tx Next</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx næst</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4626"/>
         <source>Set Tx power in dBm (dB above 1 mW) as part of your WSPR message.</source>
-        <translation type="unfinished"></translation>
+        <translation>Stilla Tx afl í dBm (dB yfir 1 mW) sem hluta af WSPR skilaboðunum þínum.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4725"/>
@@ -7773,53 +7823,53 @@ Double-click to reset to the standard 73 message</source>
         <location filename="../widgets/mainwindow_jtty.cpp" line="90"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10579"/>
         <source>Message</source>
-        <translation type="unfinished"></translation>
+        <translation>Skilaboð</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4753"/>
         <source>Spacing  </source>
-        <translation type="unfinished"></translation>
+        <translation>Bil  </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4772"/>
         <source>Fixed Tone</source>
-        <translation type="unfinished"></translation>
+        <translation>Fastur tónn</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4791"/>
         <source>K1JT</source>
-        <translation type="unfinished"></translation>
+        <translation>K1JT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4816"/>
         <source>CW</source>
-        <translation type="unfinished"></translation>
+        <translation>CW</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4869"/>
         <location filename="../widgets/mainwindow.cpp" line="13125"/>
         <source>USB dial frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>USB tíðni</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4881"/>
         <source>14.078 000</source>
-        <translation type="unfinished"></translation>
+        <translation>14.078 000</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4924"/>
         <source>Toggle FT8 hound mode On/Off.&lt;br&gt;Right-click to activate or deactivate SuperFox mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kveikja/slökkva á FT8 hound ham.&lt;br&gt;Hægri smelltu til að virkja eða afvirkja SuperFox ham.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4927"/>
         <source>H</source>
-        <translation type="unfinished"></translation>
+        <translation>H</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4952"/>
         <source>Switch to FT8 mode.&lt;br&gt;Right-click to toggle last used contest mode On/Off.</source>
-        <translation type="unfinished"></translation>
+        <translation>Skipta yfir í FT8 ham.&lt;br&gt;Hægri smelltu til að kveikja/slökkva á síðast notaða keppnisham.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4955"/>
@@ -7830,7 +7880,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4974"/>
         <source>Switch to FT4 mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Skipta yfir í FT4 ham</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4977"/>
@@ -7841,17 +7891,17 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4999"/>
         <source>Switch to MSK144 mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Skipta yfir í MSK144 ham</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5002"/>
         <source>MSK</source>
-        <translation type="unfinished"></translation>
+        <translation>MSK</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5024"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to Q65 mode.&lt;br&gt; Ctrl+right-click to switch to Q65 Pileup mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Skipta í Q65 ham.&lt;br&gt; Ctrl+hægrismellur til að skipta í Q65 Pileup ham.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5027"/>
@@ -7862,7 +7912,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5049"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to JT65 mode. &lt;br&gt;Right-click to switch to JT9 mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Skipta í JT65 ham. &lt;br&gt;Hægrismelltu til að skipta í JT9 ham.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5052"/>
@@ -7873,7 +7923,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5065"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to Echo mode&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Skipta í Echo ham&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5068"/>
@@ -7884,57 +7934,57 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5102"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt; 2015 Jun 17 &lt;/p&gt;&lt;p align=&quot;center&quot;&gt; 01:23:45 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align="center"&gt; 2015 Jun 17 &lt;/p&gt;&lt;p align="center"&gt; 01:23:45 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5147"/>
         <source>CQ messages only.</source>
-        <translation type="unfinished"></translation>
+        <translation>Aðeins CQ skilaboð.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5150"/>
         <source>CQ only</source>
-        <translation type="unfinished"></translation>
+        <translation>Aðeins CQ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5157"/>
         <source>Bypass Filters toggled via Settings or the Filters menu.</source>
-        <translation type="unfinished"></translation>
+        <translation>Sniðganga síur kveikt/slökkt í Stillingum eða í Síur valmyndinni.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5160"/>
         <source>BP</source>
-        <translation type="unfinished"></translation>
+        <translation>BP</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5205"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select operating band or enter frequency in MHz or enter kHz increment followed by k.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Veldu band eða sláðu inn tíðni í MHz eða sláðu inn kHz skref og síðan k.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5208"/>
         <source>Frequency entry</source>
-        <translation type="unfinished"></translation>
+        <translation>Innsláttur tíðni</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5211"/>
         <source>Select operating band or enter frequency in MHz or enter kHz increment followed by k.</source>
-        <translation type="unfinished"></translation>
+        <translation>Veldu notkunarband eða sláðu inn tíðni í MHz eða sláðu inn kHz skref og síðan k.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5233"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Orange or red indicates that rig control needs recovery. Click to retry rig control and restore the requested frequency. S implies split mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Appelsínugult eða rautt merkir að stjórnun talstöðvar þarf að endurheimta. Smelltu til að reyna stjórnun talstöðvar aftur og endurheimta umbeðna tíðni. S merkir split ham.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5236"/>
         <source>Orange or red indicates that rig control needs recovery. Click to retry rig control and restore the requested frequency. S implies split mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>Appelsínugult eða rautt merkir að stýring talstöðvar þarf að endurheimta. Smelltu til að reyna stýringu talstöðvar aftur og endurheimta umbeðna tíðni. S merkir split-ham.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5265"/>
         <source>?</source>
-        <translation type="unfinished"></translation>
+        <translation>?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5292"/>
@@ -8045,7 +8095,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5582"/>
         <source>Ctrl+O</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+O</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5587"/>
@@ -8055,7 +8105,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5590"/>
         <source>Ctrl+X</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+X</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5595"/>
@@ -8065,7 +8115,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5598"/>
         <source>Alt+X</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+X</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5603"/>
@@ -8211,7 +8261,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5820"/>
         <source>EME Echo mode</source>
-        <translation type="unfinished"></translation>
+        <translation>EME Echo hamur</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5828"/>
@@ -8231,7 +8281,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5841"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Download sample audio files demonstrating the various modes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sækja sýnishorn hljóðskráa sem sýna hina ýmsu hami.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5849"/>
@@ -8337,7 +8387,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5987"/>
         <source>Cabrillo log for the ARRL EME contest from the ADIF log (or several logs, merged): the QSOs on the chosen days, with both grid squares on every line</source>
-        <translation type="unfinished"></translation>
+        <translation>Cabrillo log fyrir ARRL EME keppnina úr ADIF logginu (eða mörgum loggum, sameinuðum): QSO á völdum dögum, með báðum reitum í hverri línu</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5992"/>
@@ -8372,7 +8422,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6045"/>
         <source>Hide lower panel controls to maximize deocde windows</source>
-        <translation type="unfinished"></translation>
+        <translation>Fela stýringar neðri hluta til að stækka afkóðunarglugga</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6050"/>
@@ -8457,7 +8507,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6170"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How to deal with rig control errors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hvernig á að bregðast við villum í stjórnun talstöðvar.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6175"/>
@@ -8732,7 +8782,7 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6718"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hide AP information&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Fela AP-upplýsingar&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="6726"/>
@@ -8797,7 +8847,57 @@ Double-click to reset to the standard 73 message</source>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Z    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Clear hung decoder status&lt;/td&gt;&lt;/tr&gt;
 
 &lt;/table&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;table cellspacing=1&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Esc      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Stöðva Tx, hætta við QSO, hreinsa biðröð næstu kalla&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F1       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Notendahandbók á netinu (Alt: senda Tx6)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Höfundarréttartilkynning&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F1  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Um WSJT-X&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F2       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Opna stillingaglugga (Alt: senda Tx2)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F3       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Sýna flýtilykla (Alt: senda Tx3)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F4       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Hreinsa DX Call, DX Grid, Tx skilaboð 1-4 (Alt: senda Tx4)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+F4   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Loka forritinu&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F5       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Sýna sérstakar músaraðgerðir (Alt: senda Tx5)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F6       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Opna næstu skrá í möppu (Alt: fletta CQ svarham)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F6 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Afkóða allar skrár sem eftir eru í möppu&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F7       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Sýna glugga fyrir meðaltal skeyta&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F11      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Færa Rx tíðni niður um 1 Hz&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F11 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Færa sameiginlega Rx og Tx tíðni niður um 1 Hz&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F11 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Færa Tx tíðni niður um 60 Hz (FT8) eða 90 Hz (FT4)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+F11 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Færa tíðni á skala niður um 1000 Hz&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F12      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Færa Rx tíðni upp um 1 Hz&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F12 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Færa sameiginlega Rx og Tx tíðni upp um 1 Hz&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F12 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Færa Tx tíðni upp um 60 Hz (FT8) eða 90 Hz (FT4)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+F12 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Færa tíðni á skala upp um 1000 Hz&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+1-6  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Setja núverandi sendingu á þetta númer á flipa 1&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctl+1-6  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Setja næstu sendingu á þetta númer á flipa 1&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+A    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Hreinsa virkar stöðvar fyrir QMAP&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+B    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Kveikja/slökkva á "Best S+P" stöðu&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+C    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Fletta CQ svarham&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+D    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Afkóða aftur á QSO tíðni&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+D  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Full afkóðun (báðir gluggar)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+E   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Kveikja á TX jafnt/1.&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+E  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Slökkva á TX jafnt/1.&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+E    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Eyða&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Breyta reit frjáls texta&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+G    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Búa til stöðluð skilaboð&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+H    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Stöðva TX&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+I   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Bæta Dx Call á hunsunarlista&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+L   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Fletta upp kallmerki í gagnagrunni, búa til stöðluð skilaboð&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+M    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Vöktun&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+N    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Kveikja/slökkva á "Leyfa TX"&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+O   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Opna .wav skrá&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+O    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Skipta um stjórnanda&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Q    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Opna "Skrá QSO" gluggann&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+R   &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Stilla Tx4 skilaboð á RRR (ekki í FT4)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+R    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Stilla Tx4 skilaboð á RR73&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+R  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Uppfæra glugga virkra stöðva&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+S    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Stöðva vöktun&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+T    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Kveikja/slökkva á Stilla&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+X       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Opna næstu skrá í möppu&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+x &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Afkóða allar skrár sem eftir eru í möppu&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+Z    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;Hreinsa stöðu frosins afkóðara&lt;/td&gt;&lt;/tr&gt;
+
+&lt;/table&gt;</translation>
     </message>
     <message>
         <location filename="../HelpText.cpp" line="69"/>
@@ -8913,7 +9013,118 @@ Double-click to reset to the standard 73 message</source>
     &lt;/td&gt;
   &lt;/tr&gt;
 &lt;/table&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;table cellpadding=5&gt;
+  &lt;tr&gt;
+    &lt;th align="right"&gt;Smellt á&lt;/th&gt;
+    &lt;th align="left"&gt;Aðgerð&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;Fossafall:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Smelltu&lt;/b&gt; til að stilla Rx tíðni.&lt;br/&gt;
+        &lt;b&gt;Hægrismelltu&lt;/b&gt; til að stilla Tx tíðni.&lt;br/&gt;
+        &lt;b&gt;Tvöfaldur hægrismellur&lt;/b&gt; stillir Rx og Tx tíðni.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;Afkóðaður texti:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Tvísmelltu&lt;/b&gt; til að afrita seinna kallmerkið í Dx Call, reitinn í Dx Grid, breyta Rx&lt;br/&gt;
+        og Tx tíðni í tíðni afkóðaða merkisins og búa til stöðluð skilaboð.&lt;br/&gt;
+        Haltu &lt;b&gt;Alt&lt;/b&gt; niðri til að koma í veg fyrir að Tx sé virkjað við &lt;b&gt;tvísmell&lt;/b&gt;.&lt;br/&gt;
+        Ef hakað er við &lt;b&gt;Halda Tx tíðni&lt;/b&gt; eða fyrsta kallmerkið í skilaboðunum er þitt&lt;br/&gt;
+        eigið kallmerki, breytist Tx tíðni ekki nema &lt;b&gt;Ctrl&lt;/b&gt; sé haldið niðri.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;Tíðni á skala:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Snúðu músarhjólinu&lt;/b&gt; til að breyta kHz gildunum, eða:&lt;br/&gt;
+        &lt;b&gt;Hægrismelltu&lt;/b&gt; til að hækka tíðni um 1 kHz.&lt;br/&gt;
+        &lt;b&gt;Vinstrismelltu&lt;/b&gt; til að lækka tíðni um 1 kHz.&lt;br/&gt;
+        Músarbendillinn verður að vera yfir tíðnivísinum.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;H hnappur:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Smelltu&lt;/b&gt; til að kveikja/slökkva á FT8 Hound ham.&lt;br/&gt;
+        &lt;b&gt;Hægrismelltu&lt;/b&gt; til að virkja eða afvirkja SuperFox ham.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;FT8 hnappur:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Smelltu&lt;/b&gt; til að skipta í FT8 Hound ham.&lt;br/&gt;
+        &lt;b&gt;Hægrismelltu&lt;/b&gt; til að kveikja/slökkva á síðustu notuðu sérstöku starfsemi.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;Q65 hnappur:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Smelltu&lt;/b&gt; til að skipta í Q65 ham.&lt;br/&gt;
+        &lt;b&gt;%1+hægrismellur&lt;/b&gt; skiptir í Q65 Pileup ham.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;JT65 hnappur:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Smelltu&lt;/b&gt; til að skipta í JT65 ham.&lt;br/&gt;
+        &lt;b&gt;Hægrismelltu&lt;/b&gt; til að skipta í JT9 ham.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;Tx5 hnappur:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Hægrismelltu&lt;/b&gt; til að halda frjálsum texta Tx5.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;Tx jafnt/1.:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Hægrismelltu&lt;/b&gt; til að virkja/afvirkja gátreitinn.&lt;br/&gt;
+        Fox og Hound hamir læsa nauðsynlegu tímabili.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;Leyfa TX hnappur:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Smelltu&lt;/b&gt; til að kveikja/slökkva á Auto-Tx ham.&lt;br/&gt;
+        &lt;b&gt;Hægrismelltu&lt;/b&gt; til að kveikja/slökkva á Wait &amp; Pounce eftir að hafa valið&lt;br/&gt;
+        einhvern CQ svarham annan en CQ: Ekkert.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;Eyða hnappur:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Smelltu&lt;/b&gt; til að eyða RX tíðni glugganum.&lt;br/&gt;
+        &lt;b&gt;Tvísmelltu&lt;/b&gt; til að eyða RX tíðni og Virkni á bandi gluggunum.&lt;br/&gt;
+        Ef hakað er við &lt;b&gt;Önnur hegðun Eyða hnappsins&lt;/b&gt;:&lt;br/&gt;
+        &lt;b&gt;Smelltu&lt;/b&gt; til að eyða Virkni á bandi glugganum.&lt;br/&gt;
+        &lt;b&gt;Hægrismelltu&lt;/b&gt; til að eyða RX tíðni glugganum.&lt;br/&gt;
+        &lt;b&gt;Tvísmelltu&lt;/b&gt; til að eyða RX tíðni og Virkni á bandi gluggunum.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;DX Call hnappur:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Smelltu&lt;/b&gt; til að kveikja/slökkva á Wait &amp; Call.&lt;br/&gt;
+        &lt;b&gt;Hægrismelltu&lt;/b&gt; til að hreinsa Dx Call, Dx Grid og stöðluð skilaboð.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;Fletta upp hnappur:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Smelltu&lt;/b&gt; til að leita að kallmerki í gagnagrunni.&lt;br/&gt;
+        &lt;b&gt;Hægrismelltu&lt;/b&gt; til að leita að Dx Call á qrz.com.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;Bæta við hnappur:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Smelltu&lt;/b&gt; til að bæta kallmerki og reit í gagnagrunninn.&lt;br/&gt;
+        &lt;b&gt;Hægrismelltu&lt;/b&gt; til að leita að Dx Call á hamqth.com.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align="right"&gt;Hunsa hnappur:&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Smelltu&lt;/b&gt; til að bæta kallmerki á hunsunarlista.&lt;br/&gt;
+       &lt;b&gt;Hægrismelltu&lt;/b&gt; til að leita að Dx Call á qrzcq.com.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+  &lt;td align="right"&gt;Bandahnappar:&lt;/td&gt;
+  &lt;td&gt;&lt;b&gt;Smelltu&lt;/b&gt; til að skipta um sjálfgefnar tíðnir bands / hams.&lt;br/&gt;
+      &lt;b&gt;Hægrismelltu&lt;/b&gt; til að skipta á FT8 DXpedition tíðnir.
+    &lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</translation>
     </message>
     <message>
         <location filename="../HelpText.cpp" line="185"/>
@@ -8944,22 +9155,48 @@ Double-click to reset to the standard 73 message</source>
  ZL    ZL7   ZL8   ZL9   ZP    ZS    ZS8   KC4   E5   
 
 Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
-        <translation type="unfinished"></translation>
+        <translation>Forskeyti af gerð 1:
+
+ 1A    1S    3A    3B6   3B8   3B9   3C    3C0   3D2   3D2C  3D2R  3DA   3V    3W    3X   
+ 3Y    3YB   3YP   4J    4L    4S    4U1I  4U1U  4W    4X    5A    5B    5H    5N    5R   
+ 5T    5U    5V    5W    5X    5Z    6W    6Y    7O    7P    7Q    7X    8P    8Q    8R   
+ 9A    9G    9H    9J    9K    9L    9M2   9M6   9N    9Q    9U    9V    9X    9Y    A2   
+ A3    A4    A5    A6    A7    A9    AP    BS7   BV    BV9   BY    C2    C3    C5    C6   
+ C9    CE    CE0X  CE0Y  CE0Z  CE9   CM    CN    CP    CT    CT3   CU    CX    CY0   CY9  
+ D2    D4    D6    DL    DU    E3    E4    EA    EA6   EA8   EA9   EI    EK    EL    EP   
+ ER    ES    ET    EU    EX    EY    EZ    F     FG    FH    FJ    FK    FKC   FM    FO   
+ FOA   FOC   FOM   FP    FR    FRG   FRJ   FRT   FT5W  FT5X  FT5Z  FW    FY    M     MD   
+ MI    MJ    MM    MU    MW    H4    H40   HA    HB    HB0   HC    HC8   HH    HI    HK   
+ HK0A  HK0M  HL    HM    HP    HR    HS    HV    HZ    I     IS    IS0   J2    J3    J5   
+ J6    J7    J8    JA    JDM   JDO   JT    JW    JX    JY    K     KG4   KH0   KH1   KH2  
+ KH3   KH4   KH5   KH5K  KH6   KH7   KH8   KH9   KL    KP1   KP2   KP4   KP5   LA    LU   
+ LX    LY    LZ    OA    OD    OE    OH    OH0   OJ0   OK    OM    ON    OX    OY    OZ   
+ P2    P4    PA    PJ2   PJ7   PY    PY0F  PT0S  PY0T  PZ    R1F   R1M   S0    S2    S5   
+ S7    S9    SM    SP    ST    SU    SV    SVA   SV5   SV9   T2    T30   T31   T32   T33  
+ T5    T7    T8    T9    TA    TF    TG    TI    TI9   TJ    TK    TL    TN    TR    TT   
+ TU    TY    TZ    UA    UA2   UA9   UK    UN    UR    V2    V3    V4    V5    V6    V7   
+ V8    VE    VK    VK0H  VK0M  VK9C  VK9L  VK9M  VK9N  VK9W  VK9X  VP2E  VP2M  VP2V  VP5  
+ VP6   VP6D  VP8   VP8G  VP8H  VP8O  VP8S  VP9   VQ9   VR    VU    VU4   VU7   XE    XF4  
+ XT    XU    XW    XX9   XZ    YA    YB    YI    YJ    YK    YL    YN    YO    YS    YU   
+ YV    YV0   Z2    Z3    ZA    ZB    ZC4   ZD7   ZD8   ZD9   ZF    ZK1N  ZK1S  ZK2   ZK3  
+ ZL    ZL7   ZL8   ZL9   ZP    ZS    ZS8   KC4   E5   
+
+Viðskeyti af gerð 1:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
     </message>
     <message>
         <location filename="../widgets/SpecOpLabel.cpp" line="10"/>
         <source>Super Fox</source>
-        <translation type="unfinished"></translation>
+        <translation>Super Fox</translation>
     </message>
     <message>
         <location filename="../widgets/SpecOpLabel.cpp" line="14"/>
         <source>Super Hound</source>
-        <translation type="unfinished"></translation>
+        <translation>Super Hound</translation>
     </message>
     <message>
         <location filename="../widgets/SpecOpLabel.cpp" line="15"/>
         <source>Hound</source>
-        <translation type="unfinished"></translation>
+        <translation>Hound</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="604"/>
@@ -8967,7 +9204,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5451"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5472"/>
         <source>Rig Control Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Villa í stýringu talstöðvar</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="718"/>
@@ -8981,22 +9218,22 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="764"/>
         <source>Ctrl+K sends now (one-shot). Alt+J starts a live session that keeps sending as you type, until Alt+K signs off. Ctrl+Shift+K clears the box. Ctrl+H inserts a chat opener. Ctrl+Up and Ctrl+Down recall earlier overs. Ctrl+= and Ctrl+- change the JTTY font size; Ctrl+0 restores it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+K sendir núna (einu sinni). Alt+J hefur lifandi lotu sem heldur áfram að senda meðan þú skrifar, þar til Alt+K lýkur. Ctrl+Shift+K hreinsar reitinn. Ctrl+H setur inn upphafskveðju spjalls. Ctrl+Upp og Ctrl+Niður kalla fram fyrri sendingar. Ctrl+= og Ctrl+- breyta leturstærð JTTY; Ctrl+0 endurheimtir hana.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="768"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to Q65 mode.&lt;br&gt; Cmd+right-click to switch to Q65 Pileup mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Skipta í Q65 ham.&lt;br&gt; Cmd+hægrismellur til að skipta í Q65 Pileup ham.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="879"/>
         <source>Do you want to reconfigure the radio interface?</source>
-        <translation type="unfinished"></translation>
+        <translation>Viltu endurstilla viðmót talstöðvarinnar?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1055"/>
         <source>Audio lost: the last period arrived late and was not decoded (%1% received). Causes: sound card or USB, PC too busy, or a mode/period change</source>
-        <translation type="unfinished"></translation>
+        <translation>Hljóð tapaðist: síðasta tímabil barst seint og var ekki afkóðað (%1% móttekið). Orsakir: hljóðkort eða USB, tölvan of upptekin, eða breyting á ham/tímabili</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1290"/>
@@ -9011,23 +9248,23 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1383"/>
         <source>Error Loading LotW Users Data</source>
-        <translation type="unfinished"></translation>
+        <translation>Villa við hleðslu gagna um LotW notendur</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1524"/>
         <location filename="../widgets/mainwindow.cpp" line="2885"/>
         <source>Error Writing WAV File</source>
-        <translation type="unfinished"></translation>
+        <translation>Villa við skrif WAV skrár</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1669"/>
         <source>Enumerating audio devices</source>
-        <translation type="unfinished"></translation>
+        <translation>Tel upp hljóðtæki</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1702"/>
         <source>Configurations...</source>
-        <translation type="unfinished"></translation>
+        <translation>Stillingasnið...</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1704"/>
@@ -9081,37 +9318,37 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1852"/>
         <source>CQ: None</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ: Ekkert</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1853"/>
         <source>CQ: First</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ: Fyrsti</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1854"/>
         <source>CQ: Max Dist</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ: Mesta fjarl.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1855"/>
         <source>CQ: Max dB</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ: Mest dB</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1856"/>
         <source>CQ: Min dB</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ: Minnst dB</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1927"/>
         <source>Error removing &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Villa við að fjarlægja "%1"</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1928"/>
         <source>Click OK to retry</source>
-        <translation type="unfinished"></translation>
+        <translation>Smelltu á OK til að reyna aftur</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2165"/>
@@ -9126,7 +9363,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
         <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation type="unfinished"></translation>
+        <translation>Felur kallmerki sem ekki hafa hlaðið upp í LoTW innan stillts dagafjölda (Stillingar › Litir). Stöðvar sem kalla í þig eru alltaf sýnilegar.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2201"/>
@@ -9146,7 +9383,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2205"/>
         <source>FT8/FT4: hides CQ FD/RU/TEST and contest exchanges (RST 5x9, Field Day class). Messages with your callsign always stay visible.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8/FT4: felur CQ FD/RU/TEST og keppnisskipti (RST 5x9, Field Day flokkur). Skilaboð með kallmerkinu þínu eru alltaf sýnileg.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2207"/>
@@ -9181,7 +9418,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2237"/>
         <source>Measures how long each decode takes: if the PC cannot finish in time it lowers sensitivity, cycles or depth by itself, and raises them again when there is headroom. Your settings are not changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Mælir hve langan tíma hver afkóðun tekur: ef tölvan nær ekki að ljúka í tæka tíð lækkar hún sjálf næmni, lotur eða dýpt og hækkar þær aftur þegar svigrúm er til. Stillingum þínum er ekki breytt.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2242"/>
@@ -9201,7 +9438,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2251"/>
         <source>As in JTDX (AGCc): evens out the start and end of the FT8 period when the radio&apos;s AGC lowered them (strong signals, end of your own transmission). Leave it off if the radio&apos;s AGC is off.</source>
-        <translation type="unfinished"></translation>
+        <translation>Eins og í JTDX (AGCc): jafnar upphaf og lok FT8 tímabilsins þegar AGC talstöðvarinnar lækkaði þau (sterk merki, lok eigin sendingar). Hafðu slökkt á þessu ef slökkt er á AGC talstöðvarinnar.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2262"/>
@@ -9211,7 +9448,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2264"/>
         <source>Fewer FT8 candidates per pass, chosen by sync strength and distance from DT 0. On 40 test periods: 40% = 13% less time for 0.2% fewer decodes; 25% = 26% less time for 0.9% fewer.</source>
-        <translation type="unfinished"></translation>
+        <translation>Færri FT8 frambjóðendur í hverri umferð, valdir eftir styrk samstillingar og fjarlægð frá DT 0. Á 40 prófunartímabilum: 40% = 13% minni tími fyrir 0,2% færri afkóðanir; 25% = 26% minni tími fyrir 0,9% færri.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2268"/>
@@ -9231,7 +9468,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2299"/>
         <source>For decoded callsigns that are missing from CALL3.TXT or have only a 4-character locator, asks the public G7VRD API for the 6-character locator (at most 40 per minute, once a day per callsign) and writes it to CALL3.TXT.</source>
-        <translation type="unfinished"></translation>
+        <translation>Fyrir afkóðuð kallmerki sem vantar í CALL3.TXT eða hafa aðeins 4 stafa reit er spurt í opna G7VRD API um 6 stafa reitinn (í mesta lagi 40 á mínútu, einu sinni á dag fyrir hvert kallmerki) og hann skrifaður í CALL3.TXT.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2308"/>
@@ -9327,29 +9564,29 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
         <location filename="../widgets/mainwindow.cpp" line="2745"/>
         <location filename="../widgets/mainwindow.cpp" line="2747"/>
         <source> Hz</source>
-        <translation type="unfinished"></translation>
+        <translation> Hz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2751"/>
         <source> s</source>
-        <translation type="unfinished"></translation>
+        <translation> s</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2886"/>
         <source>%1.wav: invalid sample count %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1.wav: ógildur fjöldi sýna %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2964"/>
         <location filename="../widgets/mainwindow_modes.cpp" line="860"/>
         <source>Improper mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Óviðeigandi hamur</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="3432"/>
         <location filename="../widgets/mainwindow.cpp" line="17524"/>
         <source>File Open Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Villa við opnun skrár</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="3433"/>
@@ -9358,12 +9595,12 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
         <location filename="../widgets/mainwindow.cpp" line="17525"/>
         <location filename="../widgets/mainwindow.cpp" line="17733"/>
         <source>Cannot open &quot;%1&quot; for append: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Get ekki opnað "%1" til að bæta við: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="3684"/>
         <source>Error saving c2 file</source>
-        <translation type="unfinished"></translation>
+        <translation>Villa við vistun c2 skrár</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="4546"/>
@@ -9374,70 +9611,70 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
         <location filename="../widgets/mainwindow.cpp" line="4701"/>
         <location filename="../widgets/mainwindow.cpp" line="5353"/>
         <source>Single-Period Decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>Afkóðanir eins tímabils</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="4701"/>
         <location filename="../widgets/mainwindow.cpp" line="5353"/>
         <source>Average Decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>Meðaltalsafkóðanir</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5055"/>
         <source>Change Operator</source>
-        <translation type="unfinished"></translation>
+        <translation>Skipta um stjórnanda</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5055"/>
         <source>New operator:</source>
-        <translation type="unfinished"></translation>
+        <translation>Nýr stjórnandi:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5304"/>
         <source>Status File Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Villa í stöðuskrá</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5305"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="474"/>
         <source>Cannot open &quot;%1&quot; for writing: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Get ekki opnað "%1" til skrifa: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5356"/>
         <source>Decodes containing My Call</source>
-        <translation type="unfinished"></translation>
+        <translation>Afkóðanir sem innihalda mitt kallmerki</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5654"/>
         <source>Application status</source>
-        <translation type="unfinished"></translation>
+        <translation>Staða forrits</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5655"/>
         <source>Current WSJT-X status messages and operating indicators.</source>
-        <translation type="unfinished"></translation>
+        <translation>Núverandi stöðuskilaboð WSJT-X og notkunarvísar.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5657"/>
         <location filename="../LiveAudioTestController.cpp" line="1313"/>
         <source>Transmit status</source>
-        <translation type="unfinished"></translation>
+        <translation>Sendistaða</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5658"/>
         <source>Configuration</source>
-        <translation type="unfinished"></translation>
+        <translation>Stillingasnið</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5660"/>
         <source>Decode count</source>
-        <translation type="unfinished"></translation>
+        <translation>Fjöldi afkóðana</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5661"/>
         <source>Last transmitted message</source>
-        <translation type="unfinished"></translation>
+        <translation>Síðustu send skilaboð</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5662"/>
@@ -9452,27 +9689,27 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5664"/>
         <source>Decode progress</source>
-        <translation type="unfinished"></translation>
+        <translation>Framvinda afkóðunar</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5665"/>
         <source>Progress for the current decode operation.</source>
-        <translation type="unfinished"></translation>
+        <translation>Framvinda núverandi afkóðunar.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5666"/>
         <source>Transmit watchdog</source>
-        <translation type="unfinished"></translation>
+        <translation>Sendivöktun</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5684"/>
         <source>TX is inhibited by an external interlock controller.</source>
-        <translation type="unfinished"></translation>
+        <translation>TX er bannað af ytri læsingarstýringu.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5685"/>
         <source>TX is inhibited by %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>TX er bannað af %1.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5767"/>
@@ -9482,7 +9719,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5779"/>
         <source>The radio mode changed or could not be applied. Enable Tx or Tune to resume digital operation at the current dial frequency.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hamur talstöðvarinnar breyttist eða ekki tókst að beita honum. Notaðu Leyfa TX eða Stilla til að halda stafrænni notkun áfram á núverandi tíðni.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5781"/>
@@ -9502,12 +9739,12 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5824"/>
         <source>The selected transmit message cannot be encoded. Enable Tx has been turned off. Edit the selected message or check station settings before trying again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki er hægt að kóða valin sendiskilaboð. Slökkt hefur verið á Leyfa TX. Breyttu völdu skilaboðunum eða athugaðu stöðvarstillingar áður en þú reynir aftur.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5829"/>
         <source>Tx message cannot be encoded; Enable Tx is off</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki er hægt að kóða Tx skilaboð; Leyfa TX er slökkt</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="5898"/>
@@ -9517,12 +9754,12 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6045"/>
         <source>Invalid data in fmt.all at line %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Ógild gögn í fmt.all í línu %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6051"/>
         <source>Good Calibration Solution</source>
-        <translation type="unfinished"></translation>
+        <translation>Góð kvörðunarlausn</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6052"/>
@@ -9531,58 +9768,62 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
 
 %7%L8
 %9%L10 Hz&lt;/pre&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;pre&gt;%1%L2 ±%L3 ppm
+%4%L5 ±%L6 Hz
+
+%7%L8
+%9%L10 Hz&lt;/pre&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6066"/>
         <source>Delete Calibration Measurements</source>
-        <translation type="unfinished"></translation>
+        <translation>Eyða kvörðunarmælingum</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6067"/>
         <source>The &quot;fmt.all&quot; file will be renamed as &quot;fmt.bak&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Skráin "fmt.all" verður endurnefnd "fmt.bak"</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6576"/>
         <source>No data read from disk. Wrong file format?</source>
-        <translation type="unfinished"></translation>
+        <translation>Engin gögn lesin af diski. Rangt skráarsnið?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6583"/>
         <source>Confirm Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>Staðfesta eyðingu</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6584"/>
         <source>Are you sure you want to delete all *.wav and *.c2 files in &quot;%1&quot;?</source>
-        <translation type="unfinished"></translation>
+        <translation>Ertu viss um að þú viljir eyða öllum *.wav og *.c2 skrám í "%1"?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6597"/>
         <source>EME Chart</source>
-        <translation type="unfinished"></translation>
+        <translation>EME tafla</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6598"/>
         <source>Select Year</source>
-        <translation type="unfinished"></translation>
+        <translation>Velja ár</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6636"/>
         <source>Keyboard Shortcuts</source>
-        <translation type="unfinished"></translation>
+        <translation>Flýtilyklar</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6649"/>
         <source>Special Mouse Commands</source>
-        <translation type="unfinished"></translation>
+        <translation>Sérstakar músarskipanir</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6708"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="301"/>
         <source>Decoder is starting; decode request skipped.</source>
-        <translation type="unfinished"></translation>
+        <translation>Afkóðarinn er að ræsast; afkóðunarbeiðni sleppt.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6725"/>
@@ -9600,17 +9841,17 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7155"/>
         <source>FT8 input completion was rejected: automated=%1 awaiting=%2 frames=%3.</source>
-        <translation type="unfinished"></translation>
+        <translation>Lokun FT8 inntaks var hafnað: automated=%1 awaiting=%2 frames=%3.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7165"/>
         <source>Unable to flush the final FT8 audio block.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki tókst að tæma síðustu FT8 hljóðblokkina.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7176"/>
         <source>FT8 input completed with %1 of %2 samples in the decode buffer.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 inntaki lauk með %1 af %2 sýnum í afkóðunarbiðminninu.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7199"/>
@@ -9687,7 +9928,7 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
         <location filename="../widgets/mainwindow.cpp" line="7555"/>
         <location filename="../widgets/mainwindow.cpp" line="7569"/>
         <source>Decoder Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Villa í afkóðara</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7523"/>
@@ -9716,17 +9957,17 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7556"/>
         <source>The decoder subprocess exited unexpectedly.</source>
-        <translation type="unfinished"></translation>
+        <translation>Undirferli afkóðarans hætti óvænt.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7561"/>
         <source>jt9 exited unexpectedly with code %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>jt9 hætti óvænt með kóða %1.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7570"/>
         <source>The decoder subprocess could not be stopped.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki tókst að stöðva undirferli afkóðarans.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7691"/>
@@ -9736,34 +9977,34 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7742"/>
         <source>FT8 decoding is running behind; early passes are temporarily reduced.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 afkóðun er á eftir; snemmbúnum umferðum er fækkað tímabundið.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="7759"/>
         <source>FT8 decoding caught up; configured early passes restored.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 afkóðun hefur náð sér; stilltar snemmbúnar umferðir endurheimtar.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="8276"/>
         <source>No more files to open.</source>
-        <translation type="unfinished"></translation>
+        <translation>Engar fleiri skrár til að opna.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9273"/>
         <location filename="../widgets/mainwindow.cpp" line="16378"/>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="141"/>
         <source>PSK Reporter spot queue full; oldest spot dropped</source>
-        <translation type="unfinished"></translation>
+        <translation>Biðröð PSK Reporter tilkynninga full; elstu tilkynningu sleppt</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9396"/>
         <source>Please choose another Tx frequency. WSJT-X will not knowingly transmit another mode in the WSPR sub-band on 30m.</source>
-        <translation type="unfinished"></translation>
+        <translation>Veldu aðra Tx tíðni. WSJT-X sendir ekki vitandi vits annan ham í WSPR undirbandinu á 30m.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9400"/>
         <source>WSPR Guard Band</source>
-        <translation type="unfinished"></translation>
+        <translation>WSPR varnarband</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9414"/>
@@ -9771,24 +10012,29 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
 Must be 3Khz away from %1.
 WSJT-X will not operate in Fox mode
 overlapping the standard FT8 sub-bands.</source>
-        <translation type="unfinished"></translation>
+        <translation>Veldu aðra tíðni.
+Verður að vera 3Khz frá %1.
+WSJT-X starfar ekki í Fox ham
+sem skarast á við stöðluð FT8 undirbönd.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9419"/>
         <source>Please choose another dial frequency.
 WSJT-X will not operate in Fox mode
 overlapping the WSPR sub-bands.</source>
-        <translation type="unfinished"></translation>
+        <translation>Veldu aðra tíðni.
+WSJT-X starfar ekki í Fox ham
+sem skarast á við WSPR undirböndin.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9425"/>
         <source>Fox Mode warning</source>
-        <translation type="unfinished"></translation>
+        <translation>Viðvörun um Fox ham</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="9461"/>
         <source>Tx not started: %1 s into the period would cut the start of the message; it starts in the next Tx period</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx ekki ræst: %1 s inn í tímabilið myndi skera af byrjun skilaboðanna; það hefst á næsta Tx tímabili</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10064"/>
@@ -9810,19 +10056,19 @@ overlapping the WSPR sub-bands.</source>
         <location filename="../widgets/mainwindow.cpp" line="10425"/>
         <location filename="../LiveAudioTestController.cpp" line="1314"/>
         <source>Stopped</source>
-        <translation type="unfinished"></translation>
+        <translation>Stöðvað</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10430"/>
         <source>TX inhibited</source>
-        <translation type="unfinished"></translation>
+        <translation>TX bannað</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10439"/>
         <location filename="../widgets/mainwindow.cpp" line="19271"/>
         <location filename="../BestSPApplicationTestController.cpp" line="898"/>
         <source>Best S+P timed out.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P rann út á tíma.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10751"/>
@@ -9834,12 +10080,12 @@ overlapping the WSPR sub-bands.</source>
         <location filename="../widgets/mainwindow.cpp" line="10824"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14874"/>
         <source>Last Tx: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Síðasta Tx: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10986"/>
         <source>Double-click: start QSOs with Tx1 (his call, my call and my locator) or directly with the report (Tx2). Tx1 cannot be skipped with compound or nonstandard callsigns.</source>
-        <translation type="unfinished"></translation>
+        <translation>Tvísmellur: hefja QSO með Tx1 (kallmerki hans, mitt kallmerki og minn reitur) eða beint með skýrslunni (Tx2). Ekki er hægt að sleppa Tx1 með samsettum eða óstöðluðum kallmerkjum.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10988"/>
@@ -9900,14 +10146,16 @@ overlapping the WSPR sub-bands.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11270"/>
         <source>Hound: select a Fox at :00 or :30.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hound: veldu Fox á :00 eða :30.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11314"/>
         <source>A QSO between two stations with nonstandard callsigns won&apos;t work.
 
 Auto Seq would get stuck in an endless loop.</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO milli tveggja stöðva með óstöðluð kallmerki virkar ekki.
+
+Auto Seq myndi festast í endalausri lykkju.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11326"/>
@@ -9918,7 +10166,13 @@ or Tx odd/2nd, while the Tx even/1st checkbox is disabled.
 
 Click the MSK144 mode button to re-enable the Tx even/1st
 checkbox, or choose another station.</source>
-        <translation type="unfinished"></translation>
+        <translation>Þessi stöð sendir í sama tímahólfi og þú.
+
+Þú mátt ekki hefja QSO ef báðar stöðvar senda Tx jafnt/1.
+eða Tx oddatölu/2., meðan Tx jafnt/1. reiturinn er óvirkur.
+
+Smelltu á MSK144 hamhnappinn til að virkja aftur Tx jafnt/1.
+reitinn, eða veldu aðra stöð.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11375"/>
@@ -9931,17 +10185,20 @@ checkbox, or choose another station.</source>
 
 To do so, check &apos;Special operating activity&apos; and
 &apos;EU VHF Contest&apos; on the Settings | Advanced tab.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ættirðu að skipta yfir í EU VHF Contest ham?
+
+Til þess skaltu haka við 'Sérstök starfsemi' og
+'EU VHF Contest' í flipanum Stillingar | Ítarlegt.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11798"/>
         <source>Should you switch to ARRL Field Day mode?</source>
-        <translation type="unfinished"></translation>
+        <translation>Ættirðu að skipta yfir í ARRL Field Day ham?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11800"/>
         <source>Should you switch to RTTY contest mode?</source>
-        <translation type="unfinished"></translation>
+        <translation>Ættirðu að skipta yfir í RTTY keppnisham?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11844"/>
@@ -9956,23 +10213,24 @@ To do so, check &apos;Special operating activity&apos; and
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11979"/>
         <source>%1 shorthand-message mode</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 hamur stuttra skilaboða</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="11980"/>
         <source>RR73 is not available in %1. Tx4 uses RRR in this mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>RR73 er ekki í boði í %1. Tx4 notar RRR í þessum ham.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="58"/>
         <source>Wait &amp; Pounce requires a CQ response mode.
 Change CQ: None to another option.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wait &amp; Pounce krefst CQ svarhams.
+Breyttu CQ: Ekkert í annan valkost.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12846"/>
         <source>Log file error</source>
-        <translation type="unfinished"></translation>
+        <translation>Villa í logskrá</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="12847"/>
@@ -9982,149 +10240,149 @@ Change CQ: None to another option.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13099"/>
         <source>DX call</source>
-        <translation type="unfinished"></translation>
+        <translation>DX kallmerki</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13100"/>
         <source>Callsign of station to be worked.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kallmerki stöðvar sem á að vinna.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13101"/>
         <source>DX grid</source>
-        <translation type="unfinished"></translation>
+        <translation>DX reitur</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13102"/>
         <source>Locator of station to be worked.</source>
-        <translation type="unfinished"></translation>
+        <translation>Reitur stöðvar sem á að vinna.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13103"/>
         <source>Wait and Call</source>
-        <translation type="unfinished"></translation>
+        <translation>Wait and Call</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13105"/>
         <source>Lookup DX call</source>
-        <translation type="unfinished"></translation>
+        <translation>Fletta upp DX kallmerki</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13106"/>
         <source>Add DX call</source>
-        <translation type="unfinished"></translation>
+        <translation>Bæta við DX kallmerki</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13107"/>
         <source>Ignore DX call</source>
-        <translation type="unfinished"></translation>
+        <translation>Hunsa DX kallmerki</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13109"/>
         <source>CQ response mode</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ svarhamur</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13110"/>
         <source>Selects a station automatically from replies to your pending CQ after Enable Tx is armed in the current receive period, or from CQ messages for Wait &amp; Pounce.</source>
-        <translation type="unfinished"></translation>
+        <translation>Velur stöð sjálfkrafa úr svörum við CQ sem bíður eftir að Leyfa TX er virkjað á núverandi móttökutímabili, eða úr CQ skilaboðum fyrir Wait &amp; Pounce.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13111"/>
         <source>Transmit audio frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Hljóðtíðni sendingar</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13112"/>
         <source>Receive audio frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Hljóðtíðni móttöku</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13113"/>
         <source>Frequency tolerance</source>
-        <translation type="unfinished"></translation>
+        <translation>Tíðnivik</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13114"/>
         <source>Signal report</source>
-        <translation type="unfinished"></translation>
+        <translation>Merkjaskýrsla</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13115"/>
         <source>Transmit and receive period</source>
-        <translation type="unfinished"></translation>
+        <translation>Sendi- og móttökutímabil</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13116"/>
         <source>Submode</source>
-        <translation type="unfinished"></translation>
+        <translation>Undirhamur</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13117"/>
         <source>Maximum drift</source>
-        <translation type="unfinished"></translation>
+        <translation>Hámarksrek</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13118"/>
         <source>Operating band</source>
-        <translation type="unfinished"></translation>
+        <translation>Notkunarband</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13119"/>
         <source>Operating band text</source>
-        <translation type="unfinished"></translation>
+        <translation>Texti notkunarbands</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13120"/>
         <source>Transmit power attenuation</source>
-        <translation type="unfinished"></translation>
+        <translation>Deyfing sendiafls</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13121"/>
         <source>Adjust transmit drive attenuation.</source>
-        <translation type="unfinished"></translation>
+        <translation>Stilla deyfingu sendiaksturs.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13123"/>
         <source>Show or hide the menu bar.</source>
-        <translation type="unfinished"></translation>
+        <translation>Sýna eða fela valmyndastikuna.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13124"/>
         <source>Rig control status</source>
-        <translation type="unfinished"></translation>
+        <translation>Staða stýringar talstöðvar</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13126"/>
         <source>Hound mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Hound hamur</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13127"/>
         <source>Toggle FT8 hound mode. Right-click to toggle SuperFox mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kveikja/slökkva á FT8 hound ham. Hægri smelltu til að kveikja/slökkva á SuperFox ham.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13129"/>
         <source>Message panel selector</source>
-        <translation type="unfinished"></translation>
+        <translation>Val skilaboðaspjalds</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13130"/>
         <source>Switches between standard messages, Fox queue, and band hopping pages. Press 1, 2, or 3 while focused to select a page.</source>
-        <translation type="unfinished"></translation>
+        <translation>Skiptir milli síðna staðlaðra skilaboða, Fox biðraðar og bandaskipta. Ýttu á 1, 2 eða 3 þegar fókus er á til að velja síðu.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13140"/>
         <source>Standard messages</source>
-        <translation type="unfinished"></translation>
+        <translation>Stöðluð skilaboð</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13141"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9540"/>
         <location filename="../widgets/mainwindow_houndauto.cpp" line="103"/>
         <source>Fox queue</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox biðröð</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13142"/>
@@ -10132,257 +10390,257 @@ Change CQ: None to another option.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9540"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10625"/>
         <source>Band hopping</source>
-        <translation type="unfinished"></translation>
+        <translation>Bandaskipti</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13143"/>
         <source>Standard messages page</source>
-        <translation type="unfinished"></translation>
+        <translation>Síða staðlaðra skilaboða</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13144"/>
         <source>Fox queue page</source>
-        <translation type="unfinished"></translation>
+        <translation>Síða Fox biðraðar</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13145"/>
         <source>Band hopping page</source>
-        <translation type="unfinished"></translation>
+        <translation>Síða bandaskipta</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13146"/>
         <source>Hound queue</source>
-        <translation type="unfinished"></translation>
+        <translation>Hound biðröð</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13147"/>
         <source>Queued Hound callers available for Fox transmissions.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hound kallendur í biðröð tiltækir fyrir Fox sendingar.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13148"/>
         <source>Fox transmissions in progress</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox sendingar í gangi</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13149"/>
         <source>Hound callers currently in progress for Fox transmissions.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hound kallendur sem eru nú í gangi fyrir Fox sendingar.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13150"/>
         <source>Hound queue sort order</source>
-        <translation type="unfinished"></translation>
+        <translation>Röðun Hound biðraðar</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13151"/>
         <source>Hound queue list size</source>
-        <translation type="unfinished"></translation>
+        <translation>Stærð Hound biðraðar</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13152"/>
         <source>Fox transmission slots</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox sendingaraufar</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13153"/>
         <source>Fox CQ message</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox CQ skilaboð</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13154"/>
         <source>Reset Fox queues</source>
-        <translation type="unfinished"></translation>
+        <translation>Endurstilla Fox biðraðir</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13155"/>
         <source>Fox free text</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox frjáls texti</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13156"/>
         <source>Send Fox free text</source>
-        <translation type="unfinished"></translation>
+        <translation>Senda frjálsan texta Fox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13158"/>
         <source>Enable FT8 QRG 1</source>
-        <translation type="unfinished"></translation>
+        <translation>Virkja FT8 QRG 1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13159"/>
         <source>Enable FT8 QRG 2</source>
-        <translation type="unfinished"></translation>
+        <translation>Virkja FT8 QRG 2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13160"/>
         <source>Enable FT8 QRG 3</source>
-        <translation type="unfinished"></translation>
+        <translation>Virkja FT8 QRG 3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13161"/>
         <source>Enable FT8 QRG 4</source>
-        <translation type="unfinished"></translation>
+        <translation>Virkja FT8 QRG 4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13162"/>
         <source>Enable FT8 QRG 5</source>
-        <translation type="unfinished"></translation>
+        <translation>Virkja FT8 QRG 5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13163"/>
         <source>Enable FT8 QRG 6</source>
-        <translation type="unfinished"></translation>
+        <translation>Virkja FT8 QRG 6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13164"/>
         <source>Enable FT8 QRG 7</source>
-        <translation type="unfinished"></translation>
+        <translation>Virkja FT8 QRG 7</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13165"/>
         <source>Enable FT8 QRG 8</source>
-        <translation type="unfinished"></translation>
+        <translation>Virkja FT8 QRG 8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13166"/>
         <source>FT8 QRG 1 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Tíðni FT8 QRG 1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13167"/>
         <source>FT8 QRG 2 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Tíðni FT8 QRG 2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13168"/>
         <source>FT8 QRG 3 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Tíðni FT8 QRG 3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13169"/>
         <source>FT8 QRG 4 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Tíðni FT8 QRG 4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13170"/>
         <source>FT8 QRG 5 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Tíðni FT8 QRG 5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13171"/>
         <source>FT8 QRG 6 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Tíðni FT8 QRG 6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13172"/>
         <source>FT8 QRG 7 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Tíðni FT8 QRG 7</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13173"/>
         <source>FT8 QRG 8 frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Tíðni FT8 QRG 8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13175"/>
         <source>Tx1 message</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx1 skilaboð</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13176"/>
         <source>Tx2 message</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx2 skilaboð</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13177"/>
         <source>Tx3 message</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx3 skilaboð</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13178"/>
         <source>Tx4 message</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx4 skilaboð</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13179"/>
         <source>Tx5 message macro</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx5 skilaboðafjölvi</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13180"/>
         <source>Tx6 message</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx6 skilaboð</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13181"/>
         <source>Tx5 message macro text</source>
-        <translation type="unfinished"></translation>
+        <translation>Texti Tx5 skilaboðafjölva</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13183"/>
         <source>Select Tx1 for next transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>Velja Tx1 fyrir næstu sendingu</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13184"/>
         <source>Select Tx2 for next transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>Velja Tx2 fyrir næstu sendingu</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13185"/>
         <source>Select Tx3 for next transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>Velja Tx3 fyrir næstu sendingu</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13186"/>
         <source>Select Tx4 for next transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>Velja Tx4 fyrir næstu sendingu</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13187"/>
         <source>Select Tx5 for next transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>Velja Tx5 fyrir næstu sendingu</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13188"/>
         <source>Select Tx6 for next transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>Velja Tx6 fyrir næstu sendingu</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13189"/>
         <source>Transmit Tx1 now</source>
-        <translation type="unfinished"></translation>
+        <translation>Senda Tx1 núna</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13190"/>
         <source>Transmit Tx2 now</source>
-        <translation type="unfinished"></translation>
+        <translation>Senda Tx2 núna</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13191"/>
         <source>Transmit Tx3 now</source>
-        <translation type="unfinished"></translation>
+        <translation>Senda Tx3 núna</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13192"/>
         <source>Transmit Tx4 now</source>
-        <translation type="unfinished"></translation>
+        <translation>Senda Tx4 núna</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13193"/>
         <source>Transmit Tx5 now</source>
-        <translation type="unfinished"></translation>
+        <translation>Senda Tx5 núna</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13194"/>
         <source>Transmit Tx6 now</source>
-        <translation type="unfinished"></translation>
+        <translation>Senda Tx6 núna</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13633"/>
         <source>Rx %1 Hz would put the dial at %2 MHz, outside the radio&apos;s range; Rx was not changed (check Ignore range to allow it).</source>
-        <translation type="unfinished"></translation>
+        <translation>Rx %1 Hz myndi setja tíðnina á %2 MHz, utan sviðs talstöðvarinnar; Rx var ekki breytt (hakaðu við Hunsa bil til að leyfa það).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13786"/>
@@ -10392,45 +10650,47 @@ Change CQ: None to another option.</source>
         <location filename="../widgets/mainwindow.cpp" line="18899"/>
         <location filename="../widgets/mainwindow.cpp" line="18946"/>
         <source>Confirm Erase</source>
-        <translation type="unfinished"></translation>
+        <translation>Staðfesta eyðingu</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13787"/>
         <source>Are you sure you want to erase file ALL.TXT?</source>
-        <translation type="unfinished"></translation>
+        <translation>Ertu viss um að þú viljir eyða skránni ALL.TXT?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13803"/>
         <source>Are you sure you want to erase the list of Q65 callers?</source>
-        <translation type="unfinished"></translation>
+        <translation>Ertu viss um að þú viljir eyða listanum yfir Q65 kallendur?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13812"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="821"/>
         <source>Confirm Reset</source>
-        <translation type="unfinished"></translation>
+        <translation>Staðfesta endurstillingu</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13813"/>
         <source>Are you sure you want to erase your contest log?</source>
-        <translation type="unfinished"></translation>
+        <translation>Ertu viss um að þú viljir eyða keppnisloggi þínu?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13814"/>
         <source>Doing this will remove all QSO records for the current contest. They will be kept in the ADIF log file but will not be available for export in your Cabrillo log.</source>
-        <translation type="unfinished"></translation>
+        <translation>Þetta fjarlægir allar QSO færslur fyrir núverandi keppni. Þær verða geymdar í ADIF logskránni en verða ekki tiltækar til útflutnings í Cabrillo logginu þínu.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13834"/>
         <source>Cabrillo Log saved</source>
-        <translation type="unfinished"></translation>
+        <translation>Cabrillo log vistað</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13868"/>
         <source>Are you sure you want to erase file %1?
 
 If other WSJT-X instances share this log, they lose these contacts too.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ertu viss um að þú viljir eyða skránni %1?
+
+Ef önnur WSJT-X tilvik deila þessu loggi missa þau líka þessi sambönd.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13873"/>
@@ -10440,12 +10700,12 @@ If other WSJT-X instances share this log, they lose these contacts too.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13874"/>
         <source>The log file could not be erased. It may be in use by another program or another WSJT-X instance.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki tókst að eyða loggskránni. Hún gæti verið í notkun af öðru forriti eða öðru WSJT-X tilviki.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13882"/>
         <source>Are you sure you want to erase the WSPR hashtable?</source>
-        <translation type="unfinished"></translation>
+        <translation>Ertu viss um að þú viljir eyða WSPR hakkatöflunni?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="14099"/>
@@ -10513,65 +10773,65 @@ Athugaðu loftnetið</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="14857"/>
         <source>Tune drive </source>
-        <translation type="unfinished"></translation>
+        <translation>Styrkur við Stilla </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="14859"/>
         <source>Transmit drive </source>
-        <translation type="unfinished"></translation>
+        <translation>Sendistyrkur </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="14890"/>
         <source>Prefixes</source>
-        <translation type="unfinished"></translation>
+        <translation>Forskeyti</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15604"/>
         <location filename="../widgets/mainwindow.cpp" line="16069"/>
         <source>File Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Skráarvilla</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15882"/>
         <location filename="../widgets/mainwindow.cpp" line="15904"/>
         <source>Stop transmitting or tuning before changing the dial frequency.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hættu að senda eða stilla áður en þú breytir tíðninni.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16005"/>
         <location filename="../widgets/mainwindow.cpp" line="16048"/>
         <source>Measuring reference spectrum: %1 s remaining</source>
-        <translation type="unfinished"></translation>
+        <translation>Mæli viðmiðunarróf: %1 s eftir</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16024"/>
         <source>Reference spectrum measurement stopped; Ref Spec is available</source>
-        <translation type="unfinished"></translation>
+        <translation>Mælingu viðmiðunarrófs hætt; Ref Spec er tiltækt</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16025"/>
         <source>Reference spectrum saved; Ref Spec is available</source>
-        <translation type="unfinished"></translation>
+        <translation>Viðmiðunarróf vistað; Ref Spec er tiltækt</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16026"/>
         <source>Reference spectrum measurement stopped; no reference spectrum is available</source>
-        <translation type="unfinished"></translation>
+        <translation>Mælingu viðmiðunarrófs hætt; ekkert viðmiðunarróf er tiltækt</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16056"/>
         <source>Phase Training Disabled</source>
-        <translation type="unfinished"></translation>
+        <translation>Fasaþjálfun óvirk</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16059"/>
         <source>Phase Training Enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>Fasaþjálfun virk</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16070"/>
         <source>Cannot remove &quot;%1&quot;: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Get ekki fjarlægt "%1": %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16099"/>
@@ -10581,78 +10841,78 @@ Athugaðu loftnetið</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16217"/>
         <source> WD:0m </source>
-        <translation type="unfinished"></translation>
+        <translation> WD:0m </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16220"/>
         <source> Runaway Tx watchdog </source>
-        <translation type="unfinished"></translation>
+        <translation> Varðhundur gegn stjórnlausri sendingu </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16241"/>
         <source> WD:%1m </source>
-        <translation type="unfinished"></translation>
+        <translation> WD:%1m </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16334"/>
         <location filename="../widgets/mainwindow.cpp" line="17736"/>
         <source>Log File Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Villa í logskrá</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16547"/>
         <source>Directional calls not yet supported in SuperFox mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Stefnuköll eru ekki enn studd í SuperFox ham</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16566"/>
         <source>TOTP: No seed entered in fox configuration to generate verification code.</source>
-        <translation type="unfinished"></translation>
+        <translation>TOTP: ekkert fræ slegið inn í Fox stillingum til að búa til staðfestingarkóða.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16771"/>
         <source>SuperFox cannot queue %1: unsupported callsign.</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox getur ekki sett %1 í biðröð: óstutt kallmerki.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17967"/>
         <source>TOTP SF: seed not long enough.</source>
-        <translation type="unfinished"></translation>
+        <translation>TOTP SF: fræið er ekki nógu langt.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17977"/>
         <source>SuperFox Tx stopped: invalid message tokens.</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox Tx stöðvað: ógild skilaboðatákn.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17980"/>
         <source>SuperFox Tx stopped: invalid verification code.</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox Tx stöðvað: ógildur staðfestingarkóði.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17983"/>
         <source>SuperFox Tx stopped: invalid CQ call or grid.</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox Tx stöðvað: ógilt CQ kallmerki eða reitur.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17986"/>
         <source>SuperFox Tx stopped: invalid callsign.</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox Tx stöðvað: ógilt kallmerki.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17989"/>
         <source>SuperFox Tx stopped: report is outside the SuperFox range.</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox Tx stöðvað: skýrslan er utan sviðs SuperFox.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17993"/>
         <source>SuperFox Tx stopped: free text contains unsupported characters.</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox Tx stöðvað: frjáls texti inniheldur óstudda stafi.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="17997"/>
         <source>SuperFox Tx stopped: message could not be packed.</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox Tx stöðvað: ekki tókst að pakka skilaboðunum.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18299"/>
@@ -10688,34 +10948,34 @@ Athugaðu loftnetið</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18900"/>
         <source>Are you sure you want to erase the Tx Log?</source>
-        <translation type="unfinished"></translation>
+        <translation>Ertu viss um að þú viljir eyða Tx logginu?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18926"/>
         <source>&quot;%1&quot; added to Ignore List</source>
-        <translation type="unfinished"></translation>
+        <translation>"%1" bætt á hunsunarlista</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="18947"/>
         <source>Are you sure you want to erase the Ignore List?</source>
-        <translation type="unfinished"></translation>
+        <translation>Ertu viss um að þú viljir eyða hunsunarlistanum?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19309"/>
         <location filename="../BestSPApplicationTestController.cpp" line="900"/>
         <source>new DXCC entity</source>
-        <translation type="unfinished"></translation>
+        <translation>ný DXCC eining</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19309"/>
         <source>callsign not worked on this band</source>
-        <translation type="unfinished"></translation>
+        <translation>kallmerki ekki unnið á þessu bandi</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19310"/>
         <location filename="../BestSPApplicationTestController.cpp" line="899"/>
         <source>Best S+P selected %1: %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P valdi %1: %2.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19806"/>
@@ -10725,7 +10985,7 @@ Athugaðu loftnetið</translation>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19808"/>
         <source>One callsign per line. You can add, remove or paste a list: commas and spaces also work as separators. Matching is exact (ignoring K1ABC does not hide WK1ABC). No length limit. Portable callsigns are allowed: IC8TEM also hides IC8TEM/P and F/IC8TEM, IC8TEM/P hides only IC8TEM/P.</source>
-        <translation type="unfinished"></translation>
+        <translation>Eitt kallmerki í hverri línu. Þú getur bætt við, fjarlægt eða límt inn lista: kommur og bil virka líka sem skiltákn. Samsvörun er nákvæm (að hunsa K1ABC felur ekki WK1ABC). Engin lengdarmörk. Kallmerki á ferð eru leyfð: IC8TEM felur líka IC8TEM/P og F/IC8TEM, IC8TEM/P felur aðeins IC8TEM/P.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="19815"/>
@@ -10897,7 +11157,7 @@ Athugaðu loftnetið</translation>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="361"/>
         <source>The folder %1 is not writable: install once by hand a version from rc4r on, then updates are silent</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki er hægt að skrifa í möppuna %1: settu einu sinni handvirkt upp útgáfu frá rc4r og áfram, eftir það eru uppfærslur hljóðlátar</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="367"/>
@@ -10937,7 +11197,7 @@ Athugaðu loftnetið</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="75"/>
         <source>Countries that received me in the last 30 minutes, by band: stations, max distance, mean SNR, direction. Reads PSK Reporter.</source>
-        <translation type="unfinished"></translation>
+        <translation>Lönd sem tóku á móti mér síðustu 30 mínútur, eftir böndum: stöðvar, hámarksfjarlægð, meðal-SNR, stefna. Les PSK Reporter.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="96"/>
@@ -11046,7 +11306,7 @@ Athugaðu loftnetið</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="187"/>
         <source>Default</source>
-        <translation type="unfinished"></translation>
+        <translation>Sjálfgefið</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="211"/>
@@ -11132,12 +11392,12 @@ Athugaðu loftnetið</translation>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="310"/>
         <source>The radio did not accept %1 via CAT (perhaps it does not have this band, or it does not answer on it).</source>
-        <translation type="unfinished"></translation>
+        <translation>Talstöðin samþykkti ekki %1 um CAT (kannski hefur hún ekki þetta band, eða svarar ekki á því).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="312"/>
         <source>You can change band or frequency right away: rig control restarts by itself with the new frequency.</source>
-        <translation type="unfinished"></translation>
+        <translation>Þú getur strax skipt um band eða tíðni: stýring talstöðvar endurræsist sjálf með nýju tíðninni.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="314"/>
@@ -11173,24 +11433,24 @@ Athugaðu loftnetið</translation>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="64"/>
         <source>Split operation is off (Settings › Radio): transmission will be refused while the crossband pair is active.</source>
-        <translation type="unfinished"></translation>
+        <translation>Split-notkun er slökkt (Stillingar › Talstöð): sendingu verður hafnað meðan crossband parið er virkt.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="67"/>
         <location filename="../widgets/mainwindow_crossband.cpp" line="140"/>
         <source>Inverting transponder: set Settings › Radio › Mode to “None” and transmit the uplink in LSB, otherwise transmission is refused.</source>
-        <translation type="unfinished"></translation>
+        <translation>Snúandi svarviti: stilltu Stillingar › Talstöð › Hamur á “Ekkert” og sendu upptenginguna í LSB, annars er sendingu hafnað.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="138"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="151"/>
         <source>Split operation is off (Settings › Radio): with a crossband pair RX and TX must be sent to the rig separately.</source>
-        <translation type="unfinished"></translation>
+        <translation>Split-notkun er slökkt (Stillingar › Talstöð): með crossband pari verður að senda RX og TX sérstaklega til talstöðvarinnar.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="142"/>
         <source>The rig is not on the TX frequency of the pair (%1 MHz) or the uplink is outside the transponder. Check that the rig/CAT can transmit on a different band in split, the transverter offsets and Tools › Crossband RX/TX.</source>
-        <translation type="unfinished"></translation>
+        <translation>Talstöðin er ekki á TX tíðni parsins (%1 MHz) eða upptengingin er utan transpondersins. Athugaðu að talstöðin/CAT geti sent á öðru bandi í split, hliðranir transvertera og Verkfæri › Crossband RX/TX.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="146"/>
@@ -11214,7 +11474,10 @@ Athugaðu loftnetið</translation>
 RX (downlink) at the audio offset: %1 MHz
 TX (uplink) at the audio offset: %2 MHz
 TX dial sent to the rig: %3 MHz%4%5</source>
-        <translation type="unfinished"></translation>
+        <translation>Þverbandspar virkt.
+RX (niðurtenging) við hljóðhliðrunina: %1 MHz
+TX (upptenging) við hljóðhliðrunina: %2 MHz
+TX skalatíðni send til talstöðvar: %3 MHz%4%5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="211"/>
@@ -11233,32 +11496,32 @@ Split-notkun er slökkt: sendingu hafnað</translation>
     <message>
         <location filename="../widgets/mainwindow_modes.cpp" line="367"/>
         <source>Stations calling DXpedition %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Stöðvar sem kalla á DXpedition %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_modes.cpp" line="401"/>
         <source>Show Already Worked</source>
-        <translation type="unfinished"></translation>
+        <translation>Sýna þegar unnin</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_modes.cpp" line="828"/>
         <source>All Decodes</source>
-        <translation type="unfinished"></translation>
+        <translation>Allar afkóðanir</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_modes.cpp" line="828"/>
         <source>QSO Frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO tíðni</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_modes.cpp" line="915"/>
         <source>Tx Messages</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx skilaboð</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="179"/>
         <source>PTT dropped: JTTY was sending diddle with nothing to transmit. Press F9 to go back on the air.</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT sleppt: JTTY sendi diddle án þess að hafa neitt að senda. Ýttu á F9 til að fara aftur í loftið.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="438"/>
@@ -11268,7 +11531,7 @@ Split-notkun er slökkt: sendingu hafnað</translation>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="512"/>
         <source>JTTY text not sent: a line does not fit in one message once encoded; shorten it and send again</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY texti ekki sendur: lína passar ekki í ein skilaboð eftir kóðun; styttu hana og sendu aftur</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="526"/>
@@ -11288,7 +11551,7 @@ Split-notkun er slökkt: sendingu hafnað</translation>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="872"/>
         <source>F9 turns PTT on and off: on, the message is sent as you type and diddle fills any gap; off finishes what is queued, then drops PTT. Esc stops immediately and clears the box.</source>
-        <translation type="unfinished"></translation>
+        <translation>F9 kveikir og slekkur á PTT: á, skilaboðin eru send meðan þú skrifar og diddle fyllir upp í eyður; slökkt, það sem er í biðröð er klárað og síðan sleppt PTT. Esc stöðvar strax og hreinsar reitinn.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty.cpp" line="874"/>
@@ -11369,50 +11632,51 @@ Split-notkun er slökkt: sendingu hafnað</translation>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="117"/>
         <location filename="../LiveAudioTestController.cpp" line="1275"/>
         <source>JTTY review</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY yfirferð</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="194"/>
         <source>JTTY recording stopped: %1. Change the save setting to retry.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY upptaka stöðvuð: %1. Breyttu vistunarstillingunni til að reyna aftur.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="518"/>
         <source>Finishing JTTY reception…</source>
-        <translation type="unfinished"></translation>
+        <translation>Lýk JTTY móttöku…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="541"/>
         <source>JTTY input did not acknowledge stopping; available audio was drained.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY inntak staðfesti ekki stöðvun; tiltækt hljóð var tæmt.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="587"/>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="641"/>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="714"/>
         <source>JTTY receive audio was lost; decoding restarted.</source>
-        <translation type="unfinished"></translation>
+        <translation>JTTY móttökuhljóð tapaðist; afkóðun endurræst.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="757"/>
         <source>Wait for the recording to finish decoding before reviewing it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Bíddu þar til afkóðun upptökunnar lýkur áður en þú ferð yfir hana.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="777"/>
         <source>Audio for this waterfall row is no longer available.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hljóð fyrir þessa línu fossafallsins er ekki lengur tiltækt.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_jtty_receive.cpp" line="791"/>
         <source>Review uses retained audio; earlier message context may be missing.</source>
-        <translation type="unfinished"></translation>
+        <translation>Yfirferð notar geymt hljóð; fyrra samhengi skilaboða gæti vantað.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1623"/>
         <source>Drag to make the Status / Queues / Decode column narrower or wider.
 Double-click: back to the automatic width.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dragðu til að gera dálkinn Staða / Biðraðir / Afkóðun mjórri eða breiðari.
+Tvísmellur: aftur í sjálfvirka breidd.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1656"/>
@@ -11428,7 +11692,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1677"/>
         <source>Decodes in the last period · when the decoder delivered them, counted from the end of the period (average) · average DT of the decoded stations</source>
-        <translation type="unfinished"></translation>
+        <translation>Afkóðanir á síðasta tímabili · hvenær afkóðarinn skilaði þeim, talið frá lokum tímabilsins (meðaltal) · meðal-DT afkóðuðu stöðvanna</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1737"/>
@@ -11458,7 +11722,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1794"/>
         <source>Clear</source>
-        <translation type="unfinished"></translation>
+        <translation>Hreinsa</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1798"/>
@@ -11479,7 +11743,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1888"/>
         <source>Dial frequency — turn the mouse wheel here to change it: over a digit it changes that digit, elsewhere ±1 kHz. Left click on a digit lowers it by one, right click raises it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Skalatíðni — snúðu músarhjólinu hér til að breyta henni: yfir tölustaf breytist sá tölustafur, annars staðar ±1 kHz. Vinstrismellur á tölustaf lækkar hann um einn, hægrismellur hækkar hann.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1910"/>
@@ -11581,7 +11845,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2402"/>
         <source>Hunt W&amp;P+ (from WSJT-Z): Pounce, priority queue, Auto Call Next, Auto CQ, Auto Answer. Off = NBMODES behaves as before</source>
-        <translation type="unfinished"></translation>
+        <translation>Hunt W&amp;P+ (úr WSJT-Z): Pounce, forgangsbiðröð, Auto Call Next, Auto CQ, Auto Answer. Slökkt = NBMODES hegðar sér eins og áður</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2421"/>
@@ -11625,7 +11889,7 @@ Double-click: back to the automatic width.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2591"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2622"/>
         <source> dB</source>
-        <translation type="unfinished"></translation>
+        <translation> dB</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2565"/>
@@ -11641,7 +11905,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2590"/>
         <source>Software RX attenuation 0…−80 dB, stored per band: use it when the radio&apos;s AGC cannot be lowered over CAT</source>
-        <translation type="unfinished"></translation>
+        <translation>Hugbúnaðardeyfing RX 0…−80 dB, vistuð fyrir hvert band: notaðu hana þegar ekki er hægt að lækka AGC talstöðvarinnar um CAT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2592"/>
@@ -11662,7 +11926,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2844"/>
         <source>FT8: after the normal decode, impulses (sparks, power lines, ignition) are blanked in a copy of the audio and decoded again; only new messages are added.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8: eftir venjulega afkóðun eru púlsar (neistar, raflínur, kveikjukerfi) þurrkaðir út í afriti af hljóðinu og það afkóðað aftur; aðeins nýjum skilaboðum er bætt við.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2861"/>
@@ -11673,12 +11937,12 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2869"/>
         <source>Largest drift searched, in Hz per second. ±2 was the old limit: a wider one also recovers faster drifts and takes a little more time after each period.</source>
-        <translation type="unfinished"></translation>
+        <translation>Mesta rek sem leitað er að, í Hz á sekúndu. ±2 var gamla hámarkið: breiðara bil endurheimtir líka hraðara rek og tekur aðeins meiri tíma eftir hvert tímabil.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2872"/>
         <source>FT8, from 144 MHz up: when the DX (or, without a DX call, a signal near the RX frequency) is not decoded, NBMODES looks for a linear drift up to ±%1 Hz/s, corrects it and decodes again. Lines recovered this way end with &quot;d&quot;. Method of MadModem by IZ6NNH.</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8, frá 144 MHz og upp: þegar DX (eða, án DX kallmerkis, merki nálægt RX tíðninni) er ekki afkóðað leitar NBMODES að línulegu reki allt að ±%1 Hz/s, leiðréttir það og afkóðar aftur. Línur sem endurheimtar eru á þennan hátt enda á "d". Aðferð MadModem eftir IZ6NNH.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2901"/>
@@ -11740,7 +12004,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2972"/>
         <source>A station worked on any HF band (1.8-28 MHz) counts as worked on all HF bands; the same for 50 MHz and up. Used by Hide/Ignore worked before and by the new-call colours. From 50 MHz up a station that is a new DXCC or a new locator on this band is never counted as worked. 8 m (40 MHz) stays band by band.</source>
-        <translation type="unfinished"></translation>
+        <translation>Stöð sem unnin er á einhverju HF bandi (1.8-28 MHz) telst unnin á öllum HF böndum; sama gildir fyrir 50 MHz og ofar. Notað af Fela/Hunsa áður unnar og af litum nýrra kallmerkja. Frá 50 MHz og upp telst stöð sem er nýtt DXCC eða nýr reitur á þessu bandi aldrei unnin. 8 m (40 MHz) er áfram talið band fyrir band.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2993"/>
@@ -11899,7 +12163,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3219"/>
         <source>Multi Answer: ▶ station in QSO, then the queue of who calls me (order chosen in the options). Double click: answer now · Ctrl+click: remove · right click: close slot, remove from the queue</source>
-        <translation type="unfinished"></translation>
+        <translation>Multi Answer: ▶ stöð í QSO, síðan biðröð þeirra sem kalla á mig (röð valin í valkostunum). Tvísmellur: svara núna · Ctrl+smellur: fjarlægja · hægri smellur: loka rauf, fjarlægja úr biðröð</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3267"/>
@@ -11911,7 +12175,7 @@ Double-click: back to the automatic width.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5311"/>
         <location filename="../widgets/mainwindow_houndauto.cpp" line="262"/>
         <source>Lists: Q65 Pile-up (Decode menu), Multi Answer (Accessories › FT8/FT4) · Hound queue when you are Fox</source>
-        <translation type="unfinished"></translation>
+        <translation>Listar: Q65 Pile-up (Afkóða valmynd), Multi Answer (Aukahlutir › FT8/FT4) · Hound biðröð þegar þú ert Fox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3290"/>
@@ -11921,7 +12185,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3304"/>
         <source>Audio input level on the WSJT-X scale, averaged over a few seconds. Best on a quiet band: about 20-45 dB. Red: too low (weak signals lost) or too high (overload, decodes lost for everybody).</source>
-        <translation type="unfinished"></translation>
+        <translation>Hljóðinntaksstig á kvarða WSJT-X, meðaltal yfir nokkrar sekúndur. Best á rólegu bandi: um 20-45 dB. Rautt: of lágt (veik merki tapast) eða of hátt (yfirstýring, afkóðanir tapast fyrir alla).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3334"/>
@@ -11958,7 +12222,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3340"/>
         <source>Network</source>
-        <translation type="unfinished"></translation>
+        <translation>Net</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3341"/>
@@ -12047,7 +12311,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3561"/>
         <source>End-of-line marker: red = the message is addressed to you, blue = it comes from the station of the QSO in progress. Turn it off in Settings › Notifications › Markers.</source>
-        <translation type="unfinished"></translation>
+        <translation>Merki við línulok: rautt = skilaboðin eru stíluð á þig, blátt = þau koma frá stöðinni í QSO sem er í gangi. Slökktu á því í Stillingar › Tilkynningar › Merki.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3565"/>
@@ -12082,7 +12346,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3602"/>
         <source>Creates a zip with the detailed log of the last 15 minutes, the recent ALL.TXT and a screenshot of every open window, to send to Claude. Nothing is sent automatically.</source>
-        <translation type="unfinished"></translation>
+        <translation>Býr til zip skrá með ítarlegri skrá síðustu 15 mínútna, nýlegri ALL.TXT og skjámynd af hverjum opnum glugga, til að senda Claude. Ekkert er sent sjálfkrafa.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3613"/>
@@ -12117,7 +12381,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3684"/>
         <source>Worked before only since the start of the evening, no double slot or SMSG, CALL3.TXT check and all updates</source>
-        <translation type="unfinished"></translation>
+        <translation>Unnið áður aðeins frá upphafi kvöldsins, engin tvöföld rauf eða SMSG, athugun á CALL3.TXT og allar uppfærslur</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3698"/>
@@ -12157,7 +12421,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3771"/>
         <source>Loggers and other programs use Hamlib model 2 (NET rigctl) on this address: they read and set NBMODES&apos; frequency without opening the radio&apos;s CAT port. PTT stays with NBMODES.</source>
-        <translation type="unfinished"></translation>
+        <translation>Logforrit og önnur forrit nota Hamlib líkan 2 (NET rigctl) á þessu vistfangi: þau lesa og stilla tíðni NBMODES án þess að opna CAT tengi talstöðvarinnar. PTT er áfram hjá NBMODES.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3781"/>
@@ -12179,7 +12443,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3816"/>
         <source>Programs that only speak TCI connect here: they read and set NBMODES&apos; frequency. Transmission stays with NBMODES.</source>
-        <translation type="unfinished"></translation>
+        <translation>Forrit sem tala aðeins TCI tengjast hér: þau lesa og stilla tíðni NBMODES. Sendingin er áfram hjá NBMODES.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3825"/>
@@ -12201,7 +12465,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3903"/>
         <source>Runs alone, without the radio and never transmitting: decoders (also against JTDX), LIVETROPOVHF data, updates, windows with screenshots; report and zip in C:\nbtests.</source>
-        <translation type="unfinished"></translation>
+        <translation>Keyrir eitt og sér, án talstöðvar og sendir aldrei: afkóðarar (einnig á móti JTDX), LIVETROPOVHF gögn, uppfærslur, gluggar með skjámyndum; skýrsla og zip í C:\nbtests.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3906"/>
@@ -12231,7 +12495,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3963"/>
         <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)</source>
-        <translation type="unfinished"></translation>
+        <translation>Fyrir hvert FT8 tímabil: heildarafkóðanir og hve margar komu úr þremur umferðum WSJT-X beta8, SD afkóðaranum og LDPC (superldpc, BP+OSD)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3972"/>
@@ -12241,7 +12505,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4013"/>
         <source>Warning: NBMODES is using %1% of the RAM and %2% of the CPU of this PC (alarm at %3%, see Help › Resources)</source>
-        <translation type="unfinished"></translation>
+        <translation>Viðvörun: NBMODES notar %1% af vinnsluminni og %2% af CPU þessarar tölvu (viðvörun við %3%, sjá Hjálp › Auðlindir)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4110"/>
@@ -12306,7 +12570,9 @@ Double-click: back to the automatic width.</source>
         <source>On: the decoders also try the sum of 2 to 7 repeated frames of the same ping (as WSJT-X and MSHV).
 Off: single frames only.
 There is never an average between different pings or periods.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kveikt: afkóðararnir prófa líka summu 2 til 7 endurtekinna ramma sama pings (eins og WSJT-X og MSHV).
+Slökkt: aðeins stakir rammar.
+Aldrei er tekið meðaltal milli ólíkra pinga eða tímabila.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4284"/>
@@ -12344,7 +12610,7 @@ There is never an average between different pings or periods.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4336"/>
         <source>After the final decode, the same audio is decoded again during the next period by a separate decoder; new lines arrive marked L (late), only after the anti-false filter, and never start the auto-sequence. Skipped automatically when the PC has no spare time.</source>
-        <translation type="unfinished"></translation>
+        <translation>Eftir lokaafkóðun er sama hljóðið afkóðað aftur á næsta tímabili af sérstökum afkóðara; nýjar línur berast merktar L (seint), aðeins eftir síu gegn fölskum afkóðunum, og ræsa aldrei sjálfvirku röðina. Sleppt sjálfkrafa þegar tölvan hefur engan aukatíma.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4480"/>
@@ -12360,7 +12626,7 @@ There is never an average between different pings or periods.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
         <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation type="unfinished"></translation>
+        <translation>Ein færsla í hverri línu: kallmerki (K1ABC), forskeyti með stjörnu (3Y*), DXCC eining innan gæsalappa ("Bouvet") eða 4 stafa reitur (JN70). Afkóðanir þeirra fá Eftirsótt- eða DXpedition-litinn (Stillingar › Litir).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4494"/>
@@ -12375,7 +12641,7 @@ There is never an average between different pings or periods.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4506"/>
         <source>Remove an entry from the Wanted list when its QSO is logged (callsign, country, locator; prefixes with * stay)</source>
-        <translation type="unfinished"></translation>
+        <translation>Fjarlægja færslu af Eftirsótt listanum þegar QSO hennar er skráð (kallmerki, land, reitur; forskeyti með * haldast)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4542"/>
@@ -12425,7 +12691,7 @@ There is never an average between different pings or periods.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4557"/>
         <source>QSO log as in MSHV-IC8TEM: find, edit, add, delete, duplicates, statistics, ADIF/Cabrillo/EDI export</source>
-        <translation type="unfinished"></translation>
+        <translation>QSO logg eins og í MSHV-IC8TEM: leita, breyta, bæta við, eyða, tvítekningar, tölfræði, útflutningur ADIF/Cabrillo/EDI</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4571"/>
@@ -12452,7 +12718,7 @@ There is never an average between different pings or periods.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4662"/>
         <source>Opens JTDX with a copy of its settings without CAT and PTT, compares its decodes with NBMODES in the verbose log and restores everything on close</source>
-        <translation type="unfinished"></translation>
+        <translation>Opnar JTDX með afriti af stillingum þess án CAT og PTT, ber afkóðanir þess saman við NBMODES í ítarlega logginu og endurheimtir allt við lokun</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4671"/>
@@ -12462,12 +12728,12 @@ There is never an average between different pings or periods.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4674"/>
         <source>Opens a copy of an MSHV installed on this PC without CAT and PTT, compares its decodes with NBMODES in the verbose log and deletes the copy on close</source>
-        <translation type="unfinished"></translation>
+        <translation>Opnar afrit af MSHV sem er uppsett á þessari tölvu án CAT og PTT, ber afkóðanir þess saman við NBMODES í ítarlega logginu og eyðir afritinu við lokun</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4935"/>
         <source>Go to the %1 band on the frequency of the current mode (frequencies: File › Settings › Frequencies)</source>
-        <translation type="unfinished"></translation>
+        <translation>Fara á %1 bandið á tíðni núverandi hams (tíðnir: Skrá › Stillingar › Tíðnir)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4936"/>
@@ -12554,7 +12820,9 @@ There is never an average between different pings or periods.</source>
         <source>In MS modes the radio&apos;s AGC must be off: it compresses pings and raises the noise.
 
 NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept the AGC command), or turn it off on the radio (Icom: AGC → OFF, by holding AGC). Then adjust Vol RX until the noise sits at 0 dB on the bar.</source>
-        <translation type="unfinished"></translation>
+        <translation>Í MS hömum verður AGC talstöðvarinnar að vera slökkt: það þjappar pingum og hækkar suðið.
+
+NBMODES getur slökkt á því með CAT (Hamlib: IC-7300, IC-9700, IC-7610 og aðrar talstöðvar sem taka við AGC skipuninni), eða slökktu á því á talstöðinni (Icom: AGC → OFF, með því að halda AGC inni). Stilltu svo Vol RX þar til suðið er við 0 dB á stikunni.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5170"/>
@@ -12704,12 +12972,12 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5384"/>
         <source>The radio has not answered the power/SWR readings for %1 times in a row, and %2 replies meant for another program arrived on the same CAT port (port splitter). Frequency and PTT keep working. To fix it, connect the other programs to the NBMODES rigctld server (Tools) instead of the splitter.</source>
-        <translation type="unfinished"></translation>
+        <translation>Talstöðin hefur ekki svarað afl/SWR mælingum %1 sinnum í röð, og %2 svör ætluð öðru forriti bárust á sama CAT tengi (tengjadeilir). Tíðni og PTT virka áfram. Til að laga það skaltu tengja hin forritin við rigctld þjón NBMODES (Verkfæri) í stað deilisins.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5387"/>
         <source>The radio has not answered the power/SWR readings for %1 times in a row. Check the CAT cable and the CAT settings of the radio.</source>
-        <translation type="unfinished"></translation>
+        <translation>Talstöðin hefur ekki svarað afl/SWR mælingum %1 sinnum í röð. Athugaðu CAT snúruna og CAT stillingar talstöðvarinnar.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5410"/>
@@ -12734,7 +13002,7 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5418"/>
         <source>No audio has arrived from %2 for %1 s. Check the input in Settings › Audio and that the radio or the virtual cable is sending audio.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekkert hljóð hefur borist frá %2 í %1 s. Athugaðu inntakið í Stillingar › Hljóð og að talstöðin eða sýndarsnúran sendi hljóð.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5419"/>
@@ -12758,13 +13026,13 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5459"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11940"/>
         <source>Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Stillingar</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5516"/>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="18"/>
         <source>Error in Sound Input</source>
-        <translation type="unfinished"></translation>
+        <translation>Villa í hljóðinntaki</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5538"/>
@@ -12916,7 +13184,7 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6341"/>
         <source>Single window as in MSHV-IC8TEM: command row on top, meteor scatter display inside the window, mode and band pills, the two decode windows side by side and the command card below</source>
-        <translation type="unfinished"></translation>
+        <translation>Einn gluggi eins og í MSHV-IC8TEM: skipanaröð efst, loftsteinaendurkastsskjár inni í glugganum, hams- og bandahnappar, afkóðunargluggarnir tveir hlið við hlið og skipanaspjaldið fyrir neðan</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6345"/>
@@ -12926,7 +13194,7 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6346"/>
         <source>Layout as in JTDX: Band Activity on the left at full height, the commands above and below the RX frequency window, a narrow column on the right with power, Tune, Monitor and Stop</source>
-        <translation type="unfinished"></translation>
+        <translation>Uppröðun eins og í JTDX: Virkni á bandi til vinstri í fullri hæð, skipanirnar fyrir ofan og neðan RX tíðni gluggann, mjór dálkur til hægri með afli, Stilla, Vöktun og Stöðva</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6637"/>
@@ -13056,7 +13324,7 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6975"/>
         <source>Answer also the stations already worked on this band (off = Ignore stations worked before on band)</source>
-        <translation type="unfinished"></translation>
+        <translation>Svara einnig stöðvum sem þegar eru unnar á þessu bandi (slökkt = Hunsa stöðvar sem unnar voru áður á bandinu)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7460"/>
@@ -13214,7 +13482,7 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8957"/>
         <source>%1 %2. The closest arrangement that fits is used. Widen the window or use a smaller decode font.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 %2. Næsta uppröðun sem passar er notuð. Breikkaðu gluggann eða notaðu minna letur fyrir afkóðanir.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9468"/>
@@ -13292,7 +13560,7 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9700"/>
         <source>Revision %1 of the standard settings has been applied: %2 items changed (colours and choices of the Notifications tab). A copy of the previous settings file was kept next to it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Útgáfa %1 af stöðluðu stillingunum hefur verið beitt: %2 atriðum breytt (litir og val í Tilkynningar flipanum). Afrit af fyrri stillingaskrá var geymt við hlið hennar.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9855"/>
@@ -13309,7 +13577,7 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11634"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12678"/>
         <source>OK</source>
-        <translation type="unfinished"></translation>
+        <translation>OK</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9858"/>
@@ -13329,13 +13597,14 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9922"/>
         <source>CALL3.TXT: %1 callsigns, %2 invalid callsigns, %3 invalid locators, %4 without locator, %5 duplicates</source>
-        <translation type="unfinished"></translation>
+        <translation>CALL3.TXT: %1 kallmerki, %2 ógild kallmerki, %3 ógildir reitir, %4 án reits, %5 tvítekningar</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10036"/>
         <source>Start of the evening (UTC): earlier QSOs do not count as worked before.
 The log is not changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Upphaf kvöldsins (UTC): fyrri QSO teljast ekki sem unnin áður.
+Logginu er ekki breytt.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10070"/>
@@ -13514,7 +13783,7 @@ Details are in the verbose log (COLLAUDO lines).</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10252"/>
         <source>CQRLOG connection — leave empty for the default socket, or enter host:port (e.g. 127.0.0.1:3306) or a UNIX socket path. CQRLOG must be open.</source>
-        <translation type="unfinished"></translation>
+        <translation>CQRLOG tenging — skildu eftir autt fyrir sjálfgefna sökkulinn, eða sláðu inn host:port (t.d. 127.0.0.1:3306) eða slóð UNIX sökkuls. CQRLOG verður að vera opið.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10260"/>
@@ -13549,7 +13818,13 @@ imported into the NBMODES log: %3
 skipped (no callsign or date): %4
 
 The source was opened read-only.</source>
-        <translation type="unfinished"></translation>
+        <translation>Frá %1
+
+QSO lesin: %2
+flutt inn í NBMODES loggið: %3
+sleppt (ekkert kallmerki eða dagsetning): %4
+
+Uppruninn var opnaður aðeins til lestrar.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10279"/>
@@ -13614,7 +13889,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10295"/>
         <source>Optional: import your QSOs from another logbook so &quot;worked before&quot; is right from the start. The source is only read, never changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Valfrjálst: fluttu inn QSO úr annarri loggbók svo að "unnið áður" sé rétt frá byrjun. Uppruninn er aðeins lesinn, aldrei breytt.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10303"/>
@@ -13649,7 +13924,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10348"/>
         <source>The NBMODES log starts empty. You can import QSOs from your station log (the database is only read, never changed), so &quot;worked before&quot; and the decode colours are right from the start.</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES loggið byrjar tómt. Þú getur flutt inn QSO úr stöðvarlogginu þínu (gagnagrunnurinn er aðeins lesinn, aldrei breytt), svo að "unnið áður" og litir afkóðana séu réttir frá byrjun.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10352"/>
@@ -13669,7 +13944,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10368"/>
         <source>Settings of other programs found on this computer: %1. You can import callsign, locator, audio, radio (CAT) and UDP from them: their files are only copied and read, nothing is deleted.</source>
-        <translation type="unfinished"></translation>
+        <translation>Stillingar annarra forrita fundust á þessari tölvu: %1. Þú getur flutt inn kallmerki, reit, hljóð, talstöð (CAT) og UDP frá þeim: skrár þeirra eru aðeins afritaðar og lesnar, engu er eytt.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10372"/>
@@ -13679,7 +13954,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10388"/>
         <source>⚠ No input sound card has been chosen: without audio nothing is decoded. Choose it in Settings › Audio (or use the radio&apos;s TCI audio).</source>
-        <translation type="unfinished"></translation>
+        <translation>⚠ Ekkert inntakshljóðkort hefur verið valið: án hljóðs er ekkert afkóðað. Veldu það í Stillingar › Hljóð (eða notaðu TCI hljóð talstöðvarinnar).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10393"/>
@@ -13709,7 +13984,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10483"/>
         <source>read from WSPRnet (via wspr.live) after each of your transmissions (read only, can be turned off in View)</source>
-        <translation type="unfinished"></translation>
+        <translation>lesið frá WSPRnet (um wspr.live) eftir hverja sendingu þína (aðeins lestur, hægt að slökkva í Skoða)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10491"/>
@@ -13740,7 +14015,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10606"/>
         <source>Prefer type 1 messages</source>
-        <translation type="unfinished"></translation>
+        <translation>Kjósa skilaboð af gerð 1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10607"/>
@@ -13973,7 +14248,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11323"/>
         <source>With the filters on, only stations that are a new DXCC or a new grid on this band are shown: with many countries worked it can hide almost everything</source>
-        <translation type="unfinished"></translation>
+        <translation>Með síurnar á eru aðeins sýndar stöðvar sem eru nýtt DXCC eða nýr reitur á þessu bandi: þegar mörg lönd hafa verið unnin getur það falið næstum allt</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11342"/>
@@ -14026,7 +14301,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11404"/>
         <source>Use the filters only to choose whom to call (Wait and Pounce, CQ: First…): Band activity still shows all the lines</source>
-        <translation type="unfinished"></translation>
+        <translation>Nota síurnar aðeins til að velja hvern á að kalla (Wait and Pounce, CQ: Fyrsti…): Virkni á bandi sýnir áfram allar línurnar</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11413"/>
@@ -14046,7 +14321,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11455"/>
         <source>Hide the stations of your own continent (taken from your callsign); lines for you are always shown</source>
-        <translation type="unfinished"></translation>
+        <translation>Fela stöðvar í þinni eigin heimsálfu (fengið úr kallmerkinu þínu); línur til þín eru alltaf sýndar</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11481"/>
@@ -14093,12 +14368,12 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11518"/>
         <source>Hide messages containing the following callsigns or keywords:</source>
-        <translation type="unfinished"></translation>
+        <translation>Fela skilaboð sem innihalda eftirfarandi kallmerki eða leitarorð:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11520"/>
         <source>Show only messages containing the following callsigns or keywords:</source>
-        <translation type="unfinished"></translation>
+        <translation>Sýna aðeins skilaboð sem innihalda eftirfarandi kallmerki eða leitarorð:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11521"/>
@@ -14108,7 +14383,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11522"/>
         <source>Always pass messages with the following keywords:</source>
-        <translation type="unfinished"></translation>
+        <translation>Hleypa alltaf í gegn skilaboðum með eftirfarandi leitarorðum:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11523"/>
@@ -14118,7 +14393,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11525"/>
         <source>Apply the filters only to the callsign of the calling station: usually the second word of the message, the third for directional calls</source>
-        <translation type="unfinished"></translation>
+        <translation>Nota síurnar aðeins á kallmerki stöðvarinnar sem kallar: venjulega annað orð skilaboðanna, það þriðja fyrir stefnuköll</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11554"/>
@@ -14210,7 +14485,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11626"/>
         <source>Grids with 4 or 6 characters, with * as wildcard. Filtered lines stay in ALL.TXT. «Filters» box on the main window to switch them on and off.</source>
-        <translation type="unfinished"></translation>
+        <translation>Reitir með 4 eða 6 stöfum, með * sem algildisstaf. Síaðar línur haldast í ALL.TXT. Reiturinn «Síur» í aðalglugganum kveikir og slekkur á þeim.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11798"/>
@@ -14352,7 +14627,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12095"/>
         <source>No system keychain found: the password is used for this session only and is not written in the settings file.</source>
-        <translation type="unfinished"></translation>
+        <translation>Engin lyklakippa kerfisins fannst: lykilorðið er aðeins notað í þessari lotu og er ekki skrifað í stillingaskrána.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12099"/>
@@ -14393,7 +14668,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12125"/>
         <source>Adds &quot;Spot to DXSummit…&quot; to the right-click menu of the decodes. A spot is sent to dxsummit.fi only after you confirm it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Bætir "Spot á DXSummit…" við hægrismellivalmynd afkóðananna. Spot er aðeins sent á dxsummit.fi eftir að þú staðfestir það.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12132"/>
@@ -14650,7 +14925,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12542"/>
         <source>Settings will now open with the imported values already filled in (%1). Check them and press OK to keep them, Cancel to discard them. MSHV-IC8TEM&apos;s files have not been changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Stillingar opnast nú með innfluttu gildunum þegar útfylltum (%1). Athugaðu þau og ýttu á OK til að halda þeim, Hætta við til að henda þeim. Skrám MSHV-IC8TEM hefur ekki verið breytt.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12587"/>
@@ -14660,7 +14935,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12592"/>
         <source>From 144 MHz up, with the DX locator: aircraft positions from airplanes.live (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
-        <translation type="unfinished"></translation>
+        <translation>Frá 144 MHz og upp, með reit DX: staðsetningar flugvéla frá airplanes.live (OpenSky til vara) og viðvörun þegar flugvél fer yfir sameiginlega rúmmálið.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12601"/>
@@ -14698,7 +14973,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="9973"/>
         <source>Today is %1, not Wednesday, so FT8 Activity has been turned off — Multi Answer can use all its slots again. It will switch back on automatically next Wednesday.</source>
-        <translation type="unfinished"></translation>
+        <translation>Í dag er %1, ekki miðvikudagur, svo slökkt hefur verið á FT8 Activity — Multi Answer getur aftur notað allar raufar sínar. Það kveikir sjálfkrafa á sér aftur næsta miðvikudag.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12666"/>
@@ -14714,7 +14989,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12672"/>
         <source>I continue with OpenSky anonymously (reduced limits). With OAuth2 credentials (client ID and secret) the limits go up.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ég held áfram með OpenSky nafnlaust (minni mörk). Með OAuth2 auðkenni (client ID og secret) hækka mörkin.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12679"/>
@@ -14815,7 +15090,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12903"/>
         <source>No aircraft scatter window towards the DX in the next 15 minutes (DX call and locator needed, Accessories › Aircraft scatter switched on).</source>
-        <translation type="unfinished"></translation>
+        <translation>Enginn gluggi fyrir flugvélaendurkast í átt að DX næstu 15 mínútur (þarf DX-kallmerki og reit, kveikt á Aukahlutir › Flugvélaendurkast).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12908"/>
@@ -14897,7 +15172,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13091"/>
         <source>RAM % of PC = share of the %1 MB of RAM of this PC; CPU % of PC = share of all %2 cores together (CPU now = percentage of one core in the last 2 s). From %3% the value turns red: here it is the value of the last 2 s, so a short decoder burst is enough. The RISORSE ALLARME line in the verbose log (and the warning in the status bar) uses instead the average of the last 60 s, so it appears only when the load lasts. Every 5 minutes the same values go into the verbose log as RISORSE lines, for before/after comparisons.</source>
-        <translation type="unfinished"></translation>
+        <translation>RAM % tölvu = hlutdeild af %1 MB vinnsluminni þessarar tölvu; CPU % tölvu = hlutdeild allra %2 kjarna saman (CPU núna = hlutfall eins kjarna síðustu 2 s). Frá %3% verður gildið rautt: hér er það gildi síðustu 2 s, svo stuttur toppur afkóðarans nægir. RISORSE ALLARME línan í ítarlega logginu (og viðvörunin í stöðustikunni) notar hins vegar meðaltal síðustu 60 s, svo hún birtist aðeins þegar álagið varir. Á 5 mínútna fresti fara sömu gildi í ítarlega loggið sem RISORSE línur, til samanburðar fyrir og eftir.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13137"/>
@@ -14947,17 +15222,17 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13371"/>
         <source>SDRangel (all other SDRs; its program or start script in File or DLL, API 127.0.0.1:8091, I/Q on UDP 9998)</source>
-        <translation type="unfinished"></translation>
+        <translation>SDRangel (öll önnur SDR; forrit þess eða ræsiskrifta í Skrá eða DLL, API 127.0.0.1:8091, I/Q á UDP 9998)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13373"/>
         <source>RTL-SDR via network (rtl_tcp; address in File or DLL, e.g. 192.168.1.20:1234 gain=30, empty = 127.0.0.1:1234)</source>
-        <translation type="unfinished"></translation>
+        <translation>RTL-SDR um net (rtl_tcp; vistfang í Skrá eða DLL, t.d. 192.168.1.20:1234 gain=30, autt = 127.0.0.1:1234)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13376"/>
         <source>Source</source>
-        <translation type="unfinished"></translation>
+        <translation>Uppruni</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13378"/>
@@ -15032,7 +15307,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13448"/>
         <source>SDRs listed here are controlled directly by NBMODES-IC8TEM; all other SDRs through SDRangel (separate program, not included). The SDRplay API, the FTDI D3XX driver (Icom USB I/Q package) and ExtIO DLLs are not included: install them from &lt;a href=&quot;https://www.sdrplay.com/api/&quot;&gt;sdrplay.com&lt;/a&gt; and from the makers&apos; sites. Example for 144 MHz with a 28 MHz transverter: center 28.350 MHz, offset 116 MHz.</source>
-        <translation type="unfinished"></translation>
+        <translation>SDR sem talin eru hér eru stýrð beint af NBMODES-IC8TEM; öll önnur SDR í gegnum SDRangel (sérstakt forrit, fylgir ekki). SDRplay API, FTDI D3XX rekillinn (Icom USB I/Q pakki) og ExtIO DLL skrár fylgja ekki: settu þau upp frá &lt;a href="https://www.sdrplay.com/api/"&gt;sdrplay.com&lt;/a&gt; og af síðum framleiðenda. Dæmi fyrir 144 MHz með 28 MHz transverter: miðja 28.350 MHz, hliðrun 116 MHz.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13599"/>
@@ -15114,7 +15389,7 @@ afhent %2 s (meðaltal %3 s)</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13933"/>
         <source>PC clock offset from the NTP server: %1 · average DT of the last %2 FT8/FT4 periods: %3 · correction in use: %4 s</source>
-        <translation type="unfinished"></translation>
+        <translation>Frávik klukku tölvunnar frá NTP þjóni: %1 · meðal-DT síðustu %2 FT8/FT4 tímabila: %3 · leiðrétting í notkun: %4 s</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13934"/>
@@ -15129,7 +15404,7 @@ afhent %2 s (meðaltal %3 s)</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13938"/>
         <source>The correction shifts only the periods of NBMODES (receive, transmit, UTC time of the decodes); the Windows clock is not changed. Better still: keep Windows synchronized (e.g. Meinberg NTP). Right click: correct automatically.</source>
-        <translation type="unfinished"></translation>
+        <translation>Leiðréttingin hliðrar aðeins tímabilum NBMODES (móttaka, sending, UTC tími afkóðana); klukku Windows er ekki breytt. Enn betra: haltu Windows samstilltu (t.d. Meinberg NTP). Hægri smellur: leiðrétta sjálfkrafa.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13944"/>
@@ -15199,12 +15474,12 @@ afhent %2 s (meðaltal %3 s)</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14084"/>
         <source>Recommended: Wednesday, 17:00–21:00 UTC (the FT8 Activity evening). Other days and times are allowed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Mælt með: miðvikudagur, 17:00–21:00 UTC (FT8 Activity kvöldið). Aðrir dagar og tímar eru leyfðir.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14092"/>
         <source>Day</source>
-        <translation type="unfinished"></translation>
+        <translation>Dagur</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14097"/>
@@ -15230,7 +15505,8 @@ afhent %2 s (meðaltal %3 s)</translation>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14109"/>
         <source>Band rules: FT8/FT4 on 144 and 432 MHz; free mode on 1296 MHz.
 At the end time (or when you close the program) you are asked whether you want the ADIF extract of the log to send: you choose where to save it and it opens.</source>
-        <translation type="unfinished"></translation>
+        <translation>Bandareglur: FT8/FT4 á 144 og 432 MHz; frjáls hamur á 1296 MHz.
+Við lokatíma (eða þegar þú lokar forritinu) ertu spurð(ur) hvort þú viljir ADIF útdrátt úr logginu til að senda: þú velur hvar á að vista hann og hann opnast.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14163"/>
@@ -15345,7 +15621,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14296"/>
         <source>PstRotator: enable Setup → UDP control. Sent: &lt;PST&gt;&lt;TRACK&gt;0&lt;/TRACK&gt;&lt;AZIMUTH&gt;az&lt;/AZIMUTH&gt;&lt;ELEVATION&gt;el&lt;/ELEVATION&gt;&lt;/PST&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>PstRotator: virkjaðu Setup → UDP control. Sent: &lt;PST&gt;&lt;TRACK&gt;0&lt;/TRACK&gt;&lt;AZIMUTH&gt;az&lt;/AZIMUTH&gt;&lt;ELEVATION&gt;el&lt;/ELEVATION&gt;&lt;/PST&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14300"/>
@@ -15481,7 +15757,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14843"/>
         <source>%1 W</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 W</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14843"/>
@@ -15552,7 +15828,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14946"/>
         <source>Test versions are draft releases, visible only to the author and the collaborators. To see them NBMODES needs a personal GitHub token: github.com › Settings › Developer settings › Fine-grained tokens, repository NBMODES-IC8TEM only, permission Contents: Read and write (GitHub shows drafts only to those who can write). The token stays only in the system keychain.</source>
-        <translation type="unfinished"></translation>
+        <translation>Prófunarútgáfur eru drög að útgáfum, aðeins sýnilegar höfundinum og samstarfsmönnum. Til að sjá þær þarf NBMODES persónulegt GitHub tákn: github.com › Settings › Developer settings › Fine-grained tokens, aðeins gagnasafnið NBMODES-IC8TEM, heimild Contents: Read and write (GitHub sýnir drög aðeins þeim sem geta skrifað). Táknið er aðeins geymt í lyklakippu kerfisins.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14955"/>
@@ -15579,9 +15855,9 @@ At the end time (or when you close the program) you are asked whether you want t
     <message numerus="yes">
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15039"/>
         <source>COP30: %n Copernicus tile(s) (%1)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>COP30: %n Copernicus reitur (%1)</numerusform>
+            <numerusform>COP30: %n Copernicus reitir (%1)</numerusform>
         </translation>
     </message>
     <message>
@@ -15638,7 +15914,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15082"/>
         <source>Do not use LIVETROPOVHF data: aircraft scatter keeps the smooth 4/3 earth (NBMODES&apos; own download of terrain and GFS is coming in the next versions).</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki nota LIVETROPOVHF gögn: flugvélaendurkast heldur sléttri 4/3 jörð (eigið niðurhal NBMODES á landslagi og GFS kemur í næstu útgáfum).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15093"/>
@@ -15686,7 +15962,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15180"/>
         <source>Lit buttons appear in the Mode and Band strips; switched off ones disappear (the mode stays in the Mode menu, the band in the frequency list). Band buttons come in two sets, HF or VHF/UHF, switched in View › VHF / UHF Buttons; the frequency of each band and mode is in File › Settings › Frequencies.</source>
-        <translation type="unfinished"></translation>
+        <translation>Upplýstir hnappar birtast í Ham- og Bandastikunum; þeir sem slökkt er á hverfa (hamurinn er áfram í Hamur valmyndinni, bandið í tíðnilistanum). Bandahnappar eru í tveimur settum, HF eða VHF/UHF, sem skipt er á milli í Skoða › VHF / UHF hnappar; tíðni hvers bands og hams er í Skrá › Stillingar › Tíðnir.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15230"/>
@@ -15701,7 +15977,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15248"/>
         <source>All</source>
-        <translation type="unfinished"></translation>
+        <translation>Öll</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15250"/>
@@ -15726,7 +16002,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15455"/>
         <source>The KST chat is meant for 50 MHz and up, plus 160 and 80 m (Low Band room); on the other HF bands it stays off to save resources.</source>
-        <translation type="unfinished"></translation>
+        <translation>KST spjallið er ætlað fyrir 50 MHz og upp, auk 160 og 80 m (Low Band herbergi); á öðrum HF böndum er það slökkt til að spara auðlindir.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15467"/>
@@ -15778,7 +16054,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15556"/>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>Nafn</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15591"/>
@@ -15803,7 +16079,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15604"/>
         <source>If the EME chat says it cannot find msedge: reinstall the Microsoft Edge WebView2 runtime and check the Edge browser (asks for administrator rights).</source>
-        <translation type="unfinished"></translation>
+        <translation>Ef EME spjallið segist ekki finna msedge: settu Microsoft Edge WebView2 keyrsluumhverfið upp aftur og athugaðu Edge vafrann (biður um stjórnandaréttindi).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15669"/>
@@ -15820,7 +16096,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15681"/>
         <source>The repair is starting in a separate window and will ask for administrator rights. When it finishes, close and reopen NBMODES, then try the EME chat again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Viðgerðin hefst í sérstökum glugga og mun biðja um stjórnandaréttindi. Þegar henni lýkur skaltu loka og opna NBMODES aftur og prófa svo EME spjallið aftur.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15683"/>
@@ -15840,7 +16116,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15703"/>
         <source>System noise temperature Trx (K) per band. Default 80 K, as in WSJT-X and MSHV; raise it on the higher bands for a more accurate Dgrd in the Astronomical Data window.</source>
-        <translation type="unfinished"></translation>
+        <translation>Suðhitastig kerfisins Trx (K) fyrir hvert band. Sjálfgefið 80 K, eins og í WSJT-X og MSHV; hækkaðu það á hærri böndunum fyrir nákvæmara Dgrd í glugganum Stjarnfræðileg gögn.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15800"/>
@@ -15890,7 +16166,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15833"/>
         <source>Refresh</source>
-        <translation type="unfinished"></translation>
+        <translation>Endurnýja</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15889"/>
@@ -15930,7 +16206,7 @@ Sendu Claude skrána:
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="451"/>
         <source>What happened? (optional; the zip will contain the detailed log of the last 15 minutes, the recent ALL.TXT and a screenshot of every open window)</source>
-        <translation type="unfinished"></translation>
+        <translation>Hvað gerðist? (valfrjálst; zip skráin mun innihalda ítarlega loggið síðustu 15 mínútna, nýlegt ALL.TXT og skjámynd af hverjum opnum glugga)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_autotest.cpp" line="558"/>
@@ -15952,7 +16228,7 @@ Sendu Claude skrána:
     <message>
         <location filename="../widgets/mainwindow_apfilter.cpp" line="37"/>
         <source>Statistics of the a-priori decodes (a1…a9, q1…q3), doubtful decodes and the a-priori filter switch</source>
-        <translation type="unfinished"></translation>
+        <translation>Tölfræði a-priori afkóðana (a1…a9, q1…q3), vafasamra afkóðana og rofa a-priori síunnar</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="157"/>
@@ -16102,7 +16378,10 @@ Sendu Claude skrána:
 Step: %4 · try %5 of %6
 Last message sent: %7
 Click: select · right click: close, repeat, back to queue</source>
-        <translation type="unfinished"></translation>
+        <translation>Rauf %1: %2%3
+Skref: %4 · tilraun %5 af %6
+Síðustu send skilaboð: %7
+Smellur: velja · hægri smellur: loka, endurtaka, aftur í biðröð</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="689"/>
@@ -16131,12 +16410,12 @@ Smellur: velja · hægri smellur: svara núna, fjarlægja</translation>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="748"/>
         <source>&lt;b style=&apos;color:#1F6FD1&apos;&gt;Multi Answer active&lt;/b&gt; · %1 slots of %2 in use · in queue &lt;b&gt;%3&lt;/b&gt; · QSOs in this session %4 · power per slot %5 dB</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b style='color:#1F6FD1'&gt;Multi Answer virkt&lt;/b&gt; · %1 raufar af %2 í notkun · í biðröð &lt;b&gt;%3&lt;/b&gt; · QSO í þessari lotu %4 · afl á rauf %5 dB</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="751"/>
         <source>&lt;b style=&apos;color:#1F6FD1&apos;&gt;Multi Answer active&lt;/b&gt; · in queue &lt;b&gt;%1&lt;/b&gt; · QSOs in this session %2 · 1 slot (LZ2HV limits, FT8 Activity or 1 chosen)</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b style='color:#1F6FD1'&gt;Multi Answer virkt&lt;/b&gt; · í biðröð &lt;b&gt;%1&lt;/b&gt; · QSO í þessari lotu %2 · 1 rauf (LZ2HV mörk, FT8 Activity eða 1 valin)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="756"/>
@@ -16176,40 +16455,41 @@ Smellur: velja · hægri smellur: svara núna, fjarlægja</translation>
     <message>
         <location filename="../widgets/mainwindow_txswitch.cpp" line="113"/>
         <source>Tx message not changed: %1 s into the period the new message would no longer decode; it goes out in the next Tx period</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx skilaboðum ekki breytt: %1 s inn í tímabilið myndu nýju skilaboðin ekki lengur afkóðast; þau fara út á næsta Tx tímabili</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="43"/>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="44"/>
         <source>Error in Sound Output</source>
-        <translation type="unfinished"></translation>
+        <translation>Villa í hljóðúttaki</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="93"/>
         <source>Subprocess Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Villa í undirferli</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="94"/>
         <source>Subprocess failed with exit code %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Undirferli mistókst með útgangskóða %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="96"/>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="122"/>
         <source>Running: %1
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Í gangi: %1
+%2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_show_messages.cpp" line="121"/>
         <source>Subprocess error</source>
-        <translation type="unfinished"></translation>
+        <translation>Villa í undirferli</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_bandhopping.cpp" line="150"/>
         <source>Band hopping has no selected frequencies.</source>
-        <translation type="unfinished"></translation>
+        <translation>Bandaskipti hafa engar valdar tíðnir.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_bandhopping.cpp" line="209"/>
@@ -16219,7 +16499,7 @@ Smellur: velja · hægri smellur: svara núna, fjarlægja</translation>
     <message>
         <location filename="../widgets/mainwindow_bandhopping.cpp" line="212"/>
         <source>At the start of each UTC hour moves to the FT8 band chosen for that hour, never while transmitting or in a QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>Í upphafi hverrar UTC klukkustundar er farið á FT8 bandið sem valið er fyrir þá klukkustund, aldrei meðan sent er eða í QSO</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_bandhopping.cpp" line="223"/>
@@ -16242,105 +16522,106 @@ Smellur: velja · hægri smellur: svara núna, fjarlægja</translation>
         <location filename="../widgets/mainwindow_slots.cpp" line="473"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="500"/>
         <source>Add to CALL3.TXT</source>
-        <translation type="unfinished"></translation>
+        <translation>Bæta í CALL3.TXT</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="437"/>
         <source>Please enter a valid grid locator</source>
-        <translation type="unfinished"></translation>
+        <translation>Sláðu inn gildan reit</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="456"/>
         <source>Cannot open &quot;%1&quot; for read/write: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Get ekki opnað "%1" til lestrar/skrifa: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="498"/>
         <source>%1
 is already in CALL3.TXT, do you wish to replace it?</source>
-        <translation type="unfinished"></translation>
+        <translation>%1
+er þegar í CALL3.TXT, viltu skipta því út?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="822"/>
         <source>Are you sure you want to clear the QSO queues?</source>
-        <translation type="unfinished"></translation>
+        <translation>Ertu viss um að þú viljir hreinsa QSO biðraðirnar?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="833"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="836"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="849"/>
         <source>Free Text Message</source>
-        <translation type="unfinished"></translation>
+        <translation>Skilaboð með frjálsum texta</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="834"/>
         <location filename="../widgets/mainwindow_slots.cpp" line="837"/>
         <source>Message:</source>
-        <translation type="unfinished"></translation>
+        <translation>Skilaboð:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="847"/>
         <source>SuperFox free text may only contain spaces, digits, uppercase letters, and + - . / ?.</source>
-        <translation type="unfinished"></translation>
+        <translation>Frjáls texti SuperFox má aðeins innihalda bil, tölustafi, hástafi og + - . / ?.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="893"/>
         <location filename="../BestSPApplicationTestController.cpp" line="553"/>
         <source>Best S+P canceled: Wait &amp; Call is active.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hætt við Best S+P: Wait &amp; Call er virkt.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="896"/>
         <location filename="../BestSPApplicationTestController.cpp" line="555"/>
         <location filename="../BestSPApplicationTestController.cpp" line="691"/>
         <source>Best S+P canceled: Wait &amp; Pounce is active.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hætt við Best S+P: Wait &amp; Pounce er virkt.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="910"/>
         <source>Enable a selection category in Settings &gt; Advanced &gt; Best S+P.</source>
-        <translation type="unfinished"></translation>
+        <translation>Virkjaðu valflokk í Stillingar &gt; Ítarlegt &gt; Best S+P.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="916"/>
         <location filename="../BestSPApplicationTestController.cpp" line="850"/>
         <source>Best S+P is available in FT4 while receiving.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P er tiltækt í FT4 meðan tekið er á móti.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="921"/>
         <location filename="../BestSPApplicationTestController.cpp" line="848"/>
         <source>Best S+P is available before starting a QSO.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P er tiltækt áður en QSO hefst.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="928"/>
         <location filename="../BestSPApplicationTestController.cpp" line="549"/>
         <source>Turn off Wait &amp; Call before arming Best S+P.</source>
-        <translation type="unfinished"></translation>
+        <translation>Slökktu á Wait &amp; Call áður en þú virkjar Best S+P.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="932"/>
         <location filename="../BestSPApplicationTestController.cpp" line="551"/>
         <source>Turn off Wait &amp; Pounce before arming Best S+P.</source>
-        <translation type="unfinished"></translation>
+        <translation>Slökktu á Wait &amp; Pounce áður en þú virkjar Best S+P.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="946"/>
         <location filename="../BestSPApplicationTestController.cpp" line="895"/>
         <source>Best S+P armed. Waiting for decode completion.</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P virkjað. Bíð eftir að afkóðun ljúki.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="947"/>
         <location filename="../BestSPApplicationTestController.cpp" line="897"/>
         <source>Best S+P canceled.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hætt við Best S+P.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_qso.cpp" line="272"/>
         <source>Warning:  DX Call field is empty.</source>
-        <translation type="unfinished"></translation>
+        <translation>Viðvörun:  DX Call reiturinn er auður.</translation>
     </message>
     <message>
         <source>Hunt W&amp;P+</source>
@@ -16443,7 +16724,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1859"/>
         <source>Several replies to my CQ: first a new DXCC, then a new DXCC on this band, then a call not yet worked on this band; on a tie the farthest station. With Multi Answer on it works like First.</source>
-        <translation type="unfinished"></translation>
+        <translation>Mörg svör við CQ mínu: fyrst nýtt DXCC, síðan nýtt DXCC á þessu bandi, síðan kallmerki sem ekki hefur verið unnið á þessu bandi; við jafntefli fjarlægasta stöðin. Með Multi Answer á virkar það eins og Fyrsti.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_houndauto.cpp" line="80"/>
@@ -16538,7 +16819,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13412"/>
         <source>Removes short pulses (ignition, static crashes) that stand well above the noise floor before the audio is derived; the hit stretch is bridged, not zeroed. Strong signals are not touched.</source>
-        <translation type="unfinished"></translation>
+        <translation>Fjarlægir stutta púlsa (kveikjutruflanir, brak frá stöðurafmagni) sem rísa vel yfir suðgólfið áður en hljóðið er unnið; truflaði kaflinn er brúaður, ekki núllaður. Sterk merki eru ekki snert.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13414"/>
@@ -16827,12 +17108,12 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <location filename="../widgets/messageaveraging.ui" line="14"/>
         <location filename="../widgets/messageaveraging.cpp" line="19"/>
         <source>Message Averaging</source>
-        <translation type="unfinished"></translation>
+        <translation>Meðaltal skeyta</translation>
     </message>
     <message>
         <location filename="../widgets/messageaveraging.ui" line="29"/>
         <source>   UTC  Sync    DT  Freq   </source>
-        <translation type="unfinished"></translation>
+        <translation>   UTC  Samst.  DT  Tíðni  </translation>
     </message>
 </context>
 <context>
@@ -16841,7 +17122,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <location filename="../models/Modes.cpp" line="55"/>
         <location filename="../models/Modes.cpp" line="82"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Hamur</translation>
     </message>
 </context>
 <context>
@@ -16849,7 +17130,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../MultiSettings.cpp" line="38"/>
         <source>Default</source>
-        <translation type="unfinished"></translation>
+        <translation>Sjálfgefið</translation>
     </message>
 </context>
 <context>
@@ -16857,62 +17138,62 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../MultiSettings.cpp" line="499"/>
         <source>&amp;Switch To</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Skipta yfir í</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="507"/>
         <source>&amp;Clone</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Klóna</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="518"/>
         <source>Clone &amp;Into ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Klóna &amp;í ...</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="525"/>
         <source>R&amp;eset</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Endurstilla</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="531"/>
         <source>&amp;Rename ...</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Endurnefna ...</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="539"/>
         <source>&amp;Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Eyða</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="686"/>
         <source>Clone Into Configuration</source>
-        <translation type="unfinished"></translation>
+        <translation>Klóna í stillingasnið</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="687"/>
         <source>Confirm overwrite of all values for configuration &quot;%1&quot; with values from &quot;%2&quot;?</source>
-        <translation type="unfinished"></translation>
+        <translation>Staðfesta að öllum gildum stillingasniðsins "%1" verði skrifað yfir með gildum úr "%2"?</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="732"/>
         <source>Reset Configuration</source>
-        <translation type="unfinished"></translation>
+        <translation>Endurstilla stillingasnið</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="733"/>
         <source>Confirm reset to default values for configuration &quot;%1&quot;?</source>
-        <translation type="unfinished"></translation>
+        <translation>Staðfesta endurstillingu á sjálfgefin gildi fyrir stillingasniðið "%1"?</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="819"/>
         <source>Delete Configuration</source>
-        <translation type="unfinished"></translation>
+        <translation>Eyða stillingasniði</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="820"/>
         <source>Confirm deletion of configuration &quot;%1&quot;?</source>
-        <translation type="unfinished"></translation>
+        <translation>Staðfesta eyðingu stillingasniðsins "%1"?</translation>
     </message>
 </context>
 <context>
@@ -16920,17 +17201,17 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../MultiSettings.cpp" line="75"/>
         <source>New Configuration Name</source>
-        <translation type="unfinished"></translation>
+        <translation>Nafn nýs stillingasniðs</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="78"/>
         <source>Old name:</source>
-        <translation type="unfinished"></translation>
+        <translation>Gamalt nafn:</translation>
     </message>
     <message>
         <location filename="../MultiSettings.cpp" line="80"/>
         <source>&amp;New name:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Nýtt nafn:</translation>
     </message>
 </context>
 <context>
@@ -16943,7 +17224,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="73"/>
         <source>Off</source>
-        <translation type="unfinished"></translation>
+        <translation>Slökkt</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="75"/>
@@ -16959,7 +17240,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="81"/>
         <source>Added to the receive frequency sent to the rig, e.g. to compensate the drift of a QO-100 LNB. The frequency shown does not change. Adjust it until the beacon or your own signal falls where it should.</source>
-        <translation type="unfinished"></translation>
+        <translation>Bætt við móttökutíðnina sem send er til talstöðvarinnar, t.d. til að jafna rek QO-100 LNB. Sýnd tíðni breytist ekki. Stilltu hana þar til vitinn eða þitt eigið merki lendir þar sem það á að vera.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="83"/>
@@ -17054,17 +17335,17 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="206"/>
         <source>Warning: this TX frequency is invalid or outside the uplink range, transmission will be refused.</source>
-        <translation type="unfinished"></translation>
+        <translation>Viðvörun: þessi TX tíðni er ógild eða utan sviðs upptengingar, sendingu verður hafnað.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="208"/>
         <source>Needs Settings › Radio › Split operation “Rig” or “Fake It”: RX and TX are sent to the rig separately, TX is never automatic and is refused if the rig is not on the computed TX frequency. With transverters, an upconverter or an LNB put the local oscillators in Settings › Frequencies › Station Information: the RX offset on the downlink band and the TX offset on the uplink band. The pair is active only while the RX dial is near its frequency; elsewhere everything works as usual. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; worked-before and new-band alerts use the uplink band.</source>
-        <translation type="unfinished"></translation>
+        <translation>Krefst þess að Stillingar › Talstöð › Split-notkun sé “Talstöð” eða “Fake It”: RX og TX eru send sérstaklega til talstöðvarinnar, TX er aldrei sjálfvirkt og er hafnað ef talstöðin er ekki á reiknaðri TX tíðni. Með transverterum, uppbreyti eða LNB skaltu setja staðbundnu sveiflugjafana í Stillingar › Tíðnir › Upplýsingar um stöð: RX hliðrunina á niðurtengingarbandinu og TX hliðrunina á upptengingarbandinu. Parið er aðeins virkt meðan RX tíðnin er nálægt tíðni þess; annars staðar virkar allt eins og venjulega. QSO er skráð á upptenginguna (FREQ/BAND) með niðurtenginguna í FREQ_RX/BAND_RX; viðvaranir um unnið áður og nýtt band nota upptengingarbandið.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="217"/>
         <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
-        <translation type="unfinished"></translation>
+        <translation>Snúandi transponder: upptenginguna verður að senda í LSB (stilltu Stillingar › Talstöð › Hamur á “Ekkert” og settu TX VFO í LSB/LSB-D á talstöðinni), annars berast FT8 tónarnir á hvolfi.</translation>
     </message>
 </context>
 <context>
@@ -17085,7 +17366,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmImport.cpp" line="207"/>
         <source>The Qt MySQL driver (QMYSQL) is not available, so CQRLOG&apos;s embedded database cannot be read here. In CQRLOG use File → Export → ADIF and import the .adi file.</source>
-        <translation type="unfinished"></translation>
+        <translation>Qt MySQL rekillinn (QMYSQL) er ekki tiltækur, svo ekki er hægt að lesa innbyggðan gagnagrunn CQRLOG hér. Í CQRLOG skaltu nota File → Export → ADIF og flytja inn .adi skrána.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmImport.cpp" line="243"/>
@@ -17108,7 +17389,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmTheme.cpp" line="236"/>
         <source>Night</source>
-        <translation type="unfinished"></translation>
+        <translation>Nótt</translation>
     </message>
     <message>
         <location filename="../widgets/NbmTheme.cpp" line="237"/>
@@ -17136,7 +17417,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../Network/NetworkAccessManager.cpp" line="38"/>
         <source>Network SSL/TLS Errors</source>
-        <translation type="unfinished"></translation>
+        <translation>SSL/TLS villur í neti</translation>
     </message>
 </context>
 <context>
@@ -17144,22 +17425,22 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../Transceiver/OmniRigTransceiver.cpp" line="53"/>
         <source>OmniRig: unrecognized mode</source>
-        <translation type="unfinished"></translation>
+        <translation>OmniRig: óþekktur hamur</translation>
     </message>
     <message>
         <location filename="../Transceiver/OmniRigTransceiver.cpp" line="134"/>
         <source>Failed to start OmniRig COM server</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki tókst að ræsa OmniRig COM þjón</translation>
     </message>
     <message>
         <location filename="../Transceiver/OmniRigTransceiver.cpp" line="359"/>
         <source>OmniRig COM/OLE error: %1 at %2: %3 (%4)</source>
-        <translation type="unfinished"></translation>
+        <translation>OmniRig COM/OLE villa: %1 við %2: %3 (%4)</translation>
     </message>
     <message>
         <location filename="../Transceiver/OmniRigTransceiver.cpp" line="739"/>
         <source>OmniRig: don&apos;t know how to set rig frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>OmniRig: veit ekki hvernig á að stilla tíðni talstöðvar</translation>
     </message>
 </context>
 <context>
@@ -17167,7 +17448,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../Transceiver/PollingTransceiver.cpp" line="182"/>
         <source>Unexpected rig error</source>
-        <translation type="unfinished"></translation>
+        <translation>Óvænt villa í talstöð</translation>
     </message>
 </context>
 <context>
@@ -17175,32 +17456,32 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../WFPalette.cpp" line="56"/>
         <source>Too many colours in palette.</source>
-        <translation type="unfinished"></translation>
+        <translation>Of margir litir í litaspjaldi.</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="79"/>
         <source>Error reading waterfall palette file &quot;%1:%2&quot; too many colors.</source>
-        <translation type="unfinished"></translation>
+        <translation>Villa við lestur litaspjaldsskrár fossafalls "%1:%2" of margir litir.</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="85"/>
         <source>Error reading waterfall palette file &quot;%1:%2&quot; invalid triplet.</source>
-        <translation type="unfinished"></translation>
+        <translation>Villa við lestur litaspjaldsskrár fossafalls "%1:%2" ógild þrenna.</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="97"/>
         <source>Error reading waterfall palette file &quot;%1:%2&quot; invalid color.</source>
-        <translation type="unfinished"></translation>
+        <translation>Villa við lestur litaspjaldsskrár fossafalls "%1:%2" ógildur litur.</translation>
     </message>
     <message>
         <location filename="../WFPalette.cpp" line="105"/>
         <source>Error opening waterfall palette file &quot;%1&quot;: %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Villa við opnun litaspjaldsskrár fossafalls "%1": %2.</translation>
     </message>
     <message>
         <location filename="../Network/LotWUsers.cpp" line="84"/>
         <source>Failed to open LotW users CSV file: &apos;%1&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki tókst að opna CSV skrá LotW notenda: '%1'</translation>
     </message>
     <message>
         <location filename="../Network/LotWUsers.cpp" line="101"/>
@@ -17230,7 +17511,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="193"/>
         <source>no receiving device in SDRangel device set 0 (choose it in SDRangel and save the configuration)</source>
-        <translation type="unfinished"></translation>
+        <translation>ekkert móttökutæki í tækjasetti 0 í SDRangel (veldu það í SDRangel og vistaðu stillingarnar)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="200"/>
@@ -17350,7 +17631,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="221"/>
         <source>FT8 decoder: superldpc, SSE2 build for processors without AVX2 (same decodes, a little slower)</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8 afkóðari: superldpc, SSE2 útgáfa fyrir örgjörva án AVX2 (sömu afkóðanir, aðeins hægari)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="223"/>
@@ -17365,7 +17646,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="225"/>
         <source>Memory: audio buffers allocated only when needed; chat, aircraft and satellites loaded only when you open their window</source>
-        <translation type="unfinished"></translation>
+        <translation>Minni: hljóðbiðminni úthlutað aðeins þegar þörf er á; spjall, flugvélar og gervitungl hlaðin aðeins þegar þú opnar glugga þeirra</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="226"/>
@@ -17380,7 +17661,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="231"/>
         <source>If free RAM drops below 500 MB: first the waterfall goes back to the CPU, then fewer FT8 threads, then G7VRD pauses</source>
-        <translation type="unfinished"></translation>
+        <translation>Ef laust vinnsluminni fer niður fyrir 500 MB: fyrst fer fossafallið aftur á CPU, síðan færri FT8 þræðir, síðan gerir G7VRD hlé</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="234"/>
@@ -17400,12 +17681,12 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="248"/>
         <source>You can change these choices in Configuration: your choices always take precedence. This notice reappears only if the computer or the monitors change.</source>
-        <translation type="unfinished"></translation>
+        <translation>Þú getur breytt þessum vali í Stillingum: val þitt gengur alltaf fyrir. Þessi tilkynning birtist aftur aðeins ef tölvan eða skjáirnir breytast.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="252"/>
         <source>OK</source>
-        <translation type="unfinished"></translation>
+        <translation>OK</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="263"/>
@@ -17540,7 +17821,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="306"/>
         <source>Receive level in MS modes: adjust Vol RX (or the radio&apos;s volume) until the noise sits at 0 dB, with the radio&apos;s AGC off</source>
-        <translation type="unfinished"></translation>
+        <translation>Móttökustig í MS hömum: stilltu Vol RX (eða hljóðstyrk talstöðvarinnar) þar til suðið er á 0 dB, með AGC talstöðvarinnar slökkt</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3071"/>
@@ -17567,24 +17848,26 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/QSYMessage.ui" line="26"/>
         <source>WSJT-X Popup</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X sprettigluggi</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessage.ui" line="44"/>
         <source>TextLabel</source>
-        <translation type="unfinished"></translation>
+        <translation>Textamerki</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessage.ui" line="72"/>
         <source>Reply 
 Yes</source>
-        <translation type="unfinished"></translation>
+        <translation>Svara 
+Já</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessage.ui" line="92"/>
         <source>Reply 
 No</source>
-        <translation type="unfinished"></translation>
+        <translation>Svara 
+Nei</translation>
     </message>
 </context>
 <context>
@@ -17592,57 +17875,57 @@ No</source>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="32"/>
         <source>Message Creator</source>
-        <translation type="unfinished"></translation>
+        <translation>Skeytasmiður</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="87"/>
         <source>HF</source>
-        <translation type="unfinished"></translation>
+        <translation>HF</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="143"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1042"/>
         <source>SSB</source>
-        <translation type="unfinished"></translation>
+        <translation>SSB</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="161"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1060"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1937"/>
         <source>CW</source>
-        <translation type="unfinished"></translation>
+        <translation>CW</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="176"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1075"/>
         <source>FM</source>
-        <translation type="unfinished"></translation>
+        <translation>FM</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="191"/>
         <source>FST4</source>
-        <translation type="unfinished"></translation>
+        <translation>FST4</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="206"/>
         <source>FT4</source>
-        <translation type="unfinished"></translation>
+        <translation>FT4</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="221"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1090"/>
         <source>FT8</source>
-        <translation type="unfinished"></translation>
+        <translation>FT8</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="236"/>
         <source>JT9</source>
-        <translation type="unfinished"></translation>
+        <translation>JT9</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="251"/>
         <source>JT65</source>
-        <translation type="unfinished"></translation>
+        <translation>JT65</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="274"/>
@@ -17650,95 +17933,95 @@ No</source>
         <location filename="../widgets/QSYMessageCreator.ui" line="1772"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="2131"/>
         <source>Message</source>
-        <translation type="unfinished"></translation>
+        <translation>Skilaboð</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="367"/>
         <source>630 M</source>
-        <translation type="unfinished"></translation>
+        <translation>630 M</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="385"/>
         <source>160 M</source>
-        <translation type="unfinished"></translation>
+        <translation>160 M</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="400"/>
         <source>80 M</source>
-        <translation type="unfinished"></translation>
+        <translation>80 M</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="415"/>
         <source>60 M</source>
-        <translation type="unfinished"></translation>
+        <translation>60 M</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="430"/>
         <source>40 M</source>
-        <translation type="unfinished"></translation>
+        <translation>40 M</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="445"/>
         <source>30 M</source>
-        <translation type="unfinished"></translation>
+        <translation>30 M</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="460"/>
         <source>20 M</source>
-        <translation type="unfinished"></translation>
+        <translation>20 M</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="475"/>
         <source>17 M</source>
-        <translation type="unfinished"></translation>
+        <translation>17 M</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="490"/>
         <source>15 M</source>
-        <translation type="unfinished"></translation>
+        <translation>15 M</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="505"/>
         <source>12 M</source>
-        <translation type="unfinished"></translation>
+        <translation>12 M</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="520"/>
         <source>28 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>28 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="538"/>
         <source>29 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>29 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="553"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="747"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1457"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Hamur</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="574"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="726"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1958"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Band</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="614"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1126"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1710"/>
         <source>SAVE</source>
-        <translation type="unfinished"></translation>
+        <translation>VISTA</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="632"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1265"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1747"/>
         <source>kHz</source>
-        <translation type="unfinished"></translation>
+        <translation>kHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="659"/>
@@ -17746,223 +18029,224 @@ No</source>
         <location filename="../widgets/QSYMessageCreator.ui" line="1728"/>
         <source>Send
 Message</source>
-        <translation type="unfinished"></translation>
+        <translation>Senda
+skilaboð</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="691"/>
         <source>VHF</source>
-        <translation type="unfinished"></translation>
+        <translation>VHF</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="792"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1502"/>
         <source>50 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>50 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="810"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1520"/>
         <source>144 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>144 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="825"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1535"/>
         <source>222 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>222 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="840"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1550"/>
         <source>432 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>432 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="855"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1565"/>
         <source>902 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>902 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="870"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1580"/>
         <source>903 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>903 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="885"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1595"/>
         <source>1296 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>1296 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="900"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1610"/>
         <source>2304 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>2304 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="915"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1625"/>
         <source>3400 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>3400 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="930"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1640"/>
         <source>5760 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>5760 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="945"/>
         <location filename="../widgets/QSYMessageCreator.ui" line="1655"/>
         <source>10368 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>10368 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="960"/>
         <source>24192 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>24192 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="982"/>
         <source>40 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>40 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1000"/>
         <source>70 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>70 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1105"/>
         <source>MSK144</source>
-        <translation type="unfinished"></translation>
+        <translation>MSK144</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1305"/>
         <source>FM MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>FM MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1422"/>
         <source>EME</source>
-        <translation type="unfinished"></translation>
+        <translation>EME</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1670"/>
         <source>24048 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>24048 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1859"/>
         <source>Q65-30B</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65-30B</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1877"/>
         <source>Q65-60C</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65-60C</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1892"/>
         <source>Q65-60D</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65-60D</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1907"/>
         <source>Q65-60E</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65-60E</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1922"/>
         <source>Q65-120D</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65-120D</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="1969"/>
         <source>General</source>
-        <translation type="unfinished"></translation>
+        <translation>Almennt</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2020"/>
         <source>Please call me by phone</source>
-        <translation type="unfinished"></translation>
+        <translation>Vinsamlegast hringdu í mig</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2027"/>
         <source>Please check Ping Jockey</source>
-        <translation type="unfinished"></translation>
+        <translation>Vinsamlegast athugaðu Ping Jockey</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2034"/>
         <source>You are in the log</source>
-        <translation type="unfinished"></translation>
+        <translation>Þú ert í logginu</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2044"/>
         <source>You are transmitting in the wrong time slot</source>
-        <translation type="unfinished"></translation>
+        <translation>Þú sendir í röngu tímahólfi</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2051"/>
         <source>You are not in Contest Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Þú ert ekki í keppnisham</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2058"/>
         <source>Your audio is distorted</source>
-        <translation type="unfinished"></translation>
+        <translation>Hljóðið þitt er bjagað</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2065"/>
         <source>Your transmitter is overmodulated</source>
-        <translation type="unfinished"></translation>
+        <translation>Sendirinn þinn er yfirmótaður</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2072"/>
         <source>Please check ON4KST</source>
-        <translation type="unfinished"></translation>
+        <translation>Vinsamlegast athugaðu ON4KST</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2079"/>
         <source>Please transmit above 1000 Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>Vinsamlegast sendu fyrir ofan 1000 Hz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2086"/>
         <source>Check your email</source>
-        <translation type="unfinished"></translation>
+        <translation>Athugaðu tölvupóstinn þinn</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2093"/>
         <source>Please check HB9Q Logger</source>
-        <translation type="unfinished"></translation>
+        <translation>Vinsamlegast athugaðu HB9Q Logger</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2100"/>
         <source>Please check your PC Clock</source>
-        <translation type="unfinished"></translation>
+        <translation>Vinsamlegast athugaðu klukkuna í tölvunni þinni</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2107"/>
         <source>You are transmitting on top of a rare DX station</source>
-        <translation type="unfinished"></translation>
+        <translation>Þú sendir ofan á sjaldgæfa DX stöð</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2114"/>
         <source>Please QSL via LoTW</source>
-        <translation type="unfinished"></translation>
+        <translation>Vinsamlegast QSL um LoTW</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2198"/>
         <source>Send Message</source>
-        <translation type="unfinished"></translation>
+        <translation>Senda skilaboð</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.cpp" line="35"/>
         <source>MessageCreator</source>
-        <translation type="unfinished"></translation>
+        <translation>Skeytasmiður</translation>
     </message>
 </context>
 <context>
@@ -17970,17 +18254,17 @@ Message</source>
     <message>
         <location filename="../widgets/qsymonitor.ui" line="32"/>
         <source>QSYMonitor</source>
-        <translation type="unfinished"></translation>
+        <translation>QSY vöktun</translation>
     </message>
     <message>
         <location filename="../widgets/qsymonitor.ui" line="60"/>
         <source>Clear</source>
-        <translation type="unfinished"></translation>
+        <translation>Hreinsa</translation>
     </message>
     <message>
         <location filename="../widgets/qsymonitor.cpp" line="24"/>
         <source>QSY Monitor</source>
-        <translation type="unfinished"></translation>
+        <translation>QSY vöktun</translation>
     </message>
 </context>
 <context>
@@ -17988,107 +18272,107 @@ Message</source>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="38"/>
         <source>Timed out waiting for the full receive handoff. </source>
-        <translation type="unfinished"></translation>
+        <translation>Tími rann út við bið eftir fullri móttökuafhendingu. </translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="78"/>
         <source>Required FT8 or monitoring control was not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nauðsynleg FT8 eða vöktunarstýring fannst ekki.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="96"/>
         <source>Unable to configure ordinary FT8 final start.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki tókst að stilla venjulega lokaræsingu FT8.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="108"/>
         <source>GUI consumed audio during the withheld second.</source>
-        <translation type="unfinished"></translation>
+        <translation>Viðmótið notaði hljóð á meðan sekúndunni var haldið eftir.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="110"/>
         <source>Backlog did not commit losslessly with a partial tail.</source>
-        <translation type="unfinished"></translation>
+        <translation>Uppsöfnun var ekki fastbundin taplaust með ófullum hala.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="114"/>
         <source>Partial tail was not delivered exactly once.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ófullur hali var ekki afhentur nákvæmlega einu sinni.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="117"/>
         <source>Repeated flush duplicated the partial tail.</source>
-        <translation type="unfinished"></translation>
+        <translation>Endurtekin tæming tvítók ófulla halann.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="127"/>
         <source>A was rejected or a final was submitted by 14.05 seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>A var hafnað eða lokablokk var send fyrir 14,05 sekúndur.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="134"/>
         <source>Obsolete A entered DSP or submitted a final pass.</source>
-        <translation type="unfinished"></translation>
+        <translation>Úrelt A fór inn í DSP eða sendi lokaumferð.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="140"/>
         <source>B did not begin with its first complete block at zero.</source>
-        <translation type="unfinished"></translation>
+        <translation>B byrjaði ekki með fyrstu heilu blokkinni sinni á núlli.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="144"/>
         <source>B stopped advancing after rollover.</source>
-        <translation type="unfinished"></translation>
+        <translation>B hætti að þokast áfram eftir veltu.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="152"/>
         <source>Delayed A/B handoff did not reject A and commit B.</source>
-        <translation type="unfinished"></translation>
+        <translation>Seinkuð A/B afhending hafnaði ekki A og fastbatt ekki B.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="156"/>
         <source>All three receive handoff stages passed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Öll þrjú stig móttökuafhendingar stóðust.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="172"/>
         <source>scenario=%1 capture=%2 epoch=%3 obsolete=%4 committed=%5 accepted=%6 rejected=%7 rejected-end=%8 final-submissions=%9 generation=%10</source>
-        <translation type="unfinished"></translation>
+        <translation>scenario=%1 capture=%2 epoch=%3 obsolete=%4 committed=%5 accepted=%6 rejected=%7 rejected-end=%8 final-submissions=%9 generation=%10</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="196"/>
         <source>Unable to command the audio fixture.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki tókst að stjórna hljóðprófunarbúnaðinum.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="209"/>
         <source>Capture checkpoint failed: acknowledged=%1 error=%2</source>
-        <translation type="unfinished"></translation>
+        <translation>Eftirlitspunktur upptöku mistókst: acknowledged=%1 error=%2</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="223"/>
         <source>%1 range=[%2,%3) epoch=%4</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 range=[%2,%3) epoch=%4</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="230"/>
         <source>Current-period audio was rejected.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hljóði núverandi tímabils var hafnað.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="232"/>
         <source>Rejected A ranges lost their epoch or continuity.</source>
-        <translation type="unfinished"></translation>
+        <translation>Höfnuð A bil misstu tímabil sitt eða samfellu.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="240"/>
         <source>Accepted ranges changed epoch, duplicated, or skipped samples.</source>
-        <translation type="unfinished"></translation>
+        <translation>Samþykkt bil breyttu tímabili, tvítóku eða slepptu sýnum.</translation>
     </message>
     <message>
         <location filename="../ReceiveHandoffTestController.cpp" line="246"/>
         <source>Committed sample %1 was %2, expected %3.</source>
-        <translation type="unfinished"></translation>
+        <translation>Fastbundið sýni %1 var %2, átti að vera %3.</translation>
     </message>
 </context>
 <context>
@@ -18101,7 +18385,7 @@ Message</source>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="303"/>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="314"/>
         <source>File System Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Villa í skráakerfi</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="39"/>
@@ -18109,13 +18393,17 @@ Message</source>
 &quot;%1&quot;
 to: &quot;%2&quot;
 Error(%3): %4</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki tókst að endurnefna skrá:
+"%1"
+í: "%2"
+Villa(%3): %4</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="110"/>
         <source>Cannot delete file:
 &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki tókst að eyða skrá:
+"%1"</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="135"/>
@@ -18123,7 +18411,7 @@ Error(%3): %4</source>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="211"/>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="230"/>
         <source>Network Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Netvilla</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="136"/>
@@ -18135,38 +18423,44 @@ Error(%3): %4</source>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="200"/>
         <source>Too many redirects: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Of margar framsendingar: %1</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="212"/>
         <source>Redirect not followed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Framsendingu ekki fylgt: %1</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="241"/>
         <source>Cannot commit changes to:
 &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki tókst að vista breytingar á:
+"%1"</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="291"/>
         <source>Cannot open file:
 &quot;%1&quot;
 Error(%2): %3</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki tókst að opna skrá:
+"%1"
+Villa(%2): %3</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="304"/>
         <source>Cannot make path:
 &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki tókst að búa til slóð:
+"%1"</translation>
     </message>
     <message>
         <location filename="../SampleDownloader/RemoteFile.cpp" line="315"/>
         <source>Cannot write to file:
 &quot;%1&quot;
 Error(%2): %3</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki tókst að skrifa í skrá:
+"%1"
+Villa(%2): %3</translation>
     </message>
 </context>
 <context>
@@ -18175,37 +18469,37 @@ Error(%2): %3</source>
         <location filename="../SampleDownloader.cpp" line="89"/>
         <location filename="../SampleDownloader.cpp" line="98"/>
         <source>Download Samples</source>
-        <translation type="unfinished"></translation>
+        <translation>Sækja sýnishorn</translation>
     </message>
     <message>
         <location filename="../SampleDownloader.cpp" line="101"/>
         <source>&amp;Abort</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Hætta við</translation>
     </message>
     <message>
         <location filename="../SampleDownloader.cpp" line="102"/>
         <source>&amp;Refresh</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Endurnýja</translation>
     </message>
     <message>
         <location filename="../SampleDownloader.cpp" line="105"/>
         <source>&amp;Details</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Nánar</translation>
     </message>
     <message>
         <location filename="../SampleDownloader.cpp" line="109"/>
         <source>Base URL for samples:</source>
-        <translation type="unfinished"></translation>
+        <translation>Grunnslóð fyrir sýnishorn:</translation>
     </message>
     <message>
         <location filename="../SampleDownloader.cpp" line="127"/>
         <source>Input Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Innsláttarvilla</translation>
     </message>
     <message>
         <location filename="../SampleDownloader.cpp" line="127"/>
         <source>Invalid URL format</source>
-        <translation type="unfinished"></translation>
+        <translation>Ógilt snið slóðar</translation>
     </message>
 </context>
 <context>
@@ -18213,62 +18507,62 @@ Error(%2): %3</source>
     <message>
         <location filename="../Audio/soundin.cpp" line="47"/>
         <source>An error opening the audio input device has occurred.</source>
-        <translation type="unfinished"></translation>
+        <translation>Villa kom upp við opnun hljóðinntakstækisins.</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="53"/>
         <source>An error occurred during read from the audio input device.</source>
-        <translation type="unfinished"></translation>
+        <translation>Villa kom upp við lestur úr hljóðinntakstækinu.</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="59"/>
         <source>Non-recoverable error, audio input device not usable at this time.</source>
-        <translation type="unfinished"></translation>
+        <translation>Óendurheimtanleg villa, hljóðinntakstækið er ekki nothæft í augnablikinu.</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="123"/>
         <source>Requested input audio format is not valid.</source>
-        <translation type="unfinished"></translation>
+        <translation>Umbeðið hljóðsnið inntaks er ekki gilt.</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="131"/>
         <source>Requested input audio format is not supported on device.</source>
-        <translation type="unfinished"></translation>
+        <translation>Umbeðið hljóðsnið inntaks er ekki stutt af tækinu.</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="168"/>
         <source>Failed to initialize audio sink device</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki tókst að frumstilla hljóðúttakstæki</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="208"/>
         <source>Idle</source>
-        <translation type="unfinished"></translation>
+        <translation>Aðgerðalaust</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="213"/>
         <source>Receiving</source>
-        <translation type="unfinished"></translation>
+        <translation>Tekur á móti</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="217"/>
         <source>Suspended</source>
-        <translation type="unfinished"></translation>
+        <translation>Í biðstöðu</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="222"/>
         <source>Interrupted</source>
-        <translation type="unfinished"></translation>
+        <translation>Rofið</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="229"/>
         <source>Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Villa</translation>
     </message>
     <message>
         <location filename="../Audio/soundin.cpp" line="233"/>
         <source>Stopped</source>
-        <translation type="unfinished"></translation>
+        <translation>Stöðvað</translation>
     </message>
 </context>
 <context>
@@ -18276,72 +18570,72 @@ Error(%2): %3</source>
     <message>
         <location filename="../Audio/soundout.cpp" line="106"/>
         <source>An error opening the audio output device has occurred.</source>
-        <translation type="unfinished"></translation>
+        <translation>Villa kom upp við opnun hljóðúttakstækisins.</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="110"/>
         <source>An error occurred during write to the audio output device.</source>
-        <translation type="unfinished"></translation>
+        <translation>Villa kom upp við skrif í hljóðúttakstækið.</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="114"/>
         <source>Audio data not being fed to the audio output device fast enough.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hljóðgögnum er ekki veitt nógu hratt til hljóðúttakstækisins.</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="118"/>
         <source>Non-recoverable error, audio output device not usable at this time.</source>
-        <translation type="unfinished"></translation>
+        <translation>Óendurheimtanleg villa, hljóðúttakstækið er ekki nothæft í augnablikinu.</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="164"/>
         <source>Requested output audio format is not valid.</source>
-        <translation type="unfinished"></translation>
+        <translation>Umbeðið hljóðsnið úttaks er ekki gilt.</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="168"/>
         <source>Requested output audio format is not supported on device.</source>
-        <translation type="unfinished"></translation>
+        <translation>Umbeðið hljóðsnið úttaks er ekki stutt af tækinu.</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="208"/>
         <source>No audio output device configured.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekkert hljóðúttakstæki stillt.</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="377"/>
         <source>No audio output stream is active.</source>
-        <translation type="unfinished"></translation>
+        <translation>Enginn hljóðúttaksstraumur er virkur.</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="424"/>
         <source>Idle</source>
-        <translation type="unfinished"></translation>
+        <translation>Aðgerðalaust</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="430"/>
         <source>Sending</source>
-        <translation type="unfinished"></translation>
+        <translation>Sendir</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="436"/>
         <source>Suspended</source>
-        <translation type="unfinished"></translation>
+        <translation>Í biðstöðu</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="441"/>
         <source>Interrupted</source>
-        <translation type="unfinished"></translation>
+        <translation>Rofið</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="451"/>
         <source>Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Villa</translation>
     </message>
     <message>
         <location filename="../Audio/soundout.cpp" line="455"/>
         <source>Stopped</source>
-        <translation type="unfinished"></translation>
+        <translation>Stöðvað</translation>
     </message>
 </context>
 <context>
@@ -18362,22 +18656,22 @@ Error(%2): %3</source>
     <message>
         <location filename="../Configuration.cpp" line="618"/>
         <source>Add Station</source>
-        <translation type="unfinished"></translation>
+        <translation>Bæta við stöð</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="623"/>
         <source>&amp;Band:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Band:</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="624"/>
         <source>&amp;Offset (MHz):</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Hliðrun (MHz):</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="625"/>
         <source>&amp;Antenna:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Loftnet:</translation>
     </message>
 </context>
 <context>
@@ -18385,7 +18679,7 @@ Error(%2): %3</source>
     <message>
         <location filename="../models/StationList.cpp" line="347"/>
         <source>Band name</source>
-        <translation type="unfinished"></translation>
+        <translation>Heiti bands</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="374"/>
@@ -18404,27 +18698,27 @@ Dæmi: talstöð á 144 MHz til að sýna 10368 MHz -&gt; frávik -10224 MHz.</t
     <message>
         <location filename="../models/StationList.cpp" line="402"/>
         <source>Transverter offset in transmission, when different from reception (used with Split Operation Rig or Fake It). Equal to the RX offset = same as RX.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hliðrun transverters við sendingu, þegar hún er önnur en við móttöku (notað með Split-notkun Talstöð eða Fake It). Jöfn RX hliðrun = sama og RX.</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="428"/>
         <source>Antenna description</source>
-        <translation type="unfinished"></translation>
+        <translation>Lýsing loftnets</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="450"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Band</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="451"/>
         <source>Offset</source>
-        <translation type="unfinished"></translation>
+        <translation>Hliðrun</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="452"/>
         <source>Antenna Description</source>
-        <translation type="unfinished"></translation>
+        <translation>Lýsing loftnets</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="453"/>
@@ -18507,17 +18801,17 @@ Dæmi: talstöð á 144 MHz til að sýna 10368 MHz -&gt; frávik -10224 MHz.</t
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="178"/>
         <source>Add</source>
-        <translation type="unfinished"></translation>
+        <translation>Bæta við</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="178"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Band</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="178"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Hamur</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="178"/>
@@ -18532,7 +18826,7 @@ Dæmi: talstöð á 144 MHz til að sýna 10368 MHz -&gt; frávik -10224 MHz.</t
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="179"/>
         <source>Description</source>
-        <translation type="unfinished"></translation>
+        <translation>Lýsing</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="179"/>
@@ -18552,7 +18846,7 @@ Dæmi: talstöð á 144 MHz til að sýna 10368 MHz -&gt; frávik -10224 MHz.</t
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="231"/>
         <source> MHz</source>
-        <translation type="unfinished"></translation>
+        <translation> MHz</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="233"/>
@@ -18580,132 +18874,132 @@ Dæmi: talstöð á 144 MHz til að sýna 10368 MHz -&gt; frávik -10224 MHz.</t
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="180"/>
         <source>ConnectionRefused</source>
-        <translation type="unfinished"></translation>
+        <translation>Tengingu hafnað</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="181"/>
         <source>RemoteHostClosed</source>
-        <translation type="unfinished"></translation>
+        <translation>Fjarhýsill lokaði</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="182"/>
         <source>HostNotFound</source>
-        <translation type="unfinished"></translation>
+        <translation>Hýsill fannst ekki</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="183"/>
         <source>SocketAccess</source>
-        <translation type="unfinished"></translation>
+        <translation>Aðgangur að socket</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="184"/>
         <source>SocketResource</source>
-        <translation type="unfinished"></translation>
+        <translation>Tilföng socket</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="185"/>
         <source>SocketTimeout</source>
-        <translation type="unfinished"></translation>
+        <translation>Tími socket rann út</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="186"/>
         <source>DatagramTooLarge</source>
-        <translation type="unfinished"></translation>
+        <translation>Gagnapakki of stór</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="187"/>
         <source>Network</source>
-        <translation type="unfinished"></translation>
+        <translation>Net</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="188"/>
         <source>AddressInUse</source>
-        <translation type="unfinished"></translation>
+        <translation>Vistfang í notkun</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="189"/>
         <source>SocketAddressNotAvailable</source>
-        <translation type="unfinished"></translation>
+        <translation>Vistfang socket ekki tiltækt</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="190"/>
         <source>UnsupportedSocketOperation</source>
-        <translation type="unfinished"></translation>
+        <translation>Óstudd socket aðgerð</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="191"/>
         <source>UnfinishedSocketOperation</source>
-        <translation type="unfinished"></translation>
+        <translation>Ólokin socket aðgerð</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="192"/>
         <source>ProxyAuthenticationRequired</source>
-        <translation type="unfinished"></translation>
+        <translation>Proxy auðkenningar krafist</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="193"/>
         <source>SslHandshakeFailed</source>
-        <translation type="unfinished"></translation>
+        <translation>SSL handaband mistókst</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="194"/>
         <source>ProxyConnectionRefused</source>
-        <translation type="unfinished"></translation>
+        <translation>Proxy tengingu hafnað</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="195"/>
         <source>ProxyConnectionClosed</source>
-        <translation type="unfinished"></translation>
+        <translation>Proxy tengingu lokað</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="196"/>
         <source>ProxyConnectionTimeout</source>
-        <translation type="unfinished"></translation>
+        <translation>Tími proxy tengingar rann út</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="197"/>
         <source>ProxyNotFound</source>
-        <translation type="unfinished"></translation>
+        <translation>Proxy fannst ekki</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="198"/>
         <source>ProxyProtocol</source>
-        <translation type="unfinished"></translation>
+        <translation>Proxy samskiptaregla</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="199"/>
         <source>Operation</source>
-        <translation type="unfinished"></translation>
+        <translation>Aðgerð</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="200"/>
         <source>SslInternal</source>
-        <translation type="unfinished"></translation>
+        <translation>Innri SSL villa</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="201"/>
         <source>SslInvalidUserData</source>
-        <translation type="unfinished"></translation>
+        <translation>Ógild SSL notandagögn</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="202"/>
         <source>Temporary</source>
-        <translation type="unfinished"></translation>
+        <translation>Tímabundið</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="203"/>
         <source>UnknownSocket</source>
-        <translation type="unfinished"></translation>
+        <translation>Óþekkt socket</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="374"/>
         <source>UnknownSocketError</source>
-        <translation type="unfinished"></translation>
+        <translation>Óþekkt socket villa</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="382"/>
         <source>TCI websocket error: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI websocket villa: %1</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="562"/>
@@ -18715,35 +19009,35 @@ Dæmi: talstöð á 144 MHz til að sýna 10368 MHz -&gt; frávik -10224 MHz.</t
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="566"/>
         <source>TCI SDR could not be switched on</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki tókst að kveikja á TCI SDR</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="567"/>
         <source>TCI SDR is not switched on</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki er kveikt á TCI SDR</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="575"/>
         <source>TCI RX2 could not be enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki tókst að virkja TCI RX2</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="583"/>
         <source>TCI Audio could not be switched on</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki tókst að kveikja á TCI hljóði</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="606"/>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1794"/>
         <source>TCI could not be opened</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki tókst að opna TCI</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="831"/>
         <location filename="../Transceiver/TCITransceiver.cpp" line="838"/>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1899"/>
         <source>TCI sent an invalid VFO frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI sendi ógilda VFO tíðni</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1568"/>
@@ -18753,7 +19047,7 @@ Dæmi: talstöð á 144 MHz til að sýna 10368 MHz -&gt; frávik -10224 MHz.</t
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1575"/>
         <source>TCI: not connected to the TCI server (ExpertSDR/Thetis): check the address and that TCI is enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI: ekki tengt við TCI þjóninn (ExpertSDR/Thetis): athugaðu vistfangið og að TCI sé virkt</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1576"/>
@@ -18769,17 +19063,17 @@ Dæmi: talstöð á 144 MHz til að sýna 10368 MHz -&gt; frávik -10224 MHz.</t
         <location filename="../Transceiver/TCITransceiver.cpp" line="1606"/>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1608"/>
         <source>TCI failed to set ptt</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI tókst ekki að stilla PTT</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1616"/>
         <source>TCI should use PTT via CAT</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI ætti að nota PTT um CAT</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1654"/>
         <source>TCI failed set rxfreq</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI tókst ekki að stilla rx tíðni</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1726"/>
@@ -18799,17 +19093,17 @@ Dæmi: talstöð á 144 MHz til að sýna 10368 MHz -&gt; frávik -10224 MHz.</t
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="1959"/>
         <source>TCI modulator not Idle</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI mótari ekki aðgerðalaus</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="2011"/>
         <source>TCI source commitment; playout evidence is protocol-send dead reckoning, not DAC confirmation</source>
-        <translation type="unfinished"></translation>
+        <translation>Skuldbinding TCI uppsprettu; spilun er áætluð út frá sendingu samskiptareglunnar, ekki staðfest af DAC</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="2081"/>
         <source>TCI WebSocket send progress; no radio DAC or RF playback confirmation</source>
-        <translation type="unfinished"></translation>
+        <translation>Framvinda TCI WebSocket sendingar; engin staðfesting á DAC talstöðvar eða RF spilun</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="2433"/>
@@ -18822,7 +19116,7 @@ Dæmi: talstöð á 144 MHz til að sýna 10368 MHz -&gt; frávik -10224 MHz.</t
     <message>
         <location filename="../Transceiver/TransceiverBase.cpp" line="14"/>
         <source>Unexpected rig error</source>
-        <translation type="unfinished"></translation>
+        <translation>Óvænt villa í talstöð</translation>
     </message>
 </context>
 <context>
@@ -18835,12 +19129,12 @@ Dæmi: talstöð á 144 MHz til að sýna 10368 MHz -&gt; frávik -10224 MHz.</t
     <message>
         <location filename="../WavDecodeTestController.cpp" line="47"/>
         <source>Unexpected modal window: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Óvæntur gluggi: %1</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="51"/>
         <source>Decoder backend failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Bakendi afkóðara mistókst: %1</translation>
     </message>
     <message>
         <location filename="../WavDecodeTestController.cpp" line="62"/>
@@ -18993,231 +19287,231 @@ Dæmi: talstöð á 144 MHz til að sýna 10368 MHz -&gt; frávik -10224 MHz.</t
     <message>
         <location filename="../widgets/widegraph.ui" line="14"/>
         <source>Dialog</source>
-        <translation type="unfinished"></translation>
+        <translation>Gluggi</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="74"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Controls&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Stýringar&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="140"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Frequency at left edge of waterfall&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tíðni við vinstri brún fossafalls&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="143"/>
         <source> Hz</source>
-        <translation type="unfinished"></translation>
+        <translation> Hz</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="146"/>
         <source>Start </source>
-        <translation type="unfinished"></translation>
+        <translation>Byrjun </translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="159"/>
         <source>Number of FFTs averaged (controls waterfall scrolling rate)</source>
-        <translation type="unfinished"></translation>
+        <translation>Fjöldi FFT sem meðaltal er tekið af (stýrir skrunhraða fossafalls)</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="162"/>
         <source>N Avg </source>
-        <translation type="unfinished"></translation>
+        <translation>N meðalt. </translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="207"/>
         <source>Compression factor for frequency scale</source>
-        <translation type="unfinished"></translation>
+        <translation>Þjöppunarstuðull tíðnikvarða</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="213"/>
         <source>Bins/Pixel  </source>
-        <translation type="unfinished"></translation>
+        <translation>Hólf/díll  </translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="238"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Decode JT9 only above this frequency&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Afkóða JT9 aðeins fyrir ofan þessa tíðni&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="241"/>
         <source>  Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>  Hz</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="244"/>
         <source>Split  </source>
-        <translation type="unfinished"></translation>
+        <translation>Skipting  </translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="262"/>
         <location filename="../widgets/widegraph.ui" line="272"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Position of time stamp above each interval line&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Staðsetning tímastimpils fyrir ofan hverja bilalínu&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="265"/>
         <source>Time stamp </source>
-        <translation type="unfinished"></translation>
+        <translation>Tímastimpill </translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="275"/>
         <location filename="../widgets/widegraph.ui" line="279"/>
         <source>Off</source>
-        <translation type="unfinished"></translation>
+        <translation>Slökkt</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="284"/>
         <source>Left</source>
-        <translation type="unfinished"></translation>
+        <translation>Vinstri</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="289"/>
         <source>Right</source>
-        <translation type="unfinished"></translation>
+        <translation>Hægri</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="308"/>
         <source> Palette </source>
-        <translation type="unfinished"></translation>
+        <translation> Litaspjald </translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="324"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enter definition for a new color palette.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sláðu inn skilgreiningu fyrir nýtt litaspjald.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="327"/>
         <source>Adjust...</source>
-        <translation type="unfinished"></translation>
+        <translation>Stilla...</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="339"/>
         <source>Select waterfall palette</source>
-        <translation type="unfinished"></translation>
+        <translation>Veldu litaspjald fossafalls</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="372"/>
         <source>Bars</source>
-        <translation type="unfinished"></translation>
+        <translation>Súlur</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="385"/>
         <source>Freq</source>
-        <translation type="unfinished"></translation>
+        <translation>Tíðni</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="401"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Flatten spectral baseline over the full displayed interval.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Fletja út grunnlínu rófsins yfir allt sýnda bilið.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="404"/>
         <source>Flatten</source>
-        <translation type="unfinished"></translation>
+        <translation>Fletja út</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="411"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Apply a saved reference spectrum to flatten the received passband. Available after a reference spectrum has been measured.  (Not yet fully implemented.)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Beita vistuðu viðmiðunarrófi til að fletja út móttekið hleypiband. Tiltækt eftir að viðmiðunarróf hefur verið mælt.  (Ekki enn að fullu útfært.)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="414"/>
         <source>Ref Spec</source>
-        <translation type="unfinished"></translation>
+        <translation>Ref Spec</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="423"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select data for spectral display&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Veldu gögn fyrir rófsskjá&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="430"/>
         <source>Current</source>
-        <translation type="unfinished"></translation>
+        <translation>Núverandi</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="435"/>
         <source>Cumulative</source>
-        <translation type="unfinished"></translation>
+        <translation>Uppsafnað</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="440"/>
         <source>Linear Avg</source>
-        <translation type="unfinished"></translation>
+        <translation>Línulegt meðaltal</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="445"/>
         <source>Reference</source>
-        <translation type="unfinished"></translation>
+        <translation>Viðmið</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="450"/>
         <source>Q65_Sync</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65_Sync</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="455"/>
         <source>Total power (dB)</source>
-        <translation type="unfinished"></translation>
+        <translation>Heildarafl (dB)</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="488"/>
         <source>Waterfall gain</source>
-        <translation type="unfinished"></translation>
+        <translation>Styrking fossafalls</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="525"/>
         <source>Spectrum gain</source>
-        <translation type="unfinished"></translation>
+        <translation>Styrking rófs</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="569"/>
         <source>Waterfall zero</source>
-        <translation type="unfinished"></translation>
+        <translation>Núll fossafalls</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="606"/>
         <source>Spectrum zero</source>
-        <translation type="unfinished"></translation>
+        <translation>Núll rófs</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="638"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Set fractional size of spectrum in this window.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Stilla hlutfallslega stærð rófsins í þessum glugga.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="644"/>
         <source> %</source>
-        <translation type="unfinished"></translation>
+        <translation> %</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="647"/>
         <source>Spec </source>
-        <translation type="unfinished"></translation>
+        <translation>Róf </translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="666"/>
         <source>Smoothing of Linear Average spectrum</source>
-        <translation type="unfinished"></translation>
+        <translation>Jöfnun á rófi línulegs meðaltals</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="675"/>
         <source>Smooth  </source>
-        <translation type="unfinished"></translation>
+        <translation>Jöfnun  </translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="36"/>
         <location filename="../widgets/widegraph.cpp" line="189"/>
         <location filename="../widgets/widegraph.cpp" line="191"/>
         <source>User Defined</source>
-        <translation type="unfinished"></translation>
+        <translation>Notandaskilgreint</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="57"/>
         <source>Click: RX frequency&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;Right-click: TX DF&lt;/b&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Ctrl+click: RX and TX&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Double-click: decode there (Deep)&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;MSK144/MS: DF tolerance at maximum, centred at mid band</source>
-        <translation type="unfinished"></translation>
+        <translation>Smellur: RX tíðni&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;Hægri smellur: TX DF&lt;/b&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Ctrl+smellur: RX og TX&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Tvísmellur: afkóða þar (Djúp)&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;MSK144/MS: DF vikmörk í hámarki, miðjuð á miðju bandi</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="73"/>
@@ -19248,18 +19542,18 @@ Dæmi: talstöð á 144 MHz til að sýna 10368 MHz -&gt; frávik -10224 MHz.</t
     <message>
         <location filename="../widgets/widegraph.cpp" line="212"/>
         <source>Gain</source>
-        <translation type="unfinished"></translation>
+        <translation>Styrking</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="212"/>
         <source>Zero</source>
-        <translation type="unfinished"></translation>
+        <translation>Núll</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.cpp" line="586"/>
         <location filename="../widgets/widegraph.cpp" line="653"/>
         <source>Read Palette</source>
-        <translation type="unfinished"></translation>
+        <translation>Lesa litaspjald</translation>
     </message>
 </context>
 <context>
@@ -19412,12 +19706,12 @@ Dæmi: talstöð á 144 MHz til að sýna 10368 MHz -&gt; frávik -10224 MHz.</t
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1523"/>
         <source>History loaded with warnings: %1 warnings; %2 contacts skipped; %3 partially imported; %4 unique worked-before entries.</source>
-        <translation type="unfinished"></translation>
+        <translation>Saga hlaðin með viðvörunum: %1 viðvaranir; %2 samböndum sleppt; %3 flutt inn að hluta; %4 einstakar færslur um unnið áður.</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1528"/>
         <source>Incomplete history: %1 unique worked-before entries; %2 of %3 files loaded completely; %4 incomplete; %5 failed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ófullkomin saga: %1 einstakar færslur um unnið áður; %2 af %3 skrám hlaðnar að fullu; %4 ófullkomnar; %5 mistókust.</translation>
     </message>
     <message>
         <location filename="../logbook/WorkedBefore.cpp" line="1533"/>
@@ -19451,62 +19745,62 @@ Dæmi: talstöð á 144 MHz til að sýna 10368 MHz -&gt; frávik -10224 MHz.</t
     <message>
         <location filename="../Configuration.ui" line="20"/>
         <source>Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Stillingar</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="30"/>
         <source>Genera&amp;l</source>
-        <translation type="unfinished"></translation>
+        <translation>A&amp;lmennt</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="33"/>
         <source>General station details and settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>Almennar upplýsingar og stillingar stöðvar.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="39"/>
         <source>Station Details</source>
-        <translation type="unfinished"></translation>
+        <translation>Upplýsingar um stöð</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="49"/>
         <source>My C&amp;all:</source>
-        <translation type="unfinished"></translation>
+        <translation>My C&amp;all:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="59"/>
         <source>Station callsign.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kallmerki stöðvar.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="70"/>
         <source>M&amp;y Grid:</source>
-        <translation type="unfinished"></translation>
+        <translation>M&amp;y Grid:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="82"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maidenhead locator, preferably 6 characters.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maidenhead reitur, helst 6 stafir.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="89"/>
         <source>Check to allow grid changes from external programs</source>
-        <translation type="unfinished"></translation>
+        <translation>Hakaðu við til að leyfa breytingar á reit frá ytri forritum</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="92"/>
         <source>AutoGrid</source>
-        <translation type="unfinished"></translation>
+        <translation>AutoGrid</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="105"/>
         <source>IARU Region:</source>
-        <translation type="unfinished"></translation>
+        <translation>IARU svæði:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="115"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select your IARU region.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Veldu IARU svæðið þitt.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="125"/>
@@ -19531,32 +19825,32 @@ Dæmi: talstöð á 144 MHz til að sýna 10368 MHz -&gt; frávik -10224 MHz.</t
     <message>
         <location filename="../Configuration.ui" line="137"/>
         <source>Message generation for type 2 compound callsign holders:</source>
-        <translation type="unfinished"></translation>
+        <translation>Myndun skilaboða fyrir handhafa samsettra kallmerkja af gerð 2:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="153"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Type 2 compound callsigns are those with prefixes or suffixes not included in the allowed shortlist (See Help-&amp;gt;Add-on prefixes and suffixes).&lt;/p&gt;&lt;p&gt;This option determines which generated messages should contain your full type 2 compound call sign rather than your base callsign. It only applies if you have a type 2 compound callsign.&lt;/p&gt;&lt;p&gt;This option controls the way the messages that are used to answer CQ calls are generated. Generated messages 6 (CQ) and 5 (73) will always contain your full callsign. The JT65 and JT9 protocols allow for some standard messages with your full call at the expense of another piece of information such as the DX call or your locator.&lt;/p&gt;&lt;p&gt;Choosing message 1 omits the DX callsign which may be an issue when replying to CQ calls. Choosing message 3 also omits the DX callsign and many versions of this and other software will not extract the report. Choosing neither means that your full callsign only goes in your message 5 (73) so your QSO partner may log the wrong callsign.&lt;/p&gt;&lt;p&gt;None of these options are perfect, message 3 is usually best but be aware your QSO partner may not log the report you send them.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Samsett kallmerki af gerð 2 eru þau sem hafa forskeyti eða viðskeyti sem ekki eru á leyfða stuttlistanum (sjá Hjálp-&amp;gt;Viðbótarforskeyti og -viðskeyti).&lt;/p&gt;&lt;p&gt;Þessi valkostur ákvarðar hvaða mynduð skilaboð eiga að innihalda fullt samsett kallmerki þitt af gerð 2 frekar en grunnkallmerkið. Hann á aðeins við ef þú ert með samsett kallmerki af gerð 2.&lt;/p&gt;&lt;p&gt;Þessi valkostur stýrir því hvernig skilaboðin sem notuð eru til að svara CQ köllum eru mynduð. Mynduð skilaboð 6 (CQ) og 5 (73) innihalda alltaf fullt kallmerki þitt. JT65 og JT9 samskiptareglurnar leyfa sum stöðluð skilaboð með fullu kallmerki þínu á kostnað annarra upplýsinga eins og DX kallmerkis eða reitsins þíns.&lt;/p&gt;&lt;p&gt;Ef skilaboð 1 eru valin er DX kallmerkinu sleppt, sem getur verið vandamál þegar svarað er CQ köllum. Ef skilaboð 3 eru valin er DX kallmerkinu líka sleppt og margar útgáfur þessa og annars hugbúnaðar draga ekki út skýrsluna. Ef hvorugt er valið fer fullt kallmerki þitt aðeins í skilaboð 5 (73), svo QSO félagi þinn gæti skráð rangt kallmerki.&lt;/p&gt;&lt;p&gt;Enginn þessara valkosta er fullkominn; skilaboð 3 eru yfirleitt best en hafðu í huga að QSO félagi þinn gæti ekki skráð skýrsluna sem þú sendir honum.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="160"/>
         <source>Full call in Tx1</source>
-        <translation type="unfinished"></translation>
+        <translation>Fullt kallmerki í Tx1</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="165"/>
         <source>Full call in Tx3</source>
-        <translation type="unfinished"></translation>
+        <translation>Fullt kallmerki í Tx3</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="170"/>
         <source>Full call in Tx5 only</source>
-        <translation type="unfinished"></translation>
+        <translation>Fullt kallmerki aðeins í Tx5</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="190"/>
         <source>Display</source>
-        <translation type="unfinished"></translation>
+        <translation>Birting</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="196"/>
@@ -19576,7 +19870,7 @@ Dæmi: talstöð á 144 MHz til að sýna 10368 MHz -&gt; frávik -10224 MHz.</t
     <message>
         <location filename="../Configuration.ui" line="218"/>
         <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
-        <translation type="unfinished"></translation>
+        <translation>Breytingar taka gildi eftir endurræsingu WSJT-X. Sameiginlegt öllum stillingasniðum stöðvar í þessu tilviki.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="231"/>
@@ -19586,142 +19880,142 @@ Dæmi: talstöð á 144 MHz til að sýna 10368 MHz -&gt; frávik -10224 MHz.</t
     <message>
         <location filename="../Configuration.ui" line="241"/>
         <source>Show if decoded stations are new DXCC entities or worked before.</source>
-        <translation type="unfinished"></translation>
+        <translation>Sýna hvort afkóðaðar stöðvar eru nýjar DXCC einingar eða unnar áður.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="244"/>
         <source>Show &amp;DXCC, grid, and worked-before status    </source>
-        <translation type="unfinished"></translation>
+        <translation>Sýna &amp;DXCC, reit og stöðu unnið áður    </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="254"/>
         <source>Include a separator line between periods in the band activity window.</source>
-        <translation type="unfinished"></translation>
+        <translation>Setja aðgreiningarlínu milli tímabila í glugganum Virkni á bandi.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="257"/>
         <source>&amp;Blank line between decoding periods</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Auð lína milli afkóðunartímabila</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="264"/>
         <source>Set the font characteristics for the application.</source>
-        <translation type="unfinished"></translation>
+        <translation>Stilla eiginleika leturs fyrir forritið.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="267"/>
         <source>Font...</source>
-        <translation type="unfinished"></translation>
+        <translation>Leturgerð...</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="274"/>
         <source>Highlight DX Grid in message</source>
-        <translation type="unfinished"></translation>
+        <translation>Auðkenna DX Grid í skilaboðum</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="281"/>
         <source>Show DXCC for all messages</source>
-        <translation type="unfinished"></translation>
+        <translation>Sýna DXCC fyrir öll skilaboð</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="288"/>
         <source>Show distance to DX station in miles rather than kilometers.</source>
-        <translation type="unfinished"></translation>
+        <translation>Sýna fjarlægð til DX stöðvar í mílum frekar en kílómetrum.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="291"/>
         <source>Display dista&amp;nce in miles</source>
-        <translation type="unfinished"></translation>
+        <translation>Sýna fjarlæg&amp;ð í mílum</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="298"/>
         <source>Set the font characteristics for the Band Activity and Rx Frequency areas.</source>
-        <translation type="unfinished"></translation>
+        <translation>Stilla eiginleika leturs fyrir svæðin Virkni á bandi og RX tíðni.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="301"/>
         <source>Decoded Text Font...</source>
-        <translation type="unfinished"></translation>
+        <translation>Leturgerð afkóðaðs texta...</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="308"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to have decodes for a new period start at the top of the Band Activity window and not scroll off the top when the window is full.&lt;/p&gt;&lt;p&gt;This is to aid selecting decodes to double-click while decoding is still in progress. Use the Band Activity vertical scroll bar to reveal decodes past the bottom of the window.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hakaðu við til að afkóðanir nýs tímabils byrji efst í glugganum Virkni á bandi og skrunist ekki út fyrir toppinn þegar glugginn er fullur.&lt;/p&gt;&lt;p&gt;Þetta auðveldar val afkóðana til að tvísmella á meðan afkóðun er enn í gangi. Notaðu lóðréttu skrunstikuna í Virkni á bandi til að sjá afkóðanir neðan við gluggann.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="311"/>
         <source>Start new period decodes at top</source>
-        <translation type="unfinished"></translation>
+        <translation>Byrja afkóðanir nýs tímabils efst</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="318"/>
         <source>Show the separator line between periods with time stamp of the decode period.</source>
-        <translation type="unfinished"></translation>
+        <translation>Sýna aðgreiningarlínuna milli tímabila með tímastimpli afkóðunartímabilsins.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="321"/>
         <source>Show blank line with time stamp</source>
-        <translation type="unfinished"></translation>
+        <translation>Sýna auða línu með tímastimpli</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="328"/>
         <source>Show principal prefix instead of country name        </source>
-        <translation type="unfinished"></translation>
+        <translation>Sýna aðalforskeyti í stað landsheitis        </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="335"/>
         <source>Show outgoing transmitted messages in the Rx frequency window.</source>
-        <translation type="unfinished"></translation>
+        <translation>Sýna send skilaboð í RX tíðniglugganum.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="338"/>
         <source>&amp;Tx messages to Rx frequency window</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Tx skilaboð í RX tíðnigluggann</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="345"/>
         <source>Highlight DX Call in message</source>
-        <translation type="unfinished"></translation>
+        <translation>Auðkenna DX Call í skilaboðum</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="362"/>
         <source>Behavior</source>
-        <translation type="unfinished"></translation>
+        <translation>Hegðun</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="368"/>
         <source>Don&apos;t start decoding until the monitor button is clicked.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki hefja afkóðun fyrr en smellt er á Vöktun hnappinn.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="371"/>
         <source>Mon&amp;itor off at startup</source>
-        <translation type="unfinished"></translation>
+        <translation>Vöktun s&amp;lökkt við ræsingu</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="381"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this if you wish to automatically return to the last monitored frequency when monitor is enabled, leave it unchecked if you wish to have the current rig frequency maintained.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hakaðu við ef þú vilt fara sjálfkrafa aftur á síðustu vöktuðu tíðni þegar vöktun er virkjuð, hafðu ekki hakað við ef þú vilt halda núverandi tíðni talstöðvarinnar.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="384"/>
         <source>Monitor returns to last used frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Vöktun snýr aftur á síðast notaða tíðni</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="391"/>
         <source>Enable VHF and submode features</source>
-        <translation type="unfinished"></translation>
+        <translation>Virkja VHF og undirhams eiginleika</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="398"/>
         <source>Alternate F1-F6 bindings</source>
-        <translation type="unfinished"></translation>
+        <translation>Aðrar F1-F6 tengingar</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="406"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you double-click a decode, copy the clicked call to the clipboard, also when the double-click only puts it in the Multi Answer or Hunt queue. Automatic selections (Multi Answer, Hunt, auto-sequence) never copy.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Þegar þú tvísmellir á afkóðun skaltu afrita kallmerkið sem smellt var á yfir á klippiborðið, líka þegar tvísmellurinn setur það aðeins í Multi Answer eða Hunt biðröðina. Sjálfvirkt val (Multi Answer, Hunt, sjálfvirk röðun) afritar aldrei.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="409"/>
@@ -19731,143 +20025,144 @@ Dæmi: talstöð á 144 MHz til að sýna 10368 MHz -&gt; frávik -10224 MHz.</t
     <message>
         <location filename="../Configuration.ui" line="416"/>
         <source>Automatic transmission mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>Sjálfvirkur sendihamur.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="419"/>
         <source>Doubl&amp;e-click on call sets Tx enable</source>
-        <translation type="unfinished"></translation>
+        <translation>Tvísmellur á kallm&amp;erki virkjar Leyfa TX</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="426"/>
         <source>Turns off automatic transmissions after sending a 73 or any other free
 text message.</source>
-        <translation type="unfinished"></translation>
+        <translation>Slekkur á sjálfvirkum sendingum eftir að 73 eða önnur frjáls
+textaskilaboð eru send.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="430"/>
         <source>Di&amp;sable Tx after sending 73</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Slökkva á Tx eftir að 73 er sent</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="437"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Open the Astronomical Data window automatically when switching to Q65 or JT65 mode and Decode after EME delay is enabled, and close it when no longer needed.&lt;/p&gt;&lt;p&gt;Open the QSYMessage Creator automatically if the VHF Features are enabled and such QSY messages are applicable.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Opna gluggann Stjarnfræðileg gögn sjálfkrafa þegar skipt er í Q65 eða JT65 ham og Afkóða eftir EME töf er virkt, og loka honum þegar hans er ekki lengur þörf.&lt;/p&gt;&lt;p&gt;Opna QSY skeytasmiðinn sjálfkrafa ef VHF eiginleikar eru virkir og slík QSY skilaboð eiga við.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="440"/>
         <source>Auto-open/close Astronomical data window</source>
-        <translation type="unfinished"></translation>
+        <translation>Opna/loka glugganum Stjarnfræðileg gögn sjálfkrafa</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="447"/>
         <source>Calling CQ forces Call 1st</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ kall þvingar Call 1st</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="454"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tx until 73 is received when in MSK144 or Q65 mode. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Senda þar til 73 berst í MSK144 eða Q65 ham. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="457"/>
         <source>MSK144/Q65: Tx until 73 is received</source>
-        <translation type="unfinished"></translation>
+        <translation>MSK144/Q65: senda þar til 73 berst</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="464"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Allow kHz frequency offset entry without &apos;k&apos; suffix.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Leyfa innslátt kHz tíðnihliðrunar án 'k' viðskeytis.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="467"/>
         <source>kHz entry without k (restart required)</source>
-        <translation type="unfinished"></translation>
+        <translation>kHz innsláttur án k (endurræsingar krafist)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="474"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Allow automatic Doppler tracking and split/Fake It/XIT to correct the transmit frequency while transmitting, including corrections of tens of kHz on microwave bands.&lt;/p&gt;&lt;p&gt;This option does not allow nominal dial or band changes while transmitting or tuning. Leave it unchecked if your rig cannot accept frequency-setting CAT commands while transmitting; WSJT-X will then make one midpoint Doppler correction before transmission starts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Leyfa sjálfvirka Doppler eltingu og split/Fake It/XIT að leiðrétta senditíðnina meðan sent er, þar á meðal leiðréttingar upp á tugi kHz á örbylgjuböndum.&lt;/p&gt;&lt;p&gt;Þessi valkostur leyfir ekki breytingar á nafntíðni eða bandi meðan sent er eða stillt. Hafðu ekki hakað við ef talstöðin þín getur ekki tekið við CAT skipunum um tíðnistillingu meðan sent er; WSJT-X gerir þá eina Doppler leiðréttingu miðað við miðpunkt áður en sending hefst.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="477"/>
         <source>Allow Tx-frequency corrections while transmitting</source>
-        <translation type="unfinished"></translation>
+        <translation>Leyfa leiðréttingar á Tx tíðni meðan sent er</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="484"/>
         <source>Decode after EME delay</source>
-        <translation type="unfinished"></translation>
+        <translation>Afkóða eftir EME töf</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="491"/>
         <source>Single decode</source>
-        <translation type="unfinished"></translation>
+        <translation>Ein afkóðun</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="500"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Disable the Tune watchdog.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Slökkva á Stilla-vöktuninni.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="503"/>
         <source>Tune watchdog   </source>
-        <translation type="unfinished"></translation>
+        <translation>Stilla-vöktun   </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="510"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of seconds before Tune is aborted&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Fjöldi sekúndna áður en Stilla er stöðvað&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="513"/>
         <source>Tune watchdog timeout</source>
-        <translation type="unfinished"></translation>
+        <translation>Tímamörk Stilla-vöktunar</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="516"/>
         <source> seconds</source>
-        <translation type="unfinished"></translation>
+        <translation> sekúndur</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="545"/>
         <source>Tx watchdog: </source>
-        <translation type="unfinished"></translation>
+        <translation>Tx vöktun: </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="555"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of minutes before unattended transmissions are aborted&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Fjöldi mínútna áður en eftirlitslausar sendingar eru stöðvaðar&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="558"/>
         <source>Tx watchdog timeout</source>
-        <translation type="unfinished"></translation>
+        <translation>Tímamörk Tx vöktunar</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="561"/>
         <source>Disabled</source>
-        <translation type="unfinished"></translation>
+        <translation>Óvirkt</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="564"/>
         <source> minutes</source>
-        <translation type="unfinished"></translation>
+        <translation> mínútur</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="579"/>
         <source>Send a CW ID after every 73 or free text message.</source>
-        <translation type="unfinished"></translation>
+        <translation>Senda CW ID eftir hver 73 eða frjálstextaskilaboð.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="582"/>
         <source>CW ID a&amp;fter 73</source>
-        <translation type="unfinished"></translation>
+        <translation>CW ID &amp;eftir 73</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="597"/>
         <source>ID Inter&amp;val:</source>
-        <translation type="unfinished"></translation>
+        <translation>ID bi&amp;l:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="607"/>
@@ -19875,87 +20170,90 @@ text message.</source>
 This might be required under your countries licence regulations.
 It will not interfere with other users as it is always sent in the
 quiet period when decoding is done.</source>
-        <translation type="unfinished"></translation>
+        <translation>Senda CW ID reglulega á nokkurra mínútna fresti.
+Þetta gæti verið krafa samkvæmt leyfisreglum lands þíns.
+Það truflar ekki aðra notendur þar sem það er alltaf sent á
+þögla tímabilinu þegar afkóðun fer fram.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="613"/>
         <source>CW ID interval</source>
-        <translation type="unfinished"></translation>
+        <translation>CW ID bil</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="622"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Turn the progress bar red while transmitting.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Gera framvindustikuna rauða meðan sent er.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="625"/>
         <source>Turn progress bar red while transmitting</source>
-        <translation type="unfinished"></translation>
+        <translation>Gera framvindustikuna rauða meðan sent er</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="648"/>
         <source>Additional features</source>
-        <translation type="unfinished"></translation>
+        <translation>Viðbótareiginleikar</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="654"/>
         <source>Set Rx frequency to Tx frequency after QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>Stilla Rx tíðni á Tx tíðni eftir QSO</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="661"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If a station sends locator, calculate and show the distance in Band Activity pane.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ef stöð sendir reit, reikna og sýna fjarlægðina í spjaldinu Virkni á bandi.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="664"/>
         <source>Show distance in messages with grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Sýna fjarlægð í skilaboðum með reit</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="671"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Erase Band Activity and Rx frequency windows after band change.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hreinsa gluggana Virkni á bandi og RX tíðni eftir bandaskipti.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="674"/>
         <source>Erase decodes after band change</source>
-        <translation type="unfinished"></translation>
+        <translation>Hreinsa afkóðanir eftir bandaskipti</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="681"/>
         <source>Clear DX Grid after QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>Hreinsa DX Grid eftir QSO</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="688"/>
         <source>Show U.S. States in messages with grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Sýna fylki Bandaríkjanna í skilaboðum með reit</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="695"/>
         <source>Map Grid locator to U.S. State</source>
-        <translation type="unfinished"></translation>
+        <translation>Varpa reit á fylki í Bandaríkjunum</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="702"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Align the text for DXCC, distance and azimuth.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Jafna textann fyrir DXCC, fjarlægð og stefnu.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="705"/>
         <source>Align DXCC/distance/azimuth</source>
-        <translation type="unfinished"></translation>
+        <translation>Jafna DXCC/fjarlægð/stefnu</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="712"/>
         <source>Alternate Erase button behavior</source>
-        <translation type="unfinished"></translation>
+        <translation>Önnur hegðun Eyða hnappsins</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="720"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Við lokun skal ekki halda DX Call og DX Grid: þeir eru tómir við næstu ræsingu. Skipti á stillingasniði endurræsa forritið, svo þeir tæmast þá líka.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
@@ -19965,140 +20263,142 @@ quiet period when decoding is done.</source>
     <message>
         <location filename="../Configuration.ui" line="730"/>
         <source>Clear DX Call after QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>Hreinsa DX Call eftir QSO</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="737"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Increase or decrease the space between message text and DXCC.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Auka eða minnka bilið milli texta skilaboða og DXCC.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="740"/>
         <source>DXCC alignment spacing</source>
-        <translation type="unfinished"></translation>
+        <translation>Bil fyrir jöfnun DXCC</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="756"/>
         <source>Enable Wait features</source>
-        <translation type="unfinished"></translation>
+        <translation>Virkja Wait eiginleika</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="763"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If a station sends a valid Maidenhead locator, calculate and show the great-circle azimuth in Band Activity pane.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ef stöð sendir gildan Maidenhead reit, reikna og sýna stórbaugsstefnu í spjaldinu Virkni á bandi.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="766"/>
         <source>Show azimuth in messages with grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Sýna stefnu í skilaboðum með reit</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="773"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Increase or decrease the space between DXCC and distance/azimuth.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Auka eða minnka bilið milli DXCC og fjarlægðar/stefnu.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="776"/>
         <source>Distance and azimuth alignment spacing</source>
-        <translation type="unfinished"></translation>
+        <translation>Bil fyrir jöfnun fjarlægðar og stefnu</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="789"/>
         <source>Less button coloring (restart required)</source>
-        <translation type="unfinished"></translation>
+        <translation>Minni litun hnappa (endurræsingar krafist)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="813"/>
         <source>&amp;Radio</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Talstöð</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="816"/>
         <source>Radio interface configuration settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>Stillingar viðmóts talstöðvar.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="835"/>
         <source>Split Operation</source>
-        <translation type="unfinished"></translation>
+        <translation>Split-notkun</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="841"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use only VFO A for split operation (the program temporarily changes the QRG of your rig during transmission).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Nota aðeins VFO A fyrir split-notkun (forritið breytir tímabundið QRG talstöðvarinnar meðan á sendingu stendur).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="844"/>
         <source>Fake It</source>
-        <translation type="unfinished"></translation>
+        <translation>Fake It</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="857"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use VFO A+B for split operation (works with many rigs, but requires the use of both VFOs).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Nota VFO A+B fyrir split-notkun (virkar með mörgum talstöðvum, en krefst notkunar beggja VFO).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="860"/>
         <source>Rig</source>
-        <translation type="unfinished"></translation>
+        <translation>Talstöð</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="870"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Don&apos;t use split (not recommended).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ekki nota split (ekki mælt með).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="873"/>
         <location filename="../Configuration.ui" line="935"/>
         <source>None</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekkert</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="905"/>
         <source>Modulation mode selected on radio.</source>
-        <translation type="unfinished"></translation>
+        <translation>Mótunarhamur valinn á talstöðinni.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="908"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Hamur</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="914"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;USB is usually the correct modulation mode,&lt;/p&gt;&lt;p&gt;unless the radio has a special data or packet mode setting&lt;/p&gt;&lt;p&gt;for AFSK operation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;USB er yfirleitt rétti mótunarhamurinn,&lt;/p&gt;&lt;p&gt;nema talstöðin hafi sérstaka gagna- eða pakkastillingu&lt;/p&gt;&lt;p&gt;fyrir AFSK notkun.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="917"/>
         <source>US&amp;B</source>
-        <translation type="unfinished"></translation>
+        <translation>US&amp;B</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="930"/>
         <source>Don&apos;t allow the program to set the radio mode
 (not recommended but use if the wrong mode
 or bandwidth is selected).</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki leyfa forritinu að stilla ham talstöðvarinnar
+(ekki mælt með, en notaðu ef rangur hamur
+eða bandvídd er valin).</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="945"/>
         <source>If this is available then it is usually the correct mode for this program.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ef þetta er í boði er það yfirleitt rétti hamurinn fyrir þetta forrit.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="948"/>
         <source>Data/P&amp;kt</source>
-        <translation type="unfinished"></translation>
+        <translation>Gögn/P&amp;akki</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="981"/>
         <source>Settings that control your CAT interface.</source>
-        <translation type="unfinished"></translation>
+        <translation>Stillingar sem stýra CAT viðmótinu þínu.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="984"/>
         <source>CAT Control</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT stýring</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="995"/>
@@ -20107,170 +20407,172 @@ or bandwidth is selected).</source>
         <location filename="../Configuration.ui" line="2740"/>
         <location filename="../Configuration.ui" line="2903"/>
         <source>Port:</source>
-        <translation type="unfinished"></translation>
+        <translation>Gátt:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1011"/>
         <source>Serial port used for CAT control.</source>
-        <translation type="unfinished"></translation>
+        <translation>Raðtengi notað fyrir CAT stýringu.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1035"/>
         <location filename="../Configuration.ui" line="1038"/>
         <source>Serial Port Parameters</source>
-        <translation type="unfinished"></translation>
+        <translation>Færibreytur raðtengis</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1049"/>
         <source>Baud Rate:</source>
-        <translation type="unfinished"></translation>
+        <translation>Flutningshraði (baud):</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1065"/>
         <source>Serial port data rate which must match the setting of your radio.</source>
-        <translation type="unfinished"></translation>
+        <translation>Gagnahraði raðtengis sem verður að passa við stillingu talstöðvarinnar.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1117"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of data bits used to communicate with your radio&apos;s CAT interface (usually eight).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Fjöldi gagnabita sem notaðir eru í samskiptum við CAT viðmót talstöðvarinnar (venjulega átta).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1120"/>
         <source>Data bits</source>
-        <translation type="unfinished"></translation>
+        <translation>Gagnabitar</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1123"/>
         <source>Data Bits</source>
-        <translation type="unfinished"></translation>
+        <translation>Gagnabitar</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1129"/>
         <source>D&amp;efault</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Sjálfgefið</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1142"/>
         <source>Se&amp;ven</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Sjö</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1155"/>
         <source>E&amp;ight</source>
-        <translation type="unfinished"></translation>
+        <translation>Á&amp;tta</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1171"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of stop bits used when communicating with your radio&apos;s CAT interface&lt;/p&gt;&lt;p&gt;(consult you radio&apos;s manual for details).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Fjöldi stöðvabita sem notaðir eru í samskiptum við CAT viðmót talstöðvarinnar&lt;/p&gt;&lt;p&gt;(sjá handbók talstöðvarinnar fyrir nánari upplýsingar).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1174"/>
         <source>Stop bits</source>
-        <translation type="unfinished"></translation>
+        <translation>Stöðvabitar</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1177"/>
         <source>Stop Bits</source>
-        <translation type="unfinished"></translation>
+        <translation>Stöðvabitar</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1183"/>
         <location filename="../Configuration.ui" line="1234"/>
         <source>Default</source>
-        <translation type="unfinished"></translation>
+        <translation>Sjálfgefið</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1196"/>
         <source>On&amp;e</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Einn</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1206"/>
         <source>T&amp;wo</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Tveir</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1222"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Flow control protocol used between this computer and your radio&apos;s CAT interface (usually &amp;quot;None&amp;quot; but some require &amp;quot;Hardware&amp;quot;).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Flæðistýringarsamskiptaregla milli þessarar tölvu og CAT viðmóts talstöðvarinnar (venjulega &amp;quot;Ekkert&amp;quot; en sumar krefjast &amp;quot;Vélbúnaður&amp;quot;).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1225"/>
         <location filename="../Configuration.ui" line="1228"/>
         <source>Handshake</source>
-        <translation type="unfinished"></translation>
+        <translation>Handaband</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1247"/>
         <source>&amp;None</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Ekkert</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1260"/>
         <source>Software flow control (very rare on CAT interfaces).</source>
-        <translation type="unfinished"></translation>
+        <translation>Hugbúnaðarflæðistýring (mjög sjaldgæf á CAT viðmótum).</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1263"/>
         <source>XON/XOFF</source>
-        <translation type="unfinished"></translation>
+        <translation>XON/XOFF</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1273"/>
         <source>Flow control using the RTS and CTS RS-232 control lines
 not often used but some radios have it as an option and 
 a few, particularly some Kenwood rigs, require it).</source>
-        <translation type="unfinished"></translation>
+        <translation>Flæðistýring með RTS og CTS RS-232 stjórnlínum
+sjaldan notuð en sumar talstöðvar hafa hana sem valkost og 
+nokkrar, einkum sumar Kenwood talstöðvar, krefjast hennar).</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1278"/>
         <source>&amp;Hardware</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Vélbúnaður</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1291"/>
         <source>Special control of CAT port control lines.</source>
-        <translation type="unfinished"></translation>
+        <translation>Sérstök stýring stjórnlína CAT tengis.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1294"/>
         <location filename="../Configuration.ui" line="1297"/>
         <source>Force Control Lines</source>
-        <translation type="unfinished"></translation>
+        <translation>Þvinga stjórnlínur</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1314"/>
         <location filename="../Configuration.ui" line="1357"/>
         <source>High</source>
-        <translation type="unfinished"></translation>
+        <translation>Hátt</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1319"/>
         <location filename="../Configuration.ui" line="1362"/>
         <source>Low</source>
-        <translation type="unfinished"></translation>
+        <translation>Lágt</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1327"/>
         <source>DTR:</source>
-        <translation type="unfinished"></translation>
+        <translation>DTR:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1341"/>
         <source>RTS:</source>
-        <translation type="unfinished"></translation>
+        <translation>RTS:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1392"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Attempt to connect to the radio with these settings.&lt;/p&gt;&lt;p&gt;The button will turn green if the connection is successful or red if there is a problem.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Reyna að tengjast talstöðinni með þessum stillingum.&lt;/p&gt;&lt;p&gt;Hnappurinn verður grænn ef tengingin tekst eða rauður ef vandamál er.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1395"/>
         <source>Test CAT</source>
-        <translation type="unfinished"></translation>
+        <translation>Prófa CAT</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1418"/>
@@ -20279,17 +20581,21 @@ Click again to deactivate. Normally no power should be
 output since there is no audio being generated at this time.
 Check that any Tx indication on your radio and/or your
 radio interface behave as expected.</source>
-        <translation type="unfinished"></translation>
+        <translation>Reyna að virkja sendinn.
+Smelltu aftur til að afvirkja. Venjulega ætti ekkert afl
+að koma út þar sem ekkert hljóð er myndað á þessum tíma.
+Athugaðu að Tx vísir á talstöðinni og/eða
+viðmóti talstöðvarinnar hegði sér eins og búist er við.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1436"/>
         <source>Test PTT</source>
-        <translation type="unfinished"></translation>
+        <translation>Prófa PTT</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1483"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use a normally open footswitch wired to a serial port status line to switch between receive and transmit, as if clicking Tune but without sending a tone. Press to transmit, release to receive. Footswitch transmissions stop after 3 minutes.&lt;/p&gt;&lt;p&gt;Intended for manual CW EME with Doppler tracking: set Mode to None, put the rig in CW and turn its break-in off.&lt;/p&gt;&lt;p&gt;WSJT-X asserts DTR on this port, so the footswitch can connect DTR to the input pin, with a pull-down of about 10k to ground. Use a port that is not also used for CAT or PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Notaðu fótrofa sem er venjulega opinn og tengdur við stöðulínu raðtengis til að skipta milli móttöku og sendingar, eins og smellt sé á Stilla en án þess að senda tón. Ýttu til að senda, slepptu til að taka á móti. Sendingar með fótrofa stöðvast eftir 3 mínútur.&lt;/p&gt;&lt;p&gt;Ætlað fyrir handvirkt CW EME með Doppler eltingu: stilltu Hamur á Ekkert, settu talstöðina í CW og slökktu á break-in.&lt;/p&gt;&lt;p&gt;WSJT-X virkjar DTR á þessu tengi, svo fótrofinn getur tengt DTR við inntakspinnann, með niðurdráttarviðnámi um 10k við jörð. Notaðu tengi sem er ekki líka notað fyrir CAT eða PTT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1486"/>
@@ -20319,192 +20625,196 @@ radio interface behave as expected.</source>
     <message>
         <location filename="../Configuration.ui" line="1554"/>
         <source>PTT Method</source>
-        <translation type="unfinished"></translation>
+        <translation>PTT aðferð</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1560"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;No PTT activation, instead the radio&apos;s automatic VOX is used to key the transmitter.&lt;/p&gt;&lt;p&gt;Use this if you have no radio interface hardware.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Engin PTT virkjun, í staðinn er sjálfvirkt VOX talstöðvarinnar notað til að setja sendinn í gang.&lt;/p&gt;&lt;p&gt;Notaðu þetta ef þú hefur engan viðmótsbúnað fyrir talstöðina.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1563"/>
         <source>VO&amp;X</source>
-        <translation type="unfinished"></translation>
+        <translation>VO&amp;X</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1573"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use the RS-232 DTR control line to toggle your radio&apos;s PTT, requires hardware to interface the line.&lt;/p&gt;&lt;p&gt;Some commercial interface units also use this method.&lt;/p&gt;&lt;p&gt;The DTR control line of the CAT serial port may be used for this or a DTR control line on a different serial port may be used.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Nota RS-232 DTR stjórnlínuna til að stýra PTT talstöðvarinnar; krefst vélbúnaðar til að tengja línuna.&lt;/p&gt;&lt;p&gt;Sum tilbúin viðmótstæki nota líka þessa aðferð.&lt;/p&gt;&lt;p&gt;Nota má DTR stjórnlínu CAT raðtengisins til þessa eða DTR stjórnlínu á öðru raðtengi.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1576"/>
         <source>&amp;DTR</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;DTR</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1589"/>
         <source>Some radios support PTT via CAT commands,
 use this option if your radio supports it and you have no
 other hardware interface for PTT.</source>
-        <translation type="unfinished"></translation>
+        <translation>Sumar talstöðvar styðja PTT um CAT skipanir,
+notaðu þennan valkost ef talstöðin þín styður það og þú hefur ekkert
+annað vélbúnaðarviðmót fyrir PTT.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1594"/>
         <source>C&amp;AT</source>
-        <translation type="unfinished"></translation>
+        <translation>C&amp;AT</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1604"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use the RS-232 RTS control line to toggle your radio&apos;s PTT, requires hardware to interface the line.&lt;/p&gt;&lt;p&gt;Some commercial interface units also use this method.&lt;/p&gt;&lt;p&gt;The RTS control line of the CAT serial port may be used for this or a RTS control line on a different serial port may be used. Note that this option is not available on the CAT serial port when hardware flow control is used.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Nota RS-232 RTS stjórnlínuna til að stýra PTT talstöðvarinnar; krefst vélbúnaðar til að tengja línuna.&lt;/p&gt;&lt;p&gt;Sum tilbúin viðmótstæki nota líka þessa aðferð.&lt;/p&gt;&lt;p&gt;Nota má RTS stjórnlínu CAT raðtengisins til þessa eða RTS stjórnlínu á öðru raðtengi. Athugaðu að þessi valkostur er ekki í boði á CAT raðtenginu þegar vélbúnaðarflæðistýring er notuð.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1607"/>
         <source>R&amp;TS</source>
-        <translation type="unfinished"></translation>
+        <translation>R&amp;TS</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1638"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select the RS-232 serial port utilised for PTT control, this option is available when DTR or RTS is selected above as a transmit method.&lt;/p&gt;&lt;p&gt;This port can be the same one as the one used for CAT control.&lt;/p&gt;&lt;p&gt;For some interface types the special value CAT may be chosen, this is used for non-serial CAT interfaces that can control serial port control lines remotely (OmniRig for example).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Veldu RS-232 raðtengið sem notað er fyrir PTT stýringu; þessi valkostur er í boði þegar DTR eða RTS er valið hér að ofan sem sendiaðferð.&lt;/p&gt;&lt;p&gt;Þetta tengi getur verið það sama og notað er fyrir CAT stýringu.&lt;/p&gt;&lt;p&gt;Fyrir sumar gerðir viðmóta má velja sérstaka gildið CAT; það er notað fyrir CAT viðmót sem ekki eru raðtengd en geta stýrt stjórnlínum raðtengis úr fjarlægð (til dæmis OmniRig).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1662"/>
         <location filename="../Configuration.ui" line="1694"/>
         <source>Update Hamlib</source>
-        <translation type="unfinished"></translation>
+        <translation>Uppfæra Hamlib</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1668"/>
         <source>32-bit</source>
-        <translation type="unfinished"></translation>
+        <translation>32-bita</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1675"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Revert the last Hamlib update. &lt;/p&gt;&lt;p&gt;Note: This function is only available on Windows.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Afturkalla síðustu Hamlib uppfærslu. &lt;/p&gt;&lt;p&gt;Athugið: þessi aðgerð er aðeins í boði á Windows.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1678"/>
         <source>Revert Update</source>
-        <translation type="unfinished"></translation>
+        <translation>Afturkalla uppfærslu</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1691"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Download the latest libhamlib-4.dll file from Hamlib SourceForge snapshots. &lt;/p&gt;&lt;p&gt;Note: This function is only available on Windows.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sækja nýjustu libhamlib-4.dll skrána úr Hamlib SourceForge skyndimyndum. &lt;/p&gt;&lt;p&gt;Athugið: þessi aðgerð er aðeins í boði á Windows.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1703"/>
         <source>In use:</source>
-        <translation type="unfinished"></translation>
+        <translation>Í notkun:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1723"/>
         <source>Backed up:</source>
-        <translation type="unfinished"></translation>
+        <translation>Afritað:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1739"/>
         <source>64-bit</source>
-        <translation type="unfinished"></translation>
+        <translation>64-bita</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1754"/>
         <source>Rig:</source>
-        <translation type="unfinished"></translation>
+        <translation>Talstöð:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1774"/>
         <source>Poll Interval:</source>
-        <translation type="unfinished"></translation>
+        <translation>Fyrirspurnabil:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1784"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Interval to poll rig for status. Longer intervals will mean that changes to the rig will take longer to be detected.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Bil milli stöðufyrirspurna til talstöðvar. Lengra bil þýðir að lengri tíma tekur að greina breytingar á talstöðinni.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1787"/>
         <source> s</source>
-        <translation type="unfinished"></translation>
+        <translation> s</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1830"/>
         <source>Rig Data</source>
-        <translation type="unfinished"></translation>
+        <translation>Gögn talstöðvar</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1836"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Stop transmitting immediately when SWR exceeds 2.5.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hætta sendingu strax þegar SWR fer yfir 2.5.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1839"/>
         <source>Halt Tx when SWR &gt; 2.5</source>
-        <translation type="unfinished"></translation>
+        <translation>Stöðva Tx þegar SWR &gt; 2.5</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1859"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Read and display transmit PWR and SWR of your rig.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Lesa og sýna sendiafl (PWR) og SWR talstöðvarinnar.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1862"/>
         <source>Read and display PWR and SWR</source>
-        <translation type="unfinished"></translation>
+        <translation>Lesa og sýna PWR og SWR</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1885"/>
         <source>Some radios can select the audio input using a CAT command,
 this setting allows you to select which audio input will be used
 (if it is available then generally the Rear/Data option is best).</source>
-        <translation type="unfinished"></translation>
+        <translation>Sumar talstöðvar geta valið hljóðinntakið með CAT skipun,
+þessi stilling gerir þér kleift að velja hvaða hljóðinntak verður notað
+(ef það er í boði er Aftan/Gögn valkosturinn yfirleitt bestur).</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1890"/>
         <source>Transmit Audio Source</source>
-        <translation type="unfinished"></translation>
+        <translation>Hljóðuppspretta sendingar</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1896"/>
         <source>Rear&amp;/Data</source>
-        <translation type="unfinished"></translation>
+        <translation>Aftan&amp;/Gögn</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1906"/>
         <source>&amp;Front/Mic</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Framan/Hljóðnemi</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1923"/>
         <source>A&amp;udio</source>
-        <translation type="unfinished"></translation>
+        <translation>H&amp;ljóð</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1926"/>
         <source>Audio interface settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Stillingar hljóðviðmóts</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1932"/>
         <source>Souncard</source>
-        <translation type="unfinished"></translation>
+        <translation>Hljóðkort</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1935"/>
         <source>Soundcard</source>
-        <translation type="unfinished"></translation>
+        <translation>Hljóðkort</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1941"/>
         <source>&amp;Input:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Inntak:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1951"/>
         <source>Ou&amp;tput:</source>
-        <translation type="unfinished"></translation>
+        <translation>Ú&amp;ttak:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1961"/>
@@ -20512,51 +20822,54 @@ this setting allows you to select which audio input will be used
 Unless you have multiple radios connected on different
 channels; then you will usually want to select mono or
 both here.</source>
-        <translation type="unfinished"></translation>
+        <translation>Veldu hljóðrásina sem notuð er við sendingu.
+Nema þú sért með margar talstöðvar tengdar á mismunandi
+rásum; þá viltu yfirleitt velja mónó eða
+bæði hér.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1967"/>
         <source>Output audio channel</source>
-        <translation type="unfinished"></translation>
+        <translation>Hljóðrás úttaks</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1971"/>
         <location filename="../Configuration.ui" line="2001"/>
         <source>Mono</source>
-        <translation type="unfinished"></translation>
+        <translation>Mónó</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1976"/>
         <location filename="../Configuration.ui" line="2006"/>
         <source>Left</source>
-        <translation type="unfinished"></translation>
+        <translation>Vinstri</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1981"/>
         <location filename="../Configuration.ui" line="2011"/>
         <source>Right</source>
-        <translation type="unfinished"></translation>
+        <translation>Hægri</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1986"/>
         <location filename="../Configuration.ui" line="2016"/>
         <source>Both</source>
-        <translation type="unfinished"></translation>
+        <translation>Bæði</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1994"/>
         <source>Select the channel to use for receiving.</source>
-        <translation type="unfinished"></translation>
+        <translation>Veldu rásina sem nota á við móttöku.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1997"/>
         <source>Input audio channel</source>
-        <translation type="unfinished"></translation>
+        <translation>Hljóðrás inntaks</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2030"/>
         <source>Select the audio CODEC to use for receiving.</source>
-        <translation type="unfinished"></translation>
+        <translation>Veldu hljóð-CODEC til að nota við móttöku.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2043"/>
@@ -20565,22 +20878,26 @@ If this is your default device for system sounds then
 ensure that all system sounds are disabled otherwise
 you will broadcast any systems sounds generated during
 transmitting periods.</source>
-        <translation type="unfinished"></translation>
+        <translation>Veldu hljóð-CODEC til að nota við sendingu.
+Ef þetta er sjálfgefna tækið þitt fyrir kerfishljóð skaltu
+gæta þess að slökkt sé á öllum kerfishljóðum, annars
+sendirðu út öll kerfishljóð sem myndast á
+sendingartímabilum.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2054"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Refresh audio device list.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Endurnýja lista hljóðtækja.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2057"/>
         <source>Refresh</source>
-        <translation type="unfinished"></translation>
+        <translation>Endurnýja</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2066"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Receive audio via TCI. Unchecked: receive audio comes from the selected sound card.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Taka á móti hljóði um TCI. Ekki hakað: móttökuhljóð kemur frá völdu hljóðkorti.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2069"/>
@@ -20590,7 +20907,7 @@ transmitting periods.</source>
     <message>
         <location filename="../Configuration.ui" line="2076"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Transmit audio via TCI. Unchecked: transmit audio goes to the selected sound card (virtual audio cable) and the SDR transmits from its own audio source.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Senda hljóð um TCI. Ekki hakað: sendihljóð fer á valið hljóðkort (sýndarhljóðsnúra) og SDR sendir frá eigin hljóðuppsprettu.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2079"/>
@@ -20600,126 +20917,126 @@ transmitting periods.</source>
     <message>
         <location filename="../Configuration.ui" line="2086"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Rx audio level&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Rx hljóðstig&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2089"/>
         <source>TCI receive audio level</source>
-        <translation type="unfinished"></translation>
+        <translation>TCI móttökuhljóðstig</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2095"/>
         <location filename="../Configuration.ui" line="4013"/>
         <source> dB</source>
-        <translation type="unfinished"></translation>
+        <translation> dB</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2098"/>
         <source>Rx </source>
-        <translation type="unfinished"></translation>
+        <translation>Rx </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2130"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sort audio device names alphabetically.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Raða heitum hljóðtækja í stafrófsröð.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2133"/>
         <source>Sort alphabetically</source>
-        <translation type="unfinished"></translation>
+        <translation>Raða í stafrófsröð</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2140"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hide the usually unusable ALSA CARD subdevices on Linux.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Fela ALSA CARD undirtækin á Linux sem venjulega eru ónothæf.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2143"/>
         <source>Hide ALSA CARD subdevices (Linux only)</source>
-        <translation type="unfinished"></translation>
+        <translation>Fela ALSA CARD undirtæki (aðeins Linux)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2155"/>
         <location filename="../Configuration.ui" line="2158"/>
         <source>Save Directory</source>
-        <translation type="unfinished"></translation>
+        <translation>Vistunarmappa</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2164"/>
         <source>Loc&amp;ation:</source>
-        <translation type="unfinished"></translation>
+        <translation>Staðs&amp;etning:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2180"/>
         <source>Path to which .WAV files are saved.</source>
-        <translation type="unfinished"></translation>
+        <translation>Slóð þar sem .WAV skrár eru vistaðar.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2190"/>
         <location filename="../Configuration.ui" line="2244"/>
         <source>TextLabel</source>
-        <translation type="unfinished"></translation>
+        <translation>Textamerki</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2197"/>
         <source>Click to select a different save directory for .WAV files.</source>
-        <translation type="unfinished"></translation>
+        <translation>Smelltu til að velja aðra vistunarmöppu fyrir .WAV skrár.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2200"/>
         <source>S&amp;elect</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Velja</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2210"/>
         <location filename="../Configuration.ui" line="2213"/>
         <source>AzEl Directory</source>
-        <translation type="unfinished"></translation>
+        <translation>AzEl mappa</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2224"/>
         <source>Location:</source>
-        <translation type="unfinished"></translation>
+        <translation>Staðsetning:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2251"/>
         <source>Select</source>
-        <translation type="unfinished"></translation>
+        <translation>Velja</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2260"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enables additional line in azel.dat for Dpol parameter.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Virkjar aukalínu í azel.dat fyrir Dpol færibreytuna.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2263"/>
         <source>Enable extra line in azel.dat</source>
-        <translation type="unfinished"></translation>
+        <translation>Virkja aukalínu í azel.dat</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2273"/>
         <source>Power Memory By Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Aflminni eftir bandi</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2276"/>
         <source>Remember power settings by band</source>
-        <translation type="unfinished"></translation>
+        <translation>Muna aflstillingar eftir bandi</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2282"/>
         <source>Enable power memory during transmit</source>
-        <translation type="unfinished"></translation>
+        <translation>Virkja aflminni við sendingu</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2285"/>
         <source>Transmit</source>
-        <translation type="unfinished"></translation>
+        <translation>Senda</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2292"/>
         <source>Enable power memory during tuning</source>
-        <translation type="unfinished"></translation>
+        <translation>Virkja aflminni meðan Stilla er virkt</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2295"/>
@@ -20729,164 +21046,166 @@ transmitting periods.</source>
     <message>
         <location filename="../Configuration.ui" line="2319"/>
         <source>Tx &amp;Macros</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx &amp;fjölvar</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2322"/>
         <source>Canned free text messages setup</source>
-        <translation type="unfinished"></translation>
+        <translation>Uppsetning tilbúinna frjálstextaskilaboða</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2328"/>
         <source>New &amp;macro:</source>
-        <translation type="unfinished"></translation>
+        <translation>Nýr &amp;fjölvi:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2338"/>
         <source>&amp;Add</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Bæta við</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2341"/>
         <source>Add Tx macro</source>
-        <translation type="unfinished"></translation>
+        <translation>Bæta við Tx fjölva</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2344"/>
         <source>Adds the entered message to the saved Tx macro list.</source>
-        <translation type="unfinished"></translation>
+        <translation>Bætir innslegnu skilaboðunum við lista vistaðra Tx fjölva.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2351"/>
         <source>New Tx macro message</source>
-        <translation type="unfinished"></translation>
+        <translation>Ný Tx fjölvaskilaboð</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2354"/>
         <source>Enter a saved free-text message for the Tx5 dropdown. Free-text messages are limited to 13 characters including spaces.</source>
-        <translation type="unfinished"></translation>
+        <translation>Sláðu inn vistuð frjálstextaskilaboð fyrir Tx5 fellilistann. Frjálstextaskilaboð takmarkast við 13 stafi að meðtöldum bilum.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2361"/>
         <source>&amp;Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Eyða</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2364"/>
         <source>Delete Tx macro</source>
-        <translation type="unfinished"></translation>
+        <translation>Eyða Tx fjölva</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2367"/>
         <source>Deletes the selected Tx macro, or the focused macro if no row is selected.</source>
-        <translation type="unfinished"></translation>
+        <translation>Eyðir völdum Tx fjölva, eða fjölvanum með fókus ef engin röð er valin.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2374"/>
         <source>Move &amp;Up</source>
-        <translation type="unfinished"></translation>
+        <translation>Færa &amp;upp</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2377"/>
         <source>Move Tx macro up</source>
-        <translation type="unfinished"></translation>
+        <translation>Færa Tx fjölva upp</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2380"/>
         <source>Moves the selected Tx macro one position earlier in the list.</source>
-        <translation type="unfinished"></translation>
+        <translation>Færir valinn Tx fjölva um eitt sæti ofar í listanum.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2387"/>
         <source>Move D&amp;own</source>
-        <translation type="unfinished"></translation>
+        <translation>Færa &amp;niður</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2390"/>
         <source>Move Tx macro down</source>
-        <translation type="unfinished"></translation>
+        <translation>Færa Tx fjölva niður</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2393"/>
         <source>Moves the selected Tx macro one position later in the list.</source>
-        <translation type="unfinished"></translation>
+        <translation>Færir valinn Tx fjölva um eitt sæti neðar í listanum.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2403"/>
         <source>Drag and drop items to rearrange order
 Right click for item specific actions
 Click, SHIFT+Click and, CTRL+Click to select items</source>
-        <translation type="unfinished"></translation>
+        <translation>Dragðu og slepptu atriðum til að breyta röð
+Hægri smelltu fyrir aðgerðir tengdar atriði
+Smelltu, SHIFT+smelltu og CTRL+smelltu til að velja atriði</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2408"/>
         <source>Saved Tx macro messages</source>
-        <translation type="unfinished"></translation>
+        <translation>Vistuð Tx fjölvaskilaboð</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2411"/>
         <source>Saved free-text messages for the main window Tx5 dropdown. Use Move Up and Move Down or drag and drop to reorder messages.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vistuð frjálstextaskilaboð fyrir Tx5 fellilistann í aðalglugganum. Notaðu Færa upp og Færa niður eða dragðu og slepptu til að endurraða skilaboðum.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2471"/>
         <source>Reportin&amp;g</source>
-        <translation type="unfinished"></translation>
+        <translation>Skýrslugjö&amp;f</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2474"/>
         <source>Reporting and logging settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Stillingar skýrslugjafar og loggskráningar</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2480"/>
         <source>Logging</source>
-        <translation type="unfinished"></translation>
+        <translation>Loggskráning</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2486"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this option to note any Special Operating Activity in the comments field.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hakaðu við þennan valkost til að skrá sérstaka starfsemi í athugasemdareitinn.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2489"/>
         <source>Special operating activity to comments</source>
-        <translation type="unfinished"></translation>
+        <translation>Sérstök starfsemi í athugasemdir</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2509"/>
         <source>The program will pop up a partially completed Log QSO dialog when you send a 73 or free text message.</source>
-        <translation type="unfinished"></translation>
+        <translation>Forritið opnar að hluta útfylltan Skrá QSO glugga þegar þú sendir 73 eða frjálstextaskilaboð.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2512"/>
         <source>Promp&amp;t me to log QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Biðja mig um að skrá QSO</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2519"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The callsign of the operator, if different from the station callsign.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kallmerki stjórnandans, ef það er annað en kallmerki stöðvarinnar.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2526"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Log &apos;ZZ00&apos; as grid if the other station doesn&apos;t send you a grid.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Skrá 'ZZ00' sem reit ef hin stöðin sendir þér ekki reit.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2529"/>
         <source>Fill missing grids with &apos;ZZ00&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation>Fylla vantandi reiti með 'ZZ00'</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2536"/>
         <source>Op Call:</source>
-        <translation type="unfinished"></translation>
+        <translation>Kallm. stjórnanda:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2547"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Add the distance between your grid and the DX grid (km or miles, as set in Display) to the comments field of the logged QSO. Nothing is added if a grid is missing.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Bæta fjarlægðinni milli reitsins þíns og reits DX (km eða mílur, eins og stillt er í Birting) við athugasemdareit skráða QSO. Engu er bætt við ef reit vantar.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2550"/>
@@ -20899,52 +21218,55 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
 saved by this program.
 Check this option to save the sent and received reports in the
 comments field.</source>
-        <translation type="unfinished"></translation>
+        <translation>Sum loggforrit samþykkja ekki þá gerð skýrslna
+sem þetta forrit vistar.
+Hakaðu við þennan valkost til að vista sendar og mótteknar skýrslur í
+athugasemdareitnum.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2563"/>
         <source>d&amp;B reports to comments</source>
-        <translation type="unfinished"></translation>
+        <translation>d&amp;B skýrslur í athugasemdir</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2572"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to have QSOs logged automatically, when complete.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hakaðu við til að QSO séu skráð sjálfkrafa þegar þeim er lokið.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2575"/>
         <source>Log automatically</source>
-        <translation type="unfinished"></translation>
+        <translation>Skrá sjálfkrafa</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2582"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use &apos;Log automatically&apos; only for special operating activities.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Notaðu 'Skrá sjálfkrafa' aðeins fyrir sérstaka starfsemi.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2585"/>
         <source>Contesting only</source>
-        <translation type="unfinished"></translation>
+        <translation>Aðeins í keppnum</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2607"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Some logging programs will not accept WSJT-X mode names.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sum loggforrit samþykkja ekki hamaheiti WSJT-X.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2610"/>
         <source>Con&amp;vert mode to RTTY</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Breyta ham í RTTY</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2617"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Shorten 6-digit grid entries and log 4-digit grids instead.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Stytta 6 stafa reiti og skrá 4 stafa reiti í staðinn.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2620"/>
         <source>Log 4-digit grids</source>
-        <translation type="unfinished"></translation>
+        <translation>Skrá 4 stafa reiti</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2637"/>
@@ -20954,22 +21276,22 @@ comments field.</source>
     <message>
         <location filename="../Configuration.ui" line="2643"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The program can send your station details and all decoded signals with grid squares as spots to the http://pskreporter.info web site.&lt;/p&gt;&lt;p&gt;This is used for reverse beacon analysis which is very useful for assessing propagation and system performance.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Forritið getur sent upplýsingar um stöðina þína og öll afkóðuð merki með reitum sem tilkynningar á vefsíðuna http://pskreporter.info.&lt;/p&gt;&lt;p&gt;Þetta er notað til öfugrar vitagreiningar sem er mjög gagnleg til að meta útbreiðslu og afköst kerfisins.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2646"/>
         <source>Enable &amp;PSK Reporter Spotting</source>
-        <translation type="unfinished"></translation>
+        <translation>Virkja tilkynningar til &amp;PSK Reporter</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2653"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this option if a reliable connection is needed&lt;/p&gt;&lt;p&gt;Most users do not need this, the default uses UDP which is more efficient. Only check this if you have evidence that UDP traffic from you to PSK Reporter is being lost.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hakaðu við þennan valkost ef áreiðanlegrar tengingar er þörf&lt;/p&gt;&lt;p&gt;Flestir notendur þurfa þetta ekki, sjálfgefið er UDP sem er skilvirkara. Hakaðu aðeins við ef þú hefur vísbendingar um að UDP umferð frá þér til PSK Reporter tapist.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2656"/>
         <source>Use TCP/IP connection</source>
-        <translation type="unfinished"></translation>
+        <translation>Nota TCP/IP tengingu</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2666"/>
@@ -20990,73 +21312,73 @@ comments field.</source>
     <message>
         <location filename="../Configuration.ui" line="2697"/>
         <source>Hostname or IPv4/IPv6 address of an application that receives WSJT-X UDP messages. Multicast group addresses are supported. Use the address from your companion application&apos;s setup instructions. Leave blank to disable this connection. PSK Reporter is configured separately above.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hýsilnafn eða IPv4/IPv6 vistfang forrits sem tekur við UDP skilaboðum WSJT-X. Fjölvarpshópvistföng eru studd. Notaðu vistfangið úr uppsetningarleiðbeiningum fylgiforritsins. Hafðu autt til að afvirkja þessa tengingu. PSK Reporter er stillt sérstaklega hér að ofan.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2715"/>
         <location filename="../Configuration.ui" line="2934"/>
         <source>This address is for PSK Reporter. Enable PSK Reporter spotting above. Enter your receiving application&apos;s address here, or leave this field blank.</source>
-        <translation type="unfinished"></translation>
+        <translation>Þetta vistfang er fyrir PSK Reporter. Virkjaðu tilkynningar til PSK Reporter hér að ofan. Sláðu inn vistfang móttökuforritsins hér, eða hafðu þennan reit auðan.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2750"/>
         <source>Port on which the companion application receives WSJT-X UDP messages. A port of zero disables this connection.</source>
-        <translation type="unfinished"></translation>
+        <translation>Gátt sem fylgiforritið tekur við UDP skilaboðum WSJT-X á. Gátt núll afvirkjar þessa tengingu.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2760"/>
         <source>Outgoing interfaces:</source>
-        <translation type="unfinished"></translation>
+        <translation>Útleiðandi viðmót:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2770"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When sending updates to a multicast group address it is necessary to specify which network interface(s) to send them to. If the loop-back interface is multicast capable then at least that one will be selected.&lt;/p&gt;&lt;p&gt;For most users the loop-back interface is all that is needed, that will allow multiple other applications on the same machine to interoperate with WSJT-X. If applications running on other hosts are to receive status updates then a suitable network interface should be used.&lt;/p&gt;&lt;p&gt;On some Linux systems it may be necessary to enable multicast on the loop-back network interface.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Þegar uppfærslur eru sendar á fjölvarpshópvistfang þarf að tilgreina á hvaða netviðmót á að senda þær. Ef bakhringsviðmótið styður fjölvarp verður að minnsta kosti það valið.&lt;/p&gt;&lt;p&gt;Fyrir flesta notendur nægir bakhringsviðmótið; það gerir mörgum öðrum forritum á sömu vél kleift að vinna með WSJT-X. Ef forrit sem keyra á öðrum hýslum eiga að fá stöðuuppfærslur ætti að nota hentugt netviðmót.&lt;/p&gt;&lt;p&gt;Á sumum Linux kerfum getur þurft að virkja fjölvarp á bakhringsnetviðmótinu.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2777"/>
         <source>Multicast TTL:</source>
-        <translation type="unfinished"></translation>
+        <translation>Fjölvarps TTL:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2787"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sets the number or router hops that multicast datagrams are allowed to make. Almost everyone should set this to 1 to keep outgoing multicast traffic withn the local subnet.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Stillir fjölda beinahoppa sem fjölvarpsgagnapakkar mega fara. Nánast allir ættu að stilla þetta á 1 til að halda fjölvarpsumferð út á við innan staðarnetsins.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2804"/>
         <source>Allow companion applications receiving WSJT-X UDP messages to send supported requests back to WSJT-X.</source>
-        <translation type="unfinished"></translation>
+        <translation>Leyfa fylgiforritum sem taka á móti UDP skilaboðum WSJT-X að senda studdar beiðnir aftur til WSJT-X.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2807"/>
         <source>Accept UDP requests</source>
-        <translation type="unfinished"></translation>
+        <translation>Samþykkja UDP beiðnir</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2814"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Indicate acceptance of an incoming UDP request. The effect of this option varies depending on the operating system and window manager, its intent is to notify the acceptance of an incoming UDP request even if this application is minimized or hidden.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Gefa til kynna samþykki komandi UDP beiðni. Áhrif þessa valkosts eru breytileg eftir stýrikerfi og gluggastjóra; tilgangurinn er að tilkynna samþykki komandi UDP beiðni jafnvel þótt forritið sé lágmarkað eða falið.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2817"/>
         <source>Notify on accepted UDP request</source>
-        <translation type="unfinished"></translation>
+        <translation>Tilkynna um samþykkta UDP beiðni</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2824"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Restore the window from minimized if an UDP request is accepted.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Endurheimta gluggann úr lágmörkun ef UDP beiðni er samþykkt.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2827"/>
         <source>Accepted UDP request restores window</source>
-        <translation type="unfinished"></translation>
+        <translation>Samþykkt UDP beiðni endurheimtir glugga</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2835"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Decodes marked with ? (low confidence) are shown here but not sent to the other programs over UDP.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Afkóðanir merktar með ? (lítil vissa) eru sýndar hér en ekki sendar öðrum forritum um UDP.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2838"/>
@@ -21066,7 +21388,7 @@ comments field.</source>
     <message>
         <location filename="../Configuration.ui" line="2845"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send over UDP only CQ (and QRZ) calls and messages that contain my callsign; the other decodes stay in this program.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Senda um UDP aðeins CQ (og QRZ) köll og skilaboð sem innihalda kallmerkið mitt; aðrar afkóðanir verða eftir í þessu forriti.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2848"/>
@@ -21086,7 +21408,7 @@ comments field.</source>
     <message>
         <location filename="../Configuration.ui" line="2876"/>
         <source>Send a plain ADIF record to the configured application whenever a contact is logged. This feed does not send decodes or status updates.</source>
-        <translation type="unfinished"></translation>
+        <translation>Senda hreina ADIF færslu til stillta forritsins í hvert sinn sem samband er skráð. Þessi straumur sendir ekki afkóðanir eða stöðuuppfærslur.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2879"/>
@@ -21096,167 +21418,168 @@ comments field.</source>
     <message>
         <location filename="../Configuration.ui" line="2896"/>
         <source>IPv4 or IPv6 address of a logging application that receives plain ADIF records over UDP. For an application on this computer, use 127.0.0.1. Leave blank to disable forwarding. PSK Reporter is configured separately above.</source>
-        <translation type="unfinished"></translation>
+        <translation>IPv4 eða IPv6 vistfang loggforrits sem tekur við hreinum ADIF færslum um UDP. Fyrir forrit á þessari tölvu skaltu nota 127.0.0.1. Hafðu autt til að afvirkja áframsendingu. PSK Reporter er stillt sérstaklega hér að ofan.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2913"/>
         <source>Port on which the logging application receives plain ADIF records over UDP. A port of zero disables forwarding.</source>
-        <translation type="unfinished"></translation>
+        <translation>Gátt sem loggforritið tekur við hreinum ADIF færslum um UDP á. Gátt núll afvirkjar áframsendingu.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2976"/>
         <source>Frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>Tíðnir</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2979"/>
         <source>Default frequencies and band specific station details setup</source>
-        <translation type="unfinished"></translation>
+        <translation>Uppsetning sjálfgefinna tíðna og bandbundinna upplýsinga um stöð</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2985"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;See &amp;quot;Frequency Calibration&amp;quot; in the WSJT-X User Guide for details of how to determine these parameters for your radio.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sjá &amp;quot;Frequency Calibration&amp;quot; í WSJT-X notendahandbókinni fyrir nánari upplýsingar um hvernig á að ákvarða þessar færibreytur fyrir talstöðina þína.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2988"/>
         <source>Frequency Calibration</source>
-        <translation type="unfinished"></translation>
+        <translation>Tíðnikvörðun</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2996"/>
         <source>Slope:</source>
-        <translation type="unfinished"></translation>
+        <translation>Halli:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3009"/>
         <source> ppm</source>
-        <translation type="unfinished"></translation>
+        <translation> ppm</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3035"/>
         <source>Intercept:</source>
-        <translation type="unfinished"></translation>
+        <translation>Skurðpunktur:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3048"/>
         <source> Hz</source>
-        <translation type="unfinished"></translation>
+        <translation> Hz</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3085"/>
         <source>Working Frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>Vinnutíðnir</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3106"/>
         <location filename="../Configuration.ui" line="3112"/>
         <source>Insert, delete, load, save, merge, or reset working frequencies.</source>
-        <translation type="unfinished"></translation>
+        <translation>Setja inn, eyða, hlaða, vista, sameina eða endurstilla vinnutíðnir.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3109"/>
         <source>Working frequencies actions</source>
-        <translation type="unfinished"></translation>
+        <translation>Aðgerðir fyrir vinnutíðnir</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3124"/>
         <location filename="../Configuration.ui" line="3222"/>
         <location filename="../Configuration.ui" line="3315"/>
         <source>Actions...</source>
-        <translation type="unfinished"></translation>
+        <translation>Aðgerðir...</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3155"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Right click to maintain the working frequencies list.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hægri smelltu til að viðhalda lista vinnutíðna.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3183"/>
         <source>Station Information</source>
-        <translation type="unfinished"></translation>
+        <translation>Upplýsingar um stöð</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3204"/>
         <location filename="../Configuration.ui" line="3210"/>
         <source>Insert or delete station information rows.</source>
-        <translation type="unfinished"></translation>
+        <translation>Setja inn eða eyða röðum með upplýsingum um stöð.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3207"/>
         <source>Station information actions</source>
-        <translation type="unfinished"></translation>
+        <translation>Aðgerðir fyrir upplýsingar um stöð</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3250"/>
         <source>Items may be edited.
 Right click for insert and delete options.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hægt er að breyta atriðum.
+Hægri smelltu fyrir valkosti til að setja inn og eyða.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3298"/>
         <source>Colors</source>
-        <translation type="unfinished"></translation>
+        <translation>Litir</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3304"/>
         <source>Decode Highlightling</source>
-        <translation type="unfinished"></translation>
+        <translation>Auðkenning afkóðana</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3312"/>
         <source>Change colors, or restore the selected highlighting rule to its Default 1 colors and enabled state.</source>
-        <translation type="unfinished"></translation>
+        <translation>Breyta litum, eða endurheimta valda auðkenningarreglu í Sjálfgefið 1 liti hennar og virknistöðu.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3325"/>
         <source>Move the selected highlighting rule earlier in priority order.</source>
-        <translation type="unfinished"></translation>
+        <translation>Færa valda auðkenningarreglu ofar í forgangsröð.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3328"/>
         <source>Move Up</source>
-        <translation type="unfinished"></translation>
+        <translation>Færa upp</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3335"/>
         <source>Move the selected highlighting rule later in priority order.</source>
-        <translation type="unfinished"></translation>
+        <translation>Færa valda auðkenningarreglu neðar í forgangsröð.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3338"/>
         <source>Move Down</source>
-        <translation type="unfinished"></translation>
+        <translation>Færa niður</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3362"/>
         <source>Apply a predefined color scheme without changing enabled rules or priority.</source>
-        <translation type="unfinished"></translation>
+        <translation>Beita fyrirfram skilgreindu litakerfi án þess að breyta virkum reglum eða forgangi.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3365"/>
         <source>Color presets...</source>
-        <translation type="unfinished"></translation>
+        <translation>Forstilltir litir...</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3375"/>
         <source>Restore colors, enabled rules, and priority order to a complete default configuration.</source>
-        <translation type="unfinished"></translation>
+        <translation>Endurheimta liti, virkar reglur og forgangsröð í fullkomlega sjálfgefna uppsetningu.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3378"/>
         <source>Reset highlighting...</source>
-        <translation type="unfinished"></translation>
+        <translation>Endurstilla auðkenningu...</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3418"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use the check boxes to enable or disable rules. Right-click a rule to change or unset its foreground or background color, or restore its Default 1 colors and enabled state. Drag rules to change their priority; higher rules have higher priority.&lt;/p&gt;&lt;p&gt;Each foreground or background color can be set or unset. An unset color is not assigned by that rule, allowing a lower-priority rule to supply it.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Notaðu gátreitina til að virkja eða afvirkja reglur. Hægri smelltu á reglu til að breyta eða afstilla forgrunns- eða bakgrunnslit hennar, eða endurheimta Sjálfgefið 1 liti hennar og virknistöðu. Dragðu reglur til að breyta forgangi þeirra; reglur ofar hafa meiri forgang.&lt;/p&gt;&lt;p&gt;Hvern forgrunns- eða bakgrunnslit má stilla eða afstilla. Afstilltum lit er ekki úthlutað af þeirri reglu, svo regla með lægri forgang getur lagt hann til.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3445"/>
         <source>Select additional ADIF files and folders to read for worked-before history. Source changes take effect when Settings is accepted with OK.</source>
-        <translation type="unfinished"></translation>
+        <translation>Veldu fleiri ADIF skrár og möppur til að lesa fyrir sögu um unnið áður. Breytingar á heimildum taka gildi þegar Stillingar eru samþykktar með OK.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3448"/>
@@ -21266,12 +21589,12 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3458"/>
         <source>Reload the writable ADIF log and saved supplemental history sources. Pending source changes take effect after Settings OK.</source>
-        <translation type="unfinished"></translation>
+        <translation>Endurhlaða skrifanlega ADIF loggið og vistaðar viðbótarheimildir sögu. Biðjandi breytingar á heimildum taka gildi eftir OK í Stillingum.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3461"/>
         <source>Rescan ADIF Log</source>
-        <translation type="unfinished"></translation>
+        <translation>Lesa ADIF logg aftur</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3486"/>
@@ -21281,258 +21604,258 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3498"/>
         <source>Check to for grid highlighting to only apply to unworked grid fields</source>
-        <translation type="unfinished"></translation>
+        <translation>Hakaðu við til að auðkenning reita eigi aðeins við óunna reitareiti</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3501"/>
         <source>Only grid Fields sought</source>
-        <translation type="unfinished"></translation>
+        <translation>Aðeins leitað að reitasvæðum</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3524"/>
         <source>Include extra WAE entities</source>
-        <translation type="unfinished"></translation>
+        <translation>Taka með auka WAE einingar</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3531"/>
         <source>Highlight also messages with 73 or RR73</source>
-        <translation type="unfinished"></translation>
+        <translation>Auðkenna líka skilaboð með 73 eða RR73</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3538"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check to indicate new DXCC entities, grid squares, and callsigns per mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hakaðu við til að gefa til kynna nýjar DXCC einingar, reiti og kallmerki eftir ham.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3541"/>
         <source>Highlight by Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Auðkenna eftir ham</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3548"/>
         <location filename="../Configuration.ui" line="3568"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Highlight callsigns, grids, prefixes, or directional CQ calls with orange background color. Separate callsigns, grids, and directional calls with commas; spaces after commas are allowed. Include a trailing comma after each callsign or grid, and end each prefix with a semicolon. A leading comma is not required, and a single directional call needs no comma. Wildcards (*) are allowed after single-character prefixes to match compound-prefix entities too (e.g. ;K*;); without the wildcard, a single-character prefix only matches calls whose 2nd character is a digit. To exclude a 2- or 3-character prefix even when a wildcard would otherwise match it, place an exclamation mark before and after it (e.g. ;K*;!KH6!KL!KP!).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Auðkenna kallmerki, reiti, forskeyti eða stefnu-CQ köll með appelsínugulum bakgrunnslit. Aðskildu kallmerki, reiti og stefnuköll með kommum; bil á eftir kommum eru leyfð. Settu kommu á eftir hverju kallmerki eða reit og endaðu hvert forskeyti á semíkommu. Komma í byrjun er ekki nauðsynleg og stakt stefnukall þarf enga kommu. Algildisstafir (*) eru leyfðir á eftir eins stafs forskeytum til að passa líka við einingar með samsettu forskeyti (t.d. ;K*;); án algildisstafs passar eins stafs forskeyti aðeins við kallmerki þar sem 2. stafurinn er tölustafur. Til að útiloka 2 eða 3 stafa forskeyti jafnvel þegar algildisstafur myndi annars passa við það skaltu setja upphrópunarmerki á undan og eftir því (t.d. ;K*;!KH6!KL!KP!).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3551"/>
         <source>Highlight orange:</source>
-        <translation type="unfinished"></translation>
+        <translation>Auðkenna appelsínugult:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3558"/>
         <location filename="../Configuration.ui" line="3575"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Highlight callsigns, grids, prefixes, or directional CQ calls with blue background color. Separate callsigns, grids, and directional calls with commas; spaces after commas are allowed. Include a trailing comma after each callsign or grid, and end each prefix with a semicolon. A leading comma is not required, and a single directional call needs no comma. Wildcards (*) are allowed after single-character prefixes to match compound-prefix entities too (e.g. ;K*;); without the wildcard, a single-character prefix only matches calls whose 2nd character is a digit. To exclude a 2- or 3-character prefix even when a wildcard would otherwise match it, place an exclamation mark before and after it (e.g. ;K*;!KH6!KL!KP!).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Auðkenna kallmerki, reiti, forskeyti eða stefnu-CQ köll með bláum bakgrunnslit. Aðskildu kallmerki, reiti og stefnuköll með kommum; bil á eftir kommum eru leyfð. Settu kommu á eftir hverju kallmerki eða reit og endaðu hvert forskeyti á semíkommu. Komma í byrjun er ekki nauðsynleg og stakt stefnukall þarf enga kommu. Algildisstafir (*) eru leyfðir á eftir eins stafs forskeytum til að passa líka við einingar með samsettu forskeyti (t.d. ;K*;); án algildisstafs passar eins stafs forskeyti aðeins við kallmerki þar sem 2. stafurinn er tölustafur. Til að útiloka 2 eða 3 stafa forskeyti jafnvel þegar algildisstafur myndi annars passa við það skaltu setja upphrópunarmerki á undan og eftir því (t.d. ;K*;!KH6!KL!KP!).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3561"/>
         <source>Highlight blue:</source>
-        <translation type="unfinished"></translation>
+        <translation>Auðkenna blátt:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3587"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Controls for Logbook of the World user lookup.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Stýringar fyrir uppflettingu notenda Logbook of the World.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3590"/>
         <source>Logbook of the World User Validation</source>
-        <translation type="unfinished"></translation>
+        <translation>Staðfesting notenda Logbook of the World</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3596"/>
         <source>Users CSV file URL:</source>
-        <translation type="unfinished"></translation>
+        <translation>Slóð CSV skrár notenda:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3608"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;URL of the ARRL LotW user&apos;s last upload dates and times data file which is used to highlight decodes from stations that are known to upload their log file to LotW.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Slóð á gagnaskrá ARRL um síðustu upphleðsludagsetningar og tíma LotW notenda, sem er notuð til að auðkenna afkóðanir frá stöðvum sem vitað er að hlaða loggskrá sinni upp á LotW.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3611"/>
         <source>LotW users CSV URL</source>
-        <translation type="unfinished"></translation>
+        <translation>CSV slóð LotW notenda</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3614"/>
         <source>http://lotw.arrl.org/lotw-user-activity.csv</source>
-        <translation type="unfinished"></translation>
+        <translation>http://lotw.arrl.org/lotw-user-activity.csv</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3621"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Push this button to fetch the latest LotW user&apos;s upload date and time data file.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ýttu á þennan hnapp til að sækja nýjustu gagnaskrá um upphleðsludagsetningu og tíma LotW notenda.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3624"/>
         <source>Fetch Now</source>
-        <translation type="unfinished"></translation>
+        <translation>Sækja núna</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3635"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Adjust this spin box to set the age threshold of LotW user&apos;s last upload date that is accepted as a current LotW user.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Stilltu þennan reit til að ákveða aldursmörk síðustu upphleðsludagsetningar LotW notanda sem samþykkt er sem núverandi LotW notandi.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3638"/>
         <source>Days since last upload</source>
-        <translation type="unfinished"></translation>
+        <translation>Dagar frá síðustu upphleðslu</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3641"/>
         <source> days</source>
-        <translation type="unfinished"></translation>
+        <translation> dagar</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3685"/>
         <source>Age of last upload less than:</source>
-        <translation type="unfinished"></translation>
+        <translation>Aldur síðustu upphleðslu minni en:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3711"/>
         <source>CTY File Download</source>
-        <translation type="unfinished"></translation>
+        <translation>Niðurhal CTY skrár</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3717"/>
         <source>CTY File Version: </source>
-        <translation type="unfinished"></translation>
+        <translation>Útgáfa CTY skrár: </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3724"/>
         <source>Download Latest CTY.dat</source>
-        <translation type="unfinished"></translation>
+        <translation>Sækja nýjustu CTY.dat</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3734"/>
         <source>CALL3 File Download</source>
-        <translation type="unfinished"></translation>
+        <translation>Niðurhal CALL3 skrár</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3740"/>
         <source>CALL3 File Version:</source>
-        <translation type="unfinished"></translation>
+        <translation>Útgáfa CALL3 skrár:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3747"/>
         <source>Dowload latest CALL3.TXT file.</source>
-        <translation type="unfinished"></translation>
+        <translation>Sækja nýjustu CALL3.TXT skrána.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3750"/>
         <source>Download CALL3.TXT for terrestrial use</source>
-        <translation type="unfinished"></translation>
+        <translation>Sækja CALL3.TXT fyrir notkun á jörðu</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3757"/>
         <source>Dowload latest CALL3.TXT file for EME. This version is suitable for JT65 Deep Search.</source>
-        <translation type="unfinished"></translation>
+        <translation>Sækja nýjustu CALL3.TXT skrána fyrir EME. Þessi útgáfa hentar fyrir JT65 Deep Search.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3760"/>
         <source>Download CALL3.TXT for EME</source>
-        <translation type="unfinished"></translation>
+        <translation>Sækja CALL3.TXT fyrir EME</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3771"/>
         <source>Advanced</source>
-        <translation type="unfinished"></translation>
+        <translation>Ítarlegt</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3777"/>
         <source>Best S+P</source>
-        <translation type="unfinished"></translation>
+        <translation>Best S+P</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3783"/>
         <source>New DXCC entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Ný DXCC eining</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3790"/>
         <source>Callsign not worked on this band</source>
-        <translation type="unfinished"></translation>
+        <translation>Kallmerki ekki unnið á þessu bandi</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3797"/>
         <source>New DXCC entities have priority. Highlight colors, enabled rules, and rule order do not affect selection.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nýjar DXCC einingar hafa forgang. Auðkenningarlitir, virkar reglur og röð reglna hafa ekki áhrif á valið.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3807"/>
         <source>Worked-before matching follows &apos;Highlight by Mode&apos; and &apos;Include extra WAE entities&apos; on Colors.</source>
-        <translation type="unfinished"></translation>
+        <translation>Samsvörun unnið áður fylgir 'Auðkenna eftir ham' og 'Taka með auka WAE einingar' í Litir.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3832"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Upload logged QSOs to Cloudlog or Wavelog.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hlaða upp skráðum QSO á Cloudlog eða Wavelog.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3835"/>
         <source>Cloudlog or Wavelog</source>
-        <translation type="unfinished"></translation>
+        <translation>Cloudlog eða Wavelog</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3841"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Upload logged QSOs to Cloudlog or Wavelog. Disable this if WaveLogGate already uploads these contacts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hlaða upp skráðum QSO á Cloudlog eða Wavelog. Slökktu á þessu ef WaveLogGate hleður þegar upp þessum samböndum.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3844"/>
         <location filename="../Configuration.ui" line="3847"/>
         <source>Upload QSOs to Cloudlog or Wavelog</source>
-        <translation type="unfinished"></translation>
+        <translation>Hlaða upp QSO á Cloudlog eða Wavelog</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3856"/>
         <location filename="../Configuration.ui" line="3936"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;API URL for Cloudlog or Wavelog.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;API slóð fyrir Cloudlog eða Wavelog.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3859"/>
         <source>API URL: </source>
-        <translation type="unfinished"></translation>
+        <translation>API slóð: </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3869"/>
         <location filename="../Configuration.ui" line="3926"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Your API key.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;API lykillinn þinn.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3872"/>
         <source>API Key: </source>
-        <translation type="unfinished"></translation>
+        <translation>API lykill: </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3882"/>
         <location filename="../Configuration.ui" line="3913"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Your Cloudlog or Wavelog station profile.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Cloudlog eða Wavelog stöðvarsniðið þitt.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3885"/>
         <source>Station profile: </source>
-        <translation type="unfinished"></translation>
+        <translation>Stöðvarsnið: </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3943"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check the Cloudlog or Wavelog connection, API key, station profile, and upload path where safe.&lt;/p&gt;&lt;p&gt;The button will turn green if the connection can upload QSOs, orange if the key is valid but read-only, and red if the configuration is unusable.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Athuga Cloudlog eða Wavelog tenginguna, API lykil, stöðvarsnið og upphleðsluleið þar sem það er öruggt.&lt;/p&gt;&lt;p&gt;Hnappurinn verður grænn ef tengingin getur hlaðið upp QSO, appelsínugulur ef lykillinn er gildur en aðeins til lestrar, og rauður ef uppsetningin er ónothæf.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3946"/>
         <source>Check Connection</source>
-        <translation type="unfinished"></translation>
+        <translation>Athuga tengingu</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3953"/>
         <source>Send live frequency and mode changes to Cloudlog or Wavelog. Wavelog API v2 tokens also need the radio:write scope. Enable only one live-status publisher per radio. Disable this if WaveLogGate already reports this radio.</source>
-        <translation type="unfinished"></translation>
+        <translation>Senda breytingar á tíðni og ham í beinni til Cloudlog eða Wavelog. Wavelog API v2 tákn þurfa líka radio:write réttindi. Virkjaðu aðeins einn útgefanda stöðu í beinni fyrir hverja talstöð. Slökktu á þessu ef WaveLogGate tilkynnir þegar um þessa talstöð.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3956"/>
@@ -21552,7 +21875,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3976"/>
         <source>Name identifying this WSJT-X radio in Cloudlog or Wavelog. Use a different name for each running instance.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nafn sem auðkennir þessa WSJT-X talstöð í Cloudlog eða Wavelog. Notaðu annað nafn fyrir hvert keyrandi tilvik.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3982"/>
@@ -21562,713 +21885,714 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3994"/>
         <source>Miscellaneous</source>
-        <translation type="unfinished"></translation>
+        <translation>Ýmislegt</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4000"/>
         <source>Degrade S/N of .wav file: </source>
-        <translation type="unfinished"></translation>
+        <translation>Rýra S/N .wav skrár: </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4010"/>
         <location filename="../Configuration.ui" line="4036"/>
         <source>For offline sensitivity tests</source>
-        <translation type="unfinished"></translation>
+        <translation>Fyrir næmniprófanir án tengingar</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4026"/>
         <source>Receiver bandwidth:</source>
-        <translation type="unfinished"></translation>
+        <translation>Bandvídd móttakara:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4039"/>
         <source>  Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>  Hz</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4055"/>
         <source>Tx delay:</source>
-        <translation type="unfinished"></translation>
+        <translation>Tx töf:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4065"/>
         <source>Minimum delay between assertion of PTT and start of Tx audio.</source>
-        <translation type="unfinished"></translation>
+        <translation>Lágmarkstöf frá virkjun PTT þar til Tx hljóð hefst.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4068"/>
         <source>  s</source>
-        <translation type="unfinished"></translation>
+        <translation>  s</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4093"/>
         <location filename="../Configuration.ui" line="4096"/>
         <source>Tone spacing</source>
-        <translation type="unfinished"></translation>
+        <translation>Tónabil</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4102"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Generate Tx audio with twice the normal tone spacing.  Intended for special LF/MF transmitters that use a divide-by-2 before generating RF.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Búa til Tx hljóð með tvöföldu venjulegu tónabili.  Ætlað fyrir sérstaka LF/MF senda sem deila með 2 áður en RF er myndað.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4105"/>
         <source>2x tone spacing</source>
-        <translation type="unfinished"></translation>
+        <translation>2x tónabil</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4108"/>
         <source>x 2</source>
-        <translation type="unfinished"></translation>
+        <translation>x 2</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4118"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Generate Tx audio with four times the normal tone spacing. Intended for special LF/MF transmitters that use a divide-by-4 before generating RF.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Búa til Tx hljóð með fjórföldu venjulegu tónabili. Ætlað fyrir sérstaka LF/MF senda sem deila með 4 áður en RF er myndað.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4121"/>
         <source>4x tone spacing</source>
-        <translation type="unfinished"></translation>
+        <translation>4x tónabil</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4124"/>
         <source>x 4 </source>
-        <translation type="unfinished"></translation>
+        <translation>x 4 </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4140"/>
         <location filename="../Configuration.ui" line="4143"/>
         <source>Waterfall spectra</source>
-        <translation type="unfinished"></translation>
+        <translation>Róf fossafalls</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4149"/>
         <source>Low sidelobes</source>
-        <translation type="unfinished"></translation>
+        <translation>Lágir hliðarsneplar</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4159"/>
         <source>Most sensitive</source>
-        <translation type="unfinished"></translation>
+        <translation>Næmast</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4172"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;User-selectable parameters for JT65 VHF/UHF/Microwave decoding.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Færibreytur sem notandi getur valið fyrir JT65 VHF/UHF/örbylgjuafkóðun.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4175"/>
         <source>JT65 VHF/UHF/Microwave decoding parameters</source>
-        <translation type="unfinished"></translation>
+        <translation>Færibreytur JT65 VHF/UHF/örbylgjuafkóðunar</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4181"/>
         <source>Random erasure patterns:</source>
-        <translation type="unfinished"></translation>
+        <translation>Slembin útþurrkunarmynstur:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4191"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maximum number of erasure patterns for stochastic soft-decision Reed Solomon decoder is 10^(n/2).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hámarksfjöldi útþurrkunarmynstra fyrir slembinn mjúkákvörðunar Reed Solomon afkóðara er 10^(n/2).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4207"/>
         <source>Aggressive decoding level:</source>
-        <translation type="unfinished"></translation>
+        <translation>Stig ágengrar afkóðunar:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4217"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Higher levels will increase the probability of decoding, but will also increase probability of a false decode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hærri stig auka líkur á afkóðun, en auka líka líkur á falskri afkóðun.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4227"/>
         <source>Two-pass decoding</source>
-        <translation type="unfinished"></translation>
+        <translation>Afkóðun í tveimur umferðum</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4252"/>
         <location filename="../Configuration.ui" line="4261"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Upload logged QSOs to eqsl.cc.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hlaða upp skráðum QSO á eqsl.cc.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4255"/>
         <source>eQSL.cc</source>
-        <translation type="unfinished"></translation>
+        <translation>eQSL.cc</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4264"/>
         <location filename="../Configuration.ui" line="4267"/>
         <source>Upload QSOs to eQSL.cc</source>
-        <translation type="unfinished"></translation>
+        <translation>Hlaða upp QSO á eQSL.cc</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4276"/>
         <location filename="../Configuration.ui" line="4332"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Your username.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Notandanafnið þitt.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4279"/>
         <source>Username:</source>
-        <translation type="unfinished"></translation>
+        <translation>Notandanafn:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4289"/>
         <location filename="../Configuration.ui" line="4322"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Your logon password.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Innskráningarlykilorðið þitt.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4292"/>
         <source>Password:</source>
-        <translation type="unfinished"></translation>
+        <translation>Lykilorð:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4302"/>
         <location filename="../Configuration.ui" line="4315"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Your QTH nickname, if you have more than one QTH.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Gælunafn QTH þíns, ef þú ert með fleiri en eitt QTH.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4305"/>
         <source>QTH:</source>
-        <translation type="unfinished"></translation>
+        <translation>QTH:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4344"/>
         <source>Special operating activity</source>
-        <translation type="unfinished"></translation>
+        <translation>Sérstök starfsemi</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4350"/>
         <location filename="../Configuration.ui" line="4353"/>
         <source>Enable special operating activity</source>
-        <translation type="unfinished"></translation>
+        <translation>Virkja sérstaka starfsemi</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4360"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;FT8 DXpedition mode:  Fox (DXpedition) operator.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;FT8 DXpedition hamur:  Fox (DXpedition) stjórnandi.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4363"/>
         <location filename="../Configuration.ui" line="4366"/>
         <source>Fox</source>
-        <translation type="unfinished"></translation>
+        <translation>Fox</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4379"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this box to transmit (Fox) or receive (Hound) the SuperFox waveform.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hakaðu við þennan reit til að senda (Fox) eða taka á móti (Hound) SuperFox bylgjuforminu.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4382"/>
         <source>SuperFox mode</source>
-        <translation type="unfinished"></translation>
+        <translation>SuperFox hamur</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4391"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;FT8 DXpedition mode:  Hound operator calling the DX.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;FT8 DXpedition hamur:  Hound stjórnandi sem kallar á DX.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4394"/>
         <location filename="../Configuration.ui" line="4397"/>
         <source>Hound</source>
-        <translation type="unfinished"></translation>
+        <translation>Hound</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4430"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Click to enable OTP method of Fox verification. Requires internet.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Smelltu til að virkja OTP aðferð við staðfestingu Fox. Krefst internets.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4433"/>
         <source>Enable OTP verification</source>
-        <translation type="unfinished"></translation>
+        <translation>Virkja OTP staðfestingu</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4436"/>
         <source>OTP</source>
-        <translation type="unfinished"></translation>
+        <translation>OTP</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4462"/>
         <location filename="../Configuration.ui" line="4475"/>
         <source>OTP key</source>
-        <translation type="unfinished"></translation>
+        <translation>OTP lykill</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4465"/>
         <source>Key:</source>
-        <translation type="unfinished"></translation>
+        <translation>Lykill:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4484"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Fox&apos;s key to generate OTP Codes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Lykill Fox til að búa til OTP kóða.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4487"/>
         <source>M2ZUU5CW6EVOY2HU</source>
-        <translation type="unfinished"></translation>
+        <translation>M2ZUU5CW6EVOY2HU</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4510"/>
         <location filename="../Configuration.ui" line="4523"/>
         <source>OTP interval</source>
-        <translation type="unfinished"></translation>
+        <translation>OTP bil</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4513"/>
         <source>Interval</source>
-        <translation type="unfinished"></translation>
+        <translation>Bil</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4526"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Interval at which the OTP messages are sent. Select 1 to sign every message.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Bil milli sendinga OTP skilaboða. Veldu 1 til að undirrita hver skilaboð.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4559"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Show OTP messages in the Band Activity window.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sýna OTP skilaboð í glugganum Virkni á bandi.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4562"/>
         <source>Show OTP messages</source>
-        <translation type="unfinished"></translation>
+        <translation>Sýna OTP skilaboð</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4588"/>
         <location filename="../Configuration.ui" line="4617"/>
         <source>OTP URL</source>
-        <translation type="unfinished"></translation>
+        <translation>OTP slóð</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4591"/>
         <source>OTP URL:</source>
-        <translation type="unfinished"></translation>
+        <translation>OTP slóð:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4626"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;URL used to verify OTP codes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Slóð sem notuð er til að staðfesta OTP kóða.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4629"/>
         <source>https://www.9dx.cc</source>
-        <translation type="unfinished"></translation>
+        <translation>https://www.9dx.cc</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4644"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;North American VHF/UHF/Microwave contests and others in which a 4-character grid locator is the required exchange.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Norður-amerískar VHF/UHF/örbylgjukeppnir og aðrar þar sem 4 stafa reitur er tilskilin skipti.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4647"/>
         <source>NA VHF Contest</source>
-        <translation type="unfinished"></translation>
+        <translation>NA VHF Contest</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4650"/>
         <source>NA VHF</source>
-        <translation type="unfinished"></translation>
+        <translation>NA VHF</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4660"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Toggle the NCCC Sprint FT4 short message protocol On/Off.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kveikja/slökkva á NCCC Sprint FT4 samskiptareglunni fyrir stutt skilaboð.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4663"/>
         <source>NCCC Sprint</source>
-        <translation type="unfinished"></translation>
+        <translation>NCCC Sprint</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4672"/>
         <location filename="../Configuration.ui" line="4725"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ARRL Field Day exchange: number of transmitters, Class, and ARRL/RAC section or &amp;quot;DX&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ARRL Field Day skipti: fjöldi sendistöðva, flokkur og ARRL/RAC hluti eða &amp;quot;DX&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4675"/>
         <location filename="../Configuration.ui" line="4678"/>
         <source>ARRL Field Day</source>
-        <translation type="unfinished"></translation>
+        <translation>ARRL Field Day</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4703"/>
         <location filename="../Configuration.ui" line="4716"/>
         <source>Field Day exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>Field Day skipti</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4706"/>
         <source>FD Exch:</source>
-        <translation type="unfinished"></translation>
+        <translation>FD skipti:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4728"/>
         <source>6A SNJ</source>
-        <translation type="unfinished"></translation>
+        <translation>6A SNJ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4748"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;European VHF+ contests requiring a signal report, serial number, and 6-character locator.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Evrópskar VHF+ keppnir sem krefjast merkjaskýrslu, raðnúmers og 6 stafa reits.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4751"/>
         <location filename="../Configuration.ui" line="4754"/>
         <source>EU VHF Contest</source>
-        <translation type="unfinished"></translation>
+        <translation>EU VHF Contest</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4766"/>
         <location filename="../Configuration.ui" line="4819"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;FT Roundup and similar contests. Exchange is US state, Canadian province, or &amp;quot;DX&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;FT Roundup og svipaðar keppnir. Skipti eru fylki í Bandaríkjunum, fylki í Kanada eða &amp;quot;DX&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4769"/>
         <location filename="../Configuration.ui" line="4772"/>
         <source>FT Roundup messages</source>
-        <translation type="unfinished"></translation>
+        <translation>FT Roundup skilaboð</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4797"/>
         <location filename="../Configuration.ui" line="4810"/>
         <source>FT Roundup exchange</source>
-        <translation type="unfinished"></translation>
+        <translation>FT Roundup skipti</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4800"/>
         <source>FT RU Exch:</source>
-        <translation type="unfinished"></translation>
+        <translation>FT RU skipti:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4822"/>
         <source>NJ</source>
-        <translation type="unfinished"></translation>
+        <translation>NJ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4842"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;World-Wide Digi-mode contest&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;World-Wide Digi-mode keppni&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4845"/>
         <location filename="../Configuration.ui" line="4848"/>
         <source>WW Digi Contest</source>
-        <translation type="unfinished"></translation>
+        <translation>WW Digi Contest</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4858"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ARRL International Digital Contest&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ARRL International Digital Contest&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4861"/>
         <source>ARRL Digi Contest</source>
-        <translation type="unfinished"></translation>
+        <translation>ARRL Digi Contest</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4877"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Exchange 4-character locator instead of signal report.  Provides q3-level sensitivities for the DX operator.  Especially useful for 6m EME DXpeditions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Skiptast á 4 stafa reit í stað merkjaskýrslu.  Veitir DX stjórnandanum næmni á q3 stigi.  Sérstaklega gagnlegt fyrir 6m EME DXpeditions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4880"/>
         <source>Q65 Pileup</source>
-        <translation type="unfinished"></translation>
+        <translation>Q65 Pileup</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4892"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Call CQ with an individual contest name instead of TEST, RU, or WW (for example CQ PACC).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;
 </source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kalla CQ með sérstöku keppnisnafni í stað TEST, RU eða WW (til dæmis CQ PACC).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;
+</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4896"/>
         <source>CQ with individual contest name</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ með sérstöku keppnisnafni</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4918"/>
         <location filename="../Configuration.ui" line="4931"/>
         <source>Contest name</source>
-        <translation type="unfinished"></translation>
+        <translation>Nafn keppni</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4921"/>
         <source>Contest name:</source>
-        <translation type="unfinished"></translation>
+        <translation>Nafn keppni:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4977"/>
         <source>Alerts</source>
-        <translation type="unfinished"></translation>
+        <translation>Viðvaranir</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4983"/>
         <source>Ensure that you have made meaningful settings on the Colors tab, so that you see which message triggered the alert.</source>
-        <translation type="unfinished"></translation>
+        <translation>Gakktu úr skugga um að þú hafir gert merkingarbærar stillingar í Litir flipanum, svo þú sjáir hvaða skilaboð kveiktu viðvörunina.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5006"/>
         <source>NOTES</source>
-        <translation type="unfinished"></translation>
+        <translation>ATHUGASEMDIR</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5013"/>
         <source>Ensure that your rig is NOT connected via &quot;Default Device&quot;.</source>
-        <translation type="unfinished"></translation>
+        <translation>Gakktu úr skugga um að talstöðin þín sé EKKI tengd um "Sjálfgefið tæki".</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5020"/>
         <source>Audio Alerts will be played on the default audio device (usually the loudspeaker of your PC).</source>
-        <translation type="unfinished"></translation>
+        <translation>Hljóðviðvaranir verða spilaðar á sjálfgefnu hljóðtæki (venjulega hátalara tölvunnar).</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5059"/>
         <source>&quot;Wanted callsigns, grids, prefixes and directional calls&quot; uses the entries from &quot;Highlight orange&quot; and &quot;Highlight blue&quot;.</source>
-        <translation type="unfinished"></translation>
+        <translation>"Eftirsótt kallmerki, reitir, forskeyti og stefnuköll" notar færslurnar úr "Auðkenna appelsínugult" og "Auðkenna blátt".</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5066"/>
         <source>This requirement is fulfilled when your rig is connected via USB audio.</source>
-        <translation type="unfinished"></translation>
+        <translation>Þessari kröfu er fullnægt þegar talstöðin þín er tengd um USB hljóð.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5079"/>
         <source>Audio Alerts</source>
-        <translation type="unfinished"></translation>
+        <translation>Hljóðviðvaranir</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5100"/>
         <location filename="../Configuration.ui" line="5103"/>
         <source>New Continent</source>
-        <translation type="unfinished"></translation>
+        <translation>Ný heimsálfa</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5110"/>
         <source>My Call in message</source>
-        <translation type="unfinished"></translation>
+        <translation>Mitt kallmerki í skilaboðum</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5113"/>
         <source>My Call</source>
-        <translation type="unfinished"></translation>
+        <translation>My Call</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5120"/>
         <location filename="../Configuration.ui" line="5123"/>
         <source>New CQ Zone</source>
-        <translation type="unfinished"></translation>
+        <translation>Nýtt CQ-svæði</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5130"/>
         <source>Message received</source>
-        <translation type="unfinished"></translation>
+        <translation>Skilaboð móttekin</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5137"/>
         <location filename="../Configuration.ui" line="5140"/>
         <source>DX Call or DX Grid in message</source>
-        <translation type="unfinished"></translation>
+        <translation>DX Call eða DX Grid í skilaboðum</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5147"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Wanted callsigns, grids, prefixes and directional calls. This alert category uses the entries from &amp;quot;Highlight orange&amp;quot; and &amp;quot;Highlight blue&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Eftirsótt kallmerki, reitir, forskeyti og stefnuköll. Þessi viðvörunarflokkur notar færslurnar úr &amp;quot;Auðkenna appelsínugult&amp;quot; og &amp;quot;Auðkenna blátt&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5150"/>
         <source>Wanted callsigns, grids, prefixes and directional calls</source>
-        <translation type="unfinished"></translation>
+        <translation>Eftirsótt kallmerki, reitir, forskeyti og stefnuköll</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5157"/>
         <location filename="../Configuration.ui" line="5160"/>
         <source>New DXCC on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Nýtt DXCC á bandi</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5167"/>
         <location filename="../Configuration.ui" line="5170"/>
         <source>New Continent on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Ný heimsálfa á bandi</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5177"/>
         <location filename="../Configuration.ui" line="5180"/>
         <source>New Grid on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Nýr reitur á bandi</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5187"/>
         <location filename="../Configuration.ui" line="5190"/>
         <source>New Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Nýr reitur</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5197"/>
         <location filename="../Configuration.ui" line="5200"/>
         <source>New DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>Nýtt DXCC</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5207"/>
         <location filename="../Configuration.ui" line="5210"/>
         <source>New ITU Zone</source>
-        <translation type="unfinished"></translation>
+        <translation>Nýtt ITU-svæði</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5224"/>
         <location filename="../Configuration.ui" line="5227"/>
         <source>New ITU Zone on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Nýtt ITU-svæði á bandi</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5234"/>
         <location filename="../Configuration.ui" line="5237"/>
         <source>New CQ Zone on Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Nýtt CQ-svæði á bandi</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5244"/>
         <location filename="../Configuration.ui" line="5247"/>
         <source>CQ in message</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ í skilaboðum</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5257"/>
         <source>IMPORTANT </source>
-        <translation type="unfinished"></translation>
+        <translation>MIKILVÆGT </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5266"/>
         <source>Voices:</source>
-        <translation type="unfinished"></translation>
+        <translation>Raddir:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5283"/>
         <source>default</source>
-        <translation type="unfinished"></translation>
+        <translation>sjálfgefið</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5304"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Test the alert sounds.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Prófa viðvörunarhljóðin.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5307"/>
         <source>Test</source>
-        <translation type="unfinished"></translation>
+        <translation>Prófa</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5329"/>
         <source>Use of this feature requires that your computer is equipped with two sound cards.</source>
-        <translation type="unfinished"></translation>
+        <translation>Notkun þessa eiginleika krefst þess að tölvan þín sé búin tveimur hljóðkortum.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5336"/>
         <source>Alert categories above the line require to have the box &quot;Show DXCC, grid, and worked-before status&quot; on the General tab checked.</source>
-        <translation type="unfinished"></translation>
+        <translation>Viðvörunarflokkar fyrir ofan línuna krefjast þess að hakað sé við "Sýna DXCC, reit og stöðu unnið áður" í Almennt flipanum.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5370"/>
         <source>Toggle Audio Alerts on/off. Alerts will be played on &quot;DefaultAudioDevice&quot;. DON&apos;T ENABLE AUDIO ALERTS WHEN YOUR RIG IS CONNECTED VIA THIS SOUNDCARD !!!</source>
-        <translation type="unfinished"></translation>
+        <translation>Kveikja/slökkva á hljóðviðvörunum. Viðvaranir verða spilaðar á "DefaultAudioDevice". EKKI VIRKJA HLJÓÐVIÐVARANIR ÞEGAR TALSTÖÐIN ÞÍN ER TENGD UM ÞETTA HLJÓÐKORT !!!</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5385"/>
         <source>Enable Audio Alerts</source>
-        <translation type="unfinished"></translation>
+        <translation>Virkja hljóðviðvaranir</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5411"/>
         <source>Filters</source>
-        <translation type="unfinished"></translation>
+        <translation>Síur</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5440"/>
         <source>Territories 1-4 for the Hide checkboxes in the View menu</source>
-        <translation type="unfinished"></translation>
+        <translation>Svæði 1-4 fyrir Fela gátreitina í Skoða valmyndinni</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5447"/>
         <source>Blacklist</source>
-        <translation type="unfinished"></translation>
+        <translation>Bannlisti</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5466"/>
         <source>Filters for the Band Activity window</source>
-        <translation type="unfinished"></translation>
+        <translation>Síur fyrir gluggann Virkni á bandi</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5504"/>
         <source>Hide messages containing the following callsigns or keywords:</source>
-        <translation type="unfinished"></translation>
+        <translation>Fela skilaboð sem innihalda eftirfarandi kallmerki eða leitarorð:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5523"/>
         <source>Show only messages containing the following callsigns or keywords:</source>
-        <translation type="unfinished"></translation>
+        <translation>Sýna aðeins skilaboð sem innihalda eftirfarandi kallmerki eða leitarorð:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5539"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use filters for Wait and Pounce, CQ: First, etc. only (all messages are still displayed).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Nota síur aðeins fyrir Wait and Pounce, CQ: Fyrsti o.s.frv. (öll skilaboð eru áfram birt).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5542"/>
         <source>Use filters for Wait and Pounce, CQ: First, etc. only (all messages are still displayed)</source>
-        <translation type="unfinished"></translation>
+        <translation>Nota síur aðeins fyrir Wait and Pounce, CQ: Fyrsti o.s.frv. (öll skilaboð eru áfram birt)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5607"/>
         <source>Always pass messages with the following keywords:</source>
-        <translation type="unfinished"></translation>
+        <translation>Hleypa alltaf í gegn skilaboðum með eftirfarandi leitarorðum:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5632"/>
         <source>Whitelist</source>
-        <translation type="unfinished"></translation>
+        <translation>Hvítlisti</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5645"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Apply filters only to the callsigns of the calling stations. Usually the second word of the messages is analyzed, for directional calls the third word.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Beita síum aðeins á kallmerki kallandi stöðva. Venjulega er annað orð skilaboðanna greint, fyrir stefnuköll þriðja orðið.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5648"/>
         <source>Apply filters only to the callsigns of the calling stations</source>
-        <translation type="unfinished"></translation>
+        <translation>Beita síum aðeins á kallmerki kallandi stöðva</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5667"/>
         <source>Always Pass</source>
-        <translation type="unfinished"></translation>
+        <translation>Hleypa alltaf í gegn</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5683"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use “worked today and yesterday” instead of “worked today” for the 3 related Quick Filters.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Nota “unnið í dag og í gær” í stað “unnið í dag” fyrir 3 tengdar flýtisíur.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5686"/>
         <source>Quick Filters: Hide/Ignore/Highlight &quot;worked today and yesterday&quot; instead of &quot;worked today&quot; (UTC)</source>
-        <translation type="unfinished"></translation>
+        <translation>Flýtisíur: fela/hunsa/auðkenna "unnið í dag og í gær" í stað "unnið í dag" (UTC)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="5699"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Discard (Cancel) or apply (OK) configuration changes including&lt;/p&gt;&lt;p&gt;resetting the radio interface and applying any soundcard changes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Henda (Hætta við) eða beita (OK) breytingum á stillingum, þar á meðal&lt;/p&gt;&lt;p&gt;endurstillingu viðmóts talstöðvar og beitingu breytinga á hljóðkorti&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -22278,42 +22602,44 @@ Right click for insert and delete options.</source>
         <source>If you make fair use of any part of WSJT-X, MAP65, QMAP, or our associated utility programs under terms of the GNU General Public License, you must display the following copyright notice prominently in your derivative work:
 
 &quot;The algorithms, source code, look-and-feel of WSJT-X, MAP65, QMAP, and related programs, and protocol specifications for the modes FSK441, FST4, FST4W, FT4, FT8, ISCAT, JT4, JT6M, JT9, JT65, JTMS, JTTY, MSK144, QRA64, Q65, and WSPR are Copyright (C) 2001-2026 by one or more of the following authors: Joseph Taylor, K1JT; Bill Somerville, G4WJS; Steven Franke, K9AN; Nico Palermo, IV3NWV; Greg Beam, KI7MT; Michael Black, W9MDB; Edson Pereira, PY2SDR; Philip Karn, KA9Q; Uwe Risse, DG2YCB; Brian Moran, N9ADG; Roger Rehr, W3SZ; John Nelson, G4KLA; Charlie Suckling, DL3WDG; Terrell Deppe, KJ5HST; David Christle, KD0BTO; and other members of the WSJT™ Development Team.&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Ef þú notar einhvern hluta WSJT-X, MAP65, QMAP eða tengdra hjálparforrita okkar með sanngjörnum hætti samkvæmt skilmálum GNU General Public License, verður þú að birta eftirfarandi höfundarréttartilkynningu á áberandi hátt í afleiddu verki þínu:
+
+"The algorithms, source code, look-and-feel of WSJT-X, MAP65, QMAP, and related programs, and protocol specifications for the modes FSK441, FST4, FST4W, FT4, FT8, ISCAT, JT4, JT6M, JT9, JT65, JTMS, JTTY, MSK144, QRA64, Q65, and WSPR are Copyright (C) 2001-2026 by one or more of the following authors: Joseph Taylor, K1JT; Bill Somerville, G4WJS; Steven Franke, K9AN; Nico Palermo, IV3NWV; Greg Beam, KI7MT; Michael Black, W9MDB; Edson Pereira, PY2SDR; Philip Karn, KA9Q; Uwe Risse, DG2YCB; Brian Moran, N9ADG; Roger Rehr, W3SZ; John Nelson, G4KLA; Charlie Suckling, DL3WDG; Terrell Deppe, KJ5HST; David Christle, KD0BTO; and other members of the WSJT™ Development Team."</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="161"/>
         <source>Lock file: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Læsingarskrá: %1</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="167"/>
         <source>Owner process: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Eigandaferli: %1</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="170"/>
         <source>Owner application: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Eigandaforrit: %1</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="174"/>
         <source>Owner host: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Eigandahýsill: %1</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="179"/>
         <source>Owner information is not available.</source>
-        <translation type="unfinished"></translation>
+        <translation>Upplýsingar um eiganda eru ekki tiltækar.</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="257"/>
         <source>Remove error: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Villa við fjarlægingu: %1</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="263"/>
         <source>Another instance may be running</source>
-        <translation type="unfinished"></translation>
+        <translation>Annað tilvik gæti verið í gangi</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="265"/>
@@ -22324,58 +22650,64 @@ Use a unique rig name to run more than one instance.
 
 If WSJT-X crashed or will not restart, choose Remove Lock File. 
 Choose Retry after closing the other instance.</source>
-        <translation type="unfinished"></translation>
+        <translation>WSJT-X gat ekki læst tímabundinni tilviksskrá sinni. 
+
+Ef annar WSJT-X gluggi er enn í gangi skaltu velja Nei. 
+Notaðu einstakt heiti talstöðvar til að keyra fleiri en eitt tilvik. 
+
+Ef WSJT-X hrundi eða vill ekki endurræsast skaltu velja Fjarlægja læsingarskrá. 
+Veldu Reyna aftur eftir að hafa lokað hinu tilvikinu.</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="272"/>
         <source>Remove Lock File</source>
-        <translation type="unfinished"></translation>
+        <translation>Fjarlægja læsingarskrá</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="985"/>
         <source>Unable to remove stale lock file</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki tókst að fjarlægja úrelta læsingarskrá</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="986"/>
         <source>Close any running WSJT-X instance or remove the lock file manually after confirming WSJT-X is not running.</source>
-        <translation type="unfinished"></translation>
+        <translation>Lokaðu öllum keyrandi WSJT-X tilvikum eða fjarlægðu læsingarskrána handvirkt eftir að hafa staðfest að WSJT-X sé ekki í gangi.</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="1035"/>
         <source>Failed to create a temporary directory</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki tókst að búa til tímabundna möppu</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="1036"/>
         <location filename="../main.cpp" line="1044"/>
         <source>Path: &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Slóð: "%1"</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="1042"/>
         <source>Failed to create a usable temporary directory</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki tókst að búa til nothæfa tímabundna möppu</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="1043"/>
         <source>Another application may be locking the directory</source>
-        <translation type="unfinished"></translation>
+        <translation>Annað forrit gæti verið að læsa möppunni</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="1083"/>
         <source>Failed to create data directory</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki tókst að búa til gagnamöppu</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="1084"/>
         <source>path: &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>slóð: "%1"</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="1209"/>
         <source>Shared memory error</source>
-        <translation type="unfinished"></translation>
+        <translation>Villa í sameiginlegu minni</translation>
     </message>
 </context>
 <context>
@@ -22383,7 +22715,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="52"/>
         <source>Hold a-priori decodes until confirmed (PSKReporter in the last 5 minutes or the same message in a later period)</source>
-        <translation type="unfinished"></translation>
+        <translation>Halda a-priori afkóðunum þar til þær eru staðfestar (PSKReporter síðustu 5 mínútur eða sömu skilaboð á síðara tímabili)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="53"/>
@@ -22408,7 +22740,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="69"/>
         <source>When on, an a-priori decode (a1…a9, q1…q3) is only written to ALL.TXT until its sender is active on PSKReporter or the same message is decoded again; it is then shown with a mark ([PSK], [RIP]). Messages from the station you are in QSO with, addressed to you, are always shown at once.</source>
-        <translation type="unfinished"></translation>
+        <translation>Þegar kveikt er, er a-priori afkóðun (a1…a9, q1…q3) aðeins skrifuð í ALL.TXT þar til sendandi hennar er virkur á PSKReporter eða sömu skilaboð eru afkóðuð aftur; þá er hún sýnd með merki ([PSK], [RIP]). Skilaboð frá stöðinni sem þú ert í QSO við, stíluð á þig, eru alltaf sýnd strax.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="76"/>
@@ -22418,7 +22750,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="81"/>
         <source>A-priori decodes at this level or stronger are shown at once; weaker ones wait for PSKReporter or the repeat. 30 dB = hold them all.</source>
-        <translation type="unfinished"></translation>
+        <translation>A-priori afkóðanir á þessu stigi eða sterkari eru sýndar strax; veikari bíða eftir PSKReporter eða endurtekningu. 30 dB = halda þeim öllum.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="90"/>
@@ -22493,12 +22825,12 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="117"/>
         <source>Freq</source>
-        <translation type="unfinished"></translation>
+        <translation>Tíðni</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="117"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Hamur</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="117"/>
@@ -22508,7 +22840,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="117"/>
         <source>Message</source>
-        <translation type="unfinished"></translation>
+        <translation>Skilaboð</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="117"/>
@@ -22528,12 +22860,12 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="129"/>
         <source>The selected lines are printed in Band Activity with the mark [MAN]; they are not passed to auto-sequence, Auto CQ or Multi Answer</source>
-        <translation type="unfinished"></translation>
+        <translation>Völdu línurnar eru prentaðar í Virkni á bandi með merkinu [MAN]; þær eru ekki sendar áfram til sjálfvirkrar röðunar, Auto CQ eða Multi Answer</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="130"/>
         <source>The selected lines are shown and the a-priori decodes of their senders are shown at once until the program is closed</source>
-        <translation type="unfinished"></translation>
+        <translation>Völdu línurnar eru sýndar og a-priori afkóðanir sendenda þeirra eru sýndar strax þar til forritinu er lokað</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="133"/>
@@ -22603,7 +22935,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="227"/>
         <source>PSKReporter: last query %1 UTC (%2), %3 calls from %4 reports covering %5 s%6 · queries %7, errors %8%9</source>
-        <translation type="unfinished"></translation>
+        <translation>PSKReporter: síðasta fyrirspurn %1 UTC (%2), %3 kallmerki úr %4 tilkynningum sem ná yfir %5 s%6 · fyrirspurnir %7, villur %8%9</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="233"/>
@@ -22641,7 +22973,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmBandSchedule.cpp" line="115"/>
         <source>At the start of each UTC hour the program moves to the chosen FT8 band, only when it is not transmitting and not in a QSO (otherwise it retries every minute).</source>
-        <translation type="unfinished"></translation>
+        <translation>Í byrjun hverrar UTC klukkustundar færir forritið sig á valið FT8 band, aðeins þegar það er ekki að senda og ekki í QSO (annars reynir það aftur á hverri mínútu).</translation>
     </message>
     <message>
         <location filename="../widgets/NbmBandSchedule.cpp" line="128"/>
@@ -22878,12 +23210,12 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Continent</source>
-        <translation type="unfinished"></translation>
+        <translation>Heimsálfa</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Callsign</source>
-        <translation type="unfinished"></translation>
+        <translation>Kallmerki</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
@@ -22893,7 +23225,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>Nafn</translation>
     </message>
 </context>
 <context>
@@ -22933,7 +23265,7 @@ Choose Retry after closing the other instance.</source>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
         <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation type="unfinished"></translation>
+        <translation>lokað af þjóninum: annað forrit gæti verið að nota %1 á þessum cluster (notaðu SSID, t.d. %1-2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>
@@ -22957,12 +23289,12 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="90"/>
         <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, superldpc, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ein röð fyrir hvert FT8 tímabil: hvaðan hver afkóðun kom. Umferðirnar þrjár í WSJT-X 3.3.0-beta8 eru aðeins til með einþráða afkóðaranum; SD, superldpc, BP+OSD og FT8S aðeins með fjölþráða afkóðaranum. «Annað» = endurheimt reks, NB2, a7, a8.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="96"/>
         <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
-        <translation type="unfinished"></translation>
+        <translation>Dálkarnir fylgja röðinni sem afkóðararnir taka við (1°, 2°…): fjölþráða = BP+OSD (JTDX), síðan superldpc (Decodium) þegar BP og OSD bregðast, síðan SD (MSHV), síðan FT8S (JTDX, aðeins í QSO). Í QSO líta SD og FT8S líka snöggt fyrst á DX merkið. Dálkar afkóðara sem ekki er í notkun eru til hægri, með «—».</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
@@ -22977,7 +23309,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Band</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
@@ -22987,7 +23319,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Hamur</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
@@ -23047,7 +23379,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="113"/>
         <source>Refresh</source>
-        <translation type="unfinished"></translation>
+        <translation>Endurnýja</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="114"/>
@@ -23154,12 +23486,12 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
         <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation type="unfinished"></translation>
+        <translation>Engin LoTW staðfesting í logginu. Sæktu skýrsluna þína frá LoTW (lotwreport.adi, með QSL upplýsingum) og bættu henni við í Stillingar › Litir › Heimildir sögu…: staðfestingar eru lesnar úr henni án þess að QSO séu talin tvisvar.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Band</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>
@@ -23254,7 +23586,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="232"/>
         <source>New DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>Nýtt DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="233"/>
@@ -23294,7 +23626,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="244"/>
         <source> dB</source>
-        <translation type="unfinished"></translation>
+        <translation> dB</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="245"/>
@@ -23418,7 +23750,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../Audio/NbmIcomLanAudio.cpp" line="71"/>
         <source>Failed to initialize audio sink device</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki tókst að frumstilla hljóðúttakstæki</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLanAudio.cpp" line="90"/>
@@ -23452,7 +23784,10 @@ Choose Retry after closing the other instance.</source>
 Write the address of the radio in Network Server (e.g. 192.168.1.50 or 192.168.1.50:50001).
 On the radio: Network Control ON and the same user and password.
 The model is recognised from the radio when connecting.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nettenging við Icom talstöðvar með LAN tengi (IC-7300MK2, IC-705, IC-9700, IC-7610, IC-905).
+Skrifaðu vistfang talstöðvarinnar í Netþjónn (t.d. 192.168.1.50 eða 192.168.1.50:50001).
+Á talstöðinni: Network Control ON og sami notandi og lykilorð.
+Gerðin er greind frá talstöðinni við tengingu.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="39"/>
@@ -23473,13 +23808,15 @@ The model is recognised from the radio when connecting.</source>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="45"/>
         <source>Network password set on the radio. It is kept in the system keychain, never in the settings file.
 Leave it empty to keep the saved one.</source>
-        <translation type="unfinished"></translation>
+        <translation>Netlykilorð stillt á talstöðinni. Það er geymt í lyklakippu kerfisins, aldrei í stillingaskránni.
+Hafðu það autt til að halda því vistaða.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="48"/>
         <source>Receive and transmit audio over the network cable instead of the sound card.
 The PTT goes through CAT.</source>
-        <translation type="unfinished"></translation>
+        <translation>Taka á móti og senda hljóð um netsnúruna í stað hljóðkortsins.
+PTT fer í gegnum CAT.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="53"/>
@@ -23499,7 +23836,7 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="56"/>
         <source>Password:</source>
-        <translation type="unfinished"></translation>
+        <translation>Lykilorð:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="129"/>
@@ -23701,7 +24038,7 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="111"/>
         <source>All</source>
-        <translation type="unfinished"></translation>
+        <translation>Öll</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="111"/>
@@ -23785,7 +24122,7 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="156"/>
         <source>Message</source>
-        <translation type="unfinished"></translation>
+        <translation>Skilaboð</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="161"/>
@@ -23842,7 +24179,7 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="193"/>
         <source>Aircraft scatter</source>
-        <translation type="unfinished"></translation>
+        <translation>Flugvélaendurkast</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="193"/>
@@ -23883,7 +24220,7 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="255"/>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>Nafn</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="255"/>
@@ -24161,12 +24498,12 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="42"/>
         <source>Start</source>
-        <translation type="unfinished"></translation>
+        <translation>Byrjun</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="43"/>
         <source>End</source>
-        <translation type="unfinished"></translation>
+        <translation>Lok</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="43"/>
@@ -24181,23 +24518,23 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="44"/>
         <source>Sent</source>
-        <translation type="unfinished"></translation>
+        <translation>Sent</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="45"/>
         <source>Rcvd</source>
-        <translation type="unfinished"></translation>
+        <translation>Móttekið</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="45"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Hamur</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="46"/>
         <location filename="../widgets/NbmLogWindow.cpp" line="410"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Band</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="46"/>
@@ -24212,7 +24549,7 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="47"/>
         <source>Distance</source>
-        <translation type="unfinished"></translation>
+        <translation>Fjarlægð</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="48"/>
@@ -24335,7 +24672,7 @@ bætt við: %2
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="137"/>
         <source>Show and count as worked only the QSOs from this UTC date and time (YYYYMMDDHHmmSS): older QSOs are shown as new again in the decodes. The log itself is not changed</source>
-        <translation type="unfinished"></translation>
+        <translation>Sýna og telja sem unnin aðeins QSO frá þessari UTC dagsetningu og tíma (YYYYMMDDHHmmSS): eldri QSO eru sýnd sem ný aftur í afkóðununum. Logginu sjálfu er ekki breytt</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="167"/>
@@ -24410,7 +24747,7 @@ bætt við: %2
         <location filename="../widgets/NbmLogWindow.cpp" line="320"/>
         <location filename="../widgets/NbmLogWindow.cpp" line="340"/>
         <source>Contest name:</source>
-        <translation type="unfinished"></translation>
+        <translation>Nafn keppni:</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="324"/>
@@ -24462,7 +24799,7 @@ bætt við: %2
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="380"/>
         <source>In every group the most complete QSO is kept (locator, reports, comment); the others are deleted after confirmation.</source>
-        <translation type="unfinished"></translation>
+        <translation>Í hverjum hópi er fullkomnasta QSO haldið (reitur, skýrslur, athugasemd); hinum er eytt eftir staðfestingu.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmLogWindow.cpp" line="392"/>
@@ -24515,7 +24852,8 @@ Afrit af loggingunni er varðveitt.</translation>
         <location filename="../widgets/NbmLogWindow.cpp" line="143"/>
         <source>UTC date YYYYMMDD, optionally followed by hhmmss; separators are ignored.
 Shown in red when it is not a valid date: then nothing is filtered</source>
-        <translation type="unfinished"></translation>
+        <translation>UTC dagsetning YYYYMMDD, valfrjálst á eftir hhmmss; skiltákn eru hunsuð.
+Sýnd rauð þegar hún er ekki gild dagsetning: þá er ekkert síað</translation>
     </message>
 </context>
 <context>
@@ -24548,7 +24886,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmManualWindow.cpp" line="67"/>
         <source>Next</source>
-        <translation type="unfinished"></translation>
+        <translation>Næsta</translation>
     </message>
     <message>
         <location filename="../widgets/NbmManualWindow.cpp" line="68"/>
@@ -24690,7 +25028,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="116"/>
         <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «FT8 Activity» on: 1 slot and no SMSG. With more slots (FT8) the power is shared among them, like the Fox.</source>
-        <translation type="unfinished"></translation>
+        <translation>Án aflæsingar gilda takmarkanir LZ2HV: aðeins 1 rauf í HF undirböndunum, í Q65 og í VHF Evrópu, og aðeins stöðluð samskiptaregla. Með «FT8 Activity» á: 1 rauf og ekkert SMSG. Með fleiri raufum (FT8) skiptist aflið á milli þeirra, eins og hjá Fox.</translation>
     </message>
 </context>
 <context>
@@ -24753,7 +25091,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="67"/>
         <source>New DXCC</source>
-        <translation type="unfinished"></translation>
+        <translation>Nýtt DXCC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="68"/>
@@ -24773,7 +25111,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="71"/>
         <source>New Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Nýr reitur</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="72"/>
@@ -24793,7 +25131,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="75"/>
         <source>New Call</source>
-        <translation type="unfinished"></translation>
+        <translation>Nýtt kallmerki</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="76"/>
@@ -24919,7 +25257,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="162"/>
         <source>Use a marker at the end of the line instead of the background colour for other standard messages</source>
-        <translation type="unfinished"></translation>
+        <translation>Nota merki í enda línunnar í stað bakgrunnslitar fyrir önnur stöðluð skilaboð</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="163"/>
@@ -24944,7 +25282,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="207"/>
         <source>NBMODES uses by itself the set of the theme in use; the other one is kept for when you change theme</source>
-        <translation type="unfinished"></translation>
+        <translation>NBMODES notar sjálft settið fyrir þemað í notkun; hitt er geymt fyrir þegar þú skiptir um þema</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="209"/>
@@ -24965,7 +25303,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmNotifyPage.cpp" line="240"/>
         <location filename="../widgets/NbmNotifyPage.cpp" line="244"/>
         <source>Transmitted message</source>
-        <translation type="unfinished"></translation>
+        <translation>Send skilaboð</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="249"/>
@@ -24982,7 +25320,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmNotifyPage.cpp" line="254"/>
         <location filename="../widgets/NbmNotifyPage.cpp" line="260"/>
         <source>My Call in message</source>
-        <translation type="unfinished"></translation>
+        <translation>Mitt kallmerki í skilaboðum</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="255"/>
@@ -24993,7 +25331,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="261"/>
         <source>CQ in message</source>
-        <translation type="unfinished"></translation>
+        <translation>CQ í skilaboðum</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="292"/>
@@ -25009,7 +25347,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="183"/>
         <source>A station of a DXCC never worked in the log appears in Band Activity: Windows notification and message in the status bar, without sound. The line keeps the New DXCC colour.</source>
-        <translation type="unfinished"></translation>
+        <translation>Stöð frá DXCC sem aldrei hefur verið unnið í logginu birtist í Virkni á bandi: Windows tilkynning og skilaboð í stöðustikunni, án hljóðs. Línan heldur litnum Nýtt DXCC.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="185"/>
@@ -25019,7 +25357,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmNotifyPage.cpp" line="186"/>
         <source>A DXCC already worked, but never on the band in use: same notification, with the bands worked and whether it is confirmed on LoTW</source>
-        <translation type="unfinished"></translation>
+        <translation>DXCC sem þegar hefur verið unnið, en aldrei á bandinu í notkun: sama tilkynning, með unnum böndum og hvort það er staðfest á LoTW</translation>
     </message>
 </context>
 <context>
@@ -25046,7 +25384,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="288"/>
         <source>Reception and transmission with the MSHV decoder and generator (LZ2HV); the radio stays on the MSK144 frequency settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Móttaka og sending með afkóðara og myndara MSHV (LZ2HV); talstöðin heldur MSK144 tíðnistillingunum</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="300"/>
@@ -25061,7 +25399,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="305"/>
         <source>Fixed carriers (birdies, spurs) inside the audio band are found from the average spectrum and removed with narrow notches before the decoder (MSK144).</source>
-        <translation type="unfinished"></translation>
+        <translation>Fastar burðarbylgjur (birdies, aukamerki) innan hljóðbandsins finnast út frá meðalrófinu og eru fjarlægðar með þröngum hakasíum fyrir afkóðarann (MSK144).</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="307"/>
@@ -25071,7 +25409,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="308"/>
         <source>Only short impulses (up to about 8 ms) far above the noise are blanked; a longer rise like a ping is left untouched (MSK144).</source>
-        <translation type="unfinished"></translation>
+        <translation>Aðeins stuttir púlsar (allt að um 8 ms) langt yfir suðinu eru blankaðir; lengri ris eins og ping er látið ósnert (MSK144).</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="315"/>
@@ -25081,7 +25419,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="316"/>
         <source>N1: at the end of each period a small neural network finds meteor and aircraft pings (not sparks or carriers) and decodes those areas by itself, as with a left click.</source>
-        <translation type="unfinished"></translation>
+        <translation>N1: í lok hvers tímabils finnur lítið tauganet loftsteina- og flugvélaping (ekki neista eða burðarbylgjur) og afkóðar þau svæði sjálft, eins og með vinstri smelli.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="323"/>
@@ -25102,7 +25440,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="372"/>
         <source>Raises or lowers only the drawing of the white power curve; decoding does not change. The «0 dB» button resets it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hækkar eða lækkar aðeins teikningu hvíta aflferilsins; afkóðun breytist ekki. «0 dB» hnappurinn endurstillir hana.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="394"/>
@@ -25189,12 +25527,12 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="560"/>
         <source>How often the display is redrawn while the period comes in: 9 = at every audio block, 1 = slowest (less CPU)</source>
-        <translation type="unfinished"></translation>
+        <translation>Hversu oft skjárinn er endurteiknaður meðan tímabilið berst: 9 = við hverja hljóðblokk, 1 = hægast (minna CPU)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="565"/>
         <source>Start</source>
-        <translation type="unfinished"></translation>
+        <translation>Byrja</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="566"/>
@@ -25264,7 +25602,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="649"/>
         <source>At the end of each period the meteor and aircraft pings found on the display are decoded by themselves, as with a left click (N1 neural network; same switch as «Auto» in the meteor scatter window)</source>
-        <translation type="unfinished"></translation>
+        <translation>Í lok hvers tímabils eru loftsteina- og flugvélapingin sem finnast á skjánum afkóðuð sjálfkrafa, eins og með vinstri smelli (N1 tauganet; sami rofi og «Auto» í glugga loftsteinaendurkasts)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="653"/>
@@ -25274,7 +25612,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="654"/>
         <source>Each ping above the noise is decoded as soon as it ends, without waiting for the end of the period (MSK144)</source>
-        <translation type="unfinished"></translation>
+        <translation>Hvert ping yfir suðinu er afkóðað um leið og því lýkur, án þess að bíða eftir lokum tímabilsins (MSK144)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="667"/>
@@ -25335,12 +25673,12 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1165"/>
         <source>the Dec number matches the red line on the spectrum; the ms column is the ping length; — = ping not decoded</source>
-        <translation type="unfinished"></translation>
+        <translation>Dec talan samsvarar rauðu línunni á rófinu; ms dálkurinn er lengd pingsins; — = ping ekki afkóðað</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1233"/>
         <source>Session: %1 periods with pings · %2 pings, %3 decoded (%4%) · %5 lines · average %6 ms, longest %7 ms · best +%8 dB</source>
-        <translation type="unfinished"></translation>
+        <translation>Lota: %1 tímabil með pingum · %2 ping, %3 afkóðuð (%4%) · %5 línur · meðaltal %6 ms, lengst %7 ms · best +%8 dB</translation>
     </message>
     <message>
         <source>coming in the next versions</source>
@@ -25855,7 +26193,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../Audio/NbmSdrInput.cpp" line="369"/>
         <source>Failed to initialize audio sink device</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekki tókst að frumstilla hljóðúttakstæki</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrInput.cpp" line="430"/>
@@ -25885,13 +26223,13 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmSettingsImport.cpp" line="287"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="292"/>
         <source>default</source>
-        <translation type="unfinished"></translation>
+        <translation>sjálfgefið</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="291"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="296"/>
         <source>None</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekkert</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="292"/>
@@ -25901,17 +26239,17 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="296"/>
         <source>Rig</source>
-        <translation type="unfinished"></translation>
+        <translation>Talstöð</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="296"/>
         <source>Fake It</source>
-        <translation type="unfinished"></translation>
+        <translation>Fake It</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="304"/>
         <source>All</source>
-        <translation type="unfinished"></translation>
+        <translation>Öll</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="304"/>
@@ -26026,22 +26364,22 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmSettingsImport.cpp" line="507"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="934"/>
         <source>CAT baud rate</source>
-        <translation type="unfinished"></translation>
+        <translation>CAT flutningshraði</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="535"/>
         <source>Data bits</source>
-        <translation type="unfinished"></translation>
+        <translation>Gagnabitar</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="537"/>
         <source>Stop bits</source>
-        <translation type="unfinished"></translation>
+        <translation>Stöðvabitar</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="539"/>
         <source>Handshake</source>
-        <translation type="unfinished"></translation>
+        <translation>Handaband</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="547"/>
@@ -26104,7 +26442,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmSettingsImport.cpp" line="636"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="987"/>
         <source>Prompt me to log QSO</source>
-        <translation type="unfinished"></translation>
+        <translation>Biðja mig um að skrá QSO</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="649"/>
@@ -26417,7 +26755,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1215"/>
         <source>The files of the other program are only read: a copy is kept in %1. Before anything changes, the NBMODES settings are copied there too. Nothing is deleted. Nothing is ticked unless it is safe and different; the values are only saved when you press OK in Settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>Skrár hins forritsins eru aðeins lesnar: afrit er geymt í %1. Áður en nokkuð breytist eru stillingar NBMODES líka afritaðar þangað. Engu er eytt. Ekkert er hakað nema það sé öruggt og ólíkt; gildin eru aðeins vistuð þegar þú ýtir á OK í Stillingum.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1222"/>
@@ -26438,7 +26776,8 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1282"/>
         <source>%1: %2
 Values are read from the file as %3 last saved it: if %3 is open now, close it first to get the latest values.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: %2
+Gildin eru lesin úr skránni eins og %3 vistaði hana síðast: ef %3 er opið núna skaltu loka því fyrst til að fá nýjustu gildin.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1296"/>
@@ -26474,13 +26813,15 @@ Values are read from the file as %3 last saved it: if %3 is open now, close it f
         <location filename="../widgets/NbmSettingsImport.cpp" line="1442"/>
         <source>The chosen values will be filled in Settings: press &quot;Open settings&quot;, check them and press OK to keep them (Cancel or &quot;Later&quot; discards them).
 The radio is reconnected when you press OK: check the PTT before transmitting.</source>
-        <translation type="unfinished"></translation>
+        <translation>Völdu gildin verða fyllt út í Stillingum: ýttu á "Opna stillingar", athugaðu þau og ýttu á OK til að halda þeim (Hætta við eða "Síðar" hendir þeim).
+Talstöðin er tengd aftur þegar þú ýtir á OK: athugaðu PTT áður en þú sendir.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1443"/>
         <source>Settings opens now with the chosen values filled in: check them and press OK to keep them (Cancel discards them).
 The radio is reconnected when you press OK: check the PTT before transmitting.</source>
-        <translation type="unfinished"></translation>
+        <translation>Stillingar opnast nú með völdu gildunum útfylltum: athugaðu þau og ýttu á OK til að halda þeim (Hætta við hendir þeim).
+Talstöðin er tengd aftur þegar þú ýtir á OK: athugaðu PTT áður en þú sendir.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1446"/>
@@ -26546,12 +26887,12 @@ eftir Costantino IC8TEM</translation>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="125"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Hamur</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="127"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Band</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="185"/>
@@ -26562,14 +26903,17 @@ eftir Costantino IC8TEM</translation>
         <location filename="../widgets/NbmStrips.cpp" line="224"/>
         <source>Choose which mode buttons appear here (like the Mode Switcher Buttons of MSHV).
 Click, or View › Mode buttons.</source>
-        <translation type="unfinished"></translation>
+        <translation>Veldu hvaða hamhnappar birtast hér (eins og Mode Switcher Buttons í MSHV).
+Smelltu, eða Skoða › Hamhnappar.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="263"/>
         <source>Two sets of band buttons: HF (160 m - 70 cm, with 8 m and 4 m) or VHF/UHF (8 m - 1,25 cm),
 switched in View › VHF / UHF Buttons. The frequency used on each band comes from
 File › Settings › Frequencies (click here to open it).</source>
-        <translation type="unfinished"></translation>
+        <translation>Tvö sett af bandahnöppum: HF (160 m - 70 cm, með 8 m og 4 m) eða VHF/UHF (8 m - 1,25 cm),
+skipt í Skoða › VHF / UHF hnappar. Tíðnin sem notuð er á hverju bandi kemur úr
+Skrá › Stillingar › Tíðnir (smelltu hér til að opna það).</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStrips.cpp" line="317"/>
@@ -26612,12 +26956,12 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="56"/>
         <source>Comma separated dial frequencies in MHz; all must fall inside the SDR band. A frequency can be followed by its modes, e.g. 14.074, 14.080 FT4, 14.090 FT8+FT4; without a mode it uses the mode chosen on the right</source>
-        <translation type="unfinished"></translation>
+        <translation>Tíðnir aðskildar með kommum í MHz; allar verða að vera innan SDR bandsins. Á eftir tíðni geta komið hamir hennar, t.d. 14.074, 14.080 FT4, 14.090 FT8+FT4; án hams notar hún haminn sem valinn er til hægri</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="62"/>
         <source>Mode of the channels without their own mode in the list. With two or three modes every channel is decoded in each of them: the CPU load adds up (FT2 costs about twice FT8 or FT4)</source>
-        <translation type="unfinished"></translation>
+        <translation>Hamur rása sem ekki hafa eigin ham í listanum. Með tveimur eða þremur hömum er hver rás afkóðuð í hverjum þeirra: CPU álagið leggst saman (FT2 kostar um tvöfalt á við FT8 eða FT4)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="67"/>
@@ -26637,7 +26981,7 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="88"/>
         <source>Puts in the list one channel every 2.8 kHz over the whole segment; then press Apply. Channels the decoder cannot follow in time are skipped, the status line says how many</source>
-        <translation type="unfinished"></translation>
+        <translation>Setur í listann eina rás á 2,8 kHz fresti yfir allan hlutann; ýttu síðan á Virkja. Rásum sem afkóðarinn nær ekki að fylgja í tæka tíð er sleppt, stöðulínan segir hve mörgum</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
@@ -26655,7 +26999,7 @@ File › Settings › Frequencies (click here to open it).</source>
         <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
         <location filename="../widgets/NbmWideWatch.cpp" line="105"/>
         <source>dB</source>
-        <translation type="unfinished"></translation>
+        <translation>dB</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
@@ -26665,7 +27009,7 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
         <source>Message</source>
-        <translation type="unfinished"></translation>
+        <translation>Skilaboð</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
@@ -26677,22 +27021,22 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="102"/>
         <source>Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster</source>
-        <translation type="unfinished"></translation>
+        <translation>Tvísmellur: stilla talstöðina þangað og setja kallmerkið í DX Call · hægri smellur: tilkynna á DX cluster</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="105"/>
         <source>Call</source>
-        <translation type="unfinished"></translation>
+        <translation>Kallmerki</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="105"/>
         <source>Band</source>
-        <translation type="unfinished"></translation>
+        <translation>Band</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="105"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Hamur</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="105"/>
@@ -26707,7 +27051,7 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="106"/>
         <source>One row per call and band, the latest on top · double click: tune the radio there · right click: spot it (always with the confirmation window)</source>
-        <translation type="unfinished"></translation>
+        <translation>Ein röð fyrir hvert kallmerki og band, nýjasta efst · tvísmellur: stilla talstöðina þangað · hægri smellur: tilkynna það (alltaf með staðfestingarglugganum)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="131"/>
@@ -26727,7 +27071,7 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="138"/>
         <source>Sends the decodes with a locator or a CQ to PSK Reporter, on their real frequency. It also needs &quot;Enable PSK Reporter Spotting&quot; in Settings › Reporting. Leave it off if the SDR frequency is not exact: the spots would be public and wrong.</source>
-        <translation type="unfinished"></translation>
+        <translation>Sendir afkóðanir með reit eða CQ til PSK Reporter, á raunverulegri tíðni þeirra. Það þarf líka "Virkja tilkynningar til PSK Reporter" í Stillingar › Skýrslugjöf. Hafðu slökkt ef tíðni SDR er ekki nákvæm: tilkynningarnar yrðu opinberar og rangar.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="159"/>
@@ -26784,12 +27128,12 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../wf_palette_design_dialog.ui" line="14"/>
         <source>Palette Designer</source>
-        <translation type="unfinished"></translation>
+        <translation>Hönnuður litaspjalds</translation>
     </message>
     <message>
         <location filename="../wf_palette_design_dialog.ui" line="23"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tvísmelltu á lit til að breyta honum.&lt;/p&gt;&lt;p&gt;Hægri smelltu til að setja inn eða eyða litum.&lt;/p&gt;&lt;p&gt;Litir efst tákna veik merki&lt;/p&gt;&lt;p&gt;og litir neðst tákna sterk&lt;/p&gt;&lt;p&gt;merki. Þú getur haft allt að 256 liti.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 </TS>
