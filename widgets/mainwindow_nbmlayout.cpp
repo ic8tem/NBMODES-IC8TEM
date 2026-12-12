@@ -14975,28 +14975,30 @@ void MainWindow::nbmApplySdrConfig (bool restart)
   // IC8TEM-Claude (12/12, IC8TEM: «iw2dni è utente sunsdr, ed usa protocollo tci: se attiva la sorgente sdr in ricezione, come fa ad accorgersi che sta realmente ricevendo la seconda fonte?»):
   // con l'audio di ricezione dal TCI la sorgente audio dell'SDR non parte, quindi «Ricevi dall'SDR» (o «Una fonte
   // sola» nel popup 7) non cambia niente. Prima nessun avviso: col SunSDR l'operatore credeva di ricevere dall'SDR.
-  // Revisione del 12/12: si guarda l'impostazione (m_tci_audio e' ancora quello vecchio quando la pagina QO-100 delle
-  // Impostazioni chiama qui durante l'OK); niente avviso se l'I/Q serve gia' al secondo canale o alla banda larga (li'
-  // consigliava la finestra gia' aperta); compare una volta anche all'avvio e si toglie quando la causa sparisce.
-  bool const tciAudioCfg = m_config.tci_audio () && m_config.is_tci ();
-  bool const sdrIgnored = tciAudioCfg && c["enabled"].toBool () && !c["ch2Enabled"].toBool ()
+  // Revisioni del 12/12: niente avviso se l'I/Q serve gia' al secondo canale o alla banda larga (li' consigliava la
+  // finestra gia' aperta); compare all'avvio e ogni volta che si entra nella situazione (anche dopo l'OK delle
+  // Impostazioni), e si toglie quando la causa sparisce. Si usa m_tci_audio (l'audio che gira davvero: dopo un Annulla
+  // m_config.tci_audio () puo' restare quello cliccato); durante l'OK la pagina QO-100 chiama qui col valore vecchio,
+  // ma subito dopo mainwindow.cpp rifa' il giro con quello nuovo e corregge. Lo stato si tiene come proprieta' della
+  // finestra (non static: al cambio di profilo MainWindow si ricrea nello stesso processo).
+  bool const sdrIgnored = m_tci_audio && c["enabled"].toBool () && !c["ch2Enabled"].toBool ()
     && c.value ("wideDials").toList ().isEmpty ();
-  static bool sdrIgnoredShown = false;
   bool const banner = m_nbmMock && m_nbmMock->errorBanner;
+  bool const wasIgnored = property ("nbmSdrIgnored").toBool ();
+  if (banner) setProperty ("nbmSdrIgnored", sdrIgnored);
   if (sdrIgnored)
     {
       LOG_WARN ("SDR: «Ricevi dall'SDR» senza effetto: l'audio di ricezione arriva dal TCI della radio; per l'I/Q "
                 "servono il doppio ascolto o l'ascolto a banda larga HF");
-      if (banner && (restart || !sdrIgnoredShown))
+      if (banner && (restart || !wasIgnored))
         {
-          sdrIgnoredShown = true;
           nbmShowError (tr ("SDR receive source"),
                         tr ("The receive audio comes from the radio's TCI audio (Settings › Audio, «TCI audio RX»), so «Receive from the SDR» has no effect. "
                             "To decode the SDR I/Q choose «Enable dual listening», or open Tools › HF wide listening (SDR), "
                             "or untick «TCI audio RX»."));
         }
     }
-  else if (banner && m_nbmMock->errorBanner->text ().contains (tr ("SDR receive source")))
+  else if (banner && m_nbmMock->errorBanner->text ().contains (QStringLiteral ("<b>%1</b>").arg (tr ("SDR receive source").toHtmlEscaped ())))
     m_nbmMock->errorBanner->hide ();
   // popup 7: ricezione dalla radio via TCI + secondo canale dall'SDR
   // IC8TEM-Claude (11/12, voce 13): anche con la sola banda larga (prima solo col secondo canale: con l'audio TCI e la
