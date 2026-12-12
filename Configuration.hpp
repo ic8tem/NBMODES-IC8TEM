@@ -131,6 +131,9 @@ public:
 
   QString my_callsign () const;
   QString my_grid () const;
+  // IC8TEM-Claude (12/12, sottoprofili per nominativo): cambia nominativo e locatore come quando si salvano le
+  // Impostazioni, senza aprire la finestra e senza riavviare
+  void set_my_station (QString const& call, QString const& grid);
   bool has_precise_home_coordinates () const;
   double home_latitude () const;
   double home_longitude () const;

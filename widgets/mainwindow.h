@@ -1886,17 +1886,21 @@ private:
   QMap<QString, QAction *> m_nbmMsPills;
   QPointer<QWidget> m_nbmBars;
   // IC8TEM-Claude (12/12, IC8TEM: «crea dei sottoprofili che si caricano nella GUI per piu' nominativi diversi che non
-  // perdano le decodifiche fatte», bozzetto A; tendina nelle viste JTDX e compatta): ogni configurazione e' un
-  // sottoprofilo; al cambio gli ultimi 4 periodi delle due finestre restano in memoria (widgets/mainwindow_profili.cpp)
+  // perdano le decodifiche fatte», bozzetto A, tutte le viste; «la configurazione profilo di wsjtx io vorrei fosse
+  // unica sempre»): i sottoprofili (nome, nominativo, locatore) stanno nel .ini, in NBM/SubProfiles. Cambiare
+  // profilo cambia solo nominativo e locatore, senza ricreare la finestra (widgets/mainwindow_profili.cpp)
   QPointer<QWidget> m_nbmProfRow;
   QPointer<QComboBox> m_nbmProfCombo;
-  QString m_nbmProfName;
+  QPointer<QWidget> m_nbmProfSmallRow;
   void nbmProfSetup ();
-  void nbmProfSave ();
-  void nbmProfRestore ();
   void nbmProfRebuild ();
   void nbmProfRefresh ();
-  void nbmProfSwitch (QString const& name);
+  void nbmProfSwitch (int index);
+  void nbmProfEdit (int index);          // -1 = nuovo
+  void nbmProfRemove (int index);
+  bool nbmProfBusy () const;             // TX, Abilita TX, Tune, QSO o Multi Answer in corso: niente cambio
+  void nbmProfApplyStation ();           // dopo un cambio di nominativo o locatore
+  void nbmProfFollowSettings ();         // dalle Impostazioni: il profilo attivo segue il nuovo nominativo
   bool nbmProfSmallView () const;
   void nbmApplySdrConfig (bool restart);
   // voce 392, revisione della sera punto 9: stato di TX alla sorgente SDR appena cambia (-1 = mai mandato)

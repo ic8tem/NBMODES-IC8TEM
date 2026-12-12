@@ -1544,6 +1544,35 @@ bool Configuration::restart_audio_output () const {return m_->restart_sound_outp
 bool Configuration::restart_tci () const {return m_->restart_tci_device_;}
 auto Configuration::type_2_msg_gen () const -> Type2MsgGen {return m_->type_2_msg_gen_;}
 QString Configuration::my_callsign () const {return m_->my_callsign_;}
+void Configuration::set_my_station (QString const& call, QString const& grid)
+{
+  // coordinate di casa che erano solo il centro del locatore vecchio: seguono il locatore nuovo (astro, EME);
+  // quelle precise dell'operatore restano
+  bool const follow_centre = m_->have_home_coordinates_
+    && coordinates_are_grid_centre (m_->my_grid_, m_->home_latitude_, m_->home_longitude_);
+  m_->my_callsign_ = call;
+  m_->my_grid_ = grid;
+  m_->ui_->callsign_line_edit->setText (call);
+  m_->ui_->grid_line_edit->setText (grid);
+  double lat {0.}, lon {0.};
+  if (follow_centre && grid_centre (grid, lat, lon))
+    {
+      m_->home_latitude_ = lat;
+      m_->home_longitude_ = lon;
+      m_->ui_->latitude_line_edit->setText (QString::number (lat, 'f', 6));
+      m_->ui_->longitude_line_edit->setText (QString::number (lon, 'f', 6));
+    }
+  // stesso gruppo di read_settings/write_settings: dopo un crash il riavvio legge il nominativo giusto
+  SettingsGroup g {m_->settings_, "Configuration"};
+  m_->settings_->setValue ("MyCall", call);
+  m_->settings_->setValue ("MyGrid", grid);
+  if (follow_centre)
+    {
+      m_->settings_->setValue ("HomeLatitude", m_->home_latitude_);
+      m_->settings_->setValue ("HomeLongitude", m_->home_longitude_);
+    }
+  m_->settings_->sync ();
+}
 QFont Configuration::text_font () const {return m_->font_;}
 QFont Configuration::decoded_text_font () const {return m_->decoded_text_font_;}
 qint32 Configuration::id_interval () const {return m_->id_interval_;}

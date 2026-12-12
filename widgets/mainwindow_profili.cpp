@@ -1,132 +1,172 @@
 // NBMODES-IC8TEM, sottoprofili per nominativo (12/12, IC8TEM: «crea dei sottoprofili che si caricano nella GUI per piu'
 // nominativi diversi che non perdano le decodifiche fatte», «bozzetto A va bene», «tutte» le viste, «solo nominativo e
-// impostazioni», «gli ultimi 4 periodi»).
-//   - Un sottoprofilo e' una configurazione di WSJT-X (Profili › Clona…): ognuna ha il suo nominativo e le sue impostazioni.
-//   - Vista normale: linguette sotto le fasce Modo e Banda, con il numero di righe di ogni profilo. «+» apre il menu Profili.
-//   - Viste JTDX e compatta: tendina nella riga di stato.
-//   - Cambiare configurazione ricostruisce la finestra principale e le due finestre delle decodifiche si svuotano: prima
-//     di cambiare e alla chiusura della finestra gli ultimi 4 periodi di Attivita' di banda e Frequenza RX vanno in
-//     memoria (solo nel processo, niente disco) e la finestra nuova li rimette.
-//   - La barra c'e' solo se i profili sono almeno due.
+// impostazioni», «la configurazione profilo di wsjtx io vorrei fosse unica sempre»).
+//   - La configurazione di WSJT-X resta una sola. I sottoprofili (nome, nominativo, locatore) stanno nello stesso .ini,
+//     in NBM/SubProfiles.
+//   - Cambiare profilo applica nominativo e locatore come quando si salvano le Impostazioni, senza riavviare e senza
+//     ricreare la finestra principale: le decodifiche restano in finestra da sole.
+//   - Vista normale: linguette sotto le fasce Modo e Banda; «+» aggiunge un profilo (piccolo dialogo: nome, nominativo,
+//     locatore); tasto destro su una linguetta: Modifica ed Elimina. Viste JTDX e compatta: tendina nella riga di stato.
+//   - Niente cambio durante la TX.
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
-#include "MultiSettings.hpp"
 #include "Logger.hpp"
 #include "widgets/NbmStrips.hpp"
-#include "widgets/NbmProfileMemory.hpp"
-#include "widgets/displaytext.h"
-#include <QButtonGroup>
+#include "widgets/NbmSubProfiles.hpp"
+#include <QCoreApplication>
 #include <QComboBox>
-#include <QCursor>
+#include <QDialog>
+#include <QDialogButtonBox>
+#include <QFormLayout>
 #include <QHBoxLayout>
 #include <QLabel>
-#include <QMap>
+#include <QLineEdit>
+#include <QMenu>
+#include <QMessageBox>
 #include <QPushButton>
-#include <QScrollBar>
-#include <QStatusBar>
-#include <QTextBlock>
-#include <QTextCursor>
-#include <QTextDocument>
-#include <QTextDocumentFragment>
+#include <QSettings>
 #include <QTimer>
 
 namespace
 {
-  struct PaneMemory
-  {
-    QTextDocumentFragment fragment;
-    int lines {0};
-  };
+  using nbm::subprof::Profile;
 
-  struct ProfMemory
-  {
-    PaneMemory band;
-    PaneMemory rx;
-  };
+  using nbm::subprof::loadList;
+  using nbm::subprof::loadActive;
+  using nbm::subprof::saveAll;
 
-  QMap<QString, ProfMemory>& memory ()
+  // dialogo piccolo: nome, nominativo, locatore. false = annullato
+  bool askProfile (QWidget * parent, Profile& p, QList<Profile> const& all, int ignore)
   {
-    static QMap<QString, ProfMemory> m;   // vive finche' vive il programma, non su disco
-    return m;
-  }
-
-  PaneMemory keep (DisplayText * pane)
-  {
-    PaneMemory r;
-    auto * doc = pane->document ();
-    QStringList blocks;
-    for (auto b = doc->begin (); b.isValid (); b = b.next ()) blocks << b.text ();
-    r.lines = blocks.size ();
-    auto const first = nbm::prof::firstKept (blocks);
-    if (first >= blocks.size ()) return r;
-    QTextCursor c {doc->findBlockByNumber (first)};
-    c.movePosition (QTextCursor::End, QTextCursor::KeepAnchor);
-    r.fragment = c.selection ();
-    r.lines = blocks.size () - first;
-    return r;
-  }
-
-  void restore (DisplayText * pane, PaneMemory const& m)
-  {
-    if (m.fragment.isEmpty ()) return;
-    // all'inizio, non in fondo: le righe arrivate nei primi secondi restano dopo quelle vecchie
-    QTextCursor c {pane->document ()};
-    c.movePosition (QTextCursor::Start);
-    c.insertFragment (m.fragment);
-    pane->verticalScrollBar ()->setValue (pane->verticalScrollBar ()->maximum ());
+    QDialog d {parent};
+    d.setWindowTitle (ignore < 0 ? QCoreApplication::translate ("MainWindow", "New profile") : QCoreApplication::translate ("MainWindow", "Edit profile"));
+    auto * form = new QFormLayout {&d};
+    auto * name = new QLineEdit {p.name, &d};
+    auto * call = new QLineEdit {p.call, &d};
+    auto * grid = new QLineEdit {p.grid, &d};
+    call->setMaxLength (12);
+    grid->setMaxLength (8);
+    form->addRow (QCoreApplication::translate ("MainWindow", "Name"), name);
+    form->addRow (QCoreApplication::translate ("MainWindow", "Callsign"), call);
+    form->addRow (QCoreApplication::translate ("MainWindow", "Grid locator"), grid);
+    auto * err = new QLabel {&d};
+    err->setStyleSheet (QStringLiteral ("color: #b00020"));
+    form->addRow (err);
+    auto * box = new QDialogButtonBox {QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &d};
+    form->addRow (box);
+    QObject::connect (box, &QDialogButtonBox::rejected, &d, &QDialog::reject);
+    QObject::connect (box, &QDialogButtonBox::accepted, &d, [&] {
+        auto const q = nbm::subprof::normalized ({name->text (), call->text (), grid->text ()});
+        auto const why = nbm::subprof::problem (q, all, ignore);
+        if (why.isEmpty ()) {p = q; d.accept (); return;}
+        err->setText (why == "name" ? QCoreApplication::translate ("MainWindow", "Enter a name.")
+                      : why == "name-used" ? QCoreApplication::translate ("MainWindow", "That name is already used.")
+                      : why == "call" ? QCoreApplication::translate ("MainWindow", "Enter a valid callsign.")
+                      : QCoreApplication::translate ("MainWindow", "Enter a grid locator like JN35 or JN35ab."));
+      });
+    return d.exec () == QDialog::Accepted;
   }
 }
 
-void MainWindow::nbmProfSave ()
+bool MainWindow::nbmProfBusy () const
 {
-  if (m_nbmProfName.isEmpty () || !ui->decodedTextBrowser || !ui->decodedTextBrowser2) return;
-  auto& m = memory ()[m_nbmProfName];
-  m.band = keep (ui->decodedTextBrowser);
-  m.rx = keep (ui->decodedTextBrowser2);
+  return m_transmitting || m_auto || m_tune || !m_nbmMaQueue.isEmpty () || !m_nbmMaSlots.isEmpty ();
 }
 
-void MainWindow::nbmProfRestore ()
+void MainWindow::nbmProfSwitch (int index)
 {
-  auto const it = memory ().constFind (m_nbmProfName);
-  if (it == memory ().constEnd ()) return;
-  restore (ui->decodedTextBrowser, it->band);
-  restore (ui->decodedTextBrowser2, it->rx);
-  LOG_INFO ("PROFILO " << m_nbmProfName.toStdString () << ": rimesse " << it->band.lines << " righe di Attivita' di banda e "
-            << it->rx.lines << " di Frequenza RX (ultimi " << nbm::prof::kKeepPeriods << " periodi)");
-}
-
-void MainWindow::nbmProfSwitch (QString const& name)
-{
-  if (name.isEmpty () || name == m_nbmProfName) return;
-  if (m_transmitting)
+  auto list = loadList (m_settings);
+  if (index < 0 || index >= list.size ()) return;
+  if (index == loadActive (m_settings, list.size ())) {nbmProfRebuild (); return;}
+  if (nbmProfBusy ())
     {
       showStatusMessage (tr ("Stop transmitting before changing profile"));
       nbmProfRebuild ();
       return;
     }
-  nbmProfSave ();
-  LOG_INFO ("PROFILO: cambio da " << m_nbmProfName.toStdString () << " a " << name.toStdString ());
-  m_multi_settings->select_configuration (name);
+  auto const& p = list[index];
+  LOG_INFO ("PROFILO: cambio a " << p.name.toStdString () << " (" << p.call.toStdString () << " " << p.grid.toStdString ()
+            << "), le decodifiche restano");
+  m_config.set_my_station (p.call, p.grid);
+  saveAll (m_settings, list, index);
+  nbmProfApplyStation ();
+  nbmProfRebuild ();
+}
+
+void MainWindow::nbmProfEdit (int index)
+{
+  auto list = loadList (m_settings);
+  Profile p = index >= 0 && index < list.size () ? list[index] : Profile {};
+  if (index >= 0 && index == loadActive (m_settings, list.size ()) && nbmProfBusy ())
+    {
+      showStatusMessage (tr ("Stop transmitting before changing profile"));   // il profilo in uso non si tocca in aria
+      return;
+    }
+  if (!askProfile (this, p, list, index)) return;
+  int active = loadActive (m_settings, list.size ());
+  if (index < 0) list << p; else list[index] = p;
+  saveAll (m_settings, list, active);
+  if (index >= 0 && index == active && (p.call != m_config.my_callsign () || p.grid != m_config.my_grid ()))
+    {
+      m_config.set_my_station (p.call, p.grid);
+      nbmProfApplyStation ();
+    }
+  nbmProfRebuild ();
+}
+
+void MainWindow::nbmProfRemove (int index)
+{
+  auto list = loadList (m_settings);
+  if (list.size () < 2 || index < 0 || index >= list.size ()) return;   // l'ultimo profilo non si elimina
+  if (QMessageBox::question (this, tr ("Delete profile"), tr ("Delete profile %1?").arg (list[index].name))
+      != QMessageBox::Yes) return;
+  int const active = loadActive (m_settings, list.size ());
+  if (nbmProfBusy () && index == active)
+    {
+      showStatusMessage (tr ("Stop transmitting before changing profile"));
+      return;
+    }
+  list.removeAt (index);
+  int next = active;
+  if (index == active)
+    {
+      next = nbm::subprof::activeAfterRemove (list.size () + 1, index);
+      saveAll (m_settings, list, next);
+      auto const& p = list[next];
+      m_config.set_my_station (p.call, p.grid);   // il profilo che resta diventa quello in uso
+      nbmProfApplyStation ();
+      nbmProfRebuild ();
+      return;
+    }
+  if (index < active) --next;
+  saveAll (m_settings, list, next);
+  nbmProfRebuild ();
+}
+
+// dalle Impostazioni: se cambiano nominativo o locatore, il profilo attivo li segue
+void MainWindow::nbmProfFollowSettings ()
+{
+  auto list = loadList (m_settings);
+  if (list.isEmpty ()) return;
+  int const a = loadActive (m_settings, list.size ());
+  if (list[a].call == m_config.my_callsign () && list[a].grid == m_config.my_grid ()) return;
+  list[a].call = m_config.my_callsign ().trimmed ().toUpper ();
+  list[a].grid = m_config.my_grid ().trimmed ();
+  saveAll (m_settings, list, a);
+  nbmProfRebuild ();
 }
 
 void MainWindow::nbmProfRefresh ()
 {
-  bool const several = m_multi_settings && m_multi_settings->configuration_names ().size () > 1;
   bool const small = nbmProfSmallView ();
-  if (m_nbmProfRow) m_nbmProfRow->setVisible (several && !small);
-  if (m_nbmProfCombo) m_nbmProfCombo->setVisible (several && small);
+  if (m_nbmProfRow) m_nbmProfRow->setVisible (!small);
+  if (m_nbmProfSmallRow) m_nbmProfSmallRow->setVisible (small);
 }
 
 void MainWindow::nbmProfRebuild ()
 {
-  if (!m_multi_settings) return;
-  auto const names = m_multi_settings->configuration_names ();
-  auto const lines = [this] (QString const& n) {
-      if (n == m_nbmProfName)
-        return ui->decodedTextBrowser->document ()->blockCount ();
-      auto const it = memory ().constFind (n);
-      return it == memory ().constEnd () ? 0 : it->band.lines;
-    };
+  auto const list = loadList (m_settings);
+  int const active = loadActive (m_settings, list.size ());
   if (m_nbmProfRow)
     {
       auto * l = qobject_cast<QHBoxLayout *> (m_nbmProfRow->layout ());
@@ -139,23 +179,30 @@ void MainWindow::nbmProfRebuild ()
       auto * lab = new QLabel {tr ("Profiles"), m_nbmProfRow};
       lab->setObjectName (QStringLiteral ("nbmStripLabel"));
       l->addWidget (lab);
-      auto * group = new QButtonGroup {m_nbmProfRow};
-      for (auto const& n : names)
+      for (int i = 0; i < list.size (); ++i)
         {
-          auto * b = new QPushButton {QString {"%1  %2"}.arg (n).arg (lines (n)), m_nbmProfRow};
+          auto * b = new QPushButton {QString {list[i].name}.replace ('&', "&&"), m_nbmProfRow};   // «&» non e' una scorciatoia
           b->setCheckable (true);
-          b->setChecked (n == m_nbmProfName);
+          b->setChecked (i == active);
           b->setFocusPolicy (Qt::NoFocus);
-          b->setToolTip (n == m_nbmProfName ? tr ("Current profile")
-                         : tr ("Switch to this profile: its last decodes come back and the others are kept"));
-          group->addButton (b);
-          connect (b, &QPushButton::clicked, this, [this, n] {nbmProfSwitch (n);});
+          b->setToolTip (QString {"%1 · %2"}.arg (list[i].call, list[i].grid));
+          b->setContextMenuPolicy (Qt::CustomContextMenu);
+          connect (b, &QPushButton::clicked, this, [this, i] {nbmProfSwitch (i);});
+          connect (b, &QPushButton::customContextMenuRequested, this, [this, i, b, n = list.size ()] (QPoint const& pt) {
+              QMenu m;
+              auto * edit = m.addAction (tr ("Edit…"));
+              auto * del = m.addAction (tr ("Delete…"));
+              del->setEnabled (n > 1);
+              auto * chosen = m.exec (b->mapToGlobal (pt));
+              if (chosen == edit) nbmProfEdit (i);
+              else if (chosen == del) nbmProfRemove (i);
+            });
           l->addWidget (b);
         }
       auto * plus = new QPushButton {QStringLiteral ("+"), m_nbmProfRow};
       plus->setFocusPolicy (Qt::NoFocus);
-      plus->setToolTip (tr ("New profile: Profiles menu, Clone…"));
-      connect (plus, &QPushButton::clicked, this, [this] {ui->menuConfig->popup (QCursor::pos ());});
+      plus->setToolTip (tr ("New profile: name, callsign and grid locator"));
+      connect (plus, &QPushButton::clicked, this, [this] {nbmProfEdit (-1);});
       l->addWidget (plus);
       l->addStretch (1);
     }
@@ -163,18 +210,26 @@ void MainWindow::nbmProfRebuild ()
     {
       QSignalBlocker b {m_nbmProfCombo.data ()};
       m_nbmProfCombo->clear ();
-      for (auto const& n : names) m_nbmProfCombo->addItem (QString {"%1 (%2)"}.arg (n).arg (lines (n)), n);
-      m_nbmProfCombo->setCurrentIndex (qMax (0, names.indexOf (m_nbmProfName)));
+      for (auto const& p : list) m_nbmProfCombo->addItem (QString {"%1 · %2"}.arg (p.name, p.call));
+      m_nbmProfCombo->setCurrentIndex (active);
+      m_nbmProfCombo->insertSeparator (list.size ());
+      m_nbmProfCombo->addItem (tr ("New profile…"), -1);
+      m_nbmProfCombo->addItem (tr ("Edit this profile…"), -2);
+      m_nbmProfCombo->addItem (tr ("Delete this profile…"), -3);
     }
   nbmProfRefresh ();
 }
 
 void MainWindow::nbmProfSetup ()
 {
-  if (!m_multi_settings || m_nbmProfRow || m_nbmProfCombo) return;
-  m_nbmProfName = m_multi_settings->configuration_name ();
-  // dopo 2,5 s: la radio e la banda si assestano prima (un cambio di banda svuota le finestre, e deve poterlo fare)
-  QTimer::singleShot (2500, this, &MainWindow::nbmProfRestore);
+  if (m_nbmProfRow || m_nbmProfCombo) return;
+  // primo avvio: un profilo solo, col nominativo e il locatore di adesso
+  if (loadList (m_settings).isEmpty ())
+    {
+      auto const call = m_config.my_callsign ().trimmed ().toUpper ();
+      saveAll (m_settings, {Profile {call.isEmpty () ? tr ("Profile 1") : call, call, m_config.my_grid ().trimmed ()}}, 0);
+    }
+  else nbmProfFollowSettings ();   // nominativo cambiato fuori dal programma: il profilo attivo lo segue
 
   if (auto * bars = qobject_cast<nbm::TopBars *> (m_nbmBars.data ()))
     {
@@ -186,20 +241,26 @@ void MainWindow::nbmProfSetup ()
       l->setSpacing (6);
       bars->addExtraRow (m_nbmProfRow);
     }
-  m_nbmProfCombo = new QComboBox {this};
-  m_nbmProfCombo->setToolTip (tr ("Profile (callsign and settings); the last decodes of each profile are kept"));
+  // tendina nelle viste senza fasce in alto (compatta, JTDX, barre in colonna): riga sua sotto la fascia compatta;
+  // la barra di stato li' e' nascosta
+  m_nbmProfSmallRow = new QWidget {this};
+  auto * sl = new QHBoxLayout {m_nbmProfSmallRow};
+  sl->setContentsMargins (8, 2, 8, 2);
+  sl->addWidget (new QLabel {tr ("Profiles"), m_nbmProfSmallRow});
+  m_nbmProfCombo = new QComboBox {m_nbmProfSmallRow};
+  sl->addWidget (m_nbmProfCombo);
+  sl->addStretch (1);
+  ui->verticalLayout_6->insertWidget (1, m_nbmProfSmallRow);
+  m_nbmProfCombo->setToolTip (tr ("Profile (callsign and grid locator); the decodes stay"));
   m_nbmProfCombo->setFocusPolicy (Qt::NoFocus);
   connect (m_nbmProfCombo.data (), QOverload<int>::of (&QComboBox::activated), this, [this] (int i) {
-      nbmProfSwitch (m_nbmProfCombo->itemData (i).toString ());
+      auto const what = m_nbmProfCombo->itemData (i).toInt ();
+      auto const active = loadActive (m_settings, loadList (m_settings).size ());
+      if (what == -1) nbmProfEdit (-1);
+      else if (what == -2) nbmProfEdit (active);
+      else if (what == -3) nbmProfRemove (active);
+      else nbmProfSwitch (i);
+      nbmProfRebuild ();
     });
-  statusBar ()->addPermanentWidget (m_nbmProfCombo);
-
-  connect (m_multi_settings, &MultiSettings::configurationNameChanged, this, [this] {nbmProfRebuild ();});
-  auto * t = new QTimer {this};   // i numeri di righe si aggiornano ogni 15 s, a barra visibile
-  connect (t, &QTimer::timeout, this, [this] {
-      if ((m_nbmProfRow && m_nbmProfRow->isVisible ()) || (m_nbmProfCombo && m_nbmProfCombo->isVisible ()))
-        nbmProfRebuild ();
-    });
-  t->start (15000);
   nbmProfRebuild ();
 }
