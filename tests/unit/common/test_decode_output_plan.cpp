@@ -309,8 +309,13 @@ private slots:
     };
 
     QString const suspiciousReason {"suspicious low-SNR decode rejected"};
-    addRow("two hashes below -12", "060500 -13  0.3 1500 ~  <W1AW> <K1ABC> R-10",
+    addRow("unresolved hash pair below -12", "060500 -13  0.3 1500 ~  <...> <K1ABC> R-10",
            false, none, false, false, ignore, suspiciousReason, rejectedActions);
+    addRow("two unresolved hashes below -12", "060500 -20  0.3 1500 ~  <...> <...> -10",
+           false, none, false, false, ignore, suspiciousReason, rejectedActions);
+    // IC8TEM-Claude (12/12): doppio call composto con i due hash risolti, resta visibile anche sotto -12
+    addRow("two resolved hashes below -12", "060500 -20  0.3 1500 ~  <DL50SANTA> <7O73T> -10",
+           false, none, false, false, decode, {}, acceptedActions);
     addRow("two portable calls below -12", "060500 -13  0.3 1500 ~  W1AW/P K1ABC/P R-10",
            false, none, false, false, ignore, suspiciousReason, rejectedActions);
     addRow("two rover calls below -12", "060500 -13  0.3 1500 ~  W1AW/R K1ABC/R R-10",
@@ -413,7 +418,7 @@ private slots:
     };
 
     using Disposition = DecodeOutputPlan::LineDisposition;
-    addRow("ignored false decode", "060500 -13  0.3 1500 ~  <W1AW> <K1ABC> R-10\n",
+    addRow("ignored false decode", "060500 -13  0.3 1500 ~  <...> <K1ABC> R-10\n",
            "FT8", SpecOp::NONE, false, false, false, false,
            Disposition::Ignore, {"qsy"});
     addRow("rejected FOX a7 retains early actions",

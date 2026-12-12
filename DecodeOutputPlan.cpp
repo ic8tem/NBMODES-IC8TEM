@@ -48,8 +48,13 @@ namespace
           || context.nominalFrequency > 45000000)
       && !duplicateKey.trimmed().isEmpty()
       && context.earlyDecodes.contains(duplicateKey);
+    // IC8TEM-Claude (12/12, IC8TEM: «poi non ne parliamo del messaggio con doppio call composto»): due
+    // nominativi non standard si scambiano il rapporto solo come «<DL50SANTA> <7O73T> -10» (due hash a 22 bit).
+    // Sotto -12 dB la riga spariva sempre, anche con i due hash risolti dalla tabella. Un falso con due hash
+    // casuali che trovano entrambi un nominativo in tabella (1000 voci su 4 milioni di valori) è praticamente
+    // impossibile: scartiamo solo se resta almeno un «<...>».
     bool const suspiciousLowSnr = SpecOp::NONE == context.specOp && decoded.snr() < -12
-      && (message.contains("> <")
+      && ((message.contains("> <") && message.contains("<...>"))
           || message.contains(QRegularExpression {"(\\w+)/P (\\w+)/P "})
           || message.contains(QRegularExpression {"(\\w+)/R (\\w+)/R "})
           || (message.contains("/R ") && message.contains("?"))

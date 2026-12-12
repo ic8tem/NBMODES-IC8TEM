@@ -10,6 +10,7 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include "Logger.hpp"
+#include "Radio.hpp"
 #include "widgets/NbmMshvEngine.hpp"
 #include "widgets/NbmApBenchmark.hpp"   // IC8TEM-Claude (5/12, filtro a priori, revisione)
 #include "widgets/NbmPskValidate.hpp"
@@ -498,6 +499,13 @@ bool MainWindow::nbmLatePlausible (QString const& message, QString * why)
   static QRegularExpression const callRe {R"(^[A-Z0-9]{1,3}/?[A-Z0-9]*\d[A-Z0-9/]*$)"};
   static QRegularExpression const gridRe {R"(^[A-R]{2}\d\d$)"};
   static QRegularExpression const rptRe {R"(^R?[+-]\d\d$|^(RR73|RRR|73)$)"};
+  // IC8TEM-Claude (12/12, IC8TEM: «per call composti parlo di 6W/IK2HKT oppure 7O73T oppure DL50SANTA»): un DX non
+  // standard che non è in ALLCALL7/CALL3 e che non ho ancora decodificato (preso dal cluster o scritto a mano) faceva
+  // scartare come «nominativo sconosciuto» proprio le righe tardive del mio QSO. Il nominativo nella casella DX lo
+  // ha scelto l'operatore: vale come noto, anche nella forma base (Radio::base_callsign da tutte e due le parti:
+  // DX 6W/IK2HKT, KH6/IK2HKT o IK2HKT/P e riga con IK2HKT, o il contrario).
+  auto const dxCall = ui->dxCallEntry->text ().trimmed ().toUpper ();
+  auto const dxBase = Radio::base_callsign (dxCall);
   int calls = 0;
   for (int i = 0; i < w.size (); ++i)
     {
@@ -509,7 +517,8 @@ bool MainWindow::nbmLatePlausible (QString const& message, QString * why)
       ++calls;
       auto const base = x.contains ('/') ? x.section ('/', 0, 0).size () >= 3 ? x.section ('/', 0, 0) : x.section ('/', 1, 1) : x;
       if (!m_nbmLateDb.contains (x) && !m_nbmLateDb.contains (base) && !m_nbmLateCalls.contains (x) && !m_nbmLateCalls.contains (base)
-          && x != m_config.my_callsign ())
+          && x != m_config.my_callsign ()
+          && (dxCall.size () < 3 || (x != dxCall && Radio::base_callsign (x) != dxBase)))
         {*why = "nominativo sconosciuto: " + x; return false;}
     }
   if (!calls) {*why = "nessun nominativo"; return false;}
