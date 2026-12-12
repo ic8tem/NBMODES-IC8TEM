@@ -16616,6 +16616,11 @@ Controlla l&apos;antenna</translation>
         <translation>FT8: dopo la decodifica normale gli impulsi (scintille, linee elettriche, accensioni) vengono azzerati in una copia dell&apos;audio che si decodifica di nuovo; si aggiungono solo i messaggi nuovi.</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3352"/>
+        <source>Also FT4 and Q65 (not with Q65 averaging or manual repeat).</source>
+        <translation>Anche FT4 e Q65 (non con la media Q65 o la ripetizione manuale).</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2903"/>
         <source>FT8: a priori decoding with the callsigns already heard (JTDX hint decoding).</source>
         <translation>FT8: decodifica a priori con i nominativi già sentiti (decodifica hint di JTDX).</translation>

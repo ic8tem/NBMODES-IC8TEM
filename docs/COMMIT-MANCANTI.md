@@ -1,5 +1,12 @@
 # NBMODES-IC8TEM – commit mancanti
 
+## Voci 392, 393, 394 (12/12): funzioni di JTSkimmer (VE3NEA) scelte da IC8TEM, per dopo la 1.10.0
+
+IC8TEM: «studio per implementare le funzioni di jtskimmer di ve3nea», poi la scelta «1 2 3». Studio con 2 verifiche avversarie in `memoria/studio-jtskimmer-funzioni.md` (sezione «Scelta di IC8TEM»). Si parte dopo la pubblicazione della 1.10.0, un ramo `vNNN-…` per voce, mai durante le prove in aria. JTSkimmer è GPL-3.0 in C#: si prendono le idee riscritte in C++; se si traduce codice va conservata la nota «Copyright © 2024 Alex Shovkoplyas VE3NEA». Le voci 380 e 381 restano a parte (sono la base di F5/F7/F13).
+- **Voce 392, le facili (circa 5-8 giorni):** F20 pausa delle decodifiche SDR durante la TX (accesa di serie solo se serve; JTSkimmer la tiene spenta e ferma tutto), allarmi DXCC/Ricercati sulle righe della banda larga, F14 colori e colonne della banda larga, F2 correzione ppm dell'SDR (fattore 10⁻⁶; non applicarla due volte con rtl_tcp), F4 cursore della soglia del blanker.
+- **Voce 393, per altri programmi (circa 4-5 giorni):** F17 server cluster interno (TCP, porta di serie 7310), F16 UDP delle righe della banda larga (porta 7311), F15 file ALL_WIDE.TXT.
+- **Voce 394, EME e 6 m (circa 6-8 giorni):** F19 uscita I/Q in formato Linrad verso QMAP/MAP65 (coniugato e segno alternato per QMAP, buffer da 512, `userx_no=-1`; aggancio fuori dal thread col mutex), F6 MSK144/Q65/JT65 sui canali larghi (sottomodi Q65 per periodo, MSK144 a blocchi da 15 s). Misurare la CPU sui PC a 2 core prima di accenderla di serie.
+
 ## Voce 390 (12/12): studio CPU e RAM sulla 1.10.0 (per la versione dopo la 1.10.0)
 
 IC8TEM: «studia se è ancora possibile ottenere ottimizzazioni dell'uso di CPU e RAM, senza distruggere le prestazioni dell'intero programma».

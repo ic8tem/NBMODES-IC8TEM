@@ -3346,7 +3346,10 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       auto * nb = new QCheckBox {tr ("Noise blanker NB2 (with and without)"), c};
       nb->setObjectName (QStringLiteral ("nbmNb2Box"));   // voce 99: anche nel menu (Decodifica)
       nb->setToolTip (tr ("FT8: after the normal decode, impulses (sparks, power lines, ignition) are blanked "
-                          "in a copy of the audio and decoded again; only new messages are added."));
+                          "in a copy of the audio and decoded again; only new messages are added.")
+                    // IC8TEM-Claude (12/12, voce 370 nella 1.10.0, IC8TEM: «ok compila e manda per la 1.10»): ora vale anche per FT4 e
+                    // Q65; riga a parte per non perdere la frase gia' tradotta nelle altre 36 lingue
+                    + QStringLiteral ("\n") + tr ("Also FT4 and Q65 (not with Q65 averaging or manual repeat)."));
       nb->setChecked (m_settings->value ("NBM/NoiseBlanker", false).toBool ());
       connect (nb, &QCheckBox::toggled, this, [this] (bool on) {
           m_settings->setValue ("NBM/NoiseBlanker", on);
