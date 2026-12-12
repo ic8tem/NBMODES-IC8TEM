@@ -1336,3 +1336,17 @@ Brevi, FATTE il 12/12 sera (voce 390, secondo giro, stesso ramo), IC8TEM: «cerc
 - D3: Inter-Medium non si carica piu' (mai usato); la traduzione italiana non si installa due volte.
 
 Una verifica avversaria, difetti corretti (D1 nei silenzi MS, collaudo in aria, scrittura concorrente di wsprd). Sintassi controllata con le opzioni della build (-Werror), non compilato: compila la sessione generale.
+
+Brevi, FATTE il 12-13/12 notte (voce 397, ramo `v397-cpu-ram`), IC8TEM: «Decodifica più leggera, Timer inutili, Meno RAM», poi «ok vorrei anche 397 323 380 381 46 48, possibile compilare stanotte?» (entra nella 1.10.0). Il comportamento visibile non cambia:
+- C5: regex del DX e del mio nominativo in cache; nbmLateNoteDecode senza regex; un solo DecodedText per riga.
+- C6: `nbmRefreshMockup` una volta ogni 2 s (prima due); tendina dei profili rifatta solo se cambia.
+- C7: fotografia delle opzioni: la decisione della regex si ricorda per chiave.
+- C8: allarme risorse: fotografia di tutti i processi al massimo ogni 60 s o quando nel Job Object entra un processo nuovo; senza Job Object come prima.
+- C9: cascata nascosta o ridotta a icona: solo dati, niente disegno; alla ricomparsa rifà solo le righe saltate (le ore UTC già scritte restano); `plotsave.f90` ad anello.
+- C10: timer accesi solo quando servono (Info nominativo, server TCI senza clienti, timer da 5 ms della TX Icom LAN solo col PTT, etichetta NTP solo se cambia).
+- D2: WorkedBefore da 14 indici + hash a 7 indici ordinati (circa 190 byte in meno per QSO).
+- D4: ALLCALL7.TXT letto solo la prima volta che serve a «Reduce false decodes».
+- D5: Info nominativo: indice del log (16 byte per QSO) invece del log intero in RAM (50.000 QSO: da circa 26 MB a meno di 1 MB).
+- D6: storia dei locatori: si dimentica dopo 24 ore, tetto 50000, locatore in 7 byte.
+
+Due verifiche avversarie, difetti corretti (ore UTC della cascata, allarme senza Job Object, indice di Info nominativo dopo un file bloccato). Misura su 2 core (affinità 3), FT8 e MSK144 con audio, prima/dopo alternati due volte, PC caricato dalle altre build: CPU della finestra a riposo 1,9 → 1,65 % di un core, in FT8 con audio 8,3 → 8,0 %, vista compatta 9,4 → 9,1 %; RAM uguale (la configurazione di prova ha un log piccolo e le corse durano 90 s, quindi D2, D5 e D6 qui non si vedono); decoder e MSK144 nel rumore. Prove: `test_worked_before_adif` (queries_match_a_full_scan), `test_nbm_callinfo` (logIndexSameHistoryAsFullLog, logIndexRebuildsOnStaleOffsets), `test_nbm_locator_vote` (forgetsAfter24Hours, entryCap), `test_decoded_message_reaction` (rememberedGridForgetsAfter24Hours, rememberedGridEntryCap) e altri 13 test: 17 su 17.
