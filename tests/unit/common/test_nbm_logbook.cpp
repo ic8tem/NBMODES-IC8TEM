@@ -59,16 +59,7 @@ private Q_SLOTS:
   // IC8TEM-Claude (12/12, IZ7NLJ): estratto dei QSO con una stazione per l'OQRS
   void oqrsExtract ()
   {
-    QCOMPARE (baseCall ("EA8/OZ7UV/P"), QStringLiteral ("OZ7UV"));
-    QCOMPARE (baseCall ("oz7uv/qrp"), QStringLiteral ("OZ7UV"));
-    QCOMPARE (baseCall ("TX5EU"), QStringLiteral ("TX5EU"));
-    // revisione: il prefisso lungo quanto il nominativo non vince piu'
-    QCOMPARE (baseCall ("VP2E/W1AW"), QStringLiteral ("W1AW"));
-    QCOMPARE (baseCall ("KH6/K1A"), QStringLiteral ("K1A"));
-    QCOMPARE (baseCall ("VK9X/G3AB"), QStringLiteral ("G3AB"));
-    QCOMPARE (baseCall ("G4A/VP2E"), QStringLiteral ("G4A"));
-    QCOMPARE (baseCall ("W1AW/4"), QStringLiteral ("W1AW"));
-    QCOMPARE (baseCall ("K1A"), QStringLiteral ("K1A"));
+    // revisione: baseCall tolta (la usava solo il test; l'estratto usa stationKey)
     QCOMPARE (stationKey ("oz7uv/p"), QStringLiteral ("OZ7UV"));
     QCOMPARE (stationKey ("EA8/OZ7UV/QRP"), QStringLiteral ("EA8/OZ7UV"));
     QCOMPARE (stationKey ("W1AW/4"), QStringLiteral ("W1AW/4"));
