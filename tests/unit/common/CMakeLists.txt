@@ -269,6 +269,7 @@ add_executable (test_emulate_split_transceiver
   ${CMAKE_SOURCE_DIR}/OperatingFrequency.cpp
   ${CMAKE_SOURCE_DIR}/Transceiver/TransceiverBase.cpp
   ${CMAKE_SOURCE_DIR}/Transceiver/EmulateSplitTransceiver.cpp
+  ${CMAKE_SOURCE_DIR}/Transceiver/PollingTransceiver.cpp   # IC8TEM-Claude (12/12): il test v360 usa un PolledRig sopra PollingTransceiver
   ${CMAKE_SOURCE_DIR}/Transceiver/Transceiver.cpp
   ${CMAKE_SOURCE_DIR}/qt_helpers.cpp
 )
