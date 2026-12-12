@@ -130,6 +130,20 @@ namespace nbm
     int reqSerial_ {0};    // modeSerial_ al momento della richiesta: se cambia durante l'attesa, la richiesta e' vecchia
     QString runUtc_;       // voce 210: utc dell'ultima decodifica partita davvero
     int runGen_ {-1};      // IC8TEM-Claude (5/12, T3 multimodo): gen_ della decodifica partita davvero in MSHV
+    // IC8TEM-Claude (12/12, log di IZ7NLJ): clic arrivato mentre la decodifica del periodo aspettava il thread o
+    // girava: parte dopo la fine del periodo, invece di sostituirlo
+    struct PendingPick
+    {
+      std::vector<int> buf;
+      QString utc;
+      int istart {0};
+      int side {0};
+      int serial {-1};
+      bool valid {false};
+    };
+    PendingPick pendingPick_;
+    qint64 busySinceMs_ {0};
+    void startPendingPick ();
     std::vector<int> buf_;
   };
 }

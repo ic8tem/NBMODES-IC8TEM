@@ -14190,6 +14190,18 @@ Il comando CAT automatico arriva nella rc4 completa.</translation>
         <translation>NBMODES si ricollega da solo ogni 5 s; la trasmissione resta spenta finché non la riabiliti.</translation>
     </message>
     <message>
+        <source>Audio lost: the last %1 s of the period arrived late and were not decoded. Causes: PC too busy, sound card or USB</source>
+        <translation>Audio perso: gli ultimi %1 s del periodo sono arrivati in ritardo e non sono stati decodificati. Cause: PC troppo occupato, scheda audio o USB</translation>
+    </message>
+    <message>
+        <source>The radio does not answer: is it switched on? Are the cable and the port right? Is another program (Ham Radio Deluxe, Log4OM, N1MM...) using the radio&apos;s port?</source>
+        <translation>La radio non risponde: è accesa? Il cavo e la porta sono giusti? Un altro programma (Ham Radio Deluxe, Log4OM, N1MM...) sta usando la porta della radio?</translation>
+    </message>
+    <message>
+        <source>After the first minute it tries every 30 s.</source>
+        <translation>Dopo il primo minuto riprova ogni 30 s.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5329"/>
         <source>reconnecting: attempt %1, next in %2 s</source>
         <translation>riconnessione: tentativo %1, prossimo fra %2 s</translation>
