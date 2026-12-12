@@ -4581,7 +4581,10 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     auto * act = new QAction {tr ("Text with FreeType (less CPU, after restart)"), this};
     act->setObjectName (QStringLiteral ("nbmActFreeType"));
     act->setCheckable (true);
-    act->setChecked (nbm::fontengine::wantFreeType (QStandardPaths::isTestModeEnabled ()));
+    // revisione: lo stesso file letto in main.cpp (modo prova deciso da --test-mode, non dalle prove automatiche)
+    bool const fontTest = qApp->property ("nbmFontTestMode").isValid () ? qApp->property ("nbmFontTestMode").toBool ()
+                                                                        : QStandardPaths::isTestModeEnabled ();
+    act->setChecked (nbm::fontengine::wantFreeType (fontTest));
     // revisione: con NBM_FONT_ENGINE la scelta la fa la variabile, la voce non cambierebbe niente
     // IC8TEM-Claude (12/12, revisione delle unioni 1.10.0): anche con -platform/--platform o QT_QPA_PLATFORM (main.cpp,
     // proprieta' nbmFontEngineForced) il motore lo sceglie chi avvia: la voce scriverebbe l'ini senza effetto al riavvio
@@ -4589,8 +4592,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       act->setEnabled (false);
     act->setToolTip (tr ("On: text drawn with FreeType, much less CPU on old PCs (letters a little lighter and wider). "
                          "Off: Windows GDI as in the past. Takes effect at the next start of the program"));
-    connect (act, &QAction::toggled, this, [this] (bool on) {
-        nbm::fontengine::setFreeType (QStandardPaths::isTestModeEnabled (), on);
+    connect (act, &QAction::toggled, this, [this, fontTest] (bool on) {
+        nbm::fontengine::setFreeType (fontTest, on);
         LOG_INFO ("Caratteri: al prossimo avvio " << (on ? "FreeType" : "GDI"));
         MessageBox::information_message (this, tr ("The change of the text drawing takes effect at the next start of the program."));
       });
@@ -7103,8 +7106,12 @@ void MainWindow::nbmBuildCompact ()
   QString const freqCss = QStringLiteral ("QLabel {font-family: \"Courier New\", \"Liberation Mono\", monospace; font-size: %1pt; font-weight: 700;"
                                           " border: 1px solid #5a6478; border-radius: 5px; padding: 0px 10px;}");
   mk.compactFreq->setStyleSheet (freqCss.arg (18));
-  mk.compactClock = info (tr ("UTC time"));
-  mk.compactClock->setTextFormat (Qt::PlainText);
+  // IC8TEM-Claude (12/12, voce 390, revisione): nbm::TickLabel come l'orologio grande: l'ora cambia ogni secondo
+  // senza rifare il layout della finestra. Il Fitter della voce 104 misura text() = «00:00:00», larga come l'ora
+  // (carattere a passo fisso)
+  mk.compactClock = new nbm::TickLabel {QStringLiteral ("00:00:00"), bar};
+  mk.compactClock->setToolTip (tr ("UTC time"));
+  l->addWidget (mk.compactClock);
   QString const clockCss = QStringLiteral ("QLabel {background: #2e300c; color: #9fdcff; border: 2px solid #6f6f1f; border-radius: 5px;"
                                            " font-family: \"Courier New\", \"Liberation Mono\", monospace; font-size: %1pt; font-weight: 700; padding: 0px 8px;}");
   mk.compactClock->setStyleSheet (clockCss.arg (18));
@@ -9485,6 +9492,19 @@ void MainWindow::nbmFillCompactCombos (bool force)
 
 // riga dei comandi: frequenza, ora, periodo, audio e CAT (ogni 500 ms, solo nella vista compatta)
 // «TX 00/30», «TX 15/45», «TX pari min»...: i secondi del minuto in cui trasmetto (Tx pari/1o)
+// IC8TEM-Claude (12/12, voce 390, revisione): il numero dei dB che mostra il riquadro Stato (aggiornato al massimo ogni
+// 2 s); vista compatta e riga sotto il display MS usano lo stesso, cosi' le viste non danno numeri diversi
+int MainWindow::nbmShownAudioDb () const
+{
+  if (!m_nbmMock) return 0;
+  if (m_nbmMock->statusAudio)
+    {
+      auto const p = m_nbmMock->statusAudio->property ("db");
+      if (p.isValid ()) return p.toInt ();
+    }
+  return int (m_nbmMock->audioAvg + 0.5f);
+}
+
 QString MainWindow::nbmTxSecsText () const
 {
   double const trp = m_TRperiod > 0 ? m_TRperiod : 15.0;
@@ -9512,7 +9532,8 @@ void MainWindow::nbmRefreshCompactBar ()
   auto& mk = *m_nbmMock;
   auto set = [] (QLabel * lab, QString const& t) {if (lab && lab->text () != t) lab->setText (t);};
   set (mk.compactFreq, ui->labDialFreq->text ());
-  set (mk.compactClock, QDateTime::currentDateTimeUtc ().toString (QStringLiteral ("hh:mm:ss")));
+  if (auto * clock = dynamic_cast<nbm::TickLabel *> (mk.compactClock.data ()))
+    clock->setTick (QDateTime::currentDateTimeUtc ().toString (QStringLiteral ("hh:mm:ss")));
   set (mk.compactPeriod, nbmTxSecsText ());
   // voce 104: il LayoutRequest di un'etichetta che cambia testo va alla finestra, non alla fascia: senza questo
   // controllo la scelta restava quella fatta con le etichette ancora vuote (riga voluta 1103 px in 718 px a 750)
@@ -9560,7 +9581,8 @@ void MainWindow::nbmRefreshCompactBar ()
         {
           static char const * const col[] = {"#d93025", "#d98a00", "#139650", "#d98a00", "#d93025"};
           int const st = std::max (0, std::min (4, mk.audioState));
-          int const v = mk.audioAvg >= 0.f ? std::max (0, std::min (90, int (mk.audioAvg + 0.5f))) : 0;
+          // IC8TEM-Claude (12/12, voce 390, revisione): lo stesso numero del riquadro Stato (aggiornato ogni 2 s)
+          int const v = mk.audioAvg >= 0.f ? std::max (0, std::min (90, nbmShownAudioDb ())) : 0;
           auto const css = QStringLiteral ("QProgressBar#nbmCompactLevel {border: 1px solid #9aa0a6; border-radius: 3px; background: #e8eaed;}"
                                            "QProgressBar#nbmCompactLevel::chunk {background: %1; border-radius: 2px;}").arg (col[st]);
           if (mk.compactLevel->styleSheet () != css) mk.compactLevel->setStyleSheet (css);
@@ -9651,9 +9673,9 @@ void MainWindow::nbmRefreshCompactBar ()
         {
           static char const * const col[] = {"#d93025", "#d98a00", "#139650", "#d98a00", "#d93025"};
           int const st = std::max (0, std::min (4, mk.audioState));
-          int const n = std::max (0, std::min (9, int (mk.audioAvg / 10.f + 0.5f)));
+          int const n = std::max (0, std::min (9, int (nbmShownAudioDb () / 10.f + 0.5f)));   // voce 390: barrette e numero uguali
           level = QStringLiteral ("<span style='color:#94a3b8'>RX</span> <b style='color:%1'>%2 dB %3</b><span style='color:#5a6478'>%4</span>")
-              .arg (col[st]).arg (int (mk.audioAvg + 0.5f)).arg (QString {n, QChar (0x25AE)}).arg (QString {9 - n, QChar (0x25AF)});
+              .arg (col[st]).arg (nbmShownAudioDb ()).arg (QString {n, QChar (0x25AE)}).arg (QString {9 - n, QChar (0x25AF)});
         }
       QString const tip = tr ("Audio level") + (mk.statusAudio ? QStringLiteral (": ") + QTextDocumentFragment::fromHtml (mk.statusAudio->text ()).toPlainText () : QString {});
       m_nbmPing->setStatusInfo (tx, level, tip);
@@ -11312,7 +11334,11 @@ void MainWindow::nbmLevel (float db, float peakDb)
       mk.audioAvg = mk.audioAvg < 0 ? db : 0.9f * mk.audioAvg + 0.1f * db;
       float const a = mk.audioAvg;
       int const st = (a < 10.f) ? 0 : (a < 20.f) ? 1 : (peakDb >= 85.f || a > 65.f) ? 4 : (a > 45.f) ? 3 : 2;
-      if (st != mk.audioState)
+      // IC8TEM-Claude (12/12, voce 390, revisione): dopo lo stop del Monitor («—») o il riavvio della scheda audio
+      // («riavvio della scheda…») il testo non ha più il numero: prima la spia restava così finché non cambiava la
+      // fascia. Ora si riscrive tutta anche quando manca il numero (nel registro solo i cambi di fascia, come prima)
+      bool const stateChange = st != mk.audioState;
+      if (stateChange || !mk.statusAudio->text ().contains (QLatin1String (" dB</b>")))
         {
           static char const * const col[] = {"#d93025", "#d98a00", "#139650", "#d98a00", "#d93025"};
           QString const advice[] = {tr ("too low: raise the receiver or sound card level"),
@@ -11321,7 +11347,7 @@ void MainWindow::nbmLevel (float db, float peakDb)
                                     tr ("high: lower it a little"),
                                     tr ("too high: overload, lower the level")};
           mk.statusAudio->setText (QString {"<b style='color:%1'>● %2 dB</b> · %3"}.arg (col[st]).arg (int (a + 0.5)).arg (advice[st].toHtmlEscaped ()));
-          if (mk.audioState >= 0)
+          if (stateChange && mk.audioState >= 0)
             LOG_INFO ("AUDIO livello " << int (a + 0.5) << " dB (picco " << int (peakDb + 0.5) << "): " << advice[st].toStdString ());
           mk.audioState = st;
           mk.statusAudio->setProperty ("db", int (a + 0.5));

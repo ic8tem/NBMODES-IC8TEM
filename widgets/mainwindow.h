@@ -1806,6 +1806,7 @@ private:
   void nbmApplyDecodeColors (QString const& theme);
   void nbmApplyDefaults ();   // IC8TEM-Claude (7/12): impostazioni di serie
   QString nbmTxSecsText () const;   // IC8TEM-Claude (7/12): «TX 00/30» / «TX 15/45»
+  int nbmShownAudioDb () const;   // IC8TEM-Claude (12/12, voce 390): dB della spia audio come nel riquadro Stato
   QPointer<nbm::LogWindow> m_nbmLogWindow;   // IC8TEM-Claude (7/12): finestra Log come MSHV-IC8TEM
   void nbmApplyWorkedStyle ();
   nbm::PskHeard * m_nbmPsk {nullptr};

@@ -384,6 +384,8 @@ int main(int argc, char *argv[])
   // IC8TEM-Claude (12/12, revisione delle unioni 1.10.0): piattaforma scelta da chi avvia (-platform o QT_QPA_PLATFORM):
   // la voce FreeType del menu Vista non cambierebbe niente al riavvio, va disattivata come con NBM_FONT_ENGINE
   a.setProperty ("nbmFontEngineForced", nbm_platform_given);
+  // revisione: il menu Vista scrive lo stesso file letto qui (le prove automatiche accendono il modo prova dopo)
+  a.setProperty ("nbmFontTestMode", test_mode_requested (argc, argv));
 #endif
   nbm::installToolTipWrap (&a);   // IC8TEM-Claude 9/12 voce 88: fumetti lunghi a capo in tutto il programma
   nbm::installWheelGuard (&a);     // IC8TEM-Claude 10/12 voce 113: rotella su caselle e tendine solo dopo un clic
