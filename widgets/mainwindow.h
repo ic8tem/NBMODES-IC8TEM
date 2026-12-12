@@ -56,6 +56,7 @@ class QSlider;
 class QMenu;
 class QToolButton;
 class QComboBox;
+class QToolButton;
 class WaitFeaturesApplicationTestController;
 namespace DecoderIpc {class Session;}
 namespace nbm {class CallInfo; class GridWindow; class JtdxCompanion; class MshvCompanion; class HuntDialog; class Updater; class LiveTropoData;}
@@ -1897,7 +1898,7 @@ private:
   QHash<QString, QPair<QHash<QString, qint64>, QHash<QString, qint64>>> m_nbmProfGuards;   // guardie degli altri nominativi
   QString m_nbmQsoMyCall, m_nbmQsoMyGrid;   // nominativo e locatore all'inizio dell'ultimo QSO (registrazione a mano dopo un cambio)
   QPointer<QComboBox> m_nbmProfCombo;       // nella fascia compatta, accanto a DXCC… (compatta e MSHV)
-  QPointer<QComboBox> m_nbmProfCombo2;      // nella barra dei menu, a sinistra di Apri spettro (JTDX e fasce in colonna)
+  QPointer<QToolButton> m_nbmProfBtn;        // nella barra dei menu, a sinistra di Apri spettro (JTDX e fasce in colonna): solo «▾»
   void nbmProfSetup ();
   void nbmProfRebuild ();
   void nbmProfRefresh ();
