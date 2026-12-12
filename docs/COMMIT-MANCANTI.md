@@ -7,6 +7,7 @@ IC8TEM, con la schermata della vista normale a 1024x768 (Attività di banda a tu
 - Non perdere le correzioni già fatte in nbmApplyMshvLayout, nbmMshvMsSide e nbmSetCardCompact (c3dac925e: JTDX con Tx1-Tx6 a 3 righe, minimi all'uscita dalla MSHV) e la MSHV ridisegnata da IC8TEM (v335).
 - Prove: foto con 33 decodifiche in Courier New 10 a 1366x768 e 1024x768, it/en/de, MSK144 e FT8, nessun taglio («tagliati: nessuno»).
 - **FATTA il 12/12** (vedi REQUISITI): resta da provare in aria e da far vedere a IC8TEM; non unita.
+
 ## Voci 392, 393, 394 (12/12): funzioni di JTSkimmer (VE3NEA) scelte da IC8TEM, per dopo la 1.10.0
 
 IC8TEM: «studio per implementare le funzioni di jtskimmer di ve3nea», poi la scelta «1 2 3». Studio con 2 verifiche avversarie in `memoria/studio-jtskimmer-funzioni.md` (sezione «Scelta di IC8TEM»). Si parte dopo la pubblicazione della 1.10.0, un ramo `vNNN-…` per voce, mai durante le prove in aria. JTSkimmer è GPL-3.0 in C#: si prendono le idee riscritte in C++; se si traduce codice va conservata la nota «Copyright © 2024 Alex Shovkoplyas VE3NEA». Le voci 380 e 381 restano a parte (sono la base di F5/F7/F13).
