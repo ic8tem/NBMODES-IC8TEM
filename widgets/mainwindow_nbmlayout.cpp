@@ -182,6 +182,8 @@
 #include "nbm_ms_txgen.hpp"
 #include "Audio/NbmSdrInput.hpp"
 #include "widgets/NbmWideWatch.hpp"
+#include "widgets/NbmWideFeeds.hpp"        // voce 393: uscite per gli altri programmi
+#include "Network/NbmUdpId.hpp"
 #include "widgets/NbmDxccAlert.hpp"      // voce 392: avvisi DXCC anche dalla banda larga
 #include "Audio/NbmSdrCal.hpp"          // voce 392: calibrazione in ppm dell'SDR
 #include <QFormLayout>
@@ -4739,6 +4741,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     connect (act, &QAction::triggered, this, [this] {nbmSdrDialog ();});
     ui->menuFile->insertAction (ui->menuFile->actions ().value (0), act);
     nbmApplySdrConfig (false);
+    nbmApplyFeeds ();   // voce 393: server cluster e uscite della banda larga (spenti di serie)
     auto * t = new QTimer {this};
     t->setInterval (500);
     auto txSent = std::make_shared<int> (-1);   // voce 13: ultimo stato di TX passato alla sorgente SDR
@@ -15671,6 +15674,30 @@ void MainWindow::nbmWideWatch ()
           return list.matches (call, e.dxcc.name, grid) || (e.wae.name != e.dxcc.name && list.matches (call, e.wae.name, grid));
         };
       m_nbmWide->setAlerts (m_settings->value ("NBM/Wide/Alerts", true).toBool ());
+      {
+        nbm::WideWatch::Feeds f;
+        f.udp = m_settings->value ("NBM/Feeds/Udp", false).toBool ();
+        f.allWide = m_settings->value ("NBM/Feeds/AllWide", false).toBool ();
+        f.server = m_settings->value ("NBM/Feeds/Server", false).toBool ();
+        f.lan = m_settings->value ("NBM/Feeds/ServerLan", false).toBool ();
+        f.port = m_settings->value ("NBM/Feeds/ServerPort", 7300).toInt ();
+        m_nbmWide->setFeeds (f);
+      }
+      connect (m_nbmWide.data (), &nbm::WideWatch::feedsChanged, this, [this] {
+          auto const f = m_nbmWide->feeds ();
+          m_settings->setValue ("NBM/Feeds/Udp", f.udp);
+          m_settings->setValue ("NBM/Feeds/AllWide", f.allWide);
+          m_settings->setValue ("NBM/Feeds/Server", f.server);
+          m_settings->setValue ("NBM/Feeds/ServerLan", f.lan);
+          m_settings->setValue ("NBM/Feeds/ServerPort", f.port);
+          nbmApplyFeeds ();
+        });
+      connect (m_nbmWide.data (), &nbm::WideWatch::decodedRow, this,
+               [this] (QString utc, double dialHz, int audioHz, int db, QString message, QString mode) {
+          if (!m_nbmFeeds) return;
+          m_nbmFeeds->setStation (m_config.my_callsign (), m_config.my_grid ());
+          m_nbmFeeds->wideDecode (utc, dialHz, audioHz, db, message, mode);
+        });
       connect (m_nbmWide.data (), &nbm::WideWatch::alertsChanged, this, [this] (bool on) {
           m_settings->setValue ("NBM/Wide/Alerts", on);
           LOG_INFO ("Ascolto a banda larga: avvisi DXCC e Ricercati " << (on ? "accesi" : "spenti"));
@@ -15795,8 +15822,38 @@ void MainWindow::nbmWideWatch ()
     }
 }
 
+// IC8TEM-Claude (12/12, voce 393, IC8TEM: «1 2 3» sulle funzioni di JTSkimmer, gruppo 2): uscite per gli altri programmi
+// (vedi widgets/NbmWideFeeds.hpp). Il server cluster gira anche a finestra larga chiusa (spot delle decodifiche della
+// radio); UDP e ALL_WIDE servono solo alle righe della banda larga.
+void MainWindow::nbmApplyFeeds ()
+{
+  if (!m_nbmFeeds) m_nbmFeeds = new nbm::WideFeeds {this};
+  bool const server = m_settings->value ("NBM/Feeds/Server", false).toBool ();
+  quint16 const port = quint16 (qBound (1024, m_settings->value ("NBM/Feeds/ServerPort", 7300).toInt (), 65535));
+  bool const lan = m_settings->value ("NBM/Feeds/ServerLan", false).toBool ();
+  m_nbmFeeds->setStation (m_config.my_callsign (), m_config.my_grid ());
+  m_nbmFeeds->setSpotServer (server, port, lan);
+  if (server && !m_nbmFeeds->spotServerOn ())
+    showStatusMessage (tr ("DX cluster server not started on port %1: %2").arg (port).arg (m_nbmFeeds->spotServerError ()));
+  nbm::WideFeeds::Udp u;
+  u.id = nbm::udpClientId (QApplication::applicationName (), m_config.udp_id_wsjtx ()) + QStringLiteral (" - WIDE");
+  u.server = m_config.udp_server_name ();
+  u.port = m_config.udp_server_port ();
+  u.interfaces = m_config.udp_interface_names ();
+  u.ttl = m_config.udp_TTL ();
+  m_nbmFeeds->setUdp (m_settings->value ("NBM/Feeds/Udp", false).toBool (), u);
+  m_nbmFeeds->setAllWide (m_settings->value ("NBM/Feeds/AllWide", false).toBool (), m_config.writeable_data_dir ().absolutePath ());
+}
+
 void MainWindow::nbmDecodeStatsLine (DecodedText const& d)
 {
+  // voce 393: spot «DX de» anche delle decodifiche della radio (solo se il server cluster ha qualcuno collegato)
+  if (m_nbmFeeds && !m_diskData && m_nbmFeeds->spotServerOn ())
+    {
+      m_nbmFeeds->setStation (m_config.my_callsign (), m_config.my_grid ());
+      m_nbmFeeds->mainDecode (d.string ().left (6).trimmed (), double (m_freqNominalPeriod), d.frequencyOffset (), d.snr (),
+                              d.message ().trimmed (), m_mode);
+    }
   auto const key = d.string ().left (6).trimmed ();
   if (key != m_nbmStatKey)
     {

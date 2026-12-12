@@ -19,6 +19,7 @@
 #include <QVBoxLayout>
 #include <QSettings>
 #include <QStyle>
+#include <QSpinBox>
 #include <algorithm>
 #include <cmath>
 #include <complex>
@@ -170,6 +171,33 @@ namespace nbm
     bottom->addWidget (psk_);
     bottom->addWidget (clear);
     v->addLayout (bottom);
+    // IC8TEM-Claude (12/12, voce 393, IC8TEM: «1 2 3» sulle funzioni di JTSkimmer, gruppo 2): uscite per gli altri
+    // programmi, tutte spente di serie
+    auto * feeds = new QHBoxLayout;
+    feeds->addWidget (new QLabel {tr ("Send to other programs:"), this});
+    feedUdp_ = new QCheckBox {tr ("UDP"), this};
+    feedUdp_->setToolTip (tr ("Sends these decodes to the UDP server of Settings › Reporting (WSJT-X format, for GridTracker and loggers), "
+                              "as a separate client «… - WIDE» with the channel frequency, so the radio frequency does not seem to change"));
+    feedAll_ = new QCheckBox {tr ("ALL_WIDE file"), this};
+    feedAll_->setToolTip (tr ("Writes these decodes to ALL_WIDE_yyyymmdd.TXT (one file per day) next to ALL.TXT. "
+                              "With many channels it grows by 5-30 MB a day"));
+    feedServer_ = new QCheckBox {tr ("DX cluster server, port"), this};
+    feedServer_->setToolTip (tr ("Telnet DX cluster server: «DX de» spots of the stations decoded here and by the radio, for N1MM+, "
+                                 "DXLog, Log4OM… (connect the logger to 127.0.0.1 and this port). The same station on the same band "
+                                 "is spotted at most every 5 minutes"));
+    feedPort_ = new QSpinBox {this};
+    feedPort_->setRange (1024, 65535);
+    feedPort_->setValue (7300);
+    feedLan_ = new QCheckBox {tr ("also from the network"), this};
+    feedLan_->setToolTip (tr ("Also other computers of the local network can connect (Windows may ask to allow it in the firewall)"));
+    for (auto * w : {static_cast<QWidget *> (feedUdp_), static_cast<QWidget *> (feedAll_), static_cast<QWidget *> (feedServer_),
+                     static_cast<QWidget *> (feedPort_), static_cast<QWidget *> (feedLan_)})
+      feeds->addWidget (w);
+    feeds->addStretch (1);
+    v->addLayout (feeds);
+    for (auto * c : {feedUdp_, feedAll_, feedServer_, feedLan_})
+      connect (c, &QCheckBox::toggled, this, [this] {Q_EMIT feedsChanged ();});
+    connect (feedPort_, &QSpinBox::editingFinished, this, [this] {if (feedServer_->isChecked ()) Q_EMIT feedsChanged ();});
     connect (apply, &QPushButton::clicked, this, [this] {
         // IC8TEM-Claude (5/12, T3 multimodo): ogni frequenza puo' avere i suoi modi ("14.080 FT4")
         QList<double> d;
@@ -207,6 +235,27 @@ namespace nbm
   }
 
   bool WideWatch::alerts () const {return alerts_->isChecked ();}
+
+  void WideWatch::setFeeds (Feeds const& f)
+  {
+    QSignalBlocker b1 {feedUdp_}, b2 {feedAll_}, b3 {feedServer_}, b4 {feedLan_}, b5 {feedPort_};
+    feedUdp_->setChecked (f.udp);
+    feedAll_->setChecked (f.allWide);
+    feedServer_->setChecked (f.server);
+    feedLan_->setChecked (f.lan);
+    feedPort_->setValue (f.port);
+  }
+
+  WideWatch::Feeds WideWatch::feeds () const
+  {
+    Feeds f;
+    f.udp = feedUdp_->isChecked ();
+    f.allWide = feedAll_->isChecked ();
+    f.server = feedServer_->isChecked ();
+    f.lan = feedLan_->isChecked ();
+    f.port = feedPort_->value ();
+    return f;
+  }
 
   void WideWatch::callGridOf (QString const& message, QString& call, QString& grid)
   {
@@ -648,5 +697,6 @@ namespace nbm
                       .arg (call).arg (rf / 1e6, 0, 'f', 3)
                       + (skipped_ > 0 ? tr (" · %1 periods skipped").arg (skipped_) : QString {}));
     Q_EMIT spotted (utc, rf + df, db, words, mode);
+    Q_EMIT decodedRow (utc, rf, df, db, words, mode);     // voce 393
   }
 }

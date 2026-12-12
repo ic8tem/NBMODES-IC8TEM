@@ -20458,6 +20458,11 @@ Avvio?</translation>
         <source>The result is %1 ppm, a lot for an SDR (%2 Hz at this frequency). Are «shown» and «true» perhaps swapped? Use it anyway?</source>
         <translation>Il risultato è %1 ppm, tanto per un SDR (%2 Hz a questa frequenza). Hai forse scambiato «mostrata» e «vera»? Lo uso lo stesso?</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>DX cluster server not started on port %1: %2</source>
+        <translation>Server cluster DX non avviato sulla porta %1: %2</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
@@ -32235,6 +32240,51 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
         <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
         <source>New DXCC (desktop and Telegram notifications, with the rules of Settings › Notifications: at most once every 10 minutes per country and band, together with Band Activity) and Wanted stations (status bar: once every 10 minutes per station and band) also from these channels</source>
         <translation>DXCC nuovi (notifiche del desktop e di Telegram, con le regole di Impostazioni › Notifiche: al massimo una volta ogni 10 minuti per paese e banda, insieme ad Attività di banda) e Ricercati (barra di stato: una volta ogni 10 minuti per stazione e banda) anche da questi canali</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Send to other programs:</source>
+        <translation>Invia agli altri programmi:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>UDP</source>
+        <translation>UDP</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Sends these decodes to the UDP server of Settings › Reporting (WSJT-X format, for GridTracker and loggers), as a separate client «… - WIDE» with the channel frequency, so the radio frequency does not seem to change</source>
+        <translation>Manda queste decodifiche al server UDP di Impostazioni › Segnalazione (formato WSJT-X, per GridTracker e i programmi di log), come client a parte «… - WIDE» con la frequenza del canale, così la frequenza della radio non sembra cambiare</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>ALL_WIDE file</source>
+        <translation>File ALL_WIDE</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Writes these decodes to ALL_WIDE_yyyymmdd.TXT (one file per day) next to ALL.TXT. With many channels it grows by 5-30 MB a day</source>
+        <translation>Scrive queste decodifiche in ALL_WIDE_aaaammgg.TXT (un file al giorno) accanto ad ALL.TXT. Con molti canali cresce di 5-30 MB al giorno</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>DX cluster server, port</source>
+        <translation>Server cluster DX, porta</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Telnet DX cluster server: «DX de» spots of the stations decoded here and by the radio, for N1MM+, DXLog, Log4OM… (connect the logger to 127.0.0.1 and this port). The same station on the same band is spotted at most every 5 minutes</source>
+        <translation>Server cluster DX telnet: spot «DX de» delle stazioni decodificate qui e dalla radio, per N1MM+, DXLog, Log4OM… (collega il programma di log a 127.0.0.1 e a questa porta). La stessa stazione sulla stessa banda si annuncia al massimo ogni 5 minuti</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>also from the network</source>
+        <translation>anche dalla rete</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Also other computers of the local network can connect (Windows may ask to allow it in the firewall)</source>
+        <translation>Si possono collegare anche gli altri computer della rete locale (Windows può chiedere di permetterlo nel firewall)</translation>
     </message>
 </context>
 <context>

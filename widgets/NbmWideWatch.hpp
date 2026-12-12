@@ -23,6 +23,7 @@ class QLineEdit;
 class QLabel;
 class QComboBox;
 class QCheckBox;
+class QSpinBox;
 class QPoint;
 
 namespace nbm
@@ -69,6 +70,14 @@ namespace nbm
     std::function<QString ()> myCall;
     std::function<bool (QString const& call, QString const& country, QString const& grid)> wanted;
     Q_SIGNAL void alertsChanged (bool on);
+    // IC8TEM-Claude (12/12, voce 393, gruppo 2 di JTSkimmer): uscite verso gli altri programmi (UDP, file ALL_WIDE,
+    // server cluster); le fa nbm::WideFeeds della finestra principale, qui solo le caselle
+    struct Feeds {bool udp {false}; bool allWide {false}; bool server {false}; bool lan {false}; int port {7300};};
+    void setFeeds (Feeds const&);
+    Feeds feeds () const;
+    Q_SIGNAL void feedsChanged ();
+    // ogni riga decodificata, con la dial del canale e la nota separate (per UDP, ALL_WIDE e cluster)
+    Q_SIGNAL void decodedRow (QString utc, double dialHz, int audioHz, int db, QString message, QString mode);
     // IC8TEM-Claude (4/12, T2): nome, locatore (solo se e' un locatore vero) dal testo del messaggio
     static void callGridOf (QString const& message, QString& call, QString& grid);
     Q_SIGNAL void dialsChanged (QList<double> dialsHz, QString mode);
@@ -119,6 +128,11 @@ namespace nbm
     QTableWidget * heard_;
     QCheckBox * psk_;
     QCheckBox * alerts_ {nullptr};          // voce 392
+    QCheckBox * feedUdp_ {nullptr};         // voce 393
+    QCheckBox * feedAll_ {nullptr};
+    QCheckBox * feedServer_ {nullptr};
+    QCheckBox * feedLan_ {nullptr};
+    QSpinBox * feedPort_ {nullptr};
     QLineEdit * edit_;
     QComboBox * modeBox_;
     QLabel * status_;
