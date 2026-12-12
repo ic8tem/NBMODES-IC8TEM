@@ -21,6 +21,7 @@
 #include <limits>
 
 #include "Radio.hpp"
+#include "widgets/NbmTwoNonStd.hpp"
 #include "widgets/NbmSolar.hpp"
 
 namespace nbm
@@ -502,6 +503,10 @@ namespace nbm
 
     inline QString calls77 (QString const& his, QString const& my, bool rr73)
     {
+      // IC8TEM-Claude (12/12, voce 261, JTDX rc10 / MSHV): due nominativi non standard (o un /P davanti a un /R)
+      // con la regola di MSHV in NbmTwoNonStd.hpp: prima il rapporto non partiva («<suo> mio» e basta)
+      auto const two = nbm::twononstd::plan (my, his);
+      if (two.active) return rr73 ? two.endCalls : two.rptCalls;
       bool const hisStd = Radio::is_standard_callsign (his);
       bool const myStd = Radio::is_standard_callsign (my);
       if (hisStd && myStd) return his + QLatin1Char (' ') + my;
@@ -572,6 +577,9 @@ namespace nbm
           if (sl.tx1)
             {
               if (!Radio::is_standard_callsign (my)) msgs << QStringLiteral ("<%1> %2").arg (sl.call, my);
+              // voce 261: due standard ma uno /P e l'altro /R non stanno in un tipo 1/2: «<suo> mio» (tipo 4)
+              else if (Radio::is_standard_callsign (sl.call) && nbm::twononstd::plan (my, sl.call).active)
+                msgs << nbm::twononstd::plan (my, sl.call).tx1;
               else if (!Radio::is_standard_callsign (sl.call))
                 msgs << QStringLiteral ("<%1> %2 %3").arg (sl.call, noPortableSuffix (my), myGrid.left (4)).trimmed ();
               else msgs << QStringLiteral ("%1 %2 %3").arg (sl.call, my, myGrid.left (4)).trimmed ();

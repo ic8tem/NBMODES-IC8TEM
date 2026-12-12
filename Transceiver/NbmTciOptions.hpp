@@ -2,10 +2,21 @@
 // IC8TEM-Claude (11/12, voce 254, IC8TEM: «da 250 a 255», JTDX 2.2.160 rc4): ritardo dell'audio TX TCI scritto dalle
 // Impostazioni (Radio) e letto dal thread della radio all'avvio dell'audio.
 // - txBufferMs: «tx_stream_audio_buffering» in ms (0 = non si manda, vale quello del programma SDR).
-// L'audio TCI a 12000 Hz (JTDX rc8) NON c'e': il generatore TX del TCI e' scritto per 48000 Hz (simboli, rampe, onde
-// precalcolate, CW ID, controllo del TX_CHRONO) e con 12000 la TX uscirebbe 4 volte piu' lenta o muta (revisione 11/12).
+// IC8TEM-Claude (12/12, IC8TEM: «Rimasti JTDX», JTDX 2.2.160 rc8 «TCI a 12000 Hz»): audio TCI a 12000 Hz, scelta delle
+// Impostazioni, spenta di serie. Il decoder lavora a 12000 Hz: chiedendo il flusso a 12000 il PC vecchio non deve
+// ricevere e filtrare 48000 campioni al secondo (4 volte meno dati sulla rete e niente filtro di decimazione).
+// La prima prova (11/12) era stata tolta: il generatore TX del TCI e' scritto per 48000 Hz in molti punti (simboli,
+// rampe, onda SuperFox precalcolata, CW ID, JTTY) e a 12000 la TX usciva 4 volte piu' lenta. Ora il generatore resta
+// a 48000 e si manda un campione ogni 4: i toni FT8/FT4/Q65/CW/JTTY stanno sotto i 6000 Hz (meta' di 12000), quindi
+// l'onda campionata a 12000 e' la stessa, senza toccare rampe e tempi.
+// Limiti noti (revisione 12/12): senza filtro anti-alias un tono oltre 6000 Hz (solo Q65 largo, es. Q65-15E con TX alta)
+// ricadrebbe in banda, e il rumore aggiunto della funzione di prova («Test frame») esce 6 dB piu' forte. Con l'opzione
+// spenta (di serie) nulla cambia.
+// La frequenza vera si legge dall'intestazione di ogni pacchetto (RX e TX_CHRONO): se il programma SDR non accetta
+// «audio_samplerate:12000» e resta a 48000, NBMODES lavora come prima.
 #pragma once
 
+#include <QtGlobal>
 #include <atomic>
 
 namespace nbm
@@ -13,5 +24,22 @@ namespace nbm
   namespace tciopt
   {
     inline std::atomic<int> txBufferMs {0};
+    inline std::atomic<bool> audio12k {false};
+
+    // quante volte 48000 sta nella frequenza del flusso: 4 a 12000, 1 a 48000, 0 per le altre (si lascia com'era)
+    inline unsigned factorFor (quint32 rate)
+    {
+      return rate == 12000u ? 4u : (rate == 48000u ? 1u : 0u);
+    }
+
+    // da un'onda mono a 48000 Hz (factor * outFrames campioni) all'uscita a 12000 (o 48000) con 1 o 2 canali
+    inline void decimate (float const * mono48, qint64 outFrames, unsigned factor, quint32 channels, float * out)
+    {
+      for (qint64 i = 0; i < outFrames; ++i)
+        {
+          float const v = mono48[i * factor];
+          for (quint32 c = 0; c < channels; ++c) *out++ = v;
+        }
+    }
   }
 }

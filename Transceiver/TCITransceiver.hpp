@@ -4,6 +4,7 @@
 #include <algorithm>
 #include "Audio/NbmTciAgc.hpp"   // IC8TEM-Claude (11/12, voce 256): BandMemory
 #include <array>
+#include <vector>
 #include <cmath>
 #include <memory>
 #include <functional>
@@ -339,6 +340,9 @@ private:
   std::array<float, 49> m_downsampleState {};
   unsigned m_lastPeriodOffsetMs = 999999;
   unsigned m_downSampleFactor;
+  // IC8TEM-Claude (12/12, audio TCI a 12000 Hz, JTDX rc8): onda TX mono a 48000 Hz prima di tenerne un campione su 4
+  std::vector<float> m_txScratch;
+  bool m_sent12k = false;        // audio_samplerate:12000 mandato in questa connessione (togliendo la spunta si torna a 48000)
   qint32 m_samplesPerFFT;       // after any down sampling
   qint32 m_ns;
   // m_samplesPerFFT must not exceed this post-downsampling limit; m_buffer

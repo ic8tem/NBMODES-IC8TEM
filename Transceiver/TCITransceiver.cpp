@@ -530,6 +530,7 @@ int TCITransceiver::do_start ()
   swr_ = 0;
   m_bufferPos = 0;
   m_downSampleFactor =4;
+  m_sent12k = false;
   m_ns = 999;
   audio_ = false;
   requested_stream_audio_ = false;
@@ -1137,6 +1138,21 @@ void TCITransceiver::onBinaryReceived(const QByteArray &data)
       receive_discontinuity (JttyReceiveReason::InputError);
       return;
     }
+    // IC8TEM-Claude (12/12, JTDX rc8): flusso a 12000 Hz -> niente decimazione (fattore 1), a 48000 -> fattore 4.
+    // Altre frequenze (o 0 in un'intestazione incompleta): resta il fattore di prima (all'avvio 4, cioe' 48000).
+    if (auto const f = nbm::tciopt::factorFor (pStream->sampleRate); f)
+      {
+        unsigned const down = f == 4u ? 1u : 4u;
+        if (down != m_downSampleFactor)
+          {
+            CAT_INFO ("TCI: audio RX a " << pStream->sampleRate << " Hz (decimazione " << down << ")");
+            receive_discontinuity (JttyReceiveReason::SourceChanged);   // revisione: il blocco a meta' va chiuso
+            QMutexLocker lock {&dec_data_mutex ()};
+            m_downSampleFactor = down;
+            m_bufferPos = 0;
+            m_downsampleState.fill (0);
+          }
+      }
     writeAudioData(const_cast<float *> (TciStream::float_payload (data)),pStream->length);
   } else if (pStream->type == TciStream::TxChrono) {
     Q_EMIT txChronoDiagnostic (QStringLiteral ("transceiver received request"),
@@ -1148,11 +1164,14 @@ void TCITransceiver::onBinaryReceived(const QByteArray &data)
       return;
     }
     quint32 channels;
+    // IC8TEM-Claude (12/12, JTDX rc8): il TX_CHRONO a 12000 Hz si accetta; il generatore resta a 48000 (audioSampleRate)
+    // e si manda un campione ogni 4 (txFactor), cosi' simboli, rampe e CW ID restano quelli provati
+    unsigned const txFactor = pStream->sampleRate == 12000u ? 4u : 1u;
     if (!TciStream::valid_tx_chrono (*pStream, stream_channels_supported_,
-                                     audioSampleRate, &channels)) {
+                                     txFactor == 4u ? 12000u : audioSampleRate, &channels)) {
       Q_EMIT txChronoDiagnostic (QStringLiteral ("transceiver rejected request header "
                                                 "(rate=%1/%2 format=%3 codec=%4 length=%5 channels=%6 channelField=%7)")
-                                 .arg (pStream->sampleRate).arg (audioSampleRate).arg (pStream->format)
+                                 .arg (pStream->sampleRate).arg (txFactor == 4u ? 12000u : audioSampleRate).arg (pStream->format)
                                  .arg (pStream->codec).arg (pStream->length).arg (pStream->channels)
                                  .arg (stream_channels_supported_),
                                  data.size (), TciStream::HeaderSize);
@@ -1174,12 +1193,24 @@ void TCITransceiver::onBinaryReceived(const QByteArray &data)
 
       auto * response = TciStream::header (&m_tx1[tx_fifo]);
       auto * payload = TciStream::float_payload (&m_tx1[tx_fifo]);
-      auto generated = readAudioData (payload, response->length, channels, txAtten);
-      generatedScalars = generated;
-      if (generated < response->length) {
-        generatedScalars += readAudioData (payload + generated,
-                                           response->length - generated,
-                                           channels, txAtten);
+      if (txFactor == 1u) {
+        auto generated = readAudioData (payload, response->length, channels, txAtten);
+        generatedScalars = generated;
+        if (generated < response->length) {
+          generatedScalars += readAudioData (payload + generated,
+                                             response->length - generated,
+                                             channels, txAtten);
+        }
+      } else {
+        // 12000 Hz: frames <= MaxFloatSamples, quindi l'onda a 48000 (4 volte) sta nei 16 bit di readAudioData
+        qint64 const frames = response->length / channels;
+        qint32 const frames48 = qint32 (frames * txFactor);
+        m_txScratch.assign (std::size_t (frames48), 0.f);
+        qint32 generated48 = readAudioData (m_txScratch.data (), frames48, 1u, txAtten);
+        if (generated48 < frames48)
+          generated48 += readAudioData (m_txScratch.data () + generated48, frames48 - generated48, 1u, txAtten);
+        nbm::tciopt::decimate (m_txScratch.data (), frames, txFactor, channels, payload);
+        generatedScalars = qint64 (generated48 / qint32 (txFactor)) * channels;
       }
       tx_fifo2 = tx_fifo;
     }
@@ -1202,7 +1233,7 @@ void TCITransceiver::onBinaryReceived(const QByteArray &data)
     // not evidence that omitted source audio reached the radio.
     qint64 const frames = TxEvidence::interleavedFrameCount (generatedScalars,
                                                              int (channels));
-    m_tciSuccessfullyWrittenFrames += frames;
+    m_tciSuccessfullyWrittenFrames += frames * txFactor;   // conteggi a 48000 Hz, come m_ic e sample_rate_hz
     emit_tci_playout_snapshot (false, m_state == Idle);
   }
 }
@@ -1285,8 +1316,10 @@ quint32 TCITransceiver::writeAudioData (float * data, qint32 maxSize)
   bool const continuous = m_receivePolicy == ReceivePolicy::ContinuousJtty;
   qint64 const now = utc_msecs ();
   qint64 const packetFrames = maxSize / static_cast<qint32> (rxChannels);
-  qint64 const packetDurationMs = audioSampleRate
-    ? qRound64 (1000.0 * packetFrames / audioSampleRate) : 0;
+  // IC8TEM-Claude (12/12): a 12000 Hz (decimazione 1) il pacchetto dura 4 volte di piu' a parita' di campioni
+  quint32 const rxRate = m_downSampleFactor == 1u ? 12000u : audioSampleRate;
+  qint64 const packetDurationMs = rxRate
+    ? qRound64 (1000.0 * packetFrames / rxRate) : 0;
   qint64 const packetStartUtc = now - packetDurationMs;
   qint64 ms0 = now % 86400000;
   unsigned mstr = continuous ? 0 : ms0 % int(1000.0*m_period);
@@ -1448,6 +1481,20 @@ void TCITransceiver::stream_audio (bool on)
       // IC8TEM-Claude (11/12, voce 254, JTDX rc4): ritardo dell'audio TX, solo se scelto nelle Impostazioni
       if (int const buf = nbm::tciopt::txBufferMs; buf > 0)
         sendTextMessage (QStringLiteral ("tx_stream_audio_buffering") + SmDP + QString::number (buf) + SmTZ);
+      // IC8TEM-Claude (12/12, JTDX rc8): audio a 12000 Hz solo se scelto; se l'SDR non lo accetta resta a 48000 e
+      // RX e TX si regolano da soli sull'intestazione dei pacchetti (NbmTciOptions.hpp)
+      // revisione: togliendo la spunta l'SDR non tornerebbe da solo a 48000, glielo si chiede (solo se gli si era
+      // chiesto 12000 in questa connessione: a chi non ha mai usato l'opzione non si manda niente di nuovo)
+      if (nbm::tciopt::audio12k)
+        {
+          sendTextMessage (CmdAudioSR + SmDP + QStringLiteral ("12000") + SmTZ);
+          m_sent12k = true;
+        }
+      else if (m_sent12k)
+        {
+          sendTextMessage (CmdAudioSR + SmDP + QStringLiteral ("48000") + SmTZ);
+          m_sent12k = false;
+        }
       const QString cmd = CmdAudioStart + SmDP + rx_ + SmTZ;
       sendTextMessage(cmd);
     } else {

@@ -7,6 +7,11 @@
 #include "logbook/NbmAdifState.hpp"
 #include "Audio/NbmTciAgc.hpp"
 #include "widgets/NbmQsyMsg.hpp"
+#include "widgets/NbmTwoNonStd.hpp"
+#include "widgets/NbmPskMap.hpp"
+#include "Transceiver/NbmTciOptions.hpp"
+#include <cmath>
+#include <vector>
 
 namespace
 {
@@ -326,6 +331,80 @@ private slots:
     QCOMPARE (compose (50313.5, ""), QString {"QSY 50313.5"});
     QCOMPARE (compose (10368100.5, "FT8"), QString {"QSY 10368101"});  // 13 caratteri: decimali via
     QCOMPARE (compose (0., "FT8"), QString {});
+  }
+
+  void twoNonStd ()   // voce 261, regola di MSHV (noQSO 0..7)
+  {
+    using nbm::twononstd::plan;
+    struct C {char const* my; char const* his; int kind; char const* tx1; char const* rpt; char const* end;};
+    C const cases[] = {
+      {"YW18FIFA", "LZ2020HV", 7, "<LZ2020HV> YW18FIFA", "<LZ2020HV> <YW18FIFA>", "LZ2020HV <YW18FIFA>"},
+      {"IC8TEM/P", "IK0NHT/QRP", 2, "<IK0NHT/QRP> IC8TEM/P", "<IK0NHT/QRP> IC8TEM", "IK0NHT/QRP <IC8TEM/P>"},
+      {"IC8TEM/P", "YW18FIFA", 1, "<YW18FIFA> IC8TEM/P", "<YW18FIFA> IC8TEM", "YW18FIFA <IC8TEM/P>"},
+      {"YW18FIFA", "IK0NHT/P", 3, "<IK0NHT/P> YW18FIFA", "IK0NHT <YW18FIFA>", "<IK0NHT/P> YW18FIFA"},
+      {"LZ2HV/MM", "IC8TEM/P", 4, "<IC8TEM/P> LZ2HV/MM", "IC8TEM <LZ2HV/MM>", "<IC8TEM/P> LZ2HV/MM"},
+      {"YW18FIFA", "LZ2HV/MM", 5, "<LZ2HV/MM> YW18FIFA", "LZ2HV <YW18FIFA>", "LZ2HV/MM <YW18FIFA>"},
+      {"LZ2HV/MM", "YW18FIFA", 6, "<YW18FIFA> LZ2HV/MM", "<YW18FIFA> LZ2HV", "YW18FIFA <LZ2HV/MM>"},
+      {"OE/IC8TEM", "EA8/IK0NHT", 0, "<EA8/IK0NHT> OE/IC8TEM", "<EA8/IK0NHT> IC8TEM", "EA8/IK0NHT <OE/IC8TEM>"},
+      {"IC8TEM/P", "IK0NHT/R", 0, "<IK0NHT/R> IC8TEM/P", "<IK0NHT/R> IC8TEM", "IK0NHT/R <IC8TEM/P>"},
+    };
+    for (auto const& c : cases)
+      {
+        auto const p = plan (c.my, c.his);
+        QVERIFY2 (p.active, c.his);
+        QCOMPARE (p.kind, c.kind);
+        QCOMPARE (p.tx1, QString {c.tx1});
+        QCOMPARE (p.rptCalls, QString {c.rpt});
+        QCOMPARE (p.endCalls, QString {c.end});
+      }
+    // qui basta la regola di WSJT-X (un solo non standard, o due standard compatibili)
+    QVERIFY (!plan ("IC8TEM", "IK0NHT").active);
+    QVERIFY (!plan ("IC8TEM", "YW18FIFA").active);
+    QVERIFY (!plan ("YW18FIFA", "IK0NHT").active);
+    QVERIFY (!plan ("IC8TEM/P", "IK0NHT/P").active);
+    QVERIFY (!plan ("IC8TEM", "").active);
+    QVERIFY (plan ("ic8tem/p", "yw18fifa").active);
+    // limite del protocollo (revisione): caso 7 con una barra, il rapporto con due hash non si codifica; la forma resta
+    // quella di MSHV, il QSO si ferma al rapporto come prima
+    QCOMPARE (plan ("YW18FIFA/P", "LZ2020HV").kind, 7);
+    QCOMPARE (plan ("YW18FIFA/P", "LZ2020HV").rptCalls, QString {"<LZ2020HV> <YW18FIFA/P>"});
+  }
+
+  void pskMap ()   // voce 262
+  {
+    using nbm::pskmap::url;
+    QCOMPARE (url ("ic8tem", "FT8", 14074000).toString (),
+              QString {"https://pskreporter.info/pskmap.html?preset&callsign=IC8TEM&txrx=tx&mode=FT8&band=14000000-14350000&timerange=900"});
+    // fuori banda: tutte le bande; senza modo: tutti i modi
+    QCOMPARE (url ("IC8TEM/P", "", 0).toString (),
+              QString {"https://pskreporter.info/pskmap.html?preset&callsign=IC8TEM/P&txrx=tx&timerange=900"});
+    QCOMPARE (url ("IC8TEM", "MSK144", 50280000).toString (),
+              QString {"https://pskreporter.info/pskmap.html?preset&callsign=IC8TEM&txrx=tx&mode=MSK144&band=50000000-54000000&timerange=900"});
+    QVERIFY (url ("  ", "FT8", 14074000).isEmpty ());
+  }
+
+  void tciAudio12k ()   // audio TCI a 12000 Hz (JTDX rc8)
+  {
+    using namespace nbm::tciopt;
+    QCOMPARE (factorFor (12000u), 4u);
+    QCOMPARE (factorFor (48000u), 1u);
+    QCOMPARE (factorFor (24000u), 0u);
+    QCOMPARE (factorFor (0u), 0u);
+    // un tono a 1500 Hz generato a 48000 e tenuto un campione su 4 e' lo stesso tono campionato a 12000
+    double const twoPi = 2. * M_PI;
+    std::vector<float> w48 (4 * 600);
+    for (std::size_t i = 0; i < w48.size (); ++i) w48[i] = float (std::sin (twoPi * 1500. * i / 48000.));
+    std::vector<float> out (2 * 600);
+    decimate (w48.data (), 600, 4u, 2u, out.data ());
+    for (int i = 0; i < 600; ++i)
+      {
+        float const expected = float (std::sin (twoPi * 1500. * i / 12000.));
+        QVERIFY (std::fabs (out[2 * i] - expected) < 1e-5f);
+        QCOMPARE (out[2 * i + 1], out[2 * i]);   // due canali uguali
+      }
+    std::vector<float> mono (600);
+    decimate (w48.data (), 600, 1u, 1u, mono.data ());   // 48000: copia
+    QCOMPARE (mono[17], w48[17]);
   }
 };
 
