@@ -1,5 +1,19 @@
 # NBMODES-IC8TEM – commit mancanti
 
+## Voce 380 (12/12 sera): TCI I/Q a 96 kHz, idee da JTSkimmer di VE3NEA (per la versione dopo la 1.10.0)
+
+IC8TEM: «per trattare il discorso di tci a 96khz: puoi usare jtskimmer come spunto di codifica di compilazione?». Studio con revisione avversaria (4 verifiche), nessun codice scritto.
+- JTSkimmer (github.com/VE3NEA/JTSkimmer): GPL-3.0 (solo v3, senza «or later»), C# su .NET 7 (non gira su Windows 7), nessun TCI (solo Airspy, RTL-SDR, SDRplay), un processo jt9.exe per canale. Si prendono solo le idee, riscritte in C++; se si traduce codice va conservata la nota «Copyright © 2024 Alex Shovkoplyas VE3NEA». Niente liquid-dsp (dipendenza nuova); FFTW c'è già.
+- Da fare, in ordine:
+  1. Uscita diretta a 12 kHz per secondo canale e canali larghi (oggi stadio 2 a 48 kHz e poi 1 campione su 4 senza filtro: `lib/nbm_iqchan.cpp:108-126`, `Audio/NbmSdrInput.cpp:641-664`). Con il TCI fs1 è sempre 24 kHz: decimazione intera per 2 con un filtro che faccia anche da SSB (come lo Slicer di JTSkimmer) e passa-basso più stretto, se no il ripiegamento 6-6,3 kHz resta. Risparmio circa 1/2 a 96k, 1/3 a 192k (la frequenza di serie).
+  2. `TciIqClient::sendStart` chiede `opt_.rate` invece della frequenza adottata `rate_` (`Audio/NbmTciIq.cpp:465-470`); arrotondamento muto 768k/2M → 384k (`Audio/NbmSdrTci.cpp:42`): avviso. Il reinvio di iq_samplerate è voluto (`test_nbm_tci_iq.cpp:349`).
+  3. Canalizzazione fuori da `m_audioThread` (HighPriority, porta anche Modulator e uscita TX: `widgets/mainwindow.cpp:900-904`): un solo thread a priorità normale per tutti i canali, coda corta che scarta solo i blocchi più vecchi (JTSkimmer li butta tutti). La spia «canalizzazione lenta» (`Audio/NbmSdrInput.cpp:442`) non conta il secondo canale.
+  4. Decimazione comune 192→96 una volta sola prima dei canali (con «Riempi» 11-15 canali: circa 5-8% di un core a 2 GHz).
+  5. Orario del periodo preso all'arrivo del blocco I/Q, non all'uscita del segnale (`Audio/NbmSdrInput.cpp:660-666`).
+  6. Avviso a 96k: banda utile solo ±45,5 kHz attorno al DDS e il TCI non sposta il centro (`widgets/NbmWideModes.hpp:143-146`).
+- Già fatto, non rifare: salto dei periodi se il decoder dei canali larghi è indietro (`widgets/NbmWideWatch.cpp:417-438`, «periods skipped: too many channels for this PC»).
+- Prove: `test_nbm_tci_wide` anche a 96000 (oggi 48000), `test_nbm_tci_iq`, FT8 vero a 96k dal finto server TCI fino al decoder; misura di CPU per canale prima e dopo. Stima 3-5 giorni, più una prova in sola ricezione con la radio vera (IC8TEM).
+
 ## Voce 300 (11/12 sera): QO-100 con up-converter, log a 13cm e «split libero» (IT9FTP)
 
 Ramo `v300-sat-split` (da `rel190`), cartella `src-v300`; non unito, niente push. Dettagli e frase del tester in REQUISITI («Lunga, FATTA il 11/12 (voce 300)»).
