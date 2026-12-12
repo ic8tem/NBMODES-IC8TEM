@@ -8267,6 +8267,10 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
           if (wantBrief == isBrief) return;
           g->setText (wantBrief ? brief : full);
           g->setToolTip (wantBrief ? full : QString {});
+          // la larghezza minima fissata all'avvio (setMinimumHintWidth, mainwindow.cpp) e' quella della scritta intera:
+          // senza ricalcolarla il pulsante restava largo e Macro gli finiva sopra (foto a 1024x768)
+          g->setMinimumWidth (0);
+          g->setMinimumWidth (g->minimumSizeHint ().width ());
           LOG_INFO ("Vista JTDX: «Genera messaggi standard» " << (wantBrief ? "accorciato" : "intero")
                     << " (riga Tx larga " << have << " px, servono " << need << ")");
         };
@@ -8451,6 +8455,8 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
       mk.jtdxBorrowed.clear ();
       ui->genStdMsgsPushButton->setText (tr ("Generate standard messages"));   // 12/12: accorciato solo nella vista JTDX
       ui->genStdMsgsPushButton->setToolTip (QString {});
+      ui->genStdMsgsPushButton->setMinimumWidth (0);
+      ui->genStdMsgsPushButton->setMinimumWidth (ui->genStdMsgsPushButton->minimumSizeHint ().width ());
       ui->outAttenuation->setOrientation (Qt::Horizontal);
       ui->signal_meter_widget->hide ();
       // contenitori vuoti: via dal layout (si riusano la prossima volta)
