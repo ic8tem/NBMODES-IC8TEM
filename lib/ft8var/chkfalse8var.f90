@@ -1,12 +1,14 @@
 subroutine chkfalse8var(msg37,i3,n3,nbadcrc,iaptype,lcall1hash)
 
-  use ft8_mod1, only : mycall,hiscall,hisgrid4
+  use ft8_mod1, only : mycall,hiscall,hisgrid4,ft8_lookup_call_dt
   character msg37*37,decoded*22,callsign*12,calltmp*12,call_a*12,call_b*12,  &
        grid*12,callmask6*6
   character*6 mask6(3)
   integer, intent(in) :: i3,n3
   logical(1) falsedec,lchkcall,lgvalid,lwrongcall
   logical(1), intent(in) :: lcall1hash
+  logical lknowncq
+  real dtknowncq
   data mask6/'001000','101000','011000'/
 
   call_a=''
@@ -56,8 +58,17 @@ subroutine chkfalse8var(msg37,i3,n3,nbadcrc,iaptype,lcall1hash)
            if(nlencall.lt.1) return
            ispccall=index(callsign,' ')
 ! CQ 9D6T0GA4 Z space inside callsign of any length: protocol violation, or last char is digit
-           if(ispccall.lt.nlencall .or. callsign(nlencall:nlencall).lt.':') then
-              go to 900
+           if(ispccall.lt.nlencall) go to 900
+! IC8TEM-Claude (12/12, IC8TEM: <<studia perche' mshv riesce nella decodifica dei call composti in ft8/ft4 e jtdx no>>):
+! la cifra finale scartava ogni CQ di tipo 4 debole come TM2024 o DL2024 (prova ft8sim a -21 dB, 1000 Hz: 0/10
+! contro 8/10 del decoder WSJT-X). Se il nominativo e' gia' stato decodificato come mittente nei periodi
+! precedenti (calldteven/calldtodd, 150 voci ciascuna) non e' un falso: lo teniamo, come fa MSHV.
+           if(callsign(nlencall:nlencall).lt.':') then
+              lknowncq=.false.
+              dtknowncq=0.
+              call ft8_lookup_call_dt(callsign,.true.,.false.,lknowncq,dtknowncq)
+              if(.not.lknowncq) call ft8_lookup_call_dt(callsign,.false.,.true.,lknowncq,dtknowncq)
+              if(.not.lknowncq) go to 900
            endif
         else
            if(islash.gt.ispc1 .and. islash.lt.ispc2) then
