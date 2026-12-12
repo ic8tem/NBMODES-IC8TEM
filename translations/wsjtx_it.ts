@@ -17724,6 +17724,11 @@ Controlla l&apos;antenna</translation>
         <translation>Sorgente SDR in ricezione</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow.cpp" line="16008"/>
+        <source>UDP reply refused: TX stopped for high SWR, press Enable Tx to resume</source>
+        <translation>Risposta UDP rifiutata: TX fermata per ROS alta, premi Abilita TX per riprendere</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13361"/>
         <source>Receive from the SDR instead of the sound card (TX stays on the radio)</source>
         <translation>Ricevi dall&apos;SDR al posto della scheda audio (la TX resta sulla radio)</translation>
