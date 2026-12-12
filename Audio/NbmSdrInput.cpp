@@ -195,7 +195,9 @@ namespace nbm
                             c.value ("device").toString (), c.value ("rate").toString (),
                             c.value ("ch2Enabled").toString (),
                             QString::number (c.value ("wideDials").toList ().size ()),
-                            c.value ("iqOut").toString ()}.join ('|');
+                            // revisione: l'uscita I/Q apre l'SDR solo se non e' gia' aperto per la ricezione
+                            // (con «Ricevi dall'SDR» la casella non riapre il flusso: ci pensa applyDial)
+                            c.value ("enabled").toBool () ? QString {} : c.value ("iqOut").toString ()}.join ('|');
       };
     bool const changed = key (config) != key (config_);
     // IC8TEM-Claude (11/12, voce 13): con l'audio di ricezione dal TCI la sorgente audio non parte (lastSink_ vuoto) e
@@ -346,6 +348,12 @@ namespace nbm
       {
         QList<double> ifs;
         for (auto const& v : wideDials_) ifs << ifOf (v.toDouble ());
+        // voce 394, revisione: anche i 96 kHz dell'uscita I/Q devono starci
+        if (config_.value ("iqOut").toBool () && config_.value ("iqOutCenterHz").toDouble () > 0)
+          {
+            double const f = ifOf (config_.value ("iqOutCenterHz").toDouble ());
+            ifs << f - 48000.0 << f + 48000.0;
+          }
         double c = 0;
         if (!nbm::wide::outOfBand (ifs, backend_->centerHz (), backend_->sampleRate ()).isEmpty ()
             && nbm::wide::wideCenter (ifs, backend_->sampleRate (), c) && backend_->setCenterHz (c))
@@ -353,34 +361,58 @@ namespace nbm
       }
     for (auto& w : wide_) w->setCenter (backend_->centerHz ());
     // IC8TEM-Claude (12/12, voce 394, IC8TEM: «1 2 3» sulle funzioni di JTSkimmer, F19): uscita I/Q a 96 kHz per
-    // QMAP/MAP65. Si rifa' quando cambiano la FI (centro, LO del transverter, ppm) o la frequenza di campionamento.
+    // QMAP/MAP65. I filtri si rifanno solo quando cambia la frequenza di campionamento; FI (centro, LO del transverter,
+    // ppm, deriva del QO-100) e centro dell'SDR ritoccano solo l'NCO (revisione: col QO-100 ogni Hz di deriva rifaceva
+    // tabelle da 512 KB sotto il mutex).
     {
       double const rf = config_.value ("iqOutCenterHz").toDouble ();
       bool const on = config_.value ("iqOut").toBool () && rf > 0;
-      QString const key = on ? QString::number (qRound64 (ifOf (rf))) + QLatin1Char {'|'} + QString::number (qRound64 (backend_->sampleRate ()))
-                             : QString {};
-      if (key != iqOutKey_)
+      QString const key = on ? QString::number (qRound64 (backend_->sampleRate ())) : QString {};
+      if (key != iqOutKey_ || rf != iqOutRf_)
         {
+          if (key != iqOutKey_)
+            iqOut_.reset (on ? new IqOut {backend_->sampleRate (), backend_->centerHz (), ifOf (rf)} : nullptr);
           iqOutKey_ = key;
           iqOutRf_ = rf;
-          iqOutWarned_ = false;
+          iqOutWarnAt_ = -1;
           pendingIq_.clear ();
-          iqOut_.reset (on ? new IqOut {backend_->sampleRate (), backend_->centerHz (), ifOf (rf)} : nullptr);
+          iqRest_.clear ();
+          // revisione: il canalizzatore costa circa 0,1 G cicli/s a 2,4 MS/s e quasi mezzo core a 10 MS/s
+          if (iqOut_ && backend_->sampleRate () > 3.0e6)
+            LOG_WARN ("SDR: uscita I/Q con " << qint64 (backend_->sampleRate ()) << " S/s: CPU alta sui PC vecchi, meglio 2,4 MS/s o meno");
           if (iqOut_)
             LOG_INFO ("SDR: uscita I/Q per QMAP/MAP65 centrata su " << qint64 (rf) << " Hz (FI " << qint64 (ifOf (rf)) << " Hz), "
                       << qint64 (backend_->sampleRate ()) << " -> 96000 S/s, decimazione " << iqOut_->decimation ());
         }
       if (iqOut_)
         {
+          iqOut_->setOut (ifOf (rf));
           iqOut_->setCenter (backend_->centerHz ());
-          if (!iqOut_->inBand () && !iqOutWarned_)
+          // revisione: con l'SDR solo per l'uscita I/Q il centro va dove serve (come i canali larghi, voce 115), con lo
+          // zero dell'SDR fuori dai 90 kHz di QMAP se la banda lo permette. Non con IC-7610 e TCI (centro della radio).
+          if (!iqOut_->inBand () && iqOut_->rateOk () && !channel_ && !channel2_ && wide_.empty ()
+              && backend_->name () != "ic7610" && backend_->name () != "tci")
             {
-              iqOutWarned_ = true;
-              LOG_WARN ("SDR: uscita I/Q " << qint64 (rf) << " Hz fuori dalla banda dell'SDR (centro "
-                        << qint64 (backend_->centerHz () + lo ()) << " Hz, " << qint64 (backend_->sampleRate ())
-                        << " S/s): niente pacchetti");
+              double const fs = backend_->sampleRate ();
+              double const off = std::min (fs / 4, fs / 2 - 49000.0);
+              if (off > 0 && backend_->setCenterHz (ifOf (rf) - off))
+                {
+                  iqOut_->setCenter (backend_->centerHz ());
+                  LOG_INFO ("SDR: centro " << qint64 (backend_->centerHz ()) << " Hz per l'uscita I/Q");
+                }
+            }
+          if (!iqOut_->inBand () && backend_->centerHz () != iqOutWarnAt_)
+            {
+              iqOutWarnAt_ = backend_->centerHz ();
+              if (!iqOut_->rateOk ())
+                LOG_WARN ("SDR: uscita I/Q, campionamento di " << qint64 (backend_->sampleRate ()) << " S/s troppo basso (servono 96000)");
+              else
+                LOG_WARN ("SDR: uscita I/Q " << qint64 (rf) << " Hz fuori dalla banda dell'SDR (centro "
+                          << qint64 (backend_->centerHz () + lo ()) << " Hz, " << qint64 (backend_->sampleRate ())
+                          << " S/s): niente pacchetti");
             }
         }
+      else iqRest_.clear ();
     }
     {
       QList<int> out;
@@ -585,6 +617,8 @@ namespace nbm
     iqOut_.reset ();                  // voce 394
     pendingIq_.clear ();
     iqOutKey_.clear ();
+    iqOutRf_ = 0;
+    iqRest_.clear ();
   }
 
   // IC8TEM-Claude (11/12, voce 13): il server TCI manda a un'altra frequenza di campionamento (ha rifiutato quella
@@ -630,16 +664,19 @@ namespace nbm
     if (iqRest_.size () > 96000) iqRest_.erase (iqRest_.begin (), iqRest_.end () - 96000);   // non si sta al passo
     if (iqRest_.size () < size_t (linrad::Pairs)) return;
     if (!iqSock_) iqSock_ = new QUdpSocket {this};
-    QHostAddress const host {config_.value ("iqOutHost", "127.0.0.1").toString ()};
+    // indirizzo IP (o «localhost»): niente ricerca di nomi qui, bloccherebbe il thread della sorgente
+    QString const hostText = config_.value ("iqOutHost", "127.0.0.1").toString ().trimmed ();
+    QHostAddress const host = hostText.compare (QLatin1String ("localhost"), Qt::CaseInsensitive) == 0
+      ? QHostAddress {QHostAddress::LocalHost} : QHostAddress {hostText};
     quint16 const port = quint16 (config_.value ("iqOutPort", 50004).toInt ());
     if (host.isNull () || !port)
       {
-        static bool said = false;
-        if (!said) LOG_WARN ("SDR: uscita I/Q, indirizzo non valido: " << config_.value ("iqOutHost").toString ().toStdString ());
-        said = true;
+        if (!iqHostWarned_) LOG_WARN ("SDR: uscita I/Q, indirizzo non valido: " << hostText.toStdString () << " (serve un indirizzo IP)");
+        iqHostWarned_ = true;
         iqRest_.clear ();
         return;
       }
+    iqHostWarned_ = false;
     int const ms = int (QDateTime::currentMSecsSinceEpoch () % 86400000);
     double const mhz = iqOutRf_ / 1e6;
     char pkt[linrad::Bytes];

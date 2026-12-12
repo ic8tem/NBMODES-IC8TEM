@@ -51,9 +51,10 @@ namespace nbm
           for (auto& v : h1_) v = float (v / sum);
           d1_.assign (2 * h1_.size (), {});
         }
-      // stadio 2: taglio a 48 kHz sulla frequenza fs1; ogni fase normalizzata a guadagno 1
+      // stadio 2: taglio a 46 kHz sulla frequenza fs1 (revisione: a 48 kHz, il Nyquist dell'uscita, fra 44 e 48 kHz
+      // l'alias era attenuato solo 20-35 dB); ogni fase normalizzata a guadagno 1
       h2_.resize (size_t (Phases + 1) * 2 * Half2);
-      double const fc2 = 48000.0 / fs1_;
+      double const fc2 = 46000.0 / fs1_;
       for (int p = 0; p <= Phases; ++p)
         {
           double const frac = double (p) / Phases;
@@ -85,6 +86,13 @@ namespace nbm
       center_ = streamCenterHz;
       retune ();
     }
+    // revisione: la FI dell'uscita cambia (QO-100, ppm, LO): si ritocca solo l'NCO, senza rifare i filtri
+    void setOut (double outCenterHz)
+    {
+      if (outCenterHz == out_) return;
+      out_ = outCenterHz;
+      retune ();
+    }
     double fs1 () const {return fs1_;}
     int decimation () const {return M_;}
 
@@ -101,7 +109,7 @@ namespace nbm
           if (M_ > 1)
             {
               d1_[size_t (d1pos_)] = d1_[size_t (d1pos_) + n1] = y;
-              d1pos_ = (d1pos_ + 1) % int (n1);
+              if (++d1pos_ == int (n1)) d1pos_ = 0;   // revisione: niente divisione per ogni campione
               if (++phase_ < M_) continue;
               phase_ = 0;
               std::complex<float> acc {0, 0};

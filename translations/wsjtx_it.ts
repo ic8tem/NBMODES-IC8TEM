@@ -20475,13 +20475,18 @@ Avvio?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>Sends 96 kHz of I/Q around this frequency in the Linrad network format: in QMAP or MAP65 choose the network input (port 50004). For Q65 and JT65 in EME without Linrad. The SDR must cover the frequency (with a transverter set its LO above). About 5-10% of an old CPU at 2.4 MS/s.</source>
-        <translation>Manda 96 kHz di I/Q attorno a questa frequenza nel formato di rete di Linrad: in QMAP o MAP65 scegli l&apos;ingresso dalla rete (porta 50004). Per Q65 e JT65 in EME senza Linrad. L&apos;SDR deve coprire la frequenza (con un transverter imposta sopra il suo LO). Circa il 5-10% di una CPU vecchia a 2,4 MS/s.</translation>
+        <source>Sends 96 kHz of I/Q around this frequency in the Linrad network format: in QMAP or MAP65 choose the network input (port 50004). For Q65 and JT65 in EME without Linrad. The SDR must cover the frequency (with a transverter set its offset in the field above, and leave the frequency offset of QMAP/MAP65 at 0; QMAP at 96000 Hz). At 192 kS/s the centre line of the SDR falls inside the output. CPU: a few percent at 2.4 MS/s, much more at 10 MS/s.</source>
+        <translation>Manda 96 kHz di I/Q attorno a questa frequenza nel formato di rete di Linrad: in QMAP o MAP65 scegli l&apos;ingresso dalla rete (porta 50004). Per Q65 e JT65 in EME senza Linrad. L&apos;SDR deve coprire la frequenza (con un transverter imposta il suo offset nel campo qui sopra e lascia a 0 l&apos;offset di frequenza di QMAP/MAP65; QMAP a 96000 Hz). A 192 kS/s la riga centrale dell&apos;SDR cade dentro l&apos;uscita. CPU: pochi punti percentuali a 2,4 MS/s, molto di più a 10 MS/s.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>Computer running QMAP/MAP65 (127.0.0.1 = this one)</source>
-        <translation>Computer dove gira QMAP/MAP65 (127.0.0.1 = questo)</translation>
+        <source>IP address of the computer running QMAP/MAP65 (127.0.0.1 = this one)</source>
+        <translation>Indirizzo IP del computer dove gira QMAP/MAP65 (127.0.0.1 = questo)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Centre of the 96 kHz sent to QMAP/MAP65 (e.g. 144.125, or 1296.065 with a transverter)</source>
+        <translation>Centro dei 96 kHz mandati a QMAP/MAP65 (per esempio 144.125, o 1296.065 con un transverter)</translation>
     </message>
 </context>
 <context>

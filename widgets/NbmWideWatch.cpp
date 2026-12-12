@@ -526,7 +526,10 @@ namespace nbm
         engine_ = new MshvEngine {this};
         engine_->setAllowMsk144 (true);   // IC8TEM-Claude (12/12, voce 394, F6): canali MSK144 (decoder di MSHV)
         connect (engine_.data (), &MshvEngine::decoded, this,
-                 [this] (QString const& utc, double, int, int db, int df, QString const& msg, bool) {onDecoded (utc, db, df, msg);});
+                 [this] (QString const& utc, double, int, int db, int df, QString const& msg, bool) {
+                     // voce 394, revisione: i dB MSK144 di MSHV (da -4 a +24) sulla scala di WSJT-X, come il secondo canale
+                     onDecoded (utc, cur_.mode == QLatin1String ("MSK144") ? MshvEngine::msk144DbToWsjtx (db) : db, df, msg);
+                   });
         connect (engine_.data (), &MshvEngine::finished, this, [this] {if (current_ >= 0) n6Learn (cur_, curDecodes_); decodeNext ();});
       }
     // N6: prima i canali con piu' probabilita' di segnale; quelli quasi certamente vuoti si saltano se c'e' coda,

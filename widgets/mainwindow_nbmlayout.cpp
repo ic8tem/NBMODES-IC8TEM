@@ -15149,7 +15149,7 @@ void MainWindow::nbmApplySdrConfig (bool restart)
   // ma subito dopo mainwindow.cpp rifa' il giro con quello nuovo e corregge. Lo stato si tiene come proprieta' della
   // finestra (non static: al cambio di profilo MainWindow si ricrea nello stesso processo).
   bool const sdrIgnored = m_tci_audio && c["enabled"].toBool () && !c["ch2Enabled"].toBool ()
-    && c.value ("wideDials").toList ().isEmpty () && !c["iqOut"].toBool ();
+    && c.value ("wideDials").toList ().isEmpty ();   // voce 394: l'uscita I/Q non toglie l'avviso (la ricezione resta dal TCI)
   bool const banner = m_nbmMock && m_nbmMock->errorBanner;
   bool const wasIgnored = property ("nbmSdrIgnored").toBool ();
   if (banner) setProperty ("nbmSdrIgnored", sdrIgnored);
@@ -15175,7 +15175,7 @@ void MainWindow::nbmApplySdrConfig (bool restart)
   if (nbm::tciiq::startIqBeside (m_tci_audio, c["ch2Enabled"].toBool (), wideOn))
     {
       if (c["enabled"].toBool ())
-        LOG_INFO ("SDR: audio di ricezione dal TCI, l'SDR serve solo per " << (wideOn ? "la banda larga" : "il secondo canale"));
+        LOG_INFO ("SDR: audio di ricezione dal TCI, l'SDR serve solo per " << (wideOn ? "la banda larga o l'uscita I/Q" : "il secondo canale"));
       QMetaObject::invokeMethod (sdr, "startSecondOnly", Qt::QueuedConnection);
     }
 }
@@ -15328,13 +15328,15 @@ void MainWindow::nbmSdrDialog ()
   iqOut->setChecked (m_settings->value ("NBM/Sdr/IqOut", false).toBool ());
   iqOut->setToolTip (tr ("Sends 96 kHz of I/Q around this frequency in the Linrad network format: in QMAP or MAP65 choose the "
                          "network input (port 50004). For Q65 and JT65 in EME without Linrad. The SDR must cover the frequency "
-                         "(with a transverter set its LO above). About 5-10% of an old CPU at 2.4 MS/s."));
+                         "(with a transverter set its offset in the field above, and leave the frequency offset of QMAP/MAP65 at 0; QMAP at 96000 Hz). "
+                         "At 192 kS/s the centre line of the SDR falls inside the output. CPU: a few percent at 2.4 MS/s, much more at 10 MS/s."));
   auto * iqCenter = new QDoubleSpinBox;
   iqCenter->setRange (0.1, 11000.0);
   iqCenter->setDecimals (3);
   iqCenter->setValue (m_settings->value ("NBM/Sdr/IqOutCenterMHz", 144.125).toDouble ());
   auto * iqHost = new QLineEdit {m_settings->value ("NBM/Sdr/IqOutHost", QStringLiteral ("127.0.0.1")).toString ()};
-  iqHost->setToolTip (tr ("Computer running QMAP/MAP65 (127.0.0.1 = this one)"));
+  iqHost->setToolTip (tr ("IP address of the computer running QMAP/MAP65 (127.0.0.1 = this one)"));
+  iqCenter->setToolTip (tr ("Centre of the 96 kHz sent to QMAP/MAP65 (e.g. 144.125, or 1296.065 with a transverter)"));
   auto * iqPort = new QSpinBox;
   iqPort->setRange (1024, 65535);
   iqPort->setValue (m_settings->value ("NBM/Sdr/IqOutPort", 50004).toInt ());

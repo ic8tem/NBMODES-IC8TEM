@@ -160,7 +160,8 @@ namespace nbm
     std::vector<std::complex<float>> pendingIq_;       // protetto da mutex_
     QString iqOutKey_;                                 // FI|frequenza di campionamento con cui e' fatto iqOut_
     double iqOutRf_ {0};
-    bool iqOutWarned_ {false};
+    double iqOutWarnAt_ {-1};                          // centro dell'SDR per cui si e' gia' avvisato (fuori banda)
+    bool iqHostWarned_ {false};
     std::vector<std::complex<float>> iqRest_;          // meno di un pacchetto, per il giro dopo (thread di pump)
     QUdpSocket * iqSock_ {nullptr};
     quint16 iqBlock_ {0};
