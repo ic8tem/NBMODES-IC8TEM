@@ -382,7 +382,7 @@ private Q_SLOTS:
       {
         double const c = 14.060e6, dial = 14.074e6;
         int const block = int (fs / 50);
-        std::vector<std::complex<float>> x (size_t (block));
+        std::vector<std::complex<float>> x (static_cast<size_t> (block));
         for (int i = 0; i < block; ++i) x[size_t (i)] = std::polar (0.3f, float (2 * kPi * 15500.0 * i / fs));
         auto const best = [&] (double outRate) {
             qint64 bestNs = -1;
