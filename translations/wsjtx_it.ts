@@ -20550,28 +20550,103 @@ Avvio?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
-        <source>Current profile</source>
-        <translation>Profilo in uso</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
-        <source>Switch to this profile: its last decodes come back and the others are kept</source>
-        <translation>Passa a questo profilo: tornano le sue ultime decodifiche, quelle degli altri restano</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
-        <source>New profile: Profiles menu, Clone…</source>
-        <translation>Nuovo profilo: menu Profili, Clona…</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
         <source>Stop transmitting before changing profile</source>
         <translation>Ferma la trasmissione prima di cambiare profilo</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
-        <source>Profile (callsign and settings); the last decodes of each profile are kept</source>
-        <translation>Profilo (nominativo e impostazioni); le ultime decodifiche di ogni profilo restano</translation>
+        <source>New profile</source>
+        <translation>Nuovo profilo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Edit profile</source>
+        <translation>Modifica profilo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Name</source>
+        <translation>Nome</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Callsign</source>
+        <translation>Nominativo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Grid locator</source>
+        <translation>Locatore</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Enter a name.</source>
+        <translation>Scrivi un nome.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>That name is already used.</source>
+        <translation>Questo nome è già usato.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Enter a valid callsign.</source>
+        <translation>Scrivi un nominativo valido.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Enter a grid locator like JN35 or JN35ab.</source>
+        <translation>Scrivi un locatore come JN35 o JN35ab.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Delete profile</source>
+        <translation>Elimina profilo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Delete profile %1?</source>
+        <translation>Eliminare il profilo %1?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Edit…</source>
+        <translation>Modifica…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Delete…</source>
+        <translation>Elimina…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>New profile: name, callsign and grid locator</source>
+        <translation>Nuovo profilo: nome, nominativo e locatore</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>New profile…</source>
+        <translation>Nuovo profilo…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Edit this profile…</source>
+        <translation>Modifica questo profilo…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Delete this profile…</source>
+        <translation>Elimina questo profilo…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Profile 1</source>
+        <translation>Profilo 1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Profile (callsign and grid locator); the decodes stay</source>
+        <translation>Profilo (nominativo e locatore); le decodifiche restano</translation>
     </message>
 </context>
 <context>

@@ -2728,7 +2728,6 @@ void MainWindow::on_the_minute ()
 //--------------------------------------------------- MainWindow destructor
 MainWindow::~MainWindow()
 {
-  nbmProfSave ();   // IC8TEM-Claude (12/12): gli ultimi 4 periodi del profilo restano in memoria
   nbmTxLockShutdown ();   // IC8TEM-Claude (10/12, voce 212): anche se closeEvent non e' passato
   m_footswitch.disconnect (this);
   m_footswitch.stop ();
@@ -4800,6 +4799,22 @@ void MainWindow::showQSYMessage(QString message)
   }
 }
 
+// IC8TEM-Claude (12/12, sottoprofili per nominativo): stesse conseguenze del nominativo o del locatore cambiati nelle
+// Impostazioni (vedi sotto), ma senza aprire la finestra e senza ricreare la MainWindow: le decodifiche restano
+void MainWindow::nbmProfApplyStation ()
+{
+  m_baseCall = Radio::base_callsign (m_config.my_callsign ());
+  ui->tx1->setEnabled (elide_tx1_not_allowed () || ui->tx1->isEnabled ());
+  morse_(const_cast<char *> (m_config.my_callsign ().toLatin1().constData()),
+         const_cast<int *> (icw), &m_ncw, (FCL)m_config.my_callsign().length());
+  updateJttySentExchange ();
+  statusUpdate ();
+  nbmApplyLogFilter ();
+  on_dxGridEntry_textChanged (m_hisGrid);
+  pskSetLocal (nominalRxBand ());
+  if (!ui->dxCallEntry->text ().trimmed ().isEmpty ()) genStdMsgs (m_rpt);   // i messaggi col nominativo nuovo
+}
+
 void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settings dialog)
 {
   // IC8TEM-Claude (4/12, impostazioni e decodifiche, IC8TEM: «se apro le impostazioni sembra che il
@@ -4869,6 +4884,7 @@ void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settin
     if (m_nbmPing) m_nbmPing->applyFskEngineN (m_settings->value ("NBM/Fsk441MotoreN", false).toBool ());
     // IC8TEM-Claude (4/12, IC8TEM: «se vado nel menu impostazioni a vedere solo... perdo un passaggio»):
     // la decodifica in sospeso si annulla solo se cambia davvero qualcosa che la riguarda (vedi sotto)
+    nbmProfFollowSettings ();   // IC8TEM-Claude (12/12): il sottoprofilo attivo segue nominativo e locatore
     updateJttySentExchange ();  // the contest exchange may have changed
     applyFootswitchSettings ();
     checkMSK144ContestType();

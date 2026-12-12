@@ -1544,6 +1544,15 @@ bool Configuration::restart_audio_output () const {return m_->restart_sound_outp
 bool Configuration::restart_tci () const {return m_->restart_tci_device_;}
 auto Configuration::type_2_msg_gen () const -> Type2MsgGen {return m_->type_2_msg_gen_;}
 QString Configuration::my_callsign () const {return m_->my_callsign_;}
+void Configuration::set_my_station (QString const& call, QString const& grid)
+{
+  m_->my_callsign_ = call;
+  m_->my_grid_ = grid;
+  m_->ui_->callsign_line_edit->setText (call);
+  m_->ui_->grid_line_edit->setText (grid);
+  m_->settings_->setValue ("MyCall", call);
+  m_->settings_->setValue ("MyGrid", grid);
+}
 QFont Configuration::text_font () const {return m_->font_;}
 QFont Configuration::decoded_text_font () const {return m_->decoded_text_font_;}
 qint32 Configuration::id_interval () const {return m_->id_interval_;}
