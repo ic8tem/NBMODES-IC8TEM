@@ -197,6 +197,15 @@ namespace nbm
     QVBoxLayout * v_ {nullptr};
     QWidget * head_ {nullptr};
     QWidget * levelW_ {nullptr};
+    // IC8TEM-Claude (12/12, vista MSHV a 1024x768): pezzi del livello della riga bianca che nella riga sotto il display
+    // si stringono (setLevelCompact)
+    QLabel * levelLabel_ {nullptr};
+    QSlider * levelSlider_ {nullptr};
+    QLabel * levelVal_ {nullptr};
+    QPushButton * levelZero_ {nullptr};
+    bool levelCompact_ {false};
+    void setLevelCompact (bool on);
+    void showLevel (int db);
     QWidget * side_ {nullptr};
     QWidget * controls_ {nullptr};
     QHBoxLayout * controlsL_ {nullptr};
