@@ -25,6 +25,33 @@ Come riconoscere i pezzi nel sorgente:
 
 Cosa ha cambiato IC8TEM nella base: nome, impostazioni e registro propri, e tutte le funzioni dell'elenco al punto 6.
 
+### 1.1 Modi digitali: chi ha fatto protocollo, codice e decoder
+
+Ricerca del 12/12/2026 (IC8TEM: «attribuisci per bene i meriti agli americani, se ci sono, per LDPC, poi per le
+ottimizzazioni scrivi chi ha fatto cosa»; «produci medesime informazioni per tutti gli altri modi digitali»). Le stesse
+righe, in breve, sono nella finestra Informazioni. «Non confermato» = nessuna fonte scritta trovata.
+
+| Modo | Protocollo | Codice (FEC) | Decoder | Fonti |
+|---|---|---|---|---|
+| FT8 (2017), FT4 (2019) | Steve Franke K9AN, Bill Somerville G4WJS, Joe Taylor K1JT | LDPC(174,91) + CRC-14, progettato per FT8/FT4 | BP + OSD (preelaborazione di Wu e Hadjicostis) di WSJT-X; superldpc di IU8LMC, vedi `lib/superldpc/ORIGINE.txt` | QEX luglio/agosto 2020 |
+| JT65 (2003) | K1JT | Reed-Solomon (63,12); codificatore e decoder Berlekamp-Massey di Phil Karn KA9Q | prima Koetter-Vardy (programma chiuso `kvasd`), poi Franke-Taylor (FTRSD) di K9AN e K1JT, open source | QEX settembre/ottobre 2005 (JT65.pdf); QEX maggio/giugno 2016 (FrankeTaylor_QEX_2016.pdf); `lib/ftrsd/ftrsd2.c` |
+| JT4 (2007), WSPR (2008), JT9 (2012) | K1JT | convoluzionale K=32, r=1/2 (polinomi di Layland-Lushbaugh), portato nel radiantismo da KA9Q | Fano sequenziale di KA9Q (1994, ritocchi di K1JT); `wsprd` in gran parte di K9AN (2014-2018), con stack-bucket (Jelinek, 2015) e OSD (2018) di K9AN | «Work the World with WSJT-X, Part 2», QST novembre 2017 (date dei modi); `lib/wsprd/wsprd.c`, `lib/wsprd/fano.c`; WSPR: QST novembre 2010 (K1JT e W1BW) |
+| QRA64 (2016), Q65 (2021) | K1JT, G4WJS, K9AN e Nico Palermo IV3NWV (guida rapida di Q65) | codici QRA (Q-ary repeat-accumulate) di IV3NWV: (63,12) per QRA64, (65,15) punturato a (63,13) con CRC a 12 bit per Q65 | decoder a scambio di messaggi di IV3NWV (`lib/qra/`); sincronismo, AP e medie in Fortran di K1JT | Q65_Quick_Start.pdf; QST novembre 2017; `lib/qra/q65/q65.c` |
+| FST4, FST4W (2020) | K9AN, G4WJS, K1JT (guida rapida) | LDPC (240,101) e (240,74) + CRC-24 | BP + OSD | FST4_Quick_Start.pdf; pagina «About» di WSJT-X (K9AN: modi e codici di correzione per WSPR, MSK144, FT8, FT4, FST4/W, JTTY); progettista dei due codici non scritto esplicitamente |
+| MSK144 (2016) | K9AN e K1JT | LDPC (128,90) + CRC-13 di K9AN (versione a 77 bit); prima LDPC (128,80); LDPC (32,16) dei messaggi brevi (MSK40) di K9AN e K1JT | belief propagation (`bpdecode144.f90`, firmato K9AN 2016) | QEX luglio/agosto 2017 (MSK144_Protocol_QEX.pdf); guida di WSJT-X, `protocols.adoc` |
+| SuperFox (2024) | K1JT e K9AN (guide anche con DL3WDG) | codice polare Q-ario (127,50) su GF(128) di IV3NWV | codifica e decodifica polare in C di IV3NWV (`lib/superfox/qpc/`) | SuperFox_User_Guide.pdf, SuperFox_Performance.pdf; vedi anche il dubbio 8 qui sotto |
+| Echo | K1JT (misura delle proprie eco lunari, senza FEC) | — | medie degli spettri e correzione Doppler di K1JT; ampliato in WSJT-X 2.6 da KA1GT, DL3WDG e K1JT | QEX settembre/ottobre 2016 (LunarEchoes_QEX.pdf); Echo_Mode_in_WSJT-X_2.6.0.pdf |
+| FSK441 (2001), JT6M (2003), JTMS (2010), ISCAT (2010) | K1JT (WSJT) | senza FEC | in NBMODES: decoder di MSHV, riscritti in C++ da Hrisimir Hristov LZ2HV | QST dicembre 2001; guide di WSJT 3.0 e 4.7; archivio wsjt-devel di giugno 2010 (JTMS, ISCAT); intestazioni dei file in `mshv/HvDecoderMs/` |
+| FSK315 (2015) | ND0B (nome completo non confermato): FSK441 a 315 baud per i 10 m, annunciato da K1JT l'8/8/2015 | senza FEC | decoder FSK441 di MSHV (LZ2HV) | annuncio di K1JT riportato su g3xbm-qrp.blogspot.com (agosto 2015) |
+| MSKMS | in MSHV (attribuito a LZ2HV solo dal codice, anno non confermato) | prima versione di MSK144: LDPC (128,80) di K9AN e K1JT, con rapporti in dB del meteor scatter | `decodermsk144.cpp` di MSHV (LZ2HV) | codice MSHV; pagina SourceForge di MSHV |
+| PI4 | Bo Hansen OZ2M (Next Generation Beacons); vettore di sincronismo di Klaus DJ5HG (cognome non confermato); anno non confermato (c'era nel 2013) | convoluzionale K=32, r=1/2, lo stesso di JT4 | Fano di KA9Q; in NBMODES `decoderpi4.cpp` di MSHV (LZ2HV, «part from JT4») | rudius.net/oz2m/ngnb/pi4_.htm; presentazione NGNB IARU R1 C5 2013 |
+| FT2 (2026) | Martino Merola IU8LMC, ARI Caserta (primi QSO il 16/2/2026) | LDPC(174,91) di FT8/FT4 (K9AN, G4WJS, K1JT) | in NBMODES `decoderft2.cpp` di MSHV (LZ2HV); FT2 compatibile anche in WSJT-X Improved di DG2YCB | ft2.it; intestazione di `mshv/HvDecoderMs/decoderft2.cpp` |
+
+Indirizzi dei documenti: wsjt.sourceforge.io (JT65.pdf, FrankeTaylor_QEX_2016.pdf, Work_the_World_part2.pdf,
+WSPR_QST_Nov_2010.pdf, Q65_Quick_Start.pdf, FST4_Quick_Start.pdf, MSK144_Protocol_QEX.pdf, FT4_FT8_QEX.pdf,
+SuperFox_User_Guide.pdf, SuperFox_Performance.pdf, LunarEchoes_QEX.pdf, Echo_Mode_in_WSJT-X_2.6.0.pdf);
+wsjtx.github.io/wsjtx/about.html.
+
 ## 2. Codice preso da altri programmi (copiato o adattato)
 
 | File o cartella | Origine | Autore | Licenza | Cosa ha fatto IC8TEM |
@@ -134,6 +161,10 @@ L'elenco completo con le date è in `docs/REQUISITI-IC8TEM.md` e `docs/COMMIT-MA
 6. **Club Log**: la chiave API dell'applicazione la scrive l'operatore; Club Log assegna le chiavi per programma,
    quindi conviene che NBMODES ne abbia una sua.
 7. **Condizioni sull'uso dei nomi FT8 e FT4**: vedi il punto 9 qui sotto (MAP con «Sblocca», Caccia).
+8. **SuperFox, `lib/superfox/qpc/qpc_n127k50q128.c`** (tabelle del codice polare di Nico Palermo IV3NWV, arrivato
+   con la beta8): l'intestazione dice che il file NON è software libero, che è concesso solo per l'uso con WSJT-X e che
+   le opere derivate non possono usarlo senza il permesso scritto dell'autore. NBMODES è un'opera derivata di WSJT-X:
+   serve il permesso di IV3NWV, oppure togliere il file e la decodifica SuperFox.
 
 ## 9. Condizioni sull'uso dei nomi «FT8» e «FT4»
 

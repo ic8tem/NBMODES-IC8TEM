@@ -456,6 +456,56 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
+        <source>JT65 (2003): Joe Taylor, K1JT (QEX, September/October 2005), Reed-Solomon (63,12) code; Franke-Taylor soft-decision decoder by Steve Franke, K9AN, and K1JT (QEX, May/June 2016), built on the Berlekamp-Massey decoder of Phil Karn, KA9Q.</source>
+        <translation>JT65 (2003): Joe Taylor, K1JT (QEX, settembre/ottobre 2005), codice Reed-Solomon (63,12); decoder a decisione soft Franke-Taylor di Steve Franke, K9AN, e K1JT (QEX, maggio/giugno 2016), costruito sul decoder Berlekamp-Massey di Phil Karn, KA9Q.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>JT4 (2007), WSPR (2008) and JT9 (2012): K1JT; convolutional code K=32, r=1/2 and Fano sequential decoder of Phil Karn, KA9Q; WSPR decoder (wsprd) largely by K9AN.</source>
+        <translation>JT4 (2007), WSPR (2008) e JT9 (2012): K1JT; codice convoluzionale K=32, r=1/2 e decoder sequenziale di Fano di Phil Karn, KA9Q; decoder WSPR (wsprd) in gran parte di K9AN.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Q65 (2021, after QRA64 of 2016): K1JT, G4WJS, K9AN and Nico Palermo, IV3NWV; Q-ary repeat-accumulate (QRA) codes and their decoder by IV3NWV.</source>
+        <translation>Q65 (2021, dopo QRA64 del 2016): K1JT, G4WJS, K9AN e Nico Palermo, IV3NWV; codici Q-ary repeat-accumulate (QRA) e relativo decoder di IV3NWV.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>FST4 and FST4W (2020): K9AN, G4WJS and K1JT; LDPC (240,101) and (240,74) codes and BP+OSD decoder by K9AN.</source>
+        <translation>FST4 e FST4W (2020): K9AN, G4WJS e K1JT; codici LDPC (240,101) e (240,74) e decoder BP+OSD di K9AN.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MSK144 (2016): K9AN and K1JT (QEX, July/August 2017); LDPC (128,90) code by K9AN, LDPC (32,16) code of the short messages (MSK40) by K9AN and K1JT, belief-propagation decoder by K9AN.</source>
+        <translation>MSK144 (2016): K9AN e K1JT (QEX, luglio/agosto 2017); codice LDPC (128,90) di K9AN, codice LDPC (32,16) dei messaggi brevi (MSK40) di K9AN e K1JT, decoder a belief propagation di K9AN.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>SuperFox (2024): K1JT and K9AN; Q-ary polar code (127,50) and its decoder by Nico Palermo, IV3NWV.</source>
+        <translation>SuperFox (2024): K1JT e K9AN; codice polare Q-ario (127,50) e relativo decoder di Nico Palermo, IV3NWV.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Echo (measurement of your own lunar echoes): K1JT (QEX, September/October 2016); extended in WSJT-X 2.6 by KA1GT, DL3WDG and K1JT.</source>
+        <translation>Echo (misura delle proprie eco lunari): K1JT (QEX, settembre/ottobre 2016); ampliato in WSJT-X 2.6 da KA1GT, DL3WDG e K1JT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Meteor scatter: FSK441 (2001), JT6M (2003), JTMS and ISCAT (2010) by K1JT (WSJT), without FEC; FSK315 (2015), FSK441 at 315 baud for 10 m, by ND0B; MSKMS: first version of MSK144 (LDPC (128,80) code of K9AN and K1JT) with meteor-scatter reports in dB, from MSHV. Decoders of these modes rewritten in C++ by Hrisimir Hristov, LZ2HV (MSHV).</source>
+        <translation>Meteor scatter: FSK441 (2001), JT6M (2003), JTMS e ISCAT (2010) di K1JT (WSJT), senza FEC; FSK315 (2015), FSK441 a 315 baud per i 10 m, di ND0B; MSKMS: prima versione di MSK144 (codice LDPC (128,80) di K9AN e K1JT) con i rapporti in dB del meteor scatter, da MSHV. Decoder di questi modi riscritti in C++ da Hrisimir Hristov, LZ2HV (MSHV).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>PI4 (beacons): Bo Hansen, OZ2M (Next Generation Beacons), sync vector by Klaus, DJ5HG; convolutional code of JT4 with the Fano decoder of KA9Q; decoder rewritten in C++ by LZ2HV (MSHV).</source>
+        <translation>PI4 (radiofari): Bo Hansen, OZ2M (Next Generation Beacons), vettore di sincronismo di Klaus, DJ5HG; codice convoluzionale di JT4 con il decoder di Fano di KA9Q; decoder riscritto in C++ da LZ2HV (MSHV).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>FT2 (2026): Martino Merola, IU8LMC (ARI Caserta), with the LDPC(174,91) code of FT8/FT4; decoder rewritten in C++ by LZ2HV (MSHV).</source>
+        <translation>FT2 (2026): Martino Merola, IU8LMC (ARI Caserta), con il codice LDPC(174,91) di FT8/FT4; decoder riscritto in C++ da LZ2HV (MSHV).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
         <source>Code and ideas from other programs, with their authors and licences</source>
         <translation>Codice e idee presi da altri programmi, con i loro autori e licenze</translation>
     </message>
