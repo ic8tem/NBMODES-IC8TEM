@@ -69,12 +69,25 @@ namespace
   }
 }
 
-bool MainWindow::nbmProfBusy () const
+QString MainWindow::nbmProfBusyReason () const
 {
-  // anche un QSO in corso, la finestra Log QSO aperta o QSO da registrare in coda: l'ADIF avrebbe il nominativo nuovo
-  return m_transmitting || m_auto || m_tune || !m_nbmMaQueue.isEmpty () || !m_nbmMaSlots.isEmpty ()
-    || (m_QSOProgress != CALLING && !m_hisCall.isEmpty ())
-    || (m_logDlg && m_logDlg->isVisible ()) || m_openLogQso || !m_pendingLogQsos.empty ();
+  // una frase per ogni causa: «ferma la trasmissione» non basta a chi ha un QSO lasciato a meta' o il Log QSO aperto.
+  // La coda della Multi Answer a TX spenta non conta (Abilita TX spento: niente puo' partire)
+  if (m_transmitting) return tr ("Stop transmitting before changing profile");
+  if (m_auto || m_tune) return tr ("Turn off Enable Tx and Tune before changing profile");
+  if (m_QSOProgress != CALLING && !m_hisCall.isEmpty ())
+    return tr ("A QSO is in progress: finish it or clear the DX call before changing profile");
+  if (m_logDlg && m_logDlg->isVisible ()) return tr ("Close the Log QSO window before changing profile");
+  if (m_openLogQso || !m_pendingLogQsos.empty ()) return tr ("Log the finished QSO before changing profile");
+  return {};
+}
+
+bool MainWindow::nbmProfRefuse ()
+{
+  auto const why = nbmProfBusyReason ();
+  if (why.isEmpty ()) return false;
+  QMessageBox::warning (this, tr ("Profiles"), why);   // la barra di stato e' nascosta in quasi tutte le viste
+  return true;
 }
 
 void MainWindow::nbmProfSwitch (int index)
@@ -82,9 +95,8 @@ void MainWindow::nbmProfSwitch (int index)
   auto list = loadList (m_settings);
   if (index < 0 || index >= list.size ()) return;
   if (index == loadActive (m_settings, list.size ())) {nbmProfRebuild (); return;}
-  if (nbmProfBusy ())
+  if (nbmProfRefuse ())
     {
-      showStatusMessage (tr ("Stop transmitting before changing profile"));
       nbmProfRebuild ();
       return;
     }
@@ -101,16 +113,12 @@ void MainWindow::nbmProfEdit (int index)
 {
   auto list = loadList (m_settings);
   Profile p = index >= 0 && index < list.size () ? list[index] : Profile {};
-  if (index >= 0 && index == loadActive (m_settings, list.size ()) && nbmProfBusy ())
-    {
-      showStatusMessage (tr ("Stop transmitting before changing profile"));   // il profilo in uso non si tocca in aria
-      return;
-    }
+  if (index >= 0 && index == loadActive (m_settings, list.size ()) && nbmProfRefuse ()) return;   // il profilo in uso non si tocca in aria
   if (!askProfile (this, p, list, index)) return;
   int active = loadActive (m_settings, list.size ());
-  if (index >= 0 && index == active && nbmProfBusy ())   // il dialogo e' modale: lo stato puo' essere cambiato
+  if (index >= 0 && index == active && !nbmProfBusyReason ().isEmpty ())   // il dialogo e' modale: lo stato puo' essere cambiato
     {
-      showStatusMessage (tr ("Stop transmitting before changing profile"));
+      QMessageBox::warning (this, tr ("Profiles"), nbmProfBusyReason () + QLatin1Char ('\n') + tr ("Your changes were not saved."));
       return;
     }
   if (index < 0) list << p; else list[index] = p;
@@ -130,11 +138,7 @@ void MainWindow::nbmProfRemove (int index)
   if (QMessageBox::question (this, tr ("Delete profile"), tr ("Delete profile %1?").arg (list[index].name))
       != QMessageBox::Yes) return;
   int const active = loadActive (m_settings, list.size ());
-  if (nbmProfBusy () && index == active)
-    {
-      showStatusMessage (tr ("Stop transmitting before changing profile"));
-      return;
-    }
+  if (index == active && nbmProfRefuse ()) return;
   list.removeAt (index);
   int next = active;
   if (index == active)
@@ -232,6 +236,7 @@ void MainWindow::nbmProfRebuild ()
 void MainWindow::nbmProfSetup ()
 {
   if (m_nbmProfRow || m_nbmProfCombo) return;
+  m_nbmProfGuardCall = m_config.my_callsign ().trimmed ().toUpper ();
   // primo avvio: un profilo solo, col nominativo e il locatore di adesso
   if (loadList (m_settings).isEmpty ())
     {

@@ -184,6 +184,7 @@ QsoLogData MainWindow::captureLogQso ()
     auto const now = QDateTime::currentDateTimeUtc ();
     m_dateTimeQSOOn = now.addSecs (-(m_ntx - 2) * int (m_TRperiod)
       - int (std::fmod (double (now.time ().second ()), m_TRperiod)));
+    m_nbmQsoMyCall = m_config.my_callsign (); m_nbmQsoMyGrid = m_config.my_grid ();   // sottoprofili
   }
   auto grid = m_hisGrid == "...." ? QString {} : m_hisGrid;
   if (m_config.ZZ00 () && m_hisGrid.isEmpty () && m_specOp != SpecOp::NONE
@@ -241,8 +242,10 @@ QsoLogData MainWindow::captureLogQso ()
   data.xSent = m_xSent;
   data.xRcvd = m_xRcvd;
   data.specOp = m_specOp;
-  data.myCall = m_config.my_callsign ();
-  data.myGrid = m_config.my_grid ();
+  // sottoprofili: registrazione a mano dopo un cambio di profilo = nominativo e locatore di quando il QSO e' cominciato
+  bool const sameQso = !m_nbmQsoMyCall.isEmpty () && m_dateTimeQSOOn.isValid ();
+  data.myCall = sameQso ? m_nbmQsoMyCall : m_config.my_callsign ();
+  data.myGrid = sameQso ? m_nbmQsoMyGrid : m_config.my_grid ();
   data.operatorCall = m_config.opCall ();
   data.contestName = m_config.Contest_Name ();
   data.individualContestName = m_config.Individual_Contest_Name ();

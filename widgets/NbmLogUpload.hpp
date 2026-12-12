@@ -63,6 +63,7 @@ namespace nbm
     QString url (Service s, bool batch) const;
     qint64 now () const {return clock_.elapsed ();}
     void pump ();
+    QString callOf (QString const& record) const;
     void sendOne (Service s, Creds const& c);
     void sendBatch (Service s, Creds const& c, int count);
     void finish (Service s, int count, uploadpolicy::Outcome o, int http, QString const& body, bool batch,

@@ -1890,6 +1890,9 @@ private:
   // unica sempre»): i sottoprofili (nome, nominativo, locatore) stanno nel .ini, in NBM/SubProfiles. Cambiare
   // profilo cambia solo nominativo e locatore, senza ricreare la finestra (widgets/mainwindow_profili.cpp)
   QPointer<QWidget> m_nbmProfRow;
+  QString m_nbmProfGuardCall;            // nominativo a cui appartengono le guardie dei doppioni in uso
+  QHash<QString, QPair<QHash<QString, qint64>, QHash<QString, qint64>>> m_nbmProfGuards;   // guardie degli altri nominativi
+  QString m_nbmQsoMyCall, m_nbmQsoMyGrid;   // nominativo e locatore all'inizio dell'ultimo QSO (registrazione a mano dopo un cambio)
   QPointer<QComboBox> m_nbmProfCombo;
   QPointer<QWidget> m_nbmProfSmallRow;
   void nbmProfSetup ();
@@ -1898,7 +1901,8 @@ private:
   void nbmProfSwitch (int index);
   void nbmProfEdit (int index);          // -1 = nuovo
   void nbmProfRemove (int index);
-  bool nbmProfBusy () const;             // TX, Abilita TX, Tune, QSO o Multi Answer in corso: niente cambio
+  QString nbmProfBusyReason () const;    // vuoto = si puo' cambiare; se no la causa vera, gia' tradotta
+  bool nbmProfRefuse ();                 // se occupato: avviso visibile con la causa, true
   void nbmProfApplyStation ();           // dopo un cambio di nominativo o locatore
   void nbmProfFollowSettings ();         // dalle Impostazioni: il profilo attivo segue il nuovo nominativo
   bool nbmProfSmallView () const;
