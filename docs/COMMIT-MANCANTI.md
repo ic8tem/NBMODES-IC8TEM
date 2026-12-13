@@ -15,7 +15,7 @@ Testo completo in fondo a `docs/REQUISITI-IC8TEM.md`.
 - **411**: blocco della frequenza TX nelle viste JTDX e compatta
 - **412**: finestra Telnet col testo
 - **413**: display MS, una riga in meno sopra le decodifiche e via il riquadro del modo
-- **414**: ricerca dei quadrati in MSK144 nella vista MSHV
+- **414**: «Ricerca» non trova il locatore di molti nominativi: si ferma a 999.999 righe di CALL3 (PRIORITÀ 1)
 - **415**: tutte le funzioni devono andare in ogni vista
 - **416**: locatore nella lista utenti della chat KST
 - **417**: il profilo del nominativo porta anche cluster e chat
