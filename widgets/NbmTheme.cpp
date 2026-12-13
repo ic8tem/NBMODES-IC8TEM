@@ -129,6 +129,7 @@ QPushButton[nbmBig="true"] { min-height: 24px; padding: 3px 8px; border-radius: 
 QToolButton#nbmTuneMenu { min-height: 24px; min-width: 12px; padding: 3px 6px 3px 3px; border-radius: 5px; border: 1px solid @pillborder@; border-bottom: 1px solid @muted@; background: @pill@; }
 QToolButton#nbmTuneMenu::menu-indicator { image: url(:/nbm/style/@chev@.png); subcontrol-position: center center; width: 10px; height: 10px; }
 QPushButton#txb1, QPushButton#txb2, QPushButton#txb3, QPushButton#txb4, QPushButton#txb5, QPushButton#txb6 { min-height: 0; padding: 2px 6px; }
+QMainWindow QWidget#nbmJtdxTop QPushButton, QMainWindow QWidget#nbmJtdxFilters QPushButton { min-height: 20px; padding: 3px 9px; }
 QWidget#nbmPanelHead { background-color: @head@; border: 1px solid @border@; border-bottom: 0; border-top-left-radius: 8px; border-top-right-radius: 8px; }
 QWidget#nbmPanelHead QLabel { background: transparent; }
 QLabel#nbmPanelTitle { color: @fore2@; font-weight: 600; }
@@ -273,6 +274,7 @@ QMainWindow QPushButton[nbmBig="true"][nbmTight="true"], QMainWindow QPushButton
 QMainWindow QLineEdit, QDialog QLineEdit, QMainWindow QComboBox, QDialog QComboBox, QMainWindow QAbstractSpinBox, QDialog QAbstractSpinBox { min-height: 0px; max-height: 18px; padding-top: 0px; padding-bottom: 0px; font-size: 8pt; }
 QMainWindow QCheckBox, QDialog QCheckBox, QMainWindow QRadioButton, QDialog QRadioButton { min-height: 0px; font-size: 8pt; }
 QWidget#nbmHeader QPushButton { padding: 1px 8px; max-height: 19px; }
+QMainWindow QWidget#nbmJtdxTop QPushButton, QMainWindow QWidget#nbmJtdxFilters QPushButton { min-height: 0px; max-height: 17px; padding: 0px 7px; }
 )QSS";
   // IC8TEM-Claude (6/12, compilazione 1.4.0): isSmallScreen e setScreenSizeMode stanno in widgets/NbmScreen.cpp,
   // dentro libwsjt_qt: le usa anche Configuration.cpp, e test_astro (che linka solo libwsjt_qt) non trovava il simbolo
