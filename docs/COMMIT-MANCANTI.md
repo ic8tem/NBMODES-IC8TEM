@@ -14,7 +14,7 @@ Testo completo in fondo a `docs/REQUISITI-IC8TEM.md`.
 - **410**: vista compatta, riquadro «Comandi» al posto della Multi Answer spenta
 - **411**: blocco della frequenza TX nelle viste JTDX e compatta
 - **412**: finestra Telnet col testo
-- **413**: vista MSHV, una riga in meno sopra le decodifiche
+- **413**: display MS, una riga in meno sopra le decodifiche e via il riquadro del modo
 
 ## Voce 405 (13/12): divisore bloccato nella vista JTDX (IK3BNO), DA FARE, al «vai» di IC8TEM (non compilare prima)
 
