@@ -4,11 +4,13 @@
 
 Aggiunto ai ringraziamenti del README il 13/12; in `widgets/about.cpp` («Tester:») va messo nella prossima versione (il programma 1.10.0 era già compilato e provato).
 
-## Voce 405 (13/12): divisore bloccato nella vista JTDX (IK3BNO), compilare da mercoledì 16/12
+## Voce 405 (13/12): divisore bloccato nella vista JTDX (IK3BNO), DA FARE, al «vai» di IC8TEM (non compilare prima)
 
-IC8TEM: «ik3bno non riesce a spostare la linea di divisione tra le finestre in vista jtdx». Immagine e registro arrivano nella sessione della voce 405; causa ancora da trovare.
-- Il divisore deve potersi trascinare e la posizione deve restare dopo ridimensionamento, cambio di vista e riavvio, senza tagliare i pulsanti.
-- Guardare insieme il punto 11 del revisore (passando da JTDX a classica il divisore resta dov'era).
+IC8TEM: «ik3bno non riesce a spostare la linea di divisione tra le finestre in vista jtdx». Difetto della 1.10.0, causa trovata leggendo `widgets/mainwindow_nbmlayout.cpp`.
+- **Causa**: `fitBand` (dentro `mk.jtdxSyncs`, ogni 500 ms) e `nbmFitMainArrangement` (ramo `jtdxView`) rimettono sempre la larghezza di `nbmJtdxBandWidth`; in vista JTDX `splitterMoved` non salva la larghezza trascinata; `setMaximumWidth` ferma la corsa a 60 caratteri.
+- **Soluzione**: salvare una quota propria della vista JTDX (chiave separata da quella della vista normale) e usarla in `nbmJtdxBandWidth`, fra il minimo del pannello e quanto lascia la colonna destra; niente riallineamento col tasto del mouse giù; via il massimo di 60 caratteri quando c'è una scelta; doppio clic sulla maniglia = larghezza automatica (da valutare).
+- Punto 11 del revisore (da JTDX a classica il divisore resta dov'era): causa diversa, il ripristino di `mk.jtdxSplit`. Provarlo insieme.
+- La posizione deve restare dopo ridimensionamento, cambio di vista e riavvio, senza tagliare i pulsanti.
 - IK3BNO va aggiunto ai tester in `widgets/about.cpp` e nel README.
 
 ## Voce 404 (13/12): frequenza RX esatta e frequenza TX visibile nel log, da mercoledì 16/12
