@@ -20,8 +20,8 @@ Testo completo in fondo a `docs/REQUISITI-IC8TEM.md`.
 - **416**: locatore nella lista utenti della chat KST
 - **417**: il profilo del nominativo porta anche cluster e chat
 - **418**: nei modi meteor scatter i QSO persi vanno a log da soli
-- **419**: volume RX, volume TX e blocco della frequenza TX sempre visibili in ogni vista (PRIORITÀ 1)
-- **420**: vista JTDX, mancano distanza e azimut del DX
+- **419**: volume RX, volume TX e blocco della frequenza TX sempre visibili in ogni vista (PRIORITÀ 1), bozzetto APPROVATO alla lettera (`docs/bozzetti/voce-419-420-comandi-vitali.html`)
+- **420**: vista JTDX, mancano distanza e azimut del DX, stesso bozzetto APPROVATO
 
 ## Voce 405 (13/12): divisore bloccato nella vista JTDX (IK3BNO), DA FARE, al «vai» di IC8TEM (non compilare prima)
 
