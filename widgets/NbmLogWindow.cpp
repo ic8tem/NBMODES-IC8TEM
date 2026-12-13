@@ -23,6 +23,7 @@
 #include <QInputDialog>
 #include <QLabel>
 #include <QLineEdit>
+#include <QLockFile>
 #include <QMenu>
 #include <QMessageBox>
 #include <QPushButton>
@@ -203,12 +204,16 @@ namespace nbm
 
   void LogWindow::reload ()
   {
+    QFileInfo const info {path_};   // prima della lettura: un QSO che arriva intanto si vede al salvataggio
+    loadedSize_ = info.exists () ? info.size () : -1;
+    loadedTime_ = info.lastModified ();
     QFile f {path_};
     QString text;
     if (f.open (QIODevice::ReadOnly)) text = QString::fromUtf8 (f.readAll ());
     auto const b = nbm::logbook::parse (text);
     header_ = b.header;
     records_ = b.records;
+    loaded_ = records_;
     fill ();
   }
 
@@ -273,23 +278,63 @@ namespace nbm
 
   bool LogWindow::save (QString const& why)
   {
+    // qualunque cosa vada storta il log resta com'e' e la tabella torna quella del file (revisione: dopo una scrittura
+    // non riuscita gli indici della selezione erano vecchi e un secondo «Elimina» toglieva altri QSO)
+    auto failed = [this] (QString const& text) {
+        reload ();
+        QMessageBox::warning (this, windowTitle (), text);
+        return false;
+      };
+    // lo stesso blocco di WorkedBefore::add: nessuno accoda un QSO mentre si riscrive il file
+    QLockFile lock {path_ + QStringLiteral (".lock")};
+    lock.setStaleLockTime (30000);
+    if (!lock.tryLock (3000)) return failed (tr ("The log is in use by another program: nothing has been changed, try again."));
+    QFileInfo const now {path_};
+    if (now.exists () && (now.size () != loadedSize_ || now.lastModified () != loadedTime_))
+      {
+        QFile f {path_};
+        if (!f.open (QIODevice::ReadOnly)) return failed (f.errorString ());
+        auto const disk = nbm::logbook::parse (QString::fromUtf8 (f.readAll ()));
+        int const before = records_.size ();
+        records_ = nbm::logbook::rebase (loaded_, records_, disk.records);
+        if (!disk.header.isEmpty ()) header_ = disk.header;
+        LOG_INFO ("Log: il file e' cambiato a finestra aperta (" << loaded_.size () << " -> " << disk.records.size ()
+                  << " QSO): modifica riportata sul file di adesso, " << before << " -> " << records_.size ());
+        loaded_ = disk.records;
+      }
     // copia del log prima di ogni scrittura (come MSHV: «Create Log Backup»)
-    auto const copy = path_ + QStringLiteral (".prima-di-modifica");
-    QFile::remove (copy);
-    QFile::copy (path_, copy);
+    // IC8TEM-Claude (13/12, log 05:20:48 e 05:21:13: doppi tolti, poi 55973 QSO eliminati e log completo reimportato):
+    // la copia era una sola e ogni modifica cancellava la precedente; nel log reimportato mancavano 434 QSO, salvi solo
+    // perche' dopo non c'erano state altre modifiche. Ora ogni copia ha la data e ne restano 5; quelle fatte prima di
+    // togliere almeno 10 QSO stanno a parte (altre 5), cosi' le correzioni di tutti i giorni non le buttano via. Se la
+    // copia non riesce (disco pieno) il log non si tocca
+    QString copyName = QStringLiteral ("nessuna, il log era vuoto");
+    if (QFileInfo {path_}.size () > 0)
+      {
+        auto const prefix = path_ + (loaded_.size () - records_.size () >= 10 ? QStringLiteral (".prima-di-eliminare-")
+                                                                              : QStringLiteral (".prima-di-modifica-"));
+        auto const copy = prefix + QDateTime::currentDateTimeUtc ().toString (QStringLiteral ("yyyyMMdd-HHmmss-zzz"));
+        copyName = QFileInfo {copy}.fileName ();
+        if (!QFile::copy (path_, copy))
+          {
+            LOG_WARN ("Log: copia " << copyName.toStdString () << " non riuscita, il log resta com'era");
+            QFile::remove (copy);   // un pezzo di copia non serve
+            return failed (tr ("The safety copy of the log could not be written (disk full?): the log has not been changed."));
+          }
+        auto const old = QFileInfo {path_}.absoluteDir ().entryInfoList ({QFileInfo {prefix}.fileName () + QLatin1Char ('*')},
+                                                                       QDir::Files, QDir::Name | QDir::Reversed);
+        for (int i = 5; i < old.size (); ++i)
+          if (old[i].fileName () != copyName) QFile::remove (old[i].absoluteFilePath ());   // mai quella appena fatta (orologio indietro)
+      }
     QSaveFile out {path_};
-    if (!out.open (QIODevice::WriteOnly | QIODevice::Text))
-      {
-        QMessageBox::warning (this, windowTitle (), out.errorString ());
-        return false;
-      }
-    out.write (nbm::logbook::serialize ({header_, records_}).toUtf8 ());
-    if (!out.commit ())
-      {
-        QMessageBox::warning (this, windowTitle (), out.errorString ());
-        return false;
-      }
-    LOG_INFO ("Log: " << why.toStdString () << " (" << records_.size () << " QSO; copia in " << QFileInfo {copy}.fileName ().toStdString () << ")");
+    if (!out.open (QIODevice::WriteOnly | QIODevice::Text)) return failed (out.errorString ());
+    if (out.write (nbm::logbook::serialize ({header_, records_}).toUtf8 ()) < 0 || !out.commit ()) return failed (out.errorString ());
+    LOG_INFO ("Log: " << why.toStdString () << " (" << records_.size () << " QSO; copia: " << copyName.toStdString () << ")");
+    loaded_ = records_;
+    QFileInfo const written {path_};
+    loadedSize_ = written.size ();
+    loadedTime_ = written.lastModified ();
+    lock.unlock ();
     fill ();
     if (hooks_.logChanged) hooks_.logChanged ();
     return true;
@@ -589,6 +634,7 @@ namespace nbm
         auto const copy = path_ + QDateTime::currentDateTimeUtc ().toString (QStringLiteral ("'.vecchio-'yyyyMMdd-HHmmss"));
         if (!QFile::copy (path_, copy)) {QMessageBox::warning (this, windowTitle (), tr ("Could not copy the old log: nothing changed.")); return;}
       }
+    reload ();   // il log nuovo e' vuoto davvero, anche dei QSO fatti a finestra aperta (stanno nella copia)
     records_.clear ();
     save (QStringLiteral ("log nuovo (il vecchio resta come copia)"));
   }

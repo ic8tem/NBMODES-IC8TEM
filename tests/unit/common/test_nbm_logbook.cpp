@@ -23,6 +23,16 @@ private Q_SLOTS:
     auto const again = parse (serialize (b));
     QCOMPARE (again.records, b.records);
   }
+  // 13/12: finestra Log aperta mentre si opera: la modifica va sul file di adesso, i QSO nuovi restano
+  void rebaseOnDisk ()
+  {
+    QStringList const loaded {"A", "B", "B", "C"};
+    QCOMPARE (rebase (loaded, {"A", "B", "C"}, {"A", "B", "B", "C", "N1", "N2"}), (QStringList {"A", "B", "C", "N1", "N2"}));   // un doppio tolto
+    QCOMPARE (rebase (loaded, {}, {"A", "B", "B", "C", "N1"}), (QStringList {"N1"}));                    // tutti tolti: resta quello nuovo
+    QCOMPARE (rebase (loaded, {"A", "B2", "B", "C"}, loaded), (QStringList {"A", "B2", "B", "C"}));     // file uguale: solo la modifica
+    QCOMPARE (rebase (loaded, loaded, {"A", "C"}), (QStringList {"A", "C"}));                            // tolti da un'altra istanza
+    QCOMPARE (rebase (loaded, {"A", "B", "B", "C", "M"}, {"A", "B", "B", "C", "A"}), (QStringList {"A", "B", "B", "C", "M", "A"}));
+  }
   void fields ()
   {
     auto r = QStringLiteral ("<CALL:5>I0ABC <MODE:3>FT8");

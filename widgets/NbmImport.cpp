@@ -4,6 +4,7 @@
 #include <QDateTime>
 #include <QDir>
 #include <QFile>
+#include <QLockFile>
 #include <QRegularExpression>
 #include <QSet>
 #include <QHash>
@@ -259,6 +260,10 @@ nbm::ImportResult nbm::importQsos (ImportKind kind, QString const& sourcePath, Q
       return r;
     }
 
+  // 13/12 (revisione): lo stesso blocco di WorkedBefore::add, dalla lettura dei doppioni alla scrittura
+  QLockFile lock {nbmLogPath + QStringLiteral (".lock")};
+  lock.setStaleLockTime (30000);
+  if (!lock.tryLock (3000)) LOG_WARN ("Importazione QSO: log occupato da un'altra istanza, si prosegue");
   // IC8TEM-Claude (7/12): si somma al log che c'e', senza i QSO gia' presenti ne' quelli ripetuti nella sorgente
   {
     QSet<QString> seen;
@@ -266,6 +271,7 @@ nbm::ImportResult nbm::importQsos (ImportKind kind, QString const& sourcePath, Q
     if (old.open (QIODevice::ReadOnly))
       {
         auto const text = QString::fromUtf8 (old.readAll ());
+        old.close ();
         int pos = qMax (0, text.indexOf ("<EOH>", 0, Qt::CaseInsensitive));
         while (true)
           {
@@ -275,6 +281,11 @@ nbm::ImportResult nbm::importQsos (ImportKind kind, QString const& sourcePath, Q
             if (!k.isEmpty ()) seen.insert (k);
             pos = end + 5;
           }
+      }
+    else if (old.exists ())   // senza leggerlo non si sa che cosa c'e' gia': niente doppioni a migliaia
+      {
+        r.error = old.errorString ();
+        return r;
       }
     QStringList fresh;
     for (auto const& rec : records)
@@ -288,17 +299,31 @@ nbm::ImportResult nbm::importQsos (ImportKind kind, QString const& sourcePath, Q
   }
 
   // aggiunta in coda al log di NBMODES (che si crea con l'intestazione se non c'e')
+  // IC8TEM-Claude (13/12, revisione): una scrittura sola e controllata; se non riesce (disco pieno) il log torna com'era.
+  // Prima diceva «aggiunti N» anche a disco pieno e lasciava un QSO a meta', che si fondeva col successivo fatto in aria
   QFile out {nbmLogPath};
   bool const fresh = !out.exists () || out.size () == 0;
-  if (!out.open (QIODevice::WriteOnly | QIODevice::Append | QIODevice::Text))
+  if (!out.open (QIODevice::WriteOnly | QIODevice::Append))
     {
       r.error = out.errorString ();
       return r;
     }
-  QTextStream ts {&out};
-  ts.setCodec ("UTF-8");
-  if (fresh) ts << "NBMODES-IC8TEM ADIF Export\n<ADIF_VER:5>3.1.4\n<PROGRAMID:14>NBMODES-IC8TEM\n<EOH>\n";
-  for (auto const& rec : records) ts << rec << '\n';
+  qint64 const sizeBefore = out.size ();
+  QByteArray bytes;
+  if (fresh) bytes += "NBMODES-IC8TEM ADIF Export\n<ADIF_VER:5>3.1.4\n<PROGRAMID:14>NBMODES-IC8TEM\n<EOH>\n";
+  for (auto const& rec : records) {bytes += rec.toUtf8 (); bytes += '\n';}
+#ifdef Q_OS_WIN
+  bytes.replace ("\r\n", "\n");
+  bytes.replace ("\n", "\r\n");
+#endif
+  if (out.write (bytes) != bytes.size () || !out.flush ())
+    {
+      r.error = out.errorString ();
+      out.resize (sizeBefore);
+      LOG_ERROR ("Importazione QSO non riuscita, il log torna com'era: " << r.error.toStdString ());
+      return r;
+    }
+  out.close ();
   r.written = records.size ();
   LOG_INFO ("Importazione QSO: " << r.written << " scritti, " << r.duplicates << " gia' nel log, " << r.skipped << " saltati, letti " << r.read
             << " da " << r.source.toStdString ());

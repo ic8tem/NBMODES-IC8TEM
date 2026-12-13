@@ -30611,6 +30611,16 @@ In rosso se non è una data valida: in quel caso non si filtra niente</translati
         <source>This is the log file itself: choose another file name.</source>
         <translation>Questo è il file del log: scegli un altro nome.</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>The log is in use by another program: nothing has been changed, try again.</source>
+        <translation>Il log è in uso da un altro programma: non è stato cambiato niente, riprova.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>The safety copy of the log could not be written (disk full?): the log has not been changed.</source>
+        <translation>La copia di sicurezza del log non è riuscita (disco pieno?): il log non è stato cambiato.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>

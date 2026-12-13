@@ -1007,6 +1007,13 @@ target_include_directories (test_nbm_logbook PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_logbook Qt5::Test)
 add_test (NAME test_nbm_logbook COMMAND test_nbm_logbook)
 set_tests_properties (test_nbm_logbook PROPERTIES TIMEOUT 30)
+# IC8TEM-Claude (13/12): la finestra Log vera su un log finto (QSO fatti a finestra aperta, copie, scritture non riuscite)
+add_executable (test_nbm_log_window test_nbm_log_window.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmLogWindow.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmImport.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmAircraft.cpp)
+target_include_directories (test_nbm_log_window PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_log_window wsjt_qt wsjt_cxx wsjt_fort_common Qt5::Sql Qt5::Widgets Qt5::Test Boost::log_setup)
+add_test (NAME test_nbm_log_window COMMAND test_nbm_log_window)
+set_tests_properties (test_nbm_log_window PROPERTIES ENVIRONMENT "${_nbm_jtdx_env}" TIMEOUT 120)
 
 # IC8TEM-Claude (9/12, voce 66): Info nominativo, parte pura su log e XML QRZ finti
 # IC8TEM-Claude (11/12, voce 171): anche QRZ.com/HamQTH con un QNetworkAccessManager FINTO (nessuna rete)

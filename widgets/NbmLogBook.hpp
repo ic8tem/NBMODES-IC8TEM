@@ -91,6 +91,32 @@ namespace nbm
       return out;
     }
 
+    // IC8TEM-Claude (13/12, revisione): la finestra Log resta aperta mentre si opera. Le modifiche fatte sull'elenco letto
+    // all'apertura si portano sul file com'e' ORA: si aggiungono i QSO arrivati dopo (dal programma o da un'altra
+    // istanza) e si tolgono quelli tolti da altri. Prima il file si riscriveva con l'elenco vecchio e i QSO fatti
+    // in aria nel frattempo sparivano. loaded = elenco all'apertura, edited = lo stesso dopo la modifica
+    inline QStringList rebase (QStringList const& loaded, QStringList const& edited, QStringList const& disk)
+    {
+      QHash<QString, int> n;
+      for (auto const& r : disk) ++n[r];
+      for (auto const& r : loaded) --n[r];
+      QHash<QString, int> gone;
+      for (auto it = n.constBegin (); it != n.constEnd (); ++it) if (it.value () < 0) gone.insert (it.key (), -it.value ());
+      QStringList out;
+      for (auto const& r : edited)
+        {
+          auto g = gone.find (r);
+          if (g != gone.end () && g.value () > 0) {--g.value (); continue;}
+          out << r;
+        }
+      for (auto const& r : disk)
+        {
+          auto a = n.find (r);
+          if (a != n.end () && a.value () > 0) {--a.value (); out << r;}
+        }
+      return out;
+    }
+
     // inizio del QSO in minuti (per ordinare e per i doppioni); -1 se la data non c'e'
     inline qint64 startMinutes (QString const& rec, int * day = nullptr)
     {

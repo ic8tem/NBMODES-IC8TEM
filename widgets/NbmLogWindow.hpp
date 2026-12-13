@@ -6,6 +6,7 @@
 #ifndef NBM_LOG_WINDOW_HPP
 #define NBM_LOG_WINDOW_HPP
 
+#include <QDateTime>
 #include <QDialog>
 #include <QStringList>
 #include <functional>
@@ -33,6 +34,7 @@ namespace nbm
     };
     LogWindow (QString const& adifPath, QSettings * settings, Hooks hooks, QWidget * parent = nullptr);
     void reload ();
+    QString path () const {return path_;}
 
   private:
     void fill ();
@@ -54,6 +56,9 @@ namespace nbm
     Hooks hooks_;
     QString header_;
     QStringList records_;
+    QStringList loaded_;      // com'erano sul disco all'ultima lettura (nbm::logbook::rebase)
+    qint64 loadedSize_ {-1};
+    QDateTime loadedTime_;
     QTableWidget * table_;
     QLineEdit * find_;
     QCheckBox * fictOn_;
