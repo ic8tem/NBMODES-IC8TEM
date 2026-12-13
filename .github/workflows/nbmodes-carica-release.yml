@@ -1,5 +1,5 @@
-# NBMODES-IC8TEM - una tantum (13/12, IC8TEM: «non voglio più essere elencata la versione di collaudo, ma solo le due
-# releases ufficiali»). Passo 1: elenca le release e salva le note delle bozze, cifrate, prima di toglierle. Non cancella.
+# NBMODES-IC8TEM - una tantum (13/12, IC8TEM: «Sì, cancellale»). Passo 2: toglie solo le 12 release elencate, per numero,
+# controllando prima che etichetta e stato siano quelli attesi. I tag restano.
 name: NBMODES-IC8TEM pulizia release
 on:
   push:
@@ -7,20 +7,30 @@ on:
 permissions:
   contents: write
 jobs:
-  copia:
+  togli:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
       - env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[]' | jq -s '[.[] | {id, tag_name, name, draft, created_at, published_at, body, assets: [.assets[] | {name, size, digest}]}]' > elenco.json
-          jq length elenco.json
-          openssl cms -encrypt -binary -aes256 -outform DER -in elenco.json -out .github/copia-note.cms .github/copia-cert.pem
-          rm elenco.json
-          git config user.name "github-actions[bot]"
-          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
-          git add .github/copia-note.cms
-          git commit -m "Copia cifrata delle note delle release di collaudo"
-          git push origin HEAD:carica-release
+          while read -r id tag bozza; do
+            [ -n "$id" ] || continue
+            ora=$(gh api "repos/$GITHUB_REPOSITORY/releases/$id" -q '"\(.tag_name) \(.draft)"' < /dev/null)
+            [ "$ora" = "$tag $bozza" ] || { echo "::error::$id: trovato $ora, atteso $tag $bozza"; exit 1; }
+            gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/$id" < /dev/null
+            echo "tolta $tag ($id)"
+          done <<'ELENCO'
+          473537707 v1.4.2 true
+          473145824 v1.4.1 true
+          472358083 v1.4.0 true
+          468282470 v1.3.0 true
+          467833944 v1.2.1 true
+          467310982 v1.2.0 true
+          466303464 v1.1.1 true
+          466102724 v1.1.0 true
+          466075019 v1.0.7 true
+          466053855 v1.0.6 true
+          476948066 v1.7.2 false
+          476821468 v1.7.1 false
+          ELENCO
