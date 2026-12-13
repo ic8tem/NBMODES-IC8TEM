@@ -1,5 +1,9 @@
 # NBMODES-IC8TEM – commit mancanti
 
+## Dopo la 1.10.0: IK0CHU nella finestra Informazioni
+
+Aggiunto ai ringraziamenti del README il 13/12; in `widgets/about.cpp` («Tester:») va messo nella prossima versione (il programma 1.10.0 era già compilato e provato).
+
 ## Voce 402 (13/12): menu per Fox, Hound, SuperFox e SuperHound, per dopo la 1.10.0
 
 IC8TEM: «voce 402: serve inserire i menu per fox-hound e super-fox + super+hound oltre al click sul bottone H dalla vista tipo JTDX».

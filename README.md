@@ -4,7 +4,7 @@
 
 NBMODES-IC8TEM è un programma per i modi digitali a banda stretta del radioamatore (FT8, FT4, Q65, MSK144, FSK441, JT65, WSPR e altri), a cura di **Costantino Cerrotta • IC8TEM**.
 
-> **Versione 1.9.0 (11/12/2026): prima release ufficiale.** Si scarica dalla pagina [Releases](https://github.com/ic8tem/NBMODES-IC8TEM/releases): Windows 64 bit (anche Windows 7 SP1), Windows 32 bit, macOS (Apple Silicon e Intel) e Linux (deb e AppImage). I pacchetti diversi da Windows 64 bit sono i primi e vanno ancora provati.
+> **Versione 1.10.0 (13/12/2026).** Si scarica dalla pagina [Releases](https://github.com/ic8tem/NBMODES-IC8TEM/releases): Windows 64 bit (anche Windows 7 SP1), Windows 32 bit, macOS (Apple Silicon e Intel) e Linux (deb, AppImage, Arch). I pacchetti diversi da Windows 64 bit arrivano appena compilati e vanno ancora provati.
 >
 > **Q65 e JT65** ci sono ma sono spenti di serie, perché non ancora collaudati in aria: si sbloccano dopo un avviso. Chi vuole collaborare può scrivere a ic8tem@gmail.com o sostenere il progetto su [Ko-fi](https://ko-fi.com/ic8tem).
 
@@ -77,7 +77,7 @@ Se trovi un tuo lavoro qui senza il giusto riconoscimento, scrivi a IC8TEM: verr
 
 Un grazie speciale ai tester IK0NHT (Pierluigi) · IK7FPV (Giuseppe) · IW2DNI · IZ7NLJ (Fabio).
 
-Grazie anche a IU2SLB (Davide) · DK5EW · IW1DQS · IU1TKT · IZ0JNY (Ivan) · IU6PPX · IT9FTP · IZ8DSX · IU5HIU (Simona) · IQ6TC · IC8FAX · IU8RYQ · IU1DOF, e a tutti i radioamatori che provano le versioni di prova e mandano i loro registri.
+Grazie anche a IU2SLB (Davide) · DK5EW · IW1DQS · IU1TKT · IZ0JNY (Ivan) · IU6PPX · IT9FTP · IZ8DSX · IU5HIU (Simona) · IQ6TC · IC8FAX · IU8RYQ · IU1DOF · IK0CHU, e a tutti i radioamatori che provano le versioni di prova e mandano i loro registri.
 
 ## Contatti
 
@@ -90,7 +90,7 @@ ccerrotta@gmail.com · ic8tem@gmail.com · [qrz.com/db/ic8tem](https://www.qrz.c
 
 NBMODES-IC8TEM is a program for narrow-band amateur radio digital modes (FT8, FT4, Q65, MSK144, FSK441, JT65, WSPR and more), by **Costantino Cerrotta • IC8TEM**.
 
-> **Version 1.9.0 (11 Dec 2026): first official release.** Download it from the [Releases](https://github.com/ic8tem/NBMODES-IC8TEM/releases) page: Windows 64-bit (Windows 7 SP1 too), Windows 32-bit, macOS (Apple Silicon and Intel) and Linux (deb and AppImage). The packages other than Windows 64-bit are the first ones and still need testing.
+> **Version 1.10.0 (13 Dec 2026).** Download it from the [Releases](https://github.com/ic8tem/NBMODES-IC8TEM/releases) page: Windows 64-bit (Windows 7 SP1 too), Windows 32-bit, macOS (Apple Silicon and Intel) and Linux (deb, AppImage, Arch). The packages other than Windows 64-bit are added as soon as they are built and still need testing.
 >
 > **Q65 and JT65** are included but off by default, because they are not yet tested on the air: they unlock after a warning. To help, write to ic8tem@gmail.com or support the project on [Ko-fi](https://ko-fi.com/ic8tem).
 
@@ -114,7 +114,7 @@ WSJT-X © 2001-2026 K1JT, G4WJS and the WSJT Development Group (GPLv3); changes 
 
 Special thanks to the testers IK0NHT (Pierluigi) · IK7FPV (Giuseppe) · IW2DNI · IZ7NLJ (Fabio).
 
-Thanks also to IU2SLB (Davide) · DK5EW · IW1DQS · IU1TKT · IZ0JNY (Ivan) · IU6PPX · IT9FTP · IZ8DSX · IU5HIU (Simona) · IQ6TC · IC8FAX · IU8RYQ · IU1DOF, and to all the radio amateurs who try the test versions and send their logs.
+Thanks also to IU2SLB (Davide) · DK5EW · IW1DQS · IU1TKT · IZ0JNY (Ivan) · IU6PPX · IT9FTP · IZ8DSX · IU5HIU (Simona) · IQ6TC · IC8FAX · IU8RYQ · IU1DOF · IK0CHU, and to all the radio amateurs who try the test versions and send their logs.
 
 ### SDR receivers
 

@@ -1,8 +1,14 @@
-# NBMODES-IC8TEM - carica nella release i pacchetti gia' compilati da altre run.
+# NBMODES-IC8TEM - crea o completa una release con i pacchetti gia' compilati.
 # IC8TEM-Claude (11/12, IC8TEM: «ma poi i prossimi li carichi tu diretto?»): dal browser si allegano solo file fino a
-# 10 MB e i pacchetti ne pesano 40-80, cosi' IC8TEM doveva trascinarli a mano. Questo lavoro prende gli artefatti
-# «nbmodes-ic8tem-*» delle run elencate in .github/carica-release.env (TAG=... e RUNS=id1 id2 ...) e li allega alla
-# release TAG, con un file SHA256 per ogni run. Parte col push sul ramo carica-release: non ricompila niente (1-2 min).
+# 10 MB e i pacchetti ne pesano 40-100, cosi' IC8TEM doveva trascinarli a mano. Parte col push sul ramo carica-release e
+# legge .github/carica-release.env; non ricompila niente:
+#   TAG=v1.10.0              release da creare (il tag deve esistere) o da completare
+#   TITOLO="..."             titolo, solo quando la crea
+#   NOTE=percorso            note di rilascio (in coda ci va da sola la tabella SHA-256 degli allegati)
+#   FILE_RAMO=ramo           ramo provvisorio con i file compilati sul PC di IC8TEM, a pezzi (<file>.parte-*) e SHA256.txt
+#   RUNS="id1 id2 ..."       run da cui prendere gli artefatti «nbmodes-ic8tem-*» (puo' essere vuoto)
+# IC8TEM-Claude (13/12, 1.10.0): aggiunti TITOLO, NOTE e FILE_RAMO; la release nasce bozza e si pubblica solo quando i
+# file sono dentro e le impronte tornano (il programma offre l'aggiornamento appena la release e' pubblica).
 name: NBMODES-IC8TEM carica nella release
 
 on:
@@ -23,28 +29,46 @@ jobs:
       - name: Scarica e allega
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
+          TITOLO= NOTE= FILE_RAMO= RUNS=
           . .github/carica-release.env
-          echo "release: $TAG  run: $RUNS"
-          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json tagName -q .tagName
+          echo "release: $TAG  run: $RUNS  ramo dei file: $FILE_RAMO"
           mkdir -p out
+          if [ -n "$FILE_RAMO" ]; then
+            git clone --quiet --depth 1 --branch "$FILE_RAMO" "https://github.com/$GITHUB_REPOSITORY.git" pezzi
+            for primo in pezzi/*.parte-aa; do
+              f=$(basename "${primo%.parte-aa}")
+              cat "pezzi/$f".parte-* > "out/$f"
+            done
+            ( cd out && sha256sum -c ../pezzi/SHA256.txt )
+          fi
           for run in $RUNS; do
             names=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts" \
                       -q '.artifacts[] | select(.expired == false) | select(.name | startswith("nbmodes-ic8tem-")) | .name')
             if [ -z "$names" ]; then echo "::error::run $run: nessun artefatto nbmodes-ic8tem-*"; exit 1; fi
             for n in $names; do
               echo "== run $run: $n"
-              gh run download "$run" --repo "$GITHUB_REPOSITORY" -n "$n" -D "dl/$n"
+              gh run download "$run" -n "$n" -D "dl/$run/$n"
             done
           done
           # solo i pacchetti: i file SHA256 delle singole run si rifanno qui sotto tutti insieme
-          find dl -type f ! -iname '*sha256*' -exec cp -v {} out/ \;
-          cd out
-          sha256sum * | tee "../SHA256-$(echo "$RUNS" | tr ' ' '-').txt"
-          gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber *
-          cd ..
-          echo "## Allegati a $TAG" >> "$GITHUB_STEP_SUMMARY"
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
-          cat SHA256-*.txt >> "$GITHUB_STEP_SUMMARY"
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          if [ -d dl ]; then find dl -type f ! -iname '*sha256*' -exec cp -v {} out/ \; ; fi
+          [ -n "$(ls out)" ] || { echo "::error::niente da allegare"; exit 1; }
+          if ! gh release view "$TAG" --json tagName -q .tagName; then
+            gh release create "$TAG" --verify-tag --draft --title "$TITOLO" --notes-file "$NOTE"
+          fi
+          gh release upload "$TAG" --clobber out/*
+          gh release edit "$TAG" --draft=false --latest
+          # impronte calcolate da GitHub sugli allegati veri, confrontate con i file di qui
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" \
+            -q '.assets[] | ((.digest // "sha256:?") | ltrimstr("sha256:")) + "  " + .name' | tee impronte.txt
+          ( cd out && sha256sum * | sed 's/ \*/  /' ) | while read -r riga; do
+            grep -qF "$riga" impronte.txt || { echo "::error::impronta diversa: $riga"; exit 1; }
+          done
+          if [ -n "$NOTE" ]; then
+            { cat "$NOTE"; printf '\n### SHA-256\n\n```\n'; cat impronte.txt; printf '```\n'; } > note.md
+            gh release edit "$TAG" --notes-file note.md
+          fi
+          { echo "## Allegati a $TAG"; echo '```'; cat impronte.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

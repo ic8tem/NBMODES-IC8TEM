@@ -4,8 +4,8 @@
 name: NBMODES-IC8TEM collaudo
 
 on:
-  push:
-    branches: [collaudo]
+  # IC8TEM-Claude (13/12, pubblicazione della 1.10.0): solo a mano. Col push su collaudo ricreava la bozza v1.4.1 (versione
+  # fissa qui sotto) col codice nuovo e prima cancellava la release e il tag con quel nome.
   workflow_dispatch:
     inputs:
       hamlib_branch:
