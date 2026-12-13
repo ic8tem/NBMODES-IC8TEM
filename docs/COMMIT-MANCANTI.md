@@ -10,6 +10,7 @@ Testo completo in fondo a `docs/REQUISITI-IC8TEM.md`.
 - **406**: Auto Seq fermo in vista compatta (PRIORITÀ 1)
 - **407**: la potenza cala da sola (lettura ALC)
 - **408**: finestra Log e pulsante Log QSO
+- **409**: recupero dei QSO non registrati, all'avvio
 
 ## Voce 405 (13/12): divisore bloccato nella vista JTDX (IK3BNO), DA FARE, al «vai» di IC8TEM (non compilare prima)
 
