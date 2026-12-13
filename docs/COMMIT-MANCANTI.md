@@ -4,6 +4,11 @@
 
 Aggiunto ai ringraziamenti del README il 13/12; in `widgets/about.cpp` («Tester:») va messo nella prossima versione (il programma 1.10.0 era già compilato e provato).
 
+## Voci 406-413 (13/12): richieste dopo la 1.10.0, DA FARE, al «vai» di IC8TEM (non compilare prima)
+
+Testo completo in fondo a `docs/REQUISITI-IC8TEM.md`.
+- **406**: Auto Seq fermo in vista compatta (PRIORITÀ 1)
+
 ## Voce 405 (13/12): divisore bloccato nella vista JTDX (IK3BNO), DA FARE, al «vai» di IC8TEM (non compilare prima)
 
 IC8TEM: «ik3bno non riesce a spostare la linea di divisione tra le finestre in vista jtdx». Difetto della 1.10.0, causa trovata leggendo `widgets/mainwindow_nbmlayout.cpp`.
