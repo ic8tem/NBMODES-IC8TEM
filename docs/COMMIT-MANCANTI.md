@@ -1,5 +1,12 @@
 # NBMODES-IC8TEM – commit mancanti
 
+## Voce 399 (13/12): pulsante «Bypass» dei filtri in tutte le viste, per mercoledì 16/12 (dopo la 1.10.0)
+
+IC8TEM: «commit per mercoledì 16dic: bottone bypass per i filtri in tutte le versioni della gui».
+- Oggi il pulsante «Bypass» c'è solo nella vista JTDX; nella vista normale c'è la casella «BP» in fondo alla scheda.
+- Da fare: pulsante a due stati sempre visibile in normale, compatta, MSHV e JTDX, con un solo stato (`cbBypass`).
+- Ramo previsto `v399-bypass-viste` (cartella `src-v399`); sessione programmata per il 16/12 alle 08:00.
+
 ## Voce 397 (12/12 sera): CPU e RAM, gruppi C e D dello studio (C1-C4, D1, D3 già nella 1.10.0)
 
 C1, C2, C3, C4, D1 e D3 sono entrati nella 1.10.0 (ramo v390-cpu-ram-studio ab4939ee5, IC8TEM nella sessione dello studio: «proponi una compilazione, non fare exe, e manda alla generale per 1.10.0»). Restano per dopo la 1.10.0 C5-C10, D2, D4, D5, D6.
