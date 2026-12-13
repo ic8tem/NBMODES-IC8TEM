@@ -1,5 +1,11 @@
 # NBMODES-IC8TEM – commit mancanti
 
+## Voce 400 (13/12): nuova posizione dei menu, per mercoledì 16/12 (dopo la 1.10.0)
+
+IC8TEM: «commit per mercoledì 16dic: riformulare posizione dei menu, nella nuova sessione metterò l'immagine dei menu da spostare».
+- L'immagine arriva nella sessione «Voce 400»; l'elenco degli spostamenti va in `memoria/voce-400-posizione-menu.md`.
+- Nessuna voce persa o doppia, scorciatoie conservate, percorsi «Menu › voce» aggiornati nei fumetti e nel manuale.
+
 ## Voce 399 (13/12): pulsante «Bypass» dei filtri in tutte le viste, per mercoledì 16/12 (dopo la 1.10.0)
 
 IC8TEM: «commit per mercoledì 16dic: bottone bypass per i filtri in tutte le versioni della gui».
