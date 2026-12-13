@@ -1,5 +1,16 @@
 # NBMODES-IC8TEM – commit mancanti
 
+## Voce 402 (13/12): menu per Fox, Hound, SuperFox e SuperHound, per dopo la 1.10.0
+
+IC8TEM: «voce 402: serve inserire i menu per fox-hound e super-fox + super+hound oltre al click sul bottone H dalla vista tipo JTDX».
+- Oggi: Hound col pulsante H (`houndButton`, nella disposizione JTDX), SuperFox col tasto destro sullo stesso pulsante (`mousePressEvent` in `widgets/mainwindow.cpp`, solo se il pulsante ha il fuoco: poco scopribile); il Fox solo dalle Impostazioni (`rbFox`, `rbHound`, `cbSuperFox`). Nei menu c'è solo «Hound automatico quando si sente un Fox» (`nbmActHoundAuto`).
+- Da fare: un sottomenu «DXpedition (Fox/Hound)» con cinque scelte esclusive: Spento (FT8 normale), Hound, SuperHound, Fox, SuperFox. Raggiungibile da tutte le viste (normale, compatta, MSHV, JTDX) e anche dal menu ≡.
+- Un solo stato: menu, pulsante H, casella delle Impostazioni e Hound automatico devono restare sempre d'accordo. Passare dalle funzioni esistenti (`configureHound`, `setSpecial_Hound`, `setSpecial_Fox`, `setSpecial_None`, `superFox`), senza una seconda strada.
+- Solo in FT8: negli altri modi le voci passano a FT8 o restano grigie col motivo nel fumetto. La scelta non accende mai la TX e non si cambia durante la trasmissione o un QSO senza avviso. Uscendo si torna all'FT8 normale.
+- Fox e SuperFox: avviso prima di attivarli (modo da DXpedition, frequenze fuori dalle FT8 normali; per il SuperFox controllare la chiave OTP se prevista).
+- La posizione nel menu va decisa con la voce 400 (nuova posizione dei menu): farla dopo quella, o nello stesso elenco.
+- Prove: le cinque scelte da menu, da H e da Impostazioni, in tutte le viste; riavvio; cambio di modo e di banda; Multi Answer e Caccia W&P+ accese.
+
 ## Voce 401 (13/12): ascolto a banda larga, pulsante «Porta RX2 su questi canali» (TCI), per mercoledì 16/12 (dopo la 1.10.0)
 
 IC8TEM, con la SunSDR: «con sunsdr non ho ascolto su due bande diverse?», poi «questi comandi sono possibili da protocollo tci?» e «Sì, segna la 401».
