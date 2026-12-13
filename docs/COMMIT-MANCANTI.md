@@ -4,6 +4,15 @@
 
 Aggiunto ai ringraziamenti del README il 13/12; in `widgets/about.cpp` («Tester:») va messo nella prossima versione (il programma 1.10.0 era già compilato e provato).
 
+## Voce 404 (13/12): frequenza RX esatta e frequenza TX visibile nel log, da mercoledì 16/12
+
+IC8TEM: «Sì, segna la 404». Idee dall'analisi dei sorgenti WSJT-X di PA1HD (QO-100, GPLv3), da rifare con codice nostro.
+- **Frequenza RX nel log**: in `widgets/mainwindow_qso.cpp` `nbm::crossband::logFrequencies` riceve solo `TxFreqSpinBox`, quindi FREQ_RX è calcolata col tono della TX. Se TX e RX sono su toni diversi è sbagliata di quella differenza. Passare anche il tono RX (`RxFreqSpinBox`) e usarlo per FREQ_RX; FREQ resta col tono TX.
+- **Finestra del log**: mostrare la frequenza TX (e la RX quando è diversa, per esempio QO-100).
+- Test sulla funzione pura: toni uguali, toni diversi, coppia QO-100 accesa e spenta, split. Controllare che BAND e BAND_RX non cambino.
+- Se si copia del codice suo: citare PA1HD e DG2YCB nel codice, in Informazioni e nel README.
+- Non in questa voce: etichette RX/TX nel waterfall (idea annotata). Da non portare: il clic singolo che accende la TX.
+
 ## Voce 403 (13/12): rotore sui punti HOT A/B nei modi meteor scatter, da mercoledì 16/12
 
 IC8TEM: «in msk144 fsk441 jt6m jtms iscat quando si manda a ya-rot (o altri programmi per rotore), con un tickbox permettere all'utente di inviare al rotore non il puntamento dell'antenna giusto, ma calcolare un puntamento di antenna pari a HOTA o HOTB».
