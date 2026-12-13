@@ -12,6 +12,7 @@ Testo completo in fondo a `docs/REQUISITI-IC8TEM.md`.
 - **408**: finestra Log e pulsante Log QSO
 - **409**: recupero dei QSO non registrati, all'avvio
 - **410**: vista compatta, riquadro «Comandi» al posto della Multi Answer spenta
+- **411**: blocco della frequenza TX nelle viste JTDX e compatta
 
 ## Voce 405 (13/12): divisore bloccato nella vista JTDX (IK3BNO), DA FARE, al «vai» di IC8TEM (non compilare prima)
 
