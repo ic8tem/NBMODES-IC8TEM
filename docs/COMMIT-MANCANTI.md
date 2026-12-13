@@ -1,5 +1,14 @@
 # NBMODES-IC8TEM – commit mancanti
 
+## Voce 401 (13/12): ascolto a banda larga, pulsante «Porta RX2 su questi canali» (TCI), per mercoledì 16/12 (dopo la 1.10.0)
+
+IC8TEM, con la SunSDR: «con sunsdr non ho ascolto su due bande diverse?», poi «questi comandi sono possibili da protocollo tci?» e «Sì, segna la 401».
+- Oggi si fa a mano: RX2 acceso in ExpertSDR col DDS sull'altra banda, e in File › Sorgente SDR in ricezione l'indirizzo con `#2` (es. `localhost:30002#2`), doppio ascolto spento («Una fonte sola»). Da provare in aria.
+- Da fare: pulsante nella finestra «Ascolto a banda larga HF», solo con la sorgente TCI: `rx_enable:1,true;`, poi `dds:1,<centro calcolato dai canali>;` e I/Q dal ricevitore 2. Se i canali non stanno tutti nella banda utile, dirlo.
+- Solo al clic, solo sull'RX2, mai sull'RX1, mai in TX, mai se l'RX2 è il ricevitore del controllo (TCI-client2 o `#2` nel CAT). Alla chiusura RX2 torna com'era (acceso/spento e DDS).
+- `TciIqClient` oggi accetta solo comandi I/Q (`isReceiveOnlyCommand`, `Audio/NbmTciIq.cpp`): allargare il filtro solo a questi due comandi e solo per il ricevitore 1, con test sul server finto (`nbm_fake_tci.hpp`).
+- Verificare sulla documentazione TCI e su una SunSDR vera che `dds` si possa scrivere e che RX2 riceva su una banda diversa (filtri d'ingresso e antenna). Prova con IW2DNI prima di accenderlo a tutti.
+
 ## Voce 400 (13/12): nuova posizione dei menu, per mercoledì 16/12 (dopo la 1.10.0)
 
 IC8TEM: «commit per mercoledì 16dic: riformulare posizione dei menu, nella nuova sessione metterò l'immagine dei menu da spostare».
