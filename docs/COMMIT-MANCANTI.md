@@ -4,6 +4,14 @@
 
 Aggiunto ai ringraziamenti del README il 13/12; in `widgets/about.cpp` («Tester:») va messo nella prossima versione (il programma 1.10.0 era già compilato e provato).
 
+## Voce 403 (13/12): rotore sui punti HOT A/B nei modi meteor scatter, da mercoledì 16/12
+
+IC8TEM: «in msk144 fsk441 jt6m jtms iscat quando si manda a ya-rot (o altri programmi per rotore), con un tickbox permettere all'utente di inviare al rotore non il puntamento dell'antenna giusto, ma calcolare un puntamento di antenna pari a HOTA o HOTB».
+- Casella spenta di serie, solo in MSK144, FSK441, JT6M, JTMS e ISCAT. Scelta A, B o la migliore.
+- Finestrella di opzioni a parte (non le Impostazioni generali): metodo (tabella di WSJT-X o geometrico), altezza media dello strato E, distanza ortogonale dal centro della tratta. IC8TEM riferisce 150 km da un bollettino AMS di W8WN: fonte da controllare.
+- Studiare come lo calcola YA-MS, per avere lo stesso numero nei due programmi.
+- Oggi `lib/azdist.f90` calcola HotA e HotB con una tabella ma restituisce solo la migliore; il rotore si comanda da `widgets/NbmRotator.*`. Il puntamento verso un aereo non deve cambiare.
+
 ## Voce 402 (13/12): menu per Fox, Hound, SuperFox e SuperHound, per dopo la 1.10.0
 
 IC8TEM: «voce 402: serve inserire i menu per fox-hound e super-fox + super+hound oltre al click sul bottone H dalla vista tipo JTDX».
