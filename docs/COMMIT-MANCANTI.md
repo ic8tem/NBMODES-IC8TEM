@@ -4,7 +4,7 @@
 
 Aggiunto ai ringraziamenti del README il 13/12; in `widgets/about.cpp` («Tester:») va messo nella prossima versione (il programma 1.10.0 era già compilato e provato).
 
-## Voci 406-415 (13-14/12): richieste dopo la 1.10.0, DA FARE, al «vai» di IC8TEM (non compilare prima)
+## Voci 406-416 (13-14/12): richieste dopo la 1.10.0, DA FARE, al «vai» di IC8TEM (non compilare prima)
 
 Testo completo in fondo a `docs/REQUISITI-IC8TEM.md`.
 - **406**: Auto Seq fermo in vista compatta (PRIORITÀ 1)
@@ -17,6 +17,7 @@ Testo completo in fondo a `docs/REQUISITI-IC8TEM.md`.
 - **413**: display MS, una riga in meno sopra le decodifiche e via il riquadro del modo
 - **414**: ricerca dei quadrati in MSK144 nella vista MSHV
 - **415**: tutte le funzioni devono andare in ogni vista
+- **416**: locatore nella lista utenti della chat KST
 
 ## Voce 405 (13/12): divisore bloccato nella vista JTDX (IK3BNO), DA FARE, al «vai» di IC8TEM (non compilare prima)
 
