@@ -4,6 +4,13 @@
 
 Aggiunto ai ringraziamenti del README il 13/12; in `widgets/about.cpp` («Tester:») va messo nella prossima versione (il programma 1.10.0 era già compilato e provato).
 
+## Voce 405 (13/12): divisore bloccato nella vista JTDX (IK3BNO), compilare da mercoledì 16/12
+
+IC8TEM: «ik3bno non riesce a spostare la linea di divisione tra le finestre in vista jtdx». Immagine e registro arrivano nella sessione della voce 405; causa ancora da trovare.
+- Il divisore deve potersi trascinare e la posizione deve restare dopo ridimensionamento, cambio di vista e riavvio, senza tagliare i pulsanti.
+- Guardare insieme il punto 11 del revisore (passando da JTDX a classica il divisore resta dov'era).
+- IK3BNO va aggiunto ai tester in `widgets/about.cpp` e nel README.
+
 ## Voce 404 (13/12): frequenza RX esatta e frequenza TX visibile nel log, da mercoledì 16/12
 
 IC8TEM: «Sì, segna la 404». Idee dall'analisi dei sorgenti WSJT-X di PA1HD (QO-100, GPLv3), da rifare con codice nostro.
