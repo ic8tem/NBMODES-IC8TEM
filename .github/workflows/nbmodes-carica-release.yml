@@ -1,4 +1,4 @@
-# NBMODES-IC8TEM - una tantum (13/12, IC8TEM: «Sì, cancellale»). Passo 2: toglie solo le 12 release elencate, per numero,
+# NBMODES-IC8TEM - una tantum (13/12, IC8TEM: «Sì, cancellale»). Passo 3: toglie solo le 30 bozze elencate, per numero,
 # controllando prima che etichetta e stato siano quelli attesi. I tag restano.
 name: NBMODES-IC8TEM pulizia release
 on:
@@ -20,17 +20,34 @@ jobs:
             [ "$ora" = "$tag $bozza" ] || { echo "::error::$id: trovato $ora, atteso $tag $bozza"; exit 1; }
             gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/$id" < /dev/null
             echo "tolta $tag ($id)"
-          done <<'ELENCO'
-          473537707 v1.4.2 true
-          473145824 v1.4.1 true
-          472358083 v1.4.0 true
-          468282470 v1.3.0 true
-          467833944 v1.2.1 true
-          467310982 v1.2.0 true
-          466303464 v1.1.1 true
-          466102724 v1.1.0 true
-          466075019 v1.0.7 true
-          466053855 v1.0.6 true
-          476948066 v1.7.2 false
-          476821468 v1.7.1 false
+          done <<'ELENCO'          466045656 v1.0.5 true
+          466022586 v1.0.4 true
+          465630279 v1.0.3 true
+          465646286 v1.0.2 true
+          465498323 v1.0.1 true
+          464764631 v1.0.0-rc5f true
+          464655531 v1.0.0-rc5e true
+          464518762 v1.0.0-rc5d true
+          464080517 v1.0.0-rc4q true
+          463986767 v1.0.0-rc4p true
+          463929085 v1.0.0-rc4o true
+          463926103 v1.0.0-rc4n true
+          463840429 v1.0.0-rc4m true
+          463729588 v1.0.0-rc4l true
+          463657591 v1.0.0-rc4k-h5 true
+          463618695 v1.0.0-rc4k true
+          463168024 v1.0.0-rc4j true
+          462831879 v1.0.0-rc4g true
+          462793410 v1.0.0-rc4f true
+          462764264 v1.0.0-rc4e true
+          462713067 v1.0.0-rc4d true
+          462607638 v1.0.0-rc4b true
+          461959279 v1.0.0-rc3 true
+          461847407 v1.0.0-rc1 true
+          461646884 v1.0.0-collaudo5b true
+          461478202 v1.0.0-collaudo5 true
+          461190711 v1.0.0-collaudo4 true
+          460877323 v1.0.0-collaudo3 true
+          460525218 v1.0.0-collaudo2 true
+          459681193 v1.0.0-collaudo1 true
           ELENCO
