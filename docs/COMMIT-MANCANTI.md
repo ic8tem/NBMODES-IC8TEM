@@ -4,7 +4,7 @@
 
 Aggiunto ai ringraziamenti del README il 13/12; in `widgets/about.cpp` («Tester:») va messo nella prossima versione (il programma 1.10.0 era già compilato e provato).
 
-## Voci 406-419 (13-14/12): richieste dopo la 1.10.0, DA FARE, al «vai» di IC8TEM (non compilare prima)
+## Voci 406-420 (13-14/12): richieste dopo la 1.10.0, DA FARE, al «vai» di IC8TEM (non compilare prima)
 
 Testo completo in fondo a `docs/REQUISITI-IC8TEM.md`.
 - **406**: Auto Seq fermo in vista compatta (PRIORITÀ 1)
@@ -21,6 +21,7 @@ Testo completo in fondo a `docs/REQUISITI-IC8TEM.md`.
 - **417**: il profilo del nominativo porta anche cluster e chat
 - **418**: nei modi meteor scatter i QSO persi vanno a log da soli
 - **419**: volume RX, volume TX e blocco della frequenza TX sempre visibili in ogni vista (PRIORITÀ 1)
+- **420**: vista JTDX, mancano distanza e azimut del DX
 
 ## Voce 405 (13/12): divisore bloccato nella vista JTDX (IK3BNO), DA FARE, al «vai» di IC8TEM (non compilare prima)
 
