@@ -1,6 +1,6 @@
-# Voce 410: inventario di oggi e proposta (14/12/2026)
+# Voce 410: inventario di oggi e proposta approvata (14/12/2026)
 
-Stato: PROPOSTA, IC8TEM non ha ancora scelto. Nessun codice, nessuna build. Bozzetto: `Filtri-410-proposta.html` e `.png`.
+Stato: APPROVATA da IC8TEM il 14/12 («Sì, va bene»), menu Decodifica compreso. Nessun codice, nessuna build. Bozzetto: `Filtri-410-approvato.html` e `.png`.
 Letto dal codice della 1.10.0 (commit 6ae451bd8). Dove c'è «da provare» non l'ho visto girare.
 
 ## 1. Inventario
@@ -122,7 +122,7 @@ Può farla già la voce 405, insieme ad Auto Seq.
 - 399: il pulsante Bypass lo fa lei; il blocco lo prende così com'è.
 - 400 e 408: i menu seguono i gruppi di questa proposta, vedi il punto 6.
 - 406 e 407: il blocco entra nella griglia come un pezzo unico.
-- Posto confermato da IC8TEM il 14/12 («Sì, va bene», riferito dalla sessione generale): 405, 400, 402, 399, **410**, 406, 407. Il bozzetto è ancora da approvare.
+- Posto confermato da IC8TEM il 14/12 («Sì, va bene», riferito dalla sessione generale): 405, 400, 402, 399, **410**, 406, 407. Bozzetto approvato lo stesso giorno.
 
 ## 5. Prove quando si farà
 
@@ -135,7 +135,7 @@ Può farla già la voce 405, insieme ad Auto Seq.
 Base per le voci 408 e 400. Richiesta di IC8TEM (14/12, riferita dalla sessione generale): «dalla sessione voce 410 deve quindi derivare la materia del riordino dei menu».
 
 Resta la disposizione già confermata per la 400: un solo menu ≡ con Automatismi, File, Vista, Decodifica, Accessori, Strumenti, Profili, Aiuto.
-Cambia invece l'interno di **≡ › Decodifica**, che la 400 lasciava com'è. Va detto a IC8TEM perché lo approvi insieme al bozzetto:
+Cambia invece l'interno di **≡ › Decodifica**, che la 400 lasciava com'è. Approvato da IC8TEM insieme al bozzetto:
 - due sottomenu nuovi, **Pulizia del segnale** e **Righe da mostrare**, e un terzo, **Meteor scatter**;
 - tre voci passano da Strumenti a Decodifica: Filtri accesi, finestra Filtri, Lavorato = gruppo di bande;
 - tredici voci che oggi nei menu non ci sono (segnate «nuova»).
@@ -180,4 +180,4 @@ Restano dove sono:
 - **Vista › Aspetto**: Nascondi le portanti fisse. È solo disegno, quindi non entra né nella Pulizia né nel pannello.
 - **Fuori dai menu**: cursore AGC (volumi) e noise blanker in % (solo FST4, nel pannello).
 
-Dopo l'approvazione la tabella va in `NBMODES-build/memoria/voce-410-gruppi-e-menu.md`, per la 408 e la 400.
+La tabella è anche in `NBMODES-build/memoria/voce-410-gruppi-e-menu.md`, per la 408 e la 400.
