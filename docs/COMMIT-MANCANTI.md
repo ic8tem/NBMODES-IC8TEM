@@ -4,12 +4,17 @@
 
 Aggiunto ai ringraziamenti del README il 13/12; in `widgets/about.cpp` («Tester:») va messo nella prossima versione (il programma 1.10.0 era già compilato e provato).
 
+## Hamlib (14/12): niente DLL della 5 in NBMODES; proposta 4.7.3 compilata da noi, dopo il 16/12
+
+Analisi delle due `libhamlib-5.dll` indicate da IC8TEM (32 bit da SourceForge e 64 bit di JTDX rc10): più vecchie della nostra 4.7.2 e non compatibili. Non rinominarle `libhamlib-4.dll`. La 5 richiede di ricompilare e rivedere lo split. Dettagli in `hamlib5-analisi.md`, note condivise delle sessioni. Da confermare con IC8TEM.
+
 ## Voce 407 (14/12): griglia a percentuali per le altre viste, per ora solo proposte
 
 IC8TEM: «la gui a percentuali potrebbe interessare anche le altre sistemazioni di GUI, per cui puoi aprire una nuova sessione e proporre le modifiche».
 - Viste normale, compatta, JTDX e classica: tabella con problema, proposta, guadagno e fatica; IC8TEM sceglie da quale cominciare. Nessun codice prima della scelta.
 - Una sola funzione comune (quote, minimi, ordine di cosa cede), la stessa della voce 406. La vista MSHV fa da prova.
 - Da ordinare con le voci 399, 400, 402 e 405, che toccano le stesse parti.
+- Nelle altre viste le linee di divisione restano trascinabili (proposta della sessione 407; serve a IK3BNO e IK0NHT).
 
 ## Voce 406 (14/12): vista MSHV a griglia con percentuali e righe fittizie, da mercoledì 16/12
 
@@ -18,6 +23,7 @@ IC8TEM: «potresti usare una sorta di tabella percentuale con delle righe fittiz
 - Poi la griglia unica con quote in percentuale e righe vuote che assorbono lo spazio, al posto degli scalini accumulati. Ordine chiaro di cosa cede sugli schermi piccoli.
 - Prove da 1024x768 a 1803x925, it/en/de, FT8 e modi MS, scala 100 e 125%. Foto da far vedere prima del commit finale.
 - Lasciare il posto per Bypass (399) e Fox/Hound (402); ordine con la voce 400.
+- Scelta riferita dalla sessione 406 (14/12): nella vista MSHV griglia su tutta la finestra, linee di divisione fisse. Base del calcolo: `widgets/NbmCompactBarFit.hpp`; prima si misurano i minimi veri dei comandi.
 
 ## Voce 405 (13/12): divisore bloccato nella vista JTDX (IK3BNO), compilare da mercoledì 16/12
 
