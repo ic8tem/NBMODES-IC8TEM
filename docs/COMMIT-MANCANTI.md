@@ -4,6 +4,14 @@
 
 Aggiunto ai ringraziamenti del README il 13/12; in `widgets/about.cpp` («Tester:») va messo nella prossima versione (il programma 1.10.0 era già compilato e provato).
 
+## Voce 406 (14/12): vista MSHV a griglia con percentuali e righe fittizie, da mercoledì 16/12
+
+IC8TEM: «potresti usare una sorta di tabella percentuale con delle righe fittizie, che tornano utili per impilare bene tutti i comandi e non farli sfuggire. se hai già una sessione per la GUI MSHV, raccorda e armonizza i commit».
+- Prima il raccordo: tabella di tutte le correzioni già fatte alla vista MSHV (voci 67, 84, 95, 123, 172, 220, 322, 323, 336 e commit 25bc060ed), perché nessuna vada persa. Da controllare i due commit di `mshv-67` non trovati in rel1100: d5ae17218 e 36ce5fff9.
+- Poi la griglia unica con quote in percentuale e righe vuote che assorbono lo spazio, al posto degli scalini accumulati. Ordine chiaro di cosa cede sugli schermi piccoli.
+- Prove da 1024x768 a 1803x925, it/en/de, FT8 e modi MS, scala 100 e 125%. Foto da far vedere prima del commit finale.
+- Lasciare il posto per Bypass (399) e Fox/Hound (402); ordine con la voce 400.
+
 ## Voce 405 (13/12): divisore bloccato nella vista JTDX (IK3BNO), compilare da mercoledì 16/12
 
 IC8TEM: «ik3bno non riesce a spostare la linea di divisione tra le finestre in vista jtdx». Immagine e registro arrivano nella sessione della voce 405; causa ancora da trovare.
