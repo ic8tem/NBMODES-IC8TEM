@@ -26,6 +26,7 @@ Viste: N = normale, K = classica (stessi comandi della normale, cambia solo la d
 | Adatta il decoder al PC | alleggerisce se il PC non ce la fa | dal vivo | no | no | no | no | Decodifica › Potenza del PC | no | acceso (`NBM/AdaptDecodeLoad`) |
 | Riduzione dei candidati | meno candidati | FT8 | no | no | no | «CL» | Decodifica › Potenza del PC | no | Automatico (`NBM/CandThin`) |
 | Doppio ascolto SDR | secondo ricevitore | con SDR | pulsante Decoder | no | no | no | no, è nella finestra SDR | no | spento (`NBM/Sdr/SameFreq`) |
+| Solo dentro il filtro RX della radio | cerca solo dove la radio fa passare il segnale | FT8, FT4, con radio TCI | no | no | no | no | Decodifica | no | spento (`NBM/UseRigRxBw`) |
 | Multi FTOL Q65 | segnaposto, non fa niente | nessuno | pulsante Decoder, grigio | no | no | no | no | no | non c'è |
 
 ### Pulizia del segnale (cambia l'audio prima del decoder)
@@ -141,38 +142,41 @@ Cambia invece l'interno di **≡ › Decodifica**, che la 400 lasciava com'è. V
 
 Ordine di ≡ › Decodifica, dall'alto. «D» = ≡ › Decodifica. La scorciatoia manca a tutte queste voci e non ne propongo: le combinazioni libere sono poche.
 
-| N. | Comando | Gruppo | Menu | Nome italiano | Nome inglese | Note |
-|---|---|---|---|---|---|---|
-| 1 | Modo | nessuno | D › Modo | Modo | Mode | com'è oggi |
-| 2 | Profondità | Decodifica | D | Veloce, Normale, Profondo | Fast, Normal, Deep | com'è oggi, stesso nome anche nel blocco |
-| 3 | Motore sensibile | Decodifica | D | Motore sensibile (sperimentale) | Sensitive engine (experimental) | **nuova** |
-| 4 | Fase tardiva | Decodifica | D | Fase tardiva FT8/FT4 | FT8/FT4 late phase | nome più corto, il resto nel fumetto |
-| 5 | Riduci decodifiche false | Decodifica | D | Riduci decodifiche false | Reduce false decodes | com'è oggi; sparisce «Filtro false decodifiche» |
-| 6 | Recupero drift | Decodifica | D | Recupero drift (da 144 MHz) | Drift recovery (from 144 MHz) | com'è oggi |
-| 7 | Drift massimo | Decodifica | D › Drift massimo cercato | da ±2 a ±6 Hz/s | same | com'è oggi |
-| 8 | Doppio ascolto SDR | Decodifica | D | Doppio ascolto SDR + radio | Dual listening SDR + radio | **nuova**, resta anche nella finestra SDR |
-| 9 | AP storico | Decodifica | D › AP e media | AP storico | AP history | spostata di un livello |
-| 10 | Filtro a priori | Decodifica | D › AP e media | Trattieni le AP deboli non confermate | Hold weak unconfirmed AP decodes | **nuova**; soglia e statistiche restano nel Benchmark a priori |
-| 11 | Decoder MSK144 | Decodifica | D › Meteor scatter | Decoder MSK144 | MSK144 decoders | spostata di un livello |
-| 12 | 2° decoder FSK441 | Decodifica | D › Meteor scatter | FSK441: 2° decoder (N) | FSK441: 2nd decoder (N) | **nuova**, resta sul display MS e in Impostazioni |
-| 13 | SWL | Decodifica | D › Meteor scatter | MSK144: messaggi corti di altri (SWL) | MSK144: short messages of others (SWL) | **nuova**; nome lungo per non confonderla con Vista › Modo SWL |
-| 14 | Adatta al PC | Decodifica | D › Potenza del PC | Adatta il decoder alla potenza del PC | Adapt the decoder to the PC's power | com'è oggi |
-| 15 | Riduzione candidati | Decodifica | D › Potenza del PC | Riduzione dei candidati FT8 (CL) | FT8 candidate thinning (CL) | aggiunto «CL», il nome della vista JTDX |
-| 16 | NB2 | Pulizia | D › Pulizia del segnale | NB2 con e senza (FT8, FT4, Q65) | NB2 with and without (FT8, FT4, Q65) | nome unico; sparisce «Noise blanker doppio» |
-| 17 | NB2 dei ping | Pulizia | D › Pulizia del segnale | NB2 che risparmia i ping (MSK144) | NB2 that spares the pings (MSK144) | **nuova** |
-| 18 | ZAP | Pulizia | D › Pulizia del segnale | ZAP portanti (MSK144) | ZAP carriers (MSK144) | **nuova** |
-| 19 | AGCc | Pulizia | D › Pulizia del segnale | AGCc, compensazione AGC (FT8) | AGCc, AGC compensation (FT8) | spostata di un livello |
-| 20 | No impulsi | Pulizia | D › Pulizia del segnale | No impulsi (FSK441) | No clicks (FSK441) | **nuova**, resta sul display MS |
-| 21 | Filtri accesi | Righe | D › Righe da mostrare | Filtri accesi | Filters on | da Strumenti |
-| 22 | Finestra Filtri | Righe | D › Righe da mostrare | Finestra Filtri… | Filters window… | da Strumenti |
-| 23 | Bypass | Righe | D › Righe da mostrare | Bypass (non DXCC e continenti) | Bypass (not DXCC and continents) | **nuova**; in accordo con la 399 |
-| 24 | CQ/73 | Righe | D › Righe da mostrare | CQ/73 o Solo CQ, come oggi | CQ/73 or CQ only | **nuova** |
-| 25 | Solo nuovi, già lavorati, LoTW | Righe | D › Righe da mostrare | gli stessi nomi del clic destro su Filtri | same | **nuove** (tre), stesse azioni del clic destro su Filtri |
-| 26 | Lavorato = gruppo | Righe | D › Righe da mostrare | Lavorato = gruppo di bande (HF / VHF-up) | Worked = whole band group (HF / VHF-up) | da Strumenti |
-| 27 | Righe FT8 doppie | Righe | D › Righe da mostrare | Nascondi i messaggi duplicati di FT8 | Hide FT8 dupe messages | da Parametri; accesa di serie (`HideFT8Dupes`); il valore arriva anche al decoder, come oggi |
+| N. | Codice 408 | Comando | Gruppo | Menu | Nome italiano | Nome inglese | Note |
+|---|---|---|---|---|---|---|---|
+| 1 | M136 | Modo | nessuno | D › Modo | Modo | Mode | com'è oggi |
+| 2 | M158, M159, M160 | Profondità | Decodifica | D | Veloce, Normale, Profondo | Fast, Normal, Deep | com'è oggi, stesso nome anche nel blocco |
+| 3 | B51 | Motore sensibile | Decodifica | D | Motore sensibile (sperimentale) | Sensitive engine (experimental) | **nuova** |
+| 4 | M231 | Fase tardiva | Decodifica | D | Fase tardiva FT8/FT4 | FT8/FT4 late phase | nome più corto, il resto nel fumetto |
+| 5 | M218 | Riduci decodifiche false | Decodifica | D | Riduci decodifiche false | Reduce false decodes | com'è oggi; sparisce «Filtro false decodifiche» |
+| 6 | M223 | Recupero drift | Decodifica | D | Recupero drift (da 144 MHz) | Drift recovery (from 144 MHz) | com'è oggi |
+| 7 | M224 | Drift massimo | Decodifica | D › Drift massimo cercato | da ±2 a ±6 Hz/s | same | com'è oggi |
+| 8 | B52 | Doppio ascolto SDR | Decodifica | D | Doppio ascolto SDR + radio | Dual listening SDR + radio | **nuova**, resta anche nella finestra SDR |
+| 9 | M258 | Filtro RX della radio | Decodifica | D | FT8/FT4: decodifica solo dentro il filtro RX della radio | FT8/FT4: decode only inside the radio RX filter | com'è oggi; dice al decoder dove cercare, quindi non è un filtro delle righe; solo radio TCI; spento di serie (`NBM/UseRigRxBw`) |
+| 10 | M230 | AP storico | Decodifica | D › AP e media | AP storico | AP history | spostata di un livello |
+| 11 | finestra Benchmark | Filtro a priori | Decodifica | D › AP e media | Trattieni le AP deboli non confermate | Hold weak unconfirmed AP decodes | **nuova**; soglia e statistiche restano nel Benchmark a priori |
+| 12 | M232-M237 | Decoder MSK144 | Decodifica | D › Meteor scatter | Decoder MSK144 | MSK144 decoders | spostata di un livello |
+| 13 | B56 | 2° decoder FSK441 | Decodifica | D › Meteor scatter | FSK441: 2° decoder (N) | FSK441: 2nd decoder (N) | **nuova**, resta sul display MS e in Impostazioni |
+| 14 | B57 | SWL | Decodifica | D › Meteor scatter | MSK144: messaggi corti di altri (SWL) | MSK144: short messages of others (SWL) | **nuova**; nome lungo per non confonderla con Vista › Modo SWL |
+| 15 | M238 | Riga dei periodi vuoti | Decodifica | D › Meteor scatter | Riga per i periodi senza decodifiche | Line for periods without decodes | spostata di un livello |
+| 16 | M211 | Adatta al PC | Decodifica | D › Potenza del PC | Adatta il decoder alla potenza del PC | Adapt the decoder to the PC's power | com'è oggi |
+| 17 | M212, B09 | Riduzione candidati | Decodifica | D › Potenza del PC | Riduzione dei candidati FT8 (CL) | FT8 candidate thinning (CL) | aggiunto «CL», il nome della vista JTDX |
+| 18 | M222 | NB2 | Pulizia | D › Pulizia del segnale | NB2 con e senza (FT8, FT4, Q65) | NB2 with and without (FT8, FT4, Q65) | nome unico; sparisce «Noise blanker doppio» |
+| 19 | B53 | NB2 dei ping | Pulizia | D › Pulizia del segnale | NB2 che risparmia i ping (MSK144) | NB2 that spares the pings (MSK144) | **nuova** |
+| 20 | B54 | ZAP | Pulizia | D › Pulizia del segnale | ZAP portanti (MSK144) | ZAP carriers (MSK144) | **nuova** |
+| 21 | M219, B08 | AGCc | Pulizia | D › Pulizia del segnale | AGCc, compensazione AGC (FT8) | AGCc, AGC compensation (FT8) | spostata di un livello |
+| 22 | B55 | No impulsi | Pulizia | D › Pulizia del segnale | No impulsi (FSK441) | No clicks (FSK441) | **nuova**, resta sul display MS |
+| 23 | M307, B21 | Filtri accesi | Righe | D › Righe da mostrare | Filtri accesi | Filters on | da Strumenti |
+| 24 | M308 | Finestra Filtri | Righe | D › Righe da mostrare | Finestra Filtri… | Filters window… | da Strumenti |
+| 25 | B05, B33 | Bypass | Righe | D › Righe da mostrare | Bypass (non DXCC e continenti) | Bypass (not DXCC and continents) | **nuova**; in accordo con la 399 |
+| 26 | B32 | CQ/73 | Righe | D › Righe da mostrare | CQ/73 o Solo CQ, come oggi | CQ/73 or CQ only | **nuova** |
+| 27 | B20, B27, B26 | Solo nuovi, già lavorati, LoTW | Righe | D › Righe da mostrare | gli stessi nomi del clic destro su Filtri | same | **nuove** (tre), stesse azioni del clic destro su Filtri |
+| 28 | M309 | Lavorato = gruppo | Righe | D › Righe da mostrare | Lavorato = gruppo di bande (HF / VHF-up) | Worked = whole band group (HF / VHF-up) | da Strumenti |
+| 29 | M201 | Righe FT8 doppie | Righe | D › Righe da mostrare | Nascondi i messaggi duplicati di FT8 | Hide FT8 dupe messages | da Parametri; accesa di serie (`HideFT8Dupes`); il valore arriva anche al decoder, come oggi |
 
 Restano dove sono:
-- **D**: Parametri, il resto di AP e media, preset Q65, Q65 Pile-up, massimo JT65, riga dei periodi vuoti, clic sul waterfall, Full Duplex.
+- **D**: Parametri, il resto di AP e media, preset Q65, Q65 Pile-up, massimo JT65, clic sul waterfall, Full Duplex.
+- **Solo vista JTDX**: Risp. B4 (B07), Nascondi (B14) e le tre righe nominativi, locatori e paesi (B15). Risp. B4 sceglie a chi rispondere, non cosa mostrare; le altre sono scorciatoie della finestra Filtri.
 - **Vista › Aspetto**: Nascondi le portanti fisse. È solo disegno, quindi non entra né nella Pulizia né nel pannello.
 - **Fuori dai menu**: cursore AGC (volumi) e noise blanker in % (solo FST4, nel pannello).
 
