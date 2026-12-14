@@ -34,6 +34,7 @@ IC8TEM: «in msk144 fsk441 jt6m jtms iscat quando si manda a ya-rot (o altri pro
 ## Voce 402 (13/12): menu per Fox, Hound, SuperFox e SuperHound, per dopo la 1.10.0
 
 IC8TEM: «voce 402: serve inserire i menu per fox-hound e super-fox + super+hound oltre al click sul bottone H dalla vista tipo JTDX».
+- **Allargata il 14/12**: IC8TEM: «raccordare le opzioni di fox-hound e superfox-superhound in tutte le GUI possibili». Stesse opzioni e stessi nomi in ogni vista, stato attivo sempre visibile, coda degli Hound, log del Fox, frequenze e periodo collegati; cambiando vista lo stato resta. Tabella di partenza vista per vista, poi foto prima del commit finale. Da fare prima o dopo la voce 400, non insieme (stessi menu).
 - Oggi: Hound col pulsante H (`houndButton`, nella disposizione JTDX), SuperFox col tasto destro sullo stesso pulsante (`mousePressEvent` in `widgets/mainwindow.cpp`, solo se il pulsante ha il fuoco: poco scopribile); il Fox solo dalle Impostazioni (`rbFox`, `rbHound`, `cbSuperFox`). Nei menu c'è solo «Hound automatico quando si sente un Fox» (`nbmActHoundAuto`).
 - Da fare: un sottomenu «DXpedition (Fox/Hound)» con cinque scelte esclusive: Spento (FT8 normale), Hound, SuperHound, Fox, SuperFox. Raggiungibile da tutte le viste (normale, compatta, MSHV, JTDX) e anche dal menu ≡.
 - Un solo stato: menu, pulsante H, casella delle Impostazioni e Hound automatico devono restare sempre d'accordo. Passare dalle funzioni esistenti (`configureHound`, `setSpecial_Hound`, `setSpecial_Fox`, `setSpecial_None`, `superFox`), senza una seconda strada.
