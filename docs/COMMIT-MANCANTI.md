@@ -29,6 +29,12 @@ IC8TEM: «visione telnet del dxcluster, visione testuale dello scambio dati con 
 - **Bozzetti approvati da IC8TEM il 14/12: «Sì, procedi dal 16».** Codice da mercoledì 16/12. Dettagli:
   - Telnet cluster: ultime 1000 righe, storia dei comandi con le frecce, righe inviate con `>`, Ferma scorrimento, Copia, Pulisci; si apre da Accessori › Chat e Cluster e da un pulsante nella finestra DX cluster. Doppio clic su uno spot: solo QSY e nominativo, **mai la TX** (nella tabella invece la accende). Un `set/password` va nascosto anche nel registro, dove oggi i comandi sono in chiaro.
   - Dati aerei: una finestra sola per i due servizi, elenco degli scambi (ora, servizio, esito, tempo, byte, limite) e schede Tabella di controllo, Testo grezzo, Richiesta. Ultimi 100 scambi, testo grezzo solo dell'ultimo e fino a 256 KB, al massimo 500 aerei. Se è vuota dice perché.
+  - **Terza fonte aerei (IC8TEM, 14/12: «studiare anche queste fonti ed inserire questo file in nbmodes per il calcolo aerei»)**: il server ADS-B di VHF e Superiori, dal file personale `.feed` (formato VRS, Virtual Radar Server). Proposta da confermare:
+    - Pulsante «Importa file .feed…» nelle opzioni Airscatter: si leggono indirizzo, utente, password e `UseGeoAlt`. Password solo nel portachiavi di Windows. Il file e i suoi dati **mai** nel programma distribuito, nel repository, nei registri o nelle prove: sono personali.
+    - Ordine: VHF e Superiori se importato, poi airplanes.live, poi OpenSky. Stesso giro di 30 s, una sola fonte per volta, stessa finestra Dati aerei.
+    - Lettura di `AircraftList.json`: Icao, Call, Type, Lat, Long, Alt (piedi, pressione standard) oppure GAlt con `UseGeoAlt`, Spd (nodi), Trak, Gnd, PosTime (età del dato). Elenco completo a ogni giro, senza `ldv` (con `ldv` arrivano solo i campi cambiati), ristretto al percorso con `fNBnd`, `fSBnd`, `fWBnd`, `fEBnd` se il server li accetta.
+    - Verificato senza credenziali: il server chiede l'accesso Basic su HTTP e sulla stessa porta non parla HTTPS, quindi la password viaggia leggibile. Avviso nella finestra di importazione; nessun reindirizzamento seguito con le credenziali.
+    - Non verificato: risposta vera del server, condizioni d'uso con programmi diversi da AirScout, frequenza ammessa.
   - Da decidere a parte, non ancora approvati: scartare le posizioni vecchie (oggi l'età non si legge) e tornare da OpenSky ad airplanes.live senza riavviare.
 
 ## Voce 408 (14/12): albero dei menu e delle Impostazioni su Excel, sola lettura
