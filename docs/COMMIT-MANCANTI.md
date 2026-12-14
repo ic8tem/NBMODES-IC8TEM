@@ -6,8 +6,9 @@
 2. **400**: menu unico ≡ in tutte le viste.
 3. **402**: Fox/Hound e SuperFox/SuperHound in tutte le viste.
 4. **399**: pulsante Bypass in tutte le viste.
-5. **406**: griglia della vista MSHV.
-6. **407**: griglia nelle altre viste, una alla volta.
+5. **410**: riordino di profondità, NB2, ZAP e filtri (posto confermato da IC8TEM: «Sì, va bene»).
+6. **406**: griglia della vista MSHV.
+7. **407**: griglia nelle altre viste, una alla volta.
 
 Toccano quasi tutte `widgets/mainwindow_nbmlayout.cpp`: una sessione alla volta. Ognuna parte dal commit che contiene già la precedente, dopo revisione, prove e unione in stage1100. Le voci 403 e 404 non sono in questa fila: toccano poco quel file e si incastrano dove capita, sempre una build alla volta.
 
@@ -24,7 +25,7 @@ Analisi delle due `libhamlib-5.dll` indicate da IC8TEM (32 bit da SourceForge e 
 IC8TEM: «riorganizza la filtrazione: mantieni le opzioni attuali ma riorganizzi per tutte le gui la visualizzazione delle questioni di normal deep, nb2, zap etc..».
 - Nessuna opzione tolta o cambiata: stesso effetto, stessi valori di serie, stesse chiavi salvate. Cambia solo la disposizione.
 - Prima l'inventario vista per vista, poi una proposta con tre gruppi distinti: decodifica, pulizia del segnale, righe da mostrare. Bozzetto da approvare prima del codice.
-- Raccordo con 399 (Bypass), 400 e 408 (menu), 406 e 407 (griglie). Posto nella fila da decidere con IC8TEM: proposto dopo la 399 e prima della 406.
+- Raccordo con 399 (Bypass), 400 e 408 (menu), 406 e 407 (griglie). Posto nella fila confermato da IC8TEM il 14/12: dopo la 399 e prima della 406.
 
 ## Voce 409 (14/12): finestre testuali per DX cluster, airplanes.live e OpenSky, da mercoledì 16/12
 
@@ -45,7 +46,7 @@ IC8TEM: «albero su excel con le voci del menu attuali. se ci sono voci presenti
 IC8TEM: «la gui a percentuali potrebbe interessare anche le altre sistemazioni di GUI, per cui puoi aprire una nuova sessione e proporre le modifiche».
 - Viste normale, compatta, JTDX e classica: tabella con problema, proposta, guadagno e fatica; IC8TEM sceglie da quale cominciare. Nessun codice prima della scelta.
 - Una sola funzione comune (quote, minimi, ordine di cosa cede), la stessa della voce 406. La vista MSHV fa da prova.
-- Ordine confermato da IC8TEM il 14/12 (in testa a questo file): 405, 400, 402, 399, 406, 407. Toccano tutte `mainwindow_nbmlayout.cpp`: una sessione alla volta.
+- Ordine confermato da IC8TEM il 14/12 (in testa a questo file): 405, 400, 402, 399, 410, 406, 407. Toccano tutte `mainwindow_nbmlayout.cpp`: una sessione alla volta.
 - Da ordinare con le voci 399, 400, 402 e 405, che toccano le stesse parti.
 - Nelle altre viste le linee di divisione restano trascinabili (proposta della sessione 407; serve a IK3BNO e IK0NHT).
 - Riferito dalla sessione 407 (14/12): IC8TEM ha scelto di cominciare dalla vista **normale**. Due commit: prima barre e colonna Stato (con foto), poi la scheda dei comandi.
