@@ -13,6 +13,7 @@ Analisi delle due `libhamlib-5.dll` indicate da IC8TEM (32 bit da SourceForge e 
 IC8TEM: «la gui a percentuali potrebbe interessare anche le altre sistemazioni di GUI, per cui puoi aprire una nuova sessione e proporre le modifiche».
 - Viste normale, compatta, JTDX e classica: tabella con problema, proposta, guadagno e fatica; IC8TEM sceglie da quale cominciare. Nessun codice prima della scelta.
 - Una sola funzione comune (quote, minimi, ordine di cosa cede), la stessa della voce 406. La vista MSHV fa da prova.
+- Ordine proposto, da confermare: 405, 400, 402 e 399, 406, 407. Toccano tutte `mainwindow_nbmlayout.cpp`: una sessione alla volta.
 - Da ordinare con le voci 399, 400, 402 e 405, che toccano le stesse parti.
 - Nelle altre viste le linee di divisione restano trascinabili (proposta della sessione 407; serve a IK3BNO e IK0NHT).
 
@@ -31,6 +32,15 @@ IC8TEM: «ik3bno non riesce a spostare la linea di divisione tra le finestre in 
 - Il divisore deve potersi trascinare e la posizione deve restare dopo ridimensionamento, cambio di vista e riavvio, senza tagliare i pulsanti.
 - Guardare insieme il punto 11 del revisore (passando da JTDX a classica il divisore resta dov'era).
 - IK3BNO va aggiunto ai tester in `widgets/about.cpp` e nel README.
+- **Aggiunte di IC8TEM nella stessa sessione (13/12), dettagli in `v405-divisore-jtdx.md` nelle note condivise** (la causa del divisore e' trovata: larghezza rimessa ogni 500 ms). Aspettare il suo «vai». In ordine:
+  1. **Difetto, per primo: Auto Seq non va in vista compatta** (1.10.0, confermato dal registro). La logica usa `nbm::shown (ui->cbAutoSeq)` e la compatta nasconde la scheda; il pulsante «Auto» resta verde. Usare `selfShown`, provare un QSO intero FT8 e FT4 in ogni vista.
+  2. **Difetto: la potenza cala da sola** (`nbmAlc`, acceso di serie): con una radio che da' ALC solo 0 o 100 % abbassa Vol TX e non lo rialza. Ignorare quella lettura, limite e avviso. Da decidere con IC8TEM: spento di serie?
+  3. **Log QSO, causa non ancora certa**: i QSO risultano scritti, ma il tester non li vede. Servono il suo file del log e una foto della finestra. Intanto: aggiornare la finestra Log dopo ogni QSO, portare davanti la finestra Log QSO gia' aperta, riga nel registro a ogni clic.
+  4. Divisore JTDX trascinabile e ricordato.
+  5. Vista compatta, Multi Answer spento: riquadro «Comandi» con i comandi della classica (elenco approvato: «Sì, va bene»), Vol RX e Vol TX compresi. Prima il bozzetto.
+  6. «Blocca Freq Tx» visibile e uguale in JTDX e compatta, in FT8 e FT4.
+  7. Recupero all'avvio dei QSO non registrati, una finestra sola con l'elenco. Proposta da approvare.
+  8. Finestra Telnet del cluster col testo grezzo e la riga di comando. Proposta da approvare.
 
 ## Voce 404 (13/12): frequenza RX esatta e TX visibile nel log, etichette RX/TX nel waterfall, da mercoledì 16/12
 
@@ -50,6 +60,7 @@ IC8TEM: «in msk144 fsk441 jt6m jtms iscat quando si manda a ya-rot (o altri pro
 - Casella spenta di serie, solo in MSK144, FSK441, JT6M, JTMS e ISCAT. Scelta A, B o la migliore.
 - Finestrella di opzioni a parte (non le Impostazioni generali): metodo (tabella di WSJT-X o geometrico), altezza media dello strato E, distanza ortogonale dal centro della tratta. IC8TEM riferisce 150 km da un bollettino AMS di W8WN: fonte da controllare.
 - Studiare come lo calcola YA-MS, per avere lo stesso numero nei due programmi.
+- **DECISO il 13/12**: A = sinistra e B = destra guardando verso il corrispondente, come YA-MS; scarto di serie dalla tabella AMS intera (21 gradi sotto 500 km); 150 km o altra distanza a mano nella finestrella. Nessuna scelta aperta.
 - Oggi `lib/azdist.f90` calcola HotA e HotB con una tabella ma restituisce solo la migliore; il rotore si comanda da `widgets/NbmRotator.*`. Il puntamento verso un aereo non deve cambiare.
 
 ## Voce 402 (13/12): menu per Fox, Hound, SuperFox e SuperHound, per dopo la 1.10.0
@@ -77,6 +88,7 @@ IC8TEM, con la SunSDR: «con sunsdr non ho ascolto su due bande diverse?», poi 
 
 IC8TEM: «commit per mercoledì 16dic: riformulare posizione dei menu, nella nuova sessione metterò l'immagine dei menu da spostare».
 - L'immagine arriva nella sessione «Voce 400»; l'elenco degli spostamenti va in `memoria/voce-400-posizione-menu.md`.
+- **Elenco e disposizione CONFERMATI il 13/12** («Sì, va bene»; «tutte le viste, unico menu»): pulsante ≡ con lo stesso menu in tutte le viste, niente barra nella vista normale, le 8 voci in cima raccolte in «Automatismi».
 - Nessuna voce persa o doppia, scorciatoie conservate, percorsi «Menu › voce» aggiornati nei fumetti e nel manuale.
 
 ## Voce 399 (13/12): pulsante «Bypass» dei filtri in tutte le viste, per mercoledì 16/12 (dopo la 1.10.0)
