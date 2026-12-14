@@ -1,5 +1,16 @@
 # NBMODES-IC8TEM – commit mancanti
 
+## ORDINE DI LAVORO dopo la 1.10.0, CONFERMATO da IC8TEM il 14/12 («Sì, confermo l'ordine»), da mercoledì 16/12
+
+1. **405**: prima i difetti (Auto Seq in vista compatta, potenza che cala con l'ALC, log), poi il divisore JTDX e il resto.
+2. **400**: menu unico ≡ in tutte le viste.
+3. **402**: Fox/Hound e SuperFox/SuperHound in tutte le viste.
+4. **399**: pulsante Bypass in tutte le viste.
+5. **406**: griglia della vista MSHV.
+6. **407**: griglia nelle altre viste, una alla volta.
+
+Toccano quasi tutte `widgets/mainwindow_nbmlayout.cpp`: una sessione alla volta. Ognuna parte dal commit che contiene già la precedente, dopo revisione, prove e unione in stage1100. Le voci 403 e 404 non sono in questa fila: toccano poco quel file e si incastrano dove capita, sempre una build alla volta.
+
 ## Dopo la 1.10.0: IK0CHU nella finestra Informazioni
 
 Aggiunto ai ringraziamenti del README il 13/12; in `widgets/about.cpp` («Tester:») va messo nella prossima versione (il programma 1.10.0 era già compilato e provato).
@@ -13,7 +24,7 @@ Analisi delle due `libhamlib-5.dll` indicate da IC8TEM (32 bit da SourceForge e 
 IC8TEM: «la gui a percentuali potrebbe interessare anche le altre sistemazioni di GUI, per cui puoi aprire una nuova sessione e proporre le modifiche».
 - Viste normale, compatta, JTDX e classica: tabella con problema, proposta, guadagno e fatica; IC8TEM sceglie da quale cominciare. Nessun codice prima della scelta.
 - Una sola funzione comune (quote, minimi, ordine di cosa cede), la stessa della voce 406. La vista MSHV fa da prova.
-- Ordine proposto, da confermare: 405, 400, 402 e 399, 406, 407. Toccano tutte `mainwindow_nbmlayout.cpp`: una sessione alla volta.
+- Ordine confermato da IC8TEM il 14/12 (in testa a questo file): 405, 400, 402, 399, 406, 407. Toccano tutte `mainwindow_nbmlayout.cpp`: una sessione alla volta.
 - Da ordinare con le voci 399, 400, 402 e 405, che toccano le stesse parti.
 - Nelle altre viste le linee di divisione restano trascinabili (proposta della sessione 407; serve a IK3BNO e IK0NHT).
 
