@@ -19,6 +19,12 @@ Aggiunto ai ringraziamenti del README il 13/12; in `widgets/about.cpp` («Tester
 
 Analisi delle due `libhamlib-5.dll` indicate da IC8TEM (32 bit da SourceForge e 64 bit di JTDX rc10): più vecchie della nostra 4.7.2 e non compatibili. Non rinominarle `libhamlib-4.dll`. La 5 richiede di ricompilare e rivedere lo split. Dettagli in `hamlib5-analisi.md`, note condivise delle sessioni. Da confermare con IC8TEM.
 
+## Voce 408 (14/12): albero dei menu e delle Impostazioni su Excel, sola lettura
+
+IC8TEM: «albero su excel con le voci del menu attuali. se ci sono voci presenti solo in una gui lo segnali nel excel. permetterai all'utente di ricostruire l'albero più corretto delle impostazioni».
+- File in `NBMODES-build/albero-menu/`: menu e Impostazioni di oggi, voci presenti in una sola vista segnalate, foglio «Albero nuovo» da compilare, anteprima e controlli.
+- L'albero approvato va in `memoria/voce-408-albero-nuovo.md` e guida la voce 400: prima di far partire la 400 controllare se IC8TEM l'ha compilato.
+
 ## Voce 407 (14/12): griglia a percentuali per le altre viste, per ora solo proposte
 
 IC8TEM: «la gui a percentuali potrebbe interessare anche le altre sistemazioni di GUI, per cui puoi aprire una nuova sessione e proporre le modifiche».
@@ -27,6 +33,7 @@ IC8TEM: «la gui a percentuali potrebbe interessare anche le altre sistemazioni 
 - Ordine confermato da IC8TEM il 14/12 (in testa a questo file): 405, 400, 402, 399, 406, 407. Toccano tutte `mainwindow_nbmlayout.cpp`: una sessione alla volta.
 - Da ordinare con le voci 399, 400, 402 e 405, che toccano le stesse parti.
 - Nelle altre viste le linee di divisione restano trascinabili (proposta della sessione 407; serve a IK3BNO e IK0NHT).
+- Riferito dalla sessione 407 (14/12): IC8TEM ha scelto di cominciare dalla vista **normale**. Due commit: prima barre e colonna Stato (con foto), poi la scheda dei comandi.
 
 ## Voce 406 (14/12): vista MSHV a griglia con percentuali e righe fittizie, da mercoledì 16/12
 
@@ -36,6 +43,7 @@ IC8TEM: «potresti usare una sorta di tabella percentuale con delle righe fittiz
 - Prove da 1024x768 a 1803x925, it/en/de, FT8 e modi MS, scala 100 e 125%. Foto da far vedere prima del commit finale.
 - Lasciare il posto per Bypass (399) e Fox/Hound (402); ordine con la voce 400.
 - Scelta riferita dalla sessione 406 (14/12): nella vista MSHV griglia su tutta la finestra, linee di divisione fisse. Base del calcolo: `widgets/NbmCompactBarFit.hpp`; prima si misurano i minimi veri dei comandi.
+- Riferito dalla sessione 406 (14/12): carattere 10 di serie, può scendere fino a **8 punti** solo dove non entra nemmeno la scritta breve; poi a capo, mai tagliata. Vale per la vista MSHV e per le Impostazioni (commit a parte).
 
 ## Voce 405 (13/12): divisore bloccato nella vista JTDX (IK3BNO), compilare da mercoledì 16/12
 
