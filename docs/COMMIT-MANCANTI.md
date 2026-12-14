@@ -23,6 +23,14 @@ Aggiunto ai ringraziamenti del README il 13/12; in `widgets/about.cpp` («Tester
 
 Analisi delle due `libhamlib-5.dll` indicate da IC8TEM (32 bit da SourceForge e 64 bit di JTDX rc10): più vecchie della nostra 4.7.2 e non compatibili. Non rinominarle `libhamlib-4.dll`. La 5 richiede di ricompilare e rivedere lo split. Dettagli in `hamlib5-analisi.md`, note condivise delle sessioni. Da confermare con IC8TEM.
 
+## Voce 413 (14/12): accendere e spegnere la radio dal programma, come JTDX (IZ0BTV), da mercoledì 16/12
+
+IC8TEM: «iz0btv chiede Costantino ma può accendere/spegnere la radio da remoto come jtdx?».
+- Oggi no: `rig__power` e `rig__power_off` ci sono solo nel codice TCI e nessuna casella delle Impostazioni li accende; con Hamlib non si chiama `rig_set_powerstat`.
+- Proposta: due caselle in Impostazioni › Radio, spente di serie (accendi all'avvio, spegni alla chiusura). Mai spegnere in TX, dopo un errore del CAT o se un altro programma usa la radio.
+- Da vedere motore per motore (Hamlib, CAT nativo, Icom LAN, TCI, OmniRig). Prove solo con radio finte; quella vera la prova chi ce l'ha.
+- IZ0BTV da aggiungere ai tester in `widgets/about.cpp` e nel README.
+
 ## Voce 412 (14/12): fumetti per ogni voce dei menu e delle tendine, da mercoledì 16/12
 
 IC8TEM: «permetti la formazione di fumetti per ogni selezione del menu a tendina».
@@ -57,7 +65,7 @@ IC8TEM: «visione telnet del dxcluster, visione testuale dello scambio dati con 
 - airplanes.live e OpenSky: richieste ed esiti, tabella di controllo con un aereo per riga (le risposte sono JSON annidato), testo grezzo in una scheda a parte.
 - Password, client secret e token mai a schermo né nel registro. Nessuna richiesta in più ai servizi. Finestre in file nuovi, così non intralcia la fila 405-407.
 - Copernicus: solo risposte alle domande di IC8TEM nella sessione; niente codice finché non decide qualcosa.
-- Terza fonte aerei da file personale `.feed` (VHF e Superiori): proposta sul ramo `claude/v409-telnet-dati-aerei-ba4f23` (299e63164), da confermare. Il file e la password mai nel programma né nel repository.
+- Terza fonte aerei da file personale `.feed` (VHF e Superiori): di **riserva**, dopo airplanes.live e prima di OpenSky (scelta riferita dalla sessione 409, ramo `claude/v409-telnet-dati-aerei-ba4f23`, 621541ed7). Da decidere: scartare le posizioni oltre 60 s, riprovare airplanes.live ogni 10 minuti. Il file e la password mai nel programma né nel repository.
 - Bozzetti delle due finestre pronti il 14/12, da approvare. Difetti trovati leggendo il codice: i comandi al cluster, password compresa, finiscono in chiaro nel registro verboso (si corregge con questa voce); posizioni vecchie degli aerei usate come fresche e, dopo 2 minuti senza airplanes.live, si resta su OpenSky fino al riavvio (da decidere con IC8TEM).
 
 ## Voce 408 (14/12): albero dei menu e delle Impostazioni su Excel, sola lettura
