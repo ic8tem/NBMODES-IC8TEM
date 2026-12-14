@@ -22,6 +22,13 @@ Aggiunto ai ringraziamenti del README il 13/12; in `widgets/about.cpp` («Tester
 
 Analisi delle due `libhamlib-5.dll` indicate da IC8TEM (32 bit da SourceForge e 64 bit di JTDX rc10): più vecchie della nostra 4.7.2 e non compatibili. Non rinominarle `libhamlib-4.dll`. La 5 richiede di ricompilare e rivedere lo split. Dettagli in `hamlib5-analisi.md`, note condivise delle sessioni. Da confermare con IC8TEM.
 
+## Voce 412 (14/12): fumetti per ogni voce dei menu e delle tendine, da mercoledì 16/12
+
+IC8TEM: «permetti la formazione di fumetti per ogni selezione del menu a tendina».
+- Fumetto di 1-2 righe su ogni voce di menu, sottomenu, tasto destro e tendina; mai la sola ripetizione del nome. Voce grigia: il motivo.
+- Oggi li mostrano solo pochi sottomenu (`setToolTipsVisible`). Un solo punto che li accende ovunque; a capo con `widgets/NbmToolTipWrap.*`.
+- I testi seguono i nomi decisi dalle voci 400 e 410. Posto proposto nella fila: dopo la 407 e prima della 411, da confermare con IC8TEM.
+
 ## Voce 411 (14/12): ottimizzazione di RAM, CPU e GPU prima della compilazione finale
 
 IC8TEM: «prima della compilazione finale, quando tutti i commit hanno completato e consegnato pezzi di codice, serve una nuova ottimizzazione di ram, cpu e gpu».
@@ -47,6 +54,7 @@ IC8TEM: «visione telnet del dxcluster, visione testuale dello scambio dati con 
 - airplanes.live e OpenSky: richieste ed esiti, tabella di controllo con un aereo per riga (le risposte sono JSON annidato), testo grezzo in una scheda a parte.
 - Password, client secret e token mai a schermo né nel registro. Nessuna richiesta in più ai servizi. Finestre in file nuovi, così non intralcia la fila 405-407.
 - Copernicus: solo risposte alle domande di IC8TEM nella sessione; niente codice finché non decide qualcosa.
+- Bozzetti delle due finestre pronti il 14/12, da approvare. Difetti trovati leggendo il codice: i comandi al cluster, password compresa, finiscono in chiaro nel registro verboso (si corregge con questa voce); posizioni vecchie degli aerei usate come fresche e, dopo 2 minuti senza airplanes.live, si resta su OpenSky fino al riavvio (da decidere con IC8TEM).
 
 ## Voce 408 (14/12): albero dei menu e delle Impostazioni su Excel, sola lettura
 
