@@ -10,7 +10,8 @@
 6. **406**: griglia della vista MSHV.
 7. **407**: griglia nelle altre viste, una alla volta.
 8. Le altre voci scelte per la versione (403, 404, 409, 401 e quelle che IC8TEM aggiunge), man mano che consegnano.
-9. **411**: ottimizzazione di RAM, CPU e GPU sul codice completo. Ultimo lavoro sul codice: dopo, solo revisione, prove e compilazione finale.
+9. **412**: fumetti per ogni voce dei menu, quando i nomi sono definitivi (posto confermato da IC8TEM il 14/12: «Sì, va bene»).
+10. **411**: ottimizzazione di RAM, CPU e GPU sul codice completo. Ultimo lavoro sul codice: dopo, solo revisione, prove e compilazione finale.
 
 Toccano quasi tutte `widgets/mainwindow_nbmlayout.cpp`: una sessione alla volta. Ognuna parte dal commit che contiene già la precedente, dopo revisione, prove e unione in stage1100. Le voci 403 e 404 non sono in questa fila: toccano poco quel file e si incastrano dove capita, sempre una build alla volta.
 
@@ -27,7 +28,7 @@ Analisi delle due `libhamlib-5.dll` indicate da IC8TEM (32 bit da SourceForge e 
 IC8TEM: «permetti la formazione di fumetti per ogni selezione del menu a tendina».
 - Fumetto di 1-2 righe su ogni voce di menu, sottomenu, tasto destro e tendina; mai la sola ripetizione del nome. Voce grigia: il motivo.
 - Oggi li mostrano solo pochi sottomenu (`setToolTipsVisible`). Un solo punto che li accende ovunque; a capo con `widgets/NbmToolTipWrap.*`.
-- I testi seguono i nomi decisi dalle voci 400 e 410. Posto proposto nella fila: dopo la 407 e prima della 411, da confermare con IC8TEM.
+- I testi seguono i nomi decisi dalle voci 400 e 410. Posto nella fila confermato da IC8TEM: dopo la 407 e prima della 411.
 
 ## Voce 411 (14/12): ottimizzazione di RAM, CPU e GPU prima della compilazione finale
 
@@ -67,7 +68,7 @@ IC8TEM: «albero su excel con le voci del menu attuali. se ci sono voci presenti
 IC8TEM: «la gui a percentuali potrebbe interessare anche le altre sistemazioni di GUI, per cui puoi aprire una nuova sessione e proporre le modifiche».
 - Viste normale, compatta, JTDX e classica: tabella con problema, proposta, guadagno e fatica; IC8TEM sceglie da quale cominciare. Nessun codice prima della scelta.
 - Una sola funzione comune (quote, minimi, ordine di cosa cede), la stessa della voce 406. La vista MSHV fa da prova.
-- Ordine confermato da IC8TEM il 14/12 (in testa a questo file): 405, 400, 402, 399, 410, 406, 407. Toccano tutte `mainwindow_nbmlayout.cpp`: una sessione alla volta.
+- Ordine confermato da IC8TEM il 14/12 (in testa a questo file): 405, 400, 402, 399, 410, 406, 407, 412, 411. Toccano tutte `mainwindow_nbmlayout.cpp`: una sessione alla volta.
 - Da ordinare con le voci 399, 400, 402 e 405, che toccano le stesse parti.
 - Nelle altre viste le linee di divisione restano trascinabili (proposta della sessione 407; serve a IK3BNO e IK0NHT).
 - Riferito dalla sessione 407 (14/12): IC8TEM ha scelto di cominciare dalla vista **normale**. Due commit: prima barre e colonna Stato (con foto), poi la scheda dei comandi.
