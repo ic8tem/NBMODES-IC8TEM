@@ -11,14 +11,17 @@ IC8TEM: «ik3bno non riesce a spostare la linea di divisione tra le finestre in 
 - Guardare insieme il punto 11 del revisore (passando da JTDX a classica il divisore resta dov'era).
 - IK3BNO va aggiunto ai tester in `widgets/about.cpp` e nel README.
 
-## Voce 404 (13/12): frequenza RX esatta e frequenza TX visibile nel log, da mercoledì 16/12
+## Voce 404 (13/12): frequenza RX esatta e TX visibile nel log, etichette RX/TX nel waterfall, da mercoledì 16/12
 
 IC8TEM: «Sì, segna la 404». Idee dall'analisi dei sorgenti WSJT-X di PA1HD (QO-100, GPLv3), da rifare con codice nostro.
 - **Frequenza RX nel log**: in `widgets/mainwindow_qso.cpp` `nbm::crossband::logFrequencies` riceve solo `TxFreqSpinBox`, quindi FREQ_RX è calcolata col tono della TX. Se TX e RX sono su toni diversi è sbagliata di quella differenza. Passare anche il tono RX (`RxFreqSpinBox`) e usarlo per FREQ_RX; FREQ resta col tono TX.
 - **Finestra del log**: mostrare la frequenza TX (e la RX quando è diversa, per esempio QO-100).
 - Test sulla funzione pura: toni uguali, toni diversi, coppia QO-100 accesa e spenta, split. Controllare che BAND e BAND_RX non cambino.
 - Se si copia del codice suo: citare PA1HD e DG2YCB nel codice, in Informazioni e nel README.
-- Non in questa voce: etichette RX/TX nel waterfall (idea annotata). Da non portare: il clic singolo che accende la TX.
+- **Etichette RX e TX in Hz nel waterfall** (aggiunte alla voce da IC8TEM nella sessione dell'analisi): si possono spegnere e si ridisegnano solo quando cambia qualcosa. Prima una foto da approvare.
+- Con la Multi Answer va usato il tono RX della stazione giusta. I QSO normali restano come oggi.
+- PA1HD nei ringraziamenti (Informazioni e README). Da non portare: il clic singolo che accende la TX.
+- Scheda con file, righe e prove: `analisi-pa1hd-qo100.md`, nelle note condivise delle sessioni.
 
 ## Voce 403 (13/12): rotore sui punti HOT A/B nei modi meteor scatter, da mercoledì 16/12
 
