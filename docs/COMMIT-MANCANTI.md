@@ -19,6 +19,14 @@ Aggiunto ai ringraziamenti del README il 13/12; in `widgets/about.cpp` («Tester
 
 Analisi delle due `libhamlib-5.dll` indicate da IC8TEM (32 bit da SourceForge e 64 bit di JTDX rc10): più vecchie della nostra 4.7.2 e non compatibili. Non rinominarle `libhamlib-4.dll`. La 5 richiede di ricompilare e rivedere lo split. Dettagli in `hamlib5-analisi.md`, note condivise delle sessioni. Da confermare con IC8TEM.
 
+## Voce 409 (14/12): finestre testuali per DX cluster, airplanes.live e OpenSky, da mercoledì 16/12
+
+IC8TEM: «visione telnet del dxcluster, visione testuale dello scambio dati con airplanes e opensky: se la visione testuale di airplanes e opensky è annidata o con dati criptati, fai una tabella di controllo. in questa sessione rispondi alle domande su copernicus».
+- Telnet cluster: testo grezzo, riga di comando e risposte, sulla stessa connessione della tabella DX cluster.
+- airplanes.live e OpenSky: richieste ed esiti, tabella di controllo con un aereo per riga (le risposte sono JSON annidato), testo grezzo in una scheda a parte.
+- Password, client secret e token mai a schermo né nel registro. Nessuna richiesta in più ai servizi. Finestre in file nuovi, così non intralcia la fila 405-407.
+- Copernicus: solo risposte alle domande di IC8TEM nella sessione; niente codice finché non decide qualcosa.
+
 ## Voce 408 (14/12): albero dei menu e delle Impostazioni su Excel, sola lettura
 
 IC8TEM: «albero su excel con le voci del menu attuali. se ci sono voci presenti solo in una gui lo segnali nel excel. permetterai all'utente di ricostruire l'albero più corretto delle impostazioni».
@@ -59,7 +67,7 @@ IC8TEM: «ik3bno non riesce a spostare la linea di divisione tra le finestre in 
   5. Vista compatta, Multi Answer spento: riquadro «Comandi» con i comandi della classica (elenco approvato: «Sì, va bene»), Vol RX e Vol TX compresi. Prima il bozzetto.
   6. «Blocca Freq Tx» visibile e uguale in JTDX e compatta, in FT8 e FT4.
   7. Recupero all'avvio dei QSO non registrati, una finestra sola con l'elenco. Proposta da approvare.
-  8. Finestra Telnet del cluster col testo grezzo e la riga di comando. Proposta da approvare.
+  8. Finestra Telnet del cluster: passata alla voce 409 (14/12).
 
 ## Voce 404 (13/12): frequenza RX esatta e TX visibile nel log, etichette RX/TX nel waterfall, da mercoledì 16/12
 
