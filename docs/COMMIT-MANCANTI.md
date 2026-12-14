@@ -25,6 +25,9 @@ IC8TEM: «riorganizza la filtrazione: mantieni le opzioni attuali ma riorganizzi
 - Nessuna opzione tolta o cambiata: stesso effetto, stessi valori di serie, stesse chiavi salvate. Cambia solo la disposizione.
 - Prima l'inventario vista per vista, poi una proposta con tre gruppi distinti: decodifica, pulizia del segnale, righe da mostrare. Bozzetto da approvare prima del codice.
 - Raccordo con 399 (Bypass), 400 e 408 (menu), 406 e 407 (griglie). Posto nella fila da decidere con IC8TEM: proposto dopo la 399 e prima della 406.
+- **14/12, inventario e bozzetto pronti, da approvare**: `docs/bozzetti/Filtri-410-inventario.md` e `Filtri-410-proposta.html/.png`, ramo `claude/v410-riordino-filtri-e20aff`. Un blocco solo di otto comandi in tutte le viste, il resto in un pannello «Altro…».
+- **Difetto trovato, da correggere con la 405**: CQ/73 smette di filtrare in vista compatta (`nbm::shown (ui->cbCQonly)`, `mainwindow.cpp` 4540, 11089, 20750, 20761, 20767), stessa causa di Auto Seq.
+- Per la 399: Bypass non scavalca DXCC, quadrati, continenti e «solo nuovi» (`nbmFilterAccepts`). Il fumetto deve dirlo.
 
 ## Voce 409 (14/12): finestre testuali per DX cluster, airplanes.live e OpenSky, da mercoledì 16/12
 

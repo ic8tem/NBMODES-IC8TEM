@@ -1,0 +1,130 @@
+# Voce 410: inventario di oggi e proposta (14/12/2026)
+
+Stato: PROPOSTA, IC8TEM non ha ancora scelto. Nessun codice, nessuna build. Bozzetto: `Filtri-410-proposta.html` e `.png`.
+Letto dal codice della 1.10.0 (commit 6ae451bd8). Dove c'è «da provare» non l'ho visto girare.
+
+## 1. Inventario
+
+Viste: N = normale, K = classica (stessi comandi della normale, cambia solo la disposizione), C = compatta, M = MSHV, J = JTDX.
+«Scheda» = scheda Opzioni ascolto: si vede in N e K. In C, M e J solo aprendola in una finestra separata.
+
+### Decodifica (quanto lavora il decoder)
+
+| Comando | Cosa fa | Modi | N e K | C | M | J | Menu (barra o ≡) | Impostazioni | Di serie |
+|---|---|---|---|---|---|---|---|---|---|
+| Profondità | più o meno passaggi | FT8, FT4, MSK144 (decoder WSJT-X), Q65, JT65, JT9, JT4, FST4 | pulsante Decoder | solo scritta in basso | no | no | Decodifica: Veloce, Normale, Profondo | no | Profondo (`NDepth`=3) |
+| Motore sensibile | riprova i segnali persi, righe «?» | FT8 multithread, FT4 | pulsante Decoder | no | no | no | **manca** | no | spento (`NBM/SensitiveEngine`) |
+| Fase tardiva | terza lettura dello stesso audio, righe (L) | FT8, FT4 | no | no | no | no | Decodifica | no | acceso (`NBM/Late/On`) |
+| AP storico | aiuto dai nominativi già sentiti | FT8 | pulsante Decoder | no | no | no | Decodifica | no | acceso (`NBM/ApHistory`) |
+| Filtro a priori | trattiene le AP deboli finché non sono confermate | righe AP; sopra 50 MHz solo a scelta | no | no | no | no | Strumenti › Prove e confronti › Benchmark a priori | no | acceso, −22 dB (`NBM/ApFilter/*`) |
+| Riduci decodifiche false | regole contro le righe false | FT8 | pulsante Decoder | no | no | no | Decodifica | no | spento (`reduceFalseDecodes`) |
+| Recupero drift, con massimo | insegue i segnali che scivolano | FT8, da 144 MHz | pulsante Decoder | no | no | no | Decodifica | no | spento, ±5 (`NBM/DriftRecovery`, `NBM/DriftMax`) |
+| superldpc, decoder SD | sempre accesi, solo informazione | FT8, FT4 | pulsante Decoder | no | no | no | no | no | sempre |
+| 2° decoder FSK441 (N) | secondo motore | FSK441 | display MS | display MS | display MS | display MS | no | Generale | spento (`NBM/Fsk441MotoreN`) |
+| Decoder MSK144 | WSJT-X, MSHV o tutti e due | MSK144 | no | no | no | no | Decodifica | no | Automatico (`NBM/Msk144Decoders`) |
+| SWL | MSK144: messaggi corti fra altre stazioni | MSK144 | scheda comandi | no | scheda comandi | griglia pulsanti | no | no | spento (`SWL`) |
+| Adatta il decoder al PC | alleggerisce se il PC non ce la fa | dal vivo | no | no | no | no | Decodifica › Potenza del PC | no | acceso (`NBM/AdaptDecodeLoad`) |
+| Riduzione dei candidati | meno candidati | FT8 | no | no | no | «CL» | Decodifica › Potenza del PC | no | Automatico (`NBM/CandThin`) |
+| Doppio ascolto SDR | secondo ricevitore | con SDR | pulsante Decoder | no | no | no | no, è nella finestra SDR | no | spento (`NBM/Sdr/SameFreq`) |
+| Multi FTOL Q65 | segnaposto, non fa niente | nessuno | pulsante Decoder, grigio | no | no | no | no | no | non c'è |
+
+### Pulizia del segnale (cambia l'audio prima del decoder)
+
+| Comando | Cosa fa | Modi | N e K | C | M | J | Menu (barra o ≡) | Di serie |
+|---|---|---|---|---|---|---|---|---|
+| NB2 con e senza | seconda lettura senza impulsi | FT8, FT4, Q65 | pulsante Decoder | no | no | no | Decodifica | spento (`NBM/NoiseBlanker`) |
+| NB2 che risparmia i ping | toglie impulsi sotto 8 ms | MSK144, solo decoder WSJT-X | display MS | display MS | riga sotto il display | display MS | no | spento (`NBM/MsNb`) |
+| ZAP portanti | toglie le portanti fisse | MSK144, solo decoder WSJT-X | display MS | display MS | riga sotto il display | display MS | no | spento (`NBM/MsZap`) |
+| AGCc | corregge inizio e fine periodo | FT8 | no | no | no | pulsante | Decodifica › Compensazione AGC FT8 | spento (`NBM/AgcCompensation`) |
+| Cursore AGC | abbassa l'audio ricevuto, per banda | tutti | riga dei volumi | no | volumi | no | no | 0 dB |
+| Noise blanker con % | percentuale di impulsi da togliere | solo FST4 | nascosto; in FST4 senza un posto suo, **da provare** | no | no | no | no | 0 (`Blanker`) |
+| No impulsi | scarta gli impulsi corti | FSK441 | display MS | display MS | display MS | display MS | no | acceso (`NBM/Fsk441ScartoImpulsi`) |
+| Maschera portanti | nasconde le portanti **solo nel disegno** | cascata | no | no | no | no | Vista › Aspetto › Disegno della cascata | spento (`NBM/CarrierMask`) |
+
+Niente di questo gruppo sta nelle Impostazioni.
+
+### Righe da mostrare (non cambia né audio né decoder)
+
+| Comando | Cosa fa | Modi | N e K | C | M | J | Menu (barra o ≡) | Di serie |
+|---|---|---|---|---|---|---|---|---|
+| Filtri accesi | DXCC, quadrati, continenti, solo nuovi | tutti; in MSK144 solo DXCC; in FSK441 e JT6M niente | casella | fascia | fascia | pulsante | Strumenti | spento (`NBM/Filter/On`) |
+| Finestra Filtri | tutte le regole | come sopra | pulsante Filtri… | clic destro su Filtri | come C | come C | Strumenti | regole vuote |
+| BP, Bypass | scavalca parole, territori, già lavorati, LoTW, esclusi e tipi di messaggio | tutti; nei modi MS le righe passano già | casella «BP» | no | «BP» in fondo alla scheda | pulsante «Bypass» | no | spento (`BypassFilters`) |
+| CQ/73 | solo CQ e 73 | FT8, FT4, JT65, JT9 | casella | no | scheda, nascosto in MS | no | no | spento (`CQonly`) |
+| Solo LoTW | nasconde chi non usa LoTW | non nei modi MS | casella | clic destro su Filtri | come C | come C | no, solo finestra Filtri | spento |
+| Nascondi già lavorati | sulla stessa banda | non nei modi MS | casella | clic destro su Filtri | come C | come C | no, solo finestra Filtri | spento (`HideB4`) |
+| Lavorato = gruppo di bande | HF insieme, VHF e su insieme | tutti | casella | clic destro su Filtri | come C | come C | Strumenti | spento (`NBM/WorkedByGroup`) |
+| Solo nuovi | solo DXCC o quadrati nuovi | non nei modi MS; serve Filtri acceso | finestra Filtri | clic destro su Filtri | come C | come C | no | spento (`NBM/Filter/OnlyNew`) |
+| Righe nominativi, locatori, paesi | scorciatoie della finestra Filtri | come Filtri | no | no | no | tre righe, con «Nascondi» | no | vuote |
+
+## 2. Cosa non va oggi
+
+**Doppi, con nomi diversi**
+- Profondità: «Fast, Normal, Deep» sul pulsante Decoder e nella scritta in basso, «Veloce, Normale, Profondo» nel menu.
+- NB2: tre nomi («Noise blanker NB2 (con e senza)», «Noise blanker doppio», «NB2 (risparmia i ping)») e due impostazioni diverse.
+- «Filtro false decodifiche» e «Riduci decodifiche false» sono la stessa cosa. Così anche «BP» e «Bypass», «CL» e «Riduzione dei candidati».
+- AGC (cursore dell'audio) e AGCc (correzione FT8) sono cose diverse con nomi quasi uguali.
+
+**Assenti in una vista**
+- Motore sensibile: solo nel pulsante Decoder. In compatta, MSHV e JTDX non si accende, se non con la scheda in finestra separata.
+- Compatta: niente Bypass, niente CQ/73. JTDX: niente CQ/73.
+- Profondità e NB2: in compatta, MSHV e JTDX solo dal menu. ZAP e NB2 dei ping: mai nel menu.
+
+**Visibili dove non fanno niente**
+- ZAP e NB2 dei ping restano attivi in FSK441, JT6M, JTMS e ISCAT, ma puliscono solo l'audio MSK144 del decoder WSJT-X.
+- Filtri in FSK441 e JT6M: nessuna riga si toglie. Profondità in FSK441 e JT6M: si può scegliere, ma il motore MSHV non la legge.
+- AGCc in JTDX si accende anche fuori da FT8. AP storico, drift e motore sensibile lo stesso, nel pulsante Decoder.
+- «Multi FTOL Q65»: segnaposto mai riempito.
+
+**Confusioni e difetti**
+- **Bypass non scavalca tutti i filtri**: DXCC, quadrati, continenti e «solo nuovi» restano, quelli li comanda Filtri.
+- **CQ/73 ha lo stesso difetto della voce 405**: la logica guarda se la casella si vede (`nbm::shown (ui->cbCQonly)`,
+  `mainwindow.cpp` 4540, 11089, 20750, 20761, 20767). Acceso in normale, in compatta smette di filtrare. In JTDX da provare.
+- MSHV a 1024x768: «ZAP portanti» e «NB2 (risparmia i ping)» toccano i bordi e «Livello» è tagliato (foto v322-finale).
+- Manuale, capitolo Filtri: dice che la vista JTDX non ha il pulsante Filtri. C'è.
+
+## 3. Proposta
+
+**Un blocco solo, uguale in tutte le viste.** Otto comandi, sempre in questo ordine:
+`Segnale: [Profondo ▾] [NB2] [ZAP] [AGCc]   Righe: [Filtri] [Bypass] [CQ/73] [Altro…]`
+
+- Due forme, scelte dalla larghezza: una riga (circa 630 px) o due righe (circa 310 px).
+- Verde = acceso. Grigio = in questo modo non fa niente, col motivo nel fumetto. Grigio con ✓ = acceso ma senza effetto qui.
+- Un solo pulsante NB2: in FT8, FT4 e Q65 comanda `NBM/NoiseBlanker`, in MSK144 `NBM/MsNb`. Le due chiavi restano separate.
+- «Altro…» apre un pannello con tutto il resto in tre colonne: Decodifica, Pulizia del segnale, Righe da mostrare.
+  Il numero accanto, per esempio «Altro (2)», dice quante scelte del pannello sono diverse da quelle di serie.
+- Nel pannello e nei menu ogni voce resta cliccabile in ogni modo, come oggi. Accanto c'è scritto dove vale.
+- Clic destro su Filtri: lo stesso menu di oggi. Soglia, S Limit, Sked, N e No impulsi restano anche sul display MS.
+- Bypass resta «Bypass». Fumetto: «Solo righe: non tocca audio e decoder. Fa passare ciò che parole chiave, territori, già
+  lavorati, LoTW, esclusi e tipi di messaggio nasconderebbero. DXCC, quadrati e continenti si spengono con Filtri».
+
+**Dove sta**
+
+| Vista | Posto del blocco | Cosa si libera |
+|---|---|---|
+| Normale e classica | al posto delle caselle di Opzioni ascolto; colonna chiusa: riga sopra Abilita TX | casella, pulsante Decoder, BP e CQ/73 |
+| Compatta | sotto Log QSO, Decodifica, Auto; poi nel riquadro Comandi già approvato | «Filtri» nella fascia in alto |
+| MSHV | riga dei pulsanti della griglia 406 | ZAP e NB2 sotto il display, «Filtri» nella fascia |
+| JTDX | riga sotto Frequenza RX, sopra Abilita TX | AGCc, Filtri, Bypass: la griglia scende da 8 a 7 righe |
+
+**Come si fa, in breve**
+- Una sola azione per opzione. Blocco, pannello, menu e display MS usano la stessa, con lo stesso valore salvato di oggi.
+- «Vale in questo modo?» viene da una tabella pura, con test. Mai da «il comando si vede» (`nbm::shown`).
+- Niente timer: si aggiorna al clic e al cambio di modo. Il pannello si crea al primo clic, quindi non pesa sull'avvio.
+- File nuovi: `widgets/NbmListenBlock.*` (disegno) e `widgets/NbmListenOptions.hpp` (tabella). In `mainwindow_nbmlayout.cpp` solo l'inserimento.
+
+**Un cambio di effetto da sapere**: col blocco, CQ/73 filtra anche in compatta e JTDX. È la correzione del difetto, non una novità voluta.
+Può farla già la voce 405, insieme ad Auto Seq.
+
+## 4. Raccordo e fila
+
+- 399: il pulsante Bypass lo fa lei; il blocco lo prende così com'è.
+- 400 e 408: i menu seguono l'albero scelto da IC8TEM. Qui si aggiungono solo le voci che mancano: motore sensibile, ZAP, NB2 dei ping, Bypass, CQ/73.
+- 406 e 407: il blocco entra nella griglia come un pezzo unico.
+- Posto consigliato: 405, 400, 402, 399, **410**, 406, 407.
+
+## 5. Prove quando si farà
+
+- Elenco di questo file confrontato voce per voce: nessuna persa, stesse chiavi, stessi valori di serie.
+- Test sui parametri passati al decoder (`ndepth`, `nexp_decode`, `nhint`, `nbm_drift.cfg`, `nbm_sens.cfg`, pulitore MSK144): uguali a prima.
+- Viste da 1024x768 a 1803x925, in italiano, inglese e tedesco, nei modi FT8, FT4, MSK144, FSK441, JT6M e Q65. Foto a IC8TEM prima del commit finale.
