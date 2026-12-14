@@ -9,6 +9,8 @@
 5. **410**: riordino di profondità, NB2, ZAP e filtri (posto confermato da IC8TEM: «Sì, va bene»).
 6. **406**: griglia della vista MSHV.
 7. **407**: griglia nelle altre viste, una alla volta.
+8. Le altre voci scelte per la versione (403, 404, 409, 401 e quelle che IC8TEM aggiunge), man mano che consegnano.
+9. **411**: ottimizzazione di RAM, CPU e GPU sul codice completo. Ultimo lavoro sul codice: dopo, solo revisione, prove e compilazione finale.
 
 Toccano quasi tutte `widgets/mainwindow_nbmlayout.cpp`: una sessione alla volta. Ognuna parte dal commit che contiene già la precedente, dopo revisione, prove e unione in stage1100. Le voci 403 e 404 non sono in questa fila: toccano poco quel file e si incastrano dove capita, sempre una build alla volta.
 
@@ -19,6 +21,16 @@ Aggiunto ai ringraziamenti del README il 13/12; in `widgets/about.cpp` («Tester
 ## Hamlib (14/12): niente DLL della 5 in NBMODES; proposta 4.7.3 compilata da noi, dopo il 16/12
 
 Analisi delle due `libhamlib-5.dll` indicate da IC8TEM (32 bit da SourceForge e 64 bit di JTDX rc10): più vecchie della nostra 4.7.2 e non compatibili. Non rinominarle `libhamlib-4.dll`. La 5 richiede di ricompilare e rivedere lo split. Dettagli in `hamlib5-analisi.md`, note condivise delle sessioni. Da confermare con IC8TEM.
+
+## Voce 411 (14/12): ottimizzazione di RAM, CPU e GPU prima della compilazione finale
+
+IC8TEM: «prima della compilazione finale, quando tutti i commit hanno completato e consegnato pezzi di codice, serve una nuova ottimizzazione di ram, cpu e gpu».
+- Si parte solo quando tutte le voci della versione sono unite in stage1100. Niente funzioni nuove durante questo lavoro.
+- Primo passo: misure della 1.10.0 e del codice nuovo nelle stesse condizioni (FT8, FT4, MSK144, FSK441, Q65; tutte le viste; corsa lunga; PC a 2 core e 4 GB simulato), per vedere cosa costano in più le voci nuove.
+- RAM e CPU: riprendere i punti rimasti della voce 397 (C5-C10, D2, D4, D5, D6) e `memoria/studio-cpu-ram-12dic.md`; timer e ridisegni aggiunti dalle voci 405-410; il giro ogni 500 ms della vista JTDX.
+- GPU: misurare prima quanto è usata davvero (cascata, spettri, mappe, ridisegni) e ridurre quello che si ridisegna senza motivo. Non spostare calcoli sulla scheda grafica: i PC vecchi con Windows 7 spesso non ne hanno una adatta. Eventuali proposte diverse solo con misure e il sì di IC8TEM.
+- Le decodifiche devono restare identiche, confrontate riga per riga. Un commit per intervento, con la misura prima e dopo. Revisione avversaria.
+- Sessione adatta: `studio-cpu-ram`, che ha già fatto lo studio del 12/12.
 
 ## Voce 410 (14/12): riordino di profondità, NB2, ZAP e filtri in tutte le viste, da mercoledì 16/12
 
