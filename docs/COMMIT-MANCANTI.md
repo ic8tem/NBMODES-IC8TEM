@@ -4,6 +4,13 @@
 
 Aggiunto ai ringraziamenti del README il 13/12; in `widgets/about.cpp` («Tester:») va messo nella prossima versione (il programma 1.10.0 era già compilato e provato).
 
+## Voce 407 (14/12): griglia a percentuali per le altre viste, per ora solo proposte
+
+IC8TEM: «la gui a percentuali potrebbe interessare anche le altre sistemazioni di GUI, per cui puoi aprire una nuova sessione e proporre le modifiche».
+- Viste normale, compatta, JTDX e classica: tabella con problema, proposta, guadagno e fatica; IC8TEM sceglie da quale cominciare. Nessun codice prima della scelta.
+- Una sola funzione comune (quote, minimi, ordine di cosa cede), la stessa della voce 406. La vista MSHV fa da prova.
+- Da ordinare con le voci 399, 400, 402 e 405, che toccano le stesse parti.
+
 ## Voce 406 (14/12): vista MSHV a griglia con percentuali e righe fittizie, da mercoledì 16/12
 
 IC8TEM: «potresti usare una sorta di tabella percentuale con delle righe fittizie, che tornano utili per impilare bene tutti i comandi e non farli sfuggire. se hai già una sessione per la GUI MSHV, raccorda e armonizza i commit».
