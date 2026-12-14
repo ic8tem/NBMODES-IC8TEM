@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voce 407: griglia nelle altre viste (proposta)</title>
+<style>
+  body {margin: 0; padding: 24px; background: #F3F4F7; color: #1B2433; font: 15px/1.45 "Segoe UI", Inter, sans-serif;}
+  main {max-width: 1180px; margin: 0 auto;}
+  h1 {font-size: 24px; margin: 0 0 4px;}
+  h2 {font-size: 18px; margin: 32px 0 4px;}
+  p {margin: 4px 0 12px; max-width: 80ch;}
+  .coppia {display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px;}
+  figure {margin: 0;}
+  figcaption {font-weight: 600; margin-bottom: 6px;}
+  svg {width: 100%; height: auto; display: block; background: #FFFFFF; border: 1px solid #B8C2D4; border-radius: 4px;}
+  .nota {color: #4A566B; font-size: 13.5px;}
+  ul {margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13.5px;}
+  li i {display: inline-block; width: 14px; height: 14px; border-radius: 3px; border: 1px solid #7C8AA3; vertical-align: -2px; margin-right: 6px;}
+</style>
+</head>
+<body>
+<main>
+<h1>Voce 407: la griglia nelle altre viste</h1>
+<p>Solo una proposta: nel programma non è cambiato niente. I disegni sono in scala. «Oggi» viene dalle foto già fatte. Le righe di «Proposta» sono una stima, da misurare dopo.</p>
+<ul>
+  <li><i style="background:#CFE0F7"></i>decodifiche</li>
+  <li><i style="background:#FFFFFF"></i>comandi</li>
+  <li><i style="background:#E3E7EF"></i>barre, Modo e Banda, Stato</li>
+  <li><i style="background:#F8D5CF"></i>problema (vuoto o tagliato)</li>
+  <li><i style="background:#CDEBD3"></i>cosa cambia</li>
+</ul>
+<div id="viste"></div>
+</main>
+<script>
+// d = decodifiche, c = comandi, b = barre, x = problema, n = cosa cambia
+const colore = {d: '#CFE0F7', c: '#FFFFFF', b: '#E3E7EF', x: '#F8D5CF', n: '#CDEBD3'};
+const viste = [
+  {t: '1. Vista normale, 1024x768',
+   p: 'Su schermo piccolo la colonna Stato si piega in un pulsante, e Modo e Banda stanno su una riga sola. Un clic su «Stato» la riapre. Sugli schermi larghi non cambia.',
+   w: 1024, h: 768,
+   a: [[0,0,1024,44,'b','Menu'],[16,56,992,142,'x','Modo e Banda: 4 righe, 140 px'],[20,211,355,118,'x','Banda: 4 righe'],[381,211,271,118,'d','Frequenza RX'],
+       [20,337,632,362,'c','Scheda comandi (scorre)'],[668,211,336,452,'b','Stato, Code, Opzioni ascolto'],[16,711,992,41,'b','Legenda']],
+   z: [[0,0,1024,44,'b','Menu'],[16,52,992,42,'n','Modo ▾   Banda ▾        Stato ▸'],[20,102,410,598,'n','Banda: circa 34 righe'],[438,102,566,150,'d','Frequenza RX: 6 righe'],
+       [438,260,566,440,'c','Scheda comandi (scorre meno)'],[16,711,992,41,'b','Legenda']]},
+  {t: '2. Vista compatta, circa 1040x590',
+   p: 'Con Multi Answer spento, al posto del riquadro vuoto c\'è il riquadro «Comandi» già approvato il 13/12. La griglia decide quanto è alto e che cosa scorre. Con Multi Answer acceso resta come oggi.',
+   w: 1042, h: 590,
+   a: [[10,50,1022,44,'b','Fascia in alto'],[24,104,632,455,'d','Attività di banda'],[664,104,366,94,'d','Frequenza RX: 4 righe'],[664,204,366,72,'c','Nominativo DX'],
+       [664,283,366,78,'c','Tx1-Tx6'],[664,369,366,64,'c','8 pulsanti'],[664,440,366,119,'x','Multi Answer spento: vuoto']],
+   z: [[10,50,1022,44,'b','Fascia in alto'],[24,104,632,455,'d','Attività di banda'],[664,104,366,94,'d','Frequenza RX: 4 righe'],[664,204,366,72,'c','Nominativo DX'],
+       [664,283,366,78,'c','Tx1-Tx6'],[664,369,366,64,'c','8 pulsanti'],[664,440,366,119,'n','Comandi (Freq, Vol RX, Vol TX)']]},
+  {t: '3. Vista classica, 1366x768',
+   p: 'Una linea da trascinare fra le decodifiche e la scheda, come chiesto da IK0NHT. Partenza: 35% alle decodifiche e 65% alla scheda. La posizione si ricorda.',
+   w: 1366, h: 768,
+   a: [[0,0,1366,44,'b','Menu'],[16,56,1334,78,'b','Modo e Banda'],[20,147,480,125,'x','Banda: 5 righe'],[508,147,486,125,'d','Frequenza RX'],
+       [20,280,974,420,'c','Scheda comandi: altezza fissa'],[1010,147,336,452,'b','Stato'],[16,711,1334,41,'b','Legenda']],
+   z: [[0,0,1366,44,'b','Menu'],[16,56,1334,78,'b','Modo e Banda'],[20,147,480,192,'n','Banda: 9 righe o più'],[508,147,486,192,'d','Frequenza RX'],
+       [20,343,974,6,'n',''],[20,353,974,347,'c','Scheda comandi (scorre se manca posto)'],[1010,147,336,452,'b','Stato'],[16,711,1334,41,'b','Legenda']]},
+  {t: '4. Vista JTDX, 1500x950',
+   p: 'Funziona già: l\'aspetto non cambia. Serve solo che la linea fra Banda e colonna destra resti dove la mette l\'operatore (voce 405, IK3BNO).',
+   w: 1500, h: 950,
+   a: [[0,0,1500,56,'b','Menu'],[22,122,422,776,'d','Attività di banda'],[444,122,8,776,'x',''],[456,122,1022,172,'c','Frequenza, banda, DX, AutoTX'],
+       [456,304,1022,102,'c','Filtri'],[456,416,1022,226,'d','Frequenza RX'],[456,654,1022,244,'c','Pulsanti e Tx1-Tx6'],[0,922,1500,28,'b','']],
+   z: [[0,0,1500,56,'b','Menu'],[22,122,520,776,'d','Attività di banda'],[546,122,8,776,'n',''],[558,122,920,172,'c','Frequenza, banda, DX, AutoTX'],
+       [558,304,920,102,'c','Filtri'],[558,416,920,226,'d','Frequenza RX'],[558,654,920,244,'c','Pulsanti e Tx1-Tx6'],[0,922,1500,28,'b','']]}
+];
+function disegna (v, parti, titolo) {
+  const k = v.w / 560;   // carattere uguale in tutti i disegni
+  const r = parti.map (([x, y, w, h, c, s]) =>
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${3 * k}" fill="${colore[c]}" stroke="#7C8AA3" stroke-width="${k}"/>` +
+    (s ? `<text x="${x + w / 2}" y="${y + h / 2}" text-anchor="middle" dominant-baseline="central" font-size="${12.5 * k}" fill="#1B2433" xml:space="preserve">${s}</text>` : '')).join ('');
+  return `<figure><figcaption>${titolo}</figcaption><svg viewBox="0 0 ${v.w} ${v.h}" role="img" aria-label="${v.t}, ${titolo}">${r}</svg></figure>`;
+}
+document.getElementById ('viste').innerHTML = viste.map (v =>
+  `<section><h2>${v.t}</h2><p>${v.p}</p><div class="coppia">${disegna (v, v.a, 'Oggi')}${disegna (v, v.z, 'Proposta')}</div></section>`).join ('');
+</script>
+</body>
+</html>
