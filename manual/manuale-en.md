@@ -1230,6 +1230,8 @@ If you open the Settings in the last seconds of a receive period, the window app
 
 **Example.** IK0NHT has an Icom radio connected with the USB cable, which shows up in Windows as COM5. He chooses the radio in the list, Serial Port COM5, the same speed as the radio's CI-V menu, PTT **CAT**, Mode **Data/Pkt**, Split **Fake It**. Test CAT green, Test PTT goes into transmit: OK.
 
+> **Hamlib 5: do not use it with NBMODES.** Libraries called `libhamlib-5.dll` can be found on the net and inside some programs. They are development versions built by third parties: the Hamlib group, which is the official source, has not released version 5 yet (as of 14 December 2026). NBMODES uses **Hamlib 4.7.2**, the latest official one, already included in the installation: you do not have to download anything. Do not copy a `libhamlib-5.dll` into the NBMODES folder and do not rename it `libhamlib-4.dll`: the two versions are not compatible, and radio control may go wrong or stop. We will move to version 5 when the official one is out and after testing it.
+
 ### Find CAT settings
 
 If you do not know which port or speed to use, the **Find CAT settings** button (next to **Test CAT**) tries them for you.
