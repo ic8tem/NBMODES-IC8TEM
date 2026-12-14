@@ -121,7 +121,7 @@ Può farla già la voce 405, insieme ad Auto Seq.
 - 399: il pulsante Bypass lo fa lei; il blocco lo prende così com'è.
 - 400 e 408: i menu seguono l'albero scelto da IC8TEM. Qui si aggiungono solo le voci che mancano: motore sensibile, ZAP, NB2 dei ping, Bypass, CQ/73.
 - 406 e 407: il blocco entra nella griglia come un pezzo unico.
-- Posto consigliato: 405, 400, 402, 399, **410**, 406, 407.
+- Posto confermato da IC8TEM il 14/12 («Sì, va bene», riferito dalla sessione generale): 405, 400, 402, 399, **410**, 406, 407. Il bozzetto è ancora da approvare.
 
 ## 5. Prove quando si farà
 
