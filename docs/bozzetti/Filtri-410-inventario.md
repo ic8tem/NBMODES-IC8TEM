@@ -119,7 +119,7 @@ Può farla già la voce 405, insieme ad Auto Seq.
 ## 4. Raccordo e fila
 
 - 399: il pulsante Bypass lo fa lei; il blocco lo prende così com'è.
-- 400 e 408: i menu seguono l'albero scelto da IC8TEM. Qui si aggiungono solo le voci che mancano: motore sensibile, ZAP, NB2 dei ping, Bypass, CQ/73.
+- 400 e 408: i menu seguono i gruppi di questa proposta, vedi il punto 6.
 - 406 e 407: il blocco entra nella griglia come un pezzo unico.
 - Posto confermato da IC8TEM il 14/12 («Sì, va bene», riferito dalla sessione generale): 405, 400, 402, 399, **410**, 406, 407. Il bozzetto è ancora da approvare.
 
@@ -128,3 +128,52 @@ Può farla già la voce 405, insieme ad Auto Seq.
 - Elenco di questo file confrontato voce per voce: nessuna persa, stesse chiavi, stessi valori di serie.
 - Test sui parametri passati al decoder (`ndepth`, `nexp_decode`, `nhint`, `nbm_drift.cfg`, `nbm_sens.cfg`, pulitore MSK144): uguali a prima.
 - Viste da 1024x768 a 1803x925, in italiano, inglese e tedesco, nei modi FT8, FT4, MSK144, FSK441, JT6M e Q65. Foto a IC8TEM prima del commit finale.
+
+## 6. Gli stessi gruppi nei menu
+
+Base per le voci 408 e 400. Richiesta di IC8TEM (14/12, riferita dalla sessione generale): «dalla sessione voce 410 deve quindi derivare la materia del riordino dei menu».
+
+Resta la disposizione già confermata per la 400: un solo menu ≡ con Automatismi, File, Vista, Decodifica, Accessori, Strumenti, Profili, Aiuto.
+Cambia invece l'interno di **≡ › Decodifica**, che la 400 lasciava com'è. Va detto a IC8TEM perché lo approvi insieme al bozzetto:
+- due sottomenu nuovi, **Pulizia del segnale** e **Righe da mostrare**, e un terzo, **Meteor scatter**;
+- tre voci passano da Strumenti a Decodifica: Filtri accesi, finestra Filtri, Lavorato = gruppo di bande;
+- tredici voci che oggi nei menu non ci sono (segnate «nuova»).
+
+Ordine di ≡ › Decodifica, dall'alto. «D» = ≡ › Decodifica. La scorciatoia manca a tutte queste voci e non ne propongo: le combinazioni libere sono poche.
+
+| N. | Comando | Gruppo | Menu | Nome italiano | Nome inglese | Note |
+|---|---|---|---|---|---|---|
+| 1 | Modo | nessuno | D › Modo | Modo | Mode | com'è oggi |
+| 2 | Profondità | Decodifica | D | Veloce, Normale, Profondo | Fast, Normal, Deep | com'è oggi, stesso nome anche nel blocco |
+| 3 | Motore sensibile | Decodifica | D | Motore sensibile (sperimentale) | Sensitive engine (experimental) | **nuova** |
+| 4 | Fase tardiva | Decodifica | D | Fase tardiva FT8/FT4 | FT8/FT4 late phase | nome più corto, il resto nel fumetto |
+| 5 | Riduci decodifiche false | Decodifica | D | Riduci decodifiche false | Reduce false decodes | com'è oggi; sparisce «Filtro false decodifiche» |
+| 6 | Recupero drift | Decodifica | D | Recupero drift (da 144 MHz) | Drift recovery (from 144 MHz) | com'è oggi |
+| 7 | Drift massimo | Decodifica | D › Drift massimo cercato | da ±2 a ±6 Hz/s | same | com'è oggi |
+| 8 | Doppio ascolto SDR | Decodifica | D | Doppio ascolto SDR + radio | Dual listening SDR + radio | **nuova**, resta anche nella finestra SDR |
+| 9 | AP storico | Decodifica | D › AP e media | AP storico | AP history | spostata di un livello |
+| 10 | Filtro a priori | Decodifica | D › AP e media | Trattieni le AP deboli non confermate | Hold weak unconfirmed AP decodes | **nuova**; soglia e statistiche restano nel Benchmark a priori |
+| 11 | Decoder MSK144 | Decodifica | D › Meteor scatter | Decoder MSK144 | MSK144 decoders | spostata di un livello |
+| 12 | 2° decoder FSK441 | Decodifica | D › Meteor scatter | FSK441: 2° decoder (N) | FSK441: 2nd decoder (N) | **nuova**, resta sul display MS e in Impostazioni |
+| 13 | SWL | Decodifica | D › Meteor scatter | MSK144: messaggi corti di altri (SWL) | MSK144: short messages of others (SWL) | **nuova**; nome lungo per non confonderla con Vista › Modo SWL |
+| 14 | Adatta al PC | Decodifica | D › Potenza del PC | Adatta il decoder alla potenza del PC | Adapt the decoder to the PC's power | com'è oggi |
+| 15 | Riduzione candidati | Decodifica | D › Potenza del PC | Riduzione dei candidati FT8 (CL) | FT8 candidate thinning (CL) | aggiunto «CL», il nome della vista JTDX |
+| 16 | NB2 | Pulizia | D › Pulizia del segnale | NB2 con e senza (FT8, FT4, Q65) | NB2 with and without (FT8, FT4, Q65) | nome unico; sparisce «Noise blanker doppio» |
+| 17 | NB2 dei ping | Pulizia | D › Pulizia del segnale | NB2 che risparmia i ping (MSK144) | NB2 that spares the pings (MSK144) | **nuova** |
+| 18 | ZAP | Pulizia | D › Pulizia del segnale | ZAP portanti (MSK144) | ZAP carriers (MSK144) | **nuova** |
+| 19 | AGCc | Pulizia | D › Pulizia del segnale | AGCc, compensazione AGC (FT8) | AGCc, AGC compensation (FT8) | spostata di un livello |
+| 20 | No impulsi | Pulizia | D › Pulizia del segnale | No impulsi (FSK441) | No clicks (FSK441) | **nuova**, resta sul display MS |
+| 21 | Filtri accesi | Righe | D › Righe da mostrare | Filtri accesi | Filters on | da Strumenti |
+| 22 | Finestra Filtri | Righe | D › Righe da mostrare | Finestra Filtri… | Filters window… | da Strumenti |
+| 23 | Bypass | Righe | D › Righe da mostrare | Bypass (non DXCC e continenti) | Bypass (not DXCC and continents) | **nuova**; in accordo con la 399 |
+| 24 | CQ/73 | Righe | D › Righe da mostrare | CQ/73 o Solo CQ, come oggi | CQ/73 or CQ only | **nuova** |
+| 25 | Solo nuovi, già lavorati, LoTW | Righe | D › Righe da mostrare | gli stessi nomi del clic destro su Filtri | same | **nuove** (tre), stesse azioni del clic destro su Filtri |
+| 26 | Lavorato = gruppo | Righe | D › Righe da mostrare | Lavorato = gruppo di bande (HF / VHF-up) | Worked = whole band group (HF / VHF-up) | da Strumenti |
+| 27 | Righe FT8 doppie | Righe | D › Righe da mostrare | Nascondi i messaggi duplicati di FT8 | Hide FT8 dupe messages | da Parametri; accesa di serie (`HideFT8Dupes`); il valore arriva anche al decoder, come oggi |
+
+Restano dove sono:
+- **D**: Parametri, il resto di AP e media, preset Q65, Q65 Pile-up, massimo JT65, riga dei periodi vuoti, clic sul waterfall, Full Duplex.
+- **Vista › Aspetto**: Nascondi le portanti fisse. È solo disegno, quindi non entra né nella Pulizia né nel pannello.
+- **Fuori dai menu**: cursore AGC (volumi) e noise blanker in % (solo FST4, nel pannello).
+
+Dopo l'approvazione la tabella va in `NBMODES-build/memoria/voce-410-gruppi-e-menu.md`, per la 408 e la 400.
