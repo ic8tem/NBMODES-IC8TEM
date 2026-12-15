@@ -17,12 +17,73 @@ Toccano quasi tutte `widgets/mainwindow_nbmlayout.cpp`: una sessione alla volta.
 
 ## Dopo la 1.10.0: IK0CHU nella finestra Informazioni
 
-Aggiunto ai ringraziamenti del README il 13/12; in `widgets/about.cpp` («Tester:») va messo nella prossima versione (il programma 1.10.0 era già compilato e provato).
+Aggiunto ai ringraziamenti del README il 13/12; in `widgets/about.cpp` («Tester:») va messo nella prossima versione (il programma 1.10.0 era già compilato e provato). Messo il 15/12 con la voce 417 (anche nel manuale).
 
 ## Hamlib (14/12): niente DLL della 5 in NBMODES; proposta 4.7.3 compilata da noi, dopo il 16/12
 
 Analisi delle due `libhamlib-5.dll` indicate da IC8TEM (32 bit da SourceForge e 64 bit di JTDX rc10): più vecchie della nostra 4.7.2 e non compatibili. Non rinominarle `libhamlib-4.dll`. La 5 richiede di ricompilare e rivedere lo split. Dettagli in `hamlib5-analisi.md`, note condivise delle sessioni. Da confermare con IC8TEM.
 - IC8TEM (14/12) indica anche https://github.com/jtdx-project/jtdxhamlib, la Hamlib usata da JTDX: da studiare con la sessione Hamlib (differenze dalla 4.7.2 ufficiale, licenza, se conviene partire da lì).
+
+## Voci 431-439 (15-16/12): richieste della sera del 15/12
+
+IC8TEM le ha date tutte insieme, chiudendo con: «prima di far partire tutte le sessioni, leggi il github perché da claude code in cloud ho prodotto delle modifiche alla decodifica ft8/ft4 [...] quando hai finito questa unione, devi rileggere tutto quello che ti ho scritto nelle ultime 48 ore [...] poi avvii le sessioni figlie. quando tutte le sessioni figlie hanno consegnato compilazioni, apri una nuova sessione per l'ottimizzazione delle risorse cpu-gpu-ram. occhio che non voglio erodere le decodifiche. poi puoi compilare solo in locale per me».
+
+### Voce 431: il CQ continua dopo la risposta (IZ7AUH), difetto
+IZ7AUH: «al mio cq mi ha risposto un OZ1IIL ma ho visto che NBMODES ha continuato a chiamare CQ è normale?» e «è abilitato di default Auto Seq». Con Auto Seq acceso la risposta deve far partire il QSO. Possibile legame con la voce 420 (funzioni spente dalla vista) e con la 405 punto 1. Serve il suo registro verboso con l'ora UTC.
+
+### Voce 432: log e satellite QO-100 (IT9FTP)
+IC8TEM: «nella finestra log del programma si possa cliccare con un tasto destro sulla singola riga di QSO e convertire o aggiornare il medesimo QSO alla modalità satellite QO-100 [...] per l'import nei programmi di log di stazione [...] uplink a 2,4GHz e ricezione a 10,489 GHz»; IT9FTP: «il log deve essere ordinato per data e ora correttamente; la colonna PROP deve trattare il tag ADIF PROP_MODE; poi aggiungi la colonna "SAT" per trattare il tag ADIF SAT_NAME; come avviene per Qlog quando si assegna il prop mode o il sat name, automaticamente entrambi i campi si devono popolare: [...] con popup chiedi il nome del satellite»; «una discrezione per la scelta tra satellite qo100 e banda 13cm può essere che la freq di salita del satellite qo100 è da 2400mhz a 2400,5mhz».
+- Clic destro su una riga del log: «Converti in QO-100»: PROP_MODE=SAT, SAT_NAME=QO-100, FREQ uplink 2400,xxx MHz (BAND 13cm), FREQ_RX 10489,xxx MHz (BAND_RX 3cm), anche su più righe scelte.
+- Ordine per data e ora vero (non come testo). Colonna PROP = PROP_MODE; colonna nuova SAT = SAT_NAME; se si sceglie SAT si chiede il satellite, se si sceglie il satellite PROP diventa SAT.
+- Riconoscimento automatico: TX fra 2400,000 e 2400,500 MHz = QO-100; altrove nei 13 cm = banda normale. Vedi la voce 404 (QO-100 di PA1HD) e la nota analisi-pa1hd-qo100.
+
+### Voce 433: deriva Doppler in FT8 con il decoder di MSHV e la deriva di IZ6NNH
+IC8TEM: «per la compensazione dei segnali da doppler, verificare se in ft8 sia attivabile il misto di decoder da MSHV (non SD decoder) unito al sistema di drift di IZ6NNH». Studio con misure su registrazioni vere: nessuna decodifica persa rispetto a oggi, CPU misurata su 2 core.
+
+### Voce 434: vista (GUI) scelta per modo digitale
+IC8TEM: «permetti una impostazione per cui l'utente possa anche selezionare il layout GUI giusto per i vari modi digitali». Una tabella modo → vista (normale, compatta, MSHV, JTDX, classica), spenta di serie; al cambio di modo si cambia vista. Dopo le voci 406/407 (griglia) e la 415 (cambio di modo nella vista MSHV). Ricordo di IC8TEM: «abbiamo già detto per tutte le GUI una formattazione tabellare di base».
+
+### Voce 435: stesse opzioni in tutte le viste
+IC8TEM: «devi armonizzare tutte le opzioni delle varie gui: se una gui ha delle opzioni particolari, quelle devono essere portate nelle altre gui e viceversa. ora se sia opportuno lavorare con la tabulazione, vedo che è opportuno prima definire i bozzetti e poi provare le compilazioni». Prima i bozzetti di ogni vista (con la griglia di base delle 406/407), approvati, poi il codice. Base: l'Excel della 408 (comandi presenti solo in una vista) e la 420 (funzioni che dipendono dalla vista).
+
+### Voce 436: decodifica sbagliata dopo vari cambi di vista, difetto
+IC8TEM: «ho cambiato diverse volte la GUI, il programma ha sbagliato una decodifica». Foto: alle 19:56:00 UTC del 15/12 compare «IC8TEM JA4TKY RR73» in rosso con «? a3» (decodifica AP) prima che JA4TKY abbia mandato il rapporto; il programma risponde «73» alle 19:56:15, poi riparte; il QSO vero si chiude alle 19:57:00. Da leggere il registro verboso (copia) attorno alle 19:55-19:58 UTC: stato AP dopo i cambi di vista, perché la riga «?» è stata presa per buona da Auto Seq.
+
+### Voce 437: profili interi di nuovo, e profilo leggero (IT9RWB)
+IT9RWB: «c'è un modo con un clic cambio tutte le impostazioni (cat, audio e COM) per le diverse radio? pensavo che con i vari profili si portava dietro tutte le impostazioni. invece no». IC8TEM: «va bene ritornare [ai profili per intero], ma al contempo permettere che essi siano apribili anche con la opzione rig-name che già adesso è disponibile, e poi per la questione del mero cambio di call, crea una sorta di "profilo leggero" utile per il solo cambio di call e locatore, che però ha effetto anche sul cluster e sulle impostazioni della chat on4kst. per la chat on4kst serve memorizzare anche la password». Unisce sottoprofili (bozzetto A), 398 e 422; password nel portachiavi di Windows, mai nel .ini.
+
+### Voce 438: Icom in rete che torna alla USB (ip-trx-ctrl)
+Messaggio inoltrato da IC8TEM: «sto studiando un sistema per tornare indietro da lan a usb se si sconnette il mio software [...] per ic7300mk2 ic9700 ic705 ic7760 e tutto quello che viene pubblicato dentro ip-trx-ctrl, da poche ore online». Solo da tenere d'occhio: studio, nessun codice senza decisione di IC8TEM.
+
+### Voce 439: modifiche al decoder FT8 fatte nel cloud (15/12)
+Rami `claude/rc9-in-ft8var` (prima parte del decoder FT8 di JTDX 2.2.160-rc9 in ft8var, `NBM_RC9=0` per i confronti, WSJT-X b8 in aggiunta al multithread) e `claude/ft8sd-call-composti` (FT8SD anche per i call composti senza DX call). Da unire dopo prove A/B: nessuna decodifica persa.
+
+### Aggiunta alla voce 399 (Bypass), 15/12
+IC8TEM: «bypass e filtri sono opzioni che vanno in contrasto: bypass supera tutte le filtrazioni a prescindere, e filtri invece applica filtrazioni. va bene che il pulsante bypass superi la filtrazione, ma non posso attivarli entrambi. se attivo bypass, automaticamente disattivi il pulsante filtri. questo lo armonizzi in tutte le GUI». Bypass e Filtri esclusivi in ogni vista e nel menu.
+
+### Dopo tutte le voci
+IC8TEM: «dopo che hai completato tutti i commit assegnati, devi aprire una nuova sessione per le ottimizzazioni di RAM e CPU» (voce 411), «occhio che non voglio erodere le decodifiche», poi compilazione solo in locale.
+
+## Voce 430 (15/12): dati di chat ON4KST, DX cluster e aerei nella scheda Segnalazioni delle Impostazioni
+
+IC8TEM: «NELLE IMPOSTAZIONI DI SEGNALAZIONE PUOI SPOSTARE ANCHE I DATI PER CHAT ON4KST CLUSTER AEREI».
+- Oggi sono tre finestre a parte in `widgets/mainwindow_nbmlayout.cpp`: `nbmKstSettings` (~18864), `nbmClusterSettings` (~14439), «Aircraft scatter options…» (~15072). Vanno nella scheda Segnalazioni (`reporting_tab` di `Configuration.ui`).
+- La fa la sessione della voce 427 (stesse Impostazioni), sul suo ramo, con bozzetto da approvare. Coordinarsi con la 409 (Telnet e dati aerei), la 422 (dati di cluster e chat per sottoprofilo) e la 400/408 (menu).
+- Le password restano nel portachiavi, mai nel .ini. I comandi di menu che oggi aprono le tre finestre aprono la scheda nel punto giusto.
+
+## Voce 429 (15/12): nomi delle schede delle Impostazioni tagliati (IZ0JNY), difetto
+
+IC8TEM: «COMMIT DA IZ0JNY: APRI SESSIONE», con le foto di IZ0JNY: in Impostazioni la scheda «Frequencies» si legge «requencie» (prima e ultima lettera tagliate). IZ0JNY: «requencie leggo [...] Frequencies dovrebbe essere».
+- Dove: stile delle schede in `widgets/SettingsDialogLayout.cpp` (riga ~528, `QTabBar::tab` con `padding: 3px 11px` e `border-radius: 11px`) e `setUsesScrollButtons (true)` (~501). Probabile: larghezza della scheda calcolata con un carattere diverso da quello disegnato (scheda scelta, scala di Windows al 125-150%), oppure taglio dei bordi arrotondati.
+- Controllare tutte le schede, in inglese e italiano, con la scala di Windows al 100, 125 e 150%, e le altre finestre con lo stesso stile.
+
+## Voce 428 (15/12): richieste di IZ0JNY (rotori, amplificatore, wattmetro e antenne in una finestra; TCI come in JTDX)
+
+IC8TEM: «COMMIT DA IZ0JNY: APRI SESSIONE», con la foto della chat di IZ0JNY col suo Claude (titolo «Unificare rotori, ampli, wattmetro e antenne in una finestra»).
+- Dalla foto: IZ0JNY usa un SDR Expert Electronics (ExpertSDR) in TCI, porta 30001, PTT via CAT; il suo Claude ha allineato NBMODES a JTDX (indirizzo TCI e audio in ricezione da TCI) e gli chiede di premere DIGI per vedere se decodifica.
+- Richiesta probabile: una finestra unica per rotori, amplificatore, wattmetro e commutatore d'antenna. Da confermare con IZ0JNY (cosa usa: modelli, collegamenti, programmi come PstRotator).
+- Da controllare: se in TCI l'audio RX e il PTT funzionano di serie come in JTDX; eventuale importazione delle impostazioni CAT/TCI da JTDX. Collegate le voci 380 e 381 (TCI).
+- Nessun percorso del PC del tester nei documenti pubblici.
 
 ## Voce 427 (15/12): macro dei messaggi Tx1-Tx7 come in MSHV
 
@@ -55,9 +116,13 @@ Quella sessione le aveva chiamate 406-420, numeri già usati qui. I numeri li as
 ## Voce 417 (14/12): elenco dei nominativi che partecipano allo sviluppo
 
 IC8TEM: «compilare la lista di call che partecipano allo sviluppo. iu5hiu per i test su linux, ik3bno per i commit che farai da mercoledì, iz0btv per la richiesta 413».
-- Un file unico (proposta: `docs/COLLABORATORI.md`) con nominativo, nome solo se già pubblico, ruolo e voci collegate: IU5HIU prove su Linux (voce 147); IK3BNO segnalazioni della voce 405; IZ0BTV richiesta della voce 413; IK5AEQ voce 416; IC8FAX voce 415; IK0CHU, PA1HD e gli altri già citati in `widgets/about.cpp`, README e manuale.
+- Un file unico (proposta: `docs/COLLABORATORI.md`) con nominativo, nome solo se già pubblico, ruolo e voci collegate: IU5HIU prove su Linux (voce 147); IK3BNO segnalazioni della voce 405; IZ0BTV richiesta della voce 413; IK5AEQ voce 416; IC8FAX voce 415; IK0CHU (prima di questa voce era solo nel README), PA1HD (fra gli autori di idee, non fra i tester: la voce 404 non è ancora nel programma) e gli altri già citati in `widgets/about.cpp`, README e manuale.
 - IC8TEM (15/12): «VERIFICA TUTTI I CONTRIBUTI PER I RINGRAZIAMENTI»: verifica indipendente in sola lettura (sessione `verifica-ringraziamenti`); le correzioni le applica solo la sessione della 417. Da aggiungere anche IK3JLT (voce 426).
 - Nessun dato privato: niente email, telefono, percorsi del PC. Da qui si aggiornano Informazioni, README e il capitolo «Grazie ai tester» del manuale; mancano ancora IK3BNO, IZ0BTV, IK5AEQ, IK0CHU, PA1HD.
+- **FATTA il 15/12** (ramo `claude/v417-collaboratori-69b86f`, senza compilare): `docs/COLLABORATORI.md` con 22 tester (ruolo e voci; IK3JLT aggiunto il 15/12, voce 426) e il richiamo agli autori; IK0CHU, IK3BNO, IK5AEQ, IZ0BTV, IK3JLT aggiunti in `widgets/about.cpp` (solo la riga dei nominativi, nessuna chiave di traduzione cambiata), README it/en e manuale it/en; IU5HIU con «prove su Linux» in README e manuale; PA1HD fra le idee in `docs/PROVENIENZA.md` (con KK7GWY, VU3EXH, F4NJU, SQ5WBW, JK1VUZ, KF0OZX, WA1HCO, F5VKV) e un grazie nel README, non fra i tester. Va compilata con la prossima versione.
+- **Correzioni della verifica dei ringraziamenti (15/12)**: VU3EXH anche per la voce 185 (BMASK); IZ8DSX col suo ruolo vero (registro con l'IC-9700 in split); nel README it/en una riga «Idee per singole voci» con gli autori di idee già nel programma (VU3EXH, F4NJU, SQ5WBW, KF0OZX, WA1HCO, KK7GWY, JK1VUZ solo manuale) e PA1HD «in arrivo»; quote Copernicus GLO-30 e profili GFS/Open-Meteo letti da LIVETROPOVHF in PROVENIENZA (tabella 4) e nel README, con gli avvisi di attribuzione; DXCAL di KK7DS fra i servizi in rete di PROVENIENZA e del README.
+- **Deciso da IC8TEM (15/12)**: «LORO NON HANNO COLLABORATO CON ME, DK5EW INVECE SI». Fra i tester va solo chi ha collaborato direttamente con IC8TEM: DK5EW resta, SM7FWZ e F2CT (richieste ad altri programmi su gruppi pubblici) restano fuori.
+- **Da fare dopo**: (1) alla prossima versione, in Informazioni la stessa riga «Idee per singole voci», DXCAL fra i servizi e i due avvisi Copernicus e Open-Meteo, con le traduzioni in `wsjtx_it.ts`; prima riscontrare l'avviso Copernicus col PDF della licenza COPDEM-30, perché gli anni cambiano da una fonte all'altra. (2) I 19 manuali tradotti hanno ancora i ringraziamenti del 6/12 (solo IK0NHT, IZ7NLJ, IU2SLB): mancano IK7FPV, IW2DNI e gli altri tester. Va fatto col giro delle traduzioni del manuale. (3) ~~Da far decidere a IC8TEM: DK5EW è fra i tester per una richiesta a LZ2HV (MSHV #5530), mentre SM7FWZ e F2CT, con richieste simili su Moon-Net, sono esclusi.~~ DECISA il 15/12, IC8TEM: «No, lasciali fuori»: SM7FWZ e F2CT restano fuori dai tester, DK5EW resta.
 
 ## Voce 416 (14/12): segnalazioni di IK5AEQ (MSHV, MSK144)
 
