@@ -30,6 +30,11 @@ IC8TEM: «COMMIT DA IZ0JNY: APRI SESSIONE», con la foto della chat di IZ0JNY co
 - Dalla foto: IZ0JNY usa un SDR Expert Electronics (ExpertSDR) in TCI, porta 30001, PTT via CAT; il suo Claude ha allineato NBMODES a JTDX (indirizzo TCI e audio in ricezione da TCI) e gli chiede di premere DIGI per vedere se decodifica.
 - Richiesta probabile: una finestra unica per rotori, amplificatore, wattmetro e commutatore d'antenna. Da confermare con IZ0JNY (cosa usa: modelli, collegamenti, programmi come PstRotator).
 - Da controllare: se in TCI l'audio RX e il PTT funzionano di serie come in JTDX; eventuale importazione delle impostazioni CAT/TCI da JTDX. Collegate le voci 380 e 381 (TCI).
+- **Analisi del 15/12 (sola lettura, ramo `claude/v428-iz0jny-2d74a4`)**:
+  - Audio TCI: NBMODES ha due caselle, «audio TCI» in RX (`TCIAudio`) e in TX (`TCIAudioTX`), spente di serie; JTDX ne ha una sola per entrambe. Con TCI scelto l'audio non passa da TCI da solo: le caselle vanno spuntate, come in JTDX.
+  - PTT via CAT con TCI: funziona (`TransceiverFactory` passa il PTT CAT a `TCITransceiver`, comando `trx`). Se l'indirizzo TCI è vuoto, all'avvio la radio torna «None» e il PTT CAT diventa VOX (`Configuration.cpp`, `read_settings`).
+  - Importazione da JTDX (voce 122): porta radio (`TCI Client RX1` diventa `TCI-client1`), indirizzo `CATTCIPort`, PTT e `TCIAudio`. **Difetto**: non porta `TCIAudioTX`. Chi ha già usato NBMODES ha `TCIAudioTX` nel .ini (si scrive a ogni salvataggio): dopo l'importazione l'audio RX arriva da TCI ma quello TX resta sulla scheda audio, e in TX la radio non modula. Correzione proposta: in `widgets/NbmJtdxFullImport.hpp` il `TCIAudio` di JTDX va su `TCIAudio` e anche su `TCIAudioTX`, con un test in `test_nbm_jtdx_full_import.cpp`. Non tocca `TCITransceiver.cpp` (voci 380 e 381).
+  - Finestra unica: bozzetto `docs/bozzetti/voce-428-stazione.html` (finestra «Stazione» con rotore, wattmetro dalla radio, amplificatore con `ampctld`, antenne; fase 1 con quello che c'è, fase 2 dopo i modelli di IZ0JNY; niente timer né connessioni a finestra chiusa). Da approvare.
 - Nessun percorso del PC del tester nei documenti pubblici.
 
 ## Voce 427 (15/12): macro dei messaggi Tx1-Tx7 come in MSHV
