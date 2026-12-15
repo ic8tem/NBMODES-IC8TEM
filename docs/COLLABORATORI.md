@@ -36,6 +36,7 @@ Regole: il nome di persona compare solo se è già pubblico nel README o nella f
 | IK3BNO | — | divisore bloccato nella vista JTDX, Auto Seq in compatta | 405 |
 | IK5AEQ | — | MSK144 contro MSHV, chiamata split e TX CQ | 416, 420 |
 | IZ0BTV | — | richiesta di accendere e spegnere la radio dal programma | 413 |
+| IK3JLT | — | spettro sui monitor 4:3 | 426 |
 
 ## Autori di programmi e di idee (dettagli in PROVENIENZA.md)
 
