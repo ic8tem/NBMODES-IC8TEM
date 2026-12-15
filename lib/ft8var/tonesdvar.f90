@@ -8,7 +8,7 @@ subroutine tonesdvar(msgd,lcq,knowledge)
        idtone76_valid,csyncsd_valid,csyncsdcq_valid
   complex, allocatable :: csig0(:)
   character, intent(in) :: msgd*37
-  character msg37*37,msgsent37*37,c1*12,c2*12,grid*6
+  character msg37*37,msgsent37*37,c1*14,c2*14,grid*6
   character*4 rpt(75)
   integer itone(79),itone1(79)
   integer*1 msgbits(77)
@@ -47,12 +47,13 @@ subroutine tonesdvar(msgd,lcq,knowledge)
   if(lcq) then
     msg37=msgd
     i3=-1; n3=-1
-    call genft8sdvar_for_state(codec,msg37,i3,n3,msgsent37,msgbits,itone)
+    call genft8sdvar_for_state(codec,msg37,i3,n3,msgsent37,msgbits,itone,allow_hashed=.true.)
     if(i3.lt.0) return
   else
-    c1='            '; c2='            '
+    c1=' '; c2=' '
     ispc1=index(msgd,' '); ispc2=index(msgd((ispc1+1):),' ')+ispc1; ispc3=index(msgd((ispc2+1):),' ')+ispc2;
-    if(len(msgd(1:ispc1-1)).le.12 .and. len(msgd(ispc1+1:ispc2-1)).le.12) then
+! IC8TEM-Claude (15/12, call composti senza DX call): '<' + 11 caratteri + '>' = 13, non entrava in c1/c2 da 12
+    if(len(msgd(1:ispc1-1)).le.14 .and. len(msgd(ispc1+1:ispc2-1)).le.14) then
       c1=msgd(1:ispc1-1); c2=msgd(ispc1+1:ispc2-1)
     endif
     if(index(msgd,' RR73').gt.0 .or. index(msgd,' 73').gt.0) lr73=.true.
@@ -66,9 +67,11 @@ subroutine tonesdvar(msgd,lcq,knowledge)
       msg37=trim(c1)//' '//trim(c2)//' '//trim(rpt(i))
       msgsd76(i)=msg37
       i3=-1; n3=-1
-      call genft8sdvar_for_state(codec,msg37,i3,n3,msgsent37,msgbits,itone)
+      call genft8sdvar_for_state(codec,msg37,i3,n3,msgsent37,msgbits,itone,allow_hashed=.true.)
       if(i3.lt.0) cycle
-      if(i.eq.1) then
+! IC8TEM-Claude (15/12, call composti senza DX call): il riferimento di sincronismo e' il primo modello valido,
+! non per forza '+09' (con un nominativo non standard alcune righe non sono codificabili e restano escluse)
+      if(.not.valid_first) then
         itone1=itone
         valid_first=.true.
       endif
@@ -81,7 +84,7 @@ subroutine tonesdvar(msgd,lcq,knowledge)
       msg37=trim(c1)//' '//trim(c2)//' '//trim(grid)
       msgsd76(76)=msg37
       i3=-1; n3=-1
-      call genft8sdvar_for_state(codec,msg37,i3,n3,msgsent37,msgbits,itone)
+      call genft8sdvar_for_state(codec,msg37,i3,n3,msgsent37,msgbits,itone,allow_hashed=.true.)
       if(i3.ge.0) then
         idtone76(76,1:29)=itone(8:36)
         idtone76(76,30:58)=itone(44:72)
