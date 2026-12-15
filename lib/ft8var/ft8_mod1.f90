@@ -12,7 +12,7 @@ module ft8_mod1
   real endcorr(NFILT1/2+1)
   complex csync(0:6,32),csynce(0:18,32),csyncsd(0:18,32),         &
        csyncsdcq(0:57,32),csynccq(0:7,32),ctwkw(11,32),ctwkn(11,32),      &
-       ctwk256(256)
+       ctwk256(256),ctwk05(-7:7,32)   ! ctwk05: IC8TEM-Claude (15/12), passo 0.5 Hz della rc9
   character*37 allmessages(200),msgsd76(76),msg(56),msgroot,msgincall(174)
   character(len=12), private :: lasthcall=''
   character mycall12_0*12,mycall12_00*12,hiscall12_0*12,     &

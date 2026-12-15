@@ -12,6 +12,7 @@ module ft8_engine_kernel
   use ft8_decodevar, only: ltry_a8
   use ft8_decode_ranges, only: max_ft8_decode_ranges, partition_ft8_decode_range
   use ft8_mtd_residual, only: mtd_prepare,mtd_finish,mtd_worker_residual,mtd_worker_spectrum
+  use ft8var_rc9, only: rc9_prepare   ! IC8TEM-Claude (15/12): porting rc9 in ft8var
   use decoder_callbacks, only: decoder_callback_context,counting_ft8_decoder, &
        counting_ft8_decodervar,ft8_decoded,ft8_decodedvar, &
        nbm_period_utc,nbm_period_n,nbm_period_msgs,nbm_period_freqs
@@ -428,6 +429,10 @@ contains
            call partition_ft8_decode_range(nfa,nfb,numthreads,ft8_range_low, &
                 ft8_range_high,ft8_range_count)
            numthreads=ft8_range_count
+           ! IC8TEM-Claude (15/12, porting rc9 in ft8var): fondo spettrale e stato del periodo per
+           ! remove_tone e per la coda delle decodifiche anticipate (lib/ft8var/ft8var_rc9.f90).
+           call rc9_prepare(dd8,nfa,nfb,params%kin, &
+                .not.logical(params%ndiskdat) .and. .not.logical(params%nagainfil))
            call mtd_prepare(dd8,numthreads,cooperative=.true.)
            call fillhashvar(numthreads,.false.,knowledge)
            call ft8apsetvar(params%lmycallstd,params%lhiscallstd,numthreads,knowledge)

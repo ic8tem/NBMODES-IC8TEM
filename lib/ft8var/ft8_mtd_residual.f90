@@ -197,6 +197,16 @@ contains
 !$omp end critical(ft8_mtd_canonical)
   end subroutine mtd_refresh_candidate
 
+  subroutine mtd_invalidate_spectrum(worker)
+! IC8TEM-Claude (15/12, porting rc9): il residuo del worker e' cambiato fuori dal sistema dei commit
+! (sottrazione di una portante di ft8var_rc9): al prossimo candidato lo spettro va ricalcolato.
+    integer, intent(in) :: worker
+
+    call assert_worker(worker)
+    worker_spectrum_generation(worker)=-1_int64
+    worker_spectrum_epoch(worker)=-1_int64     ! mtd_refresh_candidate confronta l'epoca: forza newdat1
+  end subroutine mtd_invalidate_spectrum
+
   subroutine mtd_mark_spectrum_current(worker)
     integer, intent(in) :: worker
 
