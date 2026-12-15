@@ -58,9 +58,13 @@ contains
     real, intent(in) :: dd(NMAXRT)
     integer, intent(in) :: nfa,nfb,kin
     logical, intent(in) :: live
-    integer ia,ib
+    integer ia,ib,st
+    character(len=8) :: ev
 
     if(.not.linit) then
+! NBM_RC9=0 spegne la parte rc9 (per i confronti A/B senza ricompilare)
+      call get_environment_variable('NBM_RC9',ev,status=st)
+      if(st.eq.0) rc9_enabled=(trim(ev).ne.'0')
       allocate(cref(NMAXRT),cfilt(NMAXRT))
       call make_filter(NFILTA,LA,filta_lo,filta_hi)
       call make_filter(NFILTB,LB,filtb_lo,filtb_hi)
