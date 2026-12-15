@@ -24,6 +24,19 @@ Aggiunto ai ringraziamenti del README il 13/12; in `widgets/about.cpp` («Tester
 Analisi delle due `libhamlib-5.dll` indicate da IC8TEM (32 bit da SourceForge e 64 bit di JTDX rc10): più vecchie della nostra 4.7.2 e non compatibili. Non rinominarle `libhamlib-4.dll`. La 5 richiede di ricompilare e rivedere lo split. Dettagli in `hamlib5-analisi.md`, note condivise delle sessioni. Da confermare con IC8TEM.
 - IC8TEM (14/12) indica anche https://github.com/jtdx-project/jtdxhamlib, la Hamlib usata da JTDX: da studiare con la sessione Hamlib (differenze dalla 4.7.2 ufficiale, licenza, se conviene partire da lì).
 
+## Voci 418-425 (13-14/12): richieste date nella sessione «Recupero log ADIF dal verboso», RINUMERATE
+
+Quella sessione le aveva chiamate 406-420, numeri già usati qui. I numeri li assegna solo la sessione generale. Testo completo, cause e file sul ramo `claude/recupero-adif-verboso-50d5b8` (docs/COMMIT-MANCANTI.md e REQUISITI, mai uniti), insieme a `tools/recupera-qso.mjs` e al bozzetto `docs/bozzetti/voce-419-420-comandi-vitali.html`. Corrispondenze:
+- loro 406 (Auto Seq fermo in compatta), 407 (potenza che cala), 408 (Log QSO), 409 (recupero QSO all'avvio), 410 (riquadro Comandi), 411 (Blocca Freq TX) = punti 1, 2, 3, 7, 5, 6 della **voce 405** (resta tutto lì, come nell'ordine confermato); loro 412 (Telnet) = **voce 409**.
+- **418** (loro 413): display MS, «Decodifica tutto», «Tempo reale» e «TX: messaggio» nella riga sopra; via il riquadro verde del modo (`widgets/NbmPingDisplay.cpp`).
+- **419** (loro 414), **PRIORITÀ 1, difetto**: «Ricerca» non trova il locatore di circa 270.000 nominativi: `MainWindow::lookup ()` si ferma a 999.999 righe di CALL3.TXT (il file ne ha 1.270.703). Usare l'indice `NbmCall3` o una ricerca binaria.
+- **420** (loro 415), **difetto**: tutte le funzioni devono andare in ogni vista: oltre ad Auto Seq dipendono dalla vista anche solo CQ, sincronismo minimo, primo periodo MSK144, F Tol, T/R, sottomodo, Fast9, **CQ su altra frequenza (`cbCQTx`, `sbCQTxFreq`)**, comandi UDP, Echo. Usare `nbm::wp::selfShown`; tabella funzione per vista. Da fare con il punto 1 della 405, stessa causa.
+- **421** (loro 416): locatore nella lista utenti della chat KST.
+- **422** (loro 417): il sottoprofilo porta anche cluster e chat KST (password nel portachiavi). Insieme alla 398.
+- **423** (loro 418): nei modi MS i QSO persi vanno a log da soli (casella accesa di serie, ALL.TXT degli ultimi 30 giorni).
+- **424** (loro 419), **PRIORITÀ 1**, bozzetto APPROVATO il 14/12: Vol RX, Vol TX e Blocca Freq TX sempre visibili in ogni vista.
+- **425** (loro 420), bozzetto APPROVATO il 14/12: vista JTDX con distanza e azimut del DX (`ui->labAz`), insieme alla 419.
+
 ## Voce 417 (14/12): elenco dei nominativi che partecipano allo sviluppo
 
 IC8TEM: «compilare la lista di call che partecipano allo sviluppo. iu5hiu per i test su linux, ik3bno per i commit che farai da mercoledì, iz0btv per la richiesta 413».
@@ -36,6 +49,8 @@ IC8TEM: «APRI SESSIONE PER COMMIT DA IK5AEQ», con la foto del messaggio di IK5
 - IK5AEQ: «l'impressione è che decodifichi i ping meglio di mshv». Da tenere come conferma, nessun lavoro.
 - **Difetto**: «non funziona la chiamata split, non cambia frequenza, mentre se rispondo a una chiamata split si muove correttamente». Quando chiama lui in split (CQ con frequenza, per esempio «CQ 370») la radio non va sulla frequenza; quando risponde a un CQ split sì. Vedere la QSY dopo il CQ (proposta 7 di FSK441, REQUISITI «QSY dopo il CQ») e la parte MSK144. Serve il suo registro verboso dell'orario della prova.
 - Audio: «sul portatile [...] adesso di nuovo segnale in ingresso basso, e jtdx non funziona. Sul mini pc mshv di nuovo non funziona, mentre jtdx e nbmode a posto». Problemi che cambiano da un programma all'altro sullo stesso PC: probabilmente scheda audio o impostazioni di Windows, non NBMODES. Al massimo un consiglio scritto; da confermare col registro.
+- Secondo messaggio (14/12, 22:17-23:26): «Ma è normale che si abbassi la ricezione così? [...] Lo fa sia sul tuo che su mshv normale»: succede anche con MSHV, quindi è la scheda audio o Windows (miglioramenti audio, AGC del microfono, risparmio energetico USB), non NBMODES. Va spiegato come controllare.
+- «Sto anche provando nbmodes sul pc fisso, ma mi pare che la funzione tx cq non funzioni»: con ogni probabilità è la stessa cosa della chiamata split, cioè CQ su altra frequenza (`cbCQTx`, `sbCQTxFreq`), che oggi si spegne quando la vista ne nasconde i comandi: **voce 420**. Da confermare col suo registro verboso e la vista usata.
 - IK5AEQ da aggiungere ai tester.
 
 ## Voce 415 (14/12): vista MSHV che non torna a MSK144 dagli altri modi (IC8FAX), difetto
