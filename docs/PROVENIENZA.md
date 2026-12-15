@@ -94,7 +94,7 @@ Idee per singole voci, solo l'idea e nessuna riga copiata (voce 417; lo stato di
 | Voce | Idea da | Autore |
 |---|---|---|
 | 153-154: pacchetto per l'assistenza, spot POTA nel cluster | AetherSDR | KK7GWY |
-| 181: TX nel buco libero | firmware sBITX («txbest») | VU3EXH |
+| 181: TX nel buco libero; 185: maschera delle portanti fisse nella cascata | firmware sBITX («txbest», «BMASK») | VU3EXH |
 | 200-201: tratta aperta come spareggio, solo DXCC non confermati su LoTW | FT8-Autopilot | F4NJU |
 | 202: ascolto a rotazione delle bande | BANDHOPPER | SQ5WBW |
 | 204: Yaesu FTX-1 MAIN e SUB (solo manuale) | ftx1_rigwrap | JK1VUZ |
@@ -114,12 +114,15 @@ Idee per singole voci, solo l'idea e nessuna riga copiata (voce 417; lo stato di
 | SDRangel | Edouard Griffiths F4EXB | GPLv3 | programma a parte, non incluso |
 | API SDRplay, driver FTDI D3XX, DLL ExtIO | i costruttori | le loro | non inclusi, caricati solo se installati |
 | rtl_tcp | osmocom (rtl-sdr) | GPLv2 | programma a parte, non incluso |
+| Quote del terreno Copernicus GLO-30 (`COP30/*.q16`, `widgets/NbmLiveTropo.*`, `widgets/NbmAircraft.hpp`) | DLR e Airbus Defence and Space, programma Copernicus (UE, ESA) | licenza Copernicus DEM, con l'avviso «produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved» (testo della pagina Copernicus Data Space; da riscontrare col PDF della licenza prima di metterlo in Informazioni) | dati letti dai file di LIVETROPOVHF, non inclusi |
+| Profili GFS dei punti (`cache-gfs/`, `widgets/NbmLiveTropo.*`) | NOAA (GFS), nel formato di Open-Meteo | GFS pubblico dominio; Open-Meteo CC BY 4.0, avviso «Weather data by Open-Meteo.com» | dati letti dai file di LIVETROPOVHF, non inclusi |
 
 ## 5. Servizi in rete usati (non inclusi)
 
 PSKReporter (Philip Gladstone N1DQ), Club Log, QRZ.com (XML e Logbook), HamQTH, DX Summit, cluster DM4X e altri DX
 cluster (DXSpider, AR-Cluster, CC Cluster), chat ON4KST, LoTW (ARRL), eQSL, locatori G7VRD, dati degli aerei di
-airplanes.live (con OpenSky di riserva). Ognuno ha le sue condizioni d'uso; le credenziali le mette l'operatore.
+airplanes.live (con OpenSky di riserva), calendario delle DXpedition DXCAL di KK7DS (danplanet.com, dagli annunci NG3K ADXO;
+`widgets/mainwindow_decodium.cpp`, voce 235). Ognuno ha le sue condizioni d'uso; le credenziali le mette l'operatore.
 
 ## 6. Lavoro originale di IC8TEM
 

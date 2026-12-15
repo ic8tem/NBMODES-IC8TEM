@@ -26,7 +26,7 @@ Regole: il nome di persona compare solo se è già pubblico nel README o nella f
 | IZ0JNY | Ivan | proposta del guadagno di ricezione col TCI | 91 |
 | IU6PPX | — | prove delle versioni di collaudo | — |
 | IT9FTP | — | QO-100 con up-converter, split libero | 300 |
-| IZ8DSX | — | prove delle versioni di collaudo | — |
+| IZ8DSX | — | registro con l'IC-9700 in split (12/12) | — |
 | IU5HIU | Simona | **prove su Linux**, parametri da riga di comando | 147 |
 | IQ6TC | — | errore CAT con FTDX-10 | — |
 | IC8FAX | — | registri MSK144, vista MSHV che non torna a MSK144 | 415 |
@@ -44,7 +44,7 @@ Non sono tester: sono citati per il codice o per le idee prese dai loro programm
 
 - Base e modi digitali: K1JT, K9AN, G4WJS e il WSJT Development Group (WSJT-X); IU8LMC e 9H1SR (superldpc); IV3NWV (SuperFox).
 - Programmi da cui vengono codice o idee: JTDX (UA3DJY e collaboratori), MSHV (LZ2HV), JTSkimmer (VE3NEA), WSJT-Z (SQ9FVE), JTDX-VU e mshv-macos-port (VU2CPL), DG2YCB, IZ6NNH, FSK441-PLUS (GW4WND), Club Log Universal Listener (IK2JUB), Linrad (SM5BSZ).
-- Idee per singole voci, codice scritto da capo: PA1HD (QO-100, voce 404), VU3EXH (voce 181), F4NJU (voci 200-201), SQ5WBW (202), JK1VUZ (204), KF0OZX (211), WA1HCO (212), KK7GWY (153-154), F5VKV (T4).
+- Idee per singole voci, codice scritto da capo: PA1HD (QO-100, voce 404), VU3EXH (voci 181, 185), F4NJU (voci 200-201), SQ5WBW (202), JK1VUZ (204), KF0OZX (211), WA1HCO (212), KK7GWY (153-154), F5VKV (T4).
 
 ## Non sono in questo elenco
 
