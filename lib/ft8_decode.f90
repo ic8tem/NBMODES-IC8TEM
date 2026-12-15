@@ -33,6 +33,15 @@ module ft8_decode
      logical, allocatable :: lsubtracted(:)
      character(len=37), allocatable :: allmessages(:)
      integer, allocatable :: allsnrs(:)
+     ! IC8TEM-Claude (15/12, IC8TEM: «WSJT-X b8 in aggiunta», autoadattivo): quando il kernel fa girare b8 dopo
+     ! il multithread, known_extra sono le righe gia' emesse nel periodo (non si ripetono) ed extra_deadline e'
+     ! l'eta' del periodo (nbm_period_age, s) oltre la quale b8 smette; 0 = nessun limite (b8 normale).
+     integer :: nknown_extra=0
+     character(len=37), allocatable :: known_extra(:)
+     real*8 :: extra_deadline=0.d0
+     logical :: extra_stopped=.false.
+     logical :: extra_mode=.false.       ! b8 in aggiunta: decodifica finale senza le anticipate di b8
+     integer :: nall_extra=0             ! righe trovate da b8 nell'ultima decodifica (allmessages)
    contains
      procedure :: initialize => initialize_ft8_decoder
      procedure :: decode
@@ -40,6 +49,7 @@ module ft8_decode
      procedure :: decode_blanked
      procedure :: reset => reset_ft8_decoder
      procedure :: release_input => release_ft8_input
+     procedure :: extra_seed_a7
   end type ft8_decoder
 
   private :: initialize_ft8_decoder
@@ -174,7 +184,7 @@ contains
 1001 format("000000_",i6.6)
 
     la8=.true.
-    if(nzhsym .eq. 41) jseq=mod(nutc/5,2)
+    if(nzhsym .eq. 41 .or. this%extra_mode) jseq=mod(nutc/5,2)   ! b8 in aggiunta: non c'e' la 41
     if(nutc0.eq.-1) then
        msg0=' '
        dt0=0.
@@ -344,24 +354,35 @@ contains
            if(.not.ldupe .and. associated(this%callback)) then
               qual=1.0-(nharderrors+dmin)/60.0 ! scale qual to [0.0,1.0]
               if(emedelay.ne.0) xdt=xdt+2.0
-              call this%callback(sync,nsnr,xdt,f1,msg37,iaptype,qual,evidence)
-              call nbm_src_note(min(ipass,3))   ! IC8TEM-Claude (6/12): passata 1, 2 o 3 di WSJT-X beta8
+              ! IC8TEM-Claude (15/12, b8 in aggiunta): una riga gia' emessa dal multithread non si ripete, ma entra
+              ! lo stesso nella tabella a7, che al periodo dopo serve a cercare il seguito del QSO.
+              if(.not.extra_known(this,msg37)) then
+                 call this%callback(sync,nsnr,xdt,f1,msg37,iaptype,qual,evidence)
+                 call nbm_src_note(min(ipass,3))   ! IC8TEM-Claude (6/12): passata 1, 2 o 3 di WSJT-X beta8
+              endif
               call ft8_a7_save(jseq,xdt,f1,msg37)  !Enter decode in table
            endif
         endif
         call timestamp(tsec,tseq,ctime)
         if(.not.ldiskdat .and. nzhsym.eq.41 .and.                        &
              tseq.ge.13.4d0) go to 800                 !Bail out before done
+        if(this%extra_deadline.gt.0.d0) then         ! b8 in aggiunta: tempo finito, si ferma qui
+           if(nbm_period_age().ge.this%extra_deadline) then
+              this%extra_stopped=.true.
+              go to 800
+           endif
+        endif
       enddo  ! icand
    enddo  ! ipass
 
 800 ndec_early=0
+   this%nall_extra=ndecodes
    if(nzhsym.lt.50) ndec_early=ndecodes
    
 900 continue
 
    if(lft8apon .and. ncontest.ne.6 .and. ncontest.ne.7 .and. nzhsym.eq.50 .and. &
-        ndec(jseq,0).ge.1) then
+        ndec(jseq,0).ge.1 .and. .not.this%extra_stopped) then
       newdat=.true.
       do i=1,ndec(jseq,0)
          if(f0(i,jseq,0).eq.-99.0) exit
@@ -390,7 +411,8 @@ contains
                iaptype=7
                qual=1.0
                if(index(msg37,trim(hiscall12)).gt.0) la8=.false.
-               call this%callback(sync,nsnr,xdt,f1,msg37,iaptype,qual,evidence)
+               if(.not.extra_known(this,msg37)) &
+                    call this%callback(sync,nsnr,xdt,f1,msg37,iaptype,qual,evidence)
                call ft8_a7_save(jseq,xdt,f1,msg37)  !Enter decode in table
             endif
          endif
@@ -422,6 +444,68 @@ contains
    end associate
    return
 end subroutine decode
+
+! IC8TEM-Claude (15/12, b8 in aggiunta): le righe del multithread che b8 non ha trovato da solo entrano nella
+! tabella a7 del periodo, come se le avesse decodificate b8: al periodo dopo a7 cerca anche il loro seguito.
+subroutine extra_seed_a7(this,msgs,freqs,dts,n)
+  use ft8_a7, only: jseq,ft8_a7_save
+  class(ft8_decoder), intent(in) :: this
+  integer, intent(in) :: n
+  character(len=37), intent(in) :: msgs(n)
+  real, intent(in) :: freqs(n),dts(n)
+  integer :: i,k
+  logical :: found
+  if(.not.allocated(this%allmessages)) return
+  do i=1,n
+     found=.false.
+     do k=1,min(this%nall_extra,size(this%allmessages))
+        if(this%allmessages(k).eq.msgs(i)) then
+           found=.true.; exit
+        endif
+     enddo
+     if(.not.found) call ft8_a7_save(jseq,dts(i),freqs(i),msgs(i))
+  enddo
+end subroutine extra_seed_a7
+
+! IC8TEM-Claude (15/12, b8 in aggiunta): vero se msg e' gia' fra le righe emesse nel periodo da un altro motore.
+! I nominativi tra parentesi angolari (<CALL> risolto, <...> no) contano come uguali.
+logical function extra_known(this,msg)
+  class(ft8_decoder), intent(in) :: this
+  character(len=37), intent(in) :: msg
+  character(len=37) :: a,b
+  integer :: i
+  extra_known=.false.
+  if(this%nknown_extra.le.0 .or. .not.allocated(this%known_extra)) return
+  a=nohash(msg)
+  do i=1,min(this%nknown_extra,size(this%known_extra))
+     if(this%known_extra(i).eq.msg) then
+        extra_known=.true.; return
+     endif
+     if(index(msg,'<').gt.0 .or. index(this%known_extra(i),'<').gt.0) then
+        b=nohash(this%known_extra(i))
+        if(a.eq.b) then
+           extra_known=.true.; return
+        endif
+     endif
+  enddo
+contains
+  function nohash(m) result(r)
+    character(len=37), intent(in) :: m
+    character(len=37) :: r
+    integer :: j,k,n
+    r=' '; n=0; j=1
+    do while(j.le.37)
+       if(m(j:j).eq.'<') then
+          k=index(m(j:),'>')
+          if(k.gt.0 .and. n.lt.35) then
+             n=n+1; r(n:n+1)='<>'; n=n+1; j=j+k; cycle
+          endif
+       endif
+       if(n.ge.36) exit
+       n=n+1; r(n:n)=m(j:j); j=j+1
+    enddo
+  end function nohash
+end function extra_known
 
 
 ! NBMODES-IC8TEM (D2): recupero dei segnali FT8 con drift lineare (VHF e oltre), come

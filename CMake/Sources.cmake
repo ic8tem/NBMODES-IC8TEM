@@ -477,6 +477,7 @@ set (wsjt_FSRCS
   lib/ft8var/ft8_coarse_cache.f90
   lib/ft8var/ft8_coarse_sync.f90
   lib/ft8var/ft8_mtd_residual.f90
+  lib/ft8var/ft8var_rc9.f90
   lib/ft8var/ft8_decodevar.f90
   lib/jtty/jtty_source_codec.f90
   lib/jtty/jtty_mod.f90
