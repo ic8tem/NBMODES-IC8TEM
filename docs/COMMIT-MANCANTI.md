@@ -27,7 +27,7 @@ IC8TEM: «riorganizza la filtrazione: mantieni le opzioni attuali ma riorganizzi
 - Raccordo con 399 (Bypass), 400 e 408 (menu), 406 e 407 (griglie). Posto nella fila confermato da IC8TEM: dopo la 399 e prima della 406.
 - **14/12, inventario, bozzetto e menu APPROVATI da IC8TEM («Sì, va bene»)**: `docs/bozzetti/Filtri-410-inventario.md` e `Filtri-410-approvato.html/.png`, menu in `NBMODES-build/memoria/voce-410-gruppi-e-menu.md`, ramo `claude/v410-riordino-filtri-e20aff`. Un blocco solo di otto comandi in tutte le viste, il resto in un pannello «Altro…».
 - **Difetto trovato, da correggere con la 405**: CQ/73 smette di filtrare in vista compatta (`nbm::shown (ui->cbCQonly)`, `mainwindow.cpp` 4540, 11089, 20750, 20761, 20767), stessa causa di Auto Seq.
-- Per la 399: Bypass non scavalca DXCC, quadrati, continenti e «solo nuovi» (`nbmFilterAccepts`). Il fumetto deve dirlo.
+- Per la 399, corretto il 16/12: IC8TEM (15/12) ha deciso che «bypass supera tutte le filtrazioni a prescindere» e che Bypass e Filtri non possono essere accesi insieme (se si accende Bypass, Filtri si spegne). Oggi invece DXCC, quadrati, continenti e «solo nuovi» restano attivi anche col Bypass (`nbmFilterAccepts`): è da cambiare.
 
 ## Voce 409 (14/12): finestre testuali per DX cluster, airplanes.live e OpenSky, da mercoledì 16/12
 

@@ -78,7 +78,7 @@ Niente di questo gruppo sta nelle Impostazioni.
 - «Multi FTOL Q65»: segnaposto mai riempito.
 
 **Confusioni e difetti**
-- **Bypass non scavalca tutti i filtri**: DXCC, quadrati, continenti e «solo nuovi» restano, quelli li comanda Filtri.
+- **Oggi Bypass non scavalca tutti i filtri**: DXCC, quadrati, continenti e «solo nuovi» restano, quelli li comanda Filtri. Deciso il 15/12 che deve scavalcarli tutti (punto 3).
 - **CQ/73 ha lo stesso difetto della voce 405**: la logica guarda se la casella si vede (`nbm::shown (ui->cbCQonly)`,
   `mainwindow.cpp` 4540, 11089, 20750, 20761, 20767). Acceso in normale, in compatta smette di filtrare. In JTDX da provare.
 - MSHV a 1024x768: «ZAP portanti» e «NB2 (risparmia i ping)» toccano i bordi e «Livello» è tagliato (foto v322-finale).
@@ -96,8 +96,9 @@ Niente di questo gruppo sta nelle Impostazioni.
   Il numero accanto, per esempio «Altro (2)», dice quante scelte del pannello sono diverse da quelle di serie.
 - Nel pannello e nei menu ogni voce resta cliccabile in ogni modo, come oggi. Accanto c'è scritto dove vale.
 - Clic destro su Filtri: lo stesso menu di oggi. Soglia, S Limit, Sked, N e No impulsi restano anche sul display MS.
-- Bypass resta «Bypass». Fumetto: «Solo righe: non tocca audio e decoder. Fa passare ciò che parole chiave, territori, già
-  lavorati, LoTW, esclusi e tipi di messaggio nasconderebbero. DXCC, quadrati e continenti si spengono con Filtri».
+- Bypass resta «Bypass». Fumetto: «Solo righe: non tocca audio e decoder. Fa passare tutte le righe: nessun filtro
+  le nasconde. Accendendolo si spegne Filtri».
+- **Bypass e Filtri mai accesi insieme** (IC8TEM, 15/12: «bypass supera tutte le filtrazioni a prescindere»; «non posso attivarli entrambi. se attivo bypass, automaticamente disattivi il pulsante filtri. questo lo armonizzi in tutte le GUI»). Lo stato è unico in tutte le viste, nel pannello e nel menu.
 
 **Dove sta**
 
@@ -116,6 +117,8 @@ Niente di questo gruppo sta nelle Impostazioni.
 
 **Un cambio di effetto da sapere**: col blocco, CQ/73 filtra anche in compatta e JTDX. È la correzione del difetto, non una novità voluta.
 Può farla già la voce 405, insieme ad Auto Seq.
+
+Un secondo cambio viene dalla decisione del 15/12 e lo fa la voce 399: Bypass scavalca tutti i filtri e spegne Filtri.
 
 ## 4. Raccordo e fila
 
@@ -168,7 +171,7 @@ Ordine di ≡ › Decodifica, dall'alto. «D» = ≡ › Decodifica. La scorciat
 | 22 | B55 | No impulsi | Pulizia | D › Pulizia del segnale | No impulsi (FSK441) | No clicks (FSK441) | **nuova**, resta sul display MS |
 | 23 | M307, B21 | Filtri accesi | Righe | D › Righe da mostrare | Filtri accesi | Filters on | da Strumenti |
 | 24 | M308 | Finestra Filtri | Righe | D › Righe da mostrare | Finestra Filtri… | Filters window… | da Strumenti |
-| 25 | B05, B33 | Bypass | Righe | D › Righe da mostrare | Bypass (non DXCC e continenti) | Bypass (not DXCC and continents) | **nuova**; in accordo con la 399 |
+| 25 | B05, B33 | Bypass | Righe | D › Righe da mostrare | Bypass | Bypass | **nuova**; scavalca tutti i filtri e spegne Filtri (15/12, voce 399) |
 | 26 | B32 | CQ/73 | Righe | D › Righe da mostrare | CQ/73 o Solo CQ, come oggi | CQ/73 or CQ only | **nuova** |
 | 27 | B20, B27, B26 | Solo nuovi, già lavorati, LoTW | Righe | D › Righe da mostrare | gli stessi nomi del clic destro su Filtri | same | **nuove** (tre), stesse azioni del clic destro su Filtri |
 | 28 | M309 | Lavorato = gruppo | Righe | D › Righe da mostrare | Lavorato = gruppo di bande (HF / VHF-up) | Worked = whole band group (HF / VHF-up) | da Strumenti |
