@@ -33,7 +33,7 @@ IC8TEM: «APRI NUOVA SESSIONE», con il messaggio di IK3JLT (arrivato tramite IK
 
 ## Voci 418-425 (13-14/12): richieste date nella sessione «Recupero log ADIF dal verboso», RINUMERATE
 
-Quella sessione le aveva chiamate 406-420, numeri già usati qui. I numeri li assegna solo la sessione generale. Testo completo, cause e file sul ramo `claude/recupero-adif-verboso-50d5b8` (docs/COMMIT-MANCANTI.md e REQUISITI, mai uniti), insieme a `tools/recupera-qso.mjs` e al bozzetto `docs/bozzetti/voce-419-420-comandi-vitali.html`. Corrispondenze:
+Quella sessione le aveva chiamate 406-420, numeri già usati qui. I numeri li assegna solo la sessione generale. Testo completo, cause e file sul ramo `claude/recupero-adif-verboso-50d5b8` (docs/COMMIT-MANCANTI.md e REQUISITI, mai uniti), insieme a `tools/recupera-qso.mjs` e al bozzetto `docs/bozzetti/voce-424-425-comandi-vitali.html`. Corrispondenze:
 - loro 406 (Auto Seq fermo in compatta), 407 (potenza che cala), 408 (Log QSO), 409 (recupero QSO all'avvio), 410 (riquadro Comandi), 411 (Blocca Freq TX) = punti 1, 2, 3, 7, 5, 6 della **voce 405** (resta tutto lì, come nell'ordine confermato); loro 412 (Telnet) = **voce 409**.
 - **418** (loro 413): display MS, «Decodifica tutto», «Tempo reale» e «TX: messaggio» nella riga sopra; via il riquadro verde del modo (`widgets/NbmPingDisplay.cpp`).
 - **419** (loro 414), **PRIORITÀ 1, difetto**: «Ricerca» non trova il locatore di circa 270.000 nominativi: `MainWindow::lookup ()` si ferma a 999.999 righe di CALL3.TXT (il file ne ha 1.270.703). Usare l'indice `NbmCall3` o una ricerca binaria.
