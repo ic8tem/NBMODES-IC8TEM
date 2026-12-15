@@ -24,6 +24,46 @@ Aggiunto ai ringraziamenti del README il 13/12; in `widgets/about.cpp` («Tester
 Analisi delle due `libhamlib-5.dll` indicate da IC8TEM (32 bit da SourceForge e 64 bit di JTDX rc10): più vecchie della nostra 4.7.2 e non compatibili. Non rinominarle `libhamlib-4.dll`. La 5 richiede di ricompilare e rivedere lo split. Dettagli in `hamlib5-analisi.md`, note condivise delle sessioni. Da confermare con IC8TEM.
 - IC8TEM (14/12) indica anche https://github.com/jtdx-project/jtdxhamlib, la Hamlib usata da JTDX: da studiare con la sessione Hamlib (differenze dalla 4.7.2 ufficiale, licenza, se conviene partire da lì).
 
+## Voci 431-439 (15-16/12): richieste della sera del 15/12
+
+IC8TEM le ha date tutte insieme, chiudendo con: «prima di far partire tutte le sessioni, leggi il github perché da claude code in cloud ho prodotto delle modifiche alla decodifica ft8/ft4 [...] quando hai finito questa unione, devi rileggere tutto quello che ti ho scritto nelle ultime 48 ore [...] poi avvii le sessioni figlie. quando tutte le sessioni figlie hanno consegnato compilazioni, apri una nuova sessione per l'ottimizzazione delle risorse cpu-gpu-ram. occhio che non voglio erodere le decodifiche. poi puoi compilare solo in locale per me».
+
+### Voce 431: il CQ continua dopo la risposta (IZ7AUH), difetto
+IZ7AUH: «al mio cq mi ha risposto un OZ1IIL ma ho visto che NBMODES ha continuato a chiamare CQ è normale?» e «è abilitato di default Auto Seq». Con Auto Seq acceso la risposta deve far partire il QSO. Possibile legame con la voce 420 (funzioni spente dalla vista) e con la 405 punto 1. Serve il suo registro verboso con l'ora UTC.
+
+### Voce 432: log e satellite QO-100 (IT9FTP)
+IC8TEM: «nella finestra log del programma si possa cliccare con un tasto destro sulla singola riga di QSO e convertire o aggiornare il medesimo QSO alla modalità satellite QO-100 [...] per l'import nei programmi di log di stazione [...] uplink a 2,4GHz e ricezione a 10,489 GHz»; IT9FTP: «il log deve essere ordinato per data e ora correttamente; la colonna PROP deve trattare il tag ADIF PROP_MODE; poi aggiungi la colonna "SAT" per trattare il tag ADIF SAT_NAME; come avviene per Qlog quando si assegna il prop mode o il sat name, automaticamente entrambi i campi si devono popolare: [...] con popup chiedi il nome del satellite»; «una discrezione per la scelta tra satellite qo100 e banda 13cm può essere che la freq di salita del satellite qo100 è da 2400mhz a 2400,5mhz».
+- Clic destro su una riga del log: «Converti in QO-100»: PROP_MODE=SAT, SAT_NAME=QO-100, FREQ uplink 2400,xxx MHz (BAND 13cm), FREQ_RX 10489,xxx MHz (BAND_RX 3cm), anche su più righe scelte.
+- Ordine per data e ora vero (non come testo). Colonna PROP = PROP_MODE; colonna nuova SAT = SAT_NAME; se si sceglie SAT si chiede il satellite, se si sceglie il satellite PROP diventa SAT.
+- Riconoscimento automatico: TX fra 2400,000 e 2400,500 MHz = QO-100; altrove nei 13 cm = banda normale. Vedi la voce 404 (QO-100 di PA1HD) e la nota analisi-pa1hd-qo100.
+
+### Voce 433: deriva Doppler in FT8 con il decoder di MSHV e la deriva di IZ6NNH
+IC8TEM: «per la compensazione dei segnali da doppler, verificare se in ft8 sia attivabile il misto di decoder da MSHV (non SD decoder) unito al sistema di drift di IZ6NNH». Studio con misure su registrazioni vere: nessuna decodifica persa rispetto a oggi, CPU misurata su 2 core.
+
+### Voce 434: vista (GUI) scelta per modo digitale
+IC8TEM: «permetti una impostazione per cui l'utente possa anche selezionare il layout GUI giusto per i vari modi digitali». Una tabella modo → vista (normale, compatta, MSHV, JTDX, classica), spenta di serie; al cambio di modo si cambia vista. Dopo le voci 406/407 (griglia) e la 415 (cambio di modo nella vista MSHV). Ricordo di IC8TEM: «abbiamo già detto per tutte le GUI una formattazione tabellare di base».
+
+### Voce 435: stesse opzioni in tutte le viste
+IC8TEM: «devi armonizzare tutte le opzioni delle varie gui: se una gui ha delle opzioni particolari, quelle devono essere portate nelle altre gui e viceversa. ora se sia opportuno lavorare con la tabulazione, vedo che è opportuno prima definire i bozzetti e poi provare le compilazioni». Prima i bozzetti di ogni vista (con la griglia di base delle 406/407), approvati, poi il codice. Base: l'Excel della 408 (comandi presenti solo in una vista) e la 420 (funzioni che dipendono dalla vista).
+
+### Voce 436: decodifica sbagliata dopo vari cambi di vista, difetto
+IC8TEM: «ho cambiato diverse volte la GUI, il programma ha sbagliato una decodifica». Foto: alle 19:56:00 UTC del 15/12 compare «IC8TEM JA4TKY RR73» in rosso con «? a3» (decodifica AP) prima che JA4TKY abbia mandato il rapporto; il programma risponde «73» alle 19:56:15, poi riparte; il QSO vero si chiude alle 19:57:00. Da leggere il registro verboso (copia) attorno alle 19:55-19:58 UTC: stato AP dopo i cambi di vista, perché la riga «?» è stata presa per buona da Auto Seq.
+
+### Voce 437: profili interi di nuovo, e profilo leggero (IT9RWB)
+IT9RWB: «c'è un modo con un clic cambio tutte le impostazioni (cat, audio e COM) per le diverse radio? pensavo che con i vari profili si portava dietro tutte le impostazioni. invece no». IC8TEM: «va bene ritornare [ai profili per intero], ma al contempo permettere che essi siano apribili anche con la opzione rig-name che già adesso è disponibile, e poi per la questione del mero cambio di call, crea una sorta di "profilo leggero" utile per il solo cambio di call e locatore, che però ha effetto anche sul cluster e sulle impostazioni della chat on4kst. per la chat on4kst serve memorizzare anche la password». Unisce sottoprofili (bozzetto A), 398 e 422; password nel portachiavi di Windows, mai nel .ini.
+
+### Voce 438: Icom in rete che torna alla USB (ip-trx-ctrl)
+Messaggio inoltrato da IC8TEM: «sto studiando un sistema per tornare indietro da lan a usb se si sconnette il mio software [...] per ic7300mk2 ic9700 ic705 ic7760 e tutto quello che viene pubblicato dentro ip-trx-ctrl, da poche ore online». Solo da tenere d'occhio: studio, nessun codice senza decisione di IC8TEM.
+
+### Voce 439: modifiche al decoder FT8 fatte nel cloud (15/12)
+Rami `claude/rc9-in-ft8var` (prima parte del decoder FT8 di JTDX 2.2.160-rc9 in ft8var, `NBM_RC9=0` per i confronti, WSJT-X b8 in aggiunta al multithread) e `claude/ft8sd-call-composti` (FT8SD anche per i call composti senza DX call). Da unire dopo prove A/B: nessuna decodifica persa.
+
+### Aggiunta alla voce 399 (Bypass), 15/12
+IC8TEM: «bypass e filtri sono opzioni che vanno in contrasto: bypass supera tutte le filtrazioni a prescindere, e filtri invece applica filtrazioni. va bene che il pulsante bypass superi la filtrazione, ma non posso attivarli entrambi. se attivo bypass, automaticamente disattivi il pulsante filtri. questo lo armonizzi in tutte le GUI». Bypass e Filtri esclusivi in ogni vista e nel menu.
+
+### Dopo tutte le voci
+IC8TEM: «dopo che hai completato tutti i commit assegnati, devi aprire una nuova sessione per le ottimizzazioni di RAM e CPU» (voce 411), «occhio che non voglio erodere le decodifiche», poi compilazione solo in locale.
+
 ## Voce 430 (15/12): dati di chat ON4KST, DX cluster e aerei nella scheda Segnalazioni delle Impostazioni
 
 IC8TEM: «NELLE IMPOSTAZIONI DI SEGNALAZIONE PUOI SPOSTARE ANCHE I DATI PER CHAT ON4KST CLUSTER AEREI».
