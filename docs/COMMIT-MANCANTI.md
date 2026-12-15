@@ -24,6 +24,25 @@ Aggiunto ai ringraziamenti del README il 13/12; in `widgets/about.cpp` («Tester
 Analisi delle due `libhamlib-5.dll` indicate da IC8TEM (32 bit da SourceForge e 64 bit di JTDX rc10): più vecchie della nostra 4.7.2 e non compatibili. Non rinominarle `libhamlib-4.dll`. La 5 richiede di ricompilare e rivedere lo split. Dettagli in `hamlib5-analisi.md`, note condivise delle sessioni. Da confermare con IC8TEM.
 - IC8TEM (14/12) indica anche https://github.com/jtdx-project/jtdxhamlib, la Hamlib usata da JTDX: da studiare con la sessione Hamlib (differenze dalla 4.7.2 ufficiale, licenza, se conviene partire da lì).
 
+## Rilettura delle ultime 48 ore (16/12 notte): cose che mancavano o erano scritte male
+
+IC8TEM: «quando hai finito questa unione, devi rileggere tutto quello che ti ho scritto nelle ultime 48 ore sia in questa sessione, sia nelle altre». Rilettura fatta con tre lettori e un confronto contro questo file, REQUISITI e i rami delle sessioni (63 messaggi). Correzioni:
+- **Approvazioni** già date (scritte solo sui rami): 409 «Sì, procedi dal 16» (14/12); 410 «Sì, va bene» (14/12) e bozzetto approvato (ramo a228a8d11); 427 «APPROVATO ALLA LETTERA IL BOZZETTO» (15/12); 428 «Approvato» (15/12 22:31 UTC, da chiarire con la sessione 428: bozzetto «Stazione», correzione TCIAudioTX o tutte e due).
+- **415**: il registro di IC8FAX è arrivato il 15/12 («ANALISI PROBLEMI DA IC8FAX») e conferma la causa: in vista MSHV lo spazio necessario si azzera a ogni cambio di modo (`mainwindow_nbmlayout.cpp` ~10503) e la misura con i comandi a destra viene troppo bassa (~10612). Nota completa: `voci-415-416-tester.md` fra le note condivise.
+- **416**: richiesta data il 15/12, non il 14/12.
+- **407**: non è più «solo proposte»: IC8TEM ha già deciso «per tutte le GUI una formattazione tabellare di base» (15/12).
+- **411**: IC8TEM vuole una sessione **nuova** per l'ottimizzazione di RAM, CPU e GPU, aperta quando tutte le sessioni figlie hanno consegnato le compilazioni, «occhio che non voglio erodere le decodifiche»; poi compilazione solo in locale.
+- **399 contro 410**: sul ramo della 410 c'è scritto «Bypass non scavalca DXCC, quadrati, continenti…», ma IC8TEM il 15/12 ha detto «bypass supera tutte le filtrazioni a prescindere» e Bypass e Filtri non possono essere accesi insieme. Vale la frase del 15/12, più recente: da correggere sul ramo della 410.
+- **Documento tecnico sulla decodifica** (14/12): «apri nuova sessione per discussione di un documento tecnico che spieghi come sia effettuata la decodifica nei vari modi (ft8 ft4 q65 msk144 fsk441 etc)»: sessione `doc-decodifica-modi` aperta, nessun commit ancora. Decisione: «JTTY COME FST4 E QRA64 NON MI INTERESSANO DA AGGIUNGERE AL PROGRAMMA, COSì COME JS8CALL».
+- **439**: i rami del cloud toccano solo FT8, nessun file FT4.
+
+## Voci 440-442 (15/12): segnalazioni di IW1DQS
+
+Date da IC8TEM nella sessione «IW1DQS: problemi» (fermata dal limite di spesa il 15/12), mai registrate prima.
+- **440**: «SULLA FINESTRA COMPATTA NON APPARE IL CAMBIO PROFILI» (15/12 17:47 UTC). Il cambio di sottoprofilo deve esserci anche nella vista compatta. Collegata alla 437 (profili di IT9RWB).
+- **441**, difetto: «non funziona la segnalazione di call locatori dxcc, funzione proveniente da jtdx» (15/12 17:59 UTC, con foto). Evidenziazione di nominativi, locatori e DXCC nuovi presa da JTDX (voce 122/162). Serve il registro verboso di IW1DQS e la foto.
+- **442**: «tutti i chiamanti verso la stazione che opera devono uscire sempre in rosso!» (15/12 18:33 UTC, con foto). Regola netta: ogni riga indirizzata al mio nominativo è rossa in tutte le viste e in tutte le finestre delle decodifiche, prima di ogni altro colore.
+
 ## Voci 431-439 (15-16/12): richieste della sera del 15/12
 
 IC8TEM le ha date tutte insieme, chiudendo con: «prima di far partire tutte le sessioni, leggi il github perché da claude code in cloud ho prodotto delle modifiche alla decodifica ft8/ft4 [...] quando hai finito questa unione, devi rileggere tutto quello che ti ho scritto nelle ultime 48 ore [...] poi avvii le sessioni figlie. quando tutte le sessioni figlie hanno consegnato compilazioni, apri una nuova sessione per l'ottimizzazione delle risorse cpu-gpu-ram. occhio che non voglio erodere le decodifiche. poi puoi compilare solo in locale per me».
@@ -124,7 +143,7 @@ IC8TEM: «compilare la lista di call che partecipano allo sviluppo. iu5hiu per i
 - **Deciso da IC8TEM (15/12)**: «LORO NON HANNO COLLABORATO CON ME, DK5EW INVECE SI». Fra i tester va solo chi ha collaborato direttamente con IC8TEM: DK5EW resta, SM7FWZ e F2CT (richieste ad altri programmi su gruppi pubblici) restano fuori.
 - **Da fare dopo**: (1) alla prossima versione, in Informazioni la stessa riga «Idee per singole voci», DXCAL fra i servizi e i due avvisi Copernicus e Open-Meteo, con le traduzioni in `wsjtx_it.ts`; prima riscontrare l'avviso Copernicus col PDF della licenza COPDEM-30, perché gli anni cambiano da una fonte all'altra. (2) I 19 manuali tradotti hanno ancora i ringraziamenti del 6/12 (solo IK0NHT, IZ7NLJ, IU2SLB): mancano IK7FPV, IW2DNI e gli altri tester. Va fatto col giro delle traduzioni del manuale. (3) ~~Da far decidere a IC8TEM: DK5EW è fra i tester per una richiesta a LZ2HV (MSHV #5530), mentre SM7FWZ e F2CT, con richieste simili su Moon-Net, sono esclusi.~~ DECISA il 15/12, IC8TEM: «No, lasciali fuori»: SM7FWZ e F2CT restano fuori dai tester, DK5EW resta.
 
-## Voce 416 (14/12): segnalazioni di IK5AEQ (MSHV, MSK144)
+## Voce 416 (15/12): segnalazioni di IK5AEQ (MSHV, MSK144)
 
 IC8TEM: «APRI SESSIONE PER COMMIT DA IK5AEQ», con la foto del messaggio di IK5AEQ.
 - IK5AEQ: «l'impressione è che decodifichi i ping meglio di mshv». Da tenere come conferma, nessun lavoro.
