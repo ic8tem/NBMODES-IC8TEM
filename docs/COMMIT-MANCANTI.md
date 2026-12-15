@@ -24,6 +24,13 @@ Aggiunto ai ringraziamenti del README il 13/12; in `widgets/about.cpp` («Tester
 Analisi delle due `libhamlib-5.dll` indicate da IC8TEM (32 bit da SourceForge e 64 bit di JTDX rc10): più vecchie della nostra 4.7.2 e non compatibili. Non rinominarle `libhamlib-4.dll`. La 5 richiede di ricompilare e rivedere lo split. Dettagli in `hamlib5-analisi.md`, note condivise delle sessioni. Da confermare con IC8TEM.
 - IC8TEM (14/12) indica anche https://github.com/jtdx-project/jtdxhamlib, la Hamlib usata da JTDX: da studiare con la sessione Hamlib (differenze dalla 4.7.2 ufficiale, licenza, se conviene partire da lì).
 
+## Voce 430 (15/12): dati di chat ON4KST, DX cluster e aerei nella scheda Segnalazioni delle Impostazioni
+
+IC8TEM: «NELLE IMPOSTAZIONI DI SEGNALAZIONE PUOI SPOSTARE ANCHE I DATI PER CHAT ON4KST CLUSTER AEREI».
+- Oggi sono tre finestre a parte in `widgets/mainwindow_nbmlayout.cpp`: `nbmKstSettings` (~18864), `nbmClusterSettings` (~14439), «Aircraft scatter options…» (~15072). Vanno nella scheda Segnalazioni (`reporting_tab` di `Configuration.ui`).
+- La fa la sessione della voce 427 (stesse Impostazioni), sul suo ramo, con bozzetto da approvare. Coordinarsi con la 409 (Telnet e dati aerei), la 422 (dati di cluster e chat per sottoprofilo) e la 400/408 (menu).
+- Le password restano nel portachiavi, mai nel .ini. I comandi di menu che oggi aprono le tre finestre aprono la scheda nel punto giusto.
+
 ## Voce 429 (15/12): nomi delle schede delle Impostazioni tagliati (IZ0JNY), difetto
 
 IC8TEM: «COMMIT DA IZ0JNY: APRI SESSIONE», con le foto di IZ0JNY: in Impostazioni la scheda «Frequencies» si legge «requencie» (prima e ultima lettera tagliate). IZ0JNY: «requencie leggo [...] Frequencies dovrebbe essere».
