@@ -24,6 +24,12 @@ Aggiunto ai ringraziamenti del README il 13/12; in `widgets/about.cpp` («Tester
 Analisi delle due `libhamlib-5.dll` indicate da IC8TEM (32 bit da SourceForge e 64 bit di JTDX rc10): più vecchie della nostra 4.7.2 e non compatibili. Non rinominarle `libhamlib-4.dll`. La 5 richiede di ricompilare e rivedere lo split. Dettagli in `hamlib5-analisi.md`, note condivise delle sessioni. Da confermare con IC8TEM.
 - IC8TEM (14/12) indica anche https://github.com/jtdx-project/jtdxhamlib, la Hamlib usata da JTDX: da studiare con la sessione Hamlib (differenze dalla 4.7.2 ufficiale, licenza, se conviene partire da lì).
 
+## Voce 429 (15/12): nomi delle schede delle Impostazioni tagliati (IZ0JNY), difetto
+
+IC8TEM: «COMMIT DA IZ0JNY: APRI SESSIONE», con le foto di IZ0JNY: in Impostazioni la scheda «Frequencies» si legge «requencie» (prima e ultima lettera tagliate). IZ0JNY: «requencie leggo [...] Frequencies dovrebbe essere».
+- Dove: stile delle schede in `widgets/SettingsDialogLayout.cpp` (riga ~528, `QTabBar::tab` con `padding: 3px 11px` e `border-radius: 11px`) e `setUsesScrollButtons (true)` (~501). Probabile: larghezza della scheda calcolata con un carattere diverso da quello disegnato (scheda scelta, scala di Windows al 125-150%), oppure taglio dei bordi arrotondati.
+- Controllare tutte le schede, in inglese e italiano, con la scala di Windows al 100, 125 e 150%, e le altre finestre con lo stesso stile.
+
 ## Voce 428 (15/12): richieste di IZ0JNY (rotori, amplificatore, wattmetro e antenne in una finestra; TCI come in JTDX)
 
 IC8TEM: «COMMIT DA IZ0JNY: APRI SESSIONE», con la foto della chat di IZ0JNY col suo Claude (titolo «Unificare rotori, ampli, wattmetro e antenne in una finestra»).
