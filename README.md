@@ -77,7 +77,9 @@ Se trovi un tuo lavoro qui senza il giusto riconoscimento, scrivi a IC8TEM: verr
 
 Un grazie speciale ai tester IK0NHT (Pierluigi) · IK7FPV (Giuseppe) · IW2DNI · IZ7NLJ (Fabio).
 
-Grazie anche a IU2SLB (Davide) · DK5EW · IW1DQS · IU1TKT · IZ0JNY (Ivan) · IU6PPX · IT9FTP · IZ8DSX · IU5HIU (Simona) · IQ6TC · IC8FAX · IU8RYQ · IU1DOF · IK0CHU, e a tutti i radioamatori che provano le versioni di prova e mandano i loro registri.
+Grazie anche a IU2SLB (Davide) · DK5EW · IW1DQS · IU1TKT · IZ0JNY (Ivan) · IU6PPX · IT9FTP · IZ8DSX · IU5HIU (Simona, prove su Linux) · IQ6TC · IC8FAX · IU8RYQ · IU1DOF · IK0CHU · IK3BNO · IK5AEQ · IZ0BTV, e a tutti i radioamatori che provano le versioni di prova e mandano i loro registri.
+
+Grazie a PA1HD per le idee sul QO-100 (in arrivo, codice scritto da capo). Chi prova, segnala o propone, con ruolo e voci: [docs/COLLABORATORI.md](docs/COLLABORATORI.md).
 
 ## Contatti
 
@@ -114,7 +116,9 @@ WSJT-X © 2001-2026 K1JT, G4WJS and the WSJT Development Group (GPLv3); changes 
 
 Special thanks to the testers IK0NHT (Pierluigi) · IK7FPV (Giuseppe) · IW2DNI · IZ7NLJ (Fabio).
 
-Thanks also to IU2SLB (Davide) · DK5EW · IW1DQS · IU1TKT · IZ0JNY (Ivan) · IU6PPX · IT9FTP · IZ8DSX · IU5HIU (Simona) · IQ6TC · IC8FAX · IU8RYQ · IU1DOF · IK0CHU, and to all the radio amateurs who try the test versions and send their logs.
+Thanks also to IU2SLB (Davide) · DK5EW · IW1DQS · IU1TKT · IZ0JNY (Ivan) · IU6PPX · IT9FTP · IZ8DSX · IU5HIU (Simona, tests on Linux) · IQ6TC · IC8FAX · IU8RYQ · IU1DOF · IK0CHU · IK3BNO · IK5AEQ · IZ0BTV, and to all the radio amateurs who try the test versions and send their logs.
+
+Thanks to PA1HD for the QO-100 ideas (coming, code written from scratch). Who tests, reports or proposes, with role and items: [docs/COLLABORATORI.md](docs/COLLABORATORI.md).
 
 ### SDR receivers
 

@@ -89,6 +89,20 @@ Qui non c'è codice copiato: IC8TEM ha preso l'idea o il comportamento e l'ha sc
 | Voce 150, ramo `v150-fsk441-accum` (non ancora unito): somma dei ping deboli FSK441 e vincolo del QSO (`widgets/NbmFsk441Accum.hpp`) | FSK441-PLUS, `accumulator.rs`, `demod.rs` | Nythbran23 / GW4WND | MIT |
 | Voce 152, ramo `v152-clublog` (non ancora unito): invio a Club Log più accorto (`widgets/NbmLogUpload*`) | Club Log Universal Listener | IK2JUB | MIT |
 
+Idee per singole voci, solo l'idea e nessuna riga copiata (voce 417; lo stato di ogni voce è in `COMMIT-MANCANTI.md`, i tester in `COLLABORATORI.md`):
+
+| Voce | Idea da | Autore |
+|---|---|---|
+| 153-154: pacchetto per l'assistenza, spot POTA nel cluster | AetherSDR | KK7GWY |
+| 181: TX nel buco libero | firmware sBITX («txbest») | VU3EXH |
+| 200-201: tratta aperta come spareggio, solo DXCC non confermati su LoTW | FT8-Autopilot | F4NJU |
+| 202: ascolto a rotazione delle bande | BANDHOPPER | SQ5WBW |
+| 204: Yaesu FTX-1 MAIN e SUB (solo manuale) | ftx1_rigwrap | JK1VUZ |
+| 211: controllo della stazione | Shack-Doctor | KF0OZX |
+| 212: blocco della TX fra istanze | WS-Hub | WA1HCO |
+| T4: controlli dei nominativi | VKVSkimmer | F5VKV |
+| 404 (da fare): frequenza RX esatta e TX nel log, etichette RX/TX nel waterfall, per il QO-100 | WSJT-X modificato per il QO-100 (GPLv3) | PA1HD; se un giorno si copia codice, citare PA1HD e DG2YCB anche nel sorgente, in Informazioni e nel README |
+
 ## 4. Librerie e programmi esterni
 
 | Cosa | Autore | Licenza | Come |

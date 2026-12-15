@@ -152,12 +152,14 @@ CAboutDlg::CAboutDlg(QWidget *parent) :
     // IC8TEM-Claude (12/12, IC8TEM: «tutti i nominativi radioamatoriali che cito in queste sessioni vanno iscritti come tester,
     // e ringraziare. in modo speciale ik0nht ik7fpv iw2dni iz7nlj»; «il call dk5ewq va corretto in dk5ew»): elenco raccolto
     // dai messaggi di IC8TEM e dai documenti, con verifica (esclusi autori, nominativi di esempio e stazioni sentite in aria)
+    // IC8TEM-Claude (voce 417, 14/12): IK0CHU, IK3BNO, IK5AEQ, IZ0BTV; elenco con ruoli e voci in docs/COLLABORATORI.md
     + "<b>" + QCoreApplication::translate ("CAboutDlg", "Thanks to the beta testers") + "</b>" + br
     + QCoreApplication::translate ("CAboutDlg", "Special thanks to:") + " "
     + "Pierluigi, IK0NHT &mdash; Giuseppe, IK7FPV &mdash; IW2DNI &mdash; Fabio, IZ7NLJ" + br
     + QCoreApplication::translate ("CAboutDlg", "Testers:") + " "
     + "Davide, IU2SLB &middot; DK5EW &middot; IW1DQS &middot; IU1TKT &middot; Ivan, IZ0JNY &middot; IU6PPX &middot; IT9FTP &middot; "
-      "IZ8DSX &middot; Simona, IU5HIU &middot; IQ6TC &middot; IC8FAX &middot; IU8RYQ &middot; IU1DOF" + br
+      "IZ8DSX &middot; Simona, IU5HIU &middot; IQ6TC &middot; IC8FAX &middot; IU8RYQ &middot; IU1DOF &middot; IK0CHU &middot; "
+      "IK3BNO &middot; IK5AEQ &middot; IZ0BTV" + br
     + QCoreApplication::translate ("CAboutDlg", "and to all the radio amateurs who try the test versions and send their logs.") + br + br
     + QCoreApplication::translate ("CAboutDlg", "NBMODES-IC8TEM and WSJT-X are distributed under the") + br
     + QCoreApplication::translate ("CAboutDlg", "GNU General Public License version 3 (GPL)") + br + br
