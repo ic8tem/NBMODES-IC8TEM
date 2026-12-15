@@ -24,6 +24,14 @@ Aggiunto ai ringraziamenti del README il 13/12; in `widgets/about.cpp` («Tester
 Analisi delle due `libhamlib-5.dll` indicate da IC8TEM (32 bit da SourceForge e 64 bit di JTDX rc10): più vecchie della nostra 4.7.2 e non compatibili. Non rinominarle `libhamlib-4.dll`. La 5 richiede di ricompilare e rivedere lo split. Dettagli in `hamlib5-analisi.md`, note condivise delle sessioni. Da confermare con IC8TEM.
 - IC8TEM (14/12) indica anche https://github.com/jtdx-project/jtdxhamlib, la Hamlib usata da JTDX: da studiare con la sessione Hamlib (differenze dalla 4.7.2 ufficiale, licenza, se conviene partire da lì).
 
+## Voce 428 (15/12): richieste di IZ0JNY (rotori, amplificatore, wattmetro e antenne in una finestra; TCI come in JTDX)
+
+IC8TEM: «COMMIT DA IZ0JNY: APRI SESSIONE», con la foto della chat di IZ0JNY col suo Claude (titolo «Unificare rotori, ampli, wattmetro e antenne in una finestra»).
+- Dalla foto: IZ0JNY usa un SDR Expert Electronics (ExpertSDR) in TCI, porta 30001, PTT via CAT; il suo Claude ha allineato NBMODES a JTDX (indirizzo TCI e audio in ricezione da TCI) e gli chiede di premere DIGI per vedere se decodifica.
+- Richiesta probabile: una finestra unica per rotori, amplificatore, wattmetro e commutatore d'antenna. Da confermare con IZ0JNY (cosa usa: modelli, collegamenti, programmi come PstRotator).
+- Da controllare: se in TCI l'audio RX e il PTT funzionano di serie come in JTDX; eventuale importazione delle impostazioni CAT/TCI da JTDX. Collegate le voci 380 e 381 (TCI).
+- Nessun percorso del PC del tester nei documenti pubblici.
+
 ## Voce 427 (15/12): macro dei messaggi Tx1-Tx7 come in MSHV
 
 IC8TEM: «HO BISOGNO DI QUESTO TIPO DI MACRO, COME DA MSHV», con la foto della scheda «Macros» di MSHV.
