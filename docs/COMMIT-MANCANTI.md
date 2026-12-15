@@ -24,6 +24,14 @@ Aggiunto ai ringraziamenti del README il 13/12; in `widgets/about.cpp` («Tester
 Analisi delle due `libhamlib-5.dll` indicate da IC8TEM (32 bit da SourceForge e 64 bit di JTDX rc10): più vecchie della nostra 4.7.2 e non compatibili. Non rinominarle `libhamlib-4.dll`. La 5 richiede di ricompilare e rivedere lo split. Dettagli in `hamlib5-analisi.md`, note condivise delle sessioni. Da confermare con IC8TEM.
 - IC8TEM (14/12) indica anche https://github.com/jtdx-project/jtdxhamlib, la Hamlib usata da JTDX: da studiare con la sessione Hamlib (differenze dalla 4.7.2 ufficiale, licenza, se conviene partire da lì).
 
+## Voce 427 (15/12): macro dei messaggi Tx1-Tx7 come in MSHV
+
+IC8TEM: «HO BISOGNO DI QUESTO TIPO DI MACRO, COME DA MSHV», con la foto della scheda «Macros» di MSHV.
+- Due serie di sette messaggi modificabili: una per JTMS, FSK441, ISCAT e JT6M, l'altra per MSK144, FT, Q65 e JT65, con «SET DEFAULT MACROS» per tornare a quelle di serie.
+- Segnaposto: %M mio nominativo, %T suo nominativo, %R rapporto (RST o RSQ), %G4 e %G6 locatore a 4 o 6 caratteri, %QRG frequenza casuale, %N numero progressivo, %O e %H mio e suo suffisso, %SO e %SH con il numero di separazione.
+- Opzioni: per JTMS/FSK/ISCAT/JT6M rapporto, locatore oppure RSQ con numero progressivo; per MSK/FT/Q65 il tipo di attività (Standard, Field Day ARRL, Roundup, Multi-Two); macro per Regione 1, 2 o 3; unità di distanza.
+- Oggi NBMODES ha solo le «macro» di WSJT-X (frasi libere in Impostazioni, `Configuration.cpp` `macros_`), non i modelli Tx1-Tx7: i messaggi li compone il programma. Le macro di serie devono dare esattamente i messaggi di oggi, così chi non le tocca non vede differenze. Attenzione a Multi Answer e Auto Seq, che riconoscono i messaggi dal loro tipo.
+
 ## Voce 426 (15/12): spettro troppo largo sui monitor 4:3 e regolazioni dello spettro come JTDX (IK3JLT)
 
 IC8TEM: «APRI NUOVA SESSIONE», con il messaggio di IK3JLT (arrivato tramite IK3BNO): «utilizzo dei monitor 4/3 ma nella configurazione dello spettro non si riesce a stringerlo in larghezza meno della larghezza dello schermo e mancano anche le regolazioni che si trovano normalmente negli altri JTDX sempre per lo spettro [...] sono state omesse o bisogna cercarle in altre schermate?».
