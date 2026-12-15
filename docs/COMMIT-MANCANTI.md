@@ -48,6 +48,7 @@ Quella sessione le aveva chiamate 406-420, numeri già usati qui. I numeri li as
 
 IC8TEM: «compilare la lista di call che partecipano allo sviluppo. iu5hiu per i test su linux, ik3bno per i commit che farai da mercoledì, iz0btv per la richiesta 413».
 - Un file unico (proposta: `docs/COLLABORATORI.md`) con nominativo, nome solo se già pubblico, ruolo e voci collegate: IU5HIU prove su Linux (voce 147); IK3BNO segnalazioni della voce 405; IZ0BTV richiesta della voce 413; IK5AEQ voce 416; IC8FAX voce 415; IK0CHU, PA1HD e gli altri già citati in `widgets/about.cpp`, README e manuale.
+- IC8TEM (15/12): «VERIFICA TUTTI I CONTRIBUTI PER I RINGRAZIAMENTI»: verifica indipendente in sola lettura (sessione `verifica-ringraziamenti`); le correzioni le applica solo la sessione della 417. Da aggiungere anche IK3JLT (voce 426).
 - Nessun dato privato: niente email, telefono, percorsi del PC. Da qui si aggiornano Informazioni, README e il capitolo «Grazie ai tester» del manuale; mancano ancora IK3BNO, IZ0BTV, IK5AEQ, IK0CHU, PA1HD.
 
 ## Voce 416 (14/12): segnalazioni di IK5AEQ (MSHV, MSK144)
