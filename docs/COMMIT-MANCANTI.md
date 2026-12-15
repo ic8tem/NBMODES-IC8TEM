@@ -22,6 +22,34 @@ Aggiunto ai ringraziamenti del README il 13/12; in `widgets/about.cpp` («Tester
 ## Hamlib (14/12): niente DLL della 5 in NBMODES; proposta 4.7.3 compilata da noi, dopo il 16/12
 
 Analisi delle due `libhamlib-5.dll` indicate da IC8TEM (32 bit da SourceForge e 64 bit di JTDX rc10): più vecchie della nostra 4.7.2 e non compatibili. Non rinominarle `libhamlib-4.dll`. La 5 richiede di ricompilare e rivedere lo split. Dettagli in `hamlib5-analisi.md`, note condivise delle sessioni. Da confermare con IC8TEM.
+- IC8TEM (14/12) indica anche https://github.com/jtdx-project/jtdxhamlib, la Hamlib usata da JTDX: da studiare con la sessione Hamlib (differenze dalla 4.7.2 ufficiale, licenza, se conviene partire da lì).
+
+## Voce 417 (14/12): elenco dei nominativi che partecipano allo sviluppo
+
+IC8TEM: «compilare la lista di call che partecipano allo sviluppo. iu5hiu per i test su linux, ik3bno per i commit che farai da mercoledì, iz0btv per la richiesta 413».
+- Un file unico (proposta: `docs/COLLABORATORI.md`) con nominativo, nome solo se già pubblico, ruolo e voci collegate: IU5HIU prove su Linux (voce 147); IK3BNO segnalazioni della voce 405; IZ0BTV richiesta della voce 413; IK5AEQ voce 416; IC8FAX voce 415; IK0CHU, PA1HD e gli altri già citati in `widgets/about.cpp`, README e manuale.
+- Nessun dato privato: niente email, telefono, percorsi del PC. Da qui si aggiornano Informazioni, README e il capitolo «Grazie ai tester» del manuale; mancano ancora IK3BNO, IZ0BTV, IK5AEQ, IK0CHU, PA1HD.
+
+## Voce 416 (14/12): segnalazioni di IK5AEQ (MSHV, MSK144)
+
+IC8TEM: «APRI SESSIONE PER COMMIT DA IK5AEQ», con la foto del messaggio di IK5AEQ.
+- IK5AEQ: «l'impressione è che decodifichi i ping meglio di mshv». Da tenere come conferma, nessun lavoro.
+- **Difetto**: «non funziona la chiamata split, non cambia frequenza, mentre se rispondo a una chiamata split si muove correttamente». Quando chiama lui in split (CQ con frequenza, per esempio «CQ 370») la radio non va sulla frequenza; quando risponde a un CQ split sì. Vedere la QSY dopo il CQ (proposta 7 di FSK441, REQUISITI «QSY dopo il CQ») e la parte MSK144. Serve il suo registro verboso dell'orario della prova.
+- Audio: «sul portatile [...] adesso di nuovo segnale in ingresso basso, e jtdx non funziona. Sul mini pc mshv di nuovo non funziona, mentre jtdx e nbmode a posto». Problemi che cambiano da un programma all'altro sullo stesso PC: probabilmente scheda audio o impostazioni di Windows, non NBMODES. Al massimo un consiglio scritto; da confermare col registro.
+- IK5AEQ da aggiungere ai tester.
+
+## Voce 415 (14/12): vista MSHV che non torna a MSK144 dagli altri modi (IC8FAX), difetto
+
+IC8TEM: «da ic8fax vista mshv non rientra da altri modi verso msk144».
+- Nella vista MSHV, passando da un altro modo (FT8 ecc.) a MSK144 la vista non torna come deve (display MS al posto del waterfall, comandi MS). Codice: `nbmApplyMshvLayout` e il cambio di modo in `widgets/mainwindow_nbmlayout.cpp` (O9: «cambia da solo al cambio di modo»). Serve il registro verboso di IC8FAX e, se possibile, una foto.
+- Difetto della 1.10.0: proposta di farlo subito dopo i difetti della 405, prima della 400.
+
+## Voce 414 (14/12): JTMS e ISCAT, nominativi riconosciuti dalle reti neurali invece che dal paese
+
+IC8TEM: «jtms iscat serve togliere il riconoscimento del paese, ed affidare alle reti neurali il riconoscimento dei call. magari ci aiutiamo pure se abbiamo inserito un call nel quadrato di chiamata».
+- In JTMS e ISCAT oggi un nominativo si accetta anche guardando il prefisso del paese (cty.dat): da togliere in questi due modi.
+- Al suo posto la rete neurale (voci N1/N2, ancora da fare) e un aiuto forte dal nominativo scritto nel campo DX Call: se il testo ricevuto gli somiglia, vale di più.
+- Prima uno studio: cosa fa oggi il codice, quante righe false o perse con e senza il paese su registrazioni vere, quanto costa la rete su PC a 2 core. Nessun cambiamento di serie senza misure.
 
 ## Voce 413 (14/12): accendere e spegnere la radio dal programma, come JTDX (IZ0BTV), da mercoledì 16/12
 
