@@ -97,20 +97,33 @@ contains
     msgsent='*** bad message ***'
   end subroutine genft8var_for_state
 
-  subroutine genft8sdvar_for_state(state,msg,i3,n3,msgsent,msgbits,itone)
+  subroutine genft8sdvar_for_state(state,msg,i3,n3,msgsent,msgbits,itone,allow_hashed)
     type(pack77_state), target, intent(inout) :: state
     character(len=37), intent(in) :: msg
     integer, intent(out) :: i3,n3
     character(len=37), intent(out) :: msgsent
     integer(kind=1), intent(out) :: msgbits(77)
     integer, intent(out) :: itone(79)
+    logical, intent(in), optional :: allow_hashed
     character(len=77) :: c77
-    logical :: unpacked
+    logical :: unpacked,lhashed
 
+! IC8TEM-Claude (15/12, call composti senza DX call): con allow_hashed i modelli FT8SD accettano anche i messaggi
+! con l'hash gia' risolto ('<PE26XMAS> SV1EKI -10', tipo 1) e i CQ di tipo 4 ('CQ PE26XMAS'). Prima ogni '<' e
+! ogni i3=4 erano scartati: la memoria dei periodi precedenti non funzionava mai per i nominativi composti o non
+! standard e restava solo la strada del DX call (AP 31/35/36). '<...>' (hash non risolto) resta escluso: non si
+! puo' codificare. Senza allow_hashed il comportamento e' quello di prima (ft8sd1var, ft8mfcqvar, cwfilter).
+    lhashed=.false.
+    if(present(allow_hashed)) lhashed=allow_hashed
     i3=-1
     n3=-1
     call pack77_for_state(state,msg,i3,n3,c77,pack77_options(record_tx_hashes=.false.))
-    if(.not.(i3.ge.0 .and. (i3.eq.1 .or. i3.eq.2) .and. index(msg,'<').eq.0)) then
+    if(lhashed) then
+       if(.not.(i3.ge.0 .and. (i3.eq.1 .or. i3.eq.2 .or. i3.eq.4) .and. index(msg,'<...>').eq.0)) then
+          i3=-1
+          n3=-1
+       endif
+    else if(.not.(i3.ge.0 .and. (i3.eq.1 .or. i3.eq.2) .and. index(msg,'<').eq.0)) then
        i3=-1
        n3=-1
     endif
