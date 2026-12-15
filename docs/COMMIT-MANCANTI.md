@@ -24,6 +24,13 @@ Aggiunto ai ringraziamenti del README il 13/12; in `widgets/about.cpp` («Tester
 Analisi delle due `libhamlib-5.dll` indicate da IC8TEM (32 bit da SourceForge e 64 bit di JTDX rc10): più vecchie della nostra 4.7.2 e non compatibili. Non rinominarle `libhamlib-4.dll`. La 5 richiede di ricompilare e rivedere lo split. Dettagli in `hamlib5-analisi.md`, note condivise delle sessioni. Da confermare con IC8TEM.
 - IC8TEM (14/12) indica anche https://github.com/jtdx-project/jtdxhamlib, la Hamlib usata da JTDX: da studiare con la sessione Hamlib (differenze dalla 4.7.2 ufficiale, licenza, se conviene partire da lì).
 
+## Voce 426 (15/12): spettro troppo largo sui monitor 4:3 e regolazioni dello spettro come JTDX (IK3JLT)
+
+IC8TEM: «APRI NUOVA SESSIONE», con il messaggio di IK3JLT (arrivato tramite IK3BNO): «utilizzo dei monitor 4/3 ma nella configurazione dello spettro non si riesce a stringerlo in larghezza meno della larghezza dello schermo e mancano anche le regolazioni che si trovano normalmente negli altri JTDX sempre per lo spettro [...] sono state omesse o bisogna cercarle in altre schermate?».
+- La finestra dello spettro (Wide Graph) non si stringe sotto la larghezza dello schermo: trovare il minimo che lo impedisce, in ogni vista.
+- Regolazioni dello spettro di JTDX: elenco di quelle che mancano o sono altrove in NBMODES; rispondere a IK3JLT dove trovarle e aggiungere quelle mancanti dove serve.
+- IK3JLT da aggiungere ai tester (voce 417).
+
 ## Voci 418-425 (13-14/12): richieste date nella sessione «Recupero log ADIF dal verboso», RINUMERATE
 
 Quella sessione le aveva chiamate 406-420, numeri già usati qui. I numeri li assegna solo la sessione generale. Testo completo, cause e file sul ramo `claude/recupero-adif-verboso-50d5b8` (docs/COMMIT-MANCANTI.md e REQUISITI, mai uniti), insieme a `tools/recupera-qso.mjs` e al bozzetto `docs/bozzetti/voce-419-420-comandi-vitali.html`. Corrispondenze:
