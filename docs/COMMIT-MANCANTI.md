@@ -36,6 +36,14 @@ IC8TEM: «quando hai finito questa unione, devi rileggere tutto quello che ti ho
 - **Documento tecnico sulla decodifica** (14/12): «apri nuova sessione per discussione di un documento tecnico che spieghi come sia effettuata la decodifica nei vari modi (ft8 ft4 q65 msk144 fsk441 etc)»: sessione `doc-decodifica-modi` aperta, nessun commit ancora. Decisione: «JTTY COME FST4 E QRA64 NON MI INTERESSANO DA AGGIUNGERE AL PROGRAMMA, COSì COME JS8CALL».
 - **439**: i rami del cloud toccano solo FT8, nessun file FT4.
 
+## Voce 443 (16/12): le tre idee di PA1HD (QO-100)
+
+Dall'analisi di WSJT-X 3.2.2-PA1HD (sessione «Analisi codice WSJT-X 3.2.2-PA1HD», nota `analisi-pa1hd-qo100.md`). IC8TEM: «Tutte e tre», poi «codifica». La fa quella sessione, partendo da rel1100 788b528d2.
+- FREQ_RX nel log calcolata con l'audio RX (non con quello TX), anche in crossband.
+- Frequenza TX visibile nella finestra Log QSO.
+- Etichette RX/TX in Hz nel waterfall.
+File: `NbmCrossband.hpp`, `widgets/mainwindow_qso.cpp`, `widgets/mainwindow_crossband.cpp`, `widgets/logqso.{cpp,ui}`, `widgets/plotter.cpp`, test `test_nbm_crossband`.
+
 ## Voci 440-442 (15/12): segnalazioni di IW1DQS
 
 Date da IC8TEM nella sessione «IW1DQS: problemi» (fermata dal limite di spesa il 15/12), mai registrate prima.
