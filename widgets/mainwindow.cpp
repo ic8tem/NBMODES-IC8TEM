@@ -6,6 +6,7 @@
 #include "NbmTxLogIndex.hpp"   // IC8TEM-Claude (11/12, voce 180 = T1 #21)
 #include "NbmTwoNonStd.hpp"   // IC8TEM-Claude (12/12, voce 261)
 #include "NbmHostDialogs.hpp"
+#include "NbmLogWindow.hpp"   // voce 405: refreshIfIdle dopo ogni QSO
 #include "NbmCallLists.hpp"
 #include "NbmLazyAlloc.hpp"
 #include "NbmCall3.hpp"
@@ -13664,6 +13665,8 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
       // IC8TEM-Claude (4/12, JTDX-2): toglie dai Ricercati nominativo/entità/locatore appena loggati,
       // solo se il QSO è davvero nel log (se la scrittura fallisce resta anche il promemoria)
       nbmWantedQsoLogged (call, grid);
+      // voce 405: la finestra Log aperta mostra subito il QSO
+      if (m_nbmLogWindow) QTimer::singleShot (0, m_nbmLogWindow.data (), [w = m_nbmLogWindow] {if (w) w->refreshIfIdle ();});
     }
 
   // #1 FT8 Activity: ogni QSO loggato in FT8/FT4 entra nel tabellone (QSO e moltiplicatori)

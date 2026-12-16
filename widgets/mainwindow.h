@@ -993,6 +993,7 @@ private:
   void set_rr73_tx4 (bool enabled);
   void scheduleLogQso (bool automatic = true, bool noDialog = false);   // noDialog: voce 5, log all'RR73
   void showNextLogQso ();
+  void nbmShowLogDlgHere ();   // voce 405: finestra Log QSO davanti e sullo schermo di NBMODES
   void processLogRequests ();
   void applyLogCompletionEffects (QsoLogRequest const&);
   bool ownsQsoContact (QsoLogRequest const&) const;
