@@ -1582,3 +1582,10 @@ target_include_directories (test_nbm_telnet_airdata PRIVATE ${CMAKE_SOURCE_DIR} 
 target_link_libraries (test_nbm_telnet_airdata wsjt_qt wsjt_cxx Qt5::Test Qt5::Network Qt5::Widgets Boost::log_setup)
 add_test (NAME test_nbm_telnet_airdata COMMAND test_nbm_telnet_airdata)
 set_tests_properties (test_nbm_telnet_airdata PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 60)
+
+# IC8TEM-Claude (16/12, voce 444): caselle di testo dei filtri senza il limite di 32767 caratteri (widgets/NbmUnlimitedBoxes.hpp)
+add_executable (test_nbm_unlimited_boxes test_nbm_unlimited_boxes.cpp)
+target_include_directories (test_nbm_unlimited_boxes PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_unlimited_boxes Qt5::Widgets Qt5::Test)
+add_test (NAME test_nbm_unlimited_boxes COMMAND test_nbm_unlimited_boxes)
+set_tests_properties (test_nbm_unlimited_boxes PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")

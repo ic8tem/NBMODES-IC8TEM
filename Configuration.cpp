@@ -284,6 +284,7 @@
 
 #include "widgets/NbmTheme.hpp"
 #include "widgets/NbmKeywordFilters.hpp"
+#include "widgets/NbmUnlimitedBoxes.hpp"     // voce 444: caselle dei filtri senza il limite di 32767 caratteri
 #include "widgets/NbmIcomLanSettings.hpp"   // NBMODES-IC8TEM (voce 68)
 #include "widgets/NbmFlexDaxLogic.hpp"      // NBMODES-IC8TEM (voce 280)
 #include "widgets/NbmBandVisibility.hpp"   // IC8TEM-Claude (9/12, voce 18)
@@ -3318,6 +3319,10 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
   ui_->reset_highlighting_tool_button->setAccessibleDescription (tr ("Restore colors, enabled rules, and priority order to a complete default configuration."));
   ui_->highlight_orange_callsigns->setAccessibleName (tr ("Orange highlight callsigns and grids"));
   ui_->highlight_blue_callsigns->setAccessibleName (tr ("Blue highlight callsigns and grids"));
+  // IC8TEM-Claude (16/12, voce 444, IC8TEM: «non deve essere limitata a 32000 caratteri (come jtdx), ma avere lunghezza
+  // illimitata»): le caselle di testo dei filtri (parole chiave, territori, evidenzia arancio e blu) senza il limite di
+  // 32767 caratteri di QLineEdit. Qui, prima di read_settings, che rimette nelle caselle il testo salvato
+  nbm::unlimitFilterBoxes (this);
   ui_->history_sources_push_button->setAccessibleName (tr ("Manage worked-before history sources"));
   ui_->worked_before_status_line_edit->setAccessibleName (tr ("Worked-before history loading status"));
   ui_->worked_before_status_line_edit->setAccessibleDescription (tr ("Last scan result. Open History sources for source paths and error details."));
