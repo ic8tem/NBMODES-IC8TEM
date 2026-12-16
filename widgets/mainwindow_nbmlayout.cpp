@@ -6232,7 +6232,7 @@ void MainWindow::nbmApplyTooltips ()
             // prova (salita 2400,041500, discesa 10489,541200: TX 1500 Hz, RX 1200 Hz), la fotografa e la annulla:
             // nel log non va niente. Non si apre se il log automatico e' acceso (accetterebbe subito)
             if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_GRAB_LOGQSO")
-                && m_logDlg && m_logDlg->isHidden ()
+                && m_logDlg && m_logDlg->isHidden () && !m_openLogQso && m_pendingLogQsos.empty ()
                 && !m_config.autoLog ())
               {
                 QsoLogData d;
