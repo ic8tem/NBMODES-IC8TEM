@@ -36,6 +36,10 @@ IC8TEM: «quando hai finito questa unione, devi rileggere tutto quello che ti ho
 - **Documento tecnico sulla decodifica** (14/12): «apri nuova sessione per discussione di un documento tecnico che spieghi come sia effettuata la decodifica nei vari modi (ft8 ft4 q65 msk144 fsk441 etc)»: sessione `doc-decodifica-modi` aperta, nessun commit ancora. Decisione: «JTTY COME FST4 E QRA64 NON MI INTERESSANO DA AGGIUNGERE AL PROGRAMMA, COSì COME JS8CALL».
 - **439**: i rami del cloud toccano solo FT8, nessun file FT4.
 
+## Voce 444 (16/12): caselle di filtro a testo senza limite di lunghezza
+
+IC8TEM alla sessione 419: «se serve inserire delle caselle di filtro con dei testi (tipo quella per alcuni call), non deve essere limitata a 32000 caratteri (come jtdx), ma avere lunghezza illimitata». Tutte le caselle di testo dei filtri (elenchi di nominativi, locatori, paesi) senza il limite di 32767 caratteri di `QLineEdit`: campo a più righe o elenco, salvataggio senza troncare. La fa la sessione 419.
+
 ## Voce 443 (16/12): le tre idee di PA1HD (QO-100)
 
 Dall'analisi di WSJT-X 3.2.2-PA1HD (sessione «Analisi codice WSJT-X 3.2.2-PA1HD», nota `analisi-pa1hd-qo100.md`). IC8TEM: «Tutte e tre», poi «codifica». La fa quella sessione, partendo da rel1100 788b528d2.
@@ -48,7 +52,7 @@ File: `NbmCrossband.hpp`, `widgets/mainwindow_qso.cpp`, `widgets/mainwindow_cros
 
 Date da IC8TEM nella sessione «IW1DQS: problemi» (fermata dal limite di spesa il 15/12), mai registrate prima.
 - **440**: «SULLA FINESTRA COMPATTA NON APPARE IL CAMBIO PROFILI» (15/12 17:47 UTC). Il cambio di sottoprofilo deve esserci anche nella vista compatta. Collegata alla 437 (profili di IT9RWB).
-- **441**, difetto: «non funziona la segnalazione di call locatori dxcc, funzione proveniente da jtdx» (15/12 17:59 UTC, con foto). Evidenziazione di nominativi, locatori e DXCC nuovi presa da JTDX (voce 122/162). Serve il registro verboso di IW1DQS e la foto.
+- **441**, difetto: «non funziona la segnalazione di call locatori dxcc, funzione proveniente da jtdx» (15/12 17:59 UTC, con foto). 16/12, IC8TEM alla sessione 419: «le caselle di call locatore dxcc che sono un sistema di evidenziazione proveniente dal codice di jtdx, oggi non trovano riscontro in nbmodes, non funzionano. mi serve una evidenziazione in corsivo maiuscolo ed un colore a scelta dell'utente, così come avviene nel listato di jtdx». La fa la sessione 419, dopo la 442 (stessi colori delle decodifiche) e dopo la 399 (`mainwindow_nbmlayout.cpp`). Evidenziazione di nominativi, locatori e DXCC nuovi presa da JTDX (voce 122/162). Serve il registro verboso di IW1DQS e la foto.
 - **442**: «tutti i chiamanti verso la stazione che opera devono uscire sempre in rosso!» (15/12 18:33 UTC, con foto). Regola netta: ogni riga indirizzata al mio nominativo è rossa in tutte le viste e in tutte le finestre delle decodifiche, prima di ogni altro colore.
 
 ## Voci 431-439 (15-16/12): richieste della sera del 15/12
