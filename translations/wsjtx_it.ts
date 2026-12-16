@@ -6436,6 +6436,16 @@ Errore: %2 - %3</translation>
         <translation>Frequenza RX</translation>
     </message>
     <message>
+        <location filename="../widgets/logqso.ui" line="597"/>
+        <source>TX Frequency</source>
+        <translation>Frequenza TX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/logqso.ui" line="607"/>
+        <source>Frequency where you transmitted (MHz): the FREQ field of the log. For satellites it is the uplink. Read only.</source>
+        <translation>Frequenza su cui hai trasmesso (MHz): il campo FREQ del log. Per i satelliti è la salita. Solo lettura.</translation>
+    </message>
+    <message>
         <location filename="../widgets/logqso.cpp" line="37"/>
         <source>Aircraft scatter</source>
         <translatorcomment>Propagazione via riflessione Scatter su velivoli</translatorcomment>
