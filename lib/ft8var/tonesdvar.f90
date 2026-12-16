@@ -47,7 +47,10 @@ subroutine tonesdvar(msgd,lcq,knowledge)
   if(lcq) then
     msg37=msgd
     i3=-1; n3=-1
-    call genft8sdvar_for_state(codec,msg37,i3,n3,msgsent37,msgbits,itone,allow_hashed=.true.)
+! IC8TEM-Claude (16/12, voce 439, revisione 1.2): per i CQ i modelli si confrontano in ft8mfcqvar/ft8sdvar/ft8sd1var,
+! che non accettano gli hash ne' i3=4: come prima di efd311439 qui niente allow_hashed, cosi' per un CQ i3=4
+! non si genera una forma d'onda che nessuno usa
+    call genft8sdvar_for_state(codec,msg37,i3,n3,msgsent37,msgbits,itone)
     if(i3.lt.0) return
   else
     c1=' '; c2=' '

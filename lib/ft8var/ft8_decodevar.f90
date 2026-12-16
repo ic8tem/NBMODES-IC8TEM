@@ -367,9 +367,12 @@ contains
 ! IC8TEM-Claude (15/12, call composti senza DX call): in memoria vanno anche i messaggi con l'hash risolto
 ! ('<PE26XMAS> SV1EKI -10') e quelli con '/' (i3=1 '/R', i3=2 '/P'): tonesdvar ora sa costruirne i modelli e
 ! scarta da solo quelli che pack77 non sa codificare. Resta fuori solo '<...>' (hash non risolto).
+! IC8TEM-Claude (16/12, voce 439, revisione 1.1): con un mio nominativo non standard (IT9/IC8TEM) in i3=1 arriva
+! come '<IT9/IC8TEM>': anche quella forma e' indirizzata a me e resta fuori, come voleva JTDX.
                       if(mod(nsec,15).eq.0 .and.                                &
                            ((i3.ge.1 .and. i3.le.2 .and. .not.lft8sd) .or. lft8sd) .and. &
                            msg37(1:ispc1-1).ne.trim(mycall) .and.               &
+                           msg37(1:ispc1-1).ne.'<'//trim(mycall)//'>' .and.     &
                            nmsgloc.lt.130 .and. index(msg37,'<...>').le.0) then
 
 

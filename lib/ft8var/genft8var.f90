@@ -136,8 +136,12 @@ contains
           return
        endif
     endif
+! IC8TEM-Claude (16/12, voce 439, revisione 1.4): sulla via d'errore anche i3/n3 a -1, cosi' ogni chiamante scarta
+! il modello (prima restava valido con tutti i toni a 0)
 20  msgbits=0
     itone=0
+    i3=-1
+    n3=-1
     msgsent='*** bad message ***'
   end subroutine genft8sdvar_for_state
 

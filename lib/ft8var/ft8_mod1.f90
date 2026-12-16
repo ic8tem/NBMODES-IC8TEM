@@ -41,6 +41,10 @@ module ft8_mod1
        lwidedxcsearch,lmultinst,lskiptx1,ltxing
   logical(1) idtone25_valid(25),idtone56_valid(56),idtone76_valid(76)
   logical(1) csyncsd_valid,csyncsdcq_valid
+! IC8TEM-Claude (16/12, voce 439, revisione 1.0): i modelli FT8SD li scrive tonesdvar e li leggono sync8dvar e
+! ft8mf1var molto dopo, sullo stesso candidato e sullo stesso thread: ogni thread della regione parallela
+! (ft8_engine_kernel) ha la sua copia, altrimenti un thread trovava i toni suoi col testo di un altro
+!$omp threadprivate(csyncsd,csyncsdcq,itone76,idtone76,msgsd76,idtone76_valid,csyncsd_valid,csyncsdcq_valid)
   data maskincallthr/0,30,45,55,65,75,85,90,95,100,105,110,115,120,125,   &
        130,135,140,145,150,155,160,165,170,175/
   data     mcq/0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0/

@@ -4,14 +4,16 @@ subroutine ft8mf1var(s8,itone,msgd,msg37,lft8sd)
   use ft8_mod1, only : itone76,idtone76,msgsd76,idtone76_valid
   real, intent(in) :: s8(0:7,79)
   real s8d(0:7,58)
-  character msgd*37,msg37*37,msggrid*37,c1*12,c2*12,grid*4
+  character msgd*37,msg37*37,msggrid*37,c1*14,c2*14,grid*4
   integer itone(79),mrs(58),mrs2(58)
   logical(1) lft8sd,lr73,lgrid,lreport,lrreport,lrrr
 
   lr73=.false.; lgrid=.false.; lreport=.false.; lrreport=.false.; lrrr=.false.
-  c1='            '; c2='            '
+! IC8TEM-Claude (16/12, voce 439, revisione 1.3): fino a 14 caratteri come in tonesdvar ('<' + 11 + '>' = 13),
+! altrimenti i modelli costruiti per i call composti lunghi non venivano mai confrontati
+  c1=' '; c2=' '
   ispc1=index(msgd,' '); ispc2=index(msgd((ispc1+1):),' ')+ispc1; ispc3=index(msgd((ispc2+1):),' ')+ispc2
-  if(len(msgd(1:ispc1-1)).le.12 .and. len(msgd(ispc1+1:ispc2-1)).le.12) then
+  if(len(msgd(1:ispc1-1)).le.14 .and. len(msgd(ispc1+1:ispc2-1)).le.14) then
     c1=msgd(1:ispc1-1); c2=msgd(ispc1+1:ispc2-1)
   else
     return
