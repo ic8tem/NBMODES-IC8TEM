@@ -343,6 +343,7 @@ namespace nbm
       {
         wideDials_ = wd;
         widePpm_ = ppmEff ();
+        ++wideVer_;                    // voce 380: il thread secondario non mescola blocchi dei canali vecchi e nuovi
         wide_.clear ();
         wideOutSent_ = QList<int> {-1};
         {
@@ -721,11 +722,17 @@ namespace nbm
 
   void SdrAudioInput::sideLoop ()
   {
-    // buffer del solo thread secondario: si canalizza qui senza outMutex_, poi si aggiunge ai campioni pronti
+    // buffer del solo thread secondario: si canalizza qui, poi si aggiunge ai campioni pronti con un giro breve
     std::vector<short> loc2;
     std::vector<std::vector<short>> locWide;
     std::vector<std::complex<float>> locIq;
     double carry12 = 0, carry96 = 0;                   // frazioni di campione del silenzio (blocchi scartati)
+    auto put = [] (auto& dst, auto const& src, size_t zeros, size_t keep) {
+      typename std::decay_t<decltype (dst)>::value_type const z {};
+      dst.insert (dst.end (), std::min (zeros, keep * 2), z);   // mai piu' di 2 s di silenzio in un colpo
+      dst.insert (dst.end (), src.begin (), src.end ());
+      if (dst.size () > keep * 2) dst.erase (dst.begin (), dst.end () - keep);   // oltre 2 s: l'ultimo secondo
+    };
     for (;;)
       {
         SideBlock b;
@@ -737,59 +744,83 @@ namespace nbm
           sideQueue_.pop_front ();
           sideQueued_ -= b.iq.size ();
         }
-        {
-          // voce 380, revisione: solo chanMutex_, mai mutex_ (onSamples nel thread ad alta priorita' non aspetta)
-          QMutexLocker chan {&chanMutex_};
-          QElapsedTimer t;
-          t.start ();                                  // dopo il lucchetto: la spia conta il lavoro, non l'attesa
-          if (b.gen == sideGen_.load () && !b.iq.empty () && b.fs > 0)
+        // voce 380, revisione: mai mutex_ (onSamples), e chanMutex_ solo un canale alla volta; la spia conta il
+        // lavoro, non l'attesa dei lucchetti
+        if (b.gen == sideGen_.load () && !b.iq.empty () && b.fs > 0)
+          {
+            qint64 busy = 0;
+            auto const * x = b.iq.data ();
+            int const n = int (b.iq.size ());
+            bool const live = b.cgen == sideCenterGen_.load ();   // se no: centro cambiato, il blocco diventa silenzio
+            auto const * xw = x;
+            int nw = n;
+            quint64 wver = 0;
+            size_t nWide = 0;
             {
-              auto const * x = b.iq.data ();
-              int const n = int (b.iq.size ());
-              bool const live = b.cgen == sideCenterGen_.load ();   // se no: centro cambiato, il blocco diventa silenzio
-              loc2.clear ();
-              locIq.clear ();
-              locWide.resize (wide_.size ());
-              for (auto& v : locWide) v.clear ();
-              if (live)
+              QMutexLocker chan {&chanMutex_};
+              QElapsedTimer t;
+              t.start ();
+              wver = wideVer_;
+              nWide = wide_.size ();
+              // voce 380, punto 4: i canali larghi leggono l'I/Q gia' decimato una volta sola per tutti
+              if (live && wideDec_ && nWide > 0)
                 {
-                  // voce 380, punto 4: i canali larghi leggono l'I/Q gia' decimato una volta sola per tutti
-                  auto const * xw = x;
-                  int nw = n;
-                  if (wideDec_ && !wide_.empty ())
-                    {
-                      wideDec_->process (x, n, wideDecOut_);
-                      xw = wideDecOut_.data ();
-                      nw = int (wideDecOut_.size ());
-                    }
-                  for (size_t w = 0; w < wide_.size (); ++w)
-                    if (wide_[w]->inBand () && nw > 0) wide_[w]->process (xw, nw, locWide[w]);
-                  if (iqOut_ && iqOut_->inBand ()) iqOut_->process (x, n, locIq);   // voce 394 (dopo il blanker)
-                  if (channel2_) channel2_->process (x, n, loc2);
+                  wideDec_->process (x, n, wideDecOut_);
+                  xw = wideDecOut_.data ();
+                  nw = int (wideDecOut_.size ());
                 }
-              // silenzio al posto dei campioni scartati (coda piena) e dei blocchi del centro di prima
-              double const quiet = double (b.gap) + (live ? 0.0 : double (n));
-              carry12 += quiet * 12000.0 / b.fs;
-              carry96 += quiet * 96000.0 / b.fs;
-              size_t const z12 = size_t (carry12), z96 = size_t (carry96);
-              carry12 -= double (z12);
-              carry96 -= double (z96);
+              busy += t.nsecsElapsed ();
+            }
+            loc2.clear ();
+            locIq.clear ();
+            locWide.resize (nWide);
+            for (auto& v : locWide) v.clear ();
+            if (live)
+              {
+                for (size_t w = 0; w < nWide; ++w)
+                  {
+                    QMutexLocker chan {&chanMutex_};
+                    if (wideVer_ != wver) break;     // canali rifatti nel frattempo: questo blocco non va ai nuovi
+                    QElapsedTimer t;
+                    t.start ();
+                    if (wide_[w]->inBand () && nw > 0) wide_[w]->process (xw, nw, locWide[w]);
+                    busy += t.nsecsElapsed ();
+                  }
+                {
+                  QMutexLocker chan {&chanMutex_};
+                  QElapsedTimer t;
+                  t.start ();
+                  if (iqOut_ && iqOut_->inBand ()) iqOut_->process (x, n, locIq);   // voce 394 (dopo il blanker)
+                  busy += t.nsecsElapsed ();
+                }
+                {
+                  QMutexLocker chan {&chanMutex_};
+                  QElapsedTimer t;
+                  t.start ();
+                  if (channel2_) channel2_->process (x, n, loc2);
+                  busy += t.nsecsElapsed ();
+                }
+              }
+            // silenzio al posto dei campioni scartati (coda piena) e dei blocchi del centro di prima
+            double const quiet = double (b.gap) + (live ? 0.0 : double (n));
+            carry12 += quiet * 12000.0 / b.fs;
+            carry96 += quiet * 96000.0 / b.fs;
+            size_t const z12 = size_t (carry12), z96 = size_t (carry96);
+            carry12 -= double (z12);
+            carry96 -= double (z96);
+            {
+              QMutexLocker chan {&chanMutex_};
               QMutexLocker out {&outMutex_};
-              auto put = [] (auto& dst, auto const& src, size_t zeros, size_t keep) {
-                typename std::decay_t<decltype (dst)>::value_type const z {};
-                dst.insert (dst.end (), zeros, z);
-                dst.insert (dst.end (), src.begin (), src.end ());
-                if (dst.size () > keep * 2) dst.erase (dst.begin (), dst.end () - keep);   // oltre 2 s: l'ultimo secondo
-              };
-              for (size_t w = 0; w < wide_.size () && w < pendingWide_.size (); ++w)
-                if (wide_[w]->inBand ()) put (pendingWide_[w], locWide[w], z12, 12000);
+              if (wideVer_ == wver)
+                for (size_t w = 0; w < nWide && w < wide_.size () && w < pendingWide_.size (); ++w)
+                  if (wide_[w]->inBand ()) put (pendingWide_[w], locWide[w], z12, 12000);
               if (iqOut_ && iqOut_->inBand ()) put (pendingIq_, locIq, z96, 96000);
               if (channel2_) put (pending2_, loc2, z12, 12000);
               // voce 380, punto 5: l'ora dei canali secondari e' quella d'arrivo dell'ultimo blocco canalizzato
               iqArrivalMs_ = std::max (iqArrivalMs_, b.ms);
             }
-          sideBusyNs_ += t.nsecsElapsed ();
-        }
+            sideBusyNs_ += busy;
+          }
         if (b.fs > 0) sideAudioNs_ += qint64 (double (b.iq.size ()) * 1e9 / b.fs);
         std::lock_guard<std::mutex> l {sideMutex_};
         if (sidePool_.size () < 8) sidePool_.push_back (std::move (b.iq));
@@ -830,6 +861,7 @@ namespace nbm
     int const k = wide_.empty () ? 0 : wideDecSteps (fs, backend_->centerHz ());
     if (k == wideDecK_) return;
     wideDecK_ = k;
+    ++wideVer_;
     wideDec_.reset (k > 0 ? new IqDecimator {k} : nullptr);
     double const fsW = fs / double (1 << k);
     wide_.clear ();
@@ -910,6 +942,7 @@ namespace nbm
     channel2_.reset ();
     pending2_.clear ();
     wide_.clear ();
+    ++wideVer_;
     wideOutSent_ = QList<int> {-1};   // voce 115: al prossimo avvio si dice di nuovo
     pendingWide_.clear ();
     wideDials_.clear ();
@@ -939,6 +972,7 @@ namespace nbm
       channel2_.reset ();
       pending2_.clear ();
       wide_.clear ();
+      ++wideVer_;
       pendingWide_.clear ();
       wideDials_.clear ();
       wideDec_.reset ();              // voce 380, punto 4: si rifa' in applyDial con la frequenza nuova

@@ -181,12 +181,13 @@ namespace nbm
     // Detector).
     // IC8TEM-Claude (16/12, voce 380, revisione avversaria): il thread secondario non tocca mai mutex_ (quello di
     // onSamples, nel thread ad alta priorita'): i suoi canali stanno sotto chanMutex_, i campioni pronti sotto outMutex_
-    // (giri brevi, li prende pump). Ordine dei lucchetti: chanMutex_, mutex_, outMutex_; mutex_ e poi sideMutex_. Chi
-    // cambia i canali secondari (applyDial, centro, chiusura) prende chanMutex_ prima di mutex_: aspetta la fine del
-    // blocco in corso senza fermare onSamples.
+    // (giri brevi, li prende pump). Ordine dei lucchetti: chanMutex_, mutex_, outMutex_; mutex_ e poi sideMutex_. Il
+    // thread secondario prende chanMutex_ un canale alla volta: chi cambia i canali (applyDial, anche ogni 250 ms col
+    // QO-100, nel thread dell'audio TX) aspetta al massimo il lavoro di un canale su un blocco, non tutto il blocco.
     QMutex chanMutex_;                                 // protegge channel2_, wide_, iqOut_, wideDec_ (usati dal thread secondario)
     QMutex outMutex_;                                  // protegge pending2_, pendingWide_, pendingIq_, iqArrivalMs_
     double sideCenterHz_ {0};                          // centro con cui sono fatti i canali secondari (con chanMutex_)
+    quint64 wideVer_ {0};                              // cambia quando si rifanno i canali larghi o il decimatore (con chanMutex_)
     struct SideBlock
     {
       std::vector<std::complex<float>> iq;
