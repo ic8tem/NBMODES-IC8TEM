@@ -1480,6 +1480,10 @@ private:
   QPointer<QToolButton> m_nbmDxpedBarBtn;
   int m_nbmDxpedShown {-1};       // ultima scelta mostrata: un cambio spegne Abilita TX
   bool m_nbmDxpedNoAsk {false};   // solo prova a vista (--test-mode): senza domande di conferma
+  // voce 445 (16/12, IC8TEM: «C: MA spenta col Fox»): Multi Answer spenta dal Fox/SuperFox, torna con l'FT8 normale
+  bool m_nbmMaOffByFox {false};
+  QString m_nbmDxpedMaNote;       // avviso sulla Multi Answer dell'ultimo nbmDxpedSync, per la barra di stato
+  bool nbmMaFoxBlocks () const;
   QAction * m_nbmSuperFoxAct {nullptr};
   QString m_nbmSuperFoxHinted;            // Fox gia' segnalato nella barra di stato
   void nbmMaSetup ();

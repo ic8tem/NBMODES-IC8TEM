@@ -35741,6 +35741,22 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
         <source>%1 on. Enable Tx is off.</source>
         <translation>%1 acceso. Abilita TX è spento.</translation>
     </message>
+    <message>
+        <source>Multi Answer does not work with Fox or SuperFox: it comes back on with normal FT8.</source>
+        <translation>La Multi Answer non funziona col Fox o col SuperFox: si riaccende con l&apos;FT8 normale.</translation>
+    </message>
+    <message>
+        <source>Multi Answer off while Fox is on: it comes back on with normal FT8.</source>
+        <translation>Multi Answer spenta finché il Fox è acceso: si riaccende con l&apos;FT8 normale.</translation>
+    </message>
+    <message>
+        <source>Multi Answer back on (Fox off). Enable Tx is off.</source>
+        <translation>Multi Answer di nuovo accesa (Fox spento). Abilita TX è spento.</translation>
+    </message>
+    <message>
+        <source>Multi Answer will be turned off while Fox is on; it comes back on with normal FT8.</source>
+        <translation>La Multi Answer verrà spenta finché il Fox è acceso; si riaccende con l&apos;FT8 normale.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ClusterClient</name>
