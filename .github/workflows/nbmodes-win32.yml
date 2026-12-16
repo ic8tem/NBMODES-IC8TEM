@@ -328,6 +328,14 @@ jobs:
             -D CPACK_PACKAGE_FILE_NAME="NBMODES-IC8TEM-$NBM_VERSION-windows-x86-setup"
           mkdir -p ../out
           cp NBMODES-IC8TEM-*-windows-x86-setup.exe ../out/
+          # IC8TEM-Claude (16/12, voce 454, IC8TEM: «Pacchetto x86 dal workflow a 32 bit»): pacchetto di aggiornamento
+          # a 32 bit con gli stessi file dell'installatore. Prima c'era solo quello a 64 bit e la 32 bit lo prendeva.
+          exe="$(find _CPack_Packages -type f -path '*/bin/nbmodes.exe' | head -n 1)"
+          [ -n "$exe" ] || { echo "::error::payload NSIS non trovato"; exit 1; }
+          payload="$(dirname "$(dirname "$exe")")"
+          echo "payload: $payload"
+          python3 "$GITHUB_WORKSPACE/.github/scripts/make-nbm-update-pkg.py" "$payload" \
+            "../out/NBMODES-IC8TEM-$NBM_VERSION-windows-x86-update.nbmpkg2"
           cd ../out
           sha256sum * > SHA256-win32.txt
           cat SHA256-win32.txt
