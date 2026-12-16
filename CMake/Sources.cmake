@@ -258,6 +258,8 @@ set (wsjtx_CXXSRCS
   widgets/NbmKstChat.cpp
   widgets/NbmKstDialog.cpp
   widgets/NbmMsMacrosDialog.cpp
+  widgets/NbmTxMacros.cpp
+  widgets/NbmTxMacrosPanel.cpp
   widgets/NbmWspr.cpp
   widgets/NbmRigServer.cpp
   widgets/NbmCluster.cpp
@@ -343,6 +345,7 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_nbmmenus.cpp
   widgets/mainwindow_waitpounce.cpp
   widgets/mainwindow_multianswer.cpp
+  widgets/mainwindow_txmacros.cpp
   widgets/mainwindow_sbitx.cpp
   widgets/mainwindow_mshvset.cpp
   widgets/NbmCrashReport.cpp
