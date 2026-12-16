@@ -203,6 +203,8 @@ set (wsjtx_CXXSRCS
   Audio/NbmRtlTcp.cpp
   Audio/NbmSdrSpyServer.cpp
   Audio/NbmSpyServer.cpp
+  Audio/NbmSdrKiwiIq.cpp
+  Audio/NbmKiwiIq.cpp
   Audio/NbmIcomLanAudio.cpp
   widgets/meterwidget.cpp
   widgets/signalmeter.cpp
