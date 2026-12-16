@@ -9894,14 +9894,7 @@ void MainWindow::nbmApplyInstanceLook (bool on)
       if (m_wideGraph)
         {
           if (!inst.isEmpty ()) m_wideGraph->setWindowTitle (tr ("Spectrum · %1").arg (inst));
-          // la testata del bozzetto Spettro (sottotitolo, tavolozza, velocita') non sta in mezzo schermo: via nella compatta
-          if (auto * h = m_wideGraph->findChild<QWidget *> (QStringLiteral ("nbmHeader")))
-            if (!h->property ("nbmCompactHidden").toBool ())
-              {
-                h->setProperty ("nbmCompactHidden", true);
-                h->setProperty ("nbmWasVisible", !h->isHidden ());
-                h->hide ();
-              }
+          // voce 426: la testata dello Spettro va a capo e resta anche nella compatta (li' c'e' la casella «Comandi»)
         }
     }
   else if (mk.titleSaved)
@@ -9912,12 +9905,6 @@ void MainWindow::nbmApplyInstanceLook (bool on)
         {
           m_wideGraph->setWindowTitle (mk.savedGraphTitle);
           m_wideGraph->setWindowIcon (mk.savedGraphIcon);
-          if (auto * h = m_wideGraph->findChild<QWidget *> (QStringLiteral ("nbmHeader")))
-            if (h->property ("nbmCompactHidden").toBool ())
-              {
-                h->setProperty ("nbmCompactHidden", false);
-                h->setVisible (h->property ("nbmWasVisible").toBool ());
-              }
         }
       mk.titleSaved = false;
       nbmApplyInstanceMark ();   // voce 118: le istanze con nome tengono icona e striscia anche fuori dalla compatta
