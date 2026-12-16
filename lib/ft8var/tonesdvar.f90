@@ -1,4 +1,5 @@
-subroutine tonesdvar(msgd,lcq,knowledge)
+subroutine tonesdvar(msgd,lcq,nthr,knowledge)
+! IC8TEM-Claude (16/12, voce 439, revisione 1.0): nthr = thread del chiamante; i modelli vanno nella sua copia
 
   use packjt77, only: pack77_state
   use ft8_codec_context, only: get_ft8_codec_state
@@ -8,11 +9,12 @@ subroutine tonesdvar(msgd,lcq,knowledge)
        idtone76_valid,csyncsd_valid,csyncsdcq_valid
   complex, allocatable :: csig0(:)
   character, intent(in) :: msgd*37
-  character msg37*37,msgsent37*37,c1*12,c2*12,grid*6
+  character msg37*37,msgsent37*37,c1*14,c2*14,grid*6
   character*4 rpt(75)
   integer itone(79),itone1(79)
   integer*1 msgbits(77)
   logical(1), intent(in) :: lcq
+  integer, intent(in) :: nthr
   logical(1) lgrid,lr73,valid_first
   type(pack77_state), target, optional, intent(inout) :: knowledge
   type(pack77_state), pointer :: codec
@@ -35,24 +37,28 @@ subroutine tonesdvar(msgd,lcq,knowledge)
   if(present(knowledge)) codec => knowledge
   lgrid=.false.; lr73=.false.
   valid_first=.false.
-  idtone76(1:76,1:58)=0
-  itone76(1:76,1:79)=0
-  idtone76_valid(1:76)=.false.
+  idtone76(1:76,1:58,nthr)=0
+  itone76(1:76,1:79,nthr)=0
+  idtone76_valid(1:76,nthr)=.false.
   if(lcq) then
-    csyncsdcq_valid=.false.
+    csyncsdcq_valid(nthr)=.false.
   else
-    csyncsd_valid=.false.
+    csyncsd_valid(nthr)=.false.
   endif
 
   if(lcq) then
     msg37=msgd
     i3=-1; n3=-1
+! IC8TEM-Claude (16/12, voce 439, revisione 1.2): per i CQ i modelli si confrontano in ft8mfcqvar/ft8sdvar/ft8sd1var,
+! che non accettano gli hash ne' i3=4: come prima di efd311439 qui niente allow_hashed, cosi' per un CQ i3=4
+! non si genera una forma d'onda che nessuno usa
     call genft8sdvar_for_state(codec,msg37,i3,n3,msgsent37,msgbits,itone)
     if(i3.lt.0) return
   else
-    c1='            '; c2='            '
+    c1=' '; c2=' '
     ispc1=index(msgd,' '); ispc2=index(msgd((ispc1+1):),' ')+ispc1; ispc3=index(msgd((ispc2+1):),' ')+ispc2;
-    if(len(msgd(1:ispc1-1)).le.12 .and. len(msgd(ispc1+1:ispc2-1)).le.12) then
+! IC8TEM-Claude (15/12, call composti senza DX call): '<' + 11 caratteri + '>' = 13, non entrava in c1/c2 da 12
+    if(len(msgd(1:ispc1-1)).le.14 .and. len(msgd(ispc1+1:ispc2-1)).le.14) then
       c1=msgd(1:ispc1-1); c2=msgd(ispc1+1:ispc2-1)
     endif
     if(index(msgd,' RR73').gt.0 .or. index(msgd,' 73').gt.0) lr73=.true.
@@ -64,29 +70,31 @@ subroutine tonesdvar(msgd,lcq,knowledge)
     do i=1,75
       msg37='                                     '
       msg37=trim(c1)//' '//trim(c2)//' '//trim(rpt(i))
-      msgsd76(i)=msg37
+      msgsd76(i,nthr)=msg37
       i3=-1; n3=-1
-      call genft8sdvar_for_state(codec,msg37,i3,n3,msgsent37,msgbits,itone)
+      call genft8sdvar_for_state(codec,msg37,i3,n3,msgsent37,msgbits,itone,allow_hashed=.true.)
       if(i3.lt.0) cycle
-      if(i.eq.1) then
+! IC8TEM-Claude (15/12, call composti senza DX call): il riferimento di sincronismo e' il primo modello valido,
+! non per forza '+09' (con un nominativo non standard alcune righe non sono codificabili e restano escluse)
+      if(.not.valid_first) then
         itone1=itone
         valid_first=.true.
       endif
-      idtone76(i,1:29)=itone(8:36)
-      idtone76(i,30:58)=itone(44:72)
-      itone76(i,1:79)=itone(1:79)
-      idtone76_valid(i)=.true.
+      idtone76(i,1:29,nthr)=itone(8:36)
+      idtone76(i,30:58,nthr)=itone(44:72)
+      itone76(i,1:79,nthr)=itone(1:79)
+      idtone76_valid(i,nthr)=.true.
     enddo
       msg37='                                     '
       msg37=trim(c1)//' '//trim(c2)//' '//trim(grid)
-      msgsd76(76)=msg37
+      msgsd76(76,nthr)=msg37
       i3=-1; n3=-1
-      call genft8sdvar_for_state(codec,msg37,i3,n3,msgsent37,msgbits,itone)
+      call genft8sdvar_for_state(codec,msg37,i3,n3,msgsent37,msgbits,itone,allow_hashed=.true.)
       if(i3.ge.0) then
-        idtone76(76,1:29)=itone(8:36)
-        idtone76(76,30:58)=itone(44:72)
-        itone76(76,1:79)=itone(1:79)
-        idtone76_valid(76)=.true.
+        idtone76(76,1:29,nthr)=itone(8:36)
+        idtone76(76,30:58,nthr)=itone(44:72)
+        itone76(76,1:79,nthr)=itone(1:79)
+        idtone76_valid(76,nthr)=.true.
       endif
   endif
 
@@ -97,15 +105,15 @@ subroutine tonesdvar(msgd,lcq,knowledge)
     call gen_ft8wavevar(itone,79,1920,2.0,12000.0,0.0,csig0,xjunk,1,151680)
     do i=0,57
       if(i.eq.29) m=m+13440
-      do j=1,32; csyncsdcq(i,j)=csig0(m); m=m+60; enddo
+      do j=1,32; csyncsdcq(i,j,nthr)=csig0(m); m=m+60; enddo
     enddo
-    csyncsdcq_valid=.true.
+    csyncsdcq_valid(nthr)=.true.
   else
     call gen_ft8wavevar(itone1,79,1920,2.0,12000.0,0.0,csig0,xjunk,1,151680)
     do i=0,18
-      do j=1,32; csyncsd(i,j)=csig0(m); m=m+60; enddo
+      do j=1,32; csyncsd(i,j,nthr)=csig0(m); m=m+60; enddo
     enddo
-    csyncsd_valid=.true.
+    csyncsd_valid(nthr)=.true.
   endif
  
   return

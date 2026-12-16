@@ -455,6 +455,7 @@ set (wsjt_FSRCS
   lib/jt65_mod.f90
   lib/jt65_mod6.f90 #ft8md
   lib/nbm_srcstat.f90
+  lib/nbm_plaus.f90
   lib/nbm_blank.f90
   lib/ft8_decode.f90
   lib/ft4_decode.f90
@@ -490,6 +491,7 @@ set (wsjt_FSRCS
   lib/ft8var/ft8_coarse_cache.f90
   lib/ft8var/ft8_coarse_sync.f90
   lib/ft8var/ft8_mtd_residual.f90
+  lib/ft8var/ft8var_rc9.f90
   lib/ft8var/ft8_decodevar.f90
   lib/jtty/jtty_source_codec.f90
   lib/jtty/jtty_mod.f90

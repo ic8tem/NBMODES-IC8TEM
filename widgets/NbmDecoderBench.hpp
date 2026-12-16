@@ -39,14 +39,18 @@ namespace nbm
       int s {0};         // FT8S
       int other {0};
       int b8Sum () const {return b8[0] + b8[1] + b8[2];}
-      QString decoder () const;   // "beta8", "multithread" o "-"
+      QString decoder () const;   // "beta8", "multithread", "multithread+b8" o "-"
     };
 
     // funzioni pure (provate in tests/unit/common/test_nbm_decoder_bench.cpp)
     inline QString Sources::decoder () const
     {
+      // IC8TEM-Claude (16/12): con «WSJT-X b8 in aggiunta» (ft8_engine_kernel.f90, run_b8_extra) nello stesso
+      // periodo contano sia il multithread sia le passate di b8: la riga deve mostrare tutte le colonne
+      bool const multi = ldpc + sldpc + sd + s > 0;
+      if (b8Sum () > 0 && multi) return QStringLiteral ("multithread+b8");
       if (b8Sum () > 0) return QStringLiteral ("beta8");
-      if (ldpc + sldpc + sd + s > 0) return QStringLiteral ("multithread");
+      if (multi) return QStringLiteral ("multithread");
       return QStringLiteral ("-");
     }
 
