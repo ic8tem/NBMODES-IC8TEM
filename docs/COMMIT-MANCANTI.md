@@ -139,6 +139,14 @@ IC8TEM: «commit iz1dnq: il programma va in trasmissione su sub-banda cw e non i
 - Fatto (ramo `claude/v455-tx-vfo-iz1dnq-571331` da rel1100 b2144ea62): VFO B ignorato col Fake It, controllo della dial TX (±3 kHz attorno alla RX o allo spostamento dell'audio TX) prima di ogni TX: TX rimandata e, se non si corregge subito, TX non avviata con registro e barra di stato; prove `test_nbm_tx_window`, `test_emulate_split_transceiver`, `test_rig_frequency_change_policy`. IZ1DNQ nei ringraziamenti.
 - Da provare da IZ1DNQ con la versione nuova: stesso HRD e «Fake It», VFO B lasciato su 14,020: la TX deve uscire vicino a 14,074. Subito, con la 1.10.0: mettere il VFO B uguale al VFO A (A=B) prima di avviare, o Split operation «Radio» (Rig).
 
+## Voce 456 (16/12, IK0NHT): vista JTDX sugli schermi da 15" — STUDIO il 16/12, da scegliere il bozzetto
+
+- IC8TEM: «commit ik0nht pierluigi». Studio `docs/studio-456-jtdx-15pollici.md`, bozzetti `docs/bozzetti/voce-456-jtdx-15.md`.
+- Fatto: foto delle misure di oggi, `widgets/NbmJtdxFit.hpp` + `test_nbm_jtdx_fit`.
+- DA FARE: IC8TEM sceglie A o B; poi applicare `v456-nbmlayout.patch` (note fra sessioni, è per B) quando `mainwindow_nbmlayout.cpp` è libero; prova sul 15" di IK0NHT.
+- Da chiedere a IK0NHT: foto o registro di quando «dice che non ci entra» (il programma non ha quella scritta).
+- Da decidere a parte: ingrandire la finestra al primo avvio sugli schermi da 15".
+
 ## Voce 454 (16/12, IZ7AUH): token e aggiornamenti automatici da GitHub — STUDIO il 16/12, una correzione
 
 IC8TEM: «commit iz7auh: dobbiamo fissare i token per aggiornamenti automatici, come procedere in autonomia tramite github?».
