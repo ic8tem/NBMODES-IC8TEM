@@ -15,6 +15,7 @@
 #include <QtMath>
 #include "MessageBox.hpp"
 #include "JttyMacroEditor.hpp"
+#include "NbmDxped.hpp"
 #include "WaitFeaturePolicy.hpp"
 #include "Logger.hpp"
 #include "commons.h"
@@ -149,6 +150,10 @@ bool MainWindow::prepareAutoTxEnable (TxControlOrigin origin, TxEnableIntent int
   if (!canEnableAutoTx (origin, intent)) return false;
   // NBMODES (G4 popup 8): avviso se la TX cade fuori dai limiti impostati per la banda
   if (origin == TxControlOrigin::Local && !nbmTxLimitsOk ()) return false;
+  // IC8TEM-Claude (16/12, voce 427): una riga Tx fuori formato messa da una macro si conferma prima di trasmettere
+  // (operatore: pulsante, tasti). Revisione: nei percorsi automatici niente finestra (le righe non sono ancora rifatte
+  // per il nuovo corrispondente): li' una riga fuori formato non confermata parte col messaggio di serie (nbmTxMacroGuard)
+  if (origin == TxControlOrigin::Local && !nbmTxMacrosConfirm ()) return false;
   // IC8TEM-Claude (5/12, B2): coppia crossband attiva senza split: Abilita TX non si accende
   // 11/12, voce 300 (IT9FTP): in split libero lo split non serve (la radio fa solo il PTT)
   if (nbmCrossbandEngaged () && !m_config.split_mode () && !m_nbmXbandFree)
@@ -768,6 +773,7 @@ void MainWindow::on_pbT2R_2_clicked()
 void MainWindow::on_readFreq_clicked()
 {
   if (m_transmitting) return;
+  m_config.transceiver_allow_reopen ();   // IC8TEM-Claude (16/12, voce 413): dopo «Spegni la radio» a mano
 
   if (m_operatingFrequency.recoveryRequired ())
     {
@@ -974,7 +980,10 @@ void MainWindow::setBestSPArmed (bool armed, QString const& feedback)
 
 void MainWindow::on_houndButton_clicked (bool checked)
 {
-  configureHound (checked, checked ? ModeEntry::RetunePolicy::Working : ModeEntry::RetunePolicy::Preserve);
+  // IC8TEM-Claude (16/12, voce 402): stessa strada del menu (mai durante la TX, domanda con un QSO in corso);
+  // acceso = Hound o SuperHound secondo la casella SuperFox, come prima
+  nbmDxpedRequest (!checked ? nbm::dxped::Choice::Off
+                   : m_config.superFox () ? nbm::dxped::Choice::SuperHound : nbm::dxped::Choice::Hound);
 }
 
 void MainWindow::configureHound (bool checked, ModeEntry::RetunePolicy policy)

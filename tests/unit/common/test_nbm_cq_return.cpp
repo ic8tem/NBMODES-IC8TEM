@@ -137,6 +137,9 @@ private slots:
     QVERIFY (!callingFrequencyActive (true, false, true, true));   // casella nascosta (vista compatta)
     QVERIFY (!callingFrequencyActive (true, true, false, true));   // non spuntata
     QVERIFY (!callingFrequencyActive (false, true, true, true));   // nominativo composto
+    // voce 416 (IK5AEQ): nei modi MS di MSHV il CQ e' la macro senza kHz: la radio non si sposta
+    QVERIFY (callingFrequencyActive (true, true, true, true, false));
+    QVERIFY (!callingFrequencyActive (true, true, true, true, true));
   }
 };
 

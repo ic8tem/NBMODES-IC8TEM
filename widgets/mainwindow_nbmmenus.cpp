@@ -29,6 +29,7 @@
 #include <QSet>
 #include <QTextStream>
 #include <QTimer>
+#include <QToolButton>
 #include <initializer_list>
 
 namespace
@@ -286,6 +287,7 @@ void MainWindow::nbmMenuTree ()
   place (toolsTx, {sub ("nbmMenuSwr"), act ("nbmActAlc"), SEP, sub ("nbmMenuTuneDuration")});   // voce 99: durata di Accorda
   auto * toolsSrv = newSub (ui->menuTools, tr ("Servers for other programs"));
   place (toolsSrv, {act ("nbmActRigctld"), act ("nbmActTci")});
+  auto * toolsPower = findChild<QMenu *> (QStringLiteral ("nbmMenuRigPower"));   // voce 413, creato da nbmRigPowerSetup
   auto * toolsCal = newSub (ui->menuTools, tr ("Calibration"));
   place (toolsCal, {ui->actionErase_reference_spectrum, ui->actionMeasure_reference_spectrum, SEP,
                     ui->actionMeasure_phase_response, ui->view_phase_response_action, SEP,
@@ -294,8 +296,8 @@ void MainWindow::nbmMenuTree ()
   // IC8TEM-Claude (8/12, B5): i due benchmark passano da Vista a Strumenti › Prove e confronti
   place (toolsTests, {act ("nbmActAcceptance"), m_nbmJtdxAct, m_nbmMshvAct, act ("nbmActAutoTest"), SEP,
                       act ("nbmApBenchmarkAction"), act ("nbmActDecoderBench")});
-  place (ui->menuTools, {act ("nbmActFiltersOn"), act ("nbmActFilters"), act ("nbmActWorkedByGroup"), SEP, act ("nbmActCrossband"), act ("nbmActHfWide"), act ("nbmActRotator"), act ("nbmActMsMacros"), SEP,
-                         toolsTx->menuAction (), toolsSrv->menuAction (), toolsCal->menuAction (), toolsTests->menuAction ()});
+  place (ui->menuTools, {act ("nbmActFiltersOn"), act ("nbmActFilters"), act ("nbmActWorkedByGroup"), SEP, act ("nbmActCrossband"), act ("nbmActHfWide"), act ("nbmActStation"), act ("nbmActRotator"), act ("nbmActMsHot"), act ("nbmActMsMacros"), SEP,
+                         toolsTx->menuAction (), toolsSrv->menuAction (), toolsPower ? toolsPower->menuAction () : nullptr, toolsCal->menuAction (), toolsTests->menuAction ()});
 
   // ---- Aiuto ----
   auto * helpGuides = newSub (ui->menuHelp, tr ("Quick start guides"));
@@ -326,7 +328,7 @@ void MainWindow::nbmMenuTestHooks ()
   if (!qEnvironmentVariableIsSet ("NBM_TEST_GUI")) return;
   auto const dump = qEnvironmentVariable ("NBM_MENU_DUMP");
   auto const grabDir = qEnvironmentVariable ("NBM_MENU_GRAB");
-  auto const popup = qEnvironmentVariable ("NBM_MENU_POPUP");   // png: File › Salva aperti davvero sullo schermo
+  auto const popup = qEnvironmentVariable ("NBM_MENU_POPUP");   // png: ☰ › Automatismi aperti davvero sullo schermo
   if (dump.isEmpty () && grabDir.isEmpty () && popup.isEmpty ()) return;
   // a fine avvio: alcune voci (modo, configurazione) cambiano visibilita' dopo il costruttore
   QTimer::singleShot (8000, this, [this, dump, grabDir, popup] {
@@ -355,7 +357,8 @@ void MainWindow::nbmMenuTestHooks ()
                   if (a->isSeparator ()) continue;
                   QStringList where;
                   for (auto * w : a->associatedWidgets ())
-                    if (qobject_cast<QMenu *> (w) || qobject_cast<QMenuBar *> (w))
+                    if (w == this) where << QStringLiteral ("<finestra>");   // voce 400: scorciatoia che scatta ovunque
+                    else if (qobject_cast<QMenu *> (w) || qobject_cast<QMenuBar *> (w))
                       where << (qobject_cast<QMenu *> (w) ? static_cast<QMenu *> (w)->title ().remove ('&') : QStringLiteral ("<barra>"));
                   all << QString {"%1 | %2 | %3 | chk=%4%5 | en=%6 vis=%7 | in: %8"}
                     .arg (a->objectName (), a->text ().remove ('&'), a->shortcut ().toString ())
@@ -382,24 +385,33 @@ void MainWindow::nbmMenuTestHooks ()
         }
       LOG_INFO ("Menu ad albero: prova scritta (" << dump << " " << grabDir << ")");
       if (popup.isEmpty ()) return;
-      // apertura vera: File dalla barra, poi Salva con la freccia a destra; foto dello schermo
-      // nel rettangolo che contiene barra e menu aperti
+      // apertura vera (voce 400): ☰ dal pulsante della fascia (compatta, MSHV) o dalla barra, poi il sottomenu
+      // NBM_MENU_POPUP_SUB (di serie Automatismi) con la freccia a destra; foto dello schermo con finestra e menu
+      auto * root = findChild<QMenu *> (QStringLiteral ("nbmMenuMain"));
+      if (!root) return;
+      auto const wanted = qEnvironmentVariable ("NBM_MENU_POPUP_SUB", QStringLiteral ("nbmMenuAutomation"));
+      auto * sub = findChild<QMenu *> (wanted);
       raise ();
       activateWindow ();
-      menuBar ()->setActiveAction (ui->menuFile->menuAction ());
-      QTimer::singleShot (800, this, [this, popup] {
-          ui->menuFile->setActiveAction (ui->menuSave->menuAction ());
-          QKeyEvent right {QEvent::KeyPress, Qt::Key_Right, Qt::NoModifier};
-          QCoreApplication::sendEvent (ui->menuFile, &right);
-          QTimer::singleShot (800, this, [this, popup] {
-              QRect r = menuBar ()->geometry ().translated (mapToGlobal (QPoint {}));
-              for (auto * m : {ui->menuFile, ui->menuSave}) if (m->isVisible ()) r |= m->geometry ();
+      auto * ham = findChild<QToolButton *> (QStringLiteral ("nbmHamburger"));
+      if (ham && ham->isVisible ()) root->popup (ham->mapToGlobal (QPoint {0, ham->height ()}));
+      else menuBar ()->setActiveAction (root->menuAction ());
+      QTimer::singleShot (800, this, [this, popup, root, sub] {
+          if (sub)
+            {
+              root->setActiveAction (sub->menuAction ());
+              QKeyEvent key {QEvent::KeyPress, Qt::Key_Right, Qt::NoModifier};
+              QCoreApplication::sendEvent (root, &key);
+            }
+          QTimer::singleShot (800, this, [this, popup, root, sub] {
+              QRect r {mapToGlobal (QPoint {}), size ()};
+              for (auto * m : {root, sub}) if (m && m->isVisible ()) r |= m->geometry ();
               if (auto * scr = screen ())
                 scr->grabWindow (0, r.x () - scr->geometry ().x (), r.y () - scr->geometry ().y (),
                                  r.width (), r.height ()).save (popup);
               LOG_INFO ("Menu ad albero: foto del menu aperto in " << popup);
-              ui->menuSave->hide ();
-              ui->menuFile->hide ();
+              if (sub) sub->hide ();
+              root->hide ();
             });
         });
     });

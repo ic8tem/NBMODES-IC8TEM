@@ -4,6 +4,7 @@
 #include <QMetaType>
 
 #include "HamlibTransceiver.hpp"
+#include <hamlib/rig.h>   // voce 413: rig_get_function_ptr in can_switch_power
 #include "TCITransceiver.hpp"
 #include "DXLabSuiteCommanderTransceiver.hpp"
 #include "HRDTransceiver.hpp"
@@ -311,3 +312,16 @@ ENUM_CONVERSION_OPS_IMPL (TransceiverFactory, Handshake);
 ENUM_CONVERSION_OPS_IMPL (TransceiverFactory, PTTMethod);
 ENUM_CONVERSION_OPS_IMPL (TransceiverFactory, TXAudioSource);
 ENUM_CONVERSION_OPS_IMPL (TransceiverFactory, SplitMode);
+
+bool TransceiverFactory::can_switch_power (QString const& name, bool on) const
+{
+  if (!supported_transceivers ().contains (name)) return false;
+  auto const caps = supported_transceivers ().value (name);
+  if (Capabilities::tci == caps.port_type_) return on;   // l'SDR puo' servire altri client: mai «stop;»
+  auto const model = caps.model_number_;
+  if (model >= NativeIcomId && model <= NativeYaesuId)
+    return on ? NativeIcomId != model : true;   // Icom nativo: l'indirizzo CI-V si scopre solo a radio accesa
+  if (model && model < NonHamlibBaseId)
+    return nullptr != rig_get_function_ptr (model, RIG_FUNCTION_SET_POWERSTAT);
+  return false;
+}

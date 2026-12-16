@@ -3,27 +3,237 @@
 ## ORDINE DI LAVORO dopo la 1.10.0, CONFERMATO da IC8TEM il 14/12 («Sì, confermo l'ordine»), da mercoledì 16/12
 
 1. **405**: prima i difetti (Auto Seq in vista compatta, potenza che cala con l'ALC, log), poi il divisore JTDX e il resto.
-2. **400**: menu unico ≡ in tutte le viste.
+2. **400**: menu unico ≡ in tutte le viste. Prima del codice servono la proposta della 410 approvata (gruppi e nomi) e l'albero della 408: «dalla sessione voce 410 deve quindi derivare la materia del riordino dei menu».
 3. **402**: Fox/Hound e SuperFox/SuperHound in tutte le viste.
 4. **399**: pulsante Bypass in tutte le viste.
-5. **406**: griglia della vista MSHV.
-6. **407**: griglia nelle altre viste, una alla volta.
+5. **410**: riordino di profondità, NB2, ZAP e filtri (posto confermato da IC8TEM: «Sì, va bene»).
+6. **406**: griglia della vista MSHV.
+7. **407**: griglia nelle altre viste, una alla volta.
+8. Le altre voci scelte per la versione (403, 404, 409, 401 e quelle che IC8TEM aggiunge), man mano che consegnano.
+9. **412**: fumetti per ogni voce dei menu, quando i nomi sono definitivi (posto confermato da IC8TEM il 14/12: «Sì, va bene»).
+10. **411**: ottimizzazione di RAM, CPU e GPU sul codice completo. Ultimo lavoro sul codice: dopo, solo revisione, prove e compilazione finale.
 
 Toccano quasi tutte `widgets/mainwindow_nbmlayout.cpp`: una sessione alla volta. Ognuna parte dal commit che contiene già la precedente, dopo revisione, prove e unione in stage1100. Le voci 403 e 404 non sono in questa fila: toccano poco quel file e si incastrano dove capita, sempre una build alla volta.
 
 ## Dopo la 1.10.0: IK0CHU nella finestra Informazioni
 
-Aggiunto ai ringraziamenti del README il 13/12; in `widgets/about.cpp` («Tester:») va messo nella prossima versione (il programma 1.10.0 era già compilato e provato).
+Aggiunto ai ringraziamenti del README il 13/12; in `widgets/about.cpp` («Tester:») va messo nella prossima versione (il programma 1.10.0 era già compilato e provato). Messo il 15/12 con la voce 417 (anche nel manuale).
 
 ## Hamlib (14/12): niente DLL della 5 in NBMODES; proposta 4.7.3 compilata da noi, dopo il 16/12
 
 Analisi delle due `libhamlib-5.dll` indicate da IC8TEM (32 bit da SourceForge e 64 bit di JTDX rc10): più vecchie della nostra 4.7.2 e non compatibili. Non rinominarle `libhamlib-4.dll`. La 5 richiede di ricompilare e rivedere lo split. Dettagli in `hamlib5-analisi.md`, note condivise delle sessioni. Da confermare con IC8TEM.
+- IC8TEM (14/12) indica anche https://github.com/jtdx-project/jtdxhamlib, la Hamlib usata da JTDX: da studiare con la sessione Hamlib (differenze dalla 4.7.2 ufficiale, licenza, se conviene partire da lì).
+
+## Rilettura delle ultime 48 ore (16/12 notte): cose che mancavano o erano scritte male
+
+IC8TEM: «quando hai finito questa unione, devi rileggere tutto quello che ti ho scritto nelle ultime 48 ore sia in questa sessione, sia nelle altre». Rilettura fatta con tre lettori e un confronto contro questo file, REQUISITI e i rami delle sessioni (63 messaggi). Correzioni:
+- **Approvazioni** già date (scritte solo sui rami): 409 «Sì, procedi dal 16» (14/12); 410 «Sì, va bene» (14/12) e bozzetto approvato (ramo a228a8d11); 427 «APPROVATO ALLA LETTERA IL BOZZETTO» (15/12); 428 «Approvato» (15/12 22:31 UTC, da chiarire con la sessione 428: bozzetto «Stazione», correzione TCIAudioTX o tutte e due).
+- **415**: il registro di IC8FAX è arrivato il 15/12 («ANALISI PROBLEMI DA IC8FAX») e conferma la causa: in vista MSHV lo spazio necessario si azzera a ogni cambio di modo (`mainwindow_nbmlayout.cpp` ~10503) e la misura con i comandi a destra viene troppo bassa (~10612). Nota completa: `voci-415-416-tester.md` fra le note condivise.
+- **416**: richiesta data il 15/12, non il 14/12.
+- **407**: non è più «solo proposte»: IC8TEM ha già deciso «per tutte le GUI una formattazione tabellare di base» (15/12).
+- **411**: IC8TEM vuole una sessione **nuova** per l'ottimizzazione di RAM, CPU e GPU, aperta quando tutte le sessioni figlie hanno consegnato le compilazioni, «occhio che non voglio erodere le decodifiche»; poi compilazione solo in locale.
+- **399 contro 410**: sul ramo della 410 c'è scritto «Bypass non scavalca DXCC, quadrati, continenti…», ma IC8TEM il 15/12 ha detto «bypass supera tutte le filtrazioni a prescindere» e Bypass e Filtri non possono essere accesi insieme. Vale la frase del 15/12, più recente: da correggere sul ramo della 410.
+- **Documento tecnico sulla decodifica** (14/12): «apri nuova sessione per discussione di un documento tecnico che spieghi come sia effettuata la decodifica nei vari modi (ft8 ft4 q65 msk144 fsk441 etc)»: sessione `doc-decodifica-modi` aperta, nessun commit ancora. Decisione: «JTTY COME FST4 E QRA64 NON MI INTERESSANO DA AGGIUNGERE AL PROGRAMMA, COSì COME JS8CALL».
+- **439**: i rami del cloud toccano solo FT8, nessun file FT4.
+
+## Voce 446 (16/12): volume di ricezione FT8 che cala piano piano, difetto da indagare
+
+IC8TEM: «si nota che in ft8 c'è un progressivo abbassamento del volume di ricezione, che non trova giustificazione in un cambio delle impostazioni audio del sistema operativo: vuoi leggere nel codice se intervenga qualche comando? magari è la compensazione agc? oppure il tentativo di controllo del alc delle radio?».
+- Prima lettura del codice e del registro verboso (copia): chi tocca il guadagno RX (cursore e attenuazione, AGC/normalizzazione, comandi CAT di livello AF/RF, controllo ALC della 405 «Vol TX abbassato dall'ALC», profili, Windows/mixer). Poi causa con righe del registro, proposta e correzione.
+
+## Voce 445 (16/12): un comando, lo stesso funzionamento in tutte le viste; Hound/SuperHound nella vista JTDX; SuperFox nella Multi Answer
+
+IC8TEM: «non risultano attivabili le funzioni hound e super hound: molti utenti adoperano la vista jtdx: bene non c'è superhound attivabile. nel multi answer possiamo inserire anche la funzione superfox, oppure dedicare porzioni di codice delle varie viste. più in generale serve armonizzazione dei comandi tra le varie gui. vero è che le GUI accessorie (vista compatta, vista mshv, vista jtdx) sono riproposizioni delle gui reali e funzionanti dei vari programmi, ma serve armonizzazione in modo che un comando qualsiasi che io uso sia effettivamente lo stesso per tutte le gui e che abbia lo stesso funzionamento in tutte le gui».
+- Allarga la voce 435 (stesse opzioni in tutte le viste) e la segue: stessa sessione.
+- Difetto della 402: Hound e SuperHound non si attivano nella vista JTDX (verificare anche compatta e MSHV).
+- SuperFox nella Multi Answer: da studiare (oggi la MA è per la sequenza normale; SuperFox ha la sua forma d'onda e la chiave OTP).
+- Regola: ogni comando presente in più viste è un solo comando (stessa azione o stessa casella vera, come la copia del Bypass nella 405), mai una seconda logica. Primo passo: inventario comando per comando e vista per vista (cosa fa davvero in ognuna), poi bozzetti, poi codice dopo la fila 399-405-410-406-407-412 su `mainwindow_nbmlayout.cpp`.
+
+## Voce 444 (16/12): caselle di filtro a testo senza limite di lunghezza
+
+IC8TEM alla sessione 419: «se serve inserire delle caselle di filtro con dei testi (tipo quella per alcuni call), non deve essere limitata a 32000 caratteri (come jtdx), ma avere lunghezza illimitata». Tutte le caselle di testo dei filtri (elenchi di nominativi, locatori, paesi) senza il limite di 32767 caratteri di `QLineEdit`: campo a più righe o elenco, salvataggio senza troncare. La fa la sessione 419.
+
+## Voce 443 (16/12): le tre idee di PA1HD (QO-100)
+
+Dall'analisi di WSJT-X 3.2.2-PA1HD (sessione «Analisi codice WSJT-X 3.2.2-PA1HD», nota `analisi-pa1hd-qo100.md`). IC8TEM: «Tutte e tre», poi «codifica». La fa quella sessione, partendo da rel1100 788b528d2.
+- FREQ_RX nel log calcolata con l'audio RX (non con quello TX), anche in crossband.
+- Frequenza TX visibile nella finestra Log QSO.
+- Etichette RX/TX in Hz nel waterfall.
+File: `NbmCrossband.hpp`, `widgets/mainwindow_qso.cpp`, `widgets/mainwindow_crossband.cpp`, `widgets/logqso.{cpp,ui}`, `widgets/plotter.cpp`, test `test_nbm_crossband`.
+- **FATTA il 16/12** (ramo `claude/v443-pa1hd-idee`): FREQ_RX con l'audio RX (con gli slot simultanei della Multi Answer resta l'audio TX: il cursore RX non è sulla stazione registrata); campo «Frequenza TX» in sola lettura nella finestra Log QSO; le etichette «RX nnnn» / «TX nnnn» nel waterfall c'erano già (bozzetto Spettro), nessun cambio. PA1HD in Informazioni, README e PROVENIENZA.
+
+## Voci 440-442 (15/12): segnalazioni di IW1DQS
+
+Date da IC8TEM nella sessione «IW1DQS: problemi» (fermata dal limite di spesa il 15/12), mai registrate prima.
+- **440**: «SULLA FINESTRA COMPATTA NON APPARE IL CAMBIO PROFILI» (15/12 17:47 UTC). Il cambio di sottoprofilo deve esserci anche nella vista compatta. Collegata alla 437 (profili di IT9RWB).
+- **441**, difetto: «non funziona la segnalazione di call locatori dxcc, funzione proveniente da jtdx» (15/12 17:59 UTC, con foto). 16/12, IC8TEM alla sessione 419: «le caselle di call locatore dxcc che sono un sistema di evidenziazione proveniente dal codice di jtdx, oggi non trovano riscontro in nbmodes, non funzionano. mi serve una evidenziazione in corsivo maiuscolo ed un colore a scelta dell'utente, così come avviene nel listato di jtdx». La fa la sessione 419, dopo la 442 (stessi colori delle decodifiche) e dopo la 399 (`mainwindow_nbmlayout.cpp`). Evidenziazione di nominativi, locatori e DXCC nuovi presa da JTDX (voce 122/162). Serve il registro verboso di IW1DQS e la foto.
+- **442**: «tutti i chiamanti verso la stazione che opera devono uscire sempre in rosso!» (15/12 18:33 UTC, con foto). Regola netta: ogni riga indirizzata al mio nominativo è rossa in tutte le viste e in tutte le finestre delle decodifiche, prima di ogni altro colore.
+
+## Voci 431-439 (15-16/12): richieste della sera del 15/12
+
+IC8TEM le ha date tutte insieme, chiudendo con: «prima di far partire tutte le sessioni, leggi il github perché da claude code in cloud ho prodotto delle modifiche alla decodifica ft8/ft4 [...] quando hai finito questa unione, devi rileggere tutto quello che ti ho scritto nelle ultime 48 ore [...] poi avvii le sessioni figlie. quando tutte le sessioni figlie hanno consegnato compilazioni, apri una nuova sessione per l'ottimizzazione delle risorse cpu-gpu-ram. occhio che non voglio erodere le decodifiche. poi puoi compilare solo in locale per me».
+
+### Voce 431: il CQ continua dopo la risposta (IZ7AUH), difetto
+IZ7AUH: «al mio cq mi ha risposto un OZ1IIL ma ho visto che NBMODES ha continuato a chiamare CQ è normale?» e «è abilitato di default Auto Seq». Con Auto Seq acceso la risposta deve far partire il QSO. Possibile legame con la voce 420 (funzioni spente dalla vista) e con la 405 punto 1. Serve il suo registro verboso con l'ora UTC.
+
+### Voce 432: log e satellite QO-100 (IT9FTP)
+IC8TEM: «nella finestra log del programma si possa cliccare con un tasto destro sulla singola riga di QSO e convertire o aggiornare il medesimo QSO alla modalità satellite QO-100 [...] per l'import nei programmi di log di stazione [...] uplink a 2,4GHz e ricezione a 10,489 GHz»; IT9FTP: «il log deve essere ordinato per data e ora correttamente; la colonna PROP deve trattare il tag ADIF PROP_MODE; poi aggiungi la colonna "SAT" per trattare il tag ADIF SAT_NAME; come avviene per Qlog quando si assegna il prop mode o il sat name, automaticamente entrambi i campi si devono popolare: [...] con popup chiedi il nome del satellite»; «una discrezione per la scelta tra satellite qo100 e banda 13cm può essere che la freq di salita del satellite qo100 è da 2400mhz a 2400,5mhz».
+- Clic destro su una riga del log: «Converti in QO-100»: PROP_MODE=SAT, SAT_NAME=QO-100, FREQ uplink 2400,xxx MHz (BAND 13cm), FREQ_RX 10489,xxx MHz (BAND_RX 3cm), anche su più righe scelte.
+- Ordine per data e ora vero (non come testo). Colonna PROP = PROP_MODE; colonna nuova SAT = SAT_NAME; se si sceglie SAT si chiede il satellite, se si sceglie il satellite PROP diventa SAT.
+- Riconoscimento automatico: TX fra 2400,000 e 2400,500 MHz = QO-100; altrove nei 13 cm = banda normale. Vedi la voce 404 (QO-100 di PA1HD) e la nota analisi-pa1hd-qo100.
+
+### Voce 433: deriva Doppler in FT8 con il decoder di MSHV e la deriva di IZ6NNH
+IC8TEM: «per la compensazione dei segnali da doppler, verificare se in ft8 sia attivabile il misto di decoder da MSHV (non SD decoder) unito al sistema di drift di IZ6NNH». Studio con misure su registrazioni vere: nessuna decodifica persa rispetto a oggi, CPU misurata su 2 core.
+
+### Voce 434: vista (GUI) scelta per modo digitale
+IC8TEM: «permetti una impostazione per cui l'utente possa anche selezionare il layout GUI giusto per i vari modi digitali». Una tabella modo → vista (normale, compatta, MSHV, JTDX, classica), spenta di serie; al cambio di modo si cambia vista. Dopo le voci 406/407 (griglia) e la 415 (cambio di modo nella vista MSHV). Ricordo di IC8TEM: «abbiamo già detto per tutte le GUI una formattazione tabellare di base».
+
+### Voce 435: stesse opzioni in tutte le viste
+IC8TEM: «devi armonizzare tutte le opzioni delle varie gui: se una gui ha delle opzioni particolari, quelle devono essere portate nelle altre gui e viceversa. ora se sia opportuno lavorare con la tabulazione, vedo che è opportuno prima definire i bozzetti e poi provare le compilazioni». Prima i bozzetti di ogni vista (con la griglia di base delle 406/407), approvati, poi il codice. Base: l'Excel della 408 (comandi presenti solo in una vista) e la 420 (funzioni che dipendono dalla vista).
+
+### Voce 436: decodifica sbagliata dopo vari cambi di vista, difetto
+IC8TEM: «ho cambiato diverse volte la GUI, il programma ha sbagliato una decodifica». Foto: alle 19:56:00 UTC del 15/12 compare «IC8TEM JA4TKY RR73» in rosso con «? a3» (decodifica AP) prima che JA4TKY abbia mandato il rapporto; il programma risponde «73» alle 19:56:15, poi riparte; il QSO vero si chiude alle 19:57:00. Da leggere il registro verboso (copia) attorno alle 19:55-19:58 UTC: stato AP dopo i cambi di vista, perché la riga «?» è stata presa per buona da Auto Seq.
+
+### Voce 437: profili interi di nuovo, e profilo leggero (IT9RWB)
+IT9RWB: «c'è un modo con un clic cambio tutte le impostazioni (cat, audio e COM) per le diverse radio? pensavo che con i vari profili si portava dietro tutte le impostazioni. invece no». IC8TEM: «va bene ritornare [ai profili per intero], ma al contempo permettere che essi siano apribili anche con la opzione rig-name che già adesso è disponibile, e poi per la questione del mero cambio di call, crea una sorta di "profilo leggero" utile per il solo cambio di call e locatore, che però ha effetto anche sul cluster e sulle impostazioni della chat on4kst. per la chat on4kst serve memorizzare anche la password». Unisce sottoprofili (bozzetto A), 398 e 422; password nel portachiavi di Windows, mai nel .ini.
+
+### Voce 438: Icom in rete che torna alla USB (ip-trx-ctrl)
+Messaggio inoltrato da IC8TEM: «sto studiando un sistema per tornare indietro da lan a usb se si sconnette il mio software [...] per ic7300mk2 ic9700 ic705 ic7760 e tutto quello che viene pubblicato dentro ip-trx-ctrl, da poche ore online». Solo da tenere d'occhio: studio, nessun codice senza decisione di IC8TEM.
+
+### Voce 439: modifiche al decoder FT8 fatte nel cloud (15/12)
+Rami `claude/rc9-in-ft8var` (prima parte del decoder FT8 di JTDX 2.2.160-rc9 in ft8var, `NBM_RC9=0` per i confronti, WSJT-X b8 in aggiunta al multithread) e `claude/ft8sd-call-composti` (FT8SD anche per i call composti senza DX call). Da unire dopo prove A/B: nessuna decodifica persa.
+
+### Aggiunta alla voce 399 (Bypass), 15/12
+IC8TEM: «bypass e filtri sono opzioni che vanno in contrasto: bypass supera tutte le filtrazioni a prescindere, e filtri invece applica filtrazioni. va bene che il pulsante bypass superi la filtrazione, ma non posso attivarli entrambi. se attivo bypass, automaticamente disattivi il pulsante filtri. questo lo armonizzi in tutte le GUI». Bypass e Filtri esclusivi in ogni vista e nel menu.
+
+### Dopo tutte le voci
+IC8TEM: «dopo che hai completato tutti i commit assegnati, devi aprire una nuova sessione per le ottimizzazioni di RAM e CPU» (voce 411), «occhio che non voglio erodere le decodifiche», poi compilazione solo in locale.
+
+## Voce 430 (15/12): dati di chat ON4KST, DX cluster e aerei nella scheda Segnalazioni delle Impostazioni
+
+IC8TEM: «NELLE IMPOSTAZIONI DI SEGNALAZIONE PUOI SPOSTARE ANCHE I DATI PER CHAT ON4KST CLUSTER AEREI».
+- Oggi sono tre finestre a parte in `widgets/mainwindow_nbmlayout.cpp`: `nbmKstSettings` (~18864), `nbmClusterSettings` (~14439), «Aircraft scatter options…» (~15072). Vanno nella scheda Segnalazioni (`reporting_tab` di `Configuration.ui`).
+- La fa la sessione della voce 427 (stesse Impostazioni), sul suo ramo, con bozzetto da approvare. Coordinarsi con la 409 (Telnet e dati aerei), la 422 (dati di cluster e chat per sottoprofilo) e la 400/408 (menu).
+- Le password restano nel portachiavi, mai nel .ini. I comandi di menu che oggi aprono le tre finestre aprono la scheda nel punto giusto.
+
+## Voce 429 (15/12): nomi delle schede delle Impostazioni tagliati (IZ0JNY), difetto
+
+IC8TEM: «COMMIT DA IZ0JNY: APRI SESSIONE», con le foto di IZ0JNY: in Impostazioni la scheda «Frequencies» si legge «requencie» (prima e ultima lettera tagliate). IZ0JNY: «requencie leggo [...] Frequencies dovrebbe essere».
+- Dove: stile delle schede in `widgets/SettingsDialogLayout.cpp` (riga ~528, `QTabBar::tab` con `padding: 3px 11px` e `border-radius: 11px`) e `setUsesScrollButtons (true)` (~501). Probabile: larghezza della scheda calcolata con un carattere diverso da quello disegnato (scheda scelta, scala di Windows al 125-150%), oppure taglio dei bordi arrotondati.
+- Controllare tutte le schede, in inglese e italiano, con la scala di Windows al 100, 125 e 150%, e le altre finestre con lo stesso stile.
+
+## Voce 428 (15/12): richieste di IZ0JNY (rotori, amplificatore, wattmetro e antenne in una finestra; TCI come in JTDX)
+
+IC8TEM: «COMMIT DA IZ0JNY: APRI SESSIONE», con la foto della chat di IZ0JNY col suo Claude (titolo «Unificare rotori, ampli, wattmetro e antenne in una finestra»).
+- Dalla foto: IZ0JNY usa un SDR Expert Electronics (ExpertSDR) in TCI, porta 30001, PTT via CAT; il suo Claude ha allineato NBMODES a JTDX (indirizzo TCI e audio in ricezione da TCI) e gli chiede di premere DIGI per vedere se decodifica.
+- Richiesta probabile: una finestra unica per rotori, amplificatore, wattmetro e commutatore d'antenna. Da confermare con IZ0JNY (cosa usa: modelli, collegamenti, programmi come PstRotator).
+- Da controllare: se in TCI l'audio RX e il PTT funzionano di serie come in JTDX; eventuale importazione delle impostazioni CAT/TCI da JTDX. Collegate le voci 380 e 381 (TCI).
+- **Analisi del 15/12 (sola lettura, ramo `claude/v428-iz0jny-2d74a4`)**:
+  - Audio TCI: NBMODES ha due caselle, «audio TCI» in RX (`TCIAudio`) e in TX (`TCIAudioTX`), spente di serie; JTDX ne ha una sola per entrambe. Con TCI scelto l'audio non passa da TCI da solo: le caselle vanno spuntate, come in JTDX.
+  - PTT via CAT con TCI: funziona (`TransceiverFactory` passa il PTT CAT a `TCITransceiver`, comando `trx`). Se l'indirizzo TCI è vuoto, all'avvio la radio torna «None» e il PTT CAT diventa VOX (`Configuration.cpp`, `read_settings`).
+  - Importazione da JTDX (voce 122): porta radio (`TCI Client RX1` diventa `TCI-client1`), indirizzo `CATTCIPort`, PTT e `TCIAudio`. **Difetto**: non porta `TCIAudioTX`. Chi ha già usato NBMODES ha `TCIAudioTX` nel .ini (si scrive a ogni salvataggio): dopo l'importazione l'audio RX arriva da TCI ma quello TX resta sulla scheda audio, e in TX la radio non modula. Correzione proposta: in `widgets/NbmJtdxFullImport.hpp` il `TCIAudio` di JTDX va su `TCIAudio` e anche su `TCIAudioTX`, con un test in `test_nbm_jtdx_full_import.cpp`. Non tocca `TCITransceiver.cpp` (voci 380 e 381).
+  - Finestra unica: bozzetto `docs/bozzetti/voce-428-stazione.html` (finestra «Stazione» con rotore, wattmetro dalla radio, amplificatore con `ampctld`, antenne; fase 1 con quello che c'è, fase 2 dopo i modelli di IZ0JNY; niente timer né connessioni a finestra chiusa). **Bozzetto APPROVATO il 16/12** («Approvato»); codice dopo il «procedi».
+- **Fatto il 16/12** (dopo «Procedi» e il via della sessione generale), due commit:
+  - correzione dell'importazione: `TCIAudio` di JTDX va su `TCIAudio` e `TCIAudioTX`, prova `tciAudioGoesToRxAndTx`;
+  - finestra «Stazione», fase 1: rotore (posizione, Gira, Stop, Al DX, Percorso lungo) e wattmetro dalla radio (Potenza, ROS, ALC solo in TX), in ☰ › Strumenti; logica in `widgets/NbmStationLogic.hpp`, prova `test_nbm_station_window`. A finestra chiusa niente timer. Rotore: nuovo comando Stop (rotctld `S`, PstRotator `<STOP>`), errore nel registro solo quando cambia; la finestrella del rotore chiede anche il protocollo (PstRotator UDP o rotctld TCP).
+  - **Antenna della radio via CAT rimandata alla fase 2**: il trasporto CAT di NBMODES oggi non ha un comando per cambiare antenna. Restano per la fase 2 anche amplificatore e commutatore esterno.
+- Nessun percorso del PC del tester nei documenti pubblici.
+
+## Voce 427 (15/12): macro dei messaggi Tx1-Tx7 come in MSHV
+
+IC8TEM: «HO BISOGNO DI QUESTO TIPO DI MACRO, COME DA MSHV», con la foto della scheda «Macros» di MSHV.
+- Due serie di sette messaggi modificabili: una per JTMS, FSK441, ISCAT e JT6M, l'altra per MSK144, FT, Q65 e JT65, con «SET DEFAULT MACROS» per tornare a quelle di serie.
+- Segnaposto: %M mio nominativo, %T suo nominativo, %R rapporto (RST o RSQ), %G4 e %G6 locatore a 4 o 6 caratteri, %QRG frequenza casuale, %N numero progressivo, %O e %H mio e suo suffisso, %SO e %SH con il numero di separazione.
+- Opzioni: per JTMS/FSK/ISCAT/JT6M rapporto, locatore oppure RSQ con numero progressivo; per MSK/FT/Q65 il tipo di attività (Standard, Field Day ARRL, Roundup, Multi-Two); macro per Regione 1, 2 o 3; unità di distanza.
+- Oggi NBMODES ha solo le «macro» di WSJT-X (frasi libere in Impostazioni, `Configuration.cpp` `macros_`), non i modelli Tx1-Tx7: i messaggi li compone il programma. Le macro di serie devono dare esattamente i messaggi di oggi, così chi non le tocca non vede differenze. Attenzione a Multi Answer e Auto Seq, che riconoscono i messaggi dal loro tipo.
+
+## Voce 426 (15/12): spettro troppo largo sui monitor 4:3 e regolazioni dello spettro come JTDX (IK3JLT)
+
+IC8TEM: «APRI NUOVA SESSIONE», con il messaggio di IK3JLT (arrivato tramite IK3BNO): «utilizzo dei monitor 4/3 ma nella configurazione dello spettro non si riesce a stringerlo in larghezza meno della larghezza dello schermo e mancano anche le regolazioni che si trovano normalmente negli altri JTDX sempre per lo spettro [...] sono state omesse o bisogna cercarle in altre schermate?».
+- La finestra dello spettro (Wide Graph) non si stringe sotto la larghezza dello schermo: trovare il minimo che lo impedisce, in ogni vista.
+- Regolazioni dello spettro di JTDX: elenco di quelle che mancano o sono altrove in NBMODES; rispondere a IK3JLT dove trovarle e aggiungere quelle mancanti dove serve.
+- IK3JLT da aggiungere ai tester (voce 417).
+
+## Voci 418-425 (13-14/12): richieste date nella sessione «Recupero log ADIF dal verboso», RINUMERATE
+
+Quella sessione le aveva chiamate 406-420, numeri già usati qui. I numeri li assegna solo la sessione generale. Testo completo, cause e file sul ramo `claude/recupero-adif-verboso-50d5b8` (docs/COMMIT-MANCANTI.md e REQUISITI, mai uniti), insieme a `tools/recupera-qso.mjs` e al bozzetto `docs/bozzetti/voce-424-425-comandi-vitali.html`. Corrispondenze:
+- loro 406 (Auto Seq fermo in compatta), 407 (potenza che cala), 408 (Log QSO), 409 (recupero QSO all'avvio), 410 (riquadro Comandi), 411 (Blocca Freq TX) = punti 1, 2, 3, 7, 5, 6 della **voce 405** (resta tutto lì, come nell'ordine confermato); loro 412 (Telnet) = **voce 409**.
+- **418** (loro 413): display MS, «Decodifica tutto», «Tempo reale» e «TX: messaggio» nella riga sopra; via il riquadro verde del modo (`widgets/NbmPingDisplay.cpp`).
+- **419** (loro 414), **PRIORITÀ 1, difetto**: «Ricerca» non trova il locatore di circa 270.000 nominativi: `MainWindow::lookup ()` si ferma a 999.999 righe di CALL3.TXT (il file ne ha 1.270.703). Usare l'indice `NbmCall3` o una ricerca binaria.
+- **420** (loro 415), **difetto**: tutte le funzioni devono andare in ogni vista: oltre ad Auto Seq dipendono dalla vista anche solo CQ, sincronismo minimo, primo periodo MSK144, F Tol, T/R, sottomodo, Fast9, **CQ su altra frequenza (`cbCQTx`, `sbCQTxFreq`)**, comandi UDP, Echo. Usare `nbm::wp::selfShown`; tabella funzione per vista. Da fare con il punto 1 della 405, stessa causa.
+- **421** (loro 416): locatore nella lista utenti della chat KST.
+- **422** (loro 417): il sottoprofilo porta anche cluster e chat KST (password nel portachiavi). Insieme alla 398.
+- **423** (loro 418): nei modi MS i QSO persi vanno a log da soli (casella accesa di serie, ALL.TXT degli ultimi 30 giorni).
+- **424** (loro 419), **PRIORITÀ 1**, bozzetto APPROVATO il 14/12: Vol RX, Vol TX e Blocca Freq TX sempre visibili in ogni vista.
+- **425** (loro 420), bozzetto APPROVATO il 14/12: vista JTDX con distanza e azimut del DX (`ui->labAz`), insieme alla 419.
+
+## Voce 417 (14/12): elenco dei nominativi che partecipano allo sviluppo
+
+IC8TEM: «compilare la lista di call che partecipano allo sviluppo. iu5hiu per i test su linux, ik3bno per i commit che farai da mercoledì, iz0btv per la richiesta 413».
+- Un file unico (proposta: `docs/COLLABORATORI.md`) con nominativo, nome solo se già pubblico, ruolo e voci collegate: IU5HIU prove su Linux (voce 147); IK3BNO segnalazioni della voce 405; IZ0BTV richiesta della voce 413; IK5AEQ voce 416; IC8FAX voce 415; IK0CHU (prima di questa voce era solo nel README), PA1HD (fra gli autori di idee, non fra i tester: la voce 404 non è ancora nel programma) e gli altri già citati in `widgets/about.cpp`, README e manuale.
+- IC8TEM (15/12): «VERIFICA TUTTI I CONTRIBUTI PER I RINGRAZIAMENTI»: verifica indipendente in sola lettura (sessione `verifica-ringraziamenti`); le correzioni le applica solo la sessione della 417. Da aggiungere anche IK3JLT (voce 426).
+- Nessun dato privato: niente email, telefono, percorsi del PC. Da qui si aggiornano Informazioni, README e il capitolo «Grazie ai tester» del manuale; mancano ancora IK3BNO, IZ0BTV, IK5AEQ, IK0CHU, PA1HD.
+- **FATTA il 15/12** (ramo `claude/v417-collaboratori-69b86f`, senza compilare): `docs/COLLABORATORI.md` con 22 tester (ruolo e voci; IK3JLT aggiunto il 15/12, voce 426) e il richiamo agli autori; IK0CHU, IK3BNO, IK5AEQ, IZ0BTV, IK3JLT aggiunti in `widgets/about.cpp` (solo la riga dei nominativi, nessuna chiave di traduzione cambiata), README it/en e manuale it/en; IU5HIU con «prove su Linux» in README e manuale; PA1HD fra le idee in `docs/PROVENIENZA.md` (con KK7GWY, VU3EXH, F4NJU, SQ5WBW, JK1VUZ, KF0OZX, WA1HCO, F5VKV) e un grazie nel README, non fra i tester. Va compilata con la prossima versione.
+- **Correzioni della verifica dei ringraziamenti (15/12)**: VU3EXH anche per la voce 185 (BMASK); IZ8DSX col suo ruolo vero (registro con l'IC-9700 in split); nel README it/en una riga «Idee per singole voci» con gli autori di idee già nel programma (VU3EXH, F4NJU, SQ5WBW, KF0OZX, WA1HCO, KK7GWY, JK1VUZ solo manuale) e PA1HD «in arrivo»; quote Copernicus GLO-30 e profili GFS/Open-Meteo letti da LIVETROPOVHF in PROVENIENZA (tabella 4) e nel README, con gli avvisi di attribuzione; DXCAL di KK7DS fra i servizi in rete di PROVENIENZA e del README.
+- **Deciso da IC8TEM (15/12)**: «LORO NON HANNO COLLABORATO CON ME, DK5EW INVECE SI». Fra i tester va solo chi ha collaborato direttamente con IC8TEM: DK5EW resta, SM7FWZ e F2CT (richieste ad altri programmi su gruppi pubblici) restano fuori.
+- **Da fare dopo**: (1) alla prossima versione, in Informazioni la stessa riga «Idee per singole voci», DXCAL fra i servizi e i due avvisi Copernicus e Open-Meteo, con le traduzioni in `wsjtx_it.ts`; prima riscontrare l'avviso Copernicus col PDF della licenza COPDEM-30, perché gli anni cambiano da una fonte all'altra. (2) I 19 manuali tradotti hanno ancora i ringraziamenti del 6/12 (solo IK0NHT, IZ7NLJ, IU2SLB): mancano IK7FPV, IW2DNI e gli altri tester. Va fatto col giro delle traduzioni del manuale. (3) ~~Da far decidere a IC8TEM: DK5EW è fra i tester per una richiesta a LZ2HV (MSHV #5530), mentre SM7FWZ e F2CT, con richieste simili su Moon-Net, sono esclusi.~~ DECISA il 15/12, IC8TEM: «No, lasciali fuori»: SM7FWZ e F2CT restano fuori dai tester, DK5EW resta.
+- **FATTO il 16/12** (IC8TEM: «aggiorna l'elenco dei ringraziamenti»): IZ7AUH (voce 431) e IT9RWB (voce 437) fra i tester in Informazioni, README it/en, manuale it/en e COLLABORATORI (24 nominativi, uguali ovunque); nei 19 manuali tradotti l'elenco del 6/12 sostituito con quello intero (punto 2 qui sopra), solo nominativi e nomi già pubblici, senza testo nuovo da tradurre. Restano il punto 1 (Informazioni) e PA1HD, che entra con la voce 443.
+
+## Voce 416 (15/12): segnalazioni di IK5AEQ (MSHV, MSK144)
+
+IC8TEM: «APRI SESSIONE PER COMMIT DA IK5AEQ», con la foto del messaggio di IK5AEQ.
+- IK5AEQ: «l'impressione è che decodifichi i ping meglio di mshv». Da tenere come conferma, nessun lavoro.
+- **Difetto**: «non funziona la chiamata split, non cambia frequenza, mentre se rispondo a una chiamata split si muove correttamente». Quando chiama lui in split (CQ con frequenza, per esempio «CQ 370») la radio non va sulla frequenza; quando risponde a un CQ split sì. Vedere la QSY dopo il CQ (proposta 7 di FSK441, REQUISITI «QSY dopo il CQ») e la parte MSK144. Serve il suo registro verboso dell'orario della prova.
+- Audio: «sul portatile [...] adesso di nuovo segnale in ingresso basso, e jtdx non funziona. Sul mini pc mshv di nuovo non funziona, mentre jtdx e nbmode a posto». Problemi che cambiano da un programma all'altro sullo stesso PC: probabilmente scheda audio o impostazioni di Windows, non NBMODES. Al massimo un consiglio scritto; da confermare col registro.
+- Secondo messaggio (14/12, 22:17-23:26): «Ma è normale che si abbassi la ricezione così? [...] Lo fa sia sul tuo che su mshv normale»: succede anche con MSHV, quindi è la scheda audio o Windows (miglioramenti audio, AGC del microfono, risparmio energetico USB), non NBMODES. Va spiegato come controllare.
+- «Sto anche provando nbmodes sul pc fisso, ma mi pare che la funzione tx cq non funzioni»: con ogni probabilità è la stessa cosa della chiamata split, cioè CQ su altra frequenza (`cbCQTx`, `sbCQTxFreq`), che oggi si spegne quando la vista ne nasconde i comandi: **voce 420**. Da confermare col suo registro verboso e la vista usata.
+- IK5AEQ da aggiungere ai tester.
+
+## Voce 415 (14/12): vista MSHV che non torna a MSK144 dagli altri modi (IC8FAX), difetto
+
+IC8TEM: «da ic8fax vista mshv non rientra da altri modi verso msk144».
+- Nella vista MSHV, passando da un altro modo (FT8 ecc.) a MSK144 la vista non torna come deve (display MS al posto del waterfall, comandi MS). Codice: `nbmApplyMshvLayout` e il cambio di modo in `widgets/mainwindow_nbmlayout.cpp` (O9: «cambia da solo al cambio di modo»). Serve il registro verboso di IC8FAX e, se possibile, una foto.
+- Difetto della 1.10.0: proposta di farlo subito dopo i difetti della 405, prima della 400.
+
+## Voce 414 (14/12): JTMS e ISCAT, nominativi riconosciuti dalle reti neurali invece che dal paese
+
+IC8TEM: «jtms iscat serve togliere il riconoscimento del paese, ed affidare alle reti neurali il riconoscimento dei call. magari ci aiutiamo pure se abbiamo inserito un call nel quadrato di chiamata».
+- In JTMS e ISCAT oggi un nominativo si accetta anche guardando il prefisso del paese (cty.dat): da togliere in questi due modi.
+- Al suo posto la rete neurale (voci N1/N2, ancora da fare) e un aiuto forte dal nominativo scritto nel campo DX Call: se il testo ricevuto gli somiglia, vale di più.
+- Prima uno studio: cosa fa oggi il codice, quante righe false o perse con e senza il paese su registrazioni vere, quanto costa la rete su PC a 2 core. Nessun cambiamento di serie senza misure.
+
+## Voce 413 (14/12): accendere e spegnere la radio dal programma, come JTDX (IZ0BTV), da mercoledì 16/12
+
+IC8TEM: «iz0btv chiede Costantino ma può accendere/spegnere la radio da remoto come jtdx?».
+- Oggi no: `rig__power` e `rig__power_off` ci sono solo nel codice TCI e nessuna casella delle Impostazioni li accende; con Hamlib non si chiama `rig_set_powerstat`.
+- Proposta: due caselle in Impostazioni › Radio, spente di serie (accendi all'avvio, spegni alla chiusura). Mai spegnere in TX, dopo un errore del CAT o se un altro programma usa la radio.
+- Da vedere motore per motore (Hamlib, CAT nativo, Icom LAN, TCI, OmniRig). Prove solo con radio finte; quella vera la prova chi ce l'ha.
+- IZ0BTV da aggiungere ai tester in `widgets/about.cpp` e nel README.
+
+## Voce 412 (14/12): fumetti per ogni voce dei menu e delle tendine, da mercoledì 16/12
+
+IC8TEM: «permetti la formazione di fumetti per ogni selezione del menu a tendina».
+- Fumetto di 1-2 righe su ogni voce di menu, sottomenu, tasto destro e tendina; mai la sola ripetizione del nome. Voce grigia: il motivo.
+- Oggi li mostrano solo pochi sottomenu (`setToolTipsVisible`). Un solo punto che li accende ovunque; a capo con `widgets/NbmToolTipWrap.*`.
+- Inventario e testi pronti il 14/12 in `memoria/voce-412-fumetti-menu.md` e `.tsv`; 28 testi da verificare nel codice.
+- I testi seguono i nomi decisi dalle voci 400 e 410. Posto nella fila confermato da IC8TEM: dopo la 407 e prima della 411.
+
+## Voce 411 (14/12): ottimizzazione di RAM, CPU e GPU prima della compilazione finale
+
+IC8TEM: «prima della compilazione finale, quando tutti i commit hanno completato e consegnato pezzi di codice, serve una nuova ottimizzazione di ram, cpu e gpu».
+- Si parte solo quando tutte le voci della versione sono unite in stage1100. Niente funzioni nuove durante questo lavoro.
+- Primo passo: misure della 1.10.0 e del codice nuovo nelle stesse condizioni (FT8, FT4, MSK144, FSK441, Q65; tutte le viste; corsa lunga; PC a 2 core e 4 GB simulato), per vedere cosa costano in più le voci nuove.
+- RAM e CPU: riprendere i punti rimasti della voce 397 (C5-C10, D2, D4, D5, D6) e `memoria/studio-cpu-ram-12dic.md`; timer e ridisegni aggiunti dalle voci 405-410; il giro ogni 500 ms della vista JTDX.
+- GPU: misurare prima quanto è usata davvero (cascata, spettri, mappe, ridisegni) e ridurre quello che si ridisegna senza motivo. Oggi la usa solo il waterfall, quando la sonda `widgets/NbmGpu.cpp` la trova adatta. Non spostare calcoli sulla scheda grafica: i PC vecchi con Windows 7 spesso non ne hanno una adatta. Eventuali proposte diverse solo con misure e il sì di IC8TEM.
+- Le decodifiche devono restare identiche, confrontate riga per riga. Un commit per intervento, con la misura prima e dopo. Revisione avversaria.
+- Sessione adatta: `studio-cpu-ram`, che ha già fatto lo studio del 12/12.
 
 ## Voce 410 (14/12): riordino di profondità, NB2, ZAP e filtri in tutte le viste, da mercoledì 16/12
 
 IC8TEM: «riorganizza la filtrazione: mantieni le opzioni attuali ma riorganizzi per tutte le gui la visualizzazione delle questioni di normal deep, nb2, zap etc..».
 - Nessuna opzione tolta o cambiata: stesso effetto, stessi valori di serie, stesse chiavi salvate. Cambia solo la disposizione.
 - Prima l'inventario vista per vista, poi una proposta con tre gruppi distinti: decodifica, pulizia del segnale, righe da mostrare. Bozzetto da approvare prima del codice.
+- **IC8TEM (14/12): «dalla sessione voce 410 deve quindi derivare la materia del riordino dei menu».** Inventario, gruppi e nomi della 410 si decidono per primi e valgono anche nei menu (voci 408 e 400). Il codice della 410 resta al suo posto nella fila.
 - Raccordo con 399 (Bypass), 400 e 408 (menu), 406 e 407 (griglie). Posto nella fila confermato da IC8TEM: dopo la 399 e prima della 406.
 - **14/12, inventario, bozzetto e menu APPROVATI da IC8TEM («Sì, va bene»)**: `docs/bozzetti/Filtri-410-inventario.md` e `Filtri-410-approvato.html/.png`, menu in `NBMODES-build/memoria/voce-410-gruppi-e-menu.md`, ramo `claude/v410-riordino-filtri-e20aff`. Un blocco solo di otto comandi in tutte le viste, il resto in un pannello «Altro…».
 - **Difetto trovato, da correggere con la 405**: CQ/73 smette di filtrare in vista compatta (`nbm::shown (ui->cbCQonly)`, `mainwindow.cpp` 4540, 11089, 20750, 20761, 20767), stessa causa di Auto Seq.
@@ -36,11 +246,22 @@ IC8TEM: «visione telnet del dxcluster, visione testuale dello scambio dati con 
 - airplanes.live e OpenSky: richieste ed esiti, tabella di controllo con un aereo per riga (le risposte sono JSON annidato), testo grezzo in una scheda a parte.
 - Password, client secret e token mai a schermo né nel registro. Nessuna richiesta in più ai servizi. Finestre in file nuovi, così non intralcia la fila 405-407.
 - Copernicus: solo risposte alle domande di IC8TEM nella sessione; niente codice finché non decide qualcosa.
+- **Bozzetti approvati da IC8TEM il 14/12: «Sì, procedi dal 16».** Codice da mercoledì 16/12. Dettagli:
+  - Telnet cluster: ultime 1000 righe, storia dei comandi con le frecce, righe inviate con `>`, Ferma scorrimento, Copia, Pulisci; si apre da Accessori › Chat e Cluster e da un pulsante nella finestra DX cluster. Doppio clic su uno spot: solo QSY e nominativo, **mai la TX** (nella tabella invece la accende). Un `set/password` va nascosto anche nel registro, dove oggi i comandi sono in chiaro.
+  - Dati aerei: una finestra sola per i due servizi, elenco degli scambi (ora, servizio, esito, tempo, byte, limite) e schede Tabella di controllo, Testo grezzo, Richiesta. Ultimi 100 scambi, testo grezzo solo dell'ultimo e fino a 256 KB, al massimo 500 aerei. Se è vuota dice perché.
+  - **Terza fonte aerei (IC8TEM, 14/12: «studiare anche queste fonti ed inserire questo file in nbmodes per il calcolo aerei»)**: il server ADS-B di VHF e Superiori, dal file personale `.feed` (formato VRS, Virtual Radar Server). Proposta da confermare:
+    - Pulsante «Importa file .feed…» nelle opzioni Airscatter: si leggono indirizzo, utente, password e `UseGeoAlt`. Password solo nel portachiavi di Windows. Il file e i suoi dati **mai** nel programma distribuito, nel repository, nei registri o nelle prove: sono personali.
+    - Ordine (IC8TEM, 14/12: «No, di riserva»): airplanes.live per prima; se non risponde, VHF e Superiori se importato, poi OpenSky. Stesso giro di 30 s, una sola fonte per volta, stessa finestra Dati aerei.
+    - Lettura di `AircraftList.json`: Icao, Call, Type, Lat, Long, Alt (piedi, pressione standard) oppure GAlt con `UseGeoAlt`, Spd (nodi), Trak, Gnd, PosTime (età del dato). Elenco completo a ogni giro, senza `ldv` (con `ldv` arrivano solo i campi cambiati), ristretto al percorso con `fNBnd`, `fSBnd`, `fWBnd`, `fEBnd` se il server li accetta.
+    - Verificato senza credenziali: il server chiede l'accesso Basic su HTTP e sulla stessa porta non parla HTTPS, quindi la password viaggia leggibile. Avviso nella finestra di importazione; nessun reindirizzamento seguito con le credenziali.
+    - Non verificato: risposta vera del server, condizioni d'uso con programmi diversi da AirScout, frequenza ammessa.
+  - Da decidere a parte, non ancora approvati: scartare le posizioni vecchie (oggi l'età non si legge) e tornare da OpenSky ad airplanes.live senza riavviare.
 
 ## Voce 408 (14/12): albero dei menu e delle Impostazioni su Excel, sola lettura
 
 IC8TEM: «albero su excel con le voci del menu attuali. se ci sono voci presenti solo in una gui lo segnali nel excel. permetterai all'utente di ricostruire l'albero più corretto delle impostazioni».
 - File in `NBMODES-build/albero-menu/`: menu e Impostazioni di oggi, voci presenti in una sola vista segnalate, foglio «Albero nuovo» da compilare, anteprima e controlli.
+- **Pronto il 14/12**: `Albero-menu-NBMODES-1.10.0.xlsx` (29 comandi in una sola vista; 66 righe legate alla 410; fumetti della 412). Da compilare da IC8TEM.
 - L'albero approvato va in `memoria/voce-408-albero-nuovo.md` e guida la voce 400: prima di far partire la 400 controllare se IC8TEM l'ha compilato.
 
 ## Voce 407 (14/12): griglia a percentuali per le altre viste, per ora solo proposte
@@ -48,7 +269,7 @@ IC8TEM: «albero su excel con le voci del menu attuali. se ci sono voci presenti
 IC8TEM: «la gui a percentuali potrebbe interessare anche le altre sistemazioni di GUI, per cui puoi aprire una nuova sessione e proporre le modifiche».
 - Viste normale, compatta, JTDX e classica: tabella con problema, proposta, guadagno e fatica; IC8TEM sceglie da quale cominciare. Nessun codice prima della scelta.
 - Una sola funzione comune (quote, minimi, ordine di cosa cede), la stessa della voce 406. La vista MSHV fa da prova.
-- Ordine confermato da IC8TEM il 14/12 (in testa a questo file): 405, 400, 402, 399, 406, 407. Toccano tutte `mainwindow_nbmlayout.cpp`: una sessione alla volta.
+- Ordine confermato da IC8TEM il 14/12 (in testa a questo file): 405, 400, 402, 399, 410, 406, 407, 412, 411. Toccano tutte `mainwindow_nbmlayout.cpp`: una sessione alla volta.
 - Da ordinare con le voci 399, 400, 402 e 405, che toccano le stesse parti.
 - Nelle altre viste le linee di divisione restano trascinabili (proposta della sessione 407; serve a IK3BNO e IK0NHT).
 - Riferito dalla sessione 407 (14/12): IC8TEM ha scelto di cominciare dalla vista **normale**. Due commit: prima barre e colonna Stato (con foto), poi la scheda dei comandi.
@@ -91,7 +312,10 @@ IC8TEM: «Sì, segna la 404». Idee dall'analisi dei sorgenti WSJT-X di PA1HD (Q
 - PA1HD nei ringraziamenti (Informazioni e README). Da non portare: il clic singolo che accende la TX.
 - Scheda con file, righe e prove: `analisi-pa1hd-qo100.md`, nelle note condivise delle sessioni.
 
-## Voce 403 (13/12): rotore sui punti HOT A/B nei modi meteor scatter, da mercoledì 16/12
+## Voce 403 (13/12): rotore sui punti HOT A/B nei modi meteor scatter, FATTA il 16/12
+
+Fatta sul ramo `claude/v403-rotore-hot-dcb239`: decisioni e fonti in docs/REQUISITI-IC8TEM.md, voce 403. Testo originale:
+
 
 IC8TEM: «in msk144 fsk441 jt6m jtms iscat quando si manda a ya-rot (o altri programmi per rotore), con un tickbox permettere all'utente di inviare al rotore non il puntamento dell'antenna giusto, ma calcolare un puntamento di antenna pari a HOTA o HOTB».
 - Casella spenta di serie, solo in MSK144, FSK441, JT6M, JTMS e ISCAT. Scelta A, B o la migliore.
@@ -111,6 +335,7 @@ IC8TEM: «voce 402: serve inserire i menu per fox-hound e super-fox + super+houn
 - Fox e SuperFox: avviso prima di attivarli (modo da DXpedition, frequenze fuori dalle FT8 normali; per il SuperFox controllare la chiave OTP se prevista).
 - La posizione nel menu va decisa con la voce 400 (nuova posizione dei menu): farla dopo quella, o nello stesso elenco.
 - Prove: le cinque scelte da menu, da H e da Impostazioni, in tutte le viste; riavvio; cambio di modo e di banda; Multi Answer e Caccia W&P+ accese.
+- **FATTA il 16/12** nel ramo `claude/v402-menu-fox-hound-a76887` (`widgets/NbmDxped.hpp`, `widgets/mainwindow_dxped.cpp`, `test_nbm_dxped`). Resta: prova in aria; in vista JTDX a 1024x768 la scheda del Fox è stretta (titolo e «Consenti duplicati» tagliati, «Invia messaggio» sfiora «Testo libero»), com’era anche scegliendo Fox dalle Impostazioni.
 
 ## Voce 401 (13/12): ascolto a banda larga, pulsante «Porta RX2 su questi canali» (TCI), per mercoledì 16/12 (dopo la 1.10.0)
 
@@ -127,13 +352,48 @@ IC8TEM: «commit per mercoledì 16dic: riformulare posizione dei menu, nella nuo
 - L'immagine arriva nella sessione «Voce 400»; l'elenco degli spostamenti va in `memoria/voce-400-posizione-menu.md`.
 - **Elenco e disposizione CONFERMATI il 13/12** («Sì, va bene»; «tutte le viste, unico menu»): pulsante ≡ con lo stesso menu in tutte le viste, niente barra nella vista normale, le 8 voci in cima raccolte in «Automatismi».
 - Nessuna voce persa o doppia, scorciatoie conservate, percorsi «Menu › voce» aggiornati nei fumetti e nel manuale.
+- **FATTA il 16/12** (ramo `claude/v400-posizione-menu-280c67`), da provare: menu ☰ nelle quattro viste, Alt+lettera, Ctrl+Maiusc+M.
+- Resta da fare, manuale it/en (e HTML/PDF rigenerati): «barra dei menu» → «☰ Menu» in alto; sezione «Operativi» → sottomenu «Automatismi»; percorsi «☰ › Multi Answer», «☰ › Caccia W&P+», «☰ › Risposta ai CQ (CQ:)» → «☰ › Automatismi › …»; Ctrl+Maiusc+M non più solo nella vista compatta. Righe di `manuale-it.md`: 120, 142, 158, 262, 418, 669, 693, 840, 970, 972, 986, 1033, 1042, 1166, 1529, 2173-2183, 2393, 2394, 4260 (le stesse cose in `manuale-en.md`). Alle righe 142, 693 e 1033 si cita anche il pulsante «▾», già tolto il 13/12.
+- Resta da fare, altre lingue (37 file `.ts`): le frasi cambiate o nuove («Automation», «☰ Menu», i due fumetti di Multi Answer, «Choose it in ☰ › Automation › …», «Lists: … (☰ › Automation) …», il fumetto della vista compatta) per ora escono in inglese.
+- Deciso da IC8TEM (16/12): le voci di «Automatismi» restano anche in Accessori › FT8/FT4 e Finestre, come prima (voci doppie volute).
 
 ## Voce 399 (13/12): pulsante «Bypass» dei filtri in tutte le viste, per mercoledì 16/12 (dopo la 1.10.0)
 
 IC8TEM: «commit per mercoledì 16dic: bottone bypass per i filtri in tutte le versioni della gui».
 - Oggi il pulsante «Bypass» c'è solo nella vista JTDX; nella vista normale c'è la casella «BP» in fondo alla scheda.
 - Da fare: pulsante a due stati sempre visibile in normale, compatta, MSHV e JTDX, con un solo stato (`cbBypass`).
+- **FATTA il 16/12** (ramo `claude/v399-bypass-viste-428617`): pulsante «Bypass» in testata ad Attività di banda (tutte le viste, JTDX coi comandi), Bypass mai acceso insieme a Filtri o CQ/73 (`widgets/NbmBypass.hpp`, prova `test_nbm_bypass`). Da confermare: spegnendo Bypass niente si riaccende; CQ/73 compreso. Da provare in aria.
 - Sessione «Voce 399» aperta il 13/12 e in attesa: parte dal 16/12 quando IC8TEM scrive «procedi».
+## Voce 62 (12/12 sera): segnalazione DX multimodo dall'ascolto a banda larga HF (T3), FATTA il 16/12, per dopo la 1.10.0
+
+IC8TEM: «T3: la segnalazione DX multimodo… questo ci vorrebbe». Ramo `v62-segnalazione-dx` da `stage1100` (6eb90ab21), cartella `NBMODES-build/src-v62`. Non entra nella 1.10.0. Codice solo dopo le risposte di IC8TEM alle 4 domande (sotto).
+
+- **Già nella 1.10.0** (T2, voci 392 e 393): finestra Ascolto a banda larga HF con colonne DXCC e Modo; scheda «DX sentiti» (un rigo per nominativo e banda, «DXCC»/«band» nuovi in viola; `WideWatch::updateHeard`); righe per me rosse e Ricercati arancio; avvisi DXCC nuovo del desktop e Telegram con le regole di Impostazioni › Notifiche (spente di serie, freno 10 minuti) e Ricercati nella barra di stato (`mainwindow_nbmlayout.cpp`, connessione a `WideWatch::spotted`); spot a mano verso cluster/DXSummit col tasto destro; PSK Reporter automatico (spento); server cluster locale porta 7300, UDP e ALL_WIDE (`widgets/NbmWideFeeds.*`).
+- **Manca (proposta):**
+  1. Classificatore unico in funzioni pure (`widgets/NbmDxAlertLogic.hpp`, namespace `nbm::dx`, test `test_nbm_dx_alert`): DXCC nuovo > banda nuova > modo nuovo (DXCC lavorato sulla banda ma non in FT4/FT2; oggi `countryOf` confronta già col modo ma non lo distingue) > spedizione/raro > Ricercato; solo decodifiche sicure (niente «?» né a priori, come oggi).
+  2. Scheda «Segnalazioni DX» nella finestra della banda larga: un rigo per DX con le bande e i modi in cui si sente (es. «20m FT8, 17m FT4»), ultimo ascolto, dB migliore, se fa CQ o è in QSO; ordine per importanza; il rigo scade da solo (es. 15 minuti senza ascolto); al massimo 300 righe, allocata al primo uso.
+  3. Doppio clic: radio sul DX, **cambio di modo** se il DX è in FT4/FT2 e la radio in FT8, DX call; mai TX (oggi `tuneRequested` cambia solo frequenza, audio e DX call).
+  4. Avviso: una volta per DX|banda|modo ogni 10 minuti e al massimo uno ogni 15 s in tutto (come i Ricercati di oggi); suono a scelta con i WAV che ci sono già (`Wanted.wav`, `DXcall.wav`).
+  5. Spot automatici: secondo la risposta di IC8TEM (di serie solo il server cluster locale della voce 393).
+- **Costo su un PC vecchio (Windows 7, 4 GB, 2 core):** la segnalazione in sé meno di 2 MB di RAM (300 righe di tabella e una tabella di circa 2000 DX da 300 byte) e meno dello 0,1% di CPU: con 8 canali FT8 arrivano circa 8 righe al secondo e la ricerca DXCC + log per riga si fa già oggi. Il costo vero è l'ascolto, misurato il 5/12 (REQUISITI, «T3 – misura»): +40-70 MB di RAM, circa 2% dei 2 core logici per canale FT8 o FT4 e 4,4% per canale FT2, tetto di un thread; su un PC vecchio al massimo 8 canali FT8, 8 FT4 o 4 FT2 (FT8+FT4 sullo stesso canale conta 2: 4 canali). Serve un SDR.
+- **Stima:** 4-6 giorni (metà c'è già), più la revisione avversaria.
+- **Domande a IC8TEM (12/12):** cosa conta come DX (DXCC nuovo / banda nuova / modo nuovo / spedizione o raro / Ricercati); dove si mostra (scheda nella finestra della banda larga / anche nella finestra principale / avviso del desktop e Telegram); suono sì o no; spot automatici verso il server cluster locale, cluster pubblico/DXSummit o PSK Reporter.
+- **Risposte di IC8TEM (16/12)**: cosa conta come DX (DXCC nuovo, banda nuova, modo nuovo, spedizione o stazione rara, Ricercati): «si» (tutti); dove si mostra: «solo qua» (solo una scheda nella finestra della banda larga, niente nella finestra principale); suono: «no»; spot automatici: «solo pskrep» (resta solo PSK Reporter come oggi, niente spot automatici verso cluster o DXSummit). Quindi: niente suono e niente spot automatici nuovi (il punto 5 cade); «spedizione o stazione rara» = elenco DXpedition di NBMODES (scritto a mano + calendario DXCAL della voce 235); FT2 non è un modo della finestra principale: il doppio clic su un DX in FT2 porta solo la frequenza.
+- **FATTA il 16/12** (test `test_nbm_dx_alert`, 12 prove): scheda «Segnalazioni DX» nella finestra della banda larga, un rigo per DX con bande e modi («20m FT8, 17m FT4»), ordine DXCC nuovo > banda nuova > modo nuovo > spedizione > Ricercato, a parità nell'ordine del primo ascolto (le righe non saltano); esce dopo 15 minuti senza ascolto o subito dopo il QSO a log; al massimo 300 righe (escono prima i «modo nuovo»); ridisegno al massimo ogni 2 s e solo se si vede. «Modo nuovo» solo per FT8 e FT4 (FT2 e MSK144 non si lavorano dalla finestra principale). DXCC e banda nuovi ora contano tutti i modi. Doppio clic: radio sul DX nel suo modo (FT8↔FT4 con la frequenza del DX), mai in TX, con Abilita TX acceso o in Fox/Hound (lì non si muove e lo dice); FT2: solo la frequenza. Niente suono, niente spot automatici nuovi. Revisione avversaria fatta (nota audio rimessa a 1500 dal cambio di modo, Hound spento da setupFT4, tetto che buttava fuori Ricercati, righe che saltavano: corretti). Non provata in aria né a video con un SDR vero. File: `widgets/NbmDxAlertLogic.hpp` (nuovo, `nbm::dx`), `widgets/NbmWideWatch.*`, `widgets/mainwindow_nbmlayout.cpp` (countryOf, dxpedition, tuneRequested), `widgets/mainwindow.cpp` (acceptQSO → reclassifyDx), `translations/wsjtx_it.ts`. Resta: prova in aria con un SDR vero; con «evidenzia per modo» acceso il viola della banda larga può non coincidere con Attività di banda (lì «DXCC nuovo» segue il modo, qui c'è «modo nuovo»).
+## Voce 44b (12/12 sera): S7 SpyServer e KiwiSDR, sorgenti di rete (per dopo la 1.10.0)
+
+**16/12: SpyServer FATTO** (IC8TEM: «Sì, SpyServer qui»; dettagli in REQUISITI). Da provare con un server vero (livello in int16 senza `dgain=`, server che rifiuta la sintonia). Restano i due modi del KiwiSDR: le sessioni del 12/12 sono state fermate per il budget, ripartono solo su richiesta di IC8TEM.
+
+IC8TEM: «S7: SpyServer e KiwiSDR… questa pure mi interessa». Voce S7 dei requisiti (rtl_tcp e SDRangel già fatti, SpyServer e KiwiSDR «NON ANCORA»). Ramo `v44-spyserver-kiwi` da `stage1100` (6eb90ab21), cartella `src-v44b`. Non entra nella 1.10.0. In stage1100 non c'è codice per nessuno dei due.
+- **Cosa c'è già**: interfaccia `IqBackend` (`Audio/NbmSdrInput.hpp`), registrazione in `iqBackendNames`/`makeIqBackend` (`Audio/NbmSdrInput.cpp`), descrizioni in `nbmSdrDialog` (`widgets/mainwindow_nbmlayout.cpp`), modello `Audio/NbmSdrRtlTcp.cpp` + `Audio/NbmRtlTcp.*` (thread proprio, riconnessione, dati oltre 0,5 s scartati), prova con finto server `tests/unit/common/test_nbm_rtltcp.cpp`. Qt WebSockets è già collegato (`Qt5::WebSockets` in CMakeLists, usato da TCI) e `Qt5WebSockets.dll` + `libssl-4`/`libcrypto-4` sono già nel pacchetto: **nessuna libreria nuova**.
+- **Da fare (un commit per sorgente)**:
+  1. **SpyServer**: `Audio/NbmSpyServer.*` + `Audio/NbmSdrSpyServer.cpp`, motore «spyserver» in File › Sorgente SDR, indirizzo nel campo «File o DLL» (vuoto = 127.0.0.1:5555; opzioni `gain=`, `rate=`, `fmt=int16|uint8`). Protocollo: HELLO (versione 2.0.1700), lettura di DEVICE_INFO (frequenza massima, stadi di decimazione, limiti di sintonia), SETTING per frequenza, formato e decimazione, flusso I/Q; niente flusso FFT. Decimazione scelta dal server più vicina sopra il campionamento voluto. Prova: finto server in `tests/unit/common/test_nbm_spyserver.cpp` (hello, device info, tono, nuova frequenza, server che rifiuta la sintonia, riconnessione).
+  2. **KiwiSDR**: `Audio/NbmKiwiSdr.*` + `Audio/NbmSdrKiwi.cpp`, motore «kiwisdr», indirizzo `host:8073` (opzioni `pwd=`, `mode=iq|usb`, `ritardo=`). WebSocket `ws://host:porta/<ora>/SND` (wss se il server lo chiede), messaggi `SET auth`, `SET mod=… freq=…`, `SET AR OK`, `SET agc`, `SET compression`, keepalive; campioni a 16 bit big-endian a ~12 kHz (12 kHz è già il campionamento del decoder); messaggi del server (troppi utenti, tempo scaduto, password) mostrati come avviso nella riga della sorgente, senza popup. Prova: finto server websocket (QWebSocketServer, già nel pacchetto) in `tests/unit/common/test_nbm_kiwisdr.cpp`.
+  3. **Ritardo di rete** (KiwiSDR via Internet arriva 0,5-1,5 s dopo): niente scarto «oltre 0,5 s» come rtl_tcp; il DT delle decodifiche si corregge con l'ora GPS del Kiwi (modo I/Q) o con `ritardo=` a mano. Avviso se il ritardo supera 2 s (FT8 non decodifica più bene).
+- **Costo su un PC vecchio (Windows 7, 4 GB, 2 core)**: tutto spento di serie e allocato solo quando si sceglie la sorgente. DLL già caricate oggi (0 MB in più). KiwiSDR: rete 48 kbit/s (audio compresso) - 192 kbit/s (audio) - 384 kbit/s (I/Q 12 kHz), CPU sotto l'1% di un core, RAM 1-2 MB. SpyServer: 48 kS/s int16 = 1,5 Mbit/s, 192 kS/s = 6 Mbit/s (3 in uint8), CPU 1-3% di un core (la decimazione verso 12 kHz c'è già), RAM 2-4 MB. Sopra 96 kS/s solo in rete locale.
+- **Rischi**: i server pubblici KiwiSDR hanno 4-8 posti e limiti di tempo (va gestito il rifiuto senza tentativi a raffica: al massimo un tentativo ogni 30 s); SpyServer pubblici spesso bloccano la sintonia fuori da un intervallo; TX mai dal SDR remoto (solo ricezione).
+- **Domande a IC8TEM (12/12 sera)**: (1) solo ricezione con TX dalla propria radio e SDR remoto che segue la frequenza della radio, oppure frequenza separata; (2) KiwiSDR in I/Q o audio USB già demodulato; (3) campionamento di SpyServer (48, 96 o 192 kS/s); (4) solo indirizzi scritti dall'operatore o anche l'elenco dei server pubblici. **Codice solo dopo le risposte.**
+- **Decisione del 12/12 sera: IC8TEM, alla domanda «KiwiSDR in I/Q o audio USB già demodulato?»: «entrambim che vanno nelle loro sessioni, è possibile?» → KiwiSDR in due modi, I/Q a 12 kHz e audio USB compresso, ognuno nella sua sessione (rami `v44-kiwi-iq` e `v44-kiwi-audio` da `v44-spyserver-kiwi`). Le altre tre domande sono rimaste senza risposta: valgono le scelte consigliate (solo ricezione, TX dalla propria radio e SDR remoto che segue la frequenza della radio; SpyServer a 48 kS/s; solo indirizzi scritti dall'operatore, niente elenchi scaricati). Domanda 1, IC8TEM: «spesso parliamo di ricevitori. solo adalm, anan, thetis sono sdr anche in trasmissione» → KiwiSDR e SpyServer solo ricezione, la TX resta sempre alla radio dell'operatore (la trasmissione via SDR riguarda solo ADALM-Pluto, ANAN/Thetis, non questa voce).** I due modi del KiwiSDR stanno in file diversi (`Audio/NbmKiwiIq*` e `Audio/NbmKiwiAudio*`); le righe comuni (registrazione del motore, Sources.cmake, dialogo, traduzioni) si uniscono a mano; chi viene unito per secondo riusa il codice websocket dell'altro.
 
 ## Voce 397 (12/12 sera): CPU e RAM, gruppi C e D dello studio (C1-C4, D1, D3 già nella 1.10.0)
 
@@ -208,7 +468,7 @@ IC8TEM: «iw2dni è utente sunsdr, ed usa protocollo tci: se attiva la sorgente 
   - abb8e242f punti 6 e 2: registro «spenta per la ricezione principale, I/Q acceso per …»; doppio ascolto nei modi non gestiti detto nel registro e nella riga SDR; contatore «S+R n · solo S m» nella riga SDR (testo del popup 7 non cambiato, 19 lingue).
   - 13d163f68 punto 3: Vista › «Display MS, secondo canale» (riapre o crea), posizione salvata alla chiusura e all'uscita.
   - Revisione avversaria (2 agenti), corretti: sottomenu Vista › QSY sparito per un commento messo nella lista di place(); riga rossa «non aperto» che restava dopo aver smesso di usare l'SDR; riga rossa in ogni TX col SunSDR (ora gialla «in trasmissione»); prima misura assurda subito dopo l'apertura; kS/s interi (la griglia non si rifa' ogni 2 s); menu che riapriva il display col doppio ascolto; display del secondo canale alimentato solo se aperto e non col doppio ascolto; avviso del modo non gestito riscritto dopo una configurazione nuova; errori «motore assente»/«48 kHz» anche nel registro. Prova `test_nbm_sdr_status` 10/10.
-  - Rimasti per dopo (c'erano gia'): col doppio ascolto un cambio diretto FT8↔FT4/MSK144 manda il pezzo di periodo del modo vecchio al decoder col modo nuovo; la posizione del display MS principale (NBM/PingDisplayGeometry) e' letta ma mai salvata; messaggi d'errore di ExtIO, Icom, SDRplay e rtl_tcp ancora in italiano.
+  - Rimasti per dopo (c'erano gia'): col doppio ascolto un cambio diretto FT8↔FT4/MSK144 manda il pezzo di periodo del modo vecchio al decoder col modo nuovo; la posizione del display MS principale (NBM/PingDisplayGeometry) e' letta ma mai salvata; messaggi d'errore di ExtIO, Icom, SDRplay e rtl_tcp ancora in italiano (FATTO il 16/12, ramo `v381b-errori-motori` da rel1100 fd9ff586d: i 18 messaggi di ExtIO, Icom D3XX e SDRplay passano da QCoreApplication::translate nel contesto nbm::SdrAudioInput, inglese nel codice e italiano nel .ts; rtl_tcp era gia' tradotto).
   - **Punto 4 NON fatto, resta per dopo**: una cascata del secondo canale o della banda larga e' un widget nuovo (FFT del canale a 12 kHz e disegno di una QImage che scorre) da misurare sui PC vecchi prima di accenderlo, non da fare di notte senza misure; la vista larga QO-100 vuota senza avviso con l'audio TCI o il doppio ascolto (`nbmQo100SdrRx` non guarda `m_tci_audio`) va con lo stesso lavoro. Intanto la riga SDR dice se l'I/Q arriva davvero.
   - Da provare in aria (IW2DNI, SunSDR TCI): riga SDR verde con «arrivano 192,0 kS/s» e centro uguale al DDS del SunSDR; col doppio ascolto in FT8 il contatore S+R/solo S che cresce; Vista › Display MS, secondo canale dopo averlo chiuso. Non toccati: pump(), rebuildForRate, `Audio/NbmTciIq.cpp`, `lib/nbm_iqchan.cpp` (voce 380).
 ## Voce 391 (12/12): numeri diversi per LDPC e superldpc in FT8, FT4, MSK144, poi «motore sensibile» (terzo motore, spento di serie)
@@ -246,7 +506,11 @@ IC8TEM: «per trattare il discorso di tci a 96khz: puoi usare jtskimmer come spu
   - punto 1: `IqChannel::OutRate12`, uscita diretta a 12 kHz per secondo canale e canali larghi (96 coefficienti, una fase col TCI), tabella dello stadio 2 in comune fra i canali. Misure (test_nbm_wide_modes, PC di sviluppo, 20 s di I/Q per canale): 96k 139,7 → 71,9 ms (51%), 192k 168,6 → 105,8 ms (63%); ripiegamento 6150 → 5850 Hz da −60,1 a −78,9 dB; immagine dell'altra banda laterale (500 Hz sotto il dial) da −19,3 a −48,3 dB; banda piatta fino a 4500 Hz (prima −1,5 dB).
   - Revisione avversaria (2 agenti): nessun difetto grave; corretti la frequenza adottata richiesta anche alle connessioni nuove e dopo pacchetti passeggeri, il consiglio «alza il campionamento» a 384000, la banda utile scritta simmetrica, il taglio del blocco al confine di periodo, il passo dello stadio 2 arrotondato con una fase, l'ora d'arrivo mai all'indietro; prova con due canali vivi insieme.
   - Prove: test_nbm_tci_iq 24/24, test_nbm_wide_modes 22/22 (compilati da soli); test_nbm_tci_wide anche a 96000 (vedi i risultati della build).
-- **Dopo la 1.10.0** (non fatti stanotte): punto 3 (canalizzazione in un thread suo a priorità normale, coda corta, spia «canalizzazione lenta» che conti anche il secondo canale), punto 4 (decimazione comune 192→96 prima dei canali), FT8 vero a 96k dal finto server TCI fino al decoder, prova in sola ricezione con la radio vera (IC8TEM).
+- **Fatti il 16/12 i punti 3 e 4** (ramo `claude/v380b-canalizzazione` da rel1100 fd9ff586d; sessione generale: «Se hai lavoro rimasto che non tocca i file occupati, VAI»), niente push:
+  - punto 3: secondo canale, canali larghi e uscita I/Q in un `std::thread` a priorità normale (`sideLoop`); nel thread del motore (col TCI `m_audioThread`, HighPriority, con Modulator e uscita TX) restano anello QO-100, noise blanker e canale principale. Coda corta (mezzo secondo di I/Q, al massimo 1M campioni): con la coda piena si scartano i blocchi più vecchi e diventano silenzio (i tempi del periodo restano giusti); i blocchi della frequenza di campionamento vecchia si buttano, quelli del centro vecchio diventano silenzio. Lucchetti: `chanMutex_` per i canali secondari, `outMutex_` per i campioni pronti, mai `mutex_` nel thread secondario e `chanMutex_` un canale alla volta (due revisioni avversarie: applyDial, anche ogni 250 ms col QO-100, gira nel thread dell'audio TX e aspetta al massimo un canale). Spia ogni 30 s nel registro: «canali secondari lenti» oltre il 70% del tempo reale e campioni scartati;
+  - punto 4: `IqDecimator` (`lib/nbm_iqchan.cpp`), passi a mezza banda da 47 coefficienti per 2^k una volta sola prima dei canali larghi; si accende da 4 canali in su, solo se tutti stanno in ±`usableHalf` (±36,8 kHz dopo 192→96k), fino a 48 kHz, con 2 kHz di margine per salire di un passo. Misure (test_nbm_wide_modes, PC di sviluppo, 10 s di I/Q a 192 kHz): 12 canali 757 → 564 ms (75%), 4 canali 231 → 186 ms (81%); stesso livello del tono (±0,2 dB) anche a due passi da 384k; un segnale a +65 kHz ripiegato sul canale a −31 kHz a −80,5 dB;
+  - prove: test_nbm_wide_modes 24/24 (compilato da solo), test_nbm_tci_wide con le righe 48000, 96000, 96000 col server a 48000 e la prova nuova `wideCommonDecimation` (risultati della build in fondo al messaggio alla sessione generale);
+  - resta: il secondo canale in `widgets/mainwindow_nbmlayout.cpp` (`nbmSecondChannel`, file occupato il 16/12) assegna ancora il blocco intero al periodo; FT8 vero a 96k dal finto server TCI fino al decoder; prova in sola ricezione con la radio vera (IC8TEM).
 - Già fatto, non rifare: salto dei periodi se il decoder dei canali larghi è indietro (`widgets/NbmWideWatch.cpp:417-438`, «periods skipped: too many channels for this PC»).
 - Prove: `test_nbm_tci_wide` anche a 96000 (oggi 48000), `test_nbm_tci_iq`, FT8 vero a 96k dal finto server TCI fino al decoder; misura di CPU per canale prima e dopo. Stima 3-5 giorni, più una prova in sola ricezione con la radio vera (IC8TEM).
 
@@ -770,7 +1034,7 @@ e, dove serve, sul PC vecchio).
 | 50 | ~~NB-smart: noise blanker «smart» stile Linrad SM5BSZ sul percorso SDR (dal tracker Excel 5/12)~~ SCRITTA 9/12 (ramo locale `v50-nbsmart`): classe `nbm::SmartBlanker` sull'I/Q a banda larga prima di ogni canale (fondo = media della potenza fuori dagli impulsi, 50 ms; impulso = tratto sopra il fondo di 14 dB, allargato finche' resta 6 dB sopra + 10 µs per lato; solo tratti fino a 1 ms, quelli piu' lunghi sono segnali e non si toccano; tratto sostituito con interpolazione lineare, non azzerato; ritardo ≤ 1 ms). Spento di serie: casella «Noise blanker › NB-smart» nella finestra File › Sorgente SDR in ricezione (chiavi NBM/Sdr/NbSmart e NbSmartDb, 14 dB), 3 stringhe in 20 lingue; senza chiave vale `NBM_SDR_NBSMART`. Banco `test_nbm_smart_blanker` (I/Q sintetici a 192 kS/s): portante debole SNR pulito -5,0 dB, con 100 impulsi/s -20,8 dB, con NB -5,1 dB (+15,7 dB); con portante forte in banda +16,9 dB (perdita 0,8 dB sul pulito); 400 impulsi/s +15,4 dB; senza impulsi uscita identica bit per bit (48 k, 192 k, 2,048 M); segnale forte manipolato lasciato stare. FT8 vero (210703_133430) in I/Q a 96 kS/s con 100 impulsi/s: 20 decodifiche pulito, 5 con impulsi, 18 con NB, nessuna inventata. **Da calibrare con l'RSP1 vero** | media | `Audio/NbmSmartBlanker.*` (nuovo), `Audio/NbmSdrInput.*`, `widgets/mainwindow_nbmlayout.cpp` `nbmSdrDialog`/`nbmApplySdrConfig`, `tests/unit/common/test_nbm_smart_blanker.cpp` |
 | 51 | IC-7300 IF: uscita IF 12 kHz dell'IC-7300 come sorgente I/Q, versione dedicata (dal tracker Excel 5/12) | media | `Audio/NbmSdrInput.*` (prova con la radio) |
 | 53 | Decoder FT4 di JTDX (OSD4, AGC, scarto false decodifiche) con benchmark contro il FT4 attuale (7/12: «ok compila»). 9/12: FATTA, banco e confronto (ramo `v53-ft4`): attuale 971/1440 vere, 1 falsa, 47 s; JTDX 931, 1 falsa, 129 s: **JTDX non entra** (port nella storia, `f7aa58533`) | lunga | `lib/ft4/`, sorgente JTDX `lib/ft4_decode.f90`, `osd4_174_91.f90`, `agccft4.f90` |
-| 62 | T2/T3: segnalazione DX dall'ascolto a banda larga HF multimodo (FT8, FT4, FT2) — «super sistema di segnalazione DX» (REQUISITI T3 0%, T2 manca la segnalazione) — stima: settimane | lunga | `widgets/NbmWideWatch.*`, `Audio/NbmSdrInput.*`, cluster/PSK Reporter |
+| 62 | T2/T3: segnalazione DX dall'ascolto a banda larga HF multimodo (FT8, FT4, FT2) — «super sistema di segnalazione DX»; 12/12 IC8TEM: «T3: la segnalazione DX multimodo… questo ci vorrebbe» → **in testa** (sezione «Voce 62» all'inizio, ramo `v62-segnalazione-dx`); una parte c'è già (voci 392-393) — stima: 4-6 giorni | lunga | `widgets/NbmWideWatch.*`, `Audio/NbmSdrInput.*`, cluster/PSK Reporter |
 
 Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con 46 blocchi audio su 52, come JTDX: fatta 9/12, ramo v55-blocchi, da collaudare in aria).
 
@@ -1881,6 +2145,7 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
 - **Rischi**: le librerie esterne non vanno incluse se la licenza lo vieta (P3); su Win7 controllare le DLL.
 - **Prova**: finto server come `tests/unit/common/test_nbm_rtltcp.cpp`.
 - **Dimensione**: lunga (una sorgente per commit; SpyServer e KiwiSDR sono le più brevi).
+- **12/12**: SpyServer e KiwiSDR spostati in testa come voce 44b (ramo `v44-spyserver-kiwi`); qui restano S3, S4, S6.
 
 ### 45. L2a (resto) e L2b lingue extra
 - **Fonte**: L2a «manca solo qtbase» (pacchetto MSYS2 da installare a cura di IC8TEM, poi una build). L2b: «il resto del

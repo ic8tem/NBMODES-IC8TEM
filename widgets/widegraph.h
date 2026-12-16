@@ -19,7 +19,9 @@ namespace Ui {
 
 class QSettings;
 class QSlider;
-class QHBoxLayout;
+class QCheckBox;
+class QLabel;
+namespace nbm {class FlowLayout;}
 class Configuration;
 
 class WideGraph : public QDialog
@@ -95,6 +97,8 @@ public slots:
 protected:
   void keyPressEvent (QKeyEvent *e) override;
   void closeEvent (QCloseEvent *) override;
+  void resizeEvent (QResizeEvent *) override;
+  void showEvent (QShowEvent *) override;
 
 private slots:
   void on_waterfallAvgSpinBox_valueChanged(int arg1);
@@ -118,8 +122,13 @@ private slots:
   void on_sbPercent2dPlot_valueChanged(int n);
 
 private:
-  QHBoxLayout * m_nbmPaletteHost {nullptr};
+  nbm::FlowLayout * m_nbmPaletteHost {nullptr};
   QSlider * m_nbmSpeed {nullptr};
+  // IC8TEM-Claude (16/12, voce 426, IK3JLT: «non si riesce a stringerlo»): testata che va a capo e `Scale' come in JTDX
+  void nbmFitHeader (int width);
+  QCheckBox * m_nbmScale {nullptr};
+  bool m_bScale {false};
+  bool m_nbmControlsReady {false};
   QWidget * m_nbmHost {nullptr};
   QWidget * m_nbmHint {nullptr};
   QWidget * m_nbmSub {nullptr};

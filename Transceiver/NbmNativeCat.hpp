@@ -62,6 +62,11 @@ namespace nbm
       // la radio sta trasmettendo? (Icom 1C 00, Kenwood/Elecraft IF;, Yaesu TX;) - non trasmette mai.
       // Una Icom vecchia senza 1C 00 rende false; Kenwood/Yaesu senza risposta: eccezione.
       virtual bool pttOn () = 0;
+      // IC8TEM-Claude (16/12, voce 413, IZ0BTV): accensione e spegnimento via CAT.
+      // powerOn: prima di identify; rende false se la famiglia non sa farlo (Icom: l'indirizzo CI-V
+      // si scopre solo a radio accesa). powerOff: dopo identify; eccezione Error se la radio rifiuta.
+      virtual bool powerOn () {return false;}
+      virtual void powerOff () = 0;
 
       QString model () const {return model_;}
       Family family () const {return family_;}

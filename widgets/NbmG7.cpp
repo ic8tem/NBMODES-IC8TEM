@@ -91,6 +91,13 @@ namespace
     qint64 t1Ms {0};                                    // durata di lettura, modifica e scrittura
     QString t1Why;                                      // perche' la via completa (motivo del -2)
     QString t1IndexWhy;                                 // perche' l'indice si rilegge da capo
+    // IC8TEM-Claude (16/12, voce 419): dimensione e ora del file letto (pre) e di quello appena scritto, prese nel
+    // thread. La correzione sul posto vale solo se l'indice era fatto proprio dal file letto (pre uguale al suo
+    // timbro: niente modifiche a mano o di «Aggiungi» in mezzo); allora l'indice prende il timbro del file scritto
+    qint64 preSize {-2};
+    qint64 preMs {-2};
+    qint64 stampSize {-2};
+    qint64 stampMs {-2};
   };
 
   bool save_call3 (QString const& path, QByteArray const& out)
@@ -222,9 +229,11 @@ namespace
   int apply_learned (QString const& path, QHash<QString, QString> const& learned, FlushResult * r)
   {
     QByteArray data;
+    qint64 preSize {-2}, preMs {-2};   // IC8TEM-Claude (16/12, voce 419)
     {
       QFile in {path};
       if (!in.open (QIODevice::ReadOnly)) return -1;
+      nbm::Call3Index::fileStamp (path, &preSize, &preMs);
       data = in.readAll ();
     }
     {
@@ -255,6 +264,9 @@ namespace
               if (fr.patchable && !fr.gridCounts.isEmpty ()) count_grids (data, fr.gridCounts);
               fr.n = n;
               *r = std::move (fr);
+              r->preSize = preSize;   // IC8TEM-Claude (16/12, voce 419)
+              r->preMs = preMs;
+              nbm::Call3Index::fileStamp (path, &r->stampSize, &r->stampMs);
             }
           return n;
         }
@@ -478,12 +490,84 @@ namespace nbm
     return h;
   }
 
+  // IC8TEM-Claude (16/12, voce 419): QFileInfo nuovo a ogni chiamata, quindi senza dati in cache
+  void Call3Index::fileStamp (QString const& path, qint64 * size, qint64 * mtimeMs)
+  {
+    QFileInfo const fi {path};
+    bool const ok = fi.exists ();
+    if (size) *size = ok ? fi.size () : -1;
+    if (mtimeMs) *mtimeMs = ok ? fi.lastModified ().toMSecsSinceEpoch () : -1;
+  }
+
+  int Call3Index::scan (QString const& path, QString const& call0, QString * grid)
+  {
+    if (grid) grid->clear ();
+    auto const call = call0.trimmed ().toUpper ();
+    auto const want = call.toLatin1 ();
+    if (want.isEmpty ()) return 0;
+    QFile f {path};
+    if (!f.open (QIODevice::ReadOnly)) return 0;
+    QString c, g;
+    // riga in un buffer fisso (nessuna allocazione per riga: 1,27 milioni di righe nel thread della finestra); una riga
+    // piu' lunga del buffer (mai in un CALL3 vero) si legge intera e decide direttamente split_line, come in load
+    char buf[512];
+    for (;;)
+      {
+        qint64 const n = f.readLine (buf, sizeof buf);
+        if (n <= 0) break;
+        if (buf[n - 1] != '\n' && !f.atEnd ())
+          {
+            QByteArray line {buf, int (n)};
+            while (!f.atEnd ())
+              {
+                qint64 const m = f.readLine (buf, sizeof buf);
+                if (m <= 0) break;
+                line.append (buf, int (m));
+                if (buf[m - 1] == '\n') break;
+              }
+            if (!split_line (QString::fromLatin1 (line), c, g) || c != call) continue;
+            if (grid) *grid = g;
+            return g.size ();
+          }
+        // filtro veloce sui byte (niente QString per le righe che non c'entrano): primo campo, spazi tolti, stessa
+        // lunghezza e stesse lettere senza badare a maiuscole e minuscole; la decisione resta a split_line come in load.
+        // Con byte oltre 0x7F (spazi non ASCII, lettere accentate) decide direttamente split_line
+        char const * const comma = static_cast<char const *> (std::memchr (buf, ',', size_t (n)));
+        if (!comma) continue;
+        char const * b = buf;
+        char const * e = comma;
+        bool ascii = true;
+        for (char const * p = buf; p < comma; ++p) if (static_cast<unsigned char> (*p) >= 0x80) {ascii = false; break;}
+        if (ascii)
+          {
+            while (b < e && static_cast<unsigned char> (*b) <= ' ') ++b;
+            while (e > b && static_cast<unsigned char> (e[-1]) <= ' ') --e;
+            if (e - b != want.size () || qstrnicmp (b, want.constData (), uint (want.size ()))) continue;
+          }
+        QByteArray const line {buf, int (n)};
+        if (!split_line (QString::fromLatin1 (line), c, g) || c != call) continue;
+        if (grid) *grid = g;
+        return g.size ();
+      }
+    return 0;
+  }
+
   std::shared_ptr<Call3Index> Call3Index::load (QString const& path)
   {
     auto idx = std::make_shared<Call3Index> ();
+    // IC8TEM-Claude (16/12, voce 419): prima di leggere, cosi' una scrittura durante la lettura si vede come file cambiato
+    fileStamp (path, &idx->stampSize, &idx->stampMs);
     QFile f {path};
-    if (!f.open (QIODevice::ReadOnly)) return idx;
-    idx->entries_.reserve (1100000);
+    if (!f.open (QIODevice::ReadOnly))
+      {
+        // file presente ma non leggibile (antivirus, sostituzione in corso): timbro che non coincide mai, cosi'
+        // «Ricerca» legge il file e l'indice si rilegge al clic dopo, invece di dire «assente» a ogni nominativo
+        if (idx->stampSize >= 0) idx->stampSize = idx->stampMs = -2;
+        return idx;
+      }
+    // IC8TEM-Claude (16/12, voce 419): misura dal file (circa 16 byte a riga nel CALL3.TXT di IC8TEM, 1,27 milioni
+    // di righe): prima 1.100.000 fisso e oltre si raddoppiava il vettore (35 MB per un momento invece di 20)
+    idx->entries_.reserve (std::max<qint64> (1100000, f.size () / 15));
     QHash<QString, int> counts;
     bool pinned = false;
     QString call, grid;
@@ -712,6 +796,23 @@ namespace nbm
     return heard_.value (c);
   }
 
+  bool G7Locator::call3Grid (QString const& call, QString * grid)
+  {
+    if (grid) grid->clear ();
+    if (!index_) return false;
+    qint64 size, ms;
+    Call3Index::fileStamp (path_, &size, &ms);
+    if (size != index_->stampSize || ms != index_->stampMs)
+      {
+        // mentre il thread di flush scrive non si rilegge (arriva la correzione sul posto o la rilettura dopo la
+        // scrittura): una rilettura qui terrebbe aperto il file proprio quando va sostituito
+        if (!writing_) reloadIndex ();
+        return false;
+      }
+    index_->lookup (call.trimmed ().toUpper (), grid);
+    return true;
+  }
+
   void G7Locator::observe (QString const& raw, QString const& rawGrid, QString const& period, int snr, bool lowConfidence)
   {
     if (!index_) return;
@@ -935,18 +1036,23 @@ namespace nbm
             // IC8TEM-Claude T1 (4/12, revisione): si corregge solo se index_ e' gia' il risultato dell'ultimo
             // caricamento (caricamento finito ma segnale finished non ancora arrivato: si ricarica come prima)
             QString t1Index;   // IC8TEM-Claude (4/12, T1 misura): come si e' aggiornato l'indice
+            // IC8TEM-Claude (16/12, voce 419): e solo se l'indice era fatto dal file che il thread ha letto
             if (r.patchable && index_ && !loader_.isRunning () && loader_.future ().isFinished ()
-                && index_ == loader_.result ())
+                && index_ == loader_.result () && index_->stampSize == r.preSize && index_->stampMs == r.preMs)
               {
                 QElapsedTimer t;
                 t.start ();
                 index_->patch (r.changes, r.gridCounts);
+                index_->stampSize = r.stampSize;   // IC8TEM-Claude (16/12, voce 419)
+                index_->stampMs = r.stampMs;
                 t1Index = QString {"indice corretto sul posto in %1 ms"}.arg (t.elapsed ());
               }
             else
               {
                 reloadIndex ();
                 t1Index = "indice riletto da capo (" + (!r.patchable ? (r.t1IndexWhy.isEmpty () ? QString {"via completa"} : r.t1IndexWhy)
+                                                       : index_ && !loader_.isRunning () && index_ == loader_.result ()
+                                                       ? QString {"file cambiato dopo il caricamento dell'indice"}
                                                        : QString {"caricamento dell'indice in corso"}) + ")";
               }
             LOG_INFO ("T1 CALL3: aggiornamento " << (r.t1Fast ? "via veloce" : "via completa") << " in " << r.t1Ms << " ms, "

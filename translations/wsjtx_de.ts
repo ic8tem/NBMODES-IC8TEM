@@ -20536,6 +20536,18 @@ Beispiel: Funkgerät auf 144 MHz, um 10368 MHz anzuzeigen -&gt; Offset -10224 MH
         <source>Read Palette</source>
         <translation>Palette lesen</translation>
     </message>
+    <message>
+        <source>Controls</source>
+        <translation>Bedienfeld</translation>
+    </message>
+    <message>
+        <source>Scale</source>
+        <translation>Skalieren</translation>
+    </message>
+    <message>
+        <source>Scale spectrum by median value.</source>
+        <translation>Spektrum auf den Medianwert skalieren.</translation>
+    </message>
 </context>
 <context>
     <name>WorkedBefore</name>

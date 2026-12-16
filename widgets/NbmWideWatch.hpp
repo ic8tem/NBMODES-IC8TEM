@@ -17,6 +17,7 @@
 #include <QWidget>
 #include <functional>
 #include "widgets/NbmWideModes.hpp"   // IC8TEM-Claude (7/12): wide::DupFilter
+#include "widgets/NbmDxAlertLogic.hpp"  // IC8TEM-Claude (16/12, voce 62 / T3): scheda Segnalazioni DX
 
 class QTableWidget;
 class QLineEdit;
@@ -25,6 +26,8 @@ class QComboBox;
 class QCheckBox;
 class QSpinBox;
 class QPoint;
+class QTabWidget;
+class QTimer;
 
 namespace nbm
 {
@@ -57,7 +60,10 @@ namespace nbm
     // DXCC e "nuovo" per un nominativo (dal logbook della finestra principale)
     // IC8TEM-Claude (4/12, T2): con la banda (dalla frequenza del segnale) e il modo della finestra:
     // newDxcc = DXCC mai lavorato, newBand = DXCC lavorato ma non su questa banda
-    std::function<QString (QString const& call, double rfHz, QString const& mode, QString * band, bool * newDxcc, bool * newBand)> countryOf;
+    // IC8TEM-Claude (16/12, voce 62 / T3): newMode = DXCC lavorato sulla banda ma non in questo modo; newDxcc e newBand
+    // ora contano tutti i modi (prima seguivano «evidenzia per modo»: un DXCC lavorato solo in SSB era «nuovo» in FT8)
+    std::function<QString (QString const& call, double rfHz, QString const& mode, QString * band, bool * newDxcc, bool * newBand,
+                           bool * newMode)> countryOf;
     // IC8TEM-Claude (4/12, T2): la voce "Spot a DXSummit" c'e' solo se l'operatore l'ha abilitata (NBM/DxSummit/Enabled)
     std::function<bool ()> dxSummitEnabled;
     // IC8TEM-Claude (4/12, T2): casella "Segnala a PSK Reporter" (spenta di serie, la salva la finestra principale)
@@ -70,6 +76,12 @@ namespace nbm
     bool alerts () const;
     std::function<QString ()> myCall;
     std::function<bool (QString const& call, QString const& country, QString const& grid)> wanted;
+    // IC8TEM-Claude (16/12, voce 62 / T3): spedizione o stazione rara = elenco DXpedition (a mano + calendario della voce 235),
+    // solo se il nominativo non e' gia' a log su quella banda e in quel modo
+    std::function<bool (QString const& call, QString const& country, QString const& grid, QString const& band,
+                        QString const& mode)> dxpedition;
+    // dopo un QSO a log: la scheda Segnalazioni DX ricontrolla i suoi DX (chi non e' piu' nuovo esce)
+    void reclassifyDx ();
     Q_SIGNAL void alertsChanged (bool on);
     // IC8TEM-Claude (12/12, voce 393, gruppo 2 di JTSkimmer): uscite verso gli altri programmi (UDP, file ALL_WIDE,
     // server cluster); le fa nbm::WideFeeds della finestra principale, qui solo le caselle
@@ -82,11 +94,16 @@ namespace nbm
     // IC8TEM-Claude (4/12, T2): nome, locatore (solo se e' un locatore vero) dal testo del messaggio
     static void callGridOf (QString const& message, QString& call, QString& grid);
     Q_SIGNAL void dialsChanged (QList<double> dialsHz, QString mode);
-    Q_SIGNAL void tuneRequested (double rfHz, int audioHz, QString call);
+    // IC8TEM-Claude (16/12, voce 62 / T3): con il modo del segnale (FT8/FT4/FT2), cosi' la radio cambia anche modo
+    Q_SIGNAL void tuneRequested (double rfHz, int audioHz, QString call, QString mode);
     // T2: spot a mano, sempre con la finestra di conferma; rfHz = dial + audio (la frequenza vera del segnale)
     Q_SIGNAL void spotRequested (double rfHz, QString call, QString grid, QString mode, int db, bool dxSummit);
     Q_SIGNAL void spotted (QString utc, double rfHz, int db, QString message, QString mode);   // rfHz = dial + audio
     Q_SIGNAL void pskReportingChanged (bool on);
+
+  protected:
+    // IC8TEM-Claude (16/12, voce 62 / T3, revisione): righe scadute mentre la finestra era nascosta, ridisegno alla riapertura
+    void showEvent (QShowEvent *) override;
 
   private:
     void decodeNext ();
@@ -97,7 +114,11 @@ namespace nbm
     bool rowInfo (QTableWidget * t, int r, RowInfo& out) const;
     void contextMenu (QTableWidget * t, QPoint const& p);
     void updateHeard (QString const& call, QString const& grid, QString const& band, QString const& country,
-                      bool newDxcc, bool newBand, QString const& utc, double dialHz, int audio, int db, QString const& mode);
+                      bool newDxcc, bool newBand, bool newMode, QString const& utc, double dialHz, int audio, int db, QString const& mode);
+    // IC8TEM-Claude (16/12, voce 62 / T3): scheda Segnalazioni DX, ridisegnata al massimo ogni 2 s e solo se si vede
+    void scheduleDxRefresh ();
+    void refreshDx ();
+    void expireDx ();
     // IC8TEM-Claude (4/12, T2): la dial e il modo del canale si fissano quando il periodo entra in coda; un Apply
     // durante la decodifica cambia dials_ e mode_, ma le decodifiche in corso restano del canale e del modo veri
     struct Job {int index; QString utc; QVector<short> samples; float x[4] {1, 0, 0, 0}; double p {0.5}; double dialHz {0}; QString mode;
@@ -127,6 +148,12 @@ namespace nbm
     QPointer<MshvEngine> engine_;
     QTableWidget * table_;
     QTableWidget * heard_;
+    QTableWidget * dx_ {nullptr};           // voce 62 / T3
+    QTabWidget * tabs_ {nullptr};
+    QTimer * dxExpire_ {nullptr};
+    dx::Board board_;
+    bool dxDirty_ {false};
+    bool dxRefreshQueued_ {false};
     QCheckBox * psk_;
     QCheckBox * alerts_ {nullptr};          // voce 392
     QCheckBox * feedUdp_ {nullptr};         // voce 393

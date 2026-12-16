@@ -4038,6 +4038,7 @@ Il controllo legge soltanto: non cambia impostazioni, non apre porte e non chiud
 | Cosa succede | Dove guardare | Paragrafo |
 |---|---|---|
 | Nessuna decodifica, cascata vuota o nera | scheda Stato, riga Audio; riquadro «Nessun audio in ricezione» | Audio assente |
+| Ricezione che si abbassa da sola, anche con altri programmi | scheda Stato, riga Audio | Ricezione che si abbassa da sola |
 | Poche decodifiche, DT tutti spostati | scritta «NTP» rossa in basso a destra; avviso «⚠ Orologio avanti/indietro…» | Orologio fuori tempo |
 | «Errore di controllo rig», frequenza che non cambia | riquadro rosso, scheda Stato, riga Radio | La radio non risponde (CAT) |
 | «CAT: risposte mancanti» in trasmissione | riquadro rosso | Più programmi sulla stessa radio |
@@ -4076,6 +4077,18 @@ Il controllo legge soltanto: non cambia impostazioni, non apre porte e non chiud
 **Audio perso.** Se a un periodo FT8/FT4 mancano pochi blocchi audio (persi dalla scheda, dall'USB o perché il PC era impegnato) la decodifica parte lo stesso: nel registro dettagliato trovi la riga «Decodifica con … blocchi audio (… mancanti riempiti di silenzio…)» e, nella Vista JTDX, la barra di stato scrive «Audio perso: periodo decodificato lo stesso con … blocchi audio su …». Se l'audio del periodo arriva troppo tardi il periodo salta: nel registro c'è la riga «Periodo perso: …» e il messaggio a video indica le cause: «scheda audio o USB, PC troppo carico, oppure cambio di modo/periodo». Se succede spesso, leggi «PC lento» più sotto.
 
 > **Errore comune.** Abbassare il volume delle cuffie della radio invece del livello USB: su molte radio sono due regolazioni diverse. Il livello che conta per NBMODES è quello dell'uscita USB/DATA (o ACC).
+
+## Ricezione che si abbassa da sola
+
+**Cosa si vede.** Il livello nella scheda Stato, riga Audio, scende dopo qualche minuto o qualche ora (per esempio da «OK» a «basso») senza che tu abbia toccato niente. Se succede anche con un altro programma (MSHV, JTDX, WSJT-X) sullo stesso PC, la causa è Windows o la scheda audio, non NBMODES. Il caso è venuto da IK5AEQ, che lo vedeva sia con NBMODES sia con MSHV.
+
+**Cosa controllare, in ordine:**
+
+1. **Livello di registrazione fisso.** Pannello di controllo › Audio › scheda **Registrazione** › la scheda della radio (spesso «USB Audio CODEC») › **Proprietà** › **Livelli**: un valore fisso (per esempio 50) e l'«Amplificazione microfono», se c'è, a 0 dB.
+2. **Miglioramenti spenti.** Nella stessa finestra, scheda **Miglioramenti** (o **Avanzate**): spegni tutti gli effetti (soppressione del rumore, controllo automatico del guadagno) e togli la spunta a «Consenti alle applicazioni di assumere il controllo esclusivo del dispositivo». Un altro programma (Teams, Skype, Zoom, il browser) non deve poter cambiare il livello da solo.
+3. **Risparmio energetico USB spento.** Gestione dispositivi › **Controller USB (Universal Serial Bus)** › ogni «Hub USB radice» › **Risparmio energia**: togli la spunta a «Consenti al computer di spegnere il dispositivo per risparmiare energia». Poi Opzioni risparmio energia › Modifica impostazioni combinazione › Impostazioni avanzate › **Impostazioni USB** › «Sospensione selettiva USB»: **Disattivata**.
+
+Su due PC diversi (per esempio un portatile e un mini PC) le stesse regolazioni possono dare risultati diversi: vanno fatte su ciascuno. Dopo le modifiche, scollega e ricollega il cavo USB della radio, oppure riavvia il PC.
 
 ## Orologio fuori tempo
 
@@ -4951,6 +4964,6 @@ Tutto il resto è lavoro di **IC8TEM**, scritto con l'aiuto di Claude (Anthropic
 
 **Un grazie speciale** a Pierluigi, IK0NHT; Giuseppe, IK7FPV; IW2DNI; Fabio, IZ7NLJ.
 
-**Grazie ai tester**: Davide, IU2SLB; DK5EW; IW1DQS; IU1TKT; Ivan, IZ0JNY; IU6PPX; IT9FTP; IZ8DSX; Simona, IU5HIU; IQ6TC; IC8FAX; IU8RYQ; IU1DOF.
+**Grazie ai tester**: Davide, IU2SLB; DK5EW; IW1DQS; IU1TKT; Ivan, IZ0JNY; IU6PPX; IT9FTP; IZ8DSX; Simona, IU5HIU (prove su Linux); IQ6TC; IC8FAX; IU8RYQ; IU1DOF; IK0CHU; IK3BNO; IK5AEQ; IZ0BTV; IK3JLT; IZ7AUH; IT9RWB.
 
 E a tutti i radioamatori che provano le versioni di collaudo e mandano i loro registri.

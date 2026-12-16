@@ -5,6 +5,7 @@
 // (sdrplay_api_DeviceT, ..._RxChannelParamsT fino a ctrlParams.agc).
 #include "Audio/NbmSdrInput.hpp"
 
+#include <QCoreApplication>
 #include <QLibrary>
 #include <QStringList>
 #include <cmath>
@@ -63,6 +64,9 @@ namespace nbm
 
       bool open (QVariantMap const& config, QString * error) override
       {
+        // IC8TEM-Claude (16/12, voce 381 seguito, IC8TEM: «fai partire altre sessioni che sono ferme»): messaggi d'errore del
+        // motore in inglese con la traduzione italiana (prima solo italiano anche con l'interfaccia in inglese); si vedono nel
+        // riquadro «Errore della sorgente SDR» (voce 381)
         auto fail = [&] (QString const& e) {
             if (error) *error = e;
             if (apiOpen_) {close_ (); apiOpen_ = false;}
@@ -70,25 +74,25 @@ namespace nbm
             return false;
           };
         if (!loadLibrary ())
-          return fail ("API SDRplay non trovata: installarla da https://www.sdrplay.com/api/ (non e' inclusa in NBMODES)");
-        if (open_ () != sp::Success) return fail ("sdrplay_api_Open: servizio SDRplay non attivo");
+          return fail (QCoreApplication::translate ("nbm::SdrAudioInput", "SDRplay API not found: install it from https://www.sdrplay.com/api/ (it is not included in NBMODES)"));
+        if (open_ () != sp::Success) return fail (QCoreApplication::translate ("nbm::SdrAudioInput", "sdrplay_api_Open: the SDRplay service is not running"));
         apiOpen_ = true;
         float ver = 0;
         apiVersion_ (&ver);
-        if (ver < 3.0f) return fail (QString {"versione API SDRplay %1 troppo vecchia (serve 3.x)"}.arg (ver));
+        if (ver < 3.0f) return fail (QCoreApplication::translate ("nbm::SdrAudioInput", "SDRplay API version %1 is too old (3.x needed)").arg (ver));
         lock_ ();
         sp::DeviceT devs[16] {};
         unsigned int n = 0;
         getDevices_ (devs, &n, 16);
-        if (!n) {unlock_ (); return fail ("nessun RSP collegato");}
+        if (!n) {unlock_ (); return fail (QCoreApplication::translate ("nbm::SdrAudioInput", "no RSP connected"));}
         dev_ = devs[0];
         if (dev_.hwVer == 3) {dev_.tuner = sp::Tuner_A; dev_.rspDuoMode = sp::RspDuoMode_Single_Tuner;}
-        if (select_ (&dev_) != sp::Success) {unlock_ (); return fail ("RSP occupato da un altro programma");}
+        if (select_ (&dev_) != sp::Success) {unlock_ (); return fail (QCoreApplication::translate ("nbm::SdrAudioInput", "RSP busy with another program"));}
         unlock_ ();
         selected_ = true;
         sp::DeviceParamsT * p = nullptr;
         if (getParams_ (dev_.dev, &p) != sp::Success || !p || !p->devParams || !p->rxChannelA)
-          return fail ("sdrplay_api_GetDeviceParams non riuscita");
+          return fail (QCoreApplication::translate ("nbm::SdrAudioInput", "sdrplay_api_GetDeviceParams failed"));
         // campionamento: fs tra 2 e 10 MHz decimato a potenza di 2 fino a circa la frequenza chiesta
         double const want = std::max (62500.0, config.value ("rate", 192000).toDouble ());
         int decim = 1;
@@ -113,7 +117,7 @@ namespace nbm
         rx_ = p->rxChannelA;
         rate_ = out;
         sp::CallbackFnsT cb {&SdrplayBackend::stream, nullptr, &SdrplayBackend::event};
-        if (init_ (dev_.dev, &cb, this) != sp::Success) return fail ("sdrplay_api_Init: flusso non avviato");
+        if (init_ (dev_.dev, &cb, this) != sp::Success) return fail (QCoreApplication::translate ("nbm::SdrAudioInput", "sdrplay_api_Init: stream not started"));
         running_ = true;
         LOG_INFO ("SDRplay: API " << ver << ", RSP hwVer " << int (dev_.hwVer) << " (" << dev_.SerNo << "), fs "
                   << fs << " / " << decim << " = " << out << " S/s, centro " << center_ << " Hz");

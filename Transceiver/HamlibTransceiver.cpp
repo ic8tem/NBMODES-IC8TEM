@@ -452,8 +452,31 @@ HamlibTransceiver::HamlibTransceiver (logger_type * logger,
     }
   if (!m_->is_dummy_)
     {
-      // printf("Hamlib open params: power_on=%d power_off=%d ptt_share=%d\n",(params.poll_interval & rig__power) == rig__power,(params.poll_interval & rig__power_off) == rig__power_off,(params.poll_interval & ptt__share) == ptt__share);
       if (params.poll_interval & do__pwr) { do_pwr_ = true; do_swr_ = true;}
+      // IC8TEM-Claude (16/12, voce 413, IZ0BTV): «Accendi la radio all'avvio», come JTDX: Hamlib accende
+      // da se' in rig_open (con le attese e i byte di risveglio del modello). Configuration mette il bit solo
+      // alla prima apertura del CAT. auto_power_off invece mai: rig_close c'e' anche a ogni riavvio del CAT,
+      // lo spegnimento passa da power_off (solo alla chiusura di NBMODES).
+      if (params.poll_interval & rig__power)
+        {
+          if (rig_get_function_ptr (m_->model_, RIG_FUNCTION_SET_POWERSTAT))
+            {
+              // un rifiuto non deve impedire di aprire il CAT: solo un avviso nel log
+              try
+                {
+                  m_->set_conf ("auto_power_on", "1");
+                  LOG_LOG_LOCATION (this->logger (), info, "voce 413: accensione della radio chiesta all'apertura (Hamlib auto_power_on)");
+                }
+              catch (std::exception const& e)
+                {
+                  LOG_LOG_LOCATION (this->logger (), warning, "voce 413: Hamlib non accetta auto_power_on: " << e.what ());
+                }
+            }
+          else
+            {
+              LOG_LOG_LOCATION (this->logger (), warning, "voce 413: questa radio in Hamlib non sa accendersi via CAT (set_powerstat assente)");
+            }
+        }
 
       switch (rig_get_caps_int (m_->model_, RIG_CAPS_PORT_TYPE))
         {
@@ -907,6 +930,17 @@ void HamlibTransceiver::do_stop ()
           rig_get_mode (m_->rig_.data (), RIG_VFO_CURR, &impl::dummy_mode_, &width);
         }
     }
+  // voce 413: spegnimento armato da power_off (solo alla chiusura di NBMODES), dopo il ritorno in ricezione
+  // fatto da TransceiverBase::shutdown e prima di chiudere la porta
+  if (power_off_armed_ && m_->rig_ && !m_->is_dummy_ && !m_->ptt_only_)
+    {
+      auto const rc = rig_set_powerstat (m_->rig_.data (), RIG_POWER_OFF);
+      if (RIG_OK == rc)
+        CAT_INFO ("voce 413: comando di spegnimento mandato alla radio alla chiusura di NBMODES");
+      else
+        CAT_WARNING ("voce 413: spegnimento via CAT non riuscito: " << rigerror (rc));
+    }
+  power_off_armed_ = false;
   if (m_->rig_)
     {
       rig_close (m_->rig_.data ());
@@ -1245,6 +1279,30 @@ void HamlibTransceiver::set_rf_power (int percent)
   else
     CAT_WARNING ("Potenza RF via CAT non riuscita: " << rigerror (rc));
   query_rf_power ();   // il cursore mostra quello che la radio ha davvero preso
+}
+
+// IC8TEM-Claude (16/12, voce 413, IZ0BTV): «Spegni la radio alla chiusura». Solo radio collegata, in
+// ricezione e con il comando nel modello. Qui si arma soltanto: spegne do_stop (lo stop arriva subito dopo),
+// dopo il ritorno in ricezione e prima di rig_close. Un rifiuto resta nel log e non ferma la chiusura.
+void HamlibTransceiver::power_off ()
+{
+  if (!m_->rig_ || m_->is_dummy_ || m_->ptt_only_ || !state ().online ())
+    {
+      CAT_INFO ("voce 413: spegnimento saltato, radio non collegata");
+      return;
+    }
+  if (state ().ptt ())
+    {
+      CAT_WARNING ("voce 413: spegnimento saltato, la radio e' in trasmissione");
+      return;
+    }
+  if (!rig_get_function_ptr (m_->model_, RIG_FUNCTION_SET_POWERSTAT))
+    {
+      CAT_WARNING ("voce 413: questa radio in Hamlib non sa spegnersi via CAT (set_powerstat assente)");
+      return;
+    }
+  power_off_armed_ = true;
+  CAT_INFO ("voce 413: spegnimento della radio armato, lo fa lo stop");
 }
 
 void HamlibTransceiver::do_poll ()
