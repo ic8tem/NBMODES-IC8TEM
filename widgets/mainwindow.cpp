@@ -13077,39 +13077,28 @@ void MainWindow::lookup()
   QString hisCall {ui->dxCallEntry->text()};
   QString hisgrid0 {ui->dxGridEntry->text()};
   if (!hisCall.size ()) return;
-  QFile f {m_config.writeable_data_dir ().absoluteFilePath ("CALL3.TXT")};
-  if (f.open (QIODevice::ReadOnly | QIODevice::Text))
-    {
-      char c[132];
-      qint64 n=0;
-      for(int i=0; i<999999; i++) {
-        n=f.readLine(c,sizeof(c));
-        if(n <= 0) {
-          if(!hisgrid0.contains(MainWindow::grid_regexp)) {
-            ui->dxGridEntry->clear();
-          }
-          break;
-        }
-        QString t=QString(c);
-        int i1=t.indexOf(",");
-        if(t.left(i1)==hisCall) {
-          QString hisgrid=t.mid(i1+1,6);
-          i1=hisgrid.indexOf(",");
-          if(i1>0) {
-            hisgrid=hisgrid.mid(0,4);
-          } else {
-            hisgrid=hisgrid.mid(0,6).toUpper();
-          }
-          if (hisgrid != hisgrid0
-              && (hisgrid0.isEmpty()
-                  || (hisgrid0.size() == 4 && hisgrid.left(4) == hisgrid0))) {
-            ui->dxGridEntry->setText(hisgrid);
-          }
-          break;
-        }
-      }
-      f.close();
+  // IC8TEM-Claude (16/12, voce 419, IC8TEM: «la ricerca quadrati in msk144 con vista mshv non funziona», «ancora qua non
+  // va»): la lettura di WSJT-X si fermava a 999.999 righe; il CALL3.TXT di IC8TEM ne ha 1.270.993 in ordine alfabetico e
+  // i nominativi dopo OM6KDD (ON, PA, S5, SP, UR, VE, W, YO, YU...) non si trovavano mai, in ogni vista e modo. Ora il
+  // locatore viene dall'indice di CALL3.TXT che il programma ha gia' in memoria (nessuna lettura del file a ogni clic,
+  // nessuna memoria in piu'); se l'indice non e' ancora pronto o il file e' appena cambiato, si legge il file fino in
+  // fondo. Stesse regole di prima: senza file non si tocca niente; nominativo assente = si cancella solo un locatore non
+  // valido; uno di 4 caratteri si completa solo con lo stesso quadrato
+  auto const path = m_config.writeable_data_dir ().absoluteFilePath ("CALL3.TXT");
+  if (!QFile::exists (path)) return;
+  QString hisgrid;
+  if (!(m_nbmG7 && m_nbmG7->call3Grid (hisCall, &hisgrid))) nbm::Call3Index::scan (path, hisCall, &hisgrid);
+  if (hisgrid.isEmpty ()) {
+    if(!hisgrid0.contains(MainWindow::grid_regexp)) {
+      ui->dxGridEntry->clear();
     }
+    return;
+  }
+  if (hisgrid != hisgrid0
+      && (hisgrid0.isEmpty()
+          || (hisgrid0.size() == 4 && hisgrid.left(4) == hisgrid0))) {
+    ui->dxGridEntry->setText(hisgrid);
+  }
 }
 
 
