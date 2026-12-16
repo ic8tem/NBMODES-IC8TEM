@@ -39,6 +39,7 @@ Regole: il nome di persona compare solo se è già pubblico nel README o nella f
 | IK3JLT | — | spettro sui monitor 4:3 | 426 |
 | IZ7AUH | — | il CQ continua dopo la risposta con Auto Seq acceso | 431 |
 | IT9RWB | — | profili interi (CAT, audio e COM) per più radio | 437 |
+| IU1MJS | Maurizio | senza CAT la frequenza si perdeva a ogni riavvio | 448 |
 
 ## Autori di programmi e di idee (dettagli in PROVENIENZA.md)
 
