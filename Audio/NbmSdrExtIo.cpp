@@ -6,6 +6,7 @@
 
 #if defined (Q_OS_WIN)
 #include <QFile>
+#include <QCoreApplication>
 #include <QLibrary>
 #include <cstring>
 #include <QMutex>
@@ -46,6 +47,9 @@ namespace nbm
 
       bool open (QVariantMap const& config, QString * error) override
       {
+        // IC8TEM-Claude (16/12, voce 381 seguito, IC8TEM: «fai partire altre sessioni che sono ferme»): messaggi d'errore del
+        // motore in inglese con la traduzione italiana (prima solo italiano anche con l'interfaccia in inglese); si vedono nel
+        // riquadro «Errore della sorgente SDR» (voce 381)
         auto fail = [&] (QString const& e) {if (error) *error = e; lib_.unload (); return false;};
         // le ExtIO per HDSDR sono quasi tutte a 32 bit: NBMODES (64 bit) non puo' caricarle
         {
@@ -60,13 +64,12 @@ namespace nbm
                   quint16 machine = 0;
                   std::memcpy (&machine, h.constData () + pe + 4, 2);
                   if (machine == 0x14c)
-                    return fail ("questa DLL ExtIO e' a 32 bit e NBMODES e' a 64 bit: non si puo' caricare "
-                                 "(per l'IC-7610 usare \"IC-7610 diretto\"; per le altre e' previsto un ponte a 32 bit)");
+                    return fail (QCoreApplication::translate ("nbm::SdrAudioInput", "this ExtIO DLL is 32-bit and NBMODES is 64-bit: it cannot be loaded (for the IC-7610 choose \"IC-7610 direct\"; a 32-bit bridge is planned for the others)"));
                 }
             }
         }
         lib_.setFileName (config.value ("device").toString ());
-        if (!lib_.load ()) return fail (QString {"DLL ExtIO non caricata: %1"}.arg (lib_.errorString ()));
+        if (!lib_.load ()) return fail (QCoreApplication::translate ("nbm::SdrAudioInput", "ExtIO DLL not loaded: %1").arg (lib_.errorString ()));
         auto sym = [&] (char const * n) {return lib_.resolve (n);};
         initHW_ = reinterpret_cast<InitHW_t> (sym ("InitHW"));
         openHW_ = reinterpret_cast<OpenHW_t> (sym ("OpenHW"));
@@ -79,15 +82,15 @@ namespace nbm
         getHWSR_ = reinterpret_cast<GetHWSR_t> (sym ("GetHWSR"));
         auto const setCallback = reinterpret_cast<SetCallback_t> (sym ("SetCallback"));
         if (!initHW_ || !openHW_ || !(startHW_ || startHW64_) || !stopHW_ || !closeHW_ || !setCallback)
-          return fail ("la DLL non e' una ExtIO completa (InitHW/OpenHW/StartHW/StopHW/CloseHW/SetCallback)");
+          return fail (QCoreApplication::translate ("nbm::SdrAudioInput", "the DLL is not a complete ExtIO (InitHW/OpenHW/StartHW/StopHW/CloseHW/SetCallback)"));
         char hwName[256] {}, hwModel[256] {};
         int type = 0;
-        if (!initHW_ (hwName, hwModel, type)) return fail ("InitHW: dispositivo non trovato");
+        if (!initHW_ (hwName, hwModel, type)) return fail (QCoreApplication::translate ("nbm::SdrAudioInput", "InitHW: device not found"));
         type_ = type;
         if (type_ != 3 && type_ != 5 && type_ != 6 && type_ != 7)
-          return fail (QString {"formato I/Q ExtIO %1 non gestito"}.arg (type_));
+          return fail (QCoreApplication::translate ("nbm::SdrAudioInput", "ExtIO I/Q format %1 not supported").arg (type_));
         setCallback (&ExtIoBackend::callback);
-        if (!openHW_ ()) return fail ("OpenHW: apertura non riuscita");
+        if (!openHW_ ()) return fail (QCoreApplication::translate ("nbm::SdrAudioInput", "OpenHW: opening failed"));
         center_ = config.value ("centerHz").toDouble ();
         g_active = this;
         int const n = startHW64_ ? startHW64_ (int64_t (center_)) : startHW_ (long (center_));
@@ -95,7 +98,7 @@ namespace nbm
           {
             g_active = nullptr;
             closeHW_ ();
-            return fail ("StartHW: flusso non avviato");
+            return fail (QCoreApplication::translate ("nbm::SdrAudioInput", "StartHW: stream not started"));
           }
         blockPairs_ = n;
         rate_ = getHWSR_ ? double (getHWSR_ ()) : config.value ("rate", 192000).toDouble ();
