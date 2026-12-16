@@ -42,6 +42,7 @@ module ft8var_rc9
   ! IC8TEM-Claude (16/12): spento di serie. Sugli 81 WAV del 15/12 (22:48-23:15) confrontati con l'ALL.TXT di
   ! NBMODES ufficiale la rc9 accesa ritrova l'1% in meno (sotto -20 dB 92% -> 87%). Per provarla: NBM_RC9=1.
   logical, save :: rc9_enabled=.false.
+  logical, save :: rc9_env=.false.        ! valore di NBM_RC9 (o di serie) se la GUI non ha scritto nbm_rc9.cfg
 
   real, save :: sbase(NH1)=0.
   logical, save :: lbase=.false.          ! sbase valido per questo periodo
@@ -57,21 +58,36 @@ contains
 
   subroutine rc9_prepare(dd,nfa,nfb,kin,live)
 ! da chiamare fuori dalla regione parallela (o in un omp single), prima di mtd_prepare
+    use prog_args, only: temp_dir
     real, intent(in) :: dd(NMAXRT)
     integer, intent(in) :: nfa,nfb,kin
     logical, intent(in) :: live
-    integer ia,ib,st
+    integer ia,ib,st,lu,ios,mcfg
     character(len=8) :: ev
+    logical ex
 
     if(.not.linit) then
 ! NBM_RC9=1 accende la parte rc9, NBM_RC9=0 la spegne (per i confronti A/B senza ricompilare)
       call get_environment_variable('NBM_RC9',ev,status=st)
-      if(st.eq.0) rc9_enabled=(trim(ev).ne.'0')
+      if(st.eq.0) rc9_env=(trim(ev).ne.'0')
       allocate(cref(NMAXRT),cfilt(NMAXRT))
       call make_filter(NFILTA,LA,filta_lo,filta_hi)
       call make_filter(NFILTB,LB,filtb_lo,filtb_hi)
       call make_filter(NFILTC,LC,filtc_lo,filtc_hi)
       linit=.true.
+    endif
+! IC8TEM-Claude (16/12, IC8TEM: «permettimi di scegliere nelle opzioni di decodifica il motore JTDX spinto»):
+! la voce del menu Decodifica scrive <temp_dir>/nbm_rc9.cfg (1 acceso, 0 spento), riletto a ogni decodifica;
+! se il file non c'e' (decoder da riga di comando) vale NBM_RC9, se no spento
+    rc9_enabled=rc9_env
+    inquire(file=trim(temp_dir)//'/nbm_rc9.cfg',exist=ex)
+    if(ex) then
+      open(newunit=lu,file=trim(temp_dir)//'/nbm_rc9.cfg',status='old',action='read',iostat=ios)
+      if(ios.eq.0) then
+        read(lu,*,iostat=ios) mcfg
+        if(ios.eq.0) rc9_enabled=(mcfg.ne.0)
+        close(lu)
+      endif
     endif
     llive=live
     nkin=max(0,min(kin,NMAXRT))

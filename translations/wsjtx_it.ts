@@ -16736,6 +16736,26 @@ Controlla l&apos;antenna</translation>
         <translation>Motore sensibile (sperimentale)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>JTDX rc9 front end (experimental)</source>
+        <translation>Parte JTDX rc9 (sperimentale)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>FT8 multithread · JTDX 2.2.160-rc9 baseline and carrier removal</source>
+        <translation>FT8 multithread · fondo spettrale e sottrazione portanti di JTDX 2.2.160-rc9</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>WSJT-X b8 in addition (adaptive)</source>
+        <translation>WSJT-X b8 in aggiunta (adattivo)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>FT8 multithread · extra lines from the residual, only if there is time</source>
+        <translation>FT8 multithread · righe in più dal residuo, solo se c&apos;è tempo</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3496"/>
         <source>FT8 multithread/FT4 · retries what the others missed, lines with «?»</source>
         <translation>FT8 multithread/FT4 · riprova ciò che gli altri non hanno decodificato, righe con «?»</translation>
