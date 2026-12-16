@@ -218,6 +218,10 @@ void MainWindow::nbmRxAutoFeed (float db, float peakDb)
       int const clipped = fresh ? counted : 0;
       bool const transmitted = m_nbmRxPeriodTx;
       m_nbmRxPeriodTx = tx;
+      // IC8TEM-Claude (16/12, voce 452, IK3BNO: spia AUDIO «OK» con la scheda audio al fondo scala): la spia misura dopo
+      // il Vol RX, il conto dei campioni saturi viene prima. Con la stessa soglia dell'avviso (40 campioni, solo
+      // ricezione) la spia passa a «ingresso saturo» per due periodi (nbm::spie::clippedRecently)
+      if (!transmitted && !m_diskData && clipped >= nbm::rxclip::Params {}.minClipped) m_nbmRxClipLastMs = now;
       if (m_nbmRxClipOn && !m_diskData && nbm::rxclip::endPeriod (m_nbmRxClip, nbm::rxclip::Params {}, clipped, transmitted, now))
         {
           showStatusMessage (tr ("Sound card input saturated (%1 samples at full scale): lower the USB/AF level of the "

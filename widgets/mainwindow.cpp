@@ -9846,6 +9846,10 @@ void MainWindow::readFromStdout()                             //readFromStdout
           nbmActivityCheckWindow ();   // FT8 Activity: stop automatico a fine orario (se confinata)
           nbmCallArmComplete ();       // voce 90: scatto dell aggancio, cicli del watchdog
           nbmRxHopComplete ();         // voce 202: ascolto a rotazione, cambio di banda dopo la passata finale
+          // IC8TEM-Claude (16/12, voce 452, revisione): il periodo di questa decodifica, per il conteggio delle righe in
+          // nbmDecodeStatsDone. m_dateTimeSeqStart non basta: con il decoder in arretrato (finale FT8 rimandata) e' gia'
+          // passato al periodo dopo e azzererebbe un conteggio vero
+          m_nbmStatDecodedPeriod = m_activeJt9Decode.context.sequenceStart;
           m_activeJt9Decode = {};
           finishDecodeUi ();
           endDecode (DecodeOwner::Jt9);
@@ -13783,6 +13787,10 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
       // IC8TEM-Claude (4/12, JTDX-2): toglie dai Ricercati nominativo/entità/locatore appena loggati,
       // solo se il QSO è davvero nel log (se la scrittura fallisce resta anche il promemoria)
       nbmWantedQsoLogged (call, grid);
+      // IC8TEM-Claude (16/12, voce 452, IC8TEM: «Messaggio nella barra»): col Log automatico il pulsante Log QSO
+      // registra senza finestra e senza segni, e IK3BNO l'ha premuto sette volte (D2UY 8 volte nel log). Ora ogni
+      // registrazione riuscita, automatica o a mano, lo dice nella barra di stato
+      showStatusMessage (tr ("QSO with %1 logged (%2 %3)").arg (call, m_config.bands ()->find (dial_freq), mode));
       // voce 405: la finestra Log aperta mostra subito il QSO
       // IC8TEM-Claude (16/12, voce 447 A1, IC8TEM: «Sì, tutte e sei»): 4 s dopo e non subito. Il log arriva dopo RR73/73,
       // a fine periodo e vicino all'inizio della TX e delle passate tardive, che partono da timer del thread grafico: con
