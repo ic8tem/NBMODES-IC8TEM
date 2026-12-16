@@ -13,6 +13,7 @@
 #include "mainwindow.h"
 #include "NbmWaitPounce.hpp"
 #include "NbmMainMenu.hpp"   // IC8TEM-Claude 16/12, voce 400: un solo menu ☰ in tutte le viste
+#include "NbmDxped.hpp"   // IC8TEM-Claude (16/12, voce 402)
 #include "about.h"   // IC8TEM-Claude 10/12, voce 155: foto della finestra Informazioni (NBM_GRAB_ABOUT)
 #include "ui_mainwindow.h"
 #include "nbm_variant.h"   // IC8TEM-Claude 4/12: NBM_COLLAUDO (niente aggiornamenti, finestra Collaudo)
@@ -686,6 +687,7 @@ struct MainWindow::NbmMockup
   QPointer<QAction> compactAct;
   QPointer<QWidget> compactBar;
   QPointer<QToolButton> compactMenuBtn;
+  int compactTxH {0};   // voce 402: altezza del riquadro TX in compatta (tre righe), col Fox ne serve di piu'
   QPointer<QComboBox> compactBand;
   QPointer<QComboBox> compactMode;
   QPointer<QLabel> compactFreq;
@@ -9342,6 +9344,8 @@ void MainWindow::nbmApplyCompactSide (bool on)
           ui->controls_stack_widget->setMinimumHeight (txH);
           ui->controls_stack_widget->setMaximumHeight (txH + 6);
           v->addWidget (ui->controls_stack_widget);
+          mk.compactTxH = txH;
+          QTimer::singleShot (0, this, [this] {nbmDxpedFitStack ();});
         }
       {
         auto * tg = ui->gridLayout_6;
@@ -11675,6 +11679,21 @@ void MainWindow::nbmPlaceTxRows (bool column)
   if (m_nbmMock && m_nbmMock->qsoCard) m_nbmMock->qsoCard->updateGeometry ();
 }
 
+// IC8TEM-Claude (16/12, voce 402): nella vista compatta il riquadro TX e' alto tre righe; con la coda del Fox i comandi
+// si accavallavano (Coda, In corso, N Slots...)
+void MainWindow::nbmDxpedFitStack ()
+{
+  if (!m_nbmMock || !m_nbmMock->compactView || !m_nbmMock->compactTxH) return;
+  auto * page = ui->tabWidget->widget (1);   // la pagina «Coda Fox»
+  int h = m_nbmMock->compactTxH;
+  if (page && nbm::dxped::isFox (nbmDxpedCurrent ())) h = std::max (h, page->sizeHint ().height () + 8);
+  auto * stack = ui->controls_stack_widget;
+  if (stack->minimumHeight () == h) return;
+  stack->setMaximumHeight (h + 6);
+  stack->setMinimumHeight (h);
+  nbmFitMainArrangementSoon ();
+}
+
 void MainWindow::nbmArrangeMenus ()
 {
   // Barra dei menu del bozzetto: File, Configurazione, Vista, Decodifica, Strumenti, Aiuto.
@@ -11783,6 +11802,12 @@ void MainWindow::nbmBuildMainMenu ()
       auto * cqm = findChild<QMenu *> (QStringLiteral ("nbmMenuCqResponse"));
       nbm::wp::addOperating (automation, {nbmWaitPounceAction (), cqm && cqm->menuAction ()->isVisible () ? cqm->menuAction () : nullptr,
                                           nbmAnswerAllAction (), nbmGridAction ()});
+      // IC8TEM-Claude (16/12, voce 402): Fox e Hound in ogni vista, lo stesso sottomenu di Decodifica › Modo
+      if (m_nbmDxpedMenu)
+        {
+          automation->addSeparator ();
+          automation->addMenu (m_nbmDxpedMenu);
+        }
     };
   auto * root = nbm::mainmenu::collapse (mb, automation, tr ("☰ Menu"));
   nbm::mainmenu::bindShortcuts (this, root);
@@ -11790,6 +11815,12 @@ void MainWindow::nbmBuildMainMenu ()
   connect (automation, &QMenu::aboutToShow, this, fill);
   fill ();
   if (m_nbmMock && m_nbmMock->compactMenuBtn) m_nbmMock->compactMenuBtn->setMenu (root);
+  // IC8TEM-Claude (16/12, voce 402): pulsante con lo stato Fox/Hound, nella barra in alto e nella riga della compatta
+  auto * bars = qobject_cast<nbm::TopBars *> (m_nbmBars.data ());
+  nbmDxpedPlaceButtons (bars ? bars->headerRight () : nullptr,
+                        m_nbmMock ? m_nbmMock->compactBar : nullptr,
+                        m_nbmMock ? static_cast<QWidget *> (m_nbmMock->compactWp) : nullptr);
+  if (qEnvironmentVariableIsSet ("NBM_DXPED_DEMO")) QTimer::singleShot (9000, this, [this] {nbmDxpedDemo ();});
   LOG_INFO ("Menu unico: ☰ in tutte le viste, Automatismi in testa");
 }
 

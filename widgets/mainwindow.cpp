@@ -187,6 +187,7 @@
 #include "models/FoxLog.hpp"
 #include "models/CabrilloLog.hpp"
 #include "FoxLogWindow.hpp"
+#include "NbmDxped.hpp"   // IC8TEM-Claude (16/12, voce 402)
 #include "CabrilloLogWindow.hpp"
 #include "ExportCabrillo.h"
 #include "EmeCabrilloDialog.hpp"
@@ -5842,6 +5843,7 @@ void MainWindow::statusChanged()
     ui->actionVHF_UHF_Buttons->setVisible(false);
   }
   check_button_color();
+  nbmDxpedSync ();   // IC8TEM-Claude (16/12, voce 402): menu e pulsante in alto dicono che cosa e' acceso
 }
 
 bool MainWindow::eventFilter (QObject * object, QEvent * event)
@@ -13319,13 +13321,23 @@ void MainWindow::mousePressEvent(QMouseEvent *event)    // mouse press events
   if(ui->houndButton->hasFocus() && (event->button() & Qt::RightButton)) {     // toggle SuperFox mode
 
       not_erase = true;         // prevent erasing the decodedTextBrowser
-      m_config.toggle_SF();
       QTimer::singleShot (250, this, [=] {
 
         not_erase = false;
       });
-      set_mode("FT8", ModeEntry::RetunePolicy::Preserve);
       ui->houndButton->clearFocus();
+      // IC8TEM-Claude (16/12, voce 402): con Hound o Fox accesi e' un cambio di scelta come dal menu (stesse domande,
+      // mai durante la TX); spenti, come prima: si cambia la casella SuperFox e si va in FT8
+      auto const choice = nbmDxpedCurrent ();
+      bool const sf = m_config.superFox ();
+      if (nbm::dxped::isHound (choice))
+        nbmDxpedRequest (sf ? nbm::dxped::Choice::Hound : nbm::dxped::Choice::SuperHound);
+      else if (nbm::dxped::isFox (choice))
+        nbmDxpedRequest (sf ? nbm::dxped::Choice::Fox : nbm::dxped::Choice::SuperFox);
+      else if (!m_transmitting && !m_tune) {
+        m_config.toggle_SF();
+        set_mode("FT8", ModeEntry::RetunePolicy::Preserve);
+      }
   }
   // Search callsign on qrz.com, qrzcq.com or hamqth.com
   if(ui->lookupButton->hasFocus() && (event->button() & Qt::RightButton)) {   // search callsign on QRZ.com

@@ -1545,3 +1545,10 @@ target_include_directories (test_nbm_main_menu PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_main_menu Qt5::Widgets Qt5::Test)
 add_test (NAME test_nbm_main_menu COMMAND test_nbm_main_menu)
 set_tests_properties (test_nbm_main_menu PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+# IC8TEM-Claude (16/12, voce 402): una sola scelta Fox/Hound (widgets/NbmDxped.hpp): menu, pulsanti, avvisi
+add_executable (test_nbm_dxped test_nbm_dxped.cpp)
+target_include_directories (test_nbm_dxped PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_dxped Qt5::Widgets Qt5::Test)
+add_test (NAME test_nbm_dxped COMMAND test_nbm_dxped)
+set_tests_properties (test_nbm_dxped PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")

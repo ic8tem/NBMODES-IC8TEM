@@ -442,6 +442,7 @@ void MainWindow::setupFT8()
       m_wideGraph->setSuperHound(false);
       ui->RxFreqSpinBox->setValue(m_settings->value("RxFreq_old",1500).toInt());
     }
+    ui->cbRxAll->setText(tr("Rx All Freqs"));   // voce 402: passando da Fox restava «Show Already Worked»
     ui->labDXped->setText(specOpLabel());
     ui->txrb1->setChecked(true);
     setTxButtonsEnabled(false);

@@ -15,6 +15,7 @@
 #include <QtMath>
 #include "MessageBox.hpp"
 #include "JttyMacroEditor.hpp"
+#include "NbmDxped.hpp"
 #include "WaitFeaturePolicy.hpp"
 #include "Logger.hpp"
 #include "commons.h"
@@ -978,7 +979,10 @@ void MainWindow::setBestSPArmed (bool armed, QString const& feedback)
 
 void MainWindow::on_houndButton_clicked (bool checked)
 {
-  configureHound (checked, checked ? ModeEntry::RetunePolicy::Working : ModeEntry::RetunePolicy::Preserve);
+  // IC8TEM-Claude (16/12, voce 402): stessa strada del menu (mai durante la TX, domanda con un QSO in corso);
+  // acceso = Hound o SuperHound secondo la casella SuperFox, come prima
+  nbmDxpedRequest (!checked ? nbm::dxped::Choice::Off
+                   : m_config.superFox () ? nbm::dxped::Choice::SuperHound : nbm::dxped::Choice::Hound);
 }
 
 void MainWindow::configureHound (bool checked, ModeEntry::RetunePolicy policy)
