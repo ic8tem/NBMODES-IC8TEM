@@ -244,7 +244,7 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
         cd0=cd3
      endif
      if(iqso.eq.4) then
-        call tonesdvar(msgd,lcq,codec)
+        call tonesdvar(msgd,lcq,nthr,codec)
         if(.not.ldeepsync) go to 32
         cd0=cd1
      endif
@@ -253,7 +253,7 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
      smax=0.0
      ctwk=cmplx(1.0,0.0)
      do idt=i0-8,i0+8                         !Search over +/- one quarter symbol
-        call sync8dvar(cd0,idt,ctwk,0,sync,ipass,lastsync,iqso,lcq,lcallsstd,lcqcand)
+        call sync8dvar(cd0,idt,ctwk,0,sync,ipass,lastsync,iqso,lcq,lcallsstd,lcqcand,nthr)
         if(sync.gt.smax) then
            smax=sync
            ibest=idt
@@ -275,7 +275,7 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
            ifrbest=0
            do ifr=-3,3
               ctwk=ctwk05(2*ifr,:)
-              call sync8dvar(cd0,i0,ctwk,1,sync,ipass,lastsync,iqso,lcq,lcallsstd,lcqcand)
+              call sync8dvar(cd0,i0,ctwk,1,sync,ipass,lastsync,iqso,lcq,lcallsstd,lcqcand,nthr)
               if(sync.gt.smax) then
                  smax=sync
                  ifrbest=2*ifr
@@ -283,7 +283,7 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
            enddo
            do ifr=ifrbest-1,ifrbest+1,2
               ctwk=ctwk05(ifr,:)
-              call sync8dvar(cd0,i0,ctwk,1,sync,ipass,lastsync,iqso,lcq,lcallsstd,lcqcand)
+              call sync8dvar(cd0,i0,ctwk,1,sync,ipass,lastsync,iqso,lcq,lcallsstd,lcqcand,nthr)
               if(sync.gt.smax) then
                  smax=sync
                  ifrbest=ifr
@@ -293,7 +293,7 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
         else
            do ifr=-2,2
               ctwk=ctwk05(ifr,:)
-              call sync8dvar(cd0,i0,ctwk,1,sync,ipass,lastsync,iqso,lcq,lcallsstd,lcqcand)
+              call sync8dvar(cd0,i0,ctwk,1,sync,ipass,lastsync,iqso,lcq,lcallsstd,lcqcand,nthr)
               if(sync.gt.smax) then
                  smax=sync
                  delfbest=ifr*0.5
@@ -311,7 +311,7 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
            ctwk=ctwkn(kstep,:)
            delf=ifr*0.25 ! Search over +/- 1.25 Hz
         endif
-        call sync8dvar(cd0,i0,ctwk,1,sync,ipass,lastsync,iqso,lcq,lcallsstd,lcqcand)
+        call sync8dvar(cd0,i0,ctwk,1,sync,ipass,lastsync,iqso,lcq,lcallsstd,lcqcand,nthr)
         if(sync.gt.smax) then
            smax=sync
            delfbest=delf
@@ -327,7 +327,7 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
      f1=f10+delfbest                           !Improved estimate of DF
      dfqso=abs(nfqso-f1)
      lastsync=.true.
-     call sync8dvar(cd0,i0,ctwk,2,sync,ipass,lastsync,iqso,lcq,lcallsstd,lcqcand)
+     call sync8dvar(cd0,i0,ctwk,2,sync,ipass,lastsync,iqso,lcq,lcallsstd,lcqcand,nthr)
 
 16   if(iqso.eq.3) ibest=ibest+1
 
@@ -770,7 +770,7 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
 
 64      if(iqso.eq.4) then
            if(.not.lcq) then
-              call ft8mf1var(s8,itone,msgd,msg37,lft8sd)
+              call ft8mf1var(s8,itone,msgd,msg37,lft8sd,nthr)
               if(lft8sd) then
                  call retire_ft8_period_hint(period_hint)
                  i3=1

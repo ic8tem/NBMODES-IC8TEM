@@ -31,10 +31,11 @@ module ft8var_codec_context
   public :: tonesdvar,ft8sd1var,ft8sdvar,ft8svar,ft8mfcqvar
 
   interface
-    subroutine tonesdvar(msgd,lcq,knowledge)
+    subroutine tonesdvar(msgd,lcq,nthr,knowledge)
       import pack77_state
       character(len=37) :: msgd
       logical(kind=1) :: lcq
+      integer :: nthr
       type(pack77_state), target, optional, intent(inout) :: knowledge
     end subroutine
     subroutine ft8sd1var(s8,itone,msgd,msg37,lft8sd,lcq,knowledge)
