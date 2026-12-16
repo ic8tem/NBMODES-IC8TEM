@@ -1673,3 +1673,11 @@ target_include_directories (test_nbm_qrg_no_cat PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_qrg_no_cat Qt5::Core Qt5::Test)
 add_test (NAME test_nbm_qrg_no_cat COMMAND test_nbm_qrg_no_cat)
 set_tests_properties (test_nbm_qrg_no_cat PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (16/12, voce 449, IW1ACL): tendine delle schede audio con molti dispositivi (widgets/NbmAudioDeviceCombo.hpp),
+# anche con lo stile Fusion dei pacchetti Linux
+add_executable (test_nbm_audio_device_combo test_nbm_audio_device_combo.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmTheme.cpp)
+target_include_directories (test_nbm_audio_device_combo PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_audio_device_combo Qt5::Widgets Qt5::Test)
+add_test (NAME test_nbm_audio_device_combo COMMAND test_nbm_audio_device_combo)
+set_tests_properties (test_nbm_audio_device_combo PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")

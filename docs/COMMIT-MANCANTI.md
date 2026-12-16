@@ -36,6 +36,14 @@ IC8TEM: «quando hai finito questa unione, devi rileggere tutto quello che ti ho
 - **Documento tecnico sulla decodifica** (14/12): «apri nuova sessione per discussione di un documento tecnico che spieghi come sia effettuata la decodifica nei vari modi (ft8 ft4 q65 msk144 fsk441 etc)»: sessione `doc-decodifica-modi` aperta, nessun commit ancora. Decisione: «JTTY COME FST4 E QRA64 NON MI INTERESSANO DA AGGIUNGERE AL PROGRAMMA, COSì COME JS8CALL».
 - **439**: i rami del cloud toccano solo FT8, nessun file FT4.
 
+## Voce 449 (16/12, IW1ACL): tendina delle schede audio trasparente e vuota su Linux Mint — FATTA il 16/12
+
+IW1ACL (Paolo): «quando abilito la visualizzazione di tutte le schede audio LINUX: forse appare una finestra trasparente ma vuota; tuttavia le schede si possono vedere una ad una tramite le frecce su giù». IC8TEM: correggere e ringraziare.
+- Fatto (ramo `claude/v449-audio-linux-73eec7` da rel1100 d641a947f): tendine audio con elenco classico (12 voci e barra di scorrimento anche con Fusion/GTK), larghe quanto la tendina, nomi accorciati in mezzo con il nome intero nel fumetto; riga «Schede audio (voce 449)» nel registro al clic sulla casella; filtro CARD= prima di aprire i dispositivi. `widgets/NbmAudioDeviceCombo.hpp`, `test_nbm_audio_device_combo`. IW1ACL nei ringraziamenti.
+- Causa probabile, non provata (sul PC non c'è Linux): popup «a menu» degli stili di Linux che con decine di nomi ALSA prende tutto lo schermo.
+- Da provare da IW1ACL sul suo Linux Mint, con il pacchetto nuovo: togliere la spunta, aprire le due tendine; se resta trasparente mandare il registro verboso e dire quale pacchetto usa (.deb o AppImage) e il tema del desktop.
+- Revisione avversaria: tolto il ricaricamento degli elenchi al clic sulla casella (cambiava in silenzio la scheda scelta, anche con Annulla); su Linux le due tendine audio hanno ora righe più basse delle altre (disegno delle voci «a lista»).
+
 ## Voce 448 (16/12, IU1MJS): senza CAT si riparte dall'ultima QRG usata — FATTA il 16/12
 
 IC8TEM: «se non viene individuata la radio come CAT, quindi sia al primo avvio, sia per il futuro, ricorda sempre l'ultima qrg usata quando ti chiudi. poi va nei ringraziamenti». Proposta di Maurizio, IU1MJS.

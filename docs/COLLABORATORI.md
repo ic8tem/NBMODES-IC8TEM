@@ -40,6 +40,7 @@ Regole: il nome di persona compare solo se è già pubblico nel README o nella f
 | IZ7AUH | — | il CQ continua dopo la risposta con Auto Seq acceso | 431 |
 | IT9RWB | — | profili interi (CAT, audio e COM) per più radio | 437 |
 | IU1MJS | Maurizio | senza CAT la frequenza si perdeva a ogni riavvio | 448 |
+| IW1ACL | Paolo | tendina delle schede audio vuota su Linux Mint con tutti i dispositivi ALSA | 449 |
 
 ## Autori di programmi e di idee (dettagli in PROVENIENZA.md)
 
