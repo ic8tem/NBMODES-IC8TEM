@@ -21,15 +21,15 @@ Regole: il nome di persona compare solo se è già pubblico nel README o nella f
 |---|---|---|---|
 | IU2SLB | Davide | prove delle versioni di collaudo | — |
 | DK5EW | — | richieste per MSHV, prove | — |
-| IW1DQS | — | righe dei pannelli, invio UDP al log (EasyLog) | 109, 300 |
+| IW1DQS | — | righe dei pannelli, invio UDP al log (EasyLog), cambio profilo in compatta, evidenziazione di nominativi e locatori, chiamanti in rosso | 109, 300, 440-442 |
 | IU1TKT | — | righe dei pannelli | 109 |
-| IZ0JNY | Ivan | proposta del guadagno di ricezione col TCI | 91 |
+| IZ0JNY | Ivan | guadagno di ricezione col TCI, ExpertSDR in TCI, rotori e amplificatore in una finestra, schede delle Impostazioni tagliate | 91, 428, 429 |
 | IU6PPX | — | prove delle versioni di collaudo | — |
-| IT9FTP | — | QO-100 con up-converter, split libero | 300 |
+| IT9FTP | — | QO-100 con up-converter, split libero, log del satellite | 300, 432 |
 | IZ8DSX | — | registro con l'IC-9700 in split (12/12) | — |
 | IU5HIU | Simona | **prove su Linux**, parametri da riga di comando | 147 |
 | IQ6TC | — | errore CAT con FTDX-10 | — |
-| IC8FAX | — | registri MSK144, vista MSHV che non torna a MSK144 | 415 |
+| IC8FAX | — | registri MSK144, vista MSHV che non torna a MSK144 (registro del 15/12) | 415 |
 | IU8RYQ | — | QO-100 a 13 cm, offset con il segno sbagliato | 92 |
 | IU1DOF | — | registro sul motore sensibile e sul doppio NB | — |
 | IK0CHU | — | dimensione dei caratteri nelle finestre | — |
@@ -50,4 +50,4 @@ Non sono tester: sono citati per il codice o per le idee prese dai loro programm
 
 ## Non sono in questo elenco
 
-Nominativi di esempio dei documenti e delle prove (K1ABC, W9XYZ…), stazioni sentite in aria o comparse nei registri (IK8IUQ, DM5KM, IV3KKW, ON4YA, BG0FQU, JQ7GAD…) e chi ha fatto richieste su gruppi pubblici ad altri programmi senza collaborare con IC8TEM (SM7FWZ, F2CT; decisione di IC8TEM del 15/12: «loro non hanno collaborato con me, DK5EW invece sì»).
+Nominativi di esempio dei documenti e delle prove (K1ABC, W9XYZ…), stazioni sentite in aria o comparse nei registri (IK8IUQ, DM5KM, IV3KKW, ON4YA, BG0FQU, JQ7GAD, OZ1IIL, JA4TKY, OM6KDD, VA7QI…) e chi ha fatto richieste su gruppi pubblici ad altri programmi senza collaborare con IC8TEM (SM7FWZ, F2CT; decisione di IC8TEM del 15/12: «loro non hanno collaborato con me, DK5EW invece sì»).
