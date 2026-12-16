@@ -223,6 +223,7 @@
 #include "NbmKeychain.hpp"
 #include "NbmMshvImport.hpp"
 #include "NbmMshvMsCard.hpp"
+#include "NbmNormalFold.hpp"   // voce 407
 #include "NbmPercentGrid.hpp"   // voce 406
 #include <QScopeGuard>
 #include <QTableWidget>
@@ -549,6 +550,7 @@ struct MainWindow::NbmMockup
   QPointer<QWidget> asideWindow;            // IC8TEM-Claude (9/12, voce 100): finestra separata della colonna (al primo uso)
   bool asideDetached {false};               // la colonna sta nella finestra separata
   bool asideNarrow {false};                 // vista con la colonna destra stretta (compatta, MSHV, JTDX)
+  bool asideFolded {false};                 // voce 407: vista normale su finestra piccola, colonna piegata nel pulsante «Stato»
   int asideScrollMaxW {0};                  // larghezza massima della colonna nel divisore (per rimetterla)
   QPointer<QWidget> body;                   // corpo della finestra (margini compatti)
   QPointer<QListWidget> pileupList;
@@ -2087,6 +2089,14 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         }
     }
 
+  // voce 407: la banda corrente (stile, non spunta) per la tendina della riga unica; il pulsante «Stato» della barra
+  bars->setSelectedTest ([] (QWidget const * w) {return nbmIsSelectedPill (w);});
+  connect (bars, &nbm::TopBars::asideToggled, this, [this] (bool shown) {
+      m_settings->setValue ("NBM/Layout/AsideStayOpen", shown);
+      LOG_INFO ("Vista normale: colonna Stato " << (shown ? "riaperta dall'operatore" : "di nuovo piegata"));
+      nbmFitMainArrangementSoon ();
+    });
+
   // ---------------------------------------------------------------- fascia Banda
   bars->adoptBandButtons ({
       {ui->pb160, ui->pb80, ui->pb60, ui->pb40, ui->pb30, ui->pb20, ui->pb17, ui->pb15, ui->pb12, ui->pb10},
@@ -3072,7 +3082,13 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     mk.cmdRow1 = row1;
     mk.cmdRow1b = row1b;
 
-    if (autoSeqItem) row2->addItem (autoSeqItem);
+    // voce 407: il gruppo va adottato (addLayout): con addItem restava senza genitore, la riga non sapeva che in colonna
+    // e' alto il doppio e la tendina «CQ» si riduceva a un filo (schede strette, anche prima di questa voce)
+    if (autoSeqItem)
+      {
+        if (auto * sub = autoSeqItem->layout (); sub && !sub->parent ()) row2->addLayout (static_cast<QBoxLayout *> (sub));
+        else row2->addItem (autoSeqItem);
+      }
     // IC8TEM-Claude (4/12, layout 1.3.13): Auto Seq sopra la risposta al CQ quando la scheda si stringe
     mk.seqLayout = autoSeqItem ? qobject_cast<QBoxLayout *> (autoSeqItem->layout ()) : nullptr;
     for (QWidget * w : std::initializer_list<QWidget *> {ui->genStdMsgsPushButton, ui->logQSOButton,
@@ -10610,6 +10626,55 @@ void MainWindow::nbmFitMainArrangementSoon ()
 //    dopo la parte alta della scheda scorre (ultimo ripiego, finestra davvero troppo bassa);
 //  - se nemmeno la larghezza basta: la piu' stretta; la parte alta scorre anche di lato e la riga dei
 //    pulsanti grandi e dei volumi scorre di lato (NbmHScroll): niente piu' pulsanti uno sull'altro.
+// IC8TEM-Claude (16/12, voce 407): vista normale su finestra piccola (vedi NbmNormalFold.hpp): la colonna Stato si
+// piega nel pulsante «Stato» e, se le pillole andrebbero a capo, Modo e Banda diventano una riga con due tendine.
+// Vero se ha cambiato qualcosa: la disposizione si rifa' al giro dopo, con le misure nuove
+bool MainWindow::nbmApplyNormalFold ()
+{
+  auto& mk = *m_nbmMock;
+  nbm::normalfold::State st;
+  st.normalView = !mk.compactView && !mk.mshvView && !mk.jtdxView && !mk.wspr && !mk.g19;
+  st.detached = mk.asideDetached;
+  st.queues = m_nbmMaOn || m_config.special_op_id () == SpecOp::FOX
+      || (m_mode == "Q65" && m_config.special_op_id () == SpecOp::Q65_PILEUP);
+  st.stayOpen = m_settings->value ("NBM/Layout/AsideStayOpen", false).toBool ();
+  bool const fold = nbm::normalfold::foldAside (width (), height (), st);
+  bool changed = fold != mk.asideFolded;
+  if (changed)
+    LOG_INFO ("Vista normale: finestra " << width () << "x" << height () << ", colonna Stato "
+              << (fold ? "piegata nel pulsante «Stato»" : "al suo posto"));
+  mk.asideFolded = fold;
+  if (auto * bars = qobject_cast<nbm::TopBars *> (m_nbmBars.data ()))
+    {
+      if (auto * b = bars->asideButton ())
+        {
+          bool const offer = nbm::normalfold::offerButton (width (), height (), st);
+          if (b->isHidden () == offer) b->setVisible (offer);
+          if (b->isChecked () == fold) b->setChecked (!fold);   // acceso = colonna aperta (setChecked non clicca)
+        }
+      bool const one = nbm::normalfold::oneRowBars (st.normalView, bars->isSide (), width (), height (), bars->pillsNeed ());
+      if (one != bars->oneRow ())
+        {
+          bars->setOneRow (one);
+          LOG_INFO ("Vista normale: Modo e Banda " << (one ? "su una riga con le tendine" : "con le pillole"));
+          changed = true;
+        }
+    }
+  if (mk.asideScroll && !mk.asideDetached)
+    {
+      bool const want = !mk.asideNarrow && !fold;
+      if (mk.asideScroll->isHidden () == want)
+        {
+          mk.asideScroll->setVisible (want);
+          changed = true;
+          if (auto * bs = dynamic_cast<NbmBodySplitter *> (mk.bodySplit.data ()))
+            if (want) QTimer::singleShot (0, bs, [bs] {bs->apply ();});
+        }
+    }
+  if (changed) nbmListenPlace ();   // con la colonna piegata il blocco ascolto passa sopra Abilita TX
+  return changed;
+}
+
 void MainWindow::nbmFitMainArrangement ()
 {
   // voce 406: se questa passata finisce senza dare una quota allo spettro della MSHV (scheda nascosta in SWL, uscite
@@ -10632,6 +10697,7 @@ void MainWindow::nbmFitMainArrangement ()
   auto * sp = ui->decodes_splitter;
   auto * vscroll = dynamic_cast<NbmVScroll *> (mk.qsoScroll.data ());
   if (!left->isVisible () || left->width () < 100) return;   // finestra non ancora mostrata
+  if (nbmApplyNormalFold ()) {nbmFitMainArrangementSoon (); return;}   // voce 407: prima chi cede, poi le misure
   // IC8TEM-Claude (4/12, layout 1.3.12 corretto): il minimo della colonna sinistra e' solo suggerito
   auto * leftCol = dynamic_cast<NbmLeftColumn *> (left);
   if (left->minimumWidth () != 0) left->setMinimumWidth (0);   // mai un minimo imposto: vedi NbmLeftColumn
@@ -10848,7 +10914,8 @@ void MainWindow::nbmFitMainArrangement ()
     if (mk.msCard.side)
       for (auto const& l : mk.msCard.loose) if (l && l->minimumWidth () != 0) l->setMinimumWidth (0);
   }
-  QString const key = keyBase + (mk.msCard.side ? QStringLiteral ("|ms") : QStringLiteral ("|-"));
+  QString const key = keyBase + (mk.msCard.side ? QStringLiteral ("|ms") : QStringLiteral ("|-"))
+      + (mk.listenRow && !mk.listenRow->isHidden () ? QStringLiteral ("|ascolto") : QString {});   // voce 407
   int const huge = std::numeric_limits<int>::max () / 4;
   // IC8TEM-Claude (12/12, voce 322, revisione delle foto della voce 321): le misure valgono per modo/pagina/carattere/vista,
   // ma la scheda puo' cambiare dopo la misura senza che la chiave cambi: in MSK144 Tx CQ, Rientro CQ, SWL, T/R e le
@@ -11027,7 +11094,7 @@ void MainWindow::nbmFitMainArrangement ()
   // IC8TEM-Claude (13/12, IC8TEM: «memorizza che non ci siamo», vista normale a 1803x925, parte principale 1325 px): righe con
   // pallino e paese, banda a tutta altezza. Vale nella vista normale con la finestra alta o con la banda scelta dal menu; la
   // scheda stretta conta solo con Tx1-Tx6 in colonna (in griglia 2x3 i campi Tx erano di 90 px, voce 320)
-  bool const wantGood = !mk.mshvView && mk.cardNarrowOk () && !lowAuto
+  bool const wantGood = !mk.mshvView && mk.cardNarrowOk () && (!lowAuto || mk.asideFolded)   // voce 407: anche piegata
       && (mk.arrangement == QLatin1String ("band") || mk.arrangement == QLatin1String ("auto"));
   auto goodW = [&] (Cand const& a) {
       return wantGood && a.t == 0 && a.r == 0 && (a.c < 4 || a.h < 2) ? needW (a.t, a.c, a.h, a.r) + bandGood - bandMin : huge;
@@ -11051,16 +11118,21 @@ void MainWindow::nbmFitMainArrangement ()
   auto aH = [&] (int i) {return avail (all[i].t);};
   // IC8TEM-Claude (16/12, voce 406, IC8TEM: «impilare bene tutti i comandi e non farli sfuggire»): nella MSHV, se con la
   // banda a tutta altezza la scheda non entra intera (scorrerebbe) e nella classica si', vale la classica
-  if (mk.mshvView && lowAuto)
+  // voce 407 (IC8TEM: «Comandi tutti visibili»): vale anche nella vista normale, sulle finestre piccole. La banda a tutta
+  // altezza resta a chi la sceglie dal menu (lowAuto e' falso). Nella normale non conta il riquadro rosso degli errori:
+  // altrimenti comparendo e sparendo faceva andare avanti e indietro la disposizione
+  if (lowAuto && (mk.mshvView || nbm::normalfold::smallWindow (width (), height ())))
     {
+      int const banner = !mk.mshvView && mk.errorBanner && !mk.errorBanner->isHidden ()
+          ? mk.errorBanner->minimumHeight () + vsp : 0;
       bool classicWhole = false;
       for (int i = 0; i < all.size (); ++i)
-        if (all[i].t == 1 && nW (i) <= W && nH (i) <= aH (i)) classicWhole = true;
+        if (all[i].t == 1 && nW (i) <= W && nH (i) <= aH (i) + banner) classicWhole = true;
       if (classicWhole)
         {
           QVector<Cand> kept;
           for (int i = 0; i < all.size (); ++i)
-            if (all[i].t != 0 || nH (i) <= aH (i)) kept << all[i];
+            if (all[i].t != 0 || nH (i) <= aH (i) + banner) kept << all[i];
           all = kept;
         }
     }
@@ -11778,7 +11850,10 @@ void MainWindow::nbmSetCardCompact (int level)
   // voce 95: con i comandi a destra di Tx1-Tx6 si stringono gia' dal livello 1 (i volumi non si spostano)
   auto const dir = level >= (mk.msCard.side ? 1 : 3) ? QBoxLayout::TopToBottom : QBoxLayout::LeftToRight;
   if (mk.modePanelLayout && mk.modePanelLayout->direction () != dir) mk.modePanelLayout->setDirection (dir);
-  if (mk.seqLayout && mk.seqLayout->direction () != dir) mk.seqLayout->setDirection (dir);
+  // voce 407: nella scheda stretta (4) il resto della riga va a capo, quindi Auto Seq e risposta al CQ stanno di fianco:
+  // una sopra l'altra la riga non le dava altezza e la tendina «CQ» si riduceva a un filo
+  auto const seqDir = level >= 4 ? QBoxLayout::LeftToRight : dir;
+  if (mk.seqLayout && mk.seqLayout->direction () != seqDir) mk.seqLayout->setDirection (seqDir);
   // IC8TEM-Claude (11/12, voce 320): scheda stretta, le due righe dei comandi piu' larghe vanno a capo. Si chiama
   // anche per gli altri livelli: rimette tutto com'era (e l'ordine dei pulsanti, se una vista li aveva prestati)
   bool const narrow = level >= 4;
@@ -14116,7 +14191,7 @@ void MainWindow::nbmListenPlace ()
   if (mk.listenRow)
     {
       // sopra Abilita TX solo dove la scheda a destra non c'e': vista MSHV, o colonna in una finestra separata
-      bool const want = !mk.compactView && !mk.jtdxView && !mk.wspr && (mk.mshvView || mk.asideDetached);
+      bool const want = !mk.compactView && !mk.jtdxView && !mk.wspr && (mk.mshvView || mk.asideDetached || mk.asideFolded);
       if (mk.listenRow->isHidden () == want)
         {
           mk.listenRow->setVisible (want);

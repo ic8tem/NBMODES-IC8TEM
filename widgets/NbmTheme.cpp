@@ -277,6 +277,8 @@ QMainWindow QPushButton[nbmBig="true"][nbmLow="true"], QMainWindow QToolButton#n
 /* IC8TEM-Claude (12/12, voce 322, revisione): scheda stretta anche sugli schermi piccoli, senza margine verticale */
 QMainWindow QPushButton[nbmBig="true"][nbmTight="true"], QMainWindow QPushButton[nbmBig="true"][nbmLow="true"][nbmTight="true"] { padding: 0px 4px; }
 QMainWindow QLineEdit, QDialog QLineEdit, QMainWindow QComboBox, QDialog QComboBox, QMainWindow QAbstractSpinBox, QDialog QAbstractSpinBox { min-height: 0px; max-height: 18px; padding-top: 0px; padding-bottom: 0px; font-size: 8pt; }
+/* voce 407: nella scheda stretta la risposta al CQ sta sotto Auto Seq: senza un minimo la riga la riduceva a un filo */
+QMainWindow QComboBox#respondComboBox { min-height: 16px; }
 QMainWindow QCheckBox, QDialog QCheckBox, QMainWindow QRadioButton, QDialog QRadioButton { min-height: 0px; font-size: 8pt; }
 QWidget#nbmHeader QPushButton { padding: 1px 8px; max-height: 19px; }
 QMainWindow QWidget#nbmJtdxTop QPushButton, QMainWindow QWidget#nbmJtdxFilters QPushButton { min-height: 0px; max-height: 17px; padding: 0px 7px; }

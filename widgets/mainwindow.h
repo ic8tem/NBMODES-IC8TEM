@@ -1838,6 +1838,7 @@ private:
   // IC8TEM-Claude (4/12, layout banda a tutta altezza): Attivita' di banda a tutta altezza, Tx1-Tx6 in colonna
   void nbmPlaceTxRows (bool column);                    // Tx1-Tx6 in colonna (true) o in griglia 2x3
   void nbmSetMainArrangement (bool right, bool column); // scheda dei comandi sotto Frequenza RX (right)
+  bool nbmApplyNormalFold ();                           // voce 407: colonna Stato e barre sulle finestre piccole
   void nbmFitMainArrangement ();                        // sceglie la disposizione che entra nella larghezza
   void nbmFitMainArrangementSoon ();                    // idem, al giro successivo del ciclo degli eventi
   // IC8TEM-Claude (4/12, layout 1.3.12 corretto): scheda dei comandi piu' stretta (0 come 1.3.11,

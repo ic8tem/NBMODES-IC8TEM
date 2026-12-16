@@ -33548,6 +33548,14 @@ La radio si ricollega quando premi OK: controlla il PTT prima di trasmettere.</t
 <context>
     <name>nbm::TopBars</name>
     <message>
+        <source>Status</source>
+        <translation>Stato</translation>
+    </message>
+    <message>
+        <source>On a small window the Status, Queues and lists and Receive options cards are folded to leave room to the decodes: this button shows them again.</source>
+        <translation>Su una finestra piccola le schede Stato, Code e liste e Opzioni ascolto si piegano per lasciare posto alle decodifiche: questo pulsante le mostra di nuovo.</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmStrips.cpp" line="263"/>
         <source>Two sets of band buttons: HF (160 m - 70 cm, with 8 m and 4 m) or VHF/UHF (8 m - 1,25 cm),
 switched in View › VHF / UHF Buttons. The frequency used on each band comes from
