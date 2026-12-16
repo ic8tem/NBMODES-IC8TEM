@@ -83,6 +83,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "widgets/NbmSwrGuard.hpp"  // IC8TEM-Claude (10/12, voce 184): protezione SWR
 #include "widgets/NbmMshvSettings.hpp"   // IC8TEM-Claude (11/12, voce 224)
 #include "widgets/NbmLateCallDb.hpp"   // IC8TEM-Claude (12/12, voce 390 A1)
+#include "widgets/NbmHotSpot.hpp"   // voce 403: punti HOT A/B del meteor scatter per il rotore
 #include "widgets/NbmTxGap.hpp"     // IC8TEM-Claude (10/12, voce 181): TX nel buco libero
 #include "OperatingFrequency.hpp"
 #include "OperatingBand.hpp"
@@ -1836,6 +1837,12 @@ private:
   // 1.1.1 (bozzetto approvato 2/12 10:56): 5 nuove funzioni con interfaccia
   void nbmSetupNewFeatures ();
   bool nbmGridDistAz (QString const& hisGrid, int * km, int * az) const;
+  // voce 403 (widgets/mainwindow_nbmhot.cpp): HOT A/B al rotore nei modi MS, opzioni a parte in Strumenti
+  nbm::hot::Options nbmHotOptions () const;
+  bool nbmHotFor (QString const& hisGrid, nbm::hot::Result * r, nbm::hot::Options const* opt = nullptr) const;
+  int nbmRotorTarget (int directAz, QString const& hisGrid, QString * note) const;
+  void nbmSetupMsHot ();
+  void nbmShowHotOptions ();
   void nbmWhoHearsMeWindow ();
   void nbmTropoObserve (QString const& call, QString const& grid, QString const& band, int snr);
   QPointer<nbm::WhoHearsMe> m_nbmWho;

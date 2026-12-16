@@ -78,7 +78,7 @@ namespace nbm
     Q_SIGNAL void refreshUsers ();
     Q_SIGNAL void stationPicked (QString const& call, QString const& grid);   // DX call e locatore in NBMODES
     Q_SIGNAL void roomChanged (QString const& room);
-    Q_SIGNAL void pointRotator (int azimuth);
+    Q_SIGNAL void pointRotator (int azimuth, QString const& grid);   // voce 403: col locatore, per HOT A/B
     Q_SIGNAL void aircraftScatter (QString const& call, QString const& grid);
     Q_SIGNAL void openSettings ();
     // voce 178, proposta 17: sked riconosciuto in un messaggio della stazione scelta, accettato col clic sul pulsante

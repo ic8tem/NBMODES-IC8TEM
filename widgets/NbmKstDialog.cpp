@@ -210,7 +210,7 @@ namespace nbm
       });
     connect (bRot, &QPushButton::clicked, this, [this] {
         auto const* s = station (selected_);
-        if (s && s->distanceKm > 0) Q_EMIT pointRotator (int (s->azimuthDeg + 0.5));
+        if (s && s->distanceKm > 0) Q_EMIT pointRotator (int (s->azimuthDeg + 0.5), s->grid);
       });
     connect (bAs, &QPushButton::clicked, this, [this] {
         auto const* s = station (selected_);

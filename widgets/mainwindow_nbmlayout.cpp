@@ -18964,10 +18964,12 @@ void MainWindow::nbmKstWindow ()
       m_nbmKst->connectToChat ();
       QTimer::singleShot (6000, this, [this] {if (m_nbmKst && m_nbmKst->isConnected ()) m_nbmKst->requestUsers ();});
     });
-  connect (dlg, &nbm::KstDialog::pointRotator, this, [this] (int az) {
+  connect (dlg, &nbm::KstDialog::pointRotator, this, [this] (int az, QString const& grid) {
       if (!m_nbmRotator) {showStatusMessage (tr ("Rotator: set it in Tools › Rotator (rotctld)…")); return;}
-      m_nbmRotator->turnTo (az, 0);
-      showStatusMessage (tr ("Rotator: az %1°").arg (az));
+      QString note;   // voce 403: nei modi MS, con la casella accesa, HOT A o B invece del diretto
+      int const sent = nbmRotorTarget (az, grid, &note);
+      m_nbmRotator->turnTo (sent, 0);
+      showStatusMessage (note.isEmpty () ? tr ("Rotator: az %1°").arg (sent) : note);
     });
   connect (dlg, &nbm::KstDialog::aircraftScatter, this, [this] (QString const& call, QString const& grid) {
       ui->dxCallEntry->setText (call);
