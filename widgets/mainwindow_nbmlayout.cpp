@@ -17070,23 +17070,35 @@ void MainWindow::nbmWideWatch ()
       m_nbmWide->setProperty ("nbmWideWatch", true);
       m_nbmWide->installEventFilter (this);
       // IC8TEM-Claude (4/12, T2): DXCC mai lavorato, oppure lavorato ma non su questa banda, nel modo della finestra
-      m_nbmWide->countryOf = [this] (QString const& call, double rfHz, QString const& mode, QString * band, bool * newDxcc, bool * newBand) {
+      // IC8TEM-Claude (16/12, voce 62 / T3, IC8TEM: cosa conta come DX «si», anche il modo nuovo): tre domande al log in
+      // qualunque modo (match_exact col modo vuoto): mai lavorato, non su questa banda, sulla banda ma non in questo modo.
+      // Prima seguiva «evidenzia per modo»: un DXCC lavorato solo in SSB risultava «DXCC nuovo» in FT8, ora e' «modo nuovo»
+      m_nbmWide->countryOf = [this] (QString const& call, double rfHz, QString const& mode, QString * band, bool * newDxcc, bool * newBand,
+                                     bool * newMode) {
           if (band) *band = m_config.bands ()->find (Frequency (qRound64 (rfHz)));
           if (call.isEmpty () || call.startsWith ('<')) return QString {};
           auto const looked = m_logBook.countries ()->lookup (call);
           auto const view = m_config.include_WAE_entities () ? AD1CCty::EntityView::WAE : AD1CCty::EntityView::DXCC;
           auto const name = looked.identity (view).name;
           bool callB4 = false, countryB4 = false, gridB4 = false, contB4 = false, cqB4 = false, ituB4 = false;
-          m_logBook.match (call, mode, QString {}, looked, callB4, countryB4, gridB4, contB4, cqB4, ituB4);
+          m_logBook.match_exact (call, QString {}, QString {}, looked, callB4, countryB4, gridB4, contB4, cqB4, ituB4, QString {});
           bool const anyBand = countryB4;
-          bool onBand = anyBand;
+          bool onBand = anyBand, onBandMode = anyBand;
           if (anyBand && band && !band->isEmpty ())
             {
-              m_logBook.match (call, mode, QString {}, looked, callB4, countryB4, gridB4, contB4, cqB4, ituB4, *band);
-              onBand = countryB4;
+              m_logBook.match_exact (call, QString {}, QString {}, looked, callB4, countryB4, gridB4, contB4, cqB4, ituB4, *band);
+              onBand = onBandMode = countryB4;
+              if (onBand)
+                {
+                  m_logBook.match_exact (call, mode, QString {}, looked, callB4, countryB4, gridB4, contB4, cqB4, ituB4, *band);
+                  onBandMode = countryB4;
+                }
             }
-          if (newDxcc) *newDxcc = !name.isEmpty () && !anyBand;
-          if (newBand) *newBand = !name.isEmpty () && anyBand && !onBand;
+          int const f = nbm::dx::workedFlags (!name.isEmpty (), anyBand, onBand, onBandMode,
+                                              mode == QLatin1String ("FT8") || mode == QLatin1String ("FT4"));
+          if (newDxcc) *newDxcc = f == nbm::dx::NewDxcc;
+          if (newBand) *newBand = f == nbm::dx::NewBand;
+          if (newMode) *newMode = f == nbm::dx::NewMode;
           return name;
         };
       m_nbmWide->dxSummitEnabled = [this] {return m_settings->value ("NBM/DxSummit/Enabled", false).toBool ();};
@@ -17098,6 +17110,18 @@ void MainWindow::nbmWideWatch ()
           if (list.entries.isEmpty () || !m_logBook.countries ()) return false;
           auto const e = m_logBook.countries ()->lookup (call);
           return list.matches (call, e.dxcc.name, grid) || (e.wae.name != e.dxcc.name && list.matches (call, e.wae.name, grid));
+        };
+      // IC8TEM-Claude (16/12, voce 62 / T3): «spedizione o stazione rara» = elenco DXpedition di NBMODES (scritto a mano e
+      // calendario DXCAL della voce 235), come il colore DXpedition di Attivita' di banda; esce quando il nominativo e' a
+      // log su quella banda e in quel modo (con «lavorati per gruppo di bande» C16 acceso: sul gruppo, come altrove)
+      m_nbmWide->dxpedition = [this] (QString const& call, QString const&, QString const& grid, QString const& band, QString const& mode) {
+          auto const& list = nbm::dxpeditionList ();
+          if (list.entries.isEmpty () || !m_logBook.countries ()) return false;
+          auto const e = m_logBook.countries ()->lookup (call);
+          if (!list.matches (call, e.dxcc.name, grid) && !(e.wae.name != e.dxcc.name && list.matches (call, e.wae.name, grid))) return false;
+          bool callB4 = false, countryB4 = false, gridB4 = false, contB4 = false, cqB4 = false, ituB4 = false;
+          m_logBook.match_exact (call, mode, QString {}, e, callB4, countryB4, gridB4, contB4, cqB4, ituB4, band);
+          return !callB4;
         };
       m_nbmWide->setAlerts (m_settings->value ("NBM/Wide/Alerts", true).toBool ());
       {
@@ -17217,9 +17241,39 @@ void MainWindow::nbmWideWatch ()
               lastLog = now;
             }
         });
-      connect (m_nbmWide.data (), &nbm::WideWatch::tuneRequested, this, [this] (double rf, int audio, QString call) {
-          LOG_INFO ("Ascolto a banda larga: QSY " << qint64 (rf) << " Hz, " << call);
+      connect (m_nbmWide.data (), &nbm::WideWatch::tuneRequested, this, [this] (double rf, int audio, QString call, QString mode) {
+          LOG_INFO ("Ascolto a banda larga: QSY " << qint64 (rf) << " Hz, " << call << " " << mode);
+          // IC8TEM-Claude (16/12, voce 62 / T3): un DX sentito in FT4 mentre la radio e' in FT8 (o il contrario): si cambia
+          // anche il modo, con la frequenza del DX (stessa via del band hopping, RetunePolicy::Explicit: niente salto alla
+          // frequenza di lavoro del modo). Revisione avversaria:
+          //  - setupFT4/setupFT8 rimettono RX e TX a RxFreq_old/TxFreq_old 50 ms dopo il cambio: nota audio e DX call si
+          //    scrivono dopo (150 ms), altrimenti il DX restava a 1500 Hz;
+          //  - setupFT4 spegne Hound nella configurazione: in Fox/Hound niente cambio di modo;
+          //  - con TX in corso o Abilita TX acceso la radio non si muove affatto (prima andava sul segmento FT4 restando in
+          //    FT8 con la TX armata) e lo si dice.
+          // FT2 e MSK144 non sono modi della finestra principale (o non da qui): solo la frequenza, e lo si dice
+          bool const mainMode = mode == QLatin1String ("FT8") || mode == QLatin1String ("FT4");
+          if (mainMode && mode != m_mode)
+            {
+              if (m_transmitting || m_auto || m_specOp == SpecOp::FOX || m_specOp == SpecOp::HOUND)
+                {
+                  LOG_INFO ("Ascolto a banda larga: niente QSY verso " << call << " in " << mode << " (TX o Fox/Hound)");
+                  showStatusMessage (tr ("%1 is in %2: the radio does not move while TX is enabled or in Fox/Hound mode").arg (call, mode));
+                  return;
+                }
+              LOG_INFO ("Ascolto a banda larga: cambio di modo " << m_mode << " -> " << mode << " per " << call);
+              requestModeChange ({mode, ModeEntry::RetunePolicy::Explicit, Frequency (qRound64 (rf)), false, true});
+              QTimer::singleShot (150, this, [this, audio, call, mode] {
+                  if (m_mode != mode) return;
+                  if (audio > 0) ui->RxFreqSpinBox->setValue (audio);
+                  if (!call.isEmpty ()) ui->dxCallEntry->setText (call);
+                });
+              activateWindow ();
+              return;
+            }
           if (!m_transmitting) requestNominalFrequencyChange (Frequency (qRound64 (rf)), FrequencyRequestOrigin::User);
+          if (!mainMode && !mode.isEmpty () && mode != m_mode)
+            showStatusMessage (tr ("%1 is in %2: only the frequency was set").arg (call, mode));
           if (audio > 0) ui->RxFreqSpinBox->setValue (audio);
           if (!call.isEmpty ()) ui->dxCallEntry->setText (call);
           activateWindow ();
