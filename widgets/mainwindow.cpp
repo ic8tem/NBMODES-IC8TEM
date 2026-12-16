@@ -5853,7 +5853,12 @@ bool MainWindow::eventFilter (QObject * object, QEvent * event)
   // IC8TEM-Claude (13/12, voce 381): display MS del secondo canale chiuso o nascosto: si salva la posizione (prima
   // NBM/PingDisplay2Geometry era letta all'apertura ma mai scritta)
   if (event->type () == QEvent::Hide && m_nbmPing2 && object == m_nbmPing2.data ())
-    m_settings->setValue ("NBM/PingDisplay2Geometry", m_nbmPing2->saveGeometry ());
+    {
+      m_settings->setValue ("NBM/PingDisplay2Geometry", m_nbmPing2->saveGeometry ());
+      // IC8TEM-Claude (16/12, voce 447 A3, IC8TEM: «Sì, tutte e sei»): chiuso davvero (X della finestra o nascosto dal
+      // programma; ridotto a icona e' un Hide spontaneo e li' le decodifiche dal vivo del ping continuano) libera 14 MB
+      if (!event->spontaneous ()) m_nbmPing2->releasePeriods ();
+    }
   // IC8TEM-Claude (11/12, voce 13): finestra a banda larga chiusa con l'audio di ricezione dal TCI: senza canali
   // larghi (ne' secondo canale) l'I/Q si chiude, prima restava aperto e canalizzato per niente (CPU dei PC vecchi).
   // Solo con l'audio TCI: con la scheda audio la nuova configurazione riavvierebbe anche la ricezione principale.
@@ -13765,7 +13770,10 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
       // solo se il QSO è davvero nel log (se la scrittura fallisce resta anche il promemoria)
       nbmWantedQsoLogged (call, grid);
       // voce 405: la finestra Log aperta mostra subito il QSO
-      if (m_nbmLogWindow) QTimer::singleShot (0, m_nbmLogWindow.data (), [w = m_nbmLogWindow] {if (w) w->refreshIfIdle ();});
+      // IC8TEM-Claude (16/12, voce 447 A1, IC8TEM: «Sì, tutte e sei»): 4 s dopo e non subito. Il log arriva dopo RR73/73,
+      // a fine periodo e vicino all'inizio della TX e delle passate tardive, che partono da timer del thread grafico: con
+      // un log grande la rilettura lo teneva occupato proprio li'
+      if (m_nbmLogWindow) QTimer::singleShot (4000, m_nbmLogWindow.data (), [w = m_nbmLogWindow] {if (w) w->refreshIfIdle ();});
       // IC8TEM-Claude (16/12, voce 62 / T3): la scheda Segnalazioni DX della banda larga ricontrolla i suoi DX, chi col
       // QSO non e' piu' nuovo (DXCC, banda, modo) esce subito invece di restarci 15 minuti
       if (m_nbmWide) m_nbmWide->reclassifyDx ();

@@ -78,9 +78,19 @@ namespace nbm
 
   protected:
     void closeEvent (QCloseEvent * event) override;
+    void changeEvent (QEvent * event) override;    // voce 447 A4/A5: ripristino dalla riduzione a icona
+    void showEvent (QShowEvent * event) override;
 
   private:
     void showTable ();
+    // IC8TEM-Claude (16/12, voce 447 A4/A5): testo ricevuto e tabella preparati solo quando si vedono
+    void fillRaw (bool force);
+    void scheduleTable ();
+    void flushTable (bool force);
+    QByteArray rawBody_;
+    bool rawDirty_ {false};
+    bool tableDirty_ {false};
+    bool tableQueued_ {false};
     QString reasonText (airdata::Row const& r) const;
 
     QSettings * settings_;
