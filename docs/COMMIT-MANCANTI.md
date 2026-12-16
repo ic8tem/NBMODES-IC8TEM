@@ -47,6 +47,7 @@ IC8TEM (notte 15-16/12): «quando tutte le sessioni figlie hanno consegnato comp
 
 IC8TEM: «si nota che in ft8 c'è un progressivo abbassamento del volume di ricezione, che non trova giustificazione in un cambio delle impostazioni audio del sistema operativo: vuoi leggere nel codice se intervenga qualche comando? magari è la compensazione agc? oppure il tentativo di controllo del alc delle radio?».
 - Prima lettura del codice e del registro verboso (copia): chi tocca il guadagno RX (cursore e attenuazione, AGC/normalizzazione, comandi CAT di livello AF/RF, controllo ALC della 405 «Vol TX abbassato dall'ALC», profili, Windows/mixer). Poi causa con righe del registro, proposta e correzione.
+- FATTA il 16/12 nel ramo `v446-volume-rx` (vedi REQUISITI): rotella sui volumi solo dopo un clic, ogni cambio di volume nel registro con la causa, media AUDIO ogni 5 minuti. Resta da vedere in aria se il calo del 15/12 su 40 m (radio/banda) si ripete: le righe «AUDIO media» diranno da quando.
 
 ## Voce 445 (16/12): un comando, lo stesso funzionamento in tutte le viste; Hound/SuperHound nella vista JTDX; SuperFox nella Multi Answer
 

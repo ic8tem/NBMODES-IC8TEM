@@ -339,6 +339,7 @@ set (wsjtx_CXXSRCS
   Modulator/JttyTxStream.cpp
   widgets/mainwindow_settings.cpp
   widgets/mainwindow_nbmlayout.cpp
+  widgets/mainwindow_v446.cpp
   widgets/mainwindow_nbmwanted.cpp
   widgets/mainwindow_autotest.cpp
   widgets/mainwindow_collaudo.cpp

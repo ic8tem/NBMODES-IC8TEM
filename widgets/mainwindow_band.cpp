@@ -8,6 +8,7 @@
 #include <QMessageBox>
 #include <QPushButton>
 #include "Logger.hpp"
+#include "widgets/NbmWheelGuard.hpp"   // IC8TEM-Claude (16/12, voce 446): nbm::VolumeCauseScope
 #include <limits>
 
 extern bool programStart;
@@ -191,6 +192,7 @@ void MainWindow::applyOperatingBandPlan (OperatingBand::Plan const& plan,
   if (plan.restorePower)
     {
       auto const key = state.band.isEmpty () ? m_config.bands ()->oob () : state.band;
+      nbm::VolumeCauseScope const why {"memoria potenza per banda"};   // IC8TEM-Claude (16/12, voce 446): causa nel registro
       if (m_pwrBandTxMemory.contains (key)) ui->outAttenuation->setValue (m_pwrBandTxMemory[key].toInt ());
       else m_pwrBandTxMemory[key] = ui->outAttenuation->value ();
     }
