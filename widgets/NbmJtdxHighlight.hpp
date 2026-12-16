@@ -1,0 +1,157 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// IC8TEM-Claude (16/12, IC8TEM: «le caselle di call locatore dxcc che sono un sistema di evidenziazione proveniente dal
+// codice di jtdx, oggi non trovano riscontro in nbmodes, non funzionano. mi serve una evidenziazione in corsivo maiuscolo
+// ed un colore a scelta dell'utente, così come avviene nel listato di jtdx»): le tre righe nominativi / locatori / paesi
+// della vista JTDX. Prima nascondevano (erano le liste «nascondi» della finestra Filtri, che restano li'); ora una
+// decodifica che corrisponde a una voce si scrive tutta in corsivo maiuscolo, nel colore scelto (uno solo per le tre
+// liste: IC8TEM ha scelto «Uno solo» e «Tutta la riga»).
+//  - nominativi: esatti (IC8TEM, anche IC8TEM/P) o con l'asterisco (3Y*, *TEM, IC8*/P); il mittente o il destinatario
+//  - locatori: 4 o 6 caratteri, * = jolly (JN*, KN05); il locatore scritto nel messaggio
+//  - paesi: nome come in cty.dat (Italy) o prefisso (OH, HB9), separati da virgole; il paese del mittente
+// Le liste non hanno limite di lunghezza (IC8TEM: «non deve essere limitata a 32000 caratteri (come jtdx)»).
+#ifndef NBM_JTDX_HIGHLIGHT_HPP
+#define NBM_JTDX_HIGHLIGHT_HPP
+
+#include <QColor>
+#include <QRegularExpression>
+#include <QSet>
+#include <QString>
+#include <QStringList>
+#include <QVector>
+
+namespace nbm
+{
+  struct JtdxHighlight
+  {
+    bool callsOn {true};
+    bool gridsOn {true};
+    bool countriesOn {true};
+    QStringList calls;           // maiuscolo
+    QStringList grids;           // maiuscolo
+    QStringList countries;       // come scritti (nomi o prefissi), maiuscolo
+    QStringList countryNames;    // paesi trovati in cty.dat per le voci che sono prefissi (li riempie chi carica)
+    QColor color {0xc0, 0x00, 0xc0};   // viola: diverso dai colori delle righe (CQ, mio nominativo, gia' lavorato)
+
+    QSet<QString> exactCalls;
+    QVector<QRegularExpression> callPatterns;
+    QVector<QRegularExpression> gridPatterns;
+    QSet<QString> countrySet;
+
+    static QColor defaultColor () {return {0xc0, 0x00, 0xc0};}
+
+    // nominativi e locatori: separati da virgole, punti e virgola o spazi
+    static QStringList parseWords (QString const& text)
+    {
+      static QRegularExpression const sep {"[,;\\s]+"};
+      QStringList out;
+      for (auto const& t : text.split (sep, Qt::SkipEmptyParts))
+        {
+          auto const u = t.trimmed ().toUpper ();
+          if (!u.isEmpty () && !out.contains (u)) out << u;
+        }
+      return out;
+    }
+
+    // paesi: separati da virgole o punti e virgola (i nomi possono avere spazi: «United States»). Un pezzo di soli
+    // prefissi separati da spazi («I OH SP», come nella finestra Filtri) vale come piu' voci
+    static QStringList parseCountries (QString const& text)
+    {
+      static QRegularExpression const sep {"[,;\\n]+"};
+      static QRegularExpression const space {"\\s+"};
+      static QRegularExpression const prefix {"^[A-Z0-9]{1,5}$"};
+      static QRegularExpression const digit {"[0-9]"};
+      QStringList out;
+      auto const add = [&out] (QString const& u) {if (!u.isEmpty () && !out.contains (u)) out << u;};
+      for (auto const& piece : text.split (sep, Qt::SkipEmptyParts))
+        {
+          auto const u = piece.simplified ().toUpper ();
+          auto const words = u.split (space, Qt::SkipEmptyParts);
+          bool allPrefixes = words.size () > 1;
+          for (auto const& w : words)
+            allPrefixes = allPrefixes && w.contains (prefix) && (w.contains (digit) || w.size () <= 2);
+          if (allPrefixes) for (auto const& w : words) add (w);
+          else add (u);
+        }
+      return out;
+    }
+
+    // * = qualsiasi sequenza di caratteri; senza asterisco il nominativo esatto o il nominativo base (la parte piu'
+    // lunga fra le barre: IC8TEM vale anche per IC8TEM/P e EA8/IC8TEM)
+    static QString bareCall (QString const& call_in)
+    {
+      auto call = call_in.trimmed ().toUpper ();
+      call.remove (QLatin1Char {'<'}).remove (QLatin1Char {'>'});
+      return call;
+    }
+
+    static QString baseOf (QString const& call)
+    {
+      if (!call.contains (QLatin1Char {'/'})) return call;
+      QString best;
+      for (auto const& part : call.split (QLatin1Char {'/'}, Qt::SkipEmptyParts))
+        if (part.size () > best.size ()) best = part;
+      return best;
+    }
+
+    static QRegularExpression wildcard (QString const& entry, bool prefixOnly)
+    {
+      auto re = QRegularExpression::escape (entry).replace (QStringLiteral ("\\*"), QStringLiteral (".*"));
+      return QRegularExpression {"^" + re + (prefixOnly ? ".*$" : "$")};
+    }
+
+    // una volta, dopo aver cambiato le liste: le voci esatte in un insieme, quelle con * come espressioni gia' pronte.
+    // Con migliaia di voci ogni decodifica costa una ricerca nell'insieme piu' le sole voci con l'asterisco
+    void prepare ()
+    {
+      exactCalls.clear ();
+      callPatterns.clear ();
+      gridPatterns.clear ();
+      for (auto const& e : calls)
+        {
+          if (e.contains (QLatin1Char {'*'})) callPatterns << wildcard (e, false);
+          else exactCalls.insert (e);
+        }
+      // come i Filtri: un locatore di 4 caratteri vale anche per i suoi sotto-quadrati
+      for (auto const& e : grids) gridPatterns << wildcard (e, !e.contains (QLatin1Char {'*'}));
+      countrySet.clear ();
+      for (auto const& e : countries) countrySet.insert (e.toUpper ());
+      for (auto const& n : countryNames) countrySet.insert (n.toUpper ());
+    }
+
+    bool matchesCall (QString const& call_in) const
+    {
+      if (!callsOn) return false;
+      auto const call = bareCall (call_in);
+      if (call.isEmpty ()) return false;
+      if (exactCalls.contains (call) || exactCalls.contains (baseOf (call))) return true;
+      for (auto const& re : callPatterns) if (re.match (call).hasMatch ()) return true;
+      return false;
+    }
+
+    bool matchesGrid (QString const& grid_in) const
+    {
+      if (!gridsOn) return false;
+      auto const grid = grid_in.trimmed ().toUpper ();
+      if (grid.size () < 4) return false;
+      for (auto const& re : gridPatterns) if (re.match (grid).hasMatch ()) return true;
+      return false;
+    }
+
+    // name e prefix: il paese del mittente (cty.dat, nome e prefisso principale)
+    bool matchesCountry (QString const& name, QString const& prefix) const
+    {
+      if (!countriesOn) return false;
+      return (!name.isEmpty () && countrySet.contains (name.toUpper ()))
+          || (!prefix.isEmpty () && countrySet.contains (prefix.toUpper ()));
+    }
+
+    bool any () const
+    {
+      return (callsOn && !calls.isEmpty ()) || (gridsOn && !grids.isEmpty ()) || (countriesOn && !countries.isEmpty ());
+    }
+  };
+
+  inline JtdxHighlight& jtdxHighlight () {static JtdxHighlight h; return h;}
+}
+
+#endif

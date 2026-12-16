@@ -19662,6 +19662,34 @@ A fine orario (o quando chiudi il programma) ti chiedo se vuoi l&apos;estratto A
         <translation>Nascondi i messaggi con questi nominativi o parole (Filtri › Parole chiave › nascondi)</translation>
     </message>
     <message>
+        <source>Highlight the decodes with these callsigns (italic capitals, in the colour chosen with Colour). Separate with commas or spaces; * = any characters, e.g. 3Y*, */P</source>
+        <translation>Evidenzia le decodifiche con questi nominativi (corsivo maiuscolo, nel colore scelto con Colore). Separali con virgole o spazi; * = qualsiasi carattere, es. 3Y*, */P</translation>
+    </message>
+    <message>
+        <source>Highlight the decodes with these grids in the message (italic capitals, in the colour chosen with Colour), e.g. JN*, KN05</source>
+        <translation>Evidenzia le decodifiche con questi locatori nel messaggio (corsivo maiuscolo, nel colore scelto con Colore), es. JN*, KN05</translation>
+    </message>
+    <message>
+        <source>Highlight the decodes from these countries (italic capitals, in the colour chosen with Colour). Names as in the DXCC list or prefixes, separated by commas, e.g. Italy, OH, HB9</source>
+        <translation>Evidenzia le decodifiche da questi paesi (corsivo maiuscolo, nel colore scelto con Colore). Nomi come nella lista DXCC o prefissi, separati da virgole, es. Italy, OH, HB9</translation>
+    </message>
+    <message>
+        <source>Hide the callsigns, grids and countries rows above RX Frequency to give more room to the decodes. The highlighting keeps working; untick to edit them again</source>
+        <translation>Nasconde le righe nominativi, locatori e paesi sopra Frequenza RX per dare piu&apos; spazio alle decodifiche. L&apos;evidenziazione resta attiva; togli la spunta per modificarle di nuovo</translation>
+    </message>
+    <message>
+        <source>Colour</source>
+        <translation>Colore</translation>
+    </message>
+    <message>
+        <source>Colour of the decodes highlighted by the callsigns, grids and countries rows</source>
+        <translation>Colore delle decodifiche evidenziate dalle righe nominativi, locatori e paesi</translation>
+    </message>
+    <message>
+        <source>Colour of the highlighted decodes</source>
+        <translation>Colore delle decodifiche evidenziate</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6827"/>
         <source>grids:</source>
         <translation>locatori:</translation>

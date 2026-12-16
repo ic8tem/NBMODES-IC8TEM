@@ -1,0 +1,136 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// IC8TEM-Claude (16/12): righe nominativi / locatori / paesi della vista JTDX da evidenziare (widgets/NbmJtdxHighlight.hpp).
+// Solo la regola di confronto, senza finestre: cosa si legge dalle caselle e quali decodifiche si evidenziano.
+#include <QElapsedTimer>
+#include <QTest>
+
+#include "widgets/NbmJtdxHighlight.hpp"
+
+using nbm::JtdxHighlight;
+
+class TestNbmJtdxHighlight final
+  : public QObject
+{
+  Q_OBJECT
+
+private:
+  static JtdxHighlight make (QString const& calls, QString const& grids, QString const& countries,
+                             QStringList const& names = {})
+  {
+    JtdxHighlight h;
+    h.calls = JtdxHighlight::parseWords (calls);
+    h.grids = JtdxHighlight::parseWords (grids);
+    h.countries = JtdxHighlight::parseCountries (countries);
+    h.countryNames = names;
+    h.prepare ();
+    return h;
+  }
+
+private slots:
+  void parseWords ()
+  {
+    QCOMPARE (JtdxHighlight::parseWords (" ic8tem, K1ABC;3y*  jn70\n\tIC8TEM "),
+              (QStringList {"IC8TEM", "K1ABC", "3Y*", "JN70"}));
+    QVERIFY (JtdxHighlight::parseWords (" , ;\n").isEmpty ());
+  }
+
+  void parseCountries ()
+  {
+    // i nomi con spazi restano interi; un pezzo di soli prefissi separati da spazi vale piu' voci
+    QCOMPARE (JtdxHighlight::parseCountries ("Italy, United States; I OH SP,hb9"),
+              (QStringList {"ITALY", "UNITED STATES", "I", "OH", "SP", "HB9"}));
+    QCOMPARE (JtdxHighlight::parseCountries ("Fed. Rep. of Germany"), (QStringList {"FED. REP. OF GERMANY"}));
+  }
+
+  void calls ()
+  {
+    auto const h = make ("IC8TEM, 3Y*, */QRP, K1*A", {}, {});
+    QVERIFY (h.matchesCall ("IC8TEM"));
+    QVERIFY (h.matchesCall ("ic8tem"));
+    QVERIFY (h.matchesCall ("<IC8TEM>"));
+    QVERIFY (h.matchesCall ("IC8TEM/P"));        // nominativo base
+    QVERIFY (h.matchesCall ("EA8/IC8TEM"));
+    QVERIFY (!h.matchesCall ("IC8TE"));
+    QVERIFY (!h.matchesCall ("IC8TEMX"));
+    QVERIFY (h.matchesCall ("3Y0J"));
+    QVERIFY (!h.matchesCall ("K3Y0J"));          // * solo dove scritto
+    QVERIFY (h.matchesCall ("DL1ABC/QRP"));
+    QVERIFY (h.matchesCall ("K1ABA"));
+    QVERIFY (!h.matchesCall ("K1ABC"));
+    QVERIFY (!h.matchesCall (""));
+    QVERIFY (!h.matchesCall ("CQ"));
+  }
+
+  void callsWithDots ()
+  {
+    // un punto nella voce non e' un jolly
+    auto const h = make ("K1.BC*", {}, {});
+    QVERIFY (h.matchesCall ("K1.BCD"));
+    QVERIFY (!h.matchesCall ("K1ABCD"));
+  }
+
+  void grids ()
+  {
+    auto const h = make ({}, "JN70, KN*, jo6*", {});
+    QVERIFY (h.matchesGrid ("JN70"));
+    QVERIFY (h.matchesGrid ("jn70ab"));          // un quadrato a 4 vale per i suoi sotto-quadrati
+    QVERIFY (!h.matchesGrid ("JN71"));
+    QVERIFY (h.matchesGrid ("KN05"));
+    QVERIFY (h.matchesGrid ("JO62"));
+    QVERIFY (!h.matchesGrid ("JO72"));
+    QVERIFY (!h.matchesGrid (""));
+    QVERIFY (!h.matchesGrid ("RR"));              // RR73 non e' un locatore: arriva vuoto o corto
+  }
+
+  void countries ()
+  {
+    // OH e HB9 tradotti da chi carica (cty.dat): qui a mano
+    auto const h = make ({}, {}, "Italy, OH, HB9", {"Finland", "Switzerland"});
+    QVERIFY (h.matchesCountry ("Italy", "I"));
+    QVERIFY (h.matchesCountry ("ITALY", ""));
+    QVERIFY (h.matchesCountry ("Finland", "OH"));
+    QVERIFY (h.matchesCountry ("Switzerland", "HB"));   // HB9 -> Svizzera, prefisso principale HB
+    QVERIFY (h.matchesCountry ("", "OH"));
+    QVERIFY (!h.matchesCountry ("Sweden", "SM"));
+    QVERIFY (!h.matchesCountry ("", ""));
+  }
+
+  void switchedOff ()
+  {
+    auto h = make ("IC8TEM", "JN70", "Italy");
+    QVERIFY (h.any ());
+    h.callsOn = false;
+    h.gridsOn = false;
+    h.countriesOn = false;
+    QVERIFY (!h.any ());
+    QVERIFY (!h.matchesCall ("IC8TEM"));
+    QVERIFY (!h.matchesGrid ("JN70"));
+    QVERIFY (!h.matchesCountry ("Italy", "I"));
+    QVERIFY (!make ({}, {}, {}).any ());
+  }
+
+  // IC8TEM: «non deve essere limitata a 32000 caratteri (come jtdx), ma avere lunghezza illimitata»: una lista di
+  // 20.000 nominativi (oltre 150.000 caratteri) si legge tutta, anche l'ultimo, e il confronto resta rapido
+  void longList ()
+  {
+    QStringList many;
+    for (int i = 0; i < 20000; ++i) many << QStringLiteral ("K%1ZZ").arg (i);
+    auto const text = many.join (QStringLiteral (", "));
+    QVERIFY (text.size () > 150000);
+    auto const h = make (text, {}, {});
+    QCOMPARE (h.calls.size (), 20000);
+    QVERIFY (h.matchesCall ("K0ZZ"));
+    QVERIFY (h.matchesCall ("K19999ZZ"));
+    QVERIFY (!h.matchesCall ("K20000ZZ"));
+    QElapsedTimer t;
+    t.start ();
+    int hits = 0;
+    for (int i = 0; i < 10000; ++i) hits += h.matchesCall (QStringLiteral ("K%1ZZ").arg (i * 3)) ? 1 : 0;
+    QCOMPARE (hits, 6667);
+    QVERIFY2 (t.elapsed () < 2000, qPrintable (QStringLiteral ("%1 ms").arg (t.elapsed ())));
+  }
+};
+
+QTEST_GUILESS_MAIN (TestNbmJtdxHighlight)
+
+#include "test_nbm_jtdx_highlight.moc"

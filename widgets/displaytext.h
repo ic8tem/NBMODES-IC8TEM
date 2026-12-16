@@ -175,6 +175,8 @@ private:
   bool m_nbmPskUnderline {false};
   bool m_nbmUnderline {false};
   bool m_nbmBold {false};
+  // liste della vista JTDX (nominativi, locatori, paesi): riga in corsivo maiuscolo in questo colore; non valido = no
+  QColor m_nbmHlColor;
   int m_nbmBlockMark {0};
   // IC8TEM-Claude (7/12, stile JTDX): carattere di controllo della prossima riga e riga compattata
   int m_nbmMarkerAt {-1};

@@ -20,6 +20,7 @@
 #include "nbm_variant.h"   // IC8TEM-Claude 4/12: NBM_COLLAUDO (niente aggiornamenti, finestra Collaudo)
 #include "NbmBypass.hpp"          // IC8TEM-Claude 16/12, voce 399: Bypass in tutte le viste, mai insieme ai Filtri
 #include "NbmKeywordFilters.hpp"   // IC8TEM-Claude 8/12, voce 65: filtri a parole chiave nella finestra Filtri
+#include "NbmJtdxHighlight.hpp"    // 16/12: righe nominativi / locatori / paesi della vista JTDX, da evidenziare
 
 #include <QAction>
 #include <QCheckBox>
@@ -135,6 +136,7 @@
 #include <QTime>
 #include <QTimeEdit>
 #include <QIcon>
+#include <QPixmap>
 #include <QStandardPaths>
 #include <QStatusBar>
 #include <QTimer>
@@ -8295,8 +8297,15 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
         g->addWidget (sp2, 4, 2);
       }
 
-      // le righe dei filtri di JTDX, sopra Frequenza RX: nominativi (parole chiave «nascondi»), locatori e paesi
-      // (finestra Filtri, «nascondi»). Il (pre/suf)fisso di JTDX non c'e': in NBMODES non esiste un filtro cosi'
+      // le righe di JTDX sopra Frequenza RX: nominativi, locatori e paesi da evidenziare. Il (pre/suf)fisso di JTDX non
+      // c'e' come riga a parte: nei nominativi si scrive con l'asterisco (3Y*, */P).
+      // IC8TEM-Claude (16/12, IC8TEM: «le caselle di call locatore dxcc che sono un sistema di evidenziazione proveniente
+      // dal codice di jtdx, oggi non trovano riscontro in nbmodes, non funzionano. mi serve una evidenziazione in corsivo
+      // maiuscolo ed un colore a scelta dell'utente, così come avviene nel listato di jtdx»; scelte: «Evidenziare»,
+      // «Tutta la riga», «Uno solo»): prima le tre righe erano le liste «nascondi» della finestra Filtri (parole chiave,
+      // locatori, DXCC), che restano li' come prima. Ora ogni riga e' una lista sua (NBM/Jtdx/Hl*), con la spunta
+      // che la accende; le decodifiche che corrispondono si scrivono in corsivo maiuscolo nel colore scelto col pulsante
+      // «Colore» accanto a «Nascondi» (vedi NbmJtdxHighlight.hpp e DisplayText::insertText)
       auto * filt = own (new QWidget {mk.rightCol});
       filt->setObjectName ("nbmJtdxFilters");
       {
@@ -8312,7 +8321,11 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
             auto * lab = new QLabel {label, filt};
             lab->setProperty ("nbmFiltRC", r * 10);
             fg->addWidget (lab, r, 0);
-            auto * e = new QLineEdit {get (), filt};
+            auto * e = new QLineEdit {filt};
+            // IC8TEM: «non deve essere limitata a 32000 caratteri (come jtdx), ma avere lunghezza illimitata»: il
+            // massimo di QLineEdit e' 32767 caratteri, il resto si perdeva. Il limite va tolto prima di setText
+            e->setMaxLength (std::numeric_limits<int>::max ());
+            e->setText (get ());
             e->setProperty ("nbmFiltRC", r * 10 + 1);
             e->setToolTip (tip);
             fg->addWidget (e, r, 1);
@@ -8334,32 +8347,32 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
                 mirror (on, getOn, setOn);
               }
           };
-        auto kwSet = [this] (std::function<void (nbm::KeywordFilters&)> change) {
-            auto kw = m_config.keyword_filters ();
-            change (kw);
-            m_config.set_keyword_filters (kw);
-            nbmLoadFilter ();
-          };
-        row (0, tr ("callsigns:"), tr ("Hide the messages with these callsigns or words (Filters › Keywords › hide)"),
-             [this] {return nbm::KeywordFilters::joinBoxes (m_config.keyword_filters ().black);},
-             [this, kwSet] (QString const& t) {
-               kwSet ([&t] (nbm::KeywordFilters& kw) {kw.black = nbm::KeywordFilters::splitToBoxes (t);});
-               LOG_INFO ("Vista JTDX: filtro nominativi [" << t << "]");
-             },
-             [this] {return m_config.keyword_filters ().blacklisted;},
-             [kwSet] (bool v) {kwSet ([v] (nbm::KeywordFilters& kw) {kw.blacklisted = v;});});
-        auto settingRow = [&] (int r, QString const& label, QString const& tip, QString const& key) {
+        auto hlRow = [&] (int r, QString const& label, QString const& tip, QString const& key, QString const& onKey) {
             row (r, label, tip, [this, key] {return m_settings->value (key).toString ();},
                  [this, key] (QString const& t) {
                    m_settings->setValue (key, t);
                    nbmLoadFilter ();
-                   LOG_INFO ("Vista JTDX: filtro " << key << " [" << t << "]");
-                 }, {}, {});
+                   // liste anche lunghissime: nel registro solo quante voci e l'inizio
+                   LOG_INFO ("Vista JTDX: evidenzia " << key << " " << t.size () << " caratteri ["
+                             << t.left (80) << (t.size () > 80 ? "..." : "") << "]");
+                 },
+                 [this, onKey] {return m_settings->value (onKey, true).toBool ();},
+                 [this, onKey] (bool v) {
+                   m_settings->setValue (onKey, v);
+                   nbmLoadFilter ();
+                   LOG_INFO ("Vista JTDX: evidenzia " << onKey << (v ? " accesa" : " spenta"));
+                 });
           };
-        settingRow (1, tr ("grids:"), tr ("Hide these grids, e.g. JN*, KN05 (Filters › Grids › hide; with Filters on)"),
-                    QStringLiteral ("NBM/Filter/GridNo"));
-        settingRow (2, tr ("countries:"), tr ("Hide these countries, e.g. Italy, OH, SP (Filters › DXCC › hide; with Filters on)"),
-                    QStringLiteral ("NBM/Filter/DxccNo"));
+        hlRow (0, tr ("callsigns:"), tr ("Highlight the decodes with these callsigns (italic capitals, in the colour chosen "
+                                         "with Colour). Separate with commas or spaces; * = any characters, e.g. 3Y*, */P"),
+               QStringLiteral ("NBM/Jtdx/HlCalls"), QStringLiteral ("NBM/Jtdx/HlCallsOn"));
+        hlRow (1, tr ("grids:"), tr ("Highlight the decodes with these grids in the message (italic capitals, in the colour "
+                                     "chosen with Colour), e.g. JN*, KN05"),
+               QStringLiteral ("NBM/Jtdx/HlGrids"), QStringLiteral ("NBM/Jtdx/HlGridsOn"));
+        hlRow (2, tr ("countries:"), tr ("Highlight the decodes from these countries (italic capitals, in the colour chosen "
+                                         "with Colour). Names as in the DXCC list or prefixes, separated by commas, e.g. "
+                                         "Italy, OH, HB9"),
+               QStringLiteral ("NBM/Jtdx/HlCountries"), QStringLiteral ("NBM/Jtdx/HlCountriesOn"));
       }
       // voce 291: casella accanto a Ricercati; la scelta resta fra un avvio e l'altro (NBM/Jtdx/HideFilterRows)
       {
@@ -8367,7 +8380,7 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
         own (hide);
         hide->setObjectName ("nbmJtdxHideFilters");
         hide->setToolTip (tr ("Hide the callsigns, grids and countries rows above RX Frequency to give more room to the "
-                              "decodes. The filters keep working; untick to edit them again"));
+                              "decodes. The highlighting keeps working; untick to edit them again"));
         hide->setChecked (m_settings->value ("NBM/Jtdx/HideFilterRows", false).toBool ());
         connect (hide, &QCheckBox::toggled, this, [this, f = QPointer<QWidget> {filt}] (bool on) {
             m_settings->setValue ("NBM/Jtdx/HideFilterRows", on);
@@ -8375,6 +8388,27 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
             LOG_INFO ("Vista JTDX: righe dei filtri " << (on ? "nascoste" : "mostrate") << " dall'operatore");
           });
         wantedRow->addWidget (hide);
+        // 16/12: il colore delle righe evidenziate (uno solo per le tre liste), con il campione nel pulsante
+        auto * colour = new QPushButton {tr ("Colour"), wantedCell};
+        own (colour);
+        colour->setObjectName ("nbmJtdxHlColour");
+        colour->setToolTip (tr ("Colour of the decodes highlighted by the callsigns, grids and countries rows"));
+        auto const showColour = [this, b = QPointer<QPushButton> {colour}] {
+            if (!b) return;
+            QPixmap px {12, 12};
+            px.fill (nbm::jtdxHighlight ().color);
+            b->setIcon (QIcon {px});
+          };
+        showColour ();
+        connect (colour, &QPushButton::clicked, this, [this, showColour] {
+            auto const c = QColorDialog::getColor (nbm::jtdxHighlight ().color, this, tr ("Colour of the highlighted decodes"));
+            if (!c.isValid ()) return;
+            m_settings->setValue ("NBM/Jtdx/HlColor", c.name ());
+            nbmLoadFilter ();
+            showColour ();
+            LOG_INFO ("Vista JTDX: colore delle righe evidenziate " << c.name ());
+          });
+        wantedRow->addWidget (colour);
         wantedRow->addStretch (1);
       }
       for (QWidget * w : std::initializer_list<QWidget *> {ui->readFreq, ui->bandComboBox, ui->TxFreqSpinBox, ui->rptSpinBox,
@@ -14047,7 +14081,7 @@ void MainWindow::nbmLoadFilter ()
   f.dxccNo = nbm::DecodeFilter::parseList (m_settings->value ("NBM/Filter/DxccNo").toString ());
   // IC8TEM-Claude (10/12, voce 145, IC8TEM: «ad esempio DL, OK, HB9»): i prefissi scritti valgono per il loro paese
   // (HB9 -> Svizzera anche se cty.dat la chiama «HB»); i nomi trovati si confrontano col paese della riga
-  auto const namesOf = [this] (QStringList const& entries) {
+  auto const namesOf = [this] (QStringList const& entries, char const * who = "Filtri") {   // voce 441: «Evidenzia»
     QStringList names;
     auto const * cty = m_logBook.countries ();
     if (!cty) return names;
@@ -14065,16 +14099,31 @@ void MainWindow::nbmLoadFilter ()
         for (int i = 0; same && i < more.size (); ++i) same = cty->lookup (e + more[i]).dxcc.name == name;
         if (!same)
           {
-            LOG_INFO ("Filtri: voce DXCC " << e.toStdString () << " ambigua (piu' paesi), ignorata");
+            LOG_INFO (who << ": voce DXCC " << e.toStdString () << " ambigua (piu' paesi), ignorata");
             continue;
           }
-        LOG_INFO ("Filtri: voce DXCC " << e.toStdString () << " = " << name.toStdString ());
+        LOG_INFO (who << ": voce DXCC " << e.toStdString () << " = " << name.toStdString ());
         if (!names.contains (name)) names << name;
       }
     return names;
   };
   f.dxccYesNames = namesOf (f.dxccYes);
   f.dxccNoNames = namesOf (f.dxccNo);
+  // IC8TEM-Claude (16/12): liste da evidenziare della vista JTDX (NbmJtdxHighlight.hpp); i prefissi dei paesi si
+  // traducono nel loro paese come nei Filtri (OH = Finlandia, HB9 = Svizzera)
+  {
+    auto & hl = nbm::jtdxHighlight ();
+    hl.calls = nbm::JtdxHighlight::parseWords (m_settings->value ("NBM/Jtdx/HlCalls").toString ());
+    hl.grids = nbm::JtdxHighlight::parseWords (m_settings->value ("NBM/Jtdx/HlGrids").toString ());
+    hl.countries = nbm::JtdxHighlight::parseCountries (m_settings->value ("NBM/Jtdx/HlCountries").toString ());
+    hl.countryNames = namesOf (hl.countries, "Evidenzia");
+    hl.callsOn = m_settings->value ("NBM/Jtdx/HlCallsOn", true).toBool ();
+    hl.gridsOn = m_settings->value ("NBM/Jtdx/HlGridsOn", true).toBool ();
+    hl.countriesOn = m_settings->value ("NBM/Jtdx/HlCountriesOn", true).toBool ();
+    QColor const c {m_settings->value ("NBM/Jtdx/HlColor").toString ()};
+    hl.color = c.isValid () ? c : nbm::JtdxHighlight::defaultColor ();
+    hl.prepare ();
+  }
   f.gridYes = nbm::DecodeFilter::parseList (m_settings->value ("NBM/Filter/GridYes").toString ());
   f.gridNo = nbm::DecodeFilter::parseList (m_settings->value ("NBM/Filter/GridNo").toString ());
   f.onlyNew = m_settings->value ("NBM/Filter/OnlyNew", false).toBool ();
@@ -14302,10 +14351,16 @@ void MainWindow::nbmFilterDialog ()
       g->setHorizontalSpacing (10);
       g->setVerticalSpacing (8);
       g->setColumnStretch (1, 1);
-      auto * y = new QLineEdit {m_settings->value (yesKey).toString (), box};
+      // IC8TEM-Claude (16/12, IC8TEM: «non deve essere limitata a 32000 caratteri (come jtdx), ma avere lunghezza
+      // illimitata»): QLineEdit tiene al massimo 32767 caratteri; il limite si toglie prima di scrivere il testo
+      auto * y = new QLineEdit {box};
+      y->setMaxLength (std::numeric_limits<int>::max ());
+      y->setText (m_settings->value (yesKey).toString ());
       y->setPlaceholderText (hint);
       y->setClearButtonEnabled (true);
-      auto * n = new QLineEdit {m_settings->value (noKey).toString (), box};
+      auto * n = new QLineEdit {box};
+      n->setMaxLength (std::numeric_limits<int>::max ());
+      n->setText (m_settings->value (noKey).toString ());
       n->setClearButtonEnabled (true);
       g->addWidget (new QLabel {tr ("show only"), box}, 0, 0);
       g->addWidget (y, 0, 1);
@@ -14333,7 +14388,9 @@ void MainWindow::nbmFilterDialog ()
       auto * cb = new QCheckBox {label, kwBox};
       cb->setChecked (on);
       cb->setToolTip (tip);
-      auto * e = new QLineEdit {nbm::KeywordFilters::joinBoxes (boxes), kwBox};
+      auto * e = new QLineEdit {kwBox};
+      e->setMaxLength (std::numeric_limits<int>::max ());   // 16/12: senza il limite di 32767 caratteri
+      e->setText (nbm::KeywordFilters::joinBoxes (boxes));
       e->setClearButtonEnabled (true);
       e->setPlaceholderText (tr ("words separated by commas, e.g. TEST, /QRP"));
       e->setToolTip (tip);
@@ -14446,7 +14503,9 @@ void MainWindow::nbmFilterDialog ()
       {
         auto * l = new QLabel {tr ("Territory %1").arg (t + 1), terr};
         l->setObjectName ("nbmMuted");
-        auto * e = new QLineEdit {kw.territory.value (t), terr};
+        auto * e = new QLineEdit {terr};
+        e->setMaxLength (std::numeric_limits<int>::max ());   // 16/12: senza il limite di 32767 caratteri
+        e->setText (kw.territory.value (t));
         e->setClearButtonEnabled (true);
         e->setToolTip (tr ("Country name (or part of it) as in the DXCC list, e.g. Italy"));
         tg->addWidget (l, 3 + t, 0);
