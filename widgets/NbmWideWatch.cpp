@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+#include "widgets/NbmAddressedToMe.hpp"
 #include "widgets/NbmWideWatch.hpp"
 #include "widgets/NbmMshvEngine.hpp"
 #include "widgets/NbmWideModes.hpp"
@@ -709,27 +710,14 @@ namespace nbm
     QString const country = countryOf && !call.isEmpty () ? countryOf (call, rf + df, mode, &band, &newDxcc, &newBand, &newMode) : QString {};
     // IC8TEM-Claude (12/12, voce 392, F14 di JTSkimmer): una chiamata a me (rosso) o un Ricercato (arancio) si vedono
     // subito anche qui, sopra il viola del DXCC nuovo. Il mio nominativo si confronta senza /P e prefissi (base)
-    bool toMe = false;
-    if (myCall)
-      {
-        auto const strip = [] (QString c) {
-            c.remove ('<').remove ('>');
-            auto const parts = c.split ('/');
-            QString best;
-            for (auto const& p : parts) if (p.size () > best.size ()) best = p;
-            return best;
-          };
-        auto const me = strip (myCall ().trimmed ().toUpper ());
-        // «IC8TEM K1ABC -10»: il primo nominativo e' il destinatario
-        toMe = !me.isEmpty () && w.value (0) != "CQ" && strip (w.value (0)) == me;
-      }
+    bool const toMe = myCall && nbm::addressedToMe (words, myCall ());   // voce 442
     bool const isWanted = !call.isEmpty () && wanted && wanted (call, country, grid);
     table_->insertRow (0);
     QStringList const cols {utc.left (6), QString::number (rf / 1e6, 'f', 3), QString::number (db), QString::number (df), words, country, mode};
     for (int c = 0; c < cols.size (); ++c)
       {
         auto * it = new QTableWidgetItem {cols[c]};
-        if (toMe) it->setBackground (QColor {0xff, 0x30, 0x30, 70});
+        if (toMe) {it->setBackground (nbm::toMeBackground ()); it->setForeground (Qt::black);}   // voce 442: rosso pieno
         else if (isWanted) it->setBackground (QColor {0xff, 0x99, 0x00, 80});
         else if (newDxcc) it->setBackground (QColor {0xc0, 0x00, 0xc0, 60});       // DXCC nuovo, come i colori delle decodifiche
         if (w.value (0) == "CQ") {QFont f = it->font (); f.setBold (true); it->setFont (f);}

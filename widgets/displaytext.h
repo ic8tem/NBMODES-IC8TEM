@@ -137,6 +137,7 @@ public:
                                 Qt::KeyboardModifiers, QString const& clicked_token);
   Q_SIGNAL void erased ();
 
+  void nbmMarkNextRowToMe () {m_nbmToMeRow = true;}   // voce 442
   Q_SLOT void insertText (QString const& text, QColor bg = QColor {}, QColor fg = QColor {}
                           , QString const& call1 = QString {}, QString const& call2 = QString {}, QTextCursor::MoveOperation location=QTextCursor::End);
   Q_SLOT void clear ();
@@ -182,6 +183,8 @@ private:
   int m_nbmCompact {0};
   int m_nbmShowDxEnd {-1};   // fine del paese da colorare (Show DX)
   static constexpr int kNbmCompactProperty = QTextFormat::UserProperty + 71;
+  static constexpr int kNbmToMeProperty = QTextFormat::UserProperty + 73;   // voce 442: riga indirizzata a me
+  bool m_nbmToMeRow {false};
   static constexpr int kNbmMarkerProperty = QTextFormat::UserProperty + 72;   // voce 109: posizione del pallino nella riga
 public:
   static QString nbmLineText (QTextBlock const& block);

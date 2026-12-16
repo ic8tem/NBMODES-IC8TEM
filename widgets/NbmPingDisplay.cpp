@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+#include "widgets/NbmAddressedToMe.hpp"
 #include "NbmPingDisplay.hpp"
 #include "lib/nbm_pingfeatures.hpp"
 #include "NbmFsk441Rx.hpp"   // IC8TEM-Claude (11/12, voce 178): tipo del ping
@@ -1609,7 +1610,7 @@ namespace nbm
                          .arg (T, 0, 'f', 0).arg ((showPrevious_ ? QString {" · "} + tr ("previous") : QString {}) + excl (per.utc)));
     // IC8TEM-Claude (6/12, voce 9d): righe in ordine di tempo, decodifiche e ping non decodificati insieme
     updateSegs (const_cast<PingPeriod &> (per));
-    struct Row {double t; QString text; double t0; double t1; bool decoded;};
+    struct Row {double t; QString text; double t0; double t1; bool decoded; bool toMe;};
     QVector<Row> rows;
     QVector<double> times;
     for (auto const& d : per.decodes) times << d.t;
@@ -1624,14 +1625,15 @@ namespace nbm
       rows << Row {d.t, QString {"%1  %2  %3  %4  %5  %6  %7%8"}.arg (d.number, -2).arg (d.utc).arg (d.t, 5, 'f', 1)
                          .arg (QString::asprintf ("%+d", d.snr), 4).arg (msKind (d.durationMs)).arg (d.df, 5).arg (d.message)
                          .arg (d.picked ? QString {"   ← "} + tr ("click") : QString {}),
-                   std::max (0.0, d.t - 0.6), std::min (T, d.t + 1.2), true};
+                   std::max (0.0, d.t - 0.6), std::min (T, d.t + 1.2), true,
+                   myCall && nbm::addressedToMe (d.message, myCall ())};
     for (auto const& g : per.segs)
       if (!pingDecoded (g, times))
         rows << Row {g.t0, QString {"%1  %2  %3  %4  %5  %6  %7"}.arg (QStringLiteral ("—"), -2).arg (per.utc)
                              .arg (g.t0, 5, 'f', 1).arg (QString::asprintf ("%+.0f", g.peakDb), 4)
                              .arg (msKind (int ((g.t1 - g.t0) * 1000.0 + 0.5))).arg (int (g.freqHz + 0.5), 5)
                              .arg (tr ("(not decoded) · double click to decode")),
-                     std::max (0.0, g.t0 - 0.1), std::min (T, g.t1 + 0.1), false};
+                     std::max (0.0, g.t0 - 0.1), std::min (T, g.t1 + 0.1), false, false};
     std::stable_sort (rows.begin (), rows.end (), [] (Row const& a, Row const& b) {return a.t < b.t;});
     // si rifa' l'elenco solo se cambia (si aggiorna ogni secondo: non deve perdere la riga scelta)
     QString sig;
@@ -1646,6 +1648,7 @@ namespace nbm
         it->setData (Qt::UserRole, QPointF {r.t0, r.t1});
         it->setData (Qt::UserRole + 1, r.decoded);
         if (!r.decoded) it->setForeground (QColor {0x9a, 0xa4, 0xb4});
+        if (r.toMe) {it->setBackground (nbm::toMeBackground ()); it->setForeground (Qt::black);}
       }
     auto * hint = new QListWidgetItem {tr ("the Dec number matches the red line on the spectrum; the ms column is the ping length, S = short ping, L = long ping (1 s or more); — = ping not decoded"), list_};
     hint->setForeground (QColor {0x9a, 0xa4, 0xb4});
