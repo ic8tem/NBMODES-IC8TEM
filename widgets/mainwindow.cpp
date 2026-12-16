@@ -10157,7 +10157,7 @@ void MainWindow::guiUpdate()
       if(m_ntx == 4) txText=ui->tx4->text();
       if(m_ntx == 5) txText=ui->tx5->currentText();
       if(m_ntx == 6) txText=ui->tx6->text();
-      ba=expandTxMacros(txText).toLocal8Bit();
+      ba=expandTxMacros(nbmTxMacroGuard (m_ntx, txText)).toLocal8Bit();   // voce 427: fuori formato non confermato
     }
 
     ba2msg(ba,message);
@@ -12701,6 +12701,7 @@ void MainWindow::genCQMsg ()
   } else {
     ui->tx6->clear ();
   }
+  nbmApplyCqMacros ();   // IC8TEM-Claude (16/12, voce 427): la macro del CQ dell'operatore
 }
 
 void MainWindow::abortQSO()
@@ -12798,6 +12799,9 @@ void MainWindow::genStdMsgs(QString rpt, bool unconditional)
     m_gen_message_is_cq = false;
     return;
   }
+  // IC8TEM-Claude (16/12, voce 427): uscendo (anche dal ritorno dei modi a 77 bit) le macro Tx1-Tx5 dell'operatore,
+  // solo dove il programma ha messo il messaggio della macro di serie (mainwindow_txmacros.cpp)
+  struct NbmMacrosAtEnd {MainWindow * w; QString const& r; ~NbmMacrosAtEnd () {w->nbmApplyTxMacros (r);}} const nbmMacrosAtEnd {this, rpt};
   m_hisCall0 = hisCall;
   auto const& my_callsign = m_config.my_callsign ();
   auto is_compound = my_callsign != m_baseCall;

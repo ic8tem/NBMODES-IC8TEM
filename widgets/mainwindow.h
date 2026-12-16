@@ -2835,6 +2835,19 @@ private:
   void genStdMsgsForSelection(QString const& rpt, bool unconditional = false);
   void selectTxNextMessage(int n);
   void genCQMsg();
+  // IC8TEM-Claude (16/12, voce 427): macro Tx1-Tx7 come MSHV nelle righe Tx (mainwindow_txmacros.cpp)
+  int nbmTxMacroActivity () const;
+  QLineEdit * nbmTxLine (int line) const;
+  void nbmApplyTxMacros (QString const& rpt);   // Tx1..Tx5, alla fine di genStdMsgs
+  void nbmApplyCqMacros ();                     // Tx6, alla fine di genCQMsg
+  void nbmRefreshTxMacroMarks ();
+  QString nbmTxMacroWhy (int line) const;
+  bool nbmTxMacrosConfirm ();                   // prima di accendere la TX: righe fuori formato
+  QString nbmTxMacroGuard (int line, QString const& text);   // al momento della TX
+  QString m_nbmMacroStd[7];                     // 1..6: il messaggio di serie al posto di quello fuori formato
+  QString m_nbmMacroBad[7];                     // 1..6: messaggio fuori formato messo da una macro
+  int m_nbmMacroWhy[7] {};
+  QSet<QString> m_nbmMacroConfirmed;            // fuori formato gia' confermati dall'operatore
   void clearDX ();
   void lookup();
   QString expandTxMacros(QString const& message) const;

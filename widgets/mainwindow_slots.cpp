@@ -149,6 +149,10 @@ bool MainWindow::prepareAutoTxEnable (TxControlOrigin origin, TxEnableIntent int
   if (!canEnableAutoTx (origin, intent)) return false;
   // NBMODES (G4 popup 8): avviso se la TX cade fuori dai limiti impostati per la banda
   if (origin == TxControlOrigin::Local && !nbmTxLimitsOk ()) return false;
+  // IC8TEM-Claude (16/12, voce 427): una riga Tx fuori formato messa da una macro si conferma prima di trasmettere
+  // (operatore: pulsante, tasti). Revisione: nei percorsi automatici niente finestra (le righe non sono ancora rifatte
+  // per il nuovo corrispondente): li' una riga fuori formato non confermata parte col messaggio di serie (nbmTxMacroGuard)
+  if (origin == TxControlOrigin::Local && !nbmTxMacrosConfirm ()) return false;
   // IC8TEM-Claude (5/12, B2): coppia crossband attiva senza split: Abilita TX non si accende
   // 11/12, voce 300 (IT9FTP): in split libero lo split non serve (la radio fa solo il PTT)
   if (nbmCrossbandEngaged () && !m_config.split_mode () && !m_nbmXbandFree)

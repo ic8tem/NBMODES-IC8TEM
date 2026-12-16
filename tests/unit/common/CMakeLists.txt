@@ -832,6 +832,12 @@ target_include_directories (test_nbm_fsk441_seq PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_fsk441_seq Qt5::Test)
 add_test (NAME test_nbm_fsk441_seq COMMAND test_nbm_fsk441_seq)
 set_tests_properties (test_nbm_fsk441_seq PROPERTIES TIMEOUT 30)
+# IC8TEM-Claude (16/12, voce 427): macro Tx1-Tx7 come MSHV, macro di serie = messaggi di oggi
+add_executable (test_nbm_tx_macros test_nbm_tx_macros.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmTxMacros.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmFsk441Seq.cpp)
+target_include_directories (test_nbm_tx_macros PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_tx_macros Qt5::Test)
+add_test (NAME test_nbm_tx_macros COMMAND test_nbm_tx_macros)
+set_tests_properties (test_nbm_tx_macros PROPERTIES TIMEOUT 30)
 # IC8TEM-Claude (9/12, voce 90): aggancio di un nominativo col tasto destro su Abilita TX (armare, scatto prima dei
 # filtri, cicli del watchdog, ritorno all'attesa, disarmo al log)
 add_executable (test_nbm_call_arm test_nbm_call_arm.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmCallArm.cpp)
