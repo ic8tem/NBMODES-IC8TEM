@@ -36,6 +36,14 @@ IC8TEM: «quando hai finito questa unione, devi rileggere tutto quello che ti ho
 - **Documento tecnico sulla decodifica** (14/12): «apri nuova sessione per discussione di un documento tecnico che spieghi come sia effettuata la decodifica nei vari modi (ft8 ft4 q65 msk144 fsk441 etc)»: sessione `doc-decodifica-modi` aperta, nessun commit ancora. Decisione: «JTTY COME FST4 E QRA64 NON MI INTERESSANO DA AGGIUNGERE AL PROGRAMMA, COSì COME JS8CALL».
 - **439**: i rami del cloud toccano solo FT8, nessun file FT4.
 
+## Voce 450 (16/12, IV3DXW): combinare più ricevitori — STUDIO il 16/12, niente codice
+
+IV3DXW: «Approfondirò principalmente cosa è possibile fare per combinare più ricevitori, questo mi sembra davvero molto innovativo. Tempo fa avevo provato i lavori di Iztok, S52D che trovi in rete, qualcosa ha funzionato, poi non ho seguito più». IC8TEM (16/12): «ricerca».
+- Studio in `docs/studio-450-piu-ricevitori.md` (ramo `claude/v450-piu-ricevitori-dbc4c3`): cosa c'è già (doppio ascolto SDR + radio con unione S+R e contatore «S+R n · solo S m», una sola sorgente SDR per istanza, nessuna unione fra istanze, nessuna somma prima del decoder), fonti in rete (patch «FT8 diversity» di S52D del 2019, wsprpool, wsprdaemon, JTSkimmer) e quattro strade: (1) misurare e migliorare il doppio ascolto con l'SDR su un'altra antenna, (2) KiwiSDR come orecchie lontane, (3) unione di due istanze `--rig-name` via UDP, (4) somma dei due ricevitori prima del decoder.
+- Consigliata la strada 1, a partire da una misura senza codice con IV3DXW (prima stessa antenna su radio e SDR, poi antenne diverse a blocchi alterni). Nessun codice finché IC8TEM non sceglie.
+- Trovato con la verifica avversaria (già nel programma, da decidere): le righe «solo S» del secondo canale passano da `updateRespondTarget` (`widgets/mainwindow.cpp`) e con W&P o la risposta automatica possono scegliere un DX e accendere la TX; con un KiwiSDR lontano sarebbero stazioni forse non udibili da casa.
+- IV3DXW nei ringraziamenti: Informazioni, README it/en, manuale it/en, `docs/COLLABORATORI.md`.
+
 ## Voce 448 (16/12, IU1MJS): senza CAT si riparte dall'ultima QRG usata — FATTA il 16/12
 
 IC8TEM: «se non viene individuata la radio come CAT, quindi sia al primo avvio, sia per il futuro, ricorda sempre l'ultima qrg usata quando ti chiudi. poi va nei ringraziamenti». Proposta di Maurizio, IU1MJS.
