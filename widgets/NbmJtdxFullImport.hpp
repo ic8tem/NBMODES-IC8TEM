@@ -34,7 +34,8 @@ namespace nbm
       Mode,        // solo i modi che NBMODES conosce
       SaveWav,     // 0/1/2 -> SaveNone / SaveDecoded / SaveAll
       ClearDx,     // ClearCallGrid -> clear_DXcall + clear_DXgrid
-      TuneTimer    // secondi di Tune (0 = senza limite) -> TuneWatchdog + TuneWatchdogTime
+      TuneTimer,   // secondi di Tune (0 = senza limite) -> TuneWatchdog + TuneWatchdogTime
+      TciAudio     // JTDX ha una sola casella per l'audio TCI: in NBMODES vale per RX (TCIAudio) e TX (TCIAudioTX)
     };
 
     enum Group {Station, Decoder, Waterfall, Operating, Filters, Logging, Radio, GroupCount};
@@ -191,7 +192,7 @@ namespace nbm
         {"Configuration/RTS", "Configuration/RTS", Conv::Same, Radio},
         {"Configuration/TXAudioSource", "Configuration/TXAudioSource", Conv::Same, Radio},
         {"Configuration/DataMode", "Configuration/DataMode", Conv::Same, Radio},
-        {"Configuration/TCIAudio", "Configuration/TCIAudio", Conv::Same, Radio},
+        {"Configuration/TCIAudio", "Configuration/TCIAudio", Conv::TciAudio, Radio},   // voce 428
         {"Configuration/CheckSWR", "Configuration/CheckSWR", Conv::Same, Radio},
         {"Configuration/JTDX_contest/CheckSWR", "Configuration/CheckSWR", Conv::Same, Radio},           // contest 3.0
         {"Configuration/CalibrationIntercept", "Configuration/CalibrationIntercept", Conv::Same, Radio},
@@ -328,6 +329,12 @@ namespace nbm
               if (!number (&n) || !inRange (n)) {r.skipped << key + ": " + v.toString (); continue;}
               c.nbm["Configuration/TuneWatchdog"] = n > 0;
               if (n > 0) c.nbm["Configuration/TuneWatchdogTime"] = n;
+              break;
+            case Conv::TciAudio:
+              // IC8TEM-Claude (16/12, voce 428, IZ0JNY): prima arrivava solo TCIAudio e il TCIAudioTX gia' nel .ini
+              // restava com'era: audio RX da TCI ma audio TX sulla scheda audio, e in TX la radio non modulava.
+              c.nbm["Configuration/TCIAudio"] = isTrue (v);
+              c.nbm["Configuration/TCIAudioTX"] = isTrue (v);
               break;
             }
           r.changes << c;

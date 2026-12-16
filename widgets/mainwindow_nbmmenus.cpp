@@ -29,6 +29,7 @@
 #include <QSet>
 #include <QTextStream>
 #include <QTimer>
+#include <QToolButton>
 #include <initializer_list>
 
 namespace
@@ -43,7 +44,8 @@ namespace
   {
     for (auto * w : a->associatedWidgets ())
       {
-        if (auto * m = qobject_cast<QMenu *> (w)) m->removeAction (a);
+        // voce 410: la tendina della profondita' del blocco di ascolto non e' un menu del programma: resta
+        if (auto * m = qobject_cast<QMenu *> (w)) {if (m->objectName () != QLatin1String ("nbmListenDepthMenu")) m->removeAction (a);}
         else if (auto * mb = qobject_cast<QMenuBar *> (w)) mb->removeAction (a);
       }
   }
@@ -259,23 +261,34 @@ void MainWindow::nbmMenuTree ()
                         viewLook->menuAction (), ui->actionSWL_Mode});
 
   // ---- Decodifica ----
+  detach (ui->actionHide_FT8_dupe_messages);   // voce 410: va in «Righe da mostrare»
   place (ui->menuParameters, {ui->actionUse_multithreaded_FT8_decoder, ui->menuFT8_threads->menuAction (),
                               ui->menuDecoding_cycles->menuAction (), ui->menuQSO_RX_freq_sensitivity->menuAction (),
                               ui->menuDecoder_sensitivity->menuAction (), ui->menuDecoder_start->menuAction (), SEP,
-                              ui->actionFT8WidebandDXCallSearch, ui->actionHide_FT8_dupe_messages});
+                              ui->actionFT8WidebandDXCallSearch});
   auto * decAp = newSub (ui->menuDecode, tr ("AP and averaging"));
-  place (decAp, {ui->actionEnable_AP_FT8, ui->actionEnable_AP_JT65, ui->actionEnable_AP_DXcall, ui->actionHide_AP_info, SEP,
+  // IC8TEM-Claude (16/12, voce 410, tabella approvata da IC8TEM: NBMODES-build/memoria/voce-410-gruppi-e-menu.md): AP
+  // storico e filtro a priori in «AP e media»; «Meteor scatter», «Pulizia del segnale» e «Righe da mostrare» nuovi
+  place (decAp, {act ("nbmActApHistory"), act ("nbmActApFilter"), ui->actionEnable_AP_FT8, ui->actionEnable_AP_JT65, ui->actionEnable_AP_DXcall, ui->actionHide_AP_info, SEP,
                  ui->actionInclude_averaging, ui->actionInclude_correlation, ui->actionAuto_Clear_Avg});
+  auto * decMs = newSub (ui->menuDecode, tr ("Meteor scatter"));
+  place (decMs, {act ("nbmActMskDouble"), act ("nbmActFsk441N"), act ("nbmActSwl")});
+  auto * decClean = newSub (ui->menuDecode, tr ("Signal cleaning"));
+  place (decClean, {act ("nbmActNb2"), act ("nbmActMsNb"), act ("nbmActMsZap"), m_nbmAgcc, act ("nbmActFskNoClicks")});
+  auto * decRows = newSub (ui->menuDecode, tr ("Lines to show"));
+  place (decRows, {act ("nbmActFiltersOn"), act ("nbmActFilters"), SEP,
+                   act ("nbmActBypass"), act ("nbmActCqOnly"), SEP,
+                   act ("nbmActOnlyNew"), act ("nbmActHideB4"), act ("nbmActOnlyLotw"), act ("nbmActWorkedByGroup"),
+                   ui->actionHide_FT8_dupe_messages});
   auto * decPc = newSub (ui->menuDecode, tr ("PC power"));
   place (decPc, {m_nbmAdaptLoad, sub ("nbmMenuThinning")});
-  // IC8TEM-Claude (8/12, B2): «Compensazione AGC FT8» subito sotto «Riduci decodifiche false», non in fondo
   place (ui->menuDecode, {ui->menuMode->menuAction (), SEP,
                           ui->actionQuickDecode, ui->actionMediumDecode, ui->actionDeepestDecode, SEP,
-                          ui->menuParameters->menuAction (), decAp->menuAction (), decPc->menuAction (), SEP,
-                          ui->actionReduce_false_decodes, m_nbmAgcc, ui->actionDisable_clicks_on_waterfall, ui->actionFull_Duplex_Mode, SEP,
-                          // voce 99: le caselle della scheda Decodifica (vista normale) anche qui
-                          act ("nbmActNb2"), act ("nbmActDriftRecovery"), sub ("nbmMenuDriftMax"), act ("nbmActApHistory"), SEP,
-                          m_nbmLateAct, act ("nbmActMskDouble"), act ("nbmActQ65Pileup")});
+                          act ("nbmActSensitive"), act ("nbmActRc9"), act ("nbmActB8Extra"), m_nbmLateAct, ui->actionReduce_false_decodes, act ("nbmActDriftRecovery"),
+                          sub ("nbmMenuDriftMax"), act ("nbmActDualSdr"), act ("nbmActRigRxBw"), SEP,
+                          ui->menuParameters->menuAction (), decAp->menuAction (), decMs->menuAction (), decPc->menuAction (), SEP,
+                          decClean->menuAction (), decRows->menuAction (), SEP,
+                          ui->actionDisable_clicks_on_waterfall, ui->actionFull_Duplex_Mode, act ("nbmActQ65Pileup")});
 
   // ---- Accessori: «Chi mi ascolta» (PSK Reporter) va in Finestre, accanto a «WSPR: chi ti ha ricevuto» ----
   if (m_nbmWinMenu)
@@ -286,6 +299,7 @@ void MainWindow::nbmMenuTree ()
   place (toolsTx, {sub ("nbmMenuSwr"), act ("nbmActAlc"), SEP, sub ("nbmMenuTuneDuration")});   // voce 99: durata di Accorda
   auto * toolsSrv = newSub (ui->menuTools, tr ("Servers for other programs"));
   place (toolsSrv, {act ("nbmActRigctld"), act ("nbmActTci")});
+  auto * toolsPower = findChild<QMenu *> (QStringLiteral ("nbmMenuRigPower"));   // voce 413, creato da nbmRigPowerSetup
   auto * toolsCal = newSub (ui->menuTools, tr ("Calibration"));
   place (toolsCal, {ui->actionErase_reference_spectrum, ui->actionMeasure_reference_spectrum, SEP,
                     ui->actionMeasure_phase_response, ui->view_phase_response_action, SEP,
@@ -294,8 +308,8 @@ void MainWindow::nbmMenuTree ()
   // IC8TEM-Claude (8/12, B5): i due benchmark passano da Vista a Strumenti › Prove e confronti
   place (toolsTests, {act ("nbmActAcceptance"), m_nbmJtdxAct, m_nbmMshvAct, act ("nbmActAutoTest"), SEP,
                       act ("nbmApBenchmarkAction"), act ("nbmActDecoderBench")});
-  place (ui->menuTools, {act ("nbmActFiltersOn"), act ("nbmActFilters"), act ("nbmActWorkedByGroup"), SEP, act ("nbmActCrossband"), act ("nbmActHfWide"), act ("nbmActRotator"), act ("nbmActMsMacros"), SEP,
-                         toolsTx->menuAction (), toolsSrv->menuAction (), toolsCal->menuAction (), toolsTests->menuAction ()});
+  place (ui->menuTools, {act ("nbmActCrossband"), act ("nbmActHfWide"), act ("nbmActStation"), act ("nbmActRotator"), act ("nbmActMsHot"), act ("nbmActMsMacros"), SEP,
+                         toolsTx->menuAction (), toolsSrv->menuAction (), toolsPower ? toolsPower->menuAction () : nullptr, toolsCal->menuAction (), toolsTests->menuAction ()});
 
   // ---- Aiuto ----
   auto * helpGuides = newSub (ui->menuHelp, tr ("Quick start guides"));
@@ -326,7 +340,7 @@ void MainWindow::nbmMenuTestHooks ()
   if (!qEnvironmentVariableIsSet ("NBM_TEST_GUI")) return;
   auto const dump = qEnvironmentVariable ("NBM_MENU_DUMP");
   auto const grabDir = qEnvironmentVariable ("NBM_MENU_GRAB");
-  auto const popup = qEnvironmentVariable ("NBM_MENU_POPUP");   // png: File › Salva aperti davvero sullo schermo
+  auto const popup = qEnvironmentVariable ("NBM_MENU_POPUP");   // png: ☰ › Automatismi aperti davvero sullo schermo
   if (dump.isEmpty () && grabDir.isEmpty () && popup.isEmpty ()) return;
   // a fine avvio: alcune voci (modo, configurazione) cambiano visibilita' dopo il costruttore
   QTimer::singleShot (8000, this, [this, dump, grabDir, popup] {
@@ -355,7 +369,8 @@ void MainWindow::nbmMenuTestHooks ()
                   if (a->isSeparator ()) continue;
                   QStringList where;
                   for (auto * w : a->associatedWidgets ())
-                    if (qobject_cast<QMenu *> (w) || qobject_cast<QMenuBar *> (w))
+                    if (w == this) where << QStringLiteral ("<finestra>");   // voce 400: scorciatoia che scatta ovunque
+                    else if (qobject_cast<QMenu *> (w) || qobject_cast<QMenuBar *> (w))
                       where << (qobject_cast<QMenu *> (w) ? static_cast<QMenu *> (w)->title ().remove ('&') : QStringLiteral ("<barra>"));
                   all << QString {"%1 | %2 | %3 | chk=%4%5 | en=%6 vis=%7 | in: %8"}
                     .arg (a->objectName (), a->text ().remove ('&'), a->shortcut ().toString ())
@@ -382,24 +397,33 @@ void MainWindow::nbmMenuTestHooks ()
         }
       LOG_INFO ("Menu ad albero: prova scritta (" << dump << " " << grabDir << ")");
       if (popup.isEmpty ()) return;
-      // apertura vera: File dalla barra, poi Salva con la freccia a destra; foto dello schermo
-      // nel rettangolo che contiene barra e menu aperti
+      // apertura vera (voce 400): ☰ dal pulsante della fascia (compatta, MSHV) o dalla barra, poi il sottomenu
+      // NBM_MENU_POPUP_SUB (di serie Automatismi) con la freccia a destra; foto dello schermo con finestra e menu
+      auto * root = findChild<QMenu *> (QStringLiteral ("nbmMenuMain"));
+      if (!root) return;
+      auto const wanted = qEnvironmentVariable ("NBM_MENU_POPUP_SUB", QStringLiteral ("nbmMenuAutomation"));
+      auto * sub = findChild<QMenu *> (wanted);
       raise ();
       activateWindow ();
-      menuBar ()->setActiveAction (ui->menuFile->menuAction ());
-      QTimer::singleShot (800, this, [this, popup] {
-          ui->menuFile->setActiveAction (ui->menuSave->menuAction ());
-          QKeyEvent right {QEvent::KeyPress, Qt::Key_Right, Qt::NoModifier};
-          QCoreApplication::sendEvent (ui->menuFile, &right);
-          QTimer::singleShot (800, this, [this, popup] {
-              QRect r = menuBar ()->geometry ().translated (mapToGlobal (QPoint {}));
-              for (auto * m : {ui->menuFile, ui->menuSave}) if (m->isVisible ()) r |= m->geometry ();
+      auto * ham = findChild<QToolButton *> (QStringLiteral ("nbmHamburger"));
+      if (ham && ham->isVisible ()) root->popup (ham->mapToGlobal (QPoint {0, ham->height ()}));
+      else menuBar ()->setActiveAction (root->menuAction ());
+      QTimer::singleShot (800, this, [this, popup, root, sub] {
+          if (sub)
+            {
+              root->setActiveAction (sub->menuAction ());
+              QKeyEvent key {QEvent::KeyPress, Qt::Key_Right, Qt::NoModifier};
+              QCoreApplication::sendEvent (root, &key);
+            }
+          QTimer::singleShot (800, this, [this, popup, root, sub] {
+              QRect r {mapToGlobal (QPoint {}), size ()};
+              for (auto * m : {root, sub}) if (m && m->isVisible ()) r |= m->geometry ();
               if (auto * scr = screen ())
                 scr->grabWindow (0, r.x () - scr->geometry ().x (), r.y () - scr->geometry ().y (),
                                  r.width (), r.height ()).save (popup);
               LOG_INFO ("Menu ad albero: foto del menu aperto in " << popup);
-              ui->menuSave->hide ();
-              ui->menuFile->hide ();
+              if (sub) sub->hide ();
+              root->hide ();
             });
         });
     });

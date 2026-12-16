@@ -56,6 +56,8 @@ public:
   static MODE to_mode (nbm::nativecat::Mode);
   static nbm::nativecat::Mode from_mode (MODE);
 
+  void power_off () override;     // voce 413: spegnimento alla chiusura di NBMODES
+
 protected:
   int do_start () override;
   void do_stop () override;
@@ -80,6 +82,8 @@ private:
   bool rear_audio_;
   bool force_dtr_, dtr_high_, force_rts_, rts_high_, hardware_handshake_;
   bool keyed_ {false};
+  bool power_on_;                // voce 413: PS1; prima di identify (solo la prima apertura)
+  bool power_off_armed_ {false};  // voce 413: power_off chiesto, lo esegue do_stop
 };
 
 #endif

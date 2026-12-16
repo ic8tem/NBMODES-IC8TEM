@@ -59,6 +59,10 @@ struct AudioStreamDescriptor
   // True only when the source has a mechanism for reporting discontinuities.
   bool can_report_discontinuities {false};
 
+  // IC8TEM-Claude (16/12, voce 44b S7, KiwiSDR): without an anchor, how long (ms) the frames arrive after their true
+  // time (network receivers over the Internet); the arrival time is moved back by this much, so DT stays right.
+  qint64 arrival_latency_ms {0};
+
   bool isValid () const noexcept
   {
     return sample_rate_hz > 0
@@ -81,7 +85,8 @@ inline bool operator== (AudioStreamDescriptor const& lhs,
     && lhs.clock_domain == rhs.clock_domain
     && lhs.timing_evidence == rhs.timing_evidence
     && lhs.capture_anchor_utc_ms == rhs.capture_anchor_utc_ms
-    && lhs.can_report_discontinuities == rhs.can_report_discontinuities;
+    && lhs.can_report_discontinuities == rhs.can_report_discontinuities
+    && lhs.arrival_latency_ms == rhs.arrival_latency_ms;
 }
 
 inline bool operator!= (AudioStreamDescriptor const& lhs,

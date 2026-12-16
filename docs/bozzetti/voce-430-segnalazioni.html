@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><title>NBMODES-IC8TEM – voce 430, chat ON4KST, DX cluster e aerei in Segnalazioni (bozzetto)</title>
+<style>
+:root{--back:#F0F0F0;--border:#C9CFDB;--muted:#6D6D6D;--accent:#1F6FD1;--new:#FFF0B3}
+*{box-sizing:border-box}
+body{margin:0;background:#dfe3ea;font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;width:1440px;padding:16px}
+h1{font-size:18px;margin:0 0 4px}.sub{color:var(--muted);margin-bottom:12px}
+.wrap{display:flex;gap:16px;align-items:flex-start}
+.win{width:940px;background:var(--back);border:1px solid #8a93a6;box-shadow:0 2px 8px #0003}
+.title{background:#fff;padding:6px 10px;border-bottom:1px solid var(--border)}
+.tabs{display:flex;gap:2px;padding:6px 8px 0}
+.tab{border:1px solid var(--border);border-bottom:none;padding:4px 10px;background:#e8e8e8;border-radius:3px 3px 0 0;color:#333}
+.tab.on{background:var(--back);font-weight:600;position:relative;top:1px}
+.page{border-top:1px solid var(--border);padding:10px}
+fieldset{border:1px solid var(--border);border-radius:3px;margin:0 0 8px;padding:6px 10px}
+fieldset.old{color:#777}
+legend{padding:0 4px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:4px 0}
+.l{width:170px;text-align:right}
+.f{border:1px solid #aab;background:#fff;padding:2px 6px;font-family:Consolas,monospace;min-width:80px;display:inline-block}
+.combo:after{content:" ▾";color:#555}
+.btn{display:inline-block;border:1px solid #889;border-radius:3px;background:linear-gradient(#fff,#e4e4e4);padding:3px 12px}
+.new{background:var(--new)}
+.itabs{display:flex;gap:2px;margin-top:6px}
+.itab{border:1px solid var(--border);border-bottom:none;padding:3px 10px;background:#e8e8e8;border-radius:3px 3px 0 0}
+.itab.on{background:#fff;font-weight:600}
+.ipage{border:1px solid var(--border);background:#fff;padding:8px}
+.key{color:var(--muted);font-size:12px}
+.foot{display:flex;justify-content:flex-end;gap:8px;padding:8px 10px;border-top:1px solid var(--border)}
+.notes{width:440px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:12px 14px;line-height:1.45}
+.notes h2{font-size:15px;margin:0 0 6px}.notes ol{padding-left:18px;margin:0}.notes li{margin-bottom:8px}
+.notes code{background:#eef;padding:0 3px;border-radius:2px}
+.tag{display:inline-block;background:var(--accent);color:#fff;border-radius:9px;width:18px;height:18px;text-align:center;font-size:11px;line-height:18px;font-weight:700;margin-right:4px}
+.mini{display:flex;gap:12px;margin-top:12px}
+.mini .ipage{flex:1}
+.mini h3{font-size:13px;margin:0 0 6px}
+</style></head><body>
+<h1>Voce 430 – dati della chat ON4KST, del DX cluster e degli aerei nella scheda Segnalazioni</h1>
+<div class="sub">Bozzetto per IC8TEM, 16/12. IC8TEM: «NELLE IMPOSTAZIONI DI SEGNALAZIONE PUOI SPOSTARE ANCHE I DATI PER CHAT ON4KST CLUSTER AEREI». In giallo le cose nuove.</div>
+<div class="wrap">
+<div>
+<div class="win">
+ <div class="title">Impostazioni</div>
+ <div class="tabs"><span class="tab">Generale</span><span class="tab">Radio</span><span class="tab">Audio</span><span class="tab">Macro</span><span class="tab on">Segnalazioni</span><span class="tab">Frequenze</span><span class="tab">Colori</span><span class="tab">Avanzate</span><span class="tab">Avvisi</span><span class="tab">Filtri</span></div>
+ <div class="page">
+  <fieldset class="old"><legend>Registro (come oggi)</legend>…</fieldset>
+  <fieldset class="old"><legend>Rete e UDP, PSK Reporter, N1MM (come oggi)</legend>…</fieldset>
+  <fieldset class="new"><legend><span class="tag">1</span>Servizi in rete</legend>
+   <div class="row"><span><span class="tag">4</span>Dati del nominativo</span><span class="f combo" style="min-width:140px">IC8TEM</span><span class="key">oggi uno solo; con la voce 422 ogni sottoprofilo avrà i suoi</span></div>
+   <div class="itabs"><span class="itab">Chat ON4KST</span><span class="itab on">DX cluster</span><span class="itab">Aerei</span></div>
+   <div class="ipage">
+    <div class="row"><span class="l">Server</span><span class="f combo" style="min-width:260px">dxspider.example:7300</span><span class="btn">Aggiungi server…</span></div>
+    <div class="row"><span class="l">Nominativo</span><span class="f">IC8TEM</span></div>
+    <div class="row"><span class="l"><span class="tag">3</span>Password</span><span class="f">••••••</span><span class="key">nel portachiavi del sistema</span></div>
+    <div class="row"><span class="l">Comandi all'avvio</span><span class="f" style="min-width:300px;height:40px">set/name Costantino</span></div>
+    <div class="row"><span class="l"></span><label>☑ riconnessione automatica</label><label>☐ server di riserva se il primo non risponde</label><span class="f">host:porta</span></div>
+    <div class="row"><span class="l"></span><label>☐ Spot a DXSummit</label><span class="key">Comandi e password non vanno mai nel registro (voce 409, sempre così)</span></div>
+    <div class="row"><span class="l"></span><span class="btn">Prova il collegamento</span></div>
+   </div>
+  </fieldset>
+ </div>
+ <div class="foot"><span class="btn">OK</span><span class="btn">Annulla</span></div>
+</div>
+<div class="mini">
+ <div class="ipage"><h3>Linguetta «Chat ON4KST»</h3>
+  <div class="row"><span class="l">Server</span><span class="f">www.on4kst.info:23000</span></div>
+  <div class="row"><span class="l">Gruppo di chat</span><span class="f combo">144/432 MHz EU</span></div>
+  <div class="row"><span class="l">Comando utenti</span><span class="f">/show users</span></div>
+  <div class="row"><span class="l">Nome</span><span class="f">Costantino</span></div>
+  <div class="row"><span class="l"><span class="tag">3</span>Password</span><span class="f">••••••</span><span class="key">portachiavi</span></div>
+ </div>
+ <div class="ipage"><h3>Linguetta «Aerei»</h3>
+  <div class="row"><span class="l">Ordine delle fonti</span><span class="key">1 airplanes.live › 2 VHF e Superiori › 3 OpenSky (approvato)</span></div>
+  <div class="row new"><span class="l">VHF e Superiori (.feed)</span><span class="f" style="min-width:200px">vuoto = spenta</span></div>
+  <div class="row new"><span class="l"></span><label>☑ quota geometrica (GPS)</label></div>
+  <div class="row new"><span class="l"><span class="tag">3</span>Utente e password</span><span class="f">••••••</span><span class="f">••••••</span><span class="key">portachiavi</span></div>
+  <div class="row new"><span class="l">Posizione valida per</span><span class="f">60 s</span><span class="key">proposta, da approvare</span></div>
+  <div class="row new"><span class="l">Riprova airplanes.live ogni</span><span class="f">10 min</span><span class="key">proposta, da approvare</span></div>
+  <div class="row"><span class="l"><span class="tag">3</span>OpenSky client_id</span><span class="f">••••••</span></div>
+  <div class="row"><span class="l"><span class="tag">3</span>OpenSky client_secret</span><span class="f">••••••</span><span class="key">portachiavi</span></div>
+  <div class="row"><span class="l"></span><span class="key">Angoli, corridoio, quota e rotore restano in Aircraft scatter › Opzioni.</span></div>
+ </div>
+</div>
+</div>
+<div class="notes">
+ <h2>Come funziona</h2>
+ <ol>
+  <li><span class="tag">1</span><b>Dove.</b> In fondo alla scheda Segnalazioni, un riquadro «Servizi in rete» con tre linguette: Chat ON4KST, DX cluster, Aerei. Le linguette tengono la scheda bassa anche sui monitor piccoli.</li>
+  <li><span class="tag">2</span><b>I comandi di oggi</b> («Impostazioni chat KST…», «Impostazioni DX cluster…», le credenziali OpenSky) aprono le Impostazioni su questa scheda, con la linguetta giusta. Le tre finestre separate spariscono. Il pulsante «Impostazioni» della finestra del cluster fa lo stesso.</li>
+  <li><span class="tag">3</span><b>Password.</b> Restano solo nel portachiavi del sistema, con le chiavi di oggi; mai nel file delle impostazioni né nel registro. Senza portachiavi valgono solo per la sessione, come oggi.</li>
+  <li><span class="tag">4</span><b>Pronto per i sottoprofili (voce 422).</b> Le chiavi restano quelle di oggi (<code>NBM/KST/…</code>, <code>NBM/Cluster/…</code>), quindi niente da convertire. Con la 422 ogni sottoprofilo potrà avere i suoi dati in <code>NBM/Profile/&lt;nominativo&gt;/…</code>: dove mancano valgono quelli comuni. Le password sono già legate al nominativo.</li>
+  <li><b>Aerei.</b> Qui vanno solo i dati di collegamento. Le fonti si provano in quest'ordine: airplanes.live, poi VHF e Superiori (file .feed, di riserva), poi OpenSky. Le credenziali di VHF e Superiori e di OpenSky stanno solo nel portachiavi. «Posizione valida per» e «Riprova airplanes.live» sono proposte della voce 409, non ancora approvate. I parametri di calcolo dell'aircraft scatter e il rotore restano nella loro finestra.</li>
+  <li><b>Chiavi della voce 409</b> che il pannello userà: <code>NBM/AS/VrsUrl</code>, <code>NBM/AS/VrsGeoAlt</code>, portachiavi «NBMODES-IC8TEM/VRS»; proposte <code>NBM/AS/MaxPosAgeS</code> e <code>NBM/AS/RetryPrimaryMin</code>. Le chiavi di oggi non cambiano.</li>
+ </ol>
+ <h2 style="margin-top:10px">Domanda</h2>
+ <div><b>Approvi il bozzetto?</b></div>
+</div>
+</div>
+</body></html>

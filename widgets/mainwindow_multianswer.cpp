@@ -38,6 +38,7 @@ extern "C" {
 #include "widgets/NbmHunt.hpp"
 #include "widgets/NbmMaLogic.hpp"   // IC8TEM-Claude (5/12, prove simulate): decisioni pure della coda e degli slot
 #include "widgets/NbmTxSwitch.hpp"  // IC8TEM-Claude (8/12, voce 0): cambio della TX gia' in aria
+#include "widgets/NbmDxped.hpp"     // IC8TEM-Claude (16/12, voce 445): Multi Answer spenta col Fox
 
 namespace
 {
@@ -45,8 +46,29 @@ namespace
   QString stripBrackets (QString c) {return c.remove ('<').remove ('>');}
 }
 
+// IC8TEM-Claude (16/12, voce 445, IC8TEM: «C: MA spenta col Fox»): col Fox o col SuperFox le chiamate le mette in
+// coda e le trasmette il Fox di WSJT-X; con la Multi Answer accesa la TX la decidevano due logiche insieme
+// (nbmMaComplete non guarda il Fox)
+bool MainWindow::nbmMaFoxBlocks () const
+{
+  return nbm::dxped::isFox (nbmDxpedCurrent ());
+}
+
 void MainWindow::nbmMaSet (bool on)
 {
+  // voce 445: col Fox la Multi Answer non si accende; si ricorda che l'operatore la vuole (anche al riavvio) e torna
+  // accesa da sola quando si torna all'FT8 normale (nbmDxpedSync)
+  if (on && nbmMaFoxBlocks ())
+    {
+      m_nbmMaOffByFox = true;
+      m_settings->setValue ("NBM/MultiAnswer/On", true);
+      if (m_nbmMaAct && m_nbmMaAct->isChecked ()) {QSignalBlocker b {m_nbmMaAct}; m_nbmMaAct->setChecked (false);}
+      LOG_INFO ("MULTI ANSWER non acceso: Fox/SuperFox attivo, torna con l'FT8 normale");
+      showStatusMessage (tr ("Multi Answer does not work with Fox or SuperFox: it comes back on with normal FT8."));
+      nbmMaRefresh ();
+      return;
+    }
+  if (!on) m_nbmMaOffByFox = false;   // spenta dall'operatore: col ritorno all'FT8 normale resta spenta
   if (on == m_nbmMaOn) return;
   m_nbmMaOn = on;
   if (on && m_nbmHuntOn) nbmHuntSet (false, tr ("Multi Answer on"));   // #4 (IC8TEM 3/12): Caccia W&P+ e Multi Answer non attivi insieme

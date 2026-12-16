@@ -3,6 +3,7 @@
 #include "NbmNativeCatTransceiver.hpp"
 
 #include <QSerialPort>
+#include <QElapsedTimer>
 
 #include "moc_NbmNativeCatTransceiver.cpp"
 
@@ -167,6 +168,7 @@ NbmNativeCatTransceiver::NbmNativeCatTransceiver (logger_type * logger, Family f
   , force_rts_ {params.force_rts}
   , rts_high_ {params.rts_high}
   , hardware_handshake_ {TransceiverFactory::handshake_hardware == params.handshake}
+  , power_on_ {rig__power == (params.poll_interval & rig__power)}   // voce 413
 {
 }
 
@@ -260,7 +262,35 @@ int NbmNativeCatTransceiver::do_start ()
       if (PortLine::rts == line_) rts = false;
       port_->set_lines (dtr, rts);
       driver_ = nc::Driver::make (family_, port_.get ());
-      auto const model = driver_->identify ();
+      // IC8TEM-Claude (16/12, voce 413, IZ0BTV): «Accendi la radio all'avvio». Solo la prima apertura; la
+      // radio che si sta accendendo non risponde subito: identify si ritenta per 15 s al massimo.
+      bool powering {false};
+      if (power_on_)
+        {
+          power_on_ = false;
+          powering = driver_->powerOn ();
+          if (powering)
+            CAT_INFO ("voce 413: accensione della radio chiesta via CAT (PS1;)");
+          else
+            CAT_WARNING ("voce 413: Icom CI-V nativo non sa accendere la radio (serve l'indirizzo): usare Hamlib");
+        }
+      QString model;
+      QElapsedTimer waited;
+      waited.start ();
+      for (;;)
+        {
+          try
+            {
+              model = driver_->identify ();
+              break;
+            }
+          catch (nc::Error const&)
+            {
+              if (!powering || waited.elapsed () > 15000) throw;
+              port_->read (1000);   // attesa senza bloccare la porta: i byte del risveglio si buttano
+              port_->clear ();
+            }
+        }
       // IC8TEM-Claude (11/12, revisione voce 41): una radio rimasta in TX (errore o riconnessione)
       // torna in ricezione prima di ogni altra cosa, con la verifica del driver
       if (cat_ptt_) driver_->setPtt (false, rear_audio_);
@@ -292,11 +322,44 @@ void NbmNativeCatTransceiver::do_stop ()
       keyed_ = false;
     }
   key_line (false);                             // sempre, anche se non risulta in TX
+  // voce 413: spegnimento armato da power_off (solo alla chiusura di NBMODES), dopo il ritorno in ricezione
+  if (power_off_armed_ && driver_ && !keyed_)
+    {
+      try
+        {
+          driver_->powerOff ();
+          CAT_INFO ("voce 413: comando di spegnimento mandato alla radio alla chiusura di NBMODES");
+        }
+      catch (nc::Error const& e)
+        {
+          CAT_WARNING ("voce 413: spegnimento via CAT non riuscito: " << e.what ());
+        }
+    }
+  power_off_armed_ = false;
   driver_.reset ();
   if (port_) port_->close ();
   port_.reset ();
   if (wrapped_) wrapped_->stop ();
   CAT_TRACE ("stopped");
+}
+
+// IC8TEM-Claude (16/12, voce 413, IZ0BTV): «Spegni la radio alla chiusura» (Icom 18 00, Kenwood/Yaesu PS0;).
+// Solo radio collegata e in ricezione; qui si arma soltanto: spegne do_stop, subito dopo.
+// Un rifiuto resta nel log e non ferma la chiusura.
+void NbmNativeCatTransceiver::power_off ()
+{
+  if (!driver_ || !port_ || !state ().online ())
+    {
+      CAT_INFO ("voce 413: spegnimento saltato, radio non collegata");
+      return;
+    }
+  if (keyed_ || state ().ptt ())
+    {
+      CAT_WARNING ("voce 413: spegnimento saltato, la radio e' in trasmissione");
+      return;
+    }
+  power_off_armed_ = true;
+  CAT_INFO ("voce 413: spegnimento della radio armato, lo fa lo stop");
 }
 
 bool NbmNativeCatTransceiver::frequency_readback_expected (RigFrequency::Path path, Frequency target) const

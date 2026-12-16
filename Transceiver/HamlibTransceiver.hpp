@@ -37,12 +37,14 @@ private:
   void set_agc_off () override;
   void query_rf_power () override;
   void set_rf_power (int percent) override;
+  void power_off () override;   // voce 413
   bool frequency_readback_expected (RigFrequency::Path, Frequency) const override;
   bool mode_readback_expected () const override;
 
   bool ptt_on_ = false;
   bool do_pwr_ = false;
   bool do_swr_ = false;
+  bool power_off_armed_ = false;   // voce 413: power_off chiesto, lo esegue do_stop
   bool rf_power_ok_ = false;   // NBMODES (voce 47): radio aperta che legge e scrive RIG_LEVEL_RFPOWER
 
   class impl;

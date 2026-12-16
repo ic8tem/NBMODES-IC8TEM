@@ -33,6 +33,7 @@
 #include <QSpinBox>
 #include <QTableWidget>
 #include <QTextStream>
+#include <QTimer>
 #include <QToolButton>
 #include <QVBoxLayout>
 
@@ -163,6 +164,9 @@ namespace nbm
     table_->setSelectionBehavior (QAbstractItemView::SelectRows);
     table_->setEditTriggers (QAbstractItemView::NoEditTriggers);
     table_->verticalHeader ()->setVisible (false);
+    // IC8TEM-Claude (16/12, voce 447 A1, IC8TEM: «Sì, tutte e sei»): la larghezza delle colonne si misura sulle prime 200
+    // righe (le piu' recenti, in cima) e non su ogni cella: con 10.000 QSO erano 130.000 misure dopo ogni QSO a log
+    table_->horizontalHeader ()->setResizeContentsPrecision (200);
     table_->setSortingEnabled (true);
     v->addWidget (table_, 1);
     connect (table_, &QTableWidget::cellDoubleClicked, this, [this] (int row, int) {
@@ -217,6 +221,27 @@ namespace nbm
     fill ();
   }
 
+  void LogWindow::refreshIfIdle ()
+  {
+    // revisione: non con un dialogo aperto (esportazione Cabrillo/EDI legge la selezione dopo il dialogo)
+    if (!isVisible () || records_ != loaded_) return;
+    // IC8TEM-Claude (16/12, voce 447 A1, revisione): la rilettura ora arriva 4 s dopo il log e una finestra di dialogo
+    // aperta in quei secondi e' piu' probabile: si riprova ogni 2 s finche' si chiude (prima il QSO restava nascosto
+    // fino al QSO dopo)
+    if (QApplication::activeModalWidget ())
+      {
+        if (!retryQueued_)
+          {
+            retryQueued_ = true;
+            QTimer::singleShot (2000, this, [this] {retryQueued_ = false; refreshIfIdle ();});
+          }
+        return;
+      }
+    QFileInfo const info {path_};
+    if (info.exists () && info.size () == loadedSize_ && info.lastModified () == loadedTime_) return;
+    reload ();
+  }
+
   void LogWindow::fill ()
   {
     auto const my = hooks_.myGrid ? nbm::GeoPoint::fromLocator (hooks_.myGrid ()) : nbm::GeoPoint {};
@@ -228,9 +253,11 @@ namespace nbm
     QString const from = fromUtc.isValid () ? fromUtc.toString (QStringLiteral ("yyyyMMddHHmmss")) : QString {};
     fictWhen_->setStyleSheet (fictOn_->isChecked () && !fictText.isEmpty () && !fromUtc.isValid ()
                               ? QStringLiteral ("QLineEdit {color: #c0392b;}") : QString {});
-    table_->setSortingEnabled (false);
-    table_->setRowCount (0);
-    int shown = 0;
+    // IC8TEM-Claude (16/12, voce 447 A1, IC8TEM: «Sì, tutte e sei»): prima le righe da mostrare, poi la tabella in un
+    // colpo solo (setRowCount) a disegno spento; prima insertRow riga per riga col disegno acceso, a ogni QSO a log
+    // (voce 405) e a ogni tasto nella ricerca. Stesse celle, stesso ordine
+    QVector<int> rows;
+    rows.reserve (records_.size ());
     for (int i = 0; i < records_.size (); ++i)
       {
         auto const& r = records_[i];
@@ -240,8 +267,17 @@ namespace nbm
             auto const when = field (r, QStringLiteral ("QSO_DATE")) + field (r, QStringLiteral ("TIME_ON")).leftJustified (6, '0');
             if (when < from) continue;
           }
-        int const row = table_->rowCount ();
-        table_->insertRow (row);
+        rows << i;
+      }
+    table_->setUpdatesEnabled (false);
+    table_->setSortingEnabled (false);
+    table_->setRowCount (0);
+    table_->setRowCount (rows.size ());
+    int const shown = rows.size ();
+    for (int row = 0; row < rows.size (); ++row)
+      {
+        int const i = rows[row];
+        auto const& r = records_[i];
         for (int c = 0; c < kNCols; ++c)
           {
             QString t;
@@ -268,11 +304,11 @@ namespace nbm
             if (c == 0) it->setData (kRecordRole, i);
             table_->setItem (row, c, it);
           }
-        ++shown;
       }
     table_->setSortingEnabled (true);
     table_->sortItems (0, Qt::DescendingOrder);
     table_->resizeColumnsToContents ();
+    table_->setUpdatesEnabled (true);
     count_->setText (tr ("QSOs in the log: %1").arg (records_.size ()) + (shown != records_.size () ? tr (" (shown %1)").arg (shown) : QString {}));
   }
 

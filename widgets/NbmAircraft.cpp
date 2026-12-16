@@ -121,6 +121,31 @@ namespace nbm
       return out;
     }
 
+    QList<Aircraft> parseVrs (QByteArray const& json, bool geoAlt)
+    {
+      QList<Aircraft> out;
+      auto const doc = QJsonDocument::fromJson (json);
+      for (auto const& v : doc.object ().value ("acList").toArray ())
+        {
+          auto const o = v.toObject ();
+          if (!o.value ("Lat").isDouble () || !o.value ("Long").isDouble () || o.value ("Gnd").toBool ()) continue;
+          auto const alt = geoAlt && o.value ("GAlt").isDouble () ? o.value ("GAlt") : o.value ("Alt");
+          if (!alt.isDouble ()) continue;
+          Aircraft a;
+          a.hex = o.value ("Icao").toString ().toLower ();
+          a.flight = o.value ("Call").toString ().trimmed ();
+          a.type = o.value ("Type").toString ();
+          a.lat = o.value ("Lat").toDouble ();
+          a.lon = o.value ("Long").toDouble ();
+          a.altFt = alt.toDouble ();
+          a.gsKt = o.value ("Spd").toDouble ();
+          a.trackDeg = o.value ("Trak").toDouble ();
+          if (a.flight.isEmpty ()) a.flight = a.hex.toUpper ();
+          out << a;
+        }
+      return out;
+    }
+
     double distanceKm (GeoPoint const& a, GeoPoint const& b)
     {
       double const dlat = rad (b.lat - a.lat), dlon = rad (b.lon - a.lon);

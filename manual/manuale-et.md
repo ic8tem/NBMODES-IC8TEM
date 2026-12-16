@@ -516,7 +516,9 @@ NBMODES-IC8TEM on **IC8TEM**-i vaba tarkvara (GPL-3.0), mis põhineb järgmistel
 Eriline tänu **beetatestijatele**:
 
 - **Pierluigi, IK0NHT**
+- **Giuseppe, IK7FPV**
+- **IW2DNI**
 - **Fabio, IZ7NLJ**
-- **Davide, IU2SLB**
+- Davide, IU2SLB · DK5EW · IW1DQS · IU1TKT · Ivan, IZ0JNY · IU6PPX · IT9FTP · IZ8DSX · Simona, IU5HIU · IQ6TC · IC8FAX · IU8RYQ · IU1DOF · IK0CHU · IK3BNO · IK5AEQ · IZ0BTV · IK3JLT · IZ7AUH · IT9RWB
 
 ja kõigile raadioamatööridele, kes proovivad testversioone ja saadavad oma logisid.

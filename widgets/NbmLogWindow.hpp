@@ -34,6 +34,9 @@ namespace nbm
     };
     LogWindow (QString const& adifPath, QSettings * settings, Hooks hooks, QWidget * parent = nullptr);
     void reload ();
+    // IC8TEM-Claude (16/12, voce 405, IK3BNO: «non mette a log»): un QSO appena registrato si vede subito, se la
+    // finestra e' aperta e non ha modifiche a meta' (prima bisognava richiuderla e riaprirla dal menu)
+    void refreshIfIdle ();
     QString path () const {return path_;}
 
   private:
@@ -59,6 +62,7 @@ namespace nbm
     QStringList loaded_;      // com'erano sul disco all'ultima lettura (nbm::logbook::rebase)
     qint64 loadedSize_ {-1};
     QDateTime loadedTime_;
+    bool retryQueued_ {false};   // voce 447 A1: rilettura da riprovare dopo una finestra di dialogo
     QTableWidget * table_;
     QLineEdit * find_;
     QCheckBox * fictOn_;

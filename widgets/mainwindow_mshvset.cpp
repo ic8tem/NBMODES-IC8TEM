@@ -178,7 +178,7 @@ void MainWindow::nbmMshvSetSetup ()
             LOG_INFO ("JT65: massimo di decodifiche per periodo " << n);
           });
       }
-    insertAfter (decodeMenu, mskDouble, m->menuAction ());
+    ui->menuDecode->addAction (m->menuAction ());   // voce 410: non in «Meteor scatter», con le altre voci di Decodifica
   }
 
   // ---- voce 222: riga «nessuna decodifica» nei modi meteor scatter

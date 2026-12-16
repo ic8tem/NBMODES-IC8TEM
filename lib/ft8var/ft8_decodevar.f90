@@ -5,6 +5,12 @@ module ft8_decodevar
   use ft8var_work_types
 
   logical ltry_a8
+! IC8TEM-Claude (16/12, voce 439): FT8SD dei call composti (memoria dei messaggi con '<call>' e '/').
+! NBM_FT8SDC=1 acceso, 0 come la 1.10.0. Su r15 (15 file veri del 15/12) +76/-5 righe rispetto alla 1.10.0;
+! le 5 perse sono collisioni (una riga FT8SD composta vera, segnata a9, si prende il posto di un segnale vero
+! vicino). Di serie ACCESO dal 16/12 (IC8TEM: «Accendila»). -1 = da leggere.
+  integer, save :: nft8sdc=-1
+  integer, parameter :: NFT8SDC_DEFAULT=1
   type :: ft8_decodervar
      procedure(ft8_decodevar_callback), pointer :: callback
      type(pack77_state), pointer :: knowledge => null()
@@ -147,6 +153,11 @@ contains
     tmpqsosig(1)%freq=6000.0
     levenint=.false.
     loddint=.false.
+    if(nft8sdc.lt.0) then
+!$omp critical(ft8sdc_init)
+       if(nft8sdc.lt.0) call read_ft8sdc()
+!$omp end critical(ft8sdc_init)
+    endif
     if(nsec.eq.0 .or. nsec.eq.30) then
        levenint=.true.
     elseif(nsec.eq.15 .or. nsec.eq.45) then
@@ -364,15 +375,24 @@ contains
                    if(.not.lFreeText) then
 ! protection against any possible free txtmsg bit corruption
                       ispc1=index(msg37,' ')
-                      if(.not.lhashmsg .and. mod(nsec,15).eq.0 .and.            &
-                           ((i3.eq.1 .and. .not.lft8sd) .or. lft8sd) .and.      &
-                           msg37(1:ispc1-1).ne.trim(mycall) .and.               &
-                           nmsgloc.lt.130 .and. index(msg37,'<').le.0) then
+! IC8TEM-Claude (15/12, call composti senza DX call): in memoria vanno anche i messaggi con l'hash risolto
+! ('<PE26XMAS> SV1EKI -10') e quelli con '/' (i3=1 '/R', i3=2 '/P'): tonesdvar ora sa costruirne i modelli e
+! scarta da solo quelli che pack77 non sa codificare. Resta fuori solo '<...>' (hash non risolto).
+! IC8TEM-Claude (16/12, voce 439, revisione 1.1): con un mio nominativo non standard (IT9/IC8TEM) in i3=1 arriva
+! come '<IT9/IC8TEM>': anche quella forma e' indirizzata a me e resta fuori, come voleva JTDX.
+! Con NBM_FT8SDC=0 la condizione e' quella della 1.10.0 (niente '<', niente composti salvo i CQ).
+                      if(mod(nsec,15).eq.0 .and.                                &
+                           msg37(1:ispc1-1).ne.trim(mycall) .and. nmsgloc.lt.130 .and. &
+                           ((nft8sdc.gt.0 .and.                                  &
+                             ((i3.ge.1 .and. i3.le.2 .and. .not.lft8sd) .or. lft8sd) .and. &
+                             msg37(1:ispc1-1).ne.'<'//trim(mycall)//'>' .and.   &
+                             index(msg37,'<...>').le.0) .or.                     &
+                            (nft8sdc.le.0 .and. .not.lhashmsg .and.              &
+                             ((i3.eq.1 .and. .not.lft8sd) .or. lft8sd) .and.     &
+                             index(msg37,'<').le.0 .and.                         &
+                             .not.(index(msg37,'/').gt.0 .and. msg37(1:3).ne.'CQ ')))) then
 
 
-                         ! compound callsigns not supported
-                         if(index(msg37,'/').gt.0 .and. msg37(1:3).ne.'CQ ') go to 4
-                         
                          nmsgloc=nmsgloc+1
                          if(levenint) then
                             eventmp(nmsgloc)%msg=msg37
@@ -471,4 +491,16 @@ contains
     return
 
   end subroutine decodevar
+
+  subroutine read_ft8sdc()
+    character(len=8) :: ev
+    integer :: st,ios,m
+    m=NFT8SDC_DEFAULT
+    call get_environment_variable('NBM_FT8SDC',ev,status=st)
+    if(st.eq.0) then
+       read(ev,*,iostat=ios) m
+       if(ios.ne.0) m=NFT8SDC_DEFAULT
+    endif
+    nft8sdc=max(0,m)
+  end subroutine read_ft8sdc
 end module ft8_decodevar

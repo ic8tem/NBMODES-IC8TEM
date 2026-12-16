@@ -80,6 +80,9 @@ namespace nbm
     // riga di mskrtd "(i6,i4,f5.1,i5,a4,a37)"
     void addDecodeLine (QString const& line, bool picked = false);
     void addDecode (PingDecode d);
+    // IC8TEM-Claude (16/12, voce 447 A3): libera i due periodi (display del secondo canale chiuso). Mai sul display
+    // principale: i suoi campioni vanno a MSHV con periodCompleted anche quando non si vede
+    void releasePeriods ();
     // IC8TEM-Claude (11/12, voce 210): il periodo e' ancora nel display (corrente o precedente)
     bool holdsPeriod (QString const& utc) const {return current_.utc == utc || previous_.utc == utc;}
     QString msMode () const {return msMode_;}   // MSK144 o un modo di MSHV
@@ -96,6 +99,8 @@ namespace nbm
     void applyFskEngineN (bool on);   // voce 210: come un clic (emette fskEngineNChanged se cambia)
     bool fskEngineN () const;
     void setFskNoClicks (bool on);
+    void applyFskNoClicks (bool on);   // voce 410: come un clic (emette fskNoClicksChanged se cambia)
+    void setCleaningShown (bool on);   // voce 410: nella vista MSHV ZAP e NB2 stanno nel blocco di ascolto
     Q_SIGNAL void fskEngineNChanged (bool on);
     // IC8TEM-Claude (11/12, voce 178, proposta 8): pulsante «Sked» (1st/2nd fisso, fine dopo N minuti) e minuti che restano
     void setSked (bool on, int minutes, int minutesLeft);
@@ -132,9 +137,14 @@ namespace nbm
     // IC8TEM-Claude (9/12, voce 95): altezza di ciascuno dei due pannelli dentro la finestra (2D; 1D = il doppio).
     // La sceglie la finestra principale dalla sua altezza (nbm::mshvMsPanelHeight)
     void setEmbeddedPanelHeight (int h);
+    // IC8TEM-Claude (16/12, voce 406): il pannello piu' basso possibile dentro la finestra, e l'altezza che il display
+    // chiede con quel pannello (la colonna Tono/Contrasto a destra ha una sua altezza minima). Non cambia niente
+    static constexpr int minEmbeddedPanelHeight = 60;
+    int embeddedHeightFor (int panelH) const;
     void setStatusInfo (QString const& txMessage, QString const& levelHtml, QString const& levelTip);
     // file WAV per Salva 1 (periodo corrente) e Salva 2 (precedente): percorso completo, vuoto = niente
     std::function<QString (PingPeriod const&)> savePath;
+    std::function<QString ()> myCall;   // voce 442: i ping indirizzati a me in rosso
     Q_SIGNAL void saved (QString const& path, bool ok);
     Q_SIGNAL void liveChanged (bool on);
 
@@ -194,6 +204,8 @@ namespace nbm
     // ---- voce 67 (disposizione MSHV)
     bool embedded_ {false};
     int embeddedPanelH_ {112};
+    QWidget * display_ {nullptr};   // voce 406: colonna dei periodi e colonna di destra
+    QWidget * panelsW_ {nullptr};
     QVBoxLayout * v_ {nullptr};
     QWidget * head_ {nullptr};
     QWidget * levelW_ {nullptr};

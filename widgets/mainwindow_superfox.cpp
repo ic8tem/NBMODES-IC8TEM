@@ -9,6 +9,7 @@
 #include "Logger.hpp"
 #include "Configuration.hpp"
 #include "NbmResources.hpp"
+#include "NbmAddressedToMe.hpp"
 
 #include <QAction>
 #include <QDateTime>
@@ -101,8 +102,11 @@ void MainWindow::nbmSuperFoxProbeRead ()
       else
         {
           // «SuperFox 123000 -12  CQ KH1Z AJ10»: ora, SNR e messaggio, senza la colonna della frequenza FT8
+          bool const toMe = nbm::addressedToMe (l.message, m_config.my_callsign ());   // voce 442: rosso se mi chiama
+          if (toMe) ui->decodedTextBrowser->nbmMarkNextRowToMe ();
           ui->decodedTextBrowser->insertText (QStringLiteral ("%1 %2 %3  %4").arg (superFoxMark, l.utc)
-                                              .arg (l.snr, 3).arg (l.message), bg, fg);
+                                              .arg (l.snr, 3).arg (l.message), toMe ? nbm::toMeBackground () : bg,
+                                              toMe ? QColor {Qt::black} : fg);
           LOG_INFO ("SuperFox in FT8 normale: " << raw.toStdString ());
         }
       if (!m_diskData && m_nbmHoundAutoDemoPeriod < 0)

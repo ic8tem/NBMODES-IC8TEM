@@ -516,7 +516,9 @@ NBMODES-IC8TEM, **IC8TEM** tarafından yazılmış özgür bir yazılımdır (GP
 **Beta test kullanıcılarına** özel teşekkürler:
 
 - **Pierluigi, IK0NHT**
+- **Giuseppe, IK7FPV**
+- **IW2DNI**
 - **Fabio, IZ7NLJ**
-- **Davide, IU2SLB**
+- Davide, IU2SLB · DK5EW · IW1DQS · IU1TKT · Ivan, IZ0JNY · IU6PPX · IT9FTP · IZ8DSX · Simona, IU5HIU · IQ6TC · IC8FAX · IU8RYQ · IU1DOF · IK0CHU · IK3BNO · IK5AEQ · IZ0BTV · IK3JLT · IZ7AUH · IT9RWB
 
 ve test sürümlerini deneyen ve loglarını gönderen tüm radyo amatörlerine.
