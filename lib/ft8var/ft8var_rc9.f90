@@ -38,8 +38,10 @@ module ft8var_rc9
   real, parameter :: widlim(8)=(/0.30,0.34,0.39,0.44,0.52,0.61,0.72,0.83/)
   integer, parameter :: notchhw(9)=(/4,6,10,14,20,25,30,33,39/)
 
-  ! interruttore generale: .false. riporta ft8var al comportamento di prima
-  logical, save :: rc9_enabled=.true.
+  ! interruttore generale: .false. riporta ft8var al comportamento di prima.
+  ! IC8TEM-Claude (16/12): spento di serie. Sugli 81 WAV del 15/12 (22:48-23:15) confrontati con l'ALL.TXT di
+  ! NBMODES ufficiale la rc9 accesa ritrova l'1% in meno (sotto -20 dB 92% -> 87%). Per provarla: NBM_RC9=1.
+  logical, save :: rc9_enabled=.false.
 
   real, save :: sbase(NH1)=0.
   logical, save :: lbase=.false.          ! sbase valido per questo periodo
@@ -62,7 +64,7 @@ contains
     character(len=8) :: ev
 
     if(.not.linit) then
-! NBM_RC9=0 spegne la parte rc9 (per i confronti A/B senza ricompilare)
+! NBM_RC9=1 accende la parte rc9, NBM_RC9=0 la spegne (per i confronti A/B senza ricompilare)
       call get_environment_variable('NBM_RC9',ev,status=st)
       if(st.eq.0) rc9_enabled=(trim(ev).ne.'0')
       allocate(cref(NMAXRT),cfilt(NMAXRT))
