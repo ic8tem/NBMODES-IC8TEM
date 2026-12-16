@@ -271,6 +271,54 @@ private Q_SLOTS:
     QCOMPARE (lines[0], QStringLiteral ("Vol TX (attenuazione) cambiato: 10.0 -> 12.5 dB (programma)"));
   }
 
+  // ---- potenza RF via CAT ----------------------------------------------------------------------------------------
+
+  void potenzaRf ()
+  {
+    nbm::RfPowerLog log;
+    // nessuna lettura dalla radio ancora: niente «da»
+    log.changed ("rotella");
+    QCOMPARE (log.finish (40), QStringLiteral ("Potenza RF: 40% (rotella), comando alla radio"));
+    log.baseline (50);   // letta dalla radio
+    log.changed ("rotella");
+    log.baseline (55);   // durante il gruppo la lettura non cambia il «da»
+    log.changed ("cursore");
+    log.changed ("rotella");
+    QCOMPARE (log.finish (20), QStringLiteral ("Potenza RF: 50% -> 20% (rotella, cursore), comando alla radio"));
+    // clic sul cursore senza muoverlo: si rimanda lo stesso valore
+    QCOMPARE (log.finish (20), QStringLiteral ("Potenza RF: 20% (cursore), comando alla radio"));
+    // radio chiusa entro 300 ms dal cambio (comando mai partito), poi riaperta a 80%: si riparte dalla radio
+    log.changed ("rotella");
+    log.reset ();
+    log.baseline (80);
+    log.changed ("cursore");
+    QCOMPARE (log.finish (70), QStringLiteral ("Potenza RF: 80% -> 70% (cursore), comando alla radio"));
+  }
+
+  // il cursore Potenza ha due scritte senza rotella propria (QLabel): il clic su una arma il cursore
+  void potenzaRfScritte ()
+  {
+    QWidget box;
+    auto * lay = new QVBoxLayout {&box};
+    auto * start = new QPushButton {QStringLiteral ("inizio"), &box};
+    auto * label = new QLabel {QStringLiteral ("Potenza"), &box};
+    auto * slider = new QSlider {Qt::Horizontal, &box};
+    slider->setRange (0, 100);
+    slider->setValue (50);
+    lay->addWidget (start);
+    lay->addWidget (label);
+    lay->addWidget (slider);
+    nbm::guardVolumeWheel (slider, label);
+    box.show ();
+    QVERIFY (QTest::qWaitForWindowExposed (&box));
+    QTest::mouseClick (start, Qt::LeftButton);
+    Page::wheel (slider);
+    QCOMPARE (slider->value (), 50);
+    QTest::mouseClick (label, Qt::LeftButton);
+    Page::wheel (slider);
+    QCOMPARE (slider->value (), 47);
+  }
+
   // ---- media del livello audio ---------------------------------------------------------------------------------
 
   void mediaOgniCinqueMinuti ()
