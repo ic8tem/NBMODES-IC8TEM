@@ -223,6 +223,8 @@
 #include "NbmKeychain.hpp"
 #include "NbmMshvImport.hpp"
 #include "NbmMshvMsCard.hpp"
+#include "NbmPercentGrid.hpp"   // voce 406
+#include <QScopeGuard>
 #include <QTableWidget>
 #include <QHeaderView>
 #include <QTreeWidget>
@@ -8883,6 +8885,81 @@ void MainWindow::nbmMshvTighten (QWidget * root, bool on)
   if (n) LOG_INFO ("Disposizione MSHV: margini a zero e spaziature a 2 pixel in " << n << " layout nuovi (" << all.size () << " in tutto)");
 }
 
+// IC8TEM-Claude (16/12, voce 406): lo spettro (o il display MS) dentro la finestra MSHV: altezza di adesso, minima e
+// massima (il massimo e' l'altezza di prima: quella preferita dello spettro, nbm::mshvMsPanelHeight per il display MS).
+// max = 0 se non c'e' niente da regolare
+MainWindow::NbmMshvSpectrum MainWindow::nbmMshvSpectrum () const
+{
+  NbmMshvSpectrum s;
+  if (!m_nbmMock) return s;
+  auto const& mk = *m_nbmMock;
+  if (!mk.mshvView || mk.compactView || mk.jtdxView || !mk.mshvTop || mk.mshvTop->isHidden ()) return s;
+  if (m_nbmPing && m_nbmPing->embedded () && !m_nbmPing->isHidden ())
+    {
+      s.min = m_nbmPing->embeddedHeightFor (nbm::PingDisplay::minEmbeddedPanelHeight);
+      s.max = m_nbmPing->embeddedHeightFor (nbm::mshvMsPanelHeight (height ()));
+      s.share = 36;
+    }
+  else if (m_wideGraph && m_wideGraph->nbmEmbedded () && !m_wideGraph->isHidden ())
+    {
+      s.min = std::max (150, m_wideGraph->minimumSizeHint ().height ());
+      // il tetto e' l'altezza che lo spettro aveva gia' (la sua preferita): la quota lo fa solo cedere, non lo ingrandisce
+      // a spese delle decodifiche
+      s.max = std::max (s.min, std::min (m_wideGraph->sizeHint ().height (), std::max (260, height () * 2 / 5)));
+      s.share = 40;
+    }
+  else return s;
+  s.now = mk.mshvTop->height ();
+  return s;
+}
+
+// voce 406: nessuna quota (vista SWL, spettro nascosto, passata uscita prima della scelta): la fascia dello spettro torna
+// com'era, senza tetto ne' precedenza sullo spazio
+void MainWindow::nbmMshvFreeSpectrum ()
+{
+  if (!m_nbmMock || !m_nbmMock->mshvTop) return;
+  auto * top = m_nbmMock->mshvTop.data ();
+  if (top->maximumHeight () != QWIDGETSIZE_MAX) top->setMaximumHeight (QWIDGETSIZE_MAX);
+  int const at = ui->verticalLayout_6->indexOf (top);
+  if (at >= 0 && ui->verticalLayout_6->stretch (at) != 0) ui->verticalLayout_6->setStretch (at, 0);
+}
+
+void MainWindow::nbmMshvSetSpectrum (NbmMshvSpectrum const& s, int total, int bodyNeed)
+{
+  auto const p = nbm::grid::plan (total, {{s.min, s.max, s.share, 1}, {bodyNeed, QWIDGETSIZE_MAX, 100 - s.share, 0}});
+  int const h = p.size[0];
+  int content = h;   // quanto e' alta davvero la fascia dello spettro con quella quota
+  if (m_nbmPing && m_nbmPing->embedded ())
+    {
+      // il pannello che porta il display all'altezza h (sotto l'altezza della colonna di destra non cambia piu' niente)
+      int const top = nbm::mshvMsPanelHeight (height ());
+      int const panel = std::max (top - (std::max (0, s.max - h) + 1) / 2, nbm::PingDisplay::minEmbeddedPanelHeight);
+      m_nbmPing->setEmbeddedPanelHeight (panel);
+      content = m_nbmPing->embeddedHeightFor (panel);
+    }
+  else if (m_wideGraph)
+    {
+      if (m_wideGraph->minimumHeight () != s.min) m_wideGraph->setMinimumHeight (s.min);
+      // il tetto segue la finestra di adesso, non quella di quando lo spettro e' entrato
+      if (m_wideGraph->maximumHeight () != s.max) m_wideGraph->setMaximumHeight (s.max);
+    }
+  // mai un minimo sopra quello dello spettro (la finestra crescerebbe oltre lo schermo): la quota e' il massimo della
+  // fascia, che prende lo spazio per prima (stretch) fino li'; sopra non restano righe vuote
+  if (auto * top = m_nbmMock->mshvTop.data ())
+    {
+      if (top->maximumHeight () != content) top->setMaximumHeight (content);
+      // solo se cambia: setStretchFactor rifa' il layout anche con lo stesso valore (ogni 2 s)
+      if (ui->verticalLayout_6->stretch (ui->verticalLayout_6->indexOf (top)) != 1000)
+        ui->verticalLayout_6->setStretchFactor (top, 1000);
+    }
+  if (h != m_nbmMshvSpectrumLogged)
+    {
+      m_nbmMshvSpectrumLogged = h;
+      LOG_INFO ("Disposizione MSHV: spettro alto " << h << " px (" << s.min << "-" << s.max << "), sotto ne servono "
+                << bodyNeed << " di " << total - h << (p.fits ? "" : ": non entra"));
+    }
+}
+
 // IC8TEM-Claude (8/12, osservazione O9 di IC8TEM: «in ft8 ft4 lo stile di grafica mshv mette lo spettrogramma del
 // meteor scatter e non implementa il waterfall a cascata verticale tipico di wsjtx e jtdx. questo deve essere interno
 // alla finestra»): nella disposizione MSHV il display MS sta nella finestra solo nei modi meteor scatter; negli altri
@@ -8894,6 +8971,7 @@ void MainWindow::nbmMshvSyncContent ()
   auto& mk = *m_nbmMock;
   bool const in = mk.mshvView && mk.mshvTop;
   bool const ms = nbmIsMsMode ();
+  nbmMshvFreeSpectrum ();   // voce 406: la quota si rimette alla prossima scelta
   if (!in && !(m_nbmPing && m_nbmPing->embedded ()) && !(m_wideGraph && m_wideGraph->nbmEmbedded ())) return;
   // display MS
   if (in && ms)
@@ -10534,6 +10612,15 @@ void MainWindow::nbmFitMainArrangementSoon ()
 //    pulsanti grandi e dei volumi scorre di lato (NbmHScroll): niente piu' pulsanti uno sull'altro.
 void MainWindow::nbmFitMainArrangement ()
 {
+  // voce 406: se questa passata finisce senza dare una quota allo spettro della MSHV (scheda nascosta in SWL, uscite
+  // anticipate) la quota di prima non resta appesa: niente tetto, e il display MS segue di nuovo la finestra
+  bool spectrumSet = false;
+  auto const spectrumGuard = qScopeGuard ([this, &spectrumSet] {
+      if (spectrumSet || !m_nbmMock || !m_nbmMock->mshvView) return;
+      nbmMshvFreeSpectrum ();
+      if (m_nbmPing && m_nbmPing->embedded ()) m_nbmPing->setEmbeddedPanelHeight (nbm::mshvMsPanelHeight (height ()));
+      if (m_wideGraph && m_wideGraph->nbmEmbedded ()) m_wideGraph->setMaximumHeight (std::max (260, height () * 2 / 5));
+    });
   if (!m_nbmMock || !m_nbmMock->qsoCard || !m_nbmMock->rightCol || !m_nbmMock->leftCol
       || !m_nbmMock->rightLayout || !m_nbmMock->leftLayout) return;
   auto& mk = *m_nbmMock;
@@ -10552,8 +10639,6 @@ void MainWindow::nbmFitMainArrangement ()
   bool const msEligible = mk.mshvView && !mk.compactView && !mk.jtdxView && !mk.wspr && !mk.g19 && nbmIsMsMode ()
       && ui->controls_stack_widget->currentIndex () == 0 && ui->tabWidget->currentIndex () == 0 && !qso->isHidden ();
   if (!msEligible && mk.msCard.side) nbmMshvMsSide (false);
-  // display MS un po' piu' alti quando la finestra lo e' (nbm::mshvMsPanelHeight)
-  if (mk.mshvView && m_nbmPing && m_nbmPing->embedded ()) m_nbmPing->setEmbeddedPanelHeight (nbm::mshvMsPanelHeight (height ()));
   // IC8TEM-Claude (4/12, layout 1.3.13): fasce Modo/Banda compatte (senza le due righe «Vista ›») anche
   // quando e' bassa la FINESTRA, non solo lo schermo: circa 50 px in piu' per decodifiche e scheda
   bool const lowScreen = screen () && screen ()->availableGeometry ().height () < 800;
@@ -10738,7 +10823,11 @@ void MainWindow::nbmFitMainArrangement ()
       return;
     }
   int const W = left->width ();
-  int const H = left->height ();
+  // IC8TEM-Claude (16/12, voce 406): nella MSHV le righe della finestra sono a quote: lo spettro (o il display MS) cede
+  // per primo, fino al suo minimo, perche' decodifiche e comandi abbiano la loro altezza. La scelta della scheda si fa
+  // contando anche quello che lo spettro puo' cedere; l'altezza dello spettro si fissa dopo la scelta
+  NbmMshvSpectrum const spec = nbmMshvSpectrum ();
+  int const H = left->height () + (spec.max > 0 ? std::max (0, spec.now - spec.min) : 0);
   bool const colOk = !mk.wspr && ui->controls_stack_widget->currentIndex () == 0 && ui->tabWidget->currentIndex () == 0;
   // IC8TEM-Claude (4/12, layout banda a tutta altezza): nella chiave anche periodo T/R e larghezza
   // del riquadro "TX ss" (cambia col periodo e compare al primo scatto dell'orologio)
@@ -10960,6 +11049,21 @@ void MainWindow::nbmFitMainArrangement ()
   auto nW = [&] (int i) {return needW (all[i].t, all[i].c, all[i].h, all[i].r);};
   auto nH = [&] (int i) {return needH (all[i].t, all[i].c, all[i].h);};
   auto aH = [&] (int i) {return avail (all[i].t);};
+  // IC8TEM-Claude (16/12, voce 406, IC8TEM: «impilare bene tutti i comandi e non farli sfuggire»): nella MSHV, se con la
+  // banda a tutta altezza la scheda non entra intera (scorrerebbe) e nella classica si', vale la classica
+  if (mk.mshvView && lowAuto)
+    {
+      bool classicWhole = false;
+      for (int i = 0; i < all.size (); ++i)
+        if (all[i].t == 1 && nW (i) <= W && nH (i) <= aH (i)) classicWhole = true;
+      if (classicWhole)
+        {
+          QVector<Cand> kept;
+          for (int i = 0; i < all.size (); ++i)
+            if (all[i].t != 0 || nH (i) <= aH (i)) kept << all[i];
+          all = kept;
+        }
+    }
   int cur = -1;
   for (int i = 0; i < all.size (); ++i)
     if (all[i].t == mk.tier && all[i].c == mk.compact && all[i].h == mk.tall && all[i].r == int (mk.bandNarrow)) cur = i;
@@ -11148,6 +11252,12 @@ void MainWindow::nbmFitMainArrangement ()
   // il registro dice «non entra in altezza» solo se e' vero (prima lo diceva anche quando la combinazione
   // entrava ed era stata scartata soltanto per il margine)
   bool const heightShort = !overflow && nH (pick) > aH (pick);
+  // voce 406: serve alla parte sotto lo spettro quello che chiede la scelta, piu' le righe fuori da essa
+  if (spec.max > 0)
+    {
+      nbmMshvSetSpectrum (spec, spec.now + left->height (), nH (pick) + H - aH (pick));
+      spectrumSet = true;
+    }
   bool const fallback = !inFamily (pick);
   int const tier = all[pick].t;
   int const compact = all[pick].c;

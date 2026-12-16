@@ -314,6 +314,12 @@ IC8TEM: «potresti usare una sorta di tabella percentuale con delle righe fittiz
 - Lasciare il posto per Bypass (399) e Fox/Hound (402); ordine con la voce 400.
 - Scelta riferita dalla sessione 406 (14/12): nella vista MSHV griglia su tutta la finestra, linee di divisione fisse. Base del calcolo: `widgets/NbmCompactBarFit.hpp`; prima si misurano i minimi veri dei comandi.
 - Riferito dalla sessione 406 (14/12): carattere 10 di serie, può scendere fino a **8 punti** solo dove non entra nemmeno la scritta breve; poi a capo, mai tagliata. Vale per la vista MSHV e per le Impostazioni (commit a parte).
+- FATTA il 16/12 la parte a righe (ramo `claude/v406-mshv-griglia-8ecd19`): IC8TEM «Comandi tutti visibili» (Attività di banda a circa 9 righe a 1024x768 in MSK144). RESTANO, dopo che la 407 ha avuto il file: carattere fino a 8 punti e griglia delle Impostazioni.
+
+## Voce 406b (16/12): due difetti della vista già presenti prima della 406, DA FARE
+
+- In FT8 a 1024x768 e 1280x720, vista MSHV, la tendina «CQ: nessuno» resta alta 2 pixel sotto «Auto Seq» (scheda stretta: i due comandi vanno in colonna, `mk.seqLayout`, ma la riga tiene l'altezza di uno). Già tentati senza esito: `invalidate ()` sulla riga dei comandi e altezza minima sulla tendina.
+- Passando dalla MSHV alla vista compatta (1024x768, MSK144), «Stop», «Ignora» e «Caccia W&P+» del riquadro Comandi si schiacciano; entrando nella compatta direttamente sono interi. Succede uguale con l'eseguibile di prima della 406.
 
 ## Voci 418-425 e punti della 405 (13-14/12): richieste dopo la 1.10.0, rinumerate dalla sessione generale il 15/12, DA FARE, al «vai» di IC8TEM (non compilare prima)
 

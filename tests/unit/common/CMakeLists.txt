@@ -1000,6 +1000,13 @@ target_link_libraries (test_nbm_mshv_ms_card Qt5::Test Qt5::Widgets)
 add_test (NAME test_nbm_mshv_ms_card COMMAND test_nbm_mshv_ms_card)
 set_tests_properties (test_nbm_mshv_ms_card PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
+# IC8TEM-Claude (16/12, voce 406): quote in percentuale di righe e colonne (NbmPercentGrid.hpp)
+add_executable (test_nbm_percent_grid test_nbm_percent_grid.cpp)
+target_include_directories (test_nbm_percent_grid PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_percent_grid Qt5::Test)
+add_test (NAME test_nbm_percent_grid COMMAND test_nbm_percent_grid)
+set_tests_properties (test_nbm_percent_grid PROPERTIES TIMEOUT 30)
+
 # IC8TEM-Claude (9/12, voce 93): F Tol MSK144 riparte sempre da 500
 add_executable (test_nbm_ftol_start test_nbm_ftol_start.cpp)
 target_include_directories (test_nbm_ftol_start PRIVATE ${CMAKE_SOURCE_DIR})
