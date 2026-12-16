@@ -134,6 +134,10 @@ namespace nbm
     // IC8TEM-Claude (9/12, voce 95): altezza di ciascuno dei due pannelli dentro la finestra (2D; 1D = il doppio).
     // La sceglie la finestra principale dalla sua altezza (nbm::mshvMsPanelHeight)
     void setEmbeddedPanelHeight (int h);
+    // IC8TEM-Claude (16/12, voce 406): il pannello piu' basso possibile dentro la finestra, e l'altezza che il display
+    // chiede con quel pannello (la colonna Tono/Contrasto a destra ha una sua altezza minima). Non cambia niente
+    static constexpr int minEmbeddedPanelHeight = 60;
+    int embeddedHeightFor (int panelH) const;
     void setStatusInfo (QString const& txMessage, QString const& levelHtml, QString const& levelTip);
     // file WAV per Salva 1 (periodo corrente) e Salva 2 (precedente): percorso completo, vuoto = niente
     std::function<QString (PingPeriod const&)> savePath;
@@ -197,6 +201,8 @@ namespace nbm
     // ---- voce 67 (disposizione MSHV)
     bool embedded_ {false};
     int embeddedPanelH_ {112};
+    QWidget * display_ {nullptr};   // voce 406: colonna dei periodi e colonna di destra
+    QWidget * panelsW_ {nullptr};
     QVBoxLayout * v_ {nullptr};
     QWidget * head_ {nullptr};
     QWidget * levelW_ {nullptr};

@@ -495,10 +495,12 @@ namespace nbm
 
     // pannelli del periodo intero e del precedente; a destra (solo nella disposizione MSHV) Tono/Contrasto, 2D/1D, D1/D2
     auto * display = new QWidget {this};
+    display_ = display;
     auto * dh = new QHBoxLayout {display};
     dh->setContentsMargins (0, 0, 0, 0);
     dh->setSpacing (6);
     auto * panels = new QWidget {display};
+    panelsW_ = panels;
     auto * pv = new QVBoxLayout {panels};
     pv->setContentsMargins (0, 0, 0, 0);
     pv->setSpacing (v->spacing ());
@@ -601,7 +603,7 @@ namespace nbm
           s->setRange (0, 100);
           s->setValue (value);
           s->setToolTip (tip);
-          s->setMinimumHeight (60);
+          s->setMinimumHeight (40);   // voce 406: la colonna si abbassa sulle finestre basse
           connect (s, &QSlider::valueChanged, this, [this, key, target] (int x) {
               *target = x;
               QSettings {}.setValue (QString::fromLatin1 (key), x);
@@ -1487,10 +1489,21 @@ namespace nbm
 
   void PingDisplay::setEmbeddedPanelHeight (int h)
   {
-    h = qBound (80, h, 400);
+    h = qBound (minEmbeddedPanelHeight, h, 400);
     if (h == embeddedPanelH_) return;
     embeddedPanelH_ = h;
     if (embedded_) applyPanels ();
+  }
+
+  int PingDisplay::embeddedHeightFor (int panelH) const
+  {
+    if (!embedded_ || !display_ || !panelsW_ || !side_) return minimumSizeHint ().height ();
+    bool const one = b1D_->isChecked ();
+    int const now = one ? 2 * embeddedPanelH_ + 12 : 2 * embeddedPanelH_;
+    int const want = one ? 2 * panelH + 12 : 2 * panelH;
+    int const around = minimumSizeHint ().height () - display_->minimumSizeHint ().height ();   // righe sotto
+    int const headers = panelsW_->minimumSizeHint ().height () - now;
+    return around + std::max (side_->minimumSizeHint ().height (), headers + want);
   }
 
   void PingDisplay::setStatusInfo (QString const& txMessage, QString const& levelHtml, QString const& levelTip)

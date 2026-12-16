@@ -1762,6 +1762,12 @@ private:
   QAction * m_nbmMshvAct {nullptr};
   void nbmMshvParallel (bool on, bool interactive);
   void nbmMshvSyncContent ();                      // O9: waterfall o display MS nella disposizione MSHV, secondo il modo
+  // voce 406: lo spettro nella finestra MSHV (altezze in pixel) e la sua riga secondo le quote (NbmPercentGrid.hpp)
+  struct NbmMshvSpectrum {int now {0}; int min {0}; int max {0}; int share {0};};
+  NbmMshvSpectrum nbmMshvSpectrum () const;
+  void nbmMshvSetSpectrum (NbmMshvSpectrum const&, int total, int bodyNeed);
+  void nbmMshvFreeSpectrum ();   // niente quota: la fascia dello spettro com'era
+  int m_nbmMshvSpectrumLogged {0};
   void nbmMshvTighten (QWidget * root, bool on);   // O9: margini e spaziature a zero nella disposizione MSHV
   void nbmMshvMsSide (bool on);                    // voce 95: comandi a destra di Tx1-Tx6 (vista MSHV, modi MS)
   double m_nbmStatDtSum {0.};
