@@ -13761,7 +13761,10 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
       // solo se il QSO è davvero nel log (se la scrittura fallisce resta anche il promemoria)
       nbmWantedQsoLogged (call, grid);
       // voce 405: la finestra Log aperta mostra subito il QSO
-      if (m_nbmLogWindow) QTimer::singleShot (0, m_nbmLogWindow.data (), [w = m_nbmLogWindow] {if (w) w->refreshIfIdle ();});
+      // IC8TEM-Claude (16/12, voce 447 A1, IC8TEM: «Sì, tutte e sei»): 4 s dopo e non subito. Il log arriva dopo RR73/73,
+      // a fine periodo e vicino all'inizio della TX e delle passate tardive, che partono da timer del thread grafico: con
+      // un log grande la rilettura lo teneva occupato proprio li'
+      if (m_nbmLogWindow) QTimer::singleShot (4000, m_nbmLogWindow.data (), [w = m_nbmLogWindow] {if (w) w->refreshIfIdle ();});
       // IC8TEM-Claude (16/12, voce 62 / T3): la scheda Segnalazioni DX della banda larga ricontrolla i suoi DX, chi col
       // QSO non e' piu' nuovo (DXCC, banda, modo) esce subito invece di restarci 15 minuti
       if (m_nbmWide) m_nbmWide->reclassifyDx ();
