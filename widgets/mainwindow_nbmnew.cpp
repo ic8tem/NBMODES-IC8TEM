@@ -117,6 +117,7 @@ void MainWindow::nbmSetupNewFeatures ()
       });
     if (auto * m = menu_of (ui->actionAstronomical_data)) m->addAction (a);
   }
+  nbmSetupMsHot ();   // voce 403: HOT A/B al rotore nei modi MS, subito dopo la voce del rotore
 
   // ---- L7: invio del log a QRZ Logbook e Club Log ----
   {

@@ -1508,3 +1508,10 @@ target_include_directories (test_nbm_subprofiles PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_subprofiles Qt5::Test)
 add_test (NAME test_nbm_subprofiles COMMAND test_nbm_subprofiles)
 set_tests_properties (test_nbm_subprofiles PROPERTIES TIMEOUT 30)
+
+# NBMODES-IC8TEM, voce 403 (16/12): punti HOT A/B del meteor scatter per il rotore
+add_executable (test_nbm_hot_spot test_nbm_hot_spot.cpp)
+target_include_directories (test_nbm_hot_spot PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_hot_spot Qt5::Core Qt5::Test)
+add_test (NAME test_nbm_hot_spot COMMAND test_nbm_hot_spot)
+set_tests_properties (test_nbm_hot_spot PROPERTIES TIMEOUT 30)

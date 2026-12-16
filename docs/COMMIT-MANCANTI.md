@@ -4,7 +4,10 @@
 
 Aggiunto ai ringraziamenti del README il 13/12; in `widgets/about.cpp` («Tester:») va messo nella prossima versione (il programma 1.10.0 era già compilato e provato).
 
-## Voce 403 (13/12): rotore sui punti HOT A/B nei modi meteor scatter, da mercoledì 16/12
+## Voce 403 (13/12): rotore sui punti HOT A/B nei modi meteor scatter, FATTA il 16/12
+
+Fatta sul ramo `claude/v403-rotore-hot-dcb239`: decisioni e fonti in docs/REQUISITI-IC8TEM.md, voce 403. Testo originale:
+
 
 IC8TEM: «in msk144 fsk441 jt6m jtms iscat quando si manda a ya-rot (o altri programmi per rotore), con un tickbox permettere all'utente di inviare al rotore non il puntamento dell'antenna giusto, ma calcolare un puntamento di antenna pari a HOTA o HOTB».
 - Casella spenta di serie, solo in MSK144, FSK441, JT6M, JTMS e ISCAT. Scelta A, B o la migliore.

@@ -288,6 +288,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmLogBatchUpload.cpp
   widgets/NbmWhoHearsMe.cpp
   widgets/mainwindow_nbmnew.cpp
+  widgets/mainwindow_nbmhot.cpp
   widgets/mainwindow_nbmcallarm.cpp
   widgets/NbmNtp.cpp
   widgets/NbmGridWindow.cpp

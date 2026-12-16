@@ -4471,18 +4471,12 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
           // (D/2)*tan(delta) ai lati del punto medio, perpendicolare alla tratta; visto da
           // casa l'antenna va puntata ad azimut_diretto +/- delta, con delta dalla tabella
           // AMS (13 gradi a 1000 km, 11 a 1250, 10 a >=1500 km). A sinistra Hot A, a destra Hot B.
-          if ((m_mode == "MSK144" || m_mode == "FSK441" || m_mode == "JTMS"
-               || m_mode == "JT6M" || m_mode == "ISCAT") && nDkm > 0) {
-              double const d = nDkm;
-              double delta;
-              if (d <= 1000.0) delta = 13.0;
-              else if (d <= 1250.0) delta = 13.0 + (11.0 - 13.0) * (d - 1000.0) / 250.0;
-              else if (d <= 1500.0) delta = 11.0 + (10.0 - 11.0) * (d - 1250.0) / 250.0;
-              else delta = 10.0;
-              int const hotA = ((qRound (nAz - delta) % 360) + 360) % 360;
-              int const hotB = ((qRound (nAz + delta) % 360) + 360) % 360;
+          // voce 403 (16/12): stessa funzione del rotore e della finestrella HOT (tabella AMS 203 intera, o la
+          // distanza scritta a mano); prima qui 13 gradi fissi sotto 1000 km. Stesso locatore a 4+mm di prima.
+          nbm::hot::Result hot;
+          if (nbm::hot::isMsMode (m_mode) && nDkm > 0 && nbmHotFor (de_Grid, &hot)) {
               if (distance.length()) distance += " / ";
-              distance += QStringLiteral ("HOT A %1° B %2°").arg (hotA).arg (hotB);
+              distance += QStringLiteral ("HOT A %1° B %2°").arg (nbm::hot::azInt (hot.azA)).arg (nbm::hot::azInt (hot.azB));
           }
       }
 
@@ -12120,9 +12114,17 @@ void MainWindow::handleDecodeSelection(
         int az = 0;
         if (nbmGridDistAz (m_hisGrid, nullptr, &az))
           {
-            m_nbmRotator->turnTo (az);
-            if (nbm::Rotator::outsideLobe (m_nbmRotorAz, az, m_settings->value ("NBM/Rotor/Lobe", 25).toInt ()))
-              showStatusMessage (tr ("%1 is outside the antenna lobe (antenna %2°, DX %3°)").arg (m_hisCall).arg (m_nbmRotorAz).arg (az));
+            // voce 403: nei modi MS, con la casella accesa, HOT A o B invece del diretto; il lobo si confronta
+            // con l'azimut davvero inviato
+            QString note;
+            int const sent = nbmRotorTarget (az, m_hisGrid, &note);
+            m_nbmRotator->turnTo (sent);
+            if (nbm::Rotator::outsideLobe (m_nbmRotorAz, sent, m_settings->value ("NBM/Rotor/Lobe", 25).toInt ()))
+              showStatusMessage (note.isEmpty ()
+                                 ? tr ("%1 is outside the antenna lobe (antenna %2°, DX %3°)").arg (m_hisCall).arg (m_nbmRotorAz).arg (az)
+                                 : note + QStringLiteral (" · ") + tr ("outside the antenna lobe (antenna %1°)").arg (m_nbmRotorAz));
+            else if (!note.isEmpty ()) showStatusMessage (note);
+            if (!note.isEmpty ()) on_dxGridEntry_textChanged (m_hisGrid);   // etichetta Az con la lettera appena inviata
           }
       }
     // pressing ALT while double-clicking on a call only adds the callsign to DX Call Box
@@ -13568,9 +13570,12 @@ void MainWindow::on_dxGridEntry_textChanged (QString const& grid)
     QString t;
     int nd=nDkm;
     if(m_config.miles()) nd=nDmiles;
-    if(m_mode=="MSK144") {
-      if(nHotABetter==0)t = t.asprintf("Az: %d   B: %d   El: %d   %d",nAz,nHotAz,nEl,nd);
-      if(nHotABetter!=0)t = t.asprintf("Az: %d   A: %d   El: %d   %d",nAz,nHotAz,nEl,nd);
+    nbm::hot::Result hot;
+    if (nbm::hot::isMsMode (m_mode) && nbmHotFor (m_hisGrid, &hot)) {
+      // voce 403: A a sinistra e B a destra (come YA-MS e la riga di decodifica), lato migliore per l'ora di adesso,
+      // oppure quello scelto nella finestrella HOT; prima c'erano le lettere di azdist.f90 e solo in MSK144
+      t = t.asprintf ("Az: %d   %c: %d   El: %d   %d", nAz, nbm::hot::letter (hot.chosen).toLatin1 (),
+                      nbm::hot::azInt (hot.chosenAz), qRound (hot.elDeg), nd);
     } else {
       t = t.asprintf("Az: %d        %d",nAz,nd);
     }
