@@ -15083,6 +15083,8 @@ void MainWindow::setXIT(int n, Frequency base)
     if (ui->cbCQTx->isChecked () && (6 == m_ntx || (7 == m_ntx && m_gen_message_is_cq)))
       {
         if (!m_config.split_mode ()) why = QStringLiteral ("Split operation e' «Nessuno» (Impostazioni › Radio)");
+        else if (nbmFsk441Active ())   // voce 416
+          why = QStringLiteral ("modo MS di MSHV (FSK441, JTMS, ISCAT, JT6M, MSKMS): il CQ con la QRG e' la macro Tx7, la radio non si sposta");
         else if (!nbmCqTxActive ()) why = QStringLiteral ("casella non attiva per il modo o disattivata");
         else if (nbmCrossbandEngaged ()) why = QStringLiteral ("coppia crossband accesa");
       }
