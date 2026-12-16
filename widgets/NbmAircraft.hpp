@@ -63,6 +63,9 @@ namespace nbm
     QList<Aircraft> parseAirplanesLive (QByteArray const& json);
     // JSON di OpenSky /api/states/all ({"states":[[icao24, callsign, ..., lon(5), lat(6), baro_alt m(7), on_ground(8), velocity m/s(9), track(10)...]]})
     QList<Aircraft> parseOpenSky (QByteArray const& json);
+    // IC8TEM-Claude (16/12, voce 409): Virtual Radar Server (server ADS-B di VHF e Superiori, file .feed di AirScout):
+    // {"acList":[{"Icao","Call","Type","Lat","Long","Alt" ft barometrica,"GAlt" ft GPS,"Spd" nodi,"Trak","Gnd"}]}
+    QList<Aircraft> parseVrs (QByteArray const& json, bool geoAlt = true);
 
     double distanceKm (GeoPoint const&, GeoPoint const&);
     double bearingDeg (GeoPoint const& from, GeoPoint const& to);
