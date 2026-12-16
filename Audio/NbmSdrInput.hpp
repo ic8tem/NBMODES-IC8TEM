@@ -27,7 +27,7 @@
 
 class QTimer;
 class SoundInput;
-namespace nbm {class IqChannel; class IqOut; class SmartBlanker;}
+namespace nbm {class IqChannel; class IqDecimator; class IqOut; class SmartBlanker;}
 class QUdpSocket;
 
 namespace nbm
@@ -197,6 +197,12 @@ namespace nbm
     std::atomic<qint64> sideBusyNs_ {0};               // tempo di canalizzazione dei canali secondari
     std::atomic<qint64> sideAudioNs_ {0};              // durata dell'I/Q canalizzato (per la spia «lenta»)
     qint64 sideLogMs_ {0};                             // ultima riga della spia (thread di pump)
+    // IC8TEM-Claude (16/12, voce 380, punto 4): decimazione comune per 2^k prima dei canali larghi (protetta da mutex_)
+    std::unique_ptr<IqDecimator> wideDec_;
+    int wideDecK_ {0};                                 // passi in uso (0 = canali larghi a piena frequenza)
+    std::vector<std::complex<float>> wideDecOut_;
+    int wideDecSteps (double fs, double center) const; // quanti passi permettono i canali larghi di adesso
+    void applyWideDecimation ();                       // da applyDial, con mutex_ preso
     qint64 iqLogMs_ {0};
     qint64 iqLoggedMs_ {0};
     qint64 failMs_ {0};                                // voce 13: ultima apertura non riuscita (niente doppio errore)

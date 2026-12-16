@@ -344,6 +344,10 @@ namespace nbm
         wide_.clear ();
         wideOutSent_ = QList<int> {-1};
         pendingWide_.assign (wd.size (), {});
+        // voce 380, punto 4: a piena frequenza (cosi' il conto dei «fuori banda» e' quello dell'SDR); la decimazione
+        // comune la rimette applyWideDecimation qui sotto, se i canali nuovi ci stanno
+        wideDec_.reset ();
+        wideDecK_ = 0;
         for (auto const& v : wd)
           wide_.emplace_back (new IqChannel {backend_->sampleRate (), backend_->centerHz (),
                                              ifOf (v.toDouble ()), IqChannel::OutRate12});   // voce 380, punto 1
@@ -370,6 +374,7 @@ namespace nbm
           LOG_INFO ("SDR: centro " << qint64 (backend_->centerHz ()) << " Hz per i canali a banda larga");
       }
     for (auto& w : wide_) w->setCenter (backend_->centerHz ());
+    applyWideDecimation ();            // voce 380, punto 4: dopo il centro (decide su dove stanno ora i canali)
     // IC8TEM-Claude (12/12, voce 394, IC8TEM: «1 2 3» sulle funzioni di JTSkimmer, F19): uscita I/Q a 96 kHz per
     // QMAP/MAP65. I filtri si rifanno solo quando cambia la frequenza di campionamento; FI (centro, LO del transverter,
     // ppm, deriva del QO-100) e centro dell'SDR ritoccano solo l'NCO (revisione: col QO-100 ogni Hz di deriva rifaceva
@@ -708,10 +713,19 @@ namespace nbm
             {
               auto const * x = b.iq.data ();
               int const n = int (b.iq.size ());
+              // voce 380, punto 4: i canali larghi leggono l'I/Q gia' decimato una volta sola per tutti
+              auto const * xw = x;
+              int nw = n;
+              if (wideDec_ && !wide_.empty ())
+                {
+                  wideDec_->process (x, n, wideDecOut_);
+                  xw = wideDecOut_.data ();
+                  nw = int (wideDecOut_.size ());
+                }
               for (size_t w = 0; w < wide_.size (); ++w)
-                if (wide_[w]->inBand () && w < pendingWide_.size ())
+                if (wide_[w]->inBand () && w < pendingWide_.size () && nw > 0)
                   {
-                    wide_[w]->process (x, n, pendingWide_[w]);
+                    wide_[w]->process (xw, nw, pendingWide_[w]);
                     // voce 380: a 12 kHz (oltre 2 s non consumati si tiene l'ultimo secondo, come prima)
                     if (pendingWide_[w].size () > 12000 * 2) pendingWide_[w].erase (pendingWide_[w].begin (), pendingWide_[w].end () - 12000);
                   }
@@ -734,6 +748,53 @@ namespace nbm
         std::lock_guard<std::mutex> l {sideMutex_};
         if (sidePool_.size () < 8) sidePool_.push_back (std::move (b.iq));
       }
+  }
+
+  // IC8TEM-Claude (16/12, voce 380, punto 4, IC8TEM: «per trattare il discorso di tci a 96khz»): decimazione comune
+  // prima dei canali larghi. Si accende solo se conviene (almeno WideDecMin canali: sotto, il filtro comune costa piu'
+  // di quello che fa risparmiare) e solo se tutti i canali stanno nella banda utile dopo la decimazione (il centro non
+  // si sposta: col TCI e' il DDS). Fino a 48 kHz. Isteresi di 2 kHz per salire di un passo: un centro che si muove di
+  // poco (deriva del QO-100, DDS ritoccato) non rifa' i canali a ogni giro.
+  namespace
+  {
+    int constexpr WideDecMin = 4;
+    double constexpr WideDecMarginHz = 2000.0;
+  }
+
+  int SdrAudioInput::wideDecSteps (double fs, double center) const
+  {
+    if (wideDials_.size () < WideDecMin || fs <= 0) return 0;
+    int k = 0;
+    for (int t = 1; fs / double (1 << t) >= 48000.0 && t <= 8; ++t)
+      {
+        double const half = IqDecimator::usableHalf (fs, t) - (t > wideDecK_ ? WideDecMarginHz : 0.0);
+        bool fits = true;
+        for (auto const& v : wideDials_)
+          if (std::abs (ifOf (v.toDouble ()) + 2500.0 - center) + 2450.0 > half) {fits = false; break;}
+        if (!fits) break;
+        k = t;
+      }
+    return k;
+  }
+
+  void SdrAudioInput::applyWideDecimation ()
+  {
+    if (!backend_) return;
+    double const fs = backend_->sampleRate ();
+    int const k = wide_.empty () ? 0 : wideDecSteps (fs, backend_->centerHz ());
+    if (k == wideDecK_) return;
+    wideDecK_ = k;
+    wideDec_.reset (k > 0 ? new IqDecimator {k} : nullptr);
+    double const fsW = fs / double (1 << k);
+    wide_.clear ();
+    for (auto const& v : wideDials_)
+      wide_.emplace_back (new IqChannel {fsW, backend_->centerHz (), ifOf (v.toDouble ()), IqChannel::OutRate12});
+    pendingWide_.assign (size_t (wideDials_.size ()), {});
+    if (k > 0)
+      LOG_INFO ("SDR: " << wideDials_.size () << " canali a banda larga dopo una decimazione comune " << qint64 (fs) << " -> "
+                << qint64 (fsW) << " S/s (banda utile +-" << qint64 (IqDecimator::usableHalf (fs, k)) << " Hz dal centro)");
+    else
+      LOG_INFO ("SDR: canali a banda larga a piena frequenza (" << qint64 (fs) << " S/s), decimazione comune spenta");
   }
 
   // IC8TEM-Claude (13/12, voce 381): riga del registro con motore, campionamento e centro. Col TCI, finche' il server
@@ -801,6 +862,8 @@ namespace nbm
     wideOutSent_ = QList<int> {-1};   // voce 115: al prossimo avvio si dice di nuovo
     pendingWide_.clear ();
     wideDials_.clear ();
+    wideDec_.reset ();                // voce 380, punto 4
+    wideDecK_ = 0;
     iqOut_.reset ();                  // voce 394
     pendingIq_.clear ();
     iqOutKey_.clear ();
@@ -825,6 +888,8 @@ namespace nbm
       wide_.clear ();
       pendingWide_.clear ();
       wideDials_.clear ();
+      wideDec_.reset ();              // voce 380, punto 4: si rifa' in applyDial con la frequenza nuova
+      wideDecK_ = 0;
       wideOutSent_ = QList<int> {-1};
       qoPos_ = qoFill_ = 0;
       iqOut_.reset ();                // voce 394: si rifa' in applyDial con la frequenza nuova
