@@ -60,6 +60,7 @@
 #include "Audio/NbmSdrAngel.hpp"
 #include "Audio/NbmRtlTcp.hpp"                       // IC8TEM-Claude (5/12, S4 etichetta): rtltcp::sourceLabel
 #include "Audio/NbmSpyServer.hpp"                    // IC8TEM-Claude (16/12, voce 44b S7): spyserver::sourceLabel
+#include "Audio/NbmKiwiIq.hpp"                        // IC8TEM-Claude (16/12, voce 44b S7): kiwi::sourceLabel
 #include "Audio/NbmTciIq.hpp"                        // IC8TEM-Claude (11/12, voce 13): tciiq::startIqBeside
 #include "logbook/NbmNotify.hpp"
 #include "NbmFsk441Seq.hpp"                        // IC8TEM-Claude (8/12, voce 10): auto-sequenza FSK441
@@ -4916,6 +4917,10 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
             nbmRefreshSdrStatusRow ();
           }, Qt::QueuedConnection);
         connect (sdr, &nbm::SdrAudioInput::sdrError, this, &MainWindow::nbmShowSdrError, Qt::QueuedConnection);
+        // IC8TEM-Claude (16/12, voce 44b S7): avvisi del motore (KiwiSDR pieno, password sbagliata, tempo scaduto,
+        // ritardo alto) nella barra di stato in rosso, senza popup (i server pubblici rifiutano spesso)
+        connect (sdr, &nbm::SdrAudioInput::sdrWarning, this, [this] (QString text) {showStatusWarning (text);},
+                 Qt::QueuedConnection);
       }
     // IC8TEM-Claude (13/12, voce 381): Vista › Display MS, secondo canale (chiuso non si riapriva fino al riavvio)
     {
@@ -16695,7 +16700,9 @@ void MainWindow::nbmSdrDialog ()
                                  // IC8TEM-Claude (5/12, S4 etichetta): nome leggibile al posto di «rtl_tcp»
                                  {"rtl_tcp", tr ("RTL-SDR via network (rtl_tcp; address in File or DLL, e.g. 192.168.1.20:1234 gain=30, empty = 127.0.0.1:1234)")},
                                  // IC8TEM-Claude (16/12, voce 44b S7): solo ricezione; campionamento da rate= (di serie 48 kS/s)
-                                 {"spyserver", tr ("SpyServer (Airspy, HF+, RTL-SDR via network, receive only; address in File or DLL, e.g. 192.168.1.20:5555 rate=48000 gain=10, empty = 127.0.0.1:5555)")}};
+                                 {"spyserver", tr ("SpyServer (Airspy, HF+, RTL-SDR via network, receive only; address in File or DLL, e.g. 192.168.1.20:5555 rate=48000 gain=10, empty = 127.0.0.1:5555)")},
+                                 // IC8TEM-Claude (16/12, voce 44b S7): KiwiSDR in I/Q, solo ricezione, il centro segue la radio
+                                 {"kiwisdr", tr ("KiwiSDR I/Q (HF receiver via network, 0-30 MHz, receive only, follows the radio; address in File or DLL, e.g. kiwi.example.org:8073 pwd=secret ritardo=0.8)")}};
   for (auto const& n : nbm::iqBackendNames ()) backend->addItem (labels.value (n, n), n);
   backend->setCurrentIndex (qMax (0, backend->findData (m_settings->value ("NBM/Sdr/Backend", "file"))));
   form->addRow (tr ("Source"), backend);
@@ -16784,6 +16791,13 @@ void MainWindow::nbmSdrDialog ()
   connect (cal, &QPushButton::clicked, &d, [&d, ppm, lo, backend, device, this] {
       // IC8TEM-Claude (12/12, voce 392, revisione): niente calcolo dove il ppm non si usa (I/Q della radio, rtl_tcp con ppm=)
       auto const b = backend->currentData ().toString ();
+      // IC8TEM-Claude (16/12, voce 44b S7, revisione): col KiwiSDR il ppm non si usa (orologio tenuto dal GPS)
+      if (b == "kiwisdr")
+        {
+          QMessageBox::information (&d, tr ("SDR frequency calibration"),
+                                    tr ("With KiwiSDR the correction is not used: the receiver keeps its clock right with GPS."));
+          return;
+        }
       if (b == "tci" || b == "ic7610" || (b == "rtl_tcp" && device->text ().contains ("ppm=", Qt::CaseInsensitive)))
         {
           QMessageBox::information (&d, tr ("SDR frequency calibration"),
@@ -17314,7 +17328,8 @@ void MainWindow::nbmDualSameFreqPopup ()
   v->addWidget (head);
   QMap<QString, QString> names {{"sdrplay", "SDRplay RSP"}, {"extio", "ExtIO"}, {"tci", "TCI I/Q"}, {"file", tr ("I/Q file")}, {"sdrangel", "SDRangel"},
                                 {"rtl_tcp", nbm::rtltcp::sourceLabel (m_settings->value ("NBM/Sdr/Device").toString ())},   // IC8TEM-Claude (5/12, S4 etichetta)
-                                {"spyserver", nbm::spyserver::sourceLabel (m_settings->value ("NBM/Sdr/Device").toString ())}};
+                                {"spyserver", nbm::spyserver::sourceLabel (m_settings->value ("NBM/Sdr/Device").toString ())},
+                                {"kiwisdr", nbm::kiwi::sourceLabel (m_settings->value ("NBM/Sdr/Device").toString ())}};
   auto const backend = m_settings->value ("NBM/Sdr/Backend", "file").toString ();
   QString const rig = (m_config.rig_name ().isEmpty () || m_config.rig_name () == "None") ? tr ("the radio") : m_config.rig_name ();
   v->addWidget (new QLabel {tr ("The profile uses <b>%1</b> and there is also the radio <b>%2</b>.").arg (names.value (backend, backend), rig)});
