@@ -201,6 +201,31 @@ private Q_SLOTS:
   void embedded_2d_30s () {run (true, false, 30, 9);}
   void embedded_1d_15s () {run (true, true, 15, 9);}
   void embedded_1d_30s_speed4 () {run (true, true, 30, 4);}
+
+  // IC8TEM-Claude (16/12, voce 447 A2/A3): misura, solo con NBM_MISURE=1. Display chiuso come in MSK144 (non si vede ma
+  // calcola): 4 periodi da 30 s a blocchi di 3584 campioni; tempo di feed per secondo d'audio = % di un core
+  void misura447 ()
+  {
+    if (!qEnvironmentVariableIsSet ("NBM_MISURE")) QSKIP ("solo con NBM_MISURE");
+    nbm::PingDisplay d;
+    double const T = 30;
+    int const per = int (T * 12000);
+    auto const x = audio (4 * T + 1, 447u);
+    QElapsedTimer t;
+    t.start ();
+    for (int period = 0; period < 4; ++period)
+      {
+        QString const utc = QString::asprintf ("12%02d00", period);
+        for (int k = 3584; ; k += 3584)
+          {
+            int const kk = std::min (k, per);
+            d.feed (x.data () + period * per, kk, utc, T);
+            if (kk == per) break;
+          }
+      }
+    double const ms = t.nsecsElapsed () / 1e6;
+    qInfo ("misura447 ping: %.0f ms per 120 s d'audio = %.2f%% di un core", ms, ms / 1200.0);
+  }
 };
 
 QTEST_MAIN (TestNbmPingDisplay)
