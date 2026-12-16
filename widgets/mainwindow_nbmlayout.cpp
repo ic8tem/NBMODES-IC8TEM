@@ -15,6 +15,7 @@
 #include "NbmMainMenu.hpp"   // IC8TEM-Claude 16/12, voce 400: un solo menu ☰ in tutte le viste
 #include "NbmDxped.hpp"   // IC8TEM-Claude (16/12, voce 402)
 #include "about.h"   // IC8TEM-Claude 10/12, voce 155: foto della finestra Informazioni (NBM_GRAB_ABOUT)
+#include "logqso.h"   // IC8TEM-Claude 16/12, voce 443: foto della finestra Log QSO (NBM_GRAB_LOGQSO)
 #include "ui_mainwindow.h"
 #include "nbm_variant.h"   // IC8TEM-Claude 4/12: NBM_COLLAUDO (niente aggiornamenti, finestra Collaudo)
 #include "NbmKeywordFilters.hpp"   // IC8TEM-Claude 8/12, voce 65: filtri a parole chiave nella finestra Filtri
@@ -6228,6 +6229,33 @@ void MainWindow::nbmApplyTooltips ()
             // voce 100: NBM_GRAB_ASIDE=<file.png> salva anche la finestra separata delle schede
             if (m_nbmMock && m_nbmMock->asideWindow && qEnvironmentVariableIsSet ("NBM_GRAB_ASIDE") && m_nbmMock->asideWindow->isVisible ())
               m_nbmMock->asideWindow->grab ().save (qEnvironmentVariable ("NBM_GRAB_ASIDE"));
+            // IC8TEM-Claude (16/12, voce 443): NBM_GRAB_LOGQSO=<file.png> apre la finestra Log QSO con un QSO QO-100 di
+            // prova (salita 2400,041500, discesa 10489,541200: TX 1500 Hz, RX 1200 Hz), la fotografa e la annulla:
+            // nel log non va niente. Non si apre se il log automatico e' acceso (accetterebbe subito)
+            if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_GRAB_LOGQSO")
+                && m_logDlg && m_logDlg->isHidden () && !m_openLogQso && m_pendingLogQsos.empty ()
+                && !m_config.autoLog ())
+              {
+                QsoLogData d;
+                d.call = QStringLiteral ("PA1HD");
+                d.grid = QStringLiteral ("JO22");
+                d.mode = QStringLiteral ("FT8");
+                d.rptSent = QStringLiteral ("-08");
+                d.rptRcvd = QStringLiteral ("-12");
+                d.dateTimeOff = QDateTime::currentDateTimeUtc ();
+                d.dateTimeOn = d.dateTimeOff.addSecs (-90);
+                d.dialFreq = Frequency (2400041500LL);
+                d.freqRx = Frequency (10489541200LL);
+                d.satName = QStringLiteral ("QO-100");
+                d.myCall = m_config.my_callsign ();
+                d.myGrid = m_config.my_grid ();
+                m_logDlg->initLogQSO (d);
+                QCoreApplication::processEvents ();
+                bool const saved = m_logDlg->grab ().save (qEnvironmentVariable ("NBM_GRAB_LOGQSO"));
+                LOG_INFO ("Prova NBM_GRAB: finestra Log QSO " << m_logDlg->width () << "x" << m_logDlg->height ()
+                          << (saved ? " salvata" : " NON salvata"));
+                m_logDlg->reject ();
+              }
             LOG_INFO ("Prova NBM_GRAB: finestra " << width () << "x" << height () << " salvata in " << file
                       << (ok ? "" : " (errore)"));
             // IC8TEM-Claude (11/12, voce 179 ex 135): misura del riquadro rosso nella foto (altezza vera contro

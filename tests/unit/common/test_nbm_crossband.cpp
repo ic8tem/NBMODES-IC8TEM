@@ -258,6 +258,49 @@ private:
     QCOMPARE (f.freqRx, 0LL);
   }
 
+  // voce 443 (16/12, idea di PA1HD): FREQ_RX con l'audio RX, FREQ con l'audio TX
+  Q_SLOT void log_frequencies_rx_audio ()
+  {
+    auto const qo = byId ("qo100-ft8");
+    // coppia attiva, RX 1200 e TX 1500 (Hold Tx Freq)
+    auto a = logFrequencies (&qo, 10489540000LL, 1500, 1200);
+    QCOMPARE (a.freq, 2400041500LL);
+    QCOMPARE (a.freqRx, 10489541200LL);
+    QCOMPARE (a.satName, QStringLiteral ("QO-100"));
+    // coppia spenta, dial sulla discesa
+    auto b = logFrequencies (nullptr, 10489540000LL, 1500, 1200);
+    QCOMPARE (b.freq, 2400041500LL);
+    QCOMPARE (b.freqRx, 10489541200LL);
+    // coppia spenta, dial sulla salita: discesa = dial + audio RX + 8089,5 MHz
+    auto c = logFrequencies (nullptr, 2400040000LL, 1500, 1200);
+    QCOMPARE (c.freq, 2400041500LL);
+    QCOMPARE (c.freqRx, 10489541200LL);
+    // RS-44 invertente: la discesa e' dove si riceve (dial + audio RX), la salita resta dall'audio TX
+    auto const rs = byId ("rs44");
+    auto d = logFrequencies (&rs, 435640000LL, 1500, 900);
+    QCOMPARE (d.freq, 581605000LL - 435641500LL);
+    QCOMPARE (d.freqRx, 435640900LL);
+    // 160 m Asia
+    auto const asia = byId ("160asia");
+    QCOMPARE (logFrequencies (&asia, 1908000LL, 1000, 2000).freqRx, 1910000LL);
+    QCOMPARE (logFrequencies (&asia, 1908000LL, 1000, 2000).freq, 1841000LL);
+    // audio RX sconosciuto (-1, slot della Multi Answer) = come prima, audio TX
+    QCOMPARE (logFrequencies (&qo, 10489540000LL, 1500, -1).freqRx, 10489541500LL);
+    QCOMPARE (logFrequencies (nullptr, 2400040000LL, 1500, -1).freqRx, 10489541500LL);
+    // audio RX uguale al TX: identico alla chiamata di prima
+    auto const same = logFrequencies (nullptr, 10489540000LL, 1500, 1500);
+    auto const old = logFrequencies (nullptr, 10489540000LL, 1500);
+    QCOMPARE (same.freq, old.freq);
+    QCOMPARE (same.freqRx, old.freqRx);
+    // QSO normali: l'audio RX non aggiunge campi satellite
+    auto const n = logFrequencies (nullptr, 14074000LL, 1500, 1200);
+    QCOMPARE (n.freq, 14075500LL);
+    QCOMPARE (n.freqRx, 0LL);
+    // coppia personale impossibile: resta QSO normale anche con l'audio RX
+    auto const inv = custom (Kind::Inverting, 435000000LL, 100000000LL, 0, 0, {});
+    QCOMPARE (logFrequencies (&inv, 435000000LL, 1500, 1200).freqRx, 0LL);
+  }
+
   Q_SLOT void adif_without_crossband_unchanged ()
   {
     auto const rec = adif ("20m", "14.075500", {}, {}, {}, {});
