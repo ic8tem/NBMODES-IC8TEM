@@ -18641,8 +18641,8 @@ Controlla l&apos;antenna</translation>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3275"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5311"/>
         <location filename="../widgets/mainwindow_houndauto.cpp" line="262"/>
-        <source>Lists: Q65 Pile-up (Decode menu), Multi Answer (Accessories › FT8/FT4) · Hound queue when you are Fox</source>
-        <translation>Liste: Q65 Pile-up (menu Decodifica), Multi Answer (Accessori › FT8/FT4) · coda degli Hound quando sei Fox</translation>
+        <source>Lists: Q65 Pile-up (Decode menu), Multi Answer (☰ › Automation) · Hound queue when you are Fox</source>
+        <translation>Liste: Q65 Pile-up (menu Decodifica), Multi Answer (☰ › Automatismi) · coda degli Hound quando sei Fox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="708"/>
@@ -19039,8 +19039,8 @@ I QSO restano in coda e partono quando le credenziali cambiano (spegni e riaccen
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6247"/>
-        <source>Off. When on, it answers in turn whoever calls you after your CQ. Options: ☰ › Accessories › FT8/FT4.</source>
-        <translation>Spento. Acceso, risponde a turno a chi ti chiama dopo il tuo CQ. Opzioni: ☰ › Accessori › FT8/FT4.</translation>
+        <source>Off. When on, it answers in turn whoever calls you after your CQ. Options: ☰ › Automation › Multi Answer options….</source>
+        <translation>Spento. Acceso, risponde a turno a chi ti chiama dopo il tuo CQ. Opzioni: ☰ › Automatismi › Opzioni Multi Answer….</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6256"/>
@@ -19050,8 +19050,8 @@ I QSO restano in coda e partono quando le credenziali cambiano (spegni e riaccen
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6260"/>
-        <source>One command row instead of menus and pills, Band Activity full height and a narrow right column: two NBMODES side by side on one screen</source>
-        <translation>Una riga di comandi al posto di menu e pillole, Attività di banda a tutta altezza e una colonna destra stretta: due NBMODES affiancati su uno schermo</translation>
+        <source>One command row instead of the top bar and pills, Band Activity full height and a narrow right column: two NBMODES side by side on one screen</source>
+        <translation>Una riga di comandi al posto della barra in alto e delle pillole, Attività di banda a tutta altezza e una colonna destra stretta: due NBMODES affiancati su uno schermo</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6313"/>
@@ -19146,9 +19146,12 @@ Non c&apos;è mai una media fra ping o periodi diversi.</translation>
         <translation>Rete: %1: %2</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6023"/>
-        <source>Operating</source>
-        <translation>Operativi</translation>
+        <source>Automation</source>
+        <translation>Automatismi</translation>
+    </message>
+    <message>
+        <source>☰ Menu</source>
+        <translation>☰ Menu</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6017"/>
@@ -19685,8 +19688,8 @@ A fine orario (o quando chiudi il programma) ti chiedo se vuoi l&apos;estratto A
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7481"/>
-        <source>Off. Turn it on here or from ☰ › Multi Answer: this card then shows the transmit slots and the queue of who calls you.</source>
-        <translation>Spento. Accendilo qui o da ☰ › Multi Answer: questa scheda mostra allora gli slot in trasmissione e la coda di chi ti chiama.</translation>
+        <source>Off. Turn it on here or from ☰ › Automation › Multi Answer: this card then shows the transmit slots and the queue of who calls you.</source>
+        <translation>Spento. Accendilo qui o da ☰ › Automatismi › Multi Answer: questa scheda mostra allora gli slot in trasmissione e la coda di chi ti chiama.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7509"/>
@@ -20010,8 +20013,8 @@ A fine orario (o quando chiudi il programma) ti chiedo se vuoi l&apos;estratto A
     </message>
     <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="72"/>
-        <source>Choose it in ☰ › Answer to CQ (CQ:).</source>
-        <translation>Sceglila in ☰ › Risposta ai CQ (CQ:).</translation>
+        <source>Choose it in ☰ › Automation › Answer to CQ (CQ:).</source>
+        <translation>Sceglila in ☰ › Automatismi › Risposta ai CQ (CQ:).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6208"/>

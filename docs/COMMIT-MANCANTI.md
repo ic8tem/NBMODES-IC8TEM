@@ -302,6 +302,10 @@ IC8TEM: «commit per mercoledì 16dic: riformulare posizione dei menu, nella nuo
 - L'immagine arriva nella sessione «Voce 400»; l'elenco degli spostamenti va in `memoria/voce-400-posizione-menu.md`.
 - **Elenco e disposizione CONFERMATI il 13/12** («Sì, va bene»; «tutte le viste, unico menu»): pulsante ≡ con lo stesso menu in tutte le viste, niente barra nella vista normale, le 8 voci in cima raccolte in «Automatismi».
 - Nessuna voce persa o doppia, scorciatoie conservate, percorsi «Menu › voce» aggiornati nei fumetti e nel manuale.
+- **FATTA il 16/12** (ramo `claude/v400-posizione-menu-280c67`), da provare: menu ☰ nelle quattro viste, Alt+lettera, Ctrl+Maiusc+M.
+- Resta da fare, manuale it/en (e HTML/PDF rigenerati): «barra dei menu» → «☰ Menu» in alto; sezione «Operativi» → sottomenu «Automatismi»; percorsi «☰ › Multi Answer», «☰ › Caccia W&P+», «☰ › Risposta ai CQ (CQ:)» → «☰ › Automatismi › …»; Ctrl+Maiusc+M non più solo nella vista compatta. Righe di `manuale-it.md`: 120, 142, 158, 262, 418, 669, 693, 840, 970, 972, 986, 1033, 1042, 1166, 1529, 2173-2183, 2393, 2394, 4260 (le stesse cose in `manuale-en.md`). Alle righe 142, 693 e 1033 si cita anche il pulsante «▾», già tolto il 13/12.
+- Resta da fare, altre lingue (37 file `.ts`): le frasi cambiate o nuove («Automation», «☰ Menu», i due fumetti di Multi Answer, «Choose it in ☰ › Automation › …», «Lists: … (☰ › Automation) …», il fumetto della vista compatta) per ora escono in inglese.
+- Da decidere con IC8TEM: le voci di «Automatismi» sono anche in Accessori › FT8/FT4 e Finestre, come prima; si possono togliere da lì.
 
 ## Voce 399 (13/12): pulsante «Bypass» dei filtri in tutte le viste, per mercoledì 16/12 (dopo la 1.10.0)
 
