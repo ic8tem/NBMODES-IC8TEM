@@ -9,6 +9,10 @@
 // Formato, una sola riga, campi separati da «;» (come MSHV mshv_status.txt):
 //   frequenza RX in MHz col punto;modo;nominativo DX;rapporto;modo TX;locatore DX
 //   es. 144.174;FT8;IK0ABC;-15;FT8;JN61   (locatore assente: «n/a»)
+// Voce 403 (IC8TEM 16/12: «Azimut HOT nel file di stato»): con la casella HOT accesa e un modo MS, in coda
+// tre campi in piu': azimut HOT (gradi interi 0-359);lettera A o B;lato sul terreno N, E, S o W
+//   es. 144.36;MSK144;IK0ABC;26;MSK144;JN61;262;A;S
+// Altrimenti la riga resta di sei campi come prima: i lettori vecchi (YA-ROT 1.0.1) leggono i primi sei.
 //
 // Funzioni pure per provarle in test_nbm_status_file; la scrittura passa da
 // QSaveFile (file temporaneo e poi rinomina) così chi legge non trova mai un
@@ -37,11 +41,21 @@ namespace nbm
     // La riga completa, con il fine riga «\n» di WSJT-X (QIODevice::Text lo
     // rende «\r\n» su Windows, come prima)
     inline QString line (quint64 rxHz, QString const& mode, QString const& hisCall,
-                         int report, QString const& txMode, QString const& hisGrid)
+                         int report, QString const& txMode, QString const& hisGrid,
+                         QString const& hot = {})
     {
       QString const grid = hisGrid.isEmpty () ? QStringLiteral ("n/a") : hisGrid;   // Not Available
       return frequencyMHz (rxHz) + ';' + mode + ';' + hisCall + ';'
-        + QString::number (report) + ';' + txMode + ';' + grid + '\n';
+        + QString::number (report) + ';' + txMode + ';' + grid
+        + (hot.isEmpty () ? QString {} : QStringLiteral (";") + hot) + '\n';
+    }
+
+    // Voce 403: i tre campi HOT in coda alla riga, «262;A;S». Vuoto (nessun campo) se l'azimut non e' valido.
+    inline QString hotFields (int azimuth, char letter, char side)
+    {
+      if (azimuth < 0 || azimuth > 359 || (letter != 'A' && letter != 'B')) return {};
+      if (side != 'N' && side != 'E' && side != 'S' && side != 'W') return {};
+      return QString::number (azimuth) + QLatin1Char {';'} + QLatin1Char {letter} + QLatin1Char {';'} + QLatin1Char {side};
     }
 
     // Scrittura atomica: QSaveFile scrive un file temporaneo accanto e poi lo

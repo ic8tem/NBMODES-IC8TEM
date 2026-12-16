@@ -8,6 +8,7 @@
 #include "Configuration.hpp"
 #include "widgets/NbmAircraft.hpp"
 #include "widgets/NbmHotSpot.hpp"
+#include "widgets/nbm_status_file.hpp"
 
 #include <QAction>
 #include <QButtonGroup>
@@ -37,13 +38,6 @@ namespace
   {
     auto const t = QDateTime::currentDateTimeUtc ().time ();
     return t.msecsSinceStartOfDay () / 3600000.0;
-  }
-
-  // lato sul terreno del punto scelto: quello migliore o il suo opposto
-  char chosenGeo (nbm::hot::Result const& r)
-  {
-    if (r.chosen == r.best) return r.bestGeo;
-    switch (r.bestGeo) {case 'N': return 'S'; case 'S': return 'N'; case 'E': return 'W'; default: return 'E';}
   }
 
   QString geoName (char c)
@@ -89,7 +83,7 @@ int MainWindow::nbmRotorTarget (int directAz, QString const& hisGrid, QString * 
   if (ok && note)
     *note = tr ("Rotator: HOT %1 %2° (direct %3°, %4 side; the DX points to HOT %5)")
       .arg (nbm::hot::letter (r.chosen)).arg (az).arg (directAz)
-      .arg (geoName (chosenGeo (r))).arg (nbm::hot::letter (r.chosen == nbm::hot::Side::A ? nbm::hot::Side::B : nbm::hot::Side::A));
+      .arg (geoName (nbm::hot::chosenGeo (r))).arg (nbm::hot::letter (r.chosen == nbm::hot::Side::A ? nbm::hot::Side::B : nbm::hot::Side::A));
   if (ok)
     LOG_INFO ("ROTORE HOT " << QString {nbm::hot::letter (r.chosen)}.toStdString () << ": " << az << " gradi invece di "
               << directAz << " (" << m_mode.toStdString () << ", " << qRound (r.distKm) << " km, scarto "
@@ -218,4 +212,15 @@ void MainWindow::nbmShowHotOptions ()
             << side->currentData ().toString ().toStdString () << ", " << (geo->isChecked () ? "geometrico " : "tabella AMS ")
             << km->value () << " km, quota " << layer->value () << " km");
   if (!m_hisGrid.isEmpty ()) on_dxGridEntry_textChanged (m_hisGrid);   // etichetta Az con le opzioni nuove
+  writeStatusFiles ();   // IC8TEM 16/12: «Azimut HOT nel file di stato», subito con le opzioni nuove
+}
+
+// Campi HOT del file di stato (azimut;lettera;lato), vuoti se la casella e' spenta, il modo non e' MS o manca la tratta.
+// Stesso calcolo dell'etichetta Az e del rotore.
+QString MainWindow::nbmHotStatusFields () const
+{
+  if (!m_settings->value ("NBM/Rotor/Hot/On", false).toBool () || !nbm::hot::isMsMode (m_mode) || m_hisGrid.size () < 4) return {};
+  nbm::hot::Result r;
+  if (!nbmHotFor (m_hisGrid, &r)) return {};
+  return nbm::status_file::hotFields (nbm::hot::azInt (r.chosenAz), nbm::hot::letter (r.chosen).toLatin1 (), nbm::hot::chosenGeo (r));
 }

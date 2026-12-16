@@ -177,6 +177,13 @@ namespace nbm
     }
 
     inline QChar letter (Side s) {return s == Side::B ? QLatin1Char {'B'} : QLatin1Char {'A'};}
+
+    // lato sul terreno del punto scelto: quello migliore o il suo opposto ('N', 'E', 'S', 'W')
+    inline char chosenGeo (Result const& r)
+    {
+      if (r.chosen == r.best) return r.bestGeo;
+      switch (r.bestGeo) {case 'N': return 'S'; case 'S': return 'N'; case 'E': return 'W'; default: return 'E';}
+    }
   }
 }
 
