@@ -978,7 +978,13 @@ void DisplayText::insertText(QString const& text, QColor bg, QColor fg
   if (nbmHlRow)
     {
       QColor const back = bg.isValid () ? bg : palette ().base ().color ();
-      if (qAbs (luma (m_nbmHlColor) - luma (back)) >= (bg.isValid () ? 0.4 : 0.25)) fg = m_nbmHlColor;
+      double const need = bg.isValid () ? 0.4 : 0.25;
+      // revisione 1: sui temi scuri (Notte, Nero) il viola di serie non arrivava alla soglia e si perdeva. Ora il colore
+      // scelto si schiarisce sui fondi scuri (si scurisce sui chiari) finche' si legge: resta della stessa tinta
+      QColor hc = m_nbmHlColor;
+      for (int i = 0; i < 8 && qAbs (luma (hc) - luma (back)) < need; ++i)
+        hc = luma (back) < 0.5 ? hc.lighter (125) : hc.darker (125);
+      if (qAbs (luma (hc) - luma (back)) >= need) fg = hc;
       format.setFontItalic (true);
       format.setFontCapitalization (QFont::AllUppercase);
     }
@@ -1956,24 +1962,31 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
   // Revisione: il locatore e' quello del messaggio (facts.grid puo' venire dai locatori gia' noti, e la riga senza
   // locatore si sarebbe colorata lo stesso); il destinatario solo se e' un nominativo (non CQ, QRZ, DE); sulle righe
   // grigie solo corsivo maiuscolo, il grigio resta (nbmHl = fg). Le righe indirizzate a me (voce 442) le salta insertText
-  QColor nbmHl;
-  {
-    auto const& hl = nbm::jtdxHighlight ();
-    if (!nbmTxLine && hl.any ())
-      {
-        auto const country = [&hl] (AD1CCty::EntityIdentity const& id) {
-            return (!id.name.isEmpty () || !id.primary_prefix.isEmpty ()) && hl.matchesCountry (id.name, id.primary_prefix);
-          };
-        QString hlSender, hlGrid;
-        decodedText.deCallAndGrid (hlSender, hlGrid);
-        if (!hlGrid.contains (Radio::decoded_grid_pattern ())) hlGrid.clear ();
-        auto const to = decodedText.call ();
-        if (hl.matchesCall (facts.sender) || (Radio::is_callsign (to) && hl.matchesCall (to))
-            || (!facts.sender.isEmpty () && hl.matchesGrid (hlGrid))
-            || (facts.entity && (country (facts.entity->dxcc) || country (facts.entity->wae))))
-          nbmHl = nbmGreyRow && fg.isValid () ? fg : (hl.color.isValid () ? hl.color : nbm::JtdxHighlight::defaultColor ());
-      }
-  }
+  // Revisione 2: nelle righe composte Fox/Hound («A RR73; B <FOX> -10») ogni riga ha il suo destinatario (A, B): la
+  // decisione e' riga per riga (nbmHlFor), il mittente, il locatore e il paese valgono per tutte e due
+  bool nbmHlCommon = false;
+  bool const nbmHlOn = !nbmTxLine && nbm::jtdxHighlight ().any ();
+  if (nbmHlOn)
+    {
+      auto const& hl = nbm::jtdxHighlight ();
+      auto const country = [&hl] (AD1CCty::EntityIdentity const& id) {
+          return (!id.name.isEmpty () || !id.primary_prefix.isEmpty ()) && hl.matchesCountry (id.name, id.primary_prefix);
+        };
+      QString hlSender, hlGrid;
+      decodedText.deCallAndGrid (hlSender, hlGrid);
+      if (!hlGrid.contains (Radio::decoded_grid_pattern ())) hlGrid.clear ();
+      nbmHlCommon = hl.matchesCall (facts.sender) || (!facts.sender.isEmpty () && hl.matchesGrid (hlGrid))
+          || (facts.entity && (country (facts.entity->dxcc) || country (facts.entity->wae)));
+    }
+  auto const nbmHlFor = [&] (QString const& to) {
+      if (!nbmHlOn) return QColor {};
+      auto const& hl = nbm::jtdxHighlight ();
+      auto bare = to;
+      bare.remove (QLatin1Char {'<'}).remove (QLatin1Char {'>'});
+      if (!nbmHlCommon && !(Radio::is_callsign (bare) && hl.matchesCall (bare))) return QColor {};
+      return nbmGreyRow && fg.isValid () ? fg : (hl.color.isValid () ? hl.color : nbm::JtdxHighlight::defaultColor ());
+    };
+  QColor const nbmHl = nbmHlFor (decodedText.call ());
   m_nbmBlockMark |= nbmMark;
   m_nbmMarkColor = nbmMarkColor;
   // messaggio composto della DXpedition (Fox/Hound): «A RR73; B <FOX> -10» su due righe come JTDX,
@@ -1998,7 +2011,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
         if (!toMe (m.captured (2))) m_nbmBlockMark &= ~(8 | 16);
         m_nbmBlockMark |= 4;
         m_nbmToMeRow = nbmMyCallLine && toMe (m.captured (2));
-        m_nbmHlColor = nbmHl;
+        m_nbmHlColor = nbmHlFor (m.captured (2));
         insertText (prefix + m.captured (2) + ' ' + fox + " RR73", bg, fg, decodedText.call (), dxCall);
         m_nbmPskUnderline = keepPsk;
         m_nbmStrike = keepStrike;
@@ -2010,7 +2023,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
         if (m.captured (5).size ()) second += ' ' + m.captured (5);
         second += m.captured (6);
         m_nbmToMeRow = nbmMyCallLine && toMe (m.captured (3));
-        m_nbmHlColor = nbmHl;
+        m_nbmHlColor = nbmHlFor (m.captured (3));
         insertText (second, bg, fg, decodedText.call (), dxCall);
         // voce 8: nella striscia «chi mi chiama» solo il rigo col mio nominativo
         if (nbmMyCallLine)

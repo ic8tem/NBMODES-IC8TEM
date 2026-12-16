@@ -35,7 +35,8 @@ namespace nbm
 
     QSet<QString> exactCalls;
     QVector<QRegularExpression> callPatterns;
-    QVector<QRegularExpression> gridPatterns;
+    QVector<QRegularExpression> gridPatterns;   // solo le voci con l'asterisco
+    QSet<QString> gridPrefixes;  // voci senza asterisco: valgono per ogni locatore che comincia cosi' (JN = JN70, JN70AB)
     QSet<QString> gridSquares;   // primi 4 caratteri delle voci di 6 senza asterisco: il messaggio FT8 ne ha solo 4
     QSet<QString> countrySet;
 
@@ -131,10 +132,17 @@ namespace nbm
         }
       // come i Filtri: un locatore di 4 caratteri vale anche per i suoi sotto-quadrati
       gridSquares.clear ();
+      gridPrefixes.clear ();
       for (auto const& e : grids)
         {
-          gridPatterns << wildcard (e, !e.contains (QLatin1Char {'*'}));
-          if (e.size () > 4 && !e.contains (QLatin1Char {'*'})) gridSquares.insert (e.left (4));
+          // revisione: prima una espressione per ogni voce, provate tutte a ogni decodifica (20.000 locatori = 20.000
+          // espressioni per riga); ora le voci senza asterisco stanno in un insieme e bastano al piu' 6 ricerche
+          if (e.contains (QLatin1Char {'*'})) gridPatterns << wildcard (e, false);
+          else
+            {
+              gridPrefixes.insert (e);
+              if (e.size () > 4) gridSquares.insert (e.left (4));
+            }
         }
       countrySet.clear ();
       for (auto const& e : countries) countrySet.insert (e.toUpper ());
@@ -160,6 +168,7 @@ namespace nbm
       auto const grid = grid_in.trimmed ().toUpper ();
       if (grid.size () < 4) return false;
       if (grid.size () == 4 && gridSquares.contains (grid)) return true;   // voce KN05AB, messaggio KN05
+      for (int n = 1; n <= grid.size (); ++n) if (gridPrefixes.contains (grid.left (n))) return true;
       for (auto const& re : gridPatterns) if (re.match (grid).hasMatch ()) return true;
       return false;
     }

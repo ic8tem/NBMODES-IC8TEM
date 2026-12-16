@@ -8406,6 +8406,11 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
             b->setIcon (QIcon {px});
           };
         showColour ();
+        // revisione: il colore cambiato da Strumenti › Evidenzia si vede anche qui (riallineamento ogni 500 ms)
+        mk.jtdxSyncs << [showColour, last = nbm::jtdxHighlight ().color] () mutable {
+            auto const c = nbm::jtdxHighlight ().color;
+            if (c != last) {last = c; showColour ();}
+          };
         connect (colour, &QPushButton::clicked, this, [this, showColour] {
             auto const c = QColorDialog::getColor (nbm::jtdxHighlight ().color, this, tr ("Colour of the highlighted decodes"));
             if (!c.isValid ()) return;

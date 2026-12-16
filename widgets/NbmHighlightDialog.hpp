@@ -44,8 +44,9 @@ namespace nbm
     : public QDialog
   {
   public:
-    // traduzioni nel contesto «NbmHighlightDialog» (la classe non ha Q_OBJECT: QDialog::tr darebbe «QDialog»)
-    static QString tr (char const * s) {return QCoreApplication::translate ("NbmHighlightDialog", s);}
+    // traduzioni nel contesto «nbm::HighlightDialog», lo stesso che darebbe lupdate (la classe non ha Q_OBJECT:
+    // QDialog::tr darebbe «QDialog»)
+    static QString tr (char const * s) {return QCoreApplication::translate ("nbm::HighlightDialog", s);}
 
     // reload: dopo OK, per ricaricare le liste (MainWindow::nbmLoadFilter)
     HighlightDialog (QSettings * settings, std::function<void ()> reload, QWidget * parent = nullptr)

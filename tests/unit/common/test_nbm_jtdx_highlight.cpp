@@ -96,6 +96,31 @@ private slots:
     QVERIFY (six.matchesGrid ("KN05AB"));
     QVERIFY (!six.matchesGrid ("KN05AC"));
     QVERIFY (!six.matchesGrid ("KN06"));
+    auto const field = make ({}, "JN, KN0", {});        // voci corte: valgono come prefisso
+    QVERIFY (field.matchesGrid ("JN70AB"));
+    QVERIFY (field.matchesGrid ("KN05"));
+    QVERIFY (!field.matchesGrid ("KN15"));
+    QVERIFY (!field.matchesGrid ("JO70"));
+  }
+
+  // revisione: 11.000 locatori esatti non costano 11.000 espressioni per riga
+  void longGridList ()
+  {
+    QStringList grids;
+    for (char a = 'A'; a <= 'R'; ++a)
+      for (char b = 'A'; b <= 'R'; ++b)
+        for (int n = 0; n < 100; ++n)
+          if (grids.size () < 20000 && n % 3 == 0)
+            grids << QStringLiteral ("%1%2%3").arg (QChar {a}).arg (QChar {b}).arg (n, 2, 10, QChar {'0'});
+    auto const h = make ({}, grids.join (' '), {});
+    QVERIFY (h.gridPatterns.isEmpty ());
+    QElapsedTimer t;
+    t.start ();
+    int hits = 0;
+    for (int i = 0; i < 10000; ++i)
+      hits += h.matchesGrid (QStringLiteral ("JN%1").arg (i % 100, 2, 10, QChar {'0'})) ? 1 : 0;
+    QCOMPARE (hits, 3400);
+    QVERIFY2 (t.elapsed () < 500, qPrintable (QStringLiteral ("%1 ms").arg (t.elapsed ())));
   }
 
   void countries ()

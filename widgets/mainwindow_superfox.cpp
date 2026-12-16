@@ -113,12 +113,18 @@ void MainWindow::nbmSuperFoxProbeRead ()
             {
               auto const& hl = nbm::jtdxHighlight ();
               bool hit = false;
+              // revisione: un locatore si confronta solo come locatore, RR73/RRR/73 mai (con la voce R* o A* la riga
+              // «HOUND KH1Z RR73» o «CQ KH1Z AJ10» si sarebbe evidenziata)
+              static QRegularExpression const ack {"^(RR73|RRR|73)$"};
               for (auto const& w : l.message.split (QLatin1Char {' '}, Qt::SkipEmptyParts))
-                if (hl.matchesCall (w) || (w.contains (Radio::decoded_grid_pattern ()) && hl.matchesGrid (w)))
-                  {
-                    hit = true;
-                    break;
-                  }
+                {
+                  bool const isGrid = w.contains (Radio::decoded_grid_pattern ());
+                  if ((isGrid && hl.matchesGrid (w)) || (!isGrid && !w.contains (ack) && hl.matchesCall (w)))
+                    {
+                      hit = true;
+                      break;
+                    }
+                }
               if (!hit && !fox.isEmpty () && m_logBook.countries ())
                 {
                   auto const rec = m_logBook.countries ()->lookup (fox);

@@ -36366,7 +36366,7 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
     </message>
 </context>
 <context>
-    <name>NbmHighlightDialog</name>
+    <name>nbm::HighlightDialog</name>
     <message>
         <source>Highlight callsigns, grids and countries</source>
         <translation>Evidenzia nominativi, locatori e paesi</translation>
