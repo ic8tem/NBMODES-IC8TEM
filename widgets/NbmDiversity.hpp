@@ -14,12 +14,16 @@
 #include <QHash>
 #include <QHostAddress>
 #include <QMap>
+#include <QRegularExpression>
 #include <QSet>
+#include <QStringList>
 #include <QString>
 #include <QVector>
 #include <QtGlobal>
 #include <algorithm>
+#include <cstdlib>
 #include <map>
+#include "nbm_dual_listen.hpp"
 
 namespace nbm
 {
@@ -404,6 +408,161 @@ namespace nbm
       if (d > 0) return QStringLiteral ("S+R, S +%1 dB").arg (d);
       return QStringLiteral ("S+R");
     }
+
+    // --- risposte di altri programmi via UDP ------------------------------------------------------------------------
+    // IC8TEM-Claude (16/12, voce 450, IC8TEM: «Segnale remoto nell'UDP»): le righe «solo S» di un ricevitore lontano
+    // continuano ad andare agli altri programmi (spot e mappe). Il protocollo UDP di WSJT-X non ha un campo compatibile
+    // per dire «riga di un ricevitore lontano» (off_air vuol dire WAV riascoltato: GridTracker e JTAlert scarterebbero
+    // gli spot), quindi il formato non cambia: si ferma la risposta quando arriva. Reply su una di quelle righe (stessa
+    // ora e stesso messaggio, che la radio non ha sentito); Free Text o Configure (DX call) verso una stazione che negli
+    // ultimi 3 minuti ha trasmesso solo in quelle righe e che la radio non ha sentito negli ultimi 15.
+
+    // nominativi di una riga: parole con lettere e cifre che non sono un locatore, un rapporto o «RR73»
+    inline QStringList callsOf (QString const& msg)
+    {
+      static QRegularExpression const grid {QStringLiteral ("^[A-R]{2}[0-9]{2}([A-X]{2})?$")};
+      static QRegularExpression const call {QStringLiteral ("^[A-Z0-9]*[0-9][A-Z0-9]*$")};
+      static QRegularExpression const report {QStringLiteral ("^R?[+-][0-9]+$")};
+      QStringList out;
+      for (auto const& word : msg.simplified ().toUpper ().split (QLatin1Char (' '), Qt::SkipEmptyParts))
+        {
+          auto const b = nbm::dual::baseCall (word);
+          if (b.size () < 3 || b.size () > 11 || !call.match (b).hasMatch () || grid.match (b).hasMatch ()
+              || report.match (word).hasMatch () || b == QLatin1String ("RR73")) continue;
+          bool letter = false;
+          for (auto const c : b) letter = letter || c.isLetter ();
+          if (letter && !out.contains (b)) out << b;
+        }
+      return out;
+    }
+
+    // chi trasmette la riga (nominativo base), vuoto se non si capisce. «A B …»: B. «CQ [DX|NA|POTA…] B [locatore]»,
+    // «QRZ B», «DE B»: l'ultima parola che non e' un locatore (come nbm::dual::fromMe). Serve a non confondere il DX
+    // sentito solo dall'SDR con chi lo chiama e si sente dalla radio (revisione 16/12, punto 2)
+    inline QString senderOf (QString const& msg)
+    {
+      static QRegularExpression const grid {QStringLiteral ("^[A-R]{2}[0-9]{2}([A-X]{2})?$")};
+      auto const w = msg.simplified ().toUpper ().split (QLatin1Char (' '), Qt::SkipEmptyParts);
+      if (w.size () < 2) return {};
+      QString word = w[1];
+      if (w[0] == QLatin1String ("CQ") || w[0] == QLatin1String ("QRZ") || w[0] == QLatin1String ("DE"))
+        {
+          word.clear ();
+          for (int i = w.size () - 1; i >= 1 && word.isEmpty (); --i)
+            if (!grid.match (w[i]).hasMatch ()) word = w[i];
+        }
+      auto const c = callsOf (word);
+      return c.isEmpty () ? QString {} : c.first ();
+    }
+
+    class RemoteGuard
+    {
+    public:
+      static qint64 constexpr kKeepMs = 3 * 60 * 1000;    // stazioni «solo S» recenti: ultimi 3 minuti
+      static qint64 constexpr kReplyMs = 15 * 60 * 1000;  // righe ricordate 15 minuti (anche quelle ripetute col Replay)
+      static int constexpr kMaxLines = 2000;
+      static int constexpr kMaxRadio = 20000;
+
+      void noteSdrOnly (qint64 ms, QString const& msg)
+      {
+        if (ms < 0) return;
+        if (sOnly_.size () >= kMaxLines) sOnly_.remove (0, kMaxLines / 4);
+        sOnly_.append ({ms, nbm::dual::key (msg), senderOf (msg)});
+        autoPrune (ms);
+      }
+
+      // riga della radio: la chiave (per il Reply) e chi la trasmette (per Free Text e Configure)
+      void noteRadio (qint64 ms, QString const& msg)
+      {
+        if (ms < 0) return;
+        if (radioKeys_.size () >= kMaxRadio || radioCalls_.size () >= kMaxRadio) prune (ms, kKeepMs);
+        auto& k = radioKeys_[nbm::dual::key (msg)];
+        k = std::max (k, ms);
+        auto const s = senderOf (msg);
+        if (!s.isEmpty ())
+          {
+            auto& c = radioCalls_[s];
+            c = std::max (c, ms);
+          }
+        autoPrune (ms);
+      }
+
+      bool active () const {return !sOnly_.isEmpty ();}
+
+      // Reply: hms = ora della riga come la manda l'altro programma (hhmmss, hhmm nei modi da un minuto o piu')
+      bool blockReply (qint64 nowMs, QString const& hms, QString const& msg) const
+      {
+        if (sOnly_.isEmpty ()) return false;
+        auto const h = hms.trimmed ();
+        bool const minute = h.size () == 4;
+        qint64 const t = lineMs (nowMs, minute ? h + QStringLiteral ("00") : h);
+        if (t < 0) return false;
+        qint64 const span = minute ? 60000 : 1000;   // ore in secondi interi o in minuti
+        auto const k = nbm::dual::key (msg);
+        Line const* hit = nullptr;
+        for (auto const& l : sOnly_)
+          if (l.ms >= t && l.ms < t + span && l.key == k) hit = &l;
+        if (!hit) return false;
+        // la radio ha la stessa riga (fase tardiva, orologi un po' diversi): la risposta e' alla riga della radio
+        auto const r = radioKeys_.constFind (k);
+        if (r != radioKeys_.constEnd () && std::llabs (r.value () - t) <= 30000) return false;
+        // la radio sente quella stazione adesso (ultimi 3 minuti), anche con un'altra riga: risposta libera
+        return !heardByRadio (nowMs, hit->sender, kKeepMs);
+      }
+
+      // la stazione (nominativo base) ha trasmesso negli ultimi 3 minuti solo in righe «solo S» lontane e la radio non
+      // l'ha sentita negli ultimi 15
+      bool remoteOnlyCall (qint64 nowMs, QString const& call) const
+      {
+        if (sOnly_.isEmpty ()) return false;
+        auto const c = callsOf (call);
+        if (c.isEmpty ()) return false;
+        if (heardByRadio (nowMs, c.first (), kReplyMs)) return false;
+        for (auto const& l : sOnly_)
+          if (nowMs - l.ms <= kKeepMs && l.sender == c.first ()) return true;
+        return false;
+      }
+
+      // Free Text da trasmettere: il destinatario e' la prima parola. CQ, QRZ, DE o un testo senza nominativo: liberi
+      bool blockFreeText (qint64 nowMs, QString const& text) const
+      {
+        auto const w = text.simplified ().split (QLatin1Char (' '), Qt::SkipEmptyParts);
+        return !w.isEmpty () && remoteOnlyCall (nowMs, w.first ());
+      }
+
+      void prune (qint64 nowMs, qint64 keepMs = kReplyMs)
+      {
+        sOnly_.erase (std::remove_if (sOnly_.begin (), sOnly_.end (),
+                                      [&] (Line const& l) {return nowMs - l.ms > keepMs;}), sOnly_.end ());
+        for (auto* h : {&radioKeys_, &radioCalls_})
+          for (auto it = h->begin (); it != h->end ();)
+            if (nowMs - it.value () > keepMs) it = h->erase (it);
+            else ++it;
+        lastPrune_ = nowMs;
+      }
+
+    private:
+      struct Line
+      {
+        qint64 ms;
+        QString key;
+        QString sender;
+      };
+      bool heardByRadio (qint64 nowMs, QString const& call, qint64 withinMs) const
+      {
+        if (call.isEmpty ()) return false;
+        auto const r = radioCalls_.constFind (call);
+        return r != radioCalls_.constEnd () && nowMs - r.value () <= withinMs;
+      }
+      // pulizia da sola ogni minuto di righe, anche se nessuno chiama prune (revisione 16/12, punto 5)
+      void autoPrune (qint64 ms)
+      {
+        if (ms - lastPrune_ > 60000) prune (ms);
+      }
+      QVector<Line> sOnly_;
+      QHash<QString, qint64> radioKeys_, radioCalls_;
+      qint64 lastPrune_ {0};
+    };
   }
 }
 

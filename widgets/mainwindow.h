@@ -2142,6 +2142,10 @@ private:
   // IC8TEM-Claude (16/12, voce 450, IV3DXW; IC8TEM: «Strada 1 subito», «Solo per KiwiSDR/remoti»): contatori S+R / solo S /
   // solo R per banda, periodo e blocchi di 15 minuti, segni e WAV a scelta, freno delle righe S lontane (mainwindow_v450.cpp)
   nbm::diversity::Ledger m_nbmDiv;
+  nbm::diversity::RemoteGuard m_nbmDivGuard;   // risposte UDP alle righe «solo S» lontane
+  bool nbmDivRefuseUdpReply (QString const& hms, QString const& msg);
+  bool nbmDivRefuseUdpFreeText (QString const& text);
+  bool nbmDivRefuseUdpDxCall (QString const& call);
   bool nbmDivOn () const;
   QString nbmDivBand () const;
   bool nbmDivRemoteSecond () const;

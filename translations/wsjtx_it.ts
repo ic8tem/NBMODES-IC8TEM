@@ -18284,6 +18284,21 @@ Controlla l&apos;antenna</translation>
         <translation>Per confrontare i due ricevitori dopo. Solo con File › Salva › «Salva tutto l&apos;audio», come il WAV della radio. Circa 360 kB ogni 15 s.</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>UDP reply refused: the line was heard only by the remote SDR</source>
+        <translation>Risposta UDP rifiutata: la riga l&apos;ha sentita solo l&apos;SDR remoto</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>UDP free text refused: the station was heard only by the remote SDR</source>
+        <translation>Testo libero UDP rifiutato: la stazione l&apos;ha sentita solo l&apos;SDR remoto</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>UDP DX call refused: the station was heard only by the remote SDR</source>
+        <translation>DX call via UDP rifiutato: la stazione l&apos;ha sentita solo l&apos;SDR remoto</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>MS display, second channel</source>
         <translation>Display MS, secondo canale</translation>

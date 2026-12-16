@@ -1250,6 +1250,11 @@ MainWindow::MainWindow(QDir const& temp_directory,
         qWarning () << "Ignoring UDP FreeText request with invalid message characters";
         return;
       }
+      // IC8TEM-Claude (16/12, voce 450, IC8TEM: «Segnale remoto nell'UDP»): niente TX verso una stazione sentita solo
+      // da un ricevitore lontano (testo vuoto = quello gia' scritto). Anche senza «send» se Tx5 e' il prossimo messaggio
+      // e la TX e' accesa: al periodo dopo andrebbe in aria lo stesso (revisione 16/12, punto 3)
+      bool const nbmTx5Armed = !text.isEmpty () && ui->txrb5->isChecked () && ui->autoButton->isChecked ();
+      if ((send || nbmTx5Armed) && nbmDivRefuseUdpFreeText (text.isEmpty () ? ui->tx5->currentText () : text)) return;
       tx_watchdog (false);
       // send + non-empty text means set and send the free text
       // message, !send + non-empty text means set the current free
@@ -16325,6 +16330,9 @@ void MainWindow::replyToCQ (QTime time, qint32 snr, float delta_time, quint32 de
   auto const& time_string = time.toString ("~" == mode || "&" == mode || "+" == mode
                                            || (m_TRperiod < 60. && ("`" == mode || ":" == mode))
                                            ? "hhmmss" : "hhmm");
+  // IC8TEM-Claude (16/12, voce 450, IC8TEM: «Segnale remoto nell'UDP»): Reply su una riga «solo S» di un ricevitore
+  // lontano fermato come la risposta automatica
+  if (nbmDivRefuseUdpReply (time_string, message_text)) return;
   auto message_line = QString {"%1 %2 %3 %4 %5 %6"}
     .arg (time_string)
     .arg (snr, 3)
@@ -18960,15 +18968,18 @@ void MainWindow::applyRemoteConfiguration (quint32 frequency_tolerance
         }
       m_block_udp_status_updates = false;
     }
-  if (dx_call.size () && nbm::shown (ui->dxCallEntry))
+  // IC8TEM-Claude (16/12, voce 450, IC8TEM: «Segnale remoto nell'UDP»): DX call di una stazione sentita solo da un
+  // ricevitore lontano non applicato (con la TX accesa partirebbe la chiamata); il resto di Configure vale
+  bool const nbmDivRemoteDx = dx_call.size () && nbmDivRefuseUdpDxCall (dx_call);
+  if (dx_call.size () && !nbmDivRemoteDx && nbm::shown (ui->dxCallEntry))
     {
       ui->dxCallEntry->setText (dx_call);
     }
-  if (dx_grid.size () && nbm::shown (ui->dxGridEntry))
+  if (dx_grid.size () && !nbmDivRemoteDx && nbm::shown (ui->dxGridEntry))
     {
       ui->dxGridEntry->setText (dx_grid);
     }
-  if (generate_messages && nbm::shown (ui->genStdMsgsPushButton))
+  if (generate_messages && !nbmDivRemoteDx && nbm::shown (ui->genStdMsgsPushButton))
     {
       ui->genStdMsgsPushButton->click ();
     }

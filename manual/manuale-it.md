@@ -3378,8 +3378,30 @@ debole sentita da uno solo dei due non si perde. Vale in **FT8, FT4 e MSK144**.
 - Le righe della radio restano come sempre.
 - Le righe che **solo l'SDR** ha decodificato finiscono con una **«S»** in Attività di banda.
 - Una riga che hanno letto tutte e due (nello stesso periodo o in quello accanto, anche in FT4) compare una volta sola,
-  come riga della radio: è una «S+R». Le S+R e le righe «solo S» si contano nella riga **SDR** del riquadro **Stato**
-  (per esempio «S+R 12 · solo S 3», dall'avvio del programma) e nel registro dettagliato.
+  come riga della radio: è una «S+R».
+- La riga **SDR** del riquadro **Stato** conta le righe del blocco di 15 minuti in corso (00, 15, 30, 45) sulla banda
+  della radio: per esempio «S+R 120 · solo S 14 · solo R 30 (40m, dalle 10:30 UTC)». «Solo R» sono le righe che ha
+  solo la radio. I periodi si contano quando sono finiti. Un «solo R» vale solo nei periodi che l'SDR ha ricevuto quasi
+  interi, quindi non quando trasmetti o quando l'SDR è fermo. Più ping MSK144 dello stesso messaggio contano una volta.
+  Il fumetto mostra il blocco precedente, i totali dall'avvio e la differenza media di dB fra SDR e radio sulle righe
+  S+R. Il registro dettagliato ha una riga per periodo («DIVERSITA' periodo …») e una riga ogni 15 minuti («DIVERSITA'
+  15 minuti 10:30-10:45 UTC 40m: …»). Servono a confrontare due antenne: una sulla radio e una sull'SDR, scambiate a
+  blocchi di 15 minuti.
+- Nella finestra **«Doppio ascolto disponibile»** ci sono due caselle, spente di serie. La prima mette un segno in fondo
+  alle righe della radio: «[S+R]» se l'ha sentita anche l'SDR, «[S+R, S +3 dB]» se l'SDR l'ha sentita 3 dB meglio, «[R]»
+  se l'ha sentita solo la radio. Doppio clic, risposta e log non cambiano. La seconda salva l'audio dell'SDR di ogni
+  periodo accanto al WAV della radio, come «aammgg_hhmmss_S.wav». Vale solo con File › Salva › «Salva tutto l'audio».
+- **Ricevitore remoto.** Se il secondo canale viene da un ricevitore lontano, le righe «solo S» non fanno partire
+  **niente di automatico**: funzioni Wait, W&P e risposta al CQ. Lo stesso vale per le risposte che arrivano da altri
+  programmi via UDP: un Reply su una di quelle righe (ricordate per 15 minuti), oppure un Free Text o un DX call
+  (Configure) verso una stazione che negli ultimi 3 minuti si è sentita solo in quelle righe e che la radio non ha
+  sentito negli ultimi 15. Quella stazione forse da casa non si sente. Le righe vanno comunque agli altri programmi
+  (spot e mappe). Il tuo doppio clic resta libero. Il registro dettagliato dice ogni risposta fermata e la barra di
+  stato lo dice per quelle via UDP. Sono lontani: **KiwiSDR** (I/Q e audio) e **SpyServer**, sempre. **rtl_tcp**,
+  **TCI** e **SDRangel** sono lontani se l'indirizzo non è questo PC né la rete di casa. Rete di casa vuol dire
+  127.x.x.x, 10.x.x.x, 172.16-31.x.x, 192.168.x.x, 169.254.x.x, gli indirizzi IPv6 locali, o un nome senza dominio
+  («raspberrypi») o che finisce in .local, .lan, .home, .internal. Anche un nome corto di Tailscale conta come casa.
+  Con un SDR di casa non cambia niente.
 - In un modo diverso da FT8, FT4 e MSK144 la riga SDR dice «doppio ascolto fermo: il secondo canale si decodifica solo
   in MSK144, FT8 e FT4».
 - Se la radio sta ancora decodificando (sui PC lenti la passata finale arriva tardi), la riga dell'SDR aspetta fino alla

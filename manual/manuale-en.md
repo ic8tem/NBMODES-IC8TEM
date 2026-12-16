@@ -3216,8 +3216,29 @@ receivers. A weak station heard by only one of the two is not lost. It works in 
 - The radio's lines stay as always.
 - The lines that **only the SDR** decoded end with an **«S»** in Band Activity.
 - A line that both have read (in the same period or in the next one, also in FT4) appears only once, as a radio line: it
-  is an «S+R». The S+R lines and the «S only» lines are counted in the **SDR** row of the **Status** card (for example
-  «S+R 12 · S only 3», since the program started) and in the detailed log.
+  is an «S+R».
+- The **SDR** row of the **Status** card counts the lines of the current 15-minute block (00, 15, 30, 45) on the radio's
+  band: for example «S+R 120 · S only 14 · R only 30 (40m, from 10:30 UTC)». «R only» are the lines that only the radio
+  has. Periods are counted when they are over. An «R only» counts only in periods that the SDR received almost whole, so
+  not while you transmit or while the SDR is stopped. Several MSK144 pings of the same message count once. The tooltip
+  shows the previous block, the totals since start and the mean dB difference between SDR and radio on the S+R lines.
+  The detailed log has one line per period («DIVERSITA' periodo …») and one line every 15 minutes («DIVERSITA' 15
+  minuti 10:30-10:45 UTC 40m: …»). They are for comparing two antennas: one on the radio and one on the SDR, swapped in
+  blocks of 15 minutes.
+- The **«Dual listening available»** window has two boxes, off by default. The first puts a mark at the end of the radio
+  lines: «[S+R]» if the SDR heard it too, «[S+R, S +3 dB]» if the SDR heard it 3 dB better, «[R]» if only the radio heard
+  it. Double click, answer and log do not change. The second saves the SDR audio of each period next to the radio WAV,
+  as «yymmdd_hhmmss_S.wav». It works only with File › Save › «Save all».
+- **Remote receiver.** If the second channel comes from a distant receiver, the «S only» lines start **nothing
+  automatic**: Wait features, W&P and answer to CQ. The same goes for answers that come from other programs via UDP: a
+  Reply on one of those lines (remembered for 15 minutes), or a Free Text or a DX call (Configure) towards a station
+  heard in the last 3 minutes only on those lines and not heard by the radio in the last 15. That station may not be
+  heard from home. The lines still go to the other programs (spots and maps). Your double click stays
+  free. The detailed log reports every answer stopped, and the status bar reports the UDP ones. Remote means:
+  **KiwiSDR** (I/Q and audio) and **SpyServer**, always. **rtl_tcp**, **TCI** and **SDRangel** are remote if the address
+  is neither this PC nor the home network. Home network means 127.x.x.x, 10.x.x.x, 172.16-31.x.x, 192.168.x.x,
+  169.254.x.x, local IPv6 addresses, or a name without a domain («raspberrypi») or ending in .local, .lan, .home,
+  .internal. A short Tailscale name also counts as home. With a home SDR nothing changes.
 - In a mode other than FT8, FT4 and MSK144 the SDR row says «dual listening paused: the second channel is decoded only in
   MSK144, FT8 and FT4».
 - If the radio is still decoding (on slow PCs the final pass arrives late), the SDR line waits until the end of decoding

@@ -116,9 +116,11 @@ bool MainWindow::nbmDivRemoteSecond () const
 }
 
 // la riga «solo S» di un ricevitore lontano non fa partire risposte automatiche: riga nel registro quando avrebbe
-// potuto farlo (un CQ o una chiamata per me, con una funzione automatica accesa), per non riempirlo con ogni riga
+// potuto farlo (un CQ o una chiamata per me, con una funzione automatica accesa), per non riempirlo con ogni riga.
+// La riga si ricorda anche per le risposte che arrivano da altri programmi via UDP (nbmDivRefuseUdp*)
 void MainWindow::nbmDivBrakeLog (DecodedText const& d)
 {
+  m_nbmDivGuard.noteSdrOnly (nbm::diversity::lineMs (nowMs (), d.string ().left (6)), d.message0 ());
   bool const anyAuto = m_config.Wait_features_enabled () || ui->cbAutoSeq->isChecked () || ui->autoButton->isChecked ()
     || ui->DX_Call_Button->isChecked () || autoRespondPolicy () != AutoRespondPolicy::None;
   if (!anyAuto) return;
@@ -142,7 +144,12 @@ void MainWindow::nbmDivSync ()
 // (revisione 16/12, punto 8)
 void MainWindow::nbmDivNoteRadio (DecodedText const& d)
 {
-  if (m_diskData || !nbmDivOn ()) return;
+  if (m_diskData) return;
+  // anche col secondo canale su un'altra frequenza o prima del primo periodo dell'SDR: la radio ha sentito questa
+  // stazione, una risposta UDP e' libera (revisione 16/12, punto 4)
+  if (nbmDivRemoteSecond ())
+    m_nbmDivGuard.noteRadio (nbm::diversity::lineMs (nowMs (), d.string ().left (6)), d.message0 ());
+  if (!nbmDivOn ()) return;
   nbmDivSync ();
   auto const hms = d.string ().left (6);
   qint64 const ms = nbm::diversity::lineMs (nowMs (), hms);
@@ -192,6 +199,42 @@ void MainWindow::nbmDivSdrPeriod (QString const& utc, QVector<short> const& samp
       QtConcurrent::run ([path, copy] {writeWav12k (path, copy);});
     }
   nbmDivReport (m_nbmDiv.flush (now));
+  m_nbmDivGuard.prune (now);
+}
+
+// IC8TEM (16/12): «Segnale remoto nell'UDP». Le righe «solo S» lontane vanno agli altri programmi come sempre (spot,
+// mappe); se uno di loro risponde (Reply su quella riga, Free Text da trasmettere a una stazione sentita solo da li')
+// la risposta si ferma come quella automatica, con una riga nel registro e una nella barra di stato
+bool MainWindow::nbmDivRefuseUdpReply (QString const& hms, QString const& msg)
+{
+  m_nbmDivGuard.prune (nowMs ());   // righe vecchie anche col secondo canale fermo da ore (revisione 16/12, punto 5)
+  if (!m_nbmDivGuard.blockReply (nowMs (), hms, msg)) return false;
+  LOG_INFO ("Doppio ascolto (voce 450): Reply UDP da un altro programma bloccato, riga solo S da un ricevitore lontano ("
+            << m_settings->value ("NBM/Sdr/Backend").toString () << "): " << hms << " " << msg.simplified ());
+  showStatusMessage (tr ("UDP reply refused: the line was heard only by the remote SDR"));
+  return true;
+}
+
+bool MainWindow::nbmDivRefuseUdpFreeText (QString const& text)
+{
+  m_nbmDivGuard.prune (nowMs ());
+  if (!m_nbmDivGuard.blockFreeText (nowMs (), text)) return false;
+  LOG_INFO ("Doppio ascolto (voce 450): Free Text UDP da un altro programma bloccato, stazione sentita solo da un "
+            "ricevitore lontano (" << m_settings->value ("NBM/Sdr/Backend").toString () << "): " << text.simplified ());
+  showStatusMessage (tr ("UDP free text refused: the station was heard only by the remote SDR"));
+  return true;
+}
+
+// Configure con DX call (e «genera i messaggi»): con la TX gia' accesa al periodo dopo partirebbe la chiamata a quella
+// stazione (revisione 16/12, punto 1)
+bool MainWindow::nbmDivRefuseUdpDxCall (QString const& call)
+{
+  m_nbmDivGuard.prune (nowMs ());
+  if (!m_nbmDivGuard.remoteOnlyCall (nowMs (), call)) return false;
+  LOG_INFO ("Doppio ascolto (voce 450): DX call via UDP (Configure) da un altro programma non applicato, stazione sentita "
+            "solo da un ricevitore lontano (" << m_settings->value ("NBM/Sdr/Backend").toString () << "): " << call.simplified ());
+  showStatusMessage (tr ("UDP DX call refused: the station was heard only by the remote SDR"));
+  return true;
 }
 
 // righe del registro (per periodo e ogni 15 minuti) e segni «R» a scelta

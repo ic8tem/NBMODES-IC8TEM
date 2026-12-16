@@ -321,6 +321,112 @@ private slots:
     QVERIFY (ms < 2000);
     QCOMPARE (l.totals ().value ("40m").both + l.totals ().value ("40m").sdrOnly, 237 * 50);
   }
+
+  // IC8TEM (16/12): «Segnale remoto nell'UDP». Nominativi di una riga per il Free Text
+  void callsOfWords ()
+  {
+    QCOMPARE (callsOf ("CQ DX K1ABC FN42"), QStringList {"K1ABC"});
+    QCOMPARE (callsOf ("IU8ABC EA8/DL1XYZ R-12"), (QStringList {"IU8ABC", "DL1XYZ"}));
+    QCOMPARE (callsOf ("<PJ4/K1ABC> W9XYZ RR73"), (QStringList {"K1ABC", "W9XYZ"}));
+    QCOMPARE (callsOf ("IC8TEM IK0NHT JN61"), (QStringList {"IC8TEM", "IK0NHT"}));
+    QVERIFY (callsOf ("TNX 73 GL").isEmpty ());
+    QVERIFY (callsOf ("").isEmpty ());
+    // chi trasmette (revisione 16/12, punto 2)
+    QCOMPARE (senderOf ("CQ EA5OL IM99"), QStringLiteral ("EA5OL"));
+    QCOMPARE (senderOf ("CQ DX K1ABC FN42"), QStringLiteral ("K1ABC"));
+    QCOMPARE (senderOf ("CQ POTA EA8/K1ABC"), QStringLiteral ("K1ABC"));
+    QCOMPARE (senderOf ("QRZ K1ABC"), QStringLiteral ("K1ABC"));
+    QCOMPARE (senderOf ("VP8XX IK0NHT JN61"), QStringLiteral ("IK0NHT"));
+    QCOMPARE (senderOf ("W9XYZ <EA5OL> -12"), QStringLiteral ("EA5OL"));
+    QVERIFY (senderOf ("TNX 73 GL").isEmpty ());
+    QVERIFY (senderOf ("CQ").isEmpty ());
+  }
+
+  // Reply di un altro programma: fermato solo sulla riga «solo S» lontana (stessa ora, stesso messaggio) che la radio
+  // non ha sentito
+  void udpReplyGuard ()
+  {
+    RemoteGuard g;
+    qint64 const now = k1030 + 20000;
+    QVERIFY (!g.blockReply (now, "103015", "CQ EA5OL IM99"));   // niente righe lontane: tutto libero
+    g.noteSdrOnly (k1030 + 15000, "CQ EA5OL IM99                        ");
+    QVERIFY (g.active ());
+    QVERIFY (g.blockReply (now, "103015", "CQ EA5OL IM99"));
+    QVERIFY (g.blockReply (now, "103015", "CQ  EA5OL IM99 "));  // spazi come nella riga a video
+    QVERIFY (!g.blockReply (now, "103000", "CQ EA5OL IM99"));   // altro periodo
+    QVERIFY (!g.blockReply (now, "103015", "CQ K1ABC FN42"));   // altra riga
+    QVERIFY (g.blockReply (now, "1030", "CQ EA5OL IM99"));      // modi con l'ora in minuti
+    QVERIFY (!g.blockReply (now, "xx", "CQ EA5OL IM99"));
+    g.noteRadio (k1030 + 15000, "CQ EA5OL IM99");               // la radio l'ha sentita (fase tardiva): libero
+    QVERIFY (!g.blockReply (now, "103015", "CQ EA5OL IM99"));
+    // revisione 16/12, punto 7: la radio sente adesso la stessa stazione con un'altra riga: il Reply e' libero
+    RemoteGuard r;
+    r.noteSdrOnly (k1030 + 15000, "CQ EA5OL IM99");
+    QVERIFY (r.blockReply (now, "103015", "CQ EA5OL IM99"));
+    r.noteRadio (k1030 + 60000, "IU8ABC EA5OL -12");
+    QVERIFY (!r.blockReply (k1030 + 70000, "103015", "CQ EA5OL IM99"));
+    // dopo 15 minuti la riga si dimentica
+    RemoteGuard h;
+    h.noteSdrOnly (k1030, "CQ EA5OL IM99");
+    h.prune (k1030 + 16 * 60000);
+    QVERIFY (!h.active ());
+  }
+
+  // Free Text da trasmettere: fermato verso una stazione sentita negli ultimi 3 minuti solo da righe «solo S» lontane
+  void udpFreeTextGuard ()
+  {
+    RemoteGuard g;
+    g.noteSdrOnly (k1030, "CQ EA5OL IM99");
+    g.noteSdrOnly (k1030, "IC8TEM DL1XYZ JO62");
+    g.noteRadio (k1030, "CQ K1ABC FN42");
+    qint64 const now = k1030 + 30000;
+    QVERIFY (g.blockFreeText (now, "EA5OL IC8TEM JN70"));
+    QVERIFY (g.blockFreeText (now, "  dl1xyz IC8TEM -10"));
+    QVERIFY (!g.blockFreeText (now, "K1ABC IC8TEM JN70"));    // sentita dalla radio
+    QVERIFY (!g.blockFreeText (now, "W9XYZ IC8TEM JN70"));    // mai sentita: non e' un problema di questa voce
+    QVERIFY (!g.blockFreeText (now, "CQ IC8TEM JN70"));
+    QVERIFY (!g.blockFreeText (now, "TNX 73 GL"));
+    QVERIFY (!g.blockFreeText (now, ""));
+    QVERIFY (!g.blockFreeText (k1030 + 4 * 60000, "EA5OL IC8TEM JN70"));   // piu' di 3 minuti fa
+    g.noteRadio (k1030 + 45000, "IU8ABC EA5OL -12");          // poi la radio la sente: libero
+    QVERIFY (!g.blockFreeText (k1030 + 50000, "EA5OL IC8TEM JN70"));
+
+    // revisione 16/12, punto 2: pileup. Il DX VP8XX lo sente solo l'SDR remoto, la radio sente chi lo chiama: bloccato
+    RemoteGuard p;
+    p.noteSdrOnly (k1030, "CQ VP8XX GD18");
+    p.noteRadio (k1030 + 15000, "VP8XX IK0NHT JN61");
+    p.noteRadio (k1030 + 15000, "VP8XX IZ7NLJ JN80");
+    QVERIFY (p.blockFreeText (k1030 + 30000, "VP8XX IC8TEM JN70"));
+    QVERIFY (p.remoteOnlyCall (k1030 + 30000, "VP8XX"));       // Configure con DX call
+    QVERIFY (p.remoteOnlyCall (k1030 + 30000, "<VP8XX>"));
+    // ... e chi e' solo nominato in una riga «solo S» non diventa «sentito solo dall'SDR»
+    p.noteSdrOnly (k1030 + 15000, "W9XYZ EA5OL -12");
+    QVERIFY (!p.blockFreeText (k1030 + 30000, "W9XYZ IC8TEM JN70"));
+    QVERIFY (p.blockFreeText (k1030 + 30000, "EA5OL IC8TEM JN70"));
+
+    // revisione 16/12, punto 4: la radio l'ha sentita 10 minuti fa (finestra della radio 15 minuti): libero
+    RemoteGuard q;
+    q.noteRadio (k1030, "CQ K2ABC FN31");
+    q.noteSdrOnly (k1030 + 10 * 60000, "CQ K2ABC FN31");
+    QVERIFY (!q.blockFreeText (k1030 + 10 * 60000 + 5000, "K2ABC IC8TEM JN70"));
+    QVERIFY (!q.remoteOnlyCall (k1030 + 10 * 60000 + 5000, "K2ABC"));
+    q.noteSdrOnly (k1030 + 17 * 60000, "CQ K2ABC FN31");      // 17 minuti dopo la radio: bloccato
+    QVERIFY (q.remoteOnlyCall (k1030 + 17 * 60000 + 5000, "K2ABC"));
+  }
+
+  // tetto: righe ricordate al massimo kMaxLines, costo basso anche con un'ora di righe
+  void udpGuardLimits ()
+  {
+    RemoteGuard g;
+    QElapsedTimer e;
+    e.start ();
+    for (int i = 0; i < 5000; ++i) g.noteSdrOnly (k1030 + i * 300, QStringLiteral ("CQ K%1ABC FN42").arg (i));
+    for (int i = 0; i < 100; ++i) g.blockReply (k1030 + 1500000, "105400", QStringLiteral ("CQ K%1ABC FN42").arg (i));
+    for (int i = 0; i < 100; ++i) g.blockFreeText (k1030 + 1500000, QStringLiteral ("K%1ABC IC8TEM JN70").arg (i));
+    qInfo () << "5000 righe lontane e 200 risposte UDP:" << e.elapsed () << "ms";
+    QVERIFY (e.elapsed () < 2000);
+    QVERIFY (g.blockReply (k1030 + 1500000, "105459", "CQ K4997ABC FN42"));   // l'ultima riga c'e' ancora
+  }
 };
 
 QTEST_GUILESS_MAIN (TestNbmDiversity)
