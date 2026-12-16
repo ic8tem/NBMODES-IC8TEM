@@ -186,6 +186,11 @@ QDialog QPushButton::menu-indicator, QMainWindow QPushButton::menu-indicator { i
 QDialog QPushButton:default { background-color: @accent@; color: @accentfore@; border: 1px solid @accent@; }
 QDialog QTabWidget::pane { border: 1px solid @border@; border-radius: 8px; top: -1px; background: @card@; }
 QDialog QTabBar::tab { background: transparent; color: @muted@; border: 0; border-bottom: 2px solid transparent; padding: 6px 14px; margin-right: 2px; }
+/* IC8TEM-Claude (16/12, voce 429, IZ0JNY «requencie»): Qt misura la scheda col carattere della barra e disegna
+   la scelta in semigrassetto, piu' larga: il nome usciva dai lati ed era tagliato. La barra ha il carattere 600
+   (misura giusta per tutte), le schede non scelte si disegnano normali: aspetto uguale a prima. */
+QDialog QTabBar, QDialog QGroupBox QTabBar { font-weight: 600; }
+QDialog QTabBar::tab:!selected { font-weight: normal; }
 QDialog QTabBar::tab:hover { color: @fore@; }
 QDialog QTabBar::tab:selected { color: @fore@; border-bottom: 2px solid @accent@; font-weight: 600; }
 QDialog QListView, QMainWindow QListView, QDialog QListWidget, QMainWindow QListWidget, QDialog QTreeView, QMainWindow QTreeView, QDialog QTableView, QMainWindow QTableView { border: 1px solid @border@; border-radius: 6px; }
