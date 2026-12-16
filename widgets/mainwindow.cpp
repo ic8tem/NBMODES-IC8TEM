@@ -15210,6 +15210,7 @@ void MainWindow::updateRigMeters (Transceiver::TransceiverState const& s)
   swr_label.setText (swr ? tr ("SWR: %1").arg (swr / 100., 0, 'f', swr < 1000 ? 2 : 1)
                         : QString {});
   nbmPowerWarnFeed (s);   // IC8TEM-Claude (11/12, voce 224): avvisi ALC e potenza
+  nbmStationFeed (s);     // IC8TEM-Claude (16/12, voce 428): finestra «Stazione», solo se aperta
 }
 
 bool MainWindow::stopForHighSWR (Transceiver::TransceiverState const& s, bool fresh)

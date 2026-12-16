@@ -33,13 +33,17 @@ namespace nbm
                   }
                 bool ok = false;
                 double const v = l.trimmed ().toDouble (&ok);
-                if (ok) {az_ = (int (v + 0.5) % 360 + 360) % 360; Q_EMIT position (az_); break;}
+                if (ok) {az_ = (int (v + 0.5) % 360 + 360) % 360; lastError_.clear (); Q_EMIT position (az_); break;}
               }
             buf_.clear ();
           });
         connect (sock_.data (), &QTcpSocket::errorOccurred, this, [this] (QAbstractSocket::SocketError) {
             auto const why = sock_ ? sock_->errorString () : QString {};
-            LOG_INFO ("ROTORE: rotctld " << host_.toStdString () << ":" << port_ << " non risponde: " << why.toStdString ());
+            // IC8TEM-Claude (16/12, voce 428): la finestra «Stazione» interroga ogni 2 s: nel registro solo quando
+            // l'errore cambia, non a ogni tentativo
+            if (why != lastError_)
+              LOG_INFO ("ROTORE: rotctld " << host_.toStdString () << ":" << port_ << " non risponde: " << why.toStdString ());
+            lastError_ = why;
             Q_EMIT failed (why);
           });
       }
@@ -71,5 +75,21 @@ namespace nbm
     send (QByteArray {"P "} + QByteArray::number (a) + " " + QByteArray::number (e) + "\n");
   }
 
-  void Rotator::poll () {if (proto_ == Rotctld) send ("p\n");}
+  void Rotator::poll ()
+  {
+    if (proto_ != Rotctld) return;
+    // IC8TEM-Claude (16/12, voce 428): mentre la connessione e' in corso niente richieste accodate
+    if (sock_ && sock_->state () != QAbstractSocket::UnconnectedState && sock_->state () != QAbstractSocket::ConnectedState) return;
+    send ("p\n");
+  }
+
+  // IC8TEM-Claude (16/12, voce 428): pulsante Stop della finestra «Stazione»
+  void Rotator::stop ()
+  {
+    LOG_INFO ("ROTORE: stop");
+    if (proto_ == Rotctld) {send ("S\n"); return;}
+    if (!udp_) udp_ = new QUdpSocket {this};
+    if (udp_->writeDatagram (QByteArrayLiteral ("<PST><STOP>1</STOP></PST>"), QHostAddress {host_}, port_) < 0)
+      Q_EMIT failed (udp_->errorString ());
+  }
 }

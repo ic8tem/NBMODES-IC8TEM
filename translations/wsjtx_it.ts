@@ -8676,7 +8676,7 @@ Fare doppio clic per ripristinare il messaggio 73 standard</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2471"/>
         <source>Now</source>
-        <translation>Ora</translation>
+        <translation>Adesso</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2517"/>
@@ -18678,7 +18678,27 @@ Controlla l&apos;antenna</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="96"/>
         <source>Rotator (rotctld)…</source>
-        <translation>Rotore (rotctld)…</translation>
+        <translation>Rotore (PstRotator o rotctld)…</translation>
+    </message>
+    <message>
+        <source>Hamlib rotctld (TCP)</source>
+        <translation>Hamlib rotctld (TCP)</translation>
+    </message>
+    <message>
+        <source>Protocol:</source>
+        <translation>Protocollo:</translation>
+    </message>
+    <message>
+        <source>Rotator address (host:port), empty to turn the rotator off:</source>
+        <translation>Indirizzo del rotore (host:porta), vuoto per spegnere il rotore:</translation>
+    </message>
+    <message>
+        <source>Station (rotator, power, SWR)…</source>
+        <translation>Stazione (rotore, potenza, ROS)…</translation>
+    </message>
+    <message>
+        <source>One window for the rotator and the power, SWR and ALC read from the radio.</source>
+        <translation>Una finestra per il rotore e per potenza, ROS e ALC letti dalla radio.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="98"/>
@@ -18688,7 +18708,7 @@ Controlla l&apos;antenna</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="103"/>
         <source>Rotator (rotctld)</source>
-        <translation>Rotore (rotctld)</translation>
+        <translation>Rotore (PstRotator o rotctld)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="104"/>
@@ -19308,7 +19328,7 @@ A fine orario (o quando chiudi il programma) ti chiedo se vuoi l&apos;estratto A
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15517"/>
         <source>Rotator: set it in Tools › Rotator (rotctld)…</source>
-        <translation>Rotore: impostalo in Strumenti › Rotore (rotctld)…</translation>
+        <translation>Rotore: impostalo in Strumenti › Rotore (PstRotator o rotctld)…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="177"/>
@@ -32952,6 +32972,93 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
         <location filename="../widgets/NbmStrips.cpp" line="101"/>
         <source>Open the meteor scatter display (pings and their decodes)</source>
         <translation>Apri il display meteor scatter (ping e loro decodifiche)</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::StationWindow</name>
+    <message>
+        <source>Station</source>
+        <translation>Stazione</translation>
+    </message>
+    <message>
+        <source>Rotator</source>
+        <translation>Rotore</translation>
+    </message>
+    <message>
+        <source>Now</source>
+        <translation>Adesso</translation>
+    </message>
+    <message>
+        <source>Azimuth</source>
+        <translation>Azimut</translation>
+    </message>
+    <message>
+        <source>Turn</source>
+        <translation>Gira</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Stop</translation>
+    </message>
+    <message>
+        <source>Power meter (from the radio)</source>
+        <translation>Wattmetro (dalla radio)</translation>
+    </message>
+    <message>
+        <source>ALC</source>
+        <translation>ALC</translation>
+    </message>
+    <message>
+        <source>Power</source>
+        <translation>Potenza</translation>
+    </message>
+    <message>
+        <source>SWR</source>
+        <translation>ROS</translation>
+    </message>
+    <message>
+        <source>Rotator off.</source>
+        <translation>Rotore spento.</translation>
+    </message>
+    <message>
+        <source>Rotator settings…</source>
+        <translation>Impostazioni del rotore…</translation>
+    </message>
+    <message>
+        <source>Amplifier and antenna switch: in the next phase.</source>
+        <translation>Amplificatore e commutatore d'antenna: nella prossima fase.</translation>
+    </message>
+    <message>
+        <source>The rotator does not answer: %1</source>
+        <translation>Il rotore non risponde: %1</translation>
+    </message>
+    <message>
+        <source>To DX (%1)</source>
+        <translation>Al DX (%1)</translation>
+    </message>
+    <message>
+        <source>Long path (%1)</source>
+        <translation>Percorso lungo (%1)</translation>
+    </message>
+    <message>
+        <source>No DX selected</source>
+        <translation>Nessun DX scelto</translation>
+    </message>
+    <message>
+        <source>DX: %1, no locator</source>
+        <translation>DX: %1, senza locatore</translation>
+    </message>
+    <message>
+        <source>DX: %1</source>
+        <translation>DX: %1</translation>
+    </message>
+    <message>
+        <source>Readings off: Settings › Radio › «Read and display PWR and SWR».</source>
+        <translation>Letture spente: Impostazioni › Radio › «Leggere e visualizzare PWR e SWR».</translation>
+    </message>
+    <message>
+        <source>Values only in TX. ALC if the radio sends it.</source>
+        <translation>Valori solo in TX. ALC se la radio lo manda.</translation>
     </message>
 </context>
 <context>

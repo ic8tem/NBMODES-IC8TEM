@@ -8,6 +8,7 @@
 #include "widgets/NbmWhoHearsMe.hpp"
 #include "widgets/NbmTropoAlert.hpp"
 #include "widgets/NbmRotator.hpp"
+#include "widgets/NbmStationWindow.hpp"
 #include "widgets/NbmLogUpload.hpp"
 #include "widgets/NbmWavelogQueue.hpp"
 #include "widgets/NbmKeychain.hpp"
@@ -101,22 +102,71 @@ void MainWindow::nbmSetupNewFeatures ()
     a->setToolTip (tr ("Click a decode to turn the antenna to its azimuth (Hamlib rotctld). Set the server here."));
     connect (a, &QAction::triggered, this, [this] {
         bool ok = false;
-        auto const cur = m_settings->value ("NBM/Rotor/Host", "127.0.0.1").toString ()
-          + ":" + m_settings->value ("NBM/Rotor/Port", 4533).toString ();
+        // IC8TEM-Claude (16/12, voce 428): prima si sceglie il protocollo (di serie PstRotator, porta 12040); prima
+        // la finestrella chiedeva solo l'indirizzo «rotctld» con la porta 4533 anche per PstRotator
+        QStringList const protos {tr ("PstRotator (UDP)"), tr ("Hamlib rotctld (TCP)")};
+        bool const wasPst = m_nbmRotator->protocol () == nbm::Rotator::PstRotatorUdp;
+        auto const proto = QInputDialog::getItem (this, tr ("Rotator (rotctld)"), tr ("Protocol:"), protos, wasPst ? 0 : 1, false, &ok);
+        if (!ok) return;
+        bool const pst = proto == protos.first ();
+        QString const defPort = pst ? QStringLiteral ("12040") : QStringLiteral ("4533");
+        auto const cur = m_settings->value ("NBM/Rotor/Host", "127.0.0.1").toString () + ":"
+          + (pst == wasPst ? m_settings->value ("NBM/Rotor/Port", defPort).toString () : defPort);
         auto const text = QInputDialog::getText (this, tr ("Rotator (rotctld)"),
-          tr ("rotctld address (host:port), empty to turn the rotator off:"), QLineEdit::Normal, cur, &ok);
+          tr ("Rotator address (host:port), empty to turn the rotator off:"), QLineEdit::Normal, cur, &ok);
         if (!ok) return;
         if (text.trimmed ().isEmpty ()) {m_settings->setValue ("NBM/Rotor/On", false); showStatusMessage (tr ("Rotator off")); return;}
         auto const parts = text.split (':');
+        m_settings->setValue ("NBM/Rotor/Proto", pst ? QStringLiteral ("pst") : QStringLiteral ("rotctld"));
+        m_nbmRotator->setProtocol (pst ? nbm::Rotator::PstRotatorUdp : nbm::Rotator::Rotctld);
         m_settings->setValue ("NBM/Rotor/Host", parts.value (0).trimmed ());
-        m_settings->setValue ("NBM/Rotor/Port", parts.value (1, "4533").toUInt ());
+        m_settings->setValue ("NBM/Rotor/Port", parts.value (1, defPort).toUInt ());
         m_settings->setValue ("NBM/Rotor/On", true);
-        m_nbmRotator->setServer (parts.value (0).trimmed (), quint16 (parts.value (1, "4533").toUInt ()));
+        m_nbmRotator->setServer (parts.value (0).trimmed (), quint16 (parts.value (1, defPort).toUInt ()));
         m_nbmRotator->poll ();
         showStatusMessage (tr ("Rotator: %1").arg (text.trimmed ()));
       });
     if (auto * m = menu_of (ui->actionAstronomical_data)) m->addAction (a);
   }
+  // IC8TEM-Claude (16/12, voce 428, IZ0JNY): Strumenti › Stazione… (rotore e wattmetro in una finestra). Creata qui,
+  // prima di nbmBuildMainMenu (), cosi' entra nel menu ☰; la finestra nasce solo al primo clic
+  {
+    auto * a = new QAction {tr ("Station (rotator, power, SWR)…"), this};
+    a->setObjectName (QStringLiteral ("nbmActStation"));
+    a->setToolTip (tr ("One window for the rotator and the power, SWR and ALC read from the radio."));
+    connect (a, &QAction::triggered, this, &MainWindow::nbmStationOpen);
+    if (auto * m = menu_of (ui->actionAstronomical_data)) m->addAction (a);
+  }
+  connect (m_nbmRotator.data (), &nbm::Rotator::position, this, [this] (int az) {
+      if (m_nbmStationWin && m_nbmStationWin->isVisible ())
+        {
+          m_nbmStationWin->setRotorPosition (az);
+          m_nbmStationWin->clearRotorFailed ();
+        }
+    });
+  connect (m_nbmRotator.data (), &nbm::Rotator::failed, this, [this] (QString why) {
+      if (m_nbmStationWin && m_nbmStationWin->isVisible ()) m_nbmStationWin->setRotorFailed (why);
+    });
+  // prova (solo NBM_TEST_GUI): NBM_STATION_GRAB=<png> apre la finestra e la fotografa; con NBM_STATION_DEMO=1 mostra
+  // valori d'esempio (rotore acceso, DX, 62 W) invece di quelli della radio di prova
+  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_STATION_GRAB"))
+    QTimer::singleShot (9000, this, [this] {
+        nbmStationOpen ();
+        if (qEnvironmentVariable ("NBM_STATION_DEMO") == QLatin1String {"1"})
+          {
+            disconnect (m_nbmStationWin.data (), &nbm::StationWindow::refresh, this, nullptr);
+            m_nbmStationWin->setRotor (true, QStringLiteral ("PstRotator UDP 127.0.0.1:12040"));
+            m_nbmStationWin->setRotorPosition (47);
+            m_nbmStationWin->setDx (QStringLiteral ("IK7FPV"), 52);
+            m_nbmStationWin->setMeters (true, true, 62000, 130, 300);
+            m_nbmStationWin->adjustSize ();
+          }
+        QTimer::singleShot (1500, this, [this] {
+            if (!m_nbmStationWin) return;
+            bool const ok = m_nbmStationWin->grab ().save (qEnvironmentVariable ("NBM_STATION_GRAB"));
+            LOG_INFO ("Stazione: foto di prova " << (ok ? "salvata" : "NON salvata"));
+          });
+      });
 
   // ---- L7: invio del log a QRZ Logbook e Club Log ----
   {
@@ -312,6 +362,64 @@ void MainWindow::nbmTropoObserve (QString const& call, QString const& grid, QStr
 }
 
 // finestra N7: tabella di chi mi sente, aggiornata ogni 5 minuti
+// IC8TEM-Claude (16/12, voce 428, IZ0JNY): finestra «Stazione». Nasce al primo clic; a finestra chiusa non c'e'
+// nessun timer e nbmStationFeed () esce subito (solo il controllo del puntatore)
+void MainWindow::nbmStationOpen ()
+{
+  if (!m_nbmStationWin)
+    {
+      m_nbmStationWin = new nbm::StationWindow {this};
+      // riquadro del rotore gia' giusto prima di rimettere la grandezza salvata (altrimenti il primo refresh la cambia)
+      m_nbmStationWin->setRotor (m_settings->value ("NBM/Rotor/On", false).toBool (), {});
+      m_nbmStationWin->restoreGeometry (m_settings->value ("NBM/Station/Geometry").toByteArray ());
+      connect (m_nbmStationWin.data (), &nbm::StationWindow::refresh, this, &MainWindow::nbmStationRefresh);
+      connect (m_nbmStationWin.data (), &nbm::StationWindow::hidden, this, [this] {
+          m_settings->setValue ("NBM/Station/Geometry", m_nbmStationWin->saveGeometry ());
+        });
+      connect (m_nbmStationWin.data (), &nbm::StationWindow::turnRequested, this, [this] (int az) {
+          if (!m_settings->value ("NBM/Rotor/On", false).toBool ()) return;
+          m_nbmRotator->turnTo (az);
+        });
+      connect (m_nbmStationWin.data (), &nbm::StationWindow::stopRequested, this, [this] {
+          if (m_settings->value ("NBM/Rotor/On", false).toBool ()) m_nbmRotator->stop ();
+        });
+      connect (m_nbmStationWin.data (), &nbm::StationWindow::rotorSettingsRequested, this, [this] {
+          if (auto * a = findChild<QAction *> (QStringLiteral ("nbmActRotator"))) a->trigger ();
+          nbmStationRefresh ();
+        });
+    }
+  m_nbmStationWin->show ();
+  m_nbmStationWin->raise ();
+  m_nbmStationWin->activateWindow ();
+}
+
+void MainWindow::nbmStationRefresh ()
+{
+  if (!m_nbmStationWin || !m_nbmStationWin->isVisible () || m_nbmStationWin->isMinimized ()) return;
+  bool const on = m_settings->value ("NBM/Rotor/On", false).toBool ();
+  bool const pst = m_nbmRotator->protocol () == nbm::Rotator::PstRotatorUdp;
+  auto const host = m_settings->value ("NBM/Rotor/Host", "127.0.0.1").toString ();
+  auto const port = m_settings->value ("NBM/Rotor/Port", pst ? 12040 : 4533).toString ();
+  m_nbmStationWin->setRotor (on, QStringLiteral ("%1 %2:%3").arg (pst ? QStringLiteral ("PstRotator UDP") : QStringLiteral ("rotctld"), host, port));
+  if (on)
+    {
+      // PstRotator via UDP non risponde: si mostra l'ultimo azimut mandato. rotctld si interroga ogni 2 s
+      if (pst) m_nbmStationWin->setRotorPosition (m_nbmRotator->lastAzimuth ());
+      else if (++m_nbmStationTicks % 2 == 0) m_nbmRotator->poll ();
+    }
+  int az = -1;
+  if (m_hisCall.isEmpty () || m_hisGrid.isEmpty () || !nbmGridDistAz (m_hisGrid, nullptr, &az)) az = -1;
+  m_nbmStationWin->setDx (m_hisCall, az);
+  nbmStationFeed (m_rigState);   // anche in RX, per pulire le barre
+}
+
+void MainWindow::nbmStationFeed (Transceiver::TransceiverState const& s)
+{
+  if (!m_nbmStationWin || !m_nbmStationWin->isVisible () || m_nbmStationWin->isMinimized ()) return;
+  bool const tx = s.online () && (s.ptt () || m_transmitting || m_tune);
+  m_nbmStationWin->setMeters (m_config.PWR_and_SWR (), tx, s.power (), s.swr (), s.alc ());
+}
+
 void MainWindow::nbmWhoHearsMeWindow ()
 {
   if (!m_nbmWho) return;
