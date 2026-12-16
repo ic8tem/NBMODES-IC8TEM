@@ -286,6 +286,7 @@ IC8TEM: «voce 402: serve inserire i menu per fox-hound e super-fox + super+houn
 - Fox e SuperFox: avviso prima di attivarli (modo da DXpedition, frequenze fuori dalle FT8 normali; per il SuperFox controllare la chiave OTP se prevista).
 - La posizione nel menu va decisa con la voce 400 (nuova posizione dei menu): farla dopo quella, o nello stesso elenco.
 - Prove: le cinque scelte da menu, da H e da Impostazioni, in tutte le viste; riavvio; cambio di modo e di banda; Multi Answer e Caccia W&P+ accese.
+- **FATTA il 16/12** nel ramo `claude/v402-menu-fox-hound-a76887` (`widgets/NbmDxped.hpp`, `widgets/mainwindow_dxped.cpp`, `test_nbm_dxped`). Resta: prova in aria; in vista JTDX a 1024x768 la scheda del Fox è stretta (titolo e «Consenti duplicati» tagliati, «Invia messaggio» sfiora «Testo libero»), com’era anche scegliendo Fox dalle Impostazioni.
 
 ## Voce 401 (13/12): ascolto a banda larga, pulsante «Porta RX2 su questi canali» (TCI), per mercoledì 16/12 (dopo la 1.10.0)
 

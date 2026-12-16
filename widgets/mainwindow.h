@@ -164,6 +164,7 @@ namespace nbm {namespace station {struct Context;}}   // IC8TEM-Claude (10/12, v
 namespace nbm {namespace txlock {class Shared;}}      // IC8TEM-Claude (10/12, voce 212)
 namespace nbm {class Qo100View;}   // IC8TEM-Claude (9/12, QO-100)
 namespace nbm {class MissedCqWindow;}   // IC8TEM-Claude (10/12, voce 183)
+namespace nbm {namespace dxped {enum class Choice;}}   // IC8TEM-Claude (16/12, voce 402)
 namespace Ui {
 class MainWindow;
 }
@@ -1462,6 +1463,22 @@ private:
   void nbmSuperFoxProbeRead ();
   bool nbmSuperFoxLineClicked (QString const& line);
   void nbmSuperFoxSetMode (bool superFox);
+  // IC8TEM-Claude (16/12, voce 402): una sola scelta Fox/Hound per menu, pulsante in alto e pulsante H
+  // (mainwindow_dxped.cpp, widgets/NbmDxped.hpp)
+  void nbmDxpedSetup ();
+  void nbmDxpedPlaceButtons (QWidget * header, QWidget * compactBar, QWidget * compactAfter);
+  void nbmDxpedSync ();
+  void nbmDxpedFitStack ();   // vista compatta: piu' alto il riquadro TX col Fox (mainwindow_nbmlayout.cpp)
+  void nbmDxpedRequest (nbm::dxped::Choice);
+  void nbmDxpedApply (nbm::dxped::Choice);
+  void nbmDxpedDemo ();
+  nbm::dxped::Choice nbmDxpedCurrent () const;
+  bool nbmDxpedOtherActivity () const;
+  QMenu * m_nbmDxpedMenu {nullptr};
+  QPointer<QToolButton> m_nbmDxpedHeaderBtn;
+  QPointer<QToolButton> m_nbmDxpedBarBtn;
+  int m_nbmDxpedShown {-1};       // ultima scelta mostrata: un cambio spegne Abilita TX
+  bool m_nbmDxpedNoAsk {false};   // solo prova a vista (--test-mode): senza domande di conferma
   QAction * m_nbmSuperFoxAct {nullptr};
   QString m_nbmSuperFoxHinted;            // Fox gia' segnalato nella barra di stato
   void nbmMaSetup ();

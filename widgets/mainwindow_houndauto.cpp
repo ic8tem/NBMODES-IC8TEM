@@ -110,6 +110,7 @@ void MainWindow::nbmHoundAutoSetup ()
   m_nbmHoundAutoTimer->start ();
 
   nbmSuperFoxSetup ();   // voce 117: la casella SuperFox va subito sotto l'Hound automatico
+  nbmDxpedSetup ();      // IC8TEM-Claude (16/12, voce 402): sottomenu Fox/Hound, sopra l'Hound automatico
 
   if (houndDemoAllowed ())
     QTimer::singleShot (4000, this, [this] {nbmHoundAutoDemo ();});

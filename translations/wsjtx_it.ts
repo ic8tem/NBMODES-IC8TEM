@@ -35367,4 +35367,79 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
         <translation>Si può salvare, ma nella finestra principale la riga Tx resta bordata di rosso e prima di trasmetterla compare l&apos;avviso.</translation>
     </message>
 </context>
+<context>
+    <name>MainWindow</name>
+    <message>
+        <source>DXpedition (Fox/Hound)</source>
+        <translation>DXpedition (Fox/Hound)</translation>
+    </message>
+    <message>
+        <source>Off (normal FT8)</source>
+        <translation>Spento (FT8 normale)</translation>
+    </message>
+    <message>
+        <source>Normal FT8: no Fox and no Hound</source>
+        <translation>FT8 normale: niente Fox e niente Hound</translation>
+    </message>
+    <message>
+        <source>I call a DXpedition that uses Fox mode</source>
+        <translation>Chiamo una DXpedition che usa il modo Fox</translation>
+    </message>
+    <message>
+        <source>I call a DXpedition that uses the SuperFox waveform</source>
+        <translation>Chiamo una DXpedition che usa la forma d&apos;onda SuperFox</translation>
+    </message>
+    <message>
+        <source>I am the DXpedition: I answer several Hounds at once</source>
+        <translation>Sono la DXpedition: rispondo a più Hound insieme</translation>
+    </message>
+    <message>
+        <source>I am the DXpedition and transmit the SuperFox waveform</source>
+        <translation>Sono la DXpedition e trasmetto la forma d&apos;onda SuperFox</translation>
+    </message>
+    <message>
+        <source>Only in FT8 (switches to FT8). Turns Enable Tx off.</source>
+        <translation>Solo in FT8 (passa in FT8). Spegne Abilita TX.</translation>
+    </message>
+    <message>
+        <source>Fox and Hound: what is on now; click to choose</source>
+        <translation>Fox e Hound: che cosa è acceso ora; clic per scegliere</translation>
+    </message>
+    <message>
+        <source>Fox and Hound cannot be changed while transmitting. Stop the transmission first.</source>
+        <translation>Fox e Hound non si cambiano durante la trasmissione. Ferma prima la TX.</translation>
+    </message>
+    <message>
+        <source>Enable Tx is on or a QSO is in progress.</source>
+        <translation>Abilita TX è acceso o c’è un QSO in corso.</translation>
+    </message>
+    <message>
+        <source>A QSO with %1 is in progress.</source>
+        <translation>È in corso un QSO con %1.</translation>
+    </message>
+    <message>
+        <source>Fox is the DXpedition station: you answer several Hounds at once, away from the normal FT8 frequency. Use it only if you are the DXpedition.</source>
+        <translation>Fox è la stazione DXpedition: rispondi a più Hound insieme, fuori dalla normale frequenza FT8. Usalo solo se la DXpedition sei tu.</translation>
+    </message>
+    <message>
+        <source>SuperFox is the DXpedition station with the SuperFox waveform: Hounds must use SuperHound. Use it only if you are the DXpedition, away from the normal FT8 frequency.</source>
+        <translation>SuperFox è la stazione DXpedition con la forma d&apos;onda SuperFox: gli Hound devono usare SuperHound. Usalo solo se la DXpedition sei tu, fuori dalla normale frequenza FT8.</translation>
+    </message>
+    <message>
+        <source>No verification key (OTP) is set in the settings: Hounds cannot verify your signal.</source>
+        <translation>Nelle impostazioni non c&apos;è la chiave di verifica (OTP): gli Hound non possono verificare il tuo segnale.</translation>
+    </message>
+    <message>
+        <source>Enable Tx will be turned off. Continue?</source>
+        <translation>Abilita TX verrà spento. Continuare?</translation>
+    </message>
+    <message>
+        <source>Fox and Hound off. Enable Tx is off.</source>
+        <translation>Fox e Hound spenti. Abilita TX è spento.</translation>
+    </message>
+    <message>
+        <source>%1 on. Enable Tx is off.</source>
+        <translation>%1 acceso. Abilita TX è spento.</translation>
+    </message>
+</context>
 </TS>
