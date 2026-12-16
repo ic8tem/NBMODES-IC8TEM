@@ -6700,6 +6700,8 @@ void MainWindow::nbmSyncLowerPanel ()
   bool const want = ui->lower_panel_widget->isVisibleTo (this) || !ui->lower_panel_widget->isHidden ();
   m_nbmMock->qsoWant = want;
   m_nbmMock->qsoCard->setVisible (want && !m_nbmMock->jtdxView && !m_nbmMock->g19);   // vista JTDX e compatta G19: la scheda resta nascosta (i comandi sono prestati)
+  // voci 405 e 420: nascosta dalla vista, non dal modo ne' da SWL: i comandi rimasti dentro valgono ancora (nbm::shown)
+  m_nbmMock->qsoCard->setProperty ("nbmHiddenByView", want && (m_nbmMock->jtdxView || m_nbmMock->g19));
   ui->lower_panel_widget->hide ();
   nbmFitMainArrangementSoon ();   // IC8TEM-Claude (4/12, layout banda a tutta altezza): vista SWL
 }
@@ -8646,8 +8648,11 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
       mk.jtdxBottom->show ();
 
       // la scheda dei comandi resta vuota di quello che serve: via (vista SWL: la ricorda nbmSyncLowerPanel)
-      mk.qsoWant = !mk.qsoCard->isHidden ();
+      // voce 405 (revisione): all'avvio la scheda non e' ancora stata mostrata e isHidden () e' vero anche senza SWL
+      mk.qsoWant = !ui->actionSWL_Mode->isChecked ()
+                   && !(mk.qsoCard->testAttribute (Qt::WA_WState_ExplicitShowHide) && mk.qsoCard->isHidden ());
       mk.qsoCard->hide ();
+      mk.qsoCard->setProperty ("nbmHiddenByView", mk.qsoWant);   // voci 405 e 420 (nbm::shown)
       statusBar ()->show ();
 
       // Attivita' di banda larga 49 caratteri (piu' cornice e barra di scorrimento)
@@ -8747,6 +8752,7 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
       ui->decodedTextBrowser2->setNbmWholeLines (false);
       nbmPlaceTxRows (mk.txColumn);
       mk.qsoCard->setVisible (mk.qsoWant);
+      mk.qsoCard->setProperty ("nbmHiddenByView", false);
       statusBar ()->hide ();
       if (band)
         {
@@ -9423,8 +9429,11 @@ void MainWindow::nbmApplyCompactSide (bool on)
         }
 
       // la scheda dei comandi resta vuota di quello che serve: via (vista SWL: la ricorda nbmSyncLowerPanel)
-      mk.qsoWant = !mk.qsoCard->isHidden ();
+      // voce 405 (revisione): all'avvio la scheda non e' ancora stata mostrata e isHidden () e' vero anche senza SWL
+      mk.qsoWant = !ui->actionSWL_Mode->isChecked ()
+                   && !(mk.qsoCard->testAttribute (Qt::WA_WState_ExplicitShowHide) && mk.qsoCard->isHidden ());
       mk.qsoCard->hide ();
+      mk.qsoCard->setProperty ("nbmHiddenByView", mk.qsoWant);   // voci 405 e 420 (nbm::shown)
 
       // colonna destra di circa 316 px (di piu' solo se il carattere e' grande)
       {
@@ -9571,6 +9580,7 @@ void MainWindow::nbmApplyCompactSide (bool on)
       mk.g19 = false;
       nbmPlaceTxRows (mk.txColumn);
       mk.qsoCard->setVisible (mk.qsoWant);
+      mk.qsoCard->setProperty ("nbmHiddenByView", false);
       mk.rightCol->setMinimumSize (mk.g19RightMin);
       mk.rightCol->setMaximumSize (mk.g19RightMax);
       sp->setStretchFactor (0, 0);   // voce 149: come li mette la costruzione del divisore

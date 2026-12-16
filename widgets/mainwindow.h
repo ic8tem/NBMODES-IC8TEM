@@ -240,23 +240,7 @@ class Cloudlog;
 class MMTTYIF;
 #endif
 
-// NBMODES-IC8TEM: "visibile" in senso logico. Alcuni controlli di WSJT-X stanno nella finestra
-// "Altri comandi", che puo' essere chiusa: la logica guarda se il controllo e' stato nascosto per
-// il modo in uso (setVisible(false)), non se la sua finestra e' aperta.
-namespace nbm
-{
-  inline bool shown (QWidget const * w)
-  {
-    for (auto const * p = w; p; p = p->parentWidget ())
-      {
-        if (p->testAttribute (Qt::WA_WState_ExplicitShowHide) && p->testAttribute (Qt::WA_WState_Hidden)
-            && !p->isWindow ())
-          return false;
-        if (p->isWindow ()) break;
-      }
-    return true;
-  }
-}
+#include "NbmShown.hpp"   // nbm::shown (voci 405 e 420)
 
 class MainWindow
   : public MultiGeometryWidget<3, QMainWindow>
