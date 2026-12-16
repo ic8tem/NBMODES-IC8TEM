@@ -14,10 +14,11 @@ namespace
 {
   // IC8TEM-Claude (9/12, voce 29 provata senza release vere): risposta finta come quella dell'API GitHub
   // /repos/.../releases (stesse chiavi usate dal codice), con stabili, collaudo e -dev mescolate
+  // voce 454 (16/12): nomi veri dei pacchetti, con l'architettura (come nelle release 1.9.0 e 1.10.0)
   QByteArray release (QString const& tag, bool draft, bool pre, bool withPackage = true)
   {
     QString const asset = withPackage
-      ? QString {R"({"name":"NBMODES-IC8TEM-%1.nbmpkg","url":"https://api.github.com/repos/x/y/releases/assets/%1","digest":"sha256:%1"})"}.arg (tag)
+      ? QString {R"({"name":"NBMODES-IC8TEM-%1-windows-x64-update.nbmpkg","url":"https://api.github.com/repos/x/y/releases/assets/%1","digest":"sha256:%1"})"}.arg (tag)
       : QString {R"({"name":"NBMODES-IC8TEM-%1-windows-x64-setup.exe","url":"u","digest":"d"})"}.arg (tag);
     return QString {R"({"tag_name":"v%1","draft":%2,"prerelease":%3,"assets":[%4]})"}
       .arg (tag, draft ? "true" : "false", pre ? "true" : "false", asset).toUtf8 ();
@@ -160,7 +161,7 @@ private Q_SLOTS:
     QFETCH (QString, channel);
     QFETCH (QString, current);
     QFETCH (QString, expected);
-    auto const p = pickRelease (kList, channel, current);
+    auto const p = pickRelease (kList, channel, current, "x64");
     QCOMPARE (p.version, expected);
     QCOMPARE (p.drafts, 2);
     if (!expected.isEmpty ())
@@ -173,15 +174,69 @@ private Q_SLOTS:
   void pick_edge_cases ()
   {
     // una versione gia' fallita si salta: si propone la precedente
-    QCOMPARE (pickRelease (kList, "sviluppo", "1.5.1-dev", {"1.6.0-dev3"}).version, QString {"1.6.0-dev2"});
+    QCOMPARE (pickRelease (kList, "sviluppo", "1.5.1-dev", "x64", {"1.6.0-dev3"}).version, QString {"1.6.0-dev2"});
     // ordine dell'elenco qualsiasi
     QCOMPARE (pickRelease (list ({release ("1.6.0-dev2", false, true), release ("1.6.0-dev10", false, true),
-                                  release ("1.6.0-dev9", false, true)}), "sviluppo", "1.6.0-dev1").version,
+                                  release ("1.6.0-dev9", false, true)}), "sviluppo", "1.6.0-dev1", "x64").version,
               QString {"1.6.0-dev10"});
     // risposta vuota o non valida: nessuna proposta
-    QCOMPARE (pickRelease ("[]", "sviluppo", "1.6.0-dev1").version, QString {});
-    QCOMPARE (pickRelease ("{\"message\":\"Not Found\"}", "stabile", "1.5.1").version, QString {});
-    QCOMPARE (pickRelease ("non json", "stabile", "1.5.1").version, QString {});
+    QCOMPARE (pickRelease ("[]", "sviluppo", "1.6.0-dev1", "x64").version, QString {});
+    QCOMPARE (pickRelease ("{\"message\":\"Not Found\"}", "stabile", "1.5.1", "x64").version, QString {});
+    QCOMPARE (pickRelease ("non json", "stabile", "1.5.1", "x64").version, QString {});
+  }
+
+  // IC8TEM-Claude (16/12, voce 454): il pacchetto deve essere della stessa architettura della build.
+  // Caso vero: le release 1.9.0 e 1.10.0 hanno solo NBMODES-IC8TEM-<v>-windows-x64-update.nbmpkg e
+  // l'installatore windows-x86 (stessa versione) lo avrebbe preso.
+  void package_arch_data ()
+  {
+    QTest::addColumn<QString> ("name");
+    QTest::addColumn<QString> ("arch");
+    QTest::addColumn<bool> ("accepted");
+    QString const x64 = "NBMODES-IC8TEM-1.10.0-windows-x64-update.nbmpkg";
+    QString const x86 = "NBMODES-IC8TEM-1.11.0-windows-x86-update.nbmpkg";
+    QTest::newRow ("x64 su x64") << x64 << "x64" << true;
+    QTest::newRow ("x64 su x86") << x64 << "x86" << false;
+    QTest::newRow ("x86 su x86") << x86 << "x86" << true;
+    QTest::newRow ("x86 su x64") << x86 << "x64" << false;
+    QTest::newRow ("maiuscole") << "NBMODES-IC8TEM-1.11.0-Windows-X64-update.NBMPKG" << "x64" << true;
+    QTest::newRow ("senza architettura") << "NBMODES-IC8TEM-1.11.0.nbmpkg" << "x64" << false;
+    QTest::newRow ("x86_64 non e' x86") << "NBMODES-IC8TEM-1.11.0-windows-x86_64-update.nbmpkg" << "x86" << false;
+    QTest::newRow ("impronta, non pacchetto") << x64 + ".sha256" << "x64" << false;
+    QTest::newRow ("installatore, non pacchetto") << "NBMODES-IC8TEM-1.11.0-windows-x64-setup.exe" << "x64" << false;
+    QTest::newRow ("architettura vuota (non Windows)") << x64 << "" << false;
+  }
+
+  void package_arch ()
+  {
+    QFETCH (QString, name);
+    QFETCH (QString, arch);
+    QFETCH (bool, accepted);
+    QCOMPARE (nbm::version::packageMatchesArch (name, arch), accepted);
+  }
+
+  void pick_by_arch ()
+  {
+    // release come la 1.10.0: un solo pacchetto, a 64 bit, piu' installatori e impronte
+    QByteArray const rel = R"([{"tag_name":"v1.10.0","draft":false,"prerelease":false,"assets":[
+      {"name":"NBMODES-IC8TEM-1.10.0-windows-x64-setup.exe","url":"setup64","digest":"sha256:a"},
+      {"name":"NBMODES-IC8TEM-1.10.0-windows-x64-update.nbmpkg","url":"pkg64","digest":"sha256:b"},
+      {"name":"NBMODES-IC8TEM-1.10.0-windows-x64-update.nbmpkg.sha256","url":"sha64","digest":"sha256:c"},
+      {"name":"NBMODES-IC8TEM-1.10.0-windows-x86-setup.exe","url":"setup86","digest":"sha256:d"}]}])";
+    auto const p64 = pickRelease (rel, "stabile", "1.9.0", "x64");
+    QCOMPARE (p64.version, QString {"1.10.0"});
+    QCOMPARE (p64.url, QString {"pkg64"});
+    QCOMPARE (p64.digest, QString {"sha256:b"});
+    // la 32 bit non trova un pacchetto suo: nessuna proposta (prima prendeva quello a 64 bit)
+    QCOMPARE (pickRelease (rel, "stabile", "1.9.0", "x86").version, QString {});
+    QCOMPARE (pickRelease (rel, "stabile", "1.9.0", "").version, QString {});
+    // con i due pacchetti ognuna prende il suo, in qualsiasi ordine
+    QByteArray const both = R"([{"tag_name":"v1.11.0","draft":false,"prerelease":false,"assets":[
+      {"name":"NBMODES-IC8TEM-1.11.0-windows-x86-update.nbmpkg","url":"pkg86","digest":"sha256:e"},
+      {"name":"NBMODES-IC8TEM-1.11.0-windows-x64-update.nbmpkg","url":"pkg64","digest":"sha256:f"}]}])";
+    QCOMPARE (pickRelease (both, "stabile", "1.10.0", "x86").url, QString {"pkg86"});
+    QCOMPARE (pickRelease (both, "stabile", "1.10.0", "x64").url, QString {"pkg64"});
+    QCOMPARE (pickRelease (both, "stabile", "1.10.0", "x64").digest, QString {"sha256:f"});
   }
 
   void channels_data ()

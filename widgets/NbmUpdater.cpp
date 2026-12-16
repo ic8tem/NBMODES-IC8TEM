@@ -181,14 +181,16 @@ namespace nbm
     bool const haveToken = !token ().isEmpty ();
     auto const failed = settings_->value ("NBM/Update/Failed").toStringList ();
     // voce 29: canale (stabile / collaudo / sviluppo), suffisso e ordine in version::pickRelease (provata da sola)
-    auto const pick = version::pickRelease (json, chan, current_, failed);
+    // voce 454 (16/12): solo il pacchetto della stessa architettura (un 32 bit non prende piu' il .nbmpkg a 64 bit)
+    auto const pick = version::pickRelease (json, chan, current_, version::buildArch (), failed);
     QString const bestVersion = pick.version, bestUrl = pick.url, bestDigest = pick.digest;
     int const drafts = pick.drafts;
     if (bestVersion.isEmpty ())
       {
         busy_ = false;
         LOG_INFO ("AGGIORNAMENTO: nessuna versione piu' recente di " << current_.toStdString () << " (canale "
-                  << channel ().toStdString () << (haveToken ? ", con token" : ", senza token") << ", bozze viste " << drafts << ")");
+                  << channel ().toStdString () << ", pacchetto windows-" << version::buildArch ().toStdString ()
+                  << (haveToken ? ", con token" : ", senza token") << ", bozze viste " << drafts << ")");
         setStatus (collaudo && !haveToken ? QCoreApplication::translate ("MainWindow", "Up to date among public versions; test versions need the GitHub token")
                                           : QCoreApplication::translate ("MainWindow", "Up to date (%1), checked at %2").arg (current_, QDateTime::currentDateTime ().toString ("HH:mm")));
         return;

@@ -36,6 +36,14 @@ IC8TEM: «quando hai finito questa unione, devi rileggere tutto quello che ti ho
 - **Documento tecnico sulla decodifica** (14/12): «apri nuova sessione per discussione di un documento tecnico che spieghi come sia effettuata la decodifica nei vari modi (ft8 ft4 q65 msk144 fsk441 etc)»: sessione `doc-decodifica-modi` aperta, nessun commit ancora. Decisione: «JTTY COME FST4 E QRA64 NON MI INTERESSANO DA AGGIUNGERE AL PROGRAMMA, COSì COME JS8CALL».
 - **439**: i rami del cloud toccano solo FT8, nessun file FT4.
 
+## Voce 454 (16/12, IZ7AUH): token e aggiornamenti automatici da GitHub — STUDIO il 16/12, una correzione
+
+IC8TEM: «commit iz7auh: dobbiamo fissare i token per aggiornamenti automatici, come procedere in autonomia tramite github?».
+- Studio in `docs/studio-454-aggiornamenti.md` (ramo `claude/v454-aggiornamenti-github-996766` da rel1100 907c631ee). Nessun token per gli utenti: l'aggiornatore (`widgets/NbmUpdater.cpp`, dal 30/11) legge l'API pubblica delle release, scarica il `.nbmpkg` e lo verifica con lo SHA-256 che GitHub calcola sull'allegato; le release le pubblica GitHub Actions col `GITHUB_TOKEN`.
+- Corretto: la 32 bit prendeva il pacchetto a 64 bit; ora conta l'architettura nel nome (`packageMatchesArch`, prova `test_nbm_version_compare` 66/66).
+- Da fare dopo le risposte di IC8TEM (strada A consigliata), con `mainwindow_nbmlayout.cpp` libero dopo la 402: canale solo «stabile», via il campo token (e il token dal portachiavi), controllo all'avvio e ogni 24 ore con ETag, eventuale conferma dell'operatore al posto del riavvio da solo; nel workflow a 32 bit il pacchetto `…-windows-x86-update.nbmpkg`.
+- Domande per IC8TEM: da solo o con conferma; strada A o anche B (`latest.json`); come proteggere le 1.9.0/1.10.0 a 32 bit già installate.
+
 ## Voce 453 (16/12, IK3BNO): la pillola «23 cm» non chiama la banda 1296 — FATTA il 16/12
 
 IC8TEM: «COMMIT IK3BNO - NON CHIAMA LA BANDA 1296». Foto di IK3BNO: 1.10.0, IC-9700, FT8 su 432,174, clic su «23 cm» senza effetto.

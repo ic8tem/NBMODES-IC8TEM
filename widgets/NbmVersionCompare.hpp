@@ -125,6 +125,30 @@ namespace nbm
       return channelSuffix (tag) == channelSuffix (current);
     }
 
+    // IC8TEM-Claude (16/12, voce 454, IC8TEM: «commit iz7auh: dobbiamo fissare i token per aggiornamenti automatici»):
+    // architettura di questa build, come la scrivono i nomi dei pacchetti ("x64" o "x86"; vuota fuori da Windows).
+    inline QString buildArch ()
+    {
+#if defined (_WIN64)
+      return QStringLiteral ("x64");
+#elif defined (_WIN32)
+      return QStringLiteral ("x86");
+#else
+      return {};
+#endif
+    }
+
+    // IC8TEM-Claude (16/12, voce 454): il pacchetto va bene solo se e' della stessa architettura della build.
+    // Le release 1.9.0 e 1.10.0 hanno un solo .nbmpkg, quello a 64 bit, e l'installatore a 32 bit (stessa versione,
+    // stesso codice) lo avrebbe preso: su Windows a 32 bit l'eseguibile copiato non parte piu', e lo script di
+    // applicazione non puo' accorgersene. Ora serve "-windows-x64-" o "-windows-x86-" nel nome; un nome senza
+    // architettura, o un'architettura vuota, non si accettano mai.
+    inline bool packageMatchesArch (QString const& assetName, QString const& arch)
+    {
+      if (arch.isEmpty () || !assetName.endsWith (QLatin1String {".nbmpkg"}, Qt::CaseInsensitive)) return false;
+      return assetName.contains (QStringLiteral ("-windows-%1-").arg (arch), Qt::CaseInsensitive);
+    }
+
     // IC8TEM-Claude (9/12, voce 29 provata senza release vere): la scelta della release dall'elenco
     // dell'API GitHub (/releases) tolta da Updater::onReleases, cosi' la prova le da' un JSON finto.
     struct Pick
@@ -135,8 +159,9 @@ namespace nbm
       int drafts {0};
     };
 
+    // arch: buildArch () nel programma; voce 454: solo il pacchetto di quella architettura
     inline Pick pickRelease (QByteArray const& json, QString const& channel, QString const& current,
-                             QStringList const& failed = {})
+                             QString const& arch, QStringList const& failed = {})
     {
       Pick best;
       for (auto const& v : QJsonDocument::fromJson (json).array ())
@@ -153,10 +178,11 @@ namespace nbm
           for (auto const& a : r["assets"].toArray ())
             {
               auto const asset = a.toObject ();
-              if (!asset["name"].toString ().endsWith (".nbmpkg")) continue;
+              if (!packageMatchesArch (asset["name"].toString (), arch)) continue;
               best.version = version;
               best.url = asset["url"].toString ();
               best.digest = asset["digest"].toString ();
+              break;   // il primo pacchetto giusto; prima vinceva l'ultimo .nbmpkg qualsiasi
             }
         }
       return best;
