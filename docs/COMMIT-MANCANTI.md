@@ -36,6 +36,13 @@ IC8TEM: «quando hai finito questa unione, devi rileggere tutto quello che ti ho
 - **Documento tecnico sulla decodifica** (14/12): «apri nuova sessione per discussione di un documento tecnico che spieghi come sia effettuata la decodifica nei vari modi (ft8 ft4 q65 msk144 fsk441 etc)»: sessione `doc-decodifica-modi` aperta, nessun commit ancora. Decisione: «JTTY COME FST4 E QRA64 NON MI INTERESSANO DA AGGIUNGERE AL PROGRAMMA, COSì COME JS8CALL».
 - **439**: i rami del cloud toccano solo FT8, nessun file FT4.
 
+## Voce 453 (16/12, IK3BNO): la pillola «23 cm» non chiama la banda 1296 — FATTA il 16/12
+
+IC8TEM: «COMMIT IK3BNO - NON CHIAMA LA BANDA 1296». Foto di IK3BNO: 1.10.0, IC-9700, FT8 su 432,174, clic su «23 cm» senza effetto.
+- Fatto (ramo `claude/v453-banda-1296-4839f2` da rel1100 ca8169203): righe «BANDA:» nel registro a ogni clic su una pillola; controllo a 5 s e 20 s con messaggio nella barra di stato se la radio resta sulla banda di prima (consiglio MAIN/SUB per IC-9700/9100/910); frequenza per modo con `nbm::bandpill::choose` (23 cm: FT8 1296,174, FT4 1296,170 anche per elenchi salvati); FT4 1296,170 nell'elenco di serie. Prova `test_nbm_band_pill`.
+- Causa probabile, non provata (nessun registro di IK3BNO con l'IC-9700: quello del 16/12 è col K4): nel programma la richiesta parte (1296,174 nell'elenco, gamme Hamlib dell'IC-9700 con i 23 cm, 1.10.0 e rel1100 uguali); la radio resta su 70 cm (banda 23 cm sul ricevitore SUB?) e la finestra la seguiva in silenzio.
+- Da provare da IK3BNO: FT8 su 70 cm, clic su «23 cm»; se non va, leggere la barra di stato e mandare il registro verboso (righe «BANDA:» e «CAT»); provare anche con la banda 23 cm tolta dal SUB (tasto MAIN/SUB).
+
 ## Voce 450 (16/12, IV3DXW): combinare più ricevitori — STUDIO il 16/12, niente codice
 
 IV3DXW: «Approfondirò principalmente cosa è possibile fare per combinare più ricevitori, questo mi sembra davvero molto innovativo. Tempo fa avevo provato i lavori di Iztok, S52D che trovi in rete, qualcosa ha funzionato, poi non ho seguito più». IC8TEM (16/12): «ricerca».

@@ -222,6 +222,7 @@
 #include "Network/eqsl.h"
 #include "widgets/NbmWheelGuard.hpp"   // IC8TEM-Claude (16/12, voce 446): nbm::VolumeCauseScope
 #include "widgets/NbmClockFix.hpp"
+#include "widgets/NbmBandPill.hpp"   // IC8TEM-Claude (16/12, voce 453): pillola di banda -> frequenza per modo
 #include "widgets/nbm_status_file.hpp"   // voce 134: nbmodes_status.txt per YA-ROT
 #include "Audio/ShortPeriodDecodePolicy.hpp"
 
@@ -1680,6 +1681,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
              m_operatingFrequency.requireRecovery ();
              m_first_error = false;
              m_nbmFreqFailurePending = true;     // avviso non bloccante: si puo' cambiare banda subito
+             ++m_nbmBandPillSeq;   // voce 453: c'e' gia' l'avviso del rifiuto, il controllo della pillola non si ripete
              m_nbmRecoverDispatch = false;
              handle_transceiver_failure (reason);
              // IC8TEM-Claude (10/12, voce 120): col TCI la frequenza vera dell'SDR e' nota (il collegamento resta
@@ -1930,6 +1932,24 @@ MainWindow::MainWindow(QDir const& temp_directory,
     int const end = tip.lastIndexOf (QLatin1String ("</body>"));
     ui->respondComboBox->setToolTip (end >= 0 ? tip.insert (end, extra) : tip + extra);
   }
+  // IC8TEM-Claude (16/12, voce 453, IK3BNO): solo per le prove (NBM_TEST_GUI + NBM_BAND_CLICK=pb432,pb23,...): da 10 s,
+  // ogni 25 s (il controllo della pillola finisce a 20 s), un clic sul pulsante di banda indicato; 6 s dopo ogni clic una
+  // riga «Prova banda» con la frequenza
+  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_BAND_CLICK"))
+    {
+      auto const names = qEnvironmentVariable ("NBM_BAND_CLICK").split (QLatin1Char (','), Qt::SkipEmptyParts);
+      for (int i = 0; i < names.size (); ++i)
+        QTimer::singleShot (10000 + 25000 * i, this, [this, name = names[i].trimmed ()] {
+            auto * b = findChild<QPushButton *> (name);
+            LOG_INFO ("Prova banda: clic su " << name.toStdString () << (b ? "" : " (pulsante non trovato)")
+                      << ", modo " << m_mode.toStdString () << ", da " << m_operatingFrequency.rx () << " Hz");
+            if (b) b->click ();
+            QTimer::singleShot (6000, this, [this, name] {
+                LOG_INFO ("Prova banda: dopo " << name.toStdString () << " finestra su " << m_operatingFrequency.rx ()
+                          << " Hz, banda " << operatingBand ().toStdString ());
+              });
+          });
+    }
   // solo per le prove (NBM_TEST_GUI + NBM_CQ_MENU_DEMO=<png>): a 15 s sceglie «CQ: DXCC+Dist», apre il menu e lo
   // fotografa in <png>, poi mostra il fumetto della voce e lo fotografa in <png senza .png>-fumetto.png
   if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_CQ_MENU_DEMO"))
@@ -14927,7 +14947,20 @@ bool MainWindow::requestBandButtonFrequency (Frequency lookup_frequency,
                                              Frequency fallback_frequency,
                                              double msk144_tr_period)
 {
-  if (!nominalFrequencyChangeAllowed (FrequencyRequestOrigin::User)) return false;
+  // IC8TEM-Claude (16/12, voce 453, IC8TEM: «COMMIT IK3BNO - NON CHIAMA LA BANDA 1296», foto di IK3BNO con IC-9700 su
+  // 432,174 dopo il clic su «23 cm»): ogni clic su una pillola di banda lascia una riga BANDA nel registro (cosa e' stato
+  // chiesto, da dove viene la frequenza, se la richiesta e' partita) e dopo 5 s si controlla che la radio ci sia
+  // andata (nbmBandPillCheck). La frequenza la sceglie nbm::bandpill::choose: come prima la riga preferita (o la piu'
+  // vicina) dell'elenco per il modo in uso; se manca, la frequenza di serie del modo (23 cm: FT4 1296,170, FT8 1296,174)
+  // invece della fissa del pulsante (1296,065, EME) uguale per tutti i modi.
+  QString const wantedBand = m_config.bands ()->find (lookup_frequency);
+  QString const oldBand = m_config.bands ()->find (m_operatingFrequency.rx ());
+  if (!nominalFrequencyChangeAllowed (FrequencyRequestOrigin::User))
+    {
+      LOG_INFO ("BANDA: clic su " << wantedBand.toStdString () << " in " << m_mode.toStdString ()
+                << " non eseguito: TX o Tune in corso");
+      return false;
+    }
 
   if (m_mode == "MSK144")
     {
@@ -14936,24 +14969,62 @@ bool MainWindow::requestBandButtonFrequency (Frequency lookup_frequency,
       QTimer::singleShot (250, [=] {programStart = false;});
     }
 
-  auto const row = m_config.frequencies ()->best_working_frequency (lookup_frequency);
-  if (row >= 0)
+  auto const frequencies = m_config.frequencies ();
+  QList<nbm::bandpill::Entry> rows;
+  rows.reserve (frequencies->rowCount ());
+  for (int r = 0; r < frequencies->rowCount (); ++r)
     {
-      Frequency frequency;
-      if (!workingFrequencyAt (row, frequency)) return false;
-      ui->bandComboBox->setCurrentIndex (row);
-      if (!requestBandChange (listSelectionDial (frequency), FrequencyRequestOrigin::User)) return false;
+      auto const& item = frequencies->frequency_list ()[frequencies->mapToSource (frequencies->index (r, 0)).row ()];
+      rows << nbm::bandpill::Entry {item.frequency_, item.preferred_};
+    }
+  auto const target = nbm::bandpill::choose (lookup_frequency, fallback_frequency, m_mode, rows,
+                                             [this] (quint64 f) {return m_config.bands ()->find (f);});
+  char const * const source = target.source == nbm::bandpill::Source::List ? "dall'elenco delle frequenze"
+    : target.source == nbm::bandpill::Source::ModeDefault ? "frequenza di serie del modo (manca nell'elenco)"
+    : "frequenza fissa del pulsante (nessuna per questo modo nell'elenco)";
+  LOG_INFO ("BANDA: clic su " << wantedBand.toStdString () << " in " << m_mode.toStdString () << ", da "
+            << m_operatingFrequency.rx () << " Hz: chiesti " << target.hz << " Hz, " << source
+            << (m_rigState.online () ? "" : " (radio non collegata)"));
+  if (target.source == nbm::bandpill::Source::None)
+    {
+      LOG_WARN ("BANDA: nessuna frequenza per " << wantedBand.toStdString () << " in " << m_mode.toStdString ());
+      statusBar ()->showMessage (tr ("No frequency for the %1 band in %2: add one in File › Settings › Frequencies.")
+                                 .arg (wantedBand, m_mode), 15000);
+      return false;
+    }
+
+  if (target.source == nbm::bandpill::Source::List)
+    {
+      ui->bandComboBox->setCurrentIndex (target.row);
+      if (!requestBandChange (listSelectionDial (target.hz), FrequencyRequestOrigin::User))
+        {
+          LOG_WARN ("BANDA: la richiesta di " << target.hz << " Hz non e' partita (vedi le righe sopra)");
+          return false;
+        }
     }
   else
     {
 
-      if (!requestNominalFrequencyChange (fallback_frequency, FrequencyRequestOrigin::User))
+      if (!requestNominalFrequencyChange (target.hz, FrequencyRequestOrigin::User))
         {
-
+          LOG_WARN ("BANDA: la richiesta di " << target.hz << " Hz non e' partita (vedi le righe sopra)");
           restoreOperatingBandSelection ();
           return false;
         }
       setXIT (ui->TxFreqSpinBox->value ());
+    }
+  // revisione: contatore preso dopo la richiesta; ogni richiesta di frequenza successiva (tendina, clic destro, cambio
+  // di banda automatico, «Torna a»), ogni rifiuto della radio e ogni altro clic lo fanno crescere e annullano il controllo.
+  // Col TCI no: l'SDR ha il suo avviso e la sua strada di ritorno (frequency_failure)
+  if (!wantedBand.isEmpty () && wantedBand != oldBand && !m_config.is_tci ())
+    {
+      Frequency const wanted = target.hz;
+      // a Monitor spento la frequenza fuori elenco non parte verso la radio finche' non si ascolta
+      bool const sent = target.source == nbm::bandpill::Source::List || m_monitoring || m_transmitting;
+      auto const seq = m_nbmBandPillSeq;
+      QTimer::singleShot (5000, this, [this, seq, wantedBand, oldBand, wanted, sent] {
+          nbmBandPillCheck (seq, wantedBand, oldBand, wanted, sent, 1);
+        });
     }
   return true;
 }
@@ -17032,6 +17103,7 @@ bool MainWindow::tryRequestNominalFrequencyChange (Frequency frequency,
       if (m_nbmXbandOn) nbmSetDesiredCorrection (m_nbmDopplerRx, m_nbmDopplerTx);   // B2: come prima
       return false;
     }
+  ++m_nbmBandPillSeq;   // IC8TEM-Claude (16/12, voce 453): una richiesta nuova annulla il controllo della pillola di prima
 
   genCQMsg ();
   return true;

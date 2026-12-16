@@ -1704,3 +1704,9 @@ target_include_directories (test_nbm_audio_device_combo PRIVATE ${CMAKE_SOURCE_D
 target_link_libraries (test_nbm_audio_device_combo Qt5::Widgets Qt5::Test)
 add_test (NAME test_nbm_audio_device_combo COMMAND test_nbm_audio_device_combo)
 set_tests_properties (test_nbm_audio_device_combo PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+# IC8TEM-Claude (16/12, voce 453, IC8TEM: «NON CHIAMA LA BANDA 1296», IK3BNO): pillola di banda -> frequenza per modo
+add_executable (test_nbm_band_pill test_nbm_band_pill.cpp)
+target_include_directories (test_nbm_band_pill PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_band_pill Qt5::Core Qt5::Test)
+add_test (NAME test_nbm_band_pill COMMAND test_nbm_band_pill)
+set_tests_properties (test_nbm_band_pill PROPERTIES TIMEOUT 30)
