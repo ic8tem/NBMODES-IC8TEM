@@ -58,5 +58,35 @@ namespace nbm
     std::complex<double> out_ {1.0, 0.0}, outStep_;
     long outCount_ {0};
   };
+
+  // IC8TEM-Claude (16/12, voce 380, punto 4, IC8TEM: «per trattare il discorso di tci a 96khz»): decimazione comune
+  // dell'I/Q per 2^k prima dei canali larghi. Ogni canale fa da se' NCO (a fsIn) e primo stadio (lungo 8*M+1): con
+  // «Riempi» (11-15 canali) a 192 kHz e' tutto lavoro ripetuto. Qui una volta sola, con filtri a mezza banda (meta' dei
+  // coefficienti sono zero): a 192 kHz si risparmia un quarto del tempo con 12 canali, un quinto con 4
+  // (test_nbm_wide_modes). La banda utile dopo k passi e' +-usableHalf(fsIn, k) attorno al centro (lo stesso
+  // dell'SDR, niente spostamento): i canali fuori non possono passare di qui (lo decide SdrAudioInput). Idea di
+  // JTSkimmer (VE3NEA), riscritta qui.
+  class IqDecimator
+  {
+  public:
+    static constexpr int Taps = 47;            // per passo; transizione ~5,5*fs/47 (finestra di Blackman)
+    explicit IqDecimator (int stages);
+    int stages () const {return int (stages_.size ());}
+    // banda utile (Hz, attorno al centro) dopo k passi da fsIn: piatta e senza ripiegamenti oltre -70 dB
+    static double usableHalf (double fsIn, int k);
+    // n campioni a fsIn -> campioni a fsIn/2^k, in out (sostituito). Lo stato resta fra un blocco e l'altro
+    void process (std::complex<float> const * x, int n, std::vector<std::complex<float>>& out);
+  private:
+    struct Stage
+    {
+      std::vector<std::complex<float>> d;      // linea di ritardo doppia (lettura contigua)
+      int pos {0};
+      bool odd {false};
+      std::vector<std::complex<float>> out;
+    };
+    std::vector<float> g_;                     // coefficienti dispari dal centro (1, 3, 5...), il centro vale hc_
+    float hc_ {0.5f};
+    std::vector<Stage> stages_;
+  };
 }
 #endif
