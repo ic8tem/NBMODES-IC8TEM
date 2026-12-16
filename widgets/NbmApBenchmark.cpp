@@ -348,6 +348,7 @@ namespace nbm
         tick_->stop ();
       }
     refreshWindow ();
+    Q_EMIT settingsChanged ();
   }
 
   void ApFilterService::setHoldBelow (int db)
@@ -357,6 +358,7 @@ namespace nbm
     if (settings_) settings_->setValue (QStringLiteral ("NBM/ApFilter/HoldBelowSnr"), db);
     LOG_INFO ("AP-filtro: si trattengono solo le a priori sotto " << db << " dB");
     refreshWindow ();
+    Q_EMIT settingsChanged ();
   }
 
   void ApFilterService::emitReleased (QList<ApEntry> const& list, QString const& mark, QString const& why)

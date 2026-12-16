@@ -697,7 +697,9 @@ struct MainWindow::NbmMockup
   QPointer<QLabel> compactFreq;
   QPointer<QLabel> compactClock;
   QPointer<QLabel> compactPeriod;
-  QPointer<QPushButton> compactFilter;      // IC8TEM-Claude (8/12): «Filtri» nella fascia della vista compatta
+  QPointer<QVBoxLayout> listenCardSlot;     // voce 410: blocco di ascolto nella scheda «Opzioni ascolto»
+  QPointer<QWidget> listenRow;              // voce 410: e sopra Abilita TX (MSHV, o colonna in finestra separata)
+  QPointer<QWidget> listenG19;              // voce 410: e nella vista compatta
   QPointer<QLabel> compactAudio;
   QPointer<QLabel> compactCat;
   QPointer<QLabel> compactInst;            // nome dell'istanza nel suo colore
@@ -2960,6 +2962,14 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     auto * bottomV = new QVBoxLayout {bottomW};
     bottomV->setContentsMargins (0, 0, 0, 0);
     bottomV->setSpacing (10);
+    {
+      auto * row = new QWidget {bottomW};   // voce 410: blocco di ascolto, si vede solo quando la scheda a destra manca
+      auto * rl = new QVBoxLayout {row};
+      rl->setContentsMargins (0, 0, 0, 0);
+      row->hide ();
+      bottomV->addWidget (row);
+      mk.listenRow = row;
+    }
     bottomV->addLayout (big);
     auto * bottomScroll = new NbmHScroll {"nbmQsoBottomScroll", qso};
     bottomScroll->setContent (bottomW);
@@ -3132,15 +3142,21 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       gear->setObjectName ("nbmHuntGear");
     }
 
-    // riga 3: CQ/73 e BP (dal riquadro della banda: la tendina della banda e «S» non servono,
-    // le bande sono nella fascia in alto), Menu'
-    for (QWidget * w : std::initializer_list<QWidget *> {ui->cbCQonly, ui->cbBypass})
-      {
-        detach (w);
-        w->setParent (more);
-        row3->addWidget (w);
-      }
-    ui->cbBypass->hide ();   // voce 399: al suo posto il pulsante «Bypass» nella testata; la casella resta lo stato
+    // riga 3: Menu' (dal riquadro della banda: la tendina della banda e «S» non servono, le bande sono nella fascia in alto).
+    // IC8TEM-Claude (16/12, voce 410): CQ/73 e BP si vedono nel blocco di ascolto; le caselle restano lo stato, in un
+    // contenitore nascosto dalla disposizione: per nbm::shown contano solo il modo (setVisible di WSJT-X), come prima
+    {
+      auto * state = new QWidget {more};
+      state->setProperty ("nbmHiddenByView", true);
+      state->hide ();
+      auto * sl = new QHBoxLayout {state};
+      for (QWidget * w : std::initializer_list<QWidget *> {ui->cbCQonly, ui->cbBypass})
+        {
+          detach (w);
+          w->setParent (state);
+          sl->addWidget (w);
+        }
+    }
     if (auto * band = ui->band_controls_widget)
       {
         detach (band);
@@ -3547,13 +3563,10 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     decodeHead->addWidget (decodeTitle);
     decodeHead->addStretch (1);
     l->addLayout (decodeHead);
-    QCheckBox * nbBox {nullptr};
-    QCheckBox * driftBox {nullptr};
     auto * dup = new QWidget {c};
     auto * dl = new QVBoxLayout {dup};
     dl->setContentsMargins (0, 0, 0, 0);
     dl->setSpacing (8);
-    QCheckBox * apBox {nullptr};
     {
       // D4: noise blanker NB2 "con e senza" (FT8): un passaggio in piu' sull'audio senza impulsi
       auto * nb = new QCheckBox {tr ("Noise blanker NB2 (with and without)"), c};
@@ -3570,7 +3583,6 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           nbmWriteDriftConfig ();
         });
       dl->addWidget (nb);
-      nbBox = nb;
     }
     {
       // D2: recupero del drift (MadModem), dal 144 MHz in su, solo FT8
@@ -3614,7 +3626,6 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       driftRow->addWidget (driftMax);
       driftRow->addStretch (1);
       dl->addLayout (driftRow);
-      driftBox = drift;
     }
     {
       // D4: AP storico = decodifica "hint" di JTDX con i nominativi gia' sentiti (ft8md)
@@ -3629,7 +3640,6 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           LOG_INFO ("AP storico: " << (on ? "acceso" : "spento"));
         });
       dl->addWidget (ap);
-      apBox = ap;
     }
     auto * row = new QHBoxLayout;
     row->addWidget (new QLabel {tr ("Depth"), c}, 1);
@@ -3652,7 +3662,6 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     {
       // G4 popup 13: casella «Filtri» sulla finestra principale + finestra dei filtri
       nbmLoadFilter ();
-      auto * frow = new QHBoxLayout;
       auto * fbox = new QCheckBox {tr ("Filters on"), c};   // 10/12 IK0NHT: la scheda ora si chiama Filtri
       fbox->setObjectName (QStringLiteral ("nbmFiltersOnBox"));   // voce 99: anche nel menu (Strumenti)
       m_nbmFilterBox = fbox;   // #2: per spegnerlo dal tabellone Activity
@@ -3661,37 +3670,21 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       connect (fbox, &QCheckBox::toggled, this, [this] (bool on) {
           m_settings->setValue ("NBM/Filter/On", on);
           m_nbmFilter.enabled = on;
-          // voce 399: il «Filtri» della fascia si spegne insieme, non al giro dopo
-          if (auto * fb = findChild<QPushButton *> (QStringLiteral ("nbmCompactFilter"))) fb->setChecked (on);
           LOG_INFO ("Filtri decodifiche: " << (on ? "accesi" : "spenti") << " (continenti " << (QStringList {m_nbmFilter.continents.begin (), m_nbmFilter.continents.end ()}).join (' ').toStdString () << ", solo nuovi " << (m_nbmFilter.onlyNew ? "si'" : "no") << ", solo LoTW " << (m_nbmHideNonLotw && m_nbmHideNonLotw->isChecked () ? "si'" : "no") << ")");
         });
       // voce 399: Bypass mai acceso insieme a «Filtri» o a CQ/73, in qualunque vista o menu li si tocchi
       nbm::bypass::exclusive (ui->cbBypass, {fbox, ui->cbCQonly});
-      auto * fbtn = new QPushButton {tr ("Filters…"), c};
-      fbtn->setToolTip (tr ("Hide, ignore or highlight stations by continent, worked status and lists"));
-      connect (fbtn, &QPushButton::clicked, this, [this] {nbmFilterDialog ();});
-      frow->addWidget (fbox, 1);
-      frow->addWidget (fbtn);
-      l->addLayout (frow);
-      if (m_nbmHideNonLotw)
-        {
-          // filtro «solo stazioni LoTW» a portata di mano (era solo nel menu Vista)
-          auto * lotw = new QCheckBox {tr ("Only LoTW stations"), c};
-          lotw->setToolTip (m_nbmHideNonLotw->toolTip ());
-          lotw->setChecked (m_nbmHideNonLotw->isChecked ());
-          connect (lotw, &QCheckBox::toggled, m_nbmHideNonLotw, &QAction::setChecked);
-          connect (m_nbmHideNonLotw, &QAction::toggled, lotw, [lotw] (bool on) {QSignalBlocker b {lotw}; lotw->setChecked (on);});
-          l->addWidget (lotw);
-        }
+      // IC8TEM-Claude (16/12, voce 410, bozzetto approvato): in vista c'e' il blocco di ascolto; «Filtri accesi» e
+      // «gia' lavorato per gruppi» restano caselle, nascoste, perche' tengono l'impostazione
+      dl->addWidget (fbox);
+      {
+        auto * slot = new QVBoxLayout;
+        l->addLayout (slot);
+        mk.listenCardSlot = slot;
+      }
       {
         // «Nascondi gia' lavorati» a portata di mano (30/11): stessa voce dei Filtri (gia' lavorati sulla banda)
-        auto * b4 = new QCheckBox {tr ("Hide worked before"), c};
-        b4->setToolTip (tr ("Hides stations already worked on this band (same option as in the Filters window)."));
-        b4->setChecked (ui->actionHideB4->isChecked ());
-        connect (b4, &QCheckBox::toggled, this, [this] (bool on) {if (ui->actionHideB4->isChecked () != on) ui->actionHideB4->trigger ();});
-        connect (ui->actionHideB4, &QAction::toggled, b4, [b4] (bool on) {QSignalBlocker b {b4}; b4->setChecked (on);});
         connect (ui->actionHideB4, &QAction::toggled, this, [this] (bool on) {m_settings->setValue ("NBM/HideWorked", on);});
-        l->addWidget (b4);
         // 1.1.0 (2/12 08:39): «gia' lavorato» per gruppi di bande: HF 1,8-28 MHz e VHF-up da 50 MHz in su
         auto * grp = new QCheckBox {tr ("Worked = whole band group (HF / VHF-up)"), c};
         grp->setObjectName (QStringLiteral ("nbmWorkedByGroupBox"));   // la ritrovano il menu di Filtri e la finestra Filtri
@@ -3706,7 +3699,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
             m_settings->setValue ("NBM/WorkedByGroup", on);
             LOG_INFO ("Gia' lavorati per gruppi di bande (HF / VHF-up): " << (on ? "acceso" : "spento"));
           });
-        l->addWidget (grp);
+        dl->addWidget (grp);
       }
       {
         // finestra «Locatori e DXCC» (bozzetto Locatori approvato il 30/11)
@@ -3728,7 +3721,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       }
       auto * act = new QAction {tr ("Filters: DXCC, grids, continents…"), this};
       act->setObjectName (QStringLiteral ("nbmActFilters"));   // IC8TEM-Claude (5/12, menu ad albero)
-      connect (act, &QAction::triggered, this, [this] {nbmFilterDialog ();});
+      connect (act, &QAction::triggered, this, [this] {nbmFilterDialog (); nbmListenRefresh ();});
       ui->menuTools->addAction (act);
       if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_FILTER_DEMO"))
         QTimer::singleShot (5000, this, [this] {nbmFilterDialog ();});
@@ -3760,151 +3753,6 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
                       }
               });
         }
-    }
-    {
-      // G4 popup 12: opzioni di decodifica a tendina, dalla piu' leggera alla piu' pesante,
-      // con il carico CPU di ognuna (bozzetto Popup approvato il 29/11)
-      auto * btn = new QToolButton {c};
-      // 11/12 IC8TEM: niente «▾» nel testo, la freccia la mette gia' Qt (InstantPopup): prima se ne vedevano due
-      btn->setText (tr ("Decoders"));
-      btn->setToolTip (tr ("Decoders in use and their CPU load; choose which ones to run"));
-      btn->setPopupMode (QToolButton::InstantPopup);
-      btn->setToolButtonStyle (Qt::ToolButtonTextOnly);
-      auto * menu = new QMenu {btn};
-      btn->setMenu (menu);
-      decodeHead->addWidget (btn);
-      auto addRow = [menu] (QString const& name, QString const& note, int load, bool checkable,
-                            std::function<bool ()> state, std::function<void ()> toggle,
-                            QString const& off = {}) {
-          auto * w = new QWidget {menu};
-          auto * h = new QHBoxLayout {w};
-          h->setContentsMargins (10, 3, 10, 3);
-          auto * box = new QLabel {w};
-          box->setFixedWidth (18);
-          auto * v = new QVBoxLayout;
-          v->setSpacing (0);
-          auto * n = new QLabel {name, w};
-          n->setStyleSheet ("font-weight: 600;");
-          auto * d = new QLabel {note, w};
-          d->setObjectName ("nbmMuted");
-          {
-            QFont f = d->font ();
-            f.setPointSizeF (f.pointSizeF () * 0.85);
-            d->setFont (f);
-          }
-          v->addWidget (n);
-          v->addWidget (d);
-          auto * bar = new QLabel {QString (load, QChar (0x25AE)) + QString (4 - load, QChar (0x25AF)), w};
-          bar->setToolTip (QObject::tr ("CPU load"));
-          h->addWidget (box);
-          h->addLayout (v, 1);
-          h->addSpacing (16);
-          h->addWidget (bar);
-          auto * act = new QWidgetAction {menu};
-          act->setDefaultWidget (w);
-          menu->addAction (act);
-          auto refresh = [box, state, checkable] {box->setText (state () ? QString {QChar (0x2713)} : (checkable ? QString {QChar (0x2610)} : QString {}));};
-          refresh ();
-          QObject::connect (menu, &QMenu::aboutToShow, w, refresh);
-          if (!off.isEmpty ())
-            {
-              w->setEnabled (false);
-              w->setToolTip (off);
-              if (checkable) w->setStyleSheet ("QLabel {color: #9aa0a6;}");
-            }
-          else if (toggle)
-            QObject::connect (act, &QAction::triggered, w, [toggle, refresh] {toggle (); refresh ();});
-        };
-      auto * head = new QLabel {tr ("Depth (only one)"), menu};
-      head->setContentsMargins (10, 4, 10, 2);
-      head->setObjectName ("nbmMuted");
-      auto * ha = new QWidgetAction {menu};
-      ha->setDefaultWidget (head);
-      menu->addAction (ha);
-      auto depthRow = [&addRow] (QString const& name, QString const& note, int load, QAction * a) {
-          addRow (name, note, load, true, [a] {return a->isChecked ();}, [a] {if (!a->isChecked ()) a->trigger ();});
-        };
-      depthRow ("Fast", tr ("quick decode"), 1, ui->actionQuickDecode);
-      depthRow ("Normal", {}, 1, ui->actionMediumDecode);
-      depthRow ("Deep", tr ("more passes and AP"), 2, ui->actionDeepestDecode);
-      menu->addSeparator ();
-      auto boxRow = [&addRow] (QString const& name, QString const& note, int load, QCheckBox * b) {
-          addRow (name, note, load, true, [b] {return b->isChecked ();}, [b] {b->toggle ();});
-        };
-      auto * rf = ui->actionReduce_false_decodes;
-      addRow (tr ("False decode filter"), tr ("JTDX rules: discarded ones marked in ALL.TXT"), 1, true,
-              [rf] {return rf->isChecked ();}, [rf] {rf->trigger ();});
-      boxRow (tr ("AP history"), tr ("callsigns heard recently"), 2, apBox);
-      QString const later {tr ("coming in the next versions")};
-      // D4: il decoder SD (ft8s/ft8sd di JTDX, lo stesso che MSHV ha portato in C++) e' gia' nel decoder
-      // multithread ft8var: gira da solo nel QSO col DX (messaggio atteso), come superldpc e' sempre acceso
-      addRow (tr ("SD decoder (MSHV)"), tr ("FT8, in the QSO with the DX · always on"), 2, false,
-              [] {return true;}, {}, tr ("always on"));
-      addRow (tr ("superldpc + OSD (Decodium)"), tr ("FT8/FT4/FT2, OSD order 0–3 · always on"), 3, false,
-              [] {return true;}, {}, tr ("always on"));
-      // IC8TEM-Claude (12/12, voce 391, IC8TEM: «con nuovi parametri ldpc voglio un sistema alternativo ai due
-      // motori attuali»): terzo motore, spento di serie. Riprova solo cio' che originale e superldpc non hanno
-      // decodificato (nessuna riga di oggi si perde); le sue righe escono con «?», in grigio.
-      addRow (tr ("Sensitive engine (experimental)"), tr ("FT8 multithread/FT4 · retries what the others missed, lines with «?»"), 3, true,
-              [this] {return m_settings->value ("NBM/SensitiveEngine", false).toBool ();},
-              [this] {
-                  bool const on = !m_settings->value ("NBM/SensitiveEngine", false).toBool ();
-                  m_settings->setValue ("NBM/SensitiveEngine", on);
-                  // IC8TEM-Claude (12/12, registro di IU1DOF): accendendolo si riparte da livello 0, se no con il livello
-                  // gia' alto (periodi lenti di prima) restava sospeso senza mai provare; se poi il PC sfora di nuovo
-                  // il regolatore lo sospende ancora, e lo dice. Spegnendolo niente azzeramento (il carico puo' solo
-                  // calare, e tornare a cicli e sensibilita' pieni appesantirebbe un PC gia' al limite) e niente
-                  // cancelPendingFt8Decode: nbm_sens.cfg si rilegge quando la decodifica parte, una finale rinviata
-                  // usa gia' il valore nuovo e cancellarla perderebbe le righe del periodo (revisione del 12/12)
-                  // Revisione (12/12): solo dove il motore c'e' (in Q65 o FT8 a un thread l'azzeramento riportava la
-                  // profondita' piena senza motivo); le decodifiche gia' partite (con nbm_sens.cfg=0 e i parametri
-                  // ridotti) non si misurano col livello azzerato, se no lo sospendevano prima che girasse
-                  if (on && nbmSensWanted ())
-                    {
-                      m_nbmLoad.reset ();
-                      m_nbmLoadResetAtMs = QDateTime::currentMSecsSinceEpoch ();
-                    }
-                  nbmWriteDriftConfig ();
-                  LOG_INFO ("Menu Decodifica: motore sensibile " << (on ? "acceso" : "spento"));
-                });
-      boxRow (tr ("Double noise blanker"), tr ("decode with and without NB, then merge"), 3, nbBox);
-      boxRow (tr ("Drift recovery (MadModem)"), {}, 3, driftBox);
-      // IC8TEM-Claude (5/12, D2 drift ampio): la riga riporta il drift massimo scelto, aggiornata a ogni apertura
-      if (auto * wa = qobject_cast<QWidgetAction *> (menu->actions ().value (menu->actions ().size () - 1)))
-        if (auto * note = wa->defaultWidget ()->findChild<QLabel *> ("nbmMuted"))
-          {
-            auto noteText = [this, note] {
-                note->setText (tr ("from 144 MHz up · max ±%1 Hz/s · quadratic dechirp").arg (nbmDriftMax ()));
-              };
-            noteText ();
-            QObject::connect (menu, &QMenu::aboutToShow, note, noteText);
-          }
-      addRow (tr ("Multiple FTOL Q65"), tr ("narrow windows: 4 (1–8)"), 4, true, [] {return false;}, {}, later);
-      // G4 popup 7: doppio ascolto SDR + radio sulla stessa frequenza (S, R, S+R)
-      addRow (tr ("Dual listening SDR + radio"), tr ("doubles the load"), 4, true,
-              [this] {return m_settings->value ("NBM/Sdr/SameFreq", false).toBool ();},
-              [this] {
-                  bool const on = !m_settings->value ("NBM/Sdr/SameFreq", false).toBool ();
-                  auto const backend = m_settings->value ("NBM/Sdr/Backend", "file").toString ();
-                  if (on && backend == "file" && m_settings->value ("NBM/Sdr/Device").toString ().isEmpty ())
-                    {
-                      QTimer::singleShot (0, this, [this] {nbmSdrDialog ();});   // prima si sceglie l'SDR
-                      return;
-                    }
-                  m_settings->setValue ("NBM/Sdr/SameFreq", on);
-                  LOG_INFO ("Menu Decodifica: doppio ascolto SDR + radio " << (on ? "acceso" : "spento"));
-                  nbmApplySdrConfig (true);
-                });
-      menu->addSeparator ();
-      auto * foot = new QLabel {tr ("✓ on · ☐ off · ▮ CPU load: lightest at the top, heaviest at the bottom"), menu};
-      foot->setContentsMargins (10, 2, 10, 4);
-      foot->setObjectName ("nbmMuted");
-      foot->setStyleSheet ("font-size: 9pt;");
-      auto * fa = new QWidgetAction {menu};
-      fa->setDefaultWidget (foot);
-      menu->addAction (fa);
-      if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_DECODE_MENU_DEMO"))
-        QTimer::singleShot (5000, btn, [btn] {btn->showMenu ();});
     }
     makeCardCollapsible (l, decodeTitle, m_settings, "decode");
     asideLayout->addWidget (c);    mk.normalAside << c;
@@ -6883,6 +6731,7 @@ void MainWindow::nbmEnsurePingDisplay ()
         connect (m_nbmPing.data (), &nbm::PingDisplay::fskEngineNChanged, fskN, [this, fskN] (bool v) {
             m_settings->setValue ("NBM/Fsk441MotoreN", v);
             fskN->setEnabled (v);
+            nbmListenRefresh ();   // voce 410
           });
         // l'audio del periodo arriva (periodStart) dal collegamento di periodCompleted piu' sotto, dopo il controllo dei
         // periodi esclusi (voce 97) e subito prima di decodePeriod; righe e fine di MSHV arrivano in coda, dopo
@@ -6908,6 +6757,7 @@ void MainWindow::nbmEnsurePingDisplay ()
             m_settings->setValue ("NBM/Fsk441ScartoImpulsi", v);
             nbm::MshvEngine::setFskImpulseReject (v);
             fskN->setImpulseReject (v);
+            nbmListenRefresh ();
           });
         connect (fskN, &nbm::Fsk441NRunner::decoded, this,
                  [this] (QString const& utc, double t, int ms, int db, int df, QString const& msg) {
@@ -6942,6 +6792,7 @@ void MainWindow::nbmEnsurePingDisplay ()
           else m_nbmMshv->setMode (mode);
           nbmSyncMsPills ();
           nbmCqTxSyncEnabled ();   // voce 405: «Tx CQ» in grigio nei modi di MSHV
+          nbmListenRefresh ();     // voce 410: cosa ha effetto nel modo
           LOG_INFO ("Display MS: modo di ricezione " << mode << (m_nbmMsk144Dual && mode == "MSK144" ? " (doppia passata WSJT-X+MSHV)" : ""));
           nbmFsk441TrModeChanged (mode);   // IC8TEM-Claude (10/12, voce 110): periodo T/R di FSK441
           nbmFsk441MsWindow ();   // IC8TEM-Claude (11/12, voce 178, proposta 15): finestra DF di FSK441 nel waterfall
@@ -7057,6 +6908,7 @@ void MainWindow::nbmEnsurePingDisplay ()
           m_settings->setValue ("NBM/MsNb", nb);
           nbm_mscleaner_reset ();
           LOG_INFO ("Display MS: ZAP portanti " << (zap ? "acceso" : "spento") << ", NB2 " << (nb ? "acceso" : "spento"));
+          nbmListenRefresh ();
         });
       auto const g = m_settings->value ("NBM/PingDisplayGeometry").toByteArray ();
       if (!g.isEmpty ()) m_nbmPing->restoreGeometry (g);
@@ -7328,6 +7180,7 @@ void MainWindow::nbmSetAsideWindow (bool on)
     }
   mk.asideDetached = on;
   LOG_INFO ("Colonna Stato/Code/Decodifica: " << (on ? "in una finestra separata" : "di nuovo nella finestra principale"));
+  nbmListenRefresh ();             // voce 410: con la colonna fuori il blocco e' anche sopra Abilita TX
   nbmFitMainArrangementSoon ();   // la parte principale ha cambiato larghezza
 }
 
@@ -7533,39 +7386,8 @@ void MainWindow::nbmBuildCompact ()
   mk.compactPeriod->setCursor (Qt::PointingHandCursor);
   mk.compactPeriod->installEventFilter (this);
   l->addWidget (nbmMakeRxPeriodCombo (bar));   // IC8TEM-Claude (9/12, voce 97): RX in un solo periodo, accanto a «TX 1st/odd»
-  // IC8TEM-Claude (8/12, bozzetto approvato, IC8TEM: «il bottone filtri ... affianco al bottone 00/30 15/45 nella fascia
-  // in alto», «no il contrario», «accompagna con un fumetto»): clic = filtri accesi/spenti (verde = accesi, come la
-  // casella «Filtri» della vista normale), tasto destro = finestra dei filtri
+  // IC8TEM-Claude (16/12, voce 410): il «Filtri» della fascia e' passato nel blocco di ascolto (NbmListenBlock)
   {
-    auto * fb = new QPushButton {tr ("Filters"), bar};
-    fb->setObjectName ("nbmCompactFilter");
-    fb->setCheckable (true);
-    fb->setChecked (m_nbmFilter.enabled);
-    fb->setCursor (Qt::PointingHandCursor);
-    fb->setToolTip (tr ("Click: turn the filters on or off · Right click: LoTW only, hide worked before, band groups, only new, and the filters window"));
-    fb->setStyleSheet (QStringLiteral ("QPushButton#nbmCompactFilter {font-weight: 700; padding: 4px 10px;}"
-                                       "QPushButton#nbmCompactFilter:checked {background: #1f7a2e; color: #e9ffe9; border: 1px solid #2fa443;}"));
-    fb->setContextMenuPolicy (Qt::CustomContextMenu);
-    connect (fb, &QPushButton::clicked, this, [this] (bool on) {
-        if (m_nbmFilterBox) m_nbmFilterBox->setChecked (on);   // stessa strada della casella (registro, impostazioni)
-        else
-          {
-            m_settings->setValue ("NBM/Filter/On", on);
-            m_nbmFilter.enabled = on;
-            LOG_INFO ("Filtri decodifiche: " << (on ? "accesi" : "spenti") << " (continenti " << (QStringList {m_nbmFilter.continents.begin (), m_nbmFilter.continents.end ()}).join (' ').toStdString () << ", solo nuovi " << (m_nbmFilter.onlyNew ? "si'" : "no") << ", solo LoTW " << (m_nbmHideNonLotw && m_nbmHideNonLotw->isChecked () ? "si'" : "no") << ")");
-          }
-      });
-    // IC8TEM-Claude (9/12, IC8TEM, urgenza massima: «queste altre opzioni esterne al bottone filtri le metti nel pulsante
-    // "filtri" quando visualizzo la vista compatta, così io posso controllare»): col tasto destro le opzioni generali che
-    // nella vista normale stanno sotto la casella Filtri, piu' «solo nuovi» (che da solo puo' nascondere quasi tutto)
-    connect (fb, &QWidget::customContextMenuRequested, this, [this, fb] (QPoint const& pos) {
-        QMenu menu {this};
-        menu.addAction (tr ("Filters window…"), this, [this] {nbmFilterDialog ();});
-        menu.addSeparator ();
-        nbmAddGeneralFilterActions (&menu);
-        menu.exec (fb->mapToGlobal (pos));
-      });
-    l->addWidget (fb);
     // IC8TEM-Claude (8/12, voce 60, IC8TEM: «il livello lo sposti affianco a filtri e riformuli compattando»):
     // barretta del livello audio (colore dello stato: verde giusto, arancio e rosso troppo basso/alto) e i dB in piccolo
     {
@@ -7584,7 +7406,6 @@ void MainWindow::nbmBuildCompact ()
       l->addWidget (db);
       mk.compactLevelDb = db;
     }
-    mk.compactFilter = fb;
     // IC8TEM-Claude (9/12, voce 99): Wait and Pounce anche nella fascia (vista compatta G19 e MSHV)
     mk.compactWp = nbmWaitPounceButton (bar, QStringLiteral ("nbmCompactWp"));
     l->addWidget (mk.compactWp);
@@ -8021,6 +7842,7 @@ void MainWindow::nbmApplyMshvLayout (bool on)
 // (NBMODES non ha quel filtro). Uscendo ogni widget prestato torna nel suo layout, alla sua posizione, con le sue misure.
 void MainWindow::nbmApplyJtdxLayout (bool on)
 {
+  QTimer::singleShot (0, this, &MainWindow::nbmListenRefresh);   // voce 410
   QTimer::singleShot (0, this, &MainWindow::nbmProfRefresh);   // IC8TEM-Claude (12/12): tendina dei profili nelle viste piccole
   if (!m_nbmMock || !m_nbmMock->compactBar || !m_nbmMock->rightLayout || !m_nbmMock->qsoCard) return;
   auto& mk = *m_nbmMock;
@@ -8276,6 +8098,7 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
                   }
               }
             LOG_INFO ("Vista JTDX: CL (riduzione dei candidati FT8) " << (val == 0 ? std::string {"automatico"} : std::to_string (val) + "%"));
+            nbmListenRefresh ();
           });
         mk.jtdxSyncs << [cl = QPointer<QSpinBox> {cl}, fromSetting] {
             if (cl && !cl->hasFocus () && cl->value () != fromSetting ()) {QSignalBlocker k {cl}; cl->setValue (fromSetting ());}
@@ -8411,16 +8234,7 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
       putB (ui->stopTxButton, 0, 1);
       putB (ui->logQSOButton, 1, 0);
       putB (ui->EraseButton, 1, 1);
-      putB (mk.compactFilter.data (), 2, 1);   // AGCc | Filtri
-      putB (ui->DecodeButton, 3, 0);           // Decodifica | Pulisci DX
-      if (m_nbmAgcc)
-        {
-          auto * agc = pushB (tr ("AGCc"), m_nbmAgcc->toolTip (), gridW);
-          agc->setObjectName ("nbmJtdxAgcc");
-          mirror (agc, [this] {return m_nbmAgcc && m_nbmAgcc->isChecked ();},
-                  [this] (bool v) {if (m_nbmAgcc) m_nbmAgcc->setChecked (v);});
-          bg->addWidget (agc, 2, 0);
-        }
+      putB (ui->DecodeButton, 2, 0);           // Decodifica | Pulisci DX
       {
         auto * clr = pushB (tr ("Clear DX"), tr ("Empty DX callsign and grid and the reports: the QSO starts over"), gridW);
         clr->setObjectName ("nbmJtdxClearDx");
@@ -8428,41 +8242,35 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
             LOG_INFO ("Vista JTDX: Pulisci DX");
             clearDX ();
           });
-        bg->addWidget (clr, 3, 1);
+        bg->addWidget (clr, 2, 1);
       }
       // voce 162: Accorda | Monitor dalla colonna destra
-      putB (mk.tuneW.data (), 4, 0);
-      putB (ui->monitorButton, 4, 1);
-      // Bypass (scavalca i filtri, la casella BP), 1 QSO (TX spento dopo il 73, Impostazioni), Risp. B4 (rispondi
-      // anche ai gia' lavorati = contrario di «Ignora i gia' lavorati in banda», menu)
+      putB (mk.tuneW.data (), 3, 0);
+      putB (ui->monitorButton, 3, 1);
+      // 1 QSO (TX spento dopo il 73, Impostazioni), Risp. B4 (rispondi anche ai gia' lavorati = contrario di «Ignora i
+      // gia' lavorati in banda», menu). Bypass e' nel blocco di ascolto (voce 410)
       {
-        auto * bp = pushB (tr ("Bypass"), ui->cbBypass->toolTip (), gridW);
-        bp->setObjectName ("nbmJtdxBypass");
-        mirror (bp, [this] {return ui->cbBypass->isChecked ();}, [this] (bool v) {ui->cbBypass->setChecked (v);});
-        bp->setStyleSheet (nbm::bypass::style (QStringLiteral ("QPushButton")));   // voce 399: arancione, come in testata
-        connect (ui->cbBypass, &QAbstractButton::toggled, bp, [bp] (bool v) {if (bp->isChecked () != v) bp->setChecked (v);});
-        bg->addWidget (bp, 5, 0);
         auto * one = pushB (tr ("1 QSO"), tr ("Switch TX off after sending 73 (the same box as in Settings)"), gridW);
         one->setObjectName ("nbmJtdxOneQso");
         mirror (one, [this] {return m_config.disable_TX_on_73 ();}, [this] (bool v) {
             m_config.set_disable_TX_on_73 (v);
             LOG_INFO ("Vista JTDX: 1 QSO (TX spento dopo il 73) " << (v ? "acceso" : "spento"));
           });
-        bg->addWidget (one, 5, 1);
+        bg->addWidget (one, 4, 0);
         auto * b4 = pushB (tr ("Ans. B4"), tr ("Answer also the stations already worked on this band (off = Ignore stations worked before on band)"), gridW);
         b4->setObjectName ("nbmJtdxAnsB4");
         mirror (b4, [this] {return !ui->actionIgnoreB4->isChecked ();}, [this] (bool v) {
             if (ui->actionIgnoreB4->isChecked () == v) ui->actionIgnoreB4->trigger ();
           });
-        bg->addWidget (b4, 6, 0);
+        bg->addWidget (b4, 4, 1);
       }
-      putB (ui->stopButton, 6, 1);
-      putB (ui->syncSpinBox, 7, 0);
-      putB (ui->cbSWL, 7, 1);
+      putB (ui->stopButton, 5, 0);
+      putB (ui->syncSpinBox, 6, 0);
+      putB (ui->cbSWL, 6, 1);
       // voce 162: niente piu' findChildren<QToolButton *> qui (revisione): avrebbe allargato anche la freccia ▾ di Accorda,
       // che sta dentro tuneW, non e' prestata e restava Expanding anche fuori dalla vista
-      for (int r = 0; r < 7; ++r) bg->setRowStretch (r, 1);
-      bg->setRowStretch (7, 0);   // Sync | SWL: niente spazio quando sono nascosti (FT8, FT4...)
+      for (int r = 0; r < 6; ++r) bg->setRowStretch (r, 1);
+      bg->setRowStretch (6, 0);   // Sync | SWL: niente spazio quando sono nascosti (FT8, FT4...)
       bl->addWidget (gridW, 0);
       auto * txCol = new QWidget {mk.jtdxBottom};
       txCol->setObjectName ("nbmJtdxTx");
@@ -8686,6 +8494,11 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
       mk.rightLayout->insertWidget (std::max (rh, 0), mk.jtdxTop, 0);
       mk.rightLayout->insertWidget (mk.rightLayout->indexOf (ui->rh_decodes_widget), filt, 0);
       mk.rightLayout->insertWidget (mk.rightLayout->indexOf (ui->rh_decodes_widget) + 1, mk.jtdxBottom, 0);
+      if (auto * lb = nbmListenNewBlock (mk.rightCol, false))   // voce 410
+        {
+          mk.jtdxOwn << lb;
+          mk.rightLayout->insertWidget (mk.rightLayout->indexOf (mk.jtdxBottom), lb, 0);
+        }
       if (!mk.jtdxSyncTimer)
         {
           mk.jtdxSyncTimer = new QTimer {this};
@@ -8892,6 +8705,7 @@ void MainWindow::nbmProfPlaceCombos ()
 
 void MainWindow::nbmApplyCompact (bool on)
 {
+  QTimer::singleShot (0, this, &MainWindow::nbmListenRefresh);   // voce 410
   QTimer::singleShot (0, this, &MainWindow::nbmProfRefresh);   // IC8TEM-Claude (12/12): tendina dei profili nelle viste piccole
   if (!m_nbmMock || !m_nbmMock->compactBar) return;
   auto& mk = *m_nbmMock;
@@ -9066,6 +8880,7 @@ void MainWindow::nbmMshvTighten (QWidget * root, bool on)
 // (FT8, FT4, ...) ci sta lo spettro di WSJT-X/JTDX. Si richiama entrando/uscendo e a ogni cambio di modo.
 void MainWindow::nbmMshvSyncContent ()
 {
+  QTimer::singleShot (0, this, &MainWindow::nbmListenPlace);   // voce 410: display MS entrato o uscito dalla finestra
   if (!m_nbmMock) return;
   auto& mk = *m_nbmMock;
   bool const in = mk.mshvView && mk.mshvTop;
@@ -9480,6 +9295,7 @@ void MainWindow::nbmApplyCompactSide (bool on)
       mk.g19Auto->show ();
       v->addWidget (bw);
       mk.g19Buttons = bw;
+      nbmListenPlaceG19 (false);   // voce 410: poi il riquadro Comandi, se c'e', lo prende (g19CmdSync)
       mk.g19BtnCols = 4;
 
       // al loro posto: sotto Frequenza RX la colonna, poi Multi Answer che prende lo spazio che resta
@@ -9824,6 +9640,7 @@ void MainWindow::nbmG19BuildCommands (std::function<QWidget * (QWidget *)> const
               else if (!want && m.g19CmdTimer->isActive ()) m.g19CmdTimer->stop ();
             }
           if (!m.g19 || !m.rightLayout) return;
+          nbmListenPlaceG19 (want);   // voce 410
           if (want)
             for (auto const& f : m.g19CmdSyncs) f ();
           bool const maOn = m.maCard && !m.maCard->isHidden () && !want;
@@ -9841,7 +9658,9 @@ void MainWindow::nbmG19BuildCommands (std::function<QWidget * (QWidget *)> const
             {
               int const full = m.g19CmdInner->sizeHint ().height ();
               // due righe almeno (finestra bassa: Win7 1366x768 a mezzo schermo), il resto scorre
-              int const minH = std::min (full, 2 * (fontMetrics ().height () + 12));
+              int minH = std::min (full, 2 * (fontMetrics ().height () + 12));
+              // voce 410: il blocco di ascolto, in cima, si vede sempre intero
+              if (m.listenG19 && m.listenG19->parentWidget () == m.g19CmdInner) minH = std::max (minH, m.listenG19->sizeHint ().height () + 4);
               if (m.g19Cmd->maximumHeight () != full) m.g19Cmd->setMaximumHeight (full);
               if (m.g19Cmd->minimumHeight () != minH) m.g19Cmd->setMinimumHeight (minH);
             }
@@ -9950,9 +9769,6 @@ void MainWindow::nbmG19BuildCommands (std::function<QWidget * (QWidget *)> const
         g->addWidget (b, r, c);
       };
     mirror (m_nbmHuntBtn, m_nbmHuntBtn ? m_nbmHuntBtn->text () : QString {}, "nbmG19CmdHunt", 2, 0, false);
-    mirror (ui->cbBypass, tr ("Bypass"), "nbmG19CmdBypass", 2, 1);
-    // voce 420: «Solo CQ» resta attivo anche con la scheda nascosta (nbm::shown): qui si vede e si spegne
-    mirror (ui->cbCQonly, ui->cbCQonly->text (), "nbmG19CmdCqOnly", 3, 0);
     g->setColumnStretch (0, 1);
     g->setColumnStretch (1, 1);
   }
@@ -10465,11 +10281,6 @@ void MainWindow::nbmRefreshCompactBar ()
   // voce 104: il LayoutRequest di un'etichetta che cambia testo va alla finestra, non alla fascia: senza questo
   // controllo la scelta restava quella fatta con le etichette ancora vuote (riga voluta 1103 px in 718 px a 750)
   if (mk.compactBarFit) mk.compactBarFit->fit ();
-  if (mk.compactFilter && mk.compactFilter->isChecked () != m_nbmFilter.enabled)
-    {
-      QSignalBlocker b {mk.compactFilter.data ()};
-      mk.compactFilter->setChecked (m_nbmFilter.enabled);   // anche quando la casella o il tabellone li cambiano
-    }
   if (mk.compactPeriod)
     {
       bool const txNow = m_transmitting || g_iptt == 1 || m_tune;
@@ -14118,6 +13929,66 @@ bool MainWindow::nbmFilterAccepts (DecodedText const& decoded)
 // compatta, riga «Generali» della finestra Filtri). Solo stazioni LoTW e Nascondi gia' lavorati sono le voci di sempre;
 // Lavorato = gruppo di bande passa dalla casella del riquadro Decodifica (stesso registro e stesse impostazioni);
 // withOnlyNew aggiunge «solo nuovi (banda)» dei Filtri, che la finestra ha gia' tra le sue pillole
+// voce 410: il blocco della scheda «Opzioni ascolto» e quello della riga sopra Abilita TX
+void MainWindow::nbmListenFillSlots ()
+{
+  if (!m_nbmMock) return;
+  auto& mk = *m_nbmMock;
+  if (mk.listenCardSlot) mk.listenCardSlot->addWidget (nbmListenNewBlock (nullptr, true));
+  if (mk.listenRow) mk.listenRow->layout ()->addWidget (nbmListenNewBlock (mk.listenRow, true));
+  // partendo nella vista compatta o JTDX la disposizione e' stata costruita prima del blocco: si aggiunge ora
+  if (mk.g19)
+    {
+      nbmListenPlaceG19 (false);
+      if (mk.g19CmdSync) mk.g19CmdSync ();
+    }
+  if (mk.jtdxView && mk.jtdxBottom && mk.rightLayout->indexOf (mk.jtdxBottom) >= 0
+      && !mk.rightCol->findChild<QWidget *> (QStringLiteral ("nbmListenBlock"), Qt::FindDirectChildrenOnly))
+    {
+      auto * lb = nbmListenNewBlock (mk.rightCol, false);
+      mk.jtdxOwn << lb;
+      mk.rightLayout->insertWidget (mk.rightLayout->indexOf (mk.jtdxBottom), lb, 0);
+    }
+  nbmListenPlace ();
+}
+
+void MainWindow::nbmListenPlaceG19 (bool inCommands)
+{
+  if (!m_nbmMock || !m_nbmListen) return;
+  auto& mk = *m_nbmMock;
+  if (!mk.g19Side || !mk.g19Buttons) return;
+  auto * side = qobject_cast<QBoxLayout *> (mk.g19Side->layout ());
+  auto * commands = mk.g19CmdInner ? qobject_cast<QBoxLayout *> (mk.g19CmdInner->layout ()) : nullptr;
+  bool const inside = inCommands && commands;
+  QWidget * const home = inside ? static_cast<QWidget *> (mk.g19CmdInner.data ()) : mk.g19Side.data ();
+  auto * to = inside ? commands : side;
+  if (!to) return;
+  if (!mk.listenG19) mk.listenG19 = nbmListenNewBlock (home, true);
+  else if (mk.listenG19->parentWidget () == home && to->indexOf (mk.listenG19) >= 0) return;
+  if (auto * old = mk.listenG19->parentWidget ())
+    if (old->layout ()) old->layout ()->removeWidget (mk.listenG19);
+  to->insertWidget (inside ? 0 : side->indexOf (mk.g19Buttons) + 1, mk.listenG19);
+  mk.listenG19->show ();
+}
+
+void MainWindow::nbmListenPlace ()
+{
+  if (!m_nbmMock) return;
+  auto& mk = *m_nbmMock;
+  if (mk.listenRow)
+    {
+      // sopra Abilita TX solo dove la scheda a destra non c'e': vista MSHV, o colonna in una finestra separata
+      bool const want = !mk.compactView && !mk.jtdxView && !mk.wspr && (mk.mshvView || mk.asideDetached);
+      if (mk.listenRow->isHidden () == want)
+        {
+          mk.listenRow->setVisible (want);
+          nbmFitMainArrangementSoon ();
+        }
+    }
+  // nella vista MSHV «ZAP portanti» e «NB2» del display stanno nel blocco, subito sotto
+  if (m_nbmPing) m_nbmPing->setCleaningShown (!(mk.mshvView && !mk.compactView && m_nbmPing->embedded ()));
+}
+
 void MainWindow::nbmAddGeneralFilterActions (QMenu * menu, bool withOnlyNew)
 {
   if (m_nbmHideNonLotw)
@@ -14153,6 +14024,7 @@ void MainWindow::nbmAddGeneralFilterActions (QMenu * menu, bool withOnlyNew)
           m_settings->setValue ("NBM/Filter/OnlyNew", on);
           m_nbmFilter.onlyNew = on;
           LOG_INFO ("Filtri: solo nuovi DXCC o quadrati sulla banda " << (on ? "acceso" : "spento") << " dal pulsante Filtri");
+          nbmListenRefresh ();
         });
     }
 }
@@ -17053,6 +16925,7 @@ void MainWindow::nbmSdrDialog ()
       return;
     }
   m_settings->setValue ("NBM/Sdr/SameFreq", false);
+  nbmListenRefresh ();
   nbmApplySdrConfig (true);
 }
 
@@ -17438,6 +17311,7 @@ void MainWindow::nbmDualSameFreqPopup ()
     QTimer::singleShot (25000, &d, &QDialog::reject);
   bool const yes = d.exec () == QDialog::Accepted;
   m_settings->setValue ("NBM/Sdr/SameFreq", yes);
+  nbmListenRefresh ();
   LOG_INFO ("Popup 7: doppio ascolto SDR + radio " << (yes ? "attivato" : "una fonte sola"));
   nbmApplySdrConfig (true);
 }
@@ -17996,6 +17870,7 @@ void MainWindow::nbmActivityFiltersOff ()   // #2
   m_nbmFilter.enabled = false;
   m_settings->setValue ("NBM/Filter/On", false);
   if (m_nbmFilterBox) {QSignalBlocker b {m_nbmFilterBox}; m_nbmFilterBox->setChecked (false);}
+  QTimer::singleShot (0, this, &MainWindow::nbmListenRefresh);   // voce 410: la casella qui cambia senza segnali
   LOG_INFO ("FT8 Activity: filtri disattivati (solo LoTW, Filtri, Nascondi gia' lavorati)");
   showStatusMessage (tr ("Filters off: every station shows"));
 }

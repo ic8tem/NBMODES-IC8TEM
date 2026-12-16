@@ -44,7 +44,8 @@ namespace
   {
     for (auto * w : a->associatedWidgets ())
       {
-        if (auto * m = qobject_cast<QMenu *> (w)) m->removeAction (a);
+        // voce 410: la tendina della profondita' del blocco di ascolto non e' un menu del programma: resta
+        if (auto * m = qobject_cast<QMenu *> (w)) {if (m->objectName () != QLatin1String ("nbmListenDepthMenu")) m->removeAction (a);}
         else if (auto * mb = qobject_cast<QMenuBar *> (w)) mb->removeAction (a);
       }
   }
@@ -260,23 +261,34 @@ void MainWindow::nbmMenuTree ()
                         viewLook->menuAction (), ui->actionSWL_Mode});
 
   // ---- Decodifica ----
+  detach (ui->actionHide_FT8_dupe_messages);   // voce 410: va in «Righe da mostrare»
   place (ui->menuParameters, {ui->actionUse_multithreaded_FT8_decoder, ui->menuFT8_threads->menuAction (),
                               ui->menuDecoding_cycles->menuAction (), ui->menuQSO_RX_freq_sensitivity->menuAction (),
                               ui->menuDecoder_sensitivity->menuAction (), ui->menuDecoder_start->menuAction (), SEP,
-                              ui->actionFT8WidebandDXCallSearch, ui->actionHide_FT8_dupe_messages});
+                              ui->actionFT8WidebandDXCallSearch});
   auto * decAp = newSub (ui->menuDecode, tr ("AP and averaging"));
-  place (decAp, {ui->actionEnable_AP_FT8, ui->actionEnable_AP_JT65, ui->actionEnable_AP_DXcall, ui->actionHide_AP_info, SEP,
+  // IC8TEM-Claude (16/12, voce 410, tabella approvata da IC8TEM: NBMODES-build/memoria/voce-410-gruppi-e-menu.md): AP
+  // storico e filtro a priori in «AP e media»; «Meteor scatter», «Pulizia del segnale» e «Righe da mostrare» nuovi
+  place (decAp, {act ("nbmActApHistory"), act ("nbmActApFilter"), ui->actionEnable_AP_FT8, ui->actionEnable_AP_JT65, ui->actionEnable_AP_DXcall, ui->actionHide_AP_info, SEP,
                  ui->actionInclude_averaging, ui->actionInclude_correlation, ui->actionAuto_Clear_Avg});
+  auto * decMs = newSub (ui->menuDecode, tr ("Meteor scatter"));
+  place (decMs, {act ("nbmActMskDouble"), act ("nbmActFsk441N"), act ("nbmActSwl")});
+  auto * decClean = newSub (ui->menuDecode, tr ("Signal cleaning"));
+  place (decClean, {act ("nbmActNb2"), act ("nbmActMsNb"), act ("nbmActMsZap"), m_nbmAgcc, act ("nbmActFskNoClicks")});
+  auto * decRows = newSub (ui->menuDecode, tr ("Lines to show"));
+  place (decRows, {act ("nbmActFiltersOn"), act ("nbmActFilters"), SEP,
+                   act ("nbmActBypass"), act ("nbmActCqOnly"), SEP,
+                   act ("nbmActOnlyNew"), act ("nbmActHideB4"), act ("nbmActOnlyLotw"), act ("nbmActWorkedByGroup"),
+                   ui->actionHide_FT8_dupe_messages});
   auto * decPc = newSub (ui->menuDecode, tr ("PC power"));
   place (decPc, {m_nbmAdaptLoad, sub ("nbmMenuThinning")});
-  // IC8TEM-Claude (8/12, B2): «Compensazione AGC FT8» subito sotto «Riduci decodifiche false», non in fondo
   place (ui->menuDecode, {ui->menuMode->menuAction (), SEP,
                           ui->actionQuickDecode, ui->actionMediumDecode, ui->actionDeepestDecode, SEP,
-                          ui->menuParameters->menuAction (), decAp->menuAction (), decPc->menuAction (), SEP,
-                          ui->actionReduce_false_decodes, m_nbmAgcc, ui->actionDisable_clicks_on_waterfall, ui->actionFull_Duplex_Mode, SEP,
-                          // voce 99: le caselle della scheda Decodifica (vista normale) anche qui
-                          act ("nbmActNb2"), act ("nbmActDriftRecovery"), sub ("nbmMenuDriftMax"), act ("nbmActApHistory"), SEP,
-                          m_nbmLateAct, act ("nbmActMskDouble"), act ("nbmActQ65Pileup")});
+                          act ("nbmActSensitive"), m_nbmLateAct, ui->actionReduce_false_decodes, act ("nbmActDriftRecovery"),
+                          sub ("nbmMenuDriftMax"), act ("nbmActDualSdr"), act ("nbmActRigRxBw"), SEP,
+                          ui->menuParameters->menuAction (), decAp->menuAction (), decMs->menuAction (), decPc->menuAction (), SEP,
+                          decClean->menuAction (), decRows->menuAction (), SEP,
+                          ui->actionDisable_clicks_on_waterfall, ui->actionFull_Duplex_Mode, act ("nbmActQ65Pileup")});
 
   // ---- Accessori: «Chi mi ascolta» (PSK Reporter) va in Finestre, accanto a «WSPR: chi ti ha ricevuto» ----
   if (m_nbmWinMenu)
@@ -296,7 +308,7 @@ void MainWindow::nbmMenuTree ()
   // IC8TEM-Claude (8/12, B5): i due benchmark passano da Vista a Strumenti › Prove e confronti
   place (toolsTests, {act ("nbmActAcceptance"), m_nbmJtdxAct, m_nbmMshvAct, act ("nbmActAutoTest"), SEP,
                       act ("nbmApBenchmarkAction"), act ("nbmActDecoderBench")});
-  place (ui->menuTools, {act ("nbmActFiltersOn"), act ("nbmActFilters"), act ("nbmActWorkedByGroup"), SEP, act ("nbmActCrossband"), act ("nbmActHfWide"), act ("nbmActStation"), act ("nbmActRotator"), act ("nbmActMsHot"), act ("nbmActMsMacros"), SEP,
+  place (ui->menuTools, {act ("nbmActCrossband"), act ("nbmActHfWide"), act ("nbmActStation"), act ("nbmActRotator"), act ("nbmActMsHot"), act ("nbmActMsMacros"), SEP,
                          toolsTx->menuAction (), toolsSrv->menuAction (), toolsPower ? toolsPower->menuAction () : nullptr, toolsCal->menuAction (), toolsTests->menuAction ()});
 
   // ---- Aiuto ----

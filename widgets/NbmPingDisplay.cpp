@@ -960,6 +960,17 @@ namespace nbm
     refreshList ();
   }
 
+  void PingDisplay::setCleaningShown (bool on)
+  {
+    zap_->setVisible (on);
+    nb_->setVisible (on);
+  }
+
+  void PingDisplay::applyFskNoClicks (bool on)
+  {
+    if (fskNoClicks_) fskNoClicks_->setChecked (on);
+  }
+
   void PingDisplay::setCleaning (bool zap, bool nb)
   {
     QSignalBlocker b1 {zap_}, b2 {nb_};
