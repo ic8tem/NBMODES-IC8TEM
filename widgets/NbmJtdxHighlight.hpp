@@ -6,7 +6,8 @@
 // decodifica che corrisponde a una voce si scrive tutta in corsivo maiuscolo, nel colore scelto (uno solo per le tre
 // liste: IC8TEM ha scelto «Uno solo» e «Tutta la riga»).
 //  - nominativi: esatti (IC8TEM, anche IC8TEM/P) o con l'asterisco (3Y*, *TEM, IC8*/P); il mittente o il destinatario
-//  - locatori: 4 o 6 caratteri, * = jolly (JN*, KN05); il locatore scritto nel messaggio
+//  - locatori: 4 o 6 caratteri, * = jolly (JN*, KN05); il locatore scritto nel messaggio. Una voce di 6 caratteri
+//    vale anche per il quadrato di 4 che la contiene, perche' i messaggi FT8 portano solo 4 caratteri
 //  - paesi: nome come in cty.dat (Italy) o prefisso (OH, HB9), separati da virgole; il paese del mittente
 // Le liste non hanno limite di lunghezza (IC8TEM: «non deve essere limitata a 32000 caratteri (come jtdx)»).
 #ifndef NBM_JTDX_HIGHLIGHT_HPP
@@ -35,6 +36,7 @@ namespace nbm
     QSet<QString> exactCalls;
     QVector<QRegularExpression> callPatterns;
     QVector<QRegularExpression> gridPatterns;
+    QSet<QString> gridSquares;   // primi 4 caratteri delle voci di 6 senza asterisco: il messaggio FT8 ne ha solo 4
     QSet<QString> countrySet;
 
     static QColor defaultColor () {return {0xc0, 0x00, 0xc0};}
@@ -44,10 +46,11 @@ namespace nbm
     {
       static QRegularExpression const sep {"[,;\\s]+"};
       QStringList out;
+      QSet<QString> seen;   // revisione: con decine di migliaia di voci out.contains costava il quadrato
       for (auto const& t : text.split (sep, Qt::SkipEmptyParts))
         {
           auto const u = t.trimmed ().toUpper ();
-          if (!u.isEmpty () && !out.contains (u)) out << u;
+          if (!u.isEmpty () && !seen.contains (u)) {seen.insert (u); out << u;}
         }
       return out;
     }
@@ -61,7 +64,8 @@ namespace nbm
       static QRegularExpression const prefix {"^[A-Z0-9]{1,5}$"};
       static QRegularExpression const digit {"[0-9]"};
       QStringList out;
-      auto const add = [&out] (QString const& u) {if (!u.isEmpty () && !out.contains (u)) out << u;};
+      QSet<QString> seen;
+      auto const add = [&out, &seen] (QString const& u) {if (!u.isEmpty () && !seen.contains (u)) {seen.insert (u); out << u;}};
       for (auto const& piece : text.split (sep, Qt::SkipEmptyParts))
         {
           auto const u = piece.simplified ().toUpper ();
@@ -84,13 +88,27 @@ namespace nbm
       return call;
     }
 
+    // come Radio::base_callsign: a parita' di lunghezza vince la parte di destra (VP8A/G3AB -> G3AB)
     static QString baseOf (QString const& call)
     {
       if (!call.contains (QLatin1Char {'/'})) return call;
       QString best;
       for (auto const& part : call.split (QLatin1Char {'/'}, Qt::SkipEmptyParts))
-        if (part.size () > best.size ()) best = part;
+        if (part.size () >= best.size ()) best = part;
       return best;
+    }
+
+    // un nominativo ha almeno una cifra e una lettera: CQ, QRZ, DE, TU non si confrontano (il destinatario puo'
+    // essere «CQ»; con la voce * o C* la riga si sarebbe colorata sempre)
+    static bool looksLikeCall (QString const& call)
+    {
+      bool digit = false, letter = false;
+      for (auto const c : call)
+        {
+          if (c.isDigit ()) digit = true;
+          else if (c.isLetter ()) letter = true;
+        }
+      return digit && letter;
     }
 
     static QRegularExpression wildcard (QString const& entry, bool prefixOnly)
@@ -112,7 +130,12 @@ namespace nbm
           else exactCalls.insert (e);
         }
       // come i Filtri: un locatore di 4 caratteri vale anche per i suoi sotto-quadrati
-      for (auto const& e : grids) gridPatterns << wildcard (e, !e.contains (QLatin1Char {'*'}));
+      gridSquares.clear ();
+      for (auto const& e : grids)
+        {
+          gridPatterns << wildcard (e, !e.contains (QLatin1Char {'*'}));
+          if (e.size () > 4 && !e.contains (QLatin1Char {'*'})) gridSquares.insert (e.left (4));
+        }
       countrySet.clear ();
       for (auto const& e : countries) countrySet.insert (e.toUpper ());
       for (auto const& n : countryNames) countrySet.insert (n.toUpper ());
@@ -122,9 +145,12 @@ namespace nbm
     {
       if (!callsOn) return false;
       auto const call = bareCall (call_in);
-      if (call.isEmpty ()) return false;
-      if (exactCalls.contains (call) || exactCalls.contains (baseOf (call))) return true;
-      for (auto const& re : callPatterns) if (re.match (call).hasMatch ()) return true;
+      if (call.isEmpty () || !looksLikeCall (call)) return false;
+      auto const base = baseOf (call);
+      if (exactCalls.contains (call) || exactCalls.contains (base)) return true;
+      // il jolly anche sul nominativo base: 3Y* vale per LA/3Y0J
+      for (auto const& re : callPatterns)
+        if (re.match (call).hasMatch () || (base != call && re.match (base).hasMatch ())) return true;
       return false;
     }
 
@@ -133,6 +159,7 @@ namespace nbm
       if (!gridsOn) return false;
       auto const grid = grid_in.trimmed ().toUpper ();
       if (grid.size () < 4) return false;
+      if (grid.size () == 4 && gridSquares.contains (grid)) return true;   // voce KN05AB, messaggio KN05
       for (auto const& re : gridPatterns) if (re.match (grid).hasMatch ()) return true;
       return false;
     }

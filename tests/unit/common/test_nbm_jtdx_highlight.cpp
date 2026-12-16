@@ -59,6 +59,13 @@ private slots:
     QVERIFY (!h.matchesCall ("K1ABC"));
     QVERIFY (!h.matchesCall (""));
     QVERIFY (!h.matchesCall ("CQ"));
+    QVERIFY (h.matchesCall ("LA/3Y0J"));         // revisione: il jolly anche sul nominativo base
+    auto const g = make ("G3AB, C*, *", {}, {});
+    QVERIFY (g.matchesCall ("VP8A/G3AB"));       // a parita' vince la parte di destra, come Radio::base_callsign
+    QVERIFY (!g.matchesCall ("CQ"));             // il destinatario puo' essere CQ, QRZ, DE: mai evidenziato
+    QVERIFY (!g.matchesCall ("QRZ"));
+    QVERIFY (!g.matchesCall ("DE"));
+    QVERIFY (g.matchesCall ("CT1ABC"));
   }
 
   void callsWithDots ()
@@ -80,6 +87,11 @@ private slots:
     QVERIFY (!h.matchesGrid ("JO72"));
     QVERIFY (!h.matchesGrid (""));
     QVERIFY (!h.matchesGrid ("RR"));              // RR73 non e' un locatore: arriva vuoto o corto
+    auto const six = make ({}, "KN05AB", {});
+    QVERIFY (six.matchesGrid ("KN05"));          // revisione: il messaggio FT8 porta solo 4 caratteri
+    QVERIFY (six.matchesGrid ("KN05AB"));
+    QVERIFY (!six.matchesGrid ("KN05AC"));
+    QVERIFY (!six.matchesGrid ("KN06"));
   }
 
   void countries ()
