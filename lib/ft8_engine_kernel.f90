@@ -748,7 +748,8 @@ contains
     real*8, parameter :: DEADLINE=16.d0
     integer(2), allocatable :: iwres(:)
     real*8 :: age,dur
-    integer :: lu,ios,mcfg,st,ncores,igiro
+    integer :: lu,ios,mcfg,st,ncores,igiro,nprima,i,nsecp,ispc
+    character(len=37) :: m37
     integer(8) :: c0,c1,crate
     logical :: ex,lnew,ltry,lauto,lstopped,lran
     character(len=8) :: ev
@@ -797,6 +798,8 @@ contains
 
     lstopped=.false.
     lran=.false.
+    nprima=0
+    if(nbm_period_utc.eq.params%nutc) nprima=nbm_period_n
     do igiro=1,2
        if(igiro.eq.1 .and. nsrc.eq.0) cycle
        if(igiro.eq.2 .and. nsrc.eq.1) cycle
@@ -862,6 +865,29 @@ contains
        call state%my_ft8%extra_seed_a7(state%my_ft8%known_extra,                        &
             nbm_period_freqs(1:state%my_ft8%nknown_extra),                               &
             nbm_period_dts(1:state%my_ft8%nknown_extra),state%my_ft8%nknown_extra)
+    endif
+    ! IC8TEM-Claude (16/12): le righe nuove di b8 entrano anche nella storia del multithread (even/odd di
+    ! ft8_mod1), che al periodo dopo dello stesso turno le cerca con FT8SD come fa con le sue. Stessi filtri
+    ! del multithread (ft8_decodevar): niente hash, niente '/', non le righe che cominciano col proprio call.
+    nsecp=mod(params%nutc,100)
+    if(lran .and. nbm_period_utc.eq.params%nutc .and. mod(nsecp,15).eq.0) then
+       do i=nprima+1,nbm_period_n
+          m37=nbm_period_msgs(i)
+          if(index(m37,'<').gt.0) cycle
+          if(index(m37,'/').gt.0 .and. m37(1:3).ne.'CQ ') cycle
+          ispc=index(m37,' ')
+          if(ispc.le.1) cycle
+          if(m37(1:ispc-1).eq.trim(mycall)) cycle
+          if(nmsg.ge.size(even)) exit
+          nmsg=nmsg+1
+          if(nsecp.eq.0 .or. nsecp.eq.30) then
+             even(nmsg)%msg=m37; even(nmsg)%freq=nbm_period_freqs(i)
+             even(nmsg)%dt=nbm_period_dts(i); even(nmsg)%lstate=.true.
+          else
+             odd(nmsg)%msg=m37; odd(nmsg)%freq=nbm_period_freqs(i)
+             odd(nmsg)%dt=nbm_period_dts(i); odd(nmsg)%lstate=.true.
+          endif
+       enddo
     endif
     if(lran .and. .not.nbm_nolimit) then
        nstop_hist=iand(ishft(nstop_hist,1),15)
