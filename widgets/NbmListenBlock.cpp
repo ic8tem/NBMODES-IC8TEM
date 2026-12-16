@@ -121,9 +121,8 @@ namespace nbm
       // spento: l'aspetto del tema; acceso: verde come «Filtri»; grigio: in questo modo non fa niente
       setStyleSheet (QStringLiteral (
           "QToolButton {padding: 3px 6px;}"
-          // la freccia della tendina ha il suo posto a destra: il nome della profondita' resta intero
-          "QToolButton#nbmListenDepth {padding-right: 18px;}"
-          "QToolButton#nbmListenDepth::menu-indicator {subcontrol-origin: padding; subcontrol-position: center right; right: -14px;}"
+          // la freccia sta nel testo (come nel bozzetto): quella di Qt finiva sopra il nome della profondita'
+          "QToolButton#nbmListenDepth::menu-indicator {image: none; width: 0px;}"
           "QToolButton[nbmState=\"on\"] {background: #1f7a2e; color: #e9ffe9; border: 1px solid #2fa443; border-radius: 4px; font-weight: 700;}"
           "QToolButton[nbmState=\"grey\"], QToolButton[nbmState=\"greyon\"] {color: #8a919a; border: 1px dashed #8a919a; border-radius: 4px; background: transparent;}"
           "QLabel {color: #7a828c;}")
@@ -302,6 +301,7 @@ namespace nbm
         if (text.isEmpty ()) text = tr ("Depth");
         bool const applies = listen::applies (Depth, mode);
         auto * b = button_[BDepth];
+        text += QStringLiteral (" \u25BE");
         if (b->text () != text) b->setText (text);
         b->setToolTip (applies ? tr ("Decoding depth") : whyNot (Depth, mode));
         QString const state = applies ? QStringLiteral ("off") : QStringLiteral ("grey");

@@ -138,9 +138,9 @@ private slots:
     depth[2]->setChecked (true);
     hub.setMode ("FT8");
     Block block {&hub, depth, false};
-    QCOMPARE (button (block, "nbmListenDepth")->text (), QString {"Deep"});
+    QVERIFY (button (block, "nbmListenDepth")->text ().startsWith ("Deep "));
     depth[0]->trigger ();
-    QCOMPARE (button (block, "nbmListenDepth")->text (), QString {"Fast"});
+    QVERIFY (button (block, "nbmListenDepth")->text ().startsWith ("Fast "));
     hub.setMode ("FSK441");
     QCOMPARE (state (block, "nbmListenDepth"), QString {"grey"});
   }
