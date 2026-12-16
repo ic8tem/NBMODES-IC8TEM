@@ -444,6 +444,7 @@ add_executable (test_configuration_dialog_layout
   test_configuration_dialog_layout.cpp
   ${test_configuration_dialog_layout_UIS}
 )
+target_compile_definitions (test_configuration_dialog_layout PRIVATE NBM_FONTS_DIR="${CMAKE_SOURCE_DIR}/fonts")
 target_include_directories (test_configuration_dialog_layout PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
 target_link_libraries (test_configuration_dialog_layout wsjt_qt Qt5::Test Qt5::Widgets)
 add_test (NAME test_configuration_dialog_layout COMMAND test_configuration_dialog_layout)
