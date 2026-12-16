@@ -361,6 +361,9 @@ namespace
       {1296500000, Modes::WSPR, IARURegions::ALL,"","", QDateTime(), QDateTime(), false},
       {1296065000, Modes::Q65, IARURegions::ALL,"","", QDateTime(), QDateTime(), false},
       {1296174000, Modes::FT8, IARURegions::ALL, "","", QDateTime(), QDateTime(), true},
+      // IC8TEM-Claude (16/12, voce 453, IC8TEM: «NON CHIAMA LA BANDA 1296», IK3BNO): FT4 in 23 cm come MSHV (LZ2HV),
+      // 4 kHz sotto FT8 come in 2 m (144,170 / 144,174); chi ha gia' l'elenco salvato la trova in widgets/NbmBandPill.hpp
+      {1296170000, Modes::FT4, IARURegions::ALL, "","", QDateTime(), QDateTime(), true},
       
       {2301000000, Modes::Echo, IARURegions::ALL, "","", QDateTime(), QDateTime(), false},
       {2301065000, Modes::JT4, IARURegions::ALL,"","", QDateTime(), QDateTime(), false},

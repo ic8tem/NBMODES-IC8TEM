@@ -1542,6 +1542,12 @@ private:
   bool m_nbmFailedTxPath {false};           // la frequenza rifiutata era quella di trasmissione (split)
   Frequency m_nbmFailedDial {0};
   QPointer<QMessageBox> m_nbmRigBandBox;
+  // IC8TEM-Claude (16/12, voce 453, IK3BNO): clic su una pillola di banda, controllo a 5 s e a 20 s che la radio ci sia
+  // andata. Il contatore cresce a ogni richiesta di frequenza e a ogni rifiuto della radio: il controllo vale solo se
+  // dopo il clic non e' successo altro
+  quint64 m_nbmBandPillSeq {0};
+  void nbmBandPillCheck (quint64 seq, QString const& wantedBand, QString const& oldBand, Frequency wanted, bool sent,
+                         int attempt);
   void nbmRigBandWarning (Frequency failed, bool rejectedBeforeSend, bool txPath = false);
   bool nbmRecoverWithFrequency (Frequency frequency);   // riga tardiva per me nascosta dai filtri: solo finestra a destra
   DecodeOutputPlan::RoutingDecision nbmLateRouting (DecodedText const&) const;

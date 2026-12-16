@@ -14100,6 +14100,36 @@ Doppio clic: di nuovo la larghezza automatica.</translation>
         <translation>La radio, via CAT, dice di non poter andare su %1: la frequenza non è stata cambiata.</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow.cpp" line="0"/>
+        <source>No frequency for the %1 band in %2: add one in File › Settings › Frequencies.</source>
+        <translation>Nessuna frequenza per la banda %1 in %2: aggiungila in File › Impostazioni › Frequenze.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>The radio has not confirmed %1 MHz (%2).</source>
+        <translation>La radio non ha confermato %1 MHz (%2).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>The radio did not go to %1 MHz (%2): it is still on %3 MHz.</source>
+        <translation>La radio non è andata su %1 MHz (%2): è ancora su %3 MHz.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>%1: MAIN and SUB cannot be on the same band. If %2 is on the SUB receiver, swap MAIN/SUB on the radio (or move SUB to another band) and click again.</source>
+        <translation>%1: MAIN e SUB non possono stare sulla stessa banda. Se %2 è sul ricevitore SUB, scambia MAIN/SUB sulla radio (o porta SUB su un&apos;altra banda) e clicca di nuovo.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>%1: 23 cm needs the optional 23 cm unit; MAIN and SUB cannot be on the same band either (swap MAIN/SUB on the radio and click again).</source>
+        <translation>%1: i 23 cm richiedono il modulo opzionale da 23 cm; inoltre MAIN e SUB non possono stare sulla stessa banda (scambia MAIN/SUB sulla radio e clicca di nuovo).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>Check that the radio has this band and accepts it via CAT.</source>
+        <translation>Controlla che la radio abbia questa banda e che la accetti via CAT.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_band.cpp" line="310"/>
         <source>The radio did not accept %1 via CAT (perhaps it does not have this band, or it does not answer on it).</source>
         <translation>La radio non ha accettato via CAT %1 (forse non ha questa banda, o non risponde su questa banda).</translation>
