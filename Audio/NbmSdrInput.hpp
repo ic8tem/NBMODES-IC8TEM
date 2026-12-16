@@ -61,6 +61,10 @@ namespace nbm
     // onWarning: avviso per l'operatore (gia' tradotto), nella barra di stato senza popup (server pieno, password...)
     virtual qint64 latencyMs () const {return 0;}
     std::function<void (QString const&)> onWarning;
+    // IC8TEM-Claude (16/12, voce 44b S7, KiwiSDR audio): il flusso e' l'audio USB gia' demodulato sulla frequenza
+    // chiesta (dato come (2x, 0) centrato sulla portante): il centro va sempre sulla sintonia della radio, a ogni
+    // spostamento, non solo quando il canale esce dalla banda
+    virtual bool tracksDial () const {return false;}
   };
 
   // nomi dei motori disponibili su questa piattaforma (file sempre; extio solo Windows; ...)
@@ -238,6 +242,7 @@ namespace nbm
     // IC8TEM-Claude (16/12, voce 44b S7): ritardo del motore tolto dall'ora dei campioni (Detector e canali a 12 kHz)
     qint64 latencyApplied_ {0};
     qint64 latencyChangedMs_ {0};
+    bool wideBlocked_ {false};                         // voce 44b: KiwiSDR audio, nessun canale a banda larga
     AudioStreamDescriptor descriptor_;                 // descrittore mandato al Detector (senza il ritardo)
     bool tx_ {false};
     // IC8TEM-Claude (12/12, voce 392, F20 di JTSkimmer): pausa dei canali SDR durante la propria TX (config txPause)

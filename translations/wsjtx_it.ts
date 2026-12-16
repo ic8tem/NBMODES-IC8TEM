@@ -15518,6 +15518,11 @@ Se altre istanze condividono questo log, perdono anche loro questi contatti.</tr
         <translation>Col KiwiSDR la correzione non si usa: il ricevitore tiene giusto il suo orologio col GPS.</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>KiwiSDR audio (USB demodulated by the receiver, lightest on the network, 0-30 MHz, receive only, follows the radio; address in File or DLL, e.g. kiwi.example.org:8073 pwd=secret ritardo=1 comp=0)</source>
+        <translation>KiwiSDR audio (USB demodulata dal ricevitore, la più leggera in rete, 0-30 MHz, solo ricezione, segue la radio; indirizzo in File o DLL, es. kiwi.example.org:8073 pwd=segreto ritardo=1 comp=0)</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3114"/>
         <source>FT8, in the QSO with the DX · always on</source>
         <translation>FT8, nel QSO col DX · sempre attivo</translation>
@@ -22962,6 +22967,11 @@ Cifra + mio suffisso = %SO   Cifra + suo suffisso = %SH</translation>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
         <source>KiwiSDR I/Q</source>
         <translation>KiwiSDR I/Q</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR audio</source>
+        <translation>KiwiSDR audio</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>

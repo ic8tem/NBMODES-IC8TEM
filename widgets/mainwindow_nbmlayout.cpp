@@ -16702,7 +16702,9 @@ void MainWindow::nbmSdrDialog ()
                                  // IC8TEM-Claude (16/12, voce 44b S7): solo ricezione; campionamento da rate= (di serie 48 kS/s)
                                  {"spyserver", tr ("SpyServer (Airspy, HF+, RTL-SDR via network, receive only; address in File or DLL, e.g. 192.168.1.20:5555 rate=48000 gain=10, empty = 127.0.0.1:5555)")},
                                  // IC8TEM-Claude (16/12, voce 44b S7): KiwiSDR in I/Q, solo ricezione, il centro segue la radio
-                                 {"kiwisdr", tr ("KiwiSDR I/Q (HF receiver via network, 0-30 MHz, receive only, follows the radio; address in File or DLL, e.g. kiwi.example.org:8073 pwd=secret ritardo=0.8)")}};
+                                 {"kiwisdr", tr ("KiwiSDR I/Q (HF receiver via network, 0-30 MHz, receive only, follows the radio; address in File or DLL, e.g. kiwi.example.org:8073 pwd=secret ritardo=0.8)")},
+                                 // IC8TEM-Claude (16/12, voce 44b S7): KiwiSDR in audio USB gia' demodulato (il piu' leggero)
+                                 {"kiwisdr-audio", tr ("KiwiSDR audio (USB demodulated by the receiver, lightest on the network, 0-30 MHz, receive only, follows the radio; address in File or DLL, e.g. kiwi.example.org:8073 pwd=secret ritardo=1 comp=0)")}};
   for (auto const& n : nbm::iqBackendNames ()) backend->addItem (labels.value (n, n), n);
   backend->setCurrentIndex (qMax (0, backend->findData (m_settings->value ("NBM/Sdr/Backend", "file"))));
   form->addRow (tr ("Source"), backend);
@@ -16792,7 +16794,7 @@ void MainWindow::nbmSdrDialog ()
       // IC8TEM-Claude (12/12, voce 392, revisione): niente calcolo dove il ppm non si usa (I/Q della radio, rtl_tcp con ppm=)
       auto const b = backend->currentData ().toString ();
       // IC8TEM-Claude (16/12, voce 44b S7, revisione): col KiwiSDR il ppm non si usa (orologio tenuto dal GPS)
-      if (b == "kiwisdr")
+      if (b.startsWith ("kiwisdr"))                  // voce 44b: anche in audio
         {
           QMessageBox::information (&d, tr ("SDR frequency calibration"),
                                     tr ("With KiwiSDR the correction is not used: the receiver keeps its clock right with GPS."));
@@ -17329,7 +17331,8 @@ void MainWindow::nbmDualSameFreqPopup ()
   QMap<QString, QString> names {{"sdrplay", "SDRplay RSP"}, {"extio", "ExtIO"}, {"tci", "TCI I/Q"}, {"file", tr ("I/Q file")}, {"sdrangel", "SDRangel"},
                                 {"rtl_tcp", nbm::rtltcp::sourceLabel (m_settings->value ("NBM/Sdr/Device").toString ())},   // IC8TEM-Claude (5/12, S4 etichetta)
                                 {"spyserver", nbm::spyserver::sourceLabel (m_settings->value ("NBM/Sdr/Device").toString ())},
-                                {"kiwisdr", nbm::kiwi::sourceLabel (m_settings->value ("NBM/Sdr/Device").toString ())}};
+                                {"kiwisdr", nbm::kiwi::sourceLabel (m_settings->value ("NBM/Sdr/Device").toString ())},
+                                {"kiwisdr-audio", nbm::kiwi::sourceLabel (m_settings->value ("NBM/Sdr/Device").toString (), true)}};   // voce 44b
   auto const backend = m_settings->value ("NBM/Sdr/Backend", "file").toString ();
   QString const rig = (m_config.rig_name ().isEmpty () || m_config.rig_name () == "None") ? tr ("the radio") : m_config.rig_name ();
   v->addWidget (new QLabel {tr ("The profile uses <b>%1</b> and there is also the radio <b>%2</b>.").arg (names.value (backend, backend), rig)});
