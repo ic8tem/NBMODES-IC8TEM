@@ -21233,6 +21233,14 @@ Avvio?</translation>
         <source>Configurations (radio, audio, everything)</source>
         <translation>Configurazioni (radio, audio, tutto)</translation>
     </message>
+    <message>
+        <source>ALC at work: Vol TX lowered to %1 dB</source>
+        <translation>ALC al lavoro: Vol TX abbassato a %1 dB</translation>
+    </message>
+    <message>
+        <source>ALC still at work with Vol TX 6 dB lower: reduce the drive or the power on the radio</source>
+        <translation>ALC ancora al lavoro con Vol TX 6 dB piu&apos; basso: riduci il livello o la potenza sulla radio</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>

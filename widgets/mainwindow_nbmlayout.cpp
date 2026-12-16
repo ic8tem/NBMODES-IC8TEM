@@ -13281,14 +13281,27 @@ void MainWindow::nbmAlc (Transceiver::TransceiverState const& s)
       if (s.ptt () && m_tune) nbmAlcCalFeed (s.alc ());
       return;
     }
+  if (!s.ptt ()) m_nbmAlcGuard.endTx ();
   if (!s.ptt () && was) LOG_INFO ("ALC: fine TX, Vol TX " << ui->outAttenuation->value () / 10. << " dB di attenuazione");
-  if (!s.ptt () || !s.alc () || !m_settings->value ("NBM/AlcAuto", true).toBool ()) return;
-  auto const now = QDateTime::currentMSecsSinceEpoch ();
-  if (s.alc () > 300 && now - m_nbmAlcLastStep > 1000 && ui->outAttenuation->value () < ui->outAttenuation->maximum ())
+  if (!s.ptt () || !m_settings->value ("NBM/AlcAuto", true).toBool ()) return;   // voce 405: anche lo 0 va alla regola (azzera il conteggio di fila)
+  // voce 405: la regola sta in NbmAlcGuard.hpp (letture solo 0/100 %, tre di fila, al massimo 6 dB)
+  int att = ui->outAttenuation->value ();
+  switch (m_nbmAlcGuard.feed (int (s.alc ()), QDateTime::currentMSecsSinceEpoch (), att, ui->outAttenuation->maximum (), &att))
     {
-      m_nbmAlcLastStep = now;
-      ui->outAttenuation->setValue (std::min (ui->outAttenuation->maximum (), ui->outAttenuation->value () + 5));
-      LOG_INFO ("ALC " << s.alc () / 10. << " %: Vol TX abbassato a " << ui->outAttenuation->value () / 10. << " dB di attenuazione");
+    case nbm::AlcGuard::Action::Lower:
+      ui->outAttenuation->setValue (att);
+      LOG_INFO ("ALC " << s.alc () / 10. << " %: Vol TX abbassato a " << att / 10. << " dB di attenuazione");
+      statusBar ()->showMessage (tr ("ALC at work: Vol TX lowered to %1 dB").arg (att / 10., 0, 'f', 1), 8000);
+      break;
+    case nbm::AlcGuard::Action::LimitReached:
+      LOG_INFO ("ALC " << s.alc () / 10. << " %: Vol TX gia' 6 dB sotto il valore scelto, non lo abbasso piu'");
+      statusBar ()->showMessage (tr ("ALC still at work with Vol TX 6 dB lower: reduce the drive or the power on the radio"), 15000);
+      break;
+    case nbm::AlcGuard::Action::OnlyZeroOrFull:
+      LOG_INFO ("ALC: la radio manda solo 0 o 100 %, Vol TX non viene abbassato in automatico");
+      break;
+    case nbm::AlcGuard::Action::None:
+      break;
     }
 }
 

@@ -241,6 +241,7 @@ class MMTTYIF;
 #endif
 
 #include "NbmShown.hpp"   // nbm::shown (voci 405 e 420)
+#include "NbmAlcGuard.hpp"   // voce 405
 
 class MainWindow
   : public MultiGeometryWidget<3, QMainWindow>
@@ -2285,7 +2286,7 @@ private:
   void nbmUpdaterDialog ();
   unsigned m_nbmSwr {0};
   void nbmRefreshStatusCard ();
-  qint64 m_nbmAlcLastStep {0};
+  nbm::AlcGuard m_nbmAlcGuard;   // voce 405
   QString nbmWsprSpotLine (QStringList const& rxFields, QString const& rxLine, QColor * bg, QColor * fg, bool * strike, bool * bold);
   void nbmLevel (float db, float peakDb);   // barra di livello MS (0 dB = rumore giusto)
   // IC8TEM-Claude (9/12, voce 91, IZ0JNY): guadagno RX regolato via TCI dal livello della barretta
