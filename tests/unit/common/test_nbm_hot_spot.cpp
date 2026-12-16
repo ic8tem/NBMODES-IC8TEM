@@ -186,6 +186,18 @@ private slots:
     QCOMPARE (rotorAzimuth (direct, true, "MSK144", Result {}), direct);   // tratta non valida
   }
 
+  void chosen_geo ()
+  {
+    // lato sul terreno del punto scelto (per il file di stato): il migliore o il suo opposto
+    Options o;
+    auto const r = compute (40.55, 14.2, 40.5, -3.0, utcFor (15., 5.6), o);   // pomeriggio, verso ovest: migliore S = A
+    QCOMPARE (chosenGeo (r), 'S');
+    o.side = Side::B;
+    auto const b = compute (40.55, 14.2, 40.5, -3.0, utcFor (15., 5.6), o);
+    QCOMPARE (b.chosen, Side::B);
+    QCOMPARE (chosenGeo (b), 'N');
+  }
+
   void invalid_paths ()
   {
     Options o;

@@ -1843,6 +1843,7 @@ private:
   int nbmRotorTarget (int directAz, QString const& hisGrid, QString * note) const;
   void nbmSetupMsHot ();
   void nbmShowHotOptions ();
+  QString nbmHotStatusFields () const;   // IC8TEM 16/12: «Azimut HOT nel file di stato»
   void nbmWhoHearsMeWindow ();
   void nbmTropoObserve (QString const& call, QString const& grid, QString const& band, int snr);
   QPointer<nbm::WhoHearsMe> m_nbmWho;
