@@ -286,6 +286,7 @@ namespace nbm
   {
     if (!backend_) return;
     double const ifHz = ifOf (dialRf_);
+    QMutexLocker chanLock {&chanMutex_};   // voce 380, revisione: prima di mutex_ (vedi l'ordine nel .hpp)
     QMutexLocker lock {&mutex_};
     if (backend_->name () == "ic7610" && dialRf_ > 0)
       {
@@ -332,6 +333,7 @@ namespace nbm
     else
       {
         channel2_.reset ();
+        QMutexLocker o {&outMutex_};
         pending2_.clear ();
       }
     // T2: canali a banda larga (frequenze RF fisse, es. le frequenze delle spedizioni in HF)
@@ -343,7 +345,10 @@ namespace nbm
         widePpm_ = ppmEff ();
         wide_.clear ();
         wideOutSent_ = QList<int> {-1};
-        pendingWide_.assign (wd.size (), {});
+        {
+          QMutexLocker o {&outMutex_};
+          pendingWide_.assign (wd.size (), {});
+        }
         // voce 380, punto 4: a piena frequenza (cosi' il conto dei «fuori banda» e' quello dell'SDR); la decimazione
         // comune la rimette applyWideDecimation qui sotto, se i canali nuovi ci stanno
         wideDec_.reset ();
@@ -375,6 +380,13 @@ namespace nbm
       }
     for (auto& w : wide_) w->setCenter (backend_->centerHz ());
     applyWideDecimation ();            // voce 380, punto 4: dopo il centro (decide su dove stanno ora i canali)
+    // voce 380, revisione: i blocchi gia' in coda col centro di prima non si canalizzano col centro nuovo (audio di
+    // un'altra frequenza RF): diventano silenzio (i tempi del periodo restano giusti)
+    if (backend_->centerHz () != sideCenterHz_)
+      {
+        sideCenterHz_ = backend_->centerHz ();
+        ++sideCenterGen_;
+      }
     // IC8TEM-Claude (12/12, voce 394, IC8TEM: «1 2 3» sulle funzioni di JTSkimmer, F19): uscita I/Q a 96 kHz per
     // QMAP/MAP65. I filtri si rifanno solo quando cambia la frequenza di campionamento; FI (centro, LO del transverter,
     // ppm, deriva del QO-100) e centro dell'SDR ritoccano solo l'NCO (revisione: col QO-100 ogni Hz di deriva rifaceva
@@ -390,7 +402,10 @@ namespace nbm
           iqOutKey_ = key;
           iqOutRf_ = rf;
           iqOutWarnAt_ = -1;
-          pendingIq_.clear ();
+          {
+            QMutexLocker o {&outMutex_};
+            pendingIq_.clear ();
+          }
           iqRest_.clear ();
           // revisione: il canalizzatore costa circa 0,1 G cicli/s a 2,4 MS/s e quasi mezzo core a 10 MS/s
           if (iqOut_ && backend_->sampleRate () > 3.0e6)
@@ -539,9 +554,15 @@ namespace nbm
       };
     backend_->onCenterChanged = [this] (double hz) {
         {
+          QMutexLocker chanLock {&chanMutex_};   // voce 380, revisione: prima di mutex_
           QMutexLocker lock {&mutex_};
           if (channel_) channel_->setCenter (hz);
           if (channel2_) channel2_->setCenter (hz);
+          if (hz != sideCenterHz_)
+            {
+              sideCenterHz_ = hz;
+              ++sideCenterGen_;
+            }
         }
         applyDial ();
         // IC8TEM-Claude (13/12, voce 381): la riga «SDR TCI I/Q …: centro … MHz» esce all'apertura, prima del dds,
@@ -678,6 +699,8 @@ namespace nbm
       b.ms = arrivedMs;
       b.fs = fs;
       b.gen = sideGen_.load ();
+      b.cgen = sideCenterGen_.load ();
+      b.gap = 0;
       sideQueued_ += size_t (n);
       sideQueue_.push_back (std::move (b));
       while (sideQueued_ > limit && sideQueue_.size () > 1)   // coda piena: via i blocchi piu' vecchi
@@ -685,8 +708,12 @@ namespace nbm
           auto& old = sideQueue_.front ();
           sideQueued_ -= old.iq.size ();
           sideDropped_ += qint64 (old.iq.size ());
+          // voce 380, revisione: quanto si scarta diventa silenzio prima del blocco dopo, non audio attaccato a quello
+          // di prima (DT falso, come la pausa in TX della voce 392)
+          size_t const gone = old.gap + old.iq.size ();
           if (sidePool_.size () < 8) sidePool_.push_back (std::move (old.iq));
           sideQueue_.pop_front ();
+          sideQueue_.front ().gap += gone;
         }
     }
     sideCv_.notify_one ();
@@ -694,6 +721,11 @@ namespace nbm
 
   void SdrAudioInput::sideLoop ()
   {
+    // buffer del solo thread secondario: si canalizza qui senza outMutex_, poi si aggiunge ai campioni pronti
+    std::vector<short> loc2;
+    std::vector<std::vector<short>> locWide;
+    std::vector<std::complex<float>> locIq;
+    double carry12 = 0, carry96 = 0;                   // frazioni di campione del silenzio (blocchi scartati)
     for (;;)
       {
         SideBlock b;
@@ -705,45 +737,59 @@ namespace nbm
           sideQueue_.pop_front ();
           sideQueued_ -= b.iq.size ();
         }
-        QElapsedTimer t;
-        t.start ();
         {
-          QMutexLocker lock {&mutex_};
-          if (!suspended_ && b.gen == sideGen_.load () && !b.iq.empty ())
+          // voce 380, revisione: solo chanMutex_, mai mutex_ (onSamples nel thread ad alta priorita' non aspetta)
+          QMutexLocker chan {&chanMutex_};
+          QElapsedTimer t;
+          t.start ();                                  // dopo il lucchetto: la spia conta il lavoro, non l'attesa
+          if (b.gen == sideGen_.load () && !b.iq.empty () && b.fs > 0)
             {
               auto const * x = b.iq.data ();
               int const n = int (b.iq.size ());
-              // voce 380, punto 4: i canali larghi leggono l'I/Q gia' decimato una volta sola per tutti
-              auto const * xw = x;
-              int nw = n;
-              if (wideDec_ && !wide_.empty ())
+              bool const live = b.cgen == sideCenterGen_.load ();   // se no: centro cambiato, il blocco diventa silenzio
+              loc2.clear ();
+              locIq.clear ();
+              locWide.resize (wide_.size ());
+              for (auto& v : locWide) v.clear ();
+              if (live)
                 {
-                  wideDec_->process (x, n, wideDecOut_);
-                  xw = wideDecOut_.data ();
-                  nw = int (wideDecOut_.size ());
+                  // voce 380, punto 4: i canali larghi leggono l'I/Q gia' decimato una volta sola per tutti
+                  auto const * xw = x;
+                  int nw = n;
+                  if (wideDec_ && !wide_.empty ())
+                    {
+                      wideDec_->process (x, n, wideDecOut_);
+                      xw = wideDecOut_.data ();
+                      nw = int (wideDecOut_.size ());
+                    }
+                  for (size_t w = 0; w < wide_.size (); ++w)
+                    if (wide_[w]->inBand () && nw > 0) wide_[w]->process (xw, nw, locWide[w]);
+                  if (iqOut_ && iqOut_->inBand ()) iqOut_->process (x, n, locIq);   // voce 394 (dopo il blanker)
+                  if (channel2_) channel2_->process (x, n, loc2);
                 }
-              for (size_t w = 0; w < wide_.size (); ++w)
-                if (wide_[w]->inBand () && w < pendingWide_.size () && nw > 0)
-                  {
-                    wide_[w]->process (xw, nw, pendingWide_[w]);
-                    // voce 380: a 12 kHz (oltre 2 s non consumati si tiene l'ultimo secondo, come prima)
-                    if (pendingWide_[w].size () > 12000 * 2) pendingWide_[w].erase (pendingWide_[w].begin (), pendingWide_[w].end () - 12000);
-                  }
-              if (iqOut_ && iqOut_->inBand ())   // voce 394: uscita I/Q per QMAP/MAP65 (dopo il noise blanker)
-                {
-                  iqOut_->process (x, n, pendingIq_);
-                  if (pendingIq_.size () > 96000 * 2) pendingIq_.erase (pendingIq_.begin (), pendingIq_.end () - 96000);
-                }
-              if (channel2_)
-                {
-                  channel2_->process (x, n, pending2_);
-                  if (pending2_.size () > 12000 * 2) pending2_.erase (pending2_.begin (), pending2_.end () - 12000);
-                }
+              // silenzio al posto dei campioni scartati (coda piena) e dei blocchi del centro di prima
+              double const quiet = double (b.gap) + (live ? 0.0 : double (n));
+              carry12 += quiet * 12000.0 / b.fs;
+              carry96 += quiet * 96000.0 / b.fs;
+              size_t const z12 = size_t (carry12), z96 = size_t (carry96);
+              carry12 -= double (z12);
+              carry96 -= double (z96);
+              QMutexLocker out {&outMutex_};
+              auto put = [] (auto& dst, auto const& src, size_t zeros, size_t keep) {
+                typename std::decay_t<decltype (dst)>::value_type const z {};
+                dst.insert (dst.end (), zeros, z);
+                dst.insert (dst.end (), src.begin (), src.end ());
+                if (dst.size () > keep * 2) dst.erase (dst.begin (), dst.end () - keep);   // oltre 2 s: l'ultimo secondo
+              };
+              for (size_t w = 0; w < wide_.size () && w < pendingWide_.size (); ++w)
+                if (wide_[w]->inBand ()) put (pendingWide_[w], locWide[w], z12, 12000);
+              if (iqOut_ && iqOut_->inBand ()) put (pendingIq_, locIq, z96, 96000);
+              if (channel2_) put (pending2_, loc2, z12, 12000);
               // voce 380, punto 5: l'ora dei canali secondari e' quella d'arrivo dell'ultimo blocco canalizzato
               iqArrivalMs_ = std::max (iqArrivalMs_, b.ms);
             }
+          sideBusyNs_ += t.nsecsElapsed ();
         }
-        sideBusyNs_ += t.nsecsElapsed ();
         if (b.fs > 0) sideAudioNs_ += qint64 (double (b.iq.size ()) * 1e9 / b.fs);
         std::lock_guard<std::mutex> l {sideMutex_};
         if (sidePool_.size () < 8) sidePool_.push_back (std::move (b.iq));
@@ -789,7 +835,10 @@ namespace nbm
     wide_.clear ();
     for (auto const& v : wideDials_)
       wide_.emplace_back (new IqChannel {fsW, backend_->centerHz (), ifOf (v.toDouble ()), IqChannel::OutRate12});
-    pendingWide_.assign (size_t (wideDials_.size ()), {});
+    {
+      QMutexLocker o {&outMutex_};
+      pendingWide_.assign (size_t (wideDials_.size ()), {});
+    }
     if (k > 0)
       LOG_INFO ("SDR: " << wideDials_.size () << " canali a banda larga dopo una decimazione comune " << qint64 (fs) << " -> "
                 << qint64 (fsW) << " S/s (banda utile +-" << qint64 (IqDecimator::usableHalf (fs, k)) << " Hz dal centro)");
@@ -852,8 +901,10 @@ namespace nbm
         LOG_INFO ("SDR: chiuso");
         Q_EMIT streamHealth (0, -1);   // voce 13: la finestra non resta con l'avviso del flusso di prima
       }
-    stopSide ();                       // voce 380, punto 3: dopo il motore (niente piu' blocchi), senza mutex_ (il thread lo usa)
+    stopSide ();                       // voce 380, punto 3: dopo il motore (niente piu' blocchi), senza lucchetti presi
+    QMutexLocker chanLock {&chanMutex_};
     QMutexLocker lock {&mutex_};
+    QMutexLocker outLock {&outMutex_};
     channel_.reset ();
     pending_.clear ();
     channel2_.reset ();
@@ -880,7 +931,9 @@ namespace nbm
     ++sideGen_;                        // voce 380, punto 3: i blocchi in coda alla frequenza vecchia si scartano
     double const fs = backend_->sampleRate ();
     {
+      QMutexLocker chanLock {&chanMutex_};   // voce 380, revisione: ordine chanMutex_, mutex_, outMutex_
       QMutexLocker lock {&mutex_};
+      QMutexLocker outLock {&outMutex_};
       if (channel_) channel_.reset (new IqChannel {fs, backend_->centerHz (), ifOf (dialRf_)});
       pending_.clear ();
       channel2_.reset ();
@@ -1049,11 +1102,14 @@ namespace nbm
     qint64 blockMs = 0;
     {
       QMutexLocker lock {&mutex_};
-      blockMs = iqArrivalMs_;
       out.swap (pending_);
+    }
+    {
+      QMutexLocker lock {&outMutex_};             // voce 380, revisione: non mutex_ (giro breve, niente attese)
+      blockMs = iqArrivalMs_;
       // voce 380, punto 1: secondo canale e canali larghi escono gia' a 12 kHz dal canalizzatore (filtrati), niente
       // piu' 1 campione su 4
-      if (channel2_) out2.swap (pending2_);
+      out2.swap (pending2_);
       for (auto& p : pendingWide_)
         {
           wideOut.emplace_back (int (p.size ()));
@@ -1107,7 +1163,7 @@ namespace nbm
     {
       std::vector<std::complex<float>> iq;
       {
-        QMutexLocker lock {&mutex_};
+        QMutexLocker lock {&outMutex_};
         iq.swap (pendingIq_);
       }
       if (!iq.empty () && !suspended_) sendIqOut (iq, txMute && nbm::sdrcal::sameBand (iqOutRf_, dialRf_));

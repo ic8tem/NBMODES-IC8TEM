@@ -119,6 +119,7 @@ namespace nbm
     Q_SIGNAL void sdrError (QString message) const;
     // voce 380, punto 3: il thread dei canali secondari e' acceso (per le prove)
     bool sideRunning () const {return side_.joinable ();}
+    int wideDecimation () const {return wideDecK_;}   // voce 380, punto 4: passi della decimazione comune (prove)
 
   private:
     void startSdr (AudioDevice * sink, bool main);   // main: l'SDR e' la ricezione principale
@@ -172,18 +173,28 @@ namespace nbm
     qint64 frames_ {0};
     int overflows_ {0};
     qint64 iqIn_ {0};                                  // voce 13: campioni I/Q arrivati (protetto da mutex_)
-    qint64 iqArrivalMs_ {0};                           // voce 380: ora d'arrivo dell'ultimo blocco I/Q canalizzato (protetto da mutex_)
+    qint64 iqArrivalMs_ {0};                           // voce 380: ora d'arrivo dell'ultimo blocco I/Q canalizzato (protetto da outMutex_)
     // IC8TEM-Claude (16/12, voce 380, punto 3, IC8TEM: «per trattare il discorso di tci a 96khz»): secondo canale,
     // canali larghi e uscita I/Q si canalizzano in un thread loro, a priorita' normale, invece che in quello del motore
     // (col TCI m_audioThread, HighPriority, lo stesso di Modulator e uscita TX). Coda corta: se il PC non sta al passo
     // si scartano i blocchi piu' vecchi (si dice nel registro). Il canale principale resta dov'era (stessi tempi verso il
-    // Detector). Ordine dei lucchetti: mutex_ e poi sideMutex_, mai il contrario.
+    // Detector).
+    // IC8TEM-Claude (16/12, voce 380, revisione avversaria): il thread secondario non tocca mai mutex_ (quello di
+    // onSamples, nel thread ad alta priorita'): i suoi canali stanno sotto chanMutex_, i campioni pronti sotto outMutex_
+    // (giri brevi, li prende pump). Ordine dei lucchetti: chanMutex_, mutex_, outMutex_; mutex_ e poi sideMutex_. Chi
+    // cambia i canali secondari (applyDial, centro, chiusura) prende chanMutex_ prima di mutex_: aspetta la fine del
+    // blocco in corso senza fermare onSamples.
+    QMutex chanMutex_;                                 // protegge channel2_, wide_, iqOut_, wideDec_ (usati dal thread secondario)
+    QMutex outMutex_;                                  // protegge pending2_, pendingWide_, pendingIq_, iqArrivalMs_
+    double sideCenterHz_ {0};                          // centro con cui sono fatti i canali secondari (con chanMutex_)
     struct SideBlock
     {
       std::vector<std::complex<float>> iq;
       qint64 ms {0};                                   // arrivo del blocco (voce 380, punto 5)
       double fs {0};
       quint64 gen {0};
+      quint64 cgen {0};                                // centro dell'SDR all'arrivo (sideCenterGen_)
+      size_t gap {0};                                  // campioni scartati subito prima (coda piena): diventano silenzio
     };
     std::thread side_;
     std::mutex sideMutex_;                             // protegge sideQueue_, sidePool_, sideQueued_, sideStop_
@@ -193,16 +204,17 @@ namespace nbm
     size_t sideQueued_ {0};                            // campioni in coda
     bool sideStop_ {false};
     std::atomic<quint64> sideGen_ {0};                 // cambia con la frequenza di campionamento: i blocchi vecchi si scartano
+    std::atomic<quint64> sideCenterGen_ {0};           // cambia col centro: i blocchi vecchi diventano silenzio
     std::atomic<qint64> sideDropped_ {0};              // campioni scartati (coda piena), per il registro
     std::atomic<qint64> sideBusyNs_ {0};               // tempo di canalizzazione dei canali secondari
     std::atomic<qint64> sideAudioNs_ {0};              // durata dell'I/Q canalizzato (per la spia «lenta»)
     qint64 sideLogMs_ {0};                             // ultima riga della spia (thread di pump)
-    // IC8TEM-Claude (16/12, voce 380, punto 4): decimazione comune per 2^k prima dei canali larghi (protetta da mutex_)
+    // IC8TEM-Claude (16/12, voce 380, punto 4): decimazione comune per 2^k prima dei canali larghi (protetta da chanMutex_)
     std::unique_ptr<IqDecimator> wideDec_;
     int wideDecK_ {0};                                 // passi in uso (0 = canali larghi a piena frequenza)
     std::vector<std::complex<float>> wideDecOut_;
     int wideDecSteps (double fs, double center) const; // quanti passi permettono i canali larghi di adesso
-    void applyWideDecimation ();                       // da applyDial, con mutex_ preso
+    void applyWideDecimation ();                       // da applyDial, con chanMutex_ e mutex_ presi
     qint64 iqLogMs_ {0};
     qint64 iqLoggedMs_ {0};
     qint64 failMs_ {0};                                // voce 13: ultima apertura non riuscita (niente doppio errore)
@@ -222,8 +234,8 @@ namespace nbm
     double widePpm_ {0};                               // ppm con cui sono stati fatti i canali larghi
     double ppmLogged_ {0};
     // IC8TEM-Claude (12/12, voce 394, F19 di JTSkimmer): uscita I/Q a 96 kHz per QMAP/MAP65 (Linrad UDP)
-    std::unique_ptr<IqOut> iqOut_;                     // protetto da mutex_
-    std::vector<std::complex<float>> pendingIq_;       // protetto da mutex_
+    std::unique_ptr<IqOut> iqOut_;                     // voce 380: si cambia con chanMutex_ e mutex_ presi
+    std::vector<std::complex<float>> pendingIq_;       // protetto da outMutex_
     QString iqOutKey_;                                 // FI|frequenza di campionamento con cui e' fatto iqOut_
     double iqOutRf_ {0};
     double iqOutWarnAt_ {-1};                          // centro dell'SDR per cui si e' gia' avvisato (fuori banda)
