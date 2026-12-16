@@ -18,6 +18,7 @@
 #include "logqso.h"   // IC8TEM-Claude 16/12, voce 443: foto della finestra Log QSO (NBM_GRAB_LOGQSO)
 #include "ui_mainwindow.h"
 #include "nbm_variant.h"   // IC8TEM-Claude 4/12: NBM_COLLAUDO (niente aggiornamenti, finestra Collaudo)
+#include "NbmBypass.hpp"          // IC8TEM-Claude 16/12, voce 399: Bypass in tutte le viste, mai insieme ai Filtri
 #include "NbmKeywordFilters.hpp"   // IC8TEM-Claude 8/12, voce 65: filtri a parole chiave nella finestra Filtri
 
 #include <QAction>
@@ -892,6 +893,9 @@ namespace
         case QEvent::ShowToParent:
         case QEvent::HideToParent:
           f_ ();
+          break;
+        case QEvent::LayoutRequest:   // voce 399: anche i cambi di testo dei figli, dove richiesto
+          if (o->property ("nbmFitOnLayout").toBool ()) f_ ();
           break;
         default:
           break;
@@ -2290,6 +2294,41 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         hl->addSpacing (8);
         hl->addWidget (clr);
       }
+      // IC8TEM-Claude (16/12, voce 399, IC8TEM: «bottone bypass per i filtri in tutte le versioni della gui»): nella
+      // testata di Attivita' di banda, che c'e' in ogni vista senza scorrere; nella JTDX resta quello dei comandi
+      if (h.title == ui->lh_decodes_title_label)
+        {
+          auto * bp = new QToolButton {head};
+          bp->setObjectName ("nbmPanelBypass");
+          bp->setText (tr ("Bypass"));
+          bp->setCursor (Qt::PointingHandCursor);
+          bp->setStyleSheet (QStringLiteral ("QToolButton#nbmPanelBypass {padding: 1px 8px;}")
+                             + nbm::bypass::style (QStringLiteral ("QToolButton#nbmPanelBypass")));
+          ui->cbBypass->setToolTip (tr ("Bypass: the display filters no longer hide anything. Turning it on switches off Filters and CQ/73; turning one of them on switches Bypass off."));
+          bp->setToolTip (ui->cbBypass->toolTip ());
+          nbm::bypass::mirror (bp, ui->cbBypass);
+          hl->insertSpacing (hl->count () - 2, 8);   // prima dello spazio e di «Cancella»
+          hl->insertWidget (hl->count () - 2, bp);
+          // nel pannello stretto (vista normale a 1024x768: «Attivita' di Ba») cede prima il rapporto delle
+          // decodifiche, poi «Cancella» si accorcia in «✕»: titolo e «Bypass» restano interi
+          auto * title = h.title;
+          auto * clr = head->findChild<QToolButton *> (QStringLiteral ("nbmPanelErase"));
+          auto * stat = m_nbmStatLabel.data ();
+          QString const full = clr->text ();
+          auto * fitHead = new NbmArrangeWatch {[head, title, bp, clr, stat, full] {
+              auto const * hl = head->layout ();
+              auto const width = [] (QString const& text, QWidget const * b) {return b->fontMetrics ().horizontalAdvance (text);};
+              int const frame = clr->sizeHint ().width () - width (clr->text (), clr);
+              int const need = hl->contentsMargins ().left () + hl->contentsMargins ().right () + title->sizeHint ().width ()
+                  + bp->sizeHint ().width () + width (full, clr) + frame + 8 + 8 + 4 * hl->spacing ();
+              QString const text = head->width () >= need ? full : QStringLiteral ("✕");
+              if (clr->text () != text) clr->setText (text);
+              bool const show = head->width () >= need + 16 + stat->sizeHint ().width ();
+              if (stat && stat->isHidden () == show) stat->setVisible (show);
+            }, head};
+          head->setProperty ("nbmFitOnLayout", true);
+          head->installEventFilter (fitHead);
+        }
       h.layout->insertWidget (0, head);
       if (h.title == ui->lh_decodes_title_label && m_nbmClockBox) h.layout->insertWidget (1, m_nbmClockBox);   // voce 2
       h.headings->hide ();
@@ -3093,6 +3132,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         w->setParent (more);
         row3->addWidget (w);
       }
+    ui->cbBypass->hide ();   // voce 399: al suo posto il pulsante «Bypass» nella testata; la casella resta lo stato
     if (auto * band = ui->band_controls_widget)
       {
         detach (band);
@@ -3613,8 +3653,12 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       connect (fbox, &QCheckBox::toggled, this, [this] (bool on) {
           m_settings->setValue ("NBM/Filter/On", on);
           m_nbmFilter.enabled = on;
+          // voce 399: il «Filtri» della fascia si spegne insieme, non al giro dopo
+          if (auto * fb = findChild<QPushButton *> (QStringLiteral ("nbmCompactFilter"))) fb->setChecked (on);
           LOG_INFO ("Filtri decodifiche: " << (on ? "accesi" : "spenti") << " (continenti " << (QStringList {m_nbmFilter.continents.begin (), m_nbmFilter.continents.end ()}).join (' ').toStdString () << ", solo nuovi " << (m_nbmFilter.onlyNew ? "si'" : "no") << ", solo LoTW " << (m_nbmHideNonLotw && m_nbmHideNonLotw->isChecked () ? "si'" : "no") << ")");
         });
+      // voce 399: Bypass mai acceso insieme a «Filtri» o a CQ/73, in qualunque vista o menu li si tocchi
+      nbm::bypass::exclusive (ui->cbBypass, {fbox, ui->cbCQonly});
       auto * fbtn = new QPushButton {tr ("Filters…"), c};
       fbtn->setToolTip (tr ("Hide, ignore or highlight stations by continent, worked status and lists"));
       connect (fbtn, &QPushButton::clicked, this, [this] {nbmFilterDialog ();});
@@ -8009,6 +8053,7 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
   if (on)
     {
       mk.jtdxView = true;
+      if (auto * bp = findChild<QAbstractButton *> (QStringLiteral ("nbmPanelBypass"))) bp->setVisible (!mk.jtdxView && !mk.wspr);   // voce 399: la JTDX ha il suo nella griglia
       nbmApplyCompact (false);   // parti in comune: barra dei menu, pillole via, colonna destra stretta
 
       auto borrow = [&] (QWidget * w) -> QWidget * {
@@ -8385,6 +8430,8 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
         auto * bp = pushB (tr ("Bypass"), ui->cbBypass->toolTip (), gridW);
         bp->setObjectName ("nbmJtdxBypass");
         mirror (bp, [this] {return ui->cbBypass->isChecked ();}, [this] (bool v) {ui->cbBypass->setChecked (v);});
+        bp->setStyleSheet (nbm::bypass::style (QStringLiteral ("QPushButton")));   // voce 399: arancione, come in testata
+        connect (ui->cbBypass, &QAbstractButton::toggled, bp, [bp] (bool v) {if (bp->isChecked () != v) bp->setChecked (v);});
         bg->addWidget (bp, 5, 0);
         auto * one = pushB (tr ("1 QSO"), tr ("Switch TX off after sending 73 (the same box as in Settings)"), gridW);
         one->setObjectName ("nbmJtdxOneQso");
@@ -8769,6 +8816,7 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
       if (mk.jtdxBottom)   // griglia dei pulsanti e colonna dei Tx: si rifanno ogni volta
         for (auto * child : mk.jtdxBottom->findChildren<QWidget *> (QString {}, Qt::FindDirectChildrenOnly)) delete child;
       mk.jtdxView = false;
+      if (auto * bp = findChild<QAbstractButton *> (QStringLiteral ("nbmPanelBypass"))) bp->setVisible (!mk.jtdxView && !mk.wspr);
       for (int i = 0; i < 6; ++i) rb[i]->hide ();   // NBMODES: niente pallini fuori dalla vista JTDX
       // voce 98: via i minimi delle sei righe; il massimo lo rimette nbmPlaceTxRows (tre o sei righe)
       if (mk.jtdxTabsMin >= 0) nbm::txrows::unfitColumn (ui->tabWidget, ui->gridLayout_6, mk.jtdxTabsMin);
@@ -13181,6 +13229,7 @@ void MainWindow::nbmRefreshWspr ()
       ui->outAttenuation->setMinimumWidth (wspr ? 80 : 90);   // IC8TEM-Claude (4/12, layout 1.3.12 corretto): 90 come all'avvio, non 120
       if (mk.jtdxView) ui->outAttenuation->setMinimumWidth (0);   // voce 162: nella vista JTDX e' il cursore verticale corto accanto allo strumento
       if (mk.legendNormal) mk.legendNormal->setVisible (!wspr);
+      if (auto * bp = findChild<QAbstractButton *> (QStringLiteral ("nbmPanelBypass"))) bp->setVisible (!mk.jtdxView && !mk.wspr);   // voce 399: in WSPR niente filtri
       if (mk.legendWspr) mk.legendWspr->setVisible (wspr);
       // IC8TEM-Claude (6/12, vista compatta): in WSPR la colonna delle schede torna (ciclo, TX, salti di banda)
       if (mk.compactView || mk.mshvView) nbmApplyCompact (mk.compactView);   // voce 67: anche nella disposizione MSHV

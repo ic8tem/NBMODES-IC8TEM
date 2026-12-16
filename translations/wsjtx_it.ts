@@ -19712,6 +19712,11 @@ A fine orario (o quando chiudi il programma) ti chiedo se vuoi l&apos;estratto A
         <translation>Bypass</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2295"/>
+        <source>Bypass: the display filters no longer hide anything. Turning it on switches off Filters and CQ/73; turning one of them on switches Bypass off.</source>
+        <translation>Bypass: i filtri di visualizzazione non nascondono più niente. Accendendolo si spengono Filtri e CQ/73; accendendo uno di questi si spegne Bypass.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6968"/>
         <source>1 QSO</source>
         <translation>1 QSO</translation>
