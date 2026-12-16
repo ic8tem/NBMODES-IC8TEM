@@ -21,6 +21,7 @@ module decoder_callbacks
   integer :: nbm_period_utc=-1, nbm_period_n=0
   character(len=37) :: nbm_period_msgs(NBM_PERIOD_MAX)
   real :: nbm_period_freqs(NBM_PERIOD_MAX)
+  real :: nbm_period_dts(NBM_PERIOD_MAX)=0.   ! IC8TEM-Claude (15/12): dt, per la tabella a7 di b8 in aggiunta
 
   type :: decoder_callback_context
      ! Callback state is stored on each decoder instead of captured by a nested procedure.
@@ -103,10 +104,11 @@ module decoder_callbacks
 
 contains
 
-  subroutine nbm_period_note(nutc,msg,freq)
+  subroutine nbm_period_note(nutc,msg,freq,dt)
     integer, intent(in) :: nutc
     character(len=37), intent(in) :: msg
     real, intent(in) :: freq
+    real, intent(in), optional :: dt
     call nbm_src_note_total(nutc)   ! IC8TEM-Claude (6/12): ogni riga FT8 emessa conta nel totale del benchmark
     if(nutc.ne.nbm_period_utc) then
        nbm_period_utc=nutc
@@ -116,6 +118,8 @@ contains
     nbm_period_n=nbm_period_n+1
     nbm_period_msgs(nbm_period_n)=msg
     nbm_period_freqs(nbm_period_n)=freq
+    nbm_period_dts(nbm_period_n)=0.
+    if(present(dt)) nbm_period_dts(nbm_period_n)=dt
   end subroutine nbm_period_note
 
   subroutine jt4_decoded(this,snr,dt,freq,have_sync,sync,is_deep,    &
@@ -511,7 +515,7 @@ contains
     if(abs(fdiff).lt.3.0 .and. .not.nbm_last_sens) ltry_a8=.false.   ! voce 391: una riga «?» non toglie a8
 
     decoded0=decodedvar
-    call nbm_period_note(context_nutc,decodedvar,freq)
+    call nbm_period_note(context_nutc,decodedvar,freq,dt)
 
     annot='  '
     if(nap.ne.0) then
@@ -659,7 +663,7 @@ contains
     decoded0=decoded
     fdiff=freq-context_nfqso
     if(abs(fdiff).lt.3.0) ltry_a8=.false.
-    call nbm_period_note(context_nutc,decoded,freq)
+    call nbm_period_note(context_nutc,decoded,freq,dt)
 
     annot='  '
     if(nap.eq.10) then

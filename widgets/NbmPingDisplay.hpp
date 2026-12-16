@@ -99,6 +99,8 @@ namespace nbm
     void applyFskEngineN (bool on);   // voce 210: come un clic (emette fskEngineNChanged se cambia)
     bool fskEngineN () const;
     void setFskNoClicks (bool on);
+    void applyFskNoClicks (bool on);   // voce 410: come un clic (emette fskNoClicksChanged se cambia)
+    void setCleaningShown (bool on);   // voce 410: nella vista MSHV ZAP e NB2 stanno nel blocco di ascolto
     Q_SIGNAL void fskEngineNChanged (bool on);
     // IC8TEM-Claude (11/12, voce 178, proposta 8): pulsante «Sked» (1st/2nd fisso, fine dopo N minuti) e minuti che restano
     void setSked (bool on, int minutes, int minutesLeft);

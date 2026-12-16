@@ -15508,6 +15508,16 @@ Se altre istanze condividono questo log, perdono anche loro questi contatti.</tr
         <translation>SpyServer (Airspy, HF+, RTL-SDR via rete, solo ricezione; indirizzo in File o DLL, es. 192.168.1.20:5555 rate=48000 gain=10, vuoto = 127.0.0.1:5555)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>KiwiSDR I/Q (HF receiver via network, 0-30 MHz, receive only, follows the radio; address in File or DLL, e.g. kiwi.example.org:8073 pwd=secret ritardo=0.8)</source>
+        <translation>KiwiSDR I/Q (ricevitore HF via rete, 0-30 MHz, solo ricezione, segue la radio; indirizzo in File o DLL, es. kiwi.example.org:8073 pwd=segreto ritardo=0,8)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With KiwiSDR the correction is not used: the receiver keeps its clock right with GPS.</source>
+        <translation>Col KiwiSDR la correzione non si usa: il ricevitore tiene giusto il suo orologio col GPS.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3114"/>
         <source>FT8, in the QSO with the DX · always on</source>
         <translation>FT8, nel QSO col DX · sempre attivo</translation>
@@ -16854,6 +16864,26 @@ Controlla l&apos;antenna</translation>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3496"/>
         <source>Sensitive engine (experimental)</source>
         <translation>Motore sensibile (sperimentale)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>JTDX rc9 front end (experimental)</source>
+        <translation>Parte JTDX rc9 (sperimentale)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>FT8 multithread · JTDX 2.2.160-rc9 baseline and carrier removal</source>
+        <translation>FT8 multithread · fondo spettrale e sottrazione portanti di JTDX 2.2.160-rc9</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>WSJT-X b8 in addition (experimental)</source>
+        <translation>WSJT-X b8 in aggiunta (sperimentale)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>FT8 multithread · extra lines when decoding files; on air the late phase already runs b8</source>
+        <translation>FT8 multithread · righe in più dai file aperti; in aria b8 c&apos;è già nella fase tardiva</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3496"/>
@@ -22917,6 +22947,66 @@ Cifra + mio suffisso = %SO   Cifra + suo suffisso = %SH</translation>
         <location filename="../Audio/NbmSpyServer.cpp" line="1"/>
         <source>SpyServer (Airspy, network)</source>
         <translation>SpyServer (Airspy, via rete)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: cannot read «%1» (example: kiwi.example.org:8073 pwd=secret ritardo=0.8)</source>
+        <translation>KiwiSDR: non riesco a leggere «%1» (esempio: kiwi.example.org:8073 pwd=segreto ritardo=0,8)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: write the address of the receiver in File or DLL (example: kiwi.example.org:8073)</source>
+        <translation>KiwiSDR: scrivi l&apos;indirizzo del ricevitore in File o DLL (esempio: kiwi.example.org:8073)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR I/Q</source>
+        <translation>KiwiSDR I/Q</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
+        <translation>KiwiSDR: troppi utenti, tutti i canali sono occupati; nuovo tentativo tra 30 s</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
+        <translation>KiwiSDR: password rifiutata, o nessun posto libero senza password (pwd= in File o DLL); nuovo tentativo tra 30 s</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
+        <translation>KiwiSDR: ricevitore spento o in aggiornamento; nuovo tentativo tra 30 s</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver sends to another address (%1): write it in File or DLL</source>
+        <translation>KiwiSDR: il ricevitore rimanda a un altro indirizzo (%1): scrivilo in File o DLL</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
+        <translation>KiwiSDR: tempo massimo del ricevitore finito (%1); nuovo tentativo tra 30 s</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: delay %1 s is too much for FT8 (above 2 s)</source>
+        <translation>KiwiSDR: ritardo di %1 s, troppo per l&apos;FT8 (oltre 2 s)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver sends no GPS time, DT not corrected (write ritardo= in File or DLL)</source>
+        <translation>KiwiSDR: il ricevitore non manda l&apos;ora GPS, DT non corretto (scrivi ritardo= in File o DLL)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: network delay %1 s is too much for FT8 (above 2 s)</source>
+        <translation>KiwiSDR: ritardo di rete di %1 s, troppo per l&apos;FT8 (oltre 2 s)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: %1 MHz is outside the range of the receiver (0-30 MHz)</source>
+        <translation>KiwiSDR: %1 MHz è fuori dalla gamma del ricevitore (0-30 MHz)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="154"/>
@@ -36331,6 +36421,266 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
     <message>
         <source>Exchange every 30 s. Order: airplanes.live, then OpenSky.</source>
         <translation>Scambio ogni 30 s. Ordine: airplanes.live, poi OpenSky.</translation>
+    </message>
+</context>
+<context>
+    <name>MainWindow</name>
+    <message>
+        <source>ZAP carriers (MSK144)</source>
+        <translation>ZAP portanti (MSK144)</translation>
+    </message>
+    <message>
+        <source>Fixed carriers (birdies, spurs) inside the audio band are found from the average spectrum and removed with narrow notches before the decoder (MSK144).</source>
+        <translation>Le portanti fisse (fischi, spurie) nella banda audio si trovano dallo spettro medio e si tolgono con filtri stretti prima del decoder (MSK144).</translation>
+    </message>
+    <message>
+        <source>NB2 that spares the pings (MSK144)</source>
+        <translation>NB2 che risparmia i ping (MSK144)</translation>
+    </message>
+    <message>
+        <source>Only short impulses (up to about 8 ms) far above the noise are blanked; a longer rise like a ping is left untouched (MSK144).</source>
+        <translation>Si tolgono solo gli impulsi corti (fino a circa 8 ms) molto sopra il rumore; una salita più lunga, come un ping, resta intatta (MSK144).</translation>
+    </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 2° decoder (N)</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), optional, off by default</source>
+        <translation>Secondo decoder FSK441 (N), facoltativo, spento di serie</translation>
+    </message>
+    <message>
+        <source>No clicks (FSK441)</source>
+        <translation>No impulsi (FSK441)</translation>
+    </message>
+    <message>
+        <source>FSK441: pings shorter than about 25 ms with the same energy over the whole band and without the 4 FSK441 tones (wideband clicks, e.g. a thermostat) are discarded before decoding, in MSHV and in «N». A click with the mouse always decodes. Each one is written in the verbose log as IMPULSO SCARTATO</source>
+        <translation>FSK441: i ping più corti di circa 25 ms, con la stessa energia su tutta la banda e senza i 4 toni FSK441 (scatti a larga banda, per esempio un termostato), si scartano prima della decodifica, in MSHV e in «N». Il clic del mouse decodifica sempre. Ognuno è scritto nel registro dettagliato come IMPULSO SCARTATO</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Trattieni le AP deboli non confermate</translation>
+    </message>
+    <message>
+        <source>The a-priori filter; statistics and held lines are in Tools › A-priori benchmark</source>
+        <translation>Il filtro a priori; statistiche e righe trattenute sono in Strumenti › Benchmark a priori</translation>
+    </message>
+    <message>
+        <source>CQ/73 (CQ only)</source>
+        <translation>CQ/73 (solo CQ)</translation>
+    </message>
+    <message>
+        <source>MSK144: short messages of others (SWL)</source>
+        <translation>MSK144: messaggi corti di altri (SWL)</translation>
+    </message>
+    <message>
+        <source>Decoding depth</source>
+        <translation>Profondità di decodifica</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>Fase tardiva FT8/FT4</translation>
+    </message>
+    <message>
+        <source>AP lines</source>
+        <translation>righe AP</translation>
+    </message>
+    <message>
+        <source>Only a-priori decodes weaker than this are held</source>
+        <translation>Si trattengono solo le decodifiche a priori più deboli di questo valore</translation>
+    </message>
+    <message>
+        <source>Drift recovery</source>
+        <translation>Recupero drift</translation>
+    </message>
+    <message>
+        <source>FT8, from 144 MHz</source>
+        <translation>FT8, da 144 MHz</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC</source>
+        <translation>Adatta il decoder al PC</translation>
+    </message>
+    <message>
+        <source>live</source>
+        <translation>dal vivo</translation>
+    </message>
+    <message>
+        <source>Candidate thinning (CL)</source>
+        <translation>Riduzione dei candidati (CL)</translation>
+    </message>
+    <message>
+        <source>2nd decoder (N)</source>
+        <translation>2° decoder (N)</translation>
+    </message>
+    <message>
+        <source>Which MSK144 decoders run</source>
+        <translation>Quali decoder MSK144 lavorano</translation>
+    </message>
+    <message>
+        <source>SWL: short messages of others</source>
+        <translation>SWL: messaggi corti di altri</translation>
+    </message>
+    <message>
+        <source>with SDR</source>
+        <translation>con SDR</translation>
+    </message>
+    <message>
+        <source>Only inside the radio RX filter</source>
+        <translation>Solo nel filtro RX della radio</translation>
+    </message>
+    <message>
+        <source>FT8, FT4, TCI</source>
+        <translation>FT8, FT4, TCI</translation>
+    </message>
+    <message>
+        <source>NB2 with and without</source>
+        <translation>NB2 con e senza</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation</source>
+        <translation>AGCc, compensazione AGC</translation>
+    </message>
+    <message>
+        <source>NB2 that spares the pings</source>
+        <translation>NB2 che risparmia i ping</translation>
+    </message>
+    <message>
+        <source>ZAP carriers</source>
+        <translation>ZAP portanti</translation>
+    </message>
+    <message>
+        <source>No clicks</source>
+        <translation>No impulsi</translation>
+    </message>
+    <message>
+        <source>DXCC, grids, continents</source>
+        <translation>DXCC, quadrati, continenti</translation>
+    </message>
+    <message>
+        <source>Only new</source>
+        <translation>Solo nuovi</translation>
+    </message>
+    <message>
+        <source>with Filters on</source>
+        <translation>con Filtri accesi</translation>
+    </message>
+    <message>
+        <source>switches Filters off</source>
+        <translation>spegne Filtri</translation>
+    </message>
+    <message>
+        <source>CQ/73</source>
+        <translation>CQ/73</translation>
+    </message>
+    <message>
+        <source>on this band</source>
+        <translation>sulla banda</translation>
+    </message>
+    <message>
+        <source>Worked = whole band group</source>
+        <translation>Lavorato = gruppo di bande</translation>
+    </message>
+    <message>
+        <source>HF, VHF-up</source>
+        <translation>HF, VHF e su</translation>
+    </message>
+    <message>
+        <source>Meteor scatter</source>
+        <translation>Meteor scatter</translation>
+    </message>
+    <message>
+        <source>Signal cleaning</source>
+        <translation>Pulizia del segnale</translation>
+    </message>
+    <message>
+        <source>Lines to show</source>
+        <translation>Righe da mostrare</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::listen::Block</name>
+    <message>
+        <source>Signal</source>
+        <translation>Segnale</translation>
+    </message>
+    <message>
+        <source>Lines</source>
+        <translation>Righe</translation>
+    </message>
+    <message>
+        <source>Filters</source>
+        <translation>Filtri</translation>
+    </message>
+    <message>
+        <source>Bypass</source>
+        <translation>Bypass</translation>
+    </message>
+    <message>
+        <source>More…</source>
+        <translation>Altro…</translation>
+    </message>
+    <message>
+        <source>Depth</source>
+        <translation>Profondità</translation>
+    </message>
+    <message>
+        <source>Decoding depth</source>
+        <translation>Profondità di decodifica</translation>
+    </message>
+    <message>
+        <source>More (%1)</source>
+        <translation>Altro (%1)</translation>
+    </message>
+    <message>
+        <source>All the other reception options; the number says how many differ from the default</source>
+        <translation>Tutte le altre opzioni di ascolto; il numero dice quante sono diverse da quelle di serie</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::listen::Panel</name>
+    <message>
+        <source>Reception options</source>
+        <translation>Opzioni di ascolto</translation>
+    </message>
+    <message>
+        <source>Decoding</source>
+        <translation>Decodifica</translation>
+    </message>
+    <message>
+        <source>how hard the decoder works</source>
+        <translation>quanto lavora il decoder</translation>
+    </message>
+    <message>
+        <source>Signal cleaning</source>
+        <translation>Pulizia del segnale</translation>
+    </message>
+    <message>
+        <source>changes the audio before the decoder</source>
+        <translation>cambia l&apos;audio prima del decoder</translation>
+    </message>
+    <message>
+        <source>Lines to show</source>
+        <translation>Righe da mostrare</translation>
+    </message>
+    <message>
+        <source>touches neither audio nor decoder</source>
+        <translation>non tocca né audio né decoder</translation>
+    </message>
+    <message>
+        <source>superldpc and SD decoder: always on</source>
+        <translation>superldpc e decoder SD: sempre accesi</translation>
+    </message>
+</context>
+<context>
+    <name>NbmListen</name>
+    <message>
+        <source>No effect in %1: it works in %2.</source>
+        <translation>In %1 non ha effetto: vale in %2.</translation>
+    </message>
+    <message>
+        <source>No effect in %1.</source>
+        <translation>In %1 non ha effetto.</translation>
     </message>
 </context>
 </TS>

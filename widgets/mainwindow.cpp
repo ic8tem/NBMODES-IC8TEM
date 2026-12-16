@@ -220,6 +220,7 @@
 #include "widgets/QSYMessageParser.h"
 #include "widgets/qsymonitor.h"
 #include "Network/eqsl.h"
+#include "widgets/NbmWheelGuard.hpp"   // IC8TEM-Claude (16/12, voce 446): nbm::VolumeCauseScope
 #include "widgets/NbmClockFix.hpp"
 #include "widgets/nbm_status_file.hpp"   // voce 134: nbmodes_status.txt per YA-ROT
 #include "Audio/ShortPeriodDecodePolicy.hpp"
@@ -2658,7 +2659,9 @@ MainWindow::MainWindow(QDir const& temp_directory,
     nbmRigPowerSetup ();       // IC8TEM-Claude (16/12, voce 413): Strumenti › Accensione della radio (IZ0BTV)
     nbmDecodiumSetup ();       // IC8TEM-Claude (11/12, voci 230-237): idee da Decodium 4 (ALC, storico, priorita', ...)
     nbmWaitPounceSetup ();   // IC8TEM-Claude (9/12, voce 99): W&P e Locatori nei menu (prima del riordino)
+    nbmListenSetup ();         // IC8TEM-Claude (16/12, voce 410): blocco di ascolto e voci nuove dei menu (prima del riordino)
     nbmMenuTree ();   // IC8TEM-Claude (5/12, menu ad albero): dopo tutte le voci aggiunte da codice
+    nbmListenFillSlots ();     // voce 410: dopo il riordino, che toglie le azioni da tutti i menu dove stanno
     nbmCallInfoSetup ();   // IC8TEM-Claude (9/12, voce 66): Vista › Info nominativo
     nbmSbitxSetup ();   // IC8TEM-Claude (10/12, voci 181-185): idee dal firmware sBITX di VU3EXH (dopo il riordino dei menu)
     nbmMshvSetSetup ();   // IC8TEM-Claude (11/12, voci 220-234): impostazioni prese da MSHV (dopo il riordino dei menu)
@@ -4918,6 +4921,7 @@ void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settin
     nbmApplyLogFilter ();     // filtro del log come JTDX (nominativo attuale, da data/ora)
     // IC8TEM-Claude (11/12, voce 210): casella «Secondo decoder FSK441 (N)» delle Impostazioni -> casella del display MS
     if (m_nbmPing) m_nbmPing->applyFskEngineN (m_settings->value ("NBM/Fsk441MotoreN", false).toBool ());
+    nbmListenRefresh ();   // voce 410: le Impostazioni possono aver cambiato un'opzione di ascolto
     // IC8TEM-Claude (4/12, IC8TEM: «se vado nel menu impostazioni a vedere solo... perdo un passaggio»):
     // la decodifica in sospeso si annulla solo se cambia davvero qualcosa che la riguarda (vedi sotto)
     nbmProfFollowSettings ();   // IC8TEM-Claude (12/12): il sottoprofilo attivo segue nominativo e locatore
@@ -13888,6 +13892,7 @@ void MainWindow::updateRate()
 
 void MainWindow::applyModeUiState(ModeUiState state)
 {
+  QTimer::singleShot (0, this, &MainWindow::nbmListenRefresh);   // voce 410: cosa ha effetto nel modo nuovo
   auto visible = [state] (ModeUiControl control) {
     return std::find(state.begin(), state.end(), control) != state.end();
   };
@@ -15008,6 +15013,7 @@ void MainWindow::end_tuning ()
     auto const curBand = operatingBandName ();
     m_pwrBandTuneMemory[curBand] = ui->outAttenuation->value(); // remember our Tune pwr
     m_PwrBandSetOK = false;
+    nbm::VolumeCauseScope const why {"memoria potenza (fine Tune)"};   // IC8TEM-Claude (16/12, voce 446): causa nel registro
     ui->outAttenuation->setValue(m_pwrBandTxMemory[curBand].toInt()); // set to Tx pwr
     m_PwrBandSetOK = true;
   }
@@ -15439,6 +15445,10 @@ void MainWindow::handle_transceiver_update (Transceiver::TransceiverState const&
   updateRigMeters (s);
   nbmAlc (s);
   if (high_swr) showHighSWRWarning (s.swr ());
+  // IC8TEM-Claude (16/12, voce 448, IC8TEM: «ricorda sempre l'ultima qrg usata quando ti chiudi», IU1MJS): senza
+  // CAT (radio None) si riparte dall'ultima QRG salvata, non dalla 145 MHz della radio finta. Prima di
+  // resumeModeRetune: il cambio di modo dell'avvio, rinviato fin qui, portava la 145 sulla 144,174 (FT8 in 2 m)
+  if (!old_state.online () && s.online ()) nbmQrgNoCatStart ();
   resumeModeRetune ();
 }
 

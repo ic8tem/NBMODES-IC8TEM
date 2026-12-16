@@ -36,6 +36,14 @@ IC8TEM: «quando hai finito questa unione, devi rileggere tutto quello che ti ho
 - **Documento tecnico sulla decodifica** (14/12): «apri nuova sessione per discussione di un documento tecnico che spieghi come sia effettuata la decodifica nei vari modi (ft8 ft4 q65 msk144 fsk441 etc)»: sessione `doc-decodifica-modi` aperta, nessun commit ancora. Decisione: «JTTY COME FST4 E QRA64 NON MI INTERESSANO DA AGGIUNGERE AL PROGRAMMA, COSì COME JS8CALL».
 - **439**: i rami del cloud toccano solo FT8, nessun file FT4.
 
+## Voce 448 (16/12, IU1MJS): senza CAT si riparte dall'ultima QRG usata — FATTA il 16/12
+
+IC8TEM: «se non viene individuata la radio come CAT, quindi sia al primo avvio, sia per il futuro, ricorda sempre l'ultima qrg usata quando ti chiudi. poi va nei ringraziamenti». Proposta di Maurizio, IU1MJS.
+- Fatto (ramo `claude/v448-qrg-senza-cat-735695` da rel1100 6be4c607a): alla chiusura `NBM/QrgNoCat/Freq|Mode|Band`; con la radio «None» al primo collegamento si riparte da lì (prima andava a 144,174: radio finta a 145 MHz + cambio di modo rinviato); primo avvio dopo l'aggiornamento da `Common/DialFreq`; con il CAT nulla cambia. Regola in `widgets/NbmQrgNoCat.hpp` (`test_nbm_qrg_no_cat`), collegamento in `widgets/mainwindow_v448.cpp`. IU1MJS nei ringraziamenti.
+- Da provare: con una radio in CAT (deve restare tutto come prima) e da IU1MJS con la sua configurazione senza CAT.
+- Provato in modalità di prova (radio None): 14,080 dal vecchio DialFreq, 7,076 dalla chiave nuova, modo cambiato → 14,074, CAT su COM inesistente → resta la salvata. `test_nbm_qrg_no_cat` 18/18.
+- Non toccato: con OK nelle Impostazioni e la radio «None» la radio finta si riapre a 145 MHz e il programma la segue come prima; la ripresa della 448 vale solo al primo collegamento dopo l'avvio. Da guardare se IU1MJS lo segnala.
+
 ## Voce 447 (16/12): giro di ottimizzazione CPU, GPU e RAM dopo le voci del 15-16/12
 
 IC8TEM (notte 15-16/12): «quando tutte le sessioni figlie hanno consegnato compilazioni, apri una nuova sessione per l'ottimizzazione delle risorse cpu-gpu-ram. occhio che non voglio erodere le decodifiche». Sessione «Studio: altre ottimizzazioni di CPU e RAM».
@@ -47,6 +55,7 @@ IC8TEM (notte 15-16/12): «quando tutte le sessioni figlie hanno consegnato comp
 
 IC8TEM: «si nota che in ft8 c'è un progressivo abbassamento del volume di ricezione, che non trova giustificazione in un cambio delle impostazioni audio del sistema operativo: vuoi leggere nel codice se intervenga qualche comando? magari è la compensazione agc? oppure il tentativo di controllo del alc delle radio?».
 - Prima lettura del codice e del registro verboso (copia): chi tocca il guadagno RX (cursore e attenuazione, AGC/normalizzazione, comandi CAT di livello AF/RF, controllo ALC della 405 «Vol TX abbassato dall'ALC», profili, Windows/mixer). Poi causa con righe del registro, proposta e correzione.
+- FATTA il 16/12 nel ramo `v446-volume-rx` (vedi REQUISITI): rotella sui volumi solo dopo un clic, ogni cambio di volume nel registro con la causa, media AUDIO ogni 5 minuti. Resta da vedere in aria se il calo del 15/12 su 40 m (radio/banda) si ripete: le righe «AUDIO media» diranno da quando.
 
 ## Voce 445 (16/12): un comando, lo stesso funzionamento in tutte le viste; Hound/SuperHound nella vista JTDX; SuperFox nella Multi Answer
 
@@ -238,11 +247,14 @@ IC8TEM: «prima della compilazione finale, quando tutti i commit hanno completat
 ## Voce 410 (14/12): riordino di profondità, NB2, ZAP e filtri in tutte le viste, da mercoledì 16/12
 
 IC8TEM: «riorganizza la filtrazione: mantieni le opzioni attuali ma riorganizzi per tutte le gui la visualizzazione delle questioni di normal deep, nb2, zap etc..».
-- Proposta pronta il 14/12 sul ramo `claude/v410-riordino-filtri-e20aff` (3cb1efb2e): `docs/bozzetti/Filtri-410-proposta.*` e `Filtri-410-inventario.md`. Da approvare da IC8TEM.
 - Nessuna opzione tolta o cambiata: stesso effetto, stessi valori di serie, stesse chiavi salvate. Cambia solo la disposizione.
 - Prima l'inventario vista per vista, poi una proposta con tre gruppi distinti: decodifica, pulizia del segnale, righe da mostrare. Bozzetto da approvare prima del codice.
 - **IC8TEM (14/12): «dalla sessione voce 410 deve quindi derivare la materia del riordino dei menu».** Inventario, gruppi e nomi della 410 si decidono per primi e valgono anche nei menu (voci 408 e 400). Il codice della 410 resta al suo posto nella fila.
-- Raccordo con 399 (Bypass), 400 e 408 (menu), 406 e 407 (griglie). Posto nella fila confermato da IC8TEM il 14/12: dopo la 399 e prima della 406.
+- Raccordo con 399 (Bypass), 400 e 408 (menu), 406 e 407 (griglie). Posto nella fila confermato da IC8TEM: dopo la 399 e prima della 406.
+- **14/12, inventario, bozzetto e menu APPROVATI da IC8TEM («Sì, va bene»)**: `docs/bozzetti/Filtri-410-inventario.md` e `Filtri-410-approvato.html/.png`, menu in `NBMODES-build/memoria/voce-410-gruppi-e-menu.md`, ramo `claude/v410-riordino-filtri-e20aff`. Un blocco solo di otto comandi in tutte le viste, il resto in un pannello «Altro…».
+- **16/12, FATTA** (ramo `claude/v410-riordino-filtri-e20aff`): blocco unico in tutte le viste, pannello «Altro…», menu Decodifica in gruppi; con rel1100 dentro, 12 prove passate, foto a 1024x768 (compatta alta come prima, MSHV +36 px, JTDX +10 px). Da provare in aria. Da decidere con IC8TEM: il «Bypass» della 399 sopra Attività di banda resta accanto a quello del blocco?
+- **Difetto trovato, da correggere con la 405**: CQ/73 smette di filtrare in vista compatta (`nbm::shown (ui->cbCQonly)`, `mainwindow.cpp` 4540, 11089, 20750, 20761, 20767), stessa causa di Auto Seq.
+- Per la 399, corretto il 16/12: IC8TEM (15/12) ha deciso che «bypass supera tutte le filtrazioni a prescindere» e che Bypass e Filtri non possono essere accesi insieme (se si accende Bypass, Filtri si spegne). Oggi invece DXCC, quadrati, continenti e «solo nuovi» restano attivi anche col Bypass (`nbmFilterAccepts`): è da cambiare.
 
 ## Voce 409 (14/12): finestre testuali per DX cluster, airplanes.live e OpenSky, da mercoledì 16/12
 
@@ -289,11 +301,32 @@ IC8TEM: «potresti usare una sorta di tabella percentuale con delle righe fittiz
 - Scelta riferita dalla sessione 406 (14/12): nella vista MSHV griglia su tutta la finestra, linee di divisione fisse. Base del calcolo: `widgets/NbmCompactBarFit.hpp`; prima si misurano i minimi veri dei comandi.
 - Riferito dalla sessione 406 (14/12): carattere 10 di serie, può scendere fino a **8 punti** solo dove non entra nemmeno la scritta breve; poi a capo, mai tagliata. Vale per la vista MSHV e per le Impostazioni (commit a parte).
 
-## Voce 405 (13/12): divisore bloccato nella vista JTDX (IK3BNO), compilare da mercoledì 16/12
+## Voci 418-425 e punti della 405 (13-14/12): richieste dopo la 1.10.0, rinumerate dalla sessione generale il 15/12, DA FARE, al «vai» di IC8TEM (non compilare prima)
 
-IC8TEM: «ik3bno non riesce a spostare la linea di divisione tra le finestre in vista jtdx». Immagine e registro arrivano nella sessione della voce 405; causa ancora da trovare.
-- Il divisore deve potersi trascinare e la posizione deve restare dopo ridimensionamento, cambio di vista e riavvio, senza tagliare i pulsanti.
-- Guardare insieme il punto 11 del revisore (passando da JTDX a classica il divisore resta dov'era).
+Testo completo in fondo a `docs/REQUISITI-IC8TEM.md`.
+- **405 punto 1**: Auto Seq fermo in vista compatta (PRIORITÀ 1)
+- **405 punto 2**: la potenza cala da sola (lettura ALC)
+- **405 punto 3**: finestra Log e pulsante Log QSO
+- **405 punto 7**: recupero dei QSO non registrati, all'avvio
+- **405 punto 5**: vista compatta, riquadro «Comandi» al posto della Multi Answer spenta
+- **405 punto 6**: blocco della frequenza TX nelle viste JTDX e compatta
+- **409**: finestra Telnet col testo
+- **418**: display MS, una riga in meno sopra le decodifiche e via il riquadro del modo
+- **419**: «Ricerca» non trova il locatore di molti nominativi: si ferma a 999.999 righe di CALL3 (PRIORITÀ 1)
+- **420**: tutte le funzioni devono andare in ogni vista
+- **421**: locatore nella lista utenti della chat KST
+- **422**: il profilo del nominativo porta anche cluster e chat
+- **423**: nei modi meteor scatter i QSO persi vanno a log da soli
+- **424**: volume RX, volume TX e blocco della frequenza TX sempre visibili in ogni vista (PRIORITÀ 1), bozzetto APPROVATO alla lettera (`docs/bozzetti/voce-424-425-comandi-vitali.html`)
+- **425**: vista JTDX, mancano distanza e azimut del DX, stesso bozzetto APPROVATO
+
+## Voce 405 (13/12): divisore bloccato nella vista JTDX (IK3BNO), DA FARE, al «vai» di IC8TEM (non compilare prima)
+
+IC8TEM: «ik3bno non riesce a spostare la linea di divisione tra le finestre in vista jtdx». Difetto della 1.10.0, causa trovata leggendo `widgets/mainwindow_nbmlayout.cpp`.
+- **Causa**: `fitBand` (dentro `mk.jtdxSyncs`, ogni 500 ms) e `nbmFitMainArrangement` (ramo `jtdxView`) rimettono sempre la larghezza di `nbmJtdxBandWidth`; in vista JTDX `splitterMoved` non salva la larghezza trascinata; `setMaximumWidth` ferma la corsa a 60 caratteri.
+- **Soluzione**: salvare una quota propria della vista JTDX (chiave separata da quella della vista normale) e usarla in `nbmJtdxBandWidth`, fra il minimo del pannello e quanto lascia la colonna destra; niente riallineamento col tasto del mouse giù; via il massimo di 60 caratteri quando c'è una scelta; doppio clic sulla maniglia = larghezza automatica (da valutare).
+- Punto 11 del revisore (da JTDX a classica il divisore resta dov'era): causa diversa, il ripristino di `mk.jtdxSplit`. Provarlo insieme.
+- La posizione deve restare dopo ridimensionamento, cambio di vista e riavvio, senza tagliare i pulsanti.
 - IK3BNO va aggiunto ai tester in `widgets/about.cpp` e nel README.
 - **Aggiunte di IC8TEM nella stessa sessione (13/12), dettagli in `v405-divisore-jtdx.md` nelle note condivise** (la causa del divisore e' trovata: larghezza rimessa ogni 500 ms). Aspettare il suo «vai». In ordine:
   1. **Difetto, per primo: Auto Seq non va in vista compatta** (1.10.0, confermato dal registro). La logica usa `nbm::shown (ui->cbAutoSeq)` e la compatta nasconde la scheda; il pulsante «Auto» resta verde. Usare `selfShown`, provare un QSO intero FT8 e FT4 in ogni vista.

@@ -85,6 +85,7 @@ set (wsjt_qt_CXXSRCS
   widgets/NbmNotifyPage.cpp
   widgets/NbmQo100Page.cpp
   widgets/NbmDxccAlert.cpp
+  widgets/NbmListenBlock.cpp
   logbook/logbook.cpp
   logbook/AdifQso.cpp
   logbook/EmeCabrillo.cpp
@@ -203,6 +204,8 @@ set (wsjtx_CXXSRCS
   Audio/NbmRtlTcp.cpp
   Audio/NbmSdrSpyServer.cpp
   Audio/NbmSpyServer.cpp
+  Audio/NbmSdrKiwiIq.cpp
+  Audio/NbmKiwiIq.cpp
   Audio/NbmIcomLanAudio.cpp
   widgets/meterwidget.cpp
   widgets/signalmeter.cpp
@@ -339,12 +342,14 @@ set (wsjtx_CXXSRCS
   Modulator/JttyTxStream.cpp
   widgets/mainwindow_settings.cpp
   widgets/mainwindow_nbmlayout.cpp
+  widgets/mainwindow_v446.cpp
   widgets/mainwindow_nbmwanted.cpp
   widgets/mainwindow_autotest.cpp
   widgets/mainwindow_collaudo.cpp
   widgets/mainwindow_houndauto.cpp
   widgets/mainwindow_superfox.cpp
   widgets/mainwindow_dxped.cpp   # IC8TEM-Claude (16/12, voce 402)
+  widgets/mainwindow_v448.cpp   # IC8TEM-Claude (16/12, voce 448, IU1MJS): QRG senza CAT
   widgets/mainwindow_late.cpp
   widgets/mainwindow_profili.cpp
   widgets/mainwindow_cqreturn.cpp
@@ -353,6 +358,7 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_reti.cpp
   widgets/mainwindow_rxperiod.cpp
   widgets/mainwindow_nbmmenus.cpp
+  widgets/mainwindow_nbmlisten.cpp   # voce 410
   widgets/mainwindow_waitpounce.cpp
   widgets/mainwindow_multianswer.cpp
   widgets/mainwindow_txmacros.cpp
@@ -455,6 +461,7 @@ set (wsjt_FSRCS
   lib/jt65_mod.f90
   lib/jt65_mod6.f90 #ft8md
   lib/nbm_srcstat.f90
+  lib/nbm_plaus.f90
   lib/nbm_blank.f90
   lib/ft8_decode.f90
   lib/ft4_decode.f90
@@ -490,6 +497,7 @@ set (wsjt_FSRCS
   lib/ft8var/ft8_coarse_cache.f90
   lib/ft8var/ft8_coarse_sync.f90
   lib/ft8var/ft8_mtd_residual.f90
+  lib/ft8var/ft8var_rc9.f90
   lib/ft8var/ft8_decodevar.f90
   lib/jtty/jtty_source_codec.f90
   lib/jtty/jtty_mod.f90
