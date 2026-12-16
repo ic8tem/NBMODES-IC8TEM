@@ -769,6 +769,7 @@ struct MainWindow::NbmMockup
     Qt::Alignment align;
     QSize minS, maxS;
     QSizePolicy pol;
+    bool keepSize {false};   // voce 405: misure lasciate a updateMainWindowControlSizes (carattere cambiato uscendo)
   };
   bool jtdxView {false};                   // NBM/Layout/Jtdx
   QPointer<QAction> viewJtdxAct;
@@ -794,6 +795,13 @@ struct MainWindow::NbmMockup
   QPointer<QWidget> g19Vit;                // voci 405 e 424: Vol RX, Vol TX e Blocca Freq TX sotto i pulsanti
   QPointer<QPushButton> g19Hold;           // interruttore Blocca Freq TX (specchio di cbHoldTxFreq)
   QPointer<QLabel> g19TxLabel;             // «Vol TX» o «Pwr TX» (WSPR)
+  // voce 405, punto 5 (bozzetto voce-405-riquadro-comandi.html approvato il 16/12): riquadro «Comandi» con la Multi
+  // Answer spenta o fuori da FT8/FT4. Caselle vere prese in prestito (g19Borrowed), pulsanti copie legate agli originali
+  QPointer<QScrollArea> g19Cmd;
+  QPointer<QWidget> g19CmdInner;           // si rifa' a ogni entrata, si cancella uscendo
+  QList<std::function<void ()>> g19CmdSyncs;
+  QPointer<QTimer> g19CmdTimer;
+  std::function<void ()> g19CmdSync;      // visibilita', spazio e copie (anche da nbmRefreshCompactMa)
   int g19RhStretch {-1};                   // stretch di Frequenza RX prima della vista
   QSize g19RightMin, g19RightMax;
   int g19BandMin {-1};                     // minimo di Attivita' di banda prima della vista (mezzo schermo 1366: 150 px)
@@ -6933,6 +6941,7 @@ void MainWindow::nbmEnsurePingDisplay ()
           if (mode == "MSK144" && !m_nbmMsk144Dual && !m_nbmMsk144MshvOnly) m_nbmMshv->release ();
           else m_nbmMshv->setMode (mode);
           nbmSyncMsPills ();
+          nbmCqTxSyncEnabled ();   // voce 405: «Tx CQ» in grigio nei modi di MSHV
           LOG_INFO ("Display MS: modo di ricezione " << mode << (m_nbmMsk144Dual && mode == "MSK144" ? " (doppia passata WSJT-X+MSHV)" : ""));
           nbmFsk441TrModeChanged (mode);   // IC8TEM-Claude (10/12, voce 110): periodo T/R di FSK441
           nbmFsk441MsWindow ();   // IC8TEM-Claude (11/12, voce 178, proposta 15): finestra DF di FSK441 nel waterfall
@@ -9562,6 +9571,7 @@ void MainWindow::nbmApplyCompactSide (bool on)
           mk.g19RhStretch = mk.rightLayout->stretch (rh);
           mk.rightLayout->setStretch (rh, 0);   // Frequenza RX: le sue 3 righe, il resto va a Multi Answer
         }
+      nbmG19BuildCommands (borrow);   // voce 405, punto 5: riquadro Comandi sotto la Multi Answer (dopo g19RhStretch)
 
       // la scheda dei comandi resta vuota di quello che serve: via (vista SWL: la ricorda nbmSyncLowerPanel)
       // voce 405 (revisione): all'avvio la scheda non e' ancora stata mostrata e isHidden () e' vero anche senza SWL
@@ -9675,8 +9685,11 @@ void MainWindow::nbmApplyCompactSide (bool on)
           else if (b.layout)
             b.layout->addWidget (w);
           if (w->parentWidget () != b.parent) w->setParent (b.parent);
-          w->setMinimumSize (b.minS);
-          w->setMaximumSize (b.maxS);
+          if (!b.keepSize)
+            {
+              w->setMinimumSize (b.minS);
+              w->setMaximumSize (b.maxS);
+            }
           w->setSizePolicy (b.pol);
           if (w->isHidden () != hidden) w->setVisible (!hidden);
           ++returned;
@@ -9708,6 +9721,16 @@ void MainWindow::nbmApplyCompactSide (bool on)
           mk.rightLayout->removeWidget (mk.g19Vit);
           mk.g19Vit->hide ();
         }
+      // voce 405, punto 5: le caselle prestate sono gia' tornate a casa (qui sopra): il contenuto del riquadro si cancella
+      if (mk.g19CmdTimer) mk.g19CmdTimer->stop ();
+      mk.g19CmdSyncs.clear ();
+      if (mk.g19Cmd)
+        {
+          mk.rightLayout->removeWidget (mk.g19Cmd);
+          mk.g19Cmd->hide ();
+          delete mk.g19Cmd->takeWidget ();
+        }
+      if (mk.maBox) mk.maBox->setMaximumHeight (QWIDGETSIZE_MAX);
       int const rhNow = mk.rightLayout->indexOf (ui->rh_decodes_widget);
       if (rhNow >= 0 && mk.g19RhStretch >= 0) mk.rightLayout->setStretch (rhNow, mk.g19RhStretch);
       mk.g19RhStretch = -1;
@@ -9752,6 +9775,268 @@ void MainWindow::nbmApplyCompactSide (bool on)
   nbmFitMainArrangementSoon ();
 }
 
+// IC8TEM-Claude (16/12, voce 405 punto 5, IC8TEM: «se io non attivo il multi answer mi fai vedere tutte le opzioni della
+// vista classica che servono per l'operatività»; bozzetto voce-405-riquadro-comandi.html: «il bozzetto del riquadro
+// comandi va bene, procedi»). Riquadro «Comandi» della vista compatta sotto la scheda Multi Answer, quando la Multi Answer
+// e' spenta o il modo non ce l'ha (fuori da FT8/FT4; Fox e Pile-up Q65 hanno le loro liste). Le caselle Tx, Rx, Rapporto,
+// risposta al CQ, F Tol, T/R e Sottomodo sono quelle vere con le loro etichette, prestate come il resto della colonna
+// (g19Borrowed: tornano a casa uscendo, e il modo le mostra o nasconde da se'). Pulsanti e interruttori sono copie legate
+// agli originali, perche' Bypass, Watchdog, Caccia e Genera messaggi li spostano altre disposizioni della scheda. Righe in
+// ordine d'importanza; nella finestra bassa il riquadro scorre e nessun comando resta tagliato.
+void MainWindow::nbmG19BuildCommands (std::function<QWidget * (QWidget *)> const& borrow)
+{
+  if (!m_nbmMock || !m_nbmMock->rightLayout || !m_nbmMock->maBox) return;
+  auto& mk = *m_nbmMock;
+  if (!mk.g19Cmd)
+    {
+      mk.g19Cmd = new QScrollArea {mk.rightCol};
+      mk.g19Cmd->setObjectName ("nbmG19Commands");
+      // nascosto dalla vista (Multi Answer accesa, Fox, Pile-up): per nbm::shown le caselle vere restano attive (voce 420)
+      mk.g19Cmd->setProperty ("nbmHiddenByView", true);
+      mk.g19Cmd->setFrameShape (QFrame::NoFrame);
+      mk.g19Cmd->setWidgetResizable (true);
+      mk.g19Cmd->setHorizontalScrollBarPolicy (Qt::ScrollBarAlwaysOff);
+      mk.g19Cmd->viewport ()->setAutoFillBackground (false);
+      mk.g19Cmd->hide ();
+      mk.g19CmdTimer = new QTimer {this};
+      mk.g19CmdTimer->setInterval (500);
+      connect (mk.g19CmdTimer.data (), &QTimer::timeout, this, [this] {
+          if (m_nbmMock && m_nbmMock->g19CmdSync) m_nbmMock->g19CmdSync ();
+        });
+      // visibilita', copie e spazio: alla scheda Multi Answer quando e' accesa, se no a Frequenza RX; il riquadro alto
+      // quanto il suo contenuto (scorre se manca posto)
+      mk.g19CmdSync = [this] {
+          if (!m_nbmMock || !m_nbmMock->g19Cmd) return;
+          auto& m = *m_nbmMock;
+          bool const fox = m_config.special_op_id () == SpecOp::FOX;
+          bool const pileup = m_mode == "Q65" && m_config.special_op_id () == SpecOp::Q65_PILEUP;
+          bool const ftx = m_mode == "FT8" || m_mode == "FT4";
+          bool const want = m.g19 && m.g19CmdInner && !fox && !pileup && !(ftx && m_nbmMaOn);
+          if (m.g19Cmd->isHidden () == want)
+            {
+              m.g19Cmd->setVisible (want);
+              LOG_INFO ("Vista compatta: riquadro Comandi " << (want ? "mostrato" : "nascosto") << " (" << m_mode.toStdString ()
+                        << ", Multi Answer " << (m_nbmMaOn ? "accesa" : "spenta") << ")");
+            }
+          if (m.g19CmdTimer)
+            {
+              if (want && !m.g19CmdTimer->isActive ()) m.g19CmdTimer->start ();
+              else if (!want && m.g19CmdTimer->isActive ()) m.g19CmdTimer->stop ();
+            }
+          if (!m.g19 || !m.rightLayout) return;
+          if (want)
+            for (auto const& f : m.g19CmdSyncs) f ();
+          bool const maOn = m.maCard && !m.maCard->isHidden () && !want;
+          int const rh = m.rightLayout->indexOf (ui->rh_decodes_widget);
+          int const ma = m.maBox ? m.rightLayout->indexOf (m.maBox) : -1;
+          if (rh >= 0 && m.rightLayout->stretch (rh) != (maOn ? 0 : 1)) m.rightLayout->setStretch (rh, maOn ? 0 : 1);
+          if (ma >= 0 && m.rightLayout->stretch (ma) != (maOn ? 1 : 0)) m.rightLayout->setStretch (ma, maOn ? 1 : 0);
+          if (m.maBox)
+            {
+              // Multi Answer spenta: della scheda resta l'interruttore, senza il vuoto sotto
+              int const mh = want ? std::max (m.maBox->minimumSizeHint ().height (), m.maBox->sizeHint ().height ()) : QWIDGETSIZE_MAX;
+              if (m.maBox->maximumHeight () != mh) m.maBox->setMaximumHeight (mh);
+            }
+          if (want && m.g19CmdInner)
+            {
+              int const full = m.g19CmdInner->sizeHint ().height ();
+              // due righe almeno (finestra bassa: Win7 1366x768 a mezzo schermo), il resto scorre
+              int const minH = std::min (full, 2 * (fontMetrics ().height () + 12));
+              if (m.g19Cmd->maximumHeight () != full) m.g19Cmd->setMaximumHeight (full);
+              if (m.g19Cmd->minimumHeight () != minH) m.g19Cmd->setMinimumHeight (minH);
+            }
+        };
+    }
+  delete mk.g19Cmd->takeWidget ();
+  mk.g19CmdSyncs.clear ();
+  auto * in = new QWidget;
+  in->setObjectName ("nbmG19CommandsInner");
+  auto * v = new QVBoxLayout {in};
+  v->setContentsMargins (0, 4, 0, 2);
+  v->setSpacing (4);
+  auto * title = new QLabel {tr ("Commands"), in};
+  {QFont f = title->font (); f.setBold (true); title->setFont (f);}
+  v->addWidget (title);
+
+  // le caselle vere tengono le loro misure (le rifa updateMainWindowControlSizes al cambio di carattere): uscendo
+  // non si rimettono quelle prese entrando
+  auto take = [&] (QWidget * w) -> QWidget * {
+      if (!w || !borrow (w)) return nullptr;
+      if (!mk.g19Borrowed.isEmpty () && mk.g19Borrowed.last ().w == w) mk.g19Borrowed.last ().keepSize = true;
+      return w;
+    };
+  // visibilita' copiata solo se l'originale non lo nasconde la vista stessa (Caccia W&P+: nbmApplyCompact)
+  auto sameEnabled = [this] (QWidget * copy, QWidget * src, bool vis = true) {
+      m_nbmMock->g19CmdSyncs << [c = QPointer<QWidget> {copy}, s = QPointer<QWidget> {src}, vis] {
+          if (!c || !s) return;
+          if (c->isEnabled () != s->isEnabled ()) c->setEnabled (s->isEnabled ());
+          if (vis && c->isHidden () != s->isHidden ()) c->setVisible (!s->isHidden ());
+        };
+    };
+  auto button = [&] (QString const& text, QString const& tip, char const * name) {
+      auto * b = new QPushButton {text, in};
+      b->setObjectName (QString::fromLatin1 (name));
+      b->setToolTip (tip);
+      b->setMinimumWidth (0);
+      b->setSizePolicy (QSizePolicy::Expanding, QSizePolicy::Fixed);
+      b->setStyleSheet (QStringLiteral ("QPushButton {padding-left: 3px; padding-right: 3px;}"
+                                        " QPushButton:checked {background: #dff3e4; color: #0f5d2a; border: 1px solid #7cc58f;}"));
+      return b;
+    };
+  // Tx e Rx: casella vera e il pulsante che porta una frequenza sull'altra (pbR2T / pbT2R di WSJT-X)
+  auto freqRow = [&] (QLabel * l, QWidget * spin, QString const& text, QString const& tip, char const * name, void (MainWindow::*slot) ()) {
+      auto * h = new QHBoxLayout;
+      h->setSpacing (4);
+      v->addLayout (h);
+      if (take (l)) h->addWidget (l);
+      if (take (spin)) h->addWidget (spin, 1);
+      auto * b = button (text, tip, name);
+      b->setSizePolicy (QSizePolicy::Preferred, QSizePolicy::Fixed);
+      connect (b, &QPushButton::clicked, this, [this, slot, text] {
+          LOG_INFO ("Vista compatta, Comandi: " << text.toStdString ());
+          (this->*slot) ();
+        });
+      sameEnabled (b, spin);
+      h->addWidget (b);
+    };
+  freqRow (m_txFrequencyLabel, ui->TxFreqSpinBox, tr ("Tx ← Rx"), tr ("Tx frequency = Rx frequency"), "nbmG19CmdR2T", &MainWindow::on_pbR2T_clicked);
+  freqRow (m_rxFrequencyLabel, ui->RxFreqSpinBox, tr ("Rx ← Tx"), tr ("Rx frequency = Tx frequency"), "nbmG19CmdT2R", &MainWindow::on_pbT2R_clicked);
+  // Rapporto e Genera messaggi
+  {
+    auto * h = new QHBoxLayout;
+    h->setSpacing (4);
+    v->addLayout (h);
+    if (take (m_reportLabel)) h->addWidget (m_reportLabel);
+    if (take (ui->rptSpinBox)) h->addWidget (ui->rptSpinBox, 1);
+    auto * gen = button (tr ("Generate messages"), ui->genStdMsgsPushButton->toolTip (), "nbmG19CmdGen");
+    connect (gen, &QPushButton::clicked, this, [this] {ui->genStdMsgsPushButton->click ();});
+    sameEnabled (gen, ui->genStdMsgsPushButton);
+    h->addWidget (gen, 1);
+  }
+  // risposta al CQ (la tendina vera: il modo e Auto Seq la mostrano o nascondono), Macro, Stop, Ignora, Caccia, Bypass
+  {
+    auto * g = new QGridLayout;
+    g->setSpacing (4);
+    v->addLayout (g);
+    if (take (ui->respondComboBox))
+      {
+        ui->respondComboBox->setSizePolicy (QSizePolicy::Expanding, QSizePolicy::Fixed);
+        g->addWidget (ui->respondComboBox, 0, 0);
+      }
+    if (auto * src = findChild<QPushButton *> (QStringLiteral ("nbmMsMacrosButton")))
+      {
+        auto * mac = button (src->text (), src->toolTip (), "nbmG19CmdMacros");
+        connect (mac, &QPushButton::clicked, this, [src = QPointer<QPushButton> {src}] {if (src) src->click ();});
+        sameEnabled (mac, src);
+        g->addWidget (mac, 0, 1);
+      }
+    auto * stop = button (ui->stopButton->text (), ui->stopButton->toolTip (), "nbmG19CmdStop");
+    connect (stop, &QPushButton::clicked, this, [this] {ui->stopButton->click ();});
+    sameEnabled (stop, ui->stopButton);
+    g->addWidget (stop, 1, 0);
+    auto * ign = button (ui->ignoreButton->text (), ui->ignoreButton->toolTip (), "nbmG19CmdIgnore");
+    connect (ign, &QPushButton::clicked, this, [this] {ui->ignoreButton->click ();});
+    sameEnabled (ign, ui->ignoreButton);
+    g->addWidget (ign, 1, 1);
+    // interruttori: stesso stato dell'originale, nei due versi
+    auto mirror = [&] (QAbstractButton * src, QString const& text, char const * name, int r, int c, bool vis = true) {
+        if (!src) return;
+        auto * b = button (text, src->toolTip (), name);
+        b->setCheckable (true);
+        b->setChecked (src->isChecked ());
+        connect (b, &QPushButton::toggled, src, [src] (bool on) {if (src->isChecked () != on) src->setChecked (on);});
+        connect (src, &QAbstractButton::toggled, b, [b] (bool on) {if (b->isChecked () != on) {QSignalBlocker k {b}; b->setChecked (on);}});
+        sameEnabled (b, src, vis);
+        g->addWidget (b, r, c);
+      };
+    mirror (m_nbmHuntBtn, m_nbmHuntBtn ? m_nbmHuntBtn->text () : QString {}, "nbmG19CmdHunt", 2, 0, false);
+    mirror (ui->cbBypass, tr ("Bypass"), "nbmG19CmdBypass", 2, 1);
+    // voce 420: «Solo CQ» resta attivo anche con la scheda nascosta (nbm::shown): qui si vede e si spegne
+    mirror (ui->cbCQonly, ui->cbCQonly->text (), "nbmG19CmdCqOnly", 3, 0);
+    g->setColumnStretch (0, 1);
+    g->setColumnStretch (1, 1);
+  }
+  // «Tx CQ nnn» con la sua casella e «Rientro CQ» (MSK144 e modi VHF; le caselle vere si mostrano e nascondono da se'):
+  // con la voce 420 la casella nascosta dalla vista conta lo stesso, qui si vede accesa e si spegne (caso IZ8DSX, 12/12)
+  {
+    auto * h = new QHBoxLayout;
+    h->setSpacing (4);
+    v->addLayout (h);
+    if (take (ui->sbCQTxFreq)) h->addWidget (ui->sbCQTxFreq, 1);
+    if (take (ui->cbCQTx)) h->addWidget (ui->cbCQTx);
+    if (take (m_nbmCqReturnBtn.data ())) h->addWidget (m_nbmCqReturnBtn);
+  }
+  // Watchdog TX e AGC (attenuazione RX software per banda): caselle legate a quelle della scheda
+  {
+    auto * h = new QHBoxLayout;
+    h->setSpacing (4);
+    v->addLayout (h);
+    auto * wdl = new QLabel {tr ("Watchdog TX"), in};
+    wdl->setObjectName ("nbmMuted");
+    h->addWidget (wdl);
+    auto * wd = new QSpinBox {in};
+    wd->setObjectName ("nbmG19CmdWatchdog");
+    wd->setRange (0, 99);
+    wd->setSuffix (tr (" min"));
+    wd->setSpecialValueText (tr ("off"));
+    wd->setValue (m_config.watchdog ());
+    wd->setToolTip (tr ("TX watchdog: stops transmitting after this many minutes without operator activity (0 = off)"));
+    connect (wd, QOverload<int>::of (&QSpinBox::valueChanged), this, [this] (int m) {
+        if (m_nbmWatchdogSpin) m_nbmWatchdogSpin->setValue (m);   // scrive le Impostazioni e il registro
+        else if (m_config.watchdog () != m) m_config.set_watchdog (m);
+      });
+    m_nbmMock->g19CmdSyncs << [this, wd = QPointer<QSpinBox> {wd}] {
+        if (wd && !wd->hasFocus () && wd->value () != m_config.watchdog ()) {QSignalBlocker k {wd.data ()}; wd->setValue (m_config.watchdog ());}
+      };
+    h->addWidget (wd, 1);
+    if (m_nbmRxAtten)
+      {
+        h->addSpacing (6);
+        auto * al = new QLabel {tr ("AGC"), in};
+        al->setObjectName ("nbmMuted");
+        h->addWidget (al);
+        auto * at = new QSpinBox {in};
+        at->setObjectName ("nbmG19CmdAgc");
+        at->setRange (m_nbmRxAtten->minimum (), m_nbmRxAtten->maximum ());
+        at->setSuffix (tr (" dB"));
+        at->setValue (m_nbmRxAtten->value ());
+        at->setToolTip (m_nbmRxAtten->toolTip ());
+        connect (at, QOverload<int>::of (&QSpinBox::valueChanged), this, [this] (int db) {
+            if (m_nbmRxAtten && m_nbmRxAtten->value () != db) m_nbmRxAtten->setValue (db);
+          });
+        // il cambio di banda ricarica il cursore senza segnali: lo riallinea il giro di mezzo secondo
+        m_nbmMock->g19CmdSyncs << [this, at = QPointer<QSpinBox> {at}] {
+            if (at && m_nbmRxAtten && !at->hasFocus () && at->value () != m_nbmRxAtten->value ())
+              {QSignalBlocker k {at.data ()}; at->setValue (m_nbmRxAtten->value ());}
+          };
+        h->addWidget (at, 1);
+      }
+  }
+  // F Tol, T/R e Sottomodo: solo nei modi che li usano (le caselle vere si mostrano e nascondono da se')
+  {
+    auto * g = new QGridLayout;
+    g->setHorizontalSpacing (4);
+    g->setVerticalSpacing (4);
+    v->addLayout (g);
+    auto pair = [&] (QLabel * l, QWidget * w, int r, int c) {
+        if (take (l)) g->addWidget (l, r, c);
+        if (take (w)) g->addWidget (w, r, c + 1);
+      };
+    pair (m_frequencyToleranceLabel, ui->sbFtol, 0, 0);
+    pair (m_trPeriodLabel, ui->sbTR, 0, 2);
+    pair (m_submodeLabel, ui->sbSubmode, 1, 0);
+    g->setColumnStretch (1, 1);
+    g->setColumnStretch (3, 1);
+  }
+  v->addStretch (1);
+
+  mk.g19Cmd->setWidget (in);
+  mk.g19CmdInner = in;
+  if (mk.rightLayout->indexOf (mk.g19Cmd) >= 0) mk.rightLayout->removeWidget (mk.g19Cmd);
+  mk.rightLayout->insertWidget (mk.rightLayout->indexOf (mk.maBox) + 1, mk.g19Cmd, 0);
+  mk.g19CmdSync ();
+}
+
 // scheda Multi Answer della vista compatta (G19): interruttore e stato; slot con barretta delle prove; coda con dB, Hz,
 // km ed etichette delle novita'; spenta, una riga di spiegazione. La testata di Frequenza RX dice «slot Multi Answer».
 void MainWindow::nbmRefreshCompactMa ()
@@ -9785,6 +10070,7 @@ void MainWindow::nbmRefreshCompactMa ()
           if (mk.rhCols->text () != t) mk.rhCols->setText (t);
         }
     }
+  if (mk.g19CmdSync) mk.g19CmdSync ();   // voce 405, punto 5: riquadro Comandi (Multi Answer spenta o assente)
   if (!show) return;
 
   bool const on = m_nbmMaOn;
@@ -9797,7 +10083,10 @@ void MainWindow::nbmRefreshCompactMa ()
   // coda; lo stesso testo resta nel fumetto della coda
   bool const footOn = on && height () >= 800;
   if (mk.maFoot && mk.maFoot->isHidden () == footOn) mk.maFoot->setVisible (footOn);
-  if (mk.maOffText && mk.maOffText->isHidden () == !on) mk.maOffText->setVisible (!on);
+  // voce 405, punto 5: con il riquadro Comandi sotto, della Multi Answer spenta resta solo l'interruttore (bozzetto)
+  bool const offText = !on && !(mk.g19Cmd && !mk.g19Cmd->isHidden ());
+  if (mk.maOffText && mk.maOffText->isHidden () == offText) mk.maOffText->setVisible (offText);
+  if (!on && mk.g19CmdSync) mk.g19CmdSync ();   // altezza della scheda spenta con slot e coda gia' nascosti
   if (!on) return;
 
   int const eff = nbmMaSlotsEffective ();
@@ -12199,6 +12488,23 @@ bool MainWindow::nbmIsMsMode () const
 {
   return m_mode == "MSK144" || m_mode == "FSK441" || m_mode == "JTMS" || m_mode == "ISCAT"
     || m_mode == "JT6M" || m_mode == "MSKMS";
+}
+
+// voce 405 (revisione della 416): «Tx CQ nnn» la usa solo il percorso MSK144 di WSJT-X; nei modi MS di MSHV (FSK441,
+// JTMS, ISCAT, JT6M, MSKMS: m_mode resta MSK144, il modo e' quello del display MS) la casella non farebbe niente:
+// in grigio, cosi' nbmCqTxActive la da' spenta. Chiamata dal cambio di modo (applyModeUiState) e del display MS.
+void MainWindow::nbmCqTxSyncEnabled ()
+{
+  bool const modeOk = !ui->cbCQTx->isHidden ();   // nascosta solo dal modo (la vista nasconde i contenitori)
+  bool const callOk = m_config.my_callsign () == m_baseCall || shortList (m_config.my_callsign ());
+  bool const mshv = m_mode == "MSK144" && m_nbmPing && m_nbmPing->msMode () != QLatin1String ("MSK144");
+  bool const on = modeOk && callOk && !mshv;
+  if (ui->cbCQTx->isEnabled () != on)
+    {
+      ui->cbCQTx->setEnabled (on);
+      if (modeOk && mshv) LOG_INFO ("Tx CQ in grigio: " << m_nbmPing->msMode () << " e' un modo di MSHV");
+    }
+  if (ui->sbCQTxFreq->isEnabled () == mshv) ui->sbCQTxFreq->setEnabled (!mshv);
 }
 
 void MainWindow::nbmLevel (float db, float peakDb)

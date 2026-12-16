@@ -21578,6 +21578,22 @@ Migliore adesso per le meteore sporadiche: lato %9 = HOT %10. Al rotore: %11°.<
         <source>%1 is in %2: only the frequency was set</source>
         <translation>%1 è in %2: impostata solo la frequenza</translation>
     </message>
+    <message>
+        <source>Commands</source>
+        <translation>Comandi</translation>
+    </message>
+    <message>
+        <source>Tx ← Rx</source>
+        <translation>Tx ← Rx</translation>
+    </message>
+    <message>
+        <source>Rx ← Tx</source>
+        <translation>Rx ← Tx</translation>
+    </message>
+    <message>
+        <source>Generate messages</source>
+        <translation>Genera messaggi</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
