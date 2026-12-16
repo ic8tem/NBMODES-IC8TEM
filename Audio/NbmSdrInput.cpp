@@ -500,7 +500,6 @@ namespace nbm
         qint64 const arrived = QDateTime::currentMSecsSinceEpoch ();   // voce 380: prima del mutex e della canalizzazione
         QMutexLocker lock {&mutex_};
         iqIn_ += n;                                // voce 13: si contano anche senza canale principale
-        if (n > 0) iqArrivalMs_ = std::max (iqArrivalMs_, arrived);   // revisione: mai all'indietro (piu' thread)
         iqTotal_ += n;                             // voce 381: per la riga SDR del riquadro Stato
         if (qoOn_ && !suspended_ && n > 0)        // IC8TEM-Claude (9/12, QO-100): I/Q per lo spettro e il beacon
           {
@@ -521,27 +520,12 @@ namespace nbm
             n = int (nbOut_.size ());
             if (n <= 0) return;
           }
-        for (size_t w = 0; w < wide_.size (); ++w)
-          if (wide_[w]->inBand ())
-            {
-              wide_[w]->process (x, n, pendingWide_[w]);
-              // voce 380: a 12 kHz (oltre 2 s non consumati si tiene l'ultimo secondo, come prima)
-              if (pendingWide_[w].size () > 12000 * 2) pendingWide_[w].erase (pendingWide_[w].begin (), pendingWide_[w].end () - 12000);
-            }
-        if (iqOut_ && iqOut_->inBand ())         // voce 394: uscita I/Q per QMAP/MAP65 (dopo il noise blanker)
-          {
-            iqOut_->process (x, n, pendingIq_);
-            if (pendingIq_.size () > 96000 * 2) pendingIq_.erase (pendingIq_.begin (), pendingIq_.end () - 96000);
-          }
+        // voce 380, punto 3: secondo canale, canali larghi e uscita I/Q nel thread a priorita' normale (dopo il blanker:
+        // stessi campioni di prima). Qui resta solo il canale principale.
+        if (channel2_ || !wide_.empty () || iqOut_) pushSide (x, n, arrived, backend_ ? backend_->sampleRate () : 0.0);
         if (channel_) channel_->process (x, n, pending_);
         static int slow = 0;
         if (pt.elapsed () > 15 && ++slow % 50 == 1) LOG_WARN ("SDR: canalizzazione lenta, " << pt.elapsed () << " ms per " << n << " campioni");
-        if (channel2_)
-          {
-            channel2_->process (x, n, pending2_);
-            // voce 380: a 12 kHz (oltre 2 s non consumati si tiene l'ultimo secondo, come prima)
-            if (pending2_.size () > 12000 * 2) pending2_.erase (pending2_.begin (), pending2_.end () - 12000);
-          }
         if (pending_.size () > 48000 * 2)          // oltre 2 s non consumati: si perde il piu' vecchio
           {
             pending_.erase (pending_.begin (), pending_.end () - 48000);
@@ -578,9 +562,11 @@ namespace nbm
         Q_EMIT streamHealth (code, detail);
       };
     backend_->setTransmitting (tx_);
+    startSide ();                                  // voce 380, punto 3: prima di open (i motori a thread mandano subito)
     QString err;
     if (!backend_->open (config_, &err))
       {
+        stopSide ();
         backend_.reset ();
         sink_ = nullptr;
         failMs_ = QDateTime::currentMSecsSinceEpoch ();
@@ -627,6 +613,127 @@ namespace nbm
     Q_EMIT sdrStatus (text);
     Q_EMIT status (text);
     reportStats ();                  // voce 381: la riga SDR compare subito («in avvio»)
+  }
+
+  // IC8TEM-Claude (16/12, voce 380, punto 3, IC8TEM: «per trattare il discorso di tci a 96khz»): prima tutti i canali
+  // si canalizzavano nel thread che riceve l'I/Q. Col TCI e' m_audioThread (HighPriority), lo stesso del Modulator e
+  // dell'uscita TX: con «Riempi» (11-15 canali larghi) a 192 kHz su un PC a 2 core l'audio di trasmissione poteva
+  // aspettare la canalizzazione. Ora secondo canale, canali larghi e uscita I/Q vanno in un thread solo, a priorita'
+  // normale (std::thread su Windows: THREAD_PRIORITY_NORMAL), con una coda corta (mezzo secondo di I/Q, al massimo 1M
+  // campioni = 8 MB): se il PC non sta al passo si scartano i blocchi piu' vecchi e lo si dice nel registro (JTSkimmer
+  // butta via tutta la coda; qui solo il necessario, i canali larghi tengono quasi tutto il periodo). Il canale
+  // principale resta nel thread del motore: verso il Detector niente cambia.
+  void SdrAudioInput::startSide ()
+  {
+    if (side_.joinable ()) return;
+    {
+      std::lock_guard<std::mutex> l {sideMutex_};
+      sideStop_ = false;
+      sideQueue_.clear ();
+      sideQueued_ = 0;
+    }
+    sideDropped_ = 0;
+    sideBusyNs_ = 0;
+    sideAudioNs_ = 0;
+    sideLogMs_ = QDateTime::currentMSecsSinceEpoch ();
+    side_ = std::thread {[this] {sideLoop ();}};
+  }
+
+  void SdrAudioInput::stopSide ()
+  {
+    if (!side_.joinable ()) return;
+    {
+      std::lock_guard<std::mutex> l {sideMutex_};
+      sideStop_ = true;
+    }
+    sideCv_.notify_all ();
+    side_.join ();
+    std::lock_guard<std::mutex> l {sideMutex_};
+    sideQueue_.clear ();
+    sideQueued_ = 0;
+    sidePool_.clear ();
+    if (qint64 const d = sideDropped_.exchange (0))
+      LOG_WARN ("SDR: canali secondari, " << d << " campioni I/Q scartati dall'ultima riga (PC indietro)");
+  }
+
+  // dal thread del motore, con mutex_ preso (ordine: mutex_ e poi sideMutex_)
+  void SdrAudioInput::pushSide (std::complex<float> const * x, int n, qint64 arrivedMs, double fs)
+  {
+    if (n <= 0 || !side_.joinable ()) return;
+    size_t const limit = std::min (size_t (std::max (fs, 48000.0) / 2), size_t (1) << 20);
+    {
+      std::lock_guard<std::mutex> l {sideMutex_};
+      SideBlock b;
+      if (!sidePool_.empty ())
+        {
+          b.iq = std::move (sidePool_.back ());
+          sidePool_.pop_back ();
+        }
+      b.iq.assign (x, x + n);
+      b.ms = arrivedMs;
+      b.fs = fs;
+      b.gen = sideGen_.load ();
+      sideQueued_ += size_t (n);
+      sideQueue_.push_back (std::move (b));
+      while (sideQueued_ > limit && sideQueue_.size () > 1)   // coda piena: via i blocchi piu' vecchi
+        {
+          auto& old = sideQueue_.front ();
+          sideQueued_ -= old.iq.size ();
+          sideDropped_ += qint64 (old.iq.size ());
+          if (sidePool_.size () < 8) sidePool_.push_back (std::move (old.iq));
+          sideQueue_.pop_front ();
+        }
+    }
+    sideCv_.notify_one ();
+  }
+
+  void SdrAudioInput::sideLoop ()
+  {
+    for (;;)
+      {
+        SideBlock b;
+        {
+          std::unique_lock<std::mutex> l {sideMutex_};
+          sideCv_.wait (l, [this] {return sideStop_ || !sideQueue_.empty ();});
+          if (sideStop_) return;
+          b = std::move (sideQueue_.front ());
+          sideQueue_.pop_front ();
+          sideQueued_ -= b.iq.size ();
+        }
+        QElapsedTimer t;
+        t.start ();
+        {
+          QMutexLocker lock {&mutex_};
+          if (!suspended_ && b.gen == sideGen_.load () && !b.iq.empty ())
+            {
+              auto const * x = b.iq.data ();
+              int const n = int (b.iq.size ());
+              for (size_t w = 0; w < wide_.size (); ++w)
+                if (wide_[w]->inBand () && w < pendingWide_.size ())
+                  {
+                    wide_[w]->process (x, n, pendingWide_[w]);
+                    // voce 380: a 12 kHz (oltre 2 s non consumati si tiene l'ultimo secondo, come prima)
+                    if (pendingWide_[w].size () > 12000 * 2) pendingWide_[w].erase (pendingWide_[w].begin (), pendingWide_[w].end () - 12000);
+                  }
+              if (iqOut_ && iqOut_->inBand ())   // voce 394: uscita I/Q per QMAP/MAP65 (dopo il noise blanker)
+                {
+                  iqOut_->process (x, n, pendingIq_);
+                  if (pendingIq_.size () > 96000 * 2) pendingIq_.erase (pendingIq_.begin (), pendingIq_.end () - 96000);
+                }
+              if (channel2_)
+                {
+                  channel2_->process (x, n, pending2_);
+                  if (pending2_.size () > 12000 * 2) pending2_.erase (pending2_.begin (), pending2_.end () - 12000);
+                }
+              // voce 380, punto 5: l'ora dei canali secondari e' quella d'arrivo dell'ultimo blocco canalizzato
+              iqArrivalMs_ = std::max (iqArrivalMs_, b.ms);
+            }
+        }
+        sideBusyNs_ += t.nsecsElapsed ();
+        if (b.fs > 0) sideAudioNs_ += qint64 (double (b.iq.size ()) * 1e9 / b.fs);
+        std::lock_guard<std::mutex> l {sideMutex_};
+        if (sidePool_.size () < 8) sidePool_.push_back (std::move (b.iq));
+      }
   }
 
   // IC8TEM-Claude (13/12, voce 381): riga del registro con motore, campionamento e centro. Col TCI, finche' il server
@@ -684,6 +791,7 @@ namespace nbm
         LOG_INFO ("SDR: chiuso");
         Q_EMIT streamHealth (0, -1);   // voce 13: la finestra non resta con l'avviso del flusso di prima
       }
+    stopSide ();                       // voce 380, punto 3: dopo il motore (niente piu' blocchi), senza mutex_ (il thread lo usa)
     QMutexLocker lock {&mutex_};
     channel_.reset ();
     pending_.clear ();
@@ -706,6 +814,7 @@ namespace nbm
   void SdrAudioInput::rebuildForRate ()
   {
     if (!backend_) return;
+    ++sideGen_;                        // voce 380, punto 3: i blocchi in coda alla frequenza vecchia si scartano
     double const fs = backend_->sampleRate ();
     {
       QMutexLocker lock {&mutex_};
@@ -917,6 +1026,18 @@ namespace nbm
         bool const mute2 = txMute && nbm::sdrcal::sameBand (rf2, dialRf_);
         for (int i = 0; i < v.size (); ++i) v[i] = mute2 ? short (0) : out2[size_t (i)];
         Q_EMIT secondChannel (v, stampMs);
+      }
+    // IC8TEM-Claude (16/12, voce 380, punto 3): spia del thread dei canali secondari ogni 30 s (prima la spia
+    // «canalizzazione lenta» guardava un blocco alla volta e non contava il secondo canale)
+    if (nowMs - sideLogMs_ >= 30000)
+      {
+        sideLogMs_ = nowMs;
+        qint64 const busy = sideBusyNs_.exchange (0), audio = sideAudioNs_.exchange (0), drop = sideDropped_.exchange (0);
+        if (audio > 0 && busy * 10 > audio * 7)
+          LOG_WARN ("SDR: canali secondari lenti, " << busy * 100 / audio << "% del tempo reale (" << wideOut.size ()
+                    << " canali larghi" << (channel2_ ? ", secondo canale" : "") << (iqOut_ ? ", uscita I/Q" : "") << ")");
+        if (drop > 0)
+          LOG_WARN ("SDR: canali secondari indietro, " << drop << " campioni I/Q scartati in 30 s (PC lento o troppi canali)");
       }
     {
       std::vector<std::complex<float>> iq;

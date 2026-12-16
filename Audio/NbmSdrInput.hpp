@@ -14,9 +14,14 @@
 #include <QVariantMap>
 #include <QVector>
 #include <QAudioDeviceInfo>
+#include <atomic>
 #include <complex>
+#include <condition_variable>
+#include <deque>
 #include <functional>
 #include <memory>
+#include <mutex>
+#include <thread>
 #include <vector>
 #include "NbmQo100.hpp"
 
@@ -112,6 +117,8 @@ namespace nbm
     // voce 381: errore dell'SDR (motore assente, apertura non riuscita). Prima passava da error(), che e' l'errore
     // della scheda audio: «riavvia da sola la scheda audio ogni 5 s» (falso) e la scheda audio vera segnata non valida
     Q_SIGNAL void sdrError (QString message) const;
+    // voce 380, punto 3: il thread dei canali secondari e' acceso (per le prove)
+    bool sideRunning () const {return side_.joinable ();}
 
   private:
     void startSdr (AudioDevice * sink, bool main);   // main: l'SDR e' la ricezione principale
@@ -130,6 +137,11 @@ namespace nbm
     void qo100Measure ();                              // spettro e beacon (dal timer, ogni ~250 ms)
     void rebuildForRate ();                            // voce 13: il motore ha cambiato frequenza di campionamento
     void reportStats ();                               // voce 381: sdrStats ogni 2 s (dal timer statsTimer_)
+    // IC8TEM-Claude (16/12, voce 380, punto 3): canali secondari in un thread a priorita' normale (vedi startSide)
+    void startSide ();
+    void stopSide ();
+    void sideLoop ();
+    void pushSide (std::complex<float> const * x, int n, qint64 arrivedMs, double fs);
     QString statusText () const;                       // voce 381: riga «SDR …: kS/s, centro …» del registro
 
     SoundInput * card_;
@@ -160,7 +172,31 @@ namespace nbm
     qint64 frames_ {0};
     int overflows_ {0};
     qint64 iqIn_ {0};                                  // voce 13: campioni I/Q arrivati (protetto da mutex_)
-    qint64 iqArrivalMs_ {0};                           // voce 380: ora d'arrivo dell'ultimo blocco I/Q (protetto da mutex_)
+    qint64 iqArrivalMs_ {0};                           // voce 380: ora d'arrivo dell'ultimo blocco I/Q canalizzato (protetto da mutex_)
+    // IC8TEM-Claude (16/12, voce 380, punto 3, IC8TEM: «per trattare il discorso di tci a 96khz»): secondo canale,
+    // canali larghi e uscita I/Q si canalizzano in un thread loro, a priorita' normale, invece che in quello del motore
+    // (col TCI m_audioThread, HighPriority, lo stesso di Modulator e uscita TX). Coda corta: se il PC non sta al passo
+    // si scartano i blocchi piu' vecchi (si dice nel registro). Il canale principale resta dov'era (stessi tempi verso il
+    // Detector). Ordine dei lucchetti: mutex_ e poi sideMutex_, mai il contrario.
+    struct SideBlock
+    {
+      std::vector<std::complex<float>> iq;
+      qint64 ms {0};                                   // arrivo del blocco (voce 380, punto 5)
+      double fs {0};
+      quint64 gen {0};
+    };
+    std::thread side_;
+    std::mutex sideMutex_;                             // protegge sideQueue_, sidePool_, sideQueued_, sideStop_
+    std::condition_variable sideCv_;
+    std::deque<SideBlock> sideQueue_;
+    std::vector<std::vector<std::complex<float>>> sidePool_;   // buffer riusati (niente allocazioni a ogni blocco)
+    size_t sideQueued_ {0};                            // campioni in coda
+    bool sideStop_ {false};
+    std::atomic<quint64> sideGen_ {0};                 // cambia con la frequenza di campionamento: i blocchi vecchi si scartano
+    std::atomic<qint64> sideDropped_ {0};              // campioni scartati (coda piena), per il registro
+    std::atomic<qint64> sideBusyNs_ {0};               // tempo di canalizzazione dei canali secondari
+    std::atomic<qint64> sideAudioNs_ {0};              // durata dell'I/Q canalizzato (per la spia «lenta»)
+    qint64 sideLogMs_ {0};                             // ultima riga della spia (thread di pump)
     qint64 iqLogMs_ {0};
     qint64 iqLoggedMs_ {0};
     qint64 failMs_ {0};                                // voce 13: ultima apertura non riuscita (niente doppio errore)

@@ -38,14 +38,18 @@ private Q_SLOTS:
   void wideOnlyWithTciAudio_data ()
   {
     QTest::addColumn<int> ("rate");
-    QTest::newRow ("48000") << 48000;
-    QTest::newRow ("96000") << 96000;
+    QTest::addColumn<int> ("serverRate");
+    QTest::newRow ("48000") << 48000 << 48000;
+    QTest::newRow ("96000") << 96000 << 96000;
+    // voce 380, punto 3: il server manda a un'altra frequenza: canali rifatti, i blocchi in coda alla vecchia scartati
+    QTest::newRow ("96000, server a 48000") << 96000 << 48000;
   }
 
   void wideOnlyWithTciAudio ()
   {
     QFETCH (int, rate);
-    FakeTciServer server {quint32 (rate), 15500.0};   // centro 14,060 MHz + 15,5 kHz = 14,0755 MHz: 1500 Hz nel canale 14,074
+    QFETCH (int, serverRate);
+    FakeTciServer server {quint32 (serverRate), 15500.0};   // centro 14,060 MHz + 15,5 kHz = 14,0755 MHz: 1500 Hz nel canale 14,074
     QVERIFY (server.listen ());
     nbm::SdrAudioInput sdr;
     qint64 samples = 0;
@@ -82,6 +86,7 @@ private Q_SLOTS:
     QVERIFY (nbm::tciiq::startIqBeside (true, c["ch2Enabled"].toBool (), true));
     sdr.startSecondOnly ();
     QTRY_VERIFY_WITH_TIMEOUT (samples > 12000, 8000);           // oltre 1 s di audio a 12 kHz
+    QVERIFY (sdr.sideRunning ());                                // voce 380, punto 3: canali larghi nel thread loro
     QVERIFY (energy > 0);
     QVERIFY (server.commands.contains ("iq_start:0"));
     QVERIFY (server.commands.contains (QStringLiteral ("iq_samplerate:%1").arg (rate)));
@@ -110,6 +115,7 @@ private Q_SLOTS:
     sdr.setConfig (c);
     QTRY_VERIFY_WITH_TIMEOUT (server.commands.contains ("iq_stop:0"), 3000);
     QTRY_VERIFY_WITH_TIMEOUT (!server.connectedClient (), 5000);
+    QVERIFY (!sdr.sideRunning ());                               // chiuso con l'SDR
     QVERIFY (server.onlyReceiveCommands ());
   }
 };
