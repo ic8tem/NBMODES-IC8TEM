@@ -13815,8 +13815,7 @@ void MainWindow::applyModeUiState(ModeUiState state)
   // IC8TEM-Claude (11/12, voce 350, revisione): «Rientro CQ» solo dove c'e' «Tx CQ» (MSK144 e VHF): in FT8/FT4 la riga
   // resta vuota e la finestra non si allarga
   if (m_nbmCqReturnBtn) m_nbmCqReturnBtn->setVisible(showCqTxFrequency);
-  auto const isCompoundCall = m_config.my_callsign() != m_baseCall;
-  ui->cbCQTx->setEnabled(showCqTxFrequency && (!isCompoundCall || shortList(m_config.my_callsign())));
+  nbmCqTxSyncEnabled();   // voce 405: come prima (modo, nominativo composto) e in grigio nei modi MS di MSHV
 
   ui->cbShMsgs->setVisible(visible(ModeUiControl::ShortMessages));
   ui->cbFast9->setVisible(visible(ModeUiControl::Fast9));

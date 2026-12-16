@@ -6867,6 +6867,7 @@ void MainWindow::nbmEnsurePingDisplay ()
           if (mode == "MSK144" && !m_nbmMsk144Dual && !m_nbmMsk144MshvOnly) m_nbmMshv->release ();
           else m_nbmMshv->setMode (mode);
           nbmSyncMsPills ();
+          nbmCqTxSyncEnabled ();   // voce 405: «Tx CQ» in grigio nei modi di MSHV
           LOG_INFO ("Display MS: modo di ricezione " << mode << (m_nbmMsk144Dual && mode == "MSK144" ? " (doppia passata WSJT-X+MSHV)" : ""));
           nbmFsk441TrModeChanged (mode);   // IC8TEM-Claude (10/12, voce 110): periodo T/R di FSK441
           nbmFsk441MsWindow ();   // IC8TEM-Claude (11/12, voce 178, proposta 15): finestra DF di FSK441 nel waterfall
@@ -9877,6 +9878,16 @@ void MainWindow::nbmG19BuildCommands (std::function<QWidget * (QWidget *)> const
     g->setColumnStretch (0, 1);
     g->setColumnStretch (1, 1);
   }
+  // «Tx CQ nnn» con la sua casella e «Rientro CQ» (MSK144 e modi VHF; le caselle vere si mostrano e nascondono da se'):
+  // con la voce 420 la casella nascosta dalla vista conta lo stesso, qui si vede accesa e si spegne (caso IZ8DSX, 12/12)
+  {
+    auto * h = new QHBoxLayout;
+    h->setSpacing (4);
+    v->addLayout (h);
+    if (take (ui->sbCQTxFreq)) h->addWidget (ui->sbCQTxFreq, 1);
+    if (take (ui->cbCQTx)) h->addWidget (ui->cbCQTx);
+    if (take (m_nbmCqReturnBtn.data ())) h->addWidget (m_nbmCqReturnBtn);
+  }
   // Watchdog TX e AGC (attenuazione RX software per banda): caselle legate a quelle della scheda
   {
     auto * h = new QHBoxLayout;
@@ -12399,6 +12410,23 @@ bool MainWindow::nbmIsMsMode () const
 {
   return m_mode == "MSK144" || m_mode == "FSK441" || m_mode == "JTMS" || m_mode == "ISCAT"
     || m_mode == "JT6M" || m_mode == "MSKMS";
+}
+
+// voce 405 (revisione della 416): «Tx CQ nnn» la usa solo il percorso MSK144 di WSJT-X; nei modi MS di MSHV (FSK441,
+// JTMS, ISCAT, JT6M, MSKMS: m_mode resta MSK144, il modo e' quello del display MS) la casella non farebbe niente:
+// in grigio, cosi' nbmCqTxActive la da' spenta. Chiamata dal cambio di modo (applyModeUiState) e del display MS.
+void MainWindow::nbmCqTxSyncEnabled ()
+{
+  bool const modeOk = !ui->cbCQTx->isHidden ();   // nascosta solo dal modo (la vista nasconde i contenitori)
+  bool const callOk = m_config.my_callsign () == m_baseCall || shortList (m_config.my_callsign ());
+  bool const mshv = m_mode == "MSK144" && m_nbmPing && m_nbmPing->msMode () != QLatin1String ("MSK144");
+  bool const on = modeOk && callOk && !mshv;
+  if (ui->cbCQTx->isEnabled () != on)
+    {
+      ui->cbCQTx->setEnabled (on);
+      if (modeOk && mshv) LOG_INFO ("Tx CQ in grigio: " << m_nbmPing->msMode () << " e' un modo di MSHV");
+    }
+  if (ui->sbCQTxFreq->isEnabled () == mshv) ui->sbCQTxFreq->setEnabled (!mshv);
 }
 
 void MainWindow::nbmLevel (float db, float peakDb)

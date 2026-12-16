@@ -2314,6 +2314,7 @@ private:
   nbm::tciagc::State m_nbmTciAgc;
   int m_nbmTciAgcIhsym {0};
   bool nbmIsMsMode () const;
+  void nbmCqTxSyncEnabled ();   // voce 405: «Tx CQ» in grigio nei modi MS di MSHV
   void nbmSetFt8Activity (bool on, bool ask);   // opzione FT8 Activity del mercoledi'
   QString nbmVerifyCall3 () const;
   QAction * m_nbmFt8Activity {nullptr};        // voce 112: l'unico comando FT8 Activity (guida anche il tabellone)
