@@ -1,6 +1,7 @@
 module ft8_decode
   use packjt77, only: pack77_state
   use nbm_srcstat, only: nbm_src_note   ! IC8TEM-Claude (6/12): benchmark dei decoder (passate 1-3)
+  use nbm_plaus, only: nbm_plaus_ok     ! IC8TEM-Claude (16/12): righe false di b8 in aggiunta
   use nbm_blank, only: nbm_blank_real   ! voce 370: impulsi azzerati o riparati, comune a FT8, FT4 e Q65
   use decoder_engine_types, only: ft8_signal_evidence
 
@@ -364,7 +365,13 @@ contains
               ! lo stesso nella tabella a7, che al periodo dopo serve a cercare il seguito del QSO.
               ! IC8TEM-Claude (16/12, voce 439, revisione 2.7): le righe gia' note sono gia' nella tabella a7 (extra_begin
               ! ci mette quelle del multithread, il giro 1 le sue): non si salvano due volte
+              ! IC8TEM-Claude (16/12, IC8TEM: «si aggiungi contro righe false»): in aggiunta al multithread una
+              ! riga nuova non plausibile (nominativo fuori da cty.dat, locatore a piu' di 4500 km dal paese, P5)
+              ! si scarta del tutto: niente uscita, niente tabella a7, quindi niente storia FT8SD (lib/nbm_plaus.f90)
               if(.not.extra_known(this,msg37)) then
+                 if(this%extra_mode) then
+                    if(.not.nbm_plaus_ok(msg37)) cycle
+                 endif
                  call this%callback(sync,nsnr,xdt,f1,msg37,iaptype,qual,evidence)
                  call nbm_src_note(min(ipass,3))   ! IC8TEM-Claude (6/12): passata 1, 2 o 3 di WSJT-X beta8
                  call ft8_a7_save(jseq,xdt,f1,msg37)  !Enter decode in table
@@ -430,6 +437,9 @@ contains
                qual=1.0
                if(index(msg37,trim(hiscall12)).gt.0) la8=.false.
                if(.not.extra_known(this,msg37)) then
+                  if(this%extra_mode) then
+                     if(.not.nbm_plaus_ok(msg37)) cycle   ! IC8TEM-Claude (16/12): come sopra
+                  endif
                   call this%callback(sync,nsnr,xdt,f1,msg37,iaptype,qual,evidence)
                   call ft8_a7_save(jseq,xdt,f1,msg37)  !Enter decode in table
                else if(.not.this%extra_mode) then

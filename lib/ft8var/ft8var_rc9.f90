@@ -44,9 +44,10 @@ module ft8var_rc9
   integer, parameter :: notchhw(9)=(/4,6,10,14,20,25,30,33,39/)
 
 ! IC8TEM-Claude (16/12, voce 439): di serie spento. Misure da disco su C, DN, N (sintetici) e r15 (15 file veri):
-! con 7 (tutto) C 415 -> 419, DN 286 -> 285 con la falsa «CQ RP7LJR NP02», r15 +150/-79 righe rispetto alla
-! 1.10.0; con 1 (solo portanti) DN 285 e la stessa falsa. La regola della voce 439 vuole di serie nessuna
-! vera persa e nessuna falsa in piu': resta per le prove con NBM_RC9.
+! con 7 (tutto) C 415 -> 419, DN 286 -> 285 con la falsa «CQ RP7LJR NP02», r15 -81/+81 righe rispetto a rc9
+! spento; con 1 (solo portanti) DN 285 e la stessa falsa; con 2 C 414, r15 -13/+2. Anche sugli 81 WAV del 15/12
+! (22:48-23:15) confrontati con l'ALL.TXT di NBMODES ufficiale la rc9 accesa ritrova l'1% in meno (sotto -20 dB
+! 92% -> 87%). Resta per le prove: menu Decodifica (nbm_rc9.cfg) o NBM_RC9.
   integer, parameter :: RC9_DEFAULT=0
   ! interruttore generale: .false. riporta ft8var al comportamento di prima
   logical, save :: rc9_enabled=RC9_DEFAULT.ne.0
@@ -54,6 +55,8 @@ module ft8var_rc9
 ! f0-6.94..f0+56.94 e remove_tone), 2 ricerca in frequenza a passi di 0.5 Hz, 4 coda nelle anticipate. 0 spento.
   logical, save :: rc9_tone=iand(RC9_DEFAULT,1).ne.0,rc9_freq=iand(RC9_DEFAULT,2).ne.0, &
        rc9_tail=iand(RC9_DEFAULT,4).ne.0
+  integer, save :: rc9_envmask=RC9_DEFAULT   ! NBM_RC9 (o di serie), se la GUI non ha scritto nbm_rc9.cfg
+  logical, save :: lbuf=.false.              ! buffer e filtri della parte portanti pronti
 
   real, save :: sbase(NH1)=0.
   logical, save :: lbase=.false.          ! sbase valido per questo periodo
@@ -70,38 +73,57 @@ contains
 
   subroutine rc9_prepare(dd,nfa,nfb,kin,live)
 ! da chiamare fuori dalla regione parallela (o in un omp single), prima di mtd_prepare
+    use prog_args, only: temp_dir
     real, intent(in) :: dd(NMAXRT)   ! dd8: il fondo si calcola da li' in rc9_xbase, solo se serve
     integer, intent(in) :: nfa,nfb,kin
     logical, intent(in) :: live
-    integer st,ios,m,mask
+    integer st,ios,m,mask,lu,mcfg
     character(len=8) :: ev
+    logical ex
 
     if(.not.linit) then
 ! NBM_RC9=0 spegne la parte rc9 (per i confronti A/B senza ricompilare); 1, 2, 4 e somme: solo quelle parti
       call get_environment_variable('NBM_RC9',ev,status=st)
-      mask=RC9_DEFAULT
       if(st.eq.0) then
         read(ev,*,iostat=ios) m
-        if(ios.eq.0) mask=m
-      endif
-      rc9_tone=iand(mask,1).ne.0
-      rc9_freq=iand(mask,2).ne.0
-      rc9_tail=iand(mask,4).ne.0
-      rc9_enabled=rc9_tone .or. rc9_freq .or. rc9_tail
-! solo se serve la parte delle portanti: buffer (2,9 MB), filtri e piani FFT da 180000 punti
-      if(rc9_tone) then
-        allocate(cref(NMAXRT),cfilt(NMAXRT))
-        call make_filter(NFILTB,LB,filtb_lo,filtb_hi)
-        call make_filter(NFILTC,LC,filtc_lo,filtc_hi)
-  ! IC8TEM-Claude (16/12, voce 439, revisione 3.2): i due piani di four2avar su cfilt si fanno qui, a vuoto. Con
-  ! '-w 1' FFTW pianifica misurando e azzera l'array: alla prima sottrazione vera cfilt, gia' filtrato, veniva
-  ! azzerato e la sottrazione toglieva zero.
-        cfilt=0.
-        call four2avar(cfilt,NMAXRT,1,-1,1)
-        cfilt=0.
-        call four2avar(cfilt,NMAXRT,1,1,1)
+        if(ios.eq.0) rc9_envmask=m
       endif
       linit=.true.
+    endif
+! IC8TEM-Claude (16/12, IC8TEM: «permettimi di scegliere nelle opzioni di decodifica il motore JTDX spinto»):
+! la voce del menu Decodifica scrive <temp_dir>/nbm_rc9.cfg (1 acceso, 0 spento), riletto a ogni decodifica;
+! se il file non c'e' (decoder da riga di comando) vale NBM_RC9, se no spento.
+! Voce 439: nel file 1 vuol dire tutta la rc9 (maschera 7); da 2 a 7 e' la maschera delle parti, come NBM_RC9.
+    mask=rc9_envmask
+    inquire(file=trim(temp_dir)//'/nbm_rc9.cfg',exist=ex)
+    if(ex) then
+      open(newunit=lu,file=trim(temp_dir)//'/nbm_rc9.cfg',status='old',action='read',iostat=ios)
+      if(ios.eq.0) then
+        read(lu,*,iostat=ios) mcfg
+        if(ios.eq.0) then
+          mask=mcfg
+          if(mcfg.eq.1) mask=7
+        endif
+        close(lu)
+      endif
+    endif
+    rc9_tone=iand(mask,1).ne.0
+    rc9_freq=iand(mask,2).ne.0
+    rc9_tail=iand(mask,4).ne.0
+    rc9_enabled=rc9_tone .or. rc9_freq .or. rc9_tail
+! solo se serve la parte delle portanti, e una volta sola: buffer (2,9 MB), filtri e piani FFT da 180000 punti
+    if(rc9_tone .and. .not.lbuf) then
+      allocate(cref(NMAXRT),cfilt(NMAXRT))
+      call make_filter(NFILTB,LB,filtb_lo,filtb_hi)
+      call make_filter(NFILTC,LC,filtc_lo,filtc_hi)
+! IC8TEM-Claude (16/12, voce 439, revisione 3.2): i due piani di four2avar su cfilt si fanno qui, a vuoto. Con
+! '-w 1' FFTW pianifica misurando e azzera l'array: alla prima sottrazione vera cfilt, gia' filtrato, veniva
+! azzerato e la sottrazione toglieva zero.
+      cfilt=0.
+      call four2avar(cfilt,NMAXRT,1,-1,1)
+      cfilt=0.
+      call four2avar(cfilt,NMAXRT,1,1,1)
+      lbuf=.true.
     endif
     llive=live
     nkin=max(0,min(kin,NMAXRT))

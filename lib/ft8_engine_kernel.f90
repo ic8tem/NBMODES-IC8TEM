@@ -765,7 +765,8 @@ contains
     integer(2), allocatable :: iwres(:)
     type(pack77_state) :: kn_save
     real*8 :: age,dur
-    integer :: lu,ios,mcfg,st,ncores,igiro,i,i3,n3,nbefore
+    integer :: lu,ios,mcfg,st,ncores,igiro,i,i3,n3,nbefore,nsecp,ispc
+    character(len=37) :: m37
     integer(8) :: c0,c1,crate
     logical :: ex,lnew,ltry,ldisk,lstopped,lran
     character(len=8) :: ev
@@ -896,6 +897,31 @@ contains
           call pack77_for_state(knowledge,nbm_period_msgs(i),i3,n3,c77)
        enddo
     endif
+    ! IC8TEM-Claude (16/12): le righe nuove di b8 entrano anche nella storia del multithread (even/odd di
+    ! ft8_mod1), che al periodo dopo dello stesso turno le cerca con FT8SD come fa con le sue. Stessi filtri
+    ! del multithread (ft8_decodevar): niente hash, niente '/', non le righe che cominciano col proprio call.
+    nsecp=mod(params%nutc,100)
+    if(lran .and. nbm_period_utc.eq.params%nutc .and. mod(nsecp,15).eq.0) then
+       do i=nbefore+1,nbm_period_n
+          m37=nbm_period_msgs(i)
+          if(index(m37,'<').gt.0) cycle
+          if(index(m37,'/').gt.0 .and. m37(1:3).ne.'CQ ') cycle
+          ispc=index(m37,' ')
+          if(ispc.le.1) cycle
+          if(m37(1:ispc-1).eq.trim(mycall)) cycle
+          if(nmsg.ge.size(even)) exit
+          nmsg=nmsg+1
+          if(nsecp.eq.0 .or. nsecp.eq.30) then
+             even(nmsg)%msg=m37; even(nmsg)%freq=nbm_period_freqs(i)
+             even(nmsg)%dt=nbm_period_dts(i); even(nmsg)%lstate=.true.
+          else
+             odd(nmsg)%msg=m37; odd(nmsg)%freq=nbm_period_freqs(i)
+             odd(nmsg)%dt=nbm_period_dts(i); odd(nmsg)%lstate=.true.
+          endif
+       enddo
+    endif
+    ! IC8TEM-Claude (16/12, voce 439): scritto dopo la regione parallela, da un thread solo: nessuna corsa con
+    ! i thread del multithread (le tabelle dei modelli FT8SD sono comunque una per thread).
     if(lran .and. .not.ldisk) then
        nstop_hist=iand(ishft(nstop_hist,1),15)
        if(lstopped) nstop_hist=ior(nstop_hist,1)

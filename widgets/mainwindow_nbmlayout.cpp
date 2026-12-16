@@ -3787,6 +3787,33 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
                   nbmWriteDriftConfig ();
                   LOG_INFO ("Menu Decodifica: motore sensibile " << (on ? "acceso" : "spento"));
                 });
+      // IC8TEM-Claude (16/12, IC8TEM: «permettimi di scegliere nelle opzioni di decodifica di aggiungere anche il motore
+      // che chiami jtdx spinto»): la parte FT8 della JTDX 2.2.160-rc9 portata nel multithread (lib/ft8var/ft8var_rc9.f90:
+      // fondo spettrale, sottrazione delle portanti, ricerca fine della frequenza). Spenta di serie: sugli 81 WAV del 15/12
+      // ritrova l'1% in meno dell'ALL.TXT ufficiale; si lascia sceglibile per le prove in aria. Il decoder rilegge
+      // nbm_rc9.cfg a ogni decodifica; con l'adattamento al PC che ha gia' alleggerito il decoder resta spenta
+      addRow (tr ("JTDX rc9 front end (experimental)"), tr ("FT8 multithread · JTDX 2.2.160-rc9 baseline and carrier removal"), 2, true,
+              [this] {return m_settings->value ("NBM/Rc9Engine", false).toBool ();},
+              [this] {
+                  bool const on = !m_settings->value ("NBM/Rc9Engine", false).toBool ();
+                  m_settings->setValue ("NBM/Rc9Engine", on);
+                  nbmWriteDriftConfig ();
+                  LOG_INFO ("Menu Decodifica: parte rc9 di JTDX " << (on ? "accesa" : "spenta"));
+                });
+      // IC8TEM-Claude (16/12): WSJT-X 3.3.0-beta8 dopo il multithread, sul residuo e poi sull'audio originale, solo righe
+      // nuove e controllate contro le false (lib/nbm_plaus.f90).
+      // IC8TEM-Claude (16/12, voce 439): accesa scrive 2 in nbm_b8add.cfg, cioe' solo quando si decodificano file: in aria
+      // b8 ritarderebbe la fine della finale (fino a 16 s) e il decoder della beta8 c'e' gia' nella fase tardiva. Spenta
+      // di serie: su r15 (15 minuti veri del 15/12) aggiunge false che il filtro non toglie («IC8TEM 4G1CYL R AL43»,
+      // «IW1FWJ F1PBZ R+47») e, con le sue righe nella storia FT8SD, fa perdere righe vere (SQ9BSA VO1BE R-13 x3)
+      addRow (tr ("WSJT-X b8 in addition (experimental)"), tr ("FT8 multithread · extra lines when decoding files; on air the late phase already runs b8"), 3, true,
+              [this] {return m_settings->value ("NBM/B8Extra", false).toBool ();},
+              [this] {
+                  bool const on = !m_settings->value ("NBM/B8Extra", false).toBool ();
+                  m_settings->setValue ("NBM/B8Extra", on);
+                  nbmWriteDriftConfig ();
+                  LOG_INFO ("Menu Decodifica: WSJT-X b8 in aggiunta " << (on ? "acceso (file da disco)" : "spento"));
+                });
       boxRow (tr ("Double noise blanker"), tr ("decode with and without NB, then merge"), 3, nbBox);
       boxRow (tr ("Drift recovery (MadModem)"), {}, 3, driftBox);
       // IC8TEM-Claude (5/12, D2 drift ampio): la riga riporta il drift massimo scelto, aggiornata a ogni apertura
@@ -13303,6 +13330,15 @@ void MainWindow::nbmWriteDriftConfig ()
   QFile fs {QDir {m_config.temp_dir ()}.absoluteFilePath ("nbm_sens.cfg")};
   if (fs.open (QIODevice::WriteOnly | QIODevice::Text | QIODevice::Truncate))
     QTextStream {&fs} << (nbmSensOn () ? 1 : 0) << '\n';
+  // IC8TEM-Claude (16/12): parte rc9 di JTDX e WSJT-X b8 in aggiunta nel multithread FT8 (letti in
+  // lib/ft8var/ft8var_rc9.f90, rc9_prepare, e in lib/ft8_engine_kernel.f90, run_b8_extra); b8: 0 spento, 2 solo file
+  // da disco (voce 439: 1, anche in aria, ritarda la finale e resta solo per le prove con NBM_B8ADD)
+  QFile fr {QDir {m_config.temp_dir ()}.absoluteFilePath ("nbm_rc9.cfg")};
+  if (fr.open (QIODevice::WriteOnly | QIODevice::Text | QIODevice::Truncate))
+    QTextStream {&fr} << (nbmRc9On () ? 1 : 0) << '\n';
+  QFile fb {QDir {m_config.temp_dir ()}.absoluteFilePath ("nbm_b8add.cfg")};
+  if (fb.open (QIODevice::WriteOnly | QIODevice::Text | QIODevice::Truncate))
+    QTextStream {&fb} << (m_settings->value ("NBM/B8Extra", false).toBool () ? 2 : 0) << '\n';
   // IC8TEM-Claude (12/12, registro di IU1DOF: il menu restava spuntato e il motore non girava mai): quando
   // l'adattamento al PC lo sospende (o lo riprende) lo si dice, una volta per cambio, nel registro e nella barra
   // (solo registro: nella barra lo dice il messaggio del regolatore, nbmObserveDecodeTime, che se no verrebbe coperto
@@ -13336,6 +13372,15 @@ bool MainWindow::nbmSensOn () const
 {
   if (!m_settings->value ("NBM/SensitiveEngine", false).toBool ()) return false;
   if (m_mode != "FT8" && m_mode != "FT4") return false;
+  return !(nbmAdaptActive () && m_nbmLoad.level () > 0);
+}
+
+// IC8TEM-Claude (16/12): parte rc9 di JTDX accesa per questa decodifica: scelta nel menu, FT8 multithread, e
+// adattamento al PC non gia' intervenuto (come il motore sensibile)
+bool MainWindow::nbmRc9On () const
+{
+  if (!m_settings->value ("NBM/Rc9Engine", false).toBool ()) return false;
+  if (!nbmUsesFt8Mtd ()) return false;
   return !(nbmAdaptActive () && m_nbmLoad.level () > 0);
 }
 
