@@ -78,6 +78,9 @@ set (wsjt_qt_CXXSRCS
   Decoder/decodedtext.cpp
   qmap/qmap_decode_record.cpp
   Configuration.cpp
+  widgets/NbmFsk441Seq.cpp
+  widgets/NbmTxMacros.cpp
+  widgets/NbmTxMacrosPanel.cpp
   widgets/NbmScreen.cpp
   widgets/NbmNotifyPage.cpp
   widgets/NbmQo100Page.cpp
@@ -249,7 +252,6 @@ set (wsjtx_CXXSRCS
   widgets/NbmApFilter.cpp
   widgets/NbmPskConfirm.cpp
   widgets/NbmMsPriori.cpp
-  widgets/NbmFsk441Seq.cpp
   widgets/NbmFsk441N.cpp
   widgets/NbmFsk441NRunner.cpp
   widgets/NbmCallArm.cpp
@@ -258,8 +260,6 @@ set (wsjtx_CXXSRCS
   widgets/NbmKstChat.cpp
   widgets/NbmKstDialog.cpp
   widgets/NbmMsMacrosDialog.cpp
-  widgets/NbmTxMacros.cpp
-  widgets/NbmTxMacrosPanel.cpp
   widgets/NbmWspr.cpp
   widgets/NbmRigServer.cpp
   widgets/NbmCluster.cpp
