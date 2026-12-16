@@ -2,6 +2,8 @@
 
 ## Voce 44b (12/12 sera): S7 SpyServer e KiwiSDR, sorgenti di rete (per dopo la 1.10.0)
 
+**16/12: SpyServer FATTO** (IC8TEM: «Sì, SpyServer qui»; dettagli in REQUISITI). Da provare con un server vero (livello in int16 senza `dgain=`, server che rifiuta la sintonia). Restano i due modi del KiwiSDR: le sessioni del 12/12 sono state fermate per il budget, ripartono solo su richiesta di IC8TEM.
+
 IC8TEM: «S7: SpyServer e KiwiSDR… questa pure mi interessa». Voce S7 dei requisiti (rtl_tcp e SDRangel già fatti, SpyServer e KiwiSDR «NON ANCORA»). Ramo `v44-spyserver-kiwi` da `stage1100` (6eb90ab21), cartella `src-v44b`. Non entra nella 1.10.0. In stage1100 non c'è codice per nessuno dei due.
 - **Cosa c'è già**: interfaccia `IqBackend` (`Audio/NbmSdrInput.hpp`), registrazione in `iqBackendNames`/`makeIqBackend` (`Audio/NbmSdrInput.cpp`), descrizioni in `nbmSdrDialog` (`widgets/mainwindow_nbmlayout.cpp`), modello `Audio/NbmSdrRtlTcp.cpp` + `Audio/NbmRtlTcp.*` (thread proprio, riconnessione, dati oltre 0,5 s scartati), prova con finto server `tests/unit/common/test_nbm_rtltcp.cpp`. Qt WebSockets è già collegato (`Qt5::WebSockets` in CMakeLists, usato da TCI) e `Qt5WebSockets.dll` + `libssl-4`/`libcrypto-4` sono già nel pacchetto: **nessuna libreria nuova**.
 - **Da fare (un commit per sorgente)**:

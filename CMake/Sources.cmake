@@ -198,6 +198,8 @@ set (wsjtx_CXXSRCS
   Audio/NbmSdrSoundIq.cpp
   Audio/NbmSdrRtlTcp.cpp
   Audio/NbmRtlTcp.cpp
+  Audio/NbmSdrSpyServer.cpp
+  Audio/NbmSpyServer.cpp
   Audio/NbmIcomLanAudio.cpp
   widgets/meterwidget.cpp
   widgets/signalmeter.cpp

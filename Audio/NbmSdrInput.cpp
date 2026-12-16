@@ -143,6 +143,7 @@ namespace nbm
   std::unique_ptr<IqBackend> makeIcomD3xxBackend ();
   std::unique_ptr<IqBackend> makeSoundIqBackend ();
   std::unique_ptr<IqBackend> makeRtlTcpBackend ();      // IC8TEM-Claude (5/12, S4)
+  std::unique_ptr<IqBackend> makeSpyServerBackend ();   // IC8TEM-Claude (16/12, voce 44b S7)
 
   QStringList iqBackendNames ()
   {
@@ -150,7 +151,7 @@ namespace nbm
 #if defined (Q_OS_WIN)
     names << "extio";
 #endif
-    names << "sdrplay" << "tci" << "ic7610" << "soundiq" << "sdrangel" << "rtl_tcp";
+    names << "sdrplay" << "tci" << "ic7610" << "soundiq" << "sdrangel" << "rtl_tcp" << "spyserver";
     return names;
   }
 
@@ -166,6 +167,7 @@ namespace nbm
     if (name == "soundiq") return makeSoundIqBackend ();
     if (name == "sdrangel") return makeSdrAngelBackend ();
     if (name == "rtl_tcp") return makeRtlTcpBackend ();
+    if (name == "spyserver") return makeSpyServerBackend ();
     return {};
   }
 
@@ -288,8 +290,12 @@ namespace nbm
     if (channel_) channel_->setDial (ifHz);
     bool const two = config_.value ("ch2Enabled").toBool () && config_.value ("ch2DialHz").toDouble () > 0;
     double const if2pre = ifOf (config_.value ("ch2DialHz").toDouble ());
-    // centro fuori: lo si sposta 50 kHz sotto la sintonia (fuori dalla riga dello zero) o a meta' dei due canali
-    if (channel_ && !channel_->inBand () && backend_->setCenterHz (two ? (ifHz + if2pre) / 2.0 - 30000.0 : ifHz - 50000.0))
+    // centro fuori: lo si sposta 50 kHz sotto la sintonia (fuori dalla riga dello zero) o a meta' dei due canali.
+    // IC8TEM-Claude (16/12, voce 44b S7, revisione): al massimo un quarto del campionamento: SpyServer a 48 kS/s ha
+    // solo +-24 kHz e 50 kHz lasciavano il canale fuori banda per sempre (nessun audio). Da 200 kS/s in su non cambia.
+    double const fsNow = backend_->sampleRate ();
+    double const off1 = std::min (50000.0, 0.25 * fsNow), off2 = std::min (30000.0, 0.25 * fsNow);
+    if (channel_ && !channel_->inBand () && backend_->setCenterHz (two ? (ifHz + if2pre) / 2.0 - off2 : ifHz - off1))
       channel_->setCenter (backend_->centerHz ());
     // IC8TEM-Claude (9/12, QO-100): se il campionamento basta, il centro va tra il dial e il beacon PSK, cosi' lo
     // spettro li vede tutti e due e la correzione dell'LNB si misura mentre si ascolta il segmento digitale
@@ -316,7 +322,7 @@ namespace nbm
         channel2_->setCenter (backend_->centerHz ());
         channel2_->setDial (if2);
         // popup 7 (solo secondo canale, ricezione principale dalla radio): il centro segue il secondo canale
-        if (!channel_ && !channel2_->inBand () && backend_->setCenterHz (if2 - 30000.0))
+        if (!channel_ && !channel2_->inBand () && backend_->setCenterHz (if2 - off2))
           channel2_->setCenter (backend_->centerHz ());
         channel2_->setGain (std::pow (10.0, config_.value ("gainDb", 0.0).toDouble () / 20.0));
         if (!channel2_->inBand ()) LOG_WARN ("SDR: secondo canale " << qint64 (if2) << " Hz fuori dalla banda dell'SDR");

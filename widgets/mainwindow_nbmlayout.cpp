@@ -55,6 +55,7 @@
 #include "NbmLiveTropo.hpp"
 #include "Audio/NbmSdrAngel.hpp"
 #include "Audio/NbmRtlTcp.hpp"                       // IC8TEM-Claude (5/12, S4 etichetta): rtltcp::sourceLabel
+#include "Audio/NbmSpyServer.hpp"                    // IC8TEM-Claude (16/12, voce 44b S7): spyserver::sourceLabel
 #include "Audio/NbmTciIq.hpp"                        // IC8TEM-Claude (11/12, voce 13): tciiq::startIqBeside
 #include "logbook/NbmNotify.hpp"
 #include "NbmFsk441Seq.hpp"                        // IC8TEM-Claude (8/12, voce 10): auto-sequenza FSK441
@@ -15679,7 +15680,9 @@ void MainWindow::nbmSdrDialog ()
                                  {"tci", tr ("TCI I/Q (ExpertSDR, SunSDR; address in File or DLL, e.g. localhost:40001)")},
                                  {"sdrangel", tr ("SDRangel (all other SDRs; its program or start script in File or DLL, API 127.0.0.1:8091, I/Q on UDP 9998)")},
                                  // IC8TEM-Claude (5/12, S4 etichetta): nome leggibile al posto di «rtl_tcp»
-                                 {"rtl_tcp", tr ("RTL-SDR via network (rtl_tcp; address in File or DLL, e.g. 192.168.1.20:1234 gain=30, empty = 127.0.0.1:1234)")}};
+                                 {"rtl_tcp", tr ("RTL-SDR via network (rtl_tcp; address in File or DLL, e.g. 192.168.1.20:1234 gain=30, empty = 127.0.0.1:1234)")},
+                                 // IC8TEM-Claude (16/12, voce 44b S7): solo ricezione; campionamento da rate= (di serie 48 kS/s)
+                                 {"spyserver", tr ("SpyServer (Airspy, HF+, RTL-SDR via network, receive only; address in File or DLL, e.g. 192.168.1.20:5555 rate=48000 gain=10, empty = 127.0.0.1:5555)")}};
   for (auto const& n : nbm::iqBackendNames ()) backend->addItem (labels.value (n, n), n);
   backend->setCurrentIndex (qMax (0, backend->findData (m_settings->value ("NBM/Sdr/Backend", "file"))));
   form->addRow (tr ("Source"), backend);
@@ -16239,7 +16242,8 @@ void MainWindow::nbmDualSameFreqPopup ()
   head->setObjectName ("nbmCardTitle");
   v->addWidget (head);
   QMap<QString, QString> names {{"sdrplay", "SDRplay RSP"}, {"extio", "ExtIO"}, {"tci", "TCI I/Q"}, {"file", tr ("I/Q file")}, {"sdrangel", "SDRangel"},
-                                {"rtl_tcp", nbm::rtltcp::sourceLabel (m_settings->value ("NBM/Sdr/Device").toString ())}};   // IC8TEM-Claude (5/12, S4 etichetta)
+                                {"rtl_tcp", nbm::rtltcp::sourceLabel (m_settings->value ("NBM/Sdr/Device").toString ())},   // IC8TEM-Claude (5/12, S4 etichetta)
+                                {"spyserver", nbm::spyserver::sourceLabel (m_settings->value ("NBM/Sdr/Device").toString ())}};
   auto const backend = m_settings->value ("NBM/Sdr/Backend", "file").toString ();
   QString const rig = (m_config.rig_name ().isEmpty () || m_config.rig_name () == "None") ? tr ("the radio") : m_config.rig_name ();
   v->addWidget (new QLabel {tr ("The profile uses <b>%1</b> and there is also the radio <b>%2</b>.").arg (names.value (backend, backend), rig)});
