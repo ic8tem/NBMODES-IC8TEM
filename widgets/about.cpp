@@ -157,13 +157,15 @@ CAboutDlg::CAboutDlg(QWidget *parent) :
     // IC8TEM-Claude (16/12, voce 448, IC8TEM: «poi va nei ringraziamenti»): Maurizio, IU1MJS (QRG senza CAT)
     // IC8TEM-Claude (16/12, voce 450, IC8TEM: «ricerca»): IV3DXW, proposta di combinare più ricevitori (studio)
     // IC8TEM-Claude (16/12, voce 449): Paolo, IW1ACL (tendina delle schede audio su Linux Mint)
+    // IC8TEM-Claude (16/12, voce 455, IC8TEM: «a prescindere da possibili errori, inserisci nei ringraziamenti anche fabrizio
+    // iz1dnq»): Fabrizio, IZ1DNQ (TX nella sotto-banda CW con HRD e «Fake It»)
     + "<b>" + QCoreApplication::translate ("CAboutDlg", "Thanks to the beta testers") + "</b>" + br
     + QCoreApplication::translate ("CAboutDlg", "Special thanks to:") + " "
     + "Pierluigi, IK0NHT &mdash; Giuseppe, IK7FPV &mdash; IW2DNI &mdash; Fabio, IZ7NLJ" + br
     + QCoreApplication::translate ("CAboutDlg", "Testers:") + " "
     + "Davide, IU2SLB &middot; DK5EW &middot; IW1DQS &middot; IU1TKT &middot; Ivan, IZ0JNY &middot; IU6PPX &middot; IT9FTP &middot; "
       "IZ8DSX &middot; Simona, IU5HIU &middot; IQ6TC &middot; IC8FAX &middot; IU8RYQ &middot; IU1DOF &middot; IK0CHU &middot; "
-      "IK3BNO &middot; IK5AEQ &middot; IZ0BTV &middot; IK3JLT &middot; IZ7AUH &middot; IT9RWB &middot; Maurizio, IU1MJS &middot; IV3DXW &middot; Paolo, IW1ACL" + br
+      "IK3BNO &middot; IK5AEQ &middot; IZ0BTV &middot; IK3JLT &middot; IZ7AUH &middot; IT9RWB &middot; Maurizio, IU1MJS &middot; IV3DXW &middot; Paolo, IW1ACL &middot; Fabrizio, IZ1DNQ" + br
     // IC8TEM-Claude (16/12, voce 443): PA1HD, idee del suo WSJT-X per il QO-100 (rifatte da capo, nessuna riga copiata)
     + QCoreApplication::translate ("CAboutDlg", "Ideas for QO-100 (RX frequency in the log, TX frequency in the Log QSO window):") + " PA1HD" + br
     + QCoreApplication::translate ("CAboutDlg", "and to all the radio amateurs who try the test versions and send their logs.") + br + br

@@ -1533,6 +1533,8 @@ private:
   void nbmSavePingWavs (QString const& baseName, QString const& utc, Frequency frequency, QString const& dgrd);
   bool m_nbmLateHideLeft {false};
   qint64 m_nbmLateTxPeriod {-1};    // periodo in cui si e' gia' avvisato della TX non avviata (troppo tardi)
+  qint64 m_nbmTxWindowPeriod {-1};  // voce 455: periodo in cui si e' gia' rifiutata la TX con la dial TX lontana dalla RX
+  bool nbmTxWindowOk (qint64 period);   // voce 455 (IZ1DNQ): false = dial TX fuori da RX ±3 kHz, TX non avviata
   bool nbmTxTooLate (double fTR) const;
   double nbmTxLateLimitS () const;   // IC8TEM-Claude (6/12): FT8 4,5 s, FT4 1,8 s (decodificabile)
   // IC8TEM-Claude (4/12): banda/frequenza non accettata via CAT: avviso non bloccante e cambio subito
