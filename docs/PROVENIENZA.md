@@ -102,7 +102,7 @@ Idee per singole voci, solo l'idea e nessuna riga copiata (voce 417; lo stato di
 | 211: controllo della stazione | Shack-Doctor | KF0OZX |
 | 212: blocco della TX fra istanze | WS-Hub | WA1HCO |
 | T4: controlli dei nominativi | VKVSkimmer | F5VKV |
-| 404 (da fare): frequenza RX esatta e TX nel log, etichette RX/TX nel waterfall, per il QO-100 | WSJT-X modificato per il QO-100 (GPLv3) | PA1HD; se un giorno si copia codice, citare PA1HD e DG2YCB anche nel sorgente, in Informazioni e nel README |
+| 443 (16/12): FREQ_RX del log con l'audio RX, frequenza TX nella finestra Log QSO (le etichette RX/TX nel waterfall c'erano già); 404 (da fare): il resto | WSJT-X modificato per il QO-100 (GPLv3) | PA1HD; se un giorno si copia codice, citare PA1HD e DG2YCB anche nel sorgente, in Informazioni e nel README |
 
 ## 4. Librerie e programmi esterni
 

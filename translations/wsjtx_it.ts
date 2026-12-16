@@ -633,6 +633,11 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
+        <source>Ideas for QO-100 (RX frequency in the log, TX frequency in the Log QSO window):</source>
+        <translation>Idee per il QO-100 (frequenza RX nel log, frequenza TX nella finestra Log QSO):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
         <source>and to all the radio amateurs who try the test versions and send their logs.</source>
         <translation>e a tutti i radioamatori che provano le versioni di collaudo e mandano i loro registri.</translation>
     </message>

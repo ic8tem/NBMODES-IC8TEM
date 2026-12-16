@@ -43,6 +43,7 @@ Dall'analisi di WSJT-X 3.2.2-PA1HD (sessione «Analisi codice WSJT-X 3.2.2-PA1HD
 - Frequenza TX visibile nella finestra Log QSO.
 - Etichette RX/TX in Hz nel waterfall.
 File: `NbmCrossband.hpp`, `widgets/mainwindow_qso.cpp`, `widgets/mainwindow_crossband.cpp`, `widgets/logqso.{cpp,ui}`, `widgets/plotter.cpp`, test `test_nbm_crossband`.
+- **FATTA il 16/12** (ramo `claude/v443-pa1hd-idee`): FREQ_RX con l'audio RX (con gli slot simultanei della Multi Answer resta l'audio TX: il cursore RX non è sulla stazione registrata); campo «Frequenza TX» in sola lettura nella finestra Log QSO; le etichette «RX nnnn» / «TX nnnn» nel waterfall c'erano già (bozzetto Spettro), nessun cambio. PA1HD in Informazioni, README e PROVENIENZA.
 
 ## Voci 440-442 (15/12): segnalazioni di IW1DQS
 

@@ -160,6 +160,8 @@ CAboutDlg::CAboutDlg(QWidget *parent) :
     + "Davide, IU2SLB &middot; DK5EW &middot; IW1DQS &middot; IU1TKT &middot; Ivan, IZ0JNY &middot; IU6PPX &middot; IT9FTP &middot; "
       "IZ8DSX &middot; Simona, IU5HIU &middot; IQ6TC &middot; IC8FAX &middot; IU8RYQ &middot; IU1DOF &middot; IK0CHU &middot; "
       "IK3BNO &middot; IK5AEQ &middot; IZ0BTV &middot; IK3JLT" + br
+    // IC8TEM-Claude (16/12, voce 443): PA1HD, idee del suo WSJT-X per il QO-100 (rifatte da capo, nessuna riga copiata)
+    + QCoreApplication::translate ("CAboutDlg", "Ideas for QO-100 (RX frequency in the log, TX frequency in the Log QSO window):") + " PA1HD" + br
     + QCoreApplication::translate ("CAboutDlg", "and to all the radio amateurs who try the test versions and send their logs.") + br + br
     + QCoreApplication::translate ("CAboutDlg", "NBMODES-IC8TEM and WSJT-X are distributed under the") + br
     + QCoreApplication::translate ("CAboutDlg", "GNU General Public License version 3 (GPL)") + br + br
