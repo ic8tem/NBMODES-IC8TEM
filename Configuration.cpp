@@ -2642,22 +2642,41 @@ QDir Configuration::voice_directory () const
 
 // IC8TEM-Claude (8/12, voce 65): una casella puo' contenere piu' parole separate da virgola (la finestra Filtri
 // mette nell'ultima casella le parole oltre la dodicesima): expand() le riapre in parole singole
+// IC8TEM-Claude (16/12, voce 447 A7, IC8TEM: «Sì, fai la A7»): le tre liste si chiedono a ogni riga decodificata (filtri
+// e evidenziazione). Riaprirle ogni volta costava 12-15 µs a riga con liste corte e 10-14 ms con 32.000 caratteri (voce
+// 444): 0,5-0,7 s per periodo FT8 da 50 righe sul PC di sviluppo. Ora si riaprono solo quando le caselle cambiano: il
+// confronto delle 12 caselle con quelle dell'ultima volta e' quasi gratis (testi condivisi). Stesso risultato di expand
+namespace
+{
+  QStringList cachedExpand (QStringList const& boxes, int which)
+  {
+    thread_local QStringList keys[3];
+    thread_local QStringList values[3];
+    if (boxes != keys[which])
+      {
+        keys[which] = boxes;
+        values[which] = nbm::KeywordFilters::expand (boxes);
+      }
+    return values[which];
+  }
+}
+
 QStringList Configuration::pass_keywords() const
 {
-  return nbm::KeywordFilters::expand ({m_->Pass1_, m_->Pass2_, m_->Pass3_, m_->Pass4_, m_->Pass5_, m_->Pass6_,
-          m_->Pass7_, m_->Pass8_, m_->Pass9_, m_->Pass10_, m_->Pass11_, m_->Pass12_});
+  return cachedExpand ({m_->Pass1_, m_->Pass2_, m_->Pass3_, m_->Pass4_, m_->Pass5_, m_->Pass6_,
+          m_->Pass7_, m_->Pass8_, m_->Pass9_, m_->Pass10_, m_->Pass11_, m_->Pass12_}, 0);
 }
 
 QStringList Configuration::blacklist_keywords() const
 {
-  return nbm::KeywordFilters::expand ({m_->Blacklist1_, m_->Blacklist2_, m_->Blacklist3_, m_->Blacklist4_, m_->Blacklist5_, m_->Blacklist6_,
-          m_->Blacklist7_, m_->Blacklist8_, m_->Blacklist9_, m_->Blacklist10_, m_->Blacklist11_, m_->Blacklist12_});
+  return cachedExpand ({m_->Blacklist1_, m_->Blacklist2_, m_->Blacklist3_, m_->Blacklist4_, m_->Blacklist5_, m_->Blacklist6_,
+          m_->Blacklist7_, m_->Blacklist8_, m_->Blacklist9_, m_->Blacklist10_, m_->Blacklist11_, m_->Blacklist12_}, 1);
 }
 
 QStringList Configuration::whitelist_keywords() const
 {
-  return nbm::KeywordFilters::expand ({m_->Whitelist1_, m_->Whitelist2_, m_->Whitelist3_, m_->Whitelist4_, m_->Whitelist5_, m_->Whitelist6_,
-          m_->Whitelist7_, m_->Whitelist8_, m_->Whitelist9_, m_->Whitelist10_, m_->Whitelist11_, m_->Whitelist12_});
+  return cachedExpand ({m_->Whitelist1_, m_->Whitelist2_, m_->Whitelist3_, m_->Whitelist4_, m_->Whitelist5_, m_->Whitelist6_,
+          m_->Whitelist7_, m_->Whitelist8_, m_->Whitelist9_, m_->Whitelist10_, m_->Whitelist11_, m_->Whitelist12_}, 2);
 }
 
 nbm::KeywordFilters Configuration::keyword_filters () const
