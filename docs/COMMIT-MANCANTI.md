@@ -36,6 +36,13 @@ IC8TEM: «quando hai finito questa unione, devi rileggere tutto quello che ti ho
 - **Documento tecnico sulla decodifica** (14/12): «apri nuova sessione per discussione di un documento tecnico che spieghi come sia effettuata la decodifica nei vari modi (ft8 ft4 q65 msk144 fsk441 etc)»: sessione `doc-decodifica-modi` aperta, nessun commit ancora. Decisione: «JTTY COME FST4 E QRA64 NON MI INTERESSANO DA AGGIUNGERE AL PROGRAMMA, COSì COME JS8CALL».
 - **439**: i rami del cloud toccano solo FT8, nessun file FT4.
 
+## Voce 447 (16/12): giro di ottimizzazione CPU, GPU e RAM dopo le voci del 15-16/12
+
+IC8TEM (notte 15-16/12): «quando tutte le sessioni figlie hanno consegnato compilazioni, apri una nuova sessione per l'ottimizzazione delle risorse cpu-gpu-ram. occhio che non voglio erodere le decodifiche». Sessione «Studio: altre ottimizzazioni di CPU e RAM».
+- Fase 1 (dal 16/12 12:30): misura di partenza su 2 core, proposte file per file col guadagno misurato, codice solo nei file liberi. Comprende il punto 4 della 381 (cascata del secondo canale SDR).
+- Fase 2: dopo l'unione delle voci del layout e della 439, misura di tutta la versione unita.
+- Regola: nessuna decodifica vera persa sugli insiemi C, DN, N e r15 del banco, contro la 1.10.0.
+
 ## Voce 446 (16/12): volume di ricezione FT8 che cala piano piano, difetto da indagare
 
 IC8TEM: «si nota che in ft8 c'è un progressivo abbassamento del volume di ricezione, che non trova giustificazione in un cambio delle impostazioni audio del sistema operativo: vuoi leggere nel codice se intervenga qualche comando? magari è la compensazione agc? oppure il tentativo di controllo del alc delle radio?».
