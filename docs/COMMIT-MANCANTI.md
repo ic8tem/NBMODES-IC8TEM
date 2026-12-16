@@ -495,6 +495,8 @@ Ramo `claude/v391-ldpc-parametri-6942c5` (anche `v391-ldpc-parametri`), non unit
 
 ## Voce 380 (12/12 sera): TCI I/Q a 96 kHz, idee da JTSkimmer di VE3NEA (per la versione dopo la 1.10.0)
 
+**Resta (16/12, dopo l'unione dei punti 3 e 4, 29e1712c1):** `nbmSecondChannel` in `widgets/mainwindow_nbmlayout.cpp` assegna ancora il blocco intero al periodo (da fare quando il file è libero, dopo la fila del layout); prova FT8 a 96k dal finto server TCI fino al decoder; prova in aria in sola ricezione. La sessione della 380 è archiviata: lo riprende la generale o una sessione nuova.
+
 IC8TEM: «per trattare il discorso di tci a 96khz: puoi usare jtskimmer come spunto di codifica di compilazione?». Studio con revisione avversaria (4 verifiche), nessun codice scritto.
 - JTSkimmer (github.com/VE3NEA/JTSkimmer): GPL-3.0 (solo v3, senza «or later»), C# su .NET 7 (non gira su Windows 7), nessun TCI (solo Airspy, RTL-SDR, SDRplay), un processo jt9.exe per canale. Si prendono solo le idee, riscritte in C++; se si traduce codice va conservata la nota «Copyright © 2024 Alex Shovkoplyas VE3NEA». Niente liquid-dsp (dipendenza nuova); FFTW c'è già.
 - Da fare, in ordine:
