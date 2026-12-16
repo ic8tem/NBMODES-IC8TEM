@@ -6716,6 +6716,22 @@ Errore (%2):%3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Telnet cluster…</source>
+        <translation>Telnet cluster…</translation>
+    </message>
+    <message>
+        <source>Telnet / commands…</source>
+        <translation>Telnet / comandi…</translation>
+    </message>
+    <message>
+        <source>Aircraft data (exchange with the services)…</source>
+        <translation>Dati aerei (scambio con i servizi)…</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori source (.feed file)…</source>
+        <translation>Fonte VHF e Superiori (file .feed)…</translation>
+    </message>
+    <message>
         <source>%1: not yet tested on the air with NBMODES, so it is off for now. Click to read more and enable it anyway (experimental).</source>
         <translation>%1: non ancora collaudato in aria con NBMODES, per ora è spento. Clicca per saperne di più e abilitarlo comunque (sperimentale).</translation>
     </message>
@@ -21296,6 +21312,140 @@ Avvio?</translation>
         <source>Tx%1 from your macros is out of format: the standard message «%2» was sent (press Enable Tx to confirm yours)</source>
         <translation>Tx%1 delle tue macro è fuori formato: è partito il messaggio di serie «%2» (premi Abilita TX per confermare il tuo)</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>north</source>
+        <translation>nord</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>east</source>
+        <translation>est</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>south</source>
+        <translation>sud</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>west</source>
+        <translation>ovest</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Rotator: HOT %1 %2° (direct %3°, %4 side; the DX points to HOT %5)</source>
+        <translation>Rotore: HOT %1 %2° (diretto %3°, lato %4; il DX punta su HOT %5)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Meteor scatter HOT A/B for the rotator…</source>
+        <translation>HOT A/B del meteor scatter per il rotore…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>In MSK144, FSK441, JT6M, JTMS and ISCAT send the rotator to HOT A or HOT B instead of the direct bearing</source>
+        <translation>In MSK144, FSK441, JT6M, JTMS e ISCAT manda il rotore su HOT A o HOT B invece che sulla direzione diretta</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Meteor scatter HOT A/B</source>
+        <translation>HOT A/B del meteor scatter</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Send the rotator to HOT A or HOT B instead of the direct bearing</source>
+        <translation>Manda il rotore su HOT A o HOT B invece che sulla direzione diretta</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Only in MSK144, FSK441, JT6M, JTMS and ISCAT; other modes and aircraft scatter use the direct bearing.</source>
+        <translation>Solo in MSK144, FSK441, JT6M, JTMS e ISCAT; gli altri modi e l&apos;aircraft scatter usano la direzione diretta.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Automatic (best side for sporadic meteors now)</source>
+        <translation>Automatico (lato migliore adesso per le meteore sporadiche)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>HOT A (left of the path)</source>
+        <translation>HOT A (a sinistra della tratta)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>HOT B (right of the path)</source>
+        <translation>HOT B (a destra della tratta)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Hot spot</source>
+        <translation>Punto HOT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>AMS Bulletin 203 table (as WSJT-X)</source>
+        <translation>Tabella dell&apos;AMS Bulletin 203 (come WSJT-X)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Geometric: distance from the path line</source>
+        <translation>Geometrico: distanza dalla linea della tratta</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Distance of the hot spots from the middle of the path, at right angles (W8WN: 50–150 km)</source>
+        <translation>Distanza dei punti caldi dal centro della tratta, ad angolo retto (W8WN: 50–150 km)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Mean height of the meteor trails (E layer): it changes only the elevation shown, not the azimuth</source>
+        <translation>Quota media delle scie meteoriche (strato E): cambia solo l&apos;elevazione mostrata, non l&apos;azimut</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Method</source>
+        <translation>Metodo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Distance from the path</source>
+        <translation>Distanza dalla tratta</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Trail height</source>
+        <translation>Quota delle scie</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Table: AMS Bulletin 203 (W8WN page). Side by local time: OZ1RH. To look at the same point your correspondent uses the other letter: your A is their B.</source>
+        <translation>Tabella: AMS Bulletin 203 (pagina di W8WN). Lato secondo l&apos;ora locale: OZ1RH. Per guardare lo stesso punto il corrispondente usa l&apos;altra lettera: la tua A è la sua B.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Enter the DX call and locator to see the azimuth.</source>
+        <translation>Scrivi nominativo e locatore del DX per vedere l&apos;azimut.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>%1 %2: %3 km, direct %4°
+HOT A %5° · HOT B %6° · offset %7° · elevation %8°
+Best now for sporadic meteors: %9 side = HOT %10. Sent to the rotator: %11°.</source>
+        <translation>%1 %2: %3 km, diretto %4°
+HOT A %5° · HOT B %6° · scarto %7° · elevazione %8°
+Migliore adesso per le meteore sporadiche: lato %9 = HOT %10. Al rotore: %11°.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>outside the antenna lobe (antenna %1°)</source>
+        <translation>fuori dal lobo dell&apos;antenna (antenna %1°)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Valid for the rotator driven by NBMODES (Tools › Rotator: rotctld or PstRotator UDP, also towards YA-ROT). YA-ROT reading the status file gets only the locator and computes HOT by itself.</source>
+        <translation>Vale per il rotore comandato da NBMODES (Strumenti › Rotore: rotctld o PstRotator UDP, anche verso YA-ROT). YA-ROT che legge il file di stato riceve solo il locatore e calcola l&apos;HOT da solo.</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
@@ -32186,6 +32336,96 @@ In rosso se non è una data valida: in quel caso non si filtra niente</translati
         <translation>indirizzo TCI non valido (es. localhost:40001 o localhost:40001#2)</translation>
     </message>
     <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>this ExtIO DLL is 32-bit and NBMODES is 64-bit: it cannot be loaded (for the IC-7610 choose &quot;IC-7610 direct&quot;; a 32-bit bridge is planned for the others)</source>
+        <translation>questa DLL ExtIO è a 32 bit e NBMODES è a 64 bit: non si può caricare (per l&apos;IC-7610 scegli &quot;IC-7610 diretto&quot;; per le altre è previsto un ponte a 32 bit)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>ExtIO DLL not loaded: %1</source>
+        <translation>DLL ExtIO non caricata: %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the DLL is not a complete ExtIO (InitHW/OpenHW/StartHW/StopHW/CloseHW/SetCallback)</source>
+        <translation>la DLL non è una ExtIO completa (InitHW/OpenHW/StartHW/StopHW/CloseHW/SetCallback)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>InitHW: device not found</source>
+        <translation>InitHW: dispositivo non trovato</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>ExtIO I/Q format %1 not supported</source>
+        <translation>formato I/Q ExtIO %1 non gestito</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>OpenHW: opening failed</source>
+        <translation>OpenHW: apertura non riuscita</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>StartHW: stream not started</source>
+        <translation>StartHW: flusso non avviato</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
+        <source>FTDI D3XX driver not found (FTD3XX.dll / libftd3xx): install the Icom USB I/Q package</source>
+        <translation>driver FTDI D3XX non trovato (FTD3XX.dll / libftd3xx): installa il pacchetto USB I/Q di Icom</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
+        <source>no D3XX device: is the IC-7610 connected to the [USB 2] port with a USB 3 cable?</source>
+        <translation>nessun dispositivo D3XX: IC-7610 collegato alla porta [USB 2] con cavo USB 3?</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
+        <source>the [USB 2] port could not be opened</source>
+        <translation>apertura della porta [USB 2] non riuscita</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
+        <source>the radio did not accept switching the I/Q on (1A 0B 01)</source>
+        <translation>la radio non ha accettato l&apos;accensione dell&apos;I/Q (1A 0B 01)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>SDRplay API not found: install it from https://www.sdrplay.com/api/ (it is not included in NBMODES)</source>
+        <translation>API SDRplay non trovata: installala da https://www.sdrplay.com/api/ (non è inclusa in NBMODES)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>sdrplay_api_Open: the SDRplay service is not running</source>
+        <translation>sdrplay_api_Open: servizio SDRplay non attivo</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>SDRplay API version %1 is too old (3.x needed)</source>
+        <translation>versione API SDRplay %1 troppo vecchia (serve 3.x)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>no RSP connected</source>
+        <translation>nessun RSP collegato</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>RSP busy with another program</source>
+        <translation>RSP occupato da un altro programma</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>sdrplay_api_GetDeviceParams failed</source>
+        <translation>sdrplay_api_GetDeviceParams non riuscita</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>sdrplay_api_Init: stream not started</source>
+        <translation>sdrplay_api_Init: flusso non avviato</translation>
+    </message>
+    <message>
         <location filename="../Audio/NbmSdrInput.cpp" line="363"/>
         <source>SDR source &quot;%1&quot; is not available on this computer.</source>
         <translation>La sorgente SDR &quot;%1&quot; non è disponibile su questo computer.</translation>
@@ -35453,6 +35693,323 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
     <message>
         <source>%1 on. Enable Tx is off.</source>
         <translation>%1 acceso. Abilita TX è spento.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::ClusterClient</name>
+    <message>
+        <source>(hidden)</source>
+        <translation>«nascosto»</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::TelnetWindow</name>
+    <message>
+        <source>Telnet cluster</source>
+        <translation>Telnet cluster</translation>
+    </message>
+    <message>
+        <source>Command:</source>
+        <translation>Comando:</translation>
+    </message>
+    <message>
+        <source>e.g. sh/dx 20, sh/wwv, sh/qrz</source>
+        <translation>es. sh/dx 20, sh/wwv, sh/qrz</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>Invia</translation>
+    </message>
+    <message>
+        <source>Stop scrolling</source>
+        <translation>Ferma scorrimento</translation>
+    </message>
+    <message>
+        <source>Double click on a «DX de» line: QSY and DX call, never TX</source>
+        <translation>Doppio clic su una riga «DX de»: QSY e nominativo, mai la TX</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Copia</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Pulisci</translation>
+    </message>
+    <message>
+        <source>(waiting for the connection)</source>
+        <translation>(in attesa del collegamento)</translation>
+    </message>
+    <message>
+        <source>connected</source>
+        <translation>collegato</translation>
+    </message>
+    <message>
+        <source>disconnected</source>
+        <translation>scollegato</translation>
+    </message>
+    <message>
+        <source>Disconnect</source>
+        <translation>Scollega</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation>Connetti</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::AirDataWindow</name>
+    <message>
+        <source>(hidden)</source>
+        <translation>«nascosto»</translation>
+    </message>
+    <message>
+        <source>Aircraft data</source>
+        <translation>Dati aerei</translation>
+    </message>
+    <message>
+        <source>Aircraft data: exchange with airplanes.live, VHF e Superiori and OpenSky</source>
+        <translation>Dati aerei: scambio con airplanes.live, VHF e Superiori e OpenSky</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Servizio</translation>
+    </message>
+    <message>
+        <source>Request</source>
+        <translation>Richiesta</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Tempo</translation>
+    </message>
+    <message>
+        <source>Bytes</source>
+        <translation>Byte</translation>
+    </message>
+    <message>
+        <source>Limit left</source>
+        <translation>Limite rimasto</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Errore</translation>
+    </message>
+    <message>
+        <source>Code</source>
+        <translation>Codice</translation>
+    </message>
+    <message>
+        <source>Flight</source>
+        <translation>Volo</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Tipo</translation>
+    </message>
+    <message>
+        <source>Position</source>
+        <translation>Posizione</translation>
+    </message>
+    <message>
+        <source>Altitude ft</source>
+        <translation>Quota ft</translation>
+    </message>
+    <message>
+        <source>Speed kt</source>
+        <translation>Vel. nodi</translation>
+    </message>
+    <message>
+        <source>Track</source>
+        <translation>Rotta</translation>
+    </message>
+    <message>
+        <source>Age</source>
+        <translation>Età</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Esito</translation>
+    </message>
+    <message>
+        <source>Control table</source>
+        <translation>Tabella di controllo</translation>
+    </message>
+    <message>
+        <source>Received text</source>
+        <translation>Testo ricevuto</translation>
+    </message>
+    <message>
+        <source>airplanes.live and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
+        <translation>airplanes.live e OpenSky usano HTTPS: i dati viaggiano cifrati, ma il programma li legge in chiaro (JSON semplice). VHF e Superiori usa HTTP: niente è cifrato. L&apos;unica cosa illeggibile è il token di accesso di OpenSky; token, password e segreti qui sono sempre nascosti.</translation>
+    </message>
+    <message>
+        <source>Only used</source>
+        <translation>Solo usati</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Ferma</translation>
+    </message>
+    <message>
+        <source>Keep what is shown; new exchanges are not added</source>
+        <translation>Tiene quello che si vede; gli scambi nuovi non si aggiungono</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Copia</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Pulisci</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori (.feed)…</source>
+        <translation>VHF e Superiori (.feed)…</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Chiudi</translation>
+    </message>
+    <message>
+        <source>Waiting for the next exchange (every 30 s while Aircraft scatter is on).</source>
+        <translation>In attesa del prossimo scambio (ogni 30 s con Airscatter acceso).</translation>
+    </message>
+    <message>
+        <source>(empty answer)</source>
+        <translation>(risposta vuota)</translation>
+    </message>
+    <message>
+        <source>… cut at 256 KB</source>
+        <translation>… tagliato a 256 KB</translation>
+    </message>
+    <message>
+        <source>used</source>
+        <translation>usato</translation>
+    </message>
+    <message>
+        <source>used: window at %1</source>
+        <translation>usato: finestra alle %1</translation>
+    </message>
+    <message>
+        <source>discarded: no position</source>
+        <translation>scartato: senza posizione</translation>
+    </message>
+    <message>
+        <source>discarded: on the ground</source>
+        <translation>scartato: a terra</translation>
+    </message>
+    <message>
+        <source>discarded: no altitude</source>
+        <translation>scartato: senza quota</translation>
+    </message>
+    <message>
+        <source>discarded: below 5000 ft</source>
+        <translation>scartato: sotto 5000 ft</translation>
+    </message>
+    <message>
+        <source>discarded: below 60 kt</source>
+        <translation>scartato: sotto 60 nodi</translation>
+    </message>
+    <message>
+        <source>No aircraft: empty answer</source>
+        <translation>Nessun aereo: risposta vuota</translation>
+    </message>
+    <message>
+        <source>No aircraft: the answer cannot be read (%1)</source>
+        <translation>Nessun aereo: la risposta non si legge (%1)</translation>
+    </message>
+    <message>
+        <source>%1 aircraft in the answer, %2 used for the windows%3</source>
+        <translation>%1 aerei nella risposta, %2 usati per le finestre%3</translation>
+    </message>
+    <message>
+        <source> (first %1 shown)</source>
+        <translation> (mostrati i primi %1)</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori: aircraft source</source>
+        <translation>VHF e Superiori: fonte degli aerei</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori: aircraft source (.feed file of AirScout)</source>
+        <translation>VHF e Superiori: fonte degli aerei (file .feed di AirScout)</translation>
+    </message>
+    <message>
+        <source>Not imported.</source>
+        <translation>Non importato.</translation>
+    </message>
+    <message>
+        <source>Imported: server %1, user %2, password %3.</source>
+        <translation>Importato: server %1, utente %2, password %3.</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>mancante</translation>
+    </message>
+    <message>
+        <source>Used only as a reserve: when airplanes.live has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
+        <translation>Si usa solo di riserva: quando airplanes.live non risponde da 2 minuti, poi OpenSky. La password resta solo nel portachiavi del sistema, mai nelle impostazioni o nel registro.&lt;br&gt;&lt;b&gt;Attenzione:&lt;/b&gt; questo server usa HTTP senza cifratura, quindi la password viaggia leggibile in rete. Non usare una password che usi altrove.</translation>
+    </message>
+    <message>
+        <source>Import .feed file…</source>
+        <translation>Importa file .feed…</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Togli</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori feed file</source>
+        <translation>File .feed di VHF e Superiori</translation>
+    </message>
+    <message>
+        <source>AirScout feed (*.feed);;All files (*)</source>
+        <translation>File di AirScout (*.feed);;Tutti i file (*)</translation>
+    </message>
+    <message>
+        <source>The file cannot be read.</source>
+        <translation>Il file non si legge.</translation>
+    </message>
+    <message>
+        <source>This is not a valid .feed file of Virtual Radar Server (%1).</source>
+        <translation>Non è un file .feed valido di Virtual Radar Server (%1).</translation>
+    </message>
+    <message>
+        <source>user missing</source>
+        <translation>utente mancante</translation>
+    </message>
+    <message>
+        <source>Imported. The .feed file is not needed any more by NBMODES; keep it private.</source>
+        <translation>Importato. A NBMODES il file .feed non serve più; tienilo riservato.</translation>
+    </message>
+    <message>
+        <source>Imported for this session only: there is no system keychain.</source>
+        <translation>Importato solo per questa sessione: manca il portachiavi del sistema.</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter is off (Accessories › Aircraft scatter): no exchange.</source>
+        <translation>Airscatter è spento (Accessori › Aircraft scatter): nessuno scambio.</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter works from 50 MHz up: no exchange on this band.</source>
+        <translation>Airscatter funziona da 50 MHz in su: nessuno scambio su questa banda.</translation>
+    </message>
+    <message>
+        <source>My locator is missing (Settings): no exchange.</source>
+        <translation>Manca il mio locatore (Impostazioni): nessuno scambio.</translation>
+    </message>
+    <message>
+        <source>DX locator missing: no exchange until a DX locator is entered.</source>
+        <translation>Manca il locatore del DX: nessuno scambio finché non lo scrivi.</translation>
+    </message>
+    <message>
+        <source>Exchange every 30 s. Order: airplanes.live, then VHF e Superiori, then OpenSky.</source>
+        <translation>Scambio ogni 30 s. Ordine: airplanes.live, poi VHF e Superiori, poi OpenSky.</translation>
+    </message>
+    <message>
+        <source>Exchange every 30 s. Order: airplanes.live, then OpenSky.</source>
+        <translation>Scambio ogni 30 s. Ordine: airplanes.live, poi OpenSky.</translation>
     </message>
 </context>
 </TS>

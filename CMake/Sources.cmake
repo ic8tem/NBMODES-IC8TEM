@@ -274,6 +274,11 @@ set (wsjtx_CXXSRCS
   widgets/NbmLiveTropo.cpp
   widgets/NbmAircraft.cpp
   widgets/NbmAircraftAsync.cpp
+  widgets/NbmAirData.cpp           # IC8TEM-Claude (16/12, voce 409)
+  widgets/NbmAirDataWindow.cpp
+  widgets/NbmTelnet.cpp
+  widgets/NbmTelnetWindow.cpp
+  widgets/mainwindow_nbm409.cpp
   widgets/NbmPingDisplay.cpp
   widgets/NbmResources.cpp
   widgets/NbmMshvEngine.cpp
@@ -290,6 +295,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmLogBatchUpload.cpp
   widgets/NbmWhoHearsMe.cpp
   widgets/mainwindow_nbmnew.cpp
+  widgets/mainwindow_nbmhot.cpp
   widgets/mainwindow_nbmcallarm.cpp
   widgets/NbmNtp.cpp
   widgets/NbmGridWindow.cpp

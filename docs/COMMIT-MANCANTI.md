@@ -36,11 +36,23 @@ IC8TEM: «quando hai finito questa unione, devi rileggere tutto quello che ti ho
 - **Documento tecnico sulla decodifica** (14/12): «apri nuova sessione per discussione di un documento tecnico che spieghi come sia effettuata la decodifica nei vari modi (ft8 ft4 q65 msk144 fsk441 etc)»: sessione `doc-decodifica-modi` aperta, nessun commit ancora. Decisione: «JTTY COME FST4 E QRA64 NON MI INTERESSANO DA AGGIUNGERE AL PROGRAMMA, COSì COME JS8CALL».
 - **439**: i rami del cloud toccano solo FT8, nessun file FT4.
 
+## Voce 444 (16/12): caselle di filtro a testo senza limite di lunghezza
+
+IC8TEM alla sessione 419: «se serve inserire delle caselle di filtro con dei testi (tipo quella per alcuni call), non deve essere limitata a 32000 caratteri (come jtdx), ma avere lunghezza illimitata». Tutte le caselle di testo dei filtri (elenchi di nominativi, locatori, paesi) senza il limite di 32767 caratteri di `QLineEdit`: campo a più righe o elenco, salvataggio senza troncare. La fa la sessione 419.
+
+## Voce 443 (16/12): le tre idee di PA1HD (QO-100)
+
+Dall'analisi di WSJT-X 3.2.2-PA1HD (sessione «Analisi codice WSJT-X 3.2.2-PA1HD», nota `analisi-pa1hd-qo100.md`). IC8TEM: «Tutte e tre», poi «codifica». La fa quella sessione, partendo da rel1100 788b528d2.
+- FREQ_RX nel log calcolata con l'audio RX (non con quello TX), anche in crossband.
+- Frequenza TX visibile nella finestra Log QSO.
+- Etichette RX/TX in Hz nel waterfall.
+File: `NbmCrossband.hpp`, `widgets/mainwindow_qso.cpp`, `widgets/mainwindow_crossband.cpp`, `widgets/logqso.{cpp,ui}`, `widgets/plotter.cpp`, test `test_nbm_crossband`.
+
 ## Voci 440-442 (15/12): segnalazioni di IW1DQS
 
 Date da IC8TEM nella sessione «IW1DQS: problemi» (fermata dal limite di spesa il 15/12), mai registrate prima.
 - **440**: «SULLA FINESTRA COMPATTA NON APPARE IL CAMBIO PROFILI» (15/12 17:47 UTC). Il cambio di sottoprofilo deve esserci anche nella vista compatta. Collegata alla 437 (profili di IT9RWB).
-- **441**, difetto: «non funziona la segnalazione di call locatori dxcc, funzione proveniente da jtdx» (15/12 17:59 UTC, con foto). Evidenziazione di nominativi, locatori e DXCC nuovi presa da JTDX (voce 122/162). Serve il registro verboso di IW1DQS e la foto.
+- **441**, difetto: «non funziona la segnalazione di call locatori dxcc, funzione proveniente da jtdx» (15/12 17:59 UTC, con foto). 16/12, IC8TEM alla sessione 419: «le caselle di call locatore dxcc che sono un sistema di evidenziazione proveniente dal codice di jtdx, oggi non trovano riscontro in nbmodes, non funzionano. mi serve una evidenziazione in corsivo maiuscolo ed un colore a scelta dell'utente, così come avviene nel listato di jtdx». La fa la sessione 419, dopo la 442 (stessi colori delle decodifiche) e dopo la 399 (`mainwindow_nbmlayout.cpp`). Evidenziazione di nominativi, locatori e DXCC nuovi presa da JTDX (voce 122/162). Serve il registro verboso di IW1DQS e la foto.
 - **442**: «tutti i chiamanti verso la stazione che opera devono uscire sempre in rosso!» (15/12 18:33 UTC, con foto). Regola netta: ogni riga indirizzata al mio nominativo è rossa in tutte le viste e in tutte le finestre delle decodifiche, prima di ogni altro colore.
 
 ## Voci 431-439 (15-16/12): richieste della sera del 15/12
@@ -142,6 +154,7 @@ IC8TEM: «compilare la lista di call che partecipano allo sviluppo. iu5hiu per i
 - **Correzioni della verifica dei ringraziamenti (15/12)**: VU3EXH anche per la voce 185 (BMASK); IZ8DSX col suo ruolo vero (registro con l'IC-9700 in split); nel README it/en una riga «Idee per singole voci» con gli autori di idee già nel programma (VU3EXH, F4NJU, SQ5WBW, KF0OZX, WA1HCO, KK7GWY, JK1VUZ solo manuale) e PA1HD «in arrivo»; quote Copernicus GLO-30 e profili GFS/Open-Meteo letti da LIVETROPOVHF in PROVENIENZA (tabella 4) e nel README, con gli avvisi di attribuzione; DXCAL di KK7DS fra i servizi in rete di PROVENIENZA e del README.
 - **Deciso da IC8TEM (15/12)**: «LORO NON HANNO COLLABORATO CON ME, DK5EW INVECE SI». Fra i tester va solo chi ha collaborato direttamente con IC8TEM: DK5EW resta, SM7FWZ e F2CT (richieste ad altri programmi su gruppi pubblici) restano fuori.
 - **Da fare dopo**: (1) alla prossima versione, in Informazioni la stessa riga «Idee per singole voci», DXCAL fra i servizi e i due avvisi Copernicus e Open-Meteo, con le traduzioni in `wsjtx_it.ts`; prima riscontrare l'avviso Copernicus col PDF della licenza COPDEM-30, perché gli anni cambiano da una fonte all'altra. (2) I 19 manuali tradotti hanno ancora i ringraziamenti del 6/12 (solo IK0NHT, IZ7NLJ, IU2SLB): mancano IK7FPV, IW2DNI e gli altri tester. Va fatto col giro delle traduzioni del manuale. (3) ~~Da far decidere a IC8TEM: DK5EW è fra i tester per una richiesta a LZ2HV (MSHV #5530), mentre SM7FWZ e F2CT, con richieste simili su Moon-Net, sono esclusi.~~ DECISA il 15/12, IC8TEM: «No, lasciali fuori»: SM7FWZ e F2CT restano fuori dai tester, DK5EW resta.
+- **FATTO il 16/12** (IC8TEM: «aggiorna l'elenco dei ringraziamenti»): IZ7AUH (voce 431) e IT9RWB (voce 437) fra i tester in Informazioni, README it/en, manuale it/en e COLLABORATORI (24 nominativi, uguali ovunque); nei 19 manuali tradotti l'elenco del 6/12 sostituito con quello intero (punto 2 qui sopra), solo nominativi e nomi già pubblici, senza testo nuovo da tradurre. Restano il punto 1 (Informazioni) e PA1HD, che entra con la voce 443.
 
 ## Voce 416 (15/12): segnalazioni di IK5AEQ (MSHV, MSK144)
 
@@ -208,8 +221,16 @@ IC8TEM: «visione telnet del dxcluster, visione testuale dello scambio dati con 
 - airplanes.live e OpenSky: richieste ed esiti, tabella di controllo con un aereo per riga (le risposte sono JSON annidato), testo grezzo in una scheda a parte.
 - Password, client secret e token mai a schermo né nel registro. Nessuna richiesta in più ai servizi. Finestre in file nuovi, così non intralcia la fila 405-407.
 - Copernicus: solo risposte alle domande di IC8TEM nella sessione; niente codice finché non decide qualcosa.
-- Terza fonte aerei da file personale `.feed` (VHF e Superiori): di **riserva**, dopo airplanes.live e prima di OpenSky (scelta riferita dalla sessione 409, ramo `claude/v409-telnet-dati-aerei-ba4f23`, 621541ed7). Da decidere: scartare le posizioni oltre 60 s, riprovare airplanes.live ogni 10 minuti. Il file e la password mai nel programma né nel repository.
-- Bozzetti delle due finestre pronti il 14/12, da approvare. Difetti trovati leggendo il codice: i comandi al cluster, password compresa, finiscono in chiaro nel registro verboso (si corregge con questa voce); posizioni vecchie degli aerei usate come fresche e, dopo 2 minuti senza airplanes.live, si resta su OpenSky fino al riavvio (da decidere con IC8TEM).
+- **Bozzetti approvati da IC8TEM il 14/12: «Sì, procedi dal 16».** Codice da mercoledì 16/12. Dettagli:
+  - Telnet cluster: ultime 1000 righe, storia dei comandi con le frecce, righe inviate con `>`, Ferma scorrimento, Copia, Pulisci; si apre da Accessori › Chat e Cluster e da un pulsante nella finestra DX cluster. Doppio clic su uno spot: solo QSY e nominativo, **mai la TX** (nella tabella invece la accende). Un `set/password` va nascosto anche nel registro, dove oggi i comandi sono in chiaro.
+  - Dati aerei: una finestra sola per i due servizi, elenco degli scambi (ora, servizio, esito, tempo, byte, limite) e schede Tabella di controllo, Testo grezzo, Richiesta. Ultimi 100 scambi, testo grezzo solo dell'ultimo e fino a 256 KB, al massimo 500 aerei. Se è vuota dice perché.
+  - **Terza fonte aerei (IC8TEM, 14/12: «studiare anche queste fonti ed inserire questo file in nbmodes per il calcolo aerei»)**: il server ADS-B di VHF e Superiori, dal file personale `.feed` (formato VRS, Virtual Radar Server). Proposta da confermare:
+    - Pulsante «Importa file .feed…» nelle opzioni Airscatter: si leggono indirizzo, utente, password e `UseGeoAlt`. Password solo nel portachiavi di Windows. Il file e i suoi dati **mai** nel programma distribuito, nel repository, nei registri o nelle prove: sono personali.
+    - Ordine (IC8TEM, 14/12: «No, di riserva»): airplanes.live per prima; se non risponde, VHF e Superiori se importato, poi OpenSky. Stesso giro di 30 s, una sola fonte per volta, stessa finestra Dati aerei.
+    - Lettura di `AircraftList.json`: Icao, Call, Type, Lat, Long, Alt (piedi, pressione standard) oppure GAlt con `UseGeoAlt`, Spd (nodi), Trak, Gnd, PosTime (età del dato). Elenco completo a ogni giro, senza `ldv` (con `ldv` arrivano solo i campi cambiati), ristretto al percorso con `fNBnd`, `fSBnd`, `fWBnd`, `fEBnd` se il server li accetta.
+    - Verificato senza credenziali: il server chiede l'accesso Basic su HTTP e sulla stessa porta non parla HTTPS, quindi la password viaggia leggibile. Avviso nella finestra di importazione; nessun reindirizzamento seguito con le credenziali.
+    - Non verificato: risposta vera del server, condizioni d'uso con programmi diversi da AirScout, frequenza ammessa.
+  - Da decidere a parte, non ancora approvati: scartare le posizioni vecchie (oggi l'età non si legge) e tornare da OpenSky ad airplanes.live senza riavviare.
 
 ## Voce 408 (14/12): albero dei menu e delle Impostazioni su Excel, sola lettura
 
@@ -266,7 +287,10 @@ IC8TEM: «Sì, segna la 404». Idee dall'analisi dei sorgenti WSJT-X di PA1HD (Q
 - PA1HD nei ringraziamenti (Informazioni e README). Da non portare: il clic singolo che accende la TX.
 - Scheda con file, righe e prove: `analisi-pa1hd-qo100.md`, nelle note condivise delle sessioni.
 
-## Voce 403 (13/12): rotore sui punti HOT A/B nei modi meteor scatter, da mercoledì 16/12
+## Voce 403 (13/12): rotore sui punti HOT A/B nei modi meteor scatter, FATTA il 16/12
+
+Fatta sul ramo `claude/v403-rotore-hot-dcb239`: decisioni e fonti in docs/REQUISITI-IC8TEM.md, voce 403. Testo originale:
+
 
 IC8TEM: «in msk144 fsk441 jt6m jtms iscat quando si manda a ya-rot (o altri programmi per rotore), con un tickbox permettere all'utente di inviare al rotore non il puntamento dell'antenna giusto, ma calcolare un puntamento di antenna pari a HOTA o HOTB».
 - Casella spenta di serie, solo in MSK144, FSK441, JT6M, JTMS e ISCAT. Scelta A, B o la migliore.
@@ -306,7 +330,7 @@ IC8TEM: «commit per mercoledì 16dic: riformulare posizione dei menu, nella nuo
 - **FATTA il 16/12** (ramo `claude/v400-posizione-menu-280c67`), da provare: menu ☰ nelle quattro viste, Alt+lettera, Ctrl+Maiusc+M.
 - Resta da fare, manuale it/en (e HTML/PDF rigenerati): «barra dei menu» → «☰ Menu» in alto; sezione «Operativi» → sottomenu «Automatismi»; percorsi «☰ › Multi Answer», «☰ › Caccia W&P+», «☰ › Risposta ai CQ (CQ:)» → «☰ › Automatismi › …»; Ctrl+Maiusc+M non più solo nella vista compatta. Righe di `manuale-it.md`: 120, 142, 158, 262, 418, 669, 693, 840, 970, 972, 986, 1033, 1042, 1166, 1529, 2173-2183, 2393, 2394, 4260 (le stesse cose in `manuale-en.md`). Alle righe 142, 693 e 1033 si cita anche il pulsante «▾», già tolto il 13/12.
 - Resta da fare, altre lingue (37 file `.ts`): le frasi cambiate o nuove («Automation», «☰ Menu», i due fumetti di Multi Answer, «Choose it in ☰ › Automation › …», «Lists: … (☰ › Automation) …», il fumetto della vista compatta) per ora escono in inglese.
-- Da decidere con IC8TEM: le voci di «Automatismi» sono anche in Accessori › FT8/FT4 e Finestre, come prima; si possono togliere da lì.
+- Deciso da IC8TEM (16/12): le voci di «Automatismi» restano anche in Accessori › FT8/FT4 e Finestre, come prima (voci doppie volute).
 
 ## Voce 399 (13/12): pulsante «Bypass» dei filtri in tutte le viste, per mercoledì 16/12 (dopo la 1.10.0)
 
@@ -389,7 +413,7 @@ IC8TEM: «iw2dni è utente sunsdr, ed usa protocollo tci: se attiva la sorgente 
   - abb8e242f punti 6 e 2: registro «spenta per la ricezione principale, I/Q acceso per …»; doppio ascolto nei modi non gestiti detto nel registro e nella riga SDR; contatore «S+R n · solo S m» nella riga SDR (testo del popup 7 non cambiato, 19 lingue).
   - 13d163f68 punto 3: Vista › «Display MS, secondo canale» (riapre o crea), posizione salvata alla chiusura e all'uscita.
   - Revisione avversaria (2 agenti), corretti: sottomenu Vista › QSY sparito per un commento messo nella lista di place(); riga rossa «non aperto» che restava dopo aver smesso di usare l'SDR; riga rossa in ogni TX col SunSDR (ora gialla «in trasmissione»); prima misura assurda subito dopo l'apertura; kS/s interi (la griglia non si rifa' ogni 2 s); menu che riapriva il display col doppio ascolto; display del secondo canale alimentato solo se aperto e non col doppio ascolto; avviso del modo non gestito riscritto dopo una configurazione nuova; errori «motore assente»/«48 kHz» anche nel registro. Prova `test_nbm_sdr_status` 10/10.
-  - Rimasti per dopo (c'erano gia'): col doppio ascolto un cambio diretto FT8↔FT4/MSK144 manda il pezzo di periodo del modo vecchio al decoder col modo nuovo; la posizione del display MS principale (NBM/PingDisplayGeometry) e' letta ma mai salvata; messaggi d'errore di ExtIO, Icom, SDRplay e rtl_tcp ancora in italiano.
+  - Rimasti per dopo (c'erano gia'): col doppio ascolto un cambio diretto FT8↔FT4/MSK144 manda il pezzo di periodo del modo vecchio al decoder col modo nuovo; la posizione del display MS principale (NBM/PingDisplayGeometry) e' letta ma mai salvata; messaggi d'errore di ExtIO, Icom, SDRplay e rtl_tcp ancora in italiano (FATTO il 16/12, ramo `v381b-errori-motori` da rel1100 fd9ff586d: i 18 messaggi di ExtIO, Icom D3XX e SDRplay passano da QCoreApplication::translate nel contesto nbm::SdrAudioInput, inglese nel codice e italiano nel .ts; rtl_tcp era gia' tradotto).
   - **Punto 4 NON fatto, resta per dopo**: una cascata del secondo canale o della banda larga e' un widget nuovo (FFT del canale a 12 kHz e disegno di una QImage che scorre) da misurare sui PC vecchi prima di accenderlo, non da fare di notte senza misure; la vista larga QO-100 vuota senza avviso con l'audio TCI o il doppio ascolto (`nbmQo100SdrRx` non guarda `m_tci_audio`) va con lo stesso lavoro. Intanto la riga SDR dice se l'I/Q arriva davvero.
   - Da provare in aria (IW2DNI, SunSDR TCI): riga SDR verde con «arrivano 192,0 kS/s» e centro uguale al DDS del SunSDR; col doppio ascolto in FT8 il contatore S+R/solo S che cresce; Vista › Display MS, secondo canale dopo averlo chiuso. Non toccati: pump(), rebuildForRate, `Audio/NbmTciIq.cpp`, `lib/nbm_iqchan.cpp` (voce 380).
 ## Voce 391 (12/12): numeri diversi per LDPC e superldpc in FT8, FT4, MSK144, poi «motore sensibile» (terzo motore, spento di serie)

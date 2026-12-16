@@ -7,6 +7,7 @@
 // I,Q sulla 0x84 a 1,92 MS/s centrato sulla frequenza della banda Main (1A 0B 01 acceso, 00 spento).
 #include "Audio/NbmSdrInput.hpp"
 
+#include <QCoreApplication>
 #include <QLibrary>
 #include <QStringList>
 #include <atomic>
@@ -45,10 +46,13 @@ namespace nbm
 
       bool open (QVariantMap const& config, QString * error) override
       {
+        // IC8TEM-Claude (16/12, voce 381 seguito, IC8TEM: «fai partire altre sessioni che sono ferme»): messaggi d'errore del
+        // motore in inglese con la traduzione italiana (prima solo italiano anche con l'interfaccia in inglese); si vedono nel
+        // riquadro «Errore della sorgente SDR» (voce 381)
         auto fail = [&] (QString const& e) {if (error) *error = e; closeHandle (); lib_.unload (); return false;};
-        if (!load ()) return fail ("driver FTDI D3XX non trovato (FTD3XX.dll / libftd3xx): installare il pacchetto USB I/Q di Icom");
+        if (!load ()) return fail (QCoreApplication::translate ("nbm::SdrAudioInput", "FTDI D3XX driver not found (FTD3XX.dll / libftd3xx): install the Icom USB I/Q package"));
         uint32_t n = 0;
-        if (createList_ (&n) != 0 || !n) return fail ("nessun dispositivo D3XX: IC-7610 collegato alla porta [USB 2] con cavo USB 3?");
+        if (createList_ (&n) != 0 || !n) return fail (QCoreApplication::translate ("nbm::SdrAudioInput", "no D3XX device: is the IC-7610 connected to the [USB 2] port with a USB 3 cable?"));
         std::vector<FtNode> nodes (n);
         getList_ (nodes.data (), &n);
         long index = -1;
@@ -56,9 +60,9 @@ namespace nbm
           if (QString::fromLatin1 (nodes[i].Description).contains ("IC-7610") || QString::fromLatin1 (nodes[i].Description).contains ("IC-R8600"))
             {index = long (i); break;}
         if (index < 0) index = 0;
-        if (create_ (reinterpret_cast<void *> (index), OpenByIndex, &h_) != 0 || !h_) return fail ("apertura della porta [USB 2] non riuscita");
+        if (create_ (reinterpret_cast<void *> (index), OpenByIndex, &h_) != 0 || !h_) return fail (QCoreApplication::translate ("nbm::SdrAudioInput", "the [USB 2] port could not be opened"));
         if (setPipeTimeout_) {setPipeTimeout_ (h_, CmdIn, 200); setPipeTimeout_ (h_, IqIn, 1000);}
-        if (!command ({0x1a, 0x0b, 0x01})) return fail ("la radio non ha accettato l'accensione dell'I/Q (1A 0B 01)");
+        if (!command ({0x1a, 0x0b, 0x01})) return fail (QCoreApplication::translate ("nbm::SdrAudioInput", "the radio did not accept switching the I/Q on (1A 0B 01)"));
         center_ = config.value ("centerHz").toDouble ();
         LOG_INFO ("IC-7610 diretto: " << nodes[size_t (index)].Description << " n. " << nodes[size_t (index)].SerialNumber << ", I/Q acceso");
         run_ = true;

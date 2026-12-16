@@ -590,6 +590,7 @@ add_executable (test_nbm_colors
   ${CMAKE_SOURCE_DIR}/widgets/NbmWspr.cpp
   ${CMAKE_SOURCE_DIR}/widgets/NbmRigServer.cpp
   ${CMAKE_SOURCE_DIR}/widgets/NbmCluster.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmTelnet.cpp   # voce 409
   ${CMAKE_SOURCE_DIR}/widgets/NbmAircraft.cpp
   ${CMAKE_SOURCE_DIR}/Logger.cpp
 )
@@ -1331,6 +1332,7 @@ if (ZLIB_FOUND)
 endif ()
 # IC8TEM-Claude (10/12, voce 154): spot POTA dal JSON finto salvato nei test (niente rete)
 add_executable (test_nbm_pota test_nbm_pota.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmPota.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmCluster.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmTelnet.cpp
   ${CMAKE_SOURCE_DIR}/Logger.cpp)
 target_include_directories (test_nbm_pota PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/widgets)
 target_compile_definitions (test_nbm_pota PRIVATE POTA_SAMPLE="${CMAKE_CURRENT_SOURCE_DIR}/pota-activator-finto.json")
@@ -1561,3 +1563,25 @@ target_include_directories (test_nbm_dxped PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_dxped Qt5::Widgets Qt5::Test)
 add_test (NAME test_nbm_dxped COMMAND test_nbm_dxped)
 set_tests_properties (test_nbm_dxped PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+# NBMODES-IC8TEM, voce 403 (16/12): punti HOT A/B del meteor scatter per il rotore
+add_executable (test_nbm_hot_spot test_nbm_hot_spot.cpp)
+target_include_directories (test_nbm_hot_spot PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_hot_spot Qt5::Core Qt5::Test)
+add_test (NAME test_nbm_hot_spot COMMAND test_nbm_hot_spot)
+set_tests_properties (test_nbm_hot_spot PROPERTIES TIMEOUT 30)
+# IC8TEM-Claude (16/12, voce 409): finestre «Telnet cluster» e «Dati aerei». Parti pure (pulizia del testo telnet,
+# password nascoste, tabella di controllo dei JSON di airplanes.live/OpenSky/VHF e Superiori, risposte vuote o rotte,
+# tetti, file .feed finto) e le due finestre con un cluster finto in locale (QTcpServer); niente rete vera
+add_executable (test_nbm_telnet_airdata test_nbm_telnet_airdata.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmTelnet.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmTelnetWindow.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmCluster.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmAirData.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmAirDataWindow.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmAircraft.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmKeychain.cpp
+  ${CMAKE_SOURCE_DIR}/Logger.cpp)
+target_include_directories (test_nbm_telnet_airdata PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/widgets)
+target_link_libraries (test_nbm_telnet_airdata wsjt_qt wsjt_cxx Qt5::Test Qt5::Network Qt5::Widgets Boost::log_setup)
+add_test (NAME test_nbm_telnet_airdata COMMAND test_nbm_telnet_airdata)
+set_tests_properties (test_nbm_telnet_airdata PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 60)
