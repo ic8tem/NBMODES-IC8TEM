@@ -18289,6 +18289,11 @@ Controlla l&apos;antenna</translation>
         <translation>Risposta UDP rifiutata: la riga l&apos;ha sentita solo l&apos;SDR remoto</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>QSO with %1 logged (%2 %3)</source>
+        <translation>QSO con %1 registrato (%2 %3)</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
         <source>UDP free text refused: the station was heard only by the remote SDR</source>
         <translation>Testo libero UDP rifiutato: la stazione l&apos;ha sentita solo l&apos;SDR remoto</translation>
