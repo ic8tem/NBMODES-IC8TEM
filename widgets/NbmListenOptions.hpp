@@ -19,7 +19,7 @@ namespace nbm
     enum Id
       {
         // decodifica
-        Depth, Sensitive, LatePhase, ApHistory, ApFilter, ReduceFalse, Drift, DriftMax, AdaptLoad, CandThin,
+        Depth, Sensitive, Rc9Jtdx, B8Extra, LatePhase, ApHistory, ApFilter, ReduceFalse, Drift, DriftMax, AdaptLoad, CandThin,
         Fsk441SecondDecoder, MskDecoders, Swl, DualSdr, RigRxFilter,
         // pulizia del segnale
         Nb2, Nb2Pings, Zap, Agcc, NoClicks, Fst4Blanker,
@@ -41,6 +41,7 @@ namespace nbm
         {
         case Depth: return depth;
         case Sensitive: case LatePhase: case ApFilter: case RigRxFilter: return ft;
+        case Rc9Jtdx: case B8Extra:   // voce 439: solo FT8 multithread
         case ApHistory: case ReduceFalse: case Drift: case DriftMax: case CandThin: case Agcc: case HideDupes: return ft8;
         case Fsk441SecondDecoder: case NoClicks: return fsk;
         case MskDecoders: case Swl: case Nb2Pings: case Zap: return msk;

@@ -84,6 +84,20 @@ void MainWindow::nbmListenSetup ()
       nbmWriteDriftConfig ();
       LOG_INFO ("Ascolto: motore sensibile " << (on ? "acceso" : "spento"));
     });
+  // voce 439: le due aggiunte al multithread FT8, che stavano nella tendina «Decoder»
+  m_nbmRc9Act = make ("nbmActRc9", tr ("JTDX rc9 front end (experimental)"),
+                      tr ("FT8 multithread · JTDX 2.2.160-rc9 baseline and carrier removal"), [this] (bool on) {
+      m_settings->setValue ("NBM/Rc9Engine", on);
+      nbmWriteDriftConfig ();
+      LOG_INFO ("Ascolto: parte rc9 di JTDX " << (on ? "accesa" : "spenta"));
+    });
+  m_nbmB8Act = make ("nbmActB8Extra", tr ("WSJT-X b8 in addition (experimental)"),
+                     tr ("FT8 multithread · extra lines when decoding files; on air the late phase already runs b8"),
+                     [this] (bool on) {
+      m_settings->setValue ("NBM/B8Extra", on);
+      nbmWriteDriftConfig ();
+      LOG_INFO ("Ascolto: WSJT-X b8 in aggiunta " << (on ? "acceso (file da disco)" : "spento"));
+    });
   m_nbmDualAct = make ("nbmActDualSdr", tr ("Dual listening SDR + radio"), tr ("doubles the load"), [this] (bool on) {
       auto const backend = m_settings->value ("NBM/Sdr/Backend", "file").toString ();
       if (on && backend == "file" && m_settings->value ("NBM/Sdr/Device").toString ().isEmpty ())
@@ -172,6 +186,8 @@ void MainWindow::nbmListenSetup ()
   auto box = [this] (char const * name) {return findChild<QCheckBox *> (QLatin1String {name});};
   auto act = [this] (char const * name) {return findChild<QAction *> (QLatin1String {name});};
   hub->bind (Sensitive, m_nbmSensAct, false);
+  hub->bind (Rc9Jtdx, m_nbmRc9Act, false);
+  hub->bind (B8Extra, m_nbmB8Act, false);
   hub->bind (LatePhase, m_nbmLateAct, true);
   hub->bind (ApHistory, box ("nbmApHistoryBox"), true);
   hub->bind (ApFilter, m_nbmApfAct, true);
@@ -240,6 +256,8 @@ void MainWindow::nbmListenRefresh ()
       if (a) a->setChecked (m_settings->value (QLatin1String {key}, def).toBool ());
     };
   tick (m_nbmSensAct, "NBM/SensitiveEngine", false);
+  tick (m_nbmRc9Act, "NBM/Rc9Engine", false);
+  tick (m_nbmB8Act, "NBM/B8Extra", false);
   tick (m_nbmDualAct, "NBM/Sdr/SameFreq", false);
   tick (m_nbmZapAct, "NBM/MsZap", false);
   tick (m_nbmMsNbAct, "NBM/MsNb", false);
@@ -303,6 +321,8 @@ void MainWindow::nbmListenOpenPanel ()
         r.extra = comboOfActions ({ui->actionQuickDecode, ui->actionMediumDecode, ui->actionDeepestDecode}, &r.syncExtra);
       }
       row (Group::Decoding, Sensitive, tr ("Sensitive engine (experimental)"), note (Sensitive), true);
+      row (Group::Decoding, Rc9Jtdx, tr ("JTDX rc9 front end (experimental)"), note (Rc9Jtdx), true);
+      row (Group::Decoding, B8Extra, tr ("WSJT-X b8 in addition (experimental)"), note (B8Extra), true);
       row (Group::Decoding, LatePhase, tr ("FT8/FT4 late phase"), note (LatePhase), true);
       row (Group::Decoding, ApHistory, tr ("AP history"), note (ApHistory), true);
       if (m_nbmApf)

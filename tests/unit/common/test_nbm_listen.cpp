@@ -32,6 +32,7 @@ private slots:
     QVERIFY (applies (CqOnly, "JT65") && !applies (CqOnly, "Q65"));
     QVERIFY (applies (Bypass, "JT6M") && applies (WorkedByGroup, "FSK441"));
     QVERIFY (!applies (HideWorked, "ISCAT") && applies (HideWorked, "FT4"));
+    QVERIFY (applies (Rc9Jtdx, "FT8") && !applies (Rc9Jtdx, "FT4") && !applies (B8Extra, "MSK144"));
     QCOMPARE (blockNb2 ("MSK144"), Nb2Pings);
     QCOMPARE (blockNb2 ("FT8"), Nb2);
   }

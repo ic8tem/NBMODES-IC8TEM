@@ -248,6 +248,7 @@
 #include "widgets/NbmCompactBarFit.hpp"     // IC8TEM-Claude (10/12, voce 104)
 #include "widgets/NbmFt8Activity.hpp"       // IC8TEM-Claude (10/12, voce 112)
 #include "widgets/NbmFalseDecode.hpp"       // IC8TEM-Claude (11/12, voce 11)
+#include "widgets/NbmVolumeWatch.hpp"       // IC8TEM-Claude (16/12, voce 446): volumi, rotella solo dopo un clic, registro
 
 extern bool filtered;   // IC8TEM-Claude (11/12, voce 210): stato per riga del display (mainwindow.cpp)
 extern bool ignored;
@@ -1512,6 +1513,7 @@ namespace
     {
       setObjectName ("nbmMuted");
       setCursor (Qt::PointingHandCursor);
+      nbm::guardVolumeWheel (s, this);   // IC8TEM-Claude (16/12, voce 446): rotella su cursore e valore solo dopo un clic
       QObject::connect (s, &QSlider::valueChanged, this, [this] (int) {refresh ();});
       refresh ();
     }
@@ -3362,6 +3364,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     txGrp->addSpacing (6);
     nbm::addRfPowerControl (txGrp, qso, &m_config);
     volRow->addLayout (txGrp);
+    nbm::v446WatchVolumes (mk.rxGain, m_nbmRxAtten, ui->outAttenuation);   // IC8TEM-Claude (16/12, voce 446): ogni cambio nel registro, con la causa
     mk.volTxGrp = txGrp;
     // in colonna i cursori partono tutti dalla stessa linea: etichette larghe quanto la piu' lunga
     {
@@ -6680,6 +6683,7 @@ void MainWindow::nbmEnsurePingDisplay ()
     {
       m_nbmPing = new nbm::PingDisplay {this};
       m_nbmPing->setMode (m_mode);
+      m_nbmPing->myCall = [this] {return m_config.my_callsign ();};   // voce 442
       connect (m_nbmPing.data (), &nbm::PingDisplay::mainWindowRequested, this, [this] {
           showNormal ();
           raise ();
@@ -12320,6 +12324,7 @@ void MainWindow::nbmCqTxSyncEnabled ()
 
 void MainWindow::nbmLevel (float db, float peakDb)
 {
+  nbm::v446AudioFeed (db, peakDb, m_transmitting || m_tune || g_iptt == 1 || m_diskData, m_mode, m_nbmRxAtten);   // IC8TEM-Claude (16/12, voce 446): media ogni 5 minuti nel registro
   // 1.0.3 (suggerimento d'ascolto 3, scelto il 1/12 23:50): spia del livello audio nel riquadro Stato,
   // media di qualche secondo; colore e consiglio cambiano solo quando cambia la fascia (anche nel registro)
   if (m_nbmMock && m_nbmMock->statusAudio)
@@ -13670,6 +13675,15 @@ void MainWindow::nbmWriteDriftConfig ()
   QFile fs {QDir {m_config.temp_dir ()}.absoluteFilePath ("nbm_sens.cfg")};
   if (fs.open (QIODevice::WriteOnly | QIODevice::Text | QIODevice::Truncate))
     QTextStream {&fs} << (nbmSensOn () ? 1 : 0) << '\n';
+  // IC8TEM-Claude (16/12): parte rc9 di JTDX e WSJT-X b8 in aggiunta nel multithread FT8 (letti in
+  // lib/ft8var/ft8var_rc9.f90, rc9_prepare, e in lib/ft8_engine_kernel.f90, run_b8_extra); b8: 0 spento, 2 solo file
+  // da disco (voce 439: 1, anche in aria, ritarda la finale e resta solo per le prove con NBM_B8ADD)
+  QFile fr {QDir {m_config.temp_dir ()}.absoluteFilePath ("nbm_rc9.cfg")};
+  if (fr.open (QIODevice::WriteOnly | QIODevice::Text | QIODevice::Truncate))
+    QTextStream {&fr} << (nbmRc9On () ? 1 : 0) << '\n';
+  QFile fb {QDir {m_config.temp_dir ()}.absoluteFilePath ("nbm_b8add.cfg")};
+  if (fb.open (QIODevice::WriteOnly | QIODevice::Text | QIODevice::Truncate))
+    QTextStream {&fb} << (m_settings->value ("NBM/B8Extra", false).toBool () ? 2 : 0) << '\n';
   // IC8TEM-Claude (12/12, registro di IU1DOF: il menu restava spuntato e il motore non girava mai): quando
   // l'adattamento al PC lo sospende (o lo riprende) lo si dice, una volta per cambio, nel registro e nella barra
   // (solo registro: nella barra lo dice il messaggio del regolatore, nbmObserveDecodeTime, che se no verrebbe coperto
@@ -13703,6 +13717,15 @@ bool MainWindow::nbmSensOn () const
 {
   if (!m_settings->value ("NBM/SensitiveEngine", false).toBool ()) return false;
   if (m_mode != "FT8" && m_mode != "FT4") return false;
+  return !(nbmAdaptActive () && m_nbmLoad.level () > 0);
+}
+
+// IC8TEM-Claude (16/12): parte rc9 di JTDX accesa per questa decodifica: scelta nel menu, FT8 multithread, e
+// adattamento al PC non gia' intervenuto (come il motore sensibile)
+bool MainWindow::nbmRc9On () const
+{
+  if (!m_settings->value ("NBM/Rc9Engine", false).toBool ()) return false;
+  if (!nbmUsesFt8Mtd ()) return false;
   return !(nbmAdaptActive () && m_nbmLoad.level () > 0);
 }
 
@@ -17208,6 +17231,7 @@ void MainWindow::nbmEnsurePing2 (QString const& mode)
   if (m_nbmPing2) return;
   m_nbmPing2 = new nbm::PingDisplay {this};
   m_nbmPing2->setMode ("MSK144");
+  m_nbmPing2->myCall = [this] {return m_config.my_callsign ();};   // voce 442
   m_nbmPing2->setWindowTitle (tr ("MS display, second channel: %1 MHz %2")
                               .arg (m_settings->value ("NBM/Sdr/Ch2DialHz", 144370000.0).toDouble () / 1e6, 0, 'f', 3).arg (mode));
   if (auto * b = m_nbmPing2->findChild<QPushButton *> ("nbmPingMode_" + QString {mode}.replace ("ISCAT-A", "ISCAT").replace ("ISCAT-B", "ISCAT")))

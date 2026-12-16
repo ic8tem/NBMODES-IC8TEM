@@ -220,6 +220,7 @@
 #include "widgets/QSYMessageParser.h"
 #include "widgets/qsymonitor.h"
 #include "Network/eqsl.h"
+#include "widgets/NbmWheelGuard.hpp"   // IC8TEM-Claude (16/12, voce 446): nbm::VolumeCauseScope
 #include "widgets/NbmClockFix.hpp"
 #include "widgets/nbm_status_file.hpp"   // voce 134: nbmodes_status.txt per YA-ROT
 #include "Audio/ShortPeriodDecodePolicy.hpp"
@@ -15004,6 +15005,7 @@ void MainWindow::end_tuning ()
     auto const curBand = operatingBandName ();
     m_pwrBandTuneMemory[curBand] = ui->outAttenuation->value(); // remember our Tune pwr
     m_PwrBandSetOK = false;
+    nbm::VolumeCauseScope const why {"memoria potenza (fine Tune)"};   // IC8TEM-Claude (16/12, voce 446): causa nel registro
     ui->outAttenuation->setValue(m_pwrBandTxMemory[curBand].toInt()); // set to Tx pwr
     m_PwrBandSetOK = true;
   }

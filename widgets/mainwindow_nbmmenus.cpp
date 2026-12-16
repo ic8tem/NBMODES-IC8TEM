@@ -284,7 +284,7 @@ void MainWindow::nbmMenuTree ()
   place (decPc, {m_nbmAdaptLoad, sub ("nbmMenuThinning")});
   place (ui->menuDecode, {ui->menuMode->menuAction (), SEP,
                           ui->actionQuickDecode, ui->actionMediumDecode, ui->actionDeepestDecode, SEP,
-                          act ("nbmActSensitive"), m_nbmLateAct, ui->actionReduce_false_decodes, act ("nbmActDriftRecovery"),
+                          act ("nbmActSensitive"), act ("nbmActRc9"), act ("nbmActB8Extra"), m_nbmLateAct, ui->actionReduce_false_decodes, act ("nbmActDriftRecovery"),
                           sub ("nbmMenuDriftMax"), act ("nbmActDualSdr"), act ("nbmActRigRxBw"), SEP,
                           ui->menuParameters->menuAction (), decAp->menuAction (), decMs->menuAction (), decPc->menuAction (), SEP,
                           decClean->menuAction (), decRows->menuAction (), SEP,

@@ -1512,6 +1512,8 @@ private:
   nbm::listen::Hub * m_nbmListen {nullptr};        // voce 410
   QPointer<nbm::listen::Panel> m_nbmListenPanel;
   QAction * m_nbmSensAct {nullptr};
+  QAction * m_nbmRc9Act {nullptr};      // voce 439
+  QAction * m_nbmB8Act {nullptr};
   QAction * m_nbmDualAct {nullptr};
   QAction * m_nbmZapAct {nullptr};
   QAction * m_nbmMsNbAct {nullptr};
@@ -2198,6 +2200,7 @@ private:
   int m_nbmSensState {-1};      // IU1DOF (12/12): -1 non scelto, 0 sospeso dall'adattamento, 1 attivo
   bool nbmSensWanted () const;  // IU1DOF (12/12): voce accesa e motore presente nel decoder in uso
   bool nbmSensOn () const;        // IC8TEM-Claude (12/12, voce 391): motore sensibile acceso per questa decodifica
+  bool nbmRc9On () const;         // IC8TEM-Claude (16/12): parte rc9 di JTDX accesa per questa decodifica
   void nbmShowPileup (QStringList const& rows);   // D3
   bool nbmTxLimitsOk ();   // G4 popup 8: true = trasmetti
   // IC8TEM-Claude (5/12, B2): coppia crossband RX/TX (QO-100, RS-44, 160 m Asia), vedi NbmCrossband.hpp

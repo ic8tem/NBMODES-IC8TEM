@@ -137,6 +137,7 @@ namespace nbm
     void setStatusInfo (QString const& txMessage, QString const& levelHtml, QString const& levelTip);
     // file WAV per Salva 1 (periodo corrente) e Salva 2 (precedente): percorso completo, vuoto = niente
     std::function<QString (PingPeriod const&)> savePath;
+    std::function<QString ()> myCall;   // voce 442: i ping indirizzati a me in rosso
     Q_SIGNAL void saved (QString const& path, bool ok);
     Q_SIGNAL void liveChanged (bool on);
 

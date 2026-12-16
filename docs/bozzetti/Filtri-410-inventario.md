@@ -183,4 +183,6 @@ Restano dove sono:
 - **Vista › Aspetto**: Nascondi le portanti fisse. È solo disegno, quindi non entra né nella Pulizia né nel pannello.
 - **Fuori dai menu**: cursore AGC (volumi) e noise blanker in % (solo FST4, nel pannello).
 
+Aggiunte dopo l'approvazione (voce 439, 16/12): «Parte rc9 di JTDX» e «WSJT-X b8 in aggiunta» (`NBM/Rc9Engine`, `NBM/B8Extra`, spente di serie, solo FT8), in ≡ › Decodifica subito dopo il Motore sensibile e nella colonna Decodifica del pannello.
+
 La tabella è anche in `NBMODES-build/memoria/voce-410-gruppi-e-menu.md`, per la 408 e la 400.
