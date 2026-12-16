@@ -199,4 +199,38 @@ di wsprpool (guadagno sopra l'unione, non sul ricevitore migliore), la formula M
 fading lento, la CPU di K7MDL, i numeri di RAM, il metodo di misura del passo 0, i casi in cui l'SDR è la stessa
 antenna (TCI, IC-7610) e le righe S che oggi passano dalla risposta automatica.
 
-Domanda per IC8TEM: quale strada (o solo il passo 0 con IV3DXW per ora)?
+Domanda per IC8TEM: quale strada (o solo il passo 0 con IV3DXW per ora)? Risposta nella sezione 5.
+
+## 5. Scelta di IC8TEM (16/12) e istruzioni per IV3DXW
+
+IC8TEM: «Strada 1 subito» e, per il rischio TX, «Solo per KiwiSDR/remoti». Fatto nel programma (voce 450):
+
+- **Contatori** S+R, solo S e solo R per banda, contati a periodo finito, a blocchi di 15 minuti (00, 15, 30, 45). Nel
+  riquadro Stato, riga SDR: il blocco in corso sulla banda della radio («S+R 120 · solo S 14 · solo R 30 (40m, dalle
+  10:30 UTC)»); nel fumetto il blocco precedente e i totali dall'avvio, con la differenza di dB S-R. Nel registro
+  verboso una riga per periodo («DIVERSITA' periodo 103015 40m: …») e una riga riassuntiva ogni 15 minuti
+  («DIVERSITA' 15 minuti 10:30-10:45 UTC 40m: S+R …, solo S … (…%), solo R … (…%), S-R medio … dB su …»). «Solo R»
+  conta solo nei periodi che l'SDR ha davvero decodificato quasi interi (non nei periodi di TX, non con l'SDR fermo o
+  ricollegato a metà); un messaggio ripetuto nello stesso periodo (più ping MSK144) conta una volta, per tutte e due le
+  parti.
+- **A scelta, nel popup del doppio ascolto** (spenti di serie): segno «[S+R]» sulle righe della radio sentite anche
+  dall'SDR, «[S+R, S +n dB]» se l'SDR le ha sentite meglio, «[R]» su quelle che ha solo la radio; audio dell'SDR di ogni
+  periodo salvato accanto al WAV della radio (`aammgg_hhmmss_S.wav`, solo con File › Salva › «Salva tutto l'audio»). I segni stanno dopo lo spazio non separabile in
+  fondo alla riga: doppio clic, risposta e log non cambiano.
+- **Freno**: con il secondo canale da un ricevitore lontano (KiwiSDR I/Q e audio, SpyServer; rtl_tcp, TCI e SDRangel se
+  l'host non è questo PC né la rete di casa) le righe «solo S» non fanno partire funzioni Wait, W&P e risposta al CQ
+  (Multi Answer e auto-sequenza già non le ricevevano). Il clic dell'operatore resta libero; con un SDR di casa non
+  cambia niente. Riga nel registro quando un CQ o una chiamata per me viene fermata con una funzione automatica accesa.
+
+**Istruzioni per IV3DXW** (prova di un paio d'ore, più giorni se possibile):
+
+1. Radio in CAT come sempre; un SDR **a parte** (non il TCI della stessa radio, non l'IC-7610) in File › Sorgente SDR,
+   con «Ricevi dall'SDR» acceso; al popup «Doppio ascolto disponibile» scegli «Attiva doppio ascolto». Se vuoi, spunta
+   anche «Salva l'audio dell'SDR…» e accendi File › Salva › «Salva tutto l'audio»: i due WAV di ogni periodo servono per un
+   confronto fuori linea.
+2. **Riferimento, 30 minuti**: la stessa antenna su radio e SDR (con uno splitter). Le righe «solo S» e «solo R» che
+   escono qui sono il fondo del metodo (ricevitori e decoder diversi), da togliere dopo.
+3. **Antenne diverse a blocchi di 15 minuti**: antenna A sulla radio e B sull'SDR per un blocco, poi scambiate per il
+   blocco dopo, e così via (A-B-A-B…), cambiando allo scoccare dei 00, 15, 30, 45. Stessa banda e stesso modo.
+4. Manda il registro verboso (righe «DIVERSITA' 15 minuti») o una foto del fumetto della riga SDR. Si confrontano le
+   percentuali di «solo S» e «solo R» e la differenza di dB S-R fra i blocchi A e B, togliendo il fondo del punto 2.

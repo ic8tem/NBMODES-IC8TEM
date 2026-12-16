@@ -43,6 +43,7 @@ IV3DXW: «Approfondirò principalmente cosa è possibile fare per combinare più
 - Consigliata la strada 1, a partire da una misura senza codice con IV3DXW (prima stessa antenna su radio e SDR, poi antenne diverse a blocchi alterni). Nessun codice finché IC8TEM non sceglie.
 - Trovato con la verifica avversaria (già nel programma, da decidere): le righe «solo S» del secondo canale passano da `updateRespondTarget` (`widgets/mainwindow.cpp`) e con W&P o la risposta automatica possono scegliere un DX e accendere la TX; con un KiwiSDR lontano sarebbero stazioni forse non udibili da casa.
 - IV3DXW nei ringraziamenti: Informazioni, README it/en, manuale it/en, `docs/COLLABORATORI.md`.
+- **Strada 1 FATTA il 16/12** (IC8TEM: «Strada 1 subito», «Solo per KiwiSDR/remoti»): contatori S+R / solo S / solo R per periodo, banda e 15 minuti (riquadro Stato e registro), segni [S+R]/[R] e WAV dell'SDR a scelta, freno delle risposte automatiche per le righe «solo S» dei ricevitori lontani. File nuovi `widgets/NbmDiversity.hpp`, `widgets/mainwindow_v450.cpp`, prova `test_nbm_diversity`; in `widgets/mainwindow_nbmlayout.cpp` solo 8 righe di aggancio (via della generale prima del commit). Da provare: IV3DXW con un SDR vero su una seconda antenna (istruzioni nello studio, sezione 5); un KiwiSDR come secondo canale con W&P acceso (la riga «risposta automatica bloccata» nel registro).
 
 ## Voce 448 (16/12, IU1MJS): senza CAT si riparte dall'ultima QRG usata — FATTA il 16/12
 
