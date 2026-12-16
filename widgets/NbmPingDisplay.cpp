@@ -1064,6 +1064,28 @@ namespace nbm
     prev_->update ();
   }
 
+  // IC8TEM-Claude (16/12, voce 447 A3, IC8TEM: «Sì, tutte e sei»): il display del secondo canale chiuso teneva i due periodi
+  // (circa 14 MB a 30 s: immagine, rel, campioni). Si liberano davvero (assegnazione: clear () dei QVector tiene la
+  // memoria) e si riparte come a un periodo nuovo: alla riapertura feed ricostruisce il periodo in corso dal buffer del
+  // secondo canale. I due periodi escono come al cambio di periodo (statistica della sessione): prima, alla riapertura,
+  // il periodo fermo diventava il precedente e ci entrava lo stesso
+  void PingDisplay::releasePeriods ()
+  {
+    accountPeriod (previous_);
+    accountPeriod (current_);
+    current_ = PingPeriod {};
+    previous_ = PingPeriod {};
+    lastK_ = 0;
+    completedSent_ = false;
+    liveTried_.clear ();
+    liveCols_ = 0;
+    stripCols_ = -1;
+    feedN_ = 0;
+    selT0_ = selT1_ = -1;
+    prevSelT0_ = prevSelT1_ = -1;
+    refreshList ();
+  }
+
   void PingDisplay::setFskRx (int thresholdDb, bool partial)
   {
     if (!fskThreshold_ || !fskPartial_) return;
@@ -1180,7 +1202,14 @@ namespace nbm
             // IC8TEM-Claude (6/12, voce 9d): il periodo che esce del tutto (le righe della doppia passata e dei
             // clic arrivano anche dopo la sua fine) entra nella statistica della sessione
             accountPeriod (previous_);
-            previous_ = current_;
+            // IC8TEM-Claude (16/12, voce 447 A3, IC8TEM: «Sì, tutte e sei»): spostamento e non copia. Con la copia i dati
+            // restavano condivisi e current_.clear () qui sotto li ricopiava (circa 3,8 MB a 30 s: campioni, rel, potenza)
+            // solo per svuotarli, a ogni cambio di periodo e in tutti e due i display
+            previous_ = std::move (current_);
+            // stato pulito subito, col periodo nuovo: refreshList qui sotto legge current_ (un oggetto spostato no)
+            current_ = PingPeriod {};
+            current_.utc = utc;
+            current_.trPeriod = trPeriod;
             if (!showPrevious_) selT0_ = selT1_ = -1;
             prevSelT0_ = prevSelT1_ = -1;
             prev_->update ();
@@ -1193,6 +1222,7 @@ namespace nbm
         liveCols_ = 0;
         current_.utc = utc;
         current_.trPeriod = trPeriod;
+        current_.samples.reserve (int (trPeriod * 12000));   // voce 447 A3: il periodo intero, niente riallocazioni
         lastK_ = 0;
       }
     int const n = std::min (k, int (trPeriod * 12000));
