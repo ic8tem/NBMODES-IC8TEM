@@ -644,6 +644,15 @@ add_test (NAME test_nbm_compact_bar_fit COMMAND test_nbm_compact_bar_fit)
 set_tests_properties (test_nbm_compact_bar_fit PROPERTIES
   ENVIRONMENT "${_nbm_jtdx_env}"
   TIMEOUT 60)
+# IC8TEM-Claude (16/12, voce 399): Bypass mai acceso insieme a «Filtri» o CQ/73, pulsanti delle viste allineati
+add_executable (test_nbm_bypass test_nbm_bypass.cpp)
+target_include_directories (test_nbm_bypass PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_bypass Qt5::Widgets Qt5::Test)
+add_test (NAME test_nbm_bypass COMMAND test_nbm_bypass)
+set_tests_properties (test_nbm_bypass PROPERTIES
+  ENVIRONMENT "${_nbm_jtdx_env}"
+  TIMEOUT 60)
+
 # IC8TEM-Claude (11/12, voce 320, IC8TEM: «mi serve stringere!»): scheda dei comandi stretta, niente tagliato in it/en/de
 add_executable (test_nbm_card_narrow test_nbm_card_narrow.cpp)
 target_link_libraries (test_nbm_card_narrow Qt5::Widgets Qt5::Test)
