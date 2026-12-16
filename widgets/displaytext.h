@@ -138,6 +138,7 @@ public:
   Q_SIGNAL void erased ();
 
   void nbmMarkNextRowToMe () {m_nbmToMeRow = true;}   // voce 442
+  void nbmHighlightNextRow (QColor const& c) {m_nbmHlColor = c;}   // voce 441: righe scritte senza displayDecodedText (SuperFox)
   Q_SLOT void insertText (QString const& text, QColor bg = QColor {}, QColor fg = QColor {}
                           , QString const& call1 = QString {}, QString const& call2 = QString {}, QTextCursor::MoveOperation location=QTextCursor::End);
   Q_SLOT void clear ();

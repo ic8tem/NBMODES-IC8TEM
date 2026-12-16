@@ -4,6 +4,10 @@
 #include <QElapsedTimer>
 #include <QTest>
 
+#include <QSettings>
+#include <QTemporaryDir>
+
+#include "widgets/NbmHighlightDialog.hpp"
 #include "widgets/NbmJtdxHighlight.hpp"
 
 using nbm::JtdxHighlight;
@@ -141,8 +145,53 @@ private slots:
     QCOMPARE (hits, 6667);
     QVERIFY2 (t.elapsed () < 2000, qPrintable (QStringLiteral ("%1 ms").arg (t.elapsed ())));
   }
+
+  // voce 441, «In tutte le viste»: la finestra Evidenzia legge e scrive le stesse chiavi della vista JTDX
+  void dialogSameSettings ()
+  {
+    QTemporaryDir dir;
+    QVERIFY (dir.isValid ());
+    QSettings s {dir.filePath ("prova.ini"), QSettings::IniFormat};
+    s.setValue (nbm::HighlightKeys::calls (), "3Y0J, IC8TEM");
+    s.setValue (nbm::HighlightKeys::countries (), "Germany");
+    s.setValue (nbm::HighlightKeys::gridsOn (), false);
+    s.setValue (nbm::HighlightKeys::color (), "#123456");
+    int reloads = 0;
+    {
+      nbm::HighlightDialog d {&s, [&reloads] {++reloads;}};
+      QCOMPARE (d.callsEdit ()->toPlainText (), QStringLiteral ("3Y0J, IC8TEM"));
+      QCOMPARE (d.countriesEdit ()->toPlainText (), QStringLiteral ("Germany"));
+      QVERIFY (d.callsSwitch ()->isChecked ());
+      d.reject ();                                   // Annulla: nulla cambia, nessun ricaricamento
+    }
+    QCOMPARE (reloads, 0);
+    QString many;
+    for (int i = 0; i < 6000; ++i) many += QStringLiteral ("IK%1ABC\n").arg (i);
+    QVERIFY (many.size () > 40000);                  // oltre i 32767 di QLineEdit (voce 444)
+    {
+      nbm::HighlightDialog d {&s, [&reloads] {++reloads;}};
+      d.callsEdit ()->setPlainText (many);
+      d.gridsEdit ()->setPlainText ("JN70\nKN*");
+      d.callsSwitch ()->setChecked (false);
+      d.setColour (QColor {"#ff8800"});
+      d.accept ();
+    }
+    QCOMPARE (reloads, 1);
+    QCOMPARE (s.value (nbm::HighlightKeys::calls ()).toString (), many);
+    QCOMPARE (s.value (nbm::HighlightKeys::callsOn ()).toBool (), false);
+    QCOMPARE (s.value (nbm::HighlightKeys::gridsOn ()).toBool (), false);   // non toccata: resta com'era
+    QCOMPARE (s.value (nbm::HighlightKeys::color ()).toString (), QStringLiteral ("#ff8800"));
+    // le righe a capo valgono come separatori
+    auto h = nbm::JtdxHighlight {};
+    h.calls = nbm::JtdxHighlight::parseWords (many);
+    h.grids = nbm::JtdxHighlight::parseWords (s.value (nbm::HighlightKeys::grids ()).toString ());
+    h.prepare ();
+    QCOMPARE (h.calls.size (), 6000);
+    QVERIFY (h.matchesCall ("IK5999ABC"));
+    QVERIFY (h.matchesGrid ("KN05"));
+  }
 };
 
-QTEST_GUILESS_MAIN (TestNbmJtdxHighlight)
+QTEST_MAIN (TestNbmJtdxHighlight)
 
 #include "test_nbm_jtdx_highlight.moc"

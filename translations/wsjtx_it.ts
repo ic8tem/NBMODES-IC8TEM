@@ -19690,6 +19690,10 @@ A fine orario (o quando chiudi il programma) ti chiedo se vuoi l&apos;estratto A
         <translation>Colore delle decodifiche evidenziate</translation>
     </message>
     <message>
+        <source>Highlight callsigns, grids, countries…</source>
+        <translation>Evidenzia nominativi, locatori, paesi…</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6827"/>
         <source>grids:</source>
         <translation>locatori:</translation>
@@ -36359,6 +36363,57 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
     <message>
         <source>Exchange every 30 s. Order: airplanes.live, then OpenSky.</source>
         <translation>Scambio ogni 30 s. Ordine: airplanes.live, poi OpenSky.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmHighlightDialog</name>
+    <message>
+        <source>Highlight callsigns, grids and countries</source>
+        <translation>Evidenzia nominativi, locatori e paesi</translation>
+    </message>
+    <message>
+        <source>The decodes that match are written in italic capitals, in the colour chosen below, in every view. The lines that call me stay red.</source>
+        <translation>Le decodifiche che corrispondono si scrivono in corsivo maiuscolo, nel colore scelto qui sotto, in tutte le viste. Le righe che chiamano me restano rosse.</translation>
+    </message>
+    <message>
+        <source>List switched on</source>
+        <translation>Lista accesa</translation>
+    </message>
+    <message>
+        <source>Callsigns</source>
+        <translation>Nominativi</translation>
+    </message>
+    <message>
+        <source>Separate with commas or spaces; * = any characters, e.g. 3Y*, */P. IC8TEM also matches IC8TEM/P and EA8/IC8TEM</source>
+        <translation>Separati da virgole o spazi; * = qualsiasi carattere, per esempio 3Y*, */P. IC8TEM vale anche per IC8TEM/P e EA8/IC8TEM</translation>
+    </message>
+    <message>
+        <source>Grids</source>
+        <translation>Locatori</translation>
+    </message>
+    <message>
+        <source>The grid written in the message, e.g. JN*, KN05. A 6-character grid also matches its 4-character square, because FT8 messages carry only 4 characters</source>
+        <translation>Il locatore scritto nel messaggio, per esempio JN*, KN05. Un locatore di 6 caratteri vale anche per il suo quadrato di 4, perché i messaggi FT8 ne portano solo 4</translation>
+    </message>
+    <message>
+        <source>Countries</source>
+        <translation>Paesi</translation>
+    </message>
+    <message>
+        <source>Names as in the DXCC list or prefixes, separated by commas, e.g. Italy, OH, HB9</source>
+        <translation>Nomi come nell'elenco DXCC o prefissi, separati da virgole, per esempio Italy, OH, HB9</translation>
+    </message>
+    <message>
+        <source>Colour…</source>
+        <translation>Colore…</translation>
+    </message>
+    <message>
+        <source>Colour of the highlighted decodes</source>
+        <translation>Colore delle decodifiche evidenziate</translation>
+    </message>
+    <message>
+        <source>How a highlighted decode looks</source>
+        <translation>Come appare una decodifica evidenziata</translation>
     </message>
 </context>
 </TS>

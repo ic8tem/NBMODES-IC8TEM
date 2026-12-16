@@ -21,6 +21,7 @@
 #include "NbmBypass.hpp"          // IC8TEM-Claude 16/12, voce 399: Bypass in tutte le viste, mai insieme ai Filtri
 #include "NbmKeywordFilters.hpp"   // IC8TEM-Claude 8/12, voce 65: filtri a parole chiave nella finestra Filtri
 #include "NbmJtdxHighlight.hpp"    // 16/12: righe nominativi / locatori / paesi della vista JTDX, da evidenziare
+#include "NbmHighlightDialog.hpp"   // voce 441: finestra «Evidenzia» da ogni vista
 
 #include <QAction>
 #include <QCheckBox>
@@ -3732,6 +3733,11 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       act->setObjectName (QStringLiteral ("nbmActFilters"));   // IC8TEM-Claude (5/12, menu ad albero)
       connect (act, &QAction::triggered, this, [this] {nbmFilterDialog ();});
       ui->menuTools->addAction (act);
+      // voce 441 (IC8TEM: «In tutte le viste»): le liste da evidenziare, le stesse delle righe della vista JTDX
+      auto * hlAct = new QAction {tr ("Highlight callsigns, grids, countries…"), this};
+      hlAct->setObjectName (QStringLiteral ("nbmActHighlight"));
+      connect (hlAct, &QAction::triggered, this, [this] {nbm::HighlightDialog d {m_settings, [this] {nbmLoadFilter ();}, this}; d.exec ();});
+      ui->menuTools->addAction (hlAct);
       if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_FILTER_DEMO"))
         QTimer::singleShot (5000, this, [this] {nbmFilterDialog ();});
       if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_SETTINGS_DEMO"))
