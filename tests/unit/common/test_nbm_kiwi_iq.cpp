@@ -396,7 +396,7 @@ private slots:
     QTRY_VERIFY_WITH_TIMEOUT (server.sent ("SET mod=iq"), 5000);
     QCOMPARE (server.paths.size (), 1);
     QVERIFY2 (QRegularExpression {"^/\\d+/SND$"}.match (server.paths[0]).hasMatch (), qPrintable (server.paths[0]));
-    QVERIFY (server.sent ("SET auth t=kiwi p=Segreto"));
+    QVERIFY (server.sent ("SET auth t=prot p=Segreto"));   // voce 44b, revisione: t=prot con la password (kiwiclient)
     QVERIFY (server.sent ("SET AR OK in=12000 out=44100"));
     QVERIFY (server.sent ("SET agc=1"));
     QVERIFY (server.sent ("SET compression=0"));

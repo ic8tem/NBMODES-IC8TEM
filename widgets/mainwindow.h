@@ -2388,6 +2388,13 @@ private:
   void nbmReconnectTick ();                   // chiamata dal controllo del riquadro Stato (ogni 500 ms)
   void nbmCatReconnectStart (QString const& reason);
   void nbmCatReconnectDone ();
+  // IC8TEM-Claude (16/12, voce 448, IC8TEM: «ricorda sempre l'ultima qrg usata quando ti chiudi», IU1MJS): senza
+  // CAT si riparte dall'ultima QRG usata (widgets/mainwindow_v448.cpp, regola in NbmQrgNoCat.hpp)
+  bool m_nbmQrgNoCatStarted {false};          // la radio e' andata online in questa sessione
+  QString m_nbmQrgNoCatMode;                   // modo quando e' partita la ripresa
+  void nbmQrgNoCatStart ();
+  void nbmQrgNoCatApply (Frequency target, int attempt);
+  void nbmQrgNoCatSave ();
   // IC8TEM-Claude (9/12, voce 55, come JTDX): decodifica lo stesso il periodo FT8/FT4 a cui mancano
   // pochi blocchi audio (fino a 6 su 52), riempiendoli di silenzio. Dati del periodo in ricezione:
   bool m_nbmEpochAligned {false};             // cominciato al cambio di periodo dell'orologio

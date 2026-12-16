@@ -3,6 +3,9 @@
 // vanno nelle loro sessioni» e «ora riprendi KiwiSDR»): client KiwiSDR in modo I/Q (ricevitori HF 0-30 MHz in rete,
 // anche pubblici). Solo ricezione: la TX resta sempre alla radio dell'operatore (IC8TEM: «spesso parliamo di
 // ricevitori. solo adalm, anan, thetis sono sdr anche in trasmissione»). Il modo audio USB sta in Audio/NbmKiwiAudio*.
+// IC8TEM-Claude (16/12, voce 44b S7, modo audio): lo stesso client serve anche il motore «kiwisdr-audio»
+// (Options::audio): SET mod=usb 100-4900 Hz sulla sintonia della radio, compressione IMA ADPCM, niente ora GPS (il
+// ritardo e' solo quello scritto con ritardo=), campioni reali x dati come complessi (2x, 0) centrati sulla portante.
 // Protocollo (websocket, come kiwirecorder): ws://host:8073/<numero>/SND (wss:// se il server lo chiede), il client
 // manda testi «SET …» (auth, AR OK, mod=iq … freq=, agc, compression, keepalive), il server manda frame binari con 3
 // lettere davanti: «MSG chiave=valore …» (configurazione, rifiuti: troppi utenti, password, server giu') e «SND» (flag,
@@ -13,6 +16,8 @@
 // Nessuna dipendenza dal Logger: le righe di registro escono da onLog, cosi' il test lo compila da solo.
 #ifndef NBM_KIWI_IQ_HPP
 #define NBM_KIWI_IQ_HPP
+
+#include "Audio/NbmKiwiAudio.hpp"
 
 #include <QByteArray>
 #include <QList>
@@ -53,6 +58,10 @@ namespace nbm
       bool agc {true};              // agc=0: guadagno fisso gain=
       int gain {50};                // guadagno manuale (0-120 dB, solo con agc=0)
       int retryMs {RetryMs};        // non letto dal campo: lo cambia solo la prova
+      // IC8TEM-Claude (16/12, voce 44b, modo audio): non letto dal campo, lo mette il motore «kiwisdr-audio».
+      // compression: solo in audio (comp=0 nel campo: PCM a 16 bit, quattro volte la banda di rete)
+      bool audio {false};
+      bool compression {true};
       bool ok {true};
       QString error;
       bool ignoredPath {false};
@@ -61,9 +70,15 @@ namespace nbm
     // ammessi davanti; ritardo in secondi, anche «800ms»)
     Options parseDevice (QString const& text);
     // "KiwiSDR I/Q host:porta" per tendine, finestre e registro (mai la password)
-    QString sourceLabel (QString const& deviceText);
+    // voce 44b: audio=true per il motore audio USB ("KiwiSDR audio host:porta")
+    QString sourceLabel (QString const& deviceText, bool audio = false);
     QUrl streamUrl (Options const& o, bool tls, quint32 stamp);
-    QString tuneCommand (double centerHz);         // SET mod=iq low_cut=-5000 high_cut=5000 freq=14074.000
+    // SET mod=iq low_cut=-5000 high_cut=5000 freq=14074.000; audio (voce 44b): SET mod=usb low_cut=100 high_cut=4900
+    // freq= sulla portante
+    QString tuneCommand (double centerHz, bool audio = false);
+    // IC8TEM-Claude (16/12, voce 44b, revisione): come kiwiclient, «t=prot» quando c'e' la password (canali protetti),
+    // «t=kiwi» senza
+    QString authCommand (QString const& password);
     QString agcCommand (Options const& o);
 
     // corpo di un «MSG» (senza le 3 lettere): coppie chiave=valore separate da spazi (valore vuoto se manca '=')
@@ -86,8 +101,11 @@ namespace nbm
       int pairs {0};
     };
     // corpo di un «SND» (senza le 3 lettere). iq: modo I/Q (10 byte d'ora GPS prima dei campioni). false se il frame
-    // e' troppo corto o compresso (in I/Q il KiwiSDR non comprime mai)
-    bool parseSnd (QByteArray const& body, bool iq, SndFrame * f, std::vector<std::complex<float>>& out);
+    // e' troppo corto o compresso (in I/Q il KiwiSDR non comprime mai). Voce 44b, audio (iq false): campioni reali in
+    // out[].real (), ADPCM decodificato con adpcm (senza adpcm il frame compresso e' scartato); false anche per un frame
+    // I/Q arrivato in modo audio (altro formato)
+    bool parseSnd (QByteArray const& body, bool iq, SndFrame * f, std::vector<std::complex<float>>& out,
+                   ImaAdpcm * adpcm = nullptr);
 
     // ritardo (ms) fra l'arrivo del frame (orologio del PC) e l'ora del campione dopo l'ultimo. L'ora del KiwiSDR e'
     // in secondi della settimana GPS (GPS = UTC + 18 s) o, nei server che la danno cosi', in UTC o in secondi Unix:
@@ -162,6 +180,7 @@ namespace nbm
     QTimer * watch_ {nullptr};
     std::vector<std::complex<float>> iq_;
     kiwi::DelayEstimator delays_;
+    kiwi::ImaAdpcm adpcm_;                  // voce 44b, modo audio: stato del decodificatore (per connessione)
     double rate_ {kiwi::NominalRate};
     double center_ {0};
     double sentCenter_ {-1};

@@ -106,6 +106,12 @@ namespace nbm
                   if (!ok || g < 0 || g > 120) return fail (token);
                   o.gain = g;
                 }
+              else if (key == "comp" || key == "compression")   // voce 44b: solo il modo audio comprime
+                {
+                  if (val == "1" || val == "on" || val == "yes" || val == "true") o.compression = true;
+                  else if (val == "0" || val == "off" || val == "no" || val == "false") o.compression = false;
+                  else return fail (token);
+                }
               else if (key == "mode" || key == "mod")
                 {
                   if (val != "iq") return fail (token);     // il modo audio e' un'altra sorgente
@@ -156,9 +162,9 @@ namespace nbm
       return o;
     }
 
-    QString sourceLabel (QString const& deviceText)
+    QString sourceLabel (QString const& deviceText, bool audio)
     {
-      auto const name = QObject::tr ("KiwiSDR I/Q");
+      auto const name = audio ? QObject::tr ("KiwiSDR audio") : QObject::tr ("KiwiSDR I/Q");
       auto const o = parseDevice (deviceText);
       if (!o.ok) return name;
       auto const host = o.host.contains (':') ? '[' + o.host + ']' : o.host;
@@ -175,10 +181,18 @@ namespace nbm
       return u;
     }
 
-    QString tuneCommand (double centerHz)
+    QString tuneCommand (double centerHz, bool audio)
     {
+      if (audio)
+        return QString {"SET mod=usb low_cut=%1 high_cut=%2 freq=%3"}
+          .arg (AudioLowCut).arg (AudioHighCut).arg (centerHz / 1000.0, 0, 'f', 3);
       return QString {"SET mod=iq low_cut=%1 high_cut=%2 freq=%3"}
         .arg (-qint64 (PassHz)).arg (qint64 (PassHz)).arg (centerHz / 1000.0, 0, 'f', 3);
+    }
+
+    QString authCommand (QString const& password)
+    {
+      return QString {"SET auth t=%1 p=%2"}.arg (password.isEmpty () ? "kiwi" : "prot", password);
     }
 
     QString agcCommand (Options const& o)
@@ -228,7 +242,7 @@ namespace nbm
       return {};
     }
 
-    bool parseSnd (QByteArray const& body, bool iq, SndFrame * f, std::vector<std::complex<float>>& out)
+    bool parseSnd (QByteArray const& body, bool iq, SndFrame * f, std::vector<std::complex<float>>& out, ImaAdpcm * adpcm)
     {
       int const head = 7 + (iq ? 10 : 0);
       if (body.size () < head || !f) return false;
@@ -237,7 +251,9 @@ namespace nbm
       s.flags = u[0];
       s.seq = le32 (u + 1);
       s.smeter = quint16 (u[5] << 8 | u[6]);
-      if (s.flags & FlagCompressed) return false;       // ADPCM: in I/Q non succede (chiesta compression=0)
+      // ADPCM: in I/Q non succede (chiesta compression=0); in audio (voce 44b) serve il decodificatore
+      if ((s.flags & FlagCompressed) && (iq || !adpcm)) return false;
+      if (!iq && (s.flags & FlagIq)) return false;      // voce 44b: frame I/Q in modo audio (altro formato)
       if (iq)
         {
           s.lastGps = u[7];
@@ -259,9 +275,20 @@ namespace nbm
           for (int i = 0; i < s.pairs; ++i)
             out[size_t (i)] = {sample (p + 4 * i) * k, sample (p + 4 * i + 2) * k};
         }
+      else if (s.flags & FlagCompressed)
+        {
+          // voce 44b: IMA ADPCM, 2 campioni per byte (prima il nibble basso), stato che continua dal frame prima
+          s.pairs = bytes * 2;
+          out.resize (size_t (s.pairs));
+          for (int i = 0; i < bytes; ++i)
+            {
+              out[size_t (2 * i)] = {adpcm->next (p[i] & 15), 0.f};
+              out[size_t (2 * i + 1)] = {adpcm->next (p[i] >> 4), 0.f};
+            }
+        }
       else
         {
-          s.pairs = bytes / 2;                            // audio: solo I (non usato dal modo I/Q)
+          s.pairs = bytes / 2;                            // audio: solo I (16 bit big-endian)
           out.resize (size_t (s.pairs));
           for (int i = 0; i < s.pairs; ++i) out[size_t (i)] = {sample (p + 2 * i) * k, 0.f};
         }
@@ -349,10 +376,11 @@ namespace nbm
         limitInfo_.clear ();
         limitMs_ = 0;
         delays_.reset ();
+        adpcm_.reset ();                            // voce 44b: il codificatore del KiwiSDR riparte da zero
         lastData_ = lastKeepalive_ = connectedAt_ = nowMs ();
         if (failures_ == 0)
           log (QString {"KiwiSDR: connesso a %1:%2%3"}.arg (opt_.host).arg (opt_.port).arg (tls_ ? " (wss)" : ""));
-        sendText (QString {"SET auth t=kiwi p=%1"}.arg (opt_.password));
+        sendText (authCommand (opt_.password));     // voce 44b, revisione: t=prot con la password
       });
     QObject::connect (ws_, &QWebSocket::disconnected, ctx_, [this] {
         if (connected_) closed ();
@@ -547,10 +575,12 @@ namespace nbm
             configured_ = true;
             sendTune ();
             sendText (agcCommand (opt_));
-            sendText ("SET compression=0");
+            sendText (QString {"SET compression=%1"}.arg (opt_.audio && opt_.compression ? 1 : 0));
             sendText ("SET ident_user=NBMODES");
             if (failures_ == 0)
-              log (QString {"KiwiSDR: flusso I/Q %1 S/s, centro %2 kHz, %3"}.arg (rate_, 0, 'f', 3)
+              log (QString {"KiwiSDR: flusso %1 %2 S/s, %3 %4 kHz, %5"}
+                   .arg (opt_.audio ? QString {"audio USB"} : QString {"I/Q"}).arg (rate_, 0, 'f', 3)
+                   .arg (opt_.audio ? QString {"portante"} : QString {"centro"})
                    .arg (center_ / 1000.0, 0, 'f', 3)
                    .arg (opt_.agc ? QString {"AGC acceso"} : QString {"guadagno fisso %1 dB"}.arg (opt_.gain)));
           }
@@ -596,11 +626,26 @@ namespace nbm
   {
     if (!configured_ || outOfRange_) return;        // frame di prima del modo I/Q (formato diverso) o della banda vecchia
     SndFrame f;
-    if (!parseSnd (body, true, &f, iq_) || f.pairs <= 0) return;
+    if (!parseSnd (body, !opt_.audio, &f, iq_, opt_.audio ? &adpcm_ : nullptr) || f.pairs <= 0) return;
+    // voce 44b, modo audio: l'audio reale x diventa (2x, 0) centrato sulla portante; il canalizzatore tiene solo le
+    // frequenze positive (la banda USB), quindi l'immagine negativa sparisce senza filtro e il 2 rende l'ampiezza giusta
+    if (opt_.audio)
+      for (int i = 0; i < f.pairs; ++i) iq_[size_t (i)] = {2.0f * iq_[size_t (i)].real (), 0.0f};
     if (haveSeq_ && f.seq != seq_ + 1)
       {
         quint32 const gap = f.seq - seq_ - 1;
         if (gap < 100000) lost_ += int (gap);
+        // IC8TEM-Claude (16/12, voce 44b, revisione): in ADPCM lo stato continua da un frame all'altro: dopo un buco il
+        // decodificatore resta fuori passo (continua spostata fino al taglio, guadagno sbagliato) per molto tempo. Si
+        // riconnette (il KiwiSDR riparte da zero); al massimo un tentativo ogni 30 s, come sempre
+        if (opt_.audio && (f.flags & FlagCompressed) && ws_)
+          {
+            log (QString {"KiwiSDR: %1 frame audio persi, decodifica ADPCM fuori passo: riconnessione"}.arg (gap), true);
+            connected_ = configured_ = streaming_ = false;
+            ws_->abort ();
+            scheduleReconnect ();
+            return;
+          }
       }
     haveSeq_ = true;
     seq_ = f.seq;
@@ -612,7 +657,7 @@ namespace nbm
         failures_ = 0;
         refusal_ = Refusal::None;
       }
-    if (opt_.delayMs < 0)
+    if (opt_.delayMs < 0 && !opt_.audio)            // voce 44b: in audio il KiwiSDR non manda l'ora GPS
       {
         qint64 l = 0;
         if (f.gps && gpsLatencyMs (arrivalMs, f.gpssec, f.gpsnsec, f.pairs, rate_, &l))
@@ -650,7 +695,7 @@ namespace nbm
   {
     // center_ e' sempre in gamma (setCenterHz non accetta il resto)
     if (!configured_ || outOfRange_ || !(center_ > 0)) return;
-    sendText (tuneCommand (center_));
+    sendText (tuneCommand (center_, opt_.audio));
     sentCenter_ = center_;
   }
 

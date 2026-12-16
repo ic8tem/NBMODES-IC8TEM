@@ -818,11 +818,20 @@ set_tests_properties (test_nbm_spyserver PROPERTIES TIMEOUT 60)
 
 # IC8TEM-Claude (16/12, voce 44b S7): KiwiSDR in I/Q senza ricevitore, con un finto server websocket
 add_executable (test_nbm_kiwi_iq test_nbm_kiwi_iq.cpp
-  ${CMAKE_SOURCE_DIR}/Audio/NbmKiwiIq.cpp ${CMAKE_SOURCE_DIR}/lib/nbm_iqchan.cpp)
+  ${CMAKE_SOURCE_DIR}/Audio/NbmKiwiIq.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmKiwiAudio.cpp ${CMAKE_SOURCE_DIR}/lib/nbm_iqchan.cpp)
 target_include_directories (test_nbm_kiwi_iq PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_kiwi_iq Qt5::Network Qt5::WebSockets Qt5::Test)
 add_test (NAME test_nbm_kiwi_iq COMMAND test_nbm_kiwi_iq)
 set_tests_properties (test_nbm_kiwi_iq PROPERTIES TIMEOUT 90)
+
+# IC8TEM-Claude (16/12, voce 44b S7): KiwiSDR in audio USB (ADPCM contro un tono noto, nuova frequenza, server pieno,
+# riconnessione) con un finto server websocket, e il trucco (2x, 0) attraverso il canalizzatore
+add_executable (test_nbm_kiwi_audio test_nbm_kiwi_audio.cpp
+  ${CMAKE_SOURCE_DIR}/Audio/NbmKiwiIq.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmKiwiAudio.cpp ${CMAKE_SOURCE_DIR}/lib/nbm_iqchan.cpp)
+target_include_directories (test_nbm_kiwi_audio PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_kiwi_audio Qt5::Network Qt5::WebSockets Qt5::Test)
+add_test (NAME test_nbm_kiwi_audio COMMAND test_nbm_kiwi_audio)
+set_tests_properties (test_nbm_kiwi_audio PROPERTIES TIMEOUT 90)
 
 # IC8TEM-Claude (11/12, voce 13): flusso I/Q TCI che si corregge da solo (riavvio del flusso, riconnessione, cambio
 # sorgente, resa dopo il limite) contro un finto server TCI su 127.0.0.1 (nbm_fake_tci.hpp), senza radio ne' TX
@@ -843,6 +852,7 @@ add_executable (test_nbm_tci_wide test_nbm_tci_wide.cpp
   ${CMAKE_SOURCE_DIR}/Audio/NbmRtlTcp.cpp ${CMAKE_SOURCE_DIR}/lib/nbm_iqchan.cpp
   ${CMAKE_SOURCE_DIR}/Audio/NbmSdrSpyServer.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmSpyServer.cpp
   ${CMAKE_SOURCE_DIR}/Audio/NbmSdrKiwiIq.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmKiwiIq.cpp
+  ${CMAKE_SOURCE_DIR}/Audio/NbmSdrKiwiAudio.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmKiwiAudio.cpp
   ${CMAKE_SOURCE_DIR}/Audio/soundin.cpp ${CMAKE_SOURCE_DIR}/Audio/AudioInputSource.hpp
   ${CMAKE_SOURCE_DIR}/Audio/AudioStreamDescriptor.cpp)
 target_include_directories (test_nbm_tci_wide PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR})
@@ -1663,3 +1673,10 @@ target_include_directories (test_nbm_rig_power PRIVATE ${CMAKE_SOURCE_DIR} ${CMA
 target_link_libraries (test_nbm_rig_power Boost::log Qt5::Test Qt5::Network Qt5::Widgets)
 add_test (NAME test_nbm_rig_power COMMAND test_nbm_rig_power)
 set_tests_properties (test_nbm_rig_power PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (16/12, voce 448, IU1MJS): senza CAT si riparte dall'ultima QRG usata (widgets/NbmQrgNoCat.hpp)
+add_executable (test_nbm_qrg_no_cat test_nbm_qrg_no_cat.cpp)
+target_include_directories (test_nbm_qrg_no_cat PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_qrg_no_cat Qt5::Core Qt5::Test)
+add_test (NAME test_nbm_qrg_no_cat COMMAND test_nbm_qrg_no_cat)
+set_tests_properties (test_nbm_qrg_no_cat PROPERTIES TIMEOUT 30)

@@ -659,6 +659,10 @@ namespace nbm
   {
     connect (&loader_, &QFutureWatcher<std::shared_ptr<Call3Index>>::finished, this, [this] {
         index_ = loader_.result ();
+        // voce 447 A6 (revisione): indice nuovo, la risposta dall'indice di prima finisce qui (e nessun confronto con
+        // l'indirizzo di un indice gia' liberato)
+        flushIndex_ = nullptr;
+        ownSize_ = ownMs_ = -2;
       });
     connect (tick_, &QTimer::timeout, this, &G7Locator::tick);
     tick_->start (60 * 1000);
@@ -807,7 +811,19 @@ namespace nbm
         // mentre il thread di flush scrive non si rilegge (arriva la correzione sul posto o la rilettura dopo la
         // scrittura): una rilettura qui terrebbe aperto il file proprio quando va sostituito
         if (!writing_) reloadIndex ();
-        return false;
+        // IC8TEM-Claude (16/12, voce 447 A6, IC8TEM: «Sì, tutte e sei»): se il file e' quello appena scritto dalla via
+        // veloce del salvataggio di G7 (ogni 10 minuti), partita proprio dal file di questo indice, e la rilettura in
+        // sottofondo non e' ancora pronta, il salvataggio ha toccato solo le righe dei suoi nominativi: per tutti gli
+        // altri l'indice di prima vale come il file, e si risponde da li' invece di far leggere tutto CALL3.TXT (40 MB,
+        // 0,3-1 s) nel thread grafico. Si legge il file come prima (false) per i nominativi del salvataggio, durante la
+        // scrittura, dopo la via vecchia (riordina i blocchi), per un file cambiato da fuori (Aggiungi, scaricamento, a
+        // mano, cancellato) e se l'indice non e' piu' quello (revisione: rilettura finita male = indice vuoto)
+        bool const sameIndex = index_.get () == flushIndex_ && index_->stampSize >= 0;
+        bool const ours = sameIndex && !writing_ && size >= 0 && size == ownSize_ && ms == ownMs_;
+        auto const c = call.trimmed ().toUpper ();
+        if (!ours || flushKeys_.contains (c)) return false;
+        index_->lookup (c, grid);
+        return true;
       }
     index_->lookup (call.trimmed ().toUpper (), grid);
     return true;
@@ -1018,6 +1034,11 @@ namespace nbm
     if (neuron_.dirty) neuron_.save (neuronFile ());   // IC8TEM-Claude (5/12, C15): ogni 10 minuti
     if (learned_.isEmpty () || writing_ || (canWrite && !canWrite ())) return;
     writing_ = true;
+    // voce 447 A6: indice e nominativi di questo salvataggio; il file scritto da un salvataggio prima non vale piu'
+    ownSize_ = ownMs_ = -2;
+    flushIndex_ = index_.get ();
+    flushKeys_.clear ();
+    for (auto it = learned_.cbegin (); it != learned_.cend (); ++it) flushKeys_.insert (it.key ().trimmed ().toUpper ());
     auto const path = path_;
     auto const batch = learned_;
     learned_.clear ();
@@ -1049,6 +1070,13 @@ namespace nbm
               }
             else
               {
+                // voce 447 A6: file scritto da noi partendo dal file dell'indice: fino alla rilettura call3Grid risponde
+                // dall'indice di prima (via veloce: stampSize >= 0; la via vecchia non lo imposta)
+                if (r.stampSize >= 0 && index_ && index_->stampSize == r.preSize && index_->stampMs == r.preMs)
+                  {
+                    ownSize_ = r.stampSize;
+                    ownMs_ = r.stampMs;
+                  }
                 reloadIndex ();
                 t1Index = "indice riletto da capo (" + (!r.patchable ? (r.t1IndexWhy.isEmpty () ? QString {"via completa"} : r.t1IndexWhy)
                                                        : index_ && !loader_.isRunning () && index_ == loader_.result ()
