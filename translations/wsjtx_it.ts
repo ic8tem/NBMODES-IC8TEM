@@ -15393,6 +15393,16 @@ Se altre istanze condividono questo log, perdono anche loro questi contatti.</tr
         <translation>SpyServer (Airspy, HF+, RTL-SDR via rete, solo ricezione; indirizzo in File o DLL, es. 192.168.1.20:5555 rate=48000 gain=10, vuoto = 127.0.0.1:5555)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>KiwiSDR I/Q (HF receiver via network, 0-30 MHz, receive only, follows the radio; address in File or DLL, e.g. kiwi.example.org:8073 pwd=secret ritardo=0.8)</source>
+        <translation>KiwiSDR I/Q (ricevitore HF via rete, 0-30 MHz, solo ricezione, segue la radio; indirizzo in File o DLL, es. kiwi.example.org:8073 pwd=segreto ritardo=0,8)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With KiwiSDR the correction is not used: the receiver keeps its clock right with GPS.</source>
+        <translation>Col KiwiSDR la correzione non si usa: il ricevitore tiene giusto il suo orologio col GPS.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3114"/>
         <source>FT8, in the QSO with the DX · always on</source>
         <translation>FT8, nel QSO col DX · sempre attivo</translation>
@@ -22008,6 +22018,66 @@ Cifra + mio suffisso = %SO   Cifra + suo suffisso = %SH</translation>
         <location filename="../Audio/NbmSpyServer.cpp" line="1"/>
         <source>SpyServer (Airspy, network)</source>
         <translation>SpyServer (Airspy, via rete)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: cannot read «%1» (example: kiwi.example.org:8073 pwd=secret ritardo=0.8)</source>
+        <translation>KiwiSDR: non riesco a leggere «%1» (esempio: kiwi.example.org:8073 pwd=segreto ritardo=0,8)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: write the address of the receiver in File or DLL (example: kiwi.example.org:8073)</source>
+        <translation>KiwiSDR: scrivi l&apos;indirizzo del ricevitore in File o DLL (esempio: kiwi.example.org:8073)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR I/Q</source>
+        <translation>KiwiSDR I/Q</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
+        <translation>KiwiSDR: troppi utenti, tutti i canali sono occupati; nuovo tentativo tra 30 s</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
+        <translation>KiwiSDR: password rifiutata, o nessun posto libero senza password (pwd= in File o DLL); nuovo tentativo tra 30 s</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
+        <translation>KiwiSDR: ricevitore spento o in aggiornamento; nuovo tentativo tra 30 s</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver sends to another address (%1): write it in File or DLL</source>
+        <translation>KiwiSDR: il ricevitore rimanda a un altro indirizzo (%1): scrivilo in File o DLL</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
+        <translation>KiwiSDR: tempo massimo del ricevitore finito (%1); nuovo tentativo tra 30 s</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: delay %1 s is too much for FT8 (above 2 s)</source>
+        <translation>KiwiSDR: ritardo di %1 s, troppo per l&apos;FT8 (oltre 2 s)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver sends no GPS time, DT not corrected (write ritardo= in File or DLL)</source>
+        <translation>KiwiSDR: il ricevitore non manda l&apos;ora GPS, DT non corretto (scrivi ritardo= in File o DLL)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: network delay %1 s is too much for FT8 (above 2 s)</source>
+        <translation>KiwiSDR: ritardo di rete di %1 s, troppo per l&apos;FT8 (oltre 2 s)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: %1 MHz is outside the range of the receiver (0-30 MHz)</source>
+        <translation>KiwiSDR: %1 MHz è fuori dalla gamma del ricevitore (0-30 MHz)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="154"/>

@@ -48,6 +48,11 @@ namespace nbm
     std::function<void (int code, int detail)> onHealth;
     virtual bool stopped () const {return false;}
     virtual void setTransmitting (bool) {}                              // in TX il motore non giudica il flusso
+    // IC8TEM-Claude (16/12, voce 44b S7, KiwiSDR): ritardo (ms) fra l'ora vera dei campioni e il loro arrivo (sorgenti
+    // in rete via Internet, 0,5-1,5 s): la sorgente lo toglie dall'ora dei campioni, cosi' il DT resta giusto.
+    // onWarning: avviso per l'operatore (gia' tradotto), nella barra di stato senza popup (server pieno, password...)
+    virtual qint64 latencyMs () const {return 0;}
+    std::function<void (QString const&)> onWarning;
   };
 
   // nomi dei motori disponibili su questa piattaforma (file sempre; extio solo Windows; ...)
@@ -100,6 +105,8 @@ namespace nbm
     // IC8TEM-Claude (11/12, voce 13): stato del flusso I/Q (codice nbm::tciiq::Cause: 0 regolare, 1 non collegato,
     // 2 senza I/Q, 3 ricevitore estraneo in detail, 4 tutto a zero, 5 tentativi finiti), solo quando cambia
     Q_SIGNAL void streamHealth (int code, int detail) const;
+    // IC8TEM-Claude (16/12, voce 44b S7): avviso del motore per l'operatore (KiwiSDR pieno, password, ritardo alto)
+    Q_SIGNAL void sdrWarning (QString text) const;
 
   private:
     void startSdr (AudioDevice * sink, bool main);   // main: l'SDR e' la ricezione principale
@@ -150,6 +157,10 @@ namespace nbm
     qint64 iqLogMs_ {0};
     qint64 iqLoggedMs_ {0};
     qint64 failMs_ {0};                                // voce 13: ultima apertura non riuscita (niente doppio errore)
+    // IC8TEM-Claude (16/12, voce 44b S7): ritardo del motore tolto dall'ora dei campioni (Detector e canali a 12 kHz)
+    qint64 latencyApplied_ {0};
+    qint64 latencyChangedMs_ {0};
+    AudioStreamDescriptor descriptor_;                 // descrittore mandato al Detector (senza il ritardo)
     bool tx_ {false};
     // IC8TEM-Claude (12/12, voce 392, F20 di JTSkimmer): pausa dei canali SDR durante la propria TX (config txPause)
     qint64 txEndMs_ {0};                               // fine dell'ultima TX
