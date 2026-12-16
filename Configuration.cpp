@@ -1659,6 +1659,9 @@ void Configuration::set_watchdog (int minutes)
 {
   m_->watchdog_ = minutes;
   m_->ui_->tx_watchdog_spin_box->setValue (minutes);
+  // IC8TEM-Claude (16/12, voce 445 (1.6), bozzetti approvati da IC8TEM: «Tutto»): scritto nel gruppo Configuration,
+  // dove lo legge read_settings; fuori dal gruppo la scelta fatta dalla vista JTDX si perdeva dopo un blocco
+  SettingsGroup g {m_->settings_, "Configuration"};
   m_->settings_->setValue ("TxWatchdog", minutes);
 }
 // IC8TEM-Claude (8/12, vista JTDX fase 2-3): Spot, DT e 1 QSO dalla finestra principale, come set_watchdog
@@ -1667,12 +1670,14 @@ void Configuration::set_spot_to_psk_reporter (bool on)
 {
   m_->spot_to_psk_reporter_ = on;
   m_->ui_->psk_reporter_check_box->setChecked (on);
+  SettingsGroup g {m_->settings_, "Configuration"};   // voce 445 (1.6)
   m_->settings_->setValue ("PSKReporter", on);
 }
 void Configuration::set_tx_delay (double seconds)
 {
   m_->txDelay_ = seconds;
   m_->ui_->sbTxDelay->setValue (seconds);
+  SettingsGroup g {m_->settings_, "Configuration"};   // voce 445 (1.6)
   m_->settings_->setValue ("TxDelay", seconds);
 }
 void Configuration::set_decode_at_52s (bool on)
@@ -1686,6 +1691,7 @@ void Configuration::set_disable_TX_on_73 (bool on)
 {
   m_->disable_TX_on_73_ = on;
   m_->ui_->disable_TX_on_73_check_box->setChecked (on);
+  SettingsGroup g {m_->settings_, "Configuration"};   // voce 445 (1.6)
   m_->settings_->setValue ("73TxDisable", on);
 }
 int Configuration::tune_watchdog_time () const {return m_->tune_watchdog_time_;}

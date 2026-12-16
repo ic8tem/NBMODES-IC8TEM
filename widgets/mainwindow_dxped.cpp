@@ -129,6 +129,35 @@ void MainWindow::nbmDxpedSync ()
     }
   bool const changed = state != m_nbmDxpedShown;
   m_nbmDxpedShown = state;
+  // IC8TEM-Claude (16/12, voce 445, IC8TEM: «C: MA spenta col Fox»): qualunque strada accenda il Fox o il SuperFox,
+  // la Multi Answer si spegne (la coda e la TX sono del Fox); tornando all'FT8 normale o in Hound si riaccende com'era.
+  // Abilita TX resta spento e la MA non la riaccende da sola (m_nbmMaHalt, come per ogni cambio Fox/Hound)
+  if (nbm::dxped::isFox (current) && m_nbmMaOn)
+    {
+      nbmMaSet (false);
+      m_nbmMaOffByFox = true;
+      m_settings->setValue ("NBM/MultiAnswer/On", true);   // al riavvio col Fox resta spenta, senza il Fox torna
+      m_nbmMaHalt = true;
+      m_nbmDxpedMaNote = tr ("Multi Answer off while Fox is on: it comes back on with normal FT8.");
+      LOG_INFO ("MULTI ANSWER spento dal Fox/SuperFox: torna con l'FT8 normale");
+      showStatusMessage (m_nbmDxpedMaNote);
+      nbmRefreshMockup ();
+    }
+  else if (!nbm::dxped::isFox (current) && m_nbmMaOffByFox)
+    {
+      m_nbmMaOffByFox = false;
+      // Caccia W&P+ accesa nel frattempo: e' la scelta piu' recente dell'operatore, la MA resta spenta
+      if (!m_nbmMaOn && !m_nbmHuntOn && m_nbmMaAct)
+        {
+          m_nbmMaAct->setChecked (true);   // la stessa strada del menu: nbmMaSet e le viste
+          m_nbmHuntTxBlocked = m_nbmMaHalt = true;
+          m_nbmDxpedMaNote = tr ("Multi Answer back on (Fox off). Enable Tx is off.");
+          LOG_INFO ("MULTI ANSWER riacceso: Fox/SuperFox spento");
+          showStatusMessage (m_nbmDxpedMaNote);
+          nbmMaRefresh ();
+        }
+      else m_settings->setValue ("NBM/MultiAnswer/On", m_nbmMaOn);
+    }
   nbm::dxped::setMenuChoice (m_nbmDxpedMenu, current, other);
   nbm::dxped::setButtonChoice (m_nbmDxpedHeaderBtn, current, false);
   nbm::dxped::setButtonChoice (m_nbmDxpedBarBtn, current, true);
@@ -188,6 +217,8 @@ void MainWindow::nbmDxpedRequest (nbm::dxped::Choice wanted)
             text << tr ("No verification key (OTP) is set in the settings: Hounds cannot verify your signal.");
 #endif
         }
+      if ((p.askFox || p.askSuperFox) && m_nbmMaOn)   // voce 445
+        text << tr ("Multi Answer will be turned off while Fox is on; it comes back on with normal FT8.");
       text << tr ("Enable Tx will be turned off. Continue?");
       if (MessageBox::Yes != MessageBox::query_message (this, text.join (QStringLiteral ("\n\n"))))
         {
@@ -207,6 +238,9 @@ void MainWindow::nbmDxpedRequest (nbm::dxped::Choice wanted)
 
 void MainWindow::nbmDxpedApply (nbm::dxped::Choice wanted)
 {
+  // voce 445 (revisione): l'avviso sulla Multi Answer lo scrive nbmDxpedSync gia' dentro set_mode/configureHound
+  // (statusChanged): si azzera qui, prima, se no si perdeva
+  m_nbmDxpedMaNote.clear ();
   auto const current = nbmDxpedCurrent ();
   if (m_auto) auto_tx_mode (false);
   // la scelta a mano vince sull'Hound automatico: niente ritorno da solo sulle impostazioni dell'operatore, e per un
@@ -260,8 +294,10 @@ void MainWindow::nbmDxpedApply (nbm::dxped::Choice wanted)
   if (!nbm::dxped::isFox (wanted) && ui->tabWidget->currentIndex () == fox_queue_tab_index)
     ui->tabWidget->setCurrentIndex (0);
   nbmDxpedSync ();
-  showStatusMessage (wanted == Choice::Off ? tr ("Fox and Hound off. Enable Tx is off.")
-                                           : tr ("%1 on. Enable Tx is off.").arg (nbm::dxped::name (wanted)));
+  QString status {wanted == Choice::Off ? tr ("Fox and Hound off. Enable Tx is off.")
+                                        : tr ("%1 on. Enable Tx is off.").arg (nbm::dxped::name (wanted))};
+  if (!m_nbmDxpedMaNote.isEmpty ()) status += ' ' + m_nbmDxpedMaNote;   // voce 445: Multi Answer spenta o riaccesa
+  showStatusMessage (status);
 }
 
 // Prova a vista (solo --test-mode con NBM_TEST_GUI e NBM_DXPED_DEMO=cartella): le cinque scelte dal menu, dal pulsante
@@ -274,7 +310,10 @@ void MainWindow::nbmDxpedDemo ()
   if (dir.isEmpty () || !m_nbmDxpedMenu) return;
   QDir {}.mkpath (dir);
   m_nbmDxpedNoAsk = true;
-  auto check = [this, dir] (QString const& step, Choice expected) {
+  // voce 445: NBM_DXPED_MA=1 accende la Multi Answer prima della prova: spenta col Fox e col SuperFox, accesa altrove
+  bool const ma = qEnvironmentVariable ("NBM_DXPED_MA") == QLatin1String ("1");
+  if (ma && m_nbmMaAct) m_nbmMaAct->setChecked (true);
+  auto check = [this, dir, ma] (QString const& step, Choice expected) {
       auto const got = nbmDxpedCurrent ();
       QStringList checked;
       for (auto * a : m_nbmDxpedMenu->actions ())
@@ -287,7 +326,11 @@ void MainWindow::nbmDxpedDemo ()
       // sempre in FT8, Abilita TX spento e Multi Answer e Caccia fermi fino a quando li riabilita l'operatore
       bool const ok = got == expected && menuOk && hOk && headerOk && barOk && !m_auto && !m_transmitting
         && m_mode == "FT8" && m_nbmMaHalt && m_nbmHuntTxBlocked;
-      LOG_INFO ("Prova Fox/Hound " << step.toStdString () << ": " << (ok ? "ESITO OK" : "ESITO NON OK")
+      bool const fox = nbm::dxped::isFox (expected);
+      bool const maOk = !ma || (m_nbmMaOn == !fox && m_nbmMaOffByFox == fox
+                                && (!m_nbmMaAct || m_nbmMaAct->isChecked () == m_nbmMaOn));
+      LOG_INFO ("Prova Fox/Hound " << step.toStdString () << ": " << (ok && maOk ? "ESITO OK" : "ESITO NON OK")
+                << " multianswer=" << m_nbmMaOn << " daFox=" << m_nbmMaOffByFox
                 << " impostazioni=" << static_cast<int> (got) << " menu=" << checked.join (',').toStdString ()
                 << " H=" << ui->houndButton->isChecked () << " alto=" << headerOk << " riga=" << barOk
                 << " modo=" << m_mode.toStdString () << " tx=" << m_auto
@@ -312,6 +355,8 @@ void MainWindow::nbmDxpedDemo ()
   add ("06-pulsante-h-acceso", Choice::SuperHound, [this] {ui->houndButton->click ();});   // la casella SuperFox e' accesa
   add ("07-pulsante-h-spento", Choice::Off, [this] {ui->houndButton->click ();});
   add ("08-impostazioni-fox", Choice::SuperFox, [this] {m_config.setSpecial_Fox (); set_mode (m_mode, ModeEntry::RetunePolicy::Preserve);});
+  if (ma)   // voce 445: col Fox la Multi Answer non si accende neanche a mano
+    add ("08b-multianswer-rifiutata", Choice::SuperFox, [this] {if (m_nbmMaAct) m_nbmMaAct->trigger ();});
   add ("09-da-fox-a-hound", Choice::Hound, [pick] {pick ("nbmActDxpedHound");});
   add ("10-hound-da-ft4", Choice::Hound, [this, pick] {pick ("nbmActDxpedOff"); ui->actionFT4->trigger (); pick ("nbmActDxpedHound");});
   add ("11-spento-finale", Choice::Off, [pick] {pick ("nbmActDxpedOff");});
