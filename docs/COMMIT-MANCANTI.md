@@ -289,11 +289,32 @@ IC8TEM: «potresti usare una sorta di tabella percentuale con delle righe fittiz
 - Scelta riferita dalla sessione 406 (14/12): nella vista MSHV griglia su tutta la finestra, linee di divisione fisse. Base del calcolo: `widgets/NbmCompactBarFit.hpp`; prima si misurano i minimi veri dei comandi.
 - Riferito dalla sessione 406 (14/12): carattere 10 di serie, può scendere fino a **8 punti** solo dove non entra nemmeno la scritta breve; poi a capo, mai tagliata. Vale per la vista MSHV e per le Impostazioni (commit a parte).
 
-## Voce 405 (13/12): divisore bloccato nella vista JTDX (IK3BNO), compilare da mercoledì 16/12
+## Voci 418-425 e punti della 405 (13-14/12): richieste dopo la 1.10.0, rinumerate dalla sessione generale il 15/12, DA FARE, al «vai» di IC8TEM (non compilare prima)
 
-IC8TEM: «ik3bno non riesce a spostare la linea di divisione tra le finestre in vista jtdx». Immagine e registro arrivano nella sessione della voce 405; causa ancora da trovare.
-- Il divisore deve potersi trascinare e la posizione deve restare dopo ridimensionamento, cambio di vista e riavvio, senza tagliare i pulsanti.
-- Guardare insieme il punto 11 del revisore (passando da JTDX a classica il divisore resta dov'era).
+Testo completo in fondo a `docs/REQUISITI-IC8TEM.md`.
+- **405 punto 1**: Auto Seq fermo in vista compatta (PRIORITÀ 1)
+- **405 punto 2**: la potenza cala da sola (lettura ALC)
+- **405 punto 3**: finestra Log e pulsante Log QSO
+- **405 punto 7**: recupero dei QSO non registrati, all'avvio
+- **405 punto 5**: vista compatta, riquadro «Comandi» al posto della Multi Answer spenta
+- **405 punto 6**: blocco della frequenza TX nelle viste JTDX e compatta
+- **409**: finestra Telnet col testo
+- **418**: display MS, una riga in meno sopra le decodifiche e via il riquadro del modo
+- **419**: «Ricerca» non trova il locatore di molti nominativi: si ferma a 999.999 righe di CALL3 (PRIORITÀ 1)
+- **420**: tutte le funzioni devono andare in ogni vista
+- **421**: locatore nella lista utenti della chat KST
+- **422**: il profilo del nominativo porta anche cluster e chat
+- **423**: nei modi meteor scatter i QSO persi vanno a log da soli
+- **424**: volume RX, volume TX e blocco della frequenza TX sempre visibili in ogni vista (PRIORITÀ 1), bozzetto APPROVATO alla lettera (`docs/bozzetti/voce-424-425-comandi-vitali.html`)
+- **425**: vista JTDX, mancano distanza e azimut del DX, stesso bozzetto APPROVATO
+
+## Voce 405 (13/12): divisore bloccato nella vista JTDX (IK3BNO), DA FARE, al «vai» di IC8TEM (non compilare prima)
+
+IC8TEM: «ik3bno non riesce a spostare la linea di divisione tra le finestre in vista jtdx». Difetto della 1.10.0, causa trovata leggendo `widgets/mainwindow_nbmlayout.cpp`.
+- **Causa**: `fitBand` (dentro `mk.jtdxSyncs`, ogni 500 ms) e `nbmFitMainArrangement` (ramo `jtdxView`) rimettono sempre la larghezza di `nbmJtdxBandWidth`; in vista JTDX `splitterMoved` non salva la larghezza trascinata; `setMaximumWidth` ferma la corsa a 60 caratteri.
+- **Soluzione**: salvare una quota propria della vista JTDX (chiave separata da quella della vista normale) e usarla in `nbmJtdxBandWidth`, fra il minimo del pannello e quanto lascia la colonna destra; niente riallineamento col tasto del mouse giù; via il massimo di 60 caratteri quando c'è una scelta; doppio clic sulla maniglia = larghezza automatica (da valutare).
+- Punto 11 del revisore (da JTDX a classica il divisore resta dov'era): causa diversa, il ripristino di `mk.jtdxSplit`. Provarlo insieme.
+- La posizione deve restare dopo ridimensionamento, cambio di vista e riavvio, senza tagliare i pulsanti.
 - IK3BNO va aggiunto ai tester in `widgets/about.cpp` e nel README.
 - **Aggiunte di IC8TEM nella stessa sessione (13/12), dettagli in `v405-divisore-jtdx.md` nelle note condivise** (la causa del divisore e' trovata: larghezza rimessa ogni 500 ms). Aspettare il suo «vai». In ordine:
   1. **Difetto, per primo: Auto Seq non va in vista compatta** (1.10.0, confermato dal registro). La logica usa `nbm::shown (ui->cbAutoSeq)` e la compatta nasconde la scheda; il pulsante «Auto» resta verde. Usare `selfShown`, provare un QSO intero FT8 e FT4 in ogni vista.
