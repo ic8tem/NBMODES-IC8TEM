@@ -31,6 +31,7 @@
 #include <QPointer>
 #include <QSpinBox>
 class QDialog;
+class QVBoxLayout;
 class QNetworkReply;
 class QTableWidget;
 class QListWidget;
@@ -84,6 +85,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "widgets/NbmMshvSettings.hpp"   // IC8TEM-Claude (11/12, voce 224)
 #include "widgets/NbmLateCallDb.hpp"   // IC8TEM-Claude (12/12, voce 390 A1)
 #include "widgets/NbmHotSpot.hpp"   // voce 403: punti HOT A/B del meteor scatter per il rotore
+#include "widgets/NbmDiversity.hpp"   // IC8TEM-Claude (16/12, voce 450): doppio ascolto misurabile
 #include "widgets/NbmTxGap.hpp"     // IC8TEM-Claude (10/12, voce 181): TX nel buco libero
 #include "OperatingFrequency.hpp"
 #include "OperatingBand.hpp"
@@ -2143,6 +2145,27 @@ private:
   void nbmNoteRadioDecode (QString const& utc, QString const& message);  // popup 7: decodifiche della radio del periodo
   QHash<QString, QPair<qint64, int>> m_nbmRadioMsgs;  // chiave -> (ms, secondi del giorno del periodo) dalla radio (voce 396)
   int m_nbmSrBoth {0}, m_nbmSrSdrOnly {0};           // statistiche S+R e solo S
+  // IC8TEM-Claude (16/12, voce 450, IV3DXW; IC8TEM: «Strada 1 subito», «Solo per KiwiSDR/remoti»): contatori S+R / solo S /
+  // solo R per banda, periodo e blocchi di 15 minuti, segni e WAV a scelta, freno delle righe S lontane (mainwindow_v450.cpp)
+  nbm::diversity::Ledger m_nbmDiv;
+  nbm::diversity::RemoteGuard m_nbmDivGuard;   // risposte UDP alle righe «solo S» lontane
+  bool nbmDivRefuseUdpReply (QString const& hms, QString const& msg);
+  bool nbmDivRefuseUdpFreeText (QString const& text);
+  bool nbmDivRefuseUdpDxCall (QString const& call);
+  bool nbmDivOn () const;
+  QString nbmDivBand () const;
+  bool nbmDivRemoteSecond () const;
+  void nbmDivBrakeLog (DecodedText const& d);
+  void nbmDivSync ();
+  void nbmDivNoteRadio (DecodedText const& d);
+  void nbmDivBoth (QString const& utc, int sdrDb, QString const& msg);
+  void nbmDivSdrOnly (QString const& utc, int sdrDb, QString const& msg);
+  void nbmDivSdrPeriod (QString const& utc, QVector<short> const& samples);
+  void nbmDivReport (nbm::diversity::FlushResult const& r);
+  void nbmDivMark (QString const& hms, QString const& msg, QString const& mark);
+  QString nbmDivStatusText () const;
+  QString nbmDivStatusTip () const;
+  void nbmDivPopupOptions (QVBoxLayout * v, QDialog * d);
   // IC8TEM-Claude (13/12, voce 381, IC8TEM: «iw2dni è utente sunsdr, ed usa protocollo tci: … come fa ad accorgersi che
   // sta realmente ricevendo la seconda fonte?»): spia del flusso I/Q nella riga «SDR» del riquadro Stato, errori
   // dell'SDR che non toccano la scheda audio, display MS del secondo canale riapribile dal menu Vista

@@ -790,6 +790,34 @@ bool DisplayText::nbmUpgradeSourceMark (QString const& hms, QString const& msg)
   return false;
 }
 
+// IC8TEM-Claude (16/12, voce 450, IC8TEM: «Strada 1 subito»): segno del doppio ascolto SDR + radio, a scelta
+// (NBM/Sdr/DivMarks). Va in fondo alla riga della radio gia' scritta, dopo lo spazio non separabile: DecodedText
+// scarta tutto quello che lo segue (`string_.left (indexOf (Nbsp))`), quindi doppio clic, risposta e log non cambiano.
+// Una volta sola per riga; si cercano le ultime e le prime 300 righe, come per (WM).
+bool DisplayText::nbmAppendLineMark (QString const& hms, QString const& msg, QString const& mark)
+{
+  if (hms.trimmed ().isEmpty () || msg.trimmed ().isEmpty () || mark.isEmpty ()) return false;
+  auto const tag = QStringLiteral ("[") + mark + QStringLiteral ("]");
+  auto const tryBlock = [&] (QTextBlock const& b) {
+      auto const t = b.text ();
+      if (!t.startsWith (hms) || !t.contains (msg)) return false;
+      if (t.contains (QStringLiteral ("[S+R")) || t.endsWith (QStringLiteral ("[R]"))) return true;   // gia' segnata
+      QTextCursor c {b};
+      c.movePosition (QTextCursor::EndOfBlock);
+      auto const before = t.trimmed ();
+      c.insertText ((t.contains (QChar::Nbsp) ? QStringLiteral (" ") : QString {QChar::Nbsp}) + tag);
+      m_nbmCallsMe.retext (before, b.text ().trimmed ());
+      return true;
+    };
+  int n = 0;
+  for (auto b = document ()->lastBlock (); b.isValid () && n < 300; b = b.previous (), ++n)
+    if (tryBlock (b)) return true;
+  n = 0;
+  for (auto b = document ()->firstBlock (); b.isValid () && n < 300; b = b.next (), ++n)
+    if (tryBlock (b)) return true;
+  return false;
+}
+
 void DisplayText::captureClick (QMouseEvent const * event)
 {
   auto cursor = cursorForPosition (event->pos ());

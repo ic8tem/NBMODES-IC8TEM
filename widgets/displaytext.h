@@ -195,6 +195,8 @@ public:
   void nbmAnswerCallsMe (nbm::CallsMeEntry const& e, Qt::KeyboardModifiers modifiers);
   // IC8TEM-Claude (7/12): doppia passata MSK144, la riga (W) gia' mostrata diventa (WM) quando MSHV conferma il ping
   bool nbmUpgradeSourceMark (QString const& hms, QString const& msg);
+  // IC8TEM-Claude (16/12, voce 450): segno del doppio ascolto «[S+R]», «[R]» in fondo a una riga della radio gia' scritta
+  bool nbmAppendLineMark (QString const& hms, QString const& msg, QString const& mark);
 private:
   QColor m_nbmMarkColor;   // IC8TEM-Claude (4/12, C13): colore del segno «altri messaggi standard» (bit 32)
   // stesso mittente, stesso periodo, stessa frequenza: resta solo l'ultima decodifica (30/11)

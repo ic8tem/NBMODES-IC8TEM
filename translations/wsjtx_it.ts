@@ -18234,6 +18234,71 @@ Controlla l&apos;antenna</translation>
         <translation>S+R %1 · solo S %2</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>S+R %1 · S only %2 · R only %3 (%4, from %5 UTC)</source>
+        <translation>S+R %1 · solo S %2 · solo R %3 (%4, dalle %5 UTC)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked « S») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
+        <translation>Doppio ascolto (S = SDR, R = radio): righe sentite da tutti e due (S+R), solo dall&apos;SDR (segnate « S») e solo dalla radio, a blocchi di 15 minuti (00, 15, 30, 45), contate a periodo finito. Nel registro verboso c&apos;è una riga per periodo e un riassunto ogni 15 minuti.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>S+R %1 · S only %2 · R only %3</source>
+        <translation>S+R %1 · solo S %2 · solo R %3</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>S-R %1 dB</source>
+        <translation>S-R %1 dB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Previous 15 minutes (%1 UTC)</source>
+        <translation>15 minuti precedenti (%1 UTC)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Since the program started</source>
+        <translation>Dall&apos;avvio del programma</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Remote receiver: the lines heard only by the SDR do not start automatic answers.</source>
+        <translation>Ricevitore lontano: le righe sentite solo dall&apos;SDR non fanno partire risposte automatiche.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Mark the radio lines «S+R» (with «S +n dB» when the SDR heard better) and «R»</source>
+        <translation>Segna le righe della radio «S+R» (con «S +n dB» se l&apos;SDR ha sentito meglio) e «R»</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Save the SDR audio of each period next to the radio WAV (…_S.wav)</source>
+        <translation>Salva l&apos;audio dell&apos;SDR di ogni periodo accanto al WAV della radio (…_S.wav)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>For comparing the two receivers later. Only with File › Save › Save all, like the radio WAV. About 360 kB every 15 s.</source>
+        <translation>Per confrontare i due ricevitori dopo. Solo con File › Salva › «Salva tutto l&apos;audio», come il WAV della radio. Circa 360 kB ogni 15 s.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>UDP reply refused: the line was heard only by the remote SDR</source>
+        <translation>Risposta UDP rifiutata: la riga l&apos;ha sentita solo l&apos;SDR remoto</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>UDP free text refused: the station was heard only by the remote SDR</source>
+        <translation>Testo libero UDP rifiutato: la stazione l&apos;ha sentita solo l&apos;SDR remoto</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>UDP DX call refused: the station was heard only by the remote SDR</source>
+        <translation>DX call via UDP rifiutato: la stazione l&apos;ha sentita solo l&apos;SDR remoto</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>MS display, second channel</source>
         <translation>Display MS, secondo canale</translation>

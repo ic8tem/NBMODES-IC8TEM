@@ -1580,6 +1580,14 @@ target_link_libraries (test_nbm_dual_listen Qt5::Test)
 add_test (NAME test_nbm_dual_listen COMMAND test_nbm_dual_listen)
 set_tests_properties (test_nbm_dual_listen PROPERTIES TIMEOUT 30)
 
+# IC8TEM-Claude (16/12, voce 450, IV3DXW; IC8TEM: «Strada 1 subito», «Solo per KiwiSDR/remoti»): contatori S+R / solo S /
+# solo R del doppio ascolto e freno delle righe «solo S» dei ricevitori lontani (widgets/NbmDiversity.hpp)
+add_executable (test_nbm_diversity test_nbm_diversity.cpp)
+target_include_directories (test_nbm_diversity PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_diversity Qt5::Test Qt5::Network)
+add_test (NAME test_nbm_diversity COMMAND test_nbm_diversity)
+set_tests_properties (test_nbm_diversity PROPERTIES TIMEOUT 30)
+
 # IC8TEM-Claude (13/12, voce 381): riga «SDR» del riquadro Stato, spia del flusso I/Q (solo intestazioni)
 add_executable (test_nbm_sdr_status test_nbm_sdr_status.cpp)
 target_include_directories (test_nbm_sdr_status PRIVATE ${CMAKE_SOURCE_DIR})

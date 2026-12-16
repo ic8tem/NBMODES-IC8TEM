@@ -16652,9 +16652,8 @@ void MainWindow::nbmRefreshSdrStatusRow ()
             lines << dot (nbm::sdrstatus::levelColor (nbm::sdrstatus::Level::Wait))
               + tr ("dual listening paused: the second channel is decoded only in MSK144, FT8 and FT4").toHtmlEscaped ();
           else
-            lines << tr ("S+R %1 · S only %2").arg (m_nbmSrBoth).arg (m_nbmSrSdrOnly).toHtmlEscaped ();
-          tip += QStringLiteral ("\n") + tr ("Dual listening: the lines heard only by the SDR are marked « S» in Band Activity; "
-                                             "the lines heard by both the radio and the SDR (S+R) keep the radio line and are only counted here (since the program started).");
+            lines << nbmDivStatusText ().toHtmlEscaped ();   // voce 450: S+R / solo S / solo R per banda e 15 minuti
+          tip += QStringLiteral ("\n") + nbmDivStatusTip ();
         }
     }
   QString const text = lines.join (QStringLiteral ("<br>"));
@@ -17223,10 +17222,12 @@ void MainWindow::nbmSrFlushPending ()
       if (nbmSrRadioHas (p.utc, p.msg))
         {
           ++m_nbmSrBoth;
+          nbmDivBoth (p.utc, p.db, p.msg);   // voce 450
           LOG_INFO ("Doppio ascolto SDR + radio: S+R dopo l'attesa " << p.msg.trimmed () << " (S+R " << m_nbmSrBoth << ", solo S " << m_nbmSrSdrOnly << ")");
           continue;
         }
       ++m_nbmSrSdrOnly;
+      nbmDivSdrOnly (p.utc, p.db, p.msg);   // voce 450
       nbmSdrCh2Show (p.utc, p.t, p.db, p.df, p.msg, same);
     }
 }
@@ -17293,6 +17294,7 @@ void MainWindow::nbmSecondChannel (QVector<short> const& x, qint64 utcMs)
                     {
                     case nbm::dual::Sr::Both:
                       ++m_nbmSrBoth;
+                      nbmDivBoth (utc, db, msg);   // voce 450
                       LOG_INFO ("Doppio ascolto SDR + radio: S+R " << msg.trimmed () << " (S+R " << m_nbmSrBoth << ", solo S " << m_nbmSrSdrOnly << ")");
                       return;
                     case nbm::dual::Sr::Hold:
@@ -17301,6 +17303,7 @@ void MainWindow::nbmSecondChannel (QVector<short> const& x, qint64 utcMs)
                       return;
                     case nbm::dual::Sr::SdrOnly:
                       ++m_nbmSrSdrOnly;
+                      nbmDivSdrOnly (utc, db, msg);   // voce 450
                       break;
                     }
                 }
@@ -17326,6 +17329,7 @@ void MainWindow::nbmSecondChannel (QVector<short> const& x, qint64 utcMs)
       // 6/12: filtro a priori dai 50 MHz in su con la frequenza del secondo canale (come le sue righe in nbmFastDecodeLine)
       m_nbmMshv2->setApDialHz (m_settings->value ("NBM/Sdr/SameFreq", false).toBool () ? qint64 (m_operatingFrequency.rx ())
                                : qint64 (m_settings->value ("NBM/Sdr/Ch2DialHz", 144370000.0).toDouble ()));
+      if (same) nbmDivSdrPeriod (utc, m_nbmCh2Buf);   // voce 450: periodo con l'SDR, WAV a scelta, contatori chiusi
       m_nbmMshv2->decodePeriod (m_nbmCh2Buf.constData (), m_nbmCh2Buf.size (), utc);
       m_nbmCh2Buf.clear ();
         }
@@ -17452,6 +17456,7 @@ void MainWindow::nbmDualSameFreqPopup ()
   auto * cpu = new QLabel {tr ("CPU load about double (Raspberry Pi: not advised in Q65 Deep).")};
   cpu->setWordWrap (true);
   v->addWidget (cpu);
+  nbmDivPopupOptions (v, &d);   // voce 450: segni S+R/R e WAV dell'SDR, a scelta
   auto * buttons = new QDialogButtonBox;
   auto * on = buttons->addButton (tr ("Enable dual listening"), QDialogButtonBox::AcceptRole);
   buttons->addButton (tr ("One source only"), QDialogButtonBox::RejectRole);

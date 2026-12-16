@@ -1250,6 +1250,11 @@ MainWindow::MainWindow(QDir const& temp_directory,
         qWarning () << "Ignoring UDP FreeText request with invalid message characters";
         return;
       }
+      // IC8TEM-Claude (16/12, voce 450, IC8TEM: «Segnale remoto nell'UDP»): niente TX verso una stazione sentita solo
+      // da un ricevitore lontano (testo vuoto = quello gia' scritto). Anche senza «send» se Tx5 e' il prossimo messaggio
+      // e la TX e' accesa: al periodo dopo andrebbe in aria lo stesso (revisione 16/12, punto 3)
+      bool const nbmTx5Armed = !text.isEmpty () && ui->txrb5->isChecked () && ui->autoButton->isChecked ();
+      if ((send || nbmTx5Armed) && nbmDivRefuseUdpFreeText (text.isEmpty () ? ui->tx5->currentText () : text)) return;
       tx_watchdog (false);
       // send + non-empty text means set and send the free text
       // message, !send + non-empty text means set the current free
@@ -4289,6 +4294,7 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
   DecodedText decodedtext {message.replace (QChar::LineFeed, "")};
   // popup 7 (voce 396): righe della radio, anche della fase tardiva; non quelle dell'SDR del doppio ascolto
   if (!m_nbmSdrCh2Line) nbmNoteRadioDecode (decodedtext.string ().left (6), decodedtext.message0 ());
+  if (!m_nbmSdrCh2Line) nbmDivNoteRadio (decodedtext);   // voce 450
   if (!m_diskData) m_decodedGridHistory.observe(decodedtext);
   nbm::n5LineMode () = m_nbmFastModeLabel.isEmpty () ? m_mode : m_nbmFastModeLabel;   // N5 (voce 24): modo vero della riga
 
@@ -4430,14 +4436,21 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
   // IC8TEM-Claude (8/12, voce 10): in FSK441 i messaggi sono testo libero (non 77 bit): attesa e risposta, risposta
   // automatica al CQ e auto-sequenza di WSJT-X li leggerebbero male. Li guida nbmFsk441Decode piu' sotto
   bool const fsk441 = nbmFsk441Active ();
-  if (!nbmMsDoubt && !nbmStar && !fsk441 && processWaitReplyCall(
+  // IC8TEM-Claude (16/12, voce 450, IC8TEM: «Solo per KiwiSDR/remoti»): una riga «solo S» del secondo canale che viene
+  // da un ricevitore lontano (KiwiSDR, SpyServer, rtl_tcp/TCI/SDRangel non di casa) non fa partire risposte
+  // automatiche: funzioni Wait, W&P, risposta al CQ (la Multi Answer e l'auto-sequenza non le ricevono gia'). Forse da
+  // casa quella stazione non si sente. Il clic dell'operatore non passa di qui; con un SDR di casa resta tutto com'era
+  bool const nbmDivBrake = m_nbmSdrCh2Line
+    && nbm::diversity::blockAuto (nbmDivRemoteSecond (), nbm::diversity::Kind::SdrOnly, true);
+  if (nbmDivBrake) nbmDivBrakeLog (decodedtext);
+  if (!nbmDivBrake && !nbmMsDoubt && !nbmStar && !fsk441 && processWaitReplyCall(
         decodedtext, DecodedMessageReaction::WaitDecodeSource::Msk144FastDecoder)
       == DecodedMessageReaction::ReactionDisposition::IgnoreDecode) return;
 
   // IC8TEM-Claude (6/12, revisione): con «(L)» nella colonna delle annotazioni la riga tardiva e' un messaggio standard
   // e arriverebbe alla risposta automatica al CQ (prima la «L» attaccata la rendeva non standard): a TX gia' in aria
   // cambierebbe DX call e messaggio a meta' periodo. La riga tardiva guida solo il QSO in corso (auto_sequence piu' sotto)
-  if (!m_nbmLateLine && !nbmMsDoubt && !nbmStar && !fsk441)
+  if (!m_nbmLateLine && !nbmDivBrake && !nbmMsDoubt && !nbmStar && !fsk441)
     updateRespondTarget(decodedtext, text, pounce, m_dateTimeSeqStart, m_diskData);
   // IC8TEM-Claude (4/12, PE1GIX): per la riga della fase tardiva i filtri di Attivita' di banda li ha gia'
   // applicati nbmLateIngest (gli stessi delle righe normali); quelli qui sopra sono le regole MSK144.
@@ -9369,6 +9382,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
     // della radio PRIMA dei filtri: le righe nascoste (gia' lavorati, continenti, Filtri) prima non si annotavano e
     // la copia dell'SDR risultava «solo S» (362 su 368 il 12/12). Con le parentesi dei nominativi in hash e il periodo.
     nbmNoteRadioDecode (decodedtext.string ().left (6), decodedtext.message0 ());
+    nbmDivNoteRadio (decodedtext);   // voce 450: contatori S+R / solo S / solo R, col dB della radio
 
     if (m_mode=="Q65" && m_specOp==SpecOp::Q65_PILEUP) {
       auto const fields = parseDecodedMessage (decodedtext.message ());
@@ -16316,6 +16330,9 @@ void MainWindow::replyToCQ (QTime time, qint32 snr, float delta_time, quint32 de
   auto const& time_string = time.toString ("~" == mode || "&" == mode || "+" == mode
                                            || (m_TRperiod < 60. && ("`" == mode || ":" == mode))
                                            ? "hhmmss" : "hhmm");
+  // IC8TEM-Claude (16/12, voce 450, IC8TEM: «Segnale remoto nell'UDP»): Reply su una riga «solo S» di un ricevitore
+  // lontano fermato come la risposta automatica
+  if (nbmDivRefuseUdpReply (time_string, message_text)) return;
   auto message_line = QString {"%1 %2 %3 %4 %5 %6"}
     .arg (time_string)
     .arg (snr, 3)
@@ -18951,15 +18968,18 @@ void MainWindow::applyRemoteConfiguration (quint32 frequency_tolerance
         }
       m_block_udp_status_updates = false;
     }
-  if (dx_call.size () && nbm::shown (ui->dxCallEntry))
+  // IC8TEM-Claude (16/12, voce 450, IC8TEM: «Segnale remoto nell'UDP»): DX call di una stazione sentita solo da un
+  // ricevitore lontano non applicato (con la TX accesa partirebbe la chiamata); il resto di Configure vale
+  bool const nbmDivRemoteDx = dx_call.size () && nbmDivRefuseUdpDxCall (dx_call);
+  if (dx_call.size () && !nbmDivRemoteDx && nbm::shown (ui->dxCallEntry))
     {
       ui->dxCallEntry->setText (dx_call);
     }
-  if (dx_grid.size () && nbm::shown (ui->dxGridEntry))
+  if (dx_grid.size () && !nbmDivRemoteDx && nbm::shown (ui->dxGridEntry))
     {
       ui->dxGridEntry->setText (dx_grid);
     }
-  if (generate_messages && nbm::shown (ui->genStdMsgsPushButton))
+  if (generate_messages && !nbmDivRemoteDx && nbm::shown (ui->genStdMsgsPushButton))
     {
       ui->genStdMsgsPushButton->click ();
     }
