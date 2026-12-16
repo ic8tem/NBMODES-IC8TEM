@@ -5176,13 +5176,11 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   {
     auto * act = new QAction {tr ("MS macros (as MSHV)…"), this};
     act->setObjectName (QStringLiteral ("nbmActMsMacros"));
+    // IC8TEM-Claude (16/12, voce 427, bozzetto approvato): le macro MS stanno in Impostazioni › Macro con le Tx1-Tx7
+    // di MSHV; questa voce (e il pulsante «Macro» del display MS) apre li' le Impostazioni. Dopo OK set_mode rifa' i messaggi
     connect (act, &QAction::triggered, this, [this] {
-        NbmMsMacrosDialog dlg {m_settings, this};
-        if (dlg.exec () != QDialog::Accepted) return;
-        auto const m = nbm::fsk441::loadMacros (m_settings);
-        LOG_INFO ("Macro MS: regione " << m.region + 1 << ", tipo " << m.kind << ", JTMS/FSK441/ISCAT/JT6M \""
-                  << m.a.join (QStringLiteral (" | ")) << "\", MSKMS \"" << m.b.join (QStringLiteral (" | ")) << "\"");
-        if (nbmFsk441Active ()) nbmFsk441GenMsgs ();
+        m_config.select_macros_tab ();
+        QTimer::singleShot (0, this, SLOT (on_actionSettings_triggered ()));
       });
     ui->menuTools->addAction (act);
     // prova a vista: NBM_TEST_GUI e NBM_MS_MACROS_GRAB=foto.png aprono la finestra e la fotografano
