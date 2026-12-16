@@ -21,15 +21,15 @@ Regole: il nome di persona compare solo se è già pubblico nel README o nella f
 |---|---|---|---|
 | IU2SLB | Davide | prove delle versioni di collaudo | — |
 | DK5EW | — | richieste per MSHV, prove | — |
-| IW1DQS | — | righe dei pannelli, invio UDP al log (EasyLog) | 109, 300 |
+| IW1DQS | — | righe dei pannelli, invio UDP al log (EasyLog), cambio profilo in compatta, evidenziazione di nominativi e locatori, chiamanti in rosso | 109, 300, 440-442 |
 | IU1TKT | — | righe dei pannelli | 109 |
-| IZ0JNY | Ivan | proposta del guadagno di ricezione col TCI | 91 |
+| IZ0JNY | Ivan | guadagno di ricezione col TCI, ExpertSDR in TCI, rotori e amplificatore in una finestra, schede delle Impostazioni tagliate | 91, 428, 429 |
 | IU6PPX | — | prove delle versioni di collaudo | — |
-| IT9FTP | — | QO-100 con up-converter, split libero | 300 |
+| IT9FTP | — | QO-100 con up-converter, split libero, log del satellite | 300, 432 |
 | IZ8DSX | — | registro con l'IC-9700 in split (12/12) | — |
 | IU5HIU | Simona | **prove su Linux**, parametri da riga di comando | 147 |
 | IQ6TC | — | errore CAT con FTDX-10 | — |
-| IC8FAX | — | registri MSK144, vista MSHV che non torna a MSK144 | 415 |
+| IC8FAX | — | registri MSK144, vista MSHV che non torna a MSK144 (registro del 15/12) | 415 |
 | IU8RYQ | — | QO-100 a 13 cm, offset con il segno sbagliato | 92 |
 | IU1DOF | — | registro sul motore sensibile e sul doppio NB | — |
 | IK0CHU | — | dimensione dei caratteri nelle finestre | — |
@@ -37,6 +37,8 @@ Regole: il nome di persona compare solo se è già pubblico nel README o nella f
 | IK5AEQ | — | MSK144 contro MSHV, chiamata split e TX CQ | 416, 420 |
 | IZ0BTV | — | richiesta di accendere e spegnere la radio dal programma | 413 |
 | IK3JLT | — | spettro sui monitor 4:3 | 426 |
+| IZ7AUH | — | CQ che continua dopo la risposta con Auto Seq | 431 |
+| IT9RWB | — | profili che portano tutte le impostazioni (CAT, audio, COM) | 437 |
 
 ## Autori di programmi e di idee (dettagli in PROVENIENZA.md)
 
@@ -44,8 +46,8 @@ Non sono tester: sono citati per il codice o per le idee prese dai loro programm
 
 - Base e modi digitali: K1JT, K9AN, G4WJS e il WSJT Development Group (WSJT-X); IU8LMC e 9H1SR (superldpc); IV3NWV (SuperFox).
 - Programmi da cui vengono codice o idee: JTDX (UA3DJY e collaboratori), MSHV (LZ2HV), JTSkimmer (VE3NEA), WSJT-Z (SQ9FVE), JTDX-VU e mshv-macos-port (VU2CPL), DG2YCB, IZ6NNH, FSK441-PLUS (GW4WND), Club Log Universal Listener (IK2JUB), Linrad (SM5BSZ).
-- Idee per singole voci, codice scritto da capo: PA1HD (QO-100, voce 404), VU3EXH (voci 181, 185), F4NJU (voci 200-201), SQ5WBW (202), JK1VUZ (204), KF0OZX (211), WA1HCO (212), KK7GWY (153-154), F5VKV (T4).
+- Idee per singole voci, codice scritto da capo: PA1HD (QO-100, voci 404 e 443, in lavorazione), VU3EXH (voci 181, 185), F4NJU (voci 200-201), SQ5WBW (202), JK1VUZ (204), KF0OZX (211), WA1HCO (212), KK7GWY (153-154), F5VKV (T4).
 
 ## Non sono in questo elenco
 
-Nominativi di esempio dei documenti e delle prove (K1ABC, W9XYZ…), stazioni sentite in aria o comparse nei registri (IK8IUQ, DM5KM, IV3KKW, ON4YA, BG0FQU, JQ7GAD…) e chi ha fatto richieste su gruppi pubblici ad altri programmi (SM7FWZ, F2CT).
+Nominativi di esempio dei documenti e delle prove (K1ABC, W9XYZ…), stazioni sentite in aria o comparse nei registri (IK8IUQ, DM5KM, IV3KKW, ON4YA, BG0FQU, JQ7GAD, OZ1IIL, JA4TKY, OM6KDD, VA7QI…) e chi ha fatto richieste su gruppi pubblici ad altri programmi (SM7FWZ, F2CT; IC8TEM 15/12: «No, lasciali fuori»).
