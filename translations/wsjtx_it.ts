@@ -15294,6 +15294,59 @@ Se altre istanze condividono questo log, perdono anche loro questi contatti.</tr
         <translation>Versione %1 pronta: NBMODES si riavvia da solo quando non trasmetti</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="306"/>
+        <source>Checking %1…</source>
+        <translation>Controllo della %1…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="404"/>
+        <source>Version %1 downloaded and verified: waiting for your OK</source>
+        <translation>Versione %1 scaricata e verificata: aspetto il tuo via</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="436"/>
+        <source>Version %1 downloaded and verified: turn on automatic updates to install it</source>
+        <translation>Versione %1 scaricata e verificata: per installarla accendi gli aggiornamenti automatici</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="483"/>
+        <source>Version %1 ready: you will be asked again at the next start</source>
+        <translation>Versione %1 pronta: te lo richiedo al prossimo avvio</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="432"/>
+        <source>NBMODES update</source>
+        <translation>Aggiornamento di NBMODES</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="434"/>
+        <source>NBMODES %1 is downloaded and verified (SHA-256).
+
+Install now? NBMODES restarts with the same radio as soon as you are not transmitting and Enable Tx is off for 2 minutes.
+
+Later: you will be asked again at the next start.</source>
+        <translation>NBMODES %1 è scaricato e verificato (SHA-256).
+
+Installo ora? NBMODES si riavvia con la stessa radio appena non trasmetti e Abilita TX resta spento per 2 minuti.
+
+Più tardi: te lo richiedo al prossimo avvio.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="441"/>
+        <source>Install now</source>
+        <translation>Installa ora</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18947"/>
+        <source>Check, download and verify by itself, then ask before installing</source>
+        <translation>Controlla, scarica e verifica da solo, poi chiede prima di installare</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18950"/>
+        <source>NBMODES looks only at the official releases on GitHub, at start-up and once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>NBMODES guarda solo le release ufficiali su GitHub, all&apos;avvio e una volta al giorno, senza nessun token. Il pacchetto si controlla con la sua impronta SHA-256; poi NBMODES chiede «Installo ora?» (mai durante la trasmissione) e si riavvia a stazione ferma.</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmUpdater.cpp" line="210"/>
         <source>Downloading %1…</source>
         <translation>Scarico la %1…</translation>

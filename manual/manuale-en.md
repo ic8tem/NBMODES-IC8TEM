@@ -3738,19 +3738,30 @@ to one source only.
 
 ### How it works
 
-- NBMODES checks GitHub about 90 seconds after start-up and then every **30 minutes**. If GitHub does not answer it shows
-  no windows and retries after **one hour**.
-- The new version is downloaded silently.
-- It is installed **only when the station is idle**: no TX, **Enable Tx** off, Tune off and no dialog window open, for at
-  least **2 minutes** in a row. Then NBMODES restarts with the same radio and the same parameters.
+- NBMODES checks GitHub about 90 seconds after start-up and then **once a day**. If GitHub does not answer it shows no
+  windows and retries after **one hour**.
+- It looks only at the **official versions** published on GitHub, never at test versions.
+- The new version is downloaded by itself and checked with its **SHA-256** fingerprint: if it does not match, the file
+  is discarded.
+- Then NBMODES asks **"Install now?"**. The question never appears while transmitting.
+  - **Install now**: the update starts as soon as the station is idle (no TX, **Enable Tx** and Tune off, no dialog
+    window open) for at least **2 minutes** in a row. Then NBMODES restarts with the same radio and the same parameters.
+  - **Later**: NBMODES asks again at the next start, without downloading it again.
 
 ### The options
 
-- **Update by itself and restart (only when not transmitting and Enable Tx is off)**: on by default.
-- **Versions:** **Test versions (drafts, need the token)** or **Public versions only**. Test versions (drafts) can be
-  seen only with a personal **GitHub token:**, which stays in the keychain; without a token you still receive the public
-  versions.
-- **Check now** checks right away. At the bottom you can read the installed version and the state.
+- **Update by itself and restart**: on by default; when off, NBMODES no longer checks by itself.
+- **Check now** checks right away; if you had answered "Later", it asks again. At the bottom you can read the installed
+  version and the state.
+- **GitHub token** and **Versions**, if you still see them: they are not needed and no longer count. No user has to
+  create or type a token: NBMODES reads the public releases without authentication. A token typed in the past is
+  removed from the keychain at the first start of this version (`AGGIORNAMENTO` line in the verbose log); if you had
+  created one on github.com, revoke it there (Settings › Developer settings).
+
+> **From 1.9.0 or 1.10.0.** These versions do not see the new update package (`.nbmpkg2`): to move to the next version
+> download and install the installer from the releases page **once by hand** (64-bit or 32-bit, like the one you had).
+> After that, updates are automatic again. The new name protects 32-bit users, who would otherwise have taken the
+> 64-bit package and NBMODES would no longer start.
 
 > **On the air.** If you make a long QSO with Enable Tx on, the update waits: it never interrupts a transmission.
 

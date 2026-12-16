@@ -3,6 +3,18 @@
 IC8TEM, 16/12: «commit iz7auh: dobbiamo fissare i token per aggiornamenti automatici, come procedere in autonomia
 tramite github?».
 
+## Decisioni di IC8TEM (16/12 sera) e cosa è stato fatto
+
+- «Con conferma»: scarica e verifica da solo, poi chiede «Installo ora?», mai durante la TX; con «Più tardi» lo
+  richiede al prossimo avvio (copia del pacchetto riverificata, niente riscaricamento).
+- «Nome nuovo del pacchetto»: `.nbmpkg2`; chi ha la 1.9.0 o la 1.10.0 reinstalla a mano una volta (manuale e
+  `.github/note-release/frammenti/voce-454-aggiornamenti.md`).
+- «Strada A»: canale solo «stabile», niente token (quello salvato si cancella al primo avvio), controllo all'avvio e
+  ogni 24 ore con ETag, pacchetto x86 dal workflow a 32 bit, impronte confrontate prima della pubblicazione.
+- Corretti anche i punti 6 (`Uninstall.exe`), 7, 8, 9 e 10 qui sotto e lo script dell'11 (accenti, «%»). Resta il
+  punto 11 per la copia a metà (nessuna copia di riserva) e la finestra di Aiuto › Aggiornamenti automatici, pronta
+  come patch per dopo la 402.
+
 ## In breve
 
 - **Nessun token serve, né a IZ7AUH né agli altri utenti.** Il programma legge le release pubbliche di GitHub senza

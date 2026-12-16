@@ -1,14 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// NBMODES-IC8TEM: aggiornamenti silenziosi con riavvio automatico (richiesta IC8TEM 30/11 sera).
-// Ogni 30 minuti chiede a GitHub le release del repository; se ce n'e' una piu' recente con il
-// pacchetto di aggiornamento (.nbmpkg), lo scarica, controlla lo SHA-256 e lo prepara in una
-// cartella temporanea. La finestra principale chiama applyAndRestart() solo quando non si
-// trasmette: un piccolo script copia i file nella cartella di installazione e riavvia NBMODES
-// con gli stessi argomenti (stessa radio). Le versioni di collaudo sono bozze: per vederle serve
-// un token GitHub, tenuto solo nel portachiavi del sistema.
+// NBMODES-IC8TEM: aggiornamenti da GitHub (richiesta IC8TEM 30/11 sera, rivisti con la voce 454 del 16/12).
+// All'avvio e poi una volta al giorno chiede a GitHub, senza autenticazione, l'elenco delle release pubbliche; se ce
+// n'e' una piu' recente con il pacchetto di aggiornamento della stessa architettura (.nbmpkg2), lo scarica, controlla
+// lo SHA-256 e lo prepara in una cartella temporanea. Poi chiede all'operatore «Installo ora?» (mai durante la TX):
+// solo dopo il si' la finestra principale chiama applyAndRestart(), a stazione ferma; un piccolo script copia i file
+// nella cartella di installazione e riavvia NBMODES con gli stessi argomenti (stessa radio).
+// Voce 454: niente token GitHub (quello salvato in passato si cancella), solo release ufficiali.
 #ifndef NBM_UPDATER_HPP
 #define NBM_UPDATER_HPP
 
+#include <QByteArray>
 #include <QObject>
 #include <QPointer>
 #include <QString>
@@ -30,16 +31,17 @@ namespace nbm
 
     bool enabled () const;
     void setEnabled (bool);
-    QString channel () const;            // "collaudo" (anche le bozze) o "stabile"
-    void setChannel (QString const&);
-    QString token () const;              // dal portachiavi
-    bool setToken (QString const&);      // vuoto = cancella
+    QString channel () const;            // "stabile" (build normali) o "sviluppo" (build NBM_SVILUPPO)
+    void setChannel (QString const&);    // voce 454: non cambia piu' niente (canale fisso)
+    QString token () const;              // voce 454: sempre vuoto, il token non si usa piu'
+    bool setToken (QString const&);      // voce 454: non salva; cancella quello vecchio
     QString currentVersion () const {return current_;}
     QString stagedVersion () const {return stagedVersion_;}
     QString statusText () const {return status_;}
-    bool ready () const {return !stagedVersion_.isEmpty ();}
+    // pronto da installare: pacchetto verificato E confermato dall'operatore (voce 454)
+    bool ready () const {return !stagedVersion_.isEmpty () && confirmed_;}
 
-    void start ();                       // primo controllo dopo 90 s, poi ogni 30 minuti
+    void start ();                       // primo controllo dopo 90 s, poi ogni 24 ore
     void checkNow (bool manual = false);
     // copia i file e riavvia; false (con il motivo in statusText) se non si puo'
     bool applyAndRestart (QStringList const& arguments);
@@ -57,21 +59,33 @@ namespace nbm
 
   private:
     void setStatus (QString const&);
+    void forgetLegacyToken ();
     void onReleases (QNetworkReply *);
     void onReleaseList (QByteArray const& json, bool fake);   // fake: elenco di prova, niente scaricamento
     void download (QString const& url, QString const& version, QString const& digest, int hops = 0);
     void onPackage (QNetworkReply *, QString const& version, QString const& digest);
+    void verifyAndStage (QByteArray const& data, QString const& version, QString const& url, QString const& digest, bool fromCache);
+    void reject (QString const& version, QString const& digest, QString const& why);
+    void maybeAsk ();
     QString stagingRoot () const;
+    QString packagePath (QString const& version) const;
 
     QSettings * settings_;
     QString current_;
     QNetworkAccessManager * net_;
     QTimer * timer_;
+    QTimer * askTimer_;
     QString status_;
     QString stagedVersion_;
     QString stagedDir_;
+    QStringList rejected_;               // voce 454: pacchetti scartati in questa sessione (non si riscaricano)
+    QByteArray etag_;                    // voce 454: ETag dell'ultimo elenco, per If-None-Match
+    QByteArray lastList_;                // ultimo elenco ricevuto (si riusa con la risposta 304)
+    QPointer<QWidget> askBox_;
     bool busy_ {false};
     bool manual_ {false};
+    bool confirmed_ {false};
+    bool refused_ {false};
   };
 }
 
