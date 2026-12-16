@@ -361,6 +361,7 @@ namespace nbm
           {
             LOG_WARN ("SDR: secondo canale " << qint64 (if2) << " Hz non disponibile col KiwiSDR audio (solo la frequenza della radio)");
             channel2_.reset ();
+            QMutexLocker o {&outMutex_};   // voce 44b su rel1100: pending2_ lo usano anche il thread secondario e pump
             pending2_.clear ();
           }
       }
