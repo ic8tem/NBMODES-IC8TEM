@@ -1235,6 +1235,38 @@
 <context>
     <name>Configuration::impl</name>
     <message>
+        <source>Switching off the radio at closing is not enabled.</source>
+        <translation>Lo spegnimento della radio alla chiusura non è attivo.</translation>
+    </message>
+    <message>
+        <source>The CAT is not connected.</source>
+        <translation>Il CAT non è collegato.</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting or TX is enabled: stop the TX first.</source>
+        <translation>NBMODES sta trasmettendo o la TX è abilitata: ferma prima la TX.</translation>
+    </message>
+    <message>
+        <source>NBMODES shares the radio with other programs (Rigctl or TCI server).</source>
+        <translation>NBMODES condivide la radio con altri programmi (server Rigctl o TCI).</translation>
+    </message>
+    <message>
+        <source>This radio or CAT connection cannot be switched off from NBMODES.</source>
+        <translation>NBMODES non può spegnere questa radio o con questo collegamento CAT.</translation>
+    </message>
+    <message>
+        <source>Switch off the radio when NBMODES closes?</source>
+        <translation>Spegnere la radio alla chiusura di NBMODES?</translation>
+    </message>
+    <message>
+        <source>When you confirm the exit from NBMODES, it will switch off the radio via CAT.
+
+Never during a transmission, after a CAT error or a crash, or while NBMODES shares the radio (Rigctl or TCI server). Do not use it if other programs reach the radio through a virtual COM port or a network bridge (ser2net). Some radios cannot be switched on again via CAT: check yours before relying on it.</source>
+        <translation>Quando confermi l&apos;uscita da NBMODES, la radio si spegne via CAT.
+
+Mai durante una trasmissione, dopo un errore CAT o un arresto anomalo, o mentre NBMODES condivide la radio (server Rigctl o TCI). Non usarla se altri programmi raggiungono la radio con una COM virtuale o un ponte di rete (ser2net). Alcune radio non si possono riaccendere via CAT: prova la tua prima di contarci.</translation>
+    </message>
+    <message>
         <source>Modes not yet tested on the air</source>
         <translation>Modi non ancora collaudati in aria</translation>
     </message>
@@ -6745,6 +6777,58 @@ Errore (%2):%3</translation>
     <message>
         <source>VHF e Superiori source (.feed file)…</source>
         <translation>Fonte VHF e Superiori (file .feed)…</translation>
+    </message>
+    <message>
+        <source>Radio power</source>
+        <translation>Accensione della radio</translation>
+    </message>
+    <message>
+        <source>Switch on the radio</source>
+        <translation>Accendi la radio</translation>
+    </message>
+    <message>
+        <source>Reconnects the CAT and asks the radio to switch on (Hamlib, native Kenwood/Yaesu CAT, TCI). Many radios lose the USB port when switched off: then it cannot work.</source>
+        <translation>Riapre il CAT e chiede alla radio di accendersi (Hamlib, CAT nativo Kenwood/Yaesu, TCI). Molte radio spente perdono la porta USB: allora non funziona.</translation>
+    </message>
+    <message>
+        <source>Switch off the radio…</source>
+        <translation>Spegni la radio…</translation>
+    </message>
+    <message>
+        <source>Switches off the radio via CAT and closes the CAT. Never during TX or with TX enabled, never while NBMODES shares the radio. Hamlib and native CAT on a serial or USB port.</source>
+        <translation>Spegne la radio via CAT e chiude il CAT. Mai durante la TX o con la TX abilitata, mai mentre NBMODES condivide la radio. Hamlib e CAT nativo su porta seriale o USB.</translation>
+    </message>
+    <message>
+        <source>This CAT connection cannot switch on the radio from NBMODES.</source>
+        <translation>Con questo collegamento CAT NBMODES non può accendere la radio.</translation>
+    </message>
+    <message>
+        <source>Switching on the radio: the CAT reconnects…</source>
+        <translation>Accensione della radio: il CAT si ricollega…</translation>
+    </message>
+    <message>
+        <source>Switch off the radio now?</source>
+        <translation>Spegnere la radio adesso?</translation>
+    </message>
+    <message>
+        <source>The CAT will be closed. To use the radio again: Tools › Radio power › Switch on the radio, or switch it on by hand and press OK in the Settings or the frequency button.</source>
+        <translation>Il CAT verrà chiuso. Per usare di nuovo la radio: Strumenti › Accensione della radio › Accendi la radio, oppure accendila a mano e premi OK nelle Impostazioni o il pulsante della frequenza.</translation>
+    </message>
+    <message>
+        <source>Switch-off command sent to the radio, CAT closed</source>
+        <translation>Comando di spegnimento mandato alla radio, CAT chiuso</translation>
+    </message>
+    <message>
+        <source>The radio is already connected, transmitting or shared with other programs.</source>
+        <translation>La radio è già collegata, in trasmissione o condivisa con altri programmi.</translation>
+    </message>
+    <message>
+        <source>The CAT could not be reopened</source>
+        <translation>Non è stato possibile riaprire il CAT</translation>
+    </message>
+    <message>
+        <source>The radio was not switched off</source>
+        <translation>La radio non è stata spenta</translation>
     </message>
     <message>
         <source>%1: not yet tested on the air with NBMODES, so it is off for now. Click to read more and enable it anyway (experimental).</source>
@@ -26497,6 +26581,22 @@ Entrambi.</translation>
         <location filename="../Configuration.ui" line="1862"/>
         <source>Read and display PWR and SWR</source>
         <translation>Leggere e visualizzare PWR e SWR</translation>
+    </message>
+    <message>
+        <source>Switch on the radio at startup</source>
+        <translation>Accendi la radio all&apos;avvio</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;At the first CAT connection after NBMODES starts, switch on the radio via CAT. Hamlib (radios that support it), native Kenwood/Yaesu CAT and TCI. Many radios lose the USB port when switched off: then only a serial port or a network connection can switch them on. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Alla prima connessione CAT dopo l&apos;avvio di NBMODES accende la radio via CAT. Hamlib (radio che lo permettono), CAT nativo Kenwood/Yaesu e TCI. Molte radio spente perdono la porta USB: allora solo una porta seriale o un collegamento di rete possono accenderle. Spenta di serie.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Switch off the radio when closing</source>
+        <translation>Spegni la radio alla chiusura</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching configuration or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Quando chiudi NBMODES confermando l&apos;uscita, spegne la radio via CAT. Mai durante una trasmissione o con la TX abilitata, dopo un errore CAT o un arresto anomalo, quando il CAT si riavvia, al cambio di configurazione o all&apos;aggiornamento, o mentre NBMODES condivide la radio (server Rigctl o TCI). Hamlib e CAT nativo su porta seriale o USB; non TCI né radio in rete. Spenta di serie.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1951"/>

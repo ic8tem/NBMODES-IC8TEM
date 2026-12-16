@@ -773,6 +773,7 @@ void MainWindow::on_pbT2R_2_clicked()
 void MainWindow::on_readFreq_clicked()
 {
   if (m_transmitting) return;
+  m_config.transceiver_allow_reopen ();   // IC8TEM-Claude (16/12, voce 413): dopo «Spegni la radio» a mano
 
   if (m_operatingFrequency.recoveryRequired ())
     {

@@ -546,9 +546,13 @@ int TCITransceiver::do_start ()
   busy_split_ = false;
   if (error_.isEmpty()) {
     tci_Ready = true;
+    // voce 413: «Accendi la radio all'avvio» vale per il primo avvio di questo collegamento, non per le
+    // riconnessioni automatiche (tci_resume): chi ha fermato l'SDR lo ritrova fermo
+    bool const power_now = rig_power_;
+    rig_power_ = false;
     if (!_power_) {
       qint64 power_deadline_ms = 2000;
-      if (rig_power_) {
+      if (power_now) {
         rig_power(true);
         power_deadline_ms = startup_elapsed.elapsed () + 1000;
       }
@@ -648,11 +652,8 @@ void TCITransceiver::do_stop ()
       rx2_enable (false);
     }
   }
-  if (_power_ && rig_power_off_ && tci_Ready && inConnected) {
-    rig_power(false);
-    mysleep1(500);
-    CAT_TRACE ("TCI power down\n");
-  }
+  // IC8TEM-Claude (16/12, voce 413): niente spegnimento dell'SDR qui (do_stop c'e' anche a ogni riavvio del
+  // CAT) ne' altrove: l'SDR TCI puo' servire altri client (altre istanze, JTDX, logger), uno stop li fermerebbe tutti.
   tci_Ready = false;
   reconnect_.reset ();
   if (linkTimer_) linkTimer_->stop ();

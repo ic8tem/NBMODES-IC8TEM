@@ -15,6 +15,7 @@
 #include <QHash>
 #include <map>
 #include <memory>
+#include <QSemaphore>
 #include "FrequencyAdapter.hpp"
 #include "RadioModePolicy.hpp"
 
@@ -258,6 +259,7 @@
 #include "item_delegates/FrequencyDeltaDelegate.hpp"
 #include "item_delegates/MessageItemDelegate.hpp"
 #include "Transceiver/TransceiverFactory.hpp"
+#include "Transceiver/NbmRigPower.hpp"   // voce 413
 #include "Transceiver/CatAutoDetect.hpp"
 #include "Transceiver/NbmRigCatalog.hpp"   // IC8TEM-Claude (11/12, voce 41)
 #include "Transceiver/Transceiver.hpp"
@@ -1076,6 +1078,7 @@ private:
   Q_SIGNAL void set_transceiver (Transceiver::TransceiverState const&,
                                  unsigned sequence_number) const;
   Q_SIGNAL void stop_transceiver () const;
+  Q_SIGNAL void power_off_transceiver () const;   // voce 413: solo alla chiusura di NBMODES, prima di stop
   Q_SIGNAL void enqueue_jtty_pcm (QByteArray const&, TxAudioQueueEpoch, qint64) const;
   Q_SIGNAL void clear_jtty_pcm (TxAudioQueueEpoch) const;
   Q_SIGNAL void receive_discontinuity (JttyReceiveReason) const;
@@ -1356,6 +1359,21 @@ private:
   qint32 RxBandwidth_;
   qint32 cloudLogStationID_;
   bool PWR_and_SWR_;
+  // IC8TEM-Claude (16/12, voce 413, IZ0BTV): accensione all'avvio e spegnimento alla chiusura via CAT, come JTDX
+  // (stesse chiavi RigPower e RigPower_off). power_on_done_: l'accensione si chiede alla sola prima apertura.
+  bool rig_power_on_ {false};
+  bool rig_power_off_ {false};
+  bool power_on_done_ {false};
+  bool power_on_now_ {false};
+  // spenta a mano (Strumenti): il CAT resta chiuso, niente riaperture da sole (cambio di banda, QSY, riprova
+  // dopo un errore) finche' l'utente non sceglie Accendi, preme OK nelle Impostazioni o il pulsante della frequenza
+  bool manual_off_ {false};   // accensione chiesta a mano (Strumenti): vale per l'apertura che segue
+  int power_off_decision (bool wanted, bool tx_busy, bool shared) const;
+  static QString power_off_reason (int decision);
+  void power_off_and_close (bool wait);
+  bool power_on_capable (QString const& rig) const;
+  bool power_off_capable (QString const& rig) const;
+  void update_rig_power_availability ();
   bool check_SWR_;
   double degrade_;
   double txDelay_;
@@ -1924,6 +1942,108 @@ void Configuration::transceiver_offline ()
 {
   LOG_TRACE (m_->cached_rig_state_);
   m_->close_rig ();
+}
+
+// IC8TEM-Claude (16/12, voce 413): regole comuni allo spegnimento alla chiusura e a quello a mano (menu Strumenti)
+int Configuration::impl::power_off_decision (bool wanted, bool tx_busy, bool shared) const
+{
+  return static_cast<int> (nbm::rigpower::offDecision (
+    wanted,
+    rig_active_ && cached_rig_state_.online (),
+    tx_busy || cached_rig_state_.ptt () || cached_rig_state_.tune (),
+    shared,
+    power_off_capable (saved_rig_params_.rig_name)));
+}
+
+QString Configuration::impl::power_off_reason (int decision)
+{
+  using nbm::rigpower::OffDecision;
+  switch (static_cast<OffDecision> (decision))
+    {
+    case OffDecision::PowerOff: return {};
+    case OffDecision::NotWanted: return tr ("Switching off the radio at closing is not enabled.");
+    case OffDecision::NotConnected: return tr ("The CAT is not connected.");
+    case OffDecision::Transmitting: return tr ("NBMODES is transmitting or TX is enabled: stop the TX first.");
+    case OffDecision::Shared: return tr ("NBMODES shares the radio with other programs (Rigctl or TCI server).");
+    case OffDecision::Engine: return tr ("This radio or CAT connection cannot be switched off from NBMODES.");
+    }
+  return {};
+}
+
+// power_off e subito stop, accodati al thread della radio (la radio spegne nello stop, dopo il ritorno in RX)
+void Configuration::impl::power_off_and_close (bool wait)
+{
+  Q_EMIT power_off_transceiver ();
+  close_rig ();
+  if (wait && transceiver_thread_ && transceiver_thread_->isRunning ())
+    {
+      auto const done = std::make_shared<QSemaphore> (0);
+      auto * marker = new QObject;
+      marker->moveToThread (transceiver_thread_);
+      // se i 5 s scadono, il marcatore si cancella comunque alla fine del thread
+      QObject::connect (transceiver_thread_, &QThread::finished, marker, &QObject::deleteLater);
+      QMetaObject::invokeMethod (marker, [done, marker] {done->release (); marker->deleteLater ();}, Qt::QueuedConnection);
+      if (!done->tryAcquire (1, 5000))
+        LOG_WARN ("voce 413: la radio non ha finito lo spegnimento entro 5 s, NBMODES si chiude lo stesso");
+    }
+}
+
+bool Configuration::transceiver_power_off_and_offline (bool tx_busy, bool shared)
+{
+  LOG_TRACE (m_->cached_rig_state_);
+  auto const decision = m_->power_off_decision (m_->rig_power_off_, tx_busy, shared);
+  if (0 == decision)   // OffDecision::PowerOff
+    {
+      LOG_INFO ("voce 413: spegnimento della radio chiesto alla chiusura di NBMODES");
+      m_->power_off_and_close (true);
+      return true;
+    }
+  if (m_->rig_power_off_)
+    LOG_INFO ("voce 413: radio non spenta alla chiusura: " << impl::power_off_reason (decision).toStdString ());
+  m_->close_rig ();
+  return false;
+}
+
+QString Configuration::transceiver_power_off_now (bool tx_busy, bool shared)
+{
+  auto const decision = m_->power_off_decision (true, tx_busy, shared);
+  auto const reason = impl::power_off_reason (decision);
+  if (!reason.isEmpty ())
+    {
+      LOG_INFO ("voce 413: spegnimento a mano rifiutato: " << reason.toStdString ());
+      return reason;
+    }
+  LOG_INFO ("voce 413: spegnimento della radio chiesto a mano (Strumenti)");
+  m_->manual_off_ = true;   // prima di chiudere: nessuna riapertura nemmeno dentro i segnali di close_rig
+  m_->power_off_and_close (false);
+  return {};
+}
+
+void Configuration::transceiver_allow_reopen ()
+{
+  if (m_->manual_off_) LOG_INFO ("voce 413: il CAT puo' riaprirsi (radio accesa a mano dall'utente)");
+  m_->manual_off_ = false;
+}
+
+bool Configuration::rig_power_on_available () const
+{
+  return m_->power_on_capable (m_->rig_params_.rig_name);
+}
+
+bool Configuration::rig_power_off_available () const
+{
+  return m_->power_off_capable (m_->rig_params_.rig_name);
+}
+
+bool Configuration::transceiver_power_on_now ()
+{
+  if (!m_->power_on_capable (m_->rig_params_.rig_name)) return false;
+  LOG_INFO ("voce 413: accensione della radio chiesta a mano (Strumenti), il CAT si riapre");
+  m_->manual_off_ = false;
+  m_->power_on_now_ = true;
+  bool const ok = m_->open_rig (true);
+  m_->power_on_now_ = false;
+  return ok;
 }
 
 bool Configuration::transceiver_frequency (Frequency f, RigFrequencyChangePolicy::ChangeKind kind)
@@ -3195,6 +3315,21 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
       if (is_tci_ && checked) ui_->sound_output_channel_combo_box->setCurrentIndex (0);
     });
   connect (ui_->PWR_and_SWR_check_box, &QCheckBox::toggled, this, &Configuration::impl::stop_test_ptt);
+  // IC8TEM-Claude (16/12, voce 413): lo spegnimento si conferma quando si spunta la casella
+  connect (ui_->rig_power_off_check_box, &QCheckBox::toggled, this, [this] (bool checked) {
+      if (!checked) return;
+      if (MessageBox::Yes != MessageBox::query_message (this, tr ("Switch off the radio when NBMODES closes?"),
+            tr ("When you confirm the exit from NBMODES, it will switch off the radio via CAT.\n\n"
+                "Never during a transmission, after a CAT error or a crash, or while NBMODES shares the radio "
+                "(Rigctl or TCI server). Do not use it if other programs reach the radio through a virtual COM "
+                "port or a network bridge (ser2net). Some radios cannot be switched on again via CAT: check "
+                "yours before relying on it."),
+            {}, MessageBox::Yes | MessageBox::No, MessageBox::No))
+        {
+          QSignalBlocker const quiet {ui_->rig_power_off_check_box};
+          ui_->rig_power_off_check_box->setChecked (false);
+        }
+    });
 
   auto set_accessible_line_edit_names = [] (QList<QLineEdit *> const& line_edits,
                                             QString const& name_template) {
@@ -3424,6 +3559,8 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     ui_->revert_update_button,
     ui_->PWR_and_SWR_check_box,
     ui_->check_SWR_check_box,
+    ui_->rig_power_check_box,          // voce 413
+    ui_->rig_power_off_check_box,
   });
 
   register_settings_focus_page (ui_->audio_tab, {
@@ -4402,6 +4539,25 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     }
     // voce 233: casella di ricerca sopra le schede (indice fatto alla prima lettera scritta)
     settings_search_ = nbm::installSettingsSearch (ui_->configuration_tabs);
+    // IC8TEM-Claude (16/12, voce 413): solo prove a vista (--test-mode e NBM_TEST_GUI): NBM_SETTINGS_FOCUS=<nome del
+    // controllo> lo porta in vista quando la sua scheda e' aperta, per fotografare caselle in fondo a una pagina lunga
+    if (QStandardPaths::isTestModeEnabled () && qEnvironmentVariableIsSet ("NBM_TEST_GUI")
+        && qEnvironmentVariableIsSet ("NBM_SETTINGS_FOCUS"))
+      {
+        auto * focus_timer = new QTimer {this};
+        focus_timer->setInterval (500);
+        connect (focus_timer, &QTimer::timeout, this, [this] {
+            auto * target = findChild<QWidget *> (qEnvironmentVariable ("NBM_SETTINGS_FOCUS"));
+            if (!target || !target->isVisible ()) return;
+            for (auto * p = target->parentWidget (); p; p = p->parentWidget ())
+              if (auto * area = qobject_cast<QScrollArea *> (p))
+                {
+                  area->ensureWidgetVisible (target, 20, 120);
+                  break;
+                }
+          });
+        focus_timer->start ();
+      }
     for (QWidget * w : {static_cast<QWidget *> (ui_->highlighting_list_view), static_cast<QWidget *> (ui_->highlighting_actions_tool_button),
                         static_cast<QWidget *> (ui_->move_highlighting_up_push_button), static_cast<QWidget *> (ui_->move_highlighting_down_push_button),
                         static_cast<QWidget *> (ui_->color_presets_tool_button), static_cast<QWidget *> (ui_->reset_highlighting_tool_button),
@@ -4610,6 +4766,11 @@ void Configuration::impl::initialize_models ()
   ui_->tci_tx_audio_check_box->setChecked (tci_tx_audio_);
   ui_->PTT_method_button_group->button (rig_params_.ptt_type)->setChecked (true);
   ui_->PWR_and_SWR_check_box->setChecked (PWR_and_SWR_);
+  {
+    QSignalBlocker const quiet {ui_->rig_power_off_check_box};   // niente conferma per il valore salvato
+    ui_->rig_power_check_box->setChecked (rig_power_on_);
+    ui_->rig_power_off_check_box->setChecked (rig_power_off_);
+  }
   ui_->check_SWR_check_box->setChecked (check_SWR_);
   update_PWR_and_SWR_control_availability ();
   ui_->save_path_display_label->setText (save_directory_.absolutePath ());
@@ -5014,6 +5175,8 @@ void Configuration::impl::read_settings ()
   ui_->highlight_orange_callsigns->setText(highlight_orange_callsigns_);
   ui_->highlight_blue_callsigns->setText(highlight_blue_callsigns_);
   PWR_and_SWR_ = settings_->value ("PWRandSWR", false).toBool ();
+  rig_power_on_ = settings_->value ("RigPower", false).toBool ();        // voce 413, chiavi di JTDX
+  rig_power_off_ = settings_->value ("RigPower_off", false).toBool ();
   check_SWR_ = settings_->value ("CheckSWR", false).toBool ();
 
   OTPinterval_ = settings_->value ("OTPinterval", 1).toUInt ();
@@ -5518,6 +5681,8 @@ void Configuration::impl::write_settings ()
   settings_->setValue ("HighlightOrangeCallsigns", highlight_orange_callsigns_);
   settings_->setValue ("HighlightBlueCallsigns", highlight_blue_callsigns_);
   settings_->setValue ("PWRandSWR", PWR_and_SWR_);
+  settings_->setValue ("RigPower", rig_power_on_);                       // voce 413
+  settings_->setValue ("RigPower_off", rig_power_off_);
   settings_->setValue ("CheckSWR", check_SWR_);
 
   settings_->setValue ("Font", font_.toString ());
@@ -5833,6 +5998,7 @@ void Configuration::impl::set_rig_invariants ()
   stop_test_ptt ();
 
   normalize_rig_selections ();
+  update_rig_power_availability ();   // voce 413
   auto const& rig = ui_->rig_combo_box->currentText ();
   auto const& ptt_port = ui_->PTT_port_combo_box->currentText ();
   auto ptt_method = static_cast<TransceiverFactory::PTTMethod> (ui_->PTT_method_button_group->checkedId ());
@@ -6604,6 +6770,7 @@ void Configuration::impl::accept ()
     {
       return;			// not accepting
     }
+  manual_off_ = false;   // voce 413: OK nelle Impostazioni riapre il CAT anche dopo lo spegnimento a mano
 
   // extract all rig related configuration parameters into temporary
   // structure for checking if the rig needs re-opening without
@@ -6778,6 +6945,8 @@ void Configuration::impl::accept ()
   highlight_orange_callsigns_= ui_-> highlight_orange_callsigns->text ().toUpper ();
   highlight_blue_callsigns_= ui_-> highlight_blue_callsigns->text ().toUpper ();
   PWR_and_SWR_ = ui_->PWR_and_SWR_check_box->isChecked ();
+  rig_power_on_ = ui_->rig_power_check_box->isChecked ();                // voce 413
+  rig_power_off_ = ui_->rig_power_off_check_box->isChecked ();
   check_SWR_ = ui_->check_SWR_check_box->isChecked ();
 
   read_voice_directory ();
@@ -7827,6 +7996,32 @@ void Configuration::impl::on_PWR_and_SWR_check_box_toggled (bool)
 void Configuration::impl::update_PWR_and_SWR_control_availability ()
 {
   ui_->check_SWR_check_box->setEnabled (ui_->PWR_and_SWR_check_box->isChecked ());
+}
+
+// IC8TEM-Claude (16/12, voce 413): accendere e spegnere via CAT solo con i motori che lo fanno da NBMODES
+// (regole in Transceiver/NbmRigPower.hpp): accensione Hamlib e CAT nativo su seriale/USB e TCI, spegnimento
+// senza TCI.
+bool Configuration::impl::power_on_capable (QString const& rig) const
+{
+  if (!transceiver_factory_.supported_transceivers ().contains (rig)) return false;
+  return nbm::rigpower::canPowerOn (transceiver_factory_.CAT_port_type (rig),
+                                    TransceiverFactory::basic_transceiver_name_ == rig)
+    && transceiver_factory_.can_switch_power (rig, true);
+}
+
+bool Configuration::impl::power_off_capable (QString const& rig) const
+{
+  if (!transceiver_factory_.supported_transceivers ().contains (rig)) return false;
+  return nbm::rigpower::canPowerOff (transceiver_factory_.CAT_port_type (rig),
+                                     TransceiverFactory::basic_transceiver_name_ == rig)
+    && transceiver_factory_.can_switch_power (rig, false);
+}
+
+void Configuration::impl::update_rig_power_availability ()
+{
+  auto const rig = ui_->rig_combo_box->currentText ();
+  ui_->rig_power_check_box->setEnabled (power_on_capable (rig));
+  ui_->rig_power_off_check_box->setEnabled (power_off_capable (rig));
 }
 
 void Configuration::impl::on_CAT_poll_interval_spin_box_valueChanged (int /* value */)
@@ -9287,6 +9482,7 @@ void Configuration::impl::on_pb_test_alerts_clicked (bool)
 
 bool Configuration::impl::have_rig ()
 {
+  if (manual_off_) return false;   // voce 413: radio spenta a mano, il CAT resta chiuso
   if (cat_auto_detect_running_) return false;   // la ricerca automatica del CAT sta usando la porta
   if (!open_rig ())
     {
@@ -9380,7 +9576,20 @@ bool Configuration::impl::open_rig (bool force)
           auto const receive_context = cached_rig_state_.receive_context ();
 
           // create a new Transceiver object
-          auto rig = transceiver_factory_.create (rig_data, transceiver_thread_);
+          // IC8TEM-Claude (16/12, voce 413): «Accendi la radio all'avvio» solo alla prima apertura del CAT della
+          // sessione (non a ogni riavvio: chi l'ha spenta a mano la ritrova spenta). Il bit va solo alla radio,
+          // non in saved_rig_params_, cosi' non fa sembrare cambiate le impostazioni al prossimo OK.
+          auto create_data = rig_data;
+          if (!power_on_done_ || power_on_now_)
+            {
+              power_on_done_ = true;
+              if ((rig_power_on_ || power_on_now_) && power_on_capable (rig_data.rig_name))
+                {
+                  create_data.poll_interval |= rig__power;
+                  LOG_INFO ("voce 413: accensione della radio chiesta all'apertura del CAT (" << rig_data.rig_name.toStdString () << ")");
+                }
+            }
+          auto rig = transceiver_factory_.create (create_data, transceiver_thread_);
           cached_rig_state_ = Transceiver::TransceiverState {};
           cached_rig_state_.txvolume (txvolume);
           cached_rig_state_.receive_policy (receive_policy);
@@ -9501,6 +9710,7 @@ bool Configuration::impl::open_rig (bool force)
           // setup thread safe startup and close down semantics
           rig_connections_ << connect (this, &Configuration::impl::start_transceiver, rig.get (), &Transceiver::start);
           rig_connections_ << connect (this, &Configuration::impl::stop_transceiver, rig.get (), &Transceiver::stop);
+          rig_connections_ << connect (this, &Configuration::impl::power_off_transceiver, rig.get (), &Transceiver::power_off);
 
           auto p = rig.release ();	// take ownership
 
