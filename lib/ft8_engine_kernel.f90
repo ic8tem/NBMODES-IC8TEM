@@ -730,12 +730,16 @@ contains
 !  - Gira per ultimo nella finale, dopo NB2, la riparazione degli impulsi e la prova SuperFox: non toglie loro
 !    tempo (revisione 2.2).
 !  - Modo (NBM_B8ADD, oppure <temp_dir>/nbm_b8add.cfg, che prevale):
-!      0 spento;
+!      0 spento: e' il modo di serie (misure del 16/12 qui sotto);
 !      1 anche in aria: ritarda la fine della finale (fino a 16 s dall'inizio del periodo), quindi la scelta della
 !        Multi Answer/W2 e la fase tardiva (revisione 2.5); solo per chi lo vuole provare;
-!      2 di serie: solo da disco (file aperti, riprove da disco, prove). In aria la decodifica finale finisce dove
+!      2 solo da disco (file aperti, riprove da disco, prove). In aria la decodifica finale finisce dove
 !        finiva: il decoder della beta8 sullo stesso audio c'e' gia', fuori dalla finale, nella fase tardiva della
 !        GUI (widgets/mainwindow_late.cpp, accesa di serie).
+!    Misure del 16/12 (voce 439), da disco, rc9 spento: C 415 -> 452/667 vere, DN 286 -> 343/488, nessuna falsa
+!    in piu' sui sintetici; ma su r15 (15 file veri del 15/12) +273 righe con almeno 10 false sicure (AP con il
+!    mio call come «IC8TEM 4G1CYL R AL43» a2, «IW1FWJ F1PBZ R+47» a7, «I52ELD/P M37JSF CO83») e CPU +45%.
+!    Regola della voce 439: di serie nessuna falsa in piu' della 1.10.0, quindi di serie spento; resta per le prove.
 !    NBM_B8ADD_SRC (prove): 0 solo audio originale, 1 solo residuo, 2 residuo e poi originale (di serie).
 !  - Riprova dell'operatore in aria: niente b8 (revisione 2.4).
 !  - In aria (modo 1) ogni giro parte solo se la sua durata media ci sta prima di 16 s; la stima scende del 20% a
@@ -768,7 +772,7 @@ contains
     character(len=77) :: c77
 
     if(nmode.lt.0) then
-       nmode=2
+       nmode=0
        call get_environment_variable('NBM_B8ADD',ev,status=st)
        if(st.eq.0) then
           read(ev,*,iostat=ios) mcfg

@@ -43,7 +43,11 @@ module ft8var_rc9
   real, parameter :: widlim(8)=(/0.30,0.34,0.39,0.44,0.52,0.61,0.72,0.83/)
   integer, parameter :: notchhw(9)=(/4,6,10,14,20,25,30,33,39/)
 
-  integer, parameter :: RC9_DEFAULT=7
+! IC8TEM-Claude (16/12, voce 439): di serie spento. Misure da disco su C, DN, N (sintetici) e r15 (15 file veri):
+! con 7 (tutto) C 415 -> 419, DN 286 -> 285 con la falsa «CQ RP7LJR NP02», r15 +150/-79 righe rispetto alla
+! 1.10.0; con 1 (solo portanti) DN 285 e la stessa falsa. La regola della voce 439 vuole di serie nessuna
+! vera persa e nessuna falsa in piu': resta per le prove con NBM_RC9.
+  integer, parameter :: RC9_DEFAULT=0
   ! interruttore generale: .false. riporta ft8var al comportamento di prima
   logical, save :: rc9_enabled=RC9_DEFAULT.ne.0
 ! IC8TEM-Claude (16/12, voce 439): NBM_RC9 e' una maschera delle parti, per le prove: 1 portanti (segmento
