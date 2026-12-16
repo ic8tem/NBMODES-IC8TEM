@@ -468,6 +468,22 @@ public:
 
   // Close down connection to rig.
   void transceiver_offline ();
+  // IC8TEM-Claude (16/12, voce 413, IZ0BTV): come transceiver_offline, ma alla chiusura normale di NBMODES,
+  // con «Spegni la radio alla chiusura» spuntata, prima spegne la radio via CAT. Mai se tx_busy (TX, Tune o
+  // TX abilitata), se shared (NBMODES fa da server Rigctl/TCI per altri programmi), con la radio scollegata
+  // o con un motore che non lo fa da NBMODES. Aspetta al massimo 5 s che il motore abbia finito.
+  // Rende true se lo spegnimento e' stato chiesto alla radio.
+  bool transceiver_power_off_and_offline (bool tx_busy, bool shared);
+  // Voce 413, comandi a mano (Strumenti › Accensione della radio), anche senza le caselle spuntate.
+  // transceiver_power_off_now: stesse regole della chiusura; rende il motivo se rifiuta (vuoto = spenta e
+  // CAT chiuso). transceiver_power_on_now: riapre il CAT chiedendo l'accensione (Hamlib, CAT nativo
+  // Kenwood/Yaesu, TCI). *_available: il motore delle Impostazioni accettate sa farlo.
+  QString transceiver_power_off_now (bool tx_busy, bool shared);
+  bool transceiver_power_on_now ();
+  // dopo lo spegnimento a mano il CAT non si riapre da solo; questo lo permette di nuovo (pulsante della frequenza)
+  void transceiver_allow_reopen ();
+  bool rig_power_on_available () const;
+  bool rig_power_off_available () const;
 
   void set_CTY_DAT_version(QString const& version);
   void read_CALL3_version ();

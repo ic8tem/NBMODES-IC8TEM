@@ -2181,6 +2181,8 @@ private:
   void nbmStationReferenceAtClose ();        // prima chiusura regolare: impronta di riferimento (mai password)
   // IC8TEM-Claude (10/12, voce 212): blocco della TX fra istanze (widgets/mainwindow_txlock.cpp)
   void nbmTxLockSetup ();
+  void nbmRigPowerSetup ();   // IC8TEM-Claude (16/12, voce 413): Strumenti › Accensione della radio
+  bool nbmRadioSharedWithOthers () const;   // voce 413: server Rigctl o TCI di NBMODES acceso
   bool nbmTxLockOk ();                       // false = TX impedita da un'altra istanza del gruppo (registro + avviso)
   void nbmTxLockTick ();                     // battito durante la TX, rilascio dopo
   void nbmTxLockShutdown ();
@@ -2347,6 +2349,7 @@ private:
   bool nbmTryShortPeriodDecode ();
   qint64 nbmDecodeClockMs () const;
   bool    m_nbmExitConfirmed=false;  // NBMODES-IC8TEM: chiusura gia' confermata (o chiesta via UDP)
+  bool    m_nbmUserExit=false;       // IC8TEM-Claude (16/12, voce 413): uscita confermata dall'utente nel popup (non crash, aggiornamento, cambio configurazione, UDP)
   bool    m_txFirst;
   bool    m_tx1_enabled_preference {true};
   int     m_nbmFirstTxForce {0};   // IC8TEM-Claude (5/12, Tx1 dal clic destro): 0 = nessuna, 1 = Tx1, 2 = Tx2, solo per una scelta manuale

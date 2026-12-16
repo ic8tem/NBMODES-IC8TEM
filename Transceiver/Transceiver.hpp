@@ -299,6 +299,10 @@ public:
   Q_SLOT virtual void query_rf_power () { Q_EMIT rf_power_level (false, 0); }
   Q_SLOT virtual void set_rf_power (int /* percent */) { Q_EMIT rf_power_level (false, 0); }
   Q_SIGNAL void rf_power_level (bool available, int percent) const;
+  // IC8TEM-Claude (16/12, voce 413, IZ0BTV): spegne la radio via CAT. Lo chiede solo Configuration alla
+  // chiusura normale di NBMODES, subito prima di stop (mai per un riavvio del CAT o un errore). Ogni motore
+  // controlla da se' di essere collegato e fuori dalla TX; di serie non fa nulla (motore senza comando).
+  Q_SLOT virtual void power_off () {}
 
   // rig audio data transfer  w3sz tci
   Q_SIGNAL void tci_mod_active (bool);

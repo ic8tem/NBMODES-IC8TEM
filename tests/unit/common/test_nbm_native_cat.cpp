@@ -31,6 +31,9 @@ namespace
     bool stuck {false};        // la radio ignora il ritorno in ricezione
     bool open {false};
     QByteArray noise;          // notizie spontanee mandate prima di ogni risposta
+    bool off {false};          // voce 413: radio spenta (risponde solo a PS1;)
+    int bootSilentIds {0};     // voce 413: ID; senza risposta subito dopo l'accensione
+    int writes {0};            // voce 413: tutto quello che arriva alla porta
   };
 
   class FakePort : public NbmNativeCatTransceiver::Port
@@ -46,6 +49,7 @@ namespace
     void clear () override {inbox_.clear ();}
     void write (QByteArray const& data) override
     {
+      ++s_->writes;
       if (s_->silent) return;
       if (!s_->noise.isEmpty ()) inbox_ += s_->noise;
       handle (data);
@@ -75,6 +79,7 @@ namespace
     void handle (QByteArray const& f) override
     {
       s_->frames << f;
+      if (s_->off) return;                                     // voce 413: spenta, nessuna risposta
       if (echo_) inbox_ += f;
       if (f.size () < 6 || !f.startsWith ("\xFE\xFE") || quint8 (f.at (f.size () - 1)) != 0xFD) return;
       int const to = quint8 (f.at (2));
@@ -96,6 +101,9 @@ namespace
           }
         case 0x04: reply (QByteArray::fromHex ("04") + QByteArray {1, char (s_->mode)} + QByteArray::fromHex ("01")); return;
         case 0x06: s_->mode = quint8 (body.at (1)); ok (); return;
+        case 0x18:                                             // voce 413: 18 00 spegne
+          if (body.size () == 2 && 0 == body.at (1)) {ok (); s_->off = true; return;}
+          ok (false); return;
         case 0x1A:
           if (body.size () == 2 && 0x06 == quint8 (body.at (1)))
             {reply (QByteArray::fromHex ("1A06") + QByteArray {1, char (s_->data ? 1 : 0)} + QByteArray::fromHex ("01")); return;}
@@ -130,6 +138,10 @@ namespace
       for (auto const& c : QString::fromLatin1 (data).split (';', Qt::SkipEmptyParts))
         {
           s_->commands << c;
+          if (c == "PS1") {s_->off = false; continue;}               // voce 413
+          if (s_->off) continue;                                     // spenta: nessuna risposta
+          if (c == "PS0") {s_->off = true; continue;}
+          if (c == "ID" && s_->bootSilentIds > 0) {--s_->bootSilentIds; continue;}
           if (c == "AI0") continue;
           if (c == "ID") {out ("ID" + id_ + ";"); continue;}
           if (c == "FA") {out (QStringLiteral ("FA%1;").arg (s_->freq, digits_, 10, QChar {'0'})); continue;}
@@ -562,6 +574,117 @@ private slots:
     QVERIFY (s->rts);
     QVERIFY (!s->dtr);
     rig.stop ();
+  }
+
+  //
+  // IC8TEM-Claude (16/12, voce 413, IZ0BTV): accendere all'avvio e spegnere alla chiusura (radio finte)
+  //
+  void powerOnAtStartWakesAKenwood ()
+  {
+    Transceiver::logger_type logger;
+    auto s = state ('2');
+    s->off = true;
+    s->bootSilentIds = 3;                        // tre ID; senza risposta: identify si ritenta dopo l'accensione
+    auto p = params (NbmNativeCatTransceiver::kenwood_name, TransceiverFactory::PTT_method_CAT);
+    p.poll_interval |= rig__power;
+    NbmNativeCatTransceiver rig {&logger, nc::Family::Kenwood,
+        [s] () {return std::unique_ptr<NbmNativeCatTransceiver::Port> {new FakeAscii {s, "023", false, 11}};},
+        nullptr, p};
+    QSignalSpy failures {&rig, &Transceiver::failure};
+    rig.start (1);
+    QCOMPARE (failures.count (), 0);
+    QVERIFY (!s->off);
+    QCOMPARE (s->commands.value (0), QString {"PS1"});
+    QCOMPARE (s->commands.value (1), QString {"PS1"});
+    QCOMPARE (s->txCommands, 0);
+    rig.stop ();
+    QVERIFY (!s->off);                           // lo stop non spegne mai
+    QVERIFY (!s->commands.contains ("PS0"));
+  }
+
+  void noPowerOnWhenNotAsked ()
+  {
+    Transceiver::logger_type logger;
+    auto s = state ('C');
+    s->off = true;
+    auto p = params (NbmNativeCatTransceiver::yaesu_name, TransceiverFactory::PTT_method_CAT);
+    NbmNativeCatTransceiver rig {&logger, nc::Family::Yaesu,
+        [s] () {return std::unique_ptr<NbmNativeCatTransceiver::Port> {new FakeAscii {s, "0570", true, 9}};},
+        nullptr, p};
+    QSignalSpy failures {&rig, &Transceiver::failure};
+    rig.start (1);
+    QCOMPARE (failures.count (), 1);             // radio spenta: il CAT non si collega
+    QVERIFY (s->off);
+    QVERIFY (!s->commands.contains ("PS1"));
+    auto const writes = s->writes;
+    rig.power_off ();                            // CAT non collegato (anche: porta tenuta da un'altra istanza)
+    QCOMPARE (s->writes, writes);
+  }
+
+  void powerOffWhenAskedAndReceiving ()
+  {
+    Transceiver::logger_type logger;
+    auto s = state ('C');
+    auto p = params (NbmNativeCatTransceiver::yaesu_name, TransceiverFactory::PTT_method_CAT);
+    NbmNativeCatTransceiver rig {&logger, nc::Family::Yaesu,
+        [s] () {return std::unique_ptr<NbmNativeCatTransceiver::Port> {new FakeAscii {s, "0570", true, 9}};},
+        nullptr, p};
+    rig.start (1);
+    QVERIFY (s->open);
+    rig.power_off ();
+    QVERIFY (!s->off);                           // power_off arma soltanto
+    QElapsedTimer t;
+    t.start ();
+    rig.stop ();                                 // la chiusura: prima il ritorno in ricezione, poi PS0;
+    QVERIFY (s->off);
+    QCOMPARE (s->commands.last (), QString {"PS0"});
+    QCOMPARE (s->txCommands, 0);
+    QVERIFY (t.elapsed () < 3000);               // niente attese su una radio gia' spenta
+  }
+
+  void powerOffNeverDuringTransmit ()
+  {
+    Transceiver::logger_type logger;
+    auto s = state ('2');
+    auto p = params (NbmNativeCatTransceiver::kenwood_name, TransceiverFactory::PTT_method_CAT);
+    NbmNativeCatTransceiver rig {&logger, nc::Family::Kenwood,
+        [s] () {return std::unique_ptr<NbmNativeCatTransceiver::Port> {new FakeAscii {s, "023", false, 11}};},
+        nullptr, p};
+    rig.start (1);
+    Transceiver::TransceiverState st;
+    st.online (true);
+    st.frequency (14074000);
+    st.ptt (true);
+    rig.set (st, 2);
+    QVERIFY (s->ptt);
+    rig.power_off ();
+    rig.stop ();
+    QVERIFY (!s->off);
+    QVERIFY (!s->commands.contains ("PS0"));
+    QVERIFY (!s->ptt);
+  }
+
+  void icomPowerOffAndNoNativePowerOn ()
+  {
+    Transceiver::logger_type logger;
+    auto s = state (0x01);
+    auto p = params (NbmNativeCatTransceiver::icom_name, TransceiverFactory::PTT_method_CAT);
+    p.poll_interval |= rig__power;               // Icom nativo: l'accensione non c'e' (serve l'indirizzo)
+    NbmNativeCatTransceiver rig {&logger, nc::Family::IcomCiv,
+        [s] () {return std::unique_ptr<NbmNativeCatTransceiver::Port> {new FakeIcom {s, 0x94, true, true}};},
+        nullptr, p};
+    QSignalSpy failures {&rig, &Transceiver::failure};
+    rig.start (1);
+    QCOMPARE (failures.count (), 0);
+    for (auto const& f : s->frames) QVERIFY (!f.contains (QByteArray::fromHex ("1801FD")));
+    rig.power_off ();
+    QElapsedTimer t;
+    t.start ();
+    rig.stop ();
+    QVERIFY (s->off);
+    QCOMPARE (s->frames.last (), QByteArray::fromHex ("FEFE94E01800FD"));
+    QCOMPARE (s->txCommands, 0);
+    QVERIFY (t.elapsed () < 3000);
   }
 
   void pttLineClassification ()
