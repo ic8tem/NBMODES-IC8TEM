@@ -345,6 +345,7 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_houndauto.cpp
   widgets/mainwindow_superfox.cpp
   widgets/mainwindow_dxped.cpp   # IC8TEM-Claude (16/12, voce 402)
+  widgets/mainwindow_v448.cpp   # IC8TEM-Claude (16/12, voce 448, IU1MJS): QRG senza CAT
   widgets/mainwindow_late.cpp
   widgets/mainwindow_profili.cpp
   widgets/mainwindow_cqreturn.cpp

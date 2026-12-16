@@ -15431,6 +15431,10 @@ void MainWindow::handle_transceiver_update (Transceiver::TransceiverState const&
   updateRigMeters (s);
   nbmAlc (s);
   if (high_swr) showHighSWRWarning (s.swr ());
+  // IC8TEM-Claude (16/12, voce 448, IC8TEM: «ricorda sempre l'ultima qrg usata quando ti chiudi», IU1MJS): senza
+  // CAT (radio None) si riparte dall'ultima QRG salvata, non dalla 145 MHz della radio finta. Prima di
+  // resumeModeRetune: il cambio di modo dell'avvio, rinviato fin qui, portava la 145 sulla 144,174 (FT8 in 2 m)
+  if (!old_state.online () && s.online ()) nbmQrgNoCatStart ();
   resumeModeRetune ();
 }
 

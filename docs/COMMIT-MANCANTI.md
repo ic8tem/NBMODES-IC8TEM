@@ -36,6 +36,14 @@ IC8TEM: «quando hai finito questa unione, devi rileggere tutto quello che ti ho
 - **Documento tecnico sulla decodifica** (14/12): «apri nuova sessione per discussione di un documento tecnico che spieghi come sia effettuata la decodifica nei vari modi (ft8 ft4 q65 msk144 fsk441 etc)»: sessione `doc-decodifica-modi` aperta, nessun commit ancora. Decisione: «JTTY COME FST4 E QRA64 NON MI INTERESSANO DA AGGIUNGERE AL PROGRAMMA, COSì COME JS8CALL».
 - **439**: i rami del cloud toccano solo FT8, nessun file FT4.
 
+## Voce 448 (16/12, IU1MJS): senza CAT si riparte dall'ultima QRG usata — FATTA il 16/12
+
+IC8TEM: «se non viene individuata la radio come CAT, quindi sia al primo avvio, sia per il futuro, ricorda sempre l'ultima qrg usata quando ti chiudi. poi va nei ringraziamenti». Proposta di Maurizio, IU1MJS.
+- Fatto (ramo `claude/v448-qrg-senza-cat-735695` da rel1100 6be4c607a): alla chiusura `NBM/QrgNoCat/Freq|Mode|Band`; con la radio «None» al primo collegamento si riparte da lì (prima andava a 144,174: radio finta a 145 MHz + cambio di modo rinviato); primo avvio dopo l'aggiornamento da `Common/DialFreq`; con il CAT nulla cambia. Regola in `widgets/NbmQrgNoCat.hpp` (`test_nbm_qrg_no_cat`), collegamento in `widgets/mainwindow_v448.cpp`. IU1MJS nei ringraziamenti.
+- Da provare: con una radio in CAT (deve restare tutto come prima) e da IU1MJS con la sua configurazione senza CAT.
+- Provato in modalità di prova (radio None): 14,080 dal vecchio DialFreq, 7,076 dalla chiave nuova, modo cambiato → 14,074, CAT su COM inesistente → resta la salvata. `test_nbm_qrg_no_cat` 18/18.
+- Non toccato: con OK nelle Impostazioni e la radio «None» la radio finta si riapre a 145 MHz e il programma la segue come prima; la ripresa della 448 vale solo al primo collegamento dopo l'avvio. Da guardare se IU1MJS lo segnala.
+
 ## Voce 447 (16/12): giro di ottimizzazione CPU, GPU e RAM dopo le voci del 15-16/12
 
 IC8TEM (notte 15-16/12): «quando tutte le sessioni figlie hanno consegnato compilazioni, apri una nuova sessione per l'ottimizzazione delle risorse cpu-gpu-ram. occhio che non voglio erodere le decodifiche». Sessione «Studio: altre ottimizzazioni di CPU e RAM».

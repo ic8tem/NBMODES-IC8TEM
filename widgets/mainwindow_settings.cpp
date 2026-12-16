@@ -308,6 +308,7 @@ void MainWindow::writeSettings()
   m_settings->setValue ("HideAN", ui->actionHideAN->isChecked() );
   m_settings->setValue ("HighlightWhitelistEntries", ui->actionHighlight_Whitelist_entries->isChecked() );
   m_settings->endGroup();
+  nbmQrgNoCatSave ();   // IC8TEM-Claude (16/12, voce 448, IU1MJS): ultima QRG usata, per ripartire senza CAT
 }
 
 void MainWindow::readSettings()

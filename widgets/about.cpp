@@ -154,13 +154,14 @@ CAboutDlg::CAboutDlg(QWidget *parent) :
     // dai messaggi di IC8TEM e dai documenti, con verifica (esclusi autori, nominativi di esempio e stazioni sentite in aria)
     // IC8TEM-Claude (voce 417, 14-15/12): IK0CHU, IK3BNO, IK5AEQ, IZ0BTV, IK3JLT; elenco con ruoli e voci in docs/COLLABORATORI.md
     // IC8TEM-Claude (16/12, IC8TEM: «aggiorna l'elenco dei ringraziamenti»): IZ7AUH (voce 431), IT9RWB (voce 437)
+    // IC8TEM-Claude (16/12, voce 448, IC8TEM: «poi va nei ringraziamenti»): Maurizio, IU1MJS (QRG senza CAT)
     + "<b>" + QCoreApplication::translate ("CAboutDlg", "Thanks to the beta testers") + "</b>" + br
     + QCoreApplication::translate ("CAboutDlg", "Special thanks to:") + " "
     + "Pierluigi, IK0NHT &mdash; Giuseppe, IK7FPV &mdash; IW2DNI &mdash; Fabio, IZ7NLJ" + br
     + QCoreApplication::translate ("CAboutDlg", "Testers:") + " "
     + "Davide, IU2SLB &middot; DK5EW &middot; IW1DQS &middot; IU1TKT &middot; Ivan, IZ0JNY &middot; IU6PPX &middot; IT9FTP &middot; "
       "IZ8DSX &middot; Simona, IU5HIU &middot; IQ6TC &middot; IC8FAX &middot; IU8RYQ &middot; IU1DOF &middot; IK0CHU &middot; "
-      "IK3BNO &middot; IK5AEQ &middot; IZ0BTV &middot; IK3JLT &middot; IZ7AUH &middot; IT9RWB" + br
+      "IK3BNO &middot; IK5AEQ &middot; IZ0BTV &middot; IK3JLT &middot; IZ7AUH &middot; IT9RWB &middot; Maurizio, IU1MJS" + br
     // IC8TEM-Claude (16/12, voce 443): PA1HD, idee del suo WSJT-X per il QO-100 (rifatte da capo, nessuna riga copiata)
     + QCoreApplication::translate ("CAboutDlg", "Ideas for QO-100 (RX frequency in the log, TX frequency in the Log QSO window):") + " PA1HD" + br
     + QCoreApplication::translate ("CAboutDlg", "and to all the radio amateurs who try the test versions and send their logs.") + br + br
