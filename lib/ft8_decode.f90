@@ -42,6 +42,10 @@ module ft8_decode
      logical :: extra_stopped=.false.
      logical :: extra_mode=.false.       ! b8 in aggiunta: decodifica finale senza le anticipate di b8
      integer :: nall_extra=0             ! righe trovate da b8 nell'ultima decodifica (allmessages)
+     ! IC8TEM-Claude (16/12, voce 439, revisione 2.1/2.6): periodo (hhmmss) delle righe nella tabella a7 corrente
+     ! (k=1) per pari/dispari, e se nel giro in corso si fa il blocco a7 (solo nel primo giro di b8)
+     integer :: a7_nutc1(0:1)=-1
+     logical :: extra_a7=.true.
    contains
      procedure :: initialize => initialize_ft8_decoder
      procedure :: decode
@@ -49,7 +53,7 @@ module ft8_decode
      procedure :: decode_blanked
      procedure :: reset => reset_ft8_decoder
      procedure :: release_input => release_ft8_input
-     procedure :: extra_seed_a7
+     procedure :: extra_begin
   end type ft8_decoder
 
   private :: initialize_ft8_decoder
@@ -193,7 +197,9 @@ contains
 
 ! Added 41==nzhsym to force a reset if the same wav file is processed twice or
 ! more in a row, in which case nutc.eq.nutc0 and ndec(jseq,1) doesn't get reset
-    if(nzhsym==41 .or. (nutc.ne.nutc0)) then
+! IC8TEM-Claude (16/12, voce 439, revisione 2.6): in b8 in aggiunta la rotazione la fa extra_begin, una volta per
+! periodo e solo se la tabella e' del periodo di 30 s prima
+    if(.not.this%extra_mode .and. (nzhsym==41 .or. (nutc.ne.nutc0))) then
 ! New UTC.  Move previously saved 'a7' data from k=1 to k=0
        iz=ndec(jseq,1)
        dt0(1:iz,jseq,0)  = dt0(1:iz,jseq,1)
@@ -356,11 +362,15 @@ contains
               if(emedelay.ne.0) xdt=xdt+2.0
               ! IC8TEM-Claude (15/12, b8 in aggiunta): una riga gia' emessa dal multithread non si ripete, ma entra
               ! lo stesso nella tabella a7, che al periodo dopo serve a cercare il seguito del QSO.
+              ! IC8TEM-Claude (16/12, voce 439, revisione 2.7): le righe gia' note sono gia' nella tabella a7 (extra_begin
+              ! ci mette quelle del multithread, il giro 1 le sue): non si salvano due volte
               if(.not.extra_known(this,msg37)) then
                  call this%callback(sync,nsnr,xdt,f1,msg37,iaptype,qual,evidence)
                  call nbm_src_note(min(ipass,3))   ! IC8TEM-Claude (6/12): passata 1, 2 o 3 di WSJT-X beta8
+                 call ft8_a7_save(jseq,xdt,f1,msg37)  !Enter decode in table
+              else if(.not.this%extra_mode) then
+                 call ft8_a7_save(jseq,xdt,f1,msg37)  !Enter decode in table
               endif
-              call ft8_a7_save(jseq,xdt,f1,msg37)  !Enter decode in table
            endif
         endif
         call timestamp(tsec,tseq,ctime)
@@ -382,9 +392,17 @@ contains
 900 continue
 
    if(lft8apon .and. ncontest.ne.6 .and. ncontest.ne.7 .and. nzhsym.eq.50 .and. &
-        ndec(jseq,0).ge.1 .and. .not.this%extra_stopped) then
+        ndec(jseq,0).ge.1 .and. .not.this%extra_stopped .and.                        &
+        (.not.this%extra_mode .or. this%extra_a7)) then
       newdat=.true.
       do i=1,ndec(jseq,0)
+         ! IC8TEM-Claude (16/12, voce 439, revisione 2.3): anche qui il limite di tempo di b8 in aggiunta
+         if(this%extra_deadline.gt.0.d0) then
+            if(nbm_period_age().ge.this%extra_deadline) then
+               this%extra_stopped=.true.
+               exit
+            endif
+         endif
          if(f0(i,jseq,0).eq.-99.0) exit
          if(f0(i,jseq,0).eq.-98.0) cycle
          if(index(msg0(i,jseq,0),'<').ge.1) cycle      !### Temporary ###
@@ -411,9 +429,12 @@ contains
                iaptype=7
                qual=1.0
                if(index(msg37,trim(hiscall12)).gt.0) la8=.false.
-               if(.not.extra_known(this,msg37)) &
-                    call this%callback(sync,nsnr,xdt,f1,msg37,iaptype,qual,evidence)
-               call ft8_a7_save(jseq,xdt,f1,msg37)  !Enter decode in table
+               if(.not.extra_known(this,msg37)) then
+                  call this%callback(sync,nsnr,xdt,f1,msg37,iaptype,qual,evidence)
+                  call ft8_a7_save(jseq,xdt,f1,msg37)  !Enter decode in table
+               else if(.not.this%extra_mode) then
+                  call ft8_a7_save(jseq,xdt,f1,msg37)  !Enter decode in table
+               endif
             endif
          endif
       enddo
@@ -445,27 +466,45 @@ contains
    return
 end subroutine decode
 
-! IC8TEM-Claude (15/12, b8 in aggiunta): le righe del multithread che b8 non ha trovato da solo entrano nella
-! tabella a7 del periodo, come se le avesse decodificate b8: al periodo dopo a7 cerca anche il loro seguito.
-subroutine extra_seed_a7(this,msgs,freqs,dts,n)
-  use ft8_a7, only: jseq,ft8_a7_save
-  class(ft8_decoder), intent(in) :: this
-  integer, intent(in) :: n
+! IC8TEM-Claude (16/12, voce 439, revisione 2.1/2.6/2.7): da chiamare prima dei giri di b8 in aggiunta, con le righe
+! gia' emesse nel periodo (multithread, NB2). Ruota la tabella a7 una volta per periodo e solo se la tabella corrente
+! e' del periodo di 30 s prima (altrimenti, dopo periodi senza b8, a7 cercava il seguito di QSO di minuti prima); con
+! lo stesso periodo di nuovo (riprova da disco) la tabella corrente si rifa' da capo invece di accumulare doppioni.
+! Poi ci mette le righe gia' emesse: cosi' ft8_a7_save segna -98 le voci del periodo prima il cui seguito e' gia'
+! decodificato, e il blocco a7 non lo cerca di nuovo sul residuo (come in WSJT-X).
+subroutine extra_begin(this,nutc,msgs,freqs,dts,n)
+  use ft8_a7, only: jseq,ndec,dt0,f0,msg0,ft8_a7_save
+  class(ft8_decoder), intent(inout) :: this
+  integer, intent(in) :: nutc,n
   character(len=37), intent(in) :: msgs(n)
   real, intent(in) :: freqs(n),dts(n)
-  integer :: i,k
-  logical :: found
-  if(.not.allocated(this%allmessages)) return
+  integer :: i,j,iz,nprev,ns,nsprev
+  j=mod(nutc/5,2)
+  jseq=j
+  nprev=this%a7_nutc1(j)
+  if(nprev.ne.nutc) then
+     ns=3600*(nutc/10000)+60*mod(nutc/100,100)+mod(nutc,100)
+     nsprev=-1
+     if(nprev.ge.0) nsprev=3600*(nprev/10000)+60*mod(nprev/100,100)+mod(nprev,100)
+     if(nsprev.ge.0 .and. mod(ns-nsprev+86400,86400).eq.30) then
+        iz=ndec(j,1)
+        dt0(1:iz,j,0)=dt0(1:iz,j,1)
+        f0(1:iz,j,0)=f0(1:iz,j,1)
+        msg0(1:iz,j,0)=msg0(1:iz,j,1)
+        ndec(j,0)=iz
+     else
+        ndec(j,0)=0
+     endif
+  endif
+  ndec(j,1)=0
+  dt0(:,j,1)=0.
+  f0(:,j,1)=0.
+  this%a7_nutc1(j)=nutc
+  this%nutc0=nutc
   do i=1,n
-     found=.false.
-     do k=1,min(this%nall_extra,size(this%allmessages))
-        if(this%allmessages(k).eq.msgs(i)) then
-           found=.true.; exit
-        endif
-     enddo
-     if(.not.found) call ft8_a7_save(jseq,dts(i),freqs(i),msgs(i))
+     call ft8_a7_save(j,dts(i),freqs(i),msgs(i))
   enddo
-end subroutine extra_seed_a7
+end subroutine extra_begin
 
 ! IC8TEM-Claude (15/12, b8 in aggiunta): vero se msg e' gia' fra le righe emesse nel periodo da un altro motore.
 ! I nominativi tra parentesi angolari (<CALL> risolto, <...> no) contano come uguali.
