@@ -18829,7 +18829,11 @@ void MainWindow::applyRemoteConfiguration (quint32 frequency_tolerance
           ui->sbTR->interpretText ();
         }
     }
-  if (rx_df != quint32_max && ui->RxFreqSpinBox->isVisible ())
+  // IC8TEM-Claude (16/12, voce 445 (1.7), bozzetti approvati da IC8TEM: «Tutto»): nella vista compatta la casella sta
+  // nella scheda dei comandi nascosta dalla vista e isVisible () diceva no: l'Rx DF mandato da JTAlert via UDP era
+  // ignorato solo li'. Come F Tol qui sopra: conta se e' nascosta per il modo, non per la vista (voce 420). In FST4W
+  // ora si applica anche alla sua casella sbFST4W_RxFreq (prima ramo mai raggiunto: RxFreqSpinBox nascosta per il modo)
+  if (rx_df != quint32_max && (nbm::shown (ui->RxFreqSpinBox) || is_FST4W))
     {
       m_block_udp_status_updates = true;
       if (is_FST4W)
