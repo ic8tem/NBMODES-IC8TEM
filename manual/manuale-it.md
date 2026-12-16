@@ -3906,19 +3906,30 @@ una fonte sola.
 
 ### Come funziona
 
-- NBMODES controlla GitHub circa 90 secondi dopo l'avvio e poi ogni **30 minuti**. Se GitHub non risponde non mostra
-  finestre e riprova dopo **un'ora**.
-- La versione nuova si scarica in silenzio.
-- Si installa **solo a stazione ferma**: niente TX, **Abilita TX** spento, Accorda spento e nessuna finestra di dialogo
-  aperta, per almeno **2 minuti** di fila. Poi NBMODES si riavvia con la stessa radio e gli stessi parametri.
+- NBMODES controlla GitHub circa 90 secondi dopo l'avvio e poi **una volta al giorno**. Se GitHub non risponde non
+  mostra finestre e riprova dopo **un'ora**.
+- Guarda solo le **versioni ufficiali** pubblicate su GitHub, mai le versioni di prova.
+- La versione nuova si scarica da sola e si controlla con la sua impronta **SHA-256**: se non torna, il file si scarta.
+- Poi NBMODES chiede **«Installo ora?»**. La domanda non compare mai durante la trasmissione.
+  - **Installa ora**: l'aggiornamento parte appena la stazione è ferma (niente TX, **Abilita TX** e Accorda spenti,
+    nessuna finestra di dialogo aperta) per almeno **2 minuti** di fila. Poi NBMODES si riavvia con la stessa radio e
+    gli stessi parametri.
+  - **Più tardi**: NBMODES lo richiede al prossimo avvio, senza scaricarlo di nuovo.
 
 ### Le opzioni
 
-- **Aggiorna da solo e riavvia (solo quando non trasmetti e Abilita Tx è spento)**: accesa di serie.
-- **Versioni:** **Versioni di collaudo (bozze, serve il token)** oppure **Solo versioni pubbliche**. Le versioni di
-  collaudo (bozze) si vedono solo con un **Token GitHub:** personale, che resta nel portachiavi; senza token si ricevono
-  comunque le versioni pubbliche.
-- **Controlla ora** fa subito un controllo. In basso si leggono la versione installata e lo stato.
+- **Aggiorna da solo e riavvia**: accesa di serie; spenta, NBMODES non controlla più da solo.
+- **Controlla ora** fa subito un controllo; se avevi risposto «Più tardi», rifà la domanda. In basso si leggono la
+  versione installata e lo stato.
+- **Token GitHub** e **Versioni**, se li vedi ancora: non servono e non contano più. Nessun utente deve creare o
+  scrivere un token: NBMODES legge le release pubbliche senza autenticazione. Un token scritto in passato viene tolto
+  dal portachiavi al primo avvio di questa versione (riga `AGGIORNAMENTO` nel registro verboso); se ne avevi creato uno
+  su github.com, revocalo da lì (Settings › Developer settings).
+
+> **Dalla 1.9.0 o dalla 1.10.0.** Queste versioni non vedono il pacchetto di aggiornamento nuovo (`.nbmpkg2`): per
+> passare alla versione successiva scarica e installa **una volta a mano** l'installatore dalla pagina delle release
+> (64 bit o 32 bit, come quello che avevi). Dopo, gli aggiornamenti tornano automatici. Il cambio di nome protegge chi
+> ha la versione a 32 bit, che prima avrebbe preso il pacchetto a 64 bit e non sarebbe più partita.
 
 > **In aria.** Se fai un QSO lungo con Abilita TX acceso, l'aggiornamento aspetta: non interrompe mai una trasmissione.
 
