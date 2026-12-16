@@ -520,6 +520,29 @@ private slots:
     QVERIFY (display.document ()->firstBlock ().text ().contains ("15:10:15"));
   }
 
+  // IC8TEM-Claude (16/12, IC8TEM: «tutti i chiamanti verso la stazione che opera devono uscire sempre in rosso!»)
+  void callersToMeAreAlwaysRed ()
+  {
+    createConfiguration (false);
+    LogBook logbook {configuration_.get ()};
+    QSignalSpy loaded {&logbook, &LogBook::finished_loading};
+    QTRY_VERIFY (!loaded.isEmpty ());
+    nbm::workedStyle () = nbm::WorkedStyle {};
+    nbm::workedStyle ().n2Mode = 0;
+    nbm::workedStyle ().inverse = true;   // anche con «testo/sfondo invertiti»
+    DisplayText display;
+    display.set_configuration (configuration_.get ());
+    QVERIFY (display.displayDecodedText (DecodedText {"060522 -10  0.3  815 ~  W1AAA K1ABC -10"},
+                                         "W1AAA", "FT4", true, logbook, "20m"));
+    QTextCursor c = lastBlockOf (display);
+    c.movePosition (QTextCursor::StartOfBlock);
+    c.movePosition (QTextCursor::NextCharacter, QTextCursor::KeepAnchor);
+    QBrush bg = c.charFormat ().background ();
+    if (bg.style () == Qt::NoBrush) bg = lastBlockOf (display).blockFormat ().background ();
+    QCOMPARE (bg.color (), (QColor {0xff, 0x66, 0x66}));
+    nbm::workedStyle () = nbm::WorkedStyle {};
+  }
+
   void myCallMarkers ()
   {
     createConfiguration (false);

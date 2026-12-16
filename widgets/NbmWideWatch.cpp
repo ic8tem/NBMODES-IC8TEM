@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+#include "widgets/NbmAddressedToMe.hpp"
 #include "widgets/NbmWideWatch.hpp"
 #include "widgets/NbmMshvEngine.hpp"
 #include "widgets/NbmWideModes.hpp"
@@ -687,7 +688,7 @@ namespace nbm
     for (int c = 0; c < cols.size (); ++c)
       {
         auto * it = new QTableWidgetItem {cols[c]};
-        if (toMe) it->setBackground (QColor {0xff, 0x30, 0x30, 70});
+        if (toMe) {it->setBackground (nbm::toMeBackground ()); it->setForeground (Qt::black);}   // voce 442: rosso pieno
         else if (isWanted) it->setBackground (QColor {0xff, 0x99, 0x00, 80});
         else if (newDxcc) it->setBackground (QColor {0xc0, 0x00, 0xc0, 60});       // DXCC nuovo, come i colori delle decodifiche
         if (w.value (0) == "CQ") {QFont f = it->font (); f.setBold (true); it->setFont (f);}

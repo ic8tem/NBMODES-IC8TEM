@@ -1911,6 +1911,16 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
         fg = nfg;
       }
   }
+  // IC8TEM-Claude (16/12, IC8TEM: «tutti i chiamanti verso la stazione che opera devono uscire sempre in rosso!», foto di
+  // IW1DQS: «IU1TKT M0ZJB JO02» viola, «IU1TKT RA4HG -16» azzurra): il colore «mio nominativo» delle Notifiche poteva
+  // avere solo il testo, e restava lo sfondo di nuovo/lavorato. Ora la riga indirizzata a me e' rossa, dopo ogni altro
+  // colore (anche l'inversione)
+  if (nbmMyCallLine)
+    {
+      bg = QColor {0xff, 0x66, 0x66};
+      fg = QColor {Qt::black};
+      m_nbmStrike = m_nbmUnderline = false;
+    }
   m_nbmBlockMark |= nbmMark;
   m_nbmMarkColor = nbmMarkColor;
   // messaggio composto della DXpedition (Fox/Hound): «A RR73; B <FOX> -10» su due righe come JTDX,

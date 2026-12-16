@@ -6750,6 +6750,7 @@ void MainWindow::nbmEnsurePingDisplay ()
     {
       m_nbmPing = new nbm::PingDisplay {this};
       m_nbmPing->setMode (m_mode);
+      m_nbmPing->myCall = [this] {return m_config.my_callsign ();};   // voce 442
       connect (m_nbmPing.data (), &nbm::PingDisplay::mainWindowRequested, this, [this] {
           showNormal ();
           raise ();
@@ -16867,6 +16868,7 @@ void MainWindow::nbmEnsurePing2 (QString const& mode)
   if (m_nbmPing2) return;
   m_nbmPing2 = new nbm::PingDisplay {this};
   m_nbmPing2->setMode ("MSK144");
+  m_nbmPing2->myCall = [this] {return m_config.my_callsign ();};   // voce 442
   m_nbmPing2->setWindowTitle (tr ("MS display, second channel: %1 MHz %2")
                               .arg (m_settings->value ("NBM/Sdr/Ch2DialHz", 144370000.0).toDouble () / 1e6, 0, 'f', 3).arg (mode));
   if (auto * b = m_nbmPing2->findChild<QPushButton *> ("nbmPingMode_" + QString {mode}.replace ("ISCAT-A", "ISCAT").replace ("ISCAT-B", "ISCAT")))
