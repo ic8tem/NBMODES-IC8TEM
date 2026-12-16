@@ -15,7 +15,7 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
   use decoder_engine_types, only: ft8_signal_evidence,engine_payload_decoded
   use ft8_mtd_residual, only : mtd_commit_subtraction,mtd_mark_spectrum_current, &
        mtd_refresh_candidate,mtd_invalidate_spectrum
-  use ft8var_rc9, only : rc9_enabled   ! IC8TEM-Claude (15/12): porting rc9
+  use ft8var_rc9, only : rc9_freq   ! IC8TEM-Claude (15/12): porting rc9 (16/12: solo la parte 2 della maschera)
   use decode_completion_module, only : write_decode_progress
   use ft8_symbol_spectrum, only : ft8_symbol_spectra
   use ft8_bit_metrics, only : ft8_bit_marginals
@@ -264,7 +264,7 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
      ! Now peak up in frequency
      i0=nint(xdt2*fs2)
      smax=0.0
-     if(rc9_enabled) then
+     if(rc9_freq) then
 ! IC8TEM-Claude (15/12, porting rc9): ricerca in frequenza della JTDX 2.2.160-rc9 (ft8b, 0x430d20).
 ! Candidati normali: 5 punti a passi di 0.5 Hz (+/-1 Hz) invece di 11 a 0.25 Hz.
 ! iqso 1 e 4: grossolana a passi di 1 Hz su +/-3 Hz, poi fine a +/-0.5 Hz attorno al migliore
@@ -321,7 +321,7 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
      endif
      a=0.0
      a(1)=-delfbest
-     if(.not.rc9_enabled .or. abs(delfbest).gt.0.2) &
+     if(.not.rc9_freq .or. abs(delfbest).gt.0.2) &
           call twkfreq1var(cd0,-800,3199,4000,fs2,a,cd0)
      xdt=xdt2
      f1=f10+delfbest                           !Improved estimate of DF
