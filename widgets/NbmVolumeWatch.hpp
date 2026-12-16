@@ -123,6 +123,62 @@ namespace nbm
     new volumewatch::State {s, name, scale, decimals, std::move (sink), quietMs};
   }
 
+  // ---- potenza RF via CAT (voce 446, secondo commit) ------------------------------------------------------------
+
+  // IC8TEM-Claude (16/12, voce 446): il cursore «Potenza» manda la potenza alla radio 300 ms dopo l'ultimo cambio;
+  // il registro diceva solo «l'operatore chiede N%», anche quando era stata la rotella passata per caso. Qui il
+  // valore di partenza (l'ultimo letto dalla radio o mandato) e le cause del gruppo di cambi, per una riga sola.
+  // Con Hamlib la potenza si legge solo all'apertura e dopo ogni comando: se l'operatore gira la manopola della
+  // radio, il «da» e' l'ultimo valore noto al programma, non quello vero.
+  class RfPowerLog
+  {
+  public:
+    // valore letto dalla radio o appena mandato: e' il «da» del prossimo gruppo di cambi
+    void baseline (int percent)
+    {
+      if (!active_) base_ = percent;
+    }
+
+    void changed (char const * cause)
+    {
+      if (!active_)
+        {
+          from_ = base_;
+          causes_.clear ();
+          active_ = true;
+        }
+      QString const c = QString::fromLatin1 (cause ? cause : "programma");
+      if (!causes_.contains (c)) causes_ << c;
+    }
+
+    // radio chiusa o riaperta (anche col gruppo di cambi in corso, comando mai partito): si riparte da zero
+    void reset ()
+    {
+      active_ = false;
+      causes_.clear ();
+      base_ = from_ = -1;
+    }
+
+    // al momento del comando alla radio
+    QString finish (int percent)
+    {
+      QString const why = causes_.isEmpty () ? QStringLiteral ("cursore") : causes_.join (QStringLiteral (", "));
+      QString const line = (active_ && from_ >= 0 && from_ != percent)
+        ? QStringLiteral ("Potenza RF: %1% -> %2% (%3), comando alla radio").arg (from_).arg (percent).arg (why)
+        : QStringLiteral ("Potenza RF: %1% (%2), comando alla radio").arg (percent).arg (why);
+      active_ = false;
+      causes_.clear ();
+      base_ = percent;
+      return line;
+    }
+
+  private:
+    int base_ {-1};
+    int from_ {-1};
+    bool active_ {false};
+    QStringList causes_;
+  };
+
   // ---- media del livello audio ogni 5 minuti ---------------------------------------------------------------------
 
   struct AudioSetting
