@@ -36,6 +36,11 @@ IC8TEM: «quando hai finito questa unione, devi rileggere tutto quello che ti ho
 - **Documento tecnico sulla decodifica** (14/12): «apri nuova sessione per discussione di un documento tecnico che spieghi come sia effettuata la decodifica nei vari modi (ft8 ft4 q65 msk144 fsk441 etc)»: sessione `doc-decodifica-modi` aperta, nessun commit ancora. Decisione: «JTTY COME FST4 E QRA64 NON MI INTERESSANO DA AGGIUNGERE AL PROGRAMMA, COSì COME JS8CALL».
 - **439**: i rami del cloud toccano solo FT8, nessun file FT4.
 
+## Voce 446 (16/12): volume di ricezione FT8 che cala piano piano, difetto da indagare
+
+IC8TEM: «si nota che in ft8 c'è un progressivo abbassamento del volume di ricezione, che non trova giustificazione in un cambio delle impostazioni audio del sistema operativo: vuoi leggere nel codice se intervenga qualche comando? magari è la compensazione agc? oppure il tentativo di controllo del alc delle radio?».
+- Prima lettura del codice e del registro verboso (copia): chi tocca il guadagno RX (cursore e attenuazione, AGC/normalizzazione, comandi CAT di livello AF/RF, controllo ALC della 405 «Vol TX abbassato dall'ALC», profili, Windows/mixer). Poi causa con righe del registro, proposta e correzione.
+
 ## Voce 445 (16/12): un comando, lo stesso funzionamento in tutte le viste; Hound/SuperHound nella vista JTDX; SuperFox nella Multi Answer
 
 IC8TEM: «non risultano attivabili le funzioni hound e super hound: molti utenti adoperano la vista jtdx: bene non c'è superhound attivabile. nel multi answer possiamo inserire anche la funzione superfox, oppure dedicare porzioni di codice delle varie viste. più in generale serve armonizzazione dei comandi tra le varie gui. vero è che le GUI accessorie (vista compatta, vista mshv, vista jtdx) sono riproposizioni delle gui reali e funzionanti dei vari programmi, ma serve armonizzazione in modo che un comando qualsiasi che io uso sia effettivamente lo stesso per tutte le gui e che abbia lo stesso funzionamento in tutte le gui».
