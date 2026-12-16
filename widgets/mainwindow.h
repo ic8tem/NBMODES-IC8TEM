@@ -240,23 +240,8 @@ class Cloudlog;
 class MMTTYIF;
 #endif
 
-// NBMODES-IC8TEM: "visibile" in senso logico. Alcuni controlli di WSJT-X stanno nella finestra
-// "Altri comandi", che puo' essere chiusa: la logica guarda se il controllo e' stato nascosto per
-// il modo in uso (setVisible(false)), non se la sua finestra e' aperta.
-namespace nbm
-{
-  inline bool shown (QWidget const * w)
-  {
-    for (auto const * p = w; p; p = p->parentWidget ())
-      {
-        if (p->testAttribute (Qt::WA_WState_ExplicitShowHide) && p->testAttribute (Qt::WA_WState_Hidden)
-            && !p->isWindow ())
-          return false;
-        if (p->isWindow ()) break;
-      }
-    return true;
-  }
-}
+#include "NbmShown.hpp"   // nbm::shown (voci 405 e 420)
+#include "NbmAlcGuard.hpp"   // voce 405
 
 class MainWindow
   : public MultiGeometryWidget<3, QMainWindow>
@@ -1008,6 +993,7 @@ private:
   void set_rr73_tx4 (bool enabled);
   void scheduleLogQso (bool automatic = true, bool noDialog = false);   // noDialog: voce 5, log all'RR73
   void showNextLogQso ();
+  void nbmShowLogDlgHere ();   // voce 405: finestra Log QSO davanti e sullo schermo di NBMODES
   void processLogRequests ();
   void applyLogCompletionEffects (QsoLogRequest const&);
   bool ownsQsoContact (QsoLogRequest const&) const;
@@ -2301,7 +2287,7 @@ private:
   void nbmUpdaterDialog ();
   unsigned m_nbmSwr {0};
   void nbmRefreshStatusCard ();
-  qint64 m_nbmAlcLastStep {0};
+  nbm::AlcGuard m_nbmAlcGuard;   // voce 405
   QString nbmWsprSpotLine (QStringList const& rxFields, QString const& rxLine, QColor * bg, QColor * fg, bool * strike, bool * bold);
   void nbmLevel (float db, float peakDb);   // barra di livello MS (0 dB = rumore giusto)
   // IC8TEM-Claude (9/12, voce 91, IZ0JNY): guadagno RX regolato via TCI dal livello della barretta

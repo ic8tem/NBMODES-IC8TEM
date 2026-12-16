@@ -21233,6 +21233,26 @@ Avvio?</translation>
         <source>Configurations (radio, audio, everything)</source>
         <translation>Configurazioni (radio, audio, tutto)</translation>
     </message>
+    <message>
+        <source>Hold Tx Freq  %1 Hz</source>
+        <translation>Blocca Freq TX  %1 Hz</translation>
+    </message>
+    <message>
+        <source>ALC at work: Vol TX lowered to %1 dB</source>
+        <translation>ALC al lavoro: Vol TX abbassato a %1 dB</translation>
+    </message>
+    <message>
+        <source>ALC still at work with Vol TX 6 dB lower: reduce the drive or the power on the radio</source>
+        <translation>ALC ancora al lavoro con Vol TX 6 dB piu&apos; basso: riduci il livello o la potenza sulla radio</translation>
+    </message>
+    <message>
+        <source>Log QSO: first confirm or cancel the open Log QSO window of %1</source>
+        <translation>Log QSO: prima conferma o annulla la finestra Log QSO aperta di %1</translation>
+    </message>
+    <message>
+        <source>Log QSO: this QSO is already being logged</source>
+        <translation>Log QSO: questo QSO e&apos; gia&apos; in registrazione</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>

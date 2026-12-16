@@ -1508,3 +1508,17 @@ target_include_directories (test_nbm_subprofiles PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_subprofiles Qt5::Test)
 add_test (NAME test_nbm_subprofiles COMMAND test_nbm_subprofiles)
 set_tests_properties (test_nbm_subprofiles PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (16/12, voci 405 e 420): nbm::shown con la scheda dei comandi nascosta dalla vista
+add_executable (test_nbm_shown test_nbm_shown.cpp)
+target_include_directories (test_nbm_shown PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_shown Qt5::Widgets Qt5::Test)
+add_test (NAME test_nbm_shown COMMAND test_nbm_shown)
+set_tests_properties (test_nbm_shown PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+# IC8TEM-Claude (16/12, voce 405): Vol TX abbassato dall'ALC (letture solo 0/100 %, tre di fila, al massimo 6 dB)
+add_executable (test_nbm_alc_guard test_nbm_alc_guard.cpp)
+target_include_directories (test_nbm_alc_guard PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_alc_guard Qt5::Core Qt5::Test)
+add_test (NAME test_nbm_alc_guard COMMAND test_nbm_alc_guard)
+set_tests_properties (test_nbm_alc_guard PROPERTIES TIMEOUT 30)

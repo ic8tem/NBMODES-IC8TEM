@@ -217,6 +217,15 @@ namespace nbm
     fill ();
   }
 
+  void LogWindow::refreshIfIdle ()
+  {
+    // revisione: non con un dialogo aperto (esportazione Cabrillo/EDI legge la selezione dopo il dialogo)
+    if (!isVisible () || records_ != loaded_ || QApplication::activeModalWidget ()) return;
+    QFileInfo const info {path_};
+    if (info.exists () && info.size () == loadedSize_ && info.lastModified () == loadedTime_) return;
+    reload ();
+  }
+
   void LogWindow::fill ()
   {
     auto const my = hooks_.myGrid ? nbm::GeoPoint::fromLocator (hooks_.myGrid ()) : nbm::GeoPoint {};
