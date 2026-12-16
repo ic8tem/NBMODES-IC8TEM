@@ -1373,6 +1373,7 @@ private:
   bool rig_power_on_ {false};
   bool rig_power_off_ {false};
   bool power_on_done_ {false};
+  bool rig_emulates_split_ {false};   // voce 455: la radio aperta e' avvolta nel «Fake It»
   bool power_on_now_ {false};
   // spenta a mano (Strumenti): il CAT resta chiuso, niente riaperture da sole (cambio di banda, QSY, riprova
   // dopo un errore) finche' l'utente non sceglie Accendi, preme OK nelle Impostazioni o il pulsante della frequenza
@@ -1931,6 +1932,15 @@ void Configuration::enable_calibration (bool on)
 bool Configuration::is_transceiver_online () const
 {
   return m_->rig_active_;
+}
+
+void Configuration::outgoing_dials (Frequency * rx, Frequency * tx) const
+{
+  auto const& state = m_->cached_rig_state_;
+  // come send_transceiver: senza split la TX in cache non va alla radio
+  auto const txRig = RigFrequencyChangePolicy::adopted_tx_frequency (state.tx_frequency (), m_->split_mode ());
+  if (rx) *rx = m_->frequency_adapter_.decode (RigFrequency::Path::Rx, state.frequency ());
+  if (tx) *tx = txRig ? m_->frequency_adapter_.decode (RigFrequency::Path::Tx, txRig) : Frequency {0};
 }
 
 bool Configuration::is_dummy_rig () const
@@ -9648,6 +9658,7 @@ bool Configuration::impl::open_rig (bool force)
                 }
             }
           auto rig = transceiver_factory_.create (create_data, transceiver_thread_);
+          rig_emulates_split_ = transceiver_factory_.emulates_split (create_data.rig_name, create_data.split_mode);
           cached_rig_state_ = Transceiver::TransceiverState {};
           cached_rig_state_.txvolume (txvolume);
           cached_rig_state_.receive_policy (receive_policy);
@@ -10035,7 +10046,10 @@ void Configuration::impl::handle_frequency_observation (RigFrequency::Evidence c
     {
       if (evidence.path == RigFrequency::Path::Rx) cached_rig_state_.frequency (evidence.value);
       // 12/12 (IZ8DSX): senza split il VFO B letto all'apertura non diventa la frequenza TX (vedi la politica)
-      else cached_rig_state_.tx_frequency (RigFrequencyChangePolicy::adopted_tx_frequency (evidence.value, split_mode ()));
+      // 16/12 (IZ1DNQ, HRD con «Fake It»): col Fake It il VFO B letto non diventa la TX (vedi la politica)
+      else cached_rig_state_.tx_frequency (RigFrequencyChangePolicy::adopted_tx_frequency (
+        evidence.value, cached_rig_state_.tx_frequency (), split_mode (),
+        rig_emulates_split_));
       cached_rig_state_.frequency_request (evidence.path, {});
     }
   Q_EMIT self_->frequency_observation (*translated);

@@ -449,6 +449,10 @@ public:
   // This method queries if a CAT and PTT connection is operational.
   bool is_transceiver_online () const;
 
+  // IC8TEM-Claude (16/12, voce 455, IZ1DNQ log 19:01:30): dial RX e dial TX che il prossimo comando (PTT compreso)
+  // manda alla radio, tolti offset e taratura; TX 0 = simplex. Per il controllo prima della TX (nbm::txwin)
+  void outgoing_dials (Frequency * rx, Frequency * tx) const;
+
   // Start the rig connection, safe and normal to call when rig is
   // already open.
   bool transceiver_online ();

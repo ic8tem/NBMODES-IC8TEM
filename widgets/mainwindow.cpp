@@ -223,6 +223,7 @@
 #include "widgets/NbmWheelGuard.hpp"   // IC8TEM-Claude (16/12, voce 446): nbm::VolumeCauseScope
 #include "widgets/NbmClockFix.hpp"
 #include "widgets/NbmBandPill.hpp"   // IC8TEM-Claude (16/12, voce 453): pillola di banda -> frequenza per modo
+#include "widgets/NbmTxWindow.hpp"   // IC8TEM-Claude (16/12, voce 455): dial TX vicina alla RX prima del PTT
 #include "widgets/nbm_status_file.hpp"   // voce 134: nbmodes_status.txt per YA-ROT
 #include "Audio/ShortPeriodDecodePolicy.hpp"
 
@@ -10200,7 +10201,8 @@ void MainWindow::guiUpdate()
     if(g_iptt==0 && !nbmTestNoTx && !nbmLateStart && !nbm::rxhop::txBlocked (m_nbmRxHopOn) && m_config.radio_mode_ready ()
        && can_start_transmit (m_mode, m_bTxTime, fTR, msgLength, m_tune)
        && nbmCrossbandTxOk (true)   // IC8TEM-Claude (5/12, B2): crossband, mai TX sulla frequenza sbagliata
-       && nbmTxLockOk ()) {         // IC8TEM-Claude (10/12, voce 212): mai insieme a un'altra istanza del gruppo
+       && nbmTxLockOk ()            // IC8TEM-Claude (10/12, voce 212): mai insieme a un'altra istanza del gruppo
+       && nbmTxWindowOk (ms / qint64 (1000.0 * m_TRperiod))) {   // voce 455 (IZ1DNQ): mai una dial TX lontana dalla RX
       setBestSPArmed (false);
       //### Allow late starts
       icw[0]=m_ncw;
@@ -15344,6 +15346,80 @@ void MainWindow::setXIT(int n, Frequency base)
   else Q_EMIT transmitFrequency (ui->TxFreqSpinBox->value () - m_operatingFrequency.audioOffset ());
   if (m_nbmXbandOn) nbmCrossbandUpdateLabel ();   // IC8TEM-Claude (5/12, B2): TX mostrata sotto la frequenza
   else nbmSatBandAlias ();   // 11/12, voce 300
+}
+
+// IC8TEM-Claude (16/12, voce 455, IC8TEM: «il programma va in trasmissione su sub-banda cw e non in su vfo giusto della
+// ricezione», IZ1DNQ log 19:01:30 «TX: messaggio "MI0PLC IZ1DNQ JN35" a 1971 Hz» con dial TX 14020000 e RX 14074000,
+// HRD 6.10 e «Fake It»): ultimo controllo prima del PTT, sulle dial che il comando manda davvero alla radio. Se la dial TX
+// e' fuori dalla finestra del modo digitale (RX ±3 kHz, o lo spostamento che il programma stesso vuole se e' piu'
+// grande) la TX non parte: una riga nel registro e un messaggio nella barra di stato, una volta per periodo; la
+// frequenza TX giusta (quella del programma) si rimanda alla radio e, se la cache si corregge subito, la TX parte.
+// Non vale per la TX lontana voluta: «CQ su altra frequenza» (anche la risposta che parte dalla dial del CQ, setXIT
+// la riporta giusta a TX avviata) e la coppia crossband (ha il suo controllo).
+bool MainWindow::nbmTxWindowOk (qint64 period)
+{
+  if (!m_config.split_mode () || !m_config.is_transceiver_online ()) return true;
+  Frequency rxDial = 0;
+  Frequency txDial = 0;
+  m_config.outgoing_dials (&rxDial, &txDial);
+  nbm::txwin::Input in;
+  in.rxDialHz = qint64 (rxDial);
+  in.txDialHz = qint64 (txDial);
+  // lo spostamento che setXIT ha chiesto (audio TX), non la TX nota alla finestra: quella puo' venire da una lettura
+  in.expectedShiftHz = m_operatingFrequency.audioOffset ();
+  in.extraHz = m_nbmDopplerTx - m_nbmDopplerRx;
+  in.farAllowed = nbmCrossbandEngaged ();
+  if (!in.farAllowed && nbmCqTxActive ())
+    {
+      // revisione 16/12: con «CQ su altra frequenza» dopo il CQ la risposta (Tx1/Tx2) parte ancora dalla dial del CQ,
+      // che setXIT riporta sulla RX solo a TX avviata: quella dial e' voluta, non va rifiutata
+      auto const calling = qint64 (m_operatingFrequency.rx () / 1000000 * 1000000) + 1000 * ui->sbCQTxFreq->value ()
+        + in.expectedShiftHz + m_nbmDopplerTx;
+      in.farAllowed = (6 == m_ntx || (7 == m_ntx && m_gen_message_is_cq))
+        || nbm::txwin::absHz (in.txDialHz - calling) <= nbm::txwin::kWindowHz;
+    }
+  auto const verdict = nbm::txwin::check (in);
+  if (verdict.ok) return true;
+  // la dial TX che setXIT calcola: dial RX + spostamento dell'audio TX + Doppler TX (come OperatingFrequency::dispatch)
+  auto const wantedHz = qint64 (m_operatingFrequency.rx ()) + in.expectedShiftHz + m_nbmDopplerTx;
+  Frequency const wanted = m_operatingFrequency.rx () && wantedHz > 0 ? Frequency (wantedHz) : Frequency {0};
+  bool const newPeriod = period != m_nbmTxWindowPeriod;
+  bool sent = false;
+  // revisione 16/12: un solo rinvio per periodo, e non sopra una richiesta TX del programma ancora in volo (la
+  // sostituirebbe e quella non avrebbe mai risposta)
+  if (newPeriod && wanted && !m_operatingFrequency.snapshot ().pendingTx)
+    sent = m_config.transceiver_tx_frequency (wanted, RigFrequencyChangePolicy::ChangeKind::TxPathCorrection);
+  if (sent)
+    {
+      // il rinvio di solito arriva subito alla cache: se ora la dial TX e' giusta, la TX parte adesso
+      m_config.outgoing_dials (&rxDial, &txDial);
+      in.rxDialHz = qint64 (rxDial);
+      in.txDialHz = qint64 (txDial);
+      if (nbm::txwin::check (in).ok)
+        {
+          LOG_INFO ("TX: dial TX corretta prima del PTT, da " << verdict.deltaHz << " Hz dalla RX a " << txDial
+                    << " Hz (RX " << rxDial << " Hz, Tx" << m_ntx << ", audio TX " << ui->TxFreqSpinBox->value () << " Hz)");
+          return true;
+        }
+    }
+  if (newPeriod)
+    {
+      m_nbmTxWindowPeriod = period;
+      LOG_WARN ("TX non avviata: dial TX " << txDial << " Hz lontana " << verdict.deltaHz << " Hz dalla dial RX " << rxDial
+                << " Hz (limite +/-" << verdict.limitHz << " Hz attorno allo spostamento " << in.expectedShiftHz
+                << " Hz, Tx" << m_ntx << ", audio TX " << ui->TxFreqSpinBox->value () << " Hz); frequenza TX del programma "
+                << wanted << " Hz " << (sent ? "rimandata alla radio" : "non rimandata (richiesta in volo o cambio non ammesso)"));
+      auto const msg = sent
+        ? tr ("Tx not started: the Tx dial %1 MHz is %2 kHz away from the Rx dial %3 MHz (limit %4 kHz). "
+              "The Tx frequency has been sent again; check Split Operation (Settings › Radio) and VFO B on the rig")
+        : tr ("Tx not started: the Tx dial %1 MHz is %2 kHz away from the Rx dial %3 MHz (limit %4 kHz). "
+              "Check Split Operation (Settings › Radio) and VFO B on the rig");
+      showStatusMessage (msg.arg (Radio::pretty_frequency_MHz_string (txDial))
+                         .arg (verdict.deltaHz / 1000.0, 0, 'f', 1)
+                         .arg (Radio::pretty_frequency_MHz_string (rxDial))
+                         .arg (verdict.limitHz / 1000.0, 0, 'f', 1));
+    }
+  return false;
 }
 
 void MainWindow::setFreq4(int rxFreq, int txFreq)

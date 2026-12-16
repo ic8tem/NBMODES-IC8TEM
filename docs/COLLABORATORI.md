@@ -42,6 +42,7 @@ Regole: il nome di persona compare solo se è già pubblico nel README o nella f
 | IU1MJS | Maurizio | senza CAT la frequenza si perdeva a ogni riavvio | 448 |
 | IV3DXW | — | proposta di combinare più ricevitori (ricordando i lavori di S52D), studio | 450 |
 | IW1ACL | Paolo | tendina delle schede audio vuota su Linux Mint con tutti i dispositivi ALSA | 449 |
+| IZ1DNQ | Fabrizio | trasmissione nella sotto-banda CW (14,020 MHz) invece che sulla frequenza di ricezione, con HRD e «Fake It» | 455 |
 
 ## Autori di programmi e di idee (dettagli in PROVENIENZA.md)
 

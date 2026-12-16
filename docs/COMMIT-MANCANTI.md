@@ -36,6 +36,14 @@ IC8TEM: «quando hai finito questa unione, devi rileggere tutto quello che ti ho
 - **Documento tecnico sulla decodifica** (14/12): «apri nuova sessione per discussione di un documento tecnico che spieghi come sia effettuata la decodifica nei vari modi (ft8 ft4 q65 msk144 fsk441 etc)»: sessione `doc-decodifica-modi` aperta, nessun commit ancora. Decisione: «JTTY COME FST4 E QRA64 NON MI INTERESSANO DA AGGIUNGERE AL PROGRAMMA, COSì COME JS8CALL».
 - **439**: i rami del cloud toccano solo FT8, nessun file FT4.
 
+## Voce 455 (16/12, IZ1DNQ): trasmette nella sotto-banda CW e non sulla frequenza di ricezione — FATTA il 16/12
+
+IC8TEM: «commit iz1dnq: il programma va in trasmissione su sub-banda cw e non in su vfo giusto della ricezione. a prescindere da possibili errori, inserisci nei ringraziamenti anche fabrizio iz1dnq».
+- Registro di IZ1DNQ (1.10.0, HRD 6.10, «Fake It», PTT via CAT, Data/Pkt): 19:01:30 UTC TX «MI0PLC IZ1DNQ JN35» a 1971 Hz con dial TX 14,020000 e RX 14,074000; tutte le 28 TX della sera escono su 14,020, anche ascoltando sui 30 m (19:12-21:50).
+- Causa (difetto del programma, non della stazione): HRD legge il VFO B (14,020) e col Fake It la lettura diventava la TX in cache; il programma non la rimandava perché per lui la TX era già 14,074.
+- Fatto (ramo `claude/v455-tx-vfo-iz1dnq-571331` da rel1100 b2144ea62): VFO B ignorato col Fake It, controllo della dial TX (±3 kHz attorno alla RX o allo spostamento dell'audio TX) prima di ogni TX: TX rimandata e, se non si corregge subito, TX non avviata con registro e barra di stato; prove `test_nbm_tx_window`, `test_emulate_split_transceiver`, `test_rig_frequency_change_policy`. IZ1DNQ nei ringraziamenti.
+- Da provare da IZ1DNQ con la versione nuova: stesso HRD e «Fake It», VFO B lasciato su 14,020: la TX deve uscire vicino a 14,074. Subito, con la 1.10.0: mettere il VFO B uguale al VFO A (A=B) prima di avviare, o Split operation «Radio» (Rig).
+
 ## Voce 454 (16/12, IZ7AUH): token e aggiornamenti automatici da GitHub — STUDIO il 16/12, una correzione
 
 IC8TEM: «commit iz7auh: dobbiamo fissare i token per aggiornamenti automatici, come procedere in autonomia tramite github?».

@@ -14185,6 +14185,16 @@ Doppio clic: di nuovo la larghezza automatica.</translation>
         <translation>TX non avviata: a %1 s dall&apos;inizio del periodo si taglierebbe l&apos;inizio del messaggio; parte al prossimo periodo di TX</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow.cpp" line="15413"/>
+        <source>Tx not started: the Tx dial %1 MHz is %2 kHz away from the Rx dial %3 MHz (limit %4 kHz). The Tx frequency has been sent again; check Split Operation (Settings › Radio) and VFO B on the rig</source>
+        <translation>TX non avviata: la dial di trasmissione %1 MHz è a %2 kHz dalla dial di ricezione %3 MHz (limite %4 kHz). La frequenza TX è stata rimandata; controlla l&apos;Operazione in Split (Impostazioni › Radio) e il VFO B della radio</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="15415"/>
+        <source>Tx not started: the Tx dial %1 MHz is %2 kHz away from the Rx dial %3 MHz (limit %4 kHz). Check Split Operation (Settings › Radio) and VFO B on the rig</source>
+        <translation>TX non avviata: la dial di trasmissione %1 MHz è a %2 kHz dalla dial di ricezione %3 MHz (limite %4 kHz). Controlla l&apos;Operazione in Split (Impostazioni › Radio) e il VFO B della radio</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_txswitch.cpp" line="113"/>
         <source>Tx message not changed: %1 s into the period the new message would no longer decode; it goes out in the next Tx period</source>
         <translation>Messaggio TX non cambiato: a %1 s dall&apos;inizio del periodo il messaggio nuovo non si decodificherebbe più; parte al prossimo periodo di TX</translation>
