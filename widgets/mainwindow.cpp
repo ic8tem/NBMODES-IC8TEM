@@ -3,6 +3,7 @@
 #include "Audio/NbmTxDumpFilter.hpp"   // voce 396
 #include "NbmFsk441Seq.hpp"   // IC8TEM-Claude (11/12, voce 148): macro MS
 #include "NbmBandRules.hpp"
+#include "NbmRigServer.hpp"   // IC8TEM-Claude (16/12, voce 413): radio condivisa con altri programmi
 #include "NbmTxLogIndex.hpp"   // IC8TEM-Claude (11/12, voce 180 = T1 #21)
 #include "NbmTwoNonStd.hpp"   // IC8TEM-Claude (12/12, voce 261)
 #include "NbmHostDialogs.hpp"
@@ -118,6 +119,7 @@
 #include "widgets/NbmAutoSeqRepeat.hpp"   // IC8TEM-Claude (10/12, voce 101): ripetizioni senza risposta
 #include "widgets/NbmWaitPounce.hpp"      // voce 101: nbm::wp::selfShown per la tendina «CQ:»
 #include "widgets/NbmRotator.hpp"
+#include "widgets/NbmWideWatch.hpp"        // IC8TEM-Claude (16/12, voce 62 / T3): Segnalazioni DX dopo il QSO
 #include "widgets/NbmLogUpload.hpp"
 #include "widgets/NbmWavelogQueue.hpp"   // IC8TEM-Claude (10/12, voce 203)
 #include "widgets/NbmApFilter.hpp"   // IC8TEM-Claude (5/12, filtro a priori, revisione)
@@ -2653,6 +2655,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
     }
     nbmStationCheckSetup ();   // IC8TEM-Claude (10/12, voce 211): Aiuto › Controllo della stazione
     nbmTxLockSetup ();         // IC8TEM-Claude (10/12, voce 212): Strumenti › Blocco della TX fra istanze
+    nbmRigPowerSetup ();       // IC8TEM-Claude (16/12, voce 413): Strumenti › Accensione della radio (IZ0BTV)
     nbmDecodiumSetup ();       // IC8TEM-Claude (11/12, voci 230-237): idee da Decodium 4 (ALC, storico, priorita', ...)
     nbmWaitPounceSetup ();   // IC8TEM-Claude (9/12, voce 99): W&P e Locatori nei menu (prima del riordino)
     nbmMenuTree ();   // IC8TEM-Claude (5/12, menu ad albero): dopo tutte le voci aggiunte da codice
@@ -6353,6 +6356,75 @@ void MainWindow::paintEvent (QPaintEvent * event)
     }
 }
 
+// IC8TEM-Claude (16/12, voce 413, IZ0BTV): la radio serve anche altri programmi attraverso NBMODES
+bool MainWindow::nbmRadioSharedWithOthers () const
+{
+  return (m_nbmRigctl && m_nbmRigctl->running ()) || (m_nbmTciServer && m_nbmTciServer->running ());
+}
+
+// IC8TEM-Claude (16/12, voce 413, IZ0BTV: «può accendere/spegnere la radio da remoto come jtdx?»; IC8TEM: «Sì,
+// anche il menu»): Strumenti › Accensione della radio. Accendi riapre il CAT chiedendo l'accensione; Spegni chiede
+// conferma, poi spegne con le stesse regole della chiusura (mai in TX o con la TX abilitata, mai con la radio
+// condivisa, solo Hamlib e CAT nativo su seriale/USB) e chiude il CAT.
+void MainWindow::nbmRigPowerSetup ()
+{
+  auto * menu = new QMenu {tr ("Radio power"), this};
+  menu->setObjectName (QStringLiteral ("nbmMenuRigPower"));
+  menu->setToolTipsVisible (true);
+  auto * on = menu->addAction (tr ("Switch on the radio"));
+  on->setObjectName (QStringLiteral ("nbmActRigPowerOn"));
+  on->setToolTip (tr ("Reconnects the CAT and asks the radio to switch on (Hamlib, native Kenwood/Yaesu CAT, TCI). "
+                      "Many radios lose the USB port when switched off: then it cannot work."));
+  auto * off = menu->addAction (tr ("Switch off the radio…"));
+  off->setObjectName (QStringLiteral ("nbmActRigPowerOff"));
+  off->setToolTip (tr ("Switches off the radio via CAT and closes the CAT. Never during TX or with TX enabled, "
+                       "never while NBMODES shares the radio. Hamlib and native CAT on a serial or USB port."));
+  connect (menu, &QMenu::aboutToShow, this, [this, on, off] {
+      on->setEnabled (m_config.rig_power_on_available () && !m_config.is_transceiver_online ());
+      off->setEnabled (m_config.rig_power_off_available () && m_config.is_transceiver_online ());
+    });
+  connect (on, &QAction::triggered, this, [this] {
+      if (!m_config.rig_power_on_available ())
+        {
+          MessageBox::information_message (this, tr ("This CAT connection cannot switch on the radio from NBMODES."));
+          return;
+        }
+      // mai a CAT aperto (riavvierebbe il CAT in mezzo a una TX) ne' con la radio condivisa
+      if (m_config.is_transceiver_online () || m_transmitting || m_tune || g_iptt == 1 || nbmRadioSharedWithOthers ())
+        {
+          MessageBox::information_message (this, tr ("The radio is already connected, transmitting or shared with other programs."));
+          return;
+        }
+      if (!m_config.transceiver_power_on_now ())
+        {
+          showStatusMessage (tr ("The CAT could not be reopened"));
+          return;
+        }
+      showStatusMessage (tr ("Switching on the radio: the CAT reconnects…"));
+      m_frequencyRetryRequested = m_operatingFrequency.recoveryRequired ();
+      rigOpen ();
+    });
+  connect (off, &QAction::triggered, this, [this] {
+      if (MessageBox::Yes != MessageBox::query_message (this, tr ("Switch off the radio now?"),
+            tr ("The CAT will be closed. To use the radio again: Tools › Radio power › Switch on the radio, "
+                "or switch it on by hand and press OK in the Settings or the frequency button."),
+            {}, MessageBox::Yes | MessageBox::No, MessageBox::No))
+        return;
+      bool const tx_busy = m_transmitting || m_tune || g_iptt == 1 || m_auto;
+      auto const reason = m_config.transceiver_power_off_now (tx_busy, nbmRadioSharedWithOthers ());
+      if (reason.isEmpty ())
+        {
+          showStatusMessage (tr ("Switch-off command sent to the radio, CAT closed"));
+          // il pulsante della frequenza riapre il CAT (vedi transceiver_allow_reopen)
+          update_dynamic_property (ui->readFreq, "state", "error");
+          ui->readFreq->setEnabled (true);
+        }
+      else
+        MessageBox::information_message (this, tr ("The radio was not switched off"), reason);
+    });
+  ui->menuTools->addMenu (menu);
+}
+
 void MainWindow::closeEvent(QCloseEvent * e)
 {
   // NBMODES-IC8TEM: popup di chiusura come in YAEC e YA-NEC, solo per le chiusure chieste dall'utente.
@@ -6365,8 +6437,12 @@ void MainWindow::closeEvent(QCloseEvent * e)
       if (!nbm::confirmExit (this, act ? tr ("Do you want the ADIF extract of the log to send (FT8 Activity)?") : QString {},
                              &wantExtract)) { e->ignore (); return; }
       m_nbmExitConfirmed = true;
+      m_nbmUserExit = true;   // voce 413: solo questa uscita puo' spegnere la radio
       if (wantExtract) nbmActivityExportExtract ();
     }
+  // IC8TEM-Claude (16/12, voce 413): lo stato della TX si prende prima di fermare Tune e taratura ALC: chi
+  // chiude mentre trasmette o con la TX abilitata non spegne la radio
+  bool const nbmTxBusyAtClose = m_transmitting || m_tune || g_iptt == 1 || m_auto;
   cancelRigTune ();
   if (jttyDrainInProgress()) { closeAfterJttyDrain(); e->ignore(); return; }
   if (m_closing) { e->accept(); return; }
@@ -6386,7 +6462,14 @@ void MainWindow::closeEvent(QCloseEvent * e)
   nbmAlcCalAbortNow ();   // IC8TEM-Claude (11/12, revisione 1.9.0): taratura ALC in corso, Vol TX e Tune di prima
   {
     PerformanceTrace::Phase rig_shutdown {"rig.shutdown_request"};
-    m_config.transceiver_offline ();
+    // voce 413 (IZ0BTV): «Spegni la radio alla chiusura» solo qui e solo per l'uscita confermata dall'utente nel
+    // popup: mai per il cambio di configurazione, il riavvio dopo l'aggiornamento, il decodificatore guasto o la
+    // chiusura via UDP; mai se NBMODES fa da server Rigctl o TCI per altri programmi
+    bool const nbmUserExit = m_nbmUserExit && !(m_multi_settings && m_multi_settings->restarting ());
+    if (nbmUserExit)
+      m_config.transceiver_power_off_and_offline (nbmTxBusyAtClose, nbmRadioSharedWithOthers ());
+    else
+      m_config.transceiver_offline ();
   }
   {
     PerformanceTrace::Phase settings_write {"mainwindow.settings_write"};
@@ -13678,6 +13761,9 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
       nbmWantedQsoLogged (call, grid);
       // voce 405: la finestra Log aperta mostra subito il QSO
       if (m_nbmLogWindow) QTimer::singleShot (0, m_nbmLogWindow.data (), [w = m_nbmLogWindow] {if (w) w->refreshIfIdle ();});
+      // IC8TEM-Claude (16/12, voce 62 / T3): la scheda Segnalazioni DX della banda larga ricontrolla i suoi DX, chi col
+      // QSO non e' piu' nuovo (DXCC, banda, modo) esce subito invece di restarci 15 minuti
+      if (m_nbmWide) m_nbmWide->reclassifyDx ();
     }
 
   // #1 FT8 Activity: ogni QSO loggato in FT8/FT4 entra nel tabellone (QSO e moltiplicatori)
@@ -15079,6 +15165,8 @@ void MainWindow::setXIT(int n, Frequency base)
     if (ui->cbCQTx->isChecked () && (6 == m_ntx || (7 == m_ntx && m_gen_message_is_cq)))
       {
         if (!m_config.split_mode ()) why = QStringLiteral ("Split operation e' «Nessuno» (Impostazioni › Radio)");
+        else if (nbmFsk441Active ())   // voce 416
+          why = QStringLiteral ("modo MS di MSHV (FSK441, JTMS, ISCAT, JT6M, MSKMS): il CQ con la QRG e' la macro Tx7, la radio non si sposta");
         else if (!nbmCqTxActive ()) why = QStringLiteral ("casella non attiva per il modo o disattivata");
         else if (nbmCrossbandEngaged ()) why = QStringLiteral ("coppia crossband accesa");
       }
@@ -15215,6 +15303,7 @@ void MainWindow::updateRigMeters (Transceiver::TransceiverState const& s)
   swr_label.setText (swr ? tr ("SWR: %1").arg (swr / 100., 0, 'f', swr < 1000 ? 2 : 1)
                         : QString {});
   nbmPowerWarnFeed (s);   // IC8TEM-Claude (11/12, voce 224): avvisi ALC e potenza
+  nbmStationFeed (s);     // IC8TEM-Claude (16/12, voce 428): finestra «Stazione», solo se aperta
 }
 
 bool MainWindow::stopForHighSWR (Transceiver::TransceiverState const& s, bool fresh)

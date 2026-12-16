@@ -1841,6 +1841,26 @@ other hardware interface for PTT.</string>
            </widget>
           </item>
           <item row="1" column="0">
+           <widget class="QCheckBox" name="rig_power_check_box">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;At the first CAT connection after NBMODES starts, switch on the radio via CAT. Hamlib (radios that support it), native Kenwood/Yaesu CAT and TCI. Many radios lose the USB port when switched off: then only a serial port or a network connection can switch them on. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
+            <property name="text">
+             <string>Switch on the radio at startup</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="3">
+           <widget class="QCheckBox" name="rig_power_off_check_box">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching configuration or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
+            <property name="text">
+             <string>Switch off the radio when closing</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="0">
            <spacer name="verticalSpacer">
             <property name="orientation">
              <enum>Qt::Vertical</enum>

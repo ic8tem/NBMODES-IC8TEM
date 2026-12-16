@@ -157,6 +157,25 @@ namespace
         }, 7000);
     }
 
+    // voce 413: chiusura di NBMODES con lo spegnimento chiesto (power_off e subito stop, come Configuration)
+    bool power_off_and_stop ()
+    {
+      auto const completed = std::make_shared<bool> (false);
+      auto * rig = rig_.get ();
+      QTimer::singleShot (0, rig,
+                          [rig, completed]
+                          {
+                            rig->power_off ();
+                            rig->stop ();
+                            *completed = true;
+                          });
+      return server_.wait_for (
+        [this, completed]
+        {
+          return *completed && server_.client_disconnected ();
+        }, 7000);
+    }
+
     int set (State state, unsigned sequence_number)
     {
       auto const update_cursor = observations_.size ();
@@ -1006,6 +1025,26 @@ private slots:
     QVERIFY (harness.state ().online ());
     QCOMPARE (harness.failure_count (), 0);
     QCOMPARE (harness.server ().count (Direction::ClientToServer, "start"), 1);
+  }
+
+  // IC8TEM-Claude (16/12, voce 413): NBMODES non spegne mai l'SDR TCI (puo' servire altri client): ne' lo stop
+  // (riavvio del CAT, errore), nemmeno con il vecchio bit rig__power_off di JTDX, ne' power_off alla chiusura
+  void stop_never_powers_the_sdr_off ()
+  {
+    RigHarness harness {legacy_rig_factory (rig__power_off)};
+    QVERIFY (harness.listen ());
+    QVERIFY2 (harness.start (), qPrintable (harness.diagnostics ()));
+    QVERIFY (harness.stop ());
+    QCOMPARE (harness.server ().count (Direction::ClientToServer, "stop"), 0);
+  }
+
+  void power_off_at_close_leaves_the_sdr_on ()
+  {
+    RigHarness harness {legacy_rig_factory (rig__power_off)};
+    QVERIFY (harness.listen ());
+    QVERIFY2 (harness.start (), qPrintable (harness.diagnostics ()));
+    QVERIFY (harness.power_off_and_stop ());
+    QCOMPARE (harness.server ().count (Direction::ClientToServer, "stop"), 0);
   }
 
   void startup_disconnect_before_power_remains_offline ()

@@ -798,6 +798,13 @@ target_include_directories (test_nbm_rtltcp PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_rtltcp Qt5::Network Qt5::Test)
 add_test (NAME test_nbm_rtltcp COMMAND test_nbm_rtltcp)
 set_tests_properties (test_nbm_rtltcp PROPERTIES TIMEOUT 60)
+# IC8TEM-Claude (16/12, voce 44b S7): SpyServer senza Airspy, con un finto server
+add_executable (test_nbm_spyserver test_nbm_spyserver.cpp
+  ${CMAKE_SOURCE_DIR}/Audio/NbmSpyServer.cpp ${CMAKE_SOURCE_DIR}/lib/nbm_iqchan.cpp)
+target_include_directories (test_nbm_spyserver PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_spyserver Qt5::Network Qt5::Test)
+add_test (NAME test_nbm_spyserver COMMAND test_nbm_spyserver)
+set_tests_properties (test_nbm_spyserver PROPERTIES TIMEOUT 60)
 
 # IC8TEM-Claude (11/12, voce 13): flusso I/Q TCI che si corregge da solo (riavvio del flusso, riconnessione, cambio
 # sorgente, resa dopo il limite) contro un finto server TCI su 127.0.0.1 (nbm_fake_tci.hpp), senza radio ne' TX
@@ -816,6 +823,7 @@ add_executable (test_nbm_tci_wide test_nbm_tci_wide.cpp
   ${CMAKE_SOURCE_DIR}/Audio/NbmSdrAngel.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmSdrIcomD3xx.cpp
   ${CMAKE_SOURCE_DIR}/Audio/NbmSdrSoundIq.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmSdrRtlTcp.cpp
   ${CMAKE_SOURCE_DIR}/Audio/NbmRtlTcp.cpp ${CMAKE_SOURCE_DIR}/lib/nbm_iqchan.cpp
+  ${CMAKE_SOURCE_DIR}/Audio/NbmSdrSpyServer.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmSpyServer.cpp
   ${CMAKE_SOURCE_DIR}/Audio/soundin.cpp ${CMAKE_SOURCE_DIR}/Audio/AudioInputSource.hpp
   ${CMAKE_SOURCE_DIR}/Audio/AudioStreamDescriptor.cpp)
 target_include_directories (test_nbm_tci_wide PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR})
@@ -880,6 +888,12 @@ target_include_directories (test_nbm_wide_modes PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_wide_modes Qt5::Test)
 add_test (NAME test_nbm_wide_modes COMMAND test_nbm_wide_modes)
 set_tests_properties (test_nbm_wide_modes PROPERTIES TIMEOUT 30)
+# IC8TEM-Claude (16/12, voce 62 / T3): scheda Segnalazioni DX dell'ascolto a banda larga (logica pura)
+add_executable (test_nbm_dx_alert test_nbm_dx_alert.cpp)
+target_include_directories (test_nbm_dx_alert PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_dx_alert Qt5::Test)
+add_test (NAME test_nbm_dx_alert COMMAND test_nbm_dx_alert)
+set_tests_properties (test_nbm_dx_alert PROPERTIES TIMEOUT 30)
 
 # IC8TEM-Claude (6/12, V2): ordine delle versioni degli aggiornamenti silenziosi (rc1 < rc2 < finale, 1.0.4 < 1.0.10)
 add_executable (test_nbm_version_compare test_nbm_version_compare.cpp)
@@ -1585,3 +1599,25 @@ target_include_directories (test_nbm_telnet_airdata PRIVATE ${CMAKE_SOURCE_DIR} 
 target_link_libraries (test_nbm_telnet_airdata wsjt_qt wsjt_cxx Qt5::Test Qt5::Network Qt5::Widgets Boost::log_setup)
 add_test (NAME test_nbm_telnet_airdata COMMAND test_nbm_telnet_airdata)
 set_tests_properties (test_nbm_telnet_airdata PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 60)
+
+# IC8TEM-Claude (16/12, voce 444): caselle di testo dei filtri senza il limite di 32767 caratteri (widgets/NbmUnlimitedBoxes.hpp)
+add_executable (test_nbm_unlimited_boxes test_nbm_unlimited_boxes.cpp)
+target_include_directories (test_nbm_unlimited_boxes PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_unlimited_boxes Qt5::Widgets Qt5::Test)
+add_test (NAME test_nbm_unlimited_boxes COMMAND test_nbm_unlimited_boxes)
+set_tests_properties (test_nbm_unlimited_boxes PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+# IC8TEM-Claude (16/12, voce 428, IZ0JNY): finestra «Stazione» (rotore e wattmetro): conti, riquadri, segnali, nessun
+# timer a finestra chiusa
+add_executable (test_nbm_station_window test_nbm_station_window.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmStationWindow.cpp)
+target_include_directories (test_nbm_station_window PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_station_window Qt5::Widgets Qt5::Test)
+add_test (NAME test_nbm_station_window COMMAND test_nbm_station_window)
+set_tests_properties (test_nbm_station_window PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+# IC8TEM-Claude (16/12, voce 413, IZ0BTV): regole per accendere e spegnere la radio via CAT (Transceiver/NbmRigPower.hpp)
+add_executable (test_nbm_rig_power test_nbm_rig_power.cpp)
+target_include_directories (test_nbm_rig_power PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/Transceiver ${CMAKE_BINARY_DIR})
+target_link_libraries (test_nbm_rig_power Boost::log Qt5::Test Qt5::Network Qt5::Widgets)
+add_test (NAME test_nbm_rig_power COMMAND test_nbm_rig_power)
+set_tests_properties (test_nbm_rig_power PROPERTIES TIMEOUT 30)

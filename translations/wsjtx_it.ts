@@ -633,6 +633,11 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
+        <source>Ideas for QO-100 (RX frequency in the log, TX frequency in the Log QSO window):</source>
+        <translation>Idee per il QO-100 (frequenza RX nel log, frequenza TX nella finestra Log QSO):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
         <source>and to all the radio amateurs who try the test versions and send their logs.</source>
         <translation>e a tutti i radioamatori che provano le versioni di collaudo e mandano i loro registri.</translation>
     </message>
@@ -1229,6 +1234,38 @@
 </context>
 <context>
     <name>Configuration::impl</name>
+    <message>
+        <source>Switching off the radio at closing is not enabled.</source>
+        <translation>Lo spegnimento della radio alla chiusura non è attivo.</translation>
+    </message>
+    <message>
+        <source>The CAT is not connected.</source>
+        <translation>Il CAT non è collegato.</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting or TX is enabled: stop the TX first.</source>
+        <translation>NBMODES sta trasmettendo o la TX è abilitata: ferma prima la TX.</translation>
+    </message>
+    <message>
+        <source>NBMODES shares the radio with other programs (Rigctl or TCI server).</source>
+        <translation>NBMODES condivide la radio con altri programmi (server Rigctl o TCI).</translation>
+    </message>
+    <message>
+        <source>This radio or CAT connection cannot be switched off from NBMODES.</source>
+        <translation>NBMODES non può spegnere questa radio o con questo collegamento CAT.</translation>
+    </message>
+    <message>
+        <source>Switch off the radio when NBMODES closes?</source>
+        <translation>Spegnere la radio alla chiusura di NBMODES?</translation>
+    </message>
+    <message>
+        <source>When you confirm the exit from NBMODES, it will switch off the radio via CAT.
+
+Never during a transmission, after a CAT error or a crash, or while NBMODES shares the radio (Rigctl or TCI server). Do not use it if other programs reach the radio through a virtual COM port or a network bridge (ser2net). Some radios cannot be switched on again via CAT: check yours before relying on it.</source>
+        <translation>Quando confermi l&apos;uscita da NBMODES, la radio si spegne via CAT.
+
+Mai durante una trasmissione, dopo un errore CAT o un arresto anomalo, o mentre NBMODES condivide la radio (server Rigctl o TCI). Non usarla se altri programmi raggiungono la radio con una COM virtuale o un ponte di rete (ser2net). Alcune radio non si possono riaccendere via CAT: prova la tua prima di contarci.</translation>
+    </message>
     <message>
         <source>Modes not yet tested on the air</source>
         <translation>Modi non ancora collaudati in aria</translation>
@@ -6436,6 +6473,16 @@ Errore: %2 - %3</translation>
         <translation>Frequenza RX</translation>
     </message>
     <message>
+        <location filename="../widgets/logqso.ui" line="597"/>
+        <source>TX Frequency</source>
+        <translation>Frequenza TX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/logqso.ui" line="607"/>
+        <source>Frequency where you transmitted (MHz): the FREQ field of the log. For satellites it is the uplink. Read only.</source>
+        <translation>Frequenza su cui hai trasmesso (MHz): il campo FREQ del log. Per i satelliti è la salita. Solo lettura.</translation>
+    </message>
+    <message>
         <location filename="../widgets/logqso.cpp" line="37"/>
         <source>Aircraft scatter</source>
         <translatorcomment>Propagazione via riflessione Scatter su velivoli</translatorcomment>
@@ -6730,6 +6777,58 @@ Errore (%2):%3</translation>
     <message>
         <source>VHF e Superiori source (.feed file)…</source>
         <translation>Fonte VHF e Superiori (file .feed)…</translation>
+    </message>
+    <message>
+        <source>Radio power</source>
+        <translation>Accensione della radio</translation>
+    </message>
+    <message>
+        <source>Switch on the radio</source>
+        <translation>Accendi la radio</translation>
+    </message>
+    <message>
+        <source>Reconnects the CAT and asks the radio to switch on (Hamlib, native Kenwood/Yaesu CAT, TCI). Many radios lose the USB port when switched off: then it cannot work.</source>
+        <translation>Riapre il CAT e chiede alla radio di accendersi (Hamlib, CAT nativo Kenwood/Yaesu, TCI). Molte radio spente perdono la porta USB: allora non funziona.</translation>
+    </message>
+    <message>
+        <source>Switch off the radio…</source>
+        <translation>Spegni la radio…</translation>
+    </message>
+    <message>
+        <source>Switches off the radio via CAT and closes the CAT. Never during TX or with TX enabled, never while NBMODES shares the radio. Hamlib and native CAT on a serial or USB port.</source>
+        <translation>Spegne la radio via CAT e chiude il CAT. Mai durante la TX o con la TX abilitata, mai mentre NBMODES condivide la radio. Hamlib e CAT nativo su porta seriale o USB.</translation>
+    </message>
+    <message>
+        <source>This CAT connection cannot switch on the radio from NBMODES.</source>
+        <translation>Con questo collegamento CAT NBMODES non può accendere la radio.</translation>
+    </message>
+    <message>
+        <source>Switching on the radio: the CAT reconnects…</source>
+        <translation>Accensione della radio: il CAT si ricollega…</translation>
+    </message>
+    <message>
+        <source>Switch off the radio now?</source>
+        <translation>Spegnere la radio adesso?</translation>
+    </message>
+    <message>
+        <source>The CAT will be closed. To use the radio again: Tools › Radio power › Switch on the radio, or switch it on by hand and press OK in the Settings or the frequency button.</source>
+        <translation>Il CAT verrà chiuso. Per usare di nuovo la radio: Strumenti › Accensione della radio › Accendi la radio, oppure accendila a mano e premi OK nelle Impostazioni o il pulsante della frequenza.</translation>
+    </message>
+    <message>
+        <source>Switch-off command sent to the radio, CAT closed</source>
+        <translation>Comando di spegnimento mandato alla radio, CAT chiuso</translation>
+    </message>
+    <message>
+        <source>The radio is already connected, transmitting or shared with other programs.</source>
+        <translation>La radio è già collegata, in trasmissione o condivisa con altri programmi.</translation>
+    </message>
+    <message>
+        <source>The CAT could not be reopened</source>
+        <translation>Non è stato possibile riaprire il CAT</translation>
+    </message>
+    <message>
+        <source>The radio was not switched off</source>
+        <translation>La radio non è stata spenta</translation>
     </message>
     <message>
         <source>%1: not yet tested on the air with NBMODES, so it is off for now. Click to read more and enable it anyway (experimental).</source>
@@ -8692,7 +8791,7 @@ Fare doppio clic per ripristinare il messaggio 73 standard</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2471"/>
         <source>Now</source>
-        <translation>Ora</translation>
+        <translation>Adesso</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2517"/>
@@ -15404,6 +15503,11 @@ Se altre istanze condividono questo log, perdono anche loro questi contatti.</tr
         <translation>RTL-SDR via rete (rtl_tcp; indirizzo in File o DLL, es. 192.168.1.20:1234 gain=30, vuoto = 127.0.0.1:1234)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SpyServer (Airspy, HF+, RTL-SDR via network, receive only; address in File or DLL, e.g. 192.168.1.20:5555 rate=48000 gain=10, empty = 127.0.0.1:5555)</source>
+        <translation>SpyServer (Airspy, HF+, RTL-SDR via rete, solo ricezione; indirizzo in File o DLL, es. 192.168.1.20:5555 rate=48000 gain=10, vuoto = 127.0.0.1:5555)</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3114"/>
         <source>FT8, in the QSO with the DX · always on</source>
         <translation>FT8, nel QSO col DX · sempre attivo</translation>
@@ -18694,7 +18798,27 @@ Controlla l&apos;antenna</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="96"/>
         <source>Rotator (rotctld)…</source>
-        <translation>Rotore (rotctld)…</translation>
+        <translation>Rotore (PstRotator o rotctld)…</translation>
+    </message>
+    <message>
+        <source>Hamlib rotctld (TCP)</source>
+        <translation>Hamlib rotctld (TCP)</translation>
+    </message>
+    <message>
+        <source>Protocol:</source>
+        <translation>Protocollo:</translation>
+    </message>
+    <message>
+        <source>Rotator address (host:port), empty to turn the rotator off:</source>
+        <translation>Indirizzo del rotore (host:porta), vuoto per spegnere il rotore:</translation>
+    </message>
+    <message>
+        <source>Station (rotator, power, SWR)…</source>
+        <translation>Stazione (rotore, potenza, ROS)…</translation>
+    </message>
+    <message>
+        <source>One window for the rotator and the power, SWR and ALC read from the radio.</source>
+        <translation>Una finestra per il rotore e per potenza, ROS e ALC letti dalla radio.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="98"/>
@@ -18704,7 +18828,7 @@ Controlla l&apos;antenna</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="103"/>
         <source>Rotator (rotctld)</source>
-        <translation>Rotore (rotctld)</translation>
+        <translation>Rotore (PstRotator o rotctld)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="104"/>
@@ -19324,7 +19448,7 @@ A fine orario (o quando chiudi il programma) ti chiedo se vuoi l&apos;estratto A
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15517"/>
         <source>Rotator: set it in Tools › Rotator (rotctld)…</source>
-        <translation>Rotore: impostalo in Strumenti › Rotore (rotctld)…</translation>
+        <translation>Rotore: impostalo in Strumenti › Rotore (PstRotator o rotctld)…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="177"/>
@@ -21446,6 +21570,14 @@ Migliore adesso per le meteore sporadiche: lato %9 = HOT %10. Al rotore: %11°.<
         <source>Valid for the rotator driven by NBMODES (Tools › Rotator: rotctld or PstRotator UDP, also towards YA-ROT). YA-ROT reading the status file gets only the locator and computes HOT by itself.</source>
         <translation>Vale per il rotore comandato da NBMODES (Strumenti › Rotore: rotctld o PstRotator UDP, anche verso YA-ROT). YA-ROT che legge il file di stato riceve solo il locatore e calcola l&apos;HOT da solo.</translation>
     </message>
+    <message>
+        <source>%1 is in %2: the radio does not move while TX is enabled or in Fox/Hound mode</source>
+        <translation>%1 è in %2: la radio non si sposta con Abilita TX acceso o in Fox/Hound</translation>
+    </message>
+    <message>
+        <source>%1 is in %2: only the frequency was set</source>
+        <translation>%1 è in %2: impostata solo la frequenza</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
@@ -22759,6 +22891,16 @@ Cifra + mio suffisso = %SO   Cifra + suo suffisso = %SH</translation>
         <location filename="../Audio/NbmRtlTcp.cpp" line="190"/>
         <source>RTL-SDR via network (rtl_tcp)</source>
         <translation>RTL-SDR via rete (rtl_tcp)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSpyServer.cpp" line="1"/>
+        <source>SpyServer: cannot read «%1» (example: 192.168.1.20:5555 rate=48000 gain=10 fmt=int16)</source>
+        <translation>SpyServer: non riesco a leggere «%1» (esempio: 192.168.1.20:5555 rate=48000 gain=10 fmt=int16)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSpyServer.cpp" line="1"/>
+        <source>SpyServer (Airspy, network)</source>
+        <translation>SpyServer (Airspy, via rete)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="154"/>
@@ -26444,6 +26586,22 @@ Entrambi.</translation>
         <location filename="../Configuration.ui" line="1862"/>
         <source>Read and display PWR and SWR</source>
         <translation>Leggere e visualizzare PWR e SWR</translation>
+    </message>
+    <message>
+        <source>Switch on the radio at startup</source>
+        <translation>Accendi la radio all&apos;avvio</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;At the first CAT connection after NBMODES starts, switch on the radio via CAT. Hamlib (radios that support it), native Kenwood/Yaesu CAT and TCI. Many radios lose the USB port when switched off: then only a serial port or a network connection can switch them on. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Alla prima connessione CAT dopo l&apos;avvio di NBMODES accende la radio via CAT. Hamlib (radio che lo permettono), CAT nativo Kenwood/Yaesu e TCI. Molte radio spente perdono la porta USB: allora solo una porta seriale o un collegamento di rete possono accenderle. Spenta di serie.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Switch off the radio when closing</source>
+        <translation>Spegni la radio alla chiusura</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching configuration or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Quando chiudi NBMODES confermando l&apos;uscita, spegne la radio via CAT. Mai durante una trasmissione o con la TX abilitata, dopo un errore CAT o un arresto anomalo, quando il CAT si riavvia, al cambio di configurazione o all&apos;aggiornamento, o mentre NBMODES condivide la radio (server Rigctl o TCI). Hamlib e CAT nativo su porta seriale o USB; non TCI né radio in rete. Spenta di serie.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1951"/>
@@ -33200,6 +33358,93 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
     </message>
 </context>
 <context>
+    <name>nbm::StationWindow</name>
+    <message>
+        <source>Station</source>
+        <translation>Stazione</translation>
+    </message>
+    <message>
+        <source>Rotator</source>
+        <translation>Rotore</translation>
+    </message>
+    <message>
+        <source>Now</source>
+        <translation>Adesso</translation>
+    </message>
+    <message>
+        <source>Azimuth</source>
+        <translation>Azimut</translation>
+    </message>
+    <message>
+        <source>Turn</source>
+        <translation>Gira</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Stop</translation>
+    </message>
+    <message>
+        <source>Power meter (from the radio)</source>
+        <translation>Wattmetro (dalla radio)</translation>
+    </message>
+    <message>
+        <source>ALC</source>
+        <translation>ALC</translation>
+    </message>
+    <message>
+        <source>Power</source>
+        <translation>Potenza</translation>
+    </message>
+    <message>
+        <source>SWR</source>
+        <translation>ROS</translation>
+    </message>
+    <message>
+        <source>Rotator off.</source>
+        <translation>Rotore spento.</translation>
+    </message>
+    <message>
+        <source>Rotator settings…</source>
+        <translation>Impostazioni del rotore…</translation>
+    </message>
+    <message>
+        <source>Amplifier and antenna switch: in the next phase.</source>
+        <translation>Amplificatore e commutatore d'antenna: nella prossima fase.</translation>
+    </message>
+    <message>
+        <source>The rotator does not answer: %1</source>
+        <translation>Il rotore non risponde: %1</translation>
+    </message>
+    <message>
+        <source>To DX (%1)</source>
+        <translation>Al DX (%1)</translation>
+    </message>
+    <message>
+        <source>Long path (%1)</source>
+        <translation>Percorso lungo (%1)</translation>
+    </message>
+    <message>
+        <source>No DX selected</source>
+        <translation>Nessun DX scelto</translation>
+    </message>
+    <message>
+        <source>DX: %1, no locator</source>
+        <translation>DX: %1, senza locatore</translation>
+    </message>
+    <message>
+        <source>DX: %1</source>
+        <translation>DX: %1</translation>
+    </message>
+    <message>
+        <source>Readings off: Settings › Radio › «Read and display PWR and SWR».</source>
+        <translation>Letture spente: Impostazioni › Radio › «Leggere e visualizzare PWR e SWR».</translation>
+    </message>
+    <message>
+        <source>Values only in TX. ALC if the radio sends it.</source>
+        <translation>Valori solo in TX. ALC se la radio lo manda.</translation>
+    </message>
+</context>
+<context>
     <name>nbm::WideWatch</name>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="364"/>
@@ -33511,6 +33756,50 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
         <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
         <source>Also other computers of the local network can connect (Windows may ask to allow it in the firewall)</source>
         <translation>Si possono collegare anche gli altri computer della rete locale (Windows può chiedere di permetterlo nel firewall)</translation>
+    </message>
+    <message>
+        <source>Why</source>
+        <translation>Perché</translation>
+    </message>
+    <message>
+        <source>Heard on</source>
+        <translation>Sentito su</translation>
+    </message>
+    <message>
+        <source>CQ</source>
+        <translation>CQ</translation>
+    </message>
+    <message>
+        <source>DX alerts</source>
+        <translation>Segnalazioni DX</translation>
+    </message>
+    <message>
+        <source>Only the DX worth a QSO, one row per station with every band and mode it is heard on, the most important first: new DXCC, new band, new mode, DXpedition, Wanted. A row leaves after 15 minutes without hearing the station or when the QSO is logged · double click: tune the radio there, in its mode (FT8/FT4) · right click: spot it (always with the confirmation window)</source>
+        <translation>Solo i DX che valgono un QSO, un rigo per stazione con tutte le bande e i modi in cui si sente, dal più importante: DXCC nuovo, banda nuova, modo nuovo, spedizione, Ricercato. Un rigo esce dopo 15 minuti senza ascolto della stazione o quando il QSO è a log · doppio clic: porta la radio lì, nel suo modo (FT8/FT4) · tasto destro: spot (sempre con la finestra di conferma)</translation>
+    </message>
+    <message>
+        <source>new DXCC</source>
+        <translation>DXCC nuovo</translation>
+    </message>
+    <message>
+        <source>new band</source>
+        <translation>banda nuova</translation>
+    </message>
+    <message>
+        <source>new mode</source>
+        <translation>modo nuovo</translation>
+    </message>
+    <message>
+        <source>DXpedition</source>
+        <translation>spedizione</translation>
+    </message>
+    <message>
+        <source>Wanted</source>
+        <translation>Ricercato</translation>
+    </message>
+    <message>
+        <source>mode</source>
+        <translation>modo</translation>
     </message>
 </context>
 <context>

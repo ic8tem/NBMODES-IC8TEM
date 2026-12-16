@@ -15,6 +15,7 @@
 #include <QRegularExpression>
 #include <QTableWidget>
 #include <QTabWidget>
+#include <QTimer>
 #include <QMenu>
 #include <QVBoxLayout>
 #include <QSettings>
@@ -123,7 +124,27 @@ namespace nbm
       for (int c = 0; c < 9; ++c) if (widths[c] > 0) heard_->setColumnWidth (c, widths[c]);
       heard_->horizontalHeader ()->setSectionResizeMode (7, QHeaderView::Stretch);
     }
-    for (auto * t : {table_, heard_})
+    // IC8TEM-Claude (16/12, voce 62 / T3, IC8TEM: «T3: la segnalazione DX multimodo… questo ci vorrebbe», poi «si», «solo
+    // qua», «no», «solo pskrep»): scheda Segnalazioni DX, un rigo per DX con tutte le bande e i modi in cui si sente, dal
+    // piu' importante (DXCC nuovo, banda nuova, modo nuovo, spedizione, Ricercato). Solo qui: niente suono, niente spot
+    // automatici (PSK Reporter resta la casella di sotto). Il rigo esce dopo 15 minuti senza ascolto o dopo il QSO a log.
+    dx_ = new QTableWidget {0, 7, this};
+    dx_->setHorizontalHeaderLabels ({tr ("Why"), tr ("Call"), tr ("DXCC"), tr ("Heard on"), tr ("dB"), tr ("UTC"), tr ("CQ")});
+    dx_->setToolTip (tr ("Only the DX worth a QSO, one row per station with every band and mode it is heard on, the most important "
+                         "first: new DXCC, new band, new mode, DXpedition, Wanted. A row leaves after 15 minutes without hearing "
+                         "the station or when the QSO is logged · double click: tune the radio there, in its mode (FT8/FT4) · "
+                         "right click: spot it (always with the confirmation window)"));
+    {
+      auto const fm = fontMetrics ();
+      auto const w = [&fm] (QString const& t) {return fm.horizontalAdvance (t) + 16;};
+      int const widths[] = {w (tr ("new DXCC")), w ("WW9WWW/P"), 0, w ("20m FT8, 17m FT4, 15m FT8"), w ("-24"), w ("000000"), w (tr ("CQ"))};
+      for (int c = 0; c < 7; ++c) if (widths[c] > 0) dx_->setColumnWidth (c, widths[c]);
+      dx_->horizontalHeader ()->setSectionResizeMode (2, QHeaderView::Stretch);
+    }
+    dxExpire_ = new QTimer {this};
+    dxExpire_->setInterval (30000);
+    connect (dxExpire_, &QTimer::timeout, this, [this] {expireDx ();});
+    for (auto * t : {table_, heard_, dx_})
       {
         t->verticalHeader ()->hide ();
         t->verticalHeader ()->setDefaultSectionSize (fontMetrics ().height () + 6);
@@ -135,13 +156,15 @@ namespace nbm
         connect (t, &QTableWidget::cellDoubleClicked, this, [this, t] (int r, int) {
             RowInfo ri;
             rowInfo (t, r, ri);   // anche senza nominativo (messaggio libero) porta la radio li'
-            if (ri.dialHz > 0) Q_EMIT tuneRequested (ri.dialHz, ri.audio, ri.call);
+            if (ri.dialHz > 0) Q_EMIT tuneRequested (ri.dialHz, ri.audio, ri.call, ri.mode);
           });
       }
-    auto * tabs = new QTabWidget {this};
-    tabs->addTab (table_, tr ("All decodes"));
-    tabs->addTab (heard_, tr ("DX heard"));
-    v->addWidget (tabs, 1);
+    tabs_ = new QTabWidget {this};
+    tabs_->addTab (table_, tr ("All decodes"));
+    tabs_->addTab (heard_, tr ("DX heard"));
+    tabs_->addTab (dx_, tr ("DX alerts"));
+    connect (tabs_, &QTabWidget::currentChanged, this, [this] (int) {if (dxDirty_) refreshDx ();});
+    v->addWidget (tabs_, 1);
     status_ = new QLabel {this};
     status_->setObjectName ("nbmMuted");
     // IC8TEM-Claude (4/12, T2): segnalazione a PSK Reporter, spenta di serie; serve anche l'opzione di WSJT-X
@@ -162,6 +185,8 @@ namespace nbm
     connect (clear, &QPushButton::clicked, this, [this] {
         table_->setRowCount (0);
         heard_->setRowCount (0);
+        board_.clear ();                    // voce 62 / T3
+        dx_->setRowCount (0);
         decodes_ = 0;
         status_->setText (tr ("%1 channels, %2").arg (dials_.size ()).arg (modesText ()));
       });
@@ -285,6 +310,21 @@ namespace nbm
   {
     if (!t || r < 0 || r >= t->rowCount ()) return false;
     auto const at = [t, r] (int c) {return t->item (r, c);};
+    if (t == dx_)
+      {
+        // IC8TEM-Claude (16/12, voce 62 / T3): il DX dalla scheda, l'ascolto piu' importante (banda e modo)
+        auto const * e = at (1) ? board_.find (at (1)->data (Qt::UserRole).toString ()) : nullptr;
+        auto const * best = e ? e->bestSpot () : nullptr;
+        if (!best) return false;
+        auto const& s = *best;
+        out.call = e->call;
+        out.grid = e->grid;
+        out.mode = s.mode;
+        out.dialHz = s.dialHz;
+        out.audio = s.audio;
+        out.db = s.db;
+        return true;
+      }
     if (t == heard_)
       {
         if (!at (0) || !at (2) || !at (3) || !at (4)) return false;
@@ -322,11 +362,12 @@ namespace nbm
     auto * got = m.exec (t->viewport ()->mapToGlobal (p));
     if (!got) return;
     if (got == spot || got == dxs) Q_EMIT spotRequested (rf, ri.call, ri.grid, ri.mode, ri.db, got == dxs);
-    else if (got == tune) Q_EMIT tuneRequested (ri.dialHz, ri.audio, ri.call);
+    else if (got == tune) Q_EMIT tuneRequested (ri.dialHz, ri.audio, ri.call, ri.mode);
   }
 
   void WideWatch::updateHeard (QString const& call, QString const& grid, QString const& band, QString const& country,
-                               bool newDxcc, bool newBand, QString const& utc, double dialHz, int audio, int db, QString const& mode)
+                               bool newDxcc, bool newBand, bool newMode, QString const& utc, double dialHz, int audio, int db,
+                               QString const& mode)
   {
     auto const key = call + '|' + band;
     int count = 1, best = db;
@@ -344,7 +385,8 @@ namespace nbm
     double const rf = dialHz + audio;
     heard_->insertRow (0);
     QStringList const cols {call, band, mode, QString::number (rf / 1e6, 'f', 4), QString::number (best), utc.left (6),
-                            QString::number (count), country, newDxcc ? tr ("DXCC") : newBand ? tr ("band") : QString {}};
+                            QString::number (count), country,
+                            newDxcc ? tr ("DXCC") : newBand ? tr ("band") : newMode ? tr ("mode") : QString {}};
     for (int c = 0; c < cols.size (); ++c)
       {
         auto * it = new QTableWidgetItem {cols[c]};
@@ -662,9 +704,9 @@ namespace nbm
     auto const w = words.split (' ');
     QString call, grid, band;
     callGridOf (words, call, grid);
-    bool newDxcc = false, newBand = false;
+    bool newDxcc = false, newBand = false, newMode = false;
     // IC8TEM-Claude (4/12, T2): DXCC e novita' per la banda e il modo di questa finestra (prima: sempre FT8, senza banda)
-    QString const country = countryOf && !call.isEmpty () ? countryOf (call, rf + df, mode, &band, &newDxcc, &newBand) : QString {};
+    QString const country = countryOf && !call.isEmpty () ? countryOf (call, rf + df, mode, &band, &newDxcc, &newBand, &newMode) : QString {};
     // IC8TEM-Claude (12/12, voce 392, F14 di JTSkimmer): una chiamata a me (rosso) o un Ricercato (arancio) si vedono
     // subito anche qui, sopra il viola del DXCC nuovo. Il mio nominativo si confronta senza /P e prefissi (base)
     bool toMe = false;
@@ -696,7 +738,27 @@ namespace nbm
         table_->setItem (0, c, it);
       }
     while (table_->rowCount () > 500) table_->removeRow (table_->rowCount () - 1);
-    if (!call.isEmpty ()) updateHeard (call, grid, band, country, newDxcc, newBand, utc, rf, df, db, mode);
+    if (!call.isEmpty ()) updateHeard (call, grid, band, country, newDxcc, newBand, newMode, utc, rf, df, db, mode);
+    // IC8TEM-Claude (16/12, voce 62 / T3): scheda Segnalazioni DX. Solo righe sicure (niente «?» ne' a priori), mai il mio
+    // nominativo; newDxcc/newBand/newMode li da' countryOf solo per entita' conosciute (fra < > niente)
+    if (!call.isEmpty () && !country.isEmpty () && dx::sureLine (words))
+      {
+        int flags = (newDxcc ? dx::NewDxcc : 0) | (newBand ? dx::NewBand : 0) | (newMode ? dx::NewMode : 0)
+          | (isWanted ? dx::Wanted : 0);
+        if (dxpedition && dxpedition (call, country, grid, band, mode)) flags |= dx::Dxpedition;
+        bool mine = false;
+        if (myCall)
+          {
+            auto const me = myCall ().trimmed ().toUpper ();
+            mine = !me.isEmpty () && (call == me || call.split ('/').contains (me));
+          }
+        if (flags && !mine && board_.add (call, country, grid, band, mode, rf, df, db, utc.left (6),
+                                          QDateTime::currentMSecsSinceEpoch (), flags, w.value (0) == "CQ"))
+          {
+            if (!dxExpire_->isActive ()) dxExpire_->start ();
+            scheduleDxRefresh ();
+          }
+      }
     ++decodes_;
     ++curDecodes_;
     // IC8TEM-Claude (5/12, T3): i periodi saltati restano scritti (prima la decodifica dopo li cancellava)
@@ -705,5 +767,94 @@ namespace nbm
                       + (skipped_ > 0 ? tr (" · %1 periods skipped").arg (skipped_) : QString {}));
     Q_EMIT spotted (utc, rf + df, db, words, mode);
     Q_EMIT decodedRow (utc, rf, df, db, words, mode);     // voce 393
+  }
+
+  // IC8TEM-Claude (16/12, voce 62 / T3): ridisegnare 300 righe a ogni decodifica costerebbe sui PC vecchi (con 8 canali
+  // arrivano circa 8 righe al secondo): al massimo una volta ogni 2 s, e solo se la scheda si vede (altrimenti quando la si apre)
+  void WideWatch::scheduleDxRefresh ()
+  {
+    dxDirty_ = true;
+    if (dxRefreshQueued_) return;
+    dxRefreshQueued_ = true;
+    QTimer::singleShot (2000, this, [this] {
+        dxRefreshQueued_ = false;
+        if (dxDirty_ && isVisible () && tabs_ && tabs_->currentWidget () == dx_) refreshDx ();
+      });
+  }
+
+  void WideWatch::refreshDx ()
+  {
+    dxDirty_ = false;
+    // la riga scelta resta scelta (per nominativo) quando la scheda si ridisegna
+    QString keep;
+    if (auto * it = dx_->item (dx_->currentRow (), 1)) keep = it->data (Qt::UserRole).toString ();
+    auto const list = board_.sorted ();
+    dx_->setUpdatesEnabled (false);
+    dx_->setRowCount (list.size ());
+    int keepRow = -1;
+    for (int r = 0; r < list.size (); ++r)
+      {
+        auto const& e = *list[r];
+        int const f = e.flags ();
+        QStringList why;
+        if (f & dx::NewDxcc) why << tr ("new DXCC");
+        if (f & dx::NewBand) why << tr ("new band");
+        if (f & dx::NewMode) why << tr ("new mode");
+        if (f & dx::Dxpedition) why << tr ("DXpedition");
+        if (f & dx::Wanted) why << tr ("Wanted");
+        QStringList const cols {why.join (QStringLiteral (", ")), e.call, e.country, e.where (), QString::number (e.bestDb ()),
+                                e.spots.front ().utc, e.cq () ? tr ("CQ") : QString {}};
+        // colori come le altre due schede: viola DXCC nuovo (piu' chiaro per la banda), arancio Ricercato
+        QColor bg;
+        if (f & dx::NewDxcc) bg = QColor {0xc0, 0x00, 0xc0, 60};
+        else if (f & dx::NewBand) bg = QColor {0xc0, 0x00, 0xc0, 25};
+        else if (f & dx::NewMode) bg = QColor {0xc0, 0x00, 0xc0, 12};
+        else if (f & dx::Dxpedition) bg = QColor {0x00, 0xa0, 0x00, 45};
+        else if (f & dx::Wanted) bg = QColor {0xff, 0x99, 0x00, 80};
+        for (int c = 0; c < cols.size (); ++c)
+          {
+            auto * it = dx_->item (r, c);
+            if (!it) {it = new QTableWidgetItem; dx_->setItem (r, c, it);}
+            it->setText (cols[c]);
+            it->setBackground (bg);
+            QFont font = it->font ();
+            font.setBold (c == 1 && e.cq ());
+            it->setFont (font);
+            if (c == 1) it->setData (Qt::UserRole, e.call);
+            if (c == 2) it->setToolTip (e.grid);     // revisione: anche vuoto, la riga puo' essere di un altro DX
+          }
+        if (e.call == keep) keepRow = r;
+      }
+    if (keepRow >= 0) dx_->setCurrentCell (keepRow, dx_->currentColumn () < 0 ? 0 : dx_->currentColumn ());
+    dx_->setUpdatesEnabled (true);
+  }
+
+  void WideWatch::showEvent (QShowEvent * e)
+  {
+    QWidget::showEvent (e);
+    if (dxDirty_ && tabs_ && tabs_->currentWidget () == dx_) refreshDx ();
+  }
+
+  void WideWatch::expireDx ()
+  {
+    if (board_.expire (QDateTime::currentMSecsSinceEpoch ()) > 0) scheduleDxRefresh ();
+    if (board_.size () == 0) dxExpire_->stop ();
+  }
+
+  void WideWatch::reclassifyDx ()
+  {
+    if (!board_.size () || !countryOf) return;
+    int const changed = board_.reclassify ([this] (dx::Entry const& e, dx::Spot const& s) {
+        QString band;
+        bool newDxcc = false, newBand = false, newMode = false;
+        countryOf (e.call, s.dialHz + s.audio, s.mode, &band, &newDxcc, &newBand, &newMode);
+        int f = (newDxcc ? dx::NewDxcc : 0) | (newBand ? dx::NewBand : 0) | (newMode ? dx::NewMode : 0);
+        // Ricercati: l'elenco puo' aver perso la voce col QSO (removeLogged); spedizione: esce quando e' a log su banda e modo
+        if (wanted && wanted (e.call, e.country, e.grid)) f |= dx::Wanted;
+        if (dxpedition && dxpedition (e.call, e.country, e.grid, s.band, s.mode)) f |= dx::Dxpedition;
+        return f;
+      });
+    if (changed) scheduleDxRefresh ();
+    if (board_.size () == 0) dxExpire_->stop ();
   }
 }

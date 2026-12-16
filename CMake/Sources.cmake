@@ -201,6 +201,8 @@ set (wsjtx_CXXSRCS
   Audio/NbmSdrSoundIq.cpp
   Audio/NbmSdrRtlTcp.cpp
   Audio/NbmRtlTcp.cpp
+  Audio/NbmSdrSpyServer.cpp
+  Audio/NbmSpyServer.cpp
   Audio/NbmIcomLanAudio.cpp
   widgets/meterwidget.cpp
   widgets/signalmeter.cpp
@@ -286,6 +288,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmWideFeeds.cpp
   widgets/NbmTropoAlert.cpp
   widgets/NbmRotator.cpp
+  widgets/NbmStationWindow.cpp     # IC8TEM-Claude (16/12, voce 428): finestra «Stazione»
   widgets/NbmLogUpload.cpp
   widgets/NbmWavelogQueue.cpp
   widgets/NbmTelegram.cpp          # IC8TEM-Claude (11/12, voce 34 seguito)

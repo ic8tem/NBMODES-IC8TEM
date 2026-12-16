@@ -113,9 +113,14 @@ namespace nbm
     // 12/12 (IZ8DSX, IC-9700: «MSK144 144360 va a 277»): «Tx CQ nnn» manda il CQ su MHz + nnn kHz. Vale solo se
     // l'operatore vede sia la casella sia la frequenza nnn: nella vista JTDX la casella era prestata da sola, senza
     // scritta, e la TX andava su 144,277 senza che la frequenza si vedesse da nessuna parte.
-    inline bool callingFrequencyActive (bool boxEnabled, bool boxShown, bool boxChecked, bool frequencyShown)
+    // IC8TEM-Claude (16/12, voce 416, IK5AEQ): nei modi MS di MSHV (FSK441, JTMS, ISCAT, JT6M, MSKMS, con la radio in
+    // MSK144) il CQ e' la macro Tx6 senza kHz («CQ IK5AEQ»): con la casella spuntata la TX andava sulla frequenza nnn
+    // senza annunciarla e le risposte arrivavano dove non si ascolta. Li' il CQ con la QRG e' la macro Tx7 di MSHV e il
+    // proprio CQ non sposta la radio (REQUISITI, FSK441 proposta 7)
+    inline bool callingFrequencyActive (bool boxEnabled, bool boxShown, bool boxChecked, bool frequencyShown,
+                                        bool mshvMacroMode = false)
     {
-      return boxEnabled && boxShown && boxChecked && frequencyShown;
+      return boxEnabled && boxShown && boxChecked && frequencyShown && !mshvMacroMode;
     }
   }
 }

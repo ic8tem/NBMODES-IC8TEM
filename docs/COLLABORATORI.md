@@ -46,7 +46,7 @@ Non sono tester: sono citati per il codice o per le idee prese dai loro programm
 
 - Base e modi digitali: K1JT, K9AN, G4WJS e il WSJT Development Group (WSJT-X); IU8LMC e 9H1SR (superldpc); IV3NWV (SuperFox).
 - Programmi da cui vengono codice o idee: JTDX (UA3DJY e collaboratori), MSHV (LZ2HV), JTSkimmer (VE3NEA), WSJT-Z (SQ9FVE), JTDX-VU e mshv-macos-port (VU2CPL), DG2YCB, IZ6NNH, FSK441-PLUS (GW4WND), Club Log Universal Listener (IK2JUB), Linrad (SM5BSZ).
-- Idee per singole voci, codice scritto da capo: PA1HD (QO-100, voci 404 e 443, in lavorazione), VU3EXH (voci 181, 185), F4NJU (voci 200-201), SQ5WBW (202), JK1VUZ (204), KF0OZX (211), WA1HCO (212), KK7GWY (153-154), F5VKV (T4).
+- Idee per singole voci, codice scritto da capo: PA1HD (QO-100, voci 443 e 404), VU3EXH (voci 181, 185), F4NJU (voci 200-201), SQ5WBW (202), JK1VUZ (204), KF0OZX (211), WA1HCO (212), KK7GWY (153-154), F5VKV (T4).
 
 ## Non sono in questo elenco
 
