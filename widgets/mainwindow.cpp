@@ -9846,6 +9846,10 @@ void MainWindow::readFromStdout()                             //readFromStdout
           nbmActivityCheckWindow ();   // FT8 Activity: stop automatico a fine orario (se confinata)
           nbmCallArmComplete ();       // voce 90: scatto dell aggancio, cicli del watchdog
           nbmRxHopComplete ();         // voce 202: ascolto a rotazione, cambio di banda dopo la passata finale
+          // IC8TEM-Claude (16/12, voce 452, revisione): il periodo di questa decodifica, per il conteggio delle righe in
+          // nbmDecodeStatsDone. m_dateTimeSeqStart non basta: con il decoder in arretrato (finale FT8 rimandata) e' gia'
+          // passato al periodo dopo e azzererebbe un conteggio vero
+          m_nbmStatDecodedPeriod = m_activeJt9Decode.context.sequenceStart;
           m_activeJt9Decode = {};
           finishDecodeUi ();
           endDecode (DecodeOwner::Jt9);

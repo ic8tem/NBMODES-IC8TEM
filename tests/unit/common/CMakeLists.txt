@@ -1588,6 +1588,14 @@ target_link_libraries (test_nbm_diversity Qt5::Test Qt5::Network)
 add_test (NAME test_nbm_diversity COMMAND test_nbm_diversity)
 set_tests_properties (test_nbm_diversity PROPERTIES TIMEOUT 30)
 
+# IC8TEM-Claude (16/12, voce 452, IK3BNO): spia AUDIO con isteresi e «ingresso saturo», conteggio delle decodifiche
+# nei periodi vuoti (widgets/NbmStatoSpie.hpp)
+add_executable (test_nbm_stato_spie test_nbm_stato_spie.cpp)
+target_include_directories (test_nbm_stato_spie PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_stato_spie Qt5::Test)
+add_test (NAME test_nbm_stato_spie COMMAND test_nbm_stato_spie)
+set_tests_properties (test_nbm_stato_spie PROPERTIES TIMEOUT 30)
+
 # IC8TEM-Claude (13/12, voce 381): riga «SDR» del riquadro Stato, spia del flusso I/Q (solo intestazioni)
 add_executable (test_nbm_sdr_status test_nbm_sdr_status.cpp)
 target_include_directories (test_nbm_sdr_status PRIVATE ${CMAKE_SOURCE_DIR})

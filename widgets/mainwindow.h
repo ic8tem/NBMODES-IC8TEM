@@ -2302,6 +2302,8 @@ private:
   int m_nbmAlcCalLatest {-1};
   bool m_nbmAlcCalHaveNew {false};
   qint64 m_nbmRxPeriodEndMs {-1};
+  qint64 m_nbmRxClipLastMs {-1};
+  QDateTime m_nbmStatDecodedPeriod;   // voce 452: inizio del periodo della decodifica appena finita (conteggio delle righe)   // voce 452: fine dell'ultimo periodo di sola ricezione con l'ingresso saturo (spia AUDIO)
   nbm::weakrr73::Params m_nbmWeakRr73Params;
   nbm::weakrr73::State m_nbmWeakRr73;
   bool m_nbmWeakRr73LastHold {false};

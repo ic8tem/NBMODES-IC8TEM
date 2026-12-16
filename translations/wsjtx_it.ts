@@ -18294,6 +18294,16 @@ Controlla l&apos;antenna</translation>
         <translation>QSO con %1 registrato (%2 %3)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>sound card input saturated: lower the radio or Windows recording level, not Vol RX</source>
+        <translation>ingresso della scheda audio saturo: abbassa il livello della radio o di registrazione di Windows, non il Vol RX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Receive volume: raises or lowers the audio after the sound card. If the sound card input is saturated, lower the radio or Windows recording level: Vol RX cannot undo it</source>
+        <translation>Volume di ricezione: alza o abbassa l&apos;audio dopo la scheda audio. Se l&apos;ingresso della scheda è saturo abbassa il livello della radio o di registrazione di Windows: il Vol RX non lo ripara</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
         <source>UDP free text refused: the station was heard only by the remote SDR</source>
         <translation>Testo libero UDP rifiutato: la stazione l&apos;ha sentita solo l&apos;SDR remoto</translation>
