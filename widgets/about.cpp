@@ -152,7 +152,8 @@ CAboutDlg::CAboutDlg(QWidget *parent) :
     // IC8TEM-Claude (12/12, IC8TEM: «tutti i nominativi radioamatoriali che cito in queste sessioni vanno iscritti come tester,
     // e ringraziare. in modo speciale ik0nht ik7fpv iw2dni iz7nlj»; «il call dk5ewq va corretto in dk5ew»): elenco raccolto
     // dai messaggi di IC8TEM e dai documenti, con verifica (esclusi autori, nominativi di esempio e stazioni sentite in aria)
-    // IC8TEM-Claude (voce 417, 14-15/12): IK0CHU, IK3BNO, IK5AEQ, IZ0BTV, IK3JLT; 16/12 IZ7AUH, IT9RWB; elenco con ruoli e voci in docs/COLLABORATORI.md
+    // IC8TEM-Claude (voce 417, 14-15/12): IK0CHU, IK3BNO, IK5AEQ, IZ0BTV, IK3JLT; elenco con ruoli e voci in docs/COLLABORATORI.md
+    // IC8TEM-Claude (16/12, IC8TEM: «aggiorna l'elenco dei ringraziamenti»): IZ7AUH (voce 431), IT9RWB (voce 437)
     + "<b>" + QCoreApplication::translate ("CAboutDlg", "Thanks to the beta testers") + "</b>" + br
     + QCoreApplication::translate ("CAboutDlg", "Special thanks to:") + " "
     + "Pierluigi, IK0NHT &mdash; Giuseppe, IK7FPV &mdash; IW2DNI &mdash; Fabio, IZ7NLJ" + br
