@@ -204,6 +204,7 @@
 #include "lib/nbm_mscleaner.hpp"
 #include "NbmAircraft.hpp"
 #include "NbmAircraftAsync.hpp"
+#include "NbmAirDataWindow.hpp"         // IC8TEM-Claude (16/12, voce 409)
 #include "widgets/NbmRotator.hpp"   // #6: tasto "Punta il rotore" nel popup aircraft
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
@@ -14086,6 +14087,10 @@ void MainWindow::nbmSetupCluster ()
   auto * set = new QAction {tr ("DX cluster settings…"), this};
   connect (set, &QAction::triggered, this, [this] {nbmClusterSettings ();});
   m_nbmChatMenu->addAction (set);
+  auto * telnet = new QAction {tr ("Telnet cluster…"), this};   // IC8TEM-Claude (16/12, voce 409)
+  telnet->setObjectName (QStringLiteral ("nbmActTelnet"));
+  connect (telnet, &QAction::triggered, this, [this] {nbmTelnetWindow ();});
+  m_nbmChatMenu->addAction (telnet);
   // G4 popup 5: tasto destro sulle decodifiche = spot al DX cluster
   auto hook = [this] (QMenu * menu, QString const& text) {
       if (text.trimmed ().isEmpty ()) return;
@@ -14125,6 +14130,11 @@ void MainWindow::nbmSetupCluster ()
         else if (qgetenv ("NBM_CLUSTER_DEMO") == "spot") nbmClusterSpotDialog ("133100 -12  0.2 1500 ~  CQ SP9ABC KN09");
         else nbmClusterWindow ();
       });
+  // IC8TEM-Claude (16/12, voce 409): prove a vista delle finestre Telnet cluster e Dati aerei (mainwindow_nbm409.cpp)
+  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_TELNET_DEMO"))
+    QTimer::singleShot (4000, this, [this] {nbmTelnetWindow ();});
+  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_AIRDATA_DEMO"))
+    QTimer::singleShot (4000, this, [this] {nbmAirDataWindow ();});
 }
 
 void MainWindow::nbmClusterWindow ()
@@ -14301,7 +14311,8 @@ void MainWindow::nbmClusterWindow ()
   v->addWidget (hint);
   auto * buttons = new QHBoxLayout;
   auto * manual = new QPushButton {tr ("Manual spot…"), dlg};
-  auto * command = new QPushButton {tr ("Cluster command…"), dlg};
+  // IC8TEM-Claude (16/12, voce 409): il comando si scrive nella finestra Telnet, dove si vede anche la risposta
+  auto * command = new QPushButton {tr ("Telnet / commands…"), dlg};
   auto * settings = new QPushButton {tr ("Settings"), dlg};
   auto * link = new QPushButton {m_nbmCluster->isConnected () ? tr ("Disconnect") : tr ("Connect"), dlg};
   auto * close = new QPushButton {tr ("Close"), dlg};
@@ -14330,11 +14341,7 @@ void MainWindow::nbmClusterWindow ()
         }
     });
   connect (manual, &QPushButton::clicked, this, [this] {nbmClusterSpotDialog ({});});
-  connect (command, &QPushButton::clicked, this, [this, dlg] {
-      bool ok {false};
-      auto const c = QInputDialog::getText (dlg, tr ("Cluster command"), tr ("Command (e.g. sh/dx 20):"), QLineEdit::Normal, {}, &ok);
-      if (ok && !c.trimmed ().isEmpty ()) m_nbmCluster->sendCommand (c.trimmed ());
-    });
+  connect (command, &QPushButton::clicked, this, [this] {nbmTelnetWindow ();});
   connect (settings, &QPushButton::clicked, this, [this] {nbmClusterSettings ();});
   connect (close, &QPushButton::clicked, dlg, &QDialog::close);
   nbmClusterRefresh ();
@@ -14961,6 +14968,7 @@ namespace
     QDateTime mutedUntil;
     QSet<QString> alerted;
     bool useOpenSky {false};
+    bool useVrs {false};   // IC8TEM-Claude (16/12, voce 409): VHF e Superiori, riserva prima di OpenSky
     bool toldFallback {false};
     QString token;
     QDateTime tokenExpiry;
@@ -15072,6 +15080,14 @@ void MainWindow::nbmSetupAircraft ()
   auto * opt = new QAction {tr ("Aircraft scatter options…"), this};   // #5/#7 maschera a linguette
   connect (opt, &QAction::triggered, this, [this] {nbmAircraftOptions ();});
   m_nbmAircraftMenu->addAction (opt);
+  // IC8TEM-Claude (16/12, voce 409): scambio dati in chiaro e fonte di riserva VHF e Superiori (file .feed di AirScout)
+  auto * airData = new QAction {tr ("Aircraft data (exchange with the services)…"), this};
+  airData->setObjectName (QStringLiteral ("nbmActAirData"));
+  connect (airData, &QAction::triggered, this, [this] {nbmAirDataWindow ();});
+  m_nbmAircraftMenu->addAction (airData);
+  auto * vrsFeed = new QAction {tr ("VHF e Superiori source (.feed file)…"), this};
+  connect (vrsFeed, &QAction::triggered, this, [this] {nbm::AirDataWindow::importVrsFeed (this, m_settings);});
+  m_nbmAircraftMenu->addAction (vrsFeed);
   // IC8TEM-Claude (10/12, voce 112): qui c'era la seconda «FT8 Activity» (tabellone, chiave NBM/Activity/On) con il suo
   // auto-mercoledi': ora c'e' un solo comando (m_nbmFt8Activity, menu FT8/FT4) che guida anche il tabellone. Restano le Opzioni.
   auto * ftActivityOpt = new QAction {tr ("FT8 Activity options…"), this};
@@ -15122,9 +15138,25 @@ void MainWindow::nbmAircraftPoll ()
   auto const path = nbm::aircraft::distanceKm (me, dx);
   auto const mid = nbm::aircraft::destination (me, nbm::aircraft::bearingDeg (me, dx), path / 2);
   auto const now = QDateTime::currentDateTimeUtc ();
+  // IC8TEM-Claude (16/12, voce 409, IC8TEM: VHF e Superiori «di riserva»): airplanes.live non risponde da 2 minuti ->
+  // VHF e Superiori, se il file .feed e' stato importato; poi, se tace anche quello per 2 minuti, OpenSky come prima
+  auto const vrs = nbm::airdata::vrsAccess (m_settings);
+  if (st->useVrs && !vrs.ready ())   // fonte tolta mentre era in uso: si passa a OpenSky come se tacesse
+    {
+      st->useVrs = false;
+      st->useOpenSky = true;
+    }
+  if (!st->useOpenSky && !st->useVrs && vrs.ready () && st->lastOk.isValid () && st->lastOk.secsTo (now) >= 120)
+    {
+      st->useVrs = true;
+      st->lastOk = now;   // due minuti anche per la riserva
+      LOG_INFO ("Aircraft scatter: airplanes.live non risponde da 2 minuti, passo a VHF e Superiori");
+    }
   // G4 popup 4: airplanes.live non risponde da 2 minuti -> OpenSky
   if (!st->useOpenSky && st->lastOk.isValid () && st->lastOk.secsTo (now) >= 120)
     {
+      if (st->useVrs) LOG_INFO ("Aircraft scatter: anche VHF e Superiori non risponde da 2 minuti");
+      st->useVrs = false;
       st->useOpenSky = true;
       LOG_INFO ("Aircraft scatter: airplanes.live non risponde da 2 minuti, passo a OpenSky");
       if (!st->toldFallback)
@@ -15231,6 +15263,12 @@ void MainWindow::nbmAircraftPoll ()
       }
       LOG_INFO ("Aircraft scatter: modello " << envNote.toStdString ());
       LOG_INFO ("Aircraft scatter: " << planes.size () << " aerei, " << st->windows.size () << " finestre verso " << ui->dxGridEntry->text ());
+      if (auto * w = nbm::AirDataWindow::find (this))   // voce 409: «usato: finestra hh:mm:ss» nella tabella di controllo
+        {
+          QHash<QString, QDateTime> byHex;
+          for (auto const& aw : st->windows) if (!byHex.contains (aw.ac.hex.toLower ())) byHex.insert (aw.ac.hex.toLower (), aw.start);
+          w->setWindows (byHex);
+        }
       int const lead = m_settings->value ("NBM/AS/AlertLeadS", 60).toInt ();
       for (auto const& w : st->windows)
         {
@@ -15247,32 +15285,70 @@ void MainWindow::nbmAircraftPoll ()
     };
   QNetworkRequest req;
   req.setHeader (QNetworkRequest::UserAgentHeader, QString {"NBMODES-IC8TEM/%1"}.arg (NBM_VERSION_STR));
-  if (!st->useOpenSky)
+  req.setTransferTimeout (20000);   // voce 409 (revisione): un server che accetta e non risponde non blocca Airscatter
+  // IC8TEM-Claude (16/12, voce 409): con la finestra «Dati aerei» aperta ogni scambio si mostra li' (segreti nascosti);
+  // finestra chiusa = nessuna copia, nessun costo
+  auto record = [this] (QNetworkReply * r, nbm::airdata::Service s, qint64 t0, QByteArray const& body,
+                        QByteArray const& sentBody, QStringList const& secrets) {
+      if (auto * w = nbm::AirDataWindow::find (this)) w->add (nbm::airdata::fromReply (r, s, t0, body, sentBody, secrets));
+    };
+  qint64 const t0 = QDateTime::currentMSecsSinceEpoch ();
+  // riquadro attorno al cammino (OpenSky e VHF e Superiori)
+  double const lamin = qMin (me.lat, dx.lat) - 1.5, lamax = qMax (me.lat, dx.lat) + 1.5;
+  double const lomin = qMin (me.lon, dx.lon) - 2.0, lomax = qMax (me.lon, dx.lon) + 2.0;
+  if (!st->useOpenSky && !st->useVrs)
     {
       int const nm = qBound (50, int (path / 2 / 1.852 + 60), 250);
       req.setUrl (QUrl {QString {"https://api.airplanes.live/v2/point/%1/%2/%3"}.arg (mid.lat, 0, 'f', 4).arg (mid.lon, 0, 'f', 4).arg (nm)});
       auto * r = st->net->get (req);
-      connect (r, &QNetworkReply::finished, this, [r, finish] {
+      connect (r, &QNetworkReply::finished, this, [r, finish, record, t0] {
           r->deleteLater ();
           bool const ok = r->error () == QNetworkReply::NoError;
           if (!ok) LOG_INFO ("airplanes.live: " << r->errorString ());
-          finish (ok ? nbm::aircraft::parseAirplanesLive (r->readAll ()) : QList<nbm::Aircraft> {}, ok);
+          auto const body = r->readAll ();
+          record (r, nbm::airdata::Service::AirplanesLive, t0, body, {}, {});
+          finish (ok ? nbm::aircraft::parseAirplanesLive (body) : QList<nbm::Aircraft> {}, ok);
         });
       return;
     }
-  // OpenSky: riquadro attorno al cammino
-  double const lamin = qMin (me.lat, dx.lat) - 1.5, lamax = qMax (me.lat, dx.lat) + 1.5;
-  double const lomin = qMin (me.lon, dx.lon) - 2.0, lomax = qMax (me.lon, dx.lon) + 2.0;
+  if (st->useVrs)
+    {
+      // voce 409: VHF e Superiori (Virtual Radar Server), accesso Basic su HTTP; mai reindirizzamenti con la password
+      req.setUrl (nbm::airdata::vrsRequestUrl (vrs.url, lamin, lomin, lamax, lomax));
+      req.setRawHeader ("Authorization", nbm::airdata::basicAuth (vrs.user, vrs.password));
+      req.setAttribute (QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::ManualRedirectPolicy);
+      auto * r = st->net->get (req);
+      bool const geoAlt = vrs.geoAlt;
+      QStringList const secrets {vrs.password};
+      connect (r, &QNetworkReply::finished, this, [r, finish, record, t0, geoAlt, secrets] {
+          r->deleteLater ();
+          auto const body = r->readAll ();
+          // revisione: senza reindirizzamenti un 3xx o una pagina HTML danno NoError; buona solo una risposta 200 con
+          // «acList», altrimenti dopo 2 minuti si passa a OpenSky
+          bool const ok = r->error () == QNetworkReply::NoError
+            && r->attribute (QNetworkRequest::HttpStatusCodeAttribute).toInt () == 200
+            && QJsonDocument::fromJson (body).object ().value ("acList").isArray ();
+          if (!ok) LOG_INFO ("VHF e Superiori: " << nbm::airdata::hide (r->errorString (), secrets, QStringLiteral ("***"))
+                             << " (HTTP " << r->attribute (QNetworkRequest::HttpStatusCodeAttribute).toInt () << ')');
+          record (r, nbm::airdata::Service::Vrs, t0, body, {}, secrets);
+          finish (ok ? nbm::aircraft::parseVrs (body, geoAlt) : QList<nbm::Aircraft> {}, ok);
+        });
+      return;
+    }
   req.setUrl (QUrl {QString {"https://opensky-network.org/api/states/all?lamin=%1&lomin=%2&lamax=%3&lomax=%4"}
                     .arg (lamin, 0, 'f', 3).arg (lomin, 0, 'f', 3).arg (lamax, 0, 'f', 3).arg (lomax, 0, 'f', 3)});
-  auto get = [this, st, req, finish] () mutable {
+  auto get = [this, st, req, finish, record] () mutable {
       if (!st->token.isEmpty ()) req.setRawHeader ("Authorization", "Bearer " + st->token.toLatin1 ());
+      qint64 const t1 = QDateTime::currentMSecsSinceEpoch ();
       auto * r = st->net->get (req);
-      connect (r, &QNetworkReply::finished, this, [r, finish] {
+      QStringList const secrets {st->token};
+      connect (r, &QNetworkReply::finished, this, [r, finish, record, t1, secrets] {
           r->deleteLater ();
           bool const ok = r->error () == QNetworkReply::NoError;
           if (!ok) LOG_INFO ("OpenSky: " << r->errorString ());
-          finish (ok ? nbm::aircraft::parseOpenSky (r->readAll ()) : QList<nbm::Aircraft> {}, ok);
+          auto const body = r->readAll ();
+          record (r, nbm::airdata::Service::OpenSky, t1, body, {}, secrets);
+          finish (ok ? nbm::aircraft::parseOpenSky (body) : QList<nbm::Aircraft> {}, ok);
         });
     };
   auto id = qApp->property ("nbmOpenSkyId").toString ();
@@ -15287,14 +15363,20 @@ void MainWindow::nbmAircraftPoll ()
   // OAuth2 client credentials
   QNetworkRequest tokenReq {QUrl {"https://auth.opensky-network.org/auth/realms/opensky-network/protocol/openid-connect/token"}};
   tokenReq.setHeader (QNetworkRequest::ContentTypeHeader, "application/x-www-form-urlencoded");
+  tokenReq.setTransferTimeout (20000);
   QUrlQuery body;
   body.addQueryItem ("grant_type", "client_credentials");
   body.addQueryItem ("client_id", id);
   body.addQueryItem ("client_secret", secret);
-  auto * r = st->net->post (tokenReq, body.toString (QUrl::FullyEncoded).toLatin1 ());
-  connect (r, &QNetworkReply::finished, this, [r, st, get] () mutable {
+  auto const sentBody = body.toString (QUrl::FullyEncoded).toLatin1 ();
+  auto * r = st->net->post (tokenReq, sentBody);
+  connect (r, &QNetworkReply::finished, this, [r, st, get, record, t0, sentBody, id, secret] () mutable {
       r->deleteLater ();
-      auto const o = QJsonDocument::fromJson (r->readAll ()).object ();
+      auto const reply = r->readAll ();
+      auto const o = QJsonDocument::fromJson (reply).object ();
+      // voce 409: nella finestra il token, il client ID e il client secret sono sempre «nascosti»
+      record (r, nbm::airdata::Service::OpenSkyToken, t0, reply, sentBody,
+              {id, secret, o.value ("access_token").toString ()});
       st->token = o.value ("access_token").toString ();
       st->tokenExpiry = QDateTime::currentDateTimeUtc ().addSecs (qMax (60, o.value ("expires_in").toInt () - 60));
       LOG_INFO ("OpenSky: token OAuth2 " << (st->token.isEmpty () ? "non ottenuto, uso anonimo" : "ottenuto"));

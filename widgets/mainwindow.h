@@ -1846,6 +1846,8 @@ private:
   QList<QVariantList> m_nbmSpots;   // UTC, kHz, DX, Loc, commento, spotter
   void nbmSetupCluster ();
   void nbmClusterWindow ();
+  void nbmTelnetWindow ();     // IC8TEM-Claude (16/12, voce 409): mainwindow_nbm409.cpp
+  void nbmAirDataWindow ();    // voce 409: scambio dati con airplanes.live, VHF e Superiori, OpenSky
   void nbmClusterSettings ();
   // #8 chat KST (ON4KST)
   nbm::KstChat * m_nbmKst {nullptr};

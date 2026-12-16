@@ -6716,6 +6716,22 @@ Errore (%2):%3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Telnet cluster…</source>
+        <translation>Telnet cluster…</translation>
+    </message>
+    <message>
+        <source>Telnet / commands…</source>
+        <translation>Telnet / comandi…</translation>
+    </message>
+    <message>
+        <source>Aircraft data (exchange with the services)…</source>
+        <translation>Dati aerei (scambio con i servizi)…</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori source (.feed file)…</source>
+        <translation>Fonte VHF e Superiori (file .feed)…</translation>
+    </message>
+    <message>
         <source>%1: not yet tested on the air with NBMODES, so it is off for now. Click to read more and enable it anyway (experimental).</source>
         <translation>%1: non ancora collaudato in aria con NBMODES, per ora è spento. Clicca per saperne di più e abilitarlo comunque (sperimentale).</translation>
     </message>
@@ -35085,6 +35101,323 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
     <message>
         <source>FlexRadio: DAX sound cards not found. Start SmartSDR and DAX, then press Refresh.</source>
         <translation>FlexRadio: schede audio DAX non trovate. Avvia SmartSDR e DAX, poi premi «Ricaricare».</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::ClusterClient</name>
+    <message>
+        <source>(hidden)</source>
+        <translation>«nascosto»</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::TelnetWindow</name>
+    <message>
+        <source>Telnet cluster</source>
+        <translation>Telnet cluster</translation>
+    </message>
+    <message>
+        <source>Command:</source>
+        <translation>Comando:</translation>
+    </message>
+    <message>
+        <source>e.g. sh/dx 20, sh/wwv, sh/qrz</source>
+        <translation>es. sh/dx 20, sh/wwv, sh/qrz</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>Invia</translation>
+    </message>
+    <message>
+        <source>Stop scrolling</source>
+        <translation>Ferma scorrimento</translation>
+    </message>
+    <message>
+        <source>Double click on a «DX de» line: QSY and DX call, never TX</source>
+        <translation>Doppio clic su una riga «DX de»: QSY e nominativo, mai la TX</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Copia</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Pulisci</translation>
+    </message>
+    <message>
+        <source>(waiting for the connection)</source>
+        <translation>(in attesa del collegamento)</translation>
+    </message>
+    <message>
+        <source>connected</source>
+        <translation>collegato</translation>
+    </message>
+    <message>
+        <source>disconnected</source>
+        <translation>scollegato</translation>
+    </message>
+    <message>
+        <source>Disconnect</source>
+        <translation>Scollega</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation>Connetti</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::AirDataWindow</name>
+    <message>
+        <source>(hidden)</source>
+        <translation>«nascosto»</translation>
+    </message>
+    <message>
+        <source>Aircraft data</source>
+        <translation>Dati aerei</translation>
+    </message>
+    <message>
+        <source>Aircraft data: exchange with airplanes.live, VHF e Superiori and OpenSky</source>
+        <translation>Dati aerei: scambio con airplanes.live, VHF e Superiori e OpenSky</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Servizio</translation>
+    </message>
+    <message>
+        <source>Request</source>
+        <translation>Richiesta</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Tempo</translation>
+    </message>
+    <message>
+        <source>Bytes</source>
+        <translation>Byte</translation>
+    </message>
+    <message>
+        <source>Limit left</source>
+        <translation>Limite rimasto</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Errore</translation>
+    </message>
+    <message>
+        <source>Code</source>
+        <translation>Codice</translation>
+    </message>
+    <message>
+        <source>Flight</source>
+        <translation>Volo</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Tipo</translation>
+    </message>
+    <message>
+        <source>Position</source>
+        <translation>Posizione</translation>
+    </message>
+    <message>
+        <source>Altitude ft</source>
+        <translation>Quota ft</translation>
+    </message>
+    <message>
+        <source>Speed kt</source>
+        <translation>Vel. nodi</translation>
+    </message>
+    <message>
+        <source>Track</source>
+        <translation>Rotta</translation>
+    </message>
+    <message>
+        <source>Age</source>
+        <translation>Età</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Esito</translation>
+    </message>
+    <message>
+        <source>Control table</source>
+        <translation>Tabella di controllo</translation>
+    </message>
+    <message>
+        <source>Received text</source>
+        <translation>Testo ricevuto</translation>
+    </message>
+    <message>
+        <source>airplanes.live and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
+        <translation>airplanes.live e OpenSky usano HTTPS: i dati viaggiano cifrati, ma il programma li legge in chiaro (JSON semplice). VHF e Superiori usa HTTP: niente è cifrato. L&apos;unica cosa illeggibile è il token di accesso di OpenSky; token, password e segreti qui sono sempre nascosti.</translation>
+    </message>
+    <message>
+        <source>Only used</source>
+        <translation>Solo usati</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Ferma</translation>
+    </message>
+    <message>
+        <source>Keep what is shown; new exchanges are not added</source>
+        <translation>Tiene quello che si vede; gli scambi nuovi non si aggiungono</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Copia</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Pulisci</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori (.feed)…</source>
+        <translation>VHF e Superiori (.feed)…</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Chiudi</translation>
+    </message>
+    <message>
+        <source>Waiting for the next exchange (every 30 s while Aircraft scatter is on).</source>
+        <translation>In attesa del prossimo scambio (ogni 30 s con Airscatter acceso).</translation>
+    </message>
+    <message>
+        <source>(empty answer)</source>
+        <translation>(risposta vuota)</translation>
+    </message>
+    <message>
+        <source>… cut at 256 KB</source>
+        <translation>… tagliato a 256 KB</translation>
+    </message>
+    <message>
+        <source>used</source>
+        <translation>usato</translation>
+    </message>
+    <message>
+        <source>used: window at %1</source>
+        <translation>usato: finestra alle %1</translation>
+    </message>
+    <message>
+        <source>discarded: no position</source>
+        <translation>scartato: senza posizione</translation>
+    </message>
+    <message>
+        <source>discarded: on the ground</source>
+        <translation>scartato: a terra</translation>
+    </message>
+    <message>
+        <source>discarded: no altitude</source>
+        <translation>scartato: senza quota</translation>
+    </message>
+    <message>
+        <source>discarded: below 5000 ft</source>
+        <translation>scartato: sotto 5000 ft</translation>
+    </message>
+    <message>
+        <source>discarded: below 60 kt</source>
+        <translation>scartato: sotto 60 nodi</translation>
+    </message>
+    <message>
+        <source>No aircraft: empty answer</source>
+        <translation>Nessun aereo: risposta vuota</translation>
+    </message>
+    <message>
+        <source>No aircraft: the answer cannot be read (%1)</source>
+        <translation>Nessun aereo: la risposta non si legge (%1)</translation>
+    </message>
+    <message>
+        <source>%1 aircraft in the answer, %2 used for the windows%3</source>
+        <translation>%1 aerei nella risposta, %2 usati per le finestre%3</translation>
+    </message>
+    <message>
+        <source> (first %1 shown)</source>
+        <translation> (mostrati i primi %1)</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori: aircraft source</source>
+        <translation>VHF e Superiori: fonte degli aerei</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori: aircraft source (.feed file of AirScout)</source>
+        <translation>VHF e Superiori: fonte degli aerei (file .feed di AirScout)</translation>
+    </message>
+    <message>
+        <source>Not imported.</source>
+        <translation>Non importato.</translation>
+    </message>
+    <message>
+        <source>Imported: server %1, user %2, password %3.</source>
+        <translation>Importato: server %1, utente %2, password %3.</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>mancante</translation>
+    </message>
+    <message>
+        <source>Used only as a reserve: when airplanes.live has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
+        <translation>Si usa solo di riserva: quando airplanes.live non risponde da 2 minuti, poi OpenSky. La password resta solo nel portachiavi del sistema, mai nelle impostazioni o nel registro.&lt;br&gt;&lt;b&gt;Attenzione:&lt;/b&gt; questo server usa HTTP senza cifratura, quindi la password viaggia leggibile in rete. Non usare una password che usi altrove.</translation>
+    </message>
+    <message>
+        <source>Import .feed file…</source>
+        <translation>Importa file .feed…</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Togli</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori feed file</source>
+        <translation>File .feed di VHF e Superiori</translation>
+    </message>
+    <message>
+        <source>AirScout feed (*.feed);;All files (*)</source>
+        <translation>File di AirScout (*.feed);;Tutti i file (*)</translation>
+    </message>
+    <message>
+        <source>The file cannot be read.</source>
+        <translation>Il file non si legge.</translation>
+    </message>
+    <message>
+        <source>This is not a valid .feed file of Virtual Radar Server (%1).</source>
+        <translation>Non è un file .feed valido di Virtual Radar Server (%1).</translation>
+    </message>
+    <message>
+        <source>user missing</source>
+        <translation>utente mancante</translation>
+    </message>
+    <message>
+        <source>Imported. The .feed file is not needed any more by NBMODES; keep it private.</source>
+        <translation>Importato. A NBMODES il file .feed non serve più; tienilo riservato.</translation>
+    </message>
+    <message>
+        <source>Imported for this session only: there is no system keychain.</source>
+        <translation>Importato solo per questa sessione: manca il portachiavi del sistema.</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter is off (Accessories › Aircraft scatter): no exchange.</source>
+        <translation>Airscatter è spento (Accessori › Aircraft scatter): nessuno scambio.</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter works from 50 MHz up: no exchange on this band.</source>
+        <translation>Airscatter funziona da 50 MHz in su: nessuno scambio su questa banda.</translation>
+    </message>
+    <message>
+        <source>My locator is missing (Settings): no exchange.</source>
+        <translation>Manca il mio locatore (Impostazioni): nessuno scambio.</translation>
+    </message>
+    <message>
+        <source>DX locator missing: no exchange until a DX locator is entered.</source>
+        <translation>Manca il locatore del DX: nessuno scambio finché non lo scrivi.</translation>
+    </message>
+    <message>
+        <source>Exchange every 30 s. Order: airplanes.live, then VHF e Superiori, then OpenSky.</source>
+        <translation>Scambio ogni 30 s. Ordine: airplanes.live, poi VHF e Superiori, poi OpenSky.</translation>
+    </message>
+    <message>
+        <source>Exchange every 30 s. Order: airplanes.live, then OpenSky.</source>
+        <translation>Scambio ogni 30 s. Ordine: airplanes.live, poi OpenSky.</translation>
     </message>
 </context>
 </TS>

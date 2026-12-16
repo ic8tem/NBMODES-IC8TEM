@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "NbmCluster.hpp"
 #include "../NbmAddressCheck.hpp"
+#include "NbmTelnet.hpp"
 
 #include <QRegularExpression>
 #include <QTcpSocket>
@@ -107,6 +108,9 @@ namespace nbm
     socket_->abort ();
     buffer_.clear ();
     loggedIn_ = false;
+    secretNext_ = false;
+    passwordSent_ = false;
+    promptShown_ = 0;
     current_ = hostPort.trimmed ();
     QString host;
     quint16 port {0};
@@ -171,13 +175,18 @@ namespace nbm
       }
   }
 
-  void ClusterClient::sendCommand (QString const& command)
+  void ClusterClient::sendCommand (QString const& command, bool secret)
   {
+    // voce 409: nel registro e nella finestra Telnet mai la password (comando «set/password ...» o riga scritta dopo
+    // un «password:» del server: secret lo dice chi scrive, cioe' la finestra Telnet)
+    auto const shown = telnet::shown (command, secret, tr ("(hidden)"));
     if (!isConnected () || !loggedIn_)
       {
-        // non ancora collegato: il comando aspetta il login (lo spot non si perde)
-        pending_ << command;
-        LOG_INFO ("DX cluster: comando in attesa del collegamento: " << command);
+        // non ancora collegato: il comando aspetta il login (lo spot non si perde); una riga segreta non si tiene
+        // in coda: dopo un nuovo accesso arriverebbe al server come comando
+        if (!secret) pending_ << command;
+        LOG_INFO ("DX cluster: comando in attesa del collegamento: " << shown);
+        Q_EMIT sent (shown, true);
         if (!isConnected () && socket_->state () == QAbstractSocket::UnconnectedState)
           {
             wanted_ = true;
@@ -186,7 +195,9 @@ namespace nbm
           }
         return;
       }
-    LOG_INFO ("DX cluster: comando " << command);
+    if (secret) secretNext_ = false;
+    LOG_INFO ("DX cluster: comando " << shown);
+    Q_EMIT sent (shown, false);
     socket_->write (command.toLatin1 () + "\r\n");
   }
 
@@ -203,6 +214,10 @@ namespace nbm
     checkServerNotice (pending);
     if (!loggedIn_ && (pending.contains ("login:") || pending.contains ("your call") || pending.contains ("call:")))
       {
+        // voce 409: il testo prima dell'accesso (benvenuto e invito) si mostra prima di buttarlo
+        Q_EMIT fragment (telnet::clean (QString::fromLatin1 (buffer_.mid (promptShown_)).remove (QLatin1Char {'\r'})));
+        promptShown_ = 0;
+        Q_EMIT sent (settings_.callsign, false);
         socket_->write (settings_.callsign.toLatin1 () + "\r\n");
         loggedIn_ = true;
         buffer_.clear ();
@@ -216,8 +231,14 @@ namespace nbm
         Q_EMIT healthy ();
         return;
       }
-    if (pending.contains ("password:") && !settings_.password.isEmpty ())
+    // voce 409 (revisione): la password salvata risponde solo al primo «password:» dopo il nominativo; dopo (set/password,
+    // annunci che contengono «password:») risponde chi scrive nella finestra Telnet
+    if (pending.contains ("password:") && !settings_.password.isEmpty () && !passwordSent_)
       {
+        passwordSent_ = true;
+        Q_EMIT fragment (telnet::clean (QString::fromLatin1 (buffer_.mid (promptShown_)).remove (QLatin1Char {'\r'})));
+        promptShown_ = 0;
+        Q_EMIT sent (tr ("(hidden)"), false);   // voce 409: la password mai a schermo
         socket_->write (settings_.password.toLatin1 () + "\r\n");
         buffer_.clear ();
         return;
@@ -227,10 +248,25 @@ namespace nbm
       {
         auto const text = QString::fromLatin1 (buffer_.left (nl)).remove ('\r').remove (QChar {7});
         buffer_.remove (0, nl + 1);
+        promptShown_ = 0;
         checkServerNotice (text);
+        if (telnet::asksPassword (telnet::clean (text))) secretNext_ = true;
         Q_EMIT line (text);
         ClusterSpot s;
         if (ClusterSpot::parse (text, s)) Q_EMIT spot (s);
+      }
+    // voce 409: un invito senza a capo («IC8TEM de DB0ABC >», «Enter old password:») si mostra subito nella finestra
+    // Telnet; se poi arriva l'a capo, la riga intera lo sostituisce. Un buffer senza a capo per sempre non cresce oltre 64 KB.
+    if (buffer_.size () > 65536) {buffer_.clear (); promptShown_ = 0;}
+    if (!buffer_.isEmpty () && buffer_.size () != promptShown_)
+      {
+        auto const text = telnet::clean (QString::fromLatin1 (buffer_).remove ('\r'));   // anche colori e IAC dopo l'invito
+        if (telnet::looksLikePrompt (text))
+          {
+            if (telnet::asksPassword (text)) secretNext_ = true;
+            Q_EMIT fragment (text);
+            promptShown_ = buffer_.size ();
+          }
       }
   }
 
