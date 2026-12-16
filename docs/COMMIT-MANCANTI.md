@@ -36,6 +36,14 @@ IC8TEM: «quando hai finito questa unione, devi rileggere tutto quello che ti ho
 - **Documento tecnico sulla decodifica** (14/12): «apri nuova sessione per discussione di un documento tecnico che spieghi come sia effettuata la decodifica nei vari modi (ft8 ft4 q65 msk144 fsk441 etc)»: sessione `doc-decodifica-modi` aperta, nessun commit ancora. Decisione: «JTTY COME FST4 E QRA64 NON MI INTERESSANO DA AGGIUNGERE AL PROGRAMMA, COSì COME JS8CALL».
 - **439**: i rami del cloud toccano solo FT8, nessun file FT4.
 
+## Voce 445 (16/12): un comando, lo stesso funzionamento in tutte le viste; Hound/SuperHound nella vista JTDX; SuperFox nella Multi Answer
+
+IC8TEM: «non risultano attivabili le funzioni hound e super hound: molti utenti adoperano la vista jtdx: bene non c'è superhound attivabile. nel multi answer possiamo inserire anche la funzione superfox, oppure dedicare porzioni di codice delle varie viste. più in generale serve armonizzazione dei comandi tra le varie gui. vero è che le GUI accessorie (vista compatta, vista mshv, vista jtdx) sono riproposizioni delle gui reali e funzionanti dei vari programmi, ma serve armonizzazione in modo che un comando qualsiasi che io uso sia effettivamente lo stesso per tutte le gui e che abbia lo stesso funzionamento in tutte le gui».
+- Allarga la voce 435 (stesse opzioni in tutte le viste) e la segue: stessa sessione.
+- Difetto della 402: Hound e SuperHound non si attivano nella vista JTDX (verificare anche compatta e MSHV).
+- SuperFox nella Multi Answer: da studiare (oggi la MA è per la sequenza normale; SuperFox ha la sua forma d'onda e la chiave OTP).
+- Regola: ogni comando presente in più viste è un solo comando (stessa azione o stessa casella vera, come la copia del Bypass nella 405), mai una seconda logica. Primo passo: inventario comando per comando e vista per vista (cosa fa davvero in ognuna), poi bozzetti, poi codice dopo la fila 399-405-410-406-407-412 su `mainwindow_nbmlayout.cpp`.
+
 ## Voce 444 (16/12): caselle di filtro a testo senza limite di lunghezza
 
 IC8TEM alla sessione 419: «se serve inserire delle caselle di filtro con dei testi (tipo quella per alcuni call), non deve essere limitata a 32000 caratteri (come jtdx), ma avere lunghezza illimitata». Tutte le caselle di testo dei filtri (elenchi di nominativi, locatori, paesi) senza il limite di 32767 caratteri di `QLineEdit`: campo a più righe o elenco, salvataggio senza troncare. La fa la sessione 419.
