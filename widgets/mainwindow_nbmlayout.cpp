@@ -1422,14 +1422,34 @@ namespace
     return true;
   }
 
+  // voce 405: doppio clic su un widget (la maniglia di un divisore); la funzione dice se l'evento e' stato usato
+  class NbmDoubleClickFilter final : public QObject
+  {
+  public:
+    NbmDoubleClickFilter (QObject * parent, std::function<bool ()> f) : QObject {parent}, f_ {std::move (f)} {}
+    bool eventFilter (QObject *, QEvent * e) override
+    {
+      return e->type () == QEvent::MouseButtonDblClick && f_ && f_ ();
+    }
+  private:
+    std::function<bool ()> f_;
+  };
+
   int nbmJtdxBandWidth (QSplitter * s)
   {
     auto * band = s->widget (0);
     if (!band) return 0;
-    int const full = band->maximumWidth (), low = band->minimumWidth ();
+    // voce 405: il massimo di 60 caratteri vale per la larghezza automatica, non per quella scelta col mouse
+    int const w60 = band->property ("nbmW60").toInt ();
+    int const full = w60 > 0 ? w60 : band->maximumWidth (), low = band->minimumWidth ();
     int rightMin = 0;
     if (auto * right = s->widget (1)) rightMin = std::max (right->minimumWidth (), right->minimumSizeHint ().width ());
     int const room = s->width () - s->handleWidth () - rightMin;
+    // IC8TEM-Claude (16/12, voce 405, IK3BNO: divisore che non si sposta nella vista JTDX): la larghezza trascinata
+    // col mouse, in millesimi del divisore, vale finche' la colonna destra ci sta intera
+    int const share = s->property ("nbmJtdxUserShare").toInt ();
+    if (share > 0 && share < 1000)
+      return std::max (low, std::min ((s->width () - s->handleWidth ()) * share / 1000, room));
     // IC8TEM-Claude (13/12, IC8TEM: «vista jtdx», schermata a 1545x1025 con «K NC...» tagliato e Frequenza RX mezza vuota):
     // 49 caratteri come prima; oltre, fino a 60, solo se a Frequenza RX ne restano altrettanti
     int const base = std::min (full, std::max (0, band->property ("nbmW49").toInt ()));
@@ -8673,10 +8693,13 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
           // voce 98: 49 caratteri sono il massimo; il minimo e' quello «stretto» del pannello (fino al «CQ»), cosi'
           // con un carattere grande la colonna destra non finisce sotto il pannello (vedi nbmJtdxBandWidth)
           band->setMinimumWidth (std::min (w, nbmBandPaneMinWidth (ui->decodedTextBrowser, band, true)));
-          band->setMaximumWidth (w60);
+          band->setProperty ("nbmW60", w60);
+          band->setMaximumWidth (QWIDGETSIZE_MAX);   // voce 405: col mouse anche oltre i 60 caratteri
+          ui->decodes_splitter->setProperty ("nbmJtdxUserShare", qBound (0, m_settings->value ("NBM/Jtdx/BandShare", 0).toInt (), 999));
           // il divisore deve dare al pannello proprio quella larghezza (niente striscia vuota accanto)
           auto fitBand = [this] {
               if (!m_nbmMock || !m_nbmMock->jtdxView) return;
+              if (QGuiApplication::mouseButtons () & Qt::LeftButton) return;   // voce 405: non mentre si trascina
               auto * s = ui->decodes_splitter;
               int const want = nbmJtdxBandWidth (s);
               auto const sz = s->sizes ();
@@ -10393,7 +10416,7 @@ void MainWindow::nbmFitMainArrangement ()
         if (auto * jf = findChild<QWidget *> (QStringLiteral ("nbmJtdxFilters")); nbmJtdxFiltersOneRow (jf, nbmJtdxLow (jf, height ())))
           LOG_INFO ("Vista JTDX: filtri su " << (nbmJtdxLow (jf, height ()) ? "una riga" : "tre righe") << " (finestra " << width () << "x" << height () << ")");
       // voce 98: 49 caratteri solo se la colonna destra sta intera accanto (nbmJtdxBandWidth)
-      if (mk.jtdxView)
+      if (mk.jtdxView && !(QGuiApplication::mouseButtons () & Qt::LeftButton))   // voce 405: non mentre si trascina
         if (sp->widget (0))
           {
             int const w = nbmJtdxBandWidth (sp);
@@ -11134,6 +11157,28 @@ void MainWindow::nbmFitMainArrangement ()
           auto const s = ui->decodes_splitter->sizes ();
           if (s.size () == 2 && s[0] > 0 && s[1] > 0) m_settings->setValue ("NBM/Layout/BandUserShare", s[0] * 1000 / (s[0] + s[1]));
         });
+      // IC8TEM-Claude (16/12, voce 405, IK3BNO): nella vista JTDX la larghezza trascinata ha una memoria sua (prima il
+      // riallineamento di ogni mezzo secondo la rimetteva a 49-60 caratteri e il divisore sembrava bloccato)
+      connect (sp, &QSplitter::splitterMoved, this, [this] (int, int) {
+          if (!m_nbmMock || !m_nbmMock->jtdxView) return;
+          auto * const s = ui->decodes_splitter;
+          auto const z = s->sizes ();
+          if (z.size () != 2 || z[0] <= 0 || z[1] <= 0) return;
+          int const share = qBound (1, z[0] * 1000 / (z[0] + z[1]), 999);
+          if (share == s->property ("nbmJtdxUserShare").toInt ()) return;
+          s->setProperty ("nbmJtdxUserShare", share);
+          m_settings->setValue ("NBM/Jtdx/BandShare", share);
+        });
+      // doppio clic sulla maniglia: di nuovo la larghezza automatica (49-60 caratteri)
+      if (auto * const h = sp->count () >= 2 ? sp->handle (1) : nullptr)
+        h->installEventFilter (new NbmDoubleClickFilter {h, [this] {
+            if (!m_nbmMock || !m_nbmMock->jtdxView) return false;
+            ui->decodes_splitter->setProperty ("nbmJtdxUserShare", 0);
+            m_settings->remove ("NBM/Jtdx/BandShare");
+            LOG_INFO ("Vista JTDX: divisore di nuovo automatico (doppio clic)");
+            nbmFitMainArrangementSoon ();
+            return true;
+          }});
     }
   // IC8TEM-Claude (13/12, IC8TEM: «memorizza che non ci siamo»): anche nella vista normale lo spazio che la scheda non usa
   // va ad Attivita' di banda, fino a 60 caratteri (pallino, paese e stato interi): prima restava alla riga minima (515 px
