@@ -3,6 +3,7 @@
 #include "Audio/NbmTxDumpFilter.hpp"   // voce 396
 #include "NbmFsk441Seq.hpp"   // IC8TEM-Claude (11/12, voce 148): macro MS
 #include "NbmBandRules.hpp"
+#include "NbmRigServer.hpp"   // IC8TEM-Claude (16/12, voce 413): radio condivisa con altri programmi
 #include "NbmTxLogIndex.hpp"   // IC8TEM-Claude (11/12, voce 180 = T1 #21)
 #include "NbmTwoNonStd.hpp"   // IC8TEM-Claude (12/12, voce 261)
 #include "NbmHostDialogs.hpp"
@@ -118,6 +119,7 @@
 #include "widgets/NbmAutoSeqRepeat.hpp"   // IC8TEM-Claude (10/12, voce 101): ripetizioni senza risposta
 #include "widgets/NbmWaitPounce.hpp"      // voce 101: nbm::wp::selfShown per la tendina «CQ:»
 #include "widgets/NbmRotator.hpp"
+#include "widgets/NbmWideWatch.hpp"        // IC8TEM-Claude (16/12, voce 62 / T3): Segnalazioni DX dopo il QSO
 #include "widgets/NbmLogUpload.hpp"
 #include "widgets/NbmWavelogQueue.hpp"   // IC8TEM-Claude (10/12, voce 203)
 #include "widgets/NbmApFilter.hpp"   // IC8TEM-Claude (5/12, filtro a priori, revisione)
@@ -2653,6 +2655,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
     }
     nbmStationCheckSetup ();   // IC8TEM-Claude (10/12, voce 211): Aiuto › Controllo della stazione
     nbmTxLockSetup ();         // IC8TEM-Claude (10/12, voce 212): Strumenti › Blocco della TX fra istanze
+    nbmRigPowerSetup ();       // IC8TEM-Claude (16/12, voce 413): Strumenti › Accensione della radio (IZ0BTV)
     nbmDecodiumSetup ();       // IC8TEM-Claude (11/12, voci 230-237): idee da Decodium 4 (ALC, storico, priorita', ...)
     nbmWaitPounceSetup ();   // IC8TEM-Claude (9/12, voce 99): W&P e Locatori nei menu (prima del riordino)
     nbmMenuTree ();   // IC8TEM-Claude (5/12, menu ad albero): dopo tutte le voci aggiunte da codice
@@ -4474,18 +4477,12 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
           // (D/2)*tan(delta) ai lati del punto medio, perpendicolare alla tratta; visto da
           // casa l'antenna va puntata ad azimut_diretto +/- delta, con delta dalla tabella
           // AMS (13 gradi a 1000 km, 11 a 1250, 10 a >=1500 km). A sinistra Hot A, a destra Hot B.
-          if ((m_mode == "MSK144" || m_mode == "FSK441" || m_mode == "JTMS"
-               || m_mode == "JT6M" || m_mode == "ISCAT") && nDkm > 0) {
-              double const d = nDkm;
-              double delta;
-              if (d <= 1000.0) delta = 13.0;
-              else if (d <= 1250.0) delta = 13.0 + (11.0 - 13.0) * (d - 1000.0) / 250.0;
-              else if (d <= 1500.0) delta = 11.0 + (10.0 - 11.0) * (d - 1250.0) / 250.0;
-              else delta = 10.0;
-              int const hotA = ((qRound (nAz - delta) % 360) + 360) % 360;
-              int const hotB = ((qRound (nAz + delta) % 360) + 360) % 360;
+          // voce 403 (16/12): stessa funzione del rotore e della finestrella HOT (tabella AMS 203 intera, o la
+          // distanza scritta a mano); prima qui 13 gradi fissi sotto 1000 km. Stesso locatore a 4+mm di prima.
+          nbm::hot::Result hot;
+          if (nbm::hot::isMsMode (m_mode) && nDkm > 0 && nbmHotFor (de_Grid, &hot)) {
               if (distance.length()) distance += " / ";
-              distance += QStringLiteral ("HOT A %1° B %2°").arg (hotA).arg (hotB);
+              distance += QStringLiteral ("HOT A %1° B %2°").arg (nbm::hot::azInt (hot.azA)).arg (nbm::hot::azInt (hot.azB));
           }
       }
 
@@ -5706,7 +5703,8 @@ void MainWindow::stopWCTimeout()
 void MainWindow::writeStatusFiles ()
 {
   auto const text = nbm::status_file::line (m_operatingFrequency.rx (), m_mode, m_hisCall,
-                                            ui->rptSpinBox->value (), m_mode, m_hisGrid);
+                                            ui->rptSpinBox->value (), m_mode, m_hisGrid,
+                                            nbmHotStatusFields ());   // voce 403: azimut HOT;A|B;lato, solo MS e casella accesa
   if (text == m_lastStatusFileText) return;   // niente da cambiare: non riscrive a ogni chiamata
   QString error;
   auto const wsjtxPath = m_config.temp_dir ().absoluteFilePath (nbm::status_file::wsjtxFileName ());
@@ -6359,6 +6357,75 @@ void MainWindow::paintEvent (QPaintEvent * event)
     }
 }
 
+// IC8TEM-Claude (16/12, voce 413, IZ0BTV): la radio serve anche altri programmi attraverso NBMODES
+bool MainWindow::nbmRadioSharedWithOthers () const
+{
+  return (m_nbmRigctl && m_nbmRigctl->running ()) || (m_nbmTciServer && m_nbmTciServer->running ());
+}
+
+// IC8TEM-Claude (16/12, voce 413, IZ0BTV: «può accendere/spegnere la radio da remoto come jtdx?»; IC8TEM: «Sì,
+// anche il menu»): Strumenti › Accensione della radio. Accendi riapre il CAT chiedendo l'accensione; Spegni chiede
+// conferma, poi spegne con le stesse regole della chiusura (mai in TX o con la TX abilitata, mai con la radio
+// condivisa, solo Hamlib e CAT nativo su seriale/USB) e chiude il CAT.
+void MainWindow::nbmRigPowerSetup ()
+{
+  auto * menu = new QMenu {tr ("Radio power"), this};
+  menu->setObjectName (QStringLiteral ("nbmMenuRigPower"));
+  menu->setToolTipsVisible (true);
+  auto * on = menu->addAction (tr ("Switch on the radio"));
+  on->setObjectName (QStringLiteral ("nbmActRigPowerOn"));
+  on->setToolTip (tr ("Reconnects the CAT and asks the radio to switch on (Hamlib, native Kenwood/Yaesu CAT, TCI). "
+                      "Many radios lose the USB port when switched off: then it cannot work."));
+  auto * off = menu->addAction (tr ("Switch off the radio…"));
+  off->setObjectName (QStringLiteral ("nbmActRigPowerOff"));
+  off->setToolTip (tr ("Switches off the radio via CAT and closes the CAT. Never during TX or with TX enabled, "
+                       "never while NBMODES shares the radio. Hamlib and native CAT on a serial or USB port."));
+  connect (menu, &QMenu::aboutToShow, this, [this, on, off] {
+      on->setEnabled (m_config.rig_power_on_available () && !m_config.is_transceiver_online ());
+      off->setEnabled (m_config.rig_power_off_available () && m_config.is_transceiver_online ());
+    });
+  connect (on, &QAction::triggered, this, [this] {
+      if (!m_config.rig_power_on_available ())
+        {
+          MessageBox::information_message (this, tr ("This CAT connection cannot switch on the radio from NBMODES."));
+          return;
+        }
+      // mai a CAT aperto (riavvierebbe il CAT in mezzo a una TX) ne' con la radio condivisa
+      if (m_config.is_transceiver_online () || m_transmitting || m_tune || g_iptt == 1 || nbmRadioSharedWithOthers ())
+        {
+          MessageBox::information_message (this, tr ("The radio is already connected, transmitting or shared with other programs."));
+          return;
+        }
+      if (!m_config.transceiver_power_on_now ())
+        {
+          showStatusMessage (tr ("The CAT could not be reopened"));
+          return;
+        }
+      showStatusMessage (tr ("Switching on the radio: the CAT reconnects…"));
+      m_frequencyRetryRequested = m_operatingFrequency.recoveryRequired ();
+      rigOpen ();
+    });
+  connect (off, &QAction::triggered, this, [this] {
+      if (MessageBox::Yes != MessageBox::query_message (this, tr ("Switch off the radio now?"),
+            tr ("The CAT will be closed. To use the radio again: Tools › Radio power › Switch on the radio, "
+                "or switch it on by hand and press OK in the Settings or the frequency button."),
+            {}, MessageBox::Yes | MessageBox::No, MessageBox::No))
+        return;
+      bool const tx_busy = m_transmitting || m_tune || g_iptt == 1 || m_auto;
+      auto const reason = m_config.transceiver_power_off_now (tx_busy, nbmRadioSharedWithOthers ());
+      if (reason.isEmpty ())
+        {
+          showStatusMessage (tr ("Switch-off command sent to the radio, CAT closed"));
+          // il pulsante della frequenza riapre il CAT (vedi transceiver_allow_reopen)
+          update_dynamic_property (ui->readFreq, "state", "error");
+          ui->readFreq->setEnabled (true);
+        }
+      else
+        MessageBox::information_message (this, tr ("The radio was not switched off"), reason);
+    });
+  ui->menuTools->addMenu (menu);
+}
+
 void MainWindow::closeEvent(QCloseEvent * e)
 {
   // NBMODES-IC8TEM: popup di chiusura come in YAEC e YA-NEC, solo per le chiusure chieste dall'utente.
@@ -6371,8 +6438,12 @@ void MainWindow::closeEvent(QCloseEvent * e)
       if (!nbm::confirmExit (this, act ? tr ("Do you want the ADIF extract of the log to send (FT8 Activity)?") : QString {},
                              &wantExtract)) { e->ignore (); return; }
       m_nbmExitConfirmed = true;
+      m_nbmUserExit = true;   // voce 413: solo questa uscita puo' spegnere la radio
       if (wantExtract) nbmActivityExportExtract ();
     }
+  // IC8TEM-Claude (16/12, voce 413): lo stato della TX si prende prima di fermare Tune e taratura ALC: chi
+  // chiude mentre trasmette o con la TX abilitata non spegne la radio
+  bool const nbmTxBusyAtClose = m_transmitting || m_tune || g_iptt == 1 || m_auto;
   cancelRigTune ();
   if (jttyDrainInProgress()) { closeAfterJttyDrain(); e->ignore(); return; }
   if (m_closing) { e->accept(); return; }
@@ -6392,7 +6463,14 @@ void MainWindow::closeEvent(QCloseEvent * e)
   nbmAlcCalAbortNow ();   // IC8TEM-Claude (11/12, revisione 1.9.0): taratura ALC in corso, Vol TX e Tune di prima
   {
     PerformanceTrace::Phase rig_shutdown {"rig.shutdown_request"};
-    m_config.transceiver_offline ();
+    // voce 413 (IZ0BTV): «Spegni la radio alla chiusura» solo qui e solo per l'uscita confermata dall'utente nel
+    // popup: mai per il cambio di configurazione, il riavvio dopo l'aggiornamento, il decodificatore guasto o la
+    // chiusura via UDP; mai se NBMODES fa da server Rigctl o TCI per altri programmi
+    bool const nbmUserExit = m_nbmUserExit && !(m_multi_settings && m_multi_settings->restarting ());
+    if (nbmUserExit)
+      m_config.transceiver_power_off_and_offline (nbmTxBusyAtClose, nbmRadioSharedWithOthers ());
+    else
+      m_config.transceiver_offline ();
   }
   {
     PerformanceTrace::Phase settings_write {"mainwindow.settings_write"};
@@ -12128,9 +12206,17 @@ void MainWindow::handleDecodeSelection(
         int az = 0;
         if (nbmGridDistAz (m_hisGrid, nullptr, &az))
           {
-            m_nbmRotator->turnTo (az);
-            if (nbm::Rotator::outsideLobe (m_nbmRotorAz, az, m_settings->value ("NBM/Rotor/Lobe", 25).toInt ()))
-              showStatusMessage (tr ("%1 is outside the antenna lobe (antenna %2°, DX %3°)").arg (m_hisCall).arg (m_nbmRotorAz).arg (az));
+            // voce 403: nei modi MS, con la casella accesa, HOT A o B invece del diretto; il lobo si confronta
+            // con l'azimut davvero inviato
+            QString note;
+            int const sent = nbmRotorTarget (az, m_hisGrid, &note);
+            m_nbmRotator->turnTo (sent);
+            if (nbm::Rotator::outsideLobe (m_nbmRotorAz, sent, m_settings->value ("NBM/Rotor/Lobe", 25).toInt ()))
+              showStatusMessage (note.isEmpty ()
+                                 ? tr ("%1 is outside the antenna lobe (antenna %2°, DX %3°)").arg (m_hisCall).arg (m_nbmRotorAz).arg (az)
+                                 : note + QStringLiteral (" · ") + tr ("outside the antenna lobe (antenna %1°)").arg (m_nbmRotorAz));
+            else if (!note.isEmpty ()) showStatusMessage (note);
+            if (!note.isEmpty ()) on_dxGridEntry_textChanged (m_hisGrid);   // etichetta Az con la lettera appena inviata
           }
       }
     // pressing ALT while double-clicking on a call only adds the callsign to DX Call Box
@@ -13579,9 +13665,12 @@ void MainWindow::on_dxGridEntry_textChanged (QString const& grid)
     QString t;
     int nd=nDkm;
     if(m_config.miles()) nd=nDmiles;
-    if(m_mode=="MSK144") {
-      if(nHotABetter==0)t = t.asprintf("Az: %d   B: %d   El: %d   %d",nAz,nHotAz,nEl,nd);
-      if(nHotABetter!=0)t = t.asprintf("Az: %d   A: %d   El: %d   %d",nAz,nHotAz,nEl,nd);
+    nbm::hot::Result hot;
+    if (nbm::hot::isMsMode (m_mode) && nbmHotFor (m_hisGrid, &hot)) {
+      // voce 403: A a sinistra e B a destra (come YA-MS e la riga di decodifica), lato migliore per l'ora di adesso,
+      // oppure quello scelto nella finestrella HOT; prima c'erano le lettere di azdist.f90 e solo in MSK144
+      t = t.asprintf ("Az: %d   %c: %d   El: %d   %d", nAz, nbm::hot::letter (hot.chosen).toLatin1 (),
+                      nbm::hot::azInt (hot.chosenAz), qRound (hot.elDeg), nd);
     } else {
       t = t.asprintf("Az: %d        %d",nAz,nd);
     }
@@ -13673,6 +13762,9 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
       nbmWantedQsoLogged (call, grid);
       // voce 405: la finestra Log aperta mostra subito il QSO
       if (m_nbmLogWindow) QTimer::singleShot (0, m_nbmLogWindow.data (), [w = m_nbmLogWindow] {if (w) w->refreshIfIdle ();});
+      // IC8TEM-Claude (16/12, voce 62 / T3): la scheda Segnalazioni DX della banda larga ricontrolla i suoi DX, chi col
+      // QSO non e' piu' nuovo (DXCC, banda, modo) esce subito invece di restarci 15 minuti
+      if (m_nbmWide) m_nbmWide->reclassifyDx ();
     }
 
   // #1 FT8 Activity: ogni QSO loggato in FT8/FT4 entra nel tabellone (QSO e moltiplicatori)
@@ -13815,8 +13907,7 @@ void MainWindow::applyModeUiState(ModeUiState state)
   // IC8TEM-Claude (11/12, voce 350, revisione): «Rientro CQ» solo dove c'e' «Tx CQ» (MSK144 e VHF): in FT8/FT4 la riga
   // resta vuota e la finestra non si allarga
   if (m_nbmCqReturnBtn) m_nbmCqReturnBtn->setVisible(showCqTxFrequency);
-  auto const isCompoundCall = m_config.my_callsign() != m_baseCall;
-  ui->cbCQTx->setEnabled(showCqTxFrequency && (!isCompoundCall || shortList(m_config.my_callsign())));
+  nbmCqTxSyncEnabled();   // voce 405: come prima (modo, nominativo composto) e in grigio nei modi MS di MSHV
 
   ui->cbShMsgs->setVisible(visible(ModeUiControl::ShortMessages));
   ui->cbFast9->setVisible(visible(ModeUiControl::Fast9));
@@ -15074,6 +15165,8 @@ void MainWindow::setXIT(int n, Frequency base)
     if (ui->cbCQTx->isChecked () && (6 == m_ntx || (7 == m_ntx && m_gen_message_is_cq)))
       {
         if (!m_config.split_mode ()) why = QStringLiteral ("Split operation e' «Nessuno» (Impostazioni › Radio)");
+        else if (nbmFsk441Active ())   // voce 416
+          why = QStringLiteral ("modo MS di MSHV (FSK441, JTMS, ISCAT, JT6M, MSKMS): il CQ con la QRG e' la macro Tx7, la radio non si sposta");
         else if (!nbmCqTxActive ()) why = QStringLiteral ("casella non attiva per il modo o disattivata");
         else if (nbmCrossbandEngaged ()) why = QStringLiteral ("coppia crossband accesa");
       }
@@ -15210,6 +15303,7 @@ void MainWindow::updateRigMeters (Transceiver::TransceiverState const& s)
   swr_label.setText (swr ? tr ("SWR: %1").arg (swr / 100., 0, 'f', swr < 1000 ? 2 : 1)
                         : QString {});
   nbmPowerWarnFeed (s);   // IC8TEM-Claude (11/12, voce 224): avvisi ALC e potenza
+  nbmStationFeed (s);     // IC8TEM-Claude (16/12, voce 428): finestra «Stazione», solo se aperta
 }
 
 bool MainWindow::stopForHighSWR (Transceiver::TransceiverState const& s, bool fresh)
@@ -18820,7 +18914,11 @@ void MainWindow::applyRemoteConfiguration (quint32 frequency_tolerance
           ui->sbTR->interpretText ();
         }
     }
-  if (rx_df != quint32_max && ui->RxFreqSpinBox->isVisible ())
+  // IC8TEM-Claude (16/12, voce 445 (1.7), bozzetti approvati da IC8TEM: «Tutto»): nella vista compatta la casella sta
+  // nella scheda dei comandi nascosta dalla vista e isVisible () diceva no: l'Rx DF mandato da JTAlert via UDP era
+  // ignorato solo li'. Come F Tol qui sopra: conta se e' nascosta per il modo, non per la vista (voce 420). In FST4W
+  // ora si applica anche alla sua casella sbFST4W_RxFreq (prima ramo mai raggiunto: RxFreqSpinBox nascosta per il modo)
+  if (rx_df != quint32_max && (nbm::shown (ui->RxFreqSpinBox) || is_FST4W))
     {
       m_block_udp_status_updates = true;
       if (is_FST4W)

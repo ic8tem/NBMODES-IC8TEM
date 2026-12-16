@@ -590,6 +590,7 @@ add_executable (test_nbm_colors
   ${CMAKE_SOURCE_DIR}/widgets/NbmWspr.cpp
   ${CMAKE_SOURCE_DIR}/widgets/NbmRigServer.cpp
   ${CMAKE_SOURCE_DIR}/widgets/NbmCluster.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmTelnet.cpp   # voce 409
   ${CMAKE_SOURCE_DIR}/widgets/NbmAircraft.cpp
   ${CMAKE_SOURCE_DIR}/Logger.cpp
 )
@@ -644,6 +645,15 @@ add_test (NAME test_nbm_compact_bar_fit COMMAND test_nbm_compact_bar_fit)
 set_tests_properties (test_nbm_compact_bar_fit PROPERTIES
   ENVIRONMENT "${_nbm_jtdx_env}"
   TIMEOUT 60)
+# IC8TEM-Claude (16/12, voce 399): Bypass mai acceso insieme a «Filtri» o CQ/73, pulsanti delle viste allineati
+add_executable (test_nbm_bypass test_nbm_bypass.cpp)
+target_include_directories (test_nbm_bypass PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_bypass Qt5::Widgets Qt5::Test)
+add_test (NAME test_nbm_bypass COMMAND test_nbm_bypass)
+set_tests_properties (test_nbm_bypass PROPERTIES
+  ENVIRONMENT "${_nbm_jtdx_env}"
+  TIMEOUT 60)
+
 # IC8TEM-Claude (11/12, voce 320, IC8TEM: «mi serve stringere!»): scheda dei comandi stretta, niente tagliato in it/en/de
 add_executable (test_nbm_card_narrow test_nbm_card_narrow.cpp)
 target_link_libraries (test_nbm_card_narrow Qt5::Widgets Qt5::Test)
@@ -788,6 +798,13 @@ target_include_directories (test_nbm_rtltcp PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_rtltcp Qt5::Network Qt5::Test)
 add_test (NAME test_nbm_rtltcp COMMAND test_nbm_rtltcp)
 set_tests_properties (test_nbm_rtltcp PROPERTIES TIMEOUT 60)
+# IC8TEM-Claude (16/12, voce 44b S7): SpyServer senza Airspy, con un finto server
+add_executable (test_nbm_spyserver test_nbm_spyserver.cpp
+  ${CMAKE_SOURCE_DIR}/Audio/NbmSpyServer.cpp ${CMAKE_SOURCE_DIR}/lib/nbm_iqchan.cpp)
+target_include_directories (test_nbm_spyserver PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_spyserver Qt5::Network Qt5::Test)
+add_test (NAME test_nbm_spyserver COMMAND test_nbm_spyserver)
+set_tests_properties (test_nbm_spyserver PROPERTIES TIMEOUT 60)
 
 # IC8TEM-Claude (11/12, voce 13): flusso I/Q TCI che si corregge da solo (riavvio del flusso, riconnessione, cambio
 # sorgente, resa dopo il limite) contro un finto server TCI su 127.0.0.1 (nbm_fake_tci.hpp), senza radio ne' TX
@@ -806,6 +823,7 @@ add_executable (test_nbm_tci_wide test_nbm_tci_wide.cpp
   ${CMAKE_SOURCE_DIR}/Audio/NbmSdrAngel.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmSdrIcomD3xx.cpp
   ${CMAKE_SOURCE_DIR}/Audio/NbmSdrSoundIq.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmSdrRtlTcp.cpp
   ${CMAKE_SOURCE_DIR}/Audio/NbmRtlTcp.cpp ${CMAKE_SOURCE_DIR}/lib/nbm_iqchan.cpp
+  ${CMAKE_SOURCE_DIR}/Audio/NbmSdrSpyServer.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmSpyServer.cpp
   ${CMAKE_SOURCE_DIR}/Audio/soundin.cpp ${CMAKE_SOURCE_DIR}/Audio/AudioInputSource.hpp
   ${CMAKE_SOURCE_DIR}/Audio/AudioStreamDescriptor.cpp)
 target_include_directories (test_nbm_tci_wide PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR})
@@ -870,6 +888,12 @@ target_include_directories (test_nbm_wide_modes PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_wide_modes Qt5::Test)
 add_test (NAME test_nbm_wide_modes COMMAND test_nbm_wide_modes)
 set_tests_properties (test_nbm_wide_modes PROPERTIES TIMEOUT 30)
+# IC8TEM-Claude (16/12, voce 62 / T3): scheda Segnalazioni DX dell'ascolto a banda larga (logica pura)
+add_executable (test_nbm_dx_alert test_nbm_dx_alert.cpp)
+target_include_directories (test_nbm_dx_alert PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_dx_alert Qt5::Test)
+add_test (NAME test_nbm_dx_alert COMMAND test_nbm_dx_alert)
+set_tests_properties (test_nbm_dx_alert PROPERTIES TIMEOUT 30)
 
 # IC8TEM-Claude (6/12, V2): ordine delle versioni degli aggiornamenti silenziosi (rc1 < rc2 < finale, 1.0.4 < 1.0.10)
 add_executable (test_nbm_version_compare test_nbm_version_compare.cpp)
@@ -1322,6 +1346,7 @@ if (ZLIB_FOUND)
 endif ()
 # IC8TEM-Claude (10/12, voce 154): spot POTA dal JSON finto salvato nei test (niente rete)
 add_executable (test_nbm_pota test_nbm_pota.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmPota.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmCluster.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmTelnet.cpp
   ${CMAKE_SOURCE_DIR}/Logger.cpp)
 target_include_directories (test_nbm_pota PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/widgets)
 target_compile_definitions (test_nbm_pota PRIVATE POTA_SAMPLE="${CMAKE_CURRENT_SOURCE_DIR}/pota-activator-finto.json")
@@ -1559,3 +1584,47 @@ target_include_directories (test_nbm_addressed_to_me PRIVATE ${CMAKE_SOURCE_DIR}
 target_link_libraries (test_nbm_addressed_to_me Qt5::Gui Qt5::Test)
 add_test (NAME test_nbm_addressed_to_me COMMAND test_nbm_addressed_to_me)
 set_tests_properties (test_nbm_addressed_to_me PROPERTIES TIMEOUT 30)
+# NBMODES-IC8TEM, voce 403 (16/12): punti HOT A/B del meteor scatter per il rotore
+add_executable (test_nbm_hot_spot test_nbm_hot_spot.cpp)
+target_include_directories (test_nbm_hot_spot PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_hot_spot Qt5::Core Qt5::Test)
+add_test (NAME test_nbm_hot_spot COMMAND test_nbm_hot_spot)
+set_tests_properties (test_nbm_hot_spot PROPERTIES TIMEOUT 30)
+# IC8TEM-Claude (16/12, voce 409): finestre «Telnet cluster» e «Dati aerei». Parti pure (pulizia del testo telnet,
+# password nascoste, tabella di controllo dei JSON di airplanes.live/OpenSky/VHF e Superiori, risposte vuote o rotte,
+# tetti, file .feed finto) e le due finestre con un cluster finto in locale (QTcpServer); niente rete vera
+add_executable (test_nbm_telnet_airdata test_nbm_telnet_airdata.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmTelnet.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmTelnetWindow.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmCluster.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmAirData.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmAirDataWindow.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmAircraft.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmKeychain.cpp
+  ${CMAKE_SOURCE_DIR}/Logger.cpp)
+target_include_directories (test_nbm_telnet_airdata PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/widgets)
+target_link_libraries (test_nbm_telnet_airdata wsjt_qt wsjt_cxx Qt5::Test Qt5::Network Qt5::Widgets Boost::log_setup)
+add_test (NAME test_nbm_telnet_airdata COMMAND test_nbm_telnet_airdata)
+set_tests_properties (test_nbm_telnet_airdata PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 60)
+
+# IC8TEM-Claude (16/12, voce 444): caselle di testo dei filtri senza il limite di 32767 caratteri (widgets/NbmUnlimitedBoxes.hpp)
+add_executable (test_nbm_unlimited_boxes test_nbm_unlimited_boxes.cpp)
+target_include_directories (test_nbm_unlimited_boxes PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_unlimited_boxes Qt5::Widgets Qt5::Test)
+add_test (NAME test_nbm_unlimited_boxes COMMAND test_nbm_unlimited_boxes)
+set_tests_properties (test_nbm_unlimited_boxes PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+# IC8TEM-Claude (16/12, voce 428, IZ0JNY): finestra «Stazione» (rotore e wattmetro): conti, riquadri, segnali, nessun
+# timer a finestra chiusa
+add_executable (test_nbm_station_window test_nbm_station_window.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmStationWindow.cpp)
+target_include_directories (test_nbm_station_window PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_station_window Qt5::Widgets Qt5::Test)
+add_test (NAME test_nbm_station_window COMMAND test_nbm_station_window)
+set_tests_properties (test_nbm_station_window PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+# IC8TEM-Claude (16/12, voce 413, IZ0BTV): regole per accendere e spegnere la radio via CAT (Transceiver/NbmRigPower.hpp)
+add_executable (test_nbm_rig_power test_nbm_rig_power.cpp)
+target_include_directories (test_nbm_rig_power PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/Transceiver ${CMAKE_BINARY_DIR})
+target_link_libraries (test_nbm_rig_power Boost::log Qt5::Test Qt5::Network Qt5::Widgets)
+add_test (NAME test_nbm_rig_power COMMAND test_nbm_rig_power)
+set_tests_properties (test_nbm_rig_power PROPERTIES TIMEOUT 30)

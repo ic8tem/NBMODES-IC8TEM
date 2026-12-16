@@ -3871,6 +3871,7 @@ The check only reads: it does not change settings, does not open ports and does 
 | What happens | Where to look | Section |
 |---|---|---|
 | No decodes, waterfall empty or black | Status card, Audio row; «No receive audio» box | No audio |
+| Receive level that drops by itself, also with other programs | Status card, Audio row | Receive level that drops by itself |
 | Few decodes, all DTs shifted | red «NTP» text at the bottom right; «⚠ Clock ahead/behind…» warning | Clock out of time |
 | «Rig control error», frequency that does not change | red box, Status card, Radio row | The radio does not answer (CAT) |
 | «CAT: missing replies» while transmitting | red box | Several programs on the same radio |
@@ -3909,6 +3910,18 @@ The check only reads: it does not change settings, does not open ports and does 
 **Audio lost.** If a few audio blocks are missing from an FT8/FT4 period (lost by the sound card, by USB or because the PC was busy) decoding starts anyway: in the detailed log you find the line «Decodifica con … blocchi audio (… mancanti riempiti di silenzio…)» (the log lines are in Italian: «decode with … audio blocks, … missing ones filled with silence») and, in the JTDX view, the status bar says «Audio lost: period decoded anyway with … of … audio blocks». If the period's audio arrives too late the period is skipped: in the log there is the line «Periodo perso: …» («period lost») and the message on screen gives the causes: «sound card or USB, PC too busy, or a mode/period change». If it happens often, read «Slow PC» below.
 
 > **Common mistake.** Turning down the radio's headphone volume instead of the USB level: on many radios they are two different controls. The level that matters for NBMODES is the one of the USB/DATA (or ACC) output.
+
+## Receive level that drops by itself
+
+**What you see.** The level in the Status card, Audio row, goes down after a few minutes or hours (for example from «OK» to «low») without you touching anything. If it also happens with another program (MSHV, JTDX, WSJT-X) on the same PC, the cause is Windows or the sound card, not NBMODES. The case came from IK5AEQ, who saw it with both NBMODES and MSHV.
+
+**What to check, in order:**
+
+1. **Fixed recording level.** Control Panel › Sound › **Recording** tab › the radio's sound card (often «USB Audio CODEC») › **Properties** › **Levels**: a fixed value (for example 50) and «Microphone Boost», if present, at 0 dB.
+2. **Enhancements off.** In the same window, **Enhancements** (or **Advanced**) tab: turn off all effects (noise suppression, automatic gain control) and untick «Allow applications to take exclusive control of this device». Another program (Teams, Skype, Zoom, the browser) must not be able to change the level by itself.
+3. **USB power saving off.** Device Manager › **Universal Serial Bus controllers** › every «USB Root Hub» › **Power Management**: untick «Allow the computer to turn off this device to save power». Then Power Options › Change plan settings › Change advanced power settings › **USB settings** › «USB selective suspend setting»: **Disabled**.
+
+On two different PCs (for example a laptop and a mini PC) the same settings may give different results: set them on each one. After the changes, unplug and plug back the radio's USB cable, or restart the PC.
 
 ## Clock out of time
 

@@ -345,6 +345,15 @@ Stato al 16/12, dai documenti e dai commit (codice non ancora unito in questo ra
   56 al 72%, tempo **da 11,3 a 23,4 s**.
 - Commit `efd311439`: FT8SD anche per i nominativi composti senza DX nella casella.
 - Tutto unito nel ramo `v439-ft8-cloud` (`4ddcf488e`, `b352251ad`): 13 file, +662 righe.
+- Dopo, sul ramo `origin/claude/rc9-in-ft8var` (non ancora in `v439-ft8-cloud`):
+  - commit `bc207163b`: le righe trovate da b8 entrano nella storia FT8SD del multithread, così nei periodi dopo le cerca
+    anche lui (`lib/ft8_engine_kernel.f90`). [misura] Nel messaggio del commit, sugli stessi 5 WAV: da 290 a 293 righe,
+    quelle sotto −20 dB dal 72 al 76%, nessuna riga persa;
+  - commit `f70cbf2c0`: nella finestra del benchmark i periodi «multithread+b8» mostrano tutte le colonne
+    (`widgets/NbmDecoderBench.cpp`).
+- Al 16/12 mattina la sessione della voce 439 ha altro lavoro **non ancora salvato in un commit** su 9 file di
+  `lib/ft8var/`, `lib/ft8_decode.f90` e `lib/ft8_engine_kernel.f90`: si descriverà quando sarà nel commit.
+- **FT4**: nessuna modifica trovata, né nei commit né nel lavoro in corso.
 
 **Da tenere d'occhio** [deduzione]: il tempo quasi doppio su 5 WAV va misurato su un PC vecchio prima di unire.
 

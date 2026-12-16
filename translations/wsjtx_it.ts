@@ -633,6 +633,11 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
+        <source>Ideas for QO-100 (RX frequency in the log, TX frequency in the Log QSO window):</source>
+        <translation>Idee per il QO-100 (frequenza RX nel log, frequenza TX nella finestra Log QSO):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
         <source>and to all the radio amateurs who try the test versions and send their logs.</source>
         <translation>e a tutti i radioamatori che provano le versioni di collaudo e mandano i loro registri.</translation>
     </message>
@@ -1229,6 +1234,38 @@
 </context>
 <context>
     <name>Configuration::impl</name>
+    <message>
+        <source>Switching off the radio at closing is not enabled.</source>
+        <translation>Lo spegnimento della radio alla chiusura non è attivo.</translation>
+    </message>
+    <message>
+        <source>The CAT is not connected.</source>
+        <translation>Il CAT non è collegato.</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting or TX is enabled: stop the TX first.</source>
+        <translation>NBMODES sta trasmettendo o la TX è abilitata: ferma prima la TX.</translation>
+    </message>
+    <message>
+        <source>NBMODES shares the radio with other programs (Rigctl or TCI server).</source>
+        <translation>NBMODES condivide la radio con altri programmi (server Rigctl o TCI).</translation>
+    </message>
+    <message>
+        <source>This radio or CAT connection cannot be switched off from NBMODES.</source>
+        <translation>NBMODES non può spegnere questa radio o con questo collegamento CAT.</translation>
+    </message>
+    <message>
+        <source>Switch off the radio when NBMODES closes?</source>
+        <translation>Spegnere la radio alla chiusura di NBMODES?</translation>
+    </message>
+    <message>
+        <source>When you confirm the exit from NBMODES, it will switch off the radio via CAT.
+
+Never during a transmission, after a CAT error or a crash, or while NBMODES shares the radio (Rigctl or TCI server). Do not use it if other programs reach the radio through a virtual COM port or a network bridge (ser2net). Some radios cannot be switched on again via CAT: check yours before relying on it.</source>
+        <translation>Quando confermi l&apos;uscita da NBMODES, la radio si spegne via CAT.
+
+Mai durante una trasmissione, dopo un errore CAT o un arresto anomalo, o mentre NBMODES condivide la radio (server Rigctl o TCI). Non usarla se altri programmi raggiungono la radio con una COM virtuale o un ponte di rete (ser2net). Alcune radio non si possono riaccendere via CAT: prova la tua prima di contarci.</translation>
+    </message>
     <message>
         <source>Modes not yet tested on the air</source>
         <translation>Modi non ancora collaudati in aria</translation>
@@ -6436,6 +6473,16 @@ Errore: %2 - %3</translation>
         <translation>Frequenza RX</translation>
     </message>
     <message>
+        <location filename="../widgets/logqso.ui" line="597"/>
+        <source>TX Frequency</source>
+        <translation>Frequenza TX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/logqso.ui" line="607"/>
+        <source>Frequency where you transmitted (MHz): the FREQ field of the log. For satellites it is the uplink. Read only.</source>
+        <translation>Frequenza su cui hai trasmesso (MHz): il campo FREQ del log. Per i satelliti è la salita. Solo lettura.</translation>
+    </message>
+    <message>
         <location filename="../widgets/logqso.cpp" line="37"/>
         <source>Aircraft scatter</source>
         <translatorcomment>Propagazione via riflessione Scatter su velivoli</translatorcomment>
@@ -6715,6 +6762,74 @@ Errore (%2):%3</translation>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>Telnet cluster…</source>
+        <translation>Telnet cluster…</translation>
+    </message>
+    <message>
+        <source>Telnet / commands…</source>
+        <translation>Telnet / comandi…</translation>
+    </message>
+    <message>
+        <source>Aircraft data (exchange with the services)…</source>
+        <translation>Dati aerei (scambio con i servizi)…</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori source (.feed file)…</source>
+        <translation>Fonte VHF e Superiori (file .feed)…</translation>
+    </message>
+    <message>
+        <source>Radio power</source>
+        <translation>Accensione della radio</translation>
+    </message>
+    <message>
+        <source>Switch on the radio</source>
+        <translation>Accendi la radio</translation>
+    </message>
+    <message>
+        <source>Reconnects the CAT and asks the radio to switch on (Hamlib, native Kenwood/Yaesu CAT, TCI). Many radios lose the USB port when switched off: then it cannot work.</source>
+        <translation>Riapre il CAT e chiede alla radio di accendersi (Hamlib, CAT nativo Kenwood/Yaesu, TCI). Molte radio spente perdono la porta USB: allora non funziona.</translation>
+    </message>
+    <message>
+        <source>Switch off the radio…</source>
+        <translation>Spegni la radio…</translation>
+    </message>
+    <message>
+        <source>Switches off the radio via CAT and closes the CAT. Never during TX or with TX enabled, never while NBMODES shares the radio. Hamlib and native CAT on a serial or USB port.</source>
+        <translation>Spegne la radio via CAT e chiude il CAT. Mai durante la TX o con la TX abilitata, mai mentre NBMODES condivide la radio. Hamlib e CAT nativo su porta seriale o USB.</translation>
+    </message>
+    <message>
+        <source>This CAT connection cannot switch on the radio from NBMODES.</source>
+        <translation>Con questo collegamento CAT NBMODES non può accendere la radio.</translation>
+    </message>
+    <message>
+        <source>Switching on the radio: the CAT reconnects…</source>
+        <translation>Accensione della radio: il CAT si ricollega…</translation>
+    </message>
+    <message>
+        <source>Switch off the radio now?</source>
+        <translation>Spegnere la radio adesso?</translation>
+    </message>
+    <message>
+        <source>The CAT will be closed. To use the radio again: Tools › Radio power › Switch on the radio, or switch it on by hand and press OK in the Settings or the frequency button.</source>
+        <translation>Il CAT verrà chiuso. Per usare di nuovo la radio: Strumenti › Accensione della radio › Accendi la radio, oppure accendila a mano e premi OK nelle Impostazioni o il pulsante della frequenza.</translation>
+    </message>
+    <message>
+        <source>Switch-off command sent to the radio, CAT closed</source>
+        <translation>Comando di spegnimento mandato alla radio, CAT chiuso</translation>
+    </message>
+    <message>
+        <source>The radio is already connected, transmitting or shared with other programs.</source>
+        <translation>La radio è già collegata, in trasmissione o condivisa con altri programmi.</translation>
+    </message>
+    <message>
+        <source>The CAT could not be reopened</source>
+        <translation>Non è stato possibile riaprire il CAT</translation>
+    </message>
+    <message>
+        <source>The radio was not switched off</source>
+        <translation>La radio non è stata spenta</translation>
+    </message>
     <message>
         <source>%1: not yet tested on the air with NBMODES, so it is off for now. Click to read more and enable it anyway (experimental).</source>
         <translation>%1: non ancora collaudato in aria con NBMODES, per ora è spento. Clicca per saperne di più e abilitarlo comunque (sperimentale).</translation>
@@ -8676,7 +8791,7 @@ Fare doppio clic per ripristinare il messaggio 73 standard</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2471"/>
         <source>Now</source>
-        <translation>Ora</translation>
+        <translation>Adesso</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2517"/>
@@ -15388,6 +15503,11 @@ Se altre istanze condividono questo log, perdono anche loro questi contatti.</tr
         <translation>RTL-SDR via rete (rtl_tcp; indirizzo in File o DLL, es. 192.168.1.20:1234 gain=30, vuoto = 127.0.0.1:1234)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SpyServer (Airspy, HF+, RTL-SDR via network, receive only; address in File or DLL, e.g. 192.168.1.20:5555 rate=48000 gain=10, empty = 127.0.0.1:5555)</source>
+        <translation>SpyServer (Airspy, HF+, RTL-SDR via rete, solo ricezione; indirizzo in File o DLL, es. 192.168.1.20:5555 rate=48000 gain=10, vuoto = 127.0.0.1:5555)</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3114"/>
         <source>FT8, in the QSO with the DX · always on</source>
         <translation>FT8, nel QSO col DX · sempre attivo</translation>
@@ -18678,7 +18798,27 @@ Controlla l&apos;antenna</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="96"/>
         <source>Rotator (rotctld)…</source>
-        <translation>Rotore (rotctld)…</translation>
+        <translation>Rotore (PstRotator o rotctld)…</translation>
+    </message>
+    <message>
+        <source>Hamlib rotctld (TCP)</source>
+        <translation>Hamlib rotctld (TCP)</translation>
+    </message>
+    <message>
+        <source>Protocol:</source>
+        <translation>Protocollo:</translation>
+    </message>
+    <message>
+        <source>Rotator address (host:port), empty to turn the rotator off:</source>
+        <translation>Indirizzo del rotore (host:porta), vuoto per spegnere il rotore:</translation>
+    </message>
+    <message>
+        <source>Station (rotator, power, SWR)…</source>
+        <translation>Stazione (rotore, potenza, ROS)…</translation>
+    </message>
+    <message>
+        <source>One window for the rotator and the power, SWR and ALC read from the radio.</source>
+        <translation>Una finestra per il rotore e per potenza, ROS e ALC letti dalla radio.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="98"/>
@@ -18688,7 +18828,7 @@ Controlla l&apos;antenna</translation>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="103"/>
         <source>Rotator (rotctld)</source>
-        <translation>Rotore (rotctld)</translation>
+        <translation>Rotore (PstRotator o rotctld)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="104"/>
@@ -19308,7 +19448,7 @@ A fine orario (o quando chiudi il programma) ti chiedo se vuoi l&apos;estratto A
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15517"/>
         <source>Rotator: set it in Tools › Rotator (rotctld)…</source>
-        <translation>Rotore: impostalo in Strumenti › Rotore (rotctld)…</translation>
+        <translation>Rotore: impostalo in Strumenti › Rotore (PstRotator o rotctld)…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="177"/>
@@ -19570,6 +19710,11 @@ A fine orario (o quando chiudi il programma) ti chiedo se vuoi l&apos;estratto A
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6964"/>
         <source>Bypass</source>
         <translation>Bypass</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2295"/>
+        <source>Bypass: the display filters no longer hide anything. Turning it on switches off Filters and CQ/73; turning one of them on switches Bypass off.</source>
+        <translation>Bypass: i filtri di visualizzazione non nascondono più niente. Accendendolo si spengono Filtri e CQ/73; accendendo uno di questi si spegne Bypass.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6968"/>
@@ -21291,6 +21436,164 @@ Avvio?</translation>
         <source>Tx%1 from your macros is out of format: the standard message «%2» was sent (press Enable Tx to confirm yours)</source>
         <translation>Tx%1 delle tue macro è fuori formato: è partito il messaggio di serie «%2» (premi Abilita TX per confermare il tuo)</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>north</source>
+        <translation>nord</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>east</source>
+        <translation>est</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>south</source>
+        <translation>sud</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>west</source>
+        <translation>ovest</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Rotator: HOT %1 %2° (direct %3°, %4 side; the DX points to HOT %5)</source>
+        <translation>Rotore: HOT %1 %2° (diretto %3°, lato %4; il DX punta su HOT %5)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Meteor scatter HOT A/B for the rotator…</source>
+        <translation>HOT A/B del meteor scatter per il rotore…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>In MSK144, FSK441, JT6M, JTMS and ISCAT send the rotator to HOT A or HOT B instead of the direct bearing</source>
+        <translation>In MSK144, FSK441, JT6M, JTMS e ISCAT manda il rotore su HOT A o HOT B invece che sulla direzione diretta</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Meteor scatter HOT A/B</source>
+        <translation>HOT A/B del meteor scatter</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Send the rotator to HOT A or HOT B instead of the direct bearing</source>
+        <translation>Manda il rotore su HOT A o HOT B invece che sulla direzione diretta</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Only in MSK144, FSK441, JT6M, JTMS and ISCAT; other modes and aircraft scatter use the direct bearing.</source>
+        <translation>Solo in MSK144, FSK441, JT6M, JTMS e ISCAT; gli altri modi e l&apos;aircraft scatter usano la direzione diretta.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Automatic (best side for sporadic meteors now)</source>
+        <translation>Automatico (lato migliore adesso per le meteore sporadiche)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>HOT A (left of the path)</source>
+        <translation>HOT A (a sinistra della tratta)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>HOT B (right of the path)</source>
+        <translation>HOT B (a destra della tratta)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Hot spot</source>
+        <translation>Punto HOT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>AMS Bulletin 203 table (as WSJT-X)</source>
+        <translation>Tabella dell&apos;AMS Bulletin 203 (come WSJT-X)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Geometric: distance from the path line</source>
+        <translation>Geometrico: distanza dalla linea della tratta</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Distance of the hot spots from the middle of the path, at right angles (W8WN: 50–150 km)</source>
+        <translation>Distanza dei punti caldi dal centro della tratta, ad angolo retto (W8WN: 50–150 km)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Mean height of the meteor trails (E layer): it changes only the elevation shown, not the azimuth</source>
+        <translation>Quota media delle scie meteoriche (strato E): cambia solo l&apos;elevazione mostrata, non l&apos;azimut</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Method</source>
+        <translation>Metodo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Distance from the path</source>
+        <translation>Distanza dalla tratta</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Trail height</source>
+        <translation>Quota delle scie</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Table: AMS Bulletin 203 (W8WN page). Side by local time: OZ1RH. To look at the same point your correspondent uses the other letter: your A is their B.</source>
+        <translation>Tabella: AMS Bulletin 203 (pagina di W8WN). Lato secondo l&apos;ora locale: OZ1RH. Per guardare lo stesso punto il corrispondente usa l&apos;altra lettera: la tua A è la sua B.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Enter the DX call and locator to see the azimuth.</source>
+        <translation>Scrivi nominativo e locatore del DX per vedere l&apos;azimut.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>%1 %2: %3 km, direct %4°
+HOT A %5° · HOT B %6° · offset %7° · elevation %8°
+Best now for sporadic meteors: %9 side = HOT %10. Sent to the rotator: %11°.</source>
+        <translation>%1 %2: %3 km, diretto %4°
+HOT A %5° · HOT B %6° · scarto %7° · elevazione %8°
+Migliore adesso per le meteore sporadiche: lato %9 = HOT %10. Al rotore: %11°.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>outside the antenna lobe (antenna %1°)</source>
+        <translation>fuori dal lobo dell&apos;antenna (antenna %1°)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Valid for the rotator driven by NBMODES (Tools › Rotator: rotctld or PstRotator UDP, also towards YA-ROT). YA-ROT reading the status file gets only the locator and computes HOT by itself.</source>
+        <translation>Vale per il rotore comandato da NBMODES (Strumenti › Rotore: rotctld o PstRotator UDP, anche verso YA-ROT). YA-ROT che legge il file di stato riceve solo il locatore e calcola l&apos;HOT da solo.</translation>
+    </message>
+    <message>
+        <source>%1 is in %2: the radio does not move while TX is enabled or in Fox/Hound mode</source>
+        <translation>%1 è in %2: la radio non si sposta con Abilita TX acceso o in Fox/Hound</translation>
+    </message>
+    <message>
+        <source>%1 is in %2: only the frequency was set</source>
+        <translation>%1 è in %2: impostata solo la frequenza</translation>
+    </message>
+    <message>
+        <source>Commands</source>
+        <translation>Comandi</translation>
+    </message>
+    <message>
+        <source>Tx ← Rx</source>
+        <translation>Tx ← Rx</translation>
+    </message>
+    <message>
+        <source>Rx ← Tx</source>
+        <translation>Rx ← Tx</translation>
+    </message>
+    <message>
+        <source>Generate messages</source>
+        <translation>Genera messaggi</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
@@ -22604,6 +22907,16 @@ Cifra + mio suffisso = %SO   Cifra + suo suffisso = %SH</translation>
         <location filename="../Audio/NbmRtlTcp.cpp" line="190"/>
         <source>RTL-SDR via network (rtl_tcp)</source>
         <translation>RTL-SDR via rete (rtl_tcp)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSpyServer.cpp" line="1"/>
+        <source>SpyServer: cannot read «%1» (example: 192.168.1.20:5555 rate=48000 gain=10 fmt=int16)</source>
+        <translation>SpyServer: non riesco a leggere «%1» (esempio: 192.168.1.20:5555 rate=48000 gain=10 fmt=int16)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSpyServer.cpp" line="1"/>
+        <source>SpyServer (Airspy, network)</source>
+        <translation>SpyServer (Airspy, via rete)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="154"/>
@@ -26289,6 +26602,22 @@ Entrambi.</translation>
         <location filename="../Configuration.ui" line="1862"/>
         <source>Read and display PWR and SWR</source>
         <translation>Leggere e visualizzare PWR e SWR</translation>
+    </message>
+    <message>
+        <source>Switch on the radio at startup</source>
+        <translation>Accendi la radio all&apos;avvio</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;At the first CAT connection after NBMODES starts, switch on the radio via CAT. Hamlib (radios that support it), native Kenwood/Yaesu CAT and TCI. Many radios lose the USB port when switched off: then only a serial port or a network connection can switch them on. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Alla prima connessione CAT dopo l&apos;avvio di NBMODES accende la radio via CAT. Hamlib (radio che lo permettono), CAT nativo Kenwood/Yaesu e TCI. Molte radio spente perdono la porta USB: allora solo una porta seriale o un collegamento di rete possono accenderle. Spenta di serie.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Switch off the radio when closing</source>
+        <translation>Spegni la radio alla chiusura</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching configuration or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Quando chiudi NBMODES confermando l&apos;uscita, spegne la radio via CAT. Mai durante una trasmissione o con la TX abilitata, dopo un errore CAT o un arresto anomalo, quando il CAT si riavvia, al cambio di configurazione o all&apos;aggiornamento, o mentre NBMODES condivide la radio (server Rigctl o TCI). Hamlib e CAT nativo su porta seriale o USB; non TCI né radio in rete. Spenta di serie.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1951"/>
@@ -33045,6 +33374,93 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
     </message>
 </context>
 <context>
+    <name>nbm::StationWindow</name>
+    <message>
+        <source>Station</source>
+        <translation>Stazione</translation>
+    </message>
+    <message>
+        <source>Rotator</source>
+        <translation>Rotore</translation>
+    </message>
+    <message>
+        <source>Now</source>
+        <translation>Adesso</translation>
+    </message>
+    <message>
+        <source>Azimuth</source>
+        <translation>Azimut</translation>
+    </message>
+    <message>
+        <source>Turn</source>
+        <translation>Gira</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Stop</translation>
+    </message>
+    <message>
+        <source>Power meter (from the radio)</source>
+        <translation>Wattmetro (dalla radio)</translation>
+    </message>
+    <message>
+        <source>ALC</source>
+        <translation>ALC</translation>
+    </message>
+    <message>
+        <source>Power</source>
+        <translation>Potenza</translation>
+    </message>
+    <message>
+        <source>SWR</source>
+        <translation>ROS</translation>
+    </message>
+    <message>
+        <source>Rotator off.</source>
+        <translation>Rotore spento.</translation>
+    </message>
+    <message>
+        <source>Rotator settings…</source>
+        <translation>Impostazioni del rotore…</translation>
+    </message>
+    <message>
+        <source>Amplifier and antenna switch: in the next phase.</source>
+        <translation>Amplificatore e commutatore d'antenna: nella prossima fase.</translation>
+    </message>
+    <message>
+        <source>The rotator does not answer: %1</source>
+        <translation>Il rotore non risponde: %1</translation>
+    </message>
+    <message>
+        <source>To DX (%1)</source>
+        <translation>Al DX (%1)</translation>
+    </message>
+    <message>
+        <source>Long path (%1)</source>
+        <translation>Percorso lungo (%1)</translation>
+    </message>
+    <message>
+        <source>No DX selected</source>
+        <translation>Nessun DX scelto</translation>
+    </message>
+    <message>
+        <source>DX: %1, no locator</source>
+        <translation>DX: %1, senza locatore</translation>
+    </message>
+    <message>
+        <source>DX: %1</source>
+        <translation>DX: %1</translation>
+    </message>
+    <message>
+        <source>Readings off: Settings › Radio › «Read and display PWR and SWR».</source>
+        <translation>Letture spente: Impostazioni › Radio › «Leggere e visualizzare PWR e SWR».</translation>
+    </message>
+    <message>
+        <source>Values only in TX. ALC if the radio sends it.</source>
+        <translation>Valori solo in TX. ALC se la radio lo manda.</translation>
+    </message>
+</context>
+<context>
     <name>nbm::WideWatch</name>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="364"/>
@@ -33356,6 +33772,50 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
         <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
         <source>Also other computers of the local network can connect (Windows may ask to allow it in the firewall)</source>
         <translation>Si possono collegare anche gli altri computer della rete locale (Windows può chiedere di permetterlo nel firewall)</translation>
+    </message>
+    <message>
+        <source>Why</source>
+        <translation>Perché</translation>
+    </message>
+    <message>
+        <source>Heard on</source>
+        <translation>Sentito su</translation>
+    </message>
+    <message>
+        <source>CQ</source>
+        <translation>CQ</translation>
+    </message>
+    <message>
+        <source>DX alerts</source>
+        <translation>Segnalazioni DX</translation>
+    </message>
+    <message>
+        <source>Only the DX worth a QSO, one row per station with every band and mode it is heard on, the most important first: new DXCC, new band, new mode, DXpedition, Wanted. A row leaves after 15 minutes without hearing the station or when the QSO is logged · double click: tune the radio there, in its mode (FT8/FT4) · right click: spot it (always with the confirmation window)</source>
+        <translation>Solo i DX che valgono un QSO, un rigo per stazione con tutte le bande e i modi in cui si sente, dal più importante: DXCC nuovo, banda nuova, modo nuovo, spedizione, Ricercato. Un rigo esce dopo 15 minuti senza ascolto della stazione o quando il QSO è a log · doppio clic: porta la radio lì, nel suo modo (FT8/FT4) · tasto destro: spot (sempre con la finestra di conferma)</translation>
+    </message>
+    <message>
+        <source>new DXCC</source>
+        <translation>DXCC nuovo</translation>
+    </message>
+    <message>
+        <source>new band</source>
+        <translation>banda nuova</translation>
+    </message>
+    <message>
+        <source>new mode</source>
+        <translation>modo nuovo</translation>
+    </message>
+    <message>
+        <source>DXpedition</source>
+        <translation>spedizione</translation>
+    </message>
+    <message>
+        <source>Wanted</source>
+        <translation>Ricercato</translation>
+    </message>
+    <message>
+        <source>mode</source>
+        <translation>modo</translation>
     </message>
 </context>
 <context>
@@ -35538,6 +35998,339 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
     <message>
         <source>%1 on. Enable Tx is off.</source>
         <translation>%1 acceso. Abilita TX è spento.</translation>
+    </message>
+    <message>
+        <source>Multi Answer does not work with Fox or SuperFox: it comes back on with normal FT8.</source>
+        <translation>La Multi Answer non funziona col Fox o col SuperFox: si riaccende con l&apos;FT8 normale.</translation>
+    </message>
+    <message>
+        <source>Multi Answer off while Fox is on: it comes back on with normal FT8.</source>
+        <translation>Multi Answer spenta finché il Fox è acceso: si riaccende con l&apos;FT8 normale.</translation>
+    </message>
+    <message>
+        <source>Multi Answer back on (Fox off). Enable Tx is off.</source>
+        <translation>Multi Answer di nuovo accesa (Fox spento). Abilita TX è spento.</translation>
+    </message>
+    <message>
+        <source>Multi Answer will be turned off while Fox is on; it comes back on with normal FT8.</source>
+        <translation>La Multi Answer verrà spenta finché il Fox è acceso; si riaccende con l&apos;FT8 normale.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::ClusterClient</name>
+    <message>
+        <source>(hidden)</source>
+        <translation>«nascosto»</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::TelnetWindow</name>
+    <message>
+        <source>Telnet cluster</source>
+        <translation>Telnet cluster</translation>
+    </message>
+    <message>
+        <source>Command:</source>
+        <translation>Comando:</translation>
+    </message>
+    <message>
+        <source>e.g. sh/dx 20, sh/wwv, sh/qrz</source>
+        <translation>es. sh/dx 20, sh/wwv, sh/qrz</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>Invia</translation>
+    </message>
+    <message>
+        <source>Stop scrolling</source>
+        <translation>Ferma scorrimento</translation>
+    </message>
+    <message>
+        <source>Double click on a «DX de» line: QSY and DX call, never TX</source>
+        <translation>Doppio clic su una riga «DX de»: QSY e nominativo, mai la TX</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Copia</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Pulisci</translation>
+    </message>
+    <message>
+        <source>(waiting for the connection)</source>
+        <translation>(in attesa del collegamento)</translation>
+    </message>
+    <message>
+        <source>connected</source>
+        <translation>collegato</translation>
+    </message>
+    <message>
+        <source>disconnected</source>
+        <translation>scollegato</translation>
+    </message>
+    <message>
+        <source>Disconnect</source>
+        <translation>Scollega</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation>Connetti</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::AirDataWindow</name>
+    <message>
+        <source>(hidden)</source>
+        <translation>«nascosto»</translation>
+    </message>
+    <message>
+        <source>Aircraft data</source>
+        <translation>Dati aerei</translation>
+    </message>
+    <message>
+        <source>Aircraft data: exchange with airplanes.live, VHF e Superiori and OpenSky</source>
+        <translation>Dati aerei: scambio con airplanes.live, VHF e Superiori e OpenSky</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Servizio</translation>
+    </message>
+    <message>
+        <source>Request</source>
+        <translation>Richiesta</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Tempo</translation>
+    </message>
+    <message>
+        <source>Bytes</source>
+        <translation>Byte</translation>
+    </message>
+    <message>
+        <source>Limit left</source>
+        <translation>Limite rimasto</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Errore</translation>
+    </message>
+    <message>
+        <source>Code</source>
+        <translation>Codice</translation>
+    </message>
+    <message>
+        <source>Flight</source>
+        <translation>Volo</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Tipo</translation>
+    </message>
+    <message>
+        <source>Position</source>
+        <translation>Posizione</translation>
+    </message>
+    <message>
+        <source>Altitude ft</source>
+        <translation>Quota ft</translation>
+    </message>
+    <message>
+        <source>Speed kt</source>
+        <translation>Vel. nodi</translation>
+    </message>
+    <message>
+        <source>Track</source>
+        <translation>Rotta</translation>
+    </message>
+    <message>
+        <source>Age</source>
+        <translation>Età</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Esito</translation>
+    </message>
+    <message>
+        <source>Control table</source>
+        <translation>Tabella di controllo</translation>
+    </message>
+    <message>
+        <source>Received text</source>
+        <translation>Testo ricevuto</translation>
+    </message>
+    <message>
+        <source>airplanes.live and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
+        <translation>airplanes.live e OpenSky usano HTTPS: i dati viaggiano cifrati, ma il programma li legge in chiaro (JSON semplice). VHF e Superiori usa HTTP: niente è cifrato. L&apos;unica cosa illeggibile è il token di accesso di OpenSky; token, password e segreti qui sono sempre nascosti.</translation>
+    </message>
+    <message>
+        <source>Only used</source>
+        <translation>Solo usati</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Ferma</translation>
+    </message>
+    <message>
+        <source>Keep what is shown; new exchanges are not added</source>
+        <translation>Tiene quello che si vede; gli scambi nuovi non si aggiungono</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Copia</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Pulisci</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori (.feed)…</source>
+        <translation>VHF e Superiori (.feed)…</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Chiudi</translation>
+    </message>
+    <message>
+        <source>Waiting for the next exchange (every 30 s while Aircraft scatter is on).</source>
+        <translation>In attesa del prossimo scambio (ogni 30 s con Airscatter acceso).</translation>
+    </message>
+    <message>
+        <source>(empty answer)</source>
+        <translation>(risposta vuota)</translation>
+    </message>
+    <message>
+        <source>… cut at 256 KB</source>
+        <translation>… tagliato a 256 KB</translation>
+    </message>
+    <message>
+        <source>used</source>
+        <translation>usato</translation>
+    </message>
+    <message>
+        <source>used: window at %1</source>
+        <translation>usato: finestra alle %1</translation>
+    </message>
+    <message>
+        <source>discarded: no position</source>
+        <translation>scartato: senza posizione</translation>
+    </message>
+    <message>
+        <source>discarded: on the ground</source>
+        <translation>scartato: a terra</translation>
+    </message>
+    <message>
+        <source>discarded: no altitude</source>
+        <translation>scartato: senza quota</translation>
+    </message>
+    <message>
+        <source>discarded: below 5000 ft</source>
+        <translation>scartato: sotto 5000 ft</translation>
+    </message>
+    <message>
+        <source>discarded: below 60 kt</source>
+        <translation>scartato: sotto 60 nodi</translation>
+    </message>
+    <message>
+        <source>No aircraft: empty answer</source>
+        <translation>Nessun aereo: risposta vuota</translation>
+    </message>
+    <message>
+        <source>No aircraft: the answer cannot be read (%1)</source>
+        <translation>Nessun aereo: la risposta non si legge (%1)</translation>
+    </message>
+    <message>
+        <source>%1 aircraft in the answer, %2 used for the windows%3</source>
+        <translation>%1 aerei nella risposta, %2 usati per le finestre%3</translation>
+    </message>
+    <message>
+        <source> (first %1 shown)</source>
+        <translation> (mostrati i primi %1)</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori: aircraft source</source>
+        <translation>VHF e Superiori: fonte degli aerei</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori: aircraft source (.feed file of AirScout)</source>
+        <translation>VHF e Superiori: fonte degli aerei (file .feed di AirScout)</translation>
+    </message>
+    <message>
+        <source>Not imported.</source>
+        <translation>Non importato.</translation>
+    </message>
+    <message>
+        <source>Imported: server %1, user %2, password %3.</source>
+        <translation>Importato: server %1, utente %2, password %3.</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>mancante</translation>
+    </message>
+    <message>
+        <source>Used only as a reserve: when airplanes.live has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
+        <translation>Si usa solo di riserva: quando airplanes.live non risponde da 2 minuti, poi OpenSky. La password resta solo nel portachiavi del sistema, mai nelle impostazioni o nel registro.&lt;br&gt;&lt;b&gt;Attenzione:&lt;/b&gt; questo server usa HTTP senza cifratura, quindi la password viaggia leggibile in rete. Non usare una password che usi altrove.</translation>
+    </message>
+    <message>
+        <source>Import .feed file…</source>
+        <translation>Importa file .feed…</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Togli</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori feed file</source>
+        <translation>File .feed di VHF e Superiori</translation>
+    </message>
+    <message>
+        <source>AirScout feed (*.feed);;All files (*)</source>
+        <translation>File di AirScout (*.feed);;Tutti i file (*)</translation>
+    </message>
+    <message>
+        <source>The file cannot be read.</source>
+        <translation>Il file non si legge.</translation>
+    </message>
+    <message>
+        <source>This is not a valid .feed file of Virtual Radar Server (%1).</source>
+        <translation>Non è un file .feed valido di Virtual Radar Server (%1).</translation>
+    </message>
+    <message>
+        <source>user missing</source>
+        <translation>utente mancante</translation>
+    </message>
+    <message>
+        <source>Imported. The .feed file is not needed any more by NBMODES; keep it private.</source>
+        <translation>Importato. A NBMODES il file .feed non serve più; tienilo riservato.</translation>
+    </message>
+    <message>
+        <source>Imported for this session only: there is no system keychain.</source>
+        <translation>Importato solo per questa sessione: manca il portachiavi del sistema.</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter is off (Accessories › Aircraft scatter): no exchange.</source>
+        <translation>Airscatter è spento (Accessori › Aircraft scatter): nessuno scambio.</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter works from 50 MHz up: no exchange on this band.</source>
+        <translation>Airscatter funziona da 50 MHz in su: nessuno scambio su questa banda.</translation>
+    </message>
+    <message>
+        <source>My locator is missing (Settings): no exchange.</source>
+        <translation>Manca il mio locatore (Impostazioni): nessuno scambio.</translation>
+    </message>
+    <message>
+        <source>DX locator missing: no exchange until a DX locator is entered.</source>
+        <translation>Manca il locatore del DX: nessuno scambio finché non lo scrivi.</translation>
+    </message>
+    <message>
+        <source>Exchange every 30 s. Order: airplanes.live, then VHF e Superiori, then OpenSky.</source>
+        <translation>Scambio ogni 30 s. Ordine: airplanes.live, poi VHF e Superiori, poi OpenSky.</translation>
+    </message>
+    <message>
+        <source>Exchange every 30 s. Order: airplanes.live, then OpenSky.</source>
+        <translation>Scambio ogni 30 s. Ordine: airplanes.live, poi OpenSky.</translation>
     </message>
 </context>
 </TS>

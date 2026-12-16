@@ -83,6 +83,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "widgets/NbmSwrGuard.hpp"  // IC8TEM-Claude (10/12, voce 184): protezione SWR
 #include "widgets/NbmMshvSettings.hpp"   // IC8TEM-Claude (11/12, voce 224)
 #include "widgets/NbmLateCallDb.hpp"   // IC8TEM-Claude (12/12, voce 390 A1)
+#include "widgets/NbmHotSpot.hpp"   // voce 403: punti HOT A/B del meteor scatter per il rotore
 #include "widgets/NbmTxGap.hpp"     // IC8TEM-Claude (10/12, voce 181): TX nel buco libero
 #include "OperatingFrequency.hpp"
 #include "OperatingBand.hpp"
@@ -155,7 +156,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 
 //--------------------------------------------------------------- MainWindow
 namespace nbm {class PskHeard; class PskValidate; class WsprMemory; class WsprHeard; class RigctlServer; class TciServer; class ClusterClient; struct ClusterSpot; class PingDisplay; class MshvEngine; class WideWatch; class WideFeeds; class KstChat; class KstDialog; struct KstUser; struct KstStationRow;}
-namespace nbm {class WhoHearsMe; class TropoAlert; class Rotator; class LogUpload; class LogBatchUpload; class DxSummit;}
+namespace nbm {class WhoHearsMe; class TropoAlert; class Rotator; class LogUpload; class LogBatchUpload; class DxSummit; class StationWindow;}
 namespace nbm {class ApFilterService; struct ApEntry;}   // IC8TEM-Claude (5/12, filtro a priori)
 namespace nbm {class MsPrioriCore; struct MsVerdict;}   // IC8TEM-Claude (8/12, voce 23, riconoscitore MS a priori)
 namespace nbm {class NtpCheck;}   // IC8TEM-Claude (9/12, voce 2)
@@ -1479,6 +1480,10 @@ private:
   QPointer<QToolButton> m_nbmDxpedBarBtn;
   int m_nbmDxpedShown {-1};       // ultima scelta mostrata: un cambio spegne Abilita TX
   bool m_nbmDxpedNoAsk {false};   // solo prova a vista (--test-mode): senza domande di conferma
+  // voce 445 (16/12, IC8TEM: «C: MA spenta col Fox»): Multi Answer spenta dal Fox/SuperFox, torna con l'FT8 normale
+  bool m_nbmMaOffByFox {false};
+  QString m_nbmDxpedMaNote;       // avviso sulla Multi Answer dell'ultimo nbmDxpedSync, per la barra di stato
+  bool nbmMaFoxBlocks () const;
   QAction * m_nbmSuperFoxAct {nullptr};
   QString m_nbmSuperFoxHinted;            // Fox gia' segnalato nella barra di stato
   void nbmMaSetup ();
@@ -1836,6 +1841,13 @@ private:
   // 1.1.1 (bozzetto approvato 2/12 10:56): 5 nuove funzioni con interfaccia
   void nbmSetupNewFeatures ();
   bool nbmGridDistAz (QString const& hisGrid, int * km, int * az) const;
+  // voce 403 (widgets/mainwindow_nbmhot.cpp): HOT A/B al rotore nei modi MS, opzioni a parte in Strumenti
+  nbm::hot::Options nbmHotOptions () const;
+  bool nbmHotFor (QString const& hisGrid, nbm::hot::Result * r, nbm::hot::Options const* opt = nullptr) const;
+  int nbmRotorTarget (int directAz, QString const& hisGrid, QString * note) const;
+  void nbmSetupMsHot ();
+  void nbmShowHotOptions ();
+  QString nbmHotStatusFields () const;   // IC8TEM 16/12: «Azimut HOT nel file di stato»
   void nbmWhoHearsMeWindow ();
   void nbmTropoObserve (QString const& call, QString const& grid, QString const& band, int snr);
   QPointer<nbm::WhoHearsMe> m_nbmWho;
@@ -1846,10 +1858,18 @@ private:
   QPointer<nbm::wavelog::Queue> m_nbmWavelogQueue;   // IC8TEM-Claude (10/12, voce 203): QSO a Wavelog in coda
   QPointer<nbm::LogBatchUpload> m_nbmBatchUpload;   // IC8TEM-Claude (7/12, voce 57)
   int m_nbmRotorAz {-1};
+  // IC8TEM-Claude (16/12, voce 428): finestra «Stazione» (rotore e wattmetro), creata alla prima apertura
+  QPointer<nbm::StationWindow> m_nbmStationWin;
+  unsigned m_nbmStationTicks {0};
+  void nbmStationOpen ();
+  void nbmStationRefresh ();
+  void nbmStationFeed (Transceiver::TransceiverState const& s);
   QPointer<QDialog> m_nbmClusterWin;
   QList<QVariantList> m_nbmSpots;   // UTC, kHz, DX, Loc, commento, spotter
   void nbmSetupCluster ();
   void nbmClusterWindow ();
+  void nbmTelnetWindow ();     // IC8TEM-Claude (16/12, voce 409): mainwindow_nbm409.cpp
+  void nbmAirDataWindow ();    // voce 409: scambio dati con airplanes.live, VHF e Superiori, OpenSky
   void nbmClusterSettings ();
   // #8 chat KST (ON4KST)
   nbm::KstChat * m_nbmKst {nullptr};
@@ -2059,6 +2079,7 @@ private:
   // IC8TEM-Claude (8/12, voce 60, G19): colonna destra, scheda Multi Answer, fascia in basso e colore dell'istanza
   void nbmApplyCompactSide (bool on);
   void nbmRefreshCompactMa ();
+  void nbmG19BuildCommands (std::function<QWidget * (QWidget *)> const& borrow);   // voce 405, punto 5
   void nbmApplyInstanceLook (bool on);
   void nbmApplyInstanceMark ();   // voce 118: striscia sullo Spettro e icona colorata in tutte le viste (istanze con nome)
   QMenu * m_nbmAccMenu {nullptr};      // menù «Accessories»: contenitore dei sottomenù accessori (3/12)
@@ -2181,6 +2202,8 @@ private:
   void nbmStationReferenceAtClose ();        // prima chiusura regolare: impronta di riferimento (mai password)
   // IC8TEM-Claude (10/12, voce 212): blocco della TX fra istanze (widgets/mainwindow_txlock.cpp)
   void nbmTxLockSetup ();
+  void nbmRigPowerSetup ();   // IC8TEM-Claude (16/12, voce 413): Strumenti › Accensione della radio
+  bool nbmRadioSharedWithOthers () const;   // voce 413: server Rigctl o TCI di NBMODES acceso
   bool nbmTxLockOk ();                       // false = TX impedita da un'altra istanza del gruppo (registro + avviso)
   void nbmTxLockTick ();                     // battito durante la TX, rilascio dopo
   void nbmTxLockShutdown ();
@@ -2313,6 +2336,7 @@ private:
   nbm::tciagc::State m_nbmTciAgc;
   int m_nbmTciAgcIhsym {0};
   bool nbmIsMsMode () const;
+  void nbmCqTxSyncEnabled ();   // voce 405: «Tx CQ» in grigio nei modi MS di MSHV
   void nbmSetFt8Activity (bool on, bool ask);   // opzione FT8 Activity del mercoledi'
   QString nbmVerifyCall3 () const;
   QAction * m_nbmFt8Activity {nullptr};        // voce 112: l'unico comando FT8 Activity (guida anche il tabellone)
@@ -2347,6 +2371,7 @@ private:
   bool nbmTryShortPeriodDecode ();
   qint64 nbmDecodeClockMs () const;
   bool    m_nbmExitConfirmed=false;  // NBMODES-IC8TEM: chiusura gia' confermata (o chiesta via UDP)
+  bool    m_nbmUserExit=false;       // IC8TEM-Claude (16/12, voce 413): uscita confermata dall'utente nel popup (non crash, aggiornamento, cambio configurazione, UDP)
   bool    m_txFirst;
   bool    m_tx1_enabled_preference {true};
   int     m_nbmFirstTxForce {0};   // IC8TEM-Claude (5/12, Tx1 dal clic destro): 0 = nessuna, 1 = Tx1, 2 = Tx2, solo per una scelta manuale

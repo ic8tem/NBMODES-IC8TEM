@@ -152,6 +152,7 @@ class MultiSettings::impl final
   Q_OBJECT
 
 public:
+  bool restarting () const {return !exit_flag_;}   // voce 413
   explicit impl (MultiSettings const * parent, QString const& config_name,
                  QString const& settings_file);
   bool reposition ();
@@ -283,6 +284,11 @@ QString MultiSettings::configuration_name () const
 bool MultiSettings::exit ()
 {
   return m_->exit ();
+}
+
+bool MultiSettings::restarting () const
+{
+  return m_->restarting ();
 }
 
 MultiSettings::impl::impl (MultiSettings const * parent, QString const& config_name,

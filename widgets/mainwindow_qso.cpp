@@ -233,10 +233,14 @@ QsoLogData MainWindow::captureLogQso ()
   // QO-100: 2400 MHz, 13cm), FREQ_RX/BAND_RX = discesa, SAT_NAME/PROP_MODE SAT per i satelliti.
   // 11/12, voce 300 (IT9FTP, QSO QO-100 finiti a 70cm): anche con la coppia spenta, se il dial e' sulla
   // discesa o sulla salita QO-100 (nbm::crossband::logFrequencies)
+  // 16/12, voce 443 (idea di PA1HD): FREQ_RX con l'audio del cursore RX, non quello TX. Con gli slot simultanei
+  // della Multi Answer il cursore RX non e' sulla stazione registrata (nbmMaLogSlot): li' resta l'audio TX di prima
   {
+    bool const maSlots = m_nbmMaOn && nbmMaSlotsEffective () > 1;
     auto const lf = nbm::crossband::logFrequencies (nbmCrossbandEngaged () ? &m_nbmXband : nullptr,
                                                     qint64 (m_operatingFrequency.rx ()),
-                                                    ui->TxFreqSpinBox->value ());
+                                                    ui->TxFreqSpinBox->value (),
+                                                    maSlots ? -1 : ui->RxFreqSpinBox->value ());
     data.dialFreq = Frequency (lf.freq);
     data.freqRx = Frequency (lf.freqRx);
     data.satName = lf.satName;

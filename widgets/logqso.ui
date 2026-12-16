@@ -592,6 +592,26 @@
      <item row="3" column="1" colspan="2">
       <widget class="QLineEdit" name="freqRx"/>
      </item>
+     <item row="4" column="0">
+      <widget class="QLabel" name="labelFreqTx">
+       <property name="text">
+        <string>TX Frequency</string>
+       </property>
+      </widget>
+     </item>
+     <item row="4" column="1" colspan="2">
+      <widget class="QLineEdit" name="freqTx">
+       <property name="focusPolicy">
+        <enum>Qt::NoFocus</enum>
+       </property>
+       <property name="toolTip">
+        <string>Frequency where you transmitted (MHz): the FREQ field of the log. For satellites it is the uplink. Read only.</string>
+       </property>
+       <property name="readOnly">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
     </layout>
    </item>
    <item>
