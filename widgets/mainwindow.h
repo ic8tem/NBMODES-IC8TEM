@@ -1758,6 +1758,7 @@ private:
   void nbmSyncLowerPanel ();
   void nbmShowError (QString const& title, QString const& text);   // riquadro rosso degli errori
   void nbmArrangeMenus ();
+  void nbmBuildMainMenu ();     // IC8TEM-Claude (16/12, voce 400): un solo menu ☰ in tutte le viste
   void nbmMenuTree ();          // IC8TEM-Claude (5/12, menu ad albero): menu corti con sottomenu per argomento
   void nbmMenuTestHooks ();     // IC8TEM-Claude (5/12, menu ad albero): NBM_MENU_DUMP / NBM_MENU_GRAB (solo prove)
   // IC8TEM-Claude (9/12, voce 99): Wait and Pounce e Locatori e DXCC in ogni vista e nel menu ☰ (mainwindow_waitpounce.cpp)

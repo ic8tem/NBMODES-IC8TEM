@@ -1522,3 +1522,11 @@ target_include_directories (test_nbm_alc_guard PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_alc_guard Qt5::Core Qt5::Test)
 add_test (NAME test_nbm_alc_guard COMMAND test_nbm_alc_guard)
 set_tests_properties (test_nbm_alc_guard PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (16/12, voce 400): un solo menu ☰ in tutte le viste (widgets/NbmMainMenu.hpp): ordine, nessuna voce
+# persa o doppia, scorciatoie dei sottomenu
+add_executable (test_nbm_main_menu test_nbm_main_menu.cpp)
+target_include_directories (test_nbm_main_menu PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_main_menu Qt5::Widgets Qt5::Test)
+add_test (NAME test_nbm_main_menu COMMAND test_nbm_main_menu)
+set_tests_properties (test_nbm_main_menu PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")

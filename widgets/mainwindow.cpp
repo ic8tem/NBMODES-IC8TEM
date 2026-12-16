@@ -2658,6 +2658,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
     nbmCallInfoSetup ();   // IC8TEM-Claude (9/12, voce 66): Vista › Info nominativo
     nbmSbitxSetup ();   // IC8TEM-Claude (10/12, voci 181-185): idee dal firmware sBITX di VU3EXH (dopo il riordino dei menu)
     nbmMshvSetSetup ();   // IC8TEM-Claude (11/12, voci 220-234): impostazioni prese da MSHV (dopo il riordino dei menu)
+    nbmBuildMainMenu ();   // IC8TEM-Claude (16/12, voce 400): per ultimo, i menu della barra dentro «☰»
 
     m_nbmDaily = new QTimer {this};
     connect (m_nbmDaily, &QTimer::timeout, this, &MainWindow::nbmDailyUpdates);

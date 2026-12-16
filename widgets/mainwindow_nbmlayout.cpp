@@ -12,6 +12,7 @@
 
 #include "mainwindow.h"
 #include "NbmWaitPounce.hpp"
+#include "NbmMainMenu.hpp"   // IC8TEM-Claude 16/12, voce 400: un solo menu ☰ in tutte le viste
 #include "about.h"   // IC8TEM-Claude 10/12, voce 155: foto della finestra Informazioni (NBM_GRAB_ABOUT)
 #include "ui_mainwindow.h"
 #include "nbm_variant.h"   // IC8TEM-Claude 4/12: NBM_COLLAUDO (niente aggiornamenti, finestra Collaudo)
@@ -694,7 +695,6 @@ struct MainWindow::NbmMockup
   QPointer<QLabel> compactAudio;
   QPointer<QLabel> compactCat;
   QPointer<QLabel> compactInst;            // nome dell'istanza nel suo colore
-  QPointer<QAction> compactMenuAct;        // Ctrl+Maiusc+M, attiva solo nella vista compatta
   QPointer<QWidget> maOffCard;             // Multi Answer spento: riquadro piccolo con l'interruttore
   QList<QPair<QString, QPointer<QAction>>> compactModes;
   QStringList compactBandSig;              // elenco mostrato nella tendina delle bande (si rifa' solo se cambia)
@@ -3967,7 +3967,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       });
     mk.pileupList->hide ();
     l->addWidget (mk.pileupList);
-    mk.pileupNote = label (tr ("Lists: Q65 Pile-up (Decode menu), Multi Answer (Accessories › FT8/FT4) · Hound queue when you are Fox"), "nbmSoonNote", c);
+    mk.pileupNote = label (tr ("Lists: Q65 Pile-up (Decode menu), Multi Answer (☰ › Automation) · Hound queue when you are Fox"), "nbmSoonNote", c);
     mk.pileupNote->setWordWrap (true);
     l->addWidget (mk.pileupNote);
     makeCardCollapsible (l, mk.listsTitle, m_settings, "lists");
@@ -6455,7 +6455,7 @@ void MainWindow::nbmRefreshMockup ()
       {
         mk.pileupNote->setVisible (!ma && (fox ? !mk.foxList || !mk.foxList->count () : (!pileup || !mk.pileupList || !mk.pileupList->count ())));
         mk.pileupNote->setText (fox ? tr ("Fox: no Hound in the queue yet") : pileup ? tr ("Q65 Pile-up: callers appear here")
-                                    : tr ("Lists: Q65 Pile-up (Decode menu), Multi Answer (Accessories › FT8/FT4) · Hound queue when you are Fox"));
+                                    : tr ("Lists: Q65 Pile-up (Decode menu), Multi Answer (☰ › Automation) · Hound queue when you are Fox"));
       }
     if (mk.pileupList) mk.pileupList->setVisible (!fox && pileup && mk.pileupList->count ());
   }
@@ -7346,44 +7346,7 @@ void MainWindow::nbmBuildCompact ()
   menuBtn->setCursor (Qt::PointingHandCursor);
   {QFont f = menuBtn->font (); f.setPointSizeF (f.pointSizeF () * 1.4); menuBtn->setFont (f);}
   menuBtn->setToolTip (tr ("All menus (Ctrl+Shift+M)"));
-  auto * menu = new QMenu {menuBtn};
-  // i menu della barra (anche quelli aggiunti dopo, Accessori, Aiuto...) presi al momento dell'apertura;
-  // clear() non cancella le voci, che appartengono ai loro menu
-  // IC8TEM-Claude (7/12, bozzetto approvato, IC8TEM: «multi answer e wait-pounce si chiama dal menù a tre
-  // barrette orizzontali»): in cima a ☰ Multi Answer e Caccia W&P+ (accesi/spenti) con le loro opzioni; la
-  // barra in basso della vista compatta (riquadro Multi Answer, pulsante Caccia e ⚙) non c'e' piu'
-  // revisione: genitore il pulsante, non il menu (menu->clear () cancella le azioni che appartengono al menu)
-  auto * huntAct = new QAction {tr ("Hunt W&&P+"), menuBtn};
-  huntAct->setCheckable (true);
-  connect (huntAct, &QAction::triggered, this, [this] (bool on) {if (m_nbmHuntBtn && m_nbmHuntBtn->isChecked () != on) m_nbmHuntBtn->setChecked (on);});
-  auto * huntOpts = new QAction {tr ("Hunt W&&P+ options…"), menuBtn};
-  connect (huntOpts, &QAction::triggered, this, [this] {
-      if (auto * gear = findChild<QPushButton *> (QStringLiteral ("nbmHuntGear"))) gear->click ();
-    });
-  connect (menu, &QMenu::aboutToShow, this, [this, menu, huntAct, huntOpts] {
-      menu->clear ();
-      auto * head = menu->addSection (tr ("Operating"));
-      Q_UNUSED (head);
-      if (m_nbmMaAct) menu->addAction (m_nbmMaAct);
-      if (auto * o = findChild<QAction *> (QStringLiteral ("nbmActMaOptions"))) menu->addAction (o);
-      if (m_nbmHuntBtn)
-        {
-          huntAct->setChecked (m_nbmHuntBtn->isChecked ());
-          huntAct->setToolTip (m_nbmHuntBtn->toolTip ());
-          menu->addAction (huntAct);
-          menu->addAction (huntOpts);
-        }
-      // IC8TEM-Claude (9/12, voce 99): Wait and Pounce (spunta = pulsanti W&P) e Locatori e DXCC, stesse azioni dei pulsanti
-      // voce 101: e la scelta «CQ:» (sottomenu legato alla tendina, che in questa vista non si vede)
-      auto * cqm = findChild<QMenu *> (QStringLiteral ("nbmMenuCqResponse"));
-      nbm::wp::addOperating (menu, {nbmWaitPounceAction (), cqm && cqm->menuAction ()->isVisible () ? cqm->menuAction () : nullptr,
-                                    nbmAnswerAllAction (), nbmGridAction ()});   // voce 133: rispondi a tutti
-      menu->addSeparator ();
-      if (auto * mb = menuBar ())
-        for (auto * a : mb->actions ())
-          if (a->isVisible ()) menu->addAction (a);
-    });
-  menuBtn->setMenu (menu);
+  // voce 400: il menu del pulsante e' lo stesso delle altre viste, lo mette nbmBuildMainMenu
   mk.compactMenuBtn = menuBtn;
   l->addWidget (menuBtn);
 
@@ -7625,7 +7588,7 @@ void MainWindow::nbmBuildCompact ()
           head->addWidget (t);
         }
       cl->addLayout (head);
-      auto * why = label (tr ("Off. When on, it answers in turn whoever calls you after your CQ. Options: ☰ › Accessories › FT8/FT4."), "nbmMuted", c);
+      auto * why = label (tr ("Off. When on, it answers in turn whoever calls you after your CQ. Options: ☰ › Automation › Multi Answer options…."), "nbmMuted", c);
       why->setWordWrap (true);
       cl->addWidget (why);
       c->hide ();
@@ -7638,7 +7601,7 @@ void MainWindow::nbmBuildCompact ()
   act->setObjectName (QStringLiteral ("nbmActCompact"));
   act->setCheckable (true);
   act->setShortcut (QKeySequence {QStringLiteral ("Ctrl+Shift+P")});   // Ctrl+L(+Maiusc) e' la ricerca del nominativo
-  act->setToolTip (tr ("One command row instead of menus and pills, Band Activity full height and a narrow right column: two NBMODES side by side on one screen"));
+  act->setToolTip (tr ("One command row instead of the top bar and pills, Band Activity full height and a narrow right column: two NBMODES side by side on one screen"));
   connect (act, &QAction::toggled, this, [this] (bool on) {
       m_settings->setValue ("NBM/Layout/Compact", on);
       LOG_INFO ("Vista compatta " << (on ? "accesa" : "spenta") << " dall'operatore");
@@ -7702,14 +7665,21 @@ void MainWindow::nbmBuildCompact ()
       LOG_INFO ("Colore dell'istanza scelto dall'operatore: " << c.name ().toStdString ());
     });
   ui->menuView->addAction (colorAct);
+  // voce 400: Ctrl+Maiusc+M apre ☰ in ogni vista: dal pulsante della fascia se c'e', se no dalla barra in alto (o, con
+  // la barra tolta dalla casella «Menu», nell'angolo della finestra)
   auto * menuAct = new QAction {tr ("Open the ☰ menu"), this};
+  menuAct->setObjectName (QStringLiteral ("nbmActOpenMenu"));
   menuAct->setShortcut (QKeySequence {QStringLiteral ("Ctrl+Shift+M")});
   connect (menuAct, &QAction::triggered, this, [this] {
-      if (m_nbmMock && m_nbmMock->compactView && m_nbmMock->compactMenuBtn) m_nbmMock->compactMenuBtn->showMenu ();
+      if (m_nbmMock && m_nbmMock->compactMenuBtn && m_nbmMock->compactMenuBtn->isVisible ())
+        m_nbmMock->compactMenuBtn->showMenu ();
+      else if (auto * root = findChild<QMenu *> (QStringLiteral ("nbmMenuMain")))
+        {
+          if (menuBar () && menuBar ()->isVisible ()) menuBar ()->setActiveAction (root->menuAction ());
+          else root->popup (mapToGlobal (QPoint {}));
+        }
     });
-  menuAct->setEnabled (false);   // la accende nbmApplyCompact
   addAction (menuAct);
-  mk.compactMenuAct = menuAct;
 
   // IC8TEM-Claude (8/12, voce 67, IC8TEM: «scelta in Vista › Disposizione finestra, accanto a normale e compatta»):
   // tre voci esclusive in fondo al sottomenu; «Vista compatta» (Ctrl+Maiusc+P) resta dov'era e va d'accordo con queste
@@ -8857,23 +8827,12 @@ void MainWindow::nbmApplyCompact (bool on)
   if (auto * mb = menuBar ())
     {
       if (bar)
-        {
-          // con la barra nascosta Qt non fa scattare le scorciatoie delle voci che stanno solo nei menu:
-          // le voci con una scorciatoia si legano anche alla finestra (stessa azione, nessun doppione)
-          std::function<void (QMenu *)> bind = [&] (QMenu * m) {
-              for (auto * a : m->actions ())
-                {
-                  if (a->menu ()) bind (a->menu ());
-                  else if (!a->shortcut ().isEmpty () && !actions ().contains (a)) addAction (a);
-                }
-            };
-          for (auto * a : mb->actions ()) if (a->menu ()) bind (a->menu ());
-        }
+        // le scorciatoie delle voci dei menu anche con la barra nascosta (NbmMainMenu.hpp)
+        for (auto * a : mb->actions ()) if (a->menu ()) nbm::mainmenu::bindShortcuts (this, a->menu ());
       mb->setVisible (!bar);
     }
   mk.compactBar->setVisible (bar);
   if (auto * bl = mk.compactBar->layout ()) bl->setSpacing (on ? 6 : 10);   // voce 60: mezzo schermo, riga piu' fitta
-  if (mk.compactMenuAct) mk.compactMenuAct->setEnabled (bar);   // fuori dalla vista il tasto resta libero
   // IC8TEM-Claude (8/12, vista JTDX): niente legenda e colonna destra stretta anche li' (la barra dei menu resta)
   if (mk.legendNormal) mk.legendNormal->setVisible (!bar && !mk.jtdxView && !mk.wspr);
   if (mk.legendWspr) mk.legendWspr->setVisible (!bar && !mk.jtdxView && mk.wspr);
@@ -9175,7 +9134,7 @@ void MainWindow::nbmApplyCompactSide (bool on)
         });
       head->addWidget (mk.maSwitch);
       cl->addLayout (head);
-      mk.maOffText = label (tr ("Off. Turn it on here or from ☰ › Multi Answer: this card then shows the transmit slots and the queue of who calls you."),
+      mk.maOffText = label (tr ("Off. Turn it on here or from ☰ › Automation › Multi Answer: this card then shows the transmit slots and the queue of who calls you."),
                             "nbmMuted", c);
       mk.maOffText->setWordWrap (true);
       cl->addWidget (mk.maOffText);
@@ -11787,6 +11746,53 @@ void MainWindow::nbmArrangeMenus ()
   moveFromView (ui->actionMessage_averaging, m_nbmWinMenu);
   moveFromView (ui->contest_log_action,      m_nbmWinMenu);
   moveFromView (ui->fox_log_action,          m_nbmWinMenu);
+}
+
+// IC8TEM-Claude (16/12, voce 400, IC8TEM: «tutte le viste, unico menu», «le 8 voci in cima a ≡ raccolte nel
+// sottomenu Automatismi»): a fine costruzione, quando tutti i menu sono pronti. Nella barra in alto resta solo «☰ Menu»;
+// lo stesso menu si apre dal pulsante ☰ delle viste compatta e MSHV. Prima le 8 voci stavano in cima al solo ☰ di quelle
+// due viste, con la barra File, Vista, Decodifica... nelle altre
+void MainWindow::nbmBuildMainMenu ()
+{
+  auto * mb = menuBar ();
+  if (!mb || !m_nbmAccMenu || findChild<QMenu *> (QStringLiteral ("nbmMenuMain"))) return;
+  auto * automation = new QMenu {tr ("Automation"), this};
+  automation->setObjectName (QStringLiteral ("nbmMenuAutomation"));
+  automation->setToolTipsVisible (true);
+  // genitore la finestra, non il menu (automation->clear () cancella le azioni che appartengono al menu)
+  auto * huntAct = new QAction {tr ("Hunt W&&P+"), this};
+  huntAct->setObjectName (QStringLiteral ("nbmActHunt"));
+  huntAct->setCheckable (true);
+  connect (huntAct, &QAction::triggered, this, [this] (bool on) {if (m_nbmHuntBtn && m_nbmHuntBtn->isChecked () != on) m_nbmHuntBtn->setChecked (on);});
+  auto * huntOpts = new QAction {tr ("Hunt W&&P+ options…"), this};
+  huntOpts->setObjectName (QStringLiteral ("nbmActHuntOptions"));
+  connect (huntOpts, &QAction::triggered, this, [this] {
+      if (auto * gear = findChild<QPushButton *> (QStringLiteral ("nbmHuntGear"))) gear->click ();
+    });
+  auto fill = [this, automation, huntAct, huntOpts] {
+      automation->clear ();
+      if (m_nbmMaAct) automation->addAction (m_nbmMaAct);
+      if (auto * o = findChild<QAction *> (QStringLiteral ("nbmActMaOptions"))) automation->addAction (o);
+      if (m_nbmHuntBtn)
+        {
+          huntAct->setChecked (m_nbmHuntBtn->isChecked ());
+          huntAct->setToolTip (m_nbmHuntBtn->toolTip ());
+          automation->addAction (huntAct);
+          automation->addAction (huntOpts);
+        }
+      // IC8TEM-Claude (9/12, voce 99): Wait and Pounce (spunta = pulsanti W&P) e Locatori e DXCC, stesse azioni dei pulsanti
+      // voce 101: e la scelta «CQ:» (sottomenu legato alla tendina); voce 133: rispondi a tutti
+      auto * cqm = findChild<QMenu *> (QStringLiteral ("nbmMenuCqResponse"));
+      nbm::wp::addOperating (automation, {nbmWaitPounceAction (), cqm && cqm->menuAction ()->isVisible () ? cqm->menuAction () : nullptr,
+                                          nbmAnswerAllAction (), nbmGridAction ()});
+    };
+  auto * root = nbm::mainmenu::collapse (mb, automation, tr ("☰ Menu"));
+  nbm::mainmenu::bindShortcuts (this, root);
+  connect (root, &QMenu::aboutToShow, this, fill);
+  connect (automation, &QMenu::aboutToShow, this, fill);
+  fill ();
+  if (m_nbmMock && m_nbmMock->compactMenuBtn) m_nbmMock->compactMenuBtn->setMenu (root);
+  LOG_INFO ("Menu unico: ☰ in tutte le viste, Automatismi in testa");
 }
 
 void MainWindow::nbmArrangeTxGrid ()
