@@ -6,11 +6,11 @@ module ft8_decodevar
 
   logical ltry_a8
 ! IC8TEM-Claude (16/12, voce 439): FT8SD dei call composti (memoria dei messaggi con '<call>' e '/').
-! NBM_FT8SDC=1 acceso, 0 come la 1.10.0. Di serie spento: su r15 (15 file veri del 15/12) +76/-5 righe rispetto
-! alla 1.10.0; le 5 perse sono collisioni (una riga FT8SD composta vera, segnata a9, si prende il posto di un
-! segnale vero vicino), e la regola della voce 439 vuole di serie nessuna vera persa. -1 = da leggere.
+! NBM_FT8SDC=1 acceso, 0 come la 1.10.0. Su r15 (15 file veri del 15/12) +76/-5 righe rispetto alla 1.10.0;
+! le 5 perse sono collisioni (una riga FT8SD composta vera, segnata a9, si prende il posto di un segnale vero
+! vicino). Di serie ACCESO dal 16/12 (IC8TEM: «Accendila»). -1 = da leggere.
   integer, save :: nft8sdc=-1
-  integer, parameter :: NFT8SDC_DEFAULT=0
+  integer, parameter :: NFT8SDC_DEFAULT=1
   type :: ft8_decodervar
      procedure(ft8_decodevar_callback), pointer :: callback
      type(pack77_state), pointer :: knowledge => null()

@@ -773,10 +773,11 @@ nella 1.10.0)</h2>
 <p><strong>In parole semplici.</strong> Nel decoder FT8 multithread ci
 sono tre aggiunte nuove: pezzi del JTDX più recente (rc9), il decoder di
 WSJT-X b8 che cerca righe in più dopo il multithread, e la memoria FT8SD
-anche per i nominativi composti. Sono state misurate e <strong>di serie
-sono tutte e tre spente</strong>: ognuna perde qualche decodifica vera o
-ne aggiunge di false rispetto alla 1.10.0. Restano per le prove. Di
-serie il decoder dà le stesse righe della 1.10.0.</p>
+anche per i nominativi composti. Sono state misurate. <strong>rc9 e b8
+di serie sono spente</strong>: perdono decodifiche vere o ne aggiungono
+di false rispetto alla 1.10.0, e restano per le prove. <strong>La
+memoria FT8SD dei composti è accesa di serie</strong> (IC8TEM, 16/12:
+«Accendila»): su 15 minuti veri trova 76 righe in più e ne perde 6.</p>
 <p>Codice, al 16/12 (ramo della sessione della voce 439, commit
 <code>76d7cb61e</code>): - <strong>rc9</strong>
 (<code>lib/ft8var/ft8var_rc9.f90</code>, parti in
@@ -802,14 +803,15 @@ quando si decodificano file. La voce del menu «WSJT-X b8 in aggiunta
 fase tardiva (§ 2.3). - <strong>FT8SD dei nominativi composti</strong>
 (<code>lib/ft8var/ft8_decodevar.f90</code>, <code>tonesdvar.f90</code>,
 <code>genft8var.f90</code>): la memoria dei periodi prima tiene anche i
-messaggi con <code>&lt;nominativo&gt;</code> e con <code>/</code>. Si
-accende con <code>NBM_FT8SDC=1</code>. - Correzioni della revisione
-avversaria della voce 439: tabelle dei modelli FT8SD una per thread
-(prima i thread potevano scriversi addosso;
-<code>!$omp threadprivate</code> con gfortran/MinGW non funziona e
-perdeva circa 200 righe su r15), residuo cooperativo che si rimette a
-posto dopo la sottrazione di rc9, tabelle a7 e degli hash rimesse
-com’erano dopo b8, b8 che non si spegne per sempre dopo
+messaggi con <code>&lt;nominativo&gt;</code> e con <code>/</code>. Di
+serie accesa (<code>NFT8SDC_DEFAULT=1</code>); con
+<code>NBM_FT8SDC=0</code> torna come nella 1.10.0. Non ha una voce di
+menu. - Correzioni della revisione avversaria della voce 439: tabelle
+dei modelli FT8SD una per thread (prima i thread potevano scriversi
+addosso; <code>!$omp threadprivate</code> con gfortran/MinGW non
+funziona e perdeva circa 200 righe su r15), residuo cooperativo che si
+rimette a posto dopo la sottrazione di rc9, tabelle a7 e degli hash
+rimesse com’erano dopo b8, b8 che non si spegne per sempre dopo
 un’interruzione.</p>
 <p>[misura] Prove da disco con <code>nbmodes-decoder</code>, 2 thread.
 C, DN e N sono sintetici (vere su 667 e su 488; N è solo rumore); r15
@@ -840,11 +842,18 @@ sono 15 minuti veri del 15/12 (7154 righe con la 1.10.0).</p>
 <td>—</td>
 </tr>
 <tr>
-<td><strong>Di serie, voce 439</strong></td>
+<td><strong>Di serie, voce 439</strong> (con i composti)</td>
 <td>415</td>
 <td>286</td>
 <td>la stessa 1 falsa</td>
-<td><strong>+0 / −0</strong></td>
+<td><strong>+76 / −6</strong></td>
+</tr>
+<tr>
+<td>Voce 439 senza i composti (<code>NBM_FT8SDC=0</code>)</td>
+<td>415</td>
+<td>286</td>
+<td>la stessa 1 falsa</td>
+<td>+0 / −0</td>
 </tr>
 <tr>
 <td>rc9 tutta (<code>NBM_RC9=7</code>)</td>
@@ -882,13 +891,6 @@ sono 15 minuti veri del 15/12 (7154 righe con la 1.10.0).</p>
 <td>+330 / −4, false rimaste come «IC8TEM 4G1CYL R AL43», «IW1FWJ F1PBZ
 R+47»</td>
 </tr>
-<tr>
-<td>FT8SD dei composti</td>
-<td>415</td>
-<td>286</td>
-<td>1</td>
-<td>+76 / −5</td>
-</tr>
 </tbody>
 </table>
 <ul>
@@ -898,25 +900,29 @@ e i locatori sono casuali. Conta r15.</li>
 FT8SD: «F4HSB 5Z4VJ KI88», trovata da b8, viene ritrovata dal
 multithread (a9) nei periodi dopo sopra «SQ9BSA VO1BE R-13», che era
 vera.</li>
-<li>Le 5 perse con i composti sono collisioni: una riga composta vera
-(a9) si prende il posto di un segnale vicino.</li>
+<li>Delle 6 perse con i composti, 5 sono collisioni: una riga composta
+vera (a9) si prende il posto di un segnale vicino. La sesta è «IW2DNI
+EP2AES -18», una a9 a −17 dB.</li>
 <li>Anche sugli 81 WAV del 15/12 (22:48-23:15) confrontati con l’ALL.TXT
 di NBMODES ufficiale la rc9 accesa ritrova l’1% in meno (sotto −20 dB
 dal 92 all’87%).</li>
-<li>[misura] CPU su 2 core (affinità 0-1), 1.10.0 e voce 439 di serie
-alternate due volte: C 125,4 / 124,9 s e 125,1 / 123,8 s; DN 67,1 / 67,2
-s e 65,5 / 67,1 s. Uguale. In aria, di serie, nella decodifica finale
-non gira niente in più: finisce dove finisce con la 1.10.0 (circa 14,1 s
-col multithread).</li>
+<li>[misura] CPU su 2 core (affinità 0-1), 1.10.0 e voce 439 alternate
+due volte. Senza i composti: C 125,4 / 124,9 s e 125,1 / 123,8 s; DN
+67,1 / 67,2 s e 65,5 / 67,1 s. Con i composti accesi (macchina più
+carica, quindi più rumore): C 142,1 / 138,3 s e 133,1 / 141,7 s; DN 82,1
+/ 73,5 s e 68,6 / 77,9 s; su r15, nello stesso giro, 755 s con i
+composti e 762 s senza. Uguale entro il rumore. In aria, di serie, nella
+decodifica finale non gira niente in più: finisce dove finisce con la
+1.10.0 (circa 14,1 s col multithread).</li>
 <li>b8 in aggiunta costa circa +45% di CPU da disco (r15: 1028 s contro
 707). Il tempo quasi doppio sui 5 WAV del commit <code>2457dad9c</code>
 (da 11,3 a 23,4 s) va con questo; in aria, col modo 1, finirebbe fino a
 16 s.</li>
 <li><strong>FT4</strong>: nessuna modifica.</li>
 </ul>
-<p><strong>Da decidere</strong> con IC8TEM: accendere di serie l’FT8SD
-dei composti (+76 / −5 su r15)? Basta <code>NFT8SDC_DEFAULT=1</code> in
-<code>lib/ft8var/ft8_decodevar.f90</code>.</p>
+<p><strong>Deciso</strong> da IC8TEM il 16/12: l’FT8SD dei composti è
+accesa di serie («Accendila»), con le 6 righe perse su r15 messe in
+conto.</p>
 <hr />
 <h1 id="ft4">3. FT4</h1>
 <p><strong>In parole semplici.</strong> FT4 è un FT8 più veloce per i

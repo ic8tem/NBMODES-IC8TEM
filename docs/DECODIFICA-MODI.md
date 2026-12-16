@@ -334,8 +334,9 @@ protetti da un codice diverso da quello di FT8.
 
 **In parole semplici.** Nel decoder FT8 multithread ci sono tre aggiunte nuove: pezzi del JTDX più recente (rc9), il
 decoder di WSJT-X b8 che cerca righe in più dopo il multithread, e la memoria FT8SD anche per i nominativi composti.
-Sono state misurate e **di serie sono tutte e tre spente**: ognuna perde qualche decodifica vera o ne aggiunge di
-false rispetto alla 1.10.0. Restano per le prove. Di serie il decoder dà le stesse righe della 1.10.0.
+Sono state misurate. **rc9 e b8 di serie sono spente**: perdono decodifiche vere o ne aggiungono di false rispetto
+alla 1.10.0, e restano per le prove. **La memoria FT8SD dei composti è accesa di serie** (IC8TEM, 16/12:
+«Accendila»): su 15 minuti veri trova 76 righe in più e ne perde 6.
 
 Codice, al 16/12 (ramo della sessione della voce 439, commit `76d7cb61e`):
 - **rc9** (`lib/ft8var/ft8var_rc9.f90`, parti in `ft8_downsamplevar.f90` e `ft8bvar.f90`): ricostruita dal binario
@@ -350,7 +351,8 @@ Codice, al 16/12 (ramo della sessione della voce 439, commit `76d7cb61e`):
   prove), 2 solo quando si decodificano file. La voce del menu «WSJT-X b8 in aggiunta (sperimentale)» scrive 2.
   In aria il decoder della beta8 c'è già, nella fase tardiva (§ 2.3).
 - **FT8SD dei nominativi composti** (`lib/ft8var/ft8_decodevar.f90`, `tonesdvar.f90`, `genft8var.f90`): la memoria dei
-  periodi prima tiene anche i messaggi con `<nominativo>` e con `/`. Si accende con `NBM_FT8SDC=1`.
+  periodi prima tiene anche i messaggi con `<nominativo>` e con `/`. Di serie accesa (`NFT8SDC_DEFAULT=1`); con
+  `NBM_FT8SDC=0` torna come nella 1.10.0. Non ha una voce di menu.
 - Correzioni della revisione avversaria della voce 439: tabelle dei modelli FT8SD una per thread (prima i thread
   potevano scriversi addosso; `!$omp threadprivate` con gfortran/MinGW non funziona e perdeva circa 200 righe su
   r15), residuo cooperativo che si rimette a posto dopo la sottrazione di rc9, tabelle a7 e degli hash rimesse com'erano
@@ -362,29 +364,32 @@ rumore); r15 sono 15 minuti veri del 15/12 (7154 righe con la 1.10.0).
 | Prova | C | DN | N | r15 rispetto alla 1.10.0 |
 |---|---|---|---|---|
 | 1.10.0 | 415 | 286 | 1 falsa | — |
-| **Di serie, voce 439** | 415 | 286 | la stessa 1 falsa | **+0 / −0** |
+| **Di serie, voce 439** (con i composti) | 415 | 286 | la stessa 1 falsa | **+76 / −6** |
+| Voce 439 senza i composti (`NBM_FT8SDC=0`) | 415 | 286 | la stessa 1 falsa | +0 / −0 |
 | rc9 tutta (`NBM_RC9=7`) | 419 | 285 e la falsa «CQ RP7LJR NP02» | 0 | −81 / +81 |
 | rc9 solo parte 1 | 420 | 285 e la stessa falsa | 0 | −78 / +78 |
 | rc9 solo parte 2 | 414 | 286 | 1 | −13 / +2 |
 | b8 in aggiunta, prima del filtro | 452 | 343 | 1 | +273, con almeno 10 false sicure |
 | b8 in aggiunta con il filtro | 424 | 297 | 1 | +330 / −4, false rimaste come «IC8TEM 4G1CYL R AL43», «IW1FWJ F1PBZ R+47» |
-| FT8SD dei composti | 415 | 286 | 1 | +76 / −5 |
 
 - Sui sintetici il filtro di b8 scarta anche righe vere: i nominativi e i locatori sono casuali. Conta r15.
 - Le 4 righe perse con b8 vengono dalle sue righe messe nella storia FT8SD: «F4HSB 5Z4VJ KI88», trovata da b8,
   viene ritrovata dal multithread (a9) nei periodi dopo sopra «SQ9BSA VO1BE R-13», che era vera.
-- Le 5 perse con i composti sono collisioni: una riga composta vera (a9) si prende il posto di un segnale vicino.
+- Delle 6 perse con i composti, 5 sono collisioni: una riga composta vera (a9) si prende il posto di un segnale
+  vicino. La sesta è «IW2DNI EP2AES -18», una a9 a −17 dB.
 - Anche sugli 81 WAV del 15/12 (22:48-23:15) confrontati con l'ALL.TXT di NBMODES ufficiale la rc9 accesa ritrova
   l'1% in meno (sotto −20 dB dal 92 all'87%).
-- [misura] CPU su 2 core (affinità 0-1), 1.10.0 e voce 439 di serie alternate due volte: C 125,4 / 124,9 s e
-  125,1 / 123,8 s; DN 67,1 / 67,2 s e 65,5 / 67,1 s. Uguale. In aria, di serie, nella decodifica finale non gira
+- [misura] CPU su 2 core (affinità 0-1), 1.10.0 e voce 439 alternate due volte. Senza i composti: C 125,4 / 124,9 s
+  e 125,1 / 123,8 s; DN 67,1 / 67,2 s e 65,5 / 67,1 s. Con i composti accesi (macchina più carica, quindi più
+  rumore): C 142,1 / 138,3 s e 133,1 / 141,7 s; DN 82,1 / 73,5 s e 68,6 / 77,9 s; su r15, nello stesso giro,
+  755 s con i composti e 762 s senza. Uguale entro il rumore. In aria, di serie, nella decodifica finale non gira
   niente in più: finisce dove finisce con la 1.10.0 (circa 14,1 s col multithread).
 - b8 in aggiunta costa circa +45% di CPU da disco (r15: 1028 s contro 707). Il tempo quasi doppio sui 5 WAV del
   commit `2457dad9c` (da 11,3 a 23,4 s) va con questo; in aria, col modo 1, finirebbe fino a 16 s.
 - **FT4**: nessuna modifica.
 
-**Da decidere** con IC8TEM: accendere di serie l'FT8SD dei composti (+76 / −5 su r15)? Basta `NFT8SDC_DEFAULT=1` in
-`lib/ft8var/ft8_decodevar.f90`.
+**Deciso** da IC8TEM il 16/12: l'FT8SD dei composti è accesa di serie («Accendila»), con le 6 righe perse su r15
+messe in conto.
 
 ---
 
