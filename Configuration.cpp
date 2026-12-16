@@ -291,11 +291,20 @@
 #include "widgets/NbmFlexDaxLogic.hpp"      // NBMODES-IC8TEM (voce 280)
 #include "widgets/NbmBandVisibility.hpp"   // IC8TEM-Claude (9/12, voce 18)
 #include "NbmAddressCheck.hpp"           // IC8TEM-Claude (9/12, voce 105)
+#include "widgets/NbmAudioDeviceCombo.hpp"   // IC8TEM-Claude (16/12, voce 449, IW1ACL): tendine delle schede audio
 #include "ui_Configuration.h"
 #include "moc_Configuration.cpp"
 
 namespace
 {
+  // IC8TEM-Claude (16/12, voce 449, IW1ACL): la casella «Nascondi i sottodispositivi ALSA CARD» filtra solo fuori
+  // da Windows (come prima: su Windows, anche sotto Wine, i nomi non hanno «CARD=»)
+#ifdef WIN32
+  constexpr bool kNbmAlsaCardFilter {false};
+#else
+  constexpr bool kNbmAlsaCardFilter {true};
+#endif
+
   bool is_psk_reporter_destination (QString host)
   {
     host = host.trimmed ();
@@ -1469,6 +1478,7 @@ private:
   bool bLowSidelobes_;
   bool sortAlphabetically_;
   bool hideCARD_;
+  void nbm_log_audio_card_filter () const;   // IC8TEM-Claude (16/12, voce 449, IW1ACL): riga del registro
   bool AzElExtraLines_;
   bool pwrBandTxMemory_;
   bool pwrBandTuneMemory_;
@@ -3894,6 +3904,11 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
         settings_->setValue ("SeenSuggestedFrequencyKeys", suggestion_notice_state_.seen_keys ());
       }
   }
+
+  // IC8TEM-Claude (16/12, voce 449, IW1ACL: «forse appare una finestra trasparente ma vuota»): elenco classico con al
+  // massimo 12 voci e la barra di scorrimento anche con gli stili di Linux, popup largo quanto la tendina e opaco
+  nbm::audiolist::setupDeviceCombo (ui_->sound_input_combo_box);
+  nbm::audiolist::setupDeviceCombo (ui_->sound_output_combo_box);
 
   // set up dynamic loading of audio devices
   connect (ui_->sound_input_combo_box, &LazyFillComboBox::about_to_show_popup, [this] () {
@@ -9224,6 +9239,24 @@ void Configuration::impl::on_cbSortAlphabetically_clicked (bool)
 void Configuration::impl::on_cbHideCARD_clicked (bool)
 {
   hideCARD_ = ui_->cbHideCARD->isChecked();
+  // IC8TEM-Claude (16/12, voce 449, IW1ACL: «quando abilito la visualizzazione di tutte le schede audio LINUX: forse
+  // appare una finestra trasparente ma vuota»): il registro verboso dice quanti dispositivi ci sono, per capire dai
+  // registri dei tester su Linux. Le tendine non si toccano qui (si riempiono, come prima, appena prima di aprirsi):
+  // ricaricarle al clic cambiava in silenzio la scheda scelta (voce «(Not found)» persa, scelta tenuta anche con Annulla).
+  nbm_log_audio_card_filter ();
+}
+
+// IC8TEM-Claude (16/12, voce 449, IW1ACL): conta solo i nomi (availableDevices non apre i dispositivi ALSA)
+void Configuration::impl::nbm_log_audio_card_filter () const
+{
+  auto names = [] (QAudio::Mode mode) {
+      QStringList list;
+      for (auto const& p : QAudioDeviceInfo::availableDevices (mode)) list << p.deviceName ();
+      return list;
+    };
+  auto const in = nbm::audiolist::countDevices (names (QAudio::AudioInput), hideCARD_, kNbmAlsaCardFilter);
+  auto const out = nbm::audiolist::countDevices (names (QAudio::AudioOutput), hideCARD_, kNbmAlsaCardFilter);
+  LOG_INFO (nbm::audiolist::cardFilterLogLine (hideCARD_, kNbmAlsaCardFilter, in, out).toStdString ());
 }
 
 void Configuration::impl::on_Blacklist1_editingFinished ()
@@ -10396,15 +10429,15 @@ void Configuration::impl::load_audio_devices(QAudio::Mode mode, QComboBox * comb
     std::vector<std::pair<QString, audio_info_type>> device_items;
 
     Q_FOREACH(auto const& p, devices) {
+      // IC8TEM-Claude (16/12, voce 449, IW1ACL): prima il filtro sul nome (non apre il dispositivo), poi il formato:
+      // con ALSA supportedCodecs() apre ogni dispositivo, inutile farlo per quelli che si nascondono comunque
+      if (nbm::audiolist::hiddenByCardFilter (p.deviceName (), hideCARD_, kNbmAlsaCardFilter)) {
+          continue; // skip ALSA devices on Linux -- we never use them
+      }
       // Check if the device supports the "audio/pcm" codec
       if (!p.supportedCodecs().contains("audio/pcm")) {
           continue; // Skip devices that do not support "audio/pcm"
       }
-#ifndef WIN32
-      if (hideCARD_ && p.deviceName().contains("CARD=")) {
-          continue; // skip ALSA devices on Linux -- we never use them
-      }
-#endif
       // Convert supported channel counts into something we can store in the item model
       QList<QVariant> channel_counts;
       auto scc = p.supportedChannelCounts();
@@ -10447,6 +10480,8 @@ void Configuration::impl::load_audio_devices(QAudio::Mode mode, QComboBox * comb
     }
     combo_box->setCurrentIndex (current_index);
   }
+  // IC8TEM-Claude (16/12, voce 449, IW1ACL): il popup accorcia i nomi lunghi, il fumetto della voce li mostra interi
+  nbm::audiolist::setFullNameTooltips (combo_box);
 }
 
 

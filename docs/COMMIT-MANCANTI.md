@@ -43,6 +43,12 @@ IV3DXW: «Approfondirò principalmente cosa è possibile fare per combinare più
 - Consigliata la strada 1, a partire da una misura senza codice con IV3DXW (prima stessa antenna su radio e SDR, poi antenne diverse a blocchi alterni). Nessun codice finché IC8TEM non sceglie.
 - Trovato con la verifica avversaria (già nel programma, da decidere): le righe «solo S» del secondo canale passano da `updateRespondTarget` (`widgets/mainwindow.cpp`) e con W&P o la risposta automatica possono scegliere un DX e accendere la TX; con un KiwiSDR lontano sarebbero stazioni forse non udibili da casa.
 - IV3DXW nei ringraziamenti: Informazioni, README it/en, manuale it/en, `docs/COLLABORATORI.md`.
+## Voce 449 (16/12, IW1ACL): tendina delle schede audio trasparente e vuota su Linux Mint — FATTA il 16/12
+IW1ACL (Paolo): «quando abilito la visualizzazione di tutte le schede audio LINUX: forse appare una finestra trasparente ma vuota; tuttavia le schede si possono vedere una ad una tramite le frecce su giù». IC8TEM: correggere e ringraziare.
+- Fatto (ramo `claude/v449-audio-linux-73eec7` da rel1100 d641a947f): tendine audio con elenco classico (12 voci e barra di scorrimento anche con Fusion/GTK), larghe quanto la tendina, nomi accorciati in mezzo con il nome intero nel fumetto; riga «Schede audio (voce 449)» nel registro al clic sulla casella; filtro CARD= prima di aprire i dispositivi. `widgets/NbmAudioDeviceCombo.hpp`, `test_nbm_audio_device_combo`. IW1ACL nei ringraziamenti.
+- Causa probabile, non provata (sul PC non c'è Linux): popup «a menu» degli stili di Linux che con decine di nomi ALSA prende tutto lo schermo.
+- Da provare da IW1ACL sul suo Linux Mint, con il pacchetto nuovo: togliere la spunta, aprire le due tendine; se resta trasparente mandare il registro verboso e dire quale pacchetto usa (.deb o AppImage) e il tema del desktop.
+- Revisione avversaria: tolto il ricaricamento degli elenchi al clic sulla casella (cambiava in silenzio la scheda scelta, anche con Annulla); su Linux le due tendine audio hanno ora righe più basse delle altre (disegno delle voci «a lista»).
 
 ## Voce 448 (16/12, IU1MJS): senza CAT si riparte dall'ultima QRG usata — FATTA il 16/12
 
