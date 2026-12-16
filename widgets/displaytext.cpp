@@ -1970,7 +1970,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
     {
       auto const& hl = nbm::jtdxHighlight ();
       auto const country = [&hl] (AD1CCty::EntityIdentity const& id) {
-          return (!id.name.isEmpty () || !id.primary_prefix.isEmpty ()) && hl.matchesCountry (id.name, id.primary_prefix);
+          return (!id.name.isEmpty () || !id.primary_prefix.isEmpty ()) && hl.matchesCountry (id.name, id.primary_prefix, id.abbreviated_name);
         };
       QString hlSender, hlGrid;
       decodedText.deCallAndGrid (hlSender, hlGrid);

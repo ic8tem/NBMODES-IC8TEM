@@ -134,6 +134,10 @@ private slots:
     QVERIFY (h.matchesCountry ("", "OH"));
     QVERIFY (!h.matchesCountry ("Sweden", "SM"));
     QVERIFY (!h.matchesCountry ("", ""));
+    // foto 16/12: «Germany» scritto nella lista, cty.dat dice «Fed. Rep. of Germany» e lo schermo «Germany»
+    auto const de = make ({}, {}, "Germany");
+    QVERIFY (de.matchesCountry ("Fed. Rep. of Germany", "DL", "Germany"));
+    QVERIFY (!de.matchesCountry ("Fed. Rep. of Germany", "DL"));
   }
 
   void switchedOff ()

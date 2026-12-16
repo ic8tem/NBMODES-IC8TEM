@@ -173,11 +173,13 @@ namespace nbm
       return false;
     }
 
-    // name e prefix: il paese del mittente (cty.dat, nome e prefisso principale)
-    bool matchesCountry (QString const& name, QString const& prefix) const
+    // name e prefix: il paese del mittente (cty.dat, nome e prefisso principale). shortName: il nome abbreviato che
+    // l operatore vede a destra della riga (cty.dat dice «Fed. Rep. of Germany», lo schermo «Germany»): vale anche quello
+    bool matchesCountry (QString const& name, QString const& prefix, QString const& shortName = {}) const
     {
       if (!countriesOn) return false;
       return (!name.isEmpty () && countrySet.contains (name.toUpper ()))
+          || (!shortName.isEmpty () && countrySet.contains (shortName.toUpper ()))
           || (!prefix.isEmpty () && countrySet.contains (prefix.toUpper ()));
     }
 

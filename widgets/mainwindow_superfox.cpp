@@ -128,8 +128,9 @@ void MainWindow::nbmSuperFoxProbeRead ()
               if (!hit && !fox.isEmpty () && m_logBook.countries ())
                 {
                   auto const rec = m_logBook.countries ()->lookup (fox);
-                  hit = hl.matchesCountry (rec.dxcc.name, rec.dxcc.primary_prefix)
-                     || (!rec.wae.name.isEmpty () && hl.matchesCountry (rec.wae.name, rec.wae.primary_prefix));
+                  hit = hl.matchesCountry (rec.dxcc.name, rec.dxcc.primary_prefix, rec.dxcc.abbreviated_name)
+                     || (!rec.wae.name.isEmpty ()
+                         && hl.matchesCountry (rec.wae.name, rec.wae.primary_prefix, rec.wae.abbreviated_name));
                 }
               if (hit) ui->decodedTextBrowser->nbmHighlightNextRow (hl.color);
             }
