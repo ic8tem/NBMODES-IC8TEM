@@ -710,20 +710,7 @@ namespace nbm
     QString const country = countryOf && !call.isEmpty () ? countryOf (call, rf + df, mode, &band, &newDxcc, &newBand, &newMode) : QString {};
     // IC8TEM-Claude (12/12, voce 392, F14 di JTSkimmer): una chiamata a me (rosso) o un Ricercato (arancio) si vedono
     // subito anche qui, sopra il viola del DXCC nuovo. Il mio nominativo si confronta senza /P e prefissi (base)
-    bool toMe = false;
-    if (myCall)
-      {
-        auto const strip = [] (QString c) {
-            c.remove ('<').remove ('>');
-            auto const parts = c.split ('/');
-            QString best;
-            for (auto const& p : parts) if (p.size () > best.size ()) best = p;
-            return best;
-          };
-        auto const me = strip (myCall ().trimmed ().toUpper ());
-        // «IC8TEM K1ABC -10»: il primo nominativo e' il destinatario
-        toMe = !me.isEmpty () && w.value (0) != "CQ" && strip (w.value (0)) == me;
-      }
+    bool const toMe = myCall && nbm::addressedToMe (words, myCall ());   // voce 442
     bool const isWanted = !call.isEmpty () && wanted && wanted (call, country, grid);
     table_->insertRow (0);
     QStringList const cols {utc.left (6), QString::number (rf / 1e6, 'f', 3), QString::number (db), QString::number (df), words, country, mode};
