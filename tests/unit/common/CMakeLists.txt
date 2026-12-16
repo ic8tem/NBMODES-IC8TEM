@@ -1007,6 +1007,13 @@ target_link_libraries (test_nbm_percent_grid Qt5::Test)
 add_test (NAME test_nbm_percent_grid COMMAND test_nbm_percent_grid)
 set_tests_properties (test_nbm_percent_grid PROPERTIES TIMEOUT 30)
 
+# IC8TEM-Claude (16/12, voce 407): chi cede nella vista normale sulle finestre piccole (NbmNormalFold.hpp)
+add_executable (test_nbm_normal_fold test_nbm_normal_fold.cpp)
+target_include_directories (test_nbm_normal_fold PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_normal_fold Qt5::Test)
+add_test (NAME test_nbm_normal_fold COMMAND test_nbm_normal_fold)
+set_tests_properties (test_nbm_normal_fold PROPERTIES TIMEOUT 30)
+
 # IC8TEM-Claude (9/12, voce 93): F Tol MSK144 riparte sempre da 500
 add_executable (test_nbm_ftol_start test_nbm_ftol_start.cpp)
 target_include_directories (test_nbm_ftol_start PRIVATE ${CMAKE_SOURCE_DIR})

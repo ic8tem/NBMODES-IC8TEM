@@ -6,6 +6,8 @@
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QPushButton>
+#include <QAbstractItemView>
+#include <QStandardItemModel>
 #include <QRegularExpression>
 #include <QStyle>
 #include <QVBoxLayout>
@@ -138,6 +140,14 @@ namespace nbm
     bands_ = strip ("nbmBandStrip", tr ("Band"));
     bands_->addStretch (1);
     bands_->parentWidget ()->hide ();   // visibile solo con setBandSource ()
+    // voce 407: «Stato» sta nelle fasce (in coda alle bande, o in fondo alla riga unica): nell'angolo della barra dei
+    // menu finiva sotto il pulsante Fox/Hound, perche' quell'angolo non si ridispone da solo
+    asideButton_ = pill (tr ("Status"), bands_->parentWidget ());
+    asideButton_->setObjectName ("nbmStatusButton");
+    asideButton_->setToolTip (tr ("On a small window the Status, Queues and lists and Receive options cards are folded to leave "
+                                  "room to the decodes: this button shows them again."));
+    asideButton_->hide ();
+    connect (asideButton_, &QPushButton::clicked, this, &TopBars::asideToggled);
   }
 
   void TopBars::addModeGroup (QList<QAction *> const& actions)
@@ -293,6 +303,7 @@ namespace nbm
     bandHint_ = hint;
     bands_->addWidget (hint);
     hint->setVisible (!side_);
+    bands_->addWidget (asideButton_);   // voce 407
     applySideWidths ();
   }
 
@@ -360,7 +371,173 @@ namespace nbm
 
   void TopBars::addExtraRow (QWidget * row)
   {
+    extraRow_ = row;
     if (auto * v = qobject_cast<QVBoxLayout *> (layout ())) v->addWidget (row);
+  }
+
+  QList<QPushButton *> TopBars::shownPills (FlowLayout * l) const
+  {
+    QList<QPushButton *> out;
+    for (int i = 0; i < l->count (); ++i)
+      if (auto * b = qobject_cast<QPushButton *> (l->itemAt (i)->widget ()))
+        if (b != asideButton_ && !b->isHidden () && !b->property ("nbmSoon").toBool () && !b->objectName ().startsWith ("nbmTogglePill_"))
+          out << b;
+    return out;
+  }
+
+  int TopBars::pillsNeed () const
+  {
+    int need = 0;
+    for (auto * l : {modes_, bands_})
+      {
+        int w = 40, n = 0;   // margini della fascia
+        for (int i = 0; i < l->count (); ++i)
+          {
+            auto * it = l->itemAt (i)->widget ();
+            if (!it || it == asideButton_ || it->isHidden () || it->objectName () == QLatin1String ("nbmStripHint")) continue;
+            if (auto * b = qobject_cast<QPushButton *> (it))
+              w += b->property ("nbmPill").toBool () ? pillWidth (b)
+                  : std::max (b->minimumWidth (), std::min (b->sizeHint ().width (), b->maximumWidth ()));
+            else w += std::max (it->minimumWidth (), it->sizeHint ().width ());
+            ++n;
+          }
+        if (l == bands_ && !asideButton_->isHidden ()) {w += pillWidth (asideButton_); ++n;}
+        need = std::max (need, w + 6 * std::max (0, n - 1));
+      }
+    return need;
+  }
+
+  void TopBars::fillCombo (QComboBox * c, QList<QPushButton *> const& pills)
+  {
+    if (c->view ()->isVisible ()) return;   // tendina aperta: non si tocca sotto il mouse
+    bool same = c->count () == pills.size ();
+    for (int i = 0; same && i < pills.size (); ++i) same = c->itemText (i) == pills[i]->text ();
+    if (!same)
+      {
+        c->clear ();
+        for (auto * b : pills) c->addItem (b->text ());
+      }
+    auto * model = qobject_cast<QStandardItemModel *> (c->model ());
+    int current = -1;
+    for (int i = 0; i < pills.size (); ++i)
+      {
+        if (model)
+          if (auto * item = model->item (i))
+            if (item->isEnabled () != pills[i]->isEnabled ()) item->setEnabled (pills[i]->isEnabled ());
+        if (c->itemData (i, Qt::ToolTipRole).toString () != pills[i]->toolTip ()) c->setItemData (i, pills[i]->toolTip (), Qt::ToolTipRole);
+        if (pills[i]->isChecked () || (selected_ && selected_ (pills[i]))) current = i;
+      }
+    if (c->currentIndex () != current) c->setCurrentIndex (current);
+  }
+
+  void TopBars::syncOneRow ()
+  {
+    if (!oneStrip_) return;
+    fillCombo (modeCombo_, shownPills (modes_));
+    fillCombo (bandCombo_, shownPills (bands_));
+    for (int i = 0; i < toggles_->count (); ++i)
+      if (auto * copy = qobject_cast<QPushButton *> (toggles_->itemAt (i)->widget ()))
+        if (auto * b = modes_->parentWidget ()->findChild<QPushButton *> (copy->property ("nbmPillName").toString ()))
+          copy->setChecked (b->isChecked ());
+    placeExtraRow ();
+  }
+
+  void TopBars::setOneRow (bool on)
+  {
+    if (on == oneRow_) return;
+    auto * v = qobject_cast<QVBoxLayout *> (layout ());
+    if (!v) return;
+    if (on && !oneStrip_)
+      {
+        oneStrip_ = new QWidget {this};
+        oneStrip_->setObjectName ("nbmModeStrip");   // stesso aspetto delle fasce
+        oneStrip_->setAttribute (Qt::WA_StyledBackground);
+        oneLayout_ = new QHBoxLayout {oneStrip_};
+        oneLayout_->setContentsMargins (20, 4, 20, 4);
+        oneLayout_->setSpacing (8);
+        auto combo = [this] (QString const& label, char const * name, FlowLayout * pills) {
+            auto * lab = new QLabel {label, oneStrip_};
+            lab->setObjectName ("nbmStripLabel");
+            oneLayout_->addWidget (lab);
+            auto * c = new QComboBox {oneStrip_};
+            c->setObjectName (name);
+            c->setFocusPolicy (Qt::StrongFocus);   // la rotella sopra, senza un clic, non cambia banda o modo (NbmWheelGuard)
+            c->setSizeAdjustPolicy (QComboBox::AdjustToContents);
+            c->setMaxVisibleItems (30);
+            oneLayout_->addWidget (c);
+            connect (c, QOverload<int>::of (&QComboBox::activated), this, [this, c, pills] (int i) {
+                auto const shown = shownPills (pills);
+                if (i >= 0 && i < shown.size () && shown[i]->text () == c->itemText (i)) shown[i]->click ();
+                c->clearFocus ();   // scelta fatta: la rotella torna a non toccarla
+                syncOneRow ();
+              });
+            return c;
+          };
+        modeCombo_ = combo (tr ("Mode"), "nbmOneRowMode", modes_);
+        bandCombo_ = combo (tr ("Band"), "nbmOneRowBand", bands_);
+        toggles_ = new QHBoxLayout;
+        toggles_->setSpacing (6);
+        oneLayout_->addLayout (toggles_);
+        oneLayout_->addStretch (1);
+        // le pillole che si accendono e si spengono (non modi): una copia che fa il loro clic
+        for (auto * b : modes_->parentWidget ()->findChildren<QPushButton *> ())
+          if (b->objectName ().startsWith ("nbmTogglePill_"))
+            {
+              auto * copy = pill (b->text (), oneStrip_);
+              copy->setToolTip (b->toolTip ());
+              copy->setProperty ("nbmPillName", b->objectName ());
+              connect (copy, &QPushButton::clicked, b, [this, b] {b->click (); syncOneRow ();});
+              toggles_->addWidget (copy);
+            }
+        v->insertWidget (0, oneStrip_);
+      }
+    oneRow_ = on;
+    bool const asideHidden = asideButton_->isHidden ();
+    if (on)
+      {
+        bands_->removeWidget (asideButton_);
+        oneLayout_->addWidget (asideButton_);
+      }
+    else
+      {
+        oneLayout_->removeWidget (asideButton_);
+        asideButton_->setParent (bands_->parentWidget ());
+        bands_->addWidget (asideButton_);
+      }
+    asideButton_->setVisible (!asideHidden);
+    bool const bandsUsed = bandSource_ || !bandGroups_.isEmpty ();
+    modes_->parentWidget ()->setVisible (!on);
+    bands_->parentWidget ()->setVisible (!on && bandsUsed);
+    oneStrip_->setVisible (on);
+    if (on) syncOneRow ();
+    else placeExtraRow ();
+    updateGeometry ();
+  }
+
+  // la riga dei profili: accanto alle tendine se ci sta, altrimenti sulla sua riga (con 4-5 profili il minimo della
+  // finestra superava lo schermo)
+  void TopBars::placeExtraRow ()
+  {
+    auto * v = qobject_cast<QVBoxLayout *> (layout ());
+    if (!v || !extraRow_ || !oneStrip_) return;
+    bool const inStrip = oneLayout_->indexOf (extraRow_) >= 0;
+    int const rowWidth = extraRow_->isHidden () ? 0 : extraRow_->sizeHint ().width ();
+    int const stripWidth = oneStrip_->sizeHint ().width () - (inStrip ? rowWidth + oneLayout_->spacing () : 0);
+    bool const beside = oneRow_ && stripWidth + oneLayout_->spacing () + rowWidth <= width ();
+    if (beside == inStrip) return;
+    bool const hidden = extraRow_->isHidden ();
+    if (beside)
+      {
+        v->removeWidget (extraRow_);
+        oneLayout_->insertWidget (oneLayout_->indexOf (asideButton_) - 1, extraRow_);   // prima dello stiramento
+      }
+    else
+      {
+        oneLayout_->removeWidget (extraRow_);
+        extraRow_->setParent (this);
+        v->addWidget (extraRow_);
+      }
+    extraRow_->setVisible (!hidden);
   }
 
   void TopBars::setLinkColor (QString const& color)
@@ -392,6 +569,7 @@ namespace nbm
 
   void TopBars::setSide (bool side, int)
   {
+    if (side) setOneRow (false);   // voce 407: in colonna restano le pillole
     side_ = side;
     for (auto * s : separators_) s->setVisible (!side);
     // in colonna resta un collegamento corto per scegliere modi e bande

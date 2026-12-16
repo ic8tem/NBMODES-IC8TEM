@@ -13,6 +13,7 @@
 #include <QList>
 #include <QPair>
 #include <QPointer>
+#include <functional>
 
 class QAction;
 class QComboBox;
@@ -64,7 +65,16 @@ namespace nbm
     QStringList hiddenBands () const {return hiddenBands_;}
     QList<QList<QPushButton *>> bandGroups () const {return bandGroups_;}
     // larghezze della colonna rifatte (dopo che il programma ha rimisurato le pillole delle bande)
-    void refreshSideWidths () {if (side_) applySideWidths ();}   // in alto le misura nbmFitBandPill
+    void refreshSideWidths () {if (side_) applySideWidths (); else if (oneRow_) syncOneRow ();}   // in alto le misura nbmFitBandPill
+    // IC8TEM-Claude (16/12, voce 407): sulle finestre basse e strette Modo e Banda su una riga sola, con due tendine
+    // al posto delle pillole (le pillole restano e comandano: la tendina fa il loro clic). La riga dei profili le sta accanto
+    void setOneRow (bool on);
+    bool oneRow () const {return oneRow_;}
+    int pillsNeed () const;   // larghezza che serve perche' le due fasce di pillole stiano ognuna su una riga
+    void setSelectedTest (std::function<bool (QWidget const *)> test) {selected_ = std::move (test);}   // banda corrente
+    // pulsante «Stato» della barra in alto: apre e piega la colonna Stato sulle finestre piccole
+    QPushButton * asideButton () const {return asideButton_;}
+    Q_SIGNAL void asideToggled (bool shown);
     bool isSide () const {return side_;}   // IC8TEM-Claude (12/12, voce 390 A2): in colonna le misure le decide applySideWidths
     // IC8TEM-Claude (5/12, colonna destra): colore dei collegamenti «Scegli modi e bande» / «Modi: Vista ›»
     // dal tema (il grigio fisso #5f6b7a non si leggeva sui temi scuri); vuoto = grigio di sempre
@@ -76,6 +86,19 @@ namespace nbm
     QString bandHintText () const;
     // IC8TEM-Claude (4/12): in colonna una pillola per riga, tutte larghe come la più larga
     void applySideWidths ();
+    void syncOneRow ();
+    void placeExtraRow ();
+    QList<QPushButton *> shownPills (FlowLayout * l) const;
+    void fillCombo (QComboBox * c, QList<QPushButton *> const& pills);
+    bool oneRow_ {false};
+    QWidget * oneStrip_ {nullptr};
+    QHBoxLayout * oneLayout_ {nullptr};
+    QHBoxLayout * toggles_ {nullptr};
+    QComboBox * modeCombo_ {nullptr};
+    QComboBox * bandCombo_ {nullptr};
+    QPushButton * asideButton_ {nullptr};
+    QPointer<QWidget> extraRow_;
+    std::function<bool (QWidget const *)> selected_;
     QMap<QString, QPushButton *> modePills_;
     QStringList modeOrder_;
     QWidget * headerLeft_;
