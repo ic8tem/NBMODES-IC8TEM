@@ -1308,6 +1308,15 @@ target_include_directories (test_nbm_wheel_guard PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_wheel_guard Qt5::Test Qt5::Widgets)
 add_test (NAME test_nbm_wheel_guard COMMAND test_nbm_wheel_guard)
 set_tests_properties (test_nbm_wheel_guard PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+# IC8TEM-Claude (16/12, voce 446): rotella su Vol RX/TX solo dopo un clic, ogni cambio di volume nel registro con la
+# causa, media del livello audio ogni 5 minuti (widgets/NbmVolumeWatch.hpp)
+add_executable (test_nbm_volume_watch test_nbm_volume_watch.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmWheelGuard.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmWheelGuard.hpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmVolumeWatch.hpp)
+target_include_directories (test_nbm_volume_watch PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_volume_watch Qt5::Test Qt5::Widgets)
+add_test (NAME test_nbm_volume_watch COMMAND test_nbm_volume_watch)
+set_tests_properties (test_nbm_volume_watch PROPERTIES TIMEOUT 60 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 # NBMODES-IC8TEM, voce 135: collaudo in aria RX/TX guidato (logica pura, solo QtCore)
 add_executable (test_nbm_air_checkup test_nbm_air_checkup.cpp)
 target_include_directories (test_nbm_air_checkup PRIVATE ${CMAKE_SOURCE_DIR})

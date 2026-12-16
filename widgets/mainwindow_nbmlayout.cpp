@@ -248,6 +248,7 @@
 #include "widgets/NbmCompactBarFit.hpp"     // IC8TEM-Claude (10/12, voce 104)
 #include "widgets/NbmFt8Activity.hpp"       // IC8TEM-Claude (10/12, voce 112)
 #include "widgets/NbmFalseDecode.hpp"       // IC8TEM-Claude (11/12, voce 11)
+#include "widgets/NbmVolumeWatch.hpp"       // IC8TEM-Claude (16/12, voce 446): volumi, rotella solo dopo un clic, registro
 
 extern bool filtered;   // IC8TEM-Claude (11/12, voce 210): stato per riga del display (mainwindow.cpp)
 extern bool ignored;
@@ -1510,6 +1511,7 @@ namespace
     {
       setObjectName ("nbmMuted");
       setCursor (Qt::PointingHandCursor);
+      nbm::guardVolumeWheel (s, this);   // IC8TEM-Claude (16/12, voce 446): rotella su cursore e valore solo dopo un clic
       QObject::connect (s, &QSlider::valueChanged, this, [this] (int) {refresh ();});
       refresh ();
     }
@@ -3346,6 +3348,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     txGrp->addSpacing (6);
     nbm::addRfPowerControl (txGrp, qso, &m_config);
     volRow->addLayout (txGrp);
+    nbm::v446WatchVolumes (mk.rxGain, m_nbmRxAtten, ui->outAttenuation);   // IC8TEM-Claude (16/12, voce 446): ogni cambio nel registro, con la causa
     mk.volTxGrp = txGrp;
     // in colonna i cursori partono tutti dalla stessa linea: etichette larghe quanto la piu' lunga
     {
@@ -12509,6 +12512,7 @@ void MainWindow::nbmCqTxSyncEnabled ()
 
 void MainWindow::nbmLevel (float db, float peakDb)
 {
+  nbm::v446AudioFeed (db, peakDb, m_transmitting || m_tune || g_iptt == 1 || m_diskData, m_mode, m_nbmRxAtten);   // IC8TEM-Claude (16/12, voce 446): media ogni 5 minuti nel registro
   // 1.0.3 (suggerimento d'ascolto 3, scelto il 1/12 23:50): spia del livello audio nel riquadro Stato,
   // media di qualche secondo; colore e consiglio cambiano solo quando cambia la fascia (anche nel registro)
   if (m_nbmMock && m_nbmMock->statusAudio)
