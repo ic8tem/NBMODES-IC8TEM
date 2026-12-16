@@ -20680,6 +20680,14 @@ Avvio?</translation>
         <source>Profile (callsign and grid locator); the decodes stay</source>
         <translation>Profilo (nominativo e locatore); le decodifiche restano</translation>
     </message>
+    <message>
+        <source>%1 is in %2: the radio does not move while TX is enabled or in Fox/Hound mode</source>
+        <translation>%1 è in %2: la radio non si sposta con Abilita TX acceso o in Fox/Hound</translation>
+    </message>
+    <message>
+        <source>%1 is in %2: only the frequency was set</source>
+        <translation>%1 è in %2: impostata solo la frequenza</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
@@ -32592,6 +32600,50 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
         <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
         <source>Also other computers of the local network can connect (Windows may ask to allow it in the firewall)</source>
         <translation>Si possono collegare anche gli altri computer della rete locale (Windows può chiedere di permetterlo nel firewall)</translation>
+    </message>
+    <message>
+        <source>Why</source>
+        <translation>Perché</translation>
+    </message>
+    <message>
+        <source>Heard on</source>
+        <translation>Sentito su</translation>
+    </message>
+    <message>
+        <source>CQ</source>
+        <translation>CQ</translation>
+    </message>
+    <message>
+        <source>DX alerts</source>
+        <translation>Segnalazioni DX</translation>
+    </message>
+    <message>
+        <source>Only the DX worth a QSO, one row per station with every band and mode it is heard on, the most important first: new DXCC, new band, new mode, DXpedition, Wanted. A row leaves after 15 minutes without hearing the station or when the QSO is logged · double click: tune the radio there, in its mode (FT8/FT4) · right click: spot it (always with the confirmation window)</source>
+        <translation>Solo i DX che valgono un QSO, un rigo per stazione con tutte le bande e i modi in cui si sente, dal più importante: DXCC nuovo, banda nuova, modo nuovo, spedizione, Ricercato. Un rigo esce dopo 15 minuti senza ascolto della stazione o quando il QSO è a log · doppio clic: porta la radio lì, nel suo modo (FT8/FT4) · tasto destro: spot (sempre con la finestra di conferma)</translation>
+    </message>
+    <message>
+        <source>new DXCC</source>
+        <translation>DXCC nuovo</translation>
+    </message>
+    <message>
+        <source>new band</source>
+        <translation>banda nuova</translation>
+    </message>
+    <message>
+        <source>new mode</source>
+        <translation>modo nuovo</translation>
+    </message>
+    <message>
+        <source>DXpedition</source>
+        <translation>spedizione</translation>
+    </message>
+    <message>
+        <source>Wanted</source>
+        <translation>Ricercato</translation>
+    </message>
+    <message>
+        <source>mode</source>
+        <translation>modo</translation>
     </message>
 </context>
 <context>
