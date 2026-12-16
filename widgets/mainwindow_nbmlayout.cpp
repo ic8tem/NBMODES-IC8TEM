@@ -785,6 +785,9 @@ struct MainWindow::NbmMockup
   QList<Borrowed> g19Borrowed;
   QPointer<QWidget> g19Side;               // DX Call/Locatore, Tx1-Tx6 su due colonne, 8 pulsanti
   QPointer<QPushButton> g19Auto;           // «Auto» = Auto Seq come pulsante
+  QPointer<QWidget> g19Vit;                // voci 405 e 424: Vol RX, Vol TX e Blocca Freq TX sotto i pulsanti
+  QPointer<QPushButton> g19Hold;           // interruttore Blocca Freq TX (specchio di cbHoldTxFreq)
+  QPointer<QLabel> g19TxLabel;             // «Vol TX» o «Pwr TX» (WSPR)
   int g19RhStretch {-1};                   // stretch di Frequenza RX prima della vista
   QSize g19RightMin, g19RightMax;
   int g19BandMin {-1};                     // minimo di Attivita' di banda prima della vista (mezzo schermo 1366: 150 px)
@@ -9434,6 +9437,76 @@ void MainWindow::nbmApplyCompactSide (bool on)
       // al loro posto: sotto Frequenza RX la colonna, poi Multi Answer che prende lo spazio che resta
       mk.rightLayout->insertWidget (std::max (rh, 0) + 1, mk.g19Side, 0);
       mk.g19Side->show ();
+      // IC8TEM-Claude (16/12, voci 405 e 424, IK3BNO: «mancano gli slide per la potenza e per il volume rx»; bozzetto
+      // voce-424-425-comandi-vitali.html approvato il 14/12): sotto i pulsanti, sopra la Multi Answer, anche con la
+      // Multi Answer accesa. Cursori e interruttore sono copie legate a quelli veri (stessi valori, stessa memoria per banda)
+      if (!mk.g19Vit)
+        {
+          mk.g19Vit = new QWidget {mk.rightCol};
+          mk.g19Vit->setObjectName ("nbmG19Vital");
+          auto * g = new QGridLayout {mk.g19Vit};
+          g->setContentsMargins (0, 2, 0, 2);
+          g->setHorizontalSpacing (6);
+          g->setVerticalSpacing (3);
+          auto mirror = [this] (QSlider * src, double scale, int decimals, QString const& tip) {
+              auto * d = new QSlider {Qt::Horizontal, m_nbmMock->g19Vit};
+              d->setRange (src->minimum (), src->maximum ());
+              d->setInvertedAppearance (src->invertedAppearance ());
+              d->setInvertedControls (src->invertedControls ());
+              d->setSingleStep (src->singleStep ());
+              d->setPageStep (src->pageStep ());
+              d->setValue (src->value ());
+              d->setMinimumWidth (60);
+              d->setToolTip (tip);
+              connect (d, &QSlider::valueChanged, src, [src] (int v) {if (src->value () != v) src->setValue (v);});
+              connect (src, &QSlider::valueChanged, d, [d] (int v) {if (d->value () != v) d->setValue (v);});
+              connect (src, &QSlider::rangeChanged, d, &QSlider::setRange);
+              auto * v = new NbmSliderValue {d, scale, decimals, tr (" dB"), m_nbmMock->g19Vit};
+              v->setToolTip (tip);
+              return std::make_pair (d, v);
+            };
+          auto col = [] (QLabel * l, QWidget * v) {
+              auto * c = new QVBoxLayout;
+              c->setSpacing (0);
+              c->addWidget (l);
+              c->addWidget (v);
+              return c;
+            };
+          auto const rx = mirror (mk.rxGain, 1., 0, mk.rxGainValue ? mk.rxGainValue->toolTip () : QString {});
+          auto const tx = mirror (ui->outAttenuation, 10., 1, ui->outAttenuation->toolTip ());
+          auto * rxL = new QLabel {tr ("Vol RX"), mk.g19Vit};
+          rxL->setObjectName ("nbmMuted");
+          mk.g19TxLabel = new QLabel {ui->label->text (), mk.g19Vit};
+          mk.g19TxLabel->setObjectName ("nbmMuted");
+          g->addLayout (col (rxL, rx.second), 0, 0);
+          g->addWidget (rx.first, 0, 1);
+          g->addLayout (col (mk.g19TxLabel, tx.second), 0, 2);
+          g->addWidget (tx.first, 0, 3);
+          g->setColumnStretch (1, 1);
+          g->setColumnStretch (3, 1);
+          mk.g19Hold = new QPushButton {mk.g19Vit};
+          mk.g19Hold->setObjectName ("nbmG19Hold");
+          mk.g19Hold->setCheckable (true);
+          mk.g19Hold->setToolTip (ui->cbHoldTxFreq->toolTip ());
+          mk.g19Hold->setStyleSheet (QStringLiteral ("QPushButton#nbmG19Hold:checked {background: #ffe08a; color: #5a3000;"
+                                                     " border: 1px solid #c25a00; font-weight: bold;}"));
+          auto holdText = [this] {
+              if (m_nbmMock && m_nbmMock->g19Hold)
+                m_nbmMock->g19Hold->setText (tr ("Hold Tx Freq  %1 Hz").arg (ui->TxFreqSpinBox->value ()));
+            };
+          holdText ();
+          mk.g19Hold->setChecked (ui->cbHoldTxFreq->isChecked ());
+          connect (mk.g19Hold.data (), &QPushButton::toggled, this, [this] (bool v) {if (ui->cbHoldTxFreq->isChecked () != v) ui->cbHoldTxFreq->setChecked (v);});
+          connect (ui->cbHoldTxFreq, &QCheckBox::toggled, mk.g19Hold.data (), [this] (bool v) {
+              if (m_nbmMock && m_nbmMock->g19Hold && m_nbmMock->g19Hold->isChecked () != v) m_nbmMock->g19Hold->setChecked (v);
+            });
+          connect (ui->TxFreqSpinBox, qOverload<int> (&QSpinBox::valueChanged), mk.g19Hold.data (), holdText);
+          g->addWidget (mk.g19Hold, 1, 0, 1, 4);
+        }
+      mk.rightLayout->insertWidget (mk.rightLayout->indexOf (mk.g19Side) + 1, mk.g19Vit, 0);
+      mk.g19Vit->show ();
+      mk.g19TxLabel->setText (ui->label->text ());
+      mk.g19Hold->setVisible (!ui->cbHoldTxFreq->isHidden ());
       if (!mk.maBox)
         {
           mk.maBox = new NbmNoHfwBox {mk.rightCol};
@@ -9443,7 +9516,7 @@ void MainWindow::nbmApplyCompactSide (bool on)
         }
       if (mk.rightLayout->indexOf (mk.maCard) >= 0) mk.rightLayout->removeWidget (mk.maCard);
       if (mk.maBox->layout ()->indexOf (mk.maCard) < 0) mk.maBox->layout ()->addWidget (mk.maCard);
-      mk.rightLayout->insertWidget (mk.rightLayout->indexOf (mk.g19Side) + 1, mk.maBox, 1);
+      mk.rightLayout->insertWidget (mk.rightLayout->indexOf (mk.g19Vit) + 1, mk.maBox, 1);
       mk.maBox->setVisible (!mk.maCard->isHidden ());
       if (rh >= 0)
         {
@@ -9591,6 +9664,11 @@ void MainWindow::nbmApplyCompactSide (bool on)
           mk.rightLayout->removeWidget (mk.maBox);
           mk.maBox->hide ();
         }
+      if (mk.g19Vit)   // voci 405 e 424
+        {
+          mk.rightLayout->removeWidget (mk.g19Vit);
+          mk.g19Vit->hide ();
+        }
       int const rhNow = mk.rightLayout->indexOf (ui->rh_decodes_widget);
       if (rhNow >= 0 && mk.g19RhStretch >= 0) mk.rightLayout->setStretch (rhNow, mk.g19RhStretch);
       mk.g19RhStretch = -1;
@@ -9645,6 +9723,9 @@ void MainWindow::nbmRefreshCompactMa ()
   bool const pileup = m_mode == "Q65" && m_config.special_op_id () == SpecOp::Q65_PILEUP;
   bool const ftx = m_mode == "FT8" || m_mode == "FT4";
   bool const show = mk.g19 && !fox && !pileup && ftx;
+  // voci 405 e 424: Blocca Freq TX solo nei modi che ce l'hanno, Vol TX diventa Pwr TX in WSPR
+  if (mk.g19Hold) mk.g19Hold->setVisible (mk.g19 && !ui->cbHoldTxFreq->isHidden ());
+  if (mk.g19TxLabel) mk.g19TxLabel->setText (ui->label->text ());
   if (mk.maCard->isHidden () == show)
     {
       mk.maCard->setVisible (show);

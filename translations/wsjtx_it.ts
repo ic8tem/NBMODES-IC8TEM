@@ -21234,6 +21234,10 @@ Avvio?</translation>
         <translation>Configurazioni (radio, audio, tutto)</translation>
     </message>
     <message>
+        <source>Hold Tx Freq  %1 Hz</source>
+        <translation>Blocca Freq TX  %1 Hz</translation>
+    </message>
+    <message>
         <source>ALC at work: Vol TX lowered to %1 dB</source>
         <translation>ALC al lavoro: Vol TX abbassato a %1 dB</translation>
     </message>
