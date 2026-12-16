@@ -54,7 +54,7 @@ legend{padding:0 4px}
     <div class="row"><span class="l"><span class="tag">3</span>Password</span><span class="f">••••••</span><span class="key">nel portachiavi del sistema</span></div>
     <div class="row"><span class="l">Comandi all'avvio</span><span class="f" style="min-width:300px;height:40px">set/name Costantino</span></div>
     <div class="row"><span class="l"></span><label>☑ riconnessione automatica</label><label>☐ server di riserva se il primo non risponde</label><span class="f">host:porta</span></div>
-    <div class="row"><span class="l"></span><label>☐ Spot a DXSummit</label><label class="new">☑ comandi e password mai nel registro (voce 409)</label></div>
+    <div class="row"><span class="l"></span><label>☐ Spot a DXSummit</label><span class="key">Comandi e password non vanno mai nel registro (voce 409, sempre così)</span></div>
     <div class="row"><span class="l"></span><span class="btn">Prova il collegamento</span></div>
    </div>
   </fieldset>
@@ -70,9 +70,12 @@ legend{padding:0 4px}
   <div class="row"><span class="l"><span class="tag">3</span>Password</span><span class="f">••••••</span><span class="key">portachiavi</span></div>
  </div>
  <div class="ipage"><h3>Linguetta «Aerei»</h3>
-  <div class="row"><span class="l">Fonte</span><span class="f combo">airplanes.live, OpenSky di riserva</span></div>
-  <div class="row new"><span class="l">Torna ad airplanes.live</span><span class="f combo">quando risponde di nuovo</span></div>
-  <div class="row new"><span class="l">Posizione valida per</span><span class="f">60 s</span><span class="key">voce 409</span></div>
+  <div class="row"><span class="l">Ordine delle fonti</span><span class="key">1 airplanes.live › 2 VHF e Superiori › 3 OpenSky (approvato)</span></div>
+  <div class="row new"><span class="l">VHF e Superiori (.feed)</span><span class="f" style="min-width:200px">vuoto = spenta</span></div>
+  <div class="row new"><span class="l"></span><label>☑ quota geometrica (GPS)</label></div>
+  <div class="row new"><span class="l"><span class="tag">3</span>Utente e password</span><span class="f">••••••</span><span class="f">••••••</span><span class="key">portachiavi</span></div>
+  <div class="row new"><span class="l">Posizione valida per</span><span class="f">60 s</span><span class="key">proposta, da approvare</span></div>
+  <div class="row new"><span class="l">Riprova airplanes.live ogni</span><span class="f">10 min</span><span class="key">proposta, da approvare</span></div>
   <div class="row"><span class="l"><span class="tag">3</span>OpenSky client_id</span><span class="f">••••••</span></div>
   <div class="row"><span class="l"><span class="tag">3</span>OpenSky client_secret</span><span class="f">••••••</span><span class="key">portachiavi</span></div>
   <div class="row"><span class="l"></span><span class="key">Angoli, corridoio, quota e rotore restano in Aircraft scatter › Opzioni.</span></div>
@@ -86,7 +89,8 @@ legend{padding:0 4px}
   <li><span class="tag">2</span><b>I comandi di oggi</b> («Impostazioni chat KST…», «Impostazioni DX cluster…», le credenziali OpenSky) aprono le Impostazioni su questa scheda, con la linguetta giusta. Le tre finestre separate spariscono. Il pulsante «Impostazioni» della finestra del cluster fa lo stesso.</li>
   <li><span class="tag">3</span><b>Password.</b> Restano solo nel portachiavi del sistema, con le chiavi di oggi; mai nel file delle impostazioni né nel registro. Senza portachiavi valgono solo per la sessione, come oggi.</li>
   <li><span class="tag">4</span><b>Pronto per i sottoprofili (voce 422).</b> Le chiavi restano quelle di oggi (<code>NBM/KST/…</code>, <code>NBM/Cluster/…</code>), quindi niente da convertire. Con la 422 ogni sottoprofilo potrà avere i suoi dati in <code>NBM/Profile/&lt;nominativo&gt;/…</code>: dove mancano valgono quelli comuni. Le password sono già legate al nominativo.</li>
-  <li><b>Aerei.</b> Qui vanno solo i dati di collegamento: fonte, credenziali OpenSky e le scelte nuove della voce 409. I parametri di calcolo dell'aircraft scatter e il rotore restano nella loro finestra.</li>
+  <li><b>Aerei.</b> Qui vanno solo i dati di collegamento. Le fonti si provano in quest'ordine: airplanes.live, poi VHF e Superiori (file .feed, di riserva), poi OpenSky. Le credenziali di VHF e Superiori e di OpenSky stanno solo nel portachiavi. «Posizione valida per» e «Riprova airplanes.live» sono proposte della voce 409, non ancora approvate. I parametri di calcolo dell'aircraft scatter e il rotore restano nella loro finestra.</li>
+  <li><b>Chiavi della voce 409</b> che il pannello userà: <code>NBM/AS/VrsUrl</code>, <code>NBM/AS/VrsGeoAlt</code>, portachiavi «NBMODES-IC8TEM/VRS»; proposte <code>NBM/AS/MaxPosAgeS</code> e <code>NBM/AS/RetryPrimaryMin</code>. Le chiavi di oggi non cambiano.</li>
  </ol>
  <h2 style="margin-top:10px">Domanda</h2>
  <div><b>Approvi il bozzetto?</b></div>
