@@ -18641,8 +18641,8 @@ Controlla l&apos;antenna</translation>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3275"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5311"/>
         <location filename="../widgets/mainwindow_houndauto.cpp" line="262"/>
-        <source>Lists: Q65 Pile-up (Decode menu), Multi Answer (Accessories › FT8/FT4) · Hound queue when you are Fox</source>
-        <translation>Liste: Q65 Pile-up (menu Decodifica), Multi Answer (Accessori › FT8/FT4) · coda degli Hound quando sei Fox</translation>
+        <source>Lists: Q65 Pile-up (Decode menu), Multi Answer (☰ › Automation) · Hound queue when you are Fox</source>
+        <translation>Liste: Q65 Pile-up (menu Decodifica), Multi Answer (☰ › Automatismi) · coda degli Hound quando sei Fox</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="708"/>
@@ -19039,8 +19039,8 @@ I QSO restano in coda e partono quando le credenziali cambiano (spegni e riaccen
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6247"/>
-        <source>Off. When on, it answers in turn whoever calls you after your CQ. Options: ☰ › Accessories › FT8/FT4.</source>
-        <translation>Spento. Acceso, risponde a turno a chi ti chiama dopo il tuo CQ. Opzioni: ☰ › Accessori › FT8/FT4.</translation>
+        <source>Off. When on, it answers in turn whoever calls you after your CQ. Options: ☰ › Automation › Multi Answer options….</source>
+        <translation>Spento. Acceso, risponde a turno a chi ti chiama dopo il tuo CQ. Opzioni: ☰ › Automatismi › Opzioni Multi Answer….</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6256"/>
@@ -19050,8 +19050,8 @@ I QSO restano in coda e partono quando le credenziali cambiano (spegni e riaccen
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6260"/>
-        <source>One command row instead of menus and pills, Band Activity full height and a narrow right column: two NBMODES side by side on one screen</source>
-        <translation>Una riga di comandi al posto di menu e pillole, Attività di banda a tutta altezza e una colonna destra stretta: due NBMODES affiancati su uno schermo</translation>
+        <source>One command row instead of the top bar and pills, Band Activity full height and a narrow right column: two NBMODES side by side on one screen</source>
+        <translation>Una riga di comandi al posto della barra in alto e delle pillole, Attività di banda a tutta altezza e una colonna destra stretta: due NBMODES affiancati su uno schermo</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6313"/>
@@ -19146,9 +19146,12 @@ Non c&apos;è mai una media fra ping o periodi diversi.</translation>
         <translation>Rete: %1: %2</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6023"/>
-        <source>Operating</source>
-        <translation>Operativi</translation>
+        <source>Automation</source>
+        <translation>Automatismi</translation>
+    </message>
+    <message>
+        <source>☰ Menu</source>
+        <translation>☰ Menu</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6017"/>
@@ -19685,8 +19688,8 @@ A fine orario (o quando chiudi il programma) ti chiedo se vuoi l&apos;estratto A
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7481"/>
-        <source>Off. Turn it on here or from ☰ › Multi Answer: this card then shows the transmit slots and the queue of who calls you.</source>
-        <translation>Spento. Accendilo qui o da ☰ › Multi Answer: questa scheda mostra allora gli slot in trasmissione e la coda di chi ti chiama.</translation>
+        <source>Off. Turn it on here or from ☰ › Automation › Multi Answer: this card then shows the transmit slots and the queue of who calls you.</source>
+        <translation>Spento. Accendilo qui o da ☰ › Automatismi › Multi Answer: questa scheda mostra allora gli slot in trasmissione e la coda di chi ti chiama.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7509"/>
@@ -20010,8 +20013,8 @@ A fine orario (o quando chiudi il programma) ti chiedo se vuoi l&apos;estratto A
     </message>
     <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="72"/>
-        <source>Choose it in ☰ › Answer to CQ (CQ:).</source>
-        <translation>Sceglila in ☰ › Risposta ai CQ (CQ:).</translation>
+        <source>Choose it in ☰ › Automation › Answer to CQ (CQ:).</source>
+        <translation>Sceglila in ☰ › Automatismi › Risposta ai CQ (CQ:).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6208"/>
@@ -21232,6 +21235,61 @@ Avvio?</translation>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="230"/>
         <source>Configurations (radio, audio, everything)</source>
         <translation>Configurazioni (radio, audio, tutto)</translation>
+    </message>
+    <message>
+        <source>Hold Tx Freq  %1 Hz</source>
+        <translation>Blocca Freq TX  %1 Hz</translation>
+    </message>
+    <message>
+        <source>ALC at work: Vol TX lowered to %1 dB</source>
+        <translation>ALC al lavoro: Vol TX abbassato a %1 dB</translation>
+    </message>
+    <message>
+        <source>ALC still at work with Vol TX 6 dB lower: reduce the drive or the power on the radio</source>
+        <translation>ALC ancora al lavoro con Vol TX 6 dB piu&apos; basso: riduci il livello o la potenza sulla radio</translation>
+    </message>
+    <message>
+        <source>Log QSO: first confirm or cancel the open Log QSO window of %1</source>
+        <translation>Log QSO: prima conferma o annulla la finestra Log QSO aperta di %1</translation>
+    </message>
+    <message>
+        <source>Log QSO: this QSO is already being logged</source>
+        <translation>Log QSO: questo QSO e&apos; gia&apos; in registrazione</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 is empty.</source>
+        <translation>Tx%1 è vuota.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 «%2» comes from your macros and is out of format: it is sent as free text and Auto Seq does not recognize it.</source>
+        <translation>Tx%1 «%2» viene dalle tue macro ed è fuori formato: si trasmette come testo libero e Auto Seq non lo riconosce.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 «%2» comes from your macros and is out of format: as free text only «%3» is sent and Auto Seq does not recognize it.</source>
+        <translation>Tx%1 «%2» viene dalle tue macro ed è fuori formato: come testo libero si trasmette solo «%3» e Auto Seq non lo riconosce.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 «%2» comes from your macros and is not the kind of message this line needs: Auto Seq does not recognize it here.</source>
+        <translation>Tx%1 «%2» viene dalle tue macro e non è il tipo di messaggio che serve a questa riga: qui Auto Seq non lo riconosce.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Message out of format</source>
+        <translation>Messaggio fuori formato</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Settings › Macro shows how to fix the macro.</source>
+        <translation>In Impostazioni › Macro si vede come correggere la macro.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 from your macros is out of format: the standard message «%2» was sent (press Enable Tx to confirm yours)</source>
+        <translation>Tx%1 delle tue macro è fuori formato: è partito il messaggio di serie «%2» (premi Abilita TX per confermare il tuo)</translation>
     </message>
 </context>
 <context>
@@ -24425,7 +24483,7 @@ Esempio: radio a 144 MHz per mostrare 10368 MHz → offset −10224 MHz.</transl
     </message>
     <message>
         <source>Controls</source>
-        <translation type="vanished">Controlli</translation>
+        <translation>Comandi</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="525"/>
@@ -24716,6 +24774,14 @@ Esempio: radio a 144 MHz per mostrare 10368 MHz → offset −10224 MHz.</transl
         <location filename="../widgets/widegraph.cpp" line="212"/>
         <source>Zero</source>
         <translation>Zero</translation>
+    </message>
+    <message>
+        <source>Scale</source>
+        <translation>Scala</translation>
+    </message>
+    <message>
+        <source>Scale spectrum by median value.</source>
+        <translation>Scala lo spettro sul valore mediano.</translation>
     </message>
 </context>
 <context>
@@ -28133,6 +28199,11 @@ per valutare la propagazione e le prestazioni del sistema.</translation>
         <location filename="../Configuration.ui" line="3448"/>
         <source>History sources...</source>
         <translation>Fonti dello storico…</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.ui" line="1"/>
+        <source>Free text phrases (as today, menu of the Tx lines)</source>
+        <translation>Frasi libere (come oggi, menu delle righe Tx)</translation>
     </message>
 </context>
 <context>
@@ -35085,6 +35156,298 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
     <message>
         <source>FlexRadio: DAX sound cards not found. Start SmartSDR and DAX, then press Refresh.</source>
         <translation>FlexRadio: schede audio DAX non trovate. Avvia SmartSDR e DAX, poi premi «Ricaricare».</translation>
+    </message>
+</context>
+<context>
+    <name>NbmTxMacrosPanel</name>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Distance unit</source>
+        <translation>Unità di distanza</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Kilometres</source>
+        <translation>Chilometri</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Miles</source>
+        <translation>Miglia</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>(the same box as General)</source>
+        <translation>(la stessa casella di Generale)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros by region</source>
+        <translation>Macro per regione</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Region %1</source>
+        <translation>Regione %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros option for JTMS, FSK441, ISCAT, JT6M</source>
+        <translation>Opzione per JTMS, FSK441, ISCAT, JT6M</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Report</source>
+        <translation>Rapporto</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Grid</source>
+        <translation>Locatore</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>RSQ and serial number</source>
+        <translation>RSQ e numero progressivo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>TX RSQ</source>
+        <translation>RSQ TX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>RSQ sent with «RSQ and serial number» (%R), as MSHV: R 1-5, S and Q 1-9</source>
+        <translation>RSQ inviato con «RSQ e numero progressivo» (%R), come MSHV: R 1-5, S e Q 1-9</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Number</source>
+        <translation>Numero</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Serial number (%N); it goes up by one at every QSO logged with «RSQ and serial number»</source>
+        <translation>Numero progressivo (%N); sale di uno a ogni QSO registrato con «RSQ e numero progressivo»</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros option for MSK144, FT8, FT4, Q65, JT65</source>
+        <translation>Opzione per MSK144, FT8, FT4, Q65, JT65</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Activity type</source>
+        <translation>Tipo di attività</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Standard</source>
+        <translation>Standard</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>NA VHF Contest</source>
+        <translation>NA VHF Contest</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>EU VHF Contest</source>
+        <translation>EU VHF Contest</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>ARRL Field Day</source>
+        <translation>ARRL Field Day</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>ARRL RTTY Roundup</source>
+        <translation>ARRL RTTY Roundup</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>WW Digi Contest</source>
+        <translation>WW Digi Contest</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>ARRL Digi Contest</source>
+        <translation>ARRL Digi Contest</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Q65 Pileup</source>
+        <translation>Q65 Pileup</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Field Day exchange</source>
+        <translation>Scambio Field Day</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Roundup exchange</source>
+        <translation>Scambio Roundup</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>The same choice as Advanced › Special operating activity (one setting, two places). Fox and Hound stay with the program.</source>
+        <translation>La stessa scelta di Avanzate › Attività speciale (un&apos;impostazione sola, due posti). Fox e Hound restano al programma.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Placeholders</source>
+        <translation>Segnaposto</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>My call = %M   His call = %T   Report (RST or RSQ) = %R   4 characters locator = %G4
+6 characters locator = %G6   Listening frequency (QRG) = %QRG   Serial number = %N
+My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separating numeral + his suffix = %SH</source>
+        <translation>Mio nominativo = %M   Suo nominativo = %T   Rapporto (RST o RSQ) = %R   Locatore 4 caratteri = %G4
+Locatore 6 caratteri = %G6   Frequenza di ascolto (QRG) = %QRG   Numero progressivo = %N
+Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo suffisso = %SH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Generate the messages</source>
+        <translation>Genera i messaggi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Shows again the messages of the macros with K1ABC as the other station</source>
+        <translation>Mostra di nuovo i messaggi delle macro con K1ABC come corrispondente</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros for JTMS, FSK441, ISCAT, JT6M</source>
+        <translation>Macro per JTMS, FSK441, ISCAT, JT6M</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Set default macros</source>
+        <translation>Macro di serie</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros for MSK144, FT8, FT4, Q65, JT65</source>
+        <translation>Macro per MSK144, FT8, FT4, Q65, JT65</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>With Fox or Hound the messages are composed by the program.</source>
+        <translation>Con Fox o Hound i messaggi li compone il programma.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>The line stays empty.</source>
+        <translation>La riga resta vuota.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Some characters are not sent in FSK441, JT6M, JTMS or ISCAT.</source>
+        <translation>Alcuni caratteri non si trasmettono in FSK441, JT6M, JTMS o ISCAT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Tx%1 is empty: the line stays empty.</source>
+        <translation>Tx%1 è vuota: la riga resta vuota.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Tx%1 is out of format in FT8: it becomes free text and Auto Seq does not recognize it.</source>
+        <translation>Tx%1 fuori formato in FT8: diventa testo libero e Auto Seq non lo riconosce.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Tx%1 is out of format in FT8: it becomes free text of 13 characters («%2») and Auto Seq does not recognize it.</source>
+        <translation>Tx%1 fuori formato in FT8: diventa testo libero di 13 caratteri («%2») e Auto Seq non lo riconosce.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Tx%1 is a standard message but not of the kind this line needs (Tx2 a report, Tx3 R + report, Tx4 RRR or RR73, Tx5 73, Tx6 and Tx7 CQ): Auto Seq does not recognize it here.</source>
+        <translation>Tx%1 è un messaggio standard ma non del tipo che serve a questa riga (Tx2 un rapporto, Tx3 R + rapporto, Tx4 RRR o RR73, Tx5 73, Tx6 e Tx7 CQ): qui Auto Seq non lo riconosce.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>You can save it, but in the main window the Tx line stays outlined in red and a warning appears before transmitting it.</source>
+        <translation>Si può salvare, ma nella finestra principale la riga Tx resta bordata di rosso e prima di trasmetterla compare l&apos;avviso.</translation>
+    </message>
+</context>
+<context>
+    <name>MainWindow</name>
+    <message>
+        <source>DXpedition (Fox/Hound)</source>
+        <translation>DXpedition (Fox/Hound)</translation>
+    </message>
+    <message>
+        <source>Off (normal FT8)</source>
+        <translation>Spento (FT8 normale)</translation>
+    </message>
+    <message>
+        <source>Normal FT8: no Fox and no Hound</source>
+        <translation>FT8 normale: niente Fox e niente Hound</translation>
+    </message>
+    <message>
+        <source>I call a DXpedition that uses Fox mode</source>
+        <translation>Chiamo una DXpedition che usa il modo Fox</translation>
+    </message>
+    <message>
+        <source>I call a DXpedition that uses the SuperFox waveform</source>
+        <translation>Chiamo una DXpedition che usa la forma d&apos;onda SuperFox</translation>
+    </message>
+    <message>
+        <source>I am the DXpedition: I answer several Hounds at once</source>
+        <translation>Sono la DXpedition: rispondo a più Hound insieme</translation>
+    </message>
+    <message>
+        <source>I am the DXpedition and transmit the SuperFox waveform</source>
+        <translation>Sono la DXpedition e trasmetto la forma d&apos;onda SuperFox</translation>
+    </message>
+    <message>
+        <source>Only in FT8 (switches to FT8). Turns Enable Tx off.</source>
+        <translation>Solo in FT8 (passa in FT8). Spegne Abilita TX.</translation>
+    </message>
+    <message>
+        <source>Fox and Hound: what is on now; click to choose</source>
+        <translation>Fox e Hound: che cosa è acceso ora; clic per scegliere</translation>
+    </message>
+    <message>
+        <source>Fox and Hound cannot be changed while transmitting. Stop the transmission first.</source>
+        <translation>Fox e Hound non si cambiano durante la trasmissione. Ferma prima la TX.</translation>
+    </message>
+    <message>
+        <source>Enable Tx is on or a QSO is in progress.</source>
+        <translation>Abilita TX è acceso o c’è un QSO in corso.</translation>
+    </message>
+    <message>
+        <source>A QSO with %1 is in progress.</source>
+        <translation>È in corso un QSO con %1.</translation>
+    </message>
+    <message>
+        <source>Fox is the DXpedition station: you answer several Hounds at once, away from the normal FT8 frequency. Use it only if you are the DXpedition.</source>
+        <translation>Fox è la stazione DXpedition: rispondi a più Hound insieme, fuori dalla normale frequenza FT8. Usalo solo se la DXpedition sei tu.</translation>
+    </message>
+    <message>
+        <source>SuperFox is the DXpedition station with the SuperFox waveform: Hounds must use SuperHound. Use it only if you are the DXpedition, away from the normal FT8 frequency.</source>
+        <translation>SuperFox è la stazione DXpedition con la forma d&apos;onda SuperFox: gli Hound devono usare SuperHound. Usalo solo se la DXpedition sei tu, fuori dalla normale frequenza FT8.</translation>
+    </message>
+    <message>
+        <source>No verification key (OTP) is set in the settings: Hounds cannot verify your signal.</source>
+        <translation>Nelle impostazioni non c&apos;è la chiave di verifica (OTP): gli Hound non possono verificare il tuo segnale.</translation>
+    </message>
+    <message>
+        <source>Enable Tx will be turned off. Continue?</source>
+        <translation>Abilita TX verrà spento. Continuare?</translation>
+    </message>
+    <message>
+        <source>Fox and Hound off. Enable Tx is off.</source>
+        <translation>Fox e Hound spenti. Abilita TX è spento.</translation>
+    </message>
+    <message>
+        <source>%1 on. Enable Tx is off.</source>
+        <translation>%1 acceso. Abilita TX è spento.</translation>
     </message>
 </context>
 </TS>

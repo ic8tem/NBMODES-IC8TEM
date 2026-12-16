@@ -4,6 +4,7 @@
 #include "widgets/NbmExtrasPage.hpp"      // voci 230-237 (idee da Decodium 4): scheda «Varie»
 #include "widgets/NbmSettingsSearch.hpp"  // voce 233: «Cerca nelle impostazioni»
 #include "widgets/NbmQo100Page.hpp"   // IC8TEM-Claude (9/12, QO-100)
+#include "widgets/NbmTxMacrosPanel.hpp"   // IC8TEM-Claude (16/12, voce 427): macro Tx1-Tx7 come MSHV
 #include "widgets/NbmExperimentalModes.hpp"   // IC8TEM-Claude (11/12, voce 270): Q65 e JT65 bloccati
 #include <QDateEdit>
 #include <QBoxLayout>
@@ -1127,6 +1128,8 @@ private:
   Type2MsgGen type_2_msg_gen_;
 
   QStringListModel macros_;
+  NbmTxMacrosPanel * nbm_tx_macros_panel_ {nullptr};   // voce 427
+  int nbm_current_activity () const;
   RearrangableMacrosModel next_macros_;
   QAction * macro_delete_action_;
 
@@ -1532,6 +1535,7 @@ void Configuration::set_ui_language_preference (QString const& language)
 
 void Configuration::select_tab (int index) {m_->ui_->configuration_tabs->setCurrentIndex (index);}
 void Configuration::select_frequencies_tab () {m_->ui_->configuration_tabs->setCurrentWidget (m_->ui_->frequencies_tab);}
+void Configuration::select_macros_tab () {m_->ui_->configuration_tabs->setCurrentWidget (m_->ui_->tx_macros_tab);}   // voce 427
 int Configuration::exec () {return m_->exec ();}
 bool Configuration::is_active () const {return m_->isVisible ();}
 
@@ -3877,6 +3881,55 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
   ui_->macros_list_view->insertAction (nullptr, macro_delete_action_);
   connect (macro_delete_action_, &QAction::triggered, this, &Configuration::impl::delete_macro);
 
+  // IC8TEM-Claude (16/12, voce 427, bozzetto approvato alla lettera il 15/12): sopra le frasi libere le macro Tx1-Tx7
+  // come la scheda Macros di MSHV. Regione, km/miglia, attivita' e scambi sono quelli di Generale e Avanzate: qui si
+  // tengono in passo nei due sensi
+  {
+    auto * hostLayout = new QVBoxLayout {ui_->nbm_tx_macros_host};
+    hostLayout->setContentsMargins (0, 0, 0, 0);
+    nbm_tx_macros_panel_ = new NbmTxMacrosPanel {ui_->nbm_tx_macros_host};
+    hostLayout->addWidget (nbm_tx_macros_panel_);
+    // come nel bozzetto approvato: le frasi libere sotto le macro, nello stesso scorrimento (a 820 punti d'altezza
+    // la scheda divisa in due lasciava vedere solo Tx1)
+    ui_->tx_macros_vlayout->removeWidget (ui_->free_macros_group_box);
+    hostLayout->addWidget (ui_->free_macros_group_box);
+    ui_->macros_list_view->setMinimumHeight (110);
+    auto * panel = nbm_tx_macros_panel_;
+    connect (panel, &NbmTxMacrosPanel::regionChosen, this, [this] (int r) {
+        int const i = ui_->region_combo_box->findData (QVariant::fromValue (static_cast<IARURegions::Region> (IARURegions::R1 + r)), Qt::EditRole);
+        if (i >= 0) ui_->region_combo_box->setCurrentIndex (i);
+      });
+    connect (ui_->region_combo_box, QOverload<int>::of (&QComboBox::currentIndexChanged), this, [this, panel] {
+        auto const r = ui_->region_combo_box->currentData (Qt::EditRole).value<IARURegions::Region> ();
+        panel->setRegion (r == IARURegions::ALL ? -1 : int (r) - int (IARURegions::R1));
+      });
+    connect (panel, &NbmTxMacrosPanel::activityChosen, this, [this] (int a) {
+        if (a == 0)
+          {
+            ui_->cbSpecialOpActivity->setChecked (false);
+            return;
+          }
+        ui_->cbSpecialOpActivity->setChecked (true);
+        if (auto * b = ui_->special_op_activity_button_group->button (a)) b->setChecked (true);
+      });
+    connect (ui_->cbSpecialOpActivity, &QAbstractButton::toggled, this, [this, panel] {panel->setActivity (nbm_current_activity ());});
+    connect (ui_->special_op_activity_button_group, &QButtonGroup::idToggled, this, [this, panel] (int, bool on) {
+        if (on) panel->setActivity (nbm_current_activity ());
+      });
+    connect (panel, &NbmTxMacrosPanel::exchangesEdited, this, [this] (QString const& fd, QString const& ru) {
+        ui_->Field_Day_Exchange->setText (fd);
+        ui_->RTTY_Exchange->setText (ru);
+      });
+    auto exchanges = [this, panel] {panel->setExchanges (ui_->Field_Day_Exchange->text (), ui_->RTTY_Exchange->text ());};
+    connect (ui_->Field_Day_Exchange, &QLineEdit::textEdited, this, exchanges);
+    connect (ui_->RTTY_Exchange, &QLineEdit::textEdited, this, exchanges);
+    connect (panel, &NbmTxMacrosPanel::milesChosen, ui_->miles_check_box, &QCheckBox::setChecked);
+    connect (ui_->miles_check_box, &QCheckBox::toggled, panel, &NbmTxMacrosPanel::setMiles);
+    auto station = [this, panel] {panel->setMyStation (ui_->callsign_line_edit->text (), ui_->grid_line_edit->text ());};
+    connect (ui_->callsign_line_edit, &QLineEdit::textChanged, this, station);
+    connect (ui_->grid_line_edit, &QLineEdit::textChanged, this, station);
+  }
+
   // setup IARU region combo box model
   ui_->region_combo_box->setModel (&regions_);
 
@@ -6088,6 +6141,16 @@ int Configuration::impl::exec ()
   // macros can be modified in the main window
   next_macros_.setStringList (macros_.stringList ());
 
+  // voce 427: le macro Tx1-Tx7 si rileggono a ogni apertura (il numero progressivo sale coi QSO registrati)
+  if (nbm_tx_macros_panel_)
+    {
+      auto const r = ui_->region_combo_box->currentData (Qt::EditRole).value<IARURegions::Region> ();
+      nbm_tx_macros_panel_->load (settings_, r == IARURegions::ALL ? -1 : int (r) - int (IARURegions::R1),
+                                  nbm_current_activity (), ui_->Field_Day_Exchange->text (),
+                                  ui_->RTTY_Exchange->text (), ui_->miles_check_box->isChecked ());
+      nbm_tx_macros_panel_->setMyStation (ui_->callsign_line_edit->text (), ui_->grid_line_edit->text ());
+    }
+
   have_rig_ = rig_active_;	// record that we started with a rig open
   saved_rig_params_ = rig_params_; // used to detect changes that
                                    // require the Transceiver to be
@@ -6520,6 +6583,12 @@ TransceiverFactory::ParameterPack Configuration::impl::gather_rig_data ()
   result.audio_source = static_cast<TransceiverFactory::TXAudioSource> (ui_->TX_audio_source_button_group->checkedId ());
   result.split_mode = static_cast<TransceiverFactory::SplitMode> (ui_->split_mode_button_group->checkedId ());
   return result;
+}
+
+// IC8TEM-Claude (16/12, voce 427): l'attivita' scelta ora nella finestra (0 = nessuna, come SpecialOperatingActivity)
+int Configuration::impl::nbm_current_activity () const
+{
+  return ui_->cbSpecialOpActivity->isChecked () ? qMax (0, ui_->special_op_activity_button_group->checkedId ()) : 0;
 }
 
 void Configuration::impl::accept ()
@@ -7021,6 +7090,7 @@ void Configuration::impl::accept ()
   next_supplemental_history_files_ = history_files;
   supplemental_history_folders_ = history_folders;
   next_supplemental_history_folders_ = history_folders;
+  if (nbm_tx_macros_panel_) nbm_tx_macros_panel_->save (settings_);   // voce 427
   write_settings ();		// make visible to all
   flex_dax_applied_ = false;   // voce 280
   if (history_changed) Q_EMIT self_->supplemental_history_sources_changed ();

@@ -444,6 +444,7 @@ add_executable (test_configuration_dialog_layout
   test_configuration_dialog_layout.cpp
   ${test_configuration_dialog_layout_UIS}
 )
+target_compile_definitions (test_configuration_dialog_layout PRIVATE NBM_FONTS_DIR="${CMAKE_SOURCE_DIR}/fonts")
 target_include_directories (test_configuration_dialog_layout PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
 target_link_libraries (test_configuration_dialog_layout wsjt_qt Qt5::Test Qt5::Widgets)
 add_test (NAME test_configuration_dialog_layout COMMAND test_configuration_dialog_layout)
@@ -832,6 +833,12 @@ target_include_directories (test_nbm_fsk441_seq PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_fsk441_seq Qt5::Test)
 add_test (NAME test_nbm_fsk441_seq COMMAND test_nbm_fsk441_seq)
 set_tests_properties (test_nbm_fsk441_seq PROPERTIES TIMEOUT 30)
+# IC8TEM-Claude (16/12, voce 427): macro Tx1-Tx7 come MSHV, macro di serie = messaggi di oggi
+add_executable (test_nbm_tx_macros test_nbm_tx_macros.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmTxMacros.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmFsk441Seq.cpp)
+target_include_directories (test_nbm_tx_macros PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_tx_macros Qt5::Test)
+add_test (NAME test_nbm_tx_macros COMMAND test_nbm_tx_macros)
+set_tests_properties (test_nbm_tx_macros PROPERTIES TIMEOUT 30)
 # IC8TEM-Claude (9/12, voce 90): aggancio di un nominativo col tasto destro su Abilita TX (armare, scatto prima dei
 # filtri, cicli del watchdog, ritorno all'attesa, disarmo al log)
 add_executable (test_nbm_call_arm test_nbm_call_arm.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmCallArm.cpp)
@@ -1029,6 +1036,14 @@ target_include_directories (test_nbm_locator_vote PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_locator_vote Qt5::Test)
 add_test (NAME test_nbm_locator_vote COMMAND test_nbm_locator_vote)
 set_tests_properties (test_nbm_locator_vote PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (16/12, voce 419): «Ricerca» oltre il milione di righe di CALL3.TXT (indice, lettura completa, file cambiato)
+add_executable (test_nbm_call3_lookup test_nbm_call3_lookup.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmG7.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmNetLearn.cpp ${CMAKE_SOURCE_DIR}/Logger.cpp)
+target_include_directories (test_nbm_call3_lookup PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/widgets)
+target_link_libraries (test_nbm_call3_lookup wsjt_qt wsjt_cxx Qt5::Test Qt5::Network Qt5::Concurrent Boost::log_setup)
+add_test (NAME test_nbm_call3_lookup COMMAND test_nbm_call3_lookup)
+set_tests_properties (test_nbm_call3_lookup PROPERTIES TIMEOUT 120)
 
 # IC8TEM-Claude (8/12, bozzetto KST approvato): righe vere di ON4KST (messaggi col nome, diretti, utenti, inviti)
 add_executable (test_nbm_kst_parse test_nbm_kst_parse.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmKstChat.cpp ${CMAKE_SOURCE_DIR}/Logger.cpp)
@@ -1508,3 +1523,32 @@ target_include_directories (test_nbm_subprofiles PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_subprofiles Qt5::Test)
 add_test (NAME test_nbm_subprofiles COMMAND test_nbm_subprofiles)
 set_tests_properties (test_nbm_subprofiles PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (16/12, voci 405 e 420): nbm::shown con la scheda dei comandi nascosta dalla vista
+add_executable (test_nbm_shown test_nbm_shown.cpp)
+target_include_directories (test_nbm_shown PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_shown Qt5::Widgets Qt5::Test)
+add_test (NAME test_nbm_shown COMMAND test_nbm_shown)
+set_tests_properties (test_nbm_shown PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+# IC8TEM-Claude (16/12, voce 405): Vol TX abbassato dall'ALC (letture solo 0/100 %, tre di fila, al massimo 6 dB)
+add_executable (test_nbm_alc_guard test_nbm_alc_guard.cpp)
+target_include_directories (test_nbm_alc_guard PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_alc_guard Qt5::Core Qt5::Test)
+add_test (NAME test_nbm_alc_guard COMMAND test_nbm_alc_guard)
+set_tests_properties (test_nbm_alc_guard PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (16/12, voce 400): un solo menu ☰ in tutte le viste (widgets/NbmMainMenu.hpp): ordine, nessuna voce
+# persa o doppia, scorciatoie dei sottomenu
+add_executable (test_nbm_main_menu test_nbm_main_menu.cpp)
+target_include_directories (test_nbm_main_menu PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_main_menu Qt5::Widgets Qt5::Test)
+add_test (NAME test_nbm_main_menu COMMAND test_nbm_main_menu)
+set_tests_properties (test_nbm_main_menu PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+# IC8TEM-Claude (16/12, voce 402): una sola scelta Fox/Hound (widgets/NbmDxped.hpp): menu, pulsanti, avvisi
+add_executable (test_nbm_dxped test_nbm_dxped.cpp)
+target_include_directories (test_nbm_dxped PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_dxped Qt5::Widgets Qt5::Test)
+add_test (NAME test_nbm_dxped COMMAND test_nbm_dxped)
+set_tests_properties (test_nbm_dxped PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")

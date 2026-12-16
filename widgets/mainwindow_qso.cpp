@@ -13,6 +13,9 @@
 #include <cmath>
 #include <algorithm>
 #include <QScopedValueRollback>
+#include <QGuiApplication>
+#include <QScreen>
+#include <QWindow>
 #include "widgets/NbmWaitPounce.hpp"   // IC8TEM-Claude (10/12, voce 101): nbm::wp::selfShown
 #include "widgets/NbmPingDisplay.hpp"   // IC8TEM-Claude (10/12, voce 146): modo del display MS nel log
 
@@ -269,14 +272,31 @@ void MainWindow::scheduleLogQso (bool automatic, bool noDialog)
       return;
     }
   if (!automatic && m_openLogQso && m_openLogQso->context == context) {
-    m_logDlg->showNormal ();
-    m_logDlg->raise ();
-    m_logDlg->activateWindow ();
+    nbmShowLogDlgHere ();
     return;
   }
-  if (context->logState == QsoCompletion::LogState::Pending) return;
+  // IC8TEM-Claude (16/12, voce 405, IK3BNO: «se clicco su log qso non parte», PC con 4 schermi): la richiesta che
+  // aspetta un'altra finestra Log QSO ancora aperta (magari dietro o su un altro schermo) non diceva niente. Ora la
+  // finestra aperta viene davanti, sullo schermo di NBMODES, e lo si dice nella barra e nel registro verboso
+  auto const waitingFor = [this] {
+      if (!m_openLogQso) return;
+      LOG_INFO ("LOG QSO " << m_hisCall.toStdString () << ": in attesa, prima va confermata o annullata la finestra Log QSO di "
+                << m_openLogQso->data.call.toStdString ());
+      showStatusMessage (tr ("Log QSO: first confirm or cancel the open Log QSO window of %1").arg (m_openLogQso->data.call));
+      if (m_logDlg->isVisible ()) nbmShowLogDlgHere ();
+    };
+  if (context->logState == QsoCompletion::LogState::Pending) {
+    if (!automatic) {
+      LOG_INFO ("LOG QSO " << m_hisCall.toStdString () << ": registrazione gia' in corso per questo QSO");
+      if (m_openLogQso) waitingFor (); else showStatusMessage (tr ("Log QSO: this QSO is already being logged"));
+    }
+    return;
+  }
   if (std::any_of (m_pendingLogQsos.begin (), m_pendingLogQsos.end (),
-      [&context] (QsoLogRequest const& request) {return request.context == context;})) return;
+      [&context] (QsoLogRequest const& request) {return request.context == context;})) {
+    if (!automatic) waitingFor ();
+    return;
+  }
   if (m_hisCall.isEmpty ()) {
     MessageBox::warning_message (this, tr ("Warning:  DX Call field is empty."));
     if ((m_specOp == SpecOp::NA_VHF || m_specOp == SpecOp::WW_DIGI) && m_config.autoLog ()) return;
@@ -305,7 +325,28 @@ void MainWindow::scheduleLogQso (bool automatic, bool noDialog)
   request.context = context;
   request.automatic = automatic;
   m_pendingLogQsos.push_back (std::move (request));
+  if (!automatic) {
+    LOG_INFO ("LOG QSO " << m_hisCall.toStdString () << ": pulsante Log QSO");
+    if (m_openLogQso) waitingFor ();
+  }
   logQSOTimer.start (0);
+}
+
+void MainWindow::nbmShowLogDlgHere ()
+{
+  if (!m_logDlg) return;
+  m_logDlg->showNormal ();
+  // la finestra Log QSO non ha genitore e riapre dove stava: se non e' sullo schermo di NBMODES la si porta al centro
+  auto * const here = window ()->windowHandle () ? window ()->windowHandle ()->screen () : nullptr;
+  auto * const there = QGuiApplication::screenAt (m_logDlg->frameGeometry ().center ());
+  if (here && there != here) {
+    auto g = m_logDlg->frameGeometry ();
+    g.moveCenter (geometry ().center ());
+    m_logDlg->move (g.topLeft ());
+    LOG_INFO ("Finestra Log QSO riportata sullo schermo di NBMODES");
+  }
+  m_logDlg->raise ();
+  m_logDlg->activateWindow ();
 }
 
 bool MainWindow::ownsQsoContact (QsoLogRequest const& request) const
@@ -375,6 +416,9 @@ void MainWindow::showNextLogQso ()
       if (!g.isEmpty ()) m_openLogQso->data.grid = g;
     }
   m_logDlg->initLogQSO (m_openLogQso->data);
+  // voce 405: riportata sullo schermo di NBMODES solo se e' finita fuori da tutti gli schermi (chi la tiene su un altro
+  // monitor apposta se la lascia li'); col pulsante Log QSO invece viene sempre qui (nbmShowLogDlgHere)
+  if (m_logDlg->isVisible () && !QGuiApplication::screenAt (m_logDlg->frameGeometry ().center ())) nbmShowLogDlgHere ();
   if (context == m_qsoCompletion && pounce
       && (!m_pounceSelectionTimer.isActive () || m_pounceSelectionTimer.remainingTime () > 2000))
     m_pounceSelectionTimer.start (2000);

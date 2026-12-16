@@ -41,6 +41,15 @@ namespace nbm
     // cambiate (nominativo, locatore come lo leggerebbe load) e nei segnaposto toccati (locatore -> nuovo conteggio),
     // invece di rileggere tutto CALL3.TXT ogni 10 minuti: il risultato e' lo stesso indice che darebbe load
     void patch (std::vector<std::pair<QString, QString>> const& changes, QHash<QString, int> const& gridCounts);
+    // IC8TEM-Claude (16/12, voce 419, IC8TEM: «la ricerca quadrati in msk144 con vista mshv non funziona», «ancora qua
+    // non va»): lo stesso risultato di load + lookup leggendo CALL3.TXT riga per riga fino in fondo, senza tenerlo in
+    // memoria (prima voce valida vince, maiuscole e minuscole uguali, commenti e ZZZZ saltati). Serve a «Ricerca»
+    // finche' l'indice non e' pronto o non corrisponde piu' al file; 0 = assente o file illeggibile, altrimenti 4 o 6
+    static int scan (QString const& path, QString const& call, QString * grid = nullptr);
+    // dimensione e ora di modifica (ms) del file, -1 se non c'e': l'indice ricorda quelle del file da cui e' fatto
+    static void fileStamp (QString const& path, qint64 * size, qint64 * mtimeMs);
+    qint64 stampSize {-1};
+    qint64 stampMs {-1};
   private:
     std::vector<Entry> entries_;
     QSet<QString> placeholders_;
@@ -106,6 +115,11 @@ namespace nbm
     static QString pick (QString const& json_value_or_text);
     // 1/12: locatore noto (scritti o in attesa, poi l'indice di CALL3.TXT); vuoto se non c'e'
     QString known (QString const& call) const;
+    // IC8TEM-Claude (16/12, voce 419): locatore che CALL3.TXT ha per 'call' (4 o 6 caratteri, vuoto se assente), preso
+    // dall'indice in memoria, senza limite di righe. false se l'indice non e' ancora pronto o se il file e' cambiato
+    // dopo il caricamento (tasto «Aggiungi», scaricamento dalle Impostazioni, modifica a mano): allora l'indice si
+    // rilegge in sottofondo e chi chiama legge il file con Call3Index::scan
+    bool call3Grid (QString const& call, QString * grid);
     // 1/12: impara dai locatori decodificati in aria. Nominativo assente: entra. Locatore diverso da CALL3.TXT
     // (stazione spostata o portatile): entra solo se sentito in almeno 3 periodi diversi, in 2 minuti diversi,
     // mai con una decodifica incerta; le voci a mano e del cluster non si toccano. Ogni caso nel registro.

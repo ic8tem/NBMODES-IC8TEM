@@ -6,6 +6,7 @@
 #include "NbmTxLogIndex.hpp"   // IC8TEM-Claude (11/12, voce 180 = T1 #21)
 #include "NbmTwoNonStd.hpp"   // IC8TEM-Claude (12/12, voce 261)
 #include "NbmHostDialogs.hpp"
+#include "NbmLogWindow.hpp"   // voce 405: refreshIfIdle dopo ogni QSO
 #include "NbmCallLists.hpp"
 #include "NbmLazyAlloc.hpp"
 #include "NbmCall3.hpp"
@@ -186,6 +187,7 @@
 #include "models/FoxLog.hpp"
 #include "models/CabrilloLog.hpp"
 #include "FoxLogWindow.hpp"
+#include "NbmDxped.hpp"   // IC8TEM-Claude (16/12, voce 402)
 #include "CabrilloLogWindow.hpp"
 #include "ExportCabrillo.h"
 #include "EmeCabrilloDialog.hpp"
@@ -2657,6 +2659,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
     nbmCallInfoSetup ();   // IC8TEM-Claude (9/12, voce 66): Vista › Info nominativo
     nbmSbitxSetup ();   // IC8TEM-Claude (10/12, voci 181-185): idee dal firmware sBITX di VU3EXH (dopo il riordino dei menu)
     nbmMshvSetSetup ();   // IC8TEM-Claude (11/12, voci 220-234): impostazioni prese da MSHV (dopo il riordino dei menu)
+    nbmBuildMainMenu ();   // IC8TEM-Claude (16/12, voce 400): per ultimo, i menu della barra dentro «☰»
 
     m_nbmDaily = new QTimer {this};
     connect (m_nbmDaily, &QTimer::timeout, this, &MainWindow::nbmDailyUpdates);
@@ -5042,7 +5045,11 @@ void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settin
     }
 
     update_watchdog_label ();
-    if(!m_splitMode) ui->cbCQTx->setChecked(false);
+    if(!m_splitMode && ui->cbCQTx->isChecked ()) {
+      // IC8TEM-Claude (16/12, voce 420): senza split la casella si spegne da sola: lo si dice nel registro verboso
+      LOG_INFO ("CQ su altra frequenza spento: Split operation e' «Nessuno» (Impostazioni › Radio)");
+      ui->cbCQTx->setChecked(false);
+    }
     if(!m_config.enable_VHF_features()) {
       ui->actionInclude_averaging->setVisible(false);
       ui->actionInclude_correlation->setVisible (false);
@@ -5836,6 +5843,7 @@ void MainWindow::statusChanged()
     ui->actionVHF_UHF_Buttons->setVisible(false);
   }
   check_button_color();
+  nbmDxpedSync ();   // IC8TEM-Claude (16/12, voce 402): menu e pulsante in alto dicono che cosa e' acceso
 }
 
 bool MainWindow::eventFilter (QObject * object, QEvent * event)
@@ -10157,7 +10165,7 @@ void MainWindow::guiUpdate()
       if(m_ntx == 4) txText=ui->tx4->text();
       if(m_ntx == 5) txText=ui->tx5->currentText();
       if(m_ntx == 6) txText=ui->tx6->text();
-      ba=expandTxMacros(txText).toLocal8Bit();
+      ba=expandTxMacros(nbmTxMacroGuard (m_ntx, txText)).toLocal8Bit();   // voce 427: fuori formato non confermato
     }
 
     ba2msg(ba,message);
@@ -12701,6 +12709,7 @@ void MainWindow::genCQMsg ()
   } else {
     ui->tx6->clear ();
   }
+  nbmApplyCqMacros ();   // IC8TEM-Claude (16/12, voce 427): la macro del CQ dell'operatore
 }
 
 void MainWindow::abortQSO()
@@ -12798,6 +12807,9 @@ void MainWindow::genStdMsgs(QString rpt, bool unconditional)
     m_gen_message_is_cq = false;
     return;
   }
+  // IC8TEM-Claude (16/12, voce 427): uscendo (anche dal ritorno dei modi a 77 bit) le macro Tx1-Tx5 dell'operatore,
+  // solo dove il programma ha messo il messaggio della macro di serie (mainwindow_txmacros.cpp)
+  struct NbmMacrosAtEnd {MainWindow * w; QString const& r; ~NbmMacrosAtEnd () {w->nbmApplyTxMacros (r);}} const nbmMacrosAtEnd {this, rpt};
   m_hisCall0 = hisCall;
   auto const& my_callsign = m_config.my_callsign ();
   auto is_compound = my_callsign != m_baseCall;
@@ -13077,39 +13089,28 @@ void MainWindow::lookup()
   QString hisCall {ui->dxCallEntry->text()};
   QString hisgrid0 {ui->dxGridEntry->text()};
   if (!hisCall.size ()) return;
-  QFile f {m_config.writeable_data_dir ().absoluteFilePath ("CALL3.TXT")};
-  if (f.open (QIODevice::ReadOnly | QIODevice::Text))
-    {
-      char c[132];
-      qint64 n=0;
-      for(int i=0; i<999999; i++) {
-        n=f.readLine(c,sizeof(c));
-        if(n <= 0) {
-          if(!hisgrid0.contains(MainWindow::grid_regexp)) {
-            ui->dxGridEntry->clear();
-          }
-          break;
-        }
-        QString t=QString(c);
-        int i1=t.indexOf(",");
-        if(t.left(i1)==hisCall) {
-          QString hisgrid=t.mid(i1+1,6);
-          i1=hisgrid.indexOf(",");
-          if(i1>0) {
-            hisgrid=hisgrid.mid(0,4);
-          } else {
-            hisgrid=hisgrid.mid(0,6).toUpper();
-          }
-          if (hisgrid != hisgrid0
-              && (hisgrid0.isEmpty()
-                  || (hisgrid0.size() == 4 && hisgrid.left(4) == hisgrid0))) {
-            ui->dxGridEntry->setText(hisgrid);
-          }
-          break;
-        }
-      }
-      f.close();
+  // IC8TEM-Claude (16/12, voce 419, IC8TEM: «la ricerca quadrati in msk144 con vista mshv non funziona», «ancora qua non
+  // va»): la lettura di WSJT-X si fermava a 999.999 righe; il CALL3.TXT di IC8TEM ne ha 1.270.993 in ordine alfabetico e
+  // i nominativi dopo OM6KDD (ON, PA, S5, SP, UR, VE, W, YO, YU...) non si trovavano mai, in ogni vista e modo. Ora il
+  // locatore viene dall'indice di CALL3.TXT che il programma ha gia' in memoria (nessuna lettura del file a ogni clic,
+  // nessuna memoria in piu'); se l'indice non e' ancora pronto o il file e' appena cambiato, si legge il file fino in
+  // fondo. Stesse regole di prima: senza file non si tocca niente; nominativo assente = si cancella solo un locatore non
+  // valido; uno di 4 caratteri si completa solo con lo stesso quadrato
+  auto const path = m_config.writeable_data_dir ().absoluteFilePath ("CALL3.TXT");
+  if (!QFile::exists (path)) return;
+  QString hisgrid;
+  if (!(m_nbmG7 && m_nbmG7->call3Grid (hisCall, &hisgrid))) nbm::Call3Index::scan (path, hisCall, &hisgrid);
+  if (hisgrid.isEmpty ()) {
+    if(!hisgrid0.contains(MainWindow::grid_regexp)) {
+      ui->dxGridEntry->clear();
     }
+    return;
+  }
+  if (hisgrid != hisgrid0
+      && (hisgrid0.isEmpty()
+          || (hisgrid0.size() == 4 && hisgrid.left(4) == hisgrid0))) {
+    ui->dxGridEntry->setText(hisgrid);
+  }
 }
 
 
@@ -13320,13 +13321,23 @@ void MainWindow::mousePressEvent(QMouseEvent *event)    // mouse press events
   if(ui->houndButton->hasFocus() && (event->button() & Qt::RightButton)) {     // toggle SuperFox mode
 
       not_erase = true;         // prevent erasing the decodedTextBrowser
-      m_config.toggle_SF();
       QTimer::singleShot (250, this, [=] {
 
         not_erase = false;
       });
-      set_mode("FT8", ModeEntry::RetunePolicy::Preserve);
       ui->houndButton->clearFocus();
+      // IC8TEM-Claude (16/12, voce 402): con Hound o Fox accesi e' un cambio di scelta come dal menu (stesse domande,
+      // mai durante la TX); spenti, come prima: si cambia la casella SuperFox e si va in FT8
+      auto const choice = nbmDxpedCurrent ();
+      bool const sf = m_config.superFox ();
+      if (nbm::dxped::isHound (choice))
+        nbmDxpedRequest (sf ? nbm::dxped::Choice::Hound : nbm::dxped::Choice::SuperHound);
+      else if (nbm::dxped::isFox (choice))
+        nbmDxpedRequest (sf ? nbm::dxped::Choice::Fox : nbm::dxped::Choice::SuperFox);
+      else if (!m_transmitting && !m_tune) {
+        m_config.toggle_SF();
+        set_mode("FT8", ModeEntry::RetunePolicy::Preserve);
+      }
   }
   // Search callsign on qrz.com, qrzcq.com or hamqth.com
   if(ui->lookupButton->hasFocus() && (event->button() & Qt::RightButton)) {   // search callsign on QRZ.com
@@ -13660,6 +13671,8 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
       // IC8TEM-Claude (4/12, JTDX-2): toglie dai Ricercati nominativo/entità/locatore appena loggati,
       // solo se il QSO è davvero nel log (se la scrittura fallisce resta anche il promemoria)
       nbmWantedQsoLogged (call, grid);
+      // voce 405: la finestra Log aperta mostra subito il QSO
+      if (m_nbmLogWindow) QTimer::singleShot (0, m_nbmLogWindow.data (), [w = m_nbmLogWindow] {if (w) w->refreshIfIdle ();});
     }
 
   // #1 FT8 Activity: ogni QSO loggato in FT8/FT4 entra nel tabellone (QSO e moltiplicatori)
@@ -15051,6 +15064,25 @@ void MainWindow::setXIT(int n, Frequency base)
           // All conditions are met, use calling frequency
           base = m_operatingFrequency.rx () / 1000000 * 1000000 + 1000 * ui->sbCQTxFreq->value () + m_operatingFrequency.audioOffset ();
         }
+  }
+  // IC8TEM-Claude (16/12, voce 420, IK5AEQ: «la funzione tx cq non funziona», «la chiamata split non cambia frequenza»):
+  // casella «CQ su altra frequenza» spuntata ma il CQ resta sulla frequenza di sempre: una riga nel registro verboso
+  // col motivo, solo quando il motivo cambia (setXIT arriva spesso)
+  {
+    static QString lastWhy;
+    QString why;
+    if (ui->cbCQTx->isChecked () && (6 == m_ntx || (7 == m_ntx && m_gen_message_is_cq)))
+      {
+        if (!m_config.split_mode ()) why = QStringLiteral ("Split operation e' «Nessuno» (Impostazioni › Radio)");
+        else if (!nbmCqTxActive ()) why = QStringLiteral ("casella non attiva per il modo o disattivata");
+        else if (nbmCrossbandEngaged ()) why = QStringLiteral ("coppia crossband accesa");
+      }
+    if (why != lastWhy)
+      {
+        lastWhy = why;
+        if (!why.isEmpty ())
+          LOG_INFO ("CQ su altra frequenza: spuntato ma il CQ resta sulla frequenza RX, motivo: " << why.toStdString ());
+      }
   }
   if (!base) base = m_operatingFrequency.rx ();
   FrequencyDelta requested_xit = 0;

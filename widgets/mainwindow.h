@@ -164,6 +164,7 @@ namespace nbm {namespace station {struct Context;}}   // IC8TEM-Claude (10/12, v
 namespace nbm {namespace txlock {class Shared;}}      // IC8TEM-Claude (10/12, voce 212)
 namespace nbm {class Qo100View;}   // IC8TEM-Claude (9/12, QO-100)
 namespace nbm {class MissedCqWindow;}   // IC8TEM-Claude (10/12, voce 183)
+namespace nbm {namespace dxped {enum class Choice;}}   // IC8TEM-Claude (16/12, voce 402)
 namespace Ui {
 class MainWindow;
 }
@@ -240,23 +241,8 @@ class Cloudlog;
 class MMTTYIF;
 #endif
 
-// NBMODES-IC8TEM: "visibile" in senso logico. Alcuni controlli di WSJT-X stanno nella finestra
-// "Altri comandi", che puo' essere chiusa: la logica guarda se il controllo e' stato nascosto per
-// il modo in uso (setVisible(false)), non se la sua finestra e' aperta.
-namespace nbm
-{
-  inline bool shown (QWidget const * w)
-  {
-    for (auto const * p = w; p; p = p->parentWidget ())
-      {
-        if (p->testAttribute (Qt::WA_WState_ExplicitShowHide) && p->testAttribute (Qt::WA_WState_Hidden)
-            && !p->isWindow ())
-          return false;
-        if (p->isWindow ()) break;
-      }
-    return true;
-  }
-}
+#include "NbmShown.hpp"   // nbm::shown (voci 405 e 420)
+#include "NbmAlcGuard.hpp"   // voce 405
 
 class MainWindow
   : public MultiGeometryWidget<3, QMainWindow>
@@ -1008,6 +994,7 @@ private:
   void set_rr73_tx4 (bool enabled);
   void scheduleLogQso (bool automatic = true, bool noDialog = false);   // noDialog: voce 5, log all'RR73
   void showNextLogQso ();
+  void nbmShowLogDlgHere ();   // voce 405: finestra Log QSO davanti e sullo schermo di NBMODES
   void processLogRequests ();
   void applyLogCompletionEffects (QsoLogRequest const&);
   bool ownsQsoContact (QsoLogRequest const&) const;
@@ -1476,6 +1463,22 @@ private:
   void nbmSuperFoxProbeRead ();
   bool nbmSuperFoxLineClicked (QString const& line);
   void nbmSuperFoxSetMode (bool superFox);
+  // IC8TEM-Claude (16/12, voce 402): una sola scelta Fox/Hound per menu, pulsante in alto e pulsante H
+  // (mainwindow_dxped.cpp, widgets/NbmDxped.hpp)
+  void nbmDxpedSetup ();
+  void nbmDxpedPlaceButtons (QWidget * header, QWidget * compactBar, QWidget * compactAfter);
+  void nbmDxpedSync ();
+  void nbmDxpedFitStack ();   // vista compatta: piu' alto il riquadro TX col Fox (mainwindow_nbmlayout.cpp)
+  void nbmDxpedRequest (nbm::dxped::Choice);
+  void nbmDxpedApply (nbm::dxped::Choice);
+  void nbmDxpedDemo ();
+  nbm::dxped::Choice nbmDxpedCurrent () const;
+  bool nbmDxpedOtherActivity () const;
+  QMenu * m_nbmDxpedMenu {nullptr};
+  QPointer<QToolButton> m_nbmDxpedHeaderBtn;
+  QPointer<QToolButton> m_nbmDxpedBarBtn;
+  int m_nbmDxpedShown {-1};       // ultima scelta mostrata: un cambio spegne Abilita TX
+  bool m_nbmDxpedNoAsk {false};   // solo prova a vista (--test-mode): senza domande di conferma
   QAction * m_nbmSuperFoxAct {nullptr};
   QString m_nbmSuperFoxHinted;            // Fox gia' segnalato nella barra di stato
   void nbmMaSetup ();
@@ -1772,6 +1775,7 @@ private:
   void nbmSyncLowerPanel ();
   void nbmShowError (QString const& title, QString const& text);   // riquadro rosso degli errori
   void nbmArrangeMenus ();
+  void nbmBuildMainMenu ();     // IC8TEM-Claude (16/12, voce 400): un solo menu ☰ in tutte le viste
   void nbmMenuTree ();          // IC8TEM-Claude (5/12, menu ad albero): menu corti con sottomenu per argomento
   void nbmMenuTestHooks ();     // IC8TEM-Claude (5/12, menu ad albero): NBM_MENU_DUMP / NBM_MENU_GRAB (solo prove)
   // IC8TEM-Claude (9/12, voce 99): Wait and Pounce e Locatori e DXCC in ogni vista e nel menu ☰ (mainwindow_waitpounce.cpp)
@@ -2301,7 +2305,7 @@ private:
   void nbmUpdaterDialog ();
   unsigned m_nbmSwr {0};
   void nbmRefreshStatusCard ();
-  qint64 m_nbmAlcLastStep {0};
+  nbm::AlcGuard m_nbmAlcGuard;   // voce 405
   QString nbmWsprSpotLine (QStringList const& rxFields, QString const& rxLine, QColor * bg, QColor * fg, bool * strike, bool * bold);
   void nbmLevel (float db, float peakDb);   // barra di livello MS (0 dB = rumore giusto)
   // IC8TEM-Claude (9/12, voce 91, IZ0JNY): guadagno RX regolato via TCI dal livello della barretta
@@ -2835,6 +2839,19 @@ private:
   void genStdMsgsForSelection(QString const& rpt, bool unconditional = false);
   void selectTxNextMessage(int n);
   void genCQMsg();
+  // IC8TEM-Claude (16/12, voce 427): macro Tx1-Tx7 come MSHV nelle righe Tx (mainwindow_txmacros.cpp)
+  int nbmTxMacroActivity () const;
+  QLineEdit * nbmTxLine (int line) const;
+  void nbmApplyTxMacros (QString const& rpt);   // Tx1..Tx5, alla fine di genStdMsgs
+  void nbmApplyCqMacros ();                     // Tx6, alla fine di genCQMsg
+  void nbmRefreshTxMacroMarks ();
+  QString nbmTxMacroWhy (int line) const;
+  bool nbmTxMacrosConfirm ();                   // prima di accendere la TX: righe fuori formato
+  QString nbmTxMacroGuard (int line, QString const& text);   // al momento della TX
+  QString m_nbmMacroStd[7];                     // 1..6: il messaggio di serie al posto di quello fuori formato
+  QString m_nbmMacroBad[7];                     // 1..6: messaggio fuori formato messo da una macro
+  int m_nbmMacroWhy[7] {};
+  QSet<QString> m_nbmMacroConfirmed;            // fuori formato gia' confermati dall'operatore
   void clearDX ();
   void lookup();
   QString expandTxMacros(QString const& message) const;

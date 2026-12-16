@@ -2321,7 +2321,24 @@ color: rgb(0, 0, 0);</string>
       <attribute name="toolTip">
        <string>Canned free text messages setup</string>
       </attribute>
-      <layout class="QGridLayout" name="gridLayout">
+      <layout class="QVBoxLayout" name="tx_macros_vlayout" stretch="3,1">
+       <item>
+        <widget class="QScrollArea" name="nbm_tx_macros_scroll">
+         <property name="frameShape">
+          <enum>QFrame::NoFrame</enum>
+         </property>
+         <property name="widgetResizable">
+          <bool>true</bool>
+         </property>
+         <widget class="QWidget" name="nbm_tx_macros_host"/>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="free_macros_group_box">
+         <property name="title">
+          <string>Free text phrases (as today, menu of the Tx lines)</string>
+         </property>
+         <layout class="QGridLayout" name="gridLayout">
        <item row="0" column="0">
         <widget class="QLabel" name="add_macro_label">
          <property name="text">
@@ -2462,6 +2479,9 @@ QListView::item:hover {
          <property name="uniformItemSizes">
           <bool>true</bool>
          </property>
+        </widget>
+       </item>
+      </layout>
         </widget>
        </item>
       </layout>
