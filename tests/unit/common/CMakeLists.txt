@@ -1597,3 +1597,11 @@ target_include_directories (test_nbm_unlimited_boxes PRIVATE ${CMAKE_SOURCE_DIR}
 target_link_libraries (test_nbm_unlimited_boxes Qt5::Widgets Qt5::Test)
 add_test (NAME test_nbm_unlimited_boxes COMMAND test_nbm_unlimited_boxes)
 set_tests_properties (test_nbm_unlimited_boxes PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+# IC8TEM-Claude (16/12, voce 428, IZ0JNY): finestra «Stazione» (rotore e wattmetro): conti, riquadri, segnali, nessun
+# timer a finestra chiusa
+add_executable (test_nbm_station_window test_nbm_station_window.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmStationWindow.cpp)
+target_include_directories (test_nbm_station_window PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_station_window Qt5::Widgets Qt5::Test)
+add_test (NAME test_nbm_station_window COMMAND test_nbm_station_window)
+set_tests_properties (test_nbm_station_window PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")

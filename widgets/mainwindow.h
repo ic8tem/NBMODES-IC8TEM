@@ -156,7 +156,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 
 //--------------------------------------------------------------- MainWindow
 namespace nbm {class PskHeard; class PskValidate; class WsprMemory; class WsprHeard; class RigctlServer; class TciServer; class ClusterClient; struct ClusterSpot; class PingDisplay; class MshvEngine; class WideWatch; class WideFeeds; class KstChat; class KstDialog; struct KstUser; struct KstStationRow;}
-namespace nbm {class WhoHearsMe; class TropoAlert; class Rotator; class LogUpload; class LogBatchUpload; class DxSummit;}
+namespace nbm {class WhoHearsMe; class TropoAlert; class Rotator; class LogUpload; class LogBatchUpload; class DxSummit; class StationWindow;}
 namespace nbm {class ApFilterService; struct ApEntry;}   // IC8TEM-Claude (5/12, filtro a priori)
 namespace nbm {class MsPrioriCore; struct MsVerdict;}   // IC8TEM-Claude (8/12, voce 23, riconoscitore MS a priori)
 namespace nbm {class NtpCheck;}   // IC8TEM-Claude (9/12, voce 2)
@@ -1853,6 +1853,12 @@ private:
   QPointer<nbm::wavelog::Queue> m_nbmWavelogQueue;   // IC8TEM-Claude (10/12, voce 203): QSO a Wavelog in coda
   QPointer<nbm::LogBatchUpload> m_nbmBatchUpload;   // IC8TEM-Claude (7/12, voce 57)
   int m_nbmRotorAz {-1};
+  // IC8TEM-Claude (16/12, voce 428): finestra «Stazione» (rotore e wattmetro), creata alla prima apertura
+  QPointer<nbm::StationWindow> m_nbmStationWin;
+  unsigned m_nbmStationTicks {0};
+  void nbmStationOpen ();
+  void nbmStationRefresh ();
+  void nbmStationFeed (Transceiver::TransceiverState const& s);
   QPointer<QDialog> m_nbmClusterWin;
   QList<QVariantList> m_nbmSpots;   // UTC, kHz, DX, Loc, commento, spotter
   void nbmSetupCluster ();

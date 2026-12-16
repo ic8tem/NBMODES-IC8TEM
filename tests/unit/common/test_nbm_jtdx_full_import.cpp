@@ -86,6 +86,27 @@ private Q_SLOTS:
     QVERIFY (r.all.contains ("Common/SeqAnswerCQCount"));
   }
 
+  // voce 428 (IZ0JNY): JTDX ha una sola casella per l'audio TCI; in NBMODES deve accendere (o spegnere)
+  // sia l'audio RX (TCIAudio) sia quello TX (TCIAudioTX), altrimenti in TX la radio TCI non modula.
+  void tciAudioGoesToRxAndTx_data ()
+  {
+    QTest::addColumn<QString> ("jtdx");
+    QTest::addColumn<bool> ("expected");
+    QTest::newRow ("acceso") << "true" << true;
+    QTest::newRow ("spento") << "false" << false;
+  }
+
+  void tciAudioGoesToRxAndTx ()
+  {
+    QFETCH (QString, jtdx);
+    QFETCH (bool, expected);
+    QVariantMap const vals {{"Configuration/TCIAudio", jtdx}};
+    auto const res = jtdxFull::convert (vals, vals.keys (), {});
+    QCOMPARE (target (res, "Configuration/TCIAudio").toBool (), expected);
+    QCOMPARE (target (res, "Configuration/TCIAudioTX").toBool (), expected);
+    QVERIFY (res.skipped.isEmpty ());
+  }
+
   void conversions ()
   {
     auto const r = readSample ();
