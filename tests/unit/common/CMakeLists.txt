@@ -1031,6 +1031,14 @@ target_link_libraries (test_nbm_locator_vote Qt5::Test)
 add_test (NAME test_nbm_locator_vote COMMAND test_nbm_locator_vote)
 set_tests_properties (test_nbm_locator_vote PROPERTIES TIMEOUT 30)
 
+# IC8TEM-Claude (16/12, voce 419): «Ricerca» oltre il milione di righe di CALL3.TXT (indice, lettura completa, file cambiato)
+add_executable (test_nbm_call3_lookup test_nbm_call3_lookup.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmG7.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmNetLearn.cpp ${CMAKE_SOURCE_DIR}/Logger.cpp)
+target_include_directories (test_nbm_call3_lookup PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/widgets)
+target_link_libraries (test_nbm_call3_lookup wsjt_qt wsjt_cxx Qt5::Test Qt5::Network Qt5::Concurrent Boost::log_setup)
+add_test (NAME test_nbm_call3_lookup COMMAND test_nbm_call3_lookup)
+set_tests_properties (test_nbm_call3_lookup PROPERTIES TIMEOUT 120)
+
 # IC8TEM-Claude (8/12, bozzetto KST approvato): righe vere di ON4KST (messaggi col nome, diretti, utenti, inviti)
 add_executable (test_nbm_kst_parse test_nbm_kst_parse.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmKstChat.cpp ${CMAKE_SOURCE_DIR}/Logger.cpp)
 target_include_directories (test_nbm_kst_parse PRIVATE ${CMAKE_SOURCE_DIR})
