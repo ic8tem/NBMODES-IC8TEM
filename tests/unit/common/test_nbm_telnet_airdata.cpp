@@ -426,6 +426,49 @@ private Q_SLOTS:
     QVERIFY (ini.open (QIODevice::ReadOnly));
     QVERIFY (!ini.readAll ().contains ("Segreto"));
   }
+
+  // IC8TEM-Claude (16/12, voce 447 A4/A5): misura, solo con NBM_MISURE=1. Finestra aperta sulla tabella, 500 aerei per
+  // scambio: add () e setWindows () come Airscatter ogni 30 s, poi il giro degli eventi
+  void misura447 ()
+  {
+    if (!qEnvironmentVariableIsSet ("NBM_MISURE")) QSKIP ("solo con NBM_MISURE");
+    QTemporaryDir dir;
+    QSettings settings {dir.filePath ("prova.ini"), QSettings::IniFormat};
+    AirDataWindow w {&settings, nullptr};
+    w.setAttribute (Qt::WA_DeleteOnClose, false);
+    w.show ();
+    QTest::qWait (50);
+    QByteArray body = "{\"ac\":[";
+    QHash<QString, QDateTime> windows;
+    for (int i = 0; i < 500; ++i)
+      {
+        auto const hex = QByteArray::number (0x4ca000 + i, 16);
+        body += (i ? "," : "") + QByteArray {"{\"hex\":\""} + hex + "\",\"flight\":\"TST" + QByteArray::number (i) + "  \",\"t\":\"A333\","
+                "\"lat\":" + QByteArray::number (40 + i % 30 * 0.1) + ",\"lon\":" + QByteArray::number (13 + i % 40 * 0.1)
+                + ",\"alt_baro\":" + QByteArray::number (20000 + i * 30) + ",\"gs\":450,\"track\":310,\"seen_pos\":2.4}";
+        if (i % 10 == 0) windows.insert (hex, kNow.addSecs (60));
+      }
+    body += "],\"now\":1797429600000}";
+    QList<qint64> ms;
+    for (int round = 0; round < 7; ++round)
+      {
+        AirExchange x;
+        x.utc = kNow;
+        x.service = airdata::Service::AirplanesLive;
+        x.request = "GET https://api.airplanes.live/v2/point/41.0/14.0/200";
+        x.http = 200;
+        x.body = body;
+        QElapsedTimer t;
+        t.start ();
+        w.add (x);
+        w.setWindows (windows);
+        QCoreApplication::processEvents ();
+        ms << t.elapsed ();
+      }
+    std::sort (ms.begin (), ms.end ());
+    qInfo ("misura447 aerei: scambio con 500 aerei, mediana %lld ms (min %lld, max %lld)", ms[3], ms.first (), ms.last ());
+    QVERIFY (!w.cell (0, 0).isEmpty ());
+  }
 };
 
 QTEST_MAIN (TestNbmTelnetAirData)
