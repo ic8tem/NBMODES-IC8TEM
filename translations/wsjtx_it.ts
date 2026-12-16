@@ -36423,4 +36423,264 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
         <translation>Scambio ogni 30 s. Ordine: airplanes.live, poi OpenSky.</translation>
     </message>
 </context>
+<context>
+    <name>MainWindow</name>
+    <message>
+        <source>ZAP carriers (MSK144)</source>
+        <translation>ZAP portanti (MSK144)</translation>
+    </message>
+    <message>
+        <source>Fixed carriers (birdies, spurs) inside the audio band are found from the average spectrum and removed with narrow notches before the decoder (MSK144).</source>
+        <translation>Le portanti fisse (fischi, spurie) nella banda audio si trovano dallo spettro medio e si tolgono con filtri stretti prima del decoder (MSK144).</translation>
+    </message>
+    <message>
+        <source>NB2 that spares the pings (MSK144)</source>
+        <translation>NB2 che risparmia i ping (MSK144)</translation>
+    </message>
+    <message>
+        <source>Only short impulses (up to about 8 ms) far above the noise are blanked; a longer rise like a ping is left untouched (MSK144).</source>
+        <translation>Si tolgono solo gli impulsi corti (fino a circa 8 ms) molto sopra il rumore; una salita più lunga, come un ping, resta intatta (MSK144).</translation>
+    </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 2° decoder (N)</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), optional, off by default</source>
+        <translation>Secondo decoder FSK441 (N), facoltativo, spento di serie</translation>
+    </message>
+    <message>
+        <source>No clicks (FSK441)</source>
+        <translation>No impulsi (FSK441)</translation>
+    </message>
+    <message>
+        <source>FSK441: pings shorter than about 25 ms with the same energy over the whole band and without the 4 FSK441 tones (wideband clicks, e.g. a thermostat) are discarded before decoding, in MSHV and in «N». A click with the mouse always decodes. Each one is written in the verbose log as IMPULSO SCARTATO</source>
+        <translation>FSK441: i ping più corti di circa 25 ms, con la stessa energia su tutta la banda e senza i 4 toni FSK441 (scatti a larga banda, per esempio un termostato), si scartano prima della decodifica, in MSHV e in «N». Il clic del mouse decodifica sempre. Ognuno è scritto nel registro dettagliato come IMPULSO SCARTATO</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Trattieni le AP deboli non confermate</translation>
+    </message>
+    <message>
+        <source>The a-priori filter; statistics and held lines are in Tools › A-priori benchmark</source>
+        <translation>Il filtro a priori; statistiche e righe trattenute sono in Strumenti › Benchmark a priori</translation>
+    </message>
+    <message>
+        <source>CQ/73 (CQ only)</source>
+        <translation>CQ/73 (solo CQ)</translation>
+    </message>
+    <message>
+        <source>MSK144: short messages of others (SWL)</source>
+        <translation>MSK144: messaggi corti di altri (SWL)</translation>
+    </message>
+    <message>
+        <source>Decoding depth</source>
+        <translation>Profondità di decodifica</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>Fase tardiva FT8/FT4</translation>
+    </message>
+    <message>
+        <source>AP lines</source>
+        <translation>righe AP</translation>
+    </message>
+    <message>
+        <source>Only a-priori decodes weaker than this are held</source>
+        <translation>Si trattengono solo le decodifiche a priori più deboli di questo valore</translation>
+    </message>
+    <message>
+        <source>Drift recovery</source>
+        <translation>Recupero drift</translation>
+    </message>
+    <message>
+        <source>FT8, from 144 MHz</source>
+        <translation>FT8, da 144 MHz</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC</source>
+        <translation>Adatta il decoder al PC</translation>
+    </message>
+    <message>
+        <source>live</source>
+        <translation>dal vivo</translation>
+    </message>
+    <message>
+        <source>Candidate thinning (CL)</source>
+        <translation>Riduzione dei candidati (CL)</translation>
+    </message>
+    <message>
+        <source>2nd decoder (N)</source>
+        <translation>2° decoder (N)</translation>
+    </message>
+    <message>
+        <source>Which MSK144 decoders run</source>
+        <translation>Quali decoder MSK144 lavorano</translation>
+    </message>
+    <message>
+        <source>SWL: short messages of others</source>
+        <translation>SWL: messaggi corti di altri</translation>
+    </message>
+    <message>
+        <source>with SDR</source>
+        <translation>con SDR</translation>
+    </message>
+    <message>
+        <source>Only inside the radio RX filter</source>
+        <translation>Solo nel filtro RX della radio</translation>
+    </message>
+    <message>
+        <source>FT8, FT4, TCI</source>
+        <translation>FT8, FT4, TCI</translation>
+    </message>
+    <message>
+        <source>NB2 with and without</source>
+        <translation>NB2 con e senza</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation</source>
+        <translation>AGCc, compensazione AGC</translation>
+    </message>
+    <message>
+        <source>NB2 that spares the pings</source>
+        <translation>NB2 che risparmia i ping</translation>
+    </message>
+    <message>
+        <source>ZAP carriers</source>
+        <translation>ZAP portanti</translation>
+    </message>
+    <message>
+        <source>No clicks</source>
+        <translation>No impulsi</translation>
+    </message>
+    <message>
+        <source>DXCC, grids, continents</source>
+        <translation>DXCC, quadrati, continenti</translation>
+    </message>
+    <message>
+        <source>Only new</source>
+        <translation>Solo nuovi</translation>
+    </message>
+    <message>
+        <source>with Filters on</source>
+        <translation>con Filtri accesi</translation>
+    </message>
+    <message>
+        <source>switches Filters off</source>
+        <translation>spegne Filtri</translation>
+    </message>
+    <message>
+        <source>CQ/73</source>
+        <translation>CQ/73</translation>
+    </message>
+    <message>
+        <source>on this band</source>
+        <translation>sulla banda</translation>
+    </message>
+    <message>
+        <source>Worked = whole band group</source>
+        <translation>Lavorato = gruppo di bande</translation>
+    </message>
+    <message>
+        <source>HF, VHF-up</source>
+        <translation>HF, VHF e su</translation>
+    </message>
+    <message>
+        <source>Meteor scatter</source>
+        <translation>Meteor scatter</translation>
+    </message>
+    <message>
+        <source>Signal cleaning</source>
+        <translation>Pulizia del segnale</translation>
+    </message>
+    <message>
+        <source>Lines to show</source>
+        <translation>Righe da mostrare</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::listen::Block</name>
+    <message>
+        <source>Signal</source>
+        <translation>Segnale</translation>
+    </message>
+    <message>
+        <source>Lines</source>
+        <translation>Righe</translation>
+    </message>
+    <message>
+        <source>Filters</source>
+        <translation>Filtri</translation>
+    </message>
+    <message>
+        <source>Bypass</source>
+        <translation>Bypass</translation>
+    </message>
+    <message>
+        <source>More…</source>
+        <translation>Altro…</translation>
+    </message>
+    <message>
+        <source>Depth</source>
+        <translation>Profondità</translation>
+    </message>
+    <message>
+        <source>Decoding depth</source>
+        <translation>Profondità di decodifica</translation>
+    </message>
+    <message>
+        <source>More (%1)</source>
+        <translation>Altro (%1)</translation>
+    </message>
+    <message>
+        <source>All the other reception options; the number says how many differ from the default</source>
+        <translation>Tutte le altre opzioni di ascolto; il numero dice quante sono diverse da quelle di serie</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::listen::Panel</name>
+    <message>
+        <source>Reception options</source>
+        <translation>Opzioni di ascolto</translation>
+    </message>
+    <message>
+        <source>Decoding</source>
+        <translation>Decodifica</translation>
+    </message>
+    <message>
+        <source>how hard the decoder works</source>
+        <translation>quanto lavora il decoder</translation>
+    </message>
+    <message>
+        <source>Signal cleaning</source>
+        <translation>Pulizia del segnale</translation>
+    </message>
+    <message>
+        <source>changes the audio before the decoder</source>
+        <translation>cambia l&apos;audio prima del decoder</translation>
+    </message>
+    <message>
+        <source>Lines to show</source>
+        <translation>Righe da mostrare</translation>
+    </message>
+    <message>
+        <source>touches neither audio nor decoder</source>
+        <translation>non tocca né audio né decoder</translation>
+    </message>
+    <message>
+        <source>superldpc and SD decoder: always on</source>
+        <translation>superldpc e decoder SD: sempre accesi</translation>
+    </message>
+</context>
+<context>
+    <name>NbmListen</name>
+    <message>
+        <source>No effect in %1: it works in %2.</source>
+        <translation>In %1 non ha effetto: vale in %2.</translation>
+    </message>
+    <message>
+        <source>No effect in %1.</source>
+        <translation>In %1 non ha effetto.</translation>
+    </message>
+</context>
 </TS>

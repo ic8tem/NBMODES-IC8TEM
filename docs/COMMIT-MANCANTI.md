@@ -239,11 +239,14 @@ IC8TEM: «prima della compilazione finale, quando tutti i commit hanno completat
 ## Voce 410 (14/12): riordino di profondità, NB2, ZAP e filtri in tutte le viste, da mercoledì 16/12
 
 IC8TEM: «riorganizza la filtrazione: mantieni le opzioni attuali ma riorganizzi per tutte le gui la visualizzazione delle questioni di normal deep, nb2, zap etc..».
-- Proposta pronta il 14/12 sul ramo `claude/v410-riordino-filtri-e20aff` (3cb1efb2e): `docs/bozzetti/Filtri-410-proposta.*` e `Filtri-410-inventario.md`. Da approvare da IC8TEM.
 - Nessuna opzione tolta o cambiata: stesso effetto, stessi valori di serie, stesse chiavi salvate. Cambia solo la disposizione.
 - Prima l'inventario vista per vista, poi una proposta con tre gruppi distinti: decodifica, pulizia del segnale, righe da mostrare. Bozzetto da approvare prima del codice.
 - **IC8TEM (14/12): «dalla sessione voce 410 deve quindi derivare la materia del riordino dei menu».** Inventario, gruppi e nomi della 410 si decidono per primi e valgono anche nei menu (voci 408 e 400). Il codice della 410 resta al suo posto nella fila.
-- Raccordo con 399 (Bypass), 400 e 408 (menu), 406 e 407 (griglie). Posto nella fila confermato da IC8TEM il 14/12: dopo la 399 e prima della 406.
+- Raccordo con 399 (Bypass), 400 e 408 (menu), 406 e 407 (griglie). Posto nella fila confermato da IC8TEM: dopo la 399 e prima della 406.
+- **14/12, inventario, bozzetto e menu APPROVATI da IC8TEM («Sì, va bene»)**: `docs/bozzetti/Filtri-410-inventario.md` e `Filtri-410-approvato.html/.png`, menu in `NBMODES-build/memoria/voce-410-gruppi-e-menu.md`, ramo `claude/v410-riordino-filtri-e20aff`. Un blocco solo di otto comandi in tutte le viste, il resto in un pannello «Altro…».
+- **16/12, FATTA** (ramo `claude/v410-riordino-filtri-e20aff`): blocco unico in tutte le viste, pannello «Altro…», menu Decodifica in gruppi; con rel1100 dentro, 12 prove passate, foto a 1024x768 (compatta alta come prima, MSHV +36 px, JTDX +10 px). Da provare in aria. Da decidere con IC8TEM: il «Bypass» della 399 sopra Attività di banda resta accanto a quello del blocco?
+- **Difetto trovato, da correggere con la 405**: CQ/73 smette di filtrare in vista compatta (`nbm::shown (ui->cbCQonly)`, `mainwindow.cpp` 4540, 11089, 20750, 20761, 20767), stessa causa di Auto Seq.
+- Per la 399, corretto il 16/12: IC8TEM (15/12) ha deciso che «bypass supera tutte le filtrazioni a prescindere» e che Bypass e Filtri non possono essere accesi insieme (se si accende Bypass, Filtri si spegne). Oggi invece DXCC, quadrati, continenti e «solo nuovi» restano attivi anche col Bypass (`nbmFilterAccepts`): è da cambiare.
 
 ## Voce 409 (14/12): finestre testuali per DX cluster, airplanes.live e OpenSky, da mercoledì 16/12
 

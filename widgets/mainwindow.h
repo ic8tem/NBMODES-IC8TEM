@@ -158,6 +158,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 namespace nbm {class PskHeard; class PskValidate; class WsprMemory; class WsprHeard; class RigctlServer; class TciServer; class ClusterClient; struct ClusterSpot; class PingDisplay; class MshvEngine; class WideWatch; class WideFeeds; class KstChat; class KstDialog; struct KstUser; struct KstStationRow;}
 namespace nbm {class WhoHearsMe; class TropoAlert; class Rotator; class LogUpload; class LogBatchUpload; class DxSummit; class StationWindow;}
 namespace nbm {class ApFilterService; struct ApEntry;}   // IC8TEM-Claude (5/12, filtro a priori)
+namespace nbm {namespace listen {class Hub; class Panel;}}   // IC8TEM-Claude (16/12, voce 410)
 namespace nbm {class MsPrioriCore; struct MsVerdict;}   // IC8TEM-Claude (8/12, voce 23, riconoscitore MS a priori)
 namespace nbm {class NtpCheck;}   // IC8TEM-Claude (9/12, voce 2)
 namespace nbm {namespace wavelog {class Queue;}}   // IC8TEM-Claude (10/12, voce 203)
@@ -1508,6 +1509,18 @@ private:
   bool m_nbmMaOn {false};
   // D9 fase tardiva FT8
   QAction * m_nbmLateAct {nullptr};
+  nbm::listen::Hub * m_nbmListen {nullptr};        // voce 410
+  QPointer<nbm::listen::Panel> m_nbmListenPanel;
+  QAction * m_nbmSensAct {nullptr};
+  QAction * m_nbmRc9Act {nullptr};      // voce 439
+  QAction * m_nbmB8Act {nullptr};
+  QAction * m_nbmDualAct {nullptr};
+  QAction * m_nbmZapAct {nullptr};
+  QAction * m_nbmMsNbAct {nullptr};
+  QAction * m_nbmFskNAct {nullptr};
+  QAction * m_nbmNoClicksAct {nullptr};
+  QAction * m_nbmOnlyNewAct {nullptr};
+  QAction * m_nbmApfAct {nullptr};
   QVector<short> m_nbmLateBuf;
   QString m_nbmLateUtc;
   QList<QPair<QString, qint64>> m_nbmLateFreq;   // IC8TEM-Claude (6/12, revisione): frequenza dei periodi tardivi (utc, Hz), in ordine di arrivo
@@ -1735,6 +1748,15 @@ private:
   QAction * m_nbmJtdxAct {nullptr};
   void nbmJtdxParallel (bool on, bool interactive);
   void nbmAddGeneralFilterActions (QMenu * menu, bool withOnlyNew = true);   // 9/12: opzioni generali dei filtri
+  // IC8TEM-Claude (16/12, voce 410): blocco di ascolto uguale in tutte le viste (mainwindow_nbmlisten.cpp)
+  void nbmListenSetup ();
+  void nbmListenRefresh ();
+  QString nbmListenMode () const;
+  QWidget * nbmListenNewBlock (QWidget * parent, bool captions);
+  void nbmListenFillSlots ();   // mainwindow_nbmlayout.cpp: i blocchi della scheda e della riga sopra Abilita TX
+  void nbmListenPlace ();
+  void nbmListenPlaceG19 (bool inCommands);
+  void nbmListenOpenPanel ();
   // IC8TEM-Claude (8/12, osservazione O9): MSHV in parallelo, gemella di JTDX in parallelo
   nbm::MshvCompanion * m_nbmMshvCmp {nullptr};
   QAction * m_nbmMshvAct {nullptr};

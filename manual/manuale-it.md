@@ -195,13 +195,12 @@ Descrizione completa nel capitolo **La finestra principale**.
 
 Un terzo motore di decodifica, **spento di serie**, per chi vuole tentare le ultime righe deboli. In FT8 (solo col decoder multithread) riprova i segnali che gli altri decoder non hanno decodificato; in FT4 fa un giro in più. Le sue righe escono con **«?»** in grigio: controllale prima di rispondere.
 
-1. Nella vista normale apri la scheda **Opzioni ascolto** nella colonna di destra.
-2. Clicca il pulsante **Decoder**: si apre una tendina con le spunte (✓ acceso, ☐ spento) e le barre del carico CPU.
-3. Spunta **Motore sensibile (sperimentale)**.
+1. Nel blocco di ascolto (vedi «Il blocco di ascolto») premi **Altro…**.
+2. Nella colonna **Decodifica** spunta **Motore sensibile (sperimentale)**.
+
+Si accende anche dal menu **☰ › Decodifica › Motore sensibile (sperimentale)**.
 
 Nelle prove ha trovato in FT8 3 righe in più su 50 periodi (CPU circa +4%), in FT4 circa 5 righe in più su mille (CPU circa +45%). Se il PC non ce la fa, il motore si sospende da solo e la barra dice «· motore sensibile sospeso». A motore spento FT8 e FT4 danno le stesse righe di prima.
-
-> **Attenzione:** il Motore sensibile **non** sta nel menu Decodifica: sta solo nel pulsante **Decoder** della scheda Opzioni ascolto (vista normale, o finestra separata delle schede).
 
 ### Noise blanker contro i disturbi a impulsi
 
@@ -904,7 +903,7 @@ Le schede comprimibili:
 
 - **Stato** (radio, TX, rete, audio: spiegata più avanti);
 - **Code e liste** (la coda della Multi Answer, oppure Fox e Hound, oppure il Pile-up Q65);
-- **Opzioni ascolto**, con i filtri e il pulsante **Decoder** (i decoder in uso e il loro carico di CPU);
+- **Opzioni ascolto**, con il **blocco di ascolto** (profondità, pulizia del segnale, righe da mostrare);
 - **FT8 Activity**, che compare solo quando l'FT8 Activity del mercoledì è accesa.
 
 Un clic sul titolo apre o chiude una scheda. Trascina la striscia sul bordo per allargare o stringere la colonna; doppio
@@ -976,8 +975,7 @@ Al posto della barra dei menu e delle pillole c'è **una sola riga** (la «fasci
 - le tendine **Banda** e **Modo**;
 - la **frequenza** grande (rotella e clic come nella vista normale) e l'**ora UTC**;
 - il riquadro del **periodo TX** (un clic passa dal primo al secondo periodo, come in JTDX) e la tendina dei periodi RX;
-- il pulsante **Filtri** (clic: accende o spegne i filtri; tasto destro: solo LoTW, nascondi già lavorati, gruppi di
-  bande, solo nuovi e la **Finestra Filtri…**) con la barretta del livello audio;
+- la barretta del livello audio (i **Filtri** sono nel blocco di ascolto, nella colonna di destra);
 - **W&P** e **Locatori e DXCC…**;
 - la tendina dei **sottoprofili**;
 - in fondo a destra lo stato del CAT (nella vista MSHV anche il livello audio in dB, che lì sostituisce la barretta).
@@ -1527,26 +1525,27 @@ La scheda **Varie** raccoglie alcune idee prese da Decodium 4.0 Core Shannon, il
 Questo capitolo spiega come NBMODES trova i segnali nell'audio: quando decodifica, cosa fa per non perdere le stazioni deboli, come si adatta a un PC lento e come si difende dal rumore. Quasi tutto funziona da solo con le impostazioni di serie. Le voci si trovano in due posti:
 
 - il menu **Decodifica** nella barra dei menu (nelle viste compatta e MSHV gli stessi menu sono nel pulsante **☰** della fascia in alto);
-- il pulsante **Decoder** nella scheda **Opzioni ascolto**, nella colonna di destra della vista normale. Nelle viste compatta, MSHV e JTDX la scheda non si vede: per averla scegli **Vista › Disposizione finestra › Schede Stato e Opzioni ascolto in una finestra separata**.
+- il **blocco di ascolto**, uguale in tutte le viste, con il pannello **Altro…**.
 
-## Il pulsante «Decoder»
+## Il blocco di ascolto
 
-Un clic su **Decoder** apre una tendina con tutti i motori di decodifica, dal più leggero (in alto) al più pesante (in basso). A sinistra di ogni riga c'è **✓** (acceso) o **☐** (spento); a destra le barrette **▮▮▯▯** dicono quanto pesa sulla CPU. Un clic su una riga la accende o la spegne.
+Otto comandi, sempre nello stesso ordine e in tutte le viste:
 
-| Riga della tendina | Cosa fa | Di serie |
-|---|---|---|
-| **Profondità (una sola)**: Fast, Normal, Deep | quanto lavora il decoder; Deep fa più passaggi e usa l'AP. È la stessa scelta di **Decodifica › Veloce / Normale / Profondo** | quella scelta nel menu |
-| **Filtro false decodifiche** | regole di JTDX contro le decodifiche false; le righe scartate restano segnate in ALL.TXT. È **Decodifica › Riduci decodifiche false** | come nel menu |
-| **AP storico** | FT8: decodifica a priori con i nominativi sentiti di recente (decodifica «hint» di JTDX) | acceso |
-| **Decoder SD (MSHV)** | FT8, nel QSO col DX | sempre attivo |
-| **superldpc + OSD (Decodium)** | FT8/FT4/FT2, ordine OSD 0–3 | sempre attivo |
-| **Motore sensibile (sperimentale)** | riprova i segnali che gli altri non hanno decodificato; vedi più avanti | spento |
-| **Noise blanker doppio** | decodifica con e senza noise blanker e unisce; è **Decodifica › Noise blanker NB2 (con e senza)** | spento |
-| **Recupero drift (MadModem)** | da 144 MHz in su, segnali che scivolano in frequenza | spento |
-| **FTOL multiplo Q65** | grigia: arriverà nelle prossime versioni | — |
-| **Doppio ascolto SDR + radio** | vedi il capitolo «SDR e ascolto a banda larga» | spento |
+**Segnale:** [Profondità ▾] [NB2] [ZAP] [AGCc]  **Righe:** [Filtri] [Bypass] [CQ/73] [Altro…]
 
-> **PC vecchio (Windows 7, 4 GB, 2 core)**: lascia accese solo le righe con una o due barrette. Le righe con tre o quattro barrette (motore sensibile, noise blanker doppio, recupero drift, doppio ascolto) accendile solo quando servono davvero: rumore impulsivo, VHF con drift, segnali al limite. La riga di superldpc ha tre barrette ma è sempre attiva e non si spegne.
+Dove sta: nella vista normale e classica nella scheda **Opzioni ascolto**; nella vista compatta sotto i pulsanti della colonna di destra; nella vista MSHV sopra **Abilita TX** (anche nella vista normale quando le schede sono in una finestra separata); nella vista JTDX sotto Frequenza RX.
+
+- **Verde** = acceso (Bypass acceso è arancione).
+- **Grigio tratteggiato** = in questo modo non fa niente; il fumetto dice in quali modi vale. Resta cliccabile.
+- **Grigio con ✓** = acceso, ma in questo modo senza effetto.
+- **NB2** è un pulsante solo: in FT8, FT4 e Q65 è «NB2 con e senza», in MSK144 «NB2 che risparmia i ping».
+- **Bypass** fa passare tutte le righe: accendendolo si spengono Filtri e CQ/73, e viceversa.
+- **Clic destro su Filtri**: Finestra Filtri…, Solo stazioni LoTW, Nascondi già lavorati, Lavorato = gruppo di bande, Solo nuovi.
+- **Altro (n)**: apre il pannello; **n** dice quante scelte del pannello sono diverse da quelle di serie.
+
+Il pannello ha tre colonne: **Decodifica** (profondità, motore sensibile, parte rc9 di JTDX, WSJT-X b8 in aggiunta, fase tardiva, AP storico, filtro a priori, decodifiche false, recupero drift, adattamento al PC, riduzione dei candidati, 2° decoder FSK441, decoder MSK144, SWL, doppio ascolto SDR, filtro RX della radio), **Pulizia del segnale** (NB2, AGCc, ZAP, No impulsi, noise blanker FST4) e **Righe da mostrare** (filtri, solo nuovi, Bypass, CQ/73, già lavorati, LoTW, gruppi di bande, doppioni FT8). Le stesse voci sono in **☰ › Decodifica**, nei sottomenu **Pulizia del segnale**, **Righe da mostrare** e **Meteor scatter**.
+
+> **PC vecchio (Windows 7, 4 GB, 2 core)**: motore sensibile, NB2, recupero drift e doppio ascolto pesano sulla CPU: accendili solo quando servono davvero (rumore impulsivo, VHF con drift, segnali al limite). superldpc e il decoder SD sono sempre accesi.
 
 ## FT8 e FT4 in tre tempi
 
@@ -1678,7 +1677,7 @@ Nel registro le righe **NBM decode load level** dicono il gradino (0 = le tue im
 
 ### Dove si trova
 
-Pulsante **Decoder** della scheda **Opzioni ascolto** › **Motore sensibile (sperimentale)**. Sotto il nome c'è la nota «FT8 multithread/FT4 · riprova ciò che gli altri non hanno decodificato, righe con «?»». **Non** è nel menu Decodifica. È **spento di serie**.
+Blocco di ascolto › **Altro…** › **Motore sensibile (sperimentale)**, oppure **☰ › Decodifica › Motore sensibile (sperimentale)**. È **spento di serie**.
 
 ### Come funziona
 
@@ -1711,7 +1710,7 @@ In VHF e oltre alcuni segnali FT8 scivolano in frequenza durante il periodo (tra
 
 - **Decodifica › Recupero drift (da 144 MHz)** (spento di serie);
 - **Decodifica › Drift massimo cercato** ▸ da ±2 a ±6 Hz/s (di serie **±5 Hz/s**; le voci sono grigie se il recupero è spento);
-- le stesse scelte sono nella tendina **Decoder** (riga **Recupero drift (MadModem)**, con la nota «da 144 MHz in su · max ±5 Hz/s · dechirp quadratico»).
+- le stesse scelte sono nel pannello **Altro…** del blocco di ascolto (riga **Recupero drift**).
 
 ### Come funziona
 
@@ -1784,7 +1783,7 @@ Il filtro **nominativi <...>** (finestra Filtri, vedi più avanti) nasconde le r
 
 **A cosa serve.** Scintille, recinti elettrici, linee elettriche e accensioni delle auto fanno impulsi brevi e forti che coprono i segnali deboli.
 
-**Dove.** **Decodifica › Noise blanker NB2 (con e senza)**, oppure la riga **Noise blanker doppio** («decodifica con e senza NB, poi unione») del pulsante **Decoder**. Spento di serie.
+**Dove.** Pulsante **NB2** del blocco di ascolto, oppure **☰ › Decodifica › Pulizia del segnale › Noise blanker NB2 (con e senza)**. Spento di serie.
 
 **Come funziona.** La decodifica normale resta com'è. Dopo, se nell'audio ci sono impulsi, NBMODES li azzera in una **copia** dell'audio e decodifica di nuovo la copia; si aggiungono solo i messaggi nuovi. Se non ci sono impulsi non succede niente e non costa niente.
 
@@ -1798,7 +1797,7 @@ Il filtro **nominativi <...>** (finestra Filtri, vedi più avanti) nasconde le r
 
 ### Compensazione AGC FT8
 
-**Decodifica › Compensazione AGC FT8** (come «AGCc» di JTDX; nella vista JTDX è il pulsante **AGCc**). Spenta di serie. Riequilibra l'inizio e la fine del periodo FT8 quando l'AGC della radio li ha abbassati: un segnale molto forte vicino, oppure la fine della tua trasmissione. Lasciala spenta se l'AGC della radio è spento.
+Pulsante **AGCc** del blocco di ascolto, oppure **☰ › Decodifica › Pulizia del segnale › Compensazione AGC FT8** (come «AGCc» di JTDX). Spenta di serie. Riequilibra l'inizio e la fine del periodo FT8 quando l'AGC della radio li ha abbassati: un segnale molto forte vicino, oppure la fine della tua trasmissione. Lasciala spenta se l'AGC della radio è spento.
 
 ### AGC: attenuazione RX software
 
@@ -1874,7 +1873,7 @@ La casella **RR73/73** accanto alla tabella decide se anche le righe con RR73 o 
 
 **A cosa serve.** Chi lavora tanto in HF spesso vuole vedere «nuovo» solo chi non ha mai collegato su nessuna banda HF.
 
-**Dove.** La casella **Lavorato = gruppo di bande (HF / VHF-up)**: nella scheda **Opzioni ascolto**, in **Strumenti** e nella riga **Lavorati:** della finestra Filtri. Spenta di serie.
+**Dove.** La voce **Lavorato = gruppo di bande (HF / VHF-up)**: nel pannello **Altro…**, in **☰ › Decodifica › Righe da mostrare** e nella riga **Lavorati:** della finestra Filtri. Spenta di serie.
 
 **Come funziona.** Un nominativo lavorato su una banda del gruppo conta come lavorato su tutte le bande del gruppo. I gruppi sono **HF** (1,8–28 MHz) e **VHF-up** (da 50 MHz in su). Gli 8 m (40 MHz) restano banda per banda. Da 50 MHz in su una stazione che è un DXCC nuovo o un locatore nuovo **sulla banda** resta comunque da lavorare. Vale per «Nascondi/Ignora già lavorati» e per i colori dei nominativi nuovi.
 
@@ -1917,11 +1916,10 @@ Con la banda piena Attività di banda scorre troppo in fretta. I filtri nascondo
 
 ### Accendere e spegnere i filtri
 
-- Vista normale: casella **Filtri accesi** nella scheda **Opzioni ascolto**, con accanto il pulsante **Filtri…** che apre la finestra.
-- Viste compatta e MSHV: pulsante **Filtri** nella fascia in alto (verde = accesi). La vista JTDX non ha questo pulsante: usa il menu **Strumenti** (qui sotto). Clic: accende o spegne. **Clic destro**: **Finestra Filtri…**, **Solo stazioni LoTW**, **Nascondi già lavorati**, **Lavorato = gruppo di bande (HF / VHF-up)**, **Solo nuovi DXCC o quadrati sulla banda**.
-- Menu: **Strumenti › Filtri accesi** e **Strumenti › Filtri: DXCC, quadrati, continenti…**.
+- In tutte le viste: pulsante **Filtri** del blocco di ascolto (verde = accesi). Clic: accende o spegne. **Clic destro**: **Finestra Filtri…**, **Solo stazioni LoTW**, **Nascondi già lavorati**, **Lavorato = gruppo di bande (HF / VHF-up)**, **Solo nuovi DXCC o quadrati sulla banda**.
+- Menu: **☰ › Decodifica › Righe da mostrare**.
 
-Nella scheda **Opzioni ascolto** ci sono anche, a portata di mano, **Solo stazioni LoTW** e **Nascondi già lavorati** (stazioni già lavorate su questa banda).
+Nel pannello **Altro…** ci sono anche **Solo stazioni LoTW** e **Nascondi già lavorati** (stazioni già lavorate su questa banda).
 
 ### La finestra «Filtri: DXCC, quadrati, continenti»
 
@@ -1946,12 +1944,12 @@ In fondo: **Ripristina** (tutti i continenti visibili; caselle di DXCC, quadrati
 ### Cosa passa sempre
 
 - Le righe **per te** (anche col nominativo base: «IZ7NLJ» se usi «IZ7NLJ/P») e quelle del **DX in corso** passano sempre i filtri della finestra.
-- I filtri per tipo di messaggio non nascondono mai i messaggi col tuo nominativo; la casella **BP** (Bypass) li scavalca tutti. Nella vista JTDX la stessa cosa fa il pulsante **Bypass**.
+- I filtri per tipo di messaggio non nascondono mai i messaggi col tuo nominativo; il pulsante **Bypass** del blocco di ascolto li scavalca tutti.
 - Nei modi meteor scatter valgono solo i paesi (DXCC mostra solo/nascondi); continenti, quadrati, «solo nuovi» e «nascondi già lavorati» non tolgono righe.
 
 ### Solo stazioni LoTW
 
-**Solo stazioni LoTW** (scheda Opzioni ascolto) e la pillola **non su LoTW** (riga Nascondi della finestra Filtri) sono la stessa scelta, «Nascondi chi non usa LoTW». Nasconde i nominativi che non hanno caricato su LoTW entro i giorni impostati in **Impostazioni › Registro e LoTW**. Chi chiama te resta sempre visibile.
+**Solo stazioni LoTW** (pannello Altro…) e la pillola **non su LoTW** (riga Nascondi della finestra Filtri) sono la stessa scelta, «Nascondi chi non usa LoTW». Nasconde i nominativi che non hanno caricato su LoTW entro i giorni impostati in **Impostazioni › Registro e LoTW**. Chi chiama te resta sempre visibile.
 
 ### Vista JTDX: righe dei filtri e casella «Nascondi»
 
@@ -1982,7 +1980,7 @@ JTAlert, GridTracker e gli altri programmi collegati via UDP ricevono le decodif
 
 ### Errori comuni
 
-- «Non vedo più nessuno»: spesso è **Solo nuovi DXCC o quadrati sulla banda** acceso; con molti paesi lavorati nasconde quasi tutto. Spegnila dal clic destro sul pulsante **Filtri** (viste compatta e MSHV) oppure con la pillola **solo nuovi (banda)** della finestra Filtri.
+- «Non vedo più nessuno»: spesso è **Solo nuovi DXCC o quadrati sulla banda** acceso; con molti paesi lavorati nasconde quasi tutto. Spegnila dal clic destro sul pulsante **Filtri** del blocco di ascolto oppure con la pillola **solo nuovi (banda)** della finestra Filtri.
 - «Il W&P chiama stazioni che ho già lavorato»: accendi **Ignora › lavorati prima** nella finestra Filtri (oppure spegni **Risp. B4** nella vista JTDX).
 - «Ho nascosto le righe dei filtri nella vista JTDX e non le ritrovo»: togli la spunta a **Nascondi** accanto a Ricercati.
 - Cercare una riga nascosta: è in ALL.TXT (**File › Storico delle decodifiche (ALL.TXT)…**).
@@ -2589,7 +2587,7 @@ Alt+V salvano ancora il periodo intero. I nomi usano l'orologio corretto di NBMO
 
 ### Pulizia del segnale: ZAP e NB2
 
-Nel display MS ci sono due caselle, spente di serie, che lavorano prima del decoder MSK144:
+Due scelte, spente di serie, lavorano prima del decoder MSK144. Sono i pulsanti **ZAP** e **NB2** del blocco di ascolto (in MSK144); fuori dalla vista MSHV ci sono anche come caselle nel display MS:
 
 - **ZAP portanti**: trova le portanti fisse (birdie, spurie) dallo spettro medio e le toglie con notch stretti;
 - **NB2 (risparmia i ping)**: azzera solo gli impulsi brevi (fino a circa 8 ms) molto sopra il rumore; un aumento lungo
@@ -3169,7 +3167,7 @@ Un SDR (ricevitore software) riceve un pezzo intero di banda, non un solo canale
 | Uso | A cosa serve | Dove si accende |
 |---|---|---|
 | **Ricezione dall'SDR** | l'SDR prende il posto della scheda audio; la TX resta sempre sulla radio | File › Sorgente SDR in ricezione… |
-| **Doppio ascolto** | radio e SDR ascoltano insieme, sulla stessa frequenza o su due frequenze diverse | File › Sorgente SDR in ricezione… e pulsante «Decoder» |
+| **Doppio ascolto** | radio e SDR ascoltano insieme, sulla stessa frequenza o su due frequenze diverse | File › Sorgente SDR in ricezione… e pannello «Altro…» del blocco di ascolto |
 | **Ascolto a banda larga HF** | decodifica molti canali FT8/FT4/FT2 insieme per scoprire dove lavorano i DX | Strumenti › Ascolto a banda larga HF (SDR)… |
 | **Uscita I/Q** | manda 96 kHz di I/Q a QMAP o MAP65 per l'EME | File › Sorgente SDR in ricezione… |
 
@@ -3372,7 +3370,7 @@ debole sentita da uno solo dei due non si perde. Vale in **FT8, FT4 e MSK144**.
 
 - Quando spunti «Ricevi dall'SDR» con una radio collegata, la finestra **«Doppio ascolto disponibile»** chiede: «Vuoi
   decodificare entrambe le fonti insieme?». Rispondi **Attiva doppio ascolto** oppure **Una fonte sola**.
-- Puoi accenderlo e spegnerlo anche dal pulsante **«Decoder»** della scheda **«Opzioni ascolto»**, voce **Doppio ascolto
+- Puoi accenderlo e spegnerlo anche dal pannello **«Altro…»** del blocco di ascolto, voce **Doppio ascolto
   SDR + radio**. Se non hai ancora scelto l'SDR, si apre prima la finestra della sorgente.
 
 **Cosa si vede.**
@@ -4151,7 +4149,7 @@ Sui PC vecchi (Windows 7, 4 GB di RAM, 2 core) i sintomi tipici sono: decodifich
 **Cosa puoi fare tu:**
 
 1. Lascia **Decodifica › Potenza del PC › Riduzione dei candidati FT8 (PC lenti) › Automatica (solo quando il PC è al limite)**. Su un PC molto lento puoi fissare 40 % (sulle prove: 13 % di tempo in meno per lo 0,2 % di righe in meno).
-2. Non accendere il **Motore sensibile (sperimentale)** (pulsante «Decoder» della scheda «Opzioni ascolto»): è spento di serie e in FT4 costa circa il 45 % di CPU in più. Se lo accendi e il PC non ce la fa, si sospende da solo: nel registro compare la riga «Motore sensibile sospeso» (nella Vista JTDX anche la barra di stato lo dice con « · motore sensibile sospeso»).
+2. Non accendere il **Motore sensibile (sperimentale)** (pannello «Altro…» del blocco di ascolto): è spento di serie e in FT4 costa circa il 45 % di CPU in più. Se lo accendi e il PC non ce la fa, si sospende da solo: nel registro compare la riga «Motore sensibile sospeso» (nella Vista JTDX anche la barra di stato lo dice con « · motore sensibile sospeso»).
 3. Lascia accesa **Vista › Testo con FreeType (meno CPU, dal prossimo avvio)** (solo Windows, accesa di serie): disegna i caratteri con molta meno CPU.
 4. Chiudi le finestre che non usi (cluster, chat, mappe, ascolto a banda larga) e gli altri programmi pesanti, come il browser con molte schede.
 5. Con una radio TCI prova **Impostazioni › Radio › «Audio a 12 kHz»**: l'SDR manda un quarto dei dati.
@@ -4451,7 +4449,7 @@ passaggi intorno, non ha toccato il codice. Le onde che vanno in aria sono sempr
 
 **In NBMODES:** **già nella beta8** (`lib/ft8var`). È il decoder FT8 che NBMODES usa di serie (**Decodifica › Parametri ›
 Utilizzare il decoder FT8 multithread**, acceso di serie). Dentro c'è anche il decoder «SD» (ft8s/ft8sd di
-JTDX, lo stesso che MSHV ha portato in C++): nel pulsante **«Decoder»** della scheda **«Opzioni ascolto»** si chiama
+JTDX, lo stesso che MSHV ha portato in C++): nel pannello **«Altro…»** del blocco di ascolto si chiama
 **«Decoder SD (MSHV)»** e gira da solo nel QSO col DX, sempre acceso. Anche la voce **«Filtro false decodifiche»** dello
 stesso pulsante usa le regole di JTDX.
 
@@ -4475,7 +4473,7 @@ sono state controllate bit per bit su ft8_lib (vedi sotto).
 **Che cosa ha scritto IC8TEM:** `nbm_sldpc.cpp`: sceglie da solo AVX2 o SSE2 secondo la CPU, innesta superldpc nel
 decoder multithread e controlla la coerenza delle decodifiche AP.
 
-**Dove si vede:** pulsante **«Decoder»** della scheda **«Opzioni ascolto»**, riga **«superldpc + OSD (Decodium)»**,
+**Dove si vede:** pannello **«Altro…»** del blocco di ascolto, riga **«superldpc + OSD (Decodium)»**,
 sempre accesa. Non c'è niente da regolare.
 
 > **PC vecchi.** Sulle CPU senza AVX2 (per esempio un Core 2, o un Core i3/i5/i7 fino alla terza generazione, come
@@ -4511,7 +4509,7 @@ hanno «(L)».
 `FtSyncCompute.cpp` sono stati riscritti in C++ per la sola CPU, passando prima da MSHV-IC8TEM
 (`lib/nbm_ftdrift.hpp`, `lib/nbm_ft8drift.cpp`). Grazie a IZ6NNH anche per lo scambio di idee.
 
-**Dove si vede:** **Decodifica › Recupero drift (da 144 MHz)** e **Drift massimo cercato**; nel pulsante «Decoder» la
+**Dove si vede:** **Decodifica › Recupero drift (da 144 MHz)** e **Drift massimo cercato**; nel pannello «Altro…» la
 riga **«Recupero drift (MadModem)»**. È spento di serie e lavora solo in FT8, da 144 MHz in su, quando il DX (o, senza
 nominativo DX, un segnale vicino alla frequenza RX) non è stato decodificato. Cerca un drift lineare fino al valore di
 **Drift massimo cercato** (da ±2 a ±6 Hz/s, di serie ±5) e segna le righe recuperate con «d».
@@ -4537,7 +4535,7 @@ Due studi, tutti e due su banco, senza cambiare niente in aria di nascosto:
    resta quello di WSJT-X, MSHV e JTDX, così NBMODES resta compatibile (decisione di IC8TEM, 8/12).
 2. **Parametri di LDPC e superldpc** (voce 391, 12/12). Si sono provati numeri diversi per FT8, FT4 e MSK144 su WAV
    sintetici e veri. Risultato: di serie **niente cambia**. Da qui è nato il **Motore sensibile (sperimentale)**,
-   spento di serie, nel pulsante **«Decoder»** della scheda **«Opzioni ascolto»**. Riprova solo ciò che gli altri
+   spento di serie, nel pannello **«Altro…»** del blocco di ascolto. Riprova solo ciò che gli altri
    decoder non hanno trovato: in FT8 con superldpc a preset sensibile, in FT4 con un giro in più dell'OSD. Le sue righe
    escono con «?». In FT8 gira solo col decoder multithread. Sui PC lenti si spegne da solo quando
    l'adattamento al PC deve alleggerire il decoder, e torna quando il PC ce la fa. Il codice del motore è di
