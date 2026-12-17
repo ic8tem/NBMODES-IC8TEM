@@ -9778,6 +9778,8 @@ bool Configuration::impl::open_rig (bool force)
                                        rig.get (), &Transceiver::rx_gain_restore);
           rig_connections_ << connect (rig.get (), &Transceiver::rf_power_level,
                                        self_, &Configuration::transceiver_rf_power_level);
+          rig_connections_ << connect (rig.get (), &Transceiver::link_state_changed,      // voce 485
+                                       self_, &Configuration::transceiver_link_changed);
           rf_power_asked_ = false;
           rig_connections_ << connect (this, &Configuration::impl::receive_drain,
                                        rig.get (), &Transceiver::requestContinuousReceiveDrain);

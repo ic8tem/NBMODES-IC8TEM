@@ -1743,6 +1743,35 @@ MainWindow::MainWindow(QDir const& temp_directory,
           if (m_nbmOfflineBand) nbmApplyOfflineBand ("thread della radio di nuovo libero");
         }
     });
+  // IC8TEM-Claude (17/12, voce 485, tester IW2DNI, SunSDR + ExpertSDR3; decisione di IC8TEM via sessione generale: se
+  // ExpertSDR smette di rispondere NBMODES «Riconnette da solo», con un avviso nella barra, un tentativo ogni 5 s come
+  // col CAT, e non trasmette finche' il collegamento non e' tornato). I tentativi li fa TCITransceiver (voce 36, e la
+  // 485 per il server fermo con il collegamento aperto): qui l'avviso e il blocco della TX (nbmTciLinkBlocksTx).
+  m_nbmTciLinkTimer.setInterval (int (nbm::TciLinkStatus::kNoteEveryMs));
+  connect (&m_nbmTciLinkTimer, &QTimer::timeout, this, [this] {nbmTciLinkNote ();});
+  connect (&m_config, &Configuration::transceiver_link_changed, this, [this] (bool up, bool stale) {
+      if (m_closing) return;
+      qint64 const now = QDateTime::currentMSecsSinceEpoch ();
+      if (!up)
+        {
+          if (!m_nbmTciLink.down (now, stale)) return;
+          LOG_WARN ("TCI: collegamento con il programma SDR " << (stale ? "fermo (nessuna risposta, chiuso da NBMODES)" : "chiuso dal server")
+                    << ": nuovo tentativo ogni 5 s, TX ferma finche' non torna");
+          nbmShowError (tr ("TCI connection lost"),
+                        (stale ? tr ("The SDR program (ExpertSDR, Thetis...) stopped answering with the TCI connection still open.")
+                               : tr ("The SDR program (ExpertSDR, Thetis...) closed the TCI connection."))
+                        + QLatin1Char (' ')
+                        + tr ("NBMODES reconnects by itself every 5 s; nothing is transmitted until the connection is back."));
+          nbmTciLinkNote ();
+          m_nbmTciLinkTimer.start ();
+        }
+      else if (m_nbmTciLink.up (now))
+        {
+          m_nbmTciLinkTimer.stop ();
+          LOG_INFO ("TCI: collegamento con il programma SDR di nuovo attivo dopo " << m_nbmTciLink.lastDownMs () / 1000 << " s");
+          statusBar ()->showMessage (tr ("TCI: connected again to the SDR program after %1 s.").arg (m_nbmTciLink.lastDownMs () / 1000), 10000);
+        }
+    });
   connect (&m_config, &Configuration::udp_server_changed, m_messageClient, &MessageClient::set_server);
   connect (&m_config, &Configuration::udp_server_port_changed, m_messageClient, &MessageClient::set_server_port);
   connect (&m_config, &Configuration::udp_TTL_changed, m_messageClient, &MessageClient::set_TTL);
@@ -10284,7 +10313,8 @@ void MainWindow::guiUpdate()
        && nbmCrossbandTxOk (true)   // IC8TEM-Claude (5/12, B2): crossband, mai TX sulla frequenza sbagliata
        && nbmTxLockOk ()            // IC8TEM-Claude (10/12, voce 212): mai insieme a un'altra istanza del gruppo
        && nbmTxWindowOk (ms / qint64 (1000.0 * m_TRperiod))   // voce 455 (IZ1DNQ): mai una dial TX lontana dalla RX
-       && !nbmOfflineBandBlocksTx ()) {                       // voce 479: mai TX con la banda non ancora sulla radio
+       && !nbmOfflineBandBlocksTx ()                          // voce 479: mai TX con la banda non ancora sulla radio
+       && !nbmTciLinkBlocksTx ()) {                           // voce 485: mai TX con il collegamento TCI giu'
       setBestSPArmed (false);
       //### Allow late starts
       icw[0]=m_ncw;
@@ -15719,11 +15749,24 @@ void MainWindow::handle_transceiver_update (Transceiver::TransceiverState const&
   // CAT (radio None) si riparte dall'ultima QRG salvata, non dalla 145 MHz della radio finta. Prima di
   // resumeModeRetune: il cambio di modo dell'avvio, rinviato fin qui, portava la 145 sulla 144,174 (FT8 in 2 m)
   if (!old_state.online () && s.online ()) nbmQrgNoCatStart ();
+  // IC8TEM-Claude (17/12, voce 485, revisione): un «collegamento TCI perso» arrivato dal thread della radio dopo la
+  // chiusura (gia' in coda) non deve fermare la TX della radio riaperta, che non dira' mai «tornato» al primo avvio
+  if (!old_state.online () && s.online () && m_nbmTciLink.isDown ())
+    {
+      m_nbmTciLink.reset ();
+      m_nbmTciLinkTimer.stop ();
+    }
   resumeModeRetune ();
 }
 
 void MainWindow::handle_transceiver_closing (bool failed)
 {
+  // voce 485: radio chiusa, i tentativi del TCI sono finiti (se e' un guasto riprova la riconnessione del CAT, voce 31)
+  if (m_nbmTciLink.isDown ())
+    {
+      m_nbmTciLink.reset ();
+      m_nbmTciLinkTimer.stop ();
+    }
   m_operatingFrequency.disconnect ();
   m_cloudlog.updateRadio ({});
   if (m_tci_audio)
@@ -17371,6 +17414,29 @@ void MainWindow::nbmApplyOfflineBand (char const * why)
 // IC8TEM-Claude (17/12, voce 479, revisione): con una banda scelta a radio scollegata o ferma la finestra mostra la
 // banda nuova e la radio e' ancora sulla vecchia. Con PTT via VOX o RTS su un'altra porta si trasmetterebbe sulla banda
 // vecchia credendo di essere sulla nuova: la TX non parte finche' la banda non e' arrivata alla radio.
+// IC8TEM-Claude (17/12, voce 485): avviso nella barra, rinnovato a ogni tentativo (ogni 5 s) finche' il TCI e' giu'
+void MainWindow::nbmTciLinkNote ()
+{
+  if (!m_nbmTciLink.isDown ()) {m_nbmTciLinkTimer.stop (); return;}
+  statusBar ()->showMessage (tr ("TCI: no connection with the SDR program for %1 s. NBMODES reconnects by itself every 5 s; "
+                                 "no transmission until it is back.").arg (m_nbmTciLink.downMs (QDateTime::currentMSecsSinceEpoch ()) / 1000),
+                             int (nbm::TciLinkStatus::kNoteEveryMs) + 1000);
+}
+
+bool MainWindow::nbmTciLinkBlocksTx ()
+{
+  if (!m_nbmTciLink.blocksTx ()) return false;
+  static qint64 lastNoteMs = 0;
+  qint64 const nowMs = QDateTime::currentMSecsSinceEpoch ();
+  if (nowMs - lastNoteMs > 30000)
+    {
+      lastNoteMs = nowMs;
+      LOG_WARN ("TX non avviata: collegamento TCI con il programma SDR giu' da "
+                << m_nbmTciLink.downMs (nowMs) / 1000 << " s, si aspetta che torni");
+    }
+  return true;
+}
+
 bool MainWindow::nbmOfflineBandBlocksTx ()
 {
   if (!m_nbmOfflineBand) return false;
