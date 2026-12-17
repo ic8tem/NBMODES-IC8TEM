@@ -10,6 +10,9 @@
 #include "Configuration.hpp"
 #include "NbmResources.hpp"
 #include "NbmAddressedToMe.hpp"
+#include "NbmJtdxHighlight.hpp"   // voce 441: evidenza anche sulle righe SuperFox
+#include "Radio.hpp"
+#include "logbook/AD1CCty.hpp"
 
 #include <QAction>
 #include <QDateTime>
@@ -104,6 +107,33 @@ void MainWindow::nbmSuperFoxProbeRead ()
           // «SuperFox 123000 -12  CQ KH1Z AJ10»: ora, SNR e messaggio, senza la colonna della frequenza FT8
           bool const toMe = nbm::addressedToMe (l.message, m_config.my_callsign ());   // voce 442: rosso se mi chiama
           if (toMe) ui->decodedTextBrowser->nbmMarkNextRowToMe ();
+          // voce 441 (IC8TEM: «In tutte le viste»): le righe SuperFox non passano da displayDecodedText. Evidenziata se
+          // un nominativo o un locatore del messaggio e' nelle liste, o se il paese della SuperFox lo e'
+          else if (nbm::jtdxHighlight ().any ())
+            {
+              auto const& hl = nbm::jtdxHighlight ();
+              bool hit = false;
+              // revisione: un locatore si confronta solo come locatore, RR73/RRR/73 mai (con la voce R* o A* la riga
+              // «HOUND KH1Z RR73» o «CQ KH1Z AJ10» si sarebbe evidenziata)
+              static QRegularExpression const ack {"^(RR73|RRR|73)$"};
+              for (auto const& w : l.message.split (QLatin1Char {' '}, Qt::SkipEmptyParts))
+                {
+                  bool const isGrid = w.contains (Radio::decoded_grid_pattern ());
+                  if ((isGrid && hl.matchesGrid (w)) || (!isGrid && !w.contains (ack) && hl.matchesCall (w)))
+                    {
+                      hit = true;
+                      break;
+                    }
+                }
+              if (!hit && !fox.isEmpty () && m_logBook.countries ())
+                {
+                  auto const rec = m_logBook.countries ()->lookup (fox);
+                  hit = hl.matchesCountry (rec.dxcc.name, rec.dxcc.primary_prefix, rec.dxcc.abbreviated_name)
+                     || (!rec.wae.name.isEmpty ()
+                         && hl.matchesCountry (rec.wae.name, rec.wae.primary_prefix, rec.wae.abbreviated_name));
+                }
+              if (hit) ui->decodedTextBrowser->nbmHighlightNextRow (hl.color);
+            }
           ui->decodedTextBrowser->insertText (QStringLiteral ("%1 %2 %3  %4").arg (superFoxMark, l.utc)
                                               .arg (l.snr, 3).arg (l.message), toMe ? nbm::toMeBackground () : bg,
                                               toMe ? QColor {Qt::black} : fg);
