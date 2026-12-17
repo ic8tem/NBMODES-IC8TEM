@@ -78,7 +78,7 @@ Se trovi un tuo lavoro qui senza il giusto riconoscimento, scrivi a IC8TEM: verr
 
 Un grazie speciale ai tester IK0NHT (Pierluigi) · IK7FPV (Giuseppe) · IW2DNI · IZ7NLJ (Fabio).
 
-Grazie anche a IU2SLB (Davide) · DK5EW · IW1DQS · IU1TKT · IZ0JNY (Ivan) · IU6PPX · IT9FTP · IZ8DSX · IU5HIU (Simona, prove su Linux) · IQ6TC · IC8FAX · IU8RYQ · IU1DOF · IK0CHU · IK3BNO · IK5AEQ · IZ0BTV · IK3JLT · IZ7AUH · IT9RWB · IU1MJS (Maurizio) · IV3DXW · IW1ACL (Paolo) · IZ1DNQ (Fabrizio), e a tutti i radioamatori che provano le versioni di prova e mandano i loro registri.
+Grazie anche a IU2SLB (Davide) · DK5EW · IW1DQS · IU1TKT · IZ0JNY (Ivan) · IU6PPX · IT9FTP · IZ8DSX (Luigi) · IU5HIU (Simona, prove su Linux) · IC8FAX (Giacobbe) · IU8RYQ · IU1DOF · IK0CHU · IK3BNO · IK5AEQ · IZ0BTV · IK3JLT · IZ7AUH · IT9RWB · IU1MJS (Maurizio) · IV3DXW · IW1ACL (Paolo) · IZ1DNQ (Fabrizio), e a tutti i radioamatori che provano le versioni di prova e mandano i loro registri.
 
 Filtri della riga «Segnale» (voce 467; solo idee, codice scritto per NBMODES): **NB2**, il blanker che azzera gli impulsi, segue il noise blanker NB2 di WDSP di Warren Pratt, NR0V (GPLv2 o successiva), con il secondo passaggio «con e senza» di MSHV-IC8TEM (IC8TEM, su MSHV di LZ2HV) e la riparazione a predizione lineare, facoltativa, come nel blanker di UHSDR di Michael Wild, DL2FW (GPLv3); **ZAP**, che toglie le portanti fisse, segue lo ZAP del vecchio WSJT di Joe Taylor, K1JT, e del WSJT Development Group.
 
@@ -119,7 +119,7 @@ WSJT-X © 2001-2026 K1JT, G4WJS and the WSJT Development Group (GPLv3); changes 
 
 Special thanks to the testers IK0NHT (Pierluigi) · IK7FPV (Giuseppe) · IW2DNI · IZ7NLJ (Fabio).
 
-Thanks also to IU2SLB (Davide) · DK5EW · IW1DQS · IU1TKT · IZ0JNY (Ivan) · IU6PPX · IT9FTP · IZ8DSX · IU5HIU (Simona, tests on Linux) · IQ6TC · IC8FAX · IU8RYQ · IU1DOF · IK0CHU · IK3BNO · IK5AEQ · IZ0BTV · IK3JLT · IZ7AUH · IT9RWB · IU1MJS (Maurizio) · IV3DXW · IW1ACL (Paolo) · IZ1DNQ (Fabrizio), and to all the radio amateurs who try the test versions and send their logs.
+Thanks also to IU2SLB (Davide) · DK5EW · IW1DQS · IU1TKT · IZ0JNY (Ivan) · IU6PPX · IT9FTP · IZ8DSX (Luigi) · IU5HIU (Simona, tests on Linux) · IC8FAX (Giacobbe) · IU8RYQ · IU1DOF · IK0CHU · IK3BNO · IK5AEQ · IZ0BTV · IK3JLT · IZ7AUH · IT9RWB · IU1MJS (Maurizio) · IV3DXW · IW1ACL (Paolo) · IZ1DNQ (Fabrizio), and to all the radio amateurs who try the test versions and send their logs.
 
 Filters of the «Signal» row (item 467; ideas only, code written for NBMODES): **NB2**, the blanker that zeroes impulses, follows the NB2 noise blanker of WDSP by Warren Pratt, NR0V (GPLv2 or later), with the «with and without» second pass from MSHV-IC8TEM (IC8TEM, on MSHV by LZ2HV) and the optional linear prediction repair as in the UHSDR blanker by Michael Wild, DL2FW (GPLv3); **ZAP**, which removes steady carriers, follows the ZAP of the old WSJT by Joe Taylor, K1JT, and the WSJT Development Group.
 

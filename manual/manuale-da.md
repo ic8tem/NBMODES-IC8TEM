@@ -519,6 +519,6 @@ En særlig tak til **betatesterne**:
 - **Giuseppe, IK7FPV**
 - **IW2DNI**
 - **Fabio, IZ7NLJ**
-- Davide, IU2SLB · DK5EW · IW1DQS · IU1TKT · Ivan, IZ0JNY · IU6PPX · IT9FTP · IZ8DSX · Simona, IU5HIU · IQ6TC · IC8FAX · IU8RYQ · IU1DOF · IK0CHU · IK3BNO · IK5AEQ · IZ0BTV · IK3JLT · IZ7AUH · IT9RWB
+- Davide, IU2SLB · DK5EW · IW1DQS · IU1TKT · Ivan, IZ0JNY · IU6PPX · IT9FTP · Luigi, IZ8DSX · Simona, IU5HIU · Giacobbe, IC8FAX · IU8RYQ · IU1DOF · IK0CHU · IK3BNO · IK5AEQ · IZ0BTV · IK3JLT · IZ7AUH · IT9RWB
 
 og til alle de radioamatører, der prøver testversionerne og sender deres logge.

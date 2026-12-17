@@ -163,12 +163,14 @@ CAboutDlg::CAboutDlg(QWidget *parent) :
     // IC8TEM-Claude (16/12, voce 449): Paolo, IW1ACL (tendina delle schede audio su Linux Mint)
     // IC8TEM-Claude (16/12, voce 455, IC8TEM: «a prescindere da possibili errori, inserisci nei ringraziamenti anche fabrizio
     // iz1dnq»): Fabrizio, IZ1DNQ (TX nella sotto-banda CW con HRD e «Fake It»)
+    // IC8TEM-Claude (17/12, IC8TEM: «ringraziamenti anche a Luigi IZ8DSX», «IC8FAX GIACOBBE DEVE ESSERE RINGRAZIATO»,
+    // «IQ6TC NON DEVE ESSERE RINGRAZIATO PERCHE E' CALL DEL CLUB DI IU6PPX»): nomi di IZ8DSX e IC8FAX, via IQ6TC
     + "<b>" + QCoreApplication::translate ("CAboutDlg", "Thanks to the beta testers") + "</b>" + br
     + QCoreApplication::translate ("CAboutDlg", "Special thanks to:") + " "
     + "Pierluigi, IK0NHT &mdash; Giuseppe, IK7FPV &mdash; IW2DNI &mdash; Fabio, IZ7NLJ" + br
     + QCoreApplication::translate ("CAboutDlg", "Testers:") + " "
     + "Davide, IU2SLB &middot; DK5EW &middot; IW1DQS &middot; IU1TKT &middot; Ivan, IZ0JNY &middot; IU6PPX &middot; IT9FTP &middot; "
-      "IZ8DSX &middot; Simona, IU5HIU &middot; IQ6TC &middot; IC8FAX &middot; IU8RYQ &middot; IU1DOF &middot; IK0CHU &middot; "
+      "Luigi, IZ8DSX &middot; Simona, IU5HIU &middot; Giacobbe, IC8FAX &middot; IU8RYQ &middot; IU1DOF &middot; IK0CHU &middot; "
       "IK3BNO &middot; IK5AEQ &middot; IZ0BTV &middot; IK3JLT &middot; IZ7AUH &middot; IT9RWB &middot; Maurizio, IU1MJS &middot; IV3DXW &middot; Paolo, IW1ACL &middot; Fabrizio, IZ1DNQ" + br
     // IC8TEM-Claude (16/12, voce 443): PA1HD, idee del suo WSJT-X per il QO-100 (rifatte da capo, nessuna riga copiata)
     + QCoreApplication::translate ("CAboutDlg", "Ideas for QO-100 (RX frequency in the log, TX frequency in the Log QSO window):") + " PA1HD" + br

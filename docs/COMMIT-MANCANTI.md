@@ -36,6 +36,11 @@ IC8TEM: «quando hai finito questa unione, devi rileggere tutto quello che ti ho
 - **Documento tecnico sulla decodifica** (14/12): «apri nuova sessione per discussione di un documento tecnico che spieghi come sia effettuata la decodifica nei vari modi (ft8 ft4 q65 msk144 fsk441 etc)»: sessione `doc-decodifica-modi` aperta, nessun commit ancora. Decisione: «JTTY COME FST4 E QRA64 NON MI INTERESSANO DA AGGIUNGERE AL PROGRAMMA, COSì COME JS8CALL».
 - **439**: i rami del cloud toccano solo FT8, nessun file FT4.
 
+## Ringraziamenti (17/12): Luigi IZ8DSX, Giacobbe IC8FAX, via IQ6TC — FATTA il 17/12 (solo testi)
+
+IC8TEM: «ringraziamenti anche a Luigi IZ8DSX», «IQ6TC NON DEVE ESSERE RINGRAZIATO PERCHE E' CALL DEL CLUB DI IU6PPX», «IC8FAX GIACOBBE DEVE ESSERE RINGRAZIATO».
+- `widgets/about.cpp`, `README.md` (it/en), `manual/manuale-*.md` (21 lingue), `docs/COLLABORATORI.md`. Da fare dopo l'unione: rigenerare `manual_it.html`, `manual_en.html` e i PDF (in quelli c'è ancora IQ6TC).
+
 ## Voce 459 (17/12, verifica 451 punto 2): doppio clic su uno spot con Abilita TX acceso — FATTA il 17/12
 
 IC8TEM: «Cambia e spegni TX».
