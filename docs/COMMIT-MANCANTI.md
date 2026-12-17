@@ -36,6 +36,14 @@ IC8TEM: «quando hai finito questa unione, devi rileggere tutto quello che ti ho
 - **Documento tecnico sulla decodifica** (14/12): «apri nuova sessione per discussione di un documento tecnico che spieghi come sia effettuata la decodifica nei vari modi (ft8 ft4 q65 msk144 fsk441 etc)»: sessione `doc-decodifica-modi` aperta, nessun commit ancora. Decisione: «JTTY COME FST4 E QRA64 NON MI INTERESSANO DA AGGIUNGERE AL PROGRAMMA, COSì COME JS8CALL».
 - **439**: i rami del cloud toccano solo FT8, nessun file FT4.
 
+## Voce 464 (17/12): display MS più piccolo del 33% — FATTA il 17/12
+
+IC8TEM (foto del display MS): «rimpicciolire questa schermata almeno del 33% mantenendo inalterata la grandezza delle scritte».
+- Finestra a parte da 820x570 (era 1240x880, di fatto 1707x919 per la riga dei comandi), minimo circa 560x450; stessi caratteri; riga in alto a capo, frase dei clic con «…» e fumetto, scala dei secondi diradata, margine sinistro 14 px, pannelli minimi 100 px, altezza minima che segue la larghezza (`widgets/NbmPingDisplay.cpp`, funzioni pure in `widgets/NbmPingSize.hpp`).
+- Prove `test_nbm_ping_size`, `test_nbm_ping_display`; foto prima/dopo in `NBMODES-build\foto-464`.
+- **Da decidere** (non toccato): `NBM/PingDisplayGeometry` viene letta (`widgets/mainwindow_nbmlayout.cpp`) ma nessun codice la scrive, quindi la finestra riparte sempre dalla misura di partenza. Salvarla alla chiusura è una piccola aggiunta, se IC8TEM la vuole.
+- Nella riga in alto «Periodo precedente» e «Finestra principale» non sono più allineati a destra (la FlowLayout non ha spazio elastico).
+
 ## Voce 458 (17/12, dalla 412): «Remove saved files after 30 days» cancellava ogni file vecchio della cartella Save — FATTA il 17/12
 
 - Prima: `MainWindow::remove_old_files` cancellava all'avvio TUTTI i file più vecchi di 30 giorni nella cartella di salvataggio (documenti, WAV dell'operatore, qualunque cosa).

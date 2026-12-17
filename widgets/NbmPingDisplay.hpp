@@ -11,7 +11,9 @@
 #include <QList>
 #include <QPointer>
 #include <QVector>
+#include <QSize>
 #include <QWidget>
+#include "widgets/NbmPingSize.hpp"   // IC8TEM-Claude (17/12, voce 464)
 #include "widgets/NbmPingStats.hpp"   // IC8TEM-Claude (6/12, voce 9d)
 #include "lib/nbm_pingcolumn.hpp"   // voce 160: PingColumn
 
@@ -70,6 +72,10 @@ namespace nbm
     Q_OBJECT
   public:
     explicit PingDisplay (QWidget * parent = nullptr);
+    // IC8TEM-Claude (17/12, voce 464, IC8TEM: «rimpicciolire questa schermata almeno del 33% mantenendo inalterata la
+    // grandezza delle scritte»): misura di partenza della finestra a parte (820x570, era 1240x880), per chi non ha una
+    // misura salvata in NBM/PingDisplayGeometry
+    static QSize defaultWindowSize () {return {pingsize::kDefaultWidth, pingsize::kDefaultHeight};}
     // IC8TEM-Claude (11/12, voce 11): la zona chiesta da runAuto non e' stata decodificata (non conta per la N1)
     void pickRefused (double t0, double t1);
     // dal fastSink: campioni del periodo in corso fino a k
@@ -152,7 +158,12 @@ namespace nbm
     Q_SIGNAL void mainWindowRequested ();
     Q_SIGNAL void periodCompleted (nbm::PingPeriod const& period);
 
+  protected:
+    void resizeEvent (QResizeEvent * e) override;   // voce 464: altezza minima della finestra a parte secondo la larghezza
+    bool event (QEvent * e) override;
+
   private:
+    void followLayoutMinimum ();   // voce 464
     void compute (PingPeriod & p, int upTo);
     void select (double t0, double t1, bool wide);
     void refreshList ();

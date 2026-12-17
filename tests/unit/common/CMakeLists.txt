@@ -976,6 +976,13 @@ target_link_libraries (test_nbm_ping_stats Qt5::Test)
 add_test (NAME test_nbm_ping_stats COMMAND test_nbm_ping_stats)
 set_tests_properties (test_nbm_ping_stats PROPERTIES TIMEOUT 30)
 
+# IC8TEM-Claude (17/12, voce 464): misure del display MS in finestra a parte e passo delle etichette dei secondi
+add_executable (test_nbm_ping_size test_nbm_ping_size.cpp)
+target_include_directories (test_nbm_ping_size PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_ping_size Qt5::Test)
+add_test (NAME test_nbm_ping_size COMMAND test_nbm_ping_size)
+set_tests_properties (test_nbm_ping_size PROPERTIES TIMEOUT 30)
+
 # IC8TEM-Claude (6/12, voce 9c): decoder MSK144 automatici
 add_executable (test_nbm_msk_decoders test_nbm_msk_decoders.cpp)
 target_include_directories (test_nbm_msk_decoders PRIVATE ${CMAKE_SOURCE_DIR})
