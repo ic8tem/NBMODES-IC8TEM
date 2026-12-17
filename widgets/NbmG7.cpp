@@ -21,6 +21,7 @@
 #include <QSaveFile>
 #include <QSet>
 #include <QTimer>
+#include <QMutex>        // voce 487: un salvataggio di CALL3-imparati.txt alla volta
 #include <QUrl>
 #include <QtConcurrent/QtConcurrentRun>
 #include <algorithm>
@@ -680,6 +681,7 @@ namespace nbm
 
   G7Locator::~G7Locator ()
   {
+    writeLearnedFile ();   // IC8TEM-Claude (17/12, voce 487): righe di CALL3-imparati.txt ancora in attesa
     if (neuron_.dirty) neuron_.save (neuronFile ());
   }
 
@@ -927,26 +929,58 @@ namespace nbm
 
   // C15: i locatori cambiati confermati in aria restano anche quando CALL3.TXT viene riscritto dalle fonti
   // (prima la riscrittura rimetteva il locatore vecchio delle fonti): CALL3-imparati.txt accanto a CALL3.TXT
+  // IC8TEM-Claude (17/12, voce 487 parte 3, IC8TEM: «poi a ruota studia le ottimizzazioni di cpu-gpu-ram»): prima ogni
+  // locatore (soprattutto dagli spot DM4X del cluster, ~1440 in 16 ore nel registro di IC8TEM del 16-17/12, a raffiche
+  // all'avvio) leggeva, divideva in righe e riscriveva tutto CALL3-imparati.txt (10.300 righe, 257 KB) nel thread della
+  // finestra: misurato su copia 18-58 ms a chiamata sull'i7, punte di 2,35 s (QSaveFile e antivirus), ~370 MB scritti
+  // su disco per sessione. Ora le righe si raccolgono e si scrivono insieme in sottofondo 20 s dopo la prima, e alla
+  // chiusura. Stesso file, stesse righe (una per nominativo, l'ultima vince).
   void G7Locator::rememberLearned (QString const& call, QString const& grid)
   {
-    QFileInfo const fi {path_};
-    QString const file = fi.absolutePath () + "/CALL3-imparati.txt";
-    QStringList lines;
-    {
-      QFile f {file};
-      if (f.open (QIODevice::ReadOnly | QIODevice::Text))
-        for (auto const& l : QString::fromLatin1 (f.readAll ()).split ('\n'))
-          if (!l.trimmed ().isEmpty () && !l.startsWith (call + ',')) lines << l.trimmed ();
-    }
-    if (lines.isEmpty () || !lines.first ().startsWith ("//"))
-      lines.prepend ("// Locatori cambiati imparati in aria da NBMODES-IC8TEM (nominativo,locatore,data UTC): valgono sopra le fonti");
-    lines << call + ',' + grid + ',' + QDateTime::currentDateTimeUtc ().toString ("yyyy-MM-dd");
-    QSaveFile sf {file};
-    if (sf.open (QIODevice::WriteOnly | QIODevice::Text))
+    learnedFile_.insert (call, call + ',' + grid + ',' + QDateTime::currentDateTimeUtc ().toString ("yyyy-MM-dd"));
+    if (!learnedTimer_)
       {
-        sf.write ((lines.join ('\n') + '\n').toLatin1 ());
-        sf.commit ();
+        learnedTimer_ = new QTimer {this};
+        learnedTimer_->setSingleShot (true);
+        connect (learnedTimer_, &QTimer::timeout, this, &G7Locator::writeLearnedFile);
       }
+    if (!learnedTimer_->isActive ()) learnedTimer_->start (20000);
+  }
+
+  void G7Locator::writeLearnedFile ()
+  {
+    if (learnedTimer_) learnedTimer_->stop ();
+    if (learnedFile_.isEmpty ()) return;
+    QString const file = QFileInfo {path_}.absolutePath () + "/CALL3-imparati.txt";
+    auto const batch = learnedFile_;
+    learnedFile_.clear ();
+    QtConcurrent::run ([file, batch] {
+        // un salvataggio alla volta: due scritture insieme perderebbero le righe della prima
+        static QMutex mutex;
+        QMutexLocker lock {&mutex};
+        QStringList lines;
+        {
+          QFile f {file};
+          if (f.open (QIODevice::ReadOnly | QIODevice::Text))
+            for (auto const& l : QString::fromLatin1 (f.readAll ()).split ('\n'))
+              {
+                auto const t = l.trimmed ();
+                if (t.isEmpty ()) continue;
+                auto const comma = t.indexOf (',');
+                if (comma > 0 && batch.contains (t.left (comma))) continue;   // sostituita da quella nuova
+                lines << t;
+              }
+        }
+        if (lines.isEmpty () || !lines.first ().startsWith ("//"))
+          lines.prepend ("// Locatori cambiati imparati in aria da NBMODES-IC8TEM (nominativo,locatore,data UTC): valgono sopra le fonti");
+        for (auto it = batch.cbegin (); it != batch.cend (); ++it) lines << it.value ();
+        QSaveFile sf {file};
+        if (sf.open (QIODevice::WriteOnly | QIODevice::Text))
+          {
+            sf.write ((lines.join ('\n') + '\n').toLatin1 ());
+            sf.commit ();
+          }
+      });
   }
 
   bool G7Locator::clusterCorrection (QString const& call0, QString const& grid0)
@@ -1124,6 +1158,7 @@ namespace nbm
   void G7Locator::flushAtClose ()
   {
     if (neuron_.dirty) neuron_.save (neuronFile ());   // piccolo: resta qui
+    writeLearnedFile ();   // parte 3: CALL3-imparati.txt, anche lui in sottofondo
     if (learned_.isEmpty ()) return;
     auto const path = path_;
     auto const batch = learned_;

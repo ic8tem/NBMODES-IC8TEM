@@ -161,6 +161,11 @@ namespace nbm
     QHash<QString, QString> heard_;        // sentiti in aria, assenti da CALL3.TXT (solo per questa sessione)          // prove di locatore cambiato, per nominativo
     QTimer * tick_;
     QTimer * flushTimer_;
+    // IC8TEM-Claude (17/12, voce 487): righe di CALL3-imparati.txt in attesa (nominativo -> riga), scritte insieme in
+    // sottofondo 20 s dopo la prima (writeLearnedFile) invece che una riscrittura del file per ogni locatore
+    QHash<QString, QString> learnedFile_;
+    QTimer * learnedTimer_ {nullptr};
+    void writeLearnedFile ();
     QString status_;
   };
 }
