@@ -130,7 +130,7 @@ Die Makros Tx1–Tx7 wie bei MSHV, auch für MSK144, FT8, FT4, Q65 und JT65, ste
 
 ## Dank
 
-Die Danksagung nennt die Urheber der Ideen für die Filter **NB2** (NR0V, LZ2HV, DL2FW) und **ZAP** (K1JT und die WSJT Development Group), PA1HD für die QO-100-Ideen und die Tester dieser Version: IK0LYL, IZ1DNQ, IU1MJS, IW1ACL, IV3DXW, IK3BNO, IZ0BTV, IK5AEQ, IK3JLT, IC8FAX, IZ7AUH, IT9RWB, IW1DQS, IZ0JNY und die anderen. Die vollständige Liste steht im Kapitel **Danksagung**.
+Dank an die Urheber der Ideen für die Filter **NB2** (NR0V, LZ2HV, DL2FW) und **ZAP** (K1JT und die WSJT Development Group), an PA1HD für die QO-100-Ideen und an die Tester dieser Version: IK0LYL, IZ1DNQ, IU1MJS, IW1ACL, IV3DXW, IK3BNO, IZ0BTV, IK5AEQ, IK3JLT, IC8FAX, IZ7AUH, IT9RWB, IW1DQS, IZ0JNY und die anderen. Die Tester stehen auch im Kapitel **Danksagung**.
 
 # Neu in 1.5.0
 

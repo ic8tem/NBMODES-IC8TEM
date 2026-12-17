@@ -130,7 +130,7 @@ Makroerne Tx1–Tx7 som i MSHV, også til MSK144, FT8, FT4, Q65 og JT65, findes 
 
 ## Tak for denne version
 
-Krediteringerne omfatter ophavsmændene til idéerne bag filtrene **NB2** (NR0V, LZ2HV, DL2FW) og **ZAP** (K1JT og WSJT Development Group), PA1HD for idéerne til QO-100 og testerne, der har prøvet denne version: IK0LYL, IZ1DNQ, IU1MJS, IW1ACL, IV3DXW, IK3BNO, IZ0BTV, IK5AEQ, IK3JLT, IC8FAX, IZ7AUH, IT9RWB, IW1DQS, IZ0JNY og de andre. Den fulde liste står i kapitlet **Tak**.
+Tak til ophavsmændene til idéerne bag filtrene **NB2** (NR0V, LZ2HV, DL2FW) og **ZAP** (K1JT og WSJT Development Group), til PA1HD for idéerne til QO-100 og til testerne, der har prøvet denne version: IK0LYL, IZ1DNQ, IU1MJS, IW1ACL, IV3DXW, IK3BNO, IZ0BTV, IK5AEQ, IK3JLT, IC8FAX, IZ7AUH, IT9RWB, IW1DQS, IZ0JNY og de andre. Testerne står også i kapitlet **Tak**.
 
 # Nyt i 1.5.0
 

@@ -130,7 +130,7 @@ Makrona Tx1–Tx7 som i MSHV, även för MSK144, FT8, FT4, Q65 och JT65, finns p
 
 ## Tack för den här versionen
 
-Tackkapitlet omfattar upphovsmännen till idéerna bakom filtren **NB2** (NR0V, LZ2HV, DL2FW) och **ZAP** (K1JT och WSJT Development Group), PA1HD för idéerna till QO-100 och testarna som provat den här versionen: IK0LYL, IZ1DNQ, IU1MJS, IW1ACL, IV3DXW, IK3BNO, IZ0BTV, IK5AEQ, IK3JLT, IC8FAX, IZ7AUH, IT9RWB, IW1DQS, IZ0JNY och de andra. Hela listan finns i kapitlet **Tack**.
+Tack till upphovsmännen till idéerna bakom filtren **NB2** (NR0V, LZ2HV, DL2FW) och **ZAP** (K1JT och WSJT Development Group), till PA1HD för idéerna till QO-100 och till testarna som har provat den här versionen: IK0LYL, IZ1DNQ, IU1MJS, IW1ACL, IV3DXW, IK3BNO, IZ0BTV, IK5AEQ, IK3JLT, IC8FAX, IZ7AUH, IT9RWB, IW1DQS, IZ0JNY och de andra. Testarna finns också i kapitlet **Tack**.
 
 # Nytt i 1.5.0
 

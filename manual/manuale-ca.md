@@ -1,6 +1,6 @@
 ---
 title: "NBMODES-IC8TEM — Manual d'usuari"
-subtitle: "Versió 1.5.0 · desembre de 2026"
+subtitle: "Versió 1.11.0 · desembre de 2026"
 lang: ca
 toc-title: "Índex"
 ---
@@ -18,13 +18,119 @@ En resum, respecte de WSJT-X tens:
 - el **Multi Answer** de MSHV (diversos QSO alhora, missatges compostos) i la **Caça WP+**;
 - els modes meteor scatter de MSHV (FSK441, JTMS, ISCAT, JT6M) i una **pantalla MS** per als pings;
 - xat KST, DX cluster, aircraft scatter, finestra EME, rotor, avisos d'obertura tropo/Es;
-- fonts SDR (SDRplay, TCI I/Q, ExtIO, rtl_tcp, SDRangel) i **escolta de banda ampla** en HF;
+- fonts SDR (SDRplay, TCI I/Q, ExtIO, rtl_tcp, SDRangel, KiwiSDR, SpyServer) i **escolta de banda ampla** en HF;
 - el **filtre a priori**, que reté les descodificacions AP dubtoses fins que es confirmen;
-- actualitzacions silencioses, un registre detallat i un botó per informar de problemes.
+- actualitzacions automàtiques amb confirmació, un registre detallat i un botó per informar de problemes.
 
 Aquest manual també s'obre dins el programa: **Ajuda › Manual de NBMODES…** mostra una finestra amb índex clicable, cerca (Ctrl+F) i el botó **Obre el PDF** per imprimir-lo.
 
-> **Sobre els noms.** En aquest manual les ordres s'escriuen tal com apareixen en català: *Menú › Submenú › Element*. En una altra llengua els noms canvien, però la posició és la mateixa.
+> **Sobre els noms.** En aquest manual les ordres s'escriuen tal com apareixen en català: *Menú › Submenú › Element*. En una altra llengua els noms canvien, però la posició és la mateixa. Des de la 1.11.0 hi ha un sol menú, **☰**, a totes les vistes (també **Ctrl+Maj+M**): *Fitxer › …* vol dir *☰ › Fitxer › …*.
+
+# Novetats de la 1.11.0
+
+La 1.11.0 posa ordre a la interfície (un sol menú ☰ a totes les vistes, les mateixes ordres a totes les vistes, descripcions emergents als menús), porta de JTDX el ressaltat i una importació de la configuració molt més completa, fa segures les actualitzacions automàtiques i la neteja dels fitxers desats, i hi afegeix el rotor als punts calents, KiwiSDR i SpyServer, i finestres de text per al cluster i els avions. Mentre una funció nova està apagada, descodificacions, fitxers i pantalla queden com abans.
+
+## Com passar a la 1.11.0 (llegeix-ho primer)
+
+- **Si tens la 1.9.0 o la 1.10.0, has d'instal·lar la 1.11.0 una vegada a mà.** Aquestes versions no veuen el nou paquet d'actualització (`.nbmpkg2`). Baixa l'instal·lador de la pàgina de versions (releases) de NBMODES-IC8TEM a GitHub: **x64** (`NBMODES-IC8TEM-1.11.0-windows-x64-setup.exe`) per a Windows de 64 bits, **x86** (`NBMODES-IC8TEM-1.11.0-windows-x86-setup.exe`) per a Windows de 32 bits, del mateix tipus que tenies. Instal·la'l per sobre de la versió antiga: la configuració i el log es conserven.
+- **A partir d'aquí, les actualitzacions són automàtiques amb confirmació**: NBMODES baixa i comprova la versió nova tot sol, després pregunta «**Install now?**» (Instal·lar ara?) i només instal·la quan l'estació està en repòs (mira «Actualitzacions automàtiques» al capítol **Eines de control**).
+- El nom nou del paquet protegeix qui fa servir la versió de 32 bits: abans corria el risc d'agafar el paquet de 64 bits, i NBMODES ja no s'engegava.
+
+## Un sol menú ☰ i descripcions als menús
+
+- **Un sol menú a totes les vistes.** A les vistes normal i JTDX la barra blava de dalt només té **☰ Menú** (les paraules Fitxer, Visualitza, Descodificar… ja no hi són); a les vistes compacta i MSHV hi ha el botó **☰** de sempre. **Ctrl+Maj+M** l'obre a totes les vistes. A dalt de tot hi ha **Automation** (automatització: Multi Answer, Caça WP+, Wait and Pounce, Resposta als CQ, DXpedition Fox/Hound, Locators i DXCC); a sota, Fitxer, Visualitza, Descodificar, Accessoris, Eines, Perfils i Ajuda com abans. Els elements d'Automation continuen també a Accessoris. En aquest manual «Fitxer › …» vol dir «☰ › Fitxer › …». Les dreceres de teclat no canvien.
+- **Menu tooltips** (descripcions emergents dels menús): si deixes el ratolí quiet sobre un element de menú, veus què fa, si et fa transmetre i per què està en gris. Les desactives amb **☰ › Visualitza › Menu tooltips** (activades per defecte).
+- A les finestres amb pestanyes els noms de les pestanyes ja no es tallen.
+
+## Les vistes: les mateixes ordres a tot arreu
+
+- **Una ordre és la mateixa a totes les vistes**: Seqüència Automàtica, només CQ, F Tol, «TX CQ» i Mantén freq. TX (que a la vista JTDX es diu **Tx/Rx Split**) funcionen igual a totes les vistes, i les còpies estan en gris quan l'ordre real està en gris. Si una vista no mostra una ordre que està activada, ho diu: «⚠ Active, not shown here: …» (activa, no es mostra aquí).
+- **Perfil, Mode i Banda a la barra blava**: el botó amb el nom del perfil (amb «+» per crear un perfil nou) és a la barra blava de dalt, just després del títol i abans de ☰ Menú. Les files de Mode i Banda es poden amagar amb **Visualitza › Show the Mode and Band rows** (mostra les files de Mode i Banda), o amb **Configuració › Divers › Mode and Band rows:** (files de Mode i Banda: **Automàtica** / **Always shown**, sempre visibles / **Always hidden**, sempre amagades). Amb **Automàtica** (per defecte) s'amaguen quan la finestra fa menys de 1100 píxels d'amplada; quan estan amagades, les llistes desplegables **Mode** i **Banda** apareixen a la barra blava, amb els mateixos modes i bandes que els botons.
+- **Vista normal en finestres petites**: per sota d'uns 1440×900 la columna Estat es plega en un botó **Estat**; per sota de 1100 píxels les finestres de descodificacions s'eixamplen.
+- **Vista compacta**: amb Multi Answer apagat hi ha el requadre **Commands** (ordres) amb les ordres de la targeta, i a sota dels botons sempre **Vol RX**, **Vol TX** i **Mantén freq. TX**.
+- **Vista JTDX**: el separador entre les descodificacions i la part dreta es pot moure i queda desat; la targeta Fox es mostra sencera a 1024×768.
+- **Vista MSHV**: quan falta espai, el primer que cedeix és l'espectre, i així descodificacions i ordres queden senceres; en passar a MSK144 les ordres ja no se surten de lloc.
+- **Espectre més estret**: als monitors 4:3 la cascada baixa a 0-3000 Hz en 1024 píxels, la capçalera passa a dues línies i hi ha el camp **Scale** (escala) com a JTDX.
+- **Espectre d'àudio de 0 a 3000 Hz** per defecte: el primer cop que s'obre, l'espectre mostra 0-3000 Hz i **Inici** queda sempre a la vista a la capçalera. La **descodificació**, en canvi, arriba sempre com a mínim a 4000 Hz: els senyals per sobre de 3000 Hz es descodifiquen encara que no els vegis a l'espectre.
+- **Pantalla MS en una finestra a part**, un terç més petita, amb la mateixa mida de text.
+- **Roda només després d'un clic**: Vol RX, Vol TX, AGC i Potència canvien amb la roda del ratolí només després d'un clic al control lliscant, així no els canvies per error quan el ratolí hi passa per sobre.
+
+Mira el capítol **La finestra principal**.
+
+## Fox, Hound, SuperFox i SuperHound a totes les vistes
+
+Submenú **DXpedition (Fox/Hound)** a **☰ › Automation** i a **☰ › Descodificar › Mode**, amb una sola opció marcada (Desactivat, Hound, SuperHound, Fox, SuperFox), més «Hound automàtic quan se sent un Fox» i «Reconeix el SuperFox també en FT8 normal»; un botó vermell mostra l'estat. Amb Fox o SuperFox el Multi Answer s'apaga i torna amb l'FT8 normal. En sortir de l'FT8, Fox i Hound s'apaguen sols, juntament amb Activa TX.
+
+## Filtres, Bypass, ressaltat i línies vermelles
+
+- **Botó Bypass** a la capçalera de l'Activitat de banda, a totes les vistes: ho mostra tot durant un moment; mai no està actiu alhora que Filtres i CQ/73.
+- **El mateix bloc d'escolta a totes les vistes**: Profunditat, NB2, ZAP, AGCc, Filtres, Bypass, CQ/73 i **More…** (més…), amb el menú **☰ › Descodificar** ordenat en els mateixos grups (**Signal cleaning**, neteja del senyal; **Lines to show**, línies per mostrar; Meteor scatter). No s'ha tret cap opció.
+- **Highlight callsigns, grids and countries** (ressalta indicatius, quadrícules i països) com a JTDX: les línies que busques en majúscules cursives del color que triïs, sense amagar res. A la vista JTDX les tres files «indicatius / quadrícules / països» ara ressalten en lloc d'amagar.
+- **Qui et crida sempre és vermell**: fons vermell i text negre a totes les vistes i finestres.
+- **Camps dels filtres sense límit de llargada**, i el nom curt del país també funciona als filtres DXCC («Germany»).
+- El filtre «CQ/73» també actua a la vista SWL i a les línies AP confirmades.
+
+Mira el capítol **Colors, notificacions i filtres**.
+
+## Importació més completa des de JTDX
+
+**☰ › Fitxer › Importa la configuració de WSJT-X / JTDX / MSHV…** ara porta de JTDX els dos jocs de colors (clar i fosc), els filtres de missatges, les llistes de buscats, els avisos i el locator de fins a 8 caràcters; amb l'àudio TCI també activa l'àudio TX per TCI. Mai no es prenen contrasenyes ni tokens. Mira el capítol **Instal·lació i primera engegada**.
+
+## Descodificació
+
+- **Indicatius compostos**: una memòria addicional al descodificador FT8 multifil, activada per defecte, troba més línies amb indicatius compostos o «< >».
+- **Front end JTDX rc9** i **WSJT-X b8 a més**: dues opcions experimentals del descodificador FT8, apagades per defecte.
+- **MSK144**: un ping es descodifica una sola vegada, sense línies dobles.
+- **Cerca del locator** (botó Cercar, Ctrl+L, doble clic) també més enllà del milió de línies de CALL3.TXT: abans no es trobaven els indicatius posteriors a OM6KDD.
+- **Dos NBMODES oberts**: les descodificacions de la fase tardana ja no es barregen entre les dues còpies.
+
+## Ràdio i CAT
+
+- **TX a la mateixa freqüència del DX**: la casella nova **Allow TX on the same frequency as the DX** (permet la TX a la mateixa freqüència del DX), a *Configuració › General*, requadre **Comportament**, està **activada per defecte**, també per a qui actualitza. En FT8 i FT4 desapareix l'aturada anti-QRM de WSJT-X: si crides el DX a la seva pròpia freqüència i ell respon a un altre, la TX continua. L'aturada es manté en Fox/Hound, en concursos, amb la Caça WP+ i amb Multi Answer. Si vols el comportament de WSJT-X i JTDX, desmarca-la. A petició d'IK0NHT.
+- **Engegar i apagar la ràdio** des del programa, com a JTDX: **☰ › Eines › Radio power** (alimentació de la ràdio), i dues caselles a **Configuració › Ràdio**.
+- **Split «Falseja-ho» (Fake It)**: un VFO B que havia quedat d'un altre ús ja no es converteix en la freqüència de transmissió; la freqüència de transmissió es comprova abans del PTT.
+- **Sense CAT**, el programa torna a començar des de la darrera freqüència feta servir.
+- **ALC**: el límit de Vol TX es queda fix i ja no baixa amb les ràdios que envien l'ALC només com a 0 o 100 %.
+- **Doble clic en un spot amb Activa TX encès**: la banda canvia i Activa TX s'apaga, perquè el missatge anterior no surti a la banda nova.
+- A Linux la llista desplegable de la targeta de so és una llista normal amb barra de desplaçament.
+
+## Log
+
+- Després de cada QSO registrat la barra d'estat diu «QSO with … logged (band mode)» (QSO amb … registrat, banda i mode).
+- Freqüència RX del log calculada amb l'àudio RX, i camp **TX Frequency** (freqüència de TX) a la finestra de registre del QSO: idees de PA1HD per a QO-100.
+- La finestra del log s'actualitza després de cada QSO.
+
+## SDR, escolta de banda ampla, cluster i avions
+
+- **KiwiSDR** (I/Q i àudio) i **SpyServer**: receptors en xarxa, només recepció.
+- Pestanya **DX alerts** (avisos DX) a l'escolta de banda ampla HF: una fila per cada DX per cridar, amb les bandes i els modes on se sent.
+- **Escolta doble SDR + ràdio** amb comptadors correctes i un fre per als receptors llunyans.
+- **ExtIO de la mateixa arquitectura que el programa**: NBMODES de 64 bits (x64) carrega DLL ExtIO de 64 bits, NBMODES de 32 bits (x86) carrega DLL ExtIO de 32 bits (gairebé totes les fetes per a HDSDR). Una DLL de l'arquitectura equivocada dona un missatge clar: instal·la el NBMODES de la mateixa arquitectura que la DLL.
+- Finestra **Telnet cluster** amb el text del servidor, i finestra **Aircraft data** (dades d'avions) amb cada intercanvi amb airplanes.live, VHF e Superiori i OpenSky.
+- Segon canal i canals amples en un fil a part: prop d'un quart menys de CPU amb quatre canals o més.
+
+## Rotor i la finestra «Station»
+
+- **☰ › Eines › Station (rotator, power, SWR)…** (estació: rotor, potència, ROE): rotor (girar, aturar, cap al DX, camí llarg) i mesurador de potència de la ràdio en una sola finestra.
+- **Rotor als punts calents A/B** en els modes meteor scatter, amb el costat triat a l'inici del sked.
+
+## Macros com a MSHV
+
+Les macros Tx1–Tx7 com a MSHV, també per a MSK144, FT8, FT4, Q65 i JT65, són a la pestanya **Macros de TX** de la Configuració; **☰ › Eines › MS macros (as MSHV)…** (macros MS com a MSHV) obre aquesta pestanya. Les macros per defecte donen els mateixos missatges que abans.
+
+## Memòria en PC amb poca RAM
+
+- **Cascada i targeta gràfica**: amb algunes targetes gràfiques, la cascada dibuixada per la GPU anava ocupant cada cop més memòria. Ara NBMODES se n'adona, passa el dibuix al processador i ho indica a la barra d'estat. Amb **☰ › Visualitza › Dibuix de la cascada i l'espectre › Automàtic (GPU si és adequada)** torna a provar la GPU al cap de 7 dies; amb **Sempre amb la GPU** es queda a la GPU.
+- **Historial dels panells**: als PC amb 4 GB de RAM o menys els panells de descodificacions guarden les darreres 2000 línies, perquè la memòria no creixi en les sessions llargues.
+
+## Actualitzacions i fitxers desats més segurs
+
+- **Actualitzacions amb confirmació**: només versions oficials, cap token per crear, mai durant la transmissió, una sola còpia baixada, una còpia de seguretat abans d'instal·lar i tornada a la versió anterior si alguna cosa va malament.
+- **Neteja dels fitxers desats**: «Elimina els arxius desats després de 30 dies» i «Conserva els fitxers WAV desats» esborren només els fitxers amb els noms que els dona el programa; abans, la primera opció esborrava tot el que era antic a la carpeta.
+
+## Gràcies
+
+Gràcies als autors de les idees dels filtres **NB2** (NR0V, LZ2HV, DL2FW) i **ZAP** (K1JT i el WSJT Development Group), a PA1HD per les idees per a QO-100 i als testers que han provat aquesta versió: IK0LYL, IZ1DNQ, IU1MJS, IW1ACL, IV3DXW, IK3BNO, IZ0BTV, IK5AEQ, IK3JLT, IC8FAX, IZ7AUH, IT9RWB, IW1DQS, IZ0JNY i els altres. Mira també el capítol **Agraïments**.
 
 # Novetats de la 1.5.0
 
@@ -58,7 +164,7 @@ Aquest manual també s'obre dins el programa: **Ajuda › Manual de NBMODES…**
 
 ## Instal·lar
 
-1. Executa l'instal·lador `NBMODES-IC8TEM-…-win64.exe` i segueix els passos. NBMODES s'instal·la al costat de WSJT-X i JTDX sense tocar-los: carpetes, configuració i registres van separats.
+1. Executa l'instal·lador `NBMODES-IC8TEM-1.11.0-windows-x64-setup.exe` (Windows de 64 bits) o `…-windows-x86-setup.exe` (Windows de 32 bits) i segueix els passos. NBMODES s'instal·la al costat de WSJT-X i JTDX sense tocar-los: carpetes, configuració i registres van separats. Si tens la 1.9.0 o la 1.10.0, llegeix «Com passar a la 1.11.0».
 2. L'instal·lador no conté l'API de SDRplay ni la DLL d'Icom per a ExtIO: si les necessites, baixa-les dels webs dels fabricants.
 3. A la primera engegada s'executa la **prova d'acceptació automàtica**: comprova l'àudio, el CAT, el descodificador amb fitxers WAV de prova, les carpetes i la xarxa, i escriu el resultat al registre detallat (línies `COLLAUDO`). Mai no transmet.
 
@@ -66,7 +172,7 @@ Aquest manual també s'obre dins el programa: **Ajuda › Manual de NBMODES…**
 
 A la primera engegada una finestra proposa, pas a pas:
 
-- **importar la configuració** de WSJT-X, JTDX o MSHV (**Fitxer › Importa la configuració de WSJT-X / JTDX / MSHV…**). Els fitxers dels altres programes només es llegeixen: en veus una vista prèvia i la configuració s'aplica quan prems D'acord;
+- **importar la configuració** de WSJT-X, JTDX o MSHV (**Fitxer › Importa la configuració de WSJT-X / JTDX / MSHV…**). Els fitxers dels altres programes només es llegeixen: en veus una vista prèvia i la configuració s'aplica quan prems D'acord. De JTDX també porta els colors (clars i foscos), els filtres de missatges, les llistes de buscats, els avisos i el locator de fins a 8 caràcters; mai no es prenen contrasenyes ni tokens;
 - **importar el log** de QLog, Log4OM, CQRLOG o d'un fitxer ADIF (**Fitxer › Log › Importa QSO**). El log original no es toca mai;
 - comprovar **indicatiu, locator i targeta de so**. Si falta la targeta de so, un avís ho diu de seguida.
 
@@ -74,7 +180,7 @@ Per refer-ho tot des del principi fes servir **Fitxer › Reconfiguració guiada
 
 ## Perfils d'estació
 
-Si fas servir diverses ràdios o estacions, cada configuració de WSJT-X és un **perfil**. El menú **Perfils** de la barra de menús els mostra: l'actiu està marcat i els altres s'activen amb un clic (ràdio, àudio i tota la configuració del perfil canvien alhora).
+Si fas servir diverses ràdios o estacions, cada configuració de WSJT-X és un **perfil**. El menú **☰ › Perfils** els mostra: l'actiu està marcat i els altres s'activen amb un clic (ràdio, àudio i tota la configuració del perfil canvien alhora). A les vistes normal i JTDX el botó amb el nom del perfil (amb «+» per a un perfil nou) és a la barra blava de dalt.
 
 # La finestra principal
 
@@ -84,7 +190,8 @@ Si fas servir diverses ràdios o estacions, cada configuració de WSJT-X és un 
 - **Freqüència RX**: les línies de la teva freqüència de recepció i del QSO en curs.
 - **Targeta d'ordres**: missatges Tx1–Tx6, freqüència, rellotge, botons grans (Activa TX, Atura TX, Monitor, Sintonitzar), volums RX i TX.
 - **Columna dreta**: les targetes plegables **Estat**, **Cues i llistes**, **Descodificar**, FT8 Activity i Filtres. Arrossega la franja de la vora per eixamplar-la o estrènyer-la; doble clic per tornar a l'amplada automàtica.
-- **Botons de modes i bandes**: a dalt o a la dreta en columna (**Visualitza › Bandes i modes a la dreta**). Amb **Visualitza › Botons de modes i bandes…** tries quins botons es mostren.
+- **Botons de modes i bandes**: a dalt o a la dreta en columna (**Visualitza › Bandes i modes a la dreta**). Amb **Visualitza › Botons de modes i bandes…** tries quins botons es mostren. Si les files no hi caben, o amb **Visualitza › Show the Mode and Band rows** (mostra les files de Mode i Banda) desactivat, **Mode** i **Banda** es converteixen en llistes desplegables a la barra blava de dalt (*Configuració › Divers › Mode and Band rows:* Automàtica / Always shown / Always hidden, és a dir, automàtica, sempre visibles, sempre amagades; Automàtica amaga les files quan la finestra fa menys de 1100 píxels d'amplada).
+- **Espectre**: per defecte mostra 0-3000 Hz; la descodificació arriba igualment com a mínim a 4000 Hz.
 
 ## Disposició automàtica i pantalles petites
 
@@ -94,17 +201,19 @@ Si fas servir diverses ràdios o estacions, cada configuració de WSJT-X és un 
 - **Activitat de banda a tota l'alçada**: descodificacions a l'esquerra a tota l'alçada, ordres a la dreta;
 - **Clàssica**: la disposició de WSJT-X.
 
+Al mateix menú, a la part de les vistes, tries la vista: **Vista normal**, **Vista compacta**, **Vista MSHV** o **Vista JTDX**. Des de la 1.11.0 les ordres són les mateixes a totes les vistes; una ordre activada que la vista no mostra apareix a «⚠ Active, not shown here: …» (activa, no es mostra aquí).
+
 Si la disposició triada no hi cap, NBMODES fa servir la més propera que hi cap i ho escriu al registre (línia «Disposizione finestra»).
 
 ### Vista compacta (dos NBMODES l'un al costat de l'altre)
 
 **Visualitza › Vista compacta** (Ctrl+Maj+P) serveix per tenir dos NBMODES l'un al costat de l'altre en una pantalla de 1920×1080, per exemple un per ràdio. En lloc de la barra de menús i dels botons hi ha una sola fila:
 
-- **☰** obre tots els menús (també amb Ctrl+Maj+M);
+- **☰** obre el menú, el mateix que a totes les vistes (també amb Ctrl+Maj+M), amb **Automation** a dalt de tot;
 - el **nom de la instància** (el donat amb `-r`, per exemple `nbmodes.exe -r "IC-9700"`) en el seu color; el color és també la vora superior de la fila i es canvia amb **Visualitza › Color de la instància…**;
 - les llistes desplegables **Banda** i **Mode**, després freqüència, hora UTC, període TX, nivell d'àudio i estat del CAT.
 
-L'Activitat de banda ocupa tota l'alçada a l'esquerra; a la dreta queden Freqüència RX, la targeta d'ordres i a sota **Multi Answer** (desactivat: una targeta petita amb **Activa**). Les targetes Estat, Cues i llistes i Descodificar, la llegenda i els botons desapareixen. En WSPR la columna de targetes es manté. Torna a prémer Ctrl+Maj+P per tornar a la finestra completa.
+L'Activitat de banda ocupa tota l'alçada a l'esquerra; a la dreta queden Freqüència RX, la targeta d'ordres i a sota **Multi Answer** (desactivat: una targeta petita amb **Activa**); amb Multi Answer apagat hi ha el requadre **Commands** (ordres) amb les ordres de la targeta, i a sota dels botons sempre **Vol RX**, **Vol TX** i **Mantén freq. TX**. Les targetes Estat, Cues i llistes i Descodificar, la llegenda i els botons desapareixen. En WSPR la columna de targetes es manté. Torna a prémer Ctrl+Maj+P per tornar a la finestra completa.
 
 En pantalles més petites de 1600×900, **Configuració › General › Pantalla** té l'element **Pantalla petita**: botons i camps més prims i la lletra MS Shell Dlg 2 a 8 punts. Amb **Automàtica** decideix el programa en engegar.
 
@@ -114,7 +223,8 @@ La targeta **Estat** mostra en una graella: ràdio i CAT, TX, potència i ROE, a
 
 ## Rellotge i període
 
-- El gran **rellotge UTC** mostra també la diferència amb el servidor NTP (per defecte `pool.ntp.org`, es canvia amb el botó dret). Per sobre de ±0,5 s es torna vermell.
+- El gran **rellotge UTC** mostra l'hora del PC. La diferència amb el servidor NTP («NTP +0.03 s», per defecte `pool.ntp.org`, es canvia amb el botó dret) és a la franja de baix a la dreta i es torna vermella per sobre de ±0,5 s.
+- **Avís del rellotge**: a la capçalera de l'Activitat de banda apareix un avís, per exemple «⚠ Rellotge avançat 0.72 s (NTP)», amb el botó **Correct** (corregeix): NBMODES desplaça els seus propis períodes fins a ±3 s, sense tocar el rellotge de Windows; **Treu** torna al rellotge del PC; amb el botó dret tries **Corregeix automàticament**. La correcció no es desa.
 - La **barra del període** és verda en el teu període, grisa en recepció i vermella en transmissió.
 - La casella **TX 15/45** (o 00/30) diu en quina meitat del minut transmets.
 
@@ -139,6 +249,8 @@ Obre-la amb **Fitxer › Configuració...** o **F2**. Si l'obres en recepció, l
 - **Desplaçaments dels transverters**: a **Configuració › Freqüències**, per a cada banda, amb desplaçaments RX i TX separats (columna *Offset TX*; buida = com RX).
 - Si una banda és **rebutjada per la ràdio** (per exemple 144 MHz en un equip només HF), apareix un avís de seguida i la freqüència continua editable.
 - **Errors aïllats del CI-V** (IC-7300 i similars): Hamlib ho torna a provar tres vegades abans de tancar el control. Consell: *CI-V Transceive* apagat i cap altre programa al mateix port CI-V.
+- **Radio power** (alimentació de la ràdio): **☰ › Eines › Radio power** engega i apaga la ràdio, com a JTDX (dues caselles a *Configuració › Ràdio*).
+- Amb el split **Falseja-ho** (Fake It), un VFO B que havia quedat d'un altre ús ja no es pren com a freqüència de transmissió.
 
 ### Diversos programes a la mateixa ràdio
 
@@ -146,12 +258,13 @@ NBMODES ofereix un **servidor rigctld** (127.0.0.1:4532) i un **servidor TCI** (
 
 ## Àudio
 
-Com a WSJT-X. A més, la targeta Estat té un indicador del nivell d'entrada i avisa si falta l'àudio. Els volums **Vol RX** i **Vol TX** són a la fila dels botons grans; el valor en dB es pot escriure a mà.
+Com a WSJT-X. A més, la targeta Estat té un indicador del nivell d'entrada i avisa si falta l'àudio. Els volums **Vol RX** i **Vol TX** són a la fila dels botons grans; el valor en dB es pot escriure a mà. **Vol RX**, **Vol TX**, AGC i Potència canvien amb la roda del ratolí només després d'un clic al control lliscant.
 
 ## General: seqüència automàtica
 
 - **Vigilant de TX**: minuts de transmissió sense intervenció després dels quals la TX s'atura. El mateix valor també és a la finestra principal.
 - **Repeticions sense resposta** i **després CQ**: després de quantes transmissions del mateix missatge sense resposta la seqüència automàtica es rendeix (4 per defecte, 0 = mai). Amb *després CQ* apagat (per defecte) la transmissió s'atura (Activa TX apagat, l'indicatiu DX es queda); amb *després CQ* activat s'esborra el DX i el programa torna al CQ. Val amb *Seqüència Automàtica* activada, no amb Multi Answer, Fox/Hound i concursos.
+- **Allow TX on the same frequency as the DX** (permet la TX a la mateixa freqüència del DX; requadre **Comportament**, activada per defecte): en FT8/FT4, si crides el DX a la seva freqüència i ell respon a un altre, la TX continua. Desactivada: la TX s'atura, com a WSJT-X i JTDX. Fox/Hound, concursos, Caça WP+ i Multi Answer mantenen l'aturada.
 - **MS: abandona després de**: en els QSO aleatoris per meteor scatter (MSK144, FSK441, JTMS, ISCAT, JT6M), amb Auto activat, després de quants minuts sense un ping de l'estació cridada el programa torna al CQ (10 per defecte, 0 = mai).
 - **Filtratge del log** (sota les dades de l'estació): «Fes servir l'indicatiu actual» i «Filtra el log a partir de la data/hora». Garanteixen que només comptin com a «ja treballats» els QSO correctes.
 
@@ -245,6 +358,9 @@ A la targeta Filtres, **«Treballat = tot el grup de bandes»**: un indicatiu tr
 - **Filtres de missatges** (com a JTDX): amaga el text lliure, els missatges de concurs i de telemetria.
 - **Només estacions LoTW** i **Amaga les estacions que no usen LoTW**.
 - **Filtres UDP**: només els CQ i els missatges per a tu van a JTAlert, GridTracker i similars, mai les descodificacions dubtoses.
+- **Bypass** (capçalera de l'Activitat de banda): ho mostra tot durant un moment; mai no està actiu alhora que Filtres i CQ/73.
+- **Highlight callsigns, grids and countries** (ressalta indicatius, quadrícules i països) com a JTDX: les línies que busques en majúscules cursives del teu color, sense amagar res.
+- Qui et crida és sempre **vermell** (fons vermell, text negre) a totes les vistes.
 
 # Fer un QSO
 
@@ -262,11 +378,11 @@ Amb indicatius compostos o no estàndard Tx1 és obligatori. En Fox/Hound decide
 
 ## Buscats i DXpeditions
 
-**Accessoris › FT8/FT4 › Llistes de buscats (WP) i DXpedition…**: indicatius, prefixos (amb `*`), entitats DXCC i locators. Les línies que hi coincideixen prenen el seu color. Quan registres un QSO amb una estació buscada, surt sola de la llista.
+**Accessoris › FT8/FT4 › Llistes de buscats (WP) i DXpedition…**: indicatius, prefixos (amb `*`), entitats DXCC i locators. Les línies que hi coincideixen prenen el seu color. Quan registres un QSO amb una estació buscada, surt sola de la llista. Fox, Hound, SuperFox i SuperHound es trien a **☰ › Automation › DXpedition (Fox/Hound)** (també a *Descodificar › Mode*); un botó vermell mostra l'estat. En sortir de l'FT8, Fox i Hound s'apaguen juntament amb Activa TX.
 
 # Multi Answer
 
-**Multi Answer** (del MSHV de LZ2HV) respon a diverses estacions: l'una darrere l'altra, o juntes en **slots simultanis** com el Fox de WSJT-X. Activa'l amb **Accessoris › FT8/FT4 › Multi Answer**; les opcions són a **Opcions de Multi Answer…**.
+**Multi Answer** (del MSHV de LZ2HV) respon a diverses estacions: l'una darrere l'altra, o juntes en **slots simultanis** com el Fox de WSJT-X. Activa'l amb **Accessoris › FT8/FT4 › Multi Answer** o **☰ › Automation › Multi Answer**; les opcions són a **Opcions de Multi Answer…**.
 
 ## La cua
 
@@ -297,7 +413,7 @@ Sense desbloqueig, diversos slots només es permeten en HF a més de 4 kHz de le
 
 # Caça WP+
 
-La **Caça WP+** (dels derivats de WSJT-Z) busca estacions interessants i les crida tota sola. Activa-la amb el botó **Caça WP+** de la targeta QSO; el botó ⚙ obre les opcions.
+La **Caça WP+** (dels derivats de WSJT-Z) busca estacions interessants i les crida tota sola. Activa-la amb el botó **Caça WP+** de la targeta QSO (també a **☰ › Automation**); el botó ⚙ obre les opcions.
 
 - **Cua prioritària**: Ctrl+doble clic en una línia (▶ n al final de la línia).
 - **Tria de la següent**: DXCC, quadrícula o banda nous, amb SNR, LoTW, continent («fora del meu continent») o «la més llunyana»; primer les que et senten a PSK Reporter (📶).
@@ -338,6 +454,8 @@ En els modes meteor scatter s'obre la **pantalla MS** (en lloc del Gràfic ràpi
 - **clic esquerre** en un ping = descodificació estreta, **clic dret** = descodificació més ampla, sempre a la profunditat màxima;
 - casella **Auto (xarxa neuronal)**: una petita xarxa reconeix meteors, avions, guspires i portadores i tria tota sola les zones per tornar a descodificar, amb una fracció de la CPU.
 
+Des de la 1.11.0 la finestra de la pantalla MS és un terç més petita, amb la mateixa mida de text.
+
 ## FSK441, JTMS, ISCAT, JT6M, FSK315 i MSKMS
 
 Aquests modes fan servir els **descodificadors i generadors de MSHV** dins de NBMODES, en recepció i en transmissió. El mode es tria a la pantalla MS. Les línies van a l'Activitat de banda i a ALL.TXT amb el nom del mode. El descodificador de MSHV ja mostra tots els pings.
@@ -345,6 +463,10 @@ Aquests modes fan servir els **descodificadors i generadors de MSHV** dins de NB
 ## Punts calents
 
 A les línies dels modes MS apareixen els **angles dels punts calents** A i B (azimut directe ± δ, taula AMS), com a MSHV.
+
+## Macros com a MSHV
+
+Les macros Tx1–Tx7 com a MSHV (també per a MSK144, FT8, FT4, Q65 i JT65) són a la pestanya **Macros de TX** de la Configuració; **☰ › Eines › MS macros (as MSHV)…** (macros MS com a MSHV) l'obre. Les macros per defecte donen els mateixos missatges que abans.
 
 # EME
 
@@ -357,7 +479,7 @@ A les línies dels modes MS apareixen els **angles dels punts calents** A i B (a
 
 ## Aircraft scatter
 
-**Accessoris › Aircraft scatter**: des de 144 MHz, amb el locator del DX, NBMODES llegeix les posicions dels avions (airplanes.live, OpenSky com a reserva) i t'avisa quan un avió travessa el volum comú. La finestra mostra avió, altitud (FL i metres), inici i durada de la finestra i el Doppler. Les opcions exclouen els avions sota el teu horitzó i els que tenen un angle d'arribada massa alt; pots enviar les finestres al DX per KST.
+**Accessoris › Aircraft scatter**: des de 144 MHz, amb el locator del DX, NBMODES llegeix les posicions dels avions (airplanes.live, OpenSky com a reserva) i t'avisa quan un avió travessa el volum comú. La finestra mostra avió, altitud (FL i metres), inici i durada de la finestra i el Doppler. Les opcions exclouen els avions sota el teu horitzó i els que tenen un angle d'arribada massa alt; pots enviar les finestres al DX per KST. La finestra **☰ › Eines › Aircraft data (exchange with the services)…** (dades d'avions, intercanvi amb els serveis) mostra cada intercanvi amb airplanes.live, VHF e Superiori i OpenSky.
 
 ## Xat KST
 
@@ -365,7 +487,7 @@ A les línies dels modes MS apareixen els **angles dels punts calents** A i B (a
 
 ## DX cluster
 
-**Accessoris › Chat & Cluster › DX cluster…**: finestra amb filtres de banda i mode; clic = QSY i indicatiu DX, doble clic = cridar. Des del clic dret en una descodificació pots enviar un spot al cluster o a DXSummit (sempre amb confirmació).
+**Accessoris › Chat & Cluster › DX cluster…**: finestra amb filtres de banda i mode; clic = QSY i indicatiu DX, doble clic = cridar. Des del clic dret en una descodificació pots enviar un spot al cluster o a DXSummit (sempre amb confirmació). La finestra **Telnet cluster** mostra el text del servidor.
 
 **Cluster DM4X** (dm4x.ddns.net:8500, spots de PSK Reporter): es connecta sol quan el subratllat de PSK Reporter està activat, amb el teu indicatiu i «-7». Qui et fa un spot queda subratllat en groc de seguida, durant 30 minuts; el locator de 6 caràcters declarat per qui fa l'spot corregeix CALL3.TXT. La connexió s'espera fins a 60 s, i els nous intents es fan a partir de 60 s.
 
@@ -376,7 +498,7 @@ A les línies dels modes MS apareixen els **angles dels punts calents** A i B (a
 
 ## Rotor
 
-**Eines › Rotor (rotctld)…**: amb el servidor rotctld de Hamlib, un doble clic en una descodificació gira l'antena cap al DX; un avís indica quan el DX és fora del lòbul. Per a l'aircraft scatter també hi ha PstRotator per UDP (port 12040).
+**Eines › Rotor (rotctld)…**: amb el servidor rotctld de Hamlib, un doble clic en una descodificació gira l'antena cap al DX; un avís indica quan el DX és fora del lòbul. Per a l'aircraft scatter també hi ha PstRotator per UDP (port 12040). **☰ › Eines › Station (rotator, power, SWR)…** (estació: rotor, potència, ROE) reuneix el rotor (girar, aturar, cap al DX, camí llarg) i el mesurador de potència de la ràdio en una sola finestra. En els modes meteor scatter el rotor pot apuntar als punts calents A/B.
 
 # Satèl·lits i crossband
 
@@ -405,7 +527,9 @@ La **correcció RX** compensa la deriva del LNB de QO-100: ajusta-la fins que la
 
 - **SDRplay** (RSP1 i família) amb l'API de SDRplay instal·lada a part;
 - **TCI I/Q** (ExpertSDR, SunSDR);
-- **ExtIO** per a HDSDR, inclosa la sortida I/Q de l'IC-7610 amb la DLL d'Icom;
+- **ExtIO** per a HDSDR, inclosa la sortida I/Q de l'IC-7610 amb la DLL d'Icom; la DLL ha de tenir la mateixa arquitectura que NBMODES (DLL de 64 bits amb la versió x64, de 32 bits amb la versió x86);
+- **KiwiSDR** (I/Q o àudio) per xarxa, només recepció;
+- **SpyServer** (Airspy, HF+, RTL-SDR) per xarxa, només recepció;
 - **RTL-SDR per xarxa (rtl_tcp)**: adreça i opcions al camp «Fitxer o DLL», per exemple `192.168.1.20:1234 gain=30 ppm=-2`; buit = 127.0.0.1:1234;
 - **SDRangel** per l'API REST.
 
@@ -422,6 +546,7 @@ Des del mateix flux I/Q NBMODES pot escoltar **dues freqüències alhora** (per 
 - escriu les freqüències separades per comes, també amb el mode (`14.074, 14.080 FT4, 14.090 FT8+FT4`), o fes servir **Omple** per a un canal cada 2,8 kHz a tot el segment digital;
 - els modes poden ser FT8, FT4, FT2 o mixtos (FT8+FT4, FT8+FT4+FT2);
 - la pestanya **DX sentits** destaca els DXCC nous; els spots al cluster o a DXSummit sempre demanen confirmació; PSK Reporter és opcional i està apagat;
+- la pestanya **DX alerts** (avisos DX) té una fila per cada DX per cridar, amb les bandes i els modes on se sent;
 - una petita xarxa neuronal mira l'espectre de cada canal i dona prioritat als que tenen senyal.
 
 **Quants canals?** En un PC antic (2 nuclis, 4 GB): com a molt uns **8 canals FT8 o FT4, o 4 FT2, o 4 FT8+FT4**. En un PC recent: fins a 20 canals FT8 o FT4. Si el PC no hi arriba, la línia d'estat diu «N períodes saltats».
@@ -451,7 +576,11 @@ Cada versió de prova escriu el registre detallat `NBMODES-verbose.log` a la car
 
 ## Actualitzacions automàtiques
 
-**Ajuda › Actualitzacions automàtiques…**: NBMODES consulta GitHub cada 30 minuts (després d'un error de xarxa ho torna a provar al cap d'una hora) i baixa la versió nova en silenci. Només s'instal·la quan l'estació està en repòs: sense TX, Activa TX apagat i cap finestra oberta durant almenys 2 minuts. Després NBMODES es reinicia amb la mateixa ràdio.
+**Ajuda › Actualitzacions automàtiques…**: NBMODES consulta GitHub uns 90 segons després d'engegar i després una vegada al dia, i només mira les versions oficials. Baixa la versió nova tot sol, la comprova (SHA-256) i pregunta «**Install now?**» (Instal·lar ara?). Amb **Install now** (instal·la ara) la instal·la tan aviat com l'estació està en repòs (sense TX, Activa TX i Sintonitzar apagats, cap finestra de diàleg oberta) durant almenys 2 minuts, i després es reinicia amb la mateixa ràdio; amb **Més tard** torna a preguntar a la propera engegada. Abans d'instal·lar guarda una còpia de seguretat i torna a la versió anterior si alguna cosa va malament. Mai no interromp una transmissió. No cal cap token de GitHub. Des de la 1.9.0 o la 1.10.0 instal·la la 1.11.0 una vegada a mà (mira «Com passar a la 1.11.0»).
+
+## Fitxers desats
+
+«Elimina els arxius desats després de 30 dies» i «Conserva els fitxers WAV desats» esborren només els fitxers amb els noms que els dona el programa, mai altres fitxers de la carpeta.
 
 ## Banc de proves dels descodificadors FT8
 
@@ -485,7 +614,8 @@ Les passades beta8 només existeixen amb el descodificador d'un fil; SD, superld
 | La TX no s'engega | Vigilant esgotat? Massa tard en el període (més de 4,5 s en FT8)? Crossband actiu sense split? |
 | Banda rebutjada per la ràdio | La ràdio no té aquesta banda: tria una altra freqüència o un transverter |
 | Línies AP que arriben tard | És el filtre a priori: espera la confirmació o abaixa el llindar al banc de proves |
-| La finestra no cap a la pantalla | *Visualitza › Disposició de la finestra principal › Automàtica* i, per sota de 1600×900, *Pantalla petita* |
+| La finestra no cap a la pantalla | *Visualitza › Disposició de la finestra principal › Automàtica* i, per sota de 1600×900, *Pantalla petita*; o la vista compacta o JTDX |
+| No arriben les actualitzacions (1.9.0 o 1.10.0) | Instal·la la 1.11.0 una vegada a mà amb l'instal·lador x64 o x86 de GitHub |
 | El programa es tanca o es bloqueja | *Ajuda › Informa d'un problema…* i envia el zip |
 
 # Dreceres útils
@@ -495,6 +625,7 @@ Les passades beta8 només existeixen amb el descodificador d'un fil; SD, superld
 | F1 | Guia d'usuari en línia de WSJT-X |
 | F2 | Configuració |
 | F3 | Dreceres de teclat |
+| Ctrl+Maj+M | Menú ☰ (totes les vistes) |
 | Esc | Atura TX |
 | Alt+F1…F6 | Activa TX i envia Tx1…Tx6 |
 | Ctrl+Maj+P | Vista compacta |
