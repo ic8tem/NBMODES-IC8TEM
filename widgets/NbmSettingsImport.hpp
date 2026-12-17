@@ -18,6 +18,7 @@
 #include <QString>
 #include <QStringList>
 #include <QVariantMap>
+#include <QRegularExpression>
 
 class Configuration;
 class QSettings;
@@ -25,6 +26,14 @@ class QWidget;
 
 namespace nbm
 {
+  // IC8TEM-Claude (17/12, voce 465, sessione generale: «deve accettare 4, 6 e 8 caratteri»): JTDX salva anche il
+  // locatore esteso a 8 (JN70CN83), che la casella di NBMODES accetta; prima l'import lo segnava «non valido»
+  inline bool importGridOk (QString const& grid)
+  {
+    static QRegularExpression const re {"^[A-R]{2}[0-9]{2}([A-X]{2}([0-9]{2})?)?$", QRegularExpression::CaseInsensitiveOption};
+    return re.match (grid).hasMatch ();
+  }
+
   struct SettingsImportSource
   {
     QString program;   // "WSJT-X", "JTDX", "MSHV"

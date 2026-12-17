@@ -73,6 +73,16 @@ IC8TEM: «inserisci nei ringraziamenti chi ha prodotto il filtro zap e chi ha pr
 - Aggiunto in `widgets/about.cpp` (e `translations/wsjtx_it.ts`), `README.md` (tabella e Ringraziamenti/Thanks), `manual/manuale-it.md` e `manuale-en.md` (capitoli ZAP/NB2, Provenienza, tabella, Crediti), `docs/PROVENIENZA.md`, `docs/COLLABORATORI.md`; righe di provenienza in `lib/nbm_blank.f90`, `lib/nbm_mscleaner.*`, `lib/ft8_decode.f90`.
 - Da fare dopo l'unione: rigenerare `manual_it.html`, `manual_en.html` e i PDF col flusso del manuale (`manual/build-manual.sh`, CI `nbmodes-manuale.yml`); qui sono stati toccati solo i sorgenti `.md`.
 - Incerto, da chiedere a IC8TEM se vuole una prova in più: l'origine del «con e senza» (nessuna prova scritta che venga da WDSP; il commento dice solo «idea di MSHV-IC8TEM»).
+## Voce 465 (17/12): import da JTDX, colori e notifiche — FATTA il 17/12
+IC8TEM, con la foto della scheda Notifications e il suo JTDX.ini: «studia i colori di jtdx, le impostazioni, così migliori l'import delle impostazioni». Ramo `claude/v465-import-jtdx-colori-97be5e`; studio in `docs/studio-465-import-jtdx.md`.
+- **Fatto**: due serie di colori (chiara e scura), colori anche come testo, «RR73/73», filtri nascondi liberi/contest/telemetria/mio continente, liste Wanted nell'elenco Ricercati, «togli dopo il log», avvisi sonori AlertOn*, riga di riepilogo nel registro. Non tocca `mainwindow_nbmlayout.cpp`.
+- **Prova in test-mode** (copia di exe e DLL, `laytest-v465`, Rig=None, radio/CAT/PTT/audio tolti dall'import): letto solo la copia del JTDX.ini messa sotto `qttest\JTDX`; registro «638 chiavi nel file, 236 importate, 402 ignorate»; le righe della demo DXCC passano da #c06060 (NBMODES) a #c09994 (colorNewState di IC8TEM); serie scura importata a parte. Foto in `NBMODES-build\foto-465\`; profilo di prova rimesso com'era, copie del JTDX.ini tolte.
+- **Visto in prova, fuori voce**: il locatore a 8 caratteri di JTDX (JN70CN83) è segnato «non valido» e non si importa.
+- **Da decidere con IC8TEM** (domande nello studio):
+  - «don't show it» va su «Nascondi già lavorati» (nasconde anche i CQ): va bene?
+  - paesi Wanted di JTDX (prefissi DXCC): convertirli in nomi col cty.dat?
+  - filtri callsign/country di JTDX, che **nascondono**: lista nera e «DXCC no», oppure evidenziazione (441)?
+  - funzioni mancanti: nascondi le mie TX, solo CQ, solo CQ e 73, filtro di parole (Content), prefisso e stato accanto al paese, «già lavorato» dal log da una data, bande a orario, limiti di ripetizione della sequenza, avviso prefisso nuovo, RigPower nel .ini della radio.
 
 ## Voce 460 (17/12): punti bassi della verifica 451 — FATTA in parte il 17/12
 

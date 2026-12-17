@@ -108,6 +108,19 @@ namespace nbm
       auto const values = read (file);
       for (auto i = values.constBegin (); i != values.constEnd (); ++i)
         {
+          // IC8TEM-Claude (17/12, voce 465): una chiave che finisce con «+» aggiunge voci all'elenco che c'e' al
+          // riavvio (senza doppioni), invece di sostituirlo: cosi' le voci dei Ricercati tolte o aggiunte fra
+          // l'importazione e il riavvio (finestra, log di un QSO) non si perdono
+          if (i.key ().endsWith ('+'))
+            {
+              auto const key = i.key ().chopped (1);
+              auto list = target->value (key).toStringList ();
+              for (auto const& e : i.value ().toStringList ())
+                if (!e.trimmed ().isEmpty () && !list.contains (e, Qt::CaseInsensitive)) list << e;
+              target->setValue (key, list);
+              done << key;
+              continue;
+            }
           target->setValue (i.key (), i.value ());
           done << i.key ();
         }

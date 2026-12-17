@@ -4,6 +4,7 @@
 #include <QTemporaryDir>
 #include "widgets/NbmJtdxFullImport.hpp"
 #include "widgets/NbmImportPending.hpp"
+#include "widgets/NbmSettingsImport.hpp"
 
 using namespace nbm;
 
@@ -29,15 +30,20 @@ class TestNbmJtdxFullImport : public QObject
            "[Configuration]\n"
            "MyCall=N0CALL\nTxDelayInt=100\nTxWatchdogTimer=6\nTuneTimer=30\nClearCallGrid=true\n"
            "WriteDecodedALLTXT=true\nhideEurope=true\nAggressive=1\nnPreampass=4\nEQSLPasswd=x\n"
+           "HideFreeMsgs=true\nHideMsgsWithOwnContinent=true\n"
            "Macros=@@ TNX 73, TU ^ 73\ncolorCQ=@Variant(\\0\\0\\0\\x43\\x1\\xff\\xff\\0\\0\\0\\0\\0\\0\\0\\0)\n"
            "FrequenciesForModes=\"@Variant(\\0\\0\\0\\x7f\\0\\0\\0!FrequencyList_v2::FrequencyItems\\0\\0\\0\\0\\0)\"\n"
            "[Common]\n"
            "Mode=T10\nNDepth=2\nFT8Sensitivity=1\nNFT8Passes=3\nSaveWav=1\nLockTxFreq=true\nAutoSequence=true\n"
            "RxFreq=1500\nTxFreq=9999\nNFT8Cycles=5\nSeqAnswerCQCount=false\n"
            "QuickCall=false\nbh_20m=true\nQRG1=3567\nSkipTx1=true\n"
+           "HideFTContestMessages=true\nHideTelemetryMessages=false\nClearWCallAtLog=false\n"
            "RRR\\RR73=true\n"
            "[WSPR%20Band%20Hopping]\nGrayLineDuration=60\n"
-           "[MainWindow]\nTxFirst=true\nMRUdir=C:/x\n";
+           "[MainWindow]\nTxFirst=true\nMRUdir=C:/x\n"
+           // voce 465: liste Wanted finte (fra virgolette, come le scrive JTDX)
+           "WantedCallCommaList=\"N0CALL,k1abc/p\"\nWantedPrefixCommaList=\"DU7,VY0*\"\n"
+           "WantedGridCommaList=\"FN31,ZZ99,jn70ab\"\nWantedCountryCommaList=\"S0,YN\"\nShowWanted=true\n";
   }
 
   struct Read
@@ -163,6 +169,103 @@ private Q_SLOTS:
     QVERIFY (res.never.contains ("WideGraph/geometry"));
     QVERIFY (res.never.contains ("MainWindow/MRUdir"));
     QVERIFY (res.never.contains ("WideGraph/PlotWidth"));
+  }
+
+  // IC8TEM-Claude (17/12, voce 465): filtri di JTDX con equivalente in NBMODES e liste Wanted -> elenco Ricercati
+  void voce465FiltersAndWanted ()
+  {
+    auto const r = readSample ();
+    auto const res = jtdxFull::convert (r.vals, r.all, {{"NBM/Wanted", QStringList {"IC8TEM", "N0CALL", "\"Bouvet\""}}});
+    QCOMPARE (target (res, "NBM/HideFreeText").toString (), QString {"true"});
+    QCOMPARE (target (res, "NBM/HideContest").toString (), QString {"true"});
+    QCOMPARE (target (res, "NBM/HideTelemetry").toString (), QString {"false"});
+    QCOMPARE (target (res, "NBM/Filter/HideMyContinent").toBool (), true);
+    QCOMPARE (target (res, "NBM/Filter/On").toBool (), true);   // se no «nascondi il mio continente» non vale
+    QCOMPARE (target (res, "NBM/WantedClearAtLog").toString (), QString {"false"});
+    // l'ultima delle tre liste porta tutte le voci NUOVE (niente doppioni con l'elenco di adesso): nominativi,
+    // prefissi con *, locatori a 4; al riavvio si aggiungono all'elenco di quel momento (chiave con il «+»)
+    QVariant last;
+    for (auto const& c : res.changes) if (c.nbm.contains ("NBM/Wanted+")) last = c.nbm.value ("NBM/Wanted+");
+    QCOMPARE (last.toStringList (), (QStringList {"K1ABC/P", "DU7*", "VY0*", "FN31", "JN70"}));
+    QVERIFY (!target (res, "NBM/Wanted").isValid ());                   // l'elenco intero non si sostituisce mai
+    QVERIFY (res.skipped.contains ("MainWindow/WantedGridCommaList: ZZ99"));   // scartata, ma elencata
+    // i paesi di JTDX sono prefissi DXCC: restano fra le chiavi senza equivalente (proposta nello studio 465)
+    QVERIFY (res.unavailable.contains ("MainWindow/WantedCountryCommaList"));
+    QVERIFY (res.unavailable.contains ("MainWindow/ShowWanted"));
+  }
+
+  void voce465OwnContinentOffLeavesFilters ()
+  {
+    QVariantMap const vals {{"Configuration/HideMsgsWithOwnContinent", "false"}};
+    auto const res = jtdxFull::convert (vals, vals.keys ());
+    QCOMPARE (target (res, "NBM/Filter/HideMyContinent").toBool (), false);
+    QVERIFY (!target (res, "NBM/Filter/On").isValid ());   // spenta: i Filtri di NBMODES non si toccano
+  }
+
+  // revisione 465: con i Filtri spenti ma un filtro DXCC gia' preparato, accenderli a vuoto lo riaccenderebbe
+  void voce465OwnContinentKeepsOtherFiltersOff ()
+  {
+    QVariantMap const vals {{"Configuration/HideMsgsWithOwnContinent", "true"}};
+    auto const res = jtdxFull::convert (vals, vals.keys (), {{"NBM/Filter/On", "false"}, {"NBM/Filter/DxccNo", "OH, SP"}});
+    QCOMPARE (target (res, "NBM/Filter/HideMyContinent").toBool (), true);
+    QVERIFY (!target (res, "NBM/Filter/On").isValid ());
+    QCOMPARE (res.skipped.size (), 1);
+    auto const res2 = jtdxFull::convert (vals, vals.keys (), {{"NBM/Filter/On", "false"}, {"NBM/Filter/OnlyNew", "false"},
+                                                              {"NBM/Filter/Continents", QStringList {}}});
+    QCOMPARE (target (res2, "NBM/Filter/On").toBool (), true);       // niente altro impostato: si accendono
+  }
+
+  void voce465Alerts ()
+  {
+    QVariantMap const on {{"Configuration/AlertOnNewDXCCOB", "true"}, {"Configuration/AlertOnNewPx", "true"}};
+    auto const res = jtdxFull::convert (on, on.keys ());
+    QCOMPARE (target (res, "Configuration/alert_DXCCOB").toBool (), true);
+    QCOMPARE (target (res, "Configuration/alert_Enabled").toBool (), true);   // se no non suona
+    QVERIFY (res.unavailable.contains ("Configuration/AlertOnNewPx"));        // NBMODES non ha l'avviso prefisso
+    QVariantMap const off {{"Configuration/AlertOnMyCall", "false"}};
+    auto const res2 = jtdxFull::convert (off, off.keys ());
+    QCOMPARE (target (res2, "Configuration/alert_MyCall").toBool (), false);
+    QVERIFY (!target (res2, "Configuration/alert_Enabled").isValid ());      // spento: l'interruttore non si tocca
+    // revisione 465: avvisi spenti con l'avviso CQ di NBMODES preparato: l'interruttore resta com'e'
+    auto const res3 = jtdxFull::convert (on, on.keys (), {{"Configuration/alert_Enabled", "false"}, {"Configuration/alert_CQ", "true"}});
+    QCOMPARE (target (res3, "Configuration/alert_DXCCOB").toBool (), true);
+    QVERIFY (!target (res3, "Configuration/alert_Enabled").isValid ());
+  }
+
+  // voce 465: il locatore di JTDX si importa a 4, 6 e 8 caratteri (JN70CN83), non a 5, 7 o 9
+  void voce465GridLengths ()
+  {
+    for (auto const* g : {"JN70", "JN70CN", "JN70CN83", "jn70cn83", "RR99XX99"})
+      QVERIFY2 (nbm::importGridOk (QString::fromLatin1 (g)), g);
+    for (auto const* g : {"", "JN7", "JN70C", "JN70CN8", "JN70CN83A", "JN70CN83AB", "SN70", "JN70YN", "JN70CNA3", "JN70 CN"})
+      QVERIFY2 (!nbm::importGridOk (QString::fromLatin1 (g)), g);
+  }
+
+  void voce465WantedEntries ()
+  {
+    QCOMPARE (jtdxFull::wantedEntries (QStringList {"dl1abc", " ", "DL1ABC"}, 'C', {}), QStringList {"DL1ABC"});
+    QCOMPARE (jtdxFull::wantedEntries ("3Y,FT5*", 'P', {"3y*"}), (QStringList {"3y*", "FT5*"}));
+    QCOMPARE (jtdxFull::wantedEntries ("IO91,S0,AA0,io91xx,RR99", 'G', {}), (QStringList {"IO91", "RR99"}));
+    QVERIFY (jtdxFull::wantedEntries ("", 'C', {}).isEmpty ());
+    QStringList dropped;
+    jtdxFull::wantedEntries ("N0CALL,THIS IS TEXT", 'C', {}, &dropped);
+    QCOMPARE (dropped, QStringList {"THIS IS TEXT"});
+  }
+
+  // revisione 465: le voci Ricercati in attesa si AGGIUNGONO all'elenco del riavvio (che puo' essere cambiato
+  // dopo l'importazione), senza doppioni; una chiave senza «+» sostituisce come sempre
+  void voce465PendingAppendsWanted ()
+  {
+    QDir {}.mkpath (dir_.filePath ("pend465"));
+    auto const pending = dir_.filePath ("pend465/" + importPending::fileName ());
+    QVERIFY (importPending::add (pending, {{"NBM/Wanted+", QStringList {"K1ABC", "DU7*"}}, {"NBM/HideContest", true}}));
+    QSettings target {dir_.filePath ("NBMODES-465.ini"), QSettings::IniFormat};
+    target.setValue ("NBM/Wanted", QStringList {"\"Bouvet\"", "k1abc"});
+    auto const done = importPending::apply (&target, pending, "prova465");
+    QVERIFY (done.contains ("NBM/Wanted"));
+    QCOMPARE (target.value ("NBM/Wanted").toStringList (), (QStringList {"\"Bouvet\"", "k1abc", "DU7*"}));
+    QVERIFY (!target.contains ("NBM/Wanted+"));
+    QCOMPARE (target.value ("NBM/HideContest").toBool (), true);
   }
 
   void pendingAppliedOnceAtStart ()

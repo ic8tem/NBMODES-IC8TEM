@@ -33553,6 +33553,11 @@ La radio si ricollega quando premi OK: controlla il PTT prima di trasmettere.</t
         <translation>%1 colori, %2 scelte (serie %3)</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="698"/>
+        <source>%1 colours of the other theme</source>
+        <translation>%1 colori dell&apos;altro tema</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="694"/>
         <source>dark</source>
         <translation>scura</translation>
@@ -33592,8 +33597,8 @@ La radio si ricollega quando premi OK: controlla il PTT prima di trasmettere.</t
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="722"/>
-        <source>Filters by continent</source>
-        <translation>Filtri per continente</translation>
+        <source>Message filters</source>
+        <translation>Filtri dei messaggi</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="722"/>
