@@ -6965,6 +6965,10 @@ void MainWindow::nbmEnsurePingDisplay ()
         });
       auto const g = m_settings->value ("NBM/PingDisplayGeometry").toByteArray ();
       if (!g.isEmpty ()) m_nbmPing->restoreGeometry (g);
+      // IC8TEM-Claude (17/12, voce 464, richiesta della sessione generale: «se l'operatore la stringe o la allarga, riparte
+      // dalla sua misura»): la chiave era letta qui sopra ma non la scriveva nessuno; ora la scrive la finestra stessa dopo
+      // uno spostamento o ridimensionamento dell'operatore, alla chiusura e all'uscita (writeSettings)
+      m_nbmPing->persistGeometry = [this] (QByteArray const& geometry) {m_settings->setValue ("NBM/PingDisplayGeometry", geometry);};
       // IC8TEM-Claude (8/12, voce 67): Salva 1/2 nella cartella Save, nome come MSHV (nominativo e modo) piu' data e ora
       m_nbmPing->savePath = [this] (nbm::PingPeriod const& p) {
           QString call = m_hisCall.trimmed ().isEmpty () ? QStringLiteral ("NOCALL") : m_hisCall.trimmed ();
