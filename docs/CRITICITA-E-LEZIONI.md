@@ -136,22 +136,28 @@ Dopo la 1.10.0 del 13/12 hanno lavorato insieme fino a 15-16 sessioni, ognuna co
 - Lezione: un file che fa da collo di bottiglia si vede da quante voci lo nominano. Ogni patch parcheggiata va
   segnata in `COMMIT-MANCANTI.md` con il suo «Resta», così l'ultima unione non la perde. Proposta 1 nella sezione 13.
 
-**Il disco pieno ha bloccato i worktree (segnalato dalla sessione generale, dopo il 13/12).**
+**Il disco pieno ha bloccato i worktree (17/12 mattina).**
 - Ogni sessione ha un worktree completo dei sorgenti e spesso una cartella di build propria (`wsjtx-build-vNNN`, circa
   600 MB; la v464 misurata il 17/12 è di 613 MB). Con il disco pieno git non riesce più a creare i worktree e le
   build si fermano a metà.
-- Misura del 17/12: C: con 30 GB liberi su 447 (94 % occupato). In `NBMODES-build` ci sono 83 cartelle `src-*`,
+- Alle 06:10 circa del 17/12 il disco C: era al 99 %, con 4,6 GB liberi. La sessione 461 non partiva, perché il suo
+  worktree richiedeva 5,4 GB.
+- Verso le 06:27, con il sì di IC8TEM, la sessione generale ha cancellato 34 cartelle `wsjtx-build-*` di sessioni
+  chiuse, e lo spazio libero è tornato a 37 GB.
+- Misura più tardi, il 17/12: C: con 30 GB liberi su 447 (94 % occupato). In `NBMODES-build` ci sono 83 cartelle `src-*`,
   20 cartelle `wsjtx-*` e 3,2 GB di ccache. In `.claude/worktrees` ci sono 15 worktree.
 - Lezione: prima di aprire un giro di sessioni nuove, o una build da zero, va guardato lo spazio libero. La pulizia
   va fatta con criterio: solo cartelle di rami già uniti in rel1100 e che nessuno usa. Proposta 6.
 
-**Una cartella di build cancellata mentre un'altra sessione la usava (dopo il 13/12).**
-- Una pulizia per fare spazio ha tolto una cartella di build che un'altra sessione stava usando. Quella sessione ha
-  dovuto rifare la build da zero: con ccache e -j 3 serve circa un'ora.
+**Una cartella di build cancellata mentre un'altra sessione la usava (17/12, verso le 06:27).**
+- Fra le 34 cartelle cancellate per fare spazio (vedi sopra) c'era `wsjtx-build-v406`. Dal nome sembrava della 406,
+  già chiusa, ma la usava ancora la sessione della 452: il suo worktree era nato per la 406. La cartella è stata
+  svuotata mentre la 452 compilava.
+- Nessun codice perso: la 452 ha rifatto la build da capo. Con ccache e -j 3 serve circa un'ora.
 - Era già successo il contrario il 12/12: una prova lunga teneva bloccato `wsjtx-build-1100\nbmodes.exe`, e la build
   della 1.10.0 falliva con «ld: Permission denied». Da allora le prove lunghe si fanno su una copia di exe e DLL.
-- Lezione: una cartella di build non dice chi la sta usando. Prima di cancellarla bisogna saperlo con certezza, non
-  dedurlo dal nome. Proposta 6.
+- Lezione: il nome della cartella di build non dice quale sessione la usa. Prima di cancellarla va controllato a chi
+  appartiene, senza dedurlo dal nome. Proposta 6.
 
 **Gara nel turno comune `turno-build.sh` (16-17/12, risolta il 17/12).**
 - Nella notte del 16/12 IC8TEM ha chiesto «una build alla volta». La mattina dopo, con sette sessioni in coda, ha
@@ -282,7 +288,7 @@ Dopo la 1.10.0 del 13/12 hanno lavorato insieme fino a 15-16 sessioni, ognuna co
 | HOT «Automatico» a metà sked (451 R5-6) | risolta | voce 403, 87b26fe42, 17/12 |
 | Punti bassi della 451 (SpyServer, KiwiSDR, TCI, cluster, b8) | risolta | voce 460, 9efa7943e, 17/12 |
 | Fila su `mainwindow_nbmlayout.cpp` | aperta | regola in vigore; proposta 1 |
-| Disco quasi pieno | aperta | 94 % il 17/12; proposta 6 |
+| Disco quasi pieno | aperta | 99 % alle 06:10 del 17/12, poi pulizia di 34 cartelle; 94 % più tardi; proposta 6 |
 | Cartelle di build senza indicazione di chi le usa | aperta | proposta 6 |
 | Rami partiti dalla 1.10.0 | aperta | si evita nei brief; proposta 5 |
 | Opzione che cancella tutti i file vecchi della cartella | aperta | voce 458, sessione della 455 |
@@ -397,8 +403,9 @@ indicano il problema, la proposta, il costo e il guadagno. Nessuna è ancora fat
 
 ### Proposta 6 – Turno di build più sicuro: spazio su disco e cartelle in uso
 
-- **Problema:** il disco pieno che ha bloccato i worktree, oggi al 94 % con 30 GB liberi. Inoltre la cartella di
-  build cancellata mentre un'altra sessione la usava, e il 12/12 l'exe bloccato da una prova lunga.
+- **Problema:** il 17/12 alle 06:10 il disco era al 99 % e la 461 non partiva. Nella pulizia delle 06:27 è stata
+  svuotata `wsjtx-build-v406`, che la 452 stava usando per compilare. Già il 12/12 l'exe era rimasto bloccato da una
+  prova lunga. Oggi il disco è di nuovo al 94 %, con 30 GB liberi.
 - **Proposta:** tre ritocchi agli script di `NBMODES-build`, che stanno fuori dal repository:
   - `turno-build.sh` controlla lo spazio libero prima di partire. Sotto i 15 GB non compila: dice quanto manca ed
     elenca le cartelle più grandi e più vecchie. Non cancella niente da solo;
