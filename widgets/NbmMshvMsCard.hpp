@@ -36,6 +36,17 @@ namespace nbm
     return sideNow ? avail >= need : avail >= need + margin;
   }
 
+  // IC8TEM-Claude (17/12, voce 415, IC8FAX: «vista mshv non rientra da altri modi verso msk144»): con i comandi a
+  // destra la misura della scheda puo' restare sotto il minimo vero che Qt le da' dopo (registro: misurata 1492 px,
+  // ora 1661 px, con 1553 px disponibili). La larghezza che serve e' la misura piu' piccola (fra le compattazioni)
+  // piu' quello che manca alla forma in uso: measuredNow = misura della forma in uso, realNow = il suo minimo vero
+  inline int mshvMsSideNeed (int measuredMin, int measuredNow, int realNow)
+  {
+    if (measuredMin <= 0) return measuredMin;
+    int const missing = measuredNow > 0 && realNow > measuredNow ? realNow - measuredNow : 0;
+    return measuredMin + missing;
+  }
+
   // altezza di ciascuno dei due display MS (Periodo intero, Periodo precedente) dentro la finestra: 112 px come prima
   // fino a 900 px di finestra, poi una parte dello spazio guadagnato dalla scheda, fino a 144 px a 1080
   inline int mshvMsPanelHeight (int windowH)
