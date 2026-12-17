@@ -3756,6 +3756,12 @@ to one source only.
     copy stops halfway (for example an antivirus locks a file), the previous version is put back and NBMODES starts as
     before. If the disk does not have enough space, the update does not start and the status bar says how many MB are
     needed.
+  - The `.nbm-old` folder stays **until the first successful start** of the new version: when NBMODES has been open
+    for at least a minute with its main window and no error message, it deletes the folder by itself. If the new version
+    does not start, the safest way back is to reinstall the previous version from the releases page. In an emergency you
+    can also close NBMODES and copy the whole content of `.nbm-old` into the installation folder, overwriting: the files
+    that exist only in the new version stay there, but the previous version does not use them. Either way, when NBMODES
+    asks "Install now?" again for the same version, answer **Later** and report the problem.
   - **Later**: NBMODES asks again at the next start, without downloading it again.
 
 ### The options
