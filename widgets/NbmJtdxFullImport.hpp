@@ -35,8 +35,58 @@ namespace nbm
       SaveWav,     // 0/1/2 -> SaveNone / SaveDecoded / SaveAll
       ClearDx,     // ClearCallGrid -> clear_DXcall + clear_DXgrid
       TuneTimer,   // secondi di Tune (0 = senza limite) -> TuneWatchdog + TuneWatchdogTime
-      TciAudio     // JTDX ha una sola casella per l'audio TCI: in NBMODES vale per RX (TCIAudio) e TX (TCIAudioTX)
+      TciAudio,    // JTDX ha una sola casella per l'audio TCI: in NBMODES vale per RX (TCIAudio) e TX (TCIAudioTX)
+      FilterOn,    // voce 465: un filtro della finestra Filtri vale solo con i Filtri accesi: acceso -> anche NBM/Filter/On
+      Wanted,      // voce 465: liste «Wanted» di JTDX (separate da virgole) -> voci dell'elenco Ricercati NBM/Wanted
+      Alert        // voce 465: un avviso sonoro acceso accende anche l'interruttore generale alert_Enabled
     };
+
+    // IC8TEM-Claude (17/12, voce 465, IC8TEM: «studia i colori di jtdx, le impostazioni, così migliori l'import»):
+    // voci dell'elenco Ricercati da una lista Wanted di JTDX. kind: 'C' nominativi (come sono), 'P' prefissi (con
+    // l'asterisco, che in NBMODES vuol dire «comincia con»), 'G' locatori (i primi 4 caratteri, solo se validi).
+    // Le voci gia' nell'elenco restano, senza doppioni. I paesi di JTDX sono prefissi DXCC (S0, JD1/O): in NBMODES
+    // un paese si scrive per nome fra virgolette, quindi non si convertono qui (proposta nello studio 465).
+    // *dropped = voci scartate (locatori non validi, nominativi con spazi o troppo lunghi), per l'elenco di cio' che
+    // non si importa (revisione 465: prima sparivano senza traccia)
+    inline QStringList wantedEntries (QVariant const& v, char kind, QStringList list, QStringList * dropped = nullptr)
+    {
+      QStringList raw = v.userType () == QMetaType::QStringList ? v.toStringList () : v.toString ().split (',');
+      for (auto e : raw)
+        {
+          e = e.trimmed ().toUpper ();
+          e.remove ('"');
+          if (e.isEmpty ()) continue;
+          if (kind == 'P' && !e.endsWith ('*')) e += '*';
+          if (kind == 'G')
+            {
+              e = e.left (4);
+              if (e.size () != 4 || e[0] < 'A' || e[0] > 'R' || e[1] < 'A' || e[1] > 'R' || !e[2].isDigit () || !e[3].isDigit ())
+                {
+                  if (dropped) *dropped << e;
+                  continue;
+                }
+            }
+          if (kind == 'C' && (e.contains (' ') || e.size () > 13))
+            {
+              if (dropped) *dropped << e;
+              continue;
+            }
+          if (!list.contains (e, Qt::CaseInsensitive)) list << e;
+        }
+      return list;
+    }
+
+    // revisione 465: chiavi di NBMODES che l'interruttore generale riaccenderebbe (servono in «current» a convert)
+    inline QStringList otherFilterKeys ()
+    {
+      return {"NBM/Filter/Continents", "NBM/Filter/DxccYes", "NBM/Filter/DxccNo", "NBM/Filter/GridYes",
+              "NBM/Filter/GridNo", "NBM/Filter/OnlyNew"};
+    }
+    inline QStringList otherAlertKeys ()
+    {
+      return {"Configuration/alert_CQ", "Configuration/alert_Continent", "Configuration/alert_ContinentOB",
+              "Configuration/alert_Wanted", "Configuration/alert_QSYmessage"};
+    }
 
     enum Group {Station, Decoder, Waterfall, Operating, Filters, Logging, Radio, GroupCount};
 
@@ -132,6 +182,23 @@ namespace nbm
         {"Common/UploadSpots", "Common/UploadSpots", Conv::Same, Operating},
         {"Common/NoOwnCallWSPR", "Common/NoOwnCall", Conv::Same, Operating},
         {"MainWindow/ShowMenus", "MainWindow/ShowMenus", Conv::Same, Operating},
+        // IC8TEM-Claude (17/12, voce 465): liste Wanted di JTDX -> elenco Ricercati (C7, menu Strumenti)
+        {"MainWindow/WantedCallCommaList", "NBM/Wanted+", Conv::Wanted, Operating},
+        {"MainWindow/WantedPrefixCommaList", "NBM/Wanted+", Conv::Wanted, Operating},
+        {"MainWindow/WantedGridCommaList", "NBM/Wanted+", Conv::Wanted, Operating},
+        {"Common/ClearWCallAtLog", "NBM/WantedClearAtLog", Conv::Same, Operating},
+        // IC8TEM-Claude (17/12, voce 465): avvisi sonori della scheda Alerts di JTDX rc9 = scheda «Avvisi sonori» di
+        // NBMODES (chiavi alert_* di WSJT-X, stesso significato, «OB» = sulla banda). Il prefisso nuovo (Px) non c'e'.
+        {"Configuration/AlertOnMyCall", "Configuration/alert_MyCall", Conv::Alert, Operating},
+        {"Configuration/AlertOnDXCall", "Configuration/alert_DXcall", Conv::Alert, Operating},
+        {"Configuration/AlertOnNewDXCC", "Configuration/alert_DXCC", Conv::Alert, Operating},
+        {"Configuration/AlertOnNewDXCCOB", "Configuration/alert_DXCCOB", Conv::Alert, Operating},
+        {"Configuration/AlertOnNewGrid", "Configuration/alert_Grid", Conv::Alert, Operating},
+        {"Configuration/AlertOnNewGridOB", "Configuration/alert_GridOB", Conv::Alert, Operating},
+        {"Configuration/AlertOnNewCQZ", "Configuration/alert_CQZ", Conv::Alert, Operating},
+        {"Configuration/AlertOnNewCQZOB", "Configuration/alert_CQZOB", Conv::Alert, Operating},
+        {"Configuration/AlertOnNewITUZ", "Configuration/alert_ITUZ", Conv::Alert, Operating},
+        {"Configuration/AlertOnNewITUZOB", "Configuration/alert_ITUZOB", Conv::Alert, Operating},
         {"WSPR Band Hopping/GrayLineDuration", "WSPR Band Hopping/GrayLineDuration", Conv::Same, Operating, 1, 120},
         // cambio banda automatico FT8/FT4: stesse chiavi e stessi tipi in NBMODES (le fasi del WSPR no: sono
         // maschere di bit legate all'elenco delle bande di ciascun programma)
@@ -163,6 +230,12 @@ namespace nbm
         {"Configuration/StrictDirectionalCQ", "NBM/StrictDirectedCq", Conv::Same, Station},
         {"Configuration/TCI_Audio_buffering", "NBM/TciTxBufferMs", Conv::Same, Radio, 0, 500},   // voce 254
         {"Common/UseRigRXbwInfo", "NBM/UseRigRxBw", Conv::Same, Decoder},                       // voce 253
+        // IC8TEM-Claude (17/12, voce 465): filtri di JTDX che in NBMODES c'erano gia' (menu Vista e finestra Filtri,
+        // 4/12 e voce 37) ma non si importavano
+        {"Configuration/HideFreeMsgs", "NBM/HideFreeText", Conv::Same, Filters},
+        {"Common/HideFTContestMessages", "NBM/HideContest", Conv::Same, Filters},
+        {"Common/HideTelemetryMessages", "NBM/HideTelemetry", Conv::Same, Filters},
+        {"Configuration/HideMsgsWithOwnContinent", "NBM/Filter/HideMyContinent", Conv::FilterOn, Filters},
         {"Configuration/hideAfrica", "Common/HideAF", Conv::Same, Filters},
         {"Configuration/hideAntarctica", "Common/HideAN", Conv::Same, Filters},
         {"Configuration/hideAsia", "Common/HideAS", Conv::Same, Filters},
@@ -264,6 +337,27 @@ namespace nbm
     {
       Result r;
       QSet<QString> used;
+      // voce 465: le tre liste Wanted finiscono nella stessa chiave «NBM/Wanted+»: solo le voci nuove, che al riavvio
+      // si aggiungono all'elenco Ricercati di quel momento (importPending::apply); l'elenco di adesso evita i doppioni
+      QStringList const wantedNow = current.value (QStringLiteral ("NBM/Wanted")).toStringList ();
+      QStringList wanted = wantedNow;
+      // revisione 465: i Filtri e gli Avvisi hanno un interruttore generale; acceso a vuoto riaccenderebbe filtri o
+      // avvisi che l'operatore aveva preparato e poi spento. Si accende solo se non c'e' altro di impostato.
+      auto anySet = [&current] (QStringList const& keys) {
+          for (auto const& k : keys)
+            {
+              auto const v = current.value (k);
+              if (v.userType () == QMetaType::QStringList ? !v.toStringList ().isEmpty ()
+                  : (!v.toString ().trimmed ().isEmpty () && v.toString () != QLatin1String ("false")
+                     && v.toString () != QLatin1String ("0")))
+                return true;
+            }
+          return false;
+        };
+      bool const filterOn = isTrue (current.value (QStringLiteral ("NBM/Filter/On")));
+      bool const otherFilters = anySet (otherFilterKeys ());
+      bool const alertsOn = isTrue (current.value (QStringLiteral ("Configuration/alert_Enabled")));
+      bool const otherAlerts = anySet (otherAlertKeys ());
       auto const& t = table ();
       for (auto const& m : t)
         {
@@ -336,6 +430,39 @@ namespace nbm
               c.nbm["Configuration/TCIAudio"] = isTrue (v);
               c.nbm["Configuration/TCIAudioTX"] = isTrue (v);
               break;
+            case Conv::FilterOn:
+              // IC8TEM-Claude (17/12, voce 465): in JTDX la casella agisce subito; in NBMODES «nascondi il mio
+              // continente» sta nella finestra Filtri e vale solo coi Filtri accesi. Spenta: i Filtri non si toccano.
+              c.nbm[to] = isTrue (v);
+              if (isTrue (v) && !filterOn)
+                {
+                  if (otherFilters) r.skipped << key + ": " + QStringLiteral ("Filtri spenti con altri filtri impostati, accendili a mano");
+                  else c.nbm["NBM/Filter/On"] = true;
+                }
+              break;
+            case Conv::Alert:
+              // in JTDX ogni avviso vale da solo; in NBMODES gli avvisi suonano solo con «Avvisi accesi»
+              c.nbm[to] = isTrue (v);
+              if (isTrue (v) && !alertsOn)
+                {
+                  if (otherAlerts) r.skipped << key + ": " + QStringLiteral ("Avvisi spenti con altri avvisi impostati, accendili a mano");
+                  else c.nbm["Configuration/alert_Enabled"] = true;
+                }
+              break;
+            case Conv::Wanted:
+              {
+                char const kind = key.endsWith (QLatin1String ("PrefixCommaList")) ? 'P'
+                  : key.endsWith (QLatin1String ("GridCommaList")) ? 'G' : 'C';
+                QStringList dropped;
+                auto const next = wantedEntries (v, kind, wanted, &dropped);
+                if (v.userType () == QMetaType::QStringList) c.jtdxText = v.toStringList ().join (',');
+                for (auto const& d : dropped) r.skipped << key + ": " + d;
+                if (next.size () == wanted.size ()) continue;   // lista vuota o gia' tutta nell'elenco
+                wanted = next;
+                // solo le voci nuove; l'ultima delle tre le porta tutte (le chiavi si sovrascrivono in ordine)
+                c.nbm[to] = QVariant {wanted.mid (wantedNow.size ())};
+                break;
+              }
             }
           r.changes << c;
         }

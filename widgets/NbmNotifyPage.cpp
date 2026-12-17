@@ -435,15 +435,41 @@ namespace nbm
   void NotifyPage::applyImport (QVariantMap const& pack)
   {
     auto const me = QMetaEnum::fromType<H> ();
+    // IC8TEM-Claude (17/12, voce 465, IC8TEM: «studia i colori di jtdx, le impostazioni, così migliori l'import»):
+    // le due serie di JTDX («light/...» e «dark/...») vanno ognuna nella sua serie di NBMODES (items_ e' quella del
+    // tema in uso, otherItems_ l'altra); un pacchetto vecchio, senza serie, va nella serie che si sta modificando
+    bool const bothSets = std::any_of (pack.keyBegin (), pack.keyEnd (), [] (QString const& k) {
+        return k.startsWith (QLatin1String ("light/")) || k.startsWith (QLatin1String ("dark/"));
+      });
     for (auto i = pack.constBegin (); i != pack.constEnd (); ++i)
       {
-        auto const& key = i.key ();
+        auto key = i.key ();
+        int set = -1;   // -1 = senza serie
+        if (key.startsWith (QLatin1String ("light/"))) {set = 0; key = key.mid (6);}
+        else if (key.startsWith (QLatin1String ("dark/"))) {set = 1; key = key.mid (5);}
+        if (bothSets && set < 0) continue;
+        QColor const c = i.value ().value<QColor> ();
+        if (!c.isValid ()) continue;
+        if (set >= 0 && key == QLatin1String ("worked/color")) {workedSet_[set] = c; continue;}
+        if (set >= 0 && key == QLatin1String ("otherStd")) {otherStdSet_[set] = c; continue;}
         bool const bg = key.startsWith (QLatin1String ("bg/")), fg = key.startsWith (QLatin1String ("fg/"));
         if (!bg && !fg) continue;
         bool ok = false;
         int const v = me.keyToValue (key.mid (3).toLatin1 ().constData (), &ok);
-        if (ok && i.value ().value<QColor> ().isValid ()) setColor (static_cast<H> (v), bg, i.value ().value<QColor> ());
+        if (!ok) continue;
+        if (set < 0) {setColor (static_cast<H> (v), bg, c); continue;}
+        auto& items = bool (set) == liveDark_ ? items_ : otherItems_;
+        for (auto& it : items)
+          if (it.type_ == static_cast<H> (v)) (bg ? it.background_ : it.foreground_) = QBrush {c};
       }
+    if (bothSets)
+      {
+        // la serie che si sta guardando riprende i suoi colori «gia' lavorato» e «altri messaggi standard»
+        workedColor_ = workedSet_[editDark_];
+        otherStd_ = otherStdSet_[editDark_];
+        if (pack.contains ("light/otherStd") || pack.contains ("dark/otherStd")) otherStdChosen_ = true;
+      }
+    if (pack.contains ("rr73")) rr73_->setChecked (pack.value ("rr73").toBool ());   // specchio di Highlight73
     for (int k = 0; k < rows_.size (); ++k)
       {
         auto const n = QLatin1String (kCats[k].key);
@@ -473,8 +499,8 @@ namespace nbm
     set (markOther_, "markOther");
     markBlue_->setEnabled (markRed_->isChecked ());
     markOther_->setEnabled (potential_->isChecked ());
-    if (pack.value ("worked/color").value<QColor> ().isValid ()) workedColor_ = pack.value ("worked/color").value<QColor> ();
-    if (pack.value ("otherStd").value<QColor> ().isValid ())
+    if (!bothSets && pack.value ("worked/color").value<QColor> ().isValid ()) workedColor_ = pack.value ("worked/color").value<QColor> ();
+    if (!bothSets && pack.value ("otherStd").value<QColor> ().isValid ())
       {
         otherStd_ = pack.value ("otherStd").value<QColor> ();
         otherStdChosen_ = true;

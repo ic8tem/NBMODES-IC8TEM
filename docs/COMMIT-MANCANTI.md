@@ -36,6 +36,18 @@ IC8TEM: «quando hai finito questa unione, devi rileggere tutto quello che ti ho
 - **Documento tecnico sulla decodifica** (14/12): «apri nuova sessione per discussione di un documento tecnico che spieghi come sia effettuata la decodifica nei vari modi (ft8 ft4 q65 msk144 fsk441 etc)»: sessione `doc-decodifica-modi` aperta, nessun commit ancora. Decisione: «JTTY COME FST4 E QRA64 NON MI INTERESSANO DA AGGIUNGERE AL PROGRAMMA, COSì COME JS8CALL».
 - **439**: i rami del cloud toccano solo FT8, nessun file FT4.
 
+## Voce 465 (17/12): import da JTDX, colori e notifiche — FATTA il 17/12
+
+IC8TEM, con la foto della scheda Notifications e il suo JTDX.ini: «studia i colori di jtdx, le impostazioni, così migliori l'import delle impostazioni». Ramo `claude/v465-import-jtdx-colori-97be5e`; studio in `docs/studio-465-import-jtdx.md`.
+- **Fatto**: due serie di colori (chiara e scura), colori anche come testo, «RR73/73», filtri nascondi liberi/contest/telemetria/mio continente, liste Wanted nell'elenco Ricercati, «togli dopo il log», avvisi sonori AlertOn*, riga di riepilogo nel registro. Non tocca `mainwindow_nbmlayout.cpp`.
+- **Prova in test-mode** (copia di exe e DLL, `laytest-v465`, Rig=None, radio/CAT/PTT/audio tolti dall'import): letto solo la copia del JTDX.ini messa sotto `qttest\JTDX`; registro «638 chiavi nel file, 236 importate, 402 ignorate»; le righe della demo DXCC passano da #c06060 (NBMODES) a #c09994 (colorNewState di IC8TEM); serie scura importata a parte. Foto in `NBMODES-build\foto-465\`; profilo di prova rimesso com'era, copie del JTDX.ini tolte.
+- **Visto in prova, fuori voce**: il locatore a 8 caratteri di JTDX (JN70CN83) è segnato «non valido» e non si importa.
+- **Da decidere con IC8TEM** (domande nello studio):
+  - «don't show it» va su «Nascondi già lavorati» (nasconde anche i CQ): va bene?
+  - paesi Wanted di JTDX (prefissi DXCC): convertirli in nomi col cty.dat?
+  - filtri callsign/country di JTDX, che **nascondono**: lista nera e «DXCC no», oppure evidenziazione (441)?
+  - funzioni mancanti: nascondi le mie TX, solo CQ, solo CQ e 73, filtro di parole (Content), prefisso e stato accanto al paese, «già lavorato» dal log da una data, bande a orario, limiti di ripetizione della sequenza, avviso prefisso nuovo, RigPower nel .ini della radio.
+
 ## Voce 460 (17/12): punti bassi della verifica 451 — FATTA in parte il 17/12
 
 Dalla verifica 451 (IC8TEM: «fra 6 ore vorrei una nuova verifica su codice principale e su tutti i commit»; report in `NBMODES-build\memoria\verifica-451-17dic.md`), la sessione generale ha assegnato a questa voce i punti bassi e le piccolezze sicure, fuori dai file su cui lavorano altre sessioni. Ramo `v460-punti-bassi` da rel1100 3c0c49cfd.

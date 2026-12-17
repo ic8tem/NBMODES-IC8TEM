@@ -57,8 +57,29 @@ namespace nbm
         }
       k << "workedColor" << "workedStriked" << "workedUnderlined" << "workedDontShow" << "BeepOnMyCall"
         << "BeepOnFirstMsg" << "txtColor" << "redMarker" << "blueMarker" << "hidehintMarker"
-        << "OtherStandardMessagesMarker" << "newPotential" << "ShowDX";
+        << "OtherStandardMessagesMarker" << "newPotential" << "ShowDX"
+        << "73RR73Marker";   // voce 465: casella «RR73/73» accanto a «CQ/73 in message»
       return k;
+    }
+
+    // IC8TEM-Claude (17/12, voce 465, IC8TEM: «studia i colori di jtdx, le impostazioni, così migliori l'import»):
+    // nel JTDX.ini un colore e' un QColor (@Variant 0x43, quello che scrive la 2.2.160, a volte fra virgolette
+    // quando i byte contengono «;» o «,»), ma le versioni vecchie lo salvavano come testo (#rrggbb, #aarrggbb o un
+    // nome). Si accettano tutti. Le righe di NBMODES sono opache: l'alfa si toglie, cosi' un #00rrggbb non
+    // fa sparire una riga.
+    inline QColor toColor (QVariant const& v)
+    {
+      QColor c;
+      if (v.userType () == QMetaType::QColor) c = v.value<QColor> ();
+      else if (v.userType () == QMetaType::QString || v.userType () == QMetaType::QByteArray)
+        {
+          auto const s = v.toString ().trimmed ();
+          if (s.startsWith ('#') || (!s.isEmpty () && s.at (0).isLetter () && QColor::isValidColor (s))) c = QColor {s};
+          // revisione 465: il nome «transparent» non e' un colore da riga (diventerebbe nero)
+          if (!s.startsWith ('#') && c.isValid () && c.alpha () == 0) c = QColor {};
+        }
+      if (c.isValid ()) c.setAlpha (255);
+      return c;
     }
 
     // raw: chiave JTDX -> valore letto (QColor o bool/stringa). Torna il pacchetto per NotifyPage::applyImport:
@@ -66,16 +87,30 @@ namespace nbm
     //   underline|hide" -> bool; "worked/color", "otherStd" -> QColor; "beepMyCall", "beepFirst", "inverse",
     //   "markRed", "markBlue", "hideHint", "markOther", "potential" -> bool.
     // *colours = quanti colori validi, *choices = quante scelte; vuoto se nel file non c'e' niente.
-    inline QVariantMap payload (QVariantMap const& raw, bool dark, int * colours = nullptr, int * choices = nullptr)
+    // IC8TEM-Claude (17/12, voce 465): NBMODES tiene due serie di colori (tema chiaro e scuro, 7/12) come JTDX:
+    // oltre ai colori senza prefisso (serie del tema in uso, come prima) il pacchetto porta le due serie intere,
+    // "light/..." e "dark/...", e la scheda Notifiche le mette ognuna al suo posto. Prima la serie dell'altro tema
+    // restava quella di serie di NBMODES: chi in JTDX usava lo stile scuro e in NBMODES il tema chiaro perdeva i
+    // suoi colori scuri. *otherColours = colori validi dell'altra serie.
+    inline QVariantMap payload (QVariantMap const& raw, bool dark, int * colours = nullptr, int * choices = nullptr,
+                                int * otherColours = nullptr)
     {
       QVariantMap out;
-      int nc = 0, nb = 0;
-      auto color = [&] (QString const& key, QString const& to) {
-          QString const k = dark ? key + "_dark" : key;
+      int nc = 0, nb = 0, no = 0;
+      auto colorIn = [&] (bool set, QString const& key, QString const& to, int * n) {
+          QString const k = set ? key + "_dark" : key;
           QVariant v = raw.value (k);
-          if (!v.isValid () && key == QLatin1String ("colorCQ") && !dark) v = raw.value (QStringLiteral ("ccolorCQ"));
-          QColor const c = v.value<QColor> ();
-          if (c.isValid ()) {out[to] = c; ++nc;}
+          // la 2.2.160 scrive sia «ccolorCQ» (refuso vecchio) sia «colorCQ»: vale colorCQ, se manca il refuso
+          if (!v.isValid () && key == QLatin1String ("colorCQ") && !set) v = raw.value (QStringLiteral ("ccolorCQ"));
+          QColor const c = toColor (v);
+          if (!c.isValid ()) return;
+          out[(set ? QStringLiteral ("dark/") : QStringLiteral ("light/")) + to] = c;
+          if (set == dark) out[to] = c;
+          ++*n;
+        };
+      auto color = [&] (QString const& key, QString const& to) {
+          colorIn (dark, key, to, &nc);
+          colorIn (!dark, key, to, &no);
         };
       auto flag = [&] (QString const& key, QString const& to) {
           if (!raw.contains (key)) return;
@@ -111,8 +146,10 @@ namespace nbm
       flag ("OtherStandardMessagesMarker", "markOther");
       flag ("newPotential", "potential");
       flag ("ShowDX", "showDx");
+      flag ("73RR73Marker", "rr73");   // voce 465: = «Highlight also messages with 73 or RR73» (Highlight73)
       if (colours) *colours = nc;
       if (choices) *choices = nb;
+      if (otherColours) *otherColours = no;
       return out;
     }
   }
