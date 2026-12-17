@@ -28,8 +28,10 @@ namespace nbm
     // margine attorno al tratto: il t delle righe MSK144 cade fino a circa mezzo secondo fuori dalla finestra
     // decodificata (riga a 4,6 s con la finestra 0-4,15 s nel registro della voce 462)
     constexpr double kMarginS = 0.6;
-    // a fine periodo l'audio si ferma: da periodS - kEndS in poi non si aspetta piu' (come prima della voce 473)
-    constexpr double kEndS = 0.3;
+    // fine periodo: runLive gira ogni 100 colonne (1 s) a blocchi audio di 0,3 s, quindi una chiamata ogni 1,0-1,2 s, e
+    // col periodo nuovo il ping non si decide piu'. Da periodS - kEndS in poi non si aspetta: l'ultima chiamata del
+    // periodo decide sempre, come prima della voce 473 (e un ping che aspetta prima ha sempre un'altra chiamata dopo)
+    constexpr double kEndS = 1.3;
 
     // manual: clic dell'operatore (sempre Decode). t0-t1: tratto che la decodifica automatica passerebbe a msk144;
     // pingEnd: fine dell'ultimo ping che tocca il tratto (anche uno ancora in corso); now: secondi di audio del
