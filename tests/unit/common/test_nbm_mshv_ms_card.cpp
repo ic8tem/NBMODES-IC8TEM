@@ -124,6 +124,24 @@ private Q_SLOTS:
     QVERIFY (!nbm::mshvMsWantSide (true, true, 999, 1000));
   }
 
+  // voce 415 (IC8FAX): la misura bassa si corregge col minimo vero della forma in uso
+  void sideNeedAddsWhatTheMeasureMissed ()
+  {
+    // registro di IC8FAX: misurata 1492, minimo vero 1661, 1553 px disponibili: non entrano
+    int const need = nbm::mshvMsSideNeed (1492, 1492, 1661);
+    QCOMPARE (need, 1661);
+    QVERIFY (!nbm::mshvMsWantSide (true, true, 1553, need));
+    QVERIFY (!nbm::mshvMsWantSide (true, false, 1553, need));
+    // la forma in uso non e' la piu' stretta: si aggiunge solo la differenza
+    QCOMPARE (nbm::mshvMsSideNeed (1400, 1492, 1661), 1569);
+    // misura giusta o minimo piu' basso: resta la misura
+    QCOMPARE (nbm::mshvMsSideNeed (1492, 1492, 1492), 1492);
+    QCOMPARE (nbm::mshvMsSideNeed (1492, 1492, 1400), 1492);
+    // forma in uso non misurata (scheda che scorre) o misura non fatta: niente correzione
+    QCOMPARE (nbm::mshvMsSideNeed (1492, 0, 1661), 1492);
+    QCOMPARE (nbm::mshvMsSideNeed (0, 1492, 1661), 0);
+  }
+
   void msPanelsGrowWithTheWindow ()
   {
     QCOMPARE (nbm::mshvMsPanelHeight (768), 112);   // 1366x768: come prima

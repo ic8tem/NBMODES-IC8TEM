@@ -742,6 +742,9 @@ struct MainWindow::NbmMockup
   nbm::MshvMsCard msCard;
   int msSideNeed {0};                      // larghezza minima della scheda con i comandi a destra (0 = da misurare)
   QString msSideBase;                      // chiave delle misure (modo, pagina, carattere...) per cui vale msSideNeed
+  // voce 415: larghezza che serve con i comandi a destra, per chiave: tornando in MSK144 da FT4 vale quella di prima
+  // (prima si azzerava a ogni cambio di modo, e con 0 i comandi andavano sempre a destra)
+  QHash<QString, int> msSideNeeds;
   QBoxLayout * cmdRow2 {nullptr};          // riga Auto Seq, Genera messaggi standard, Log QSO...
   QBoxLayout * cmdRow3 {nullptr};          // riga CQ/73, BP, Menu', Watchdog
   // IC8TEM-Claude (11/12, voce 320, IC8TEM: «mi serve stringere!»): compattazione 4 della scheda (finestra stretta).
@@ -10995,7 +10998,17 @@ void MainWindow::nbmFitMainArrangement ()
                           .arg (m_TRperiod).arg (txBoxW) + QStringLiteral ("|%1%2%3").arg (int (mk.compactView)).arg (int (mk.mshvView)).arg (int (mk.jtdxView));
   // voce 95: comandi a destra di Tx1-Tx6 se la scheda ci sta in larghezza (misura di quella forma, 24 px di margine
   // per entrarci); la forma fa parte della chiave delle misure
-  if (keyBase != mk.msSideBase) {mk.msSideBase = keyBase; mk.msSideNeed = 0;}
+  // voce 415 (IC8FAX): la larghezza che serve si ricorda per chiave, senza il riquadro «TX ss» (cambia a ogni TX e
+  // non sposta quasi niente): prima si azzerava a ogni cambio di chiave e con 0 i comandi tornavano a destra anche
+  // quando non ci stavano (MSK144 -> FT4 -> MSK144, fine di ogni TX)
+  QString const msKey = QStringLiteral ("%1|%2|%3|%4|%5|%6|%7").arg (m_mode).arg (ui->controls_stack_widget->currentIndex ())
+                          .arg (ui->tabWidget->currentIndex ()).arg (font ().toString ()).arg (int (mk.wspr)).arg (int (colOk))
+                          .arg (m_TRperiod) + QStringLiteral ("|%1%2%3").arg (int (mk.compactView)).arg (int (mk.mshvView)).arg (int (mk.jtdxView));
+  if (msKey != mk.msSideBase)
+    {
+      mk.msSideBase = msKey;
+      mk.msSideNeed = mk.msSideNeeds.value (msKey, 0);
+    }
   {
     // voce 323: con la finestra bassa in Automatica i comandi restano sotto Tx1-Tx6: prima la banda a tutta altezza
     bool const lowWinAuto = nbm::card::lowWindowBandFirst (mk.arrangement == QLatin1String ("auto"), true, lowScreen, height ());
@@ -11104,11 +11117,17 @@ void MainWindow::nbmFitMainArrangement ()
       int mn = huge;
       for (int c = 0; c < 5; ++c)
         for (int h = 0; h < 3; ++h) mn = std::min (mn, std::max (mk.needW[c][h], classicBand));
-      mk.msSideNeed = mn;
-      if (mn > W)
+      // voce 415 (IC8FAX): la misura puo' restare sotto il minimo vero della scheda anche dopo la rimisura (registro:
+      // misurata 1492 px, ora 1661 px, con 1553 px): si aggiunge quello che manca alla forma in uso
+      int const measuredNow = !mk.overflow && mk.compact >= 0 && mk.compact < 5 && mk.tall >= 0 && mk.tall < 3 ? mk.needW[mk.compact][mk.tall] : 0;
+      int const realNow = qso->minimumSizeHint ().width ();
+      int const need = nbm::mshvMsSideNeed (mn, measuredNow, realNow);
+      mk.msSideNeed = need;
+      mk.msSideNeeds.insert (mk.msSideBase, need);
+      if (need > W)
         {
-          LOG_INFO ("Disposizione MSHV: comandi a destra di Tx1-Tx6 non entrano (servono " << mn << " px, ci sono " << W
-                    << " px): restano sotto");
+          LOG_INFO ("Disposizione MSHV: comandi a destra di Tx1-Tx6 non entrano (servono " << need << " px, misurati " << mn
+                    << ", ci sono " << W << " px): restano sotto");
           nbmMshvMsSide (false);
           mk.fitKey.clear ();
           nbmFitMainArrangementSoon ();
