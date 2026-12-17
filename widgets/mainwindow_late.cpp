@@ -27,6 +27,7 @@
 #include <QOperatingSystemVersion>
 #include <QRegularExpression>
 #include <QSettings>
+#include <QtConcurrent/QtConcurrentRun>   // IC8TEM-Claude (17/12, voce 487): database della fase tardiva in sottofondo
 #include <QStandardPaths>
 #include <QTextStream>
 #include <QThread>
@@ -97,6 +98,9 @@ void MainWindow::nbmLateSnapshot (int samples)
   // 1.0.4: anche FT4 (periodo 7,5 s); per FT8 e FT4 la stessa catena: 3 tempi di WSJT-X, poi beta8 a una
   // passata, MSHV e Decodium sullo stesso audio
   if (!m_nbmLateAct || !m_nbmLateAct->isChecked () || !(m_mode == "FT8" || m_mode == "FT4") || m_diskData) return;
+  // IC8TEM-Claude (17/12, voce 487, revisione): il database parte gia' qui, anche col primo periodo a meta' (scartato
+  // sotto): cosi' e' pronto prima delle righe tardive del primo periodo intero
+  nbmLateDbPrefetch ();
   int const full = m_mode == "FT4" ? 90000 : kLateSamples;
   int const n = qBound (0, samples > 0 ? samples : m_ihsym * kHsymSamples, full);
   if (n < (m_mode == "FT4" ? 6 * 12000 : 12 * 12000)) return;
@@ -337,6 +341,7 @@ void MainWindow::nbmLateMaybeStart ()
   m_nbmLateBand.append (qMakePair (m_nbmLateUtc, qMakePair (int (dec_data.params.nfa), int (dec_data.params.nfb))));
   while (m_nbmLateBand.size () > 8) m_nbmLateBand.removeFirst ();
   m_nbmLateStartMs = now;
+  nbmLateDbPrefetch ();   // IC8TEM-Claude (17/12, voce 487): il database pronto prima delle prime righe tardive
   m_nbmLateProc->start (exe, args);
   nbmPriorityLateChild (m_nbmLateProc.data ());   // voce 232: sotto il normale (solo con l'opzione)
   LOG_INFO ("FASE TARDIVA " << m_nbmLateUtc.toStdString () << ": avviata (finale in " << finalMs << " ms, "
@@ -521,26 +526,58 @@ void MainWindow::nbmLateNoteDecode (QString const& message)
 
 // filtro anti-falsi delle sole righe tardive: formato standard, ogni nominativo noto
 // (ALLCALL7, CALL3 o sentito nell'ultima ora)
-bool MainWindow::nbmLatePlausible (QString const& message, QString * why)
+// IC8TEM-Claude (17/12, voce 487, IC8TEM: «cerca prima eventuali fonti di blocco del programma»): il caricamento del
+// database (2 x ALLCALL7 + CALL3.TXT, 1,28 milioni di nominativi) si faceva nel thread della finestra alla prima riga
+// tardiva: nel registro di IC8TEM la finestra resta ferma circa 3 s a ogni avvio sull'i7 (16/12 19:26:31.76 ->
+// 19:26:34.62; 17/12 05:07:48.15 -> 05:07:51.47 e 06:49:01.10 -> 06:49:04.50), su un PC vecchio molto di piu', proprio
+// durante le prime decodifiche. Ora parte in sottofondo all'avvio della prima fase tardiva; finche' non e' pronto
+// valgono solo i nominativi sentiti nell'ultima ora (le righe con nominativi mai sentiti si scartano come prima).
+// Stessa RAM di prima: il vettore si costruisce nel thread e poi si sposta qui.
+void MainWindow::nbmLateDbPrefetch ()
 {
-  if (!m_nbmLateDbLoaded)
-    {
-      m_nbmLateDbLoaded = true;
-      for (auto const& path : {m_decoderDataDir.absoluteFilePath ("ALLCALL7.TXT"),
-                               m_config.writeable_data_dir ().absoluteFilePath ("ALLCALL7.TXT"),
-                               m_config.writeable_data_dir ().absoluteFilePath ("CALL3.TXT")})
+  if (m_nbmLateDbLoaded || m_nbmLateDbLoading) return;
+  m_nbmLateDbLoading = true;
+  QStringList const paths {m_decoderDataDir.absoluteFilePath ("ALLCALL7.TXT"),
+                           m_config.writeable_data_dir ().absoluteFilePath ("ALLCALL7.TXT"),
+                           m_config.writeable_data_dir ().absoluteFilePath ("CALL3.TXT")};
+  m_nbmLateDbFuture = QtConcurrent::run ([paths] {
+      auto db = std::make_shared<nbm::late::CallDb> ();
+      for (auto const& path : paths)
         {
           QFile f {path};
           if (!f.open (QIODevice::ReadOnly | QIODevice::Text)) continue;
           // IC8TEM-Claude (12/12, voce 390 A1): circa 17 byte a riga nel CALL3 di serie (7 in ALLCALL7); la stima evita
           // le copie del vettore mentre cresce (finish poi restituisce quello che avanza)
-          m_nbmLateDb.reserve (m_nbmLateDb.size () + std::size_t (f.size () / 16));
+          db->reserve (db->size () + std::size_t (f.size () / 16));
           while (!f.atEnd ())
-            m_nbmLateDb.add (nbm::late::callOfLine (f.readLine ()));
+            db->add (nbm::late::callOfLine (f.readLine ()));
         }
-      m_nbmLateDb.finish ();
-      LOG_INFO ("FASE TARDIVA: database dei nominativi caricato, " << m_nbmLateDb.size () << " nominativi, "
-                << m_nbmLateDb.bytes () / 1024 << " KB");
+      db->finish ();
+      return db;
+    });
+}
+
+bool MainWindow::nbmLatePlausible (QString const& message, QString * why)
+{
+  if (!m_nbmLateDbLoaded)
+    {
+      nbmLateDbPrefetch ();
+      if (m_nbmLateDbFuture.isFinished ())
+        {
+          m_nbmLateDbLoaded = true;
+          m_nbmLateDbLoading = false;
+          try   // revisione: un'eccezione del thread (poca memoria sui PC a 32 bit) si rilancerebbe a ogni riga
+            {
+              if (auto const db = m_nbmLateDbFuture.result ()) m_nbmLateDb = std::move (*db);
+            }
+          catch (...)
+            {
+              LOG_WARN ("FASE TARDIVA: database dei nominativi non caricato (errore nel thread)");
+            }
+          m_nbmLateDbFuture = {};
+          LOG_INFO ("FASE TARDIVA: database dei nominativi caricato, " << m_nbmLateDb.size () << " nominativi, "
+                    << m_nbmLateDb.bytes () / 1024 << " KB");
+        }
     }
   auto const w = message.split (' ', Qt::SkipEmptyParts);
   if (w.size () < 2) {*why = "messaggio corto"; return false;}

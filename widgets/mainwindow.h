@@ -1610,6 +1610,10 @@ private:
   QHash<QString, qint64> m_nbmLateCalls;
   nbm::late::CallDb m_nbmLateDb;   // IC8TEM-Claude (12/12, voce 390 A1): hash a 64 bit, non QSet<QString> (-120 MB)
   bool m_nbmLateDbLoaded {false};
+  // IC8TEM-Claude (17/12, voce 487): il database si carica in sottofondo (prima fermava la finestra ~3 s all'avvio)
+  bool m_nbmLateDbLoading {false};
+  QFuture<std::shared_ptr<nbm::late::CallDb>> m_nbmLateDbFuture;
+  void nbmLateDbPrefetch ();
   QFile m_allTxtFile;                 // IC8TEM-Claude (12/12, voce 390 C1): ALL.TXT aperto per la raffica del periodo
   QTimer * m_allTxtClose {nullptr};   // lo chiude 1 s dopo la prima riga
   nbm::MultiAnswerSettings m_nbmMa;

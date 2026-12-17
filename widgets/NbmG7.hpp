@@ -105,7 +105,12 @@ namespace nbm
     void reloadIndex ();          // dopo un aggiornamento di CALL3.TXT
     void request (QString const& call);
     void flush ();                // scrive in CALL3.TXT i locatori trovati (in un thread a parte)
-    void flushNow ();             // alla chiusura: scrive subito
+    void flushNow ();             // scrive subito, nel thread di chi chiama
+    void flushAtClose ();         // voce 487: alla chiusura, scrittura in sottofondo (la finestra non resta ferma)
+    // voce 487 (revisione): aspetta al massimo ms la scrittura di flushAtClose. Prima di togliere il blocco dell'istanza
+    // (main.cpp), nell'uscita forzata (beforeForcedExit) e nel G7Locator della finestra nuova (cambio di configurazione)
+    static void waitCloseWrite (int ms);
+    static QFuture<void>& closeWrite ();   // la scrittura di chiusura in corso (una per processo)
     bool writing () const {return writing_;}
     QString lastStatus () const {return status_;}
     std::function<bool ()> canWrite;   // falso mentre l'aggiornamento quotidiano riscrive CALL3.TXT
