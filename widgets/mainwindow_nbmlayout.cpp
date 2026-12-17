@@ -248,6 +248,7 @@
 #include "logbook/AD1CCty.hpp"
 #include "models/DecodeHighlightingModel.hpp"
 #include "Transceiver/NbmCatHealth.hpp"
+#include "Transceiver/NbmHamlibError.hpp"   // voce 479: «Dettagli» del riquadro rosso del CAT
 #include "widgets/NbmManualWindow.hpp"
 #include "widgets/NbmDecoderBench.hpp"
 #include "widgets/NbmClockFix.hpp"
@@ -2234,9 +2235,25 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     err->setTextFormat (Qt::RichText);
     err->setTextInteractionFlags (Qt::TextBrowserInteraction);
     err->hide ();
-    connect (err, &QLabel::linkActivated, err, &QWidget::hide);
+    // voce 479: «Dettagli» apre il debug di Hamlib e lascia il riquadro dov'e'
+    connect (err, &QLabel::linkActivated, err, [err] (QString const& link) {if (link != QLatin1String ("catdetails")) err->hide ();});
     // IC8TEM-Claude (9/12, voce 31): al posto della finestra «Rig Control Error» il riquadro porta alle Impostazioni
     connect (err, &QLabel::linkActivated, this, [this] (QString const& link) {
+        // IC8TEM-Claude (17/12, voce 479, IK0LYL, FTDX-10): il riquadro mostra solo la frase dell'errore; il debug grezzo
+        // di Hamlib (prima riempiva il riquadro e nascondeva la causa) si legge qui, in una finestra non modale
+        if (link == QLatin1String ("catdetails"))
+          {
+            auto * box = new QMessageBox {QMessageBox::Information, tr ("Rig Control Error"),
+                                          m_nbmCatLastError, QMessageBox::Close, this};
+            box->setAttribute (Qt::WA_DeleteOnClose);
+            box->setWindowModality (Qt::NonModal);
+            auto const details = nbm::cat::lastHamlibDetails ();
+            box->setInformativeText (details.isEmpty () ? tr ("Hamlib gave no further details.")
+                                                        : tr ("Last messages from Hamlib (also in the verbose log):"));
+            if (!details.isEmpty ()) box->setDetailedText (details);
+            box->show ();
+            return;
+          }
         if ((link != QLatin1String ("settings") && link != QLatin1String ("catsearch")) || inSettings) return;
         if (link == QLatin1String ("catsearch")) m_config.request_cat_auto_detect ();   // ricerca automatica nella scheda Radio
         else m_config.select_tab (1);
@@ -6695,8 +6712,8 @@ void MainWindow::nbmCatReconnectStart (QString const& reason)
       // collegamento alle Impostazioni (scheda Radio) prima di «chiudi»
       auto t = m_nbmMock->errorBanner->text ();
       t.replace (QStringLiteral ("<a href=\"close\">"),
-                 QStringLiteral ("<a href=\"settings\">%1</a> &nbsp;&nbsp;<a href=\"catsearch\">%2</a> &nbsp;&nbsp;<a href=\"close\">")
-                 .arg (tr ("Settings").toHtmlEscaped (), tr ("Find CAT settings...").toHtmlEscaped ()));
+                 QStringLiteral ("<a href=\"catdetails\">%3</a> &nbsp;&nbsp;<a href=\"settings\">%1</a> &nbsp;&nbsp;<a href=\"catsearch\">%2</a> &nbsp;&nbsp;<a href=\"close\">")
+                 .arg (tr ("Settings").toHtmlEscaped (), tr ("Find CAT settings...").toHtmlEscaped (), tr ("Details").toHtmlEscaped ()));
       m_nbmMock->errorBanner->setText (t);
     }
 }
@@ -17619,7 +17636,7 @@ void MainWindow::nbmSdrDialog ()
   form->addRow (enabled);
   auto * backend = new QComboBox;
   QMap<QString, QString> labels {{"file", tr ("I/Q WAV file (I left, Q right)")},
-                                 {"extio", tr ("ExtIO DLL, 64-bit only (most ExtIO for HDSDR are 32-bit)")},
+                                 {"extio", tr ("ExtIO DLL, same architecture as the program (64-bit with the 64-bit version, 32-bit with the 32-bit one)")},
                                  {"ic7610", tr ("IC-7610 direct, [USB 2] I/Q port (FTDI D3XX driver from the Icom package)")},
                                  {"soundiq", tr ("I/Q from a stereo sound card (FUNcube, Softrock, FiFi-SDR; sound card name in File or DLL)")},
                                  {"sdrplay", tr ("SDRplay RSP (SDRplay API 3.x)")},
