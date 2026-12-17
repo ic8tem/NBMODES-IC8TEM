@@ -37,6 +37,9 @@ IC8TEM: «quando hai finito questa unione, devi rileggere tutto quello che ti ho
 - **439**: i rami del cloud toccano solo FT8, nessun file FT4.
 
 ## Voce 464 (17/12): display MS più piccolo del 33% — FATTA il 17/12
+## Ringraziamenti (17/12): Luigi IZ8DSX, Giacobbe IC8FAX, via IQ6TC — FATTA il 17/12 (solo testi)
+IC8TEM: «ringraziamenti anche a Luigi IZ8DSX», «IQ6TC NON DEVE ESSERE RINGRAZIATO PERCHE E' CALL DEL CLUB DI IU6PPX», «IC8FAX GIACOBBE DEVE ESSERE RINGRAZIATO».
+- `widgets/about.cpp`, `README.md` (it/en), `manual/manuale-*.md` (21 lingue), `docs/COLLABORATORI.md`. Da fare dopo l'unione: rigenerare `manual_it.html`, `manual_en.html` e i PDF (in quelli c'è ancora IQ6TC).
 
 IC8TEM (foto del display MS): «rimpicciolire questa schermata almeno del 33% mantenendo inalterata la grandezza delle scritte».
 - Finestra a parte da 820x570 (era 1240x880, di fatto 1707x919 per la riga dei comandi), minimo circa 560x450; stessi caratteri; riga in alto a capo, frase dei clic con «…» e fumetto, scala dei secondi diradata, margine sinistro 14 px, pannelli minimi 100 px, altezza minima che segue la larghezza (`widgets/NbmPingDisplay.cpp`, funzioni pure in `widgets/NbmPingSize.hpp`).
