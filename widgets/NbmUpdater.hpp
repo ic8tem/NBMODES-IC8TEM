@@ -56,6 +56,10 @@ namespace nbm
     bool applyAndRestart (QStringList const& arguments);
     // da chiamare all'avvio: dice se l'ultimo aggiornamento e' riuscito
     void reportPreviousUpdate ();
+    // voce 454 (IC8TEM: copia di riserva «Fino al primo avvio riuscito»): con la finestra principale aperta cancella
+    // <installazione>\.nbm-old se l'ultimo aggiornamento e' finito bene; start () la chiama 60 s dopo l'avvio
+    // installDir vuota = quella del programma (le prove passano una cartella loro)
+    void dropBackupIfStartedWell (int triesLeft = 30, QString const& installDir = {});
 
     static int compareVersions (QString const& a, QString const& b);   // <0, 0, >0
     static QString suffixOf (QString const& version);                    // "-h5" o vuoto
@@ -116,6 +120,7 @@ namespace nbm
     bool busy_ {false};
     bool manual_ {false};
     bool confirmed_ {false};
+    bool goodStartSeen_ {false};   // voce 454: primo controllo di avvio riuscito gia' passato
     bool refused_ {false};
   };
 }

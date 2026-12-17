@@ -3924,6 +3924,13 @@ una fonte sola.
     `.nbm-old` dentro l'installazione: se la copia si ferma a metà (per esempio un antivirus blocca un file), si rimette
     la versione di prima e NBMODES riparte com'era. Se sul disco non c'è abbastanza spazio, l'aggiornamento non parte e la
     barra di stato dice quanti MB servono.
+  - La cartella `.nbm-old` resta **fino al primo avvio riuscito** della versione nuova: quando NBMODES è aperto da
+    almeno un minuto con la finestra principale e senza messaggi di errore, la cancella da solo. Se la versione nuova non
+    parte, la strada più sicura per tornare indietro è reinstallare la versione di prima dalla pagina delle release. In
+    emergenza puoi anche chiudere NBMODES e copiare tutto il contenuto di `.nbm-old` nella cartella di installazione,
+    sovrascrivendo: i file che esistono solo nella versione nuova restano lì, ma la versione di prima non li usa. In tutti
+    e due i casi, quando NBMODES ti richiede «Installo ora?» per la stessa versione, rispondi **Più tardi** e segnala il
+    problema.
   - **Più tardi**: NBMODES lo richiede al prossimo avvio, senza scaricarlo di nuovo.
 
 ### Le opzioni
