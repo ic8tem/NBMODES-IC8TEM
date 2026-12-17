@@ -224,6 +224,7 @@
 #include "Network/eqsl.h"
 #include "widgets/NbmWheelGuard.hpp"   // IC8TEM-Claude (16/12, voce 446): nbm::VolumeCauseScope
 #include "widgets/NbmSavedFiles.hpp"   // IC8TEM-Claude (17/12, voce 458): pulizia dei file salvati
+#include "widgets/NbmSpotQsy.hpp"      // IC8TEM-Claude (17/12, voce 459): spot con la TX armata
 #include "widgets/NbmClockFix.hpp"
 #include "widgets/NbmBandPill.hpp"   // IC8TEM-Claude (16/12, voce 453): pillola di banda -> frequenza per modo
 #include "widgets/NbmTxWindow.hpp"   // IC8TEM-Claude (16/12, voce 455): dial TX vicina alla RX prima del PTT
@@ -16110,6 +16111,76 @@ void MainWindow::on_outAttenuation_valueChanged (int a)
   } else {
     Q_EMIT outAttenuationChanged (dBAttn);
   }
+}
+
+// IC8TEM-Claude (17/12, voce 459, verifica 451 punto 2; IC8TEM: «Cambia e spegni TX»): QSY da uno spot (ascolto largo,
+// Telnet, tabella cluster). Con Abilita TX acceso si va sulla banda dello spot e Abilita TX si spegne (prima al periodo
+// dopo partiva il messaggio vecchio sulla banda nuova); con un messaggio in aria Abilita TX si spegne, il periodo finisce
+// e lo spot si prende appena il PTT e' giu' (se nel frattempo l'operatore non riaccende Abilita TX o il Tune); col Tune
+// niente. Barra di stato e registro verboso dicono cosa e' successo. «apply» fa il QSY e scrive DX call, nota e il resto.
+// Revisione avversaria: la TX in corso e' la stessa regola che rifiuta il QSY (nominal_qsy_locked: anche coda del PTT,
+// PTT della radio non ancora giu', TX JTTY), altrimenti il QSY veniva rifiutato e nominativo e messaggi cambiavano
+// lo stesso; Abilita TX si spegne come un Halt (m_nbmMaHalt), se no la Multi Answer lo riaccendeva sulla banda nuova;
+// uno spot nuovo prende il posto di quello in attesa.
+void MainWindow::nbmSpotQsy (QString const& source, QString const& what, std::function<void()> apply)
+{
+  using nbm::spotqsy::Action;
+  if (m_nbmSpotTimer) m_nbmSpotTimer->stop ();
+  m_nbmSpotPending = nullptr;
+  auto const activity = rigFrequencyActivity ();
+  bool const tuning = m_tune || activity.rigTune;
+  bool const busy = RigFrequencyChangePolicy::nominal_qsy_locked (activity);
+  auto const halt = [this] {if (m_auto) {auto_tx_mode (false); m_nbmHuntTxBlocked = m_nbmMaHalt = true;}};
+  switch (nbm::spotqsy::decide (m_auto, busy, tuning))
+    {
+    case Action::Refuse:
+      LOG_INFO (source.toStdString () << ": spot " << what.toStdString () << " non preso, Tune acceso");
+      showStatusMessage (tr ("Spot %1 not taken: Tune is on").arg (what));
+      return;
+    case Action::Qsy:
+      if (apply) apply ();
+      return;
+    case Action::QsyTxOff:
+      halt ();
+      LOG_INFO (source.toStdString () << ": spot " << what.toStdString () << " con Abilita TX acceso: Abilita TX spento, QSY");
+      showStatusMessage (tr ("Spot %1: Enable Tx turned off before the QSY").arg (what));
+      if (apply) apply ();
+      return;
+    case Action::AfterTx:
+      break;
+    }
+  halt ();
+  m_nbmSpotPending = std::move (apply);
+  m_nbmSpotPendingWhat = what;
+  m_nbmSpotPendingSinceMs = QDateTime::currentMSecsSinceEpoch ();
+  LOG_INFO (source.toStdString () << ": spot " << what.toStdString ()
+            << " con un messaggio in aria: Abilita TX spento, il periodo finisce, poi QSY");
+  showStatusMessage (tr ("Spot %1: Enable Tx turned off; the message on air ends its period, then QSY").arg (what));
+  if (!m_nbmSpotTimer)
+    {
+      m_nbmSpotTimer = new QTimer {this};
+      m_nbmSpotTimer->setInterval (250);
+      connect (m_nbmSpotTimer, &QTimer::timeout, this, [this] {
+          using nbm::spotqsy::Pending;
+          auto const now = rigFrequencyActivity ();
+          bool const busy = RigFrequencyChangePolicy::nominal_qsy_locked (now);
+          // il periodo piu' lungo dei modi con Abilita TX e' 300 s (FST4/FST4W): oltre, la TX non e' finita come doveva
+          bool const timedOut = QDateTime::currentMSecsSinceEpoch () - m_nbmSpotPendingSinceMs > 330000;
+          auto const step = nbm::spotqsy::pendingStep (m_auto, m_tune || now.rigTune, busy, timedOut);
+          if (step == Pending::Wait) return;
+          m_nbmSpotTimer->stop ();
+          auto apply = std::move (m_nbmSpotPending);
+          m_nbmSpotPending = nullptr;
+          if (step == Pending::Drop)
+            {
+              LOG_INFO ("Spot " << m_nbmSpotPendingWhat.toStdString () << " lasciato: Abilita TX o Tune riaccesi, o TX non finita");
+              return;
+            }
+          LOG_INFO ("Spot " << m_nbmSpotPendingWhat.toStdString () << ": TX finita, QSY");
+          if (apply) apply ();
+        });
+    }
+  m_nbmSpotTimer->start ();
 }
 
 // IC8TEM-Claude (17/12, voce 457): la guardia ALC (NbmAlcGuard.hpp) conta quanto ha abbassato Vol TX; il conto sta

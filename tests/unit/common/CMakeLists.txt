@@ -1157,6 +1157,13 @@ target_link_libraries (test_nbm_saved_files Qt5::Test)
 add_test (NAME test_nbm_saved_files COMMAND test_nbm_saved_files)
 set_tests_properties (test_nbm_saved_files PROPERTIES TIMEOUT 30)
 
+# IC8TEM-Claude (17/12, voce 459): doppio clic su uno spot con la TX armata («Cambia e spegni TX»)
+add_executable (test_nbm_spot_qsy test_nbm_spot_qsy.cpp)
+target_include_directories (test_nbm_spot_qsy PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_spot_qsy Qt5::Test)
+add_test (NAME test_nbm_spot_qsy COMMAND test_nbm_spot_qsy)
+set_tests_properties (test_nbm_spot_qsy PROPERTIES TIMEOUT 30)
+
 # IC8TEM-Claude (8/12): log verboso troncato a N giorni e archivio per giorno
 add_executable (test_nbm_verbose_rest test_nbm_verbose_rest.cpp)
 target_include_directories (test_nbm_verbose_rest PRIVATE ${CMAKE_SOURCE_DIR})

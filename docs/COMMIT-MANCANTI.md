@@ -43,6 +43,13 @@ IC8TEM (foto del display MS): «rimpicciolire questa schermata almeno del 33% ma
 - Prove `test_nbm_ping_size`, `test_nbm_ping_display`; foto prima/dopo in `NBMODES-build\foto-464`.
 - **Da decidere** (non toccato): `NBM/PingDisplayGeometry` viene letta (`widgets/mainwindow_nbmlayout.cpp`) ma nessun codice la scrive, quindi la finestra riparte sempre dalla misura di partenza. Salvarla alla chiusura è una piccola aggiunta, se IC8TEM la vuole.
 - Nella riga in alto «Periodo precedente» e «Finestra principale» non sono più allineati a destra (la FlowLayout non ha spazio elastico).
+## Voce 459 (17/12, verifica 451 punto 2): doppio clic su uno spot con Abilita TX acceso — FATTA il 17/12
+IC8TEM: «Cambia e spegni TX».
+- `MainWindow::nbmSpotQsy` (`mainwindow.cpp`) con la regola pura `widgets/NbmSpotQsy.hpp`: TX armata → Abilita TX spento come Halt (anche per la Multi Answer) e QSY; messaggio in aria (stessa regola di `nominal_qsy_locked`: coda del PTT, PTT della radio, TX JTTY) → Abilita TX spento, lo spot aspetta la fine del periodo (timer 250 ms, al massimo 330 s); Tune → niente; uno spot nuovo prende il posto di quello in attesa. QSY rifiutato → niente nominativo, messaggi, nota RX o Abilita TX.
+- Usata dal Telnet (`mainwindow_nbm409.cpp`), dall'ascolto largo e dalla tabella cluster (`mainwindow_nbmlayout.cpp`, con il via della sessione generale; patch in `NBMODES-build/memoria/v459-nbmlayout.patch`). Revisione avversaria: corretti la MA che riaccendeva la TX, il timer che non guardava il PTT della radio, il QSY rifiutato che cambiava lo stesso nominativo e accendeva la TX sulla banda vecchia, lo spot vecchio che vinceva su quello nuovo, il testo Fox/Hound.
+- Da provare a vista (Rig=None, senza TX): doppio clic con Abilita TX acceso → spento e riga nella barra di stato.
+## Voce 474 (17/12, dalla 458): la pulizia P2 dei WAV cancellava anche i file non di WSJT-X — FATTA il 17/12
+- `nbmPruneSavedWav` (`mainwindow_nbmlayout.cpp`, via della sessione generale per l'include e il ciclo) usa `nbm::savedfiles::removableAutomatic`: nomi del programma (regola della 458) più gli spezzoni dei ping MSK144 `yyMMdd_hhmmss_ss.ss.wav`. Elenco con Writable/NoSymLinks, data prima del nome, conteggio dei lasciati nel registro. Prova `automaticPrune` in `test_nbm_saved_files`.
 
 ## Voce 458 (17/12, dalla 412): «Remove saved files after 30 days» cancellava ogni file vecchio della cartella Save — FATTA il 17/12
 
@@ -55,6 +62,7 @@ IC8TEM (foto del display MS): «rimpicciolire questa schermata almeno del 33% ma
 
 - ALC automatico (voce 405): tetto dei 6 dB contato da quanto ha abbassato la guardia, salvato in `NBM/AlcDrop/<chiave>` (banda con la memoria potenza TX per banda, «tutte» senza, «<banda>-Tune» per il Tune con la sua memoria), azzerato solo da un gesto dell'operatore su Vol TX o dalla taratura ALC; avviso del limite una volta per banda. Revisione avversaria: corretti il conto per banda con un solo Vol TX (si sommava 6 dB per banda), il Tune che consumava il margine della TX, la taratura che non lo ridava, la causa «ALC automatico». Prove nuove in `test_nbm_alc_guard` (riavvio, fine Tune, banda, avviso).
 - Doppio ascolto (voce 450): soglia dell'80 % del periodo SDR corretta (`nbm::diversity::sdrPeriodComplete`, prima sbagliata di un fattore 1000); prova in `test_nbm_diversity`.
+- Secondo commit, verifica 451 punti R3-8, R2-5, R1-8 (R4-4 già nel primo): `DisplayText::nbmAppendLineMark` cerca solo dal fondo e si ferma alla prima riga più vecchia di un minuto (`widgets/NbmLineTime.hpp`); `nbmDivRemoteSecond` rilegge il .ini al massimo ogni 2 s (`nbm::diversity::cacheStale`; `nbmDivOn` legge sempre, così accendere il doppio ascolto vale subito); `Audio/NbmSdrInput.cpp` avvisa del secondo canale una volta per frequenza. Prove in `test_nbm_diversity` (`lineTimeStop`, `settingsCache`).
 - Da provare in aria: radio con ALC vero (IC-7300/IC-9700), drive alto, poi riavvio, Tune e cambio banda: Vol TX non deve scendere oltre 6 dB dal valore scelto.
 
 ## Voce 467 (17/12): autori dei filtri ZAP e NB2 nei ringraziamenti — FATTA il 17/12 (solo testi)

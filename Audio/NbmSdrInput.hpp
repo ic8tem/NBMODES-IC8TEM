@@ -165,6 +165,7 @@ namespace nbm
     std::vector<std::complex<float>> nbOut_;
     std::vector<short> pending_;
     std::unique_ptr<IqChannel> channel2_;
+    qint64 ch2WarnedHz_ {-1};   // IC8TEM-Claude (17/12, voce 457, R1-8): avviso del secondo canale gia' dato per questa frequenza
     std::vector<short> pending2_;
     std::vector<std::unique_ptr<IqChannel>> wide_;
     std::vector<std::vector<short>> pendingWide_;

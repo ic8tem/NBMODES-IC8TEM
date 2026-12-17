@@ -2169,6 +2169,11 @@ private:
   bool nbmDivOn () const;
   QString nbmDivBand () const;
   bool nbmDivRemoteSecond () const;
+  // IC8TEM-Claude (17/12, voce 457, R2-5): ricevitore lontano del doppio ascolto riletto al massimo ogni 2 s
+  bool nbmDivRemoteSecondNow () const;
+  void nbmDivRefreshCache () const;
+  mutable qint64 m_nbmDivCacheMs {0};
+  mutable bool m_nbmDivRemoteCached {false};
   void nbmDivBrakeLog (DecodedText const& d);
   void nbmDivSync ();
   void nbmDivNoteRadio (DecodedText const& d);
@@ -2401,6 +2406,12 @@ private:
   int m_nbmAlcDropSaved {-1};
   void nbmAlcSyncBand ();
   void nbmAlcSaveDrop ();
+  // IC8TEM-Claude (17/12, voce 459, IC8TEM: «Cambia e spegni TX»): QSY da uno spot con la TX armata (NbmSpotQsy.hpp)
+  void nbmSpotQsy (QString const& source, QString const& what, std::function<void()> apply);
+  std::function<void()> m_nbmSpotPending;
+  QString m_nbmSpotPendingWhat;
+  QTimer * m_nbmSpotTimer {nullptr};
+  qint64 m_nbmSpotPendingSinceMs {0};
   QString nbmWsprSpotLine (QStringList const& rxFields, QString const& rxLine, QColor * bg, QColor * fg, bool * strike, bool * bold);
   void nbmLevel (float db, float peakDb);   // barra di livello MS (0 dB = rumore giusto)
   // IC8TEM-Claude (9/12, voce 91, IZ0JNY): guadagno RX regolato via TCI dal livello della barretta

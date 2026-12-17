@@ -49,6 +49,30 @@ private:
     QVERIFY (!removable ("241117_120000.wav", now.addDays (-400), now, 0));
     QVERIFY (!removable ("241117_120000.wav", QDateTime {}, now, 30));
   }
+
+  // voce 474: la pulizia P2 prende anche gli spezzoni dei ping MSK144, mai i file dell'operatore
+  Q_SLOT void automaticPrune ()
+  {
+    using nbm::savedfiles::isPingSliceName;
+    using nbm::savedfiles::removableAutomatic;
+    QDateTime const now {QDate {2026, 12, 17}, QTime {12, 0}, Qt::UTC};
+    auto const old = now.addDays (-8);
+    QVERIFY (isPingSliceName (QStringLiteral ("241217_123000_07.5s.wav")));
+    QVERIFY (isPingSliceName (QStringLiteral ("241217_123000_29.9S.WAV")));
+    QVERIFY (!isPingSliceName (QStringLiteral ("241217_123000_7.5s.wav")));
+    QVERIFY (!isPingSliceName (QStringLiteral ("241217_123000.wav")));
+    QVERIFY (removableAutomatic (QStringLiteral ("241209_120000.wav"), old, now, 7));
+    QVERIFY (removableAutomatic (QStringLiteral ("241209_1200.c2"), old, now, 7));
+    QVERIFY (removableAutomatic (QStringLiteral ("241209_120000_S.wav"), old, now, 7));
+    QVERIFY (removableAutomatic (QStringLiteral ("241209_120000_07.5s.wav"), old, now, 7));
+    QVERIFY (!removableAutomatic (QStringLiteral ("241209_120000_07.5s.wav"), now.addDays (-6), now, 7));
+    QVERIFY (!removableAutomatic (QStringLiteral ("241209_120000_IK0NHT_MSK144.wav"), old, now, 7));   // Salva 1/2
+    QVERIFY (!removableAutomatic (QStringLiteral ("241209_120000_123.wav"), old, now, 7));            // JTTY
+    QVERIFY (!removableAutomatic (QStringLiteral ("registrazione.wav"), old, now, 7));
+    QVERIFY (!removableAutomatic (QStringLiteral ("241209_120000.wav"), old, now, 0));
+    // la pulizia dei 30 giorni (voce 458) resta solo sui nomi di WSJT-X
+    QVERIFY (!removable (QStringLiteral ("241209_120000_07.5s.wav"), now.addDays (-40), now, 30));
+  }
 };
 
 QTEST_GUILESS_MAIN (TestNbmSavedFiles)
