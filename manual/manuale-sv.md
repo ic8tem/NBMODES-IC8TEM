@@ -1,6 +1,6 @@
 ---
 title: "NBMODES-IC8TEM — Användarhandbok"
-subtitle: "Version 1.5.0 · december 2026"
+subtitle: "Version 1.11.0 · december 2026"
 lang: sv
 toc-title: "Innehåll"
 ---
@@ -15,16 +15,122 @@ Kort sagt får du jämfört med WSJT-X:
 
 - ett omgjort huvudfönster med en kommandokolumn till höger och automatiska layouter för små skärmar;
 - den **sena fasen** för FT8/FT4, som läser varje period igen med andra avkodare och räddar de svagaste signalerna;
-- **Multi Answer** från MSHV (flera QSO samtidigt, sammansatta meddelanden) och **Jakt WP+**;
+- **Multi Answer** från MSHV (flera QSO samtidigt, sammansatta meddelanden) och **Jakt W&P+**;
 - meteorscattersätten från MSHV (FSK441, JTMS, ISCAT, JT6M) och en **MS-display** för pingarna;
 - KST-chatt, DX cluster, aircraft scatter, EME-fönster, rotor, larm för tropo/Es-öppningar;
-- SDR-källor (SDRplay, TCI I/Q, ExtIO, rtl_tcp, SDRangel) och **bredbandsavlyssning** på HF;
+- SDR-källor (SDRplay, TCI I/Q, ExtIO, rtl_tcp, SDRangel, KiwiSDR, SpyServer) och **bredbandsavlyssning** på HF;
 - **a priori-filtret**, som håller tillbaka tveksamma AP-avkodningar tills de bekräftas;
-- tysta uppdateringar, en detaljerad logg och en knapp för att rapportera problem.
+- automatiska uppdateringar med bekräftelse, en detaljerad logg och en knapp för att rapportera problem.
 
 Handboken öppnas även inne i programmet: **Hjälp › NBMODES-handbok…** visar ett fönster med klickbar innehållsförteckning, sökning (Ctrl+F) och knappen **Öppna PDF** för utskrift.
 
-> **Om namnen.** I handboken skrivs kommandona som de visas på svenska: *Meny › Undermeny › Post*. På ett annat språk ändras namnen, men placeringen är densamma.
+> **Om namnen.** I handboken skrivs kommandona som de visas på svenska: *Meny › Undermeny › Post*. På ett annat språk ändras namnen, men placeringen är densamma. Sedan 1.11.0 finns en enda meny, **☰**, i alla vyer (även **Ctrl+Skift+M**): *Fil › …* betyder *☰ › Fil › …*.
+
+# Nytt i 1.11.0
+
+1.11.0 städar upp i gränssnittet (en enda ☰-meny i alla vyer, samma kommandon i alla vyer, verktygstips i menyerna), hämtar markeringen från JTDX och en mycket mer komplett import av inställningarna, gör de automatiska uppdateringarna och rensningen av sparade filer säkra och lägger till rotorn på de heta punkterna, KiwiSDR och SpyServer samt textfönster för klustret och flygplanen. Så länge en ny funktion är avstängd är avkodningar, filer och skärm som förut.
+
+## Så går du över till 1.11.0 (läs detta först)
+
+- **Har du 1.9.0 eller 1.10.0 måste du installera 1.11.0 en gång för hand.** De versionerna ser inte det nya uppdateringspaketet (`.nbmpkg2`). Ladda ner installationsprogrammet från NBMODES-IC8TEM:s versionssida (Releases) på GitHub: **x64** (`NBMODES-IC8TEM-1.11.0-windows-x64-setup.exe`) för 64-bitars Windows, **x86** (`NBMODES-IC8TEM-1.11.0-windows-x86-setup.exe`) för 32-bitars Windows, alltså samma typ som du hade. Installera det ovanpå den gamla versionen: inställningar och logg finns kvar.
+- **Därefter kommer uppdateringarna automatiskt, med bekräftelse**: NBMODES laddar ner och kontrollerar den nya versionen själv, frågar sedan **Install now?** (Installera nu?) och installerar bara när stationen är i vila (se «Automatiska uppdateringar» i kapitlet **Kontrollverktyg**).
+- Det nya paketnamnet skyddar dem som använder 32-bitarsversionen: förut riskerade de att få 64-bitarspaketet, och då startade NBMODES inte längre.
+
+## En enda ☰-meny och verktygstips i menyerna
+
+- **En enda meny i alla vyer.** I normal vy och JTDX-vy har den blå listen överst bara **☰ Meny** (orden Fil, Visa, Avkoda… finns inte längre där); i kompakt vy och MSHV-vy finns den vanliga knappen **☰**. **Ctrl+Skift+M** öppnar den i alla vyer. Överst finns **Automation** (automatisering) med Multi Answer, Jakt W&P+, Wait and Pounce, Svar på CQ, DXpedition Fox/Hound, Lokatorer och DXCC; därunder som förut Fil, Visa, Avkoda, Tillbehör, Verktyg, Profiler och Hjälp. Posterna i Automation finns kvar även i Tillbehör. I den här handboken betyder «Fil › …» «☰ › Fil › …». Kortkommandona är desamma.
+- **Menu tooltips** (verktygstips i menyerna): om du håller musen still över en menypost ser du vad den gör, om den får dig att sända och varför den är grå. Du stänger av dem med **☰ › Visa › Menu tooltips** (på som standard).
+- I fönster med flikar kapas flikarnas namn inte längre.
+
+## Vyerna: samma kommandon överallt
+
+- **Ett kommando är detsamma i alla vyer**: **Auto Seq**, **Endast CQ**, **F Tol**, **Tx CQ** och **Lås Tx-frekv** (i JTDX-vyn heter det **Tx/Rx Split**) fungerar likadant i alla vyer, och kopiorna är grå när det riktiga kommandot är grått. Om en vy inte visar ett kommando som är på säger den det: **⚠ Active, not shown here: …** (aktivt, visas inte här: …).
+- **Profil, Läge och Band i den blå listen**: knappen med profilens namn (med «+» för att skapa en ny profil) finns i den blå listen överst, direkt efter titeln och före ☰ Meny. Raderna Läge och Band kan döljas med **Visa › Show the Mode and Band rows** (visa raderna Läge och Band) eller med **Inställningar › Diverse › Mode and Band rows:** (raderna Läge och Band), med värdena **Automatisk**, **Always shown** (alltid visade) och **Always hidden** (alltid dolda). Med **Automatisk** (standard) döljs de när fönstret är smalare än 1100 pixlar; när de är dolda visas rullgardinslistorna **Läge** och **Band** i den blå listen, med samma trafiksätt och band som knapparna.
+- **Normal vy i små fönster**: under ungefär 1440×900 fälls Status-kolumnen ihop till en knapp **Status**; under 1100 pixlar blir avkodningsfönstren bredare.
+- **Kompakt vy**: med Multi Answer avstängt finns rutan **Commands** (kommandon) med kortets kommandon, och under knapparna alltid **Vol RX**, **Vol TX** och **Lås Tx-frekv**.
+- **JTDX-vy**: avdelaren mellan avkodningarna och den högra delen kan flyttas och sparas; Fox-kortet visas helt vid 1024×768.
+- **MSHV-vy**: när utrymmet är knappt ger spektrumet vika först, så att avkodningar och kommandon förblir hela; vid byte till MSK144 hoppar kommandona inte längre ur sin plats.
+- **Smalare spektrum**: på 4:3-skärmar går vattenfallet ner till 0–3000 Hz på 1024 pixlar, rubriken radbryts och rutan **Scale** (skala) finns som i JTDX.
+- **Ljudspektrum från 0 till 3000 Hz** som standard: första gången spektrumet öppnas visar det 0–3000 Hz och **Start** syns alltid i rubriken. **Avkodningen** når dock alltid minst 4000 Hz: signaler över 3000 Hz avkodas även om du inte ser dem i spektrumet.
+- **MS-displayen i ett eget fönster**, en tredjedel mindre, med samma textstorlek.
+- **Rullhjulet först efter ett klick**: Vol RX, Vol TX, AGC och nivå ändras med rullhjulet bara efter ett klick på reglaget, så att du inte ändrar dem av misstag när musen passerar över dem.
+
+Se kapitlet **Huvudfönstret**.
+
+## Fox, Hound, SuperFox och SuperHound i alla vyer
+
+Undermenyn **DXpedition (Fox/Hound)** i **☰ › Automation** och i **☰ › Avkoda › Läge** har ett enda markerat val (Av, Hound, SuperHound, Fox, SuperFox), plus «Automatisk Hound när en Fox hörs» och «Känn igen SuperFox i normal FT8»; en röd knapp visar läget. Med Fox eller SuperFox stängs Multi Answer av och kommer tillbaka med vanlig FT8. När du lämnar FT8 stängs Fox och Hound av av sig själva, tillsammans med Aktivera Tx.
+
+## Filter, Bypass, markering och röda rader
+
+- **Knappen Bypass** i rubriken på Bandaktivitet, i alla vyer: den visar allt en kort stund; den är aldrig på samtidigt med Filter och CQ/73.
+- **Samma lyssningsblock i alla vyer**: Djup, NB2, ZAP, AGCc, Filter, Bypass, CQ/73 och **More…** (mer…), och menyn **☰ › Avkoda** är ordnad i samma grupper (**Signal cleaning** (signalrensning), **Lines to show** (rader som visas), Meteorscatter). Inget alternativ har tagits bort.
+- **Highlight callsigns, grids and countries** (markera signaler, rutor och länder) som i JTDX: raderna du letar efter visas med kursiva versaler i den färg du väljer, utan att något döljs. I JTDX-vyn markerar de tre raderna «signaler / rutor / länder» nu i stället för att dölja.
+- **Den som anropar dig är alltid röd**: röd bakgrund och svart text i alla vyer och fönster.
+- **Filterrutor utan längdgräns**, och det korta landsnamnet fungerar också i DXCC-filtren («Germany»).
+- «Endast CQ/73» filtrerar också i SWL-vyn och på de bekräftade AP-raderna.
+
+Se kapitlet **Färger, aviseringar och filter**.
+
+## Mer komplett import från JTDX
+
+**☰ › Fil › Importera inställningar från WSJT-X / JTDX / MSHV…** hämtar nu från JTDX båda färguppsättningarna (ljus och mörk), meddelandefiltren, listorna över Eftersökta, larmen och lokatorn med upp till 8 tecken; med TCI-ljud slår den också på TX-ljud via TCI. Lösenord och token tas aldrig med. Se kapitlet **Installation och första start**.
+
+## Avkodning
+
+- **Sammansatta signaler**: ett extra minne i den flertrådiga FT8-avkodaren, på som standard, hittar fler rader med sammansatta signaler eller «< >».
+- **JTDX rc9-frontend** och **WSJT-X b8 dessutom**: två experimentella alternativ i FT8-avkodaren, av som standard.
+- **MSK144**: en ping avkodas bara en gång, inga dubbla rader.
+- **Uppslag av lokator** (knappen **Slå upp**, Ctrl+L, dubbelklick) även efter en miljon rader i CALL3.TXT: förut hittades inte signalerna efter OM6KDD.
+- **Två NBMODES öppna**: den sena fasens avkodningar blandas inte längre mellan de två kopiorna.
+
+## Radio och CAT
+
+- **TX på samma frekvens som DX-stationen**: den nya rutan **Allow TX on the same frequency as the DX** (tillåt TX på samma frekvens som DX-stationen) i gruppen **Beteende** under *Inställningar › Allmänt* är **på som standard**, även för dem som uppdaterar. I FT8 och FT4 är WSJT-X:s anti-QRM-stopp borta: anropar du DX-stationen på dess egen frekvens och den svarar någon annan, fortsätter sändningen. Stoppet finns kvar i Fox/Hound, i tester, med Jakt W&P+ och med Multi Answer. Vill du ha WSJT-X:s och JTDX:s beteende, avmarkera rutan. Önskat av IK0NHT.
+- **Slå på och av radion** från programmet, som i JTDX: **☰ › Verktyg › Radio power** (radio på/av) och två rutor i **Inställningar › Radio**.
+- **Split «Fake It»**: en VFO B som blivit kvar från annan användning blir inte längre sändningsfrekvens; sändningsfrekvensen kontrolleras före PTT.
+- **Utan CAT** startar programmet igen från den senast använda frekvensen.
+- **ALC**: gränsen för Vol TX står fast och sjunker inte längre med radioapparater som bara skickar ALC som 0 eller 100 %.
+- **Dubbelklick på en spot med Aktivera Tx på**: bandet byts och Aktivera Tx stängs av, så att det gamla meddelandet inte går ut på det nya bandet.
+- På Linux är rullgardinslistan med ljudkort en vanlig lista med rullningslist.
+
+## Logg
+
+- Efter varje loggat QSO säger statusraden «QSO with … logged (band trafiksätt)» (QSO med … loggat).
+- RX-frekvensen i loggen beräknas med RX-ljudet, och fältet **TX Frequency** (TX-frekvens) finns i fönstret **Logga QSO**: idéer från PA1HD för QO-100.
+- Loggfönstret uppdateras efter varje QSO.
+
+## SDR, bredbandsavlyssning, kluster och flygplan
+
+- **KiwiSDR** (I/Q och ljud) och **SpyServer**: nätverksmottagare, bara mottagning.
+- Fliken **DX alerts** (DX-larm) i HF-bredbandsavlyssning: en rad för varje DX-station att anropa, med de band och trafiksätt där den hörs.
+- **Dubbel avlyssning SDR + radio** med korrekta räknare och en broms för avlägsna mottagare.
+- **ExtIO med samma arkitektur som programmet**: 64-bitars NBMODES (x64) läser in 64-bitars ExtIO-DLL:er, 32-bitars NBMODES (x86) läser in 32-bitars ExtIO-DLL:er (nästan alla som gjorts för HDSDR). En DLL med fel arkitektur ger ett tydligt meddelande: installera den NBMODES som har samma arkitektur som DLL:en.
+- Fönstret **Telnet cluster** (Telnet-kluster) med serverns text och fönstret **Aircraft data** (flygplansdata) med varje utbyte med airplanes.live, VHF e Superiori och OpenSky.
+- Andra kanalen och breda kanaler i en egen tråd: ungefär en fjärdedel mindre CPU med fyra kanaler eller fler.
+
+## Rotorn och fönstret «Station»
+
+- **☰ › Verktyg › Station (rotator, power, SWR)…** (station: rotor, effekt, SVF): rotor (knapparna Turn, Stop, To DX, Long path) och radions effektmätare i ett fönster.
+- **Rotor på de heta punkterna A/B** i meteorscattersätten, med den sida som valdes i början av skeden.
+
+## Makron som i MSHV
+
+Makrona Tx1–Tx7 som i MSHV, även för MSK144, FT8, FT4, Q65 och JT65, finns på fliken **Tx-makron** i Inställningar; **☰ › Verktyg › MS macros (as MSHV)…** (MS-makron som i MSHV) öppnar den fliken. Standardmakrona ger samma meddelanden som förut.
+
+## Minne på datorer med lite RAM
+
+- **Vattenfall och grafikkort**: med vissa grafikkort fortsatte vattenfallet som ritas av GPU:n att ta minne. Nu märker NBMODES det, flyttar ritningen till processorn och säger det i statusraden. Med **☰ › Visa › Ritning av vattenfall och spektrum › Automatiskt (GPU om lämplig)** provar den GPU:n igen efter 7 dagar; med **Alltid med GPU:n** stannar den på GPU:n.
+- **Panelernas historik**: på datorer med 4 GB RAM eller mindre behåller avkodningspanelerna de senaste 2000 raderna, så att minnet inte växer under långa sessioner.
+
+## Säkrare uppdateringar och sparade filer
+
+- **Uppdateringar med bekräftelse**: bara officiella versioner, inget token att skapa, aldrig under sändning, en enda nedladdad kopia, en säkerhetskopia före installationen och återgång till föregående version om något går fel.
+- **Rensning av sparade filer**: «Ta bort sparade filer efter 30 dagar» och «Behåll sparade WAV-filer» tar bara bort filerna med de namn som programmet ger dem; förut tog den första bort allt gammalt i mappen.
+
+## Tack för den här versionen
+
+Tackkapitlet omfattar upphovsmännen till idéerna bakom filtren **NB2** (NR0V, LZ2HV, DL2FW) och **ZAP** (K1JT och WSJT Development Group), PA1HD för idéerna till QO-100 och testarna som provat den här versionen: IK0LYL, IZ1DNQ, IU1MJS, IW1ACL, IV3DXW, IK3BNO, IZ0BTV, IK5AEQ, IK3JLT, IC8FAX, IZ7AUH, IT9RWB, IW1DQS, IZ0JNY och de andra. Hela listan finns i kapitlet **Tack**.
 
 # Nytt i 1.5.0
 
@@ -58,7 +164,7 @@ Handboken öppnas även inne i programmet: **Hjälp › NBMODES-handbok…** vis
 
 ## Installera
 
-1. Kör installationsprogrammet `NBMODES-IC8TEM-…-win64.exe` och följ stegen. NBMODES installeras bredvid WSJT-X och JTDX utan att röra dem: mappar, inställningar och loggar hålls åtskilda.
+1. Kör installationsprogrammet `NBMODES-IC8TEM-1.11.0-windows-x64-setup.exe` (64-bitars Windows) eller `…-windows-x86-setup.exe` (32-bitars Windows) och följ stegen. NBMODES installeras bredvid WSJT-X och JTDX utan att röra dem: mappar, inställningar och loggar hålls åtskilda. Har du 1.9.0 eller 1.10.0, läs «Så går du över till 1.11.0».
 2. Installationsprogrammet innehåller inte SDRplay-API:t eller Icoms DLL för ExtIO: behöver du dem, ladda ner dem från tillverkarnas webbplatser.
 3. Vid första starten körs det **automatiska acceptanstestet**: det kontrollerar ljud, CAT, avkodaren på test-WAV-filer, mappar och nätverk, och skriver resultatet i den detaljerade loggen (rader `COLLAUDO`). Det sänder aldrig.
 
@@ -66,7 +172,7 @@ Handboken öppnas även inne i programmet: **Hjälp › NBMODES-handbok…** vis
 
 Vid första starten föreslår ett fönster, steg för steg, att:
 
-- **importera inställningarna** från WSJT-X, JTDX eller MSHV (**Fil › Importera inställningar från WSJT-X / JTDX / MSHV…**). De andra programmens filer läses bara: du ser en förhandsvisning och inställningarna gäller när du trycker OK;
+- **importera inställningarna** från WSJT-X, JTDX eller MSHV (**Fil › Importera inställningar från WSJT-X / JTDX / MSHV…**). De andra programmens filer läses bara: du ser en förhandsvisning och inställningarna gäller när du trycker OK. Från JTDX kommer också färgerna (ljusa och mörka), meddelandefiltren, listorna över Eftersökta, larmen och lokatorn med upp till 8 tecken; lösenord och token tas aldrig med;
 - **importera loggen** från QLog, Log4OM, CQRLOG eller från en ADIF-fil (**Fil › Logg › Importera QSO:n**). Originalloggen rörs aldrig;
 - kontrollera **anropssignal, lokator och ljudkort**. Om ljudkortet saknas säger en varning det direkt.
 
@@ -74,7 +180,7 @@ För att göra om allt från början, använd **Fil › Guidad omkonfiguration�
 
 ## Stationsprofiler
 
-Om du använder flera radioapparater eller stationer är varje WSJT-X-konfiguration en **profil**. Menyn **Profiler** i menyraden listar dem: den aktiva är markerad, de andra aktiveras med ett klick (radio, ljud och alla profilens inställningar byts samtidigt).
+Om du använder flera radioapparater eller stationer är varje WSJT-X-konfiguration en **profil**. Menyn **☰ › Profiler** listar dem: den aktiva är markerad, de andra aktiveras med ett klick (radio, ljud och alla profilens inställningar byts samtidigt). I normal vy och JTDX-vy finns knappen med profilens namn (med «+» för en ny profil) i den blå listen överst.
 
 # Huvudfönstret
 
@@ -84,7 +190,8 @@ Om du använder flera radioapparater eller stationer är varje WSJT-X-konfigurat
 - **Rx-frekvens**: raderna på din mottagningsfrekvens och i pågående QSO.
 - **Kommandokortet**: meddelandena Tx1–Tx6, frekvens, klocka, stora knappar (Aktivera Tx, Stoppa Tx, Övervaka, Justera), volym RX och TX.
 - **Högerkolumnen**: de hopfällbara korten **Status**, **Köer och listor**, **Avkoda**, FT8 Activity och Filter. Dra i remsan vid kanten för att göra den bredare eller smalare; dubbelklicka för att återgå till automatisk bredd.
-- **Knappar för trafiksätt och band**: överst eller till höger i en kolumn (**Visa › Band och lägen till höger**). Med **Visa › Mod- och bandknappar…** väljer du vilka knappar som visas.
+- **Knappar för trafiksätt och band**: överst eller till höger i en kolumn (**Visa › Band och lägen till höger**). Med **Visa › Mod- och bandknappar…** väljer du vilka knappar som visas. Om raderna inte får plats, eller om **Visa › Show the Mode and Band rows** (visa raderna Läge och Band) är av, blir **Läge** och **Band** rullgardinslistor i den blå listen överst (*Inställningar › Diverse › Mode and Band rows:* Automatisk / Always shown / Always hidden; Automatisk döljer raderna när fönstret är smalare än 1100 pixlar).
+- **Spektrum**: som standard visar det 0–3000 Hz; avkodningen når ändå minst 4000 Hz.
 
 ## Automatisk layout och små skärmar
 
@@ -94,17 +201,19 @@ Om du använder flera radioapparater eller stationer är varje WSJT-X-konfigurat
 - **Bandaktivitet i full höjd**: avkodningar till vänster i full höjd, kommandon till höger;
 - **Klassisk**: WSJT-X:s layout.
 
+I samma meny, avsnittet «Visa», väljer du vy: **Normal vy**, **Kompakt vy**, **MSHV-vy** eller **JTDX-vy**. Sedan 1.11.0 är kommandona desamma i alla vyer; ett kommando som är på men inte visas i vyn listas som **⚠ Active, not shown here: …** (aktivt, visas inte här: …).
+
 Om den valda layouten inte får plats använder NBMODES den närmaste som får plats och skriver det i loggen (raden «Disposizione finestra»).
 
 ### Kompakt vy (två NBMODES sida vid sida)
 
 **Visa › Kompakt vy** (Ctrl+Skift+P) är till för att ha två NBMODES bredvid varandra på en 1920×1080-skärm, till exempel en per radio. I stället för menyraden och knapparna finns en enda rad:
 
-- **☰** öppnar alla menyer (även med Ctrl+Skift+M);
+- **☰** öppnar menyn, samma som i alla vyer (även med Ctrl+Skift+M), med **Automation** överst;
 - **instansens namn** (det som angavs med `-r`, till exempel `nbmodes.exe -r "IC-9700"`) i sin färg; färgen är också radens överkant och ändras med **Visa › Instansens färg…**;
 - rullgardinslistorna **Band** och **Trafiksätt**, sedan frekvens, UTC-tid, TX-period, ljudnivå och CAT-status.
 
-Bandaktiviteten tar hela höjden till vänster; till höger finns Rx-frekvens, kommandokortet och under det **Multi Answer** (avstängd: ett litet kort med **Slå på**). Korten Status, Köer och listor och Avkoda, teckenförklaringen och knapparna försvinner. I WSPR finns kortkolumnen kvar. Tryck Ctrl+Skift+P igen för att återgå till hela fönstret.
+Bandaktiviteten tar hela höjden till vänster; till höger finns Rx-frekvens, kommandokortet och under det **Multi Answer** (avstängd: ett litet kort med **Slå på**); med Multi Answer avstängt finns rutan **Commands** (kommandon) med kortets kommandon, och under knapparna alltid **Vol RX**, **Vol TX** och **Lås Tx-frekv**. Korten Status, Köer och listor och Avkoda, teckenförklaringen och knapparna försvinner. I WSPR finns kortkolumnen kvar. Tryck Ctrl+Skift+P igen för att återgå till hela fönstret.
 
 På skärmar mindre än 1600×900 har **Inställningar › Allmänt › Skärm** posten **Liten skärm**: smalare knappar och fält och typsnittet MS Shell Dlg 2 i 8 punkter. Med **Automatisk** bestämmer programmet vid start.
 
@@ -114,7 +223,8 @@ Kortet **Status** visar i ett rutnät: radio och CAT, TX, effekt och SVF, pågå
 
 ## Klocka och period
 
-- Den stora **UTC-klockan** visar också avvikelsen från NTP-servern (som standard `pool.ntp.org`, ändras med högerknappen). Över ±0,5 s blir den röd.
+- Den stora **UTC-klockan** visar datorns tid. Avvikelsen från NTP-servern («NTP +0.03 s», som standard `pool.ntp.org`, ändras med högerknappen) står i remsan längst ner till höger och blir röd över ±0,5 s.
+- **Klockvarning**: i rubriken på Bandaktivitet visas en varning, till exempel «⚠ Klockan går 0.72 s före (NTP)», med knappen **Correct** (korrigera): NBMODES förskjuter sina egna perioder med upp till ±3 s utan att röra Windows-klockan; **Ta bort** går tillbaka till datorns klocka; med högerknappen väljer du **Korrigera automatiskt**. Korrigeringen sparas inte.
 - **Periodstapeln** är grön i din period, grå vid mottagning och röd vid sändning.
 - Rutan **TX 15/45** (eller 00/30) talar om i vilken halva av minuten du sänder.
 
@@ -139,6 +249,8 @@ På frekvensen (QRG) kan du:
 - **Transverterförskjutningar**: i **Inställningar › Frekvenser**, för varje band, med separata RX- och TX-förskjutningar (kolumnen *Offset TX*; tom = som RX).
 - Om ett band **vägras av radion** (till exempel 144 MHz på en ren HF-radio) visas en varning direkt och frekvensen går fortfarande att ändra.
 - **Enstaka CI-V-fel** (IC-7300 och liknande): Hamlib försöker tre gånger innan styrningen stängs. Råd: *CI-V Transceive* av och inget annat program på samma CI-V-port.
+- **Radio power** (radio på/av): **☰ › Verktyg › Radio power** slår på och av radion, som i JTDX (två rutor i *Inställningar › Radio*).
+- Med split **Fake It** tas en VFO B som blivit kvar från annan användning inte längre som sändningsfrekvens.
 
 ### Flera program på samma radio
 
@@ -146,12 +258,13 @@ NBMODES erbjuder en **rigctld-server** (127.0.0.1:4532) och en **TCI-server** (w
 
 ## Ljud
 
-Som i WSJT-X. Dessutom har statuskortet en indikator för ingångsnivån och varnar när ljud saknas. Volymerna **Vol RX** och **Vol TX** finns i raden med de stora knapparna; dB-värdet kan skrivas in för hand.
+Som i WSJT-X. Dessutom har statuskortet en indikator för ingångsnivån och varnar när ljud saknas. Volymerna **Vol RX** och **Vol TX** finns i raden med de stora knapparna; dB-värdet kan skrivas in för hand. **Vol RX**, **Vol TX**, AGC och nivå ändras med rullhjulet bara efter ett klick på reglaget.
 
 ## Allmänt: automatisk sekvens
 
 - **TX-vakt**: minuter av sändning utan ingrepp efter vilka sändningen stoppas. Samma värde finns också i huvudfönstret.
 - **Upprepningar utan svar** och **sedan CQ**: efter hur många sändningar av samma meddelande utan svar den automatiska sekvensen ger upp (4 som standard, 0 = aldrig). Med *sedan CQ* av (standard) stoppas sändningen (Aktivera Tx av, DX-signalen blir kvar); med *sedan CQ* på rensas DX-stationen och programmet går tillbaka till CQ. Gäller med *Auto Seq* på, inte med Multi Answer, Fox/Hound och tester.
+- **Allow TX on the same frequency as the DX** (tillåt TX på samma frekvens som DX-stationen; gruppen **Beteende**, på som standard): i FT8/FT4, om du anropar DX-stationen på dess frekvens och den svarar någon annan, fortsätter sändningen. Av: sändningen stoppas, som i WSJT-X och JTDX. Fox/Hound, tester, Jakt W&P+ och Multi Answer behåller stoppet.
 - **MS: ge upp efter**: i slumpmässiga QSO via meteorscatter (MSK144, FSK441, JTMS, ISCAT, JT6M), med Auto på, efter hur många minuter utan en ping från stationen du anropar programmet går tillbaka till CQ (10 som standard, 0 = aldrig).
 - **Filtrering av loggen** (under stationsuppgifterna): «Använd aktuell signal» och «Filtrera loggen från datum/tid». De ser till att bara rätt QSO räknas som «körda tidigare».
 
@@ -245,6 +358,9 @@ I kortet Filter, **«Körd = hela bandgruppen»**: en signal körd på ett band 
 - **Meddelandefilter** (som i JTDX): dölj fri text, testmeddelanden och telemetri.
 - **Endast LoTW-stationer** och **Dölj stationer som inte använder LoTW**.
 - **UDP-filter**: bara CQ och meddelanden till dig går till JTAlert, GridTracker och liknande, aldrig osäkra avkodningar.
+- **Bypass** (rubriken på Bandaktivitet): visar allt en kort stund; aldrig på samtidigt med Filter och CQ/73.
+- **Highlight callsigns, grids and countries** (markera signaler, rutor och länder) som i JTDX: raderna du letar efter med kursiva versaler i din färg, utan att något döljs.
+- Den som anropar dig är alltid **röd** (röd bakgrund, svart text) i alla vyer.
 
 # Köra ett QSO
 
@@ -264,9 +380,11 @@ Med sammansatta eller icke-standard signaler krävs Tx1. I Fox/Hound bestämmer 
 
 **Tillbehör › FT8/FT4 › Listor för Eftersökta (WP) och DXpeditioner…**: signaler, prefix (med `*`), DXCC-enheter och lokatorer. Rader som matchar får sin färg. När du loggar ett QSO med en eftersökt station tas den bort ur listan av sig själv.
 
+Fox, Hound, SuperFox och SuperHound väljs i **☰ › Automation › DXpedition (Fox/Hound)** (även i *Avkoda › Läge*); en röd knapp visar läget. När du lämnar FT8 stängs Fox och Hound av tillsammans med Aktivera Tx.
+
 # Multi Answer
 
-**Multi Answer** (från LZ2HV:s MSHV) svarar flera stationer: en efter en, eller samtidigt i **parallella slots** som WSJT-X:s Fox. Slå på det med **Tillbehör › FT8/FT4 › Multi Answer**; alternativen finns i **Alternativ för Multi Answer…**.
+**Multi Answer** (från LZ2HV:s MSHV) svarar flera stationer: en efter en, eller samtidigt i **parallella slots** som WSJT-X:s Fox. Slå på det med **Tillbehör › FT8/FT4 › Multi Answer** eller **☰ › Automation › Multi Answer**; alternativen finns i **Alternativ för Multi Answer…**.
 
 ## Kön
 
@@ -295,9 +413,9 @@ Utan upplåsning tillåts flera slots bara på HF mer än 4 kHz från standardfr
 - Långsamma avkodningar från tidigare perioder **hamnar alltid i kön** till nästa period.
 - Multi Answer stoppas bara av Stoppa Tx, TX-vakten eller ett fel. Varje val finns i loggen (rader `MULTI ANSWER`).
 
-# Jakt WP+
+# Jakt W&P+
 
-**Jakt WP+** (från WSJT-Z-varianterna) letar upp intressanta stationer och anropar dem själv. Slå på den med knappen **Jakt WP+** i QSO-kortet; knappen ⚙ öppnar alternativen.
+**Jakt W&P+** (från WSJT-Z-varianterna) letar upp intressanta stationer och anropar dem själv. Slå på den med knappen **Jakt W&P+** i QSO-kortet (även i **☰ › Automation**); knappen ⚙ öppnar alternativen.
 
 - **Prioritetskö**: Ctrl+dubbelklick på en rad (▶ n i slutet av raden).
 - **Val av nästa**: nytt DXCC, ny ruta eller nytt band, med SNR, LoTW, kontinent («utanför min kontinent») eller «den längst bort»; först de som hör dig på PSK Reporter (📶).
@@ -338,6 +456,8 @@ I meteorscattersätten öppnas **MS-displayen** (i stället för WSJT-X:s Snabbg
 - **vänsterklick** på en ping = smal avkodning, **högerklick** = bredare avkodning, alltid med största djup;
 - rutan **Auto (neuralt nätverk)**: ett litet nätverk känner igen meteorer, flygplan, gnistor och bärvågor och väljer själv vilka zoner som ska avkodas igen, med en bråkdel av CPU:n.
 
+Sedan 1.11.0 är MS-displayens fönster en tredjedel mindre, med samma textstorlek.
+
 ## FSK441, JTMS, ISCAT, JT6M, FSK315 och MSKMS
 
 Dessa sätt använder **MSHV:s avkodare och generatorer** inne i NBMODES, vid mottagning och sändning. Trafiksättet väljs i MS-displayen. Raderna går till Bandaktivitet och ALL.TXT med trafiksättets namn. MSHV-avkodaren visar redan alla pingar.
@@ -345,6 +465,10 @@ Dessa sätt använder **MSHV:s avkodare och generatorer** inne i NBMODES, vid mo
 ## Heta punkter
 
 På MS-sättens rader visas **vinklarna för de heta punkterna** A och B (direkt azimut ± δ, AMS-tabell), som i MSHV.
+
+## Makron som i MSHV
+
+Makrona Tx1–Tx7 som i MSHV (även för MSK144, FT8, FT4, Q65 och JT65) finns på fliken **Tx-makron** i Inställningar; **☰ › Verktyg › MS macros (as MSHV)…** (MS-makron som i MSHV) öppnar den. Standardmakrona ger samma meddelanden som förut.
 
 # EME
 
@@ -357,7 +481,7 @@ På MS-sättens rader visas **vinklarna för de heta punkterna** A och B (direkt
 
 ## Aircraft scatter
 
-**Tillbehör › Aircraft scatter**: från 144 MHz, med DX-stationens lokator, läser NBMODES flygplanens positioner (airplanes.live, OpenSky som reserv) och varnar dig när ett flygplan korsar den gemensamma volymen. Fönstret visar flygplan, höjd (FL och meter), fönstrets början och längd och Dopplern. Alternativen utesluter flygplan under din horisont och de med för hög ankomstvinkel; du kan skicka fönstren till DX-stationen via KST.
+**Tillbehör › Aircraft scatter**: från 144 MHz, med DX-stationens lokator, läser NBMODES flygplanens positioner (airplanes.live, OpenSky som reserv) och varnar dig när ett flygplan korsar den gemensamma volymen. Fönstret visar flygplan, höjd (FL och meter), fönstrets början och längd och Dopplern. Alternativen utesluter flygplan under din horisont och de med för hög ankomstvinkel; du kan skicka fönstren till DX-stationen via KST. Fönstret **☰ › Verktyg › Aircraft data (exchange with the services)…** (flygplansdata, utbyte med tjänsterna) visar varje utbyte med airplanes.live, VHF e Superiori och OpenSky.
 
 ## KST-chatt
 
@@ -365,7 +489,7 @@ På MS-sättens rader visas **vinklarna för de heta punkterna** A och B (direkt
 
 ## DX cluster
 
-**Tillbehör › Chat & Cluster › DX cluster…**: fönster med band- och trafiksättsfilter; klick = QSY och DX-signal, dubbelklick = anrop. Från högerklicket på en avkodning kan du skicka en spot till klustret eller till DXSummit (alltid med bekräftelse).
+**Tillbehör › Chat & Cluster › DX cluster…**: fönster med band- och trafiksättsfilter; klick = QSY och DX-signal, dubbelklick = anrop. Från högerklicket på en avkodning kan du skicka en spot till klustret eller till DXSummit (alltid med bekräftelse). Fönstret **Telnet cluster** (Telnet-kluster) visar serverns text.
 
 **DM4X-klustret** (dm4x.ddns.net:8500, spots från PSK Reporter): det ansluter av sig självt när PSK Reporter-understrykningen är på, med din signal och «-7». Den som spottar dig stryks genast under med gult, i 30 minuter; lokatorn med 6 tecken som spottaren uppger rättar CALL3.TXT. Anslutningen inväntas i upp till 60 s, nya försök från 60 s och uppåt.
 
@@ -377,6 +501,8 @@ På MS-sättens rader visas **vinklarna för de heta punkterna** A och B (direkt
 ## Rotor
 
 **Verktyg › Rotor (rotctld)…**: med Hamlibs rotctld-server vrider ett dubbelklick på en avkodning antennen mot DX-stationen; en varning säger när DX-stationen är utanför loben. För aircraft scatter finns också PstRotator via UDP (port 12040).
+
+**☰ › Verktyg › Station (rotator, power, SWR)…** (station: rotor, effekt, SVF) samlar rotorn (knapparna Turn, Stop, To DX, Long path) och radions effektmätare i ett fönster. I meteorscattersätten kan rotorn peka mot de heta punkterna A/B.
 
 # Satelliter och crossband
 
@@ -405,8 +531,10 @@ Så fungerar det:
 
 - **SDRplay** (RSP1 och familj) med SDRplay-API:t installerat separat;
 - **TCI I/Q** (ExpertSDR, SunSDR);
-- **ExtIO** för HDSDR, inklusive IC-7610:s I/Q-utgång med Icoms DLL;
+- **ExtIO** för HDSDR, inklusive IC-7610:s I/Q-utgång med Icoms DLL; DLL:en måste ha samma arkitektur som NBMODES (64-bitars DLL med x64-versionen, 32-bitars med x86-versionen);
 - **RTL-SDR via nätverk (rtl_tcp)**: adress och alternativ i fältet «Fil eller DLL», till exempel `192.168.1.20:1234 gain=30 ppm=-2`; tomt = 127.0.0.1:1234;
+- **KiwiSDR** (I/Q eller ljud) via nätverket, bara mottagning;
+- **SpyServer** (Airspy, HF+, RTL-SDR) via nätverket, bara mottagning;
 - **SDRangel** via REST-API:t.
 
 SDR:er som NBMODES inte styr direkt styrs med SDRangel.
@@ -422,6 +550,7 @@ Från samma I/Q-ström kan NBMODES lyssna på **två frekvenser samtidigt** (til
 - skriv frekvenserna åtskilda med kommatecken, även med trafiksätt (`14.074, 14.080 FT4, 14.090 FT8+FT4`), eller använd **Fyll** för en kanal var 2,8 kHz över hela det digitala segmentet;
 - trafiksätten kan vara FT8, FT4, FT2 eller blandade (FT8+FT4, FT8+FT4+FT2);
 - fliken **Hörda DX** framhäver nya DXCC; spots till klustret eller DXSummit kräver alltid bekräftelse; PSK Reporter är valfritt och avstängt;
+- fliken **DX alerts** (DX-larm) har en rad för varje DX-station att anropa, med de band och trafiksätt där den hörs;
 - ett litet neuralt nätverk tittar på varje kanals spektrum och ger företräde åt dem med signal.
 
 **Hur många kanaler?** På en gammal dator (2 kärnor, 4 GB): högst omkring **8 kanaler FT8 eller FT4, eller 4 FT2, eller 4 FT8+FT4**. På en ny dator: upp till 20 kanaler FT8 eller FT4. Hinner datorn inte med säger statusraden «N perioder överhoppade».
@@ -451,7 +580,11 @@ Varje testversion skriver den detaljerade loggen `NBMODES-verbose.log` i datamap
 
 ## Automatiska uppdateringar
 
-**Hjälp › Automatiska uppdateringar…**: NBMODES kontrollerar GitHub var 30:e minut (efter ett nätverksfel försöker den igen efter en timme) och laddar ner den nya versionen tyst. Den installeras bara när stationen är i vila: ingen sändning, Aktivera Tx av och inget fönster öppet på minst 2 minuter. Sedan startar NBMODES om med samma radio.
+**Hjälp › Automatiska uppdateringar…**: NBMODES kontrollerar GitHub ungefär 90 sekunder efter start och sedan en gång om dagen, och tittar bara på de officiella versionerna. Den laddar ner den nya versionen själv, kontrollerar den (SHA-256) och frågar **Install now?** (Installera nu?). Med **Install now** (installera nu) installerar den så snart stationen har varit i vila i minst 2 minuter (ingen sändning, Aktivera Tx och Justera av, inget dialogfönster öppet) och startar sedan om med samma radio; med **Senare** frågar den igen vid nästa start. Före installationen sparar den en säkerhetskopia och går tillbaka till föregående version om något går fel. Den avbryter aldrig en sändning. Inget GitHub-token behövs. Från 1.9.0 eller 1.10.0 installerar du 1.11.0 en gång för hand (se «Så går du över till 1.11.0»).
+
+## Sparade filer
+
+«Ta bort sparade filer efter 30 dagar» och «Behåll sparade WAV-filer» tar bara bort filerna med de namn som programmet ger dem, aldrig andra filer i mappen.
 
 ## Jämförelse av FT8-avkodare
 
@@ -485,7 +618,8 @@ Beta8-passen finns bara med den entrådiga avkodaren; SD, superldpc, BP+OSD och 
 | Sändningen startar inte | Har TX-vakten löst ut? För sent i perioden (över 4,5 s i FT8)? Crossband aktivt utan split? |
 | Band vägrat av radion | Radion har inte det bandet: välj en annan frekvens eller en transverter |
 | AP-rader som kommer sent | Det är a priori-filtret: vänta på bekräftelse eller sänk tröskeln i benchmark |
-| Fönstret får inte plats på skärmen | *Visa › Huvudfönstrets layout › Automatisk* och, under 1600×900, *Liten skärm* |
+| Fönstret får inte plats på skärmen | *Visa › Huvudfönstrets layout › Automatisk* och, under 1600×900, *Liten skärm*; eller kompakt vy eller JTDX-vy |
+| Uppdateringarna kommer inte (1.9.0 eller 1.10.0) | Installera 1.11.0 en gång för hand med x64- eller x86-installationsprogrammet från GitHub |
 | Programmet stängs eller hänger sig | *Hjälp › Rapportera ett problem…* och skicka zip-filen |
 
 # Användbara kortkommandon
@@ -495,6 +629,7 @@ Beta8-passen finns bara med den entrådiga avkodaren; SD, superldpc, BP+OSD och 
 | F1 | WSJT-X:s användarhandbok på nätet |
 | F2 | Inställningar |
 | F3 | Kortkommandon |
+| Ctrl+Skift+M | Menyn ☰ (alla vyer) |
 | Esc | Stoppa TX |
 | Alt+F1…F6 | Aktivera TX och sänd Tx1…Tx6 |
 | Ctrl+Skift+P | Kompakt vy |
