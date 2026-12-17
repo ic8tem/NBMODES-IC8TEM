@@ -22125,6 +22125,36 @@ Migliore adesso per le meteore sporadiche: lato %9 = HOT %10. Al rotore: %11°.<
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Another NBMODES is already controlling the radio «%1» (%2). This copy starts without CAT for this session: it only receives the audio, does not control the radio and does not transmit. Your settings are not changed: to control the radio from here, close the other NBMODES and restart this one.</source>
+        <translation>Un altro NBMODES comanda già la radio «%1» (%2). Questa copia parte senza CAT per questa sessione: riceve solo l'audio, non comanda la radio e non trasmette. Le impostazioni non cambiano: per comandare la radio da qui chiudi l'altro NBMODES e riavvia questo.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>With the audio via TCI this copy receives no audio either.</source>
+        <translation>Con l'audio via TCI questa copia non riceve nemmeno l'audio.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Radio already in use</source>
+        <translation>Radio già in uso</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>blocked: the radio is controlled by another NBMODES (listen only)</source>
+        <translation>bloccata: la radio è comandata da un altro NBMODES (solo ascolto)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Listen only: the radio is controlled by another NBMODES, no transmission.</source>
+        <translation>Solo ascolto: la radio è comandata da un altro NBMODES, niente TX.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>This NBMODES controls the radio again.</source>
+        <translation>Questo NBMODES comanda di nuovo la radio.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
         <source>The SDR program (ExpertSDR, Thetis...) stopped answering with the TCI connection still open.</source>
         <translation>Il programma SDR (ExpertSDR, Thetis...) ha smesso di rispondere con il collegamento TCI ancora aperto.</translation>
     </message>

@@ -1772,6 +1772,30 @@ MainWindow::MainWindow(QDir const& temp_directory,
           statusBar ()->showMessage (tr ("TCI: connected again to the SDR program after %1 s.").arg (m_nbmTciLink.lastDownMs () / 1000), 10000);
         }
     });
+  // IC8TEM-Claude (17/12, voce 485, decisione di IC8TEM: il secondo NBMODES sulla stessa radio «Avvisa e parte senza
+  // CAT»): avviso chiaro, riga nel registro (la scrive Configuration), TX ferma (nbmListenOnlyBlocksTx)
+  connect (&m_config, &Configuration::rig_listen_only_changed, this,
+           [this] (bool listenOnly, QString const& rigName, QString const& where, bool tci) {
+      if (m_closing) return;
+      if (listenOnly)
+        {
+          // revisione: al primo avvio il segnale arriva prima che il riquadro degli errori esista (nbmBuildMockupLayout):
+          // l'avviso si mostra appena il costruttore ha finito
+          QString text = tr ("Another NBMODES is already controlling the radio «%1» (%2). This copy starts without CAT for "
+                             "this session: it only receives the audio, does not control the radio and does not transmit. "
+                             "Your settings are not changed: to control the radio from here, close the other NBMODES and "
+                             "restart this one.").arg (rigName, where);
+          if (tci)
+            text += QLatin1Char (' ') + tr ("With the audio via TCI this copy receives no audio either.");
+          QTimer::singleShot (0, this, [this, text] {
+              if (!m_closing && m_config.rig_listen_only ()) nbmShowError (tr ("Radio already in use"), text);
+            });
+          statusBar ()->showMessage (nbmListenOnlyWhy (), 30000);
+        }
+      else
+        statusBar ()->showMessage (tr ("This NBMODES controls the radio again."), 10000);
+      check_button_color ();   // pulsanti della TX grigi (o rimessi) subito
+    });
   connect (&m_config, &Configuration::udp_server_changed, m_messageClient, &MessageClient::set_server);
   connect (&m_config, &Configuration::udp_server_port_changed, m_messageClient, &MessageClient::set_server_port);
   connect (&m_config, &Configuration::udp_TTL_changed, m_messageClient, &MessageClient::set_TTL);
@@ -10314,7 +10338,8 @@ void MainWindow::guiUpdate()
        && nbmTxLockOk ()            // IC8TEM-Claude (10/12, voce 212): mai insieme a un'altra istanza del gruppo
        && nbmTxWindowOk (ms / qint64 (1000.0 * m_TRperiod))   // voce 455 (IZ1DNQ): mai una dial TX lontana dalla RX
        && !nbmOfflineBandBlocksTx ()                          // voce 479: mai TX con la banda non ancora sulla radio
-       && !nbmTciLinkBlocksTx ()) {                           // voce 485: mai TX con il collegamento TCI giu'
+       && !nbmTciLinkBlocksTx ()                              // voce 485: mai TX con il collegamento TCI giu'
+       && !nbmListenOnlyBlocksTx ()) {                        // voce 485: mai TX con la radio di un altro NBMODES
       setBestSPArmed (false);
       //### Allow late starts
       icw[0]=m_ncw;
@@ -11437,6 +11462,8 @@ bool MainWindow::startTx2()
       LOG_WARN ("TX: bloccata, ascolto a rotazione delle bande acceso");
       return false;
     }
+  // IC8TEM-Claude (17/12, voce 485): anche l'avvio diretto (JTTY, PTT a VOX) con la radio di un altro NBMODES
+  if (nbmListenOnlyBlocksTx ()) return false;
   // IC8TEM-Claude (5/12, B2): avvio diretto senza guiUpdate (JTTY da MMTTY/N1MM, PTT a VOX):
   // anche qui niente TX con la coppia crossband se la radio non e' sul dial TX calcolato
   if (g_iptt == 0 && m_nbmXbandOn && !nbmCrossbandTxOk (true)) return false;
@@ -17247,6 +17274,7 @@ void MainWindow::processBeaconActions (BeaconTx::Controller::Actions actions)
         case BeaconTx::ActionKind::RestoreAuto:
           {
             if (m_config.radio_mode_yielded ()) break;
+            if (m_config.rig_listen_only ()) break;   // voce 485: radio di un altro NBMODES, Abilita TX resta spento
             QSignalBlocker const blocker {ui->autoButton};
             ui->autoButton->setChecked (true);
             m_auto = true;
@@ -17421,6 +17449,64 @@ void MainWindow::nbmTciLinkNote ()
   statusBar ()->showMessage (tr ("TCI: no connection with the SDR program for %1 s. NBMODES reconnects by itself every 5 s; "
                                  "no transmission until it is back.").arg (m_nbmTciLink.downMs (QDateTime::currentMSecsSinceEpoch ()) / 1000),
                              int (nbm::TciLinkStatus::kNoteEveryMs) + 1000);
+}
+
+// IC8TEM-Claude (17/12, voce 485, generale: «Abilita TX e Tune restano spenti e grigi per tutta la sessione, con il
+// motivo nel tooltip»): come per l'ascolto a rotazione (nbmRxHopApplyLock), stato e suggerimento di prima rimessi solo
+// se l'operatore sceglie un'altra radio. Chiamata da check_button_color: un cambio di modo che li riaccende si annulla
+// al giro dopo.
+QString MainWindow::nbmListenOnlyWhy () const
+{
+  return tr ("Listen only: the radio is controlled by another NBMODES, no transmission.");
+}
+
+void MainWindow::nbmListenOnlyApplyLock ()
+{
+  bool const lock = m_config.rig_listen_only ();
+  if (lock == m_nbmListenOnlyLocked && !lock) return;
+  QWidget * const buttons[3] {ui->autoButton, ui->tuneButton, ui->txb6};
+  if (lock)
+    {
+      if (!m_nbmListenOnlyLocked)
+        {
+          m_nbmListenOnlyLocked = true;
+          m_nbmListenOnlySaved.clear ();
+          for (auto * w : buttons) m_nbmListenOnlySaved << qMakePair (w->isEnabled (), w->toolTip ());
+          if (ui->autoButton->isChecked ()) auto_tx_mode (false);
+          if (ui->tuneButton->isChecked ()) setTuneEnabled (false, TxControlOrigin::Local);
+        }
+      auto const why = nbmListenOnlyWhy ();
+      for (auto * w : buttons)
+        {
+          if (w->isEnabled ()) w->setEnabled (false);
+          if (w != ui->autoButton && w->toolTip () != why) w->setToolTip (why);   // Abilita TX: check_button_color
+        }
+      return;
+    }
+  m_nbmListenOnlyLocked = false;
+  // revisione: con l'ascolto a rotazione acceso i pulsanti li governa lui (nbmRxHopApplyLock), non lo stato salvato
+  if (nbm::rxhop::txBlocked (m_nbmRxHopOn)) m_nbmListenOnlySaved.clear ();
+  for (int i = 0; i < 3 && i < m_nbmListenOnlySaved.size (); ++i)
+    {
+      buttons[i]->setEnabled (m_nbmListenOnlySaved[i].first);
+      buttons[i]->setToolTip (m_nbmListenOnlySaved[i].second);
+    }
+  m_nbmListenOnlySaved.clear ();
+}
+
+// IC8TEM-Claude (17/12, voce 485): radio comandata da un altro NBMODES -> questa copia non trasmette (anche col VOX)
+bool MainWindow::nbmListenOnlyBlocksTx ()
+{
+  if (!m_config.rig_listen_only ()) return false;
+  static qint64 lastNoteMs = 0;
+  qint64 const nowMs = QDateTime::currentMSecsSinceEpoch ();
+  if (nowMs - lastNoteMs > 30000)
+    {
+      lastNoteMs = nowMs;
+      LOG_WARN ("TX non avviata: la radio e' comandata da un altro NBMODES, questa copia e' in solo ascolto");
+      statusBar ()->showMessage (nbmListenOnlyWhy (), 15000);
+    }
+  return true;
 }
 
 bool MainWindow::nbmTciLinkBlocksTx ()
@@ -19891,6 +19977,10 @@ void MainWindow::check_button_color()
     // IC8TEM-Claude (11/12, voce 202, prova nell'app): con l'ascolto a rotazione il fumetto dice perche' e' spento
     if (nbm::rxhop::txBlocked (m_nbmRxHopOn))
       autoButtonToolTip = tr ("Band rotation listening (RX only): transmission blocked");
+    // IC8TEM-Claude (17/12, voce 485): solo ascolto, radio di un altro NBMODES: pulsanti grigi col motivo
+    nbmListenOnlyApplyLock ();
+    if (m_config.rig_listen_only ())
+      autoButtonToolTip = nbmListenOnlyWhy ();
     if (ui->autoButton->toolTip() != autoButtonToolTip + m_nbmCallArmTexts.tipSuffix ())
       ui->autoButton->setToolTip(autoButtonToolTip + m_nbmCallArmTexts.tipSuffix ());
     ui->DX_Call_Button->setAccessibleDescription(ui->DX_Call_Button->toolTip());
