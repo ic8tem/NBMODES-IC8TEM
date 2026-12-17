@@ -312,6 +312,15 @@ private slots:
     // compresso o troppo corto: scartato
     QVERIFY (!kiwi::parseSnd (sndBody (kiwi::FlagIq | kiwi::FlagCompressed, 81, 0, 1, 0, x), true, &f, out));
     QVERIFY (!kiwi::parseSnd (QByteArray (12, '\0'), true, &f, out));
+    // voce 460 (verifica 451 R1-4): frame oltre 64 KB scartato, iq_ non cresce
+    std::vector<std::complex<double>> big (size_t (kiwi::MaxSndBytes / 4), {1, 1});
+    out.clear ();
+    out.shrink_to_fit ();
+    QVERIFY (!kiwi::parseSnd (sndBody (kiwi::FlagIq, 82, 0, 1, 0, big), true, &f, out));
+    QVERIFY (out.capacity () == 0);
+    big.resize (big.size () - 8);
+    QVERIFY (kiwi::parseSnd (sndBody (kiwi::FlagIq, 83, 0, 1, 0, big), true, &f, out));
+    QCOMPARE (f.pairs, int (big.size ()));
   }
 
   void gpsLatency ()
