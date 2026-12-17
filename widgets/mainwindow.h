@@ -1549,6 +1549,10 @@ private:
   QAction * m_nbmApfAct {nullptr};
   QVector<short> m_nbmLateBuf;
   QString m_nbmLateUtc;
+  // IC8TEM-Claude (17/12, voce 484, revisione): banda audio (nfa, nfb in Hz) decodificata dal principale nei periodi
+  // tardivi (utc): la protezione dei lotti conta solo le righe che il principale poteva vedere (Hound 200-1000 Hz,
+  // cascata stretta)
+  QList<QPair<QString, QPair<int, int>>> m_nbmLateBand;
   QList<QPair<QString, qint64>> m_nbmLateFreq;   // IC8TEM-Claude (6/12, revisione): frequenza dei periodi tardivi (utc, Hz), in ordine di arrivo
   bool m_nbmLatePending {false};
   bool m_nbmLateLine {false};

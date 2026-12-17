@@ -14,6 +14,7 @@
 #include "widgets/NbmMshvEngine.hpp"
 #include "widgets/NbmApBenchmark.hpp"   // IC8TEM-Claude (5/12, filtro a priori, revisione)
 #include "widgets/NbmPskValidate.hpp"
+#include "widgets/NbmLateBatch.hpp"   // voce 484
 #include "widgets/NbmPskConfirm.hpp"
 #include "widgets/NbmApPskQuery.hpp"
 #include "Decoder/DecoderAnnotations.hpp"
@@ -49,16 +50,8 @@ namespace
   constexpr int kLateSamples = 15 * 12000;
   constexpr int kHsymSamples = 3456;            // un mezzo simbolo FT8 = 0,288 s a 12 kHz
 
-  QString lateNorm (QString const& msg)
-  {
-    QStringList w;
-    for (auto const& x : msg.simplified ().split (' ', Qt::SkipEmptyParts))
-      {
-        static QRegularExpression const tag {R"(^(a\d+|[?^*.]|\d+%|L|\(L\)|S|d)$)"};
-        if (!tag.match (x).hasMatch ()) w << x;
-      }
-    return w.mid (0, 3).join (' ').remove ('<').remove ('>');
-  }
+  // IC8TEM-Claude (17/12, voce 484): spostata in widgets/NbmLateBatch.hpp, uguale, per provarla da sola
+  using nbm::late::lateNorm;
 
   bool writeWav (QString const& path, QVector<short> const& x, int kLateSamples)
   {
@@ -142,9 +135,17 @@ void MainWindow::nbmLateMaybeStart ()
   if (finalMs > 3500) {skip (QString {"la decodifica finale ha impiegato %1 ms su 4000 utili"}.arg (finalMs)); return;}
   if (QThread::idealThreadCount () < 2) {skip ("processore a un solo thread"); return;}
 
-  QDir tmp {QStandardPaths::writableLocation (QStandardPaths::TempLocation)};
-  tmp.mkpath ("NBMODES-tardiva");
-  tmp.cd ("NBMODES-tardiva");
+  // IC8TEM-Claude (17/12, voce 484, IC8TEM: «in vista compatta si esaltano le decodifiche tardive false, sul mio pc,
+  // quindi puoi vedere il mio verboso»): la cartella era %TEMP%\NBMODES-tardiva per tutte le istanze e il WAV si chiama
+  // con l'ora del periodo: un'altra istanza aperta nello stesso momento (una seconda radio, o un'istanza di prova con
+  // l'audio di registrazioni) scriveva lo stesso file e cancellava gli altri *.wav. Alle 174130 il beta8 e il Decodium di
+  // IC8TEM hanno decodificato l'audio dell'altra istanza: «SV2CWV JA2JBT -16» a 912 Hz, «JA2LWA BA6IM OM65» a 1600 Hz
+  // (L), 21 righe di cui solo 6 note su 67 del decoder principale. Ora la cartella sta dentro quella temporanea
+  // dell'istanza (una sola per istanza, protetta dal suo file .lock), in una sottocartella per non mescolare i file del
+  // decoder tardivo (decoded.txt, timer.out) con quelli del decoder principale.
+  QDir tmp {m_config.temp_dir ()};
+  tmp.mkpath ("tardiva");
+  tmp.cd ("tardiva");
   // il decoder prende l'ora del periodo dal nome del file (aammgg_hhmmss.wav)
   for (auto const& old : tmp.entryList ({"*.wav"}, QDir::Files)) tmp.remove (old);
   auto const wav = tmp.filePath (QDateTime::currentDateTimeUtc ().toString ("yyMMdd") + "_" + m_nbmLateUtc + ".wav");
@@ -332,6 +333,9 @@ void MainWindow::nbmLateMaybeStart ()
                 QDir::toNativeSeparators (m_config.writeable_data_dir ().absoluteFilePath ("nbm_hashcalls.txt")));
     m_nbmLateProc->setProcessEnvironment (env);
   }
+  // voce 484 (revisione): banda della decodifica finale appena conclusa, per la protezione dei lotti in nbmLateIngest
+  m_nbmLateBand.append (qMakePair (m_nbmLateUtc, qMakePair (int (dec_data.params.nfa), int (dec_data.params.nfb))));
+  while (m_nbmLateBand.size () > 8) m_nbmLateBand.removeFirst ();
   m_nbmLateStartMs = now;
   m_nbmLateProc->start (exe, args);
   nbmPriorityLateChild (m_nbmLateProc.data ());   // voce 232: sotto il normale (solo con l'opzione)
@@ -359,6 +363,28 @@ void MainWindow::nbmLateFinished ()
 void MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines, QString const& src, qint64 ms)
 {
   QRegularExpression const re {R"(^(\d{6})\s+(-?\d+)\s+(-?[\d.]+)\s+(\d+)\s+[~+]\s+(.*)$)"};
+  // IC8TEM-Claude (17/12, voce 484, IC8TEM: «in vista compatta si esaltano le decodifiche tardive false»; «anche in
+  // vista jtdx»): protezione di riserva oltre alla cartella per istanza. Se la fonte tardiva ritrova meno del 40% delle
+  // righe già note, l'audio non è quello del periodo (log 174130: 21 righe, 6 note, tutte JA/BY/HL di un'altra
+  // istanza) e il lotto si scarta intero: con i Filtri che mostrano solo l'Asia erano le uniche righe in vista.
+  // Revisione: si conta solo dentro la banda decodificata dal principale in quel periodo; senza la banda (prova
+  // NBM_LATE_SELFTEST, che non passa dal decoder principale) la protezione non si applica.
+  int bandIdx = -1;
+  for (int k = m_nbmLateBand.size () - 1; k >= 0; --k)
+    if (m_nbmLateBand[k].first == utc) {bandIdx = k; break;}
+  if (bandIdx >= 0)
+  {
+    auto const band = m_nbmLateBand[bandIdx].second;
+    auto const c = nbm::late::countBatch (rawLines, utc, [this] (QString const& m) {return m_nbmLateSeen.contains (m);},
+                                          band.first, band.second);
+    if (nbm::late::foreignBatch (c))
+      {
+        m_nbmLateRejected += c.lines - c.known;
+        LOG_INFO ("FASE TARDIVA " << utc.toStdString () << " (" << src.toStdString () << "): " << ms << " ms, lotto scartato: "
+                  << c.lines << " righe ma solo " << c.known << " gia' viste, non e' l'audio di questo periodo");
+        return;
+      }
+  }
   int lines = 0, added = 0, known = 0, rejected = 0, hidden = 0;
   for (auto const& raw : rawLines)
     {
