@@ -121,6 +121,38 @@ Nei worktree di altre sessioni ci sono modifiche non committate a `mainwindow_nb
 `v407-griglia-viste`, `src-v370`, `src-fix1100b`. Il worktree del ramo 441 (`v419-ricerca-call3`) ha molti file in stage.
 Se qualcuno di questi lavori deve entrare, va trasformato in patch o commit e riprovato nel secondo giro.
 
+## 5. Controllo approfondito delle voci 407 e 465 (17/12 pomeriggio, chiesto da IC8TEM)
+
+La 407 è tutta in rel1100 (578096165, 4b9cca670) e il suo ramo non ha altro. La 465 è in rel1100 (6964db70a,
+495deb092) e nel suo worktree c'è altro lavoro **non committato**, controllato in sola lettura.
+
+- **Compilazione**: tutti i file toccati e quelli che includono gli header cambiati compilano con i flag veri
+  (`-Werror -O3`), sia su rel1100 (10 file) sia col lavoro non committato della 465 (8 file). Con gli avvisi in più:
+  nelle righe di 407 e 465 solo i due `-Wnull-dereference` di `NbmStrips.cpp` già noti, falsi positivi.
+- **32 bit, Linux, macOS, Windows 7** (revisione in sola lettura): niente che non compili. API di Qt 5.15, niente
+  C++20, header nuovi tutti inline, conteggi `int` negli `arg()`.
+- **Import da JTDX su file veri**: 12 `JTDX*.ini` veri (installazione principale e copie `--rig-name`), copiati e
+  numerati, letti con lo stesso codice dell'app (`filterRaw` → `jtdxFull::convert`, `jtdxNotify::payload`). Nessun
+  arresto. Per file: da 107 a 175 impostazioni importate e da 88 a 99 voci delle Notifiche, con le due serie di colori.
+  Le 5 chiavi con tipi propri di WSJT-X (`Type2MsgGen`, `stations`, `UserPalette`, `TXAudioSource`, `DataMode`)
+  nell'app si leggono: i nomi dei tipi sono quelli che scrive NBMODES stesso.
+- **Import da MSHV su file veri**: 3 cartelle `settings` vere, copiate. Da 25 a 28 impostazioni importate, nessun
+  arresto. La frequenza TX presa due volte (`vd_rx_tx_freq` e `static_tx_parms`) è voluta: con «Tx fissa» vale quella.
+  I colori di MSHV (`default_txt_mark_color`, `default_palette`, `new_dec_clr_msg_list`) **non si importano**: finiscono
+  fra le chiavi senza equivalente.
+
+Difetti trovati (nessuno impedisce di compilare):
+
+| Dove | Difetto | Effetto | Gravità |
+|---|---|---|---|
+| `NbmJtdxFullImport.hpp:141-142` (voce 122, in rel1100) | `NFT8Passes` e `NFT8Cycles` vanno tutte e due in `Common/NFT8Cycles`; nei 12 file veri ci sono sempre tutte e due, con valori diversi (3/1, 8/3, 3/5) | vince l'ultima della tabella, `NFT8Cycles`, anche nei file della 2.2.160; valori 5 e 8 scartati come fuori intervallo | comportamento da chiarire: quale delle due è quella viva nella 2.2.160 |
+| `NbmCtyPrefix.hpp`, `find` (465 non committata) | `parse` toglie l'asterisco dei prefissi WAE del cty.dat, `find` no | il filtro paesi di JTDX perde `*IT9` (Sicilia) e `*TA1` (Turchia europea): 3 voci in 2 file veri | da correggere: `prefix.remove ('*')` in `find` |
+| `NbmJtdxFullImport.hpp:536-547` (465 non committata) | `else if (!filterOn)` vale anche per il filtro nominativi quando «Nascondi ignorati» è già acceso | accende i Filtri o dà l'avviso «Filtri spenti» senza motivo | minore: `else if (!calls && !filterOn)` |
+| `NbmCtyPrefix.hpp`, `NbmJtdxLineOptions.hpp` (465) | file nuovi non tracciati | se il commit li dimentica, non compilano `NbmJtdxFullImport.hpp`, `displaytext.cpp`, `mainwindow.cpp` e due test | da ricordare nel commit |
+| `mainwindow_nbmlayout.cpp:3187` (407) | `static_cast<QBoxLayout *>` non serve (`addLayout` vuole un `QLayout *`) | nessuno oggi; sbagliato se il .ui cambiasse tipo | minore |
+| `displaytext.cpp`, `nbmRemoveLastBlocks` (465 non committata) | se le righe TX sostituite sono le sole del pannello resta un blocco vuoto in cima | una riga bianca | estetico |
+| traduzioni (465) | i testi nuovi non hanno il tedesco | in tedesco esce l'inglese | minore |
+
 ## Correzioni fatte
 
 - `tests/unit/packjt77/test_packjt77sdvar_invariants.f90`: firma nuova di `tonesdvar` (thread 1), vettori per thread,
