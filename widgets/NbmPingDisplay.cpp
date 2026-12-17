@@ -7,6 +7,8 @@
 #include "NbmNetLearn.hpp"
 #include "NbmMshvSettings.hpp"   // IC8TEM-Claude (11/12, voce 220)
 #include "NbmBoldToggle.hpp"   // IC8TEM-Claude (11/12, IZ7NLJ): «Tempo reale» premuto non piu' tagliato
+#include "NbmPingOnce.hpp"   // IC8TEM-Claude (17/12, voce 473): ping decodificato una volta sola
+#include "Logger.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -1293,7 +1295,8 @@ namespace nbm
     if (msMode_ != "MSK144" || p.samples.size () < 7168) return;
     double const now = p.samples.size () / 12000.0;
     double const T = p.trPeriod > 0 ? p.trPeriod : 30.0;
-    for (auto const& g : periodSegments (p, 4.0))
+    auto const segs = periodSegments (p, 4.0);
+    for (auto const& g : segs)
       {
         if (g.t1 > now - 0.3) continue;   // ping ancora in corso
         bool decoded = false;
@@ -1322,7 +1325,23 @@ namespace nbm
           }
         else continue;
         if (t1 > now) t1 = now;
+        // IC8TEM-Claude (17/12, voce 473, IC8TEM: «sì, decodifica il ping una volta sola in MSK144»): la decodifica
+        // automatica parte solo se mskrtd (tempo reale) non ha gia' una riga nel tratto da decodificare; il ping si
+        // giudica dopo che mskrtd ha visto l'audio oltre la sua fine (regola e misure in NbmPingOnce.hpp). Contano solo
+        // le righe di mskrtd: con «solo MSHV» mskrtd non gira e la decodifica automatica resta come prima
+        std::vector<double> seen;
+        for (auto const& d : p.decodes) if (d.realTime) seen.push_back (d.t);
+        double busyEnd = g.t1;   // fine dell'ultimo ping che tocca il tratto (la riga di mskrtd arriva a ping finito)
+        for (auto const& o : segs) if (o.t0 < t1 && o.t1 > t0) busyEnd = std::max (busyEnd, o.t1);
+        auto const once = nbm::pingonce::choose (false, t0, t1, busyEnd, now, T, seen);
+        if (once == nbm::pingonce::Choice::Wait) continue;
         ++lt->stage;
+        if (once == nbm::pingonce::Choice::Skip)
+          {
+            LOG_INFO ("Display MS: decodifica automatica " << (wide ? "doppia " : "stretta ") << t0 << "-" << t1
+                      << " s, periodo " << p.utc.toStdString () << ": saltata, riga del tempo reale gia' nel tratto");
+            continue;
+          }
         autoPeriod_ = &p;
         livePicking_ = true;
         Q_EMIT pick (t0, t1, wide);
@@ -1613,7 +1632,7 @@ namespace nbm
     return (b - a + 1) * 10;
   }
 
-  void PingDisplay::addDecodeLine (QString const& line, bool picked)
+  void PingDisplay::addDecodeLine (QString const& line, bool picked, bool realTime)
   {
     // (i6,i4,f5.1,i5,a4,a37): utc, dB, t, DF, simbolo, messaggio
     QString const l = QString {line}.remove (QChar {0}).replace ('\n', ' ');
@@ -1625,6 +1644,7 @@ namespace nbm
     d.df = l.mid (15, 5).trimmed ().toInt ();
     d.message = l.mid (24).trimmed ();
     d.picked = picked;
+    d.realTime = realTime;
     if (d.message.isEmpty ()) return;
     auto & per = (current_.utc == d.utc || previous_.utc != d.utc) ? current_ : previous_;
     for (auto const& e : per.decodes)

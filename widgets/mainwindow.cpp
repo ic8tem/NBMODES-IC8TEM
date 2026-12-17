@@ -4105,7 +4105,8 @@ void MainWindow::fastSink(qint64 frames)
       // IC8TEM-Claude (11/12, voce 222): periodo in TX. Solo dopo 1 s di periodo: m_transmitting si spegne 100-200 ms dopo
       // il confine e il primo blocco del periodo RX dopo risultava «in TX» (revisione)
       if ((m_transmitting || m_tune) && k > 12000) nbmMsNoDecodeNote (nutc0, true);
-      if (line[0] != 0) m_nbmPing->addDecodeLine (QString::fromLatin1 (line));
+      // IC8TEM-Claude (17/12, voce 473): riga di mskrtd in tempo reale, la decodifica automatica del ping la rispetta
+      if (line[0] != 0) m_nbmPing->addDecodeLine (QString::fromLatin1 (line), false, true);
     }
 
 
