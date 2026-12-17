@@ -8788,10 +8788,7 @@ void MainWindow::nbmProfPlaceCombos ()
       l->insertWidget (l->indexOf (m_nbmMock->compactGrid) + 1, m_nbmProfCombo);
       if (m_nbmMock->compactBarFit) m_nbmMock->compactBarFit->setExtra (m_nbmProfCombo);   // primo pezzo che cede
     }
-  if (auto * bars = qobject_cast<nbm::TopBars *> (m_nbmBars.data ()))
-    if (m_nbmProfBtn)
-      if (auto * l = qobject_cast<QBoxLayout *> (bars->headerRight ()->layout ()))
-        l->insertWidget (0, m_nbmProfBtn);
+  // voce 440: il pulsante dei profili sta nella barra di stato (nbmProfSetup), non piu' nella barra dei menu
 }
 
 void MainWindow::nbmApplyCompact (bool on)
