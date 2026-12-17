@@ -1,6 +1,6 @@
 ---
 title: "NBMODES-IC8TEM — Korisnički priručnik"
-subtitle: "Inačica 1.5.0 · prosinac 2026."
+subtitle: "Inačica 1.11.0 · prosinac 2026."
 lang: hr
 toc-title: "Sadržaj"
 ---
@@ -15,16 +15,122 @@ Ukratko, u usporedbi s WSJT-X-om dobivate:
 
 - preuređen glavni prozor sa stupcem naredbi desno i automatskim rasporedima za male zaslone;
 - **kasnu fazu** FT8/FT4, koja svako razdoblje ponovno čita drugim dekoderima i vraća najslabije signale;
-- **Multi Answer** iz MSHV-a (više QSO-ova odjednom, složene poruke) i **Lov WP+**;
+- **Multi Answer** iz MSHV-a (više QSO-ova odjednom, složene poruke) i **Lov W&P+**;
 - meteor scatter vrste rada iz MSHV-a (FSK441, JTMS, ISCAT, JT6M) i **MS prikaz** za pingove;
 - KST chat, DX cluster, aircraft scatter, EME prozor, rotator, upozorenja na tropo/Es otvaranja;
-- SDR izvore (SDRplay, TCI I/Q, ExtIO, rtl_tcp, SDRangel) i **širokopojasno slušanje** na HF-u;
+- SDR izvore (SDRplay, TCI I/Q, ExtIO, rtl_tcp, SDRangel, KiwiSDR, SpyServer) i **širokopojasno slušanje** na HF-u;
 - **a priori filtar**, koji zadržava sumnjiva AP dekodiranja dok se ne potvrde;
-- tiha ažuriranja, detaljan dnevnik i gumb za prijavu problema.
+- automatska ažuriranja uz potvrdu, detaljan dnevnik i gumb za prijavu problema.
 
 Ovaj se priručnik otvara i u programu: **Pomoć › Priručnik NBMODES…** prikazuje prozor sa sadržajem na koji se može kliknuti, pretraživanjem (Ctrl+F) i gumbom **Otvori PDF** za ispis.
 
-> **O nazivima.** U ovom su priručniku naredbe napisane onako kako izgledaju na hrvatskom: *Izbornik › Podizbornik › Stavka*. Na drugom jeziku nazivi se mijenjaju, ali položaj ostaje isti.
+> **O nazivima.** U ovom su priručniku naredbe napisane onako kako izgledaju na hrvatskom: *Izbornik › Podizbornik › Stavka*. Na drugom jeziku nazivi se mijenjaju, ali položaj ostaje isti. Od inačice 1.11.0 postoji jedan izbornik, **☰**, u svim prikazima (i **Ctrl+Shift+M**): *Datoteka › …* znači *☰ › Datoteka › …*.
+
+# Što je novo u 1.11.0
+
+Inačica 1.11.0 uvodi red u sučelje (jedan izbornik ☰ u svim prikazima, iste naredbe u svim prikazima, opisi u izbornicima), donosi iz JTDX-a isticanje i mnogo potpuniji uvoz postavki, čini sigurnima automatska ažuriranja i čišćenje spremljenih datoteka te dodaje rotator na vrućim točkama, KiwiSDR i SpyServer te tekstne prozore za cluster i zrakoplove. Dok je neka nova funkcija isključena, dekodiranja, datoteke i zaslon ostaju kao prije.
+
+## Kako prijeći na 1.11.0 (najprije pročitajte ovo)
+
+- **Ako imate 1.9.0 ili 1.10.0, inačicu 1.11.0 morate jednom instalirati ručno.** Te inačice ne vide novi paket za ažuriranje (`.nbmpkg2`). Preuzmite instalacijski program sa stranice izdanja (releases) NBMODES-IC8TEM na GitHubu: **x64** (`NBMODES-IC8TEM-1.11.0-windows-x64-setup.exe`) za 64-bitni Windows, **x86** (`NBMODES-IC8TEM-1.11.0-windows-x86-setup.exe`) za 32-bitni Windows, iste vrste kakvu ste imali. Instalirajte ga preko stare inačice: postavke i dnevnik ostaju.
+- **Nakon toga ažuriranja su automatska, uz potvrdu**: NBMODES sam preuzima i provjerava novu inačicu, zatim pita **«Install now?»** (instalirati sada?) i instalira tek kad je stanica neaktivna (vidi «Automatska ažuriranja» u poglavlju **Alati za provjeru**).
+- Novi naziv paketa štiti one koji koriste 32-bitnu inačicu: prije su mogli dobiti 64-bitni paket, nakon čega se NBMODES više nije pokretao.
+
+## Jedan izbornik ☰ i opisi u izbornicima
+
+- **Jedan izbornik u svim prikazima.** U normalnom i JTDX prikazu plava traka na vrhu ima samo **☰ Izbornik** (riječi Datoteka, Pogled, Dekodiranje… više nisu ondje); u kompaktnom i MSHV prikazu tu je uobičajeni gumb **☰**. **Ctrl+Shift+M** ga otvara u svim prikazima. Na vrhu je **Automation** (automatizacija: Multi Answer, Lov W&P+, Wait and Pounce, Odgovor na CQ, DXpedition Fox/Hound, Lokatori i DXCC); ispod su Datoteka, Pogled, Dekodiranje, Dodaci, Alati, Profili i Pomoć, kao prije. Stavke iz Automation ostaju i u Dodacima. U ovom priručniku «Datoteka › …» znači «☰ › Datoteka › …». Prečaci na tipkovnici su isti.
+- **Menu tooltips** (opisi u izbornicima): ako zadržite miš na stavci izbornika, vidite što radi, pokreće li odašiljanje i zašto je siva. Isključuju se u **☰ › Pogled › Menu tooltips** (zadano uključeni).
+- U prozorima s karticama nazivi kartica više nisu odrezani.
+
+## Prikazi: iste naredbe posvuda
+
+- **Naredba je jedna te ista u svim prikazima**: Auto Seq, Samo CQ, F Tol, «Tx CQ» i Zadrži Tx frek. (u JTDX prikazu zove se **Tx/Rx Split**) rade jednako u svim prikazima, a kopije su sive kad je prava naredba siva. Ako prikaz ne pokazuje naredbu koja je uključena, to i javlja: «⚠ Active, not shown here: …» (aktivno, ovdje nije prikazano).
+- **Profil, vrsta rada i opseg u plavoj traci**: gumb s nazivom profila (s «+» za izradu novog profila) nalazi se u plavoj traci na vrhu, odmah iza naslova, a prije ☰ Izbornik. Redovi tipki Vrsta rada i Opseg mogu se sakriti s **Pogled › Show the Mode and Band rows** (prikaži redove Vrsta rada i Opseg) ili s **Postavke › Razno › Mode and Band rows:** (redovi Vrsta rada i Opseg: Automatski / Always shown, uvijek prikazani / Always hidden, uvijek skriveni). S **Automatski** (zadano) skriveni su kad je prozor uži od 1100 piksela; kad su skriveni, u plavoj traci pojavljuju se padajući popisi **Vrsta rada** i **Opseg**, s istim vrstama rada i opsezima kao na tipkama.
+- **Normalni prikaz u malim prozorima**: ispod otprilike 1440×900 stupac Stanje sklapa se u gumb **Stanje**; ispod 1100 piksela prozori dekodiranja postaju širi.
+- **Kompaktni prikaz**: s isključenim Multi Answerom postoji okvir **Commands** (naredbe) s naredbama kartice, a ispod gumba uvijek su **Vol RX**, **Vol TX** i **Zadrži Tx frek.**
+- **JTDX prikaz**: razdjelnik između dekodiranja i desnog dijela može se pomicati i njegov se položaj sprema; kartica Fox vidi se cijela na 1024×768.
+- **MSHV prikaz**: kad nema dovoljno mjesta, prvi popušta spektar, pa dekodiranja i naredbe ostaju cijeli; pri prelasku na MSK144 naredbe više ne iskaču sa svog mjesta.
+- **Uži spektar**: na monitorima 4:3 vodopad se sužava do 0-3000 Hz u 1024 piksela, zaglavlje se prelama u dva reda i postoji okvir **Scale** (ljestvica), kao u JTDX-u.
+- **Zvučni spektar od 0 do 3000 Hz** kao zadano: pri prvom otvaranju spektar prikazuje 0-3000 Hz, a **Početak** je uvijek vidljiv u zaglavlju. **Dekodiranje** ipak uvijek seže najmanje do 4000 Hz: signali iznad 3000 Hz dekodiraju se i ako ih ne vidite na spektru.
+- **MS prikaz u zasebnom prozoru**, za trećinu manjem, s tekstom iste veličine.
+- **Kotačić tek nakon klika**: Vol RX, Vol TX, AGC i snaga mijenjaju se kotačićem miša tek nakon klika na klizač, da ih ne promijenite slučajno kad miš prijeđe preko njih.
+
+Pogledajte poglavlje **Glavni prozor**.
+
+## Fox, Hound, SuperFox i SuperHound u svim prikazima
+
+Podizbornik **DXpedition (Fox/Hound)** u **☰ › Automation** i u **☰ › Dekodiranje › Vrsta rada**, s jednim označenim izborom (Isključeno, Hound, SuperHound, Fox, SuperFox), uz «Automatski Hound kad se čuje Fox» i «Prepoznaj SuperFox u normalnom FT8»; crveni gumb pokazuje stanje. S Foxom ili SuperFoxom Multi Answer se isključuje i vraća se s normalnim FT8. Pri izlasku iz FT8 Fox i Hound sami se isključuju, zajedno s Omogući TX.
+
+## Filtri, Bypass, isticanje i crveni redovi
+
+- **Gumb Bypass** u zaglavlju Aktivnosti na opsegu, u svim prikazima: na trenutak prikazuje sve; nikad nije uključen zajedno s **Filteri** i CQ/73.
+- **Isti blok za slušanje u svim prikazima**: Dubina, NB2, ZAP, AGCc, Filteri, Bypass, CQ/73 i **More…** (više), a izbornik **☰ › Dekodiranje** složen je u iste skupine (**Signal cleaning**, čišćenje signala; **Lines to show**, redovi za prikaz; **Meteorsko raspršenje**). Nijedna opcija nije uklonjena.
+- **Highlight callsigns, grids and countries** (istakni pozivne znakove, lokatore i države), kao u JTDX-u: redovi koje tražite ispisuju se velikim kosim slovima u boji koju odaberete, a ništa se ne skriva. U JTDX prikazu tri reda «pozivni znakovi / lokatori / države» sada ističu umjesto da skrivaju.
+- **Tko vas zove, uvijek je crven**: crvena pozadina i crni tekst u svim prikazima i prozorima.
+- **Polja filtara bez ograničenja duljine**, a kratki naziv države radi i u DXCC filtrima («Germany»).
+- Filtar «samo CQ/73» filtrira i u SWL prikazu i na potvrđenim AP redovima.
+
+Pogledajte poglavlje **Boje, obavijesti i filtri**.
+
+## Potpuniji uvoz iz JTDX-a
+
+**☰ › Datoteka › Uvezi postavke iz WSJT-X / JTDX / MSHV…** sada iz JTDX-a preuzima oba skupa boja (svijetli i tamni), filtre poruka, popise traženih, upozorenja i lokator do 8 znakova; sa zvukom preko TCI-ja uključuje i TX zvuk preko TCI-ja. Lozinke i tokeni nikad se ne preuzimaju. Pogledajte poglavlje **Instalacija i prvo pokretanje**.
+
+## Dekodiranje
+
+- **Složeni pozivni znakovi**: dodatna memorija u višedretvenom FT8 dekoderu, zadano uključena, pronalazi više redova sa složenim pozivnim znakovima ili «< >».
+- **JTDX rc9 front end** i **WSJT-X b8 kao dodatak**: dvije eksperimentalne opcije FT8 dekodera, zadano isključene.
+- **MSK144**: ping se dekodira samo jednom, bez dvostrukih redova.
+- **Traženje lokatora** (gumb Potraži, Ctrl+L, dvostruki klik) i nakon milijun redova CALL3.TXT-a: prije se pozivni znakovi iza OM6KDD nisu pronalazili.
+- **Dva otvorena NBMODES-a**: dekodiranja kasne faze više se ne miješaju između dviju kopija.
+
+## Uređaj i CAT
+
+- **TX na istoj frekvenciji kao DX**: novi okvir **Allow TX on the same frequency as the DX** (dopusti TX na istoj frekvenciji kao DX), u *Postavke › Općenito*, skupina **Ponašanje**, **zadano je uključen**, i za one koji ažuriraju. U FT8 i FT4 više nema anti-QRM zaustavljanja iz WSJT-X-a: ako zovete DX na njegovoj frekvenciji, a on odgovori nekom drugom, TX se nastavlja. Zaustavljanje ostaje u Fox/Houndu, u natjecanjima, s Lovom W&P+ i s Multi Answerom. Ako želite ponašanje kao u WSJT-X-u i JTDX-u, isključite ga. Zatražio IK0NHT.
+- **Uključivanje i isključivanje uređaja** iz programa, kao u JTDX-u: **☰ › Alati › Radio power** (napajanje uređaja) i dva okvira u **Postavke › Radio**.
+- **Split «Fake It»**: VFO B zaostao od neke druge uporabe više ne postaje frekvencija odašiljanja; frekvencija odašiljanja provjerava se prije PTT-a.
+- **Bez CAT-a** program ponovno kreće od zadnje korištene frekvencije.
+- **ALC**: ograničenje Vol TX ostaje fiksno i više ne pada s uređajima koji ALC šalju samo kao 0 ili 100%.
+- **Dvostruki klik na spot s uključenim Omogući TX**: opseg se mijenja, a Omogući TX se isključuje, da stara poruka ne ode u eter na novom opsegu.
+- Na Linuxu je padajući popis zvučnih kartica običan popis s klizačem.
+
+## Dnevnik
+
+- Nakon svakog upisanog QSO-a traka stanja javlja «QSO s … upisan u dnevnik (opseg vrsta rada)».
+- RX frekvencija u dnevniku izračunava se iz RX zvuka, a u prozoru za upis QSO-a postoji polje za TX frekvenciju: ideje PA1HD-a za QO-100.
+- Prozor dnevnika osvježava se nakon svakog QSO-a.
+
+## SDR, širokopojasno slušanje, cluster i zrakoplovi
+
+- **KiwiSDR** (I/Q i zvuk) i **SpyServer**: mrežni prijamnici, samo prijam.
+- Kartica **DX alerts** (DX upozorenja) u širokopojasnom HF slušanju: jedan red za svaki DX koji treba pozvati, s opsezima i vrstama rada na kojima se čuje.
+- **Dvostruko slušanje SDR + uređaj** s ispravnim brojačima i kočnicom za udaljene prijamnike.
+- **ExtIO iste arhitekture kao program**: 64-bitni NBMODES (x64) učitava 64-bitne ExtIO DLL-ove, 32-bitni NBMODES (x86) učitava 32-bitne ExtIO DLL-ove (gotovo sve one napravljene za HDSDR). DLL pogrešne arhitekture daje jasnu poruku: instalirajte NBMODES iste arhitekture kao DLL.
+- Prozor **Telnet cluster** s tekstom poslužitelja i prozor **Aircraft data** (podaci o zrakoplovima) sa svakom razmjenom s airplanes.live, VHF e Superiori i OpenSky.
+- Drugi kanal i široki kanali u zasebnoj dretvi: otprilike četvrtina manje CPU-a s četiri ili više kanala.
+
+## Rotator i prozor «Station»
+
+- **☰ › Alati › Station (rotator, power, SWR)…** (stanica: rotator, snaga, SWR): rotator (okreni, zaustavi, prema DX-u, dugi put) i mjerač snage uređaja u jednom prozoru.
+- **Rotator na vruće točke A/B** u meteor scatter vrstama rada, sa stranom odabranom na početku skeda.
+
+## Makroi kao u MSHV-u
+
+Makroi Tx1–Tx7 kao u MSHV-u, i za MSK144, FT8, FT4, Q65 i JT65, nalaze se na kartici **Tx makroi** u Postavkama; **☰ › Alati › MS macros (as MSHV)…** (MS makroi kao u MSHV-u) otvara tu karticu. Zadani makroi daju iste poruke kao prije.
+
+## Memorija na računalima s malo RAM-a
+
+- **Vodopad i grafička kartica**: s nekim grafičkim karticama vodopad koji crta GPU neprestano je zauzimao memoriju. Sada NBMODES to primijeti, prebaci crtanje na procesor i javi to u traci stanja. S **☰ › Pogled › Iscrtavanje vodopada i spektra › Automatski (GPU ako je prikladan)** nakon 7 dana ponovno pokušava s GPU-om; s **Uvijek s GPU-om** ostaje na GPU-u.
+- **Povijest okna**: na računalima s 4 GB RAM-a ili manje okna dekodiranja čuvaju zadnjih 2000 redova, da memorija ne raste u dugim sesijama.
+
+## Sigurnija ažuriranja i spremljene datoteke
+
+- **Ažuriranja uz potvrdu**: samo službene inačice, nikakav token za izradu, nikad tijekom odašiljanja, samo jedna preuzeta kopija, sigurnosna kopija prije instalacije i povratak na prethodnu inačicu ako nešto pođe po zlu.
+- **Čišćenje spremljenih datoteka**: «Ukloni spremljene datoteke nakon 30 dana» i «Čuvaj spremljene WAV datoteke» brišu samo datoteke s nazivima koje im daje program; prije je prva opcija brisala sve staro u mapi.
+
+## Zahvale za ovu inačicu
+
+Hvala autorima ideja za filtre **NB2** (NR0V, LZ2HV, DL2FW) i **ZAP** (K1JT i WSJT Development Group), PA1HD-u za ideje za QO-100 te testerima koji su isprobali ovu inačicu: IK0LYL, IZ1DNQ, IU1MJS, IW1ACL, IV3DXW, IK3BNO, IZ0BTV, IK5AEQ, IK3JLT, IC8FAX, IZ7AUH, IT9RWB, IW1DQS, IZ0JNY i ostalima. Testeri su navedeni i u poglavlju **Zahvale**.
 
 # Što je novo u 1.5.0
 
@@ -58,7 +164,7 @@ Ovaj se priručnik otvara i u programu: **Pomoć › Priručnik NBMODES…** pri
 
 ## Instalacija
 
-1. Pokrenite instalacijski program `NBMODES-IC8TEM-…-win64.exe` i slijedite korake. NBMODES se instalira pokraj WSJT-X-a i JTDX-a bez diranja: mape, postavke i dnevnici su odvojeni.
+1. Pokrenite instalacijski program `NBMODES-IC8TEM-1.11.0-windows-x64-setup.exe` (64-bitni Windows) ili `…-windows-x86-setup.exe` (32-bitni Windows) i slijedite korake. NBMODES se instalira pokraj WSJT-X-a i JTDX-a bez diranja: mape, postavke i dnevnici su odvojeni. Ako imate 1.9.0 ili 1.10.0, pročitajte «Kako prijeći na 1.11.0».
 2. Instalacijski program ne sadrži SDRplay API ni Icomov DLL za ExtIO: ako vam trebaju, preuzmite ih s web-stranica proizvođača.
 3. Pri prvom pokretanju radi **automatski prijemni test**: provjerava zvuk, CAT, dekoder na testnim WAV datotekama, mape i mrežu te rezultat zapisuje u detaljan dnevnik (redovi `COLLAUDO`). Nikad ne odašilje.
 
@@ -66,7 +172,7 @@ Ovaj se priručnik otvara i u programu: **Pomoć › Priručnik NBMODES…** pri
 
 Pri prvom pokretanju prozor korak po korak nudi:
 
-- **uvoz postavki** iz WSJT-X-a, JTDX-a ili MSHV-a (**Datoteka › Uvezi postavke iz WSJT-X / JTDX / MSHV…**). Datoteke drugih programa samo se čitaju: vidite pregled, a postavke stupaju na snagu kad pritisnete OK;
+- **uvoz postavki** iz WSJT-X-a, JTDX-a ili MSHV-a (**Datoteka › Uvezi postavke iz WSJT-X / JTDX / MSHV…**). Datoteke drugih programa samo se čitaju: vidite pregled, a postavke stupaju na snagu kad pritisnete OK. Iz JTDX-a preuzima i boje (svijetle i tamne), filtre poruka, popise traženih, upozorenja i lokator do 8 znakova; lozinke i tokeni nikad se ne preuzimaju;
 - **uvoz dnevnika** iz QLog-a, Log4OM-a, CQRLOG-a ili iz ADIF datoteke (**Datoteka › Dnevnik › Uvezi QSO-ove**). Izvorni dnevnik se nikad ne dira;
 - provjeru **pozivnog znaka, lokatora i zvučne kartice**. Ako zvučna kartica nedostaje, upozorenje to odmah kaže.
 
@@ -74,7 +180,7 @@ Da biste sve ponovili od početka, upotrijebite **Datoteka › Vođena ponovna k
 
 ## Profili stanice
 
-Ako koristite više uređaja ili stanica, svaka konfiguracija WSJT-X-a je **profil**. Izbornik **Profili** na traci izbornika ih navodi: aktivni je označen, ostali se aktiviraju jednim klikom (uređaj, zvuk i sve postavke profila mijenjaju se zajedno).
+Ako koristite više uređaja ili stanica, svaka konfiguracija WSJT-X-a je **profil**. Izbornik **☰ › Profili** ih navodi: aktivni je označen, ostali se aktiviraju jednim klikom (uređaj, zvuk i sve postavke profila mijenjaju se zajedno). U normalnom i JTDX prikazu gumb s nazivom profila (s «+» za novi profil) nalazi se u plavoj traci na vrhu.
 
 # Glavni prozor
 
@@ -84,7 +190,8 @@ Ako koristite više uređaja ili stanica, svaka konfiguracija WSJT-X-a je **prof
 - **RX frekvencija**: redovi na vašoj prijamnoj frekvenciji i trenutnog QSO-a.
 - **Kartica naredbi**: poruke Tx1–Tx6, frekvencija, sat, veliki gumbi (Omogući TX, Zaustavi TX, Monitor, Ugađanje), glasnoća RX i TX.
 - **Desni stupac**: sklopive kartice **Stanje**, **Redovi čekanja i popisi**, **Dekodiranje**, FT8 Activity i Filtri. Povucite traku na rubu da ga proširite ili suzite; dvostruki klik vraća automatsku širinu.
-- **Tipke vrsta rada i opsega**: gore ili desno u stupcu (**Pogled › Opsezi i načini desno**). U **Pogled › Tipke vrsta rada i opsega…** birate koje tipke prikazati.
+- **Tipke vrsta rada i opsega**: gore ili desno u stupcu (**Pogled › Opsezi i načini desno**). U **Pogled › Tipke vrsta rada i opsega…** birate koje tipke prikazati. Ako redovi tipki ne stanu, ili s isključenim **Pogled › Show the Mode and Band rows** (prikaži redove Vrsta rada i Opseg), **Vrsta rada** i **Opseg** postaju padajući popisi u plavoj traci na vrhu (*Postavke › Razno › Mode and Band rows:*, redovi Vrsta rada i Opseg: Automatski / Always shown, uvijek prikazani / Always hidden, uvijek skriveni; Automatski skriva redove kad je prozor uži od 1100 piksela).
+- **Spektar**: zadano prikazuje 0-3000 Hz; dekodiranje i dalje seže najmanje do 4000 Hz.
 
 ## Automatski raspored i mali zasloni
 
@@ -94,17 +201,19 @@ Ako koristite više uređaja ili stanica, svaka konfiguracija WSJT-X-a je **prof
 - **Aktivnost na opsegu u punoj visini**: dekodiranja lijevo u punoj visini, naredbe desno;
 - **Klasični**: raspored WSJT-X-a.
 
+U istom izborniku, u dijelu s prikazima, birate prikaz: **Normalni prikaz**, **Kompaktni prikaz**, **MSHV prikaz** ili **JTDX prikaz**. Od inačice 1.11.0 naredbe su iste u svim prikazima; naredba koja je uključena, a prikaz je ne pokazuje, navodi se u «⚠ Active, not shown here: …» (aktivno, ovdje nije prikazano).
+
 Ako odabrani raspored ne stane u prozor, NBMODES koristi najbliži koji stane i zapisuje to u dnevnik (red «Disposizione finestra»).
 
 ### Kompaktni prikaz (dva NBMODES-a jedan uz drugi)
 
 **Pogled › Kompaktni prikaz** (Ctrl+Shift+P) služi za držanje dvaju NBMODES-a jedan uz drugi na zaslonu 1920×1080, na primjer jedan po uređaju. Umjesto trake izbornika i tipki postoji jedan red:
 
-- **☰** otvara sve izbornike (i s Ctrl+Shift+M);
+- **☰** otvara izbornik, isti kao u svim prikazima (i s Ctrl+Shift+M), s **Automation** (automatizacija) na vrhu;
 - **naziv instance** (zadan s `-r`, na primjer `nbmodes.exe -r "IC-9700"`) u njezinoj boji; boja je i gornji rub reda, a mijenja se u **Pogled › Boja instance…**;
 - padajući popisi **Opseg** i **Vrsta rada**, zatim frekvencija, UTC vrijeme, TX razdoblje, razina zvuka i stanje CAT-a.
 
-Aktivnost na opsegu zauzima punu visinu lijevo; desno ostaju RX frekvencija, kartica naredbi i ispod nje **Multi Answer** (isključen: mala kartica s gumbom **Uključi**). Kartice Stanje, Redovi čekanja i popisi te Dekodiranje, legenda i tipke nestaju. U WSPR-u stupac kartica ostaje. Ponovno pritisnite Ctrl+Shift+P za povratak na puni prozor.
+Aktivnost na opsegu zauzima punu visinu lijevo; desno ostaju RX frekvencija, kartica naredbi i ispod nje **Multi Answer** (isključen: mala kartica s gumbom **Uključi**); s isključenim Multi Answerom postoji okvir **Commands** (naredbe) s naredbama kartice, a ispod gumba uvijek su **Vol RX**, **Vol TX** i **Zadrži Tx frek.** Kartice Stanje, Redovi čekanja i popisi te Dekodiranje, legenda i tipke nestaju. U WSPR-u stupac kartica ostaje. Ponovno pritisnite Ctrl+Shift+P za povratak na puni prozor.
 
 Na zaslonima manjim od 1600×900, u **Postavke › Općenito › Zaslon** postoji stavka **Mali zaslon**: tanji gumbi i polja te font MS Shell Dlg 2 veličine 8 točaka. S **Automatski** program odlučuje pri pokretanju.
 
@@ -114,7 +223,8 @@ Kartica **Stanje** u mreži prikazuje: uređaj i CAT, TX, snagu i SWR, trenutnu 
 
 ## Sat i razdoblje
 
-- Veliki **UTC sat** prikazuje i odstupanje od NTP poslužitelja (zadano `pool.ntp.org`, mijenja se desnim gumbom). Iznad ±0,5 s postaje crven.
+- Veliki **UTC sat** prikazuje vrijeme računala. Odstupanje od NTP poslužitelja («NTP +0.03 s», zadano `pool.ntp.org`, mijenja se desnim gumbom) nalazi se u traci dolje desno i postaje crveno iznad ±0,5 s.
+- **Upozorenje sata**: u zaglavlju Aktivnosti na opsegu pojavljuje se upozorenje, na primjer «⚠ Sat žuri 0.72 s (NTP)», s gumbom **Correct** (ispravi): NBMODES pomiče vlastita razdoblja do ±3 s, bez diranja Windowsova sata; **Ukloni** vraća na sat računala; desnim klikom birate **Ispravi automatski**. Ispravak se ne sprema.
 - **Traka razdoblja** je zelena u vašem razdoblju, siva tijekom prijama i crvena tijekom odašiljanja.
 - Okvir **TX 15/45** (ili 00/30) govori u kojoj polovini minute odašiljate.
 
@@ -136,6 +246,8 @@ Otvaraju se s **Datoteka › Postavke...** ili **F2**. Ako ih otvorite tijekom p
 - Odaberite uređaj, priključak i brzinu kao u WSJT-X-u. Za SDR uređaje postoji **TCI** (ExpertSDR, SunSDR i kompatibilni), sa zvukom RX i TX preko TCI-ja bez ponovnog pokretanja.
 - **CAT pretraga**: ako ne znate koje postavke koristiti, automatska pretraga isprobava priključak, brzinu, rukovanje i RTS. Nikad ne odašilje. Pokreće se i iz skočnog prozora s greškom uređaja.
 - **Split**: «Uređaj» ili «Fake It». Ako ExpertSDR sam ponovno uključi split, NBMODES ga opet isključuje.
+- **Radio power** (napajanje uređaja): **☰ › Alati › Radio power** uključuje i isključuje uređaj, kao u JTDX-u (dva okvira u *Postavke › Radio*).
+- S **Fake It** splitom VFO B zaostao od neke druge uporabe više se ne uzima kao frekvencija odašiljanja.
 - **Pomaci transvertera**: u **Postavke › Frekvencije**, za svaki opseg, s odvojenim RX i TX pomacima (stupac *Offset TX*; prazno = kao RX).
 - Ako **uređaj odbije opseg** (na primjer 144 MHz na uređaju samo za HF), odmah se pojavljuje upozorenje, a frekvencija ostaje promjenjiva.
 - **Pojedinačne CI-V greške** (IC-7300 i slični): Hamlib pokušava tri puta prije nego zatvori upravljanje. Savjet: *CI-V Transceive* isključen i nijedan drugi program na istom CI-V priključku.
@@ -146,13 +258,14 @@ NBMODES nudi **rigctld poslužitelj** (127.0.0.1:4532) i **TCI poslužitelj** (w
 
 ## Zvuk
 
-Kao u WSJT-X-u. Uz to, kartica Stanje ima pokazivač ulazne razine i javlja nedostatak zvuka. Glasnoće **Vol RX** i **Vol TX** su u redu velikih gumba; vrijednost u dB može se upisati ručno.
+Kao u WSJT-X-u. Uz to, kartica Stanje ima pokazivač ulazne razine i javlja nedostatak zvuka. Glasnoće **Vol RX** i **Vol TX** su u redu velikih gumba; vrijednost u dB može se upisati ručno. **Vol RX**, **Vol TX**, AGC i snaga mijenjaju se kotačićem miša tek nakon klika na klizač.
 
 ## Općenito: automatski slijed
 
 - **TX čuvar**: minute odašiljanja bez intervencije nakon kojih se TX zaustavlja. Ista vrijednost je i u glavnom prozoru.
 - **Ponavljanja bez odgovora** i **zatim CQ**: nakon koliko slanja iste poruke bez odgovora automatski slijed odustaje (zadano 4, 0 = nikad). S isključenim *zatim CQ* (zadano) odašiljanje se zaustavlja (Omogući TX isključen, DX poziv ostaje); s uključenim *zatim CQ* DX se briše i program se vraća na CQ. Vrijedi s uključenim *Auto Seq*, ne s Multi Answerom, Fox/Houndom i u natjecanjima.
 - **MS: odustani nakon**: u nasumičnim meteor scatter QSO-ovima (MSK144, FSK441, JTMS, ISCAT, JT6M), s uključenim Auto, nakon koliko minuta bez pinga stanice koju zovete se program vraća na CQ (zadano 10, 0 = nikad).
+- **Allow TX on the same frequency as the DX** (dopusti TX na istoj frekvenciji kao DX; skupina **Ponašanje**, zadano uključeno): u FT8/FT4, ako zovete DX na njegovoj frekvenciji, a on odgovori nekom drugom, TX se nastavlja. Isključeno: TX se zaustavlja, kao u WSJT-X-u i JTDX-u. Fox/Hound, natjecanja, Lov W&P+ i Multi Answer zadržavaju zaustavljanje.
 - **Filtriranje dnevnika** (ispod podataka stanice): «Koristi trenutni pozivni znak» i «Filtriraj dnevnik od datuma/vremena». Osiguravaju da se kao «već odrađeno» računaju samo pravi QSO-ovi.
 
 ## Dnevnik i LoTW
@@ -245,6 +358,9 @@ U kartici Filtri, **«Odrađeno = cijela skupina opsega»**: pozivni znak odrađ
 - **Filtri poruka** (kao u JTDX-u): skrivaju slobodan tekst, natjecateljske i telemetrijske poruke.
 - **Samo LoTW stanice** i **Sakrij stanice koje ne koriste LoTW**.
 - **UDP filtri**: JTAlertu, GridTrackeru i sličnima idu samo CQ-ovi i poruke vama, nikad nesigurna dekodiranja.
+- **Bypass** (zaglavlje Aktivnosti na opsegu): na trenutak prikazuje sve; nikad nije uključen zajedno s **Filteri** i CQ/73.
+- **Highlight callsigns, grids and countries** (istakni pozivne znakove, lokatore i države), kao u JTDX-u: redovi koje tražite ispisuju se velikim kosim slovima u vašoj boji, a ništa se ne skriva.
+- Tko vas zove, uvijek je **crven** (crvena pozadina, crni tekst) u svim prikazima.
 
 # Održavanje QSO-a
 
@@ -262,11 +378,13 @@ Sa složenim ili nestandardnim pozivnim znakovima Tx1 je obavezan. U Fox/Houndu 
 
 ## Traženi i DXpedicije
 
-**Dodaci › FT8/FT4 › Popisi traženih (WP) i DXpedicija…**: pozivni znakovi, prefiksi (s `*`), DXCC entiteti i lokatori. Odgovarajući redovi dobivaju svoju boju. Kad upišete QSO s traženom stanicom, ona sama nestaje s popisa.
+**Dodaci › FT8/FT4 › Popisi traženih (W&P) i DXpedicija…**: pozivni znakovi, prefiksi (s `*`), DXCC entiteti i lokatori. Odgovarajući redovi dobivaju svoju boju. Kad upišete QSO s traženom stanicom, ona sama nestaje s popisa.
+
+Fox, Hound, SuperFox i SuperHound biraju se u **☰ › Automation › DXpedition (Fox/Hound)** (i u *Dekodiranje › Vrsta rada*); crveni gumb pokazuje stanje. Pri izlasku iz FT8 Fox i Hound isključuju se zajedno s Omogući TX.
 
 # Multi Answer
 
-**Multi Answer** (iz MSHV-a autora LZ2HV) odgovara više stanica: jednoj za drugom ili zajedno u **istodobnim utorima**, kao Fox u WSJT-X-u. Uključuje se s **Dodaci › FT8/FT4 › Multi Answer**; opcije su u **Opcije za Multi Answer…**.
+**Multi Answer** (iz MSHV-a autora LZ2HV) odgovara više stanica: jednoj za drugom ili zajedno u **istodobnim utorima**, kao Fox u WSJT-X-u. Uključuje se s **Dodaci › FT8/FT4 › Multi Answer** ili **☰ › Automation › Multi Answer**; opcije su u **Opcije za Multi Answer…**.
 
 ## Red čekanja
 
@@ -295,9 +413,9 @@ Bez otključavanja više utora dopušteno je samo na HF-u, dalje od 4 kHz od sta
 - Spora dekodiranja prošlih razdoblja **uvijek idu u red** za sljedeće razdoblje.
 - Multi Answer se zaustavlja samo sa Zaustavi TX, čuvarom ili greškom. Svaki izbor je u dnevniku (redovi `MULTI ANSWER`).
 
-# Lov WP+
+# Lov W&P+
 
-**Lov WP+** (iz grana WSJT-Z-a) traži zanimljive stanice i sam ih zove. Uključuje se gumbom **Lov WP+** na kartici QSO; gumb ⚙ otvara opcije.
+**Lov W&P+** (iz grana WSJT-Z-a) traži zanimljive stanice i sam ih zove. Uključuje se gumbom **Lov W&P+** na kartici QSO (i u **☰ › Automation**); gumb ⚙ otvara opcije.
 
 - **Prioritetni red**: Ctrl+dvostruki klik na red (▶ n na kraju reda).
 - **Izbor sljedeće**: novi DXCC, lokator ili opseg, sa SNR-om, LoTW-om, kontinentom («izvan mog kontinenta») ili «najudaljenija»; najprije oni koji vas čuju na PSK Reporteru (📶).
@@ -338,6 +456,8 @@ U meteor scatter vrstama rada otvara se **MS prikaz** (umjesto Fast Grapha iz WS
 - **lijevi klik** na ping = usko dekodiranje, **desni klik** = šire dekodiranje, uvijek s najvećom dubinom;
 - okvir **Auto (neuronska mreža)**: mala mreža prepoznaje meteore, zrakoplove, iskre i nosioce i sama bira zone za ponovno dekodiranje, uz djelić CPU-a.
 
+Od inačice 1.11.0 prozor MS prikaza je za trećinu manji, s tekstom iste veličine.
+
 ## FSK441, JTMS, ISCAT, JT6M, FSK315 i MSKMS
 
 Ove vrste rada koriste **dekodere i generatore MSHV-a** unutar NBMODES-a, u prijamu i odašiljanju. Vrsta rada se bira u MS prikazu. Redovi idu u Aktivnost na opsegu i ALL.TXT s nazivom vrste rada. Dekoder MSHV-a već prikazuje sve pingove.
@@ -345,6 +465,10 @@ Ove vrste rada koriste **dekodere i generatore MSHV-a** unutar NBMODES-a, u prij
 ## Vruće točke
 
 Na redovima MS vrsta rada pojavljuju se **kutovi vrućih točaka** A i B (izravni azimut ± δ, tablica AMS), kao u MSHV-u.
+
+## Makroi kao u MSHV-u
+
+Makroi Tx1–Tx7 kao u MSHV-u (i za MSK144, FT8, FT4, Q65 i JT65) nalaze se na kartici **Tx makroi** u Postavkama; **☰ › Alati › MS macros (as MSHV)…** (MS makroi kao u MSHV-u) otvara tu karticu. Zadani makroi daju iste poruke kao prije.
 
 # EME
 
@@ -357,7 +481,7 @@ Na redovima MS vrsta rada pojavljuju se **kutovi vrućih točaka** A i B (izravn
 
 ## Aircraft scatter
 
-**Dodaci › Aircraft scatter**: od 144 MHz naviše, s lokatorom DX-a, NBMODES čita položaje zrakoplova (airplanes.live, rezervno OpenSky) i upozorava vas kad zrakoplov prijeđe zajednički volumen. Skočni prozor prikazuje zrakoplov, visinu (FL i metri), početak i trajanje prozora te Doppler. Opcije isključuju zrakoplove ispod vašeg horizonta i one s prevelikim kutom dolaska; prozore možete poslati DX-u preko KST-a.
+**Dodaci › Aircraft scatter**: od 144 MHz naviše, s lokatorom DX-a, NBMODES čita položaje zrakoplova (airplanes.live, rezervno OpenSky) i upozorava vas kad zrakoplov prijeđe zajednički volumen. Skočni prozor prikazuje zrakoplov, visinu (FL i metri), početak i trajanje prozora te Doppler. Opcije isključuju zrakoplove ispod vašeg horizonta i one s prevelikim kutom dolaska; prozore možete poslati DX-u preko KST-a. Prozor **☰ › Alati › Aircraft data (exchange with the services)…** (podaci o zrakoplovima, razmjena sa servisima) prikazuje svaku razmjenu s airplanes.live, VHF e Superiori i OpenSky.
 
 ## KST chat
 
@@ -365,7 +489,7 @@ Na redovima MS vrsta rada pojavljuju se **kutovi vrućih točaka** A i B (izravn
 
 ## DX cluster
 
-**Dodaci › Chat & Cluster › DX cluster…**: prozor s filtrima opsega i vrsta rada; klik = QSY i DX poziv, dvostruki klik = pozovi. Desnim klikom na dekodiranje možete poslati spot u cluster ili na DXSummit (uvijek s potvrdom).
+**Dodaci › Chat & Cluster › DX cluster…**: prozor s filtrima opsega i vrsta rada; klik = QSY i DX poziv, dvostruki klik = pozovi. Desnim klikom na dekodiranje možete poslati spot u cluster ili na DXSummit (uvijek s potvrdom). Prozor **Telnet cluster** prikazuje tekst poslužitelja.
 
 **DM4X cluster** (dm4x.ddns.net:8500, spotovi PSK Reportera): spaja se sam kad je uključeno podcrtavanje PSK Reportera, s vašim pozivnim znakom i «-7». Tko vas spotira odmah se podcrtava žuto, na 30 minuta; lokator od 6 znakova koji prijavi spoter ispravlja CALL3.TXT. Spajanje se čeka do 60 s, novi pokušaji od 60 s naviše.
 
@@ -377,6 +501,8 @@ Na redovima MS vrsta rada pojavljuju se **kutovi vrućih točaka** A i B (izravn
 ## Rotator
 
 **Alati › Rotator (rotctld)…**: s Hamlibovim rotctld poslužiteljem dvostruki klik na dekodiranje okreće antenu prema DX-u; upozorenje javlja kad je DX izvan snopa. Za aircraft scatter postoji i PstRotator preko UDP-a (priključak 12040).
+
+**☰ › Alati › Station (rotator, power, SWR)…** (stanica: rotator, snaga, SWR) okuplja u jednom prozoru rotator (okreni, zaustavi, prema DX-u, dugi put) i mjerač snage uređaja. U meteor scatter vrstama rada rotator može usmjeriti antenu na vruće točke A/B.
 
 # Sateliti i crossband
 
@@ -405,8 +531,10 @@ Kako radi:
 
 - **SDRplay** (RSP1 i obitelj) sa zasebno instaliranim SDRplay API-jem;
 - **TCI I/Q** (ExpertSDR, SunSDR);
-- **ExtIO** za HDSDR, uključujući I/Q izlaz IC-7610 s Icomovim DLL-om;
+- **ExtIO** za HDSDR, uključujući I/Q izlaz IC-7610 s Icomovim DLL-om; DLL mora imati istu arhitekturu kao NBMODES (64-bitni DLL s inačicom x64, 32-bitni s inačicom x86);
 - **RTL-SDR preko mreže (rtl_tcp)**: adresa i opcije u polju «Datoteka ili DLL», na primjer `192.168.1.20:1234 gain=30 ppm=-2`; prazno = 127.0.0.1:1234;
+- **KiwiSDR** (I/Q ili zvuk) preko mreže, samo prijam;
+- **SpyServer** (Airspy, HF+, RTL-SDR) preko mreže, samo prijam;
 - **SDRangel** preko REST API-ja.
 
 SDR-ovima kojima NBMODES ne upravlja izravno upravlja se preko SDRangela.
@@ -422,6 +550,7 @@ Iz istog I/Q toka NBMODES može slušati **dvije frekvencije zajedno** (na primj
 - upišite frekvencije odvojene zarezima, i s vrstom rada (`14.074, 14.080 FT4, 14.090 FT8+FT4`), ili upotrijebite **Popuni** za kanal svakih 2,8 kHz u cijelom digitalnom segmentu;
 - vrste rada mogu biti FT8, FT4, FT2 ili miješane (FT8+FT4, FT8+FT4+FT2);
 - kartica **Čuti DX** ističe nove DXCC-ove; spotovi u cluster ili na DXSummit uvijek traže potvrdu; PSK Reporter je neobavezan i isključen;
+- kartica **DX alerts** (DX upozorenja) ima jedan red za svaki DX koji treba pozvati, s opsezima i vrstama rada na kojima se čuje;
 - mala neuronska mreža gleda spektar svakog kanala i daje prednost onima sa signalom.
 
 **Koliko kanala?** Na starom računalu (2 jezgre, 4 GB): najviše oko **8 FT8 ili FT4 kanala, ili 4 FT2, ili 4 FT8+FT4**. Na novom računalu: do 20 FT8 ili FT4 kanala. Ako računalo ne stiže, redak stanja kaže «N preskočenih razdoblja».
@@ -451,7 +580,11 @@ Svaka testna inačica zapisuje detaljan dnevnik `NBMODES-verbose.log` u mapu pod
 
 ## Automatska ažuriranja
 
-**Pomoć › Automatska ažuriranja…**: NBMODES provjerava GitHub svakih 30 minuta (nakon mrežne greške pokušava ponovno nakon sat vremena) i tiho preuzima novu inačicu. Instalira se samo kad je stanica neaktivna: bez TX-a, Omogući TX isključen i nijedan prozor otvoren barem 2 minute. Tada se NBMODES ponovno pokreće s istim uređajem.
+**Pomoć › Automatska ažuriranja…**: NBMODES provjerava GitHub oko 90 sekundi nakon pokretanja, a zatim jednom dnevno, i gleda samo službene inačice. Sam preuzima novu inačicu, provjerava je (SHA-256) i pita **«Install now?»** (instalirati sada?). S **Install now** instalira čim je stanica neaktivna (bez TX-a, Omogući TX i Ugađanje isključeni, nijedan dijaloški prozor otvoren) barem 2 minute, a zatim se ponovno pokreće s istim uređajem; s **Kasnije** ponovno pita pri sljedećem pokretanju. Prije instalacije sprema sigurnosnu kopiju i vraća se na prethodnu inačicu ako nešto pođe po zlu. Nikad ne prekida odašiljanje. GitHub token nije potreban. S inačice 1.9.0 ili 1.10.0 jednom ručno instalirajte 1.11.0 (vidi «Kako prijeći na 1.11.0»).
+
+## Spremljene datoteke
+
+«Ukloni spremljene datoteke nakon 30 dana» i «Čuvaj spremljene WAV datoteke» brišu samo datoteke s nazivima koje im daje program, nikad druge datoteke u mapi.
 
 ## Usporedni test FT8 dekodera
 
@@ -485,7 +618,8 @@ Prolazi beta8 postoje samo s jednodretvenim dekoderom; SD, superldpc, BP+OSD i F
 | TX ne kreće | Istekao čuvar? Prekasno u razdoblju (iznad 4,5 s u FT8)? Crossband aktivan bez splita? |
 | Uređaj odbio opseg | Uređaj nema taj opseg: odaberite drugu frekvenciju ili transverter |
 | AP redovi se pojavljuju kasno | To je a priori filtar: pričekajte potvrdu ili snizite prag u testu |
-| Prozor ne stane na zaslon | *Pogled › Raspored glavnog prozora › Automatski* i, ispod 1600×900, *Mali zaslon* |
+| Prozor ne stane na zaslon | *Pogled › Raspored glavnog prozora › Automatski* i, ispod 1600×900, *Mali zaslon*; ili kompaktni ili JTDX prikaz |
+| Ažuriranja ne stižu (1.9.0 ili 1.10.0) | Jednom ručno instalirajte 1.11.0 instalacijskim programom x64 ili x86 s GitHuba |
 | Program se zatvara ili zamrzava | *Pomoć › Prijavi problem…* i pošaljite zip |
 
 # Korisni prečaci
@@ -495,6 +629,7 @@ Prolazi beta8 postoje samo s jednodretvenim dekoderom; SD, superldpc, BP+OSD i F
 | F1 | WSJT-X korisnički priručnik na mreži |
 | F2 | Postavke |
 | F3 | Prečaci na tipkovnici |
+| Ctrl+Shift+M | Izbornik ☰ (svi prikazi) |
 | Esc | Zaustavi TX |
 | Alt+F1…F6 | Omogući TX i pošalji Tx1…Tx6 |
 | Ctrl+Shift+P | Kompaktni prikaz |
