@@ -116,10 +116,10 @@ Dalla verifica 451 (IC8TEM: «fra 6 ore vorrei una nuova verifica su codice prin
     - R2-5: impostazioni rilette per ogni riga della radio (`nbmDivRemoteSecond`); serve una cache;
     - R1-8: una riga LOG_WARN a ogni QSY col secondo canale del KiwiSDR (`NbmSdrInput.cpp:346-365`);
     - R4-4: avviso ALC a ogni TX (`warnedLimit_` azzerato da `endTx`); una volta per banda o base, insieme alla R4-1.
-  - `mainwindow_nbmlayout.cpp`, quando sarà libero:
-    - R3-6: la casella della frequenza CQ torna attiva a ogni cambio di modo anche con «Tx CQ» spento (~12512); serve `setEnabled (!mshv && ui->cbCQTx->isChecked ())`;
-    - R3-7: il timer da 500 ms gira anche a finestra ridotta a icona;
-    - R3-3: `stat->sizeHint ()` è letto prima del controllo; solo pulizia.
+  - ~~`mainwindow_nbmlayout.cpp`~~ FATTO il 17/12 sul ramo v460-punti-bassi sopra rel1100 7ec47d987:
+    - ~~R3-6~~ la frequenza CQ è attiva solo con «Tx CQ» acceso e usabile;
+    - ~~R3-7~~ il timer da 500 ms non lavora a finestra ridotta a icona;
+    - ~~R3-3~~ `stat` controllato prima di `sizeHint` (dopo la 402 il titolo si accorcia lo stesso).
   - ramo 441, all'unione (sessione 419, dettagli già mandati): R6-2 (jolly come regex), R6-3 (paesi ricalcolati a ogni nbmLoadFilter), R6-4, R6-5, R6-8 (manuale).
 - **Decisi da IC8TEM e FATTI il 17/12** (commit ee75d231f, 37abcb31b, uniti in rel1100 22e56a74c):
   - R3-9, «Filtrare davvero»: nella vista SWL «Solo CQ/73» filtra come nelle altre viste (il Bypass filtrava già);
