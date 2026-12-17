@@ -143,7 +143,7 @@ jobs:
   win32:
     needs: mxe
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
+    timeout-minutes: 210   # voce 470: +10-20 minuti per le prove a 32 bit con Wine
     env:
       NBM_VERSION: ${{ inputs.version || '1.10.0' }}
       NBM_FORTRAN_VARIANTS: ${{ inputs.fortran_variants || 'AUTO' }}
@@ -345,3 +345,83 @@ jobs:
           name: nbmodes-ic8tem-windows-x86
           path: out/*
           if-no-files-found: error
+
+      # IC8TEM-Claude (17/12, voce 470, IC8TEM: «si procedi» sulla proposta 3 di docs/CRITICITA-E-LEZIONI.md): la 32 bit
+      # non si compila sul PC (MSYS2 senza mingw32) e nessuno la provava prima degli utenti: cosi' e' passato il caso
+      # della voce 454 (la 32 bit prendeva il pacchetto a 64 bit). Qui, DOPO il caricamento dell'installatore (un test
+      # che fallisce segna la run ma non fa perdere il pacchetto), si compilano a 32 bit le prove veloci senza radio ne'
+      # audio, in un albero a parte (build-test, WSJT_ENABLE_TESTS=ON; ninja fa solo questi bersagli), e si lanciano con
+      # Wine a 32 bit. Sono tutte QTEST_GUILESS_MAIN: niente finestre. È un passo del secondo giro di docs/LISTA-RILASCIO.md.
+      - name: Prove veloci a 32 bit, compilazione (voce 470)
+        timeout-minutes: 60
+        run: |
+          set -euo pipefail
+          export PATH="$PWD/mxe/usr/bin:$PATH"
+          S="$PWD/mxe/usr/$MXE_TARGET"
+          W="-D_WIN32_WINNT=0x0601 -DWINVER=0x0601"
+          PROVE="test_nbm_version_compare test_nbm_multianswer_sim test_rig_frequency_change_policy test_nbm_tx_window"
+          # stesse opzioni della «Compilazione», con le prove accese
+          "$MXE_TARGET-cmake" -S . -B build-test -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DNBM_VERSION="$NBM_VERSION" \
+            -DWSJT_QT_HOST_PATH=/usr/lib/qt5/bin \
+            -DWSJT_QT_TARGET_TRANSLATIONS_DIR="$S/qt5/translations" \
+            -DWSJT_OPENSSL_RUNTIME_DIR="$S/bin" \
+            -DWINDRES_EXECUTABLE="$PWD/mxe/usr/bin/$MXE_TARGET-windres" \
+            -DNBM_WERROR=OFF \
+            -DRIGCTL_EXE="$S/bin/rigctl.exe" \
+            -DRIGCTLD_EXE="$S/bin/rigctld.exe" \
+            -DRIGCTLCOM_EXE="$S/bin/rigctlcom.exe" \
+            -DWSJT_FORTRAN_LIBRARY_VARIANTS="$NBM_FORTRAN_VARIANTS" \
+            -DNBM_OMNIRIG_PREGEN_DIR="$PWD/packaging/win32/omnirig" \
+            -DCMAKE_C_FLAGS="$W" \
+            -DCMAKE_CXX_FLAGS="$W -DBOOST_USE_WINAPI_VERSION=0x0601" \
+            -DCMAKE_Fortran_FLAGS="-fallow-argument-mismatch" \
+            -DWSJT_ENABLE_TESTS=ON \
+            -DWSJT_ENABLE_GUI_SMOKE_TESTS=OFF \
+            -DWSJT_ENABLE_STREAM_TIMING_TESTS=OFF \
+            -DWSJT_GENERATE_DOCS=OFF \
+            -DWSJT_SKIP_MANPAGES=ON \
+            -DWSJT_BUILD_UTILS=OFF \
+            -DWSJT_SKIP_QMAP=ON \
+            -DWSJT_SKIP_BUNDLE_FIXUP=ON \
+            -Wno-dev
+          # shellcheck disable=SC2086
+          cmake --build build-test -j"$(nproc)" --target $PROVE
+
+      # Wine a parte: se apt fallisce (dipendenze i386 sulle immagini GitHub) si vede che non e' un test rotto
+      - name: Wine a 32 bit (voce 470)
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          sudo dpkg --add-architecture i386
+          sudo apt-get update || { sleep 30; sudo apt-get update; }
+          if ! sudo apt-get install -y --no-install-recommends wine wine32:i386; then
+            echo "::error::Wine a 32 bit non installato: dipendenze i386 in conflitto?"
+            apt-cache policy wine32:i386 libc6:i386 || true
+            exit 1
+          fi
+
+      - name: Prove a 32 bit con Wine (voce 470)
+        timeout-minutes: 30
+        run: |
+          set -euo pipefail
+          S="$PWD/mxe/usr/$MXE_TARGET"
+          PROVE="test_nbm_version_compare test_nbm_multianswer_sim test_rig_frequency_change_policy test_nbm_tx_window"
+          # niente Mono e Gecko: chiederebbero di scaricarli e non servono a prove da console. err+module: una DLL
+          # mancante si legge nel registro; QT_FORCE_STDERR_LOGGING: i messaggi di Qt su stderr e non nel debugger
+          export WINEARCH=win32 WINEPREFIX="$RUNNER_TEMP/wine32" WINEDEBUG=-all,err+module WINEDLLOVERRIDES="mscoree,mshtml="
+          export QT_FORCE_STDERR_LOGGING=1
+          wine wineboot --init
+          wineserver -w
+          # DLL di Qt, Boost e del runtime di gcc dal sysroot di MXE
+          export WINEPATH="Z:$S/bin;Z:$S/qt5/bin"
+          ko=0
+          for t in $PROVE; do
+            exe="$(find build-test -name "$t.exe" -type f | head -n 1)"
+            if [ -z "$exe" ]; then echo "::error::$t.exe non compilato"; ko=1; continue; fi
+            echo "=== $t ($(file -b "$exe" | cut -c1-40)) ==="
+            if timeout 300 wine "$exe"; then echo "$t: OK"
+            else echo "::error::$t fallito a 32 bit (uscita $?)"; ko=1; fi
+          done
+          exit $ko

@@ -217,6 +217,19 @@ private Q_SLOTS:
     QCOMPARE (nbm::version::packageMatchesArch (name, arch), accepted);
   }
 
+  // IC8TEM-Claude (17/12, voce 470, IC8TEM: «si procedi» sulla prova automatica della 32 bit): l'architettura che
+  // l'aggiornatore cerca nel nome del pacchetto deve corrispondere a quella vera dell'eseguibile. Nella run
+  // nbmodes-win32.yml questa prova gira compilata a 32 bit, sotto Wine: e' il caso della voce 454, quando la 32 bit
+  // prendeva il pacchetto a 64 bit.
+  void build_arch_matches_pointer_size ()
+  {
+#if defined (_WIN32)
+    QCOMPARE (nbm::version::buildArch (), QString {sizeof (void*) == 8 ? "x64" : "x86"});
+#else
+    QVERIFY (nbm::version::buildArch ().isEmpty ());
+#endif
+  }
+
   void pick_by_arch ()
   {
     // release come la 1.10.0: un solo pacchetto, a 64 bit, piu' installatori e impronte

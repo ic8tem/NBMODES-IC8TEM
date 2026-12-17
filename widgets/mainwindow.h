@@ -1395,6 +1395,7 @@ private:
   nbm::cqret::FirstTx m_nbmCqFirstTx;   // prima TX su ogni dial: il CQ automatico dopo lo sked non conta
   QString m_nbmCqReturnKey;             // fumetto rifatto solo quando cambiano stato o memoria
   void nbmCqReturnSetup ();
+  bool nbmCqOnlyFilters () const;   // voce 460: «Solo CQ/73» attivo, anche nella vista SWL (nbm::listen::cqOnlyFilters)
   bool nbmCqTxActive () const;   // «Tx CQ nnn» acceso e visibile (casella e frequenza), IZ8DSX 12/12
   nbm::cqret::Now nbmCqReturnNow () const;
   void nbmCqReturnUpdate ();
@@ -1475,6 +1476,7 @@ private:
   void nbmDxpedFitStack ();   // vista compatta: piu' alto il riquadro TX col Fox (mainwindow_nbmlayout.cpp)
   void nbmDxpedRequest (nbm::dxped::Choice);
   void nbmDxpedApply (nbm::dxped::Choice);
+  void nbmDxpedLeave (QString const& mode = {});   // voce 460: uscendo dall'FT8 Fox e Hound si spengono (senza set_mode)
   void nbmDxpedDemo ();
   nbm::dxped::Choice nbmDxpedCurrent () const;
   bool nbmDxpedOtherActivity () const;
@@ -1887,6 +1889,9 @@ private:
   void nbmSetupMsHot ();
   void nbmShowHotOptions ();
   QString nbmHotStatusFields () const;   // IC8TEM 16/12: «Azimut HOT nel file di stato»
+  // IC8TEM 17/12 (verifica 451, R5-6): «No, solo a inizio sked»; HOT del DX in corso con il lato fissato all'inizio
+  bool nbmHotForDx (nbm::hot::Result * r) const;
+  mutable nbm::hot::SkedLatch m_nbmHotSked;
   void nbmWhoHearsMeWindow ();
   void nbmTropoObserve (QString const& call, QString const& grid, QString const& band, int snr);
   QPointer<nbm::WhoHearsMe> m_nbmWho;

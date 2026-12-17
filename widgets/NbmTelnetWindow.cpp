@@ -103,6 +103,12 @@ namespace nbm
             appendLine (t, ' ');
           });
         connect (client_, &ClusterClient::fragment, this, &TelnetWindow::onFragment);
+        // IC8TEM-Claude (17/12, voce 460, revisione): l'invito «password:» ha messo il campo a pallini, ma ha risposto
+        // la password salvata: il prossimo comando dell'operatore non e' segreto
+        connect (client_, &ClusterClient::savedPasswordSent, this, [this] {
+            secret_ = false;
+            command_->setEchoMode (QLineEdit::Normal);
+          });
         connect (client_, &ClusterClient::sent, this, [this] (QString const& shown, bool queued) {
             appendLine (queued ? shown + ' ' + tr ("(waiting for the connection)") : shown, '>');
           });

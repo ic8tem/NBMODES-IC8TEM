@@ -49,6 +49,57 @@ IC8TEM: «quando hai finito questa unione, devi rileggere tutto quello che ti ho
 - Doppio ascolto (voce 450): soglia dell'80 % del periodo SDR corretta (`nbm::diversity::sdrPeriodComplete`, prima sbagliata di un fattore 1000); prova in `test_nbm_diversity`.
 - Da provare in aria: radio con ALC vero (IC-7300/IC-9700), drive alto, poi riavvio, Tune e cambio banda: Vol TX non deve scendere oltre 6 dB dal valore scelto.
 
+## Voce 467 (17/12): autori dei filtri ZAP e NB2 nei ringraziamenti — FATTA il 17/12 (solo testi)
+
+IC8TEM: «inserisci nei ringraziamenti chi ha prodotto il filtro zap e chi ha prodotto il filtro nb2».
+- Ramo `claude/v467-autori-zap-nb2-6e13d0` da rel1100 (1db5d293f). Nessun codice funzionale: solo testi e commenti.
+- Trovato (prove scritte): **NB2** = idea del noise blanker NB2 di WDSP, Warren Pratt NR0V (GPLv2+), con il «con e senza» di MSHV-IC8TEM (IC8TEM su MSHV di LZ2HV) e la riparazione LPC come in `hvmsknoise.h` (UHSDR, Michael Wild DL2FW); **ZAP** = idea dello ZAP del vecchio WSJT (Joe Taylor K1JT e WSJT Development Group). Il codice è scritto per NBMODES.
+- Aggiunto in `widgets/about.cpp` (e `translations/wsjtx_it.ts`), `README.md` (tabella e Ringraziamenti/Thanks), `manual/manuale-it.md` e `manuale-en.md` (capitoli ZAP/NB2, Provenienza, tabella, Crediti), `docs/PROVENIENZA.md`, `docs/COLLABORATORI.md`; righe di provenienza in `lib/nbm_blank.f90`, `lib/nbm_mscleaner.*`, `lib/ft8_decode.f90`.
+- Da fare dopo l'unione: rigenerare `manual_it.html`, `manual_en.html` e i PDF col flusso del manuale (`manual/build-manual.sh`, CI `nbmodes-manuale.yml`); qui sono stati toccati solo i sorgenti `.md`.
+- Incerto, da chiedere a IC8TEM se vuole una prova in più: l'origine del «con e senza» (nessuna prova scritta che venga da WDSP; il commento dice solo «idea di MSHV-IC8TEM»).
+
+## Voce 460 (17/12): punti bassi della verifica 451 — FATTA in parte il 17/12
+
+Dalla verifica 451 (IC8TEM: «fra 6 ore vorrei una nuova verifica su codice principale e su tutti i commit»; report in `NBMODES-build\memoria\verifica-451-17dic.md`), la sessione generale ha assegnato a questa voce i punti bassi e le piccolezze sicure, fuori dai file su cui lavorano altre sessioni. Ramo `v460-punti-bassi` da rel1100 3c0c49cfd.
+- **Fatti** (un commit per gruppo, con prove; commit 452c6c8c1, b8d2d3f43, 9d19db54c, 68a3189f8, 06c10bb13):
+  - SpyServer e KiwiSDR, contro i server rotti od ostili (R1-1, R1-2, R1-3, R1-4);
+  - TCI: il testo d'errore all'avvio (R1-6);
+  - DX cluster: la riga segreta non mandata e la password salvata solo a un invito vero (R5-11, R5-12);
+  - b8 in aggiunta (spento di serie): la Russia asiatica a est, le righe a7 fuori dalla storia FT8SD, il tempo e il caricamento (R2-2, R2-4, R2-7, R2-8);
+  - `tools/recupera-qso.mjs`: MODE/SUBMODE ADIF e le date rotte (R5-14).
+- **Non toccati, perché cadono su file di altre sessioni** (da fare lì):
+  - aggiornatore, sessione 454:
+    - R5-7: un errore passeggero di I/O o di memoria scarta la release per sempre; va scartata in modo permanente solo per un digest sbagliato su un corpo completo;
+    - R5-8: lo script copia anche col processo vecchio vivo;
+    - R5-16: il timer da 10 s resta acceso con gli aggiornamenti spenti; costo nullo, scelta voluta;
+    - R5-17: `nbmodes-carica-release.yml` prende solo gli artefatti `nbmodes-ic8tem-*`, quindi il `.nbmpkg2` x64 non arriva; va accettato e la pubblicazione va fermata se manca uno dei due pacchetti. È già nel «Resta» della voce 454.
+  - doppio ascolto e ALC, voce 457 alla sessione 455:
+    - R3-8: segni `DivMarks`, spenti di serie. `displaytext.cpp` cerca fino a 600 blocchi per segno; cercare solo dal fondo e mai nella finestra RX;
+    - R2-5: impostazioni rilette per ogni riga della radio (`nbmDivRemoteSecond`); serve una cache;
+    - R1-8: una riga LOG_WARN a ogni QSY col secondo canale del KiwiSDR (`NbmSdrInput.cpp:346-365`);
+    - R4-4: avviso ALC a ogni TX (`warnedLimit_` azzerato da `endTx`); una volta per banda o base, insieme alla R4-1.
+  - `mainwindow_nbmlayout.cpp`, quando sarà libero:
+    - R3-6: la casella della frequenza CQ torna attiva a ogni cambio di modo anche con «Tx CQ» spento (~12512); serve `setEnabled (!mshv && ui->cbCQTx->isChecked ())`;
+    - R3-7: il timer da 500 ms gira anche a finestra ridotta a icona;
+    - R3-3: `stat->sizeHint ()` è letto prima del controllo; solo pulizia.
+  - ramo 441, all'unione (sessione 419, dettagli già mandati): R6-2 (jolly come regex), R6-3 (paesi ricalcolati a ogni nbmLoadFilter), R6-4, R6-5, R6-8 (manuale).
+- **Decisi da IC8TEM e FATTI il 17/12** (commit ee75d231f, 37abcb31b, uniti in rel1100 22e56a74c):
+  - R3-9, «Filtrare davvero»: nella vista SWL «Solo CQ/73» filtra come nelle altre viste (il Bypass filtrava già);
+  - R3-2, «Sì, spegni il Fox»: uscendo dall'FT8 si spengono Fox, Hound, SuperFox e SuperHound, coda del Fox svuotata, messaggio nella barra;
+  - R5-6, «No, solo a inizio sked»: il rotore resta com'è (voce 403);
+  - trovato nella revisione di R3-9, stessa scelta «Filtrare davvero»: le righe AP confermate dal filtro a priori (`mainwindow_apfilter.cpp`, `nbmApShowReleased`) passavano sempre, anche con «Solo CQ/73» acceso. Ora passano da «Solo CQ/73» come le righe normali. Prova `test_nbm_listen` (ap_released_line_follows_cq_only).
+- **Lasciati di proposito:**
+  - R1-7: avviso rosso falso del KiwiSDR per qualche secondo all'avvio, solo con il centro salvato sopra 32 MHz. La correzione sicura (avvisare solo se resta fuori gamma dopo la prima sintonia) chiede un timer in più: NIT.
+  - R5-13: la tabella dei Dati aerei si rilegge anche a finestra nascosta; pochi ms ogni 30 s.
+  - R2-6: la fase di rc9 in singola precisione non si vede.
+  - R2-9: la rilettura dei .cfg è lo schema di sempre.
+  - Plausibili, da decidere se mai serviranno: R4-3, R5-5, R5-10.
+## Voce 463 (17/12, IC8TEM): cascata stretta fino a 3000 Hz — FATTA il 17/12
+IC8TEM: «apri una sessione per restringere la finestra del display a cascata. al momento non si restringe a meno di 5000 Hz, lo voglio che si restringa anche a 3000 Hz».
+- Causa: nella 1.10.0 (df6a29) testata dello Spettro in una riga e comandi in una griglia fissa: minimo circa 1400-1470 px (4100-4300 Hz a 4 Bins/Pixel). Già sbloccata dalla voce 426 in rel1100 (minimo circa 243 px; 0-3000 Hz = 1024 px in FT8 a 4 Bins/Pixel); arriva a IC8TEM con la prossima versione.
+- Fatto (ramo `v463-cascata-3000` da rel1100 3c0c49cfd): con la cascata stretta l'ultima scritta dell'asse, le etichette RX/TX e la didascalia FTOL restano dentro il bordo; Bins/Pixel di serie uguale nella casella e nella cascata (4). Prova `test_waterfall_scale`; foto in `NBMODES-build\foto-463`.
+- Resta: prova a vista di IC8TEM con la sua configurazione (vista JTDX, 4 Bins/Pixel) quando la versione nuova la contiene.
+
 ## Voce 455 (16/12, IZ1DNQ): trasmette nella sotto-banda CW e non sulla frequenza di ricezione — FATTA il 16/12
 
 IC8TEM: «commit iz1dnq: il programma va in trasmissione su sub-banda cw e non in su vfo giusto della ricezione. a prescindere da possibili errori, inserisci nei ringraziamenti anche fabrizio iz1dnq».

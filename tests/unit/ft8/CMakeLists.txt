@@ -178,3 +178,13 @@ target_compile_options (test_nbm_blank PRIVATE
   $<$<COMPILE_LANG_AND_ID:Fortran,GNU>:-fcheck=bounds>)
 add_test (NAME test_nbm_blank COMMAND test_nbm_blank)
 set_tests_properties (test_nbm_blank PROPERTIES TIMEOUT 60)
+
+# NBMODES-IC8TEM (voce 460, 17/12): plausibilita' delle righe di b8 in aggiunta (lib/nbm_plaus.f90) col cty.dat del sorgente
+add_executable (test_nbm_plaus
+  test_nbm_plaus.f90)
+target_include_directories (test_nbm_plaus PRIVATE ${CMAKE_BINARY_DIR})
+wsjt_link_common_fortran (test_nbm_plaus)
+target_compile_options (test_nbm_plaus PRIVATE
+  $<$<COMPILE_LANG_AND_ID:Fortran,GNU>:-fcheck=bounds>)
+add_test (NAME test_nbm_plaus COMMAND test_nbm_plaus ${CMAKE_SOURCE_DIR})
+set_tests_properties (test_nbm_plaus PROPERTIES TIMEOUT 60)

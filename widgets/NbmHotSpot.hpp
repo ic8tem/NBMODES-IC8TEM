@@ -184,6 +184,38 @@ namespace nbm
       if (r.chosen == r.best) return r.bestGeo;
       switch (r.bestGeo) {case 'N': return 'S'; case 'S': return 'N'; case 'E': return 'W'; default: return 'E';}
     }
+
+    // IC8TEM 17/12 (verifica 451, punto R5-6): «No, solo a inizio sked». Con il lato Automatico il lato si sceglie
+    // all'inizio dello sked e resta quello fino al cambio di DX: a meta' sked il rotore non gira da solo, anche se
+    // l'ora del punto medio passa le 06, le 12 o le 18 e il lato migliore cambia.
+    // Lo sked e' il nominativo del DX piu' il quadrato a 4 caratteri (JN70 che diventa JN70CN e' lo stesso sked).
+    struct SkedLatch
+    {
+      QString key;
+      Side side {Side::Auto};   // Auto = nessuno sked fissato
+    };
+
+    inline QString skedKey (QString const& call, QString const& grid)
+    {
+      return call.trimmed ().toUpper () + QLatin1Char {'|'} + grid.trimmed ().left (4).toUpper ();
+    }
+
+    // lato da usare: A o B scelti a mano passano sempre (e lo sked fissato si scorda); con Automatico resta il lato
+    // migliore del primo calcolo dello sked
+    inline Side skedSide (SkedLatch & latch, QString const& key, Side configured, Side bestNow)
+    {
+      if (configured != Side::Auto) {latch = SkedLatch {}; return configured;}
+      if (latch.key != key || latch.side == Side::Auto) latch = SkedLatch {key, bestNow == Side::B ? Side::B : Side::A};
+      return latch.side;
+    }
+
+    // lo stesso risultato con un altro lato scelto: azimut del punto e, con chosenGeo, il lato sul terreno
+    inline Result withChosen (Result r, Side s)
+    {
+      r.chosen = s == Side::Auto ? r.best : s;
+      r.chosenAz = r.chosen == Side::A ? r.azA : r.azB;
+      return r;
+    }
   }
 }
 

@@ -1027,6 +1027,29 @@ private slots:
     QCOMPARE (harness.server ().count (Direction::ClientToServer, "start"), 1);
   }
 
+  // IC8TEM-Claude (17/12, voce 460, verifica 451 R1-6): accensione chiesta ma l'SDR non parte: il testo deve dire
+  // «non si e' potuto accendere», non «non e' acceso» (prima rig_power_ era gia' azzerato)
+  void startup_power_request_failure_says_could_not ()
+  {
+    RigHarness harness {legacy_rig_factory (rig__power)};
+    harness.set_startup_handler ([] (TciSimServer& server)
+      {
+        auto greeting = TciSimScript::greeting_messages (TciSimGreeting::Thetis);
+        greeting.removeAll (QStringLiteral ("start"));
+        server.send_text (greeting.join (';') + ';');
+      });
+    harness.set_command_handler ([] (QString const& verb, QStringList const&, int)
+      {
+        return verb == "start";                     // la richiesta arriva, l'SDR resta spento
+      });
+    QVERIFY (harness.listen ());
+    QVERIFY (!harness.start ());
+    QVERIFY2 (harness.diagnostics ().contains ("failure=TCI SDR could not be switched on"),
+              qPrintable (harness.diagnostics ()));
+    QVERIFY (!harness.state ().online ());
+    QCOMPARE (harness.server ().count (Direction::ClientToServer, "start"), 1);
+  }
+
   // IC8TEM-Claude (16/12, voce 413): NBMODES non spegne mai l'SDR TCI (puo' servire altri client): ne' lo stop
   // (riavvio del CAT, errore), nemmeno con il vecchio bit rig__power_off di JTDX, ne' power_off alla chiusura
   void stop_never_powers_the_sdr_off ()

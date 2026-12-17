@@ -138,6 +138,7 @@ public:
   Q_SIGNAL void erased ();
 
   void nbmMarkNextRowToMe () {m_nbmToMeRow = true;}   // voce 442
+  void nbmHighlightNextRow (QColor const& c) {m_nbmHlColor = c;}   // voce 441: righe scritte senza displayDecodedText (SuperFox)
   Q_SLOT void insertText (QString const& text, QColor bg = QColor {}, QColor fg = QColor {}
                           , QString const& call1 = QString {}, QString const& call2 = QString {}, QTextCursor::MoveOperation location=QTextCursor::End);
   Q_SLOT void clear ();
@@ -175,6 +176,8 @@ private:
   bool m_nbmPskUnderline {false};
   bool m_nbmUnderline {false};
   bool m_nbmBold {false};
+  // liste della vista JTDX (nominativi, locatori, paesi): riga in corsivo maiuscolo in questo colore; non valido = no
+  QColor m_nbmHlColor;
   int m_nbmBlockMark {0};
   // IC8TEM-Claude (7/12, stile JTDX): carattere di controllo della prossima riga e riga compattata
   int m_nbmMarkerAt {-1};

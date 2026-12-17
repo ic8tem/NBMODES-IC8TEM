@@ -126,6 +126,26 @@ DecoderFt8::~DecoderFt8()
 {
     // IC8TEM-Claude (11/12, voce 180 = T1 #9): il generatore creato nel costruttore (prima restava in memoria)
     delete TGenFt8;
+    // IC8TEM-Claude (17/12, voce 462): buffer riusati di subtractft8, gen_ft8cwaveRx e ft8_downsample
+    delete [] nbm_dphi_rx;
+    delete [] nbm_cref_sub;
+    delete [] nbm_cfilt_sub;
+    delete [] nbm_xdd_sub;
+    delete [] nbm_cx_sub;
+    delete [] nbm_x_ds;
+}
+// IC8TEM-Claude (17/12, voce 462, IC8TEM: «valutare nuove ottimizzazioni cpu gpu ram»): subtractft8 allocava e
+// liberava circa 9 MB a ogni segnale sottratto (cref, cfilt, dphi, xdd, cx) e ft8_downsample 1,5 MB a ogni dato
+// nuovo: sopra 1 MB Windows li prende con VirtualAlloc e ogni volta le pagine arrivano nuove e azzerate dal sistema
+// (1000-2000 page fault al secondo misurati con FT8; micro-prova: 6,1-6,9 ms per segnale con new/delete contro
+// 1,5-1,9 ms riusando). Ora ogni buffer si crea al primo uso e resta all'istanza: ogni istanza gira in un solo thread
+// (decid) e queste funzioni non si chiamano l'una dentro l'altra sullo stesso buffer. Ogni cella che si legge si
+// scrive prima nella stessa chiamata (come prima), quindi i risultati non cambiano. Costo: ~11 MB fissi per istanza
+// usata (con FT8 di solito una sola, DecFt8_0), contro i ~9 MB che prima andavano e venivano a ogni segnale.
+template <typename T> static T * nbmFt8Buf (T *& p, int n)
+{
+    if (!p) p = new T[n];
+    return p;
 }
 bool DecoderFt8::f_multi_answer_mod8 = false;
 void DecoderFt8::SetStMultiAnswerMod(bool f)
@@ -289,7 +309,7 @@ void DecoderFt8::ft8_downsample(double *dd,bool &newdat,double f0,double complex
     }
     if (newdat)
     {
-        double *x = new double[NFFT1+150];//double x[NFFT1+150]; //! Data in dd have changed, recompute the long FFT
+        double *x = nbmFt8Buf (nbm_x_ds, NFFT1+150);//double x[NFFT1+150]; //! Data in dd have changed, recompute the long FFT (voce 462: riusato)
         for (int i = 0; i < NFFT1; ++i)
         {
             if (i < NMAX) x[i]=dd[i]*0.01;
@@ -297,7 +317,6 @@ void DecoderFt8::ft8_downsample(double *dd,bool &newdat,double f0,double complex
         }
         f2a.four2a_d2c(cx_ft8,x,NFFT1,-1,0,decid);//call four2a(cx,NFFT1,1,-1,0)             //!r2c FFT to freq domain
         newdat=false;
-        delete [] x;
     }
     //qDebug()<<"ft8_downsample"; return;
     double df=DEC_SAMPLE_RATE/(double)NFFT1;
@@ -344,7 +363,7 @@ void DecoderFt8::gen_ft8cwaveRx(int *i4tone,double f_tx,double complex *cwave)
     //! Compute the smoothed frequency waveform.
     //! Length = (nsym+2)*nsps samples, zero-padded (nsym+2)*nsps TX=215040 RX=53760
     double dphi_peak=twopi*hmod/(double)nsps;
-    double *dphi = new double[155620];  //max rx=155520    dphi=79*1920=151680 + 1920*2=155520
+    double *dphi = nbmFt8Buf (nbm_dphi_rx, 155620);  //max rx=155520    dphi=79*1920=151680 + 1920*2=155520 (voce 462: riusato)
 
     for (int i= 0; i < 155540; ++i) dphi[i]=0.0;
 
@@ -380,7 +399,6 @@ void DecoderFt8::gen_ft8cwaveRx(int *i4tone,double f_tx,double complex *cwave)
     int k2=nsym*nsps-nramp+1; //k1=nsym*nsps-nramp+1   //k2=(nsym+1)*nsps+1;
     for (int i = 0; i < nramp; ++i) cwave[i+k2]*=(1.0+cos(twopi*(double)i/(2.0*nramp)))/2.0;//i+k1-nsps
     //qDebug()<<"nsamp="<<k2+nramp-1;
-    delete [] dphi;
 }
 double DecoderFt8::BestIdtft8(double *dd,double f0,double dt,double idt,double complex *cref,
                               double complex *cfilt,double complex *cw_subs,double *endcorr,
@@ -474,8 +492,8 @@ void DecoderFt8::subtractft8(double *dd,int *itone,double f0,double dt,bool lref
     //int offset_w = NFILT/2+25;
     //int nstart=dt*DEC_SAMPLE_RATE+1.0;//0 +1.0  -1920
 
-    double complex *cref = new double complex[153681];//151681+ramp      double complex cref[NFRAME+100];
-    double complex *cfilt= new double complex[180300];//NMAX+100
+    double complex *cref = nbmFt8Buf (nbm_cref_sub, 153681);//151681+ramp      double complex cref[NFRAME+100]; (voce 462: riusati)
+    double complex *cfilt= nbmFt8Buf (nbm_cfilt_sub, 180300);//NMAX+100
     //double dd66[180192]= {0.0};// __attribute__((aligned(16))) = {0.0};  //32 =190,192,182,206,174
     //pomAll.zero_double_beg_end(dd66,0,180005);
     //double *dd66 = new double[180100];  // <- slow w10
@@ -488,16 +506,14 @@ void DecoderFt8::subtractft8(double *dd,int *itone,double f0,double dt,bool lref
     bool f_du_sub = true;
     if (lrefinedt)//c++   ==.EQ. !=.NE. >.GT. <.LT. >=.GE. <=.LE.
     {
-        double *xdd = new double[180300];//NFFT=180200
-        double complex *cx = new double complex[90400];//NFFT/2=90000
+        double *xdd = nbmFt8Buf (nbm_xdd_sub, 180300);//NFFT=180200 (voce 462: riusati)
+        double complex *cx = nbmFt8Buf (nbm_cx_sub, 90400);//NFFT/2=90000
         double sqa = BestIdtft8(dd,f0,dt,-90,cref,cfilt,cw_subsft8,endcorrectionft8,xdd,cx);
         double sqb = BestIdtft8(dd,f0,dt,+90,cref,cfilt,cw_subsft8,endcorrectionft8,xdd,cx);
         double sq0 = BestIdtft8(dd,f0,dt,  0,cref,cfilt,cw_subsft8,endcorrectionft8,xdd,cx);
         double dx  = pomAll.peakup(sqa,sq0,sqb);
         if (fabs(dx)>1.0) f_du_sub = false; //no subtract
         else idt=(int)(90.0*dx);//subtract
-        delete [] xdd;
-        delete [] cx;
         //if (!f_du_sub) qDebug()<<"idt="<<fabs(dx);
     }
 
@@ -536,8 +552,6 @@ void DecoderFt8::subtractft8(double *dd,int *itone,double f0,double dt,bool lref
             }
         }
     }
-    delete [] cref;
-    delete [] cfilt;
 }
 bool DecoderFt8::ft8_downs_sync_bmet(double *dd,bool ap7,bool &newdat,double &f1,double &xdt,int &nbadcrc,
                                      int &nsync,double s8_[79][8],double *bmeta,double *bmetb,

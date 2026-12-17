@@ -31,7 +31,13 @@ const BANDS = [[1.8, 2, '160m'], [3.5, 4, '80m'], [5, 5.5, '60m'], [7, 7.3, '40m
   [18, 18.2, '17m'], [21, 21.45, '15m'], [24.8, 25, '12m'], [28, 29.7, '10m'], [50, 54, '6m'], [70, 71, '4m'], [144, 148, '2m'],
   [430, 440, '70cm'], [1240, 1300, '23cm'], [10000, 10500, '3cm']];
 const bandOf = f => (BANDS.find (b => f >= b[0] && f <= b[1]) || [])[2] || '';
-const iso = t => new Date (t).toISOString ().replace ('T', ' ').slice (0, 19);
+// IC8TEM-Claude (17/12, voce 460, verifica 451 R5-14): una data rotta (QSO_DATE malformato nella copia) faceva lanciare
+// RangeError a toISOString e lo strumento si fermava prima di elenco.txt
+const iso = t => { const d = new Date (t); return isNaN (d) ? '0000-00-00 00:00:00' : d.toISOString ().replace ('T', ' ').slice (0, 19); };
+// IC8TEM-Claude (17/12, voce 460, verifica 451 R5-14): MODE + SUBMODE come vuole l'ADIF 3.1 (alcuni programmi di log
+// rifiutano MODE «Q65», «FST4» o «ISCAT-A»)
+const adifMode = m => /^(FT4|FST4W?|JS8)$/.test (m) ? ['MFSK', m] : /^Q65/.test (m) ? ['MFSK', 'Q65']
+  : /^ISCAT-[AB]$/.test (m) ? ['ISCAT', m] : [m, ''];
 
 // --- messaggio -> [{call, what}] dal punto di vista della mia stazione
 function parse (msg, dir) {
@@ -101,7 +107,9 @@ const adi = readAdif (opt.adif), old = opt.copia ? readAdif (opt.copia) : [];
 const byCall = new Map ();
 for (const q of adi) { const k = base (q.call); byCall.has (k) ? byCall.get (k).push (q) : byCall.set (k, [q]); }
 const near = (q, a, b) => q.on <= b + WIN && Math.max (q.off, q.on) >= a - WIN;
-const inLog = (c, band, mode, a, b) => (byCall.get (base (c)) || []).filter (q => near (q, a, b) && (!band || q.band === band) && (!mode || q.mode === mode))[0];
+// voce 460 (revisione): il modo del registro e' il SUBMODE (Q65), quello di ALL.TXT puo' avere il sottomodo (Q65-30A)
+const sameMode = (x, y) => (adifMode (x)[1] || x) === (adifMode (y)[1] || y);
+const inLog = (c, band, mode, a, b) => (byCall.get (base (c)) || []).filter (q => near (q, a, b) && (!band || q.band === band) && (!mode || sameMode (q.mode, mode)))[0];
 
 // QSO spariti: stanno nella copia e non piu' nel registro (stesso nominativo e banda entro 10 minuti)
 // solo i miei nominativi, e una volta sola se la copia ha dei doppi
@@ -166,7 +174,7 @@ miss.sort ((a, b) => a.on - b.on);
 // --- uscite
 const fld = (k, v) => v ? `<${k}:${v.length}>${v} ` : '', d8 = t => iso (t).slice (0, 10).replace (/-/g, ''), t6 = t => iso (t).slice (11).replace (/:/g, '');
 const adif = q => {
-  const sub = q.mode === 'FT4' ? ['MFSK', 'FT4'] : [q.mode, ''];
+  const sub = adifMode (q.mode);
   return (fld ('CALL', q.call) + fld ('GRIDSQUARE', q.grid) + fld ('MODE', sub[0]) + fld ('SUBMODE', sub[1]) + fld ('RST_SENT', q.sent) + fld ('RST_RCVD', q.rcvd)
     + fld ('QSO_DATE', d8 (q.on)) + fld ('TIME_ON', t6 (q.on)) + fld ('QSO_DATE_OFF', d8 (q.off)) + fld ('TIME_OFF', t6 (q.off)) + fld ('BAND', q.band)
     + fld ('FREQ', q.freq ? q.freq.toFixed (6) : '') + fld ('STATION_CALLSIGN', MY) + fld ('MY_GRIDSQUARE', opt.grid)) + '<EOR>';

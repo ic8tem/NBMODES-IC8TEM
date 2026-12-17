@@ -658,6 +658,7 @@ set_tests_properties (test_nbm_bypass PROPERTIES
 add_executable (test_nbm_listen test_nbm_listen.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmListenBlock.cpp)
 set_target_properties (test_nbm_listen PROPERTIES AUTOMOC ON)
 target_include_directories (test_nbm_listen PRIVATE ${CMAKE_SOURCE_DIR})
+target_compile_definitions (test_nbm_listen PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")   # voce 460: righe AP confermate
 target_link_libraries (test_nbm_listen Qt5::Widgets Qt5::Test)
 add_test (NAME test_nbm_listen COMMAND test_nbm_listen)
 set_tests_properties (test_nbm_listen PROPERTIES
@@ -1719,6 +1720,12 @@ target_include_directories (test_nbm_rig_power PRIVATE ${CMAKE_SOURCE_DIR} ${CMA
 target_link_libraries (test_nbm_rig_power Boost::log Qt5::Test Qt5::Network Qt5::Widgets)
 add_test (NAME test_nbm_rig_power COMMAND test_nbm_rig_power)
 set_tests_properties (test_nbm_rig_power PROPERTIES TIMEOUT 30)
+# IC8TEM-Claude (16/12): righe nominativi / locatori / paesi della vista JTDX da evidenziare (widgets/NbmJtdxHighlight.hpp)
+add_executable (test_nbm_jtdx_highlight test_nbm_jtdx_highlight.cpp)
+target_include_directories (test_nbm_jtdx_highlight PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_jtdx_highlight Qt5::Widgets Qt5::Test)
+add_test (NAME test_nbm_jtdx_highlight COMMAND test_nbm_jtdx_highlight)
+set_tests_properties (test_nbm_jtdx_highlight PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
 # IC8TEM-Claude (16/12, voce 448, IU1MJS): senza CAT si riparte dall'ultima QRG usata (widgets/NbmQrgNoCat.hpp)
 add_executable (test_nbm_qrg_no_cat test_nbm_qrg_no_cat.cpp)
@@ -1740,3 +1747,10 @@ target_include_directories (test_nbm_band_pill PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_band_pill Qt5::Core Qt5::Test)
 add_test (NAME test_nbm_band_pill COMMAND test_nbm_band_pill)
 set_tests_properties (test_nbm_band_pill PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (17/12, voce 407, verifica notturna 451 punto 3): tendine Modo/Banda della riga unica, solo dall'elenco aperto
+add_executable (test_nbm_popup_only_combo test_nbm_popup_only_combo.cpp)
+target_include_directories (test_nbm_popup_only_combo PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_popup_only_combo Qt5::Widgets Qt5::Test)
+add_test (NAME test_nbm_popup_only_combo COMMAND test_nbm_popup_only_combo)
+set_tests_properties (test_nbm_popup_only_combo PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
