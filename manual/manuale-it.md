@@ -3920,7 +3920,10 @@ una fonte sola.
 - Poi NBMODES chiede **«Installo ora?»**. La domanda non compare mai durante la trasmissione.
   - **Installa ora**: l'aggiornamento parte appena la stazione è ferma (niente TX, **Abilita TX** e Accorda spenti,
     nessuna finestra di dialogo aperta) per almeno **2 minuti** di fila. Poi NBMODES si riavvia con la stessa radio e
-    gli stessi parametri.
+    gli stessi parametri. Prima di copiare, i file che vengono sostituiti si mettono da parte nella cartella
+    `.nbm-old` dentro l'installazione: se la copia si ferma a metà (per esempio un antivirus blocca un file), si rimette
+    la versione di prima e NBMODES riparte com'era. Se sul disco non c'è abbastanza spazio, l'aggiornamento non parte e la
+    barra di stato dice quanti MB servono.
   - **Più tardi**: NBMODES lo richiede al prossimo avvio, senza scaricarlo di nuovo.
 
 ### Le opzioni
