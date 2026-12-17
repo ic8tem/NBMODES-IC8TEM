@@ -43,7 +43,7 @@ Regole: il nome di persona compare solo se è già pubblico nel README o nella f
 | IW1ACL | Paolo | tendina delle schede audio vuota su Linux Mint con tutti i dispositivi ALSA | 449 |
 | IZ1DNQ | Fabrizio | trasmissione nella sotto-banda CW (14,020 MHz) invece che sulla frequenza di ricezione, con HRD e «Fake It» | 455 |
 | IK0LYL | Gaetano | blocco dopo ore con l'FTDX-10 in riconnessione CAT e riavvio come seconda istanza; RAM alta con CALL3 grande | 479, 481 |
-| IU8MHG | Gianni | prove delle versioni di collaudo | — |
+| IU8MHG | Gianni | prove delle versioni di collaudo; segnalazione e registro verboso: spettro e decodifica fermi sotto 500 Hz dopo l'import da WSJT-X | 483 |
 
 ## Autori di programmi e di idee (dettagli in PROVENIENZA.md)
 
