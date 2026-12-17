@@ -1548,9 +1548,11 @@ set_tests_properties (test_nbm_ping_columns PROPERTIES TIMEOUT 300)
 # NBMODES-IC8TEM, voce 160: display MS ridisegnato solo nella striscia nuova, pixel uguali al ridisegno completo
 # IC8TEM-Claude (11/12, revisione dell'unione 1.8.0): dopo la voce 11 il display usa il tetto CPU e la taratura delle reti (NbmNetLearn)
 add_executable (test_nbm_ping_display test_nbm_ping_display.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmPingDisplay.cpp ${CMAKE_SOURCE_DIR}/lib/nbm_pingfeatures.cpp
-  ${CMAKE_SOURCE_DIR}/widgets/NbmNetLearn.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmFalseDecode.cpp nbm_net_learn_cty_stub.cpp)
+  ${CMAKE_SOURCE_DIR}/widgets/NbmNetLearn.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmFalseDecode.cpp nbm_net_learn_cty_stub.cpp
+  ${CMAKE_SOURCE_DIR}/Logger.cpp)
 target_include_directories (test_nbm_ping_display PRIVATE ${CMAKE_SOURCE_DIR})
-target_link_libraries (test_nbm_ping_display Qt5::Widgets Qt5::Test)
+# voce 461 (secondo giro): dalla voce 473 il display scrive nel registro (LOG_INFO), serve Boost.Log come agli altri test
+target_link_libraries (test_nbm_ping_display Boost::log_setup Qt5::Widgets Qt5::Test)
 add_test (NAME test_nbm_ping_display COMMAND test_nbm_ping_display)
 set_tests_properties (test_nbm_ping_display PROPERTIES TIMEOUT 300 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 add_test (NAME test_nbm_ping_display_scala150 COMMAND test_nbm_ping_display)
