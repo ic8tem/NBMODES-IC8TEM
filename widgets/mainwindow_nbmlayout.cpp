@@ -13214,7 +13214,8 @@ void MainWindow::nbmCqTxSyncEnabled ()
   bool const modeOk = !ui->cbCQTx->isHidden ();   // nascosta solo dal modo (la vista nasconde i contenitori)
   bool const callOk = m_config.my_callsign () == m_baseCall || shortList (m_config.my_callsign ());
   bool const mshv = m_mode == "MSK144" && m_nbmPing && m_nbmPing->msMode () != QLatin1String ("MSK144");
-  bool const on = modeOk && callOk && !mshv;
+  auto const en = nbm::cqret::cqTxEnabled (modeOk, callOk, mshv, ui->cbCQTx->isChecked ());
+  bool const on = en.box;
   if (ui->cbCQTx->isEnabled () != on)
     {
       ui->cbCQTx->setEnabled (on);
@@ -13222,8 +13223,7 @@ void MainWindow::nbmCqTxSyncEnabled ()
     }
   // IC8TEM-Claude (17/12, voce 460, verifica 451 R3-6): la frequenza CQ e' attiva solo con «Tx CQ» acceso e usabile,
   // come la dava on_cbCQTx_toggled; prima a ogni cambio di modo tornava attiva anche con la casella spenta
-  bool const freqOn = on && ui->cbCQTx->isChecked ();
-  if (ui->sbCQTxFreq->isEnabled () != freqOn) ui->sbCQTxFreq->setEnabled (freqOn);
+  if (ui->sbCQTxFreq->isEnabled () != en.frequency) ui->sbCQTxFreq->setEnabled (en.frequency);
 }
 
 void MainWindow::nbmLevel (float db, float peakDb)

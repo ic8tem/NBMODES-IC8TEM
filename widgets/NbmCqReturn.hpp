@@ -122,6 +122,22 @@ namespace nbm
     {
       return boxEnabled && boxShown && boxChecked && frequencyShown && !mshvMacroMode;
     }
+
+    // IC8TEM-Claude (17/12, voce 460, verifica 451 R3-6 e richiesta della sessione generale): quando la casella «Tx CQ»
+    // e la frequenza nnn sono attive. La casella vale solo se il modo la mostra, il nominativo e' semplice o composto
+    // della lista corta, e non siamo in un modo MS di MSHV; la frequenza solo con la casella attiva e spuntata (come la
+    // da' on_cbCQTx_toggled). Va ricalcolata a ogni cambio di modo E alla chiusura delle Impostazioni: prima un
+    // nominativo diventato composto lasciava la casella attiva fino al cambio di modo successivo.
+    struct CqTxEnabled
+    {
+      bool box;
+      bool frequency;
+    };
+    inline CqTxEnabled cqTxEnabled (bool shownByMode, bool callOk, bool mshvMode, bool boxChecked)
+    {
+      bool const box = shownByMode && callOk && !mshvMode;
+      return {box, box && boxChecked};
+    }
   }
 }
 

@@ -1169,6 +1169,7 @@ set_tests_properties (test_nbm_kst_parse PROPERTIES TIMEOUT 30)
 # IC8TEM-Claude (11/12, voce 350): pulsante «Rientro CQ», decisioni pure in widgets/NbmCqReturn.hpp
 add_executable (test_nbm_cq_return test_nbm_cq_return.cpp)
 target_include_directories (test_nbm_cq_return PRIVATE ${CMAKE_SOURCE_DIR})
+target_compile_definitions (test_nbm_cq_return PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")   # voce 460: Tx CQ dopo le Impostazioni
 target_link_libraries (test_nbm_cq_return Qt5::Test)
 add_test (NAME test_nbm_cq_return COMMAND test_nbm_cq_return)
 set_tests_properties (test_nbm_cq_return PROPERTIES TIMEOUT 30)

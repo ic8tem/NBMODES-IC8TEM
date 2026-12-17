@@ -4926,6 +4926,7 @@ void MainWindow::nbmProfApplyStation ()
   ui->tx1->setEnabled (elide_tx1_not_allowed () || ui->tx1->isEnabled ());
   morse_(const_cast<char *> (m_config.my_callsign ().toLatin1().constData()),
          const_cast<int *> (icw), &m_ncw, (FCL)m_config.my_callsign().length());
+  nbmCqTxSyncEnabled ();   // IC8TEM-Claude (17/12, voce 460): «Tx CQ» segue subito il nominativo del sottoprofilo
   updateJttySentExchange ();
   statusUpdate ();
   nbmApplyLogFilter ();
@@ -5021,6 +5022,9 @@ void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settin
       ui->tx1->setEnabled (elide_tx1_not_allowed () || ui->tx1->isEnabled ());
       morse_(const_cast<char *> (m_config.my_callsign ().toLatin1().constData()),
              const_cast<int *> (icw), &m_ncw, (FCL)m_config.my_callsign().length());
+      // IC8TEM-Claude (17/12, voce 460, richiesta della sessione generale): nominativo diventato composto (o tornato
+      // semplice) nelle Impostazioni: «Tx CQ» e la sua frequenza si aggiornano subito, senza aspettare il cambio di modo
+      nbmCqTxSyncEnabled ();
     }
     if (m_config.my_callsign () != callsign || m_config.my_grid () != my_grid) {
       statusUpdate ();
