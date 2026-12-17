@@ -36277,6 +36277,10 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
         <translation>Fox e Hound spenti. Abilita TX è spento.</translation>
     </message>
     <message>
+        <source>%1 is only for FT8: off in %2. Enable Tx is off.</source>
+        <translation>%1 vale solo in FT8: spento in %2. Abilita TX è spento.</translation>
+    </message>
+    <message>
         <source>%1 on. Enable Tx is off.</source>
         <translation>%1 acceso. Abilita TX è spento.</translation>
     </message>

@@ -24,6 +24,10 @@ namespace nbm
     inline bool isHound (Choice c) {return c == Choice::Hound || c == Choice::SuperHound;}
     inline bool isFox (Choice c) {return c == Choice::Fox || c == Choice::SuperFox;}
 
+    // voce 460 (verifica 451 R3-2, IC8TEM: «Sì, spegni il Fox»): Fox, Hound, SuperFox e SuperHound sono solo FT8;
+    // in ogni altro modo si spengono tutti (prima si spegneva solo lo Hound)
+    inline bool offOutsideFt8 (Choice current, QString const& mode) {return current != Choice::Off && mode != QLatin1String ("FT8");}
+
     // la scelta che corrisponde alle Impostazioni: attivita' speciale Fox o Hound, piu' la casella SuperFox
     inline Choice choiceOf (bool fox, bool hound, bool superFox)
     {

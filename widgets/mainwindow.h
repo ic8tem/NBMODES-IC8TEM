@@ -1476,6 +1476,7 @@ private:
   void nbmDxpedFitStack ();   // vista compatta: piu' alto il riquadro TX col Fox (mainwindow_nbmlayout.cpp)
   void nbmDxpedRequest (nbm::dxped::Choice);
   void nbmDxpedApply (nbm::dxped::Choice);
+  void nbmDxpedLeave (QString const& mode = {});   // voce 460: uscendo dall'FT8 Fox e Hound si spengono (senza set_mode)
   void nbmDxpedDemo ();
   nbm::dxped::Choice nbmDxpedCurrent () const;
   bool nbmDxpedOtherActivity () const;
