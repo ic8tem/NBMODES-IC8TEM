@@ -21807,13 +21807,18 @@ Migliore adesso per le meteore sporadiche: lato %9 = HOT %10. Al rotore: %11°.<
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Side fixed at the start of the sked: HOT %1 until the DX changes.</source>
+        <translation>Lato fissato all&apos;inizio dello sked: HOT %1 fino al cambio di DX.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
         <source>outside the antenna lobe (antenna %1°)</source>
         <translation>fuori dal lobo dell&apos;antenna (antenna %1°)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmhot.cpp"/>
-        <source>Valid for the rotator driven by NBMODES (Tools › Rotator: rotctld or PstRotator UDP, also towards YA-ROT). YA-ROT reading the status file gets only the locator and computes HOT by itself.</source>
-        <translation>Vale per il rotore comandato da NBMODES (Strumenti › Rotore: rotctld o PstRotator UDP, anche verso YA-ROT). YA-ROT che legge il file di stato riceve solo il locatore e calcola l&apos;HOT da solo.</translation>
+        <source>Valid for the rotator driven by NBMODES (Tools › Rotator: rotctld or PstRotator UDP, also towards YA-ROT). YA-ROT 1.0.4 reads the HOT azimuth from nbmodes_status.txt; older versions get only the locator and compute HOT by themselves.</source>
+        <translation>Vale per il rotore comandato da NBMODES (Strumenti › Rotore: rotctld o PstRotator UDP, anche verso YA-ROT). YA-ROT 1.0.4 legge l&apos;azimut HOT da nbmodes_status.txt; le versioni precedenti ricevono solo il locatore e calcolano l&apos;HOT da sole.</translation>
     </message>
     <message>
         <source>%1 is in %2: the radio does not move while TX is enabled or in Fox/Hound mode</source>
