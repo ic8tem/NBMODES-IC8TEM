@@ -286,7 +286,7 @@ di prima (voce 427). Vedi «Macro come in MSHV» nel capitolo **Meteor scatter**
 ## Ringraziamenti
 
 Fra i ringraziamenti ci sono gli autori delle idee dei filtri **NB2** (NR0V, LZ2HV, DL2FW) e **ZAP** (K1JT e il WSJT
-Development Group) (voce 467), PA1HD per le idee sul QO-100 e i tester che hanno provato questa versione: IZ1DNQ, IU1MJS,
+Development Group) (voce 467), PA1HD per le idee sul QO-100 e i tester che hanno provato questa versione: IK0LYL, IZ1DNQ, IU1MJS,
 IW1ACL, IV3DXW, IK3BNO, IZ0BTV, IK5AEQ, IK3JLT, IC8FAX, IZ7AUH, IT9RWB, IW1DQS, IZ0JNY e gli altri. Elenco completo nel
 capitolo **Crediti**.
 
@@ -5474,9 +5474,9 @@ Tutto il resto è lavoro di **IC8TEM**, scritto con l'aiuto di Claude (Anthropic
 
 **Autori dei filtri della riga «Segnale»** (voce 467): per **NB2**, Warren Pratt, NR0V (WDSP), Hrisimir Hristov, LZ2HV (MSHV), Michael Wild, DL2FW (UHSDR); per **ZAP**, Joe Taylor, K1JT, e il WSJT Development Group (WSJT). Solo idee: il codice è scritto per NBMODES.
 
-**Un grazie speciale** a Pierluigi, IK0NHT; Giuseppe, IK7FPV; IW2DNI; Fabio, IZ7NLJ.
+**Un grazie speciale** a Pierluigi, IK0NHT (ex IU0DHV); Giuseppe, IK7FPV; Johan, IW2DNI; Fabio, IZ7NLJ.
 
-**Grazie ai tester**: Davide, IU2SLB; DK5EW; IW1DQS; IU1TKT; Ivan, IZ0JNY; IU6PPX; IT9FTP; IZ8DSX; Simona, IU5HIU (prove su Linux); IQ6TC; IC8FAX; IU8RYQ; IU1DOF; IK0CHU; IK3BNO; IK5AEQ; IZ0BTV; IK3JLT; IZ7AUH; IT9RWB; Maurizio, IU1MJS; IV3DXW; Paolo, IW1ACL; Fabrizio, IZ1DNQ.
+**Grazie ai tester**: Davide, IU2SLB; DK5EW; IW1DQS; IU1TKT; Ivan, IZ0JNY; Cristian, IU6PPX; IT9FTP; IZ8DSX; Simona, IU5HIU (prove su Linux); IQ6TC; IC8FAX; IU8RYQ; IU1DOF; IK0CHU; IK3BNO; IK5AEQ; IZ0BTV; IK3JLT; IZ7AUH; IT9RWB; Maurizio, IU1MJS; IV3DXW; Paolo, IW1ACL; Fabrizio, IZ1DNQ; Gaetano, IK0LYL.
 
 **Idee per il QO-100**: PA1HD (frequenza RX nel log calcolata con l'audio RX, frequenza TX nella finestra Log QSO; idee riscritte per NBMODES).
 

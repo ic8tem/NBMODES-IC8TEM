@@ -229,7 +229,7 @@ The Tx1–Tx7 macros as in MSHV, also for MSK144, FT8, FT4, Q65 and JT65, are in
 
 ## Thanks
 
-The credits include the authors of the ideas of the **NB2** filters (NR0V, LZ2HV, DL2FW) and **ZAP** (K1JT and the WSJT Development Group) (item 467), PA1HD for the QO-100 ideas, and the testers who tried this version: IZ1DNQ, IU1MJS, IW1ACL, IV3DXW, IK3BNO, IZ0BTV, IK5AEQ, IK3JLT, IC8FAX, IZ7AUH, IT9RWB, IW1DQS, IZ0JNY and the others. Full list in the **Credits** chapter.
+The credits include the authors of the ideas of the **NB2** filters (NR0V, LZ2HV, DL2FW) and **ZAP** (K1JT and the WSJT Development Group) (item 467), PA1HD for the QO-100 ideas, and the testers who tried this version: IK0LYL, IZ1DNQ, IU1MJS, IW1ACL, IV3DXW, IK3BNO, IZ0BTV, IK5AEQ, IK3JLT, IC8FAX, IZ7AUH, IT9RWB, IW1DQS, IZ0JNY and the others. Full list in the **Credits** chapter.
 
 # What is new in 1.10.0
 
@@ -5230,9 +5230,9 @@ Everything else is the work of **IC8TEM**, written with the help of Claude (Anth
 
 **Authors of the «Signal» row filters** (item 467): for **NB2**, Warren Pratt, NR0V (WDSP), Hrisimir Hristov, LZ2HV (MSHV), Michael Wild, DL2FW (UHSDR); for **ZAP**, Joe Taylor, K1JT, and the WSJT Development Group (WSJT). Ideas only: the code is written for NBMODES.
 
-**Special thanks** to Pierluigi, IK0NHT; Giuseppe, IK7FPV; IW2DNI; Fabio, IZ7NLJ.
+**Special thanks** to Pierluigi, IK0NHT (formerly IU0DHV); Giuseppe, IK7FPV; Johan, IW2DNI; Fabio, IZ7NLJ.
 
-**Thanks to the testers**: Davide, IU2SLB; DK5EW; IW1DQS; IU1TKT; Ivan, IZ0JNY; IU6PPX; IT9FTP; IZ8DSX; Simona, IU5HIU (tests on Linux); IQ6TC; IC8FAX; IU8RYQ; IU1DOF; IK0CHU; IK3BNO; IK5AEQ; IZ0BTV; IK3JLT; IZ7AUH; IT9RWB; Maurizio, IU1MJS; IV3DXW; Paolo, IW1ACL; Fabrizio, IZ1DNQ.
+**Thanks to the testers**: Davide, IU2SLB; DK5EW; IW1DQS; IU1TKT; Ivan, IZ0JNY; Cristian, IU6PPX; IT9FTP; IZ8DSX; Simona, IU5HIU (tests on Linux); IQ6TC; IC8FAX; IU8RYQ; IU1DOF; IK0CHU; IK3BNO; IK5AEQ; IZ0BTV; IK3JLT; IZ7AUH; IT9RWB; Maurizio, IU1MJS; IV3DXW; Paolo, IW1ACL; Fabrizio, IZ1DNQ; Gaetano, IK0LYL.
 
 **Ideas for QO-100**: PA1HD (RX frequency in the log computed with the RX audio, TX frequency in the Log QSO window; ideas rewritten for NBMODES).
 
