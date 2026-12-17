@@ -57,6 +57,12 @@ Nel registro della 412 molti test durano multipli esatti di ~10,4 s (10,5 / 20,8
 nuovi sotto l'antivirus, sommato a 1048 test in parallelo. Consiglio per la suite completa: rilanciare solo i falliti
 (`ctest --rerun-failed`) oppure `ctest --repeat after-timeout:2`.
 
+**Suite completa** (17/12, rel1100 d7635423d + correzioni SDR, `ctest -j3 --repeat after-timeout:2`, 65 minuti):
+1052 su 1054 passano. Restano in timeout, anche al secondo tentativo, `test_configuration_radio` (102 s) e
+`test_hrd_transceiver` (103 e 105 s), con un limite di 90 s. Lanciati da soli passano due volte su due, in 64-67 s e 36 s.
+Erano in timeout anche nel registro della 412: sono lenti sotto carico, non rotti. Da decidere se alzare il limite
+a 180 s o lanciarli a parte (`RUN_SERIAL`).
+
 ## 3. PC vecchi e 32 bit
 
 - **Windows 8+**: nel diff dopo v1.10.0 nessuna di `GetSystemTimePreciseAsFileTime`, `SetThreadDescription`,
@@ -126,4 +132,5 @@ Se qualcuno di questi lavori deve entrare, va trasformato in patch o commit e ri
 1. ~~`Audio/NbmSdrExtIo.cpp:66` e `NbmSdrIcomD3xx.cpp`~~: corretti dalla 461 (vedi § 3); la sessione SDR va avvisata
    perché tocca i suoi file.
 2. Ordine di unione: ramo 456 **prima** di `v456-nbmlayout.patch`; quando si unisce la 441, fumetto di `nbmActHighlight`.
-3. Suite completa: `--repeat after-timeout:2`, oppure accettare i timeout del primo giro come antivirus.
+3. Suite completa: fatta con `--repeat after-timeout:2`, 1052/1054. Per `test_configuration_radio` e
+   `test_hrd_transceiver`: limite a 180 s oppure `RUN_SERIAL`.
