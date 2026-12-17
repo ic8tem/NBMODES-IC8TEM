@@ -1,4 +1,5 @@
 #include "NbmStrips.hpp"
+#include "NbmPopupOnlyCombo.hpp"   // voce 407: le tendine della riga unica cambiano solo dall elenco aperto
 
 #include <QAction>
 #include <QComboBox>
@@ -462,6 +463,7 @@ namespace nbm
             auto * c = new QComboBox {oneStrip_};
             c->setObjectName (name);
             c->setFocusPolicy (Qt::StrongFocus);   // la rotella sopra, senza un clic, non cambia banda o modo (NbmWheelGuard)
+            new PopupOnlyCombo {c};   // ... e nemmeno dopo un clic: ne rotella ne frecce, solo l elenco aperto (451, punto 3)
             c->setSizeAdjustPolicy (QComboBox::AdjustToContents);
             c->setMaxVisibleItems (30);
             oneLayout_->addWidget (c);

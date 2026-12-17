@@ -54,6 +54,16 @@ private Q_SLOTS:
     QVERIFY (!oneRowBars (true, true, 1024, 768, 1090));    // pillole in colonna a destra
     QVERIFY (!oneRowBars (false, false, 1024, 768, 1090));
   }
+
+  void sidesTightenOnlyBelow1100 ()
+  {
+    QVERIFY (tightSides (1024, 768, true));
+    QVERIFY (tightSides (1099, 800, true));
+    QVERIFY (!tightSides (1100, 768, true));   // da 1100 px entrano righe intere senza stringere
+    QVERIFY (!tightSides (1366, 768, true));
+    QVERIFY (!tightSides (1024, 1000, true));  // finestra alta: non e' una finestra piccola
+    QVERIFY (!tightSides (1024, 768, false));  // altre viste: non si toccano
+  }
 };
 
 QTEST_APPLESS_MAIN (TestNbmNormalFold)

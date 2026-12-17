@@ -12,6 +12,14 @@ namespace nbm
   {
     inline bool smallWindow (int width, int height) {return width < 1440 && height < 900;}
 
+    // IC8TEM-Claude (17/12, voce 407, IC8TEM: «Allarga le decodifiche»): sotto 1100 px di larghezza i margini ai lati si
+    // stringono, per dare alle decodifiche righe intere (a 1024 px mancavano 26 px, e la riga finiva al locatore)
+    constexpr int tightWidth = 1100;
+    inline bool tightSides (int width, int height, bool normalView)
+    {
+      return normalView && smallWindow (width, height) && width < tightWidth;
+    }
+
     struct State
     {
       bool normalView {false};   // ne' compatta ne' MSHV ne' JTDX ne' WSPR
