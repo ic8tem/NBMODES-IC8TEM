@@ -14172,7 +14172,7 @@ bool MainWindow::nbmFilterAccepts (DecodedText const& decoded)
   // voce 145: nei modi meteor scatter della finestra Filtri valgono solo i paesi (DXCC si'/no); continenti, «nascondi
   // il mio continente» e quadrati restano spenti come l'8/12 (voce 74, «deve scrivere tutto nella finestra principale»)
   return m_nbmFilter.accept (grid.left (4), QString {AD1CCty::continent (looked_up.continent)},
-                             id.name, id.primary_prefix, newOnBand, nbmIsMsMode ());
+                             id.name, id.primary_prefix, newOnBand, nbmIsMsMode (), id.abbreviated_name);
 }
 
 // IC8TEM-Claude (9/12, IC8TEM): opzioni generali dei filtri come voci spuntabili (menu del pulsante Filtri della vista
@@ -15007,7 +15007,8 @@ void MainWindow::nbmClusterRefresh ()
       if (onlyNew && !isNew) continue;
       if (m_nbmFilter.enabled && m_nbmFilter.forCluster
           && !m_nbmFilter.accept (grid.left (4), QString {AD1CCty::continent (looked_up.continent)},
-                                  looked_up.dxcc.name, looked_up.dxcc.primary_prefix, isNew))
+                                  looked_up.dxcc.name, looked_up.dxcc.primary_prefix, isNew, false,
+                                  looked_up.dxcc.abbreviated_name))
         continue;
       bool const lotw = m_config.lotw_users ().user (dx);
       rows.append ({QStringList {s[0].toDateTime ().toString ("hh:mm"), QString::number (s[1].toDouble (), 'f', 1), dx, grid,
