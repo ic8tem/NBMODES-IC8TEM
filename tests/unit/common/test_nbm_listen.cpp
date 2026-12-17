@@ -37,6 +37,19 @@ private slots:
     QCOMPARE (blockNb2 ("FT8"), Nb2);
   }
 
+  // voce 460 (verifica 451 R3-9, IC8TEM: «Filtrare davvero»): nella vista SWL la casella e' nascosta ma CQ/73 filtra
+  void cq_only_filters_also_in_swl_view ()
+  {
+    QVERIFY (cqOnlyFilters (true, true, false, "FT8"));        // vista normale, casella visibile
+    QVERIFY (!cqOnlyFilters (false, true, false, "FT8"));      // spenta
+    QVERIFY (!cqOnlyFilters (true, false, false, "FT8"));      // nascosta dal modo fuori dalla vista SWL: come prima
+    QVERIFY (cqOnlyFilters (true, false, true, "FT8"));        // vista SWL: scheda nascosta, filtra lo stesso
+    QVERIFY (cqOnlyFilters (true, false, true, "JT65"));
+    QVERIFY (!cqOnlyFilters (true, false, true, "Q65"));       // vista SWL ma modo dove non vale
+    QVERIFY (!cqOnlyFilters (true, false, true, "MSK144"));
+    QVERIFY (!cqOnlyFilters (false, false, true, "FT8"));
+  }
+
   void buttons_drive_the_existing_holders ()
   {
     Hub hub;
