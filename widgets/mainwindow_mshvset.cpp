@@ -30,6 +30,7 @@
 #include "widgets/NbmCrashReport.hpp"
 #include "widgets/NbmFsk441Seq.hpp"
 #include "widgets/NbmImportPending.hpp"
+#include "widgets/NbmImportSpectrumStart.hpp"
 #include "widgets/NbmMshvEngine.hpp"
 #include "widgets/NbmMshvSettings.hpp"
 #include "widgets/NbmPingDisplay.hpp"
@@ -435,11 +436,19 @@ void MainWindow::nbmSettingsImport ()
       QMessageBox::warning (this, tr ("Import NBMODES settings"), tr ("No settings found in %1").arg (QDir::toNativeSeparators (file)));
       return;
     }
-  if (QMessageBox::question (this, tr ("Import NBMODES settings"),
-                             tr ("%1 values will be applied at the next start of NBMODES (passwords, window positions, "
-                                 "other configurations, folders, radio ports, sound cards, call and locator are not "
-                                 "touched). Continue?").arg (values.size ()))
-      != QMessageBox::Yes) return;
+  // IC8TEM-Claude (17/12, voce 483, IU8MHG: il 16/12 aveva importato da qui il suo WSJT-X.ini con StartFreq=500 e
+  // lo spettro e la decodifica partivano da 500 Hz senza che lo sapesse): se il file porta un inizio sopra 0 si dice
+  QString question = tr ("%1 values will be applied at the next start of NBMODES (passwords, window positions, "
+                         "other configurations, folders, radio ports, sound cards, call and locator are not "
+                         "touched). Continue?").arg (values.size ());
+  int const startHz = nbm::importSpectrum::startHz (values);
+  if (startHz && m_settings->value (nbm::importSpectrum::key (), 0).toInt () != startHz)
+    {
+      question += QStringLiteral ("\n\n") + tr ("The spectrum and the decoding will start from %1 Hz (WideGraph/StartFreq in the file): "
+                                               "change it with «Start» in the Spectrum window.").arg (startHz);
+      LOG_INFO ("Importazione impostazioni: il file porta l'inizio dello spettro a " << startHz << " Hz (anche la decodifica parte da li')");
+    }
+  if (QMessageBox::question (this, tr ("Import NBMODES settings"), question) != QMessageBox::Yes) return;
   auto const pending = nbm::importPending::path (m_config.writeable_data_dir ().absolutePath ());
   if (!nbm::importPending::add (pending, values))
     {
