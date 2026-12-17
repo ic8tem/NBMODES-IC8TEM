@@ -832,7 +832,9 @@ namespace nbm
         headerLeft_->show ();   // i due widget tornano visibili
         headerRight_->show ();
       }
-    if (p.profile != profileInHeader_)
+    bool const firstFit = !headerFitted_;
+    headerFitted_ = true;
+    if (p.profile != profileInHeader_ || firstFit)
       {
         profileInHeader_ = p.profile;
         Q_EMIT profileHeaderChanged (p.profile);

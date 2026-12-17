@@ -9219,6 +9219,11 @@ bool MainWindow::nbmViewHasModeBandRows () const
   return m_nbmMock && !m_nbmMock->compactView && !m_nbmMock->mshvView && !m_nbmMock->jtdxView;
 }
 
+bool MainWindow::nbmJtdxViewOn () const
+{
+  return m_nbmMock && m_nbmMock->jtdxView;
+}
+
 // sottoprofili: la tendina non aggiunge righe (a 1024x768 la finestra JTDX cresceva da 768 a 794 px). Va nella fascia
 // compatta accanto a DXCC… (compatta e MSHV) e nella barra dei menu a sinistra di «Apri spettro» (JTDX, colonna)
 void MainWindow::nbmProfPlaceCombos ()

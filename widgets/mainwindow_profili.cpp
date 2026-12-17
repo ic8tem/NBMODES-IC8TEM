@@ -194,6 +194,38 @@ void MainWindow::nbmProfRefresh ()
   // stato in basso (c'e' spazio, non cresce nulla) nella vista JTDX e nella fascia in basso della compatta; in MSHV e con le
   // fasce in colonna la barra di stato e' nascosta: restano la tendina (se c'e' spazio) e ☰ › Profili
   if (m_nbmProfBtn) m_nbmProfBtn->setVisible (!inHeader);
+  // voce 478 (IC8TEM 17/12: «Pulsante in basso», con «oppure trova un posto equivalente in basso»): nella vista normale (e con le
+  // fasce in colonna), se la pillola non entra nella barra blu, il pulsante del profilo sta nella striscia in basso (la legenda:
+  // «Legenda: ... Segnala problema ... NTP»), dove la vista normale ha gia' il suo piede. La barra di stato li' e' nascosta e
+  // mostrarla avrebbe fatto comparire tutte le sue etichette. Stesso menu del pulsante della barra di stato. Mai tutti e due
+  bool const bottom = m_nbmProfBtn && bars && bars->headerFitted () && !inHeader && view != 1 && !nbmJtdxViewOn ();
+  for (auto * legend : findChildren<QWidget *> (QStringLiteral ("nbmLegend")))   // la legenda normale e quella WSPR
+    {
+      auto * lb = legend->findChild<QToolButton *> (QStringLiteral ("nbmProfLegendBtn"));
+      if (!lb && bottom)
+        if (auto * l = qobject_cast<QBoxLayout *> (legend->layout ()))
+          {
+            int at = l->count ();   // dopo lo spazio elastico: vicino a «Segnala problema» e alla versione
+            for (int i = 0; i < l->count (); ++i)
+              if (l->itemAt (i)->spacerItem ()) {at = i + 1; break;}
+            lb = new QToolButton {legend};
+            lb->setObjectName (QStringLiteral ("nbmProfLegendBtn"));
+            lb->setPopupMode (QToolButton::InstantPopup);
+            lb->setMenu (m_nbmProfBtn->menu ());   // il menu e' del pulsante principale, si ricostruisce sul posto
+            lb->setFocusPolicy (Qt::NoFocus);
+            lb->setStyleSheet (QStringLiteral ("QToolButton#nbmProfLegendBtn {color: #e8edf5; background: transparent; border: 1px solid #5a6b85;"
+                                               " border-radius: 4px; padding: 1px 8px; font-weight: bold;}"
+                                               "QToolButton#nbmProfLegendBtn:hover {background: #2c3a52;}"
+                                               "QToolButton#nbmProfLegendBtn::menu-indicator {image: none;}"));
+            l->insertWidget (at, lb);
+          }
+      if (lb)
+        {
+          lb->setText (m_nbmProfBtn->text ());
+          lb->setToolTip (m_nbmProfBtn->toolTip ());
+          lb->setVisible (bottom);
+        }
+    }
   // la fascia in basso della vista compatta (e MSHV) non e' la barra di stato: li' un secondo pulsante, stesso menu
   if (m_nbmProfBtn)
     if (auto * foot = findChild<QWidget *> (QStringLiteral ("nbmCompactFoot")))
