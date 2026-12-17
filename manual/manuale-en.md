@@ -3742,7 +3742,9 @@ to one source only.
   windows and retries after **one hour**.
 - It looks only at the **official versions** published on GitHub, never at test versions.
 - The new version is downloaded by itself and checked with its **SHA-256** fingerprint: if it does not match, the file
-  is discarded.
+  is discarded. While transmitting, download and check stop and resume when TX is over. The package is unpacked **only
+  once** in the temporary files folder (`%TEMP%\NBMODES-IC8TEM-update`, about 250 MB); old copies are deleted by
+  themselves. If the network or the disk give an error, NBMODES tries again later.
 - Then NBMODES asks **"Install now?"**. The question never appears while transmitting.
   - **Install now**: the update starts as soon as the station is idle (no TX, **Enable Tx** and Tune off, no dialog
     window open) for at least **2 minutes** in a row. Then NBMODES restarts with the same radio and the same parameters.

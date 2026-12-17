@@ -12,14 +12,18 @@
 #include <QDateTime>
 #include <QDialog>
 #include <QDir>
+#include <QDirIterator>
+#include <QElapsedTimer>
 #include <QFile>
 #include <QFileInfo>
 #include <QFutureWatcher>
+#include <QHostAddress>
 #include <QHBoxLayout>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QLabel>
+#include <QLockFile>
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
 #include <QNetworkRequest>
@@ -30,6 +34,8 @@
 #include <QSaveFile>
 #include <QSettings>
 #include <QStandardPaths>
+#include <QThreadPool>
+#include <QThread>
 #include <QTimer>
 #include <QUrl>
 #include <QVBoxLayout>
@@ -57,9 +63,15 @@ namespace
   int const kCheckEveryMs = 24 * 60 * 60 * 1000;
   int const kRetryAfterErrorMs = 60 * 60 * 1000;   // dopo un errore di rete (V2)
   int const kTransferTimeoutMs = 60 * 1000;        // voce 454: senza dati per 60 s la richiesta si chiude
-  // voce 454: oltre, non e' un pacchetto (i veri pesano 40-100 MB); a 32 bit il pacchetto sta tutto in memoria
+  // voce 454: oltre, non e' un pacchetto (i veri pesano 40-100 MB)
   qint64 const kMaxPackageBytes = 200LL * 1024 * 1024;
   int const kAskEveryMs = 10 * 1000;
+  // IC8TEM-Claude (17/12, voce 454 seguito, verifica 451 punto 5: «Scrivi su file a pezzi, calcola lo SHA-256 in
+  // streaming e metti in pausa il download durante la TX»): Qt tiene al massimo 512 kB non letti; durante la TX non si
+  // legge, il buffer si riempie e la rete si ferma da sola (TCP); ogni secondo si controlla se la TX e' finita.
+  qint64 const kReadBufferBytes = 512 * 1024;
+  qint64 const kChunkBytes = 256 * 1024;
+  int const kPumpMs = 1000;
   // testi tradotti nello stesso contesto della finestra principale (wsjtx_it.ts)
   // IC8TEM-Claude (4/12, L2a): niente piu' funzione T(): lupdate non vedeva i testi passati a T() e
   // non li metteva negli altri .ts; ora ogni chiamata e' QCoreApplication::translate ("MainWindow", ...)
@@ -68,52 +80,131 @@ namespace
   {
     bool shaOk {false};
     bool ok {false};
+    bool ioError {false};    // disco o memoria: non si ricorda fra un avvio e l'altro (verifica 451 punto 14)
     QString error;
     QByteArray sha;
+    qint64 bytes {0};
   };
 
-  // voce 454 (verifica avversaria: SHA-256, decompressione e scrittura di ~100 MB bloccavano la finestra, anche in
-  // TX): gira in un thread a parte, solo su copie dei dati
-  // fromCache: il pacchetto si legge qui da pkgPath (copia salvata), non nel thread della finestra
-  Staged verifyAndUnpackImpl (QByteArray data, QString const& digest, QString const& pkgPath, QString const& dir,
-                              bool fromCache)
+  // IC8TEM-Claude (17/12, voce 454 seguito, revisione avversaria): QDir::removeRecursively di Qt 5.15 entra nelle
+  // giunzioni NTFS (isSymLink e' falso per loro) e cancellerebbe la cartella a cui puntano; con NBMODES avviato come
+  // amministratore una giunzione messa in %TEMP% da un altro programma bastava a cancellare file di sistema.
+  // Qui collegamenti e giunzioni si tolgono come voce, senza entrarci. false: qualcosa non si e' potuto togliere.
+  bool removeTree (QString const& path)
+  {
+    QFileInfo const top {path};
+    if (!top.exists () && !top.isSymLink ()) return true;
+    if (top.isSymLink () || top.isJunction ()) return QDir {}.rmdir (path) || QFile::remove (path);
+    if (!top.isDir ()) return QFile::remove (path);
+    bool ok = true;
+    for (auto const& fi : QDir {path}.entryInfoList (QDir::AllEntries | QDir::Hidden | QDir::System | QDir::NoDotAndDotDot))
+      ok = removeTree (fi.absoluteFilePath ()) && ok;
+    return QDir {}.rmdir (path) && ok;
+  }
+
+  // file e byte nella cartella scompattata (poche centinaia di file: qualche millisecondo, nessuna lettura)
+  void countFiles (QString const& dir, qint64 * files, qint64 * bytes)
+  {
+    *files = 0;
+    *bytes = 0;
+    QDirIterator it {dir, QDir::Files | QDir::Hidden | QDir::System, QDirIterator::Subdirectories};
+    while (it.hasNext ())
+      {
+        it.next ();
+        ++*files;
+        *bytes += it.fileInfo ().size ();
+      }
+  }
+
+  // IC8TEM-Claude (17/12, voce 454 seguito, revisione avversaria): un thread solo, a priorita' minima, tutto per
+  // l'aggiornatore (come voce 174, NbmAircraftAsync). Nel pool globale di Qt, su un PC a 2 core, la verifica in pausa
+  // per la TX teneva uno dei due posti per minuti, e la decodifica veloce e i WAV aspettavano.
+  QThreadPool * workerPool ()
+  {
+    static QThreadPool p;
+    static bool const once = [] {
+        p.setMaxThreadCount (1);
+        p.setExpiryTimeout (10000);
+        return true;
+      } ();
+    (void) once;
+    return &p;
+  }
+
+  // voce 454 (verifica avversaria): SHA-256 e decompressione girano in un thread a parte.
+  // Voce 454 seguito (verifica 451 punti 1 e 5): il pacchetto si legge a pezzi dal file (prima tutto in memoria,
+  // fino a 200 MB, con il rischio di chiudere il programma a 32 bit); durante la TX il lavoro si ferma; alla fine si
+  // scrive il segno <versione>.ready e il pacchetto si cancella: resta una sola copia, quella scompattata.
+  // keepGoing aspetta finche' dura la TX e dice false all'uscita del programma; canceled lo dice senza aspettare.
+  Staged verifyAndUnpackImpl (QString const& digest, QString const& pkgPath, QString const& dir, QString const& readyPath,
+                              std::function<bool ()> const& keepGoing, std::function<bool ()> const& canceled)
   {
     Staged r;
-    if (fromCache)
+    auto const readErr = [&r, &pkgPath] {
+        r.shaOk = r.ioError = true;
+        r.error = QCoreApplication::translate ("MainWindow", "cannot read %1").arg (QDir::toNativeSeparators (pkgPath));
+        return r;
+      };
+    QFile f {pkgPath};
+    if (!f.open (QIODevice::ReadOnly)) return readErr ();
+    if (f.size () <= 0 || f.size () > kMaxPackageBytes) return r;   // non e' un pacchetto: come uno SHA sbagliato
+    QCryptographicHash h {QCryptographicHash::Sha256};
+    while (!f.atEnd ())
       {
-        QFile f {pkgPath};
-        if (f.open (QIODevice::ReadOnly) && f.size () <= kMaxPackageBytes) data = f.readAll ();
+        if (!keepGoing ()) return r;   // uscita: il risultato non si guarda
+        auto const block = f.read (kChunkBytes);
+        if (block.isEmpty ()) return readErr ();
+        h.addData (block);
       }
-    r.sha = QCryptographicHash::hash (data, QCryptographicHash::Sha256).toHex ();
+    r.sha = h.result ().toHex ();
     r.shaOk = nbm::version::digestMatches (digest, r.sha);
     if (!r.shaOk) return r;
-    if (!fromCache)
+    if (!removeTree (readyPath) || !removeTree (dir))
       {
-        // copia del pacchetto verificato: se l'operatore dice «Piu' tardi», al prossimo avvio non si riscarica
-        QSaveFile f {pkgPath};
-        if (f.open (QIODevice::WriteOnly) && f.write (data) == data.size ()) f.commit ();
-        else f.cancelWriting ();
+        r.ioError = true;
+        r.error = QCoreApplication::translate ("MainWindow", "cannot write %1").arg (QDir::toNativeSeparators (dir));
+        return r;
       }
-    QDir {dir}.removeRecursively ();
-    r.ok = nbm::Updater::unpack (data, dir, &r.error);
-    if (!r.ok) QDir {dir}.removeRecursively ();
+    if (!f.seek (0)) return readErr ();
+    r.ok = nbm::Updater::unpack (f, dir, &r.error, &r.ioError, keepGoing);
+    f.close ();
+    if (!r.ok)
+      {
+        if (!canceled ()) removeTree (dir);   // all'uscita no: la chiusura non aspetta, ci pensa la pulizia dopo
+        return r;
+      }
+    qint64 files = 0;
+    countFiles (dir, &files, &r.bytes);
+    QSaveFile mark {readyPath};
+    auto const text = nbm::version::readyMarker (digest, files, r.bytes);
+    if (!mark.open (QIODevice::WriteOnly) || mark.write (text) != text.size () || !mark.commit ())
+      {
+        r.ok = false;
+        r.ioError = true;
+        r.error = QCoreApplication::translate ("MainWindow", "cannot write %1").arg (QDir::toNativeSeparators (readyPath));
+        removeTree (dir);
+        return r;
+      }
+    QFile::remove (pkgPath);   // una sola copia: i file scompattati e il segno bastano
     return r;
   }
 
-  // voce 454 (revisione avversaria): memoria esaurita su un PC a 32 bit = pacchetto scartato, non programma chiuso
-  Staged verifyAndUnpack (QByteArray const& data, QString const& digest, QString const& pkgPath, QString const& dir,
-                          bool fromCache)
+  // voce 454 (revisione avversaria): memoria esaurita = errore passeggero, non programma chiuso
+  Staged verifyAndUnpack (QString const& digest, QString const& pkgPath, QString const& dir, QString const& readyPath,
+                          std::function<bool ()> const& keepGoing, std::function<bool ()> const& canceled)
   {
+    QThread::currentThread ()->setPriority (QThread::LowestPriority);
     try
       {
-        return verifyAndUnpackImpl (data, digest, pkgPath, dir, fromCache);
+        return verifyAndUnpackImpl (digest, pkgPath, dir, readyPath, keepGoing, canceled);
       }
     catch (std::exception const& e)
       {
         Staged r;
-        r.shaOk = true;   // non e' un problema di impronta: si scarta come pacchetto non valido
+        r.shaOk = r.ioError = true;
         r.error = QString::fromLocal8Bit (e.what ());
-        QDir {dir}.removeRecursively ();
+        QFile::remove (readyPath);
+        if (!canceled ()) removeTree (dir);
         return r;
       }
   }
@@ -121,6 +212,25 @@ namespace
 
 namespace nbm
 {
+  // voce 454 seguito: scaricamento in corso, scritto a pezzi su file
+  struct Updater::Download
+  {
+    QPointer<QNetworkReply> reply;
+    QFile file;
+    QString version;
+    QString url;
+    QString digest;
+    QString failWhy;        // errore deciso da noi (troppo grande, disco, nessun dato): poi abort ()
+    QElapsedTimer idle;     // tempo senza dati, fuori dalla TX
+    qint64 written {0};     // byte nel file .part (compresi quelli di prima, se si riprende)
+    qint64 base {0};        // byte gia' nel .part all'inizio: si chiedono solo quelli dopo (Range)
+    qint64 size {0};        // dimensione secondo GitHub (0 = non nota)
+    int hops {0};
+    bool started {false};   // risposta 2xx gia' controllata (206/200, tipo)
+    bool resumed {false};   // ripreso da un .part: con uno SHA sbagliato si riscarica da zero, non si scarta
+    bool keepPart {false};  // errore passeggero: il .part resta per riprendere
+  };
+
   Updater::Updater (QSettings * settings, QString const& currentVersion, QObject * parent)
     : QObject {parent}
     , settings_ {settings}
@@ -128,16 +238,38 @@ namespace nbm
     , net_ {new QNetworkAccessManager {this}}
     , timer_ {new QTimer {this}}
     , askTimer_ {new QTimer {this}}
+    , pumpTimer_ {new QTimer {this}}
   {
     timer_->setInterval (kCheckEveryMs);
     connect (timer_, &QTimer::timeout, this, [this] {checkNow (false);});
     askTimer_->setInterval (kAskEveryMs);
     connect (askTimer_, &QTimer::timeout, this, [this] {maybeAsk ();});
+    pumpTimer_->setInterval (kPumpMs);
+    connect (pumpTimer_, &QTimer::timeout, this, [this] {pump ();});
     status_ = QCoreApplication::translate ("MainWindow", "Not checked yet");
   }
 
+  // voce 454 seguito: all'uscita il thread di verifica si ferma subito (anche se era in pausa per la TX), cosi'
+  // la chiusura di NBMODES non aspetta la scompattazione
+  Updater::~Updater ()
+  {
+    cancel_->store (true);
+    pause_->store (false);
+    if (dl_ && dl_->reply)
+      {
+        dl_->reply->disconnect (this);
+        dl_->reply->abort ();
+      }
+    if (dl_) dl_->file.close ();   // il .part resta: al prossimo avvio si riprende da li' (Range)
+  }
+
   bool Updater::enabled () const {return settings_->value ("NBM/Update/Enabled", true).toBool ();}
-  void Updater::setEnabled (bool on) {settings_->setValue ("NBM/Update/Enabled", on); Q_EMIT stateChanged ();}
+  void Updater::setEnabled (bool on)
+  {
+    settings_->setValue ("NBM/Update/Enabled", on);
+    if (on && !stagedVersion_.isEmpty () && !confirmed_ && !refused_) askTimer_->start ();   // verifica 451 R5-16
+    Q_EMIT stateChanged ();
+  }
 
   // IC8TEM-Claude (16/12, voce 454, IC8TEM: «canale solo stabile»): il canale salvato non conta piu'
   QString Updater::channel () const
@@ -198,6 +330,62 @@ namespace nbm
   QString Updater::packagePath (QString const& version) const
   {
     return QDir {stagingRoot ()}.filePath (version::safeName (version) + version::packageSuffix ());
+  }
+
+  // voce 454 seguito (verifica 451 punto 1): una cartella sola per versione (prima una per PID, mai cancellata)
+  QString Updater::stagingDir (QString const& version) const
+  {
+    return QDir {stagingRoot ()}.filePath (version::safeName (version));
+  }
+
+  QString Updater::readyPath (QString const& version) const
+  {
+    return QDir {stagingRoot ()}.filePath (version::safeName (version) + ".ready");
+  }
+
+  // voce 454 seguito: con due NBMODES aperti, solo uno scarica, scompatta e pulisce; l'altro usa la cartella pronta.
+  // Il lucchetto di un processo che non c'e' piu' si riprende da solo (QLockFile guarda il PID); niente scadenza a
+  // tempo, perche' una scompattazione in pausa per la TX puo' durare minuti.
+  bool Updater::acquireLock ()
+  {
+    if (lock_) return true;
+    // seconda revisione avversaria: se la cartella stessa e' una giunzione o un collegamento (messi da un altro
+    // programma), pulizia e scompattazione lavorerebbero dove punta; si toglie il collegamento e si rifa' la cartella
+    QFileInfo const root {stagingRoot ()};
+    if (root.isSymLink () || root.isJunction ())
+      {
+        bool const ok = QDir {}.rmdir (stagingRoot ()) || QFile::remove (stagingRoot ());
+        LOG_WARN ("AGGIORNAMENTO: " << QDir::toNativeSeparators (stagingRoot ()).toStdString ()
+                  << " era un collegamento " << (ok ? "(tolto)" : "(NON tolto: niente aggiornamento)"));
+        if (!ok) return false;
+      }
+    QDir {}.mkpath (stagingRoot ());
+    std::unique_ptr<QLockFile> l {new QLockFile {QDir {stagingRoot ()}.filePath (version::stagingLockName ())}};
+    l->setStaleLockTime (0);
+    if (!l->tryLock (0)) return false;
+    lock_ = std::move (l);
+    return true;
+  }
+
+  // voce 454 seguito (verifica 451 punto 1): via tutto quello che non serve alla versione scelta (keepVersion vuoto:
+  // nessuna). Si chiama solo col lucchetto in mano.
+  void Updater::cleanStaging (QString const& keepVersion)
+  {
+    QDir const root {stagingRoot ()};
+    if (!root.exists ()) return;
+    QString const keep = keepVersion.isEmpty () ? QString {} : version::safeName (keepVersion);
+    QStringList failed;   // versioni il cui aggiornamento e' fallito due volte: non si ripropongono, non si tengono
+    for (auto const& f : settings_->value ("NBM/Update/Failed").toStringList ()) failed << version::safeName (f);
+    int removed = 0;
+    for (auto const& fi : root.entryInfoList (QDir::AllEntries | QDir::Hidden | QDir::System | QDir::NoDotAndDotDot))
+      {
+        if (version::keepInStaging (fi.fileName (), keep, current_)
+            && !(keep.isEmpty () && failed.contains (version::stagingVersionOf (fi.fileName ()))))
+          continue;
+        if (removeTree (fi.absoluteFilePath ())) ++removed;
+      }
+    if (removed)
+      LOG_INFO ("AGGIORNAMENTO: cancellati " << removed << " elementi vecchi da " << QDir::toNativeSeparators (root.path ()).toStdString ());
   }
 
   void Updater::start ()
@@ -298,8 +486,15 @@ namespace nbm
     // voce 454 (16/12): solo il pacchetto .nbmpkg2 della stessa architettura
     auto const pick = version::pickRelease (json, chan, current_, version::buildArch (), failed);
     QString const bestVersion = pick.version, bestUrl = pick.url, bestDigest = pick.digest;
-    if (!bestVersion.isEmpty () && !fake
-        && settings_->value ("NBM/Update/Rejected").toStringList ().contains (version::rejectedKey (bestVersion, bestDigest)))
+    wantSize_ = pick.size;
+    bool const rejectedBefore = !bestVersion.isEmpty () && !fake
+        && settings_->value ("NBM/Update/Rejected").toStringList ().contains (version::rejectedKey (bestVersion, bestDigest));
+    if (!fake && (bestVersion.isEmpty () || rejectedBefore) && stagedVersion_.isEmpty () && acquireLock ())
+      {
+        cleanStaging ({});   // voce 454 seguito: niente da preparare, niente da tenere in %TEMP%
+        lock_.reset ();
+      }
+    if (rejectedBefore)
       {
         busy_ = false;
         LOG_INFO ("AGGIORNAMENTO: la " << bestVersion.toStdString () << " era gia' stata scartata con lo stesso digest: non la riscarico");
@@ -326,14 +521,27 @@ namespace nbm
         setStatus (QCoreApplication::translate ("MainWindow", "Test: version %1 would be downloaded (channel %2)").arg (bestVersion, chan));
         return;
       }
-    // voce 454: pacchetto gia' scaricato in una sessione precedente (l'operatore aveva detto «Piu' tardi»):
-    // si riverifica lo SHA-256 e non si riscarica
+    // IC8TEM-Claude (17/12, voce 454 seguito, verifica 451 punto 1): prima si tolgono le cartelle e i pacchetti
+    // vecchi, poi, se la versione e' gia' scompattata e il segno torna, e' pronta subito: niente lettura, niente
+    // SHA-256, niente scompattazione a ogni avvio
+    bool const locked = acquireLock ();
+    if (locked) cleanStaging (bestVersion);
+    if (stageIfReady (bestVersion, bestDigest)) return;
+    if (!locked)
+      {
+        busy_ = false;
+        if (timer_->isActive ()) timer_->start (kRetryAfterErrorMs);
+        LOG_INFO ("AGGIORNAMENTO: un'altra finestra di NBMODES sta preparando la " << bestVersion.toStdString () << ": riprovo fra un'ora");
+        setStatus (QCoreApplication::translate ("MainWindow", "Another NBMODES window is preparing version %1").arg (bestVersion));
+        return;
+      }
+    // pacchetto gia' scaricato e verificato ma non ancora scompattato (NBMODES chiuso a meta'): si riverifica
     QFileInfo const cached {packagePath (bestVersion)};
     if (cached.exists () && cached.size () > 0 && cached.size () <= kMaxPackageBytes)
       {
         LOG_INFO ("AGGIORNAMENTO: trovata la " << bestVersion.toStdString () << ", gia' scaricata: la riverifico");
         setStatus (QCoreApplication::translate ("MainWindow", "Checking %1…").arg (bestVersion));
-        verifyAndStage (QByteArray {}, bestVersion, bestUrl, bestDigest, true);   // letto nel thread a parte
+        verifyAndStage (bestVersion, bestUrl, bestDigest, true);
         return;
       }
     LOG_INFO ("AGGIORNAMENTO: trovata la " << bestVersion.toStdString () << ", la scarico");
@@ -341,55 +549,313 @@ namespace nbm
     download (bestUrl, bestVersion, bestDigest);
   }
 
+  // IC8TEM-Claude (17/12, voce 454 seguito, verifica 451 punto 5): il pacchetto va su <versione>.nbmpkg2.part a pezzi
+  // man mano che arriva (prima restava tutto in memoria e poi si copiava in un blocco solo: fino a 400 MB a 32 bit).
+  // Durante la TX non si legge: Qt tiene al massimo 512 kB e poi la rete si ferma; pump () riprende a TX finita.
   void Updater::download (QString const& url, QString const& version, QString const& digest, int hops)
   {
+    if (!dl_)
+      {
+        dl_.reset (new Download);
+        dl_->version = version;
+        dl_->url = url;
+        dl_->digest = digest;
+        dl_->size = wantSize_;
+        dl_->file.setFileName (packagePath (version) + ".part");
+        if (!dl_->file.open (QIODevice::ReadWrite))
+          {
+            downloadFailed (QCoreApplication::translate ("MainWindow", "cannot write %1").arg (QDir::toNativeSeparators (dl_->file.fileName ())));
+            return;
+          }
+        // revisione avversaria: un .part lasciato da uno scaricamento interrotto (rete, TX lunga con la connessione
+        // chiusa dal server, NBMODES chiuso) si riprende da dove era arrivato; lo SHA-256 finale resta la garanzia
+        qint64 have = dl_->file.size ();
+        if (have <= 0 || have > kMaxPackageBytes || (dl_->size > 0 && have >= dl_->size))
+          {
+            dl_->file.resize (0);
+            have = 0;
+          }
+        dl_->base = have;
+        if (have) LOG_INFO ("AGGIORNAMENTO: riprendo lo scaricamento della " << version.toStdString () << " da " << have / 1024 << " kB");
+      }
+    dl_->file.seek (dl_->base);
+    dl_->written = dl_->base;
+    dl_->started = false;
+    dl_->hops = hops;
     QUrl const u {url};
+    // revisione avversaria: solo https (http solo verso questo PC, per la prova); niente file:, data: e simili
+    if (u.scheme () != "https" && !(u.scheme () == "http" && QHostAddress {u.host ()}.isLoopback ()))
+      {
+        downloadFailed (QCoreApplication::translate ("MainWindow", "address not allowed"));
+        return;
+      }
     QNetworkRequest rq {u};
     rq.setAttribute (QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::ManualRedirectPolicy);
     rq.setRawHeader ("User-Agent", QString {"NBMODES-IC8TEM/%1"}.arg (current_).toUtf8 ());
-    rq.setTransferTimeout (kTransferTimeoutMs);
+    // niente setTransferTimeout: scatterebbe durante la pausa per la TX; il controllo dei 60 s senza dati e' in pump ()
     if (u.host () == "api.github.com") rq.setRawHeader ("Accept", "application/octet-stream");
+    if (dl_->base > 0) rq.setRawHeader ("Range", "bytes=" + QByteArray::number (dl_->base) + '-');
     auto * reply = net_->get (rq);
-    // voce 454: una risposta enorme non e' un pacchetto e su un PC a 32 bit esaurirebbe la memoria
-    connect (reply, &QNetworkReply::downloadProgress, this, [reply] (qint64 received, qint64) {
-        if (received > kMaxPackageBytes) reply->abort ();
-      });
-    connect (reply, &QNetworkReply::finished, this, [this, reply, version, digest, hops] {
-        int const http = reply->attribute (QNetworkRequest::HttpStatusCodeAttribute).toInt ();
-        if (http >= 300 && http < 400 && hops < 5)
-          {
-            auto const next = reply->url ().resolved (QUrl {QString::fromUtf8 (reply->rawHeader ("Location"))});
-            reply->deleteLater ();
-            download (next.toString (), version, digest, hops + 1);
-            return;
-          }
-        onPackage (reply, version, digest);
-      });
+    reply->setReadBufferSize (kReadBufferBytes);
+    dl_->reply = reply;
+    dl_->idle.start ();
+    connect (reply, &QNetworkReply::readyRead, this, [this] {onDownloadData ();});
+    connect (reply, &QNetworkReply::finished, this, [this, reply] {onDownloadFinished (reply);});
+    pumpTimer_->start ();
   }
 
-  void Updater::onPackage (QNetworkReply * reply, QString const& version, QString const& digest)
+  // prima di scrivere il corpo di una risposta 2xx: tipo, dimensione, ripresa accettata o no. Vuoto = va bene.
+  QString Updater::beginBody ()
   {
-    reply->deleteLater ();
-    if (reply->error () != QNetworkReply::NoError)
+    if (dl_->started) return {};
+    auto * reply = dl_->reply.data ();
+    int const status = reply->attribute (QNetworkRequest::HttpStatusCodeAttribute).toInt ();
+    // seconda revisione avversaria: qualsiasi altra risposta (403, 503, pagina d'errore) non tocca il .part
+    if (status != 200 && status != 206)
       {
-        busy_ = false;
-        LOG_WARN ("AGGIORNAMENTO: scaricamento della " << version.toStdString () << " non riuscito: " << reply->errorString ().toStdString ());
-        setStatus (QCoreApplication::translate ("MainWindow", "Download of %1 failed: %2").arg (version, reply->errorString ()));
+        dl_->keepPart = dl_->written > 0;
+        return QCoreApplication::translate ("MainWindow", "incomplete download");
+      }
+    dl_->started = true;
+    // revisione avversaria: un filtro web che risponde 200 con una sua pagina non e' un digest sbagliato
+    if (reply->header (QNetworkRequest::ContentTypeHeader).toString ().startsWith ("text/", Qt::CaseInsensitive))
+      {
+        dl_->keepPart = dl_->written > 0;   // il .part non e' stato toccato
+        return QCoreApplication::translate ("MainWindow", "a web page arrived instead of the package");
+      }
+    bool lenOk = false;
+    qint64 const len = reply->header (QNetworkRequest::ContentLengthHeader).toLongLong (&lenOk);
+    if (dl_->base > 0 && status == 206)
+      {
+        auto const range = reply->rawHeader ("Content-Range");   // "bytes 1234-5678/9999"
+        if (!range.startsWith ("bytes " + QByteArray::number (dl_->base) + '-'))
+          return QCoreApplication::translate ("MainWindow", "incomplete download");
+        dl_->resumed = true;
+      }
+    else if (dl_->base > 0)
+      {
+        // il server ha ignorato Range (200): si riparte da zero
+        if (!dl_->file.resize (0) || !dl_->file.seek (0))
+          return QCoreApplication::translate ("MainWindow", "cannot write %1").arg (QDir::toNativeSeparators (dl_->file.fileName ()));
+        dl_->base = dl_->written = 0;
+      }
+    if (lenOk && dl_->base + len > kMaxPackageBytes)
+      return QCoreApplication::translate ("MainWindow", "file too large");
+    if (dl_->size > 0 && lenOk && dl_->base + len != dl_->size)
+      return QCoreApplication::translate ("MainWindow", "size different from GitHub");
+    return {};
+  }
+
+  void Updater::onDownloadData ()
+  {
+    if (!dl_ || !dl_->reply || !dl_->failWhy.isEmpty ()) return;
+    auto * reply = dl_->reply.data ();
+    // seconda revisione avversaria: pump () passa di qui ogni secondo anche prima delle intestazioni; senza codice
+    // HTTP non si decide niente (prima si prendeva per un 200 e si azzerava il .part da riprendere)
+    auto const code = reply->attribute (QNetworkRequest::HttpStatusCodeAttribute);
+    if (!code.isValid ()) return;
+    int const http = code.toInt ();
+    if (http != 200 && http != 206)
+      {
+        // corpo di un reindirizzamento o di una pagina d'errore (403, 503...): non va nel file e non si interrompe,
+        // la risposta si chiude da sola e onDownloadFinished decide (prova del 17/12: abort () su una 503 faceva
+        // registrare a Qt l'errore due volte)
+        reply->readAll ();
         return;
       }
-    verifyAndStage (reply->readAll (), version, QString {}, digest, false);
+    if (g_iptt != 0) return;   // TX: si legge dopo
+    QString why = beginBody ();
+    while (why.isEmpty () && reply->bytesAvailable () > 0)
+      {
+        auto const block = reply->read (kChunkBytes);
+        if (dl_->written + block.size () > kMaxPackageBytes || (dl_->size > 0 && dl_->written + block.size () > dl_->size))
+          why = QCoreApplication::translate ("MainWindow", "file too large");
+        else if (dl_->file.write (block) != block.size ())
+          why = QCoreApplication::translate ("MainWindow", "cannot write %1").arg (QDir::toNativeSeparators (dl_->file.fileName ()));
+        else
+          {
+            dl_->written += block.size ();
+            dl_->idle.restart ();
+          }
+      }
+    if (!why.isEmpty ())
+      {
+        dl_->failWhy = why;
+        // prova del 17/12: abort () chiamato da qui (dentro readyRead, o mentre Qt sta gia' chiudendo una risposta
+        // 503) fa emettere a Qt l'errore due volte ("Internal problem") e poi std::bad_alloc: si interrompe al giro
+        // dopo del ciclo degli eventi, e solo se la risposta e' ancora aperta e senza errore (una 503 si chiude da sola;
+        // abort () fra il suo errore e finished rifarebbe l'errore). Se arriva prima finished, onDownloadFinished legge
+        // failWhy e cancella la risposta: col contesto reply, il giro dopo non parte piu'.
+        QTimer::singleShot (0, reply, [reply] {
+            if (reply->isRunning () && reply->error () == QNetworkReply::NoError) reply->abort ();
+          });
+      }
   }
 
-  void Updater::verifyAndStage (QByteArray const& data, QString const& version, QString const& url, QString const& digest, bool fromCache)
+  void Updater::onDownloadFinished (QNetworkReply * reply)
+  {
+    reply->deleteLater ();
+    if (!dl_ || dl_->reply != reply) return;
+    if (!dl_->failWhy.isEmpty ()) {downloadFailed (dl_->failWhy, dl_->keepPart); return;}
+    int const http = reply->attribute (QNetworkRequest::HttpStatusCodeAttribute).toInt ();
+    if (http >= 300 && http < 400)
+      {
+        if (dl_->hops >= 5)
+          {
+            downloadFailed (QCoreApplication::translate ("MainWindow", "too many redirects"));
+            return;
+          }
+        auto const next = reply->url ().resolved (QUrl {QString::fromUtf8 (reply->rawHeader ("Location"))});
+        download (next.toString (), dl_->version, dl_->digest, dl_->hops + 1);
+        return;
+      }
+    if (reply->error () != QNetworkReply::NoError)
+      {
+        // rete caduta o connessione chiusa (anche durante una pausa lunga per la TX): si riprende dal .part
+        downloadFailed (reply->errorString (), dl_->written > 0);   // quello che c'e' sul disco e' buono
+        return;
+      }
+    // l'ultimo pezzo (al massimo 512 kB) si scrive anche durante la TX; la verifica poi si mette in pausa da sola
+    dl_->failWhy = beginBody ();
+    while (dl_->failWhy.isEmpty () && reply->bytesAvailable () > 0)
+      {
+        auto const block = reply->read (kChunkBytes);
+        if (dl_->written + block.size () > kMaxPackageBytes || (dl_->size > 0 && dl_->written + block.size () > dl_->size))
+          dl_->failWhy = QCoreApplication::translate ("MainWindow", "file too large");
+        else if (dl_->file.write (block) != block.size ())
+          dl_->failWhy = QCoreApplication::translate ("MainWindow", "cannot write %1").arg (QDir::toNativeSeparators (dl_->file.fileName ()));
+        else
+          dl_->written += block.size ();
+      }
+    bool lenOk = false;
+    qint64 const len = reply->header (QNetworkRequest::ContentLengthHeader).toLongLong (&lenOk);
+    if (dl_->failWhy.isEmpty () && ((lenOk && len != dl_->written - dl_->base) || dl_->written == 0
+                                    || (dl_->size > 0 && dl_->written != dl_->size)))
+      {
+        dl_->failWhy = QCoreApplication::translate ("MainWindow", "incomplete download");
+        dl_->keepPart = dl_->size <= 0 || dl_->written < dl_->size;
+      }
+    if (dl_->failWhy.isEmpty () && !dl_->file.flush ())
+      dl_->failWhy = QCoreApplication::translate ("MainWindow", "cannot write %1").arg (QDir::toNativeSeparators (dl_->file.fileName ()));
+    if (!dl_->failWhy.isEmpty ()) {downloadFailed (dl_->failWhy, dl_->keepPart); return;}
+    dl_->file.close ();
+    QString const part = dl_->file.fileName (), pkg = packagePath (dl_->version);
+    QFile::remove (pkg);
+    if (!QFile::rename (part, pkg))
+      {
+        downloadFailed (QCoreApplication::translate ("MainWindow", "cannot write %1").arg (QDir::toNativeSeparators (pkg)));
+        return;
+      }
+    QString const version = dl_->version, url = dl_->url, digest = dl_->digest;
+    qint64 const kb = dl_->written / 1024;
+    bool const resumed = dl_->resumed;
+    dl_.reset ();
+    LOG_INFO ("AGGIORNAMENTO: " << version.toStdString () << " scaricata (" << kb << " kB" << (resumed ? ", ripresa" : "") << "), la verifico");
+    setStatus (QCoreApplication::translate ("MainWindow", "Checking %1…").arg (version));
+    // ripreso: uno SHA sbagliato puo' venire da una release ricaricata a meta' scaricamento, si rifa' da zero una volta
+    verifyAndStage (version, url, digest, resumed);
+  }
+
+  // voce 454 seguito: un errore di rete o di disco non scarta la release (si riprova fra un'ora o al prossimo avvio)
+  void Updater::downloadFailed (QString const& why, bool keepPart)
+  {
+    QString const version = dl_ ? dl_->version : QString {};
+    if (dl_)
+      {
+        if (dl_->reply) dl_->reply->disconnect (this);
+        if (keepPart) dl_->file.close (); else dl_->file.remove ();
+        dl_.reset ();
+      }
+    busy_ = false;
+    lock_.reset ();
+    if (timer_->isActive ()) timer_->start (kRetryAfterErrorMs);
+    LOG_WARN ("AGGIORNAMENTO: scaricamento della " << version.toStdString () << " non riuscito: " << why.toStdString ()
+              << (keepPart ? " (la parte scaricata resta, si riprende da li')" : ""));
+    setStatus (QCoreApplication::translate ("MainWindow", "Download of %1 failed: %2").arg (version, why));
+  }
+
+  // ogni secondo durante scaricamento e verifica: pausa durante la TX, ripresa dopo, 60 s senza dati = errore
+  void Updater::pump ()
+  {
+    bool const tx = g_iptt != 0;
+    pause_->store (tx);
+    if (dl_ && dl_->reply && dl_->failWhy.isEmpty ())
+      {
+        if (tx)
+          dl_->idle.restart ();   // la pausa per la TX non conta come rete ferma
+        else
+          {
+            onDownloadData ();
+            if (dl_ && dl_->reply && dl_->failWhy.isEmpty () && dl_->idle.elapsed () > kTransferTimeoutMs)
+              {
+                dl_->failWhy = QCoreApplication::translate ("MainWindow", "no data for 60 s");
+                dl_->keepPart = dl_->written > 0;
+                dl_->reply->abort ();
+              }
+          }
+      }
+    if (!dl_ && !working_) pumpTimer_->stop ();
+  }
+
+  // versione gia' scompattata agli avvii prima, con il segno che torna: pronta senza altro lavoro
+  bool Updater::stageIfReady (QString const& version, QString const& digest)
+  {
+    QFile mark {readyPath (version)};
+    if (!mark.open (QIODevice::ReadOnly)) return false;
+    auto const text = mark.read (512);
+    mark.close ();
+    QString const dir = stagingDir (version);
+    qint64 files = 0, bytes = 0;
+    if (QFileInfo::exists (QDir {dir}.filePath ("bin/nbmodes.exe"))) countFiles (dir, &files, &bytes);
+    if (!version::readyMatches (text, digest, files, bytes))
+      {
+        // segno vecchio (release ricaricata) o cartella toccata: si rifa' da capo, solo col lucchetto in mano
+        if (lock_)
+          {
+            mark.remove ();
+            removeTree (dir);
+          }
+        return false;
+      }
+    LOG_INFO ("AGGIORNAMENTO: la " << version.toStdString () << " e' gia' pronta in " << QDir::toNativeSeparators (dir).toStdString ()
+              << " (" << files << " file): niente da riscaricare ne' da riscompattare");
+    stage (version, digest, bytes);
+    return true;
+  }
+
+  void Updater::stage (QString const& version, QString const& digest, qint64 bytes)
+  {
+    busy_ = false;
+    settings_->remove ("NBM/Update/IoFailKey");
+    settings_->remove ("NBM/Update/IoFailCount");
+    stagedVersion_ = version;
+    stagedDir_ = stagingDir (version);
+    stagedDigest_ = digest;
+    confirmed_ = false;
+    refused_ = false;
+    LOG_INFO ("AGGIORNAMENTO: " << version.toStdString () << " pronta (" << bytes / 1024 << " kB scompattati, SHA-256 verificato) in "
+              << QDir::toNativeSeparators (stagedDir_).toStdString () << ": aspetto la conferma dell'operatore");
+    if (enabled ())
+      setStatus (QCoreApplication::translate ("MainWindow", "Version %1 downloaded and verified: waiting for your OK").arg (version));
+    else   // revisione avversaria: «Controlla ora» con gli aggiornamenti spenti; dopo il si' non installerebbe mai
+      setStatus (QCoreApplication::translate ("MainWindow", "Version %1 downloaded and verified: turn on automatic updates to install it").arg (version));
+    Q_EMIT updateReady (version);
+    askTimer_->start ();
+    maybeAsk ();
+  }
+
+  void Updater::verifyAndStage (QString const& version, QString const& url, QString const& digest, bool fromCache)
   {
     busy_ = true;
-    // revisione avversaria: una cartella per istanza (due NBMODES aperti si cancellavano a vicenda i file pronti)
-    QString const dir = QDir {stagingRoot ()}.filePath (version::safeName (version) + '-' + QString::number (QCoreApplication::applicationPid ()));
-    QString const pkg = packagePath (version);
-    QDir {}.mkpath (stagingRoot ());
+    working_ = true;
+    pumpTimer_->start ();
+    pause_->store (g_iptt != 0);
+    QString const dir = stagingDir (version), pkg = packagePath (version), ready = readyPath (version);
     auto * watcher = new QFutureWatcher<Staged> {this};
-    connect (watcher, &QFutureWatcher<Staged>::finished, this, [this, watcher, version, url, digest, dir, pkg, fromCache, size = data.size ()] {
+    connect (watcher, &QFutureWatcher<Staged>::finished, this, [this, watcher, version, url, digest, pkg, fromCache] {
         watcher->deleteLater ();
+        working_ = false;
+        if (cancel_->load ()) return;
         auto const r = watcher->result ();
         if (!r.shaOk)
           {
@@ -403,45 +869,67 @@ namespace nbm
                 download (url, version, digest);
                 return;
               }
-            reject (version, digest, QCoreApplication::translate ("MainWindow", "Package %1 discarded: checksum does not match").arg (version));
+            reject (version, digest, QCoreApplication::translate ("MainWindow", "Package %1 discarded: checksum does not match").arg (version), true);
             return;
           }
         if (!r.ok)
           {
-            QFile::remove (pkg);
-            reject (version, digest, QCoreApplication::translate ("MainWindow", "Package %1 not valid: %2").arg (version, r.error));
+            // voce 454 seguito (verifica 451 punto 14): disco pieno, file bloccato o memoria esaurita non scartano la
+            // release per sempre; un pacchetto con lo SHA giusto ma rovinato dentro si', e non si tiene
+            // seconda revisione avversaria: un pacchetto rovinato preso per memoria mancante si riproverebbe per sempre
+            // (SHA-256 e scompattazione ogni ora sui PC vecchi): dopo 3 errori di fila sullo stesso file si scarta
+            int fails = 0;
+            if (r.ioError)
+              {
+                auto const key = version::rejectedKey (version, digest);
+                fails = settings_->value ("NBM/Update/IoFailKey").toString () == key
+                          ? settings_->value ("NBM/Update/IoFailCount", 0).toInt () + 1 : 1;
+                settings_->setValue ("NBM/Update/IoFailKey", key);
+                settings_->setValue ("NBM/Update/IoFailCount", fails);
+              }
+            if (r.ioError && fails < 3)
+              reject (version, digest, QCoreApplication::translate ("MainWindow", "Version %1 not prepared: %2 (retrying later)").arg (version, r.error), false);
+            else
+              {
+                QFile::remove (pkg);
+                reject (version, digest, QCoreApplication::translate ("MainWindow", "Package %1 not valid: %2").arg (version, r.error), true);
+              }
             return;
           }
-        busy_ = false;
-        stagedVersion_ = version;
-        stagedDir_ = dir;
-        confirmed_ = false;
-        refused_ = false;
-        LOG_INFO ("AGGIORNAMENTO: " << version.toStdString () << " pronta (" << size / 1024 << " kB, SHA-256 verificato) in "
-                  << QDir::toNativeSeparators (dir).toStdString () << ": aspetto la conferma dell'operatore");
-        if (enabled ())
-          setStatus (QCoreApplication::translate ("MainWindow", "Version %1 downloaded and verified: waiting for your OK").arg (version));
-        else   // revisione avversaria: «Controlla ora» con gli aggiornamenti spenti; dopo il si' non installerebbe mai
-          setStatus (QCoreApplication::translate ("MainWindow", "Version %1 downloaded and verified: turn on automatic updates to install it").arg (version));
-        Q_EMIT updateReady (version);
-        askTimer_->start ();
-        maybeAsk ();
+        stage (version, digest, r.bytes);
       });
-    watcher->setFuture (QtConcurrent::run ([data, digest, pkg, dir, fromCache] {
-        return verifyAndUnpack (data, digest, pkg, dir, fromCache);
+    auto const pause = pause_, cancel = cancel_;
+    std::function<bool ()> const keepGoing = [pause, cancel] {
+        while (pause->load () && !cancel->load ()) QThread::msleep (200);
+        return !cancel->load ();
+      };
+    std::function<bool ()> const canceled = [cancel] {return cancel->load ();};
+    watcher->setFuture (QtConcurrent::run (workerPool (), [digest, pkg, dir, ready, keepGoing, canceled] {
+        return verifyAndUnpack (digest, pkg, dir, ready, keepGoing, canceled);
       }));
   }
 
-  void Updater::reject (QString const& version, QString const& digest, QString const& why)
+  void Updater::reject (QString const& version, QString const& digest, QString const& why, bool persist)
   {
     busy_ = false;
-    if (!rejected_.contains (version)) rejected_ << version;
-    auto keys = settings_->value ("NBM/Update/Rejected").toStringList ();
-    auto const key = version::rejectedKey (version, digest);
-    if (!keys.contains (key)) keys << key;
-    while (keys.size () > 10) keys.removeFirst ();
-    settings_->setValue ("NBM/Update/Rejected", keys);
-    LOG_WARN ("AGGIORNAMENTO: " << version.toStdString () << " scartata (non si riscarica finche' la release non cambia file): " << why.toStdString ());
+    lock_.reset ();
+    if (persist)
+      {
+        if (!rejected_.contains (version)) rejected_ << version;
+        auto keys = settings_->value ("NBM/Update/Rejected").toStringList ();
+        auto const key = version::rejectedKey (version, digest);
+        if (!keys.contains (key)) keys << key;
+        while (keys.size () > 10) keys.removeFirst ();
+        settings_->setValue ("NBM/Update/Rejected", keys);
+        LOG_WARN ("AGGIORNAMENTO: " << version.toStdString () << " scartata (non si riscarica finche' la release non cambia file): " << why.toStdString ());
+      }
+    else
+      {
+        // revisione avversaria: un errore passeggero non fa scegliere una versione piu' vecchia ne' cancellare il
+        // pacchetto tenuto; si riprova la stessa fra un'ora (il pacchetto verificato resta, niente riscaricamento)
+        if (timer_->isActive ()) timer_->start (kRetryAfterErrorMs);
+        LOG_WARN ("AGGIORNAMENTO: " << version.toStdString () << " non preparata (si riprova fra un'ora): " << why.toStdString ());
+      }
     setStatus (why);
   }
 
@@ -459,7 +947,8 @@ namespace nbm
     s.modalOpen = QApplication::activeModalWidget () != nullptr;
     s.askOpen = !askBox_.isNull ();
     s.updatesOn = enabled ();
-    if (!s.staged || s.confirmed || s.refused) askTimer_->stop ();
+    // verifica 451 R5-16: fermo anche con gli aggiornamenti spenti; setEnabled (true) lo riaccende
+    if (!s.staged || s.confirmed || s.refused || !s.updatesOn) askTimer_->stop ();
     if (!version::shouldAsk (s)) return;
 
     auto * dlg = new QDialog {qobject_cast<QWidget *> (parent ())};
@@ -506,19 +995,25 @@ namespace nbm
     LOG_INFO ("AGGIORNAMENTO: chiesto all'operatore se installare la " << v.toStdString ());
   }
 
-  bool Updater::unpack (QByteArray const& package, QString const& dir, QString * error)
+  bool Updater::unpack (QIODevice & package, QString const& dir, QString * error, bool * ioError,
+                        std::function<bool ()> const& keepGoing)
   {
     // formato: "NBMPKG1\n", poi per ogni file: uint32 lunghezza del percorso, percorso UTF-8,
     // uint32 lunghezza dei dati, dati nel formato di qCompress; un percorso lungo 0 chiude.
-    if (!package.startsWith (kMagic)) {*error = QCoreApplication::translate ("MainWindow", "header"); return false;}
-    QDataStream in {package};
+    // Voce 454 seguito (verifica 451 punto 5): si legge un file alla volta (in memoria solo quello compresso e quello
+    // scompattato), mai il pacchetto intero.
+    bool dummy = false;
+    bool & io = ioError ? *ioError : dummy;
+    io = false;
+    if (package.read (kMagic.size ()) != kMagic) {*error = QCoreApplication::translate ("MainWindow", "header"); return false;}
+    QDataStream in {&package};
     in.setByteOrder (QDataStream::BigEndian);
-    in.skipRawData (kMagic.size ());
     QDir root {dir};
-    if (!root.mkpath (".")) {*error = QCoreApplication::translate ("MainWindow", "folder %1").arg (dir); return false;}
+    if (!root.mkpath (".")) {io = true; *error = QCoreApplication::translate ("MainWindow", "folder %1").arg (dir); return false;}
     int files = 0;
     for (;;)
       {
+        if (keepGoing && !keepGoing ()) {io = true; *error = QCoreApplication::translate ("MainWindow", "interrupted"); return false;}
         quint32 pathLen = 0, dataLen = 0;
         in >> pathLen;
         if (in.status () != QDataStream::Ok) {*error = QCoreApplication::translate ("MainWindow", "truncated package"); return false;}
@@ -527,8 +1022,8 @@ namespace nbm
         QByteArray path (int (pathLen), '\0');
         if (in.readRawData (path.data (), path.size ()) != path.size ()) {*error = QCoreApplication::translate ("MainWindow", "truncated package"); return false;}
         in >> dataLen;
-        // voce 454: lunghezza oltre la fine del pacchetto = pacchetto rovinato (prima si allocava comunque)
-        if (in.status () != QDataStream::Ok || qint64 (dataLen) > package.size ())
+        // lunghezza oltre la fine del pacchetto = pacchetto rovinato (prima si allocava comunque)
+        if (in.status () != QDataStream::Ok || qint64 (dataLen) > package.size () - package.pos ())
           {*error = QCoreApplication::translate ("MainWindow", "truncated package"); return false;}
         QByteArray comp (int (dataLen), '\0');
         if (in.readRawData (comp.data (), comp.size ()) != comp.size ())
@@ -538,10 +1033,27 @@ namespace nbm
           {*error = QCoreApplication::translate ("MainWindow", "path not allowed: %1").arg (rel); return false;}
         auto const target = root.filePath (rel);
         QDir {}.mkpath (QFileInfo {target}.absolutePath ());
-        QFile f {target};
+        // i primi 4 byte di qCompress: lunghezza del file scompattato
+        quint32 const declared = comp.size () >= 4 ? (quint32 (uchar (comp[0])) << 24 | quint32 (uchar (comp[1])) << 16
+                                                     | quint32 (uchar (comp[2])) << 8 | quint32 (uchar (comp[3]))) : 0;
         auto const raw = qUncompress (comp);
-        if (raw.isNull () && dataLen > 4) {*error = QCoreApplication::translate ("MainWindow", "invalid data in %1").arg (rel); return false;}
-        if (!f.open (QIODevice::WriteOnly) || f.write (raw) != raw.size ()) {*error = QCoreApplication::translate ("MainWindow", "cannot write %1").arg (rel); return false;}
+        comp.clear ();
+        if (raw.isNull () && dataLen > 4)
+          {
+            // revisione avversaria: qUncompress non lancia bad_alloc, restituisce vuoto; con una lunghezza plausibile e'
+            // memoria che manca (PC a 32 bit acceso da ore), non un pacchetto rovinato: si riprova, non si scarta
+            if (declared > 0 && declared < 512u * 1024 * 1024)
+              {
+                io = true;
+                *error = QCoreApplication::translate ("MainWindow", "not enough memory for %1").arg (rel);
+              }
+            else
+              *error = QCoreApplication::translate ("MainWindow", "invalid data in %1").arg (rel);
+            return false;
+          }
+        QFile f {target};
+        if (!f.open (QIODevice::WriteOnly) || f.write (raw) != raw.size ())
+          {io = true; *error = QCoreApplication::translate ("MainWindow", "cannot write %1").arg (rel); return false;}
         ++files;
       }
     if (!files) {*error = QCoreApplication::translate ("MainWindow", "empty package"); return false;}
@@ -588,6 +1100,36 @@ namespace nbm
     return false;
 #else
     if (!ready ()) return false;
+    {
+      // prima di tutto (anche prima di aspettare le altre finestre)
+      // voce 454 seguito: la cartella pronta puo' essere rimasta in %TEMP% per giorni (pulizia di Windows, antivirus):
+      // se manca un file o cambia una dimensione non si installa a meta', si riscarica
+      QFile mark {readyPath (stagedVersion_)};
+      QByteArray text;
+      if (mark.open (QIODevice::ReadOnly)) text = mark.read (512);
+      mark.close ();
+      qint64 files = 0, bytes = 0;
+      countFiles (stagedDir_, &files, &bytes);
+      if (!version::readyMatches (text, stagedDigest_, files, bytes))
+        {
+          LOG_WARN ("AGGIORNAMENTO: i file pronti della " << stagedVersion_.toStdString () << " in "
+                    << QDir::toNativeSeparators (stagedDir_).toStdString () << " non sono piu' completi (" << files
+                    << " file): non installo, li riscarico");
+          setStatus (QCoreApplication::translate ("MainWindow", "The prepared files of version %1 are incomplete: downloading them again").arg (stagedVersion_));
+          if (lock_)
+            {
+              mark.remove ();
+              removeTree (stagedDir_);
+            }
+          stagedVersion_.clear ();
+          stagedDir_.clear ();
+          stagedDigest_.clear ();
+          confirmed_ = false;
+          askTimer_->stop ();
+          QTimer::singleShot (5000, this, [this] {checkNow (false);});
+          return false;
+        }
+    }
     QString inst;
     if (!installDirWritable (&inst))
       {
@@ -603,7 +1145,7 @@ namespace nbm
         return false;
       }
     auto const pid = QString::number (QCoreApplication::applicationPid ());
-    auto const nat = [] (QString const& p) {return QDir::toNativeSeparators (p);};
+    auto const nat =[] (QString const& p) {return QDir::toNativeSeparators (p);};
     // IC8TEM-Claude (16/12, voce 454, revisione avversaria): percorsi, versioni e argomenti non stanno piu' scritti nello
     // script ma in variabili d'ambiente. Lo script era scritto nella codifica ANSI e cmd lo legge in OEM: un percorso
     // con accenti (utente «Nicolò») diventava sbagliato; un «%» negli argomenti si espandeva. Il contenuto di una
@@ -628,7 +1170,11 @@ namespace nbm
     script += QString {"\"%S%\\tasklist.exe\" /FI \"PID eq %1\" 2>nul | \"%S%\\find.exe\" \" %1 \" >nul\r\n"}.arg (pid);
     script += "if errorlevel 1 goto copy\r\n";
     script += "set /a n+=1\r\n";
-    script += "if %n% GEQ 120 goto copy\r\n";
+    // IC8TEM-Claude (17/12, voce 454 seguito, verifica 451 R5-8): prima, dopo 120 giri (2-4 minuti) si copiava anche col
+    // processo vecchio ancora vivo (chiusura bloccata da CAT o Hamlib): robocopy saltava exe e DLL bloccati e sostituiva
+    // il resto (installazione mista), poi partiva una seconda istanza sulla stessa radio. Ora si rinuncia: niente copia,
+    // niente avvio, una riga nel registro; al prossimo avvio NBMODES lo dice e riprova (al massimo due volte).
+    script += "if %n% GEQ 120 goto giveup\r\n";
     script += "\"%S%\\ping.exe\" -n 2 127.0.0.1 >nul\r\n";
     script += "goto wait\r\n";
     script += ":copy\r\n";
@@ -636,6 +1182,9 @@ namespace nbm
     script += "\"%S%\\robocopy.exe\" \"%NBM_UPD_SRC%\" \"%NBM_UPD_DST%\" /E /XJ /R:15 /W:1 /NP /NJH /NJS >> \"%NBM_UPD_LOG%\"\r\n";
     script += "echo robocopy %errorlevel%>> \"%NBM_UPD_LOG%\"\r\n";
     script += "start \"\" \"%NBM_UPD_EXE%\"%NBM_UPD_ARGS%\r\n";
+    script += "goto :eof\r\n";
+    script += ":giveup\r\n";
+    script += QString {"echo %date% %time% NBMODES (PID %1) ancora aperto dopo 4 minuti: aggiornamento non fatto, niente copiato>> \"%NBM_UPD_LOG%\"\r\n"}.arg (pid);
     QString const path = QDir {stagingRoot ()}.filePath ("apply.cmd");
     QSaveFile f {path};
     if (!f.open (QIODevice::WriteOnly) || f.write (script.toLatin1 ()) < 0 || !f.commit ())
@@ -654,9 +1203,12 @@ namespace nbm
         setStatus (QCoreApplication::translate ("MainWindow", "Cannot start the update script"));
         return false;
       }
+    // seconda revisione avversaria: i tentativi si contano per versione (prima un fallimento della 1.11 pesava sulla 1.12)
+    int const before = settings_->value ("NBM/Update/Pending").toString () == stagedVersion_
+                           ? settings_->value ("NBM/Update/PendingTries", 0).toInt () : 0;
     settings_->setValue ("NBM/Update/Pending", stagedVersion_);
     settings_->setValue ("NBM/Update/PendingFrom", current_);
-    settings_->setValue ("NBM/Update/PendingTries", settings_->value ("NBM/Update/PendingTries", 0).toInt () + 1);
+    settings_->setValue ("NBM/Update/PendingTries", before + 1);
     settings_->sync ();
     LOG_INFO ("AGGIORNAMENTO: riavvio per passare dalla " << current_.toStdString () << " alla " << stagedVersion_.toStdString ()
               << " (cartella " << nat (inst).toStdString () << ", argomenti" << args.toStdString () << ")");
@@ -680,7 +1232,7 @@ namespace nbm
         settings_->remove ("NBM/Update/Pending");
         settings_->remove ("NBM/Update/PendingFrom");
         settings_->remove ("NBM/Update/PendingTries");
-        QDir {stagingRoot ()}.removeRecursively ();
+        removeTree (stagingRoot ());   // il lucchetto di un'altra istanza viva resta (aperto, non si cancella)
         return;
       }
     int const tries = settings_->value ("NBM/Update/PendingTries", 0).toInt ();

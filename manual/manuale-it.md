@@ -3910,6 +3910,9 @@ una fonte sola.
   mostra finestre e riprova dopo **un'ora**.
 - Guarda solo le **versioni ufficiali** pubblicate su GitHub, mai le versioni di prova.
 - La versione nuova si scarica da sola e si controlla con la sua impronta **SHA-256**: se non torna, il file si scarta.
+  Durante la trasmissione lo scaricamento e il controllo si fermano e riprendono a TX finita. Il pacchetto si scompatta
+  **una volta sola** nella cartella dei file temporanei (`%TEMP%\NBMODES-IC8TEM-update`, circa 250 MB); le copie vecchie si
+  cancellano da sole. Se la rete o il disco danno un errore, NBMODES riprova più tardi.
 - Poi NBMODES chiede **«Installo ora?»**. La domanda non compare mai durante la trasmissione.
   - **Installa ora**: l'aggiornamento parte appena la stazione è ferma (niente TX, **Abilita TX** e Accorda spenti,
     nessuna finestra di dialogo aperta) per almeno **2 minuti** di fila. Poi NBMODES si riavvia con la stessa radio e

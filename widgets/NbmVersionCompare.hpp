@@ -208,6 +208,57 @@ namespace nbm
       return version + QLatin1Char {' '} + digest;
     }
 
+    // IC8TEM-Claude (17/12, voce 454 seguito, verifica 451 punto 1: «Una sola copia, pulizia delle vecchie, niente
+    // lavoro ripetuto all'avvio»): dopo la scompattazione si scrive accanto alla cartella <versione> un segno
+    // <versione>.ready con il digest della release, il numero dei file e i byte. Agli avvii dopo, se il segno torna con
+    // il digest di GitHub e con quello che c'e' nella cartella, la versione e' pronta senza rileggere ne' riscompattare
+    // niente. Un file mancante (pulizia di %TEMP%, antivirus) cambia il conto: si riscarica invece di installare a meta'.
+    inline QByteArray readyMarker (QString const& digest, qint64 files, qint64 bytes)
+    {
+      return digest.toLatin1 () + '\n' + QByteArray::number (files) + '\n' + QByteArray::number (bytes) + '\n';
+    }
+
+    inline bool readyMatches (QByteArray const& marker, QString const& digest, qint64 files, qint64 bytes)
+    {
+      if (digest.isEmpty () || files <= 0) return false;
+      return marker == readyMarker (digest, files, bytes);
+    }
+
+    // IC8TEM-Claude (17/12, voce 454 seguito): nella cartella temporanea dell'aggiornatore restano solo il lucchetto,
+    // il registro dell'ultimo script e i file della versione scelta (cartella, segno, pacchetto verificato e non
+    // ancora scompattato, scaricamento interrotto da riprendere). Tutto il resto si cancella: cartelle <versione>-<PID>
+    // della prima 454, pacchetti e cartelle di versioni superate.
+    // Senza una versione scelta (keepSafe vuoto: elenco di GitHub senza niente di nuovo) si tengono le versioni piu'
+    // recenti di current (revisione avversaria: una release in modifica per qualche minuto non deve far buttare i
+    // 250 MB gia' pronti) e si cancella il resto.
+    inline QLatin1String stagingLockName () {return QLatin1String {"update.lock"};}
+
+    // versione da un nome della cartella temporanea ("1.11.0", "1.11.0.ready", "1.11.0.nbmpkg2.part", "1.11.0-4321");
+    // vuota se il nome non viene dall'aggiornatore
+    inline QString stagingVersionOf (QString name)
+    {
+      for (auto const& suf : {QStringLiteral (".nbmpkg2.part"), QStringLiteral (".nbmpkg2"), QStringLiteral (".ready")})
+        if (name.endsWith (suf, Qt::CaseInsensitive)) {name.chop (suf.size ()); break;}
+      static QRegularExpression const pid {"-[0-9]+$"};
+      name.remove (pid);
+      static QRegularExpression const ver {"^[0-9]+\\.[0-9]+[0-9A-Za-z._-]*$"};
+      return ver.match (name).hasMatch () ? name : QString {};
+    }
+
+    inline bool keepInStaging (QString const& name, QString const& keepSafe, QString const& current = {})
+    {
+      auto const is = [&name] (QString const& n) {return name.compare (n, Qt::CaseInsensitive) == 0;};
+      if (is (stagingLockName ()) || is (QStringLiteral ("apply.log"))) return true;
+      if (keepSafe.isEmpty ())
+        {
+          if (current.isEmpty () || name.contains (QRegularExpression {"-[0-9]+$"})) return false;
+          auto const v = stagingVersionOf (name);
+          return !v.isEmpty () && compare (v, current) > 0;
+        }
+      return is (keepSafe) || is (keepSafe + QLatin1String {".ready"}) || is (keepSafe + packageSuffix ())
+          || is (keepSafe + packageSuffix () + QLatin1String {".part"});
+    }
+
     // IC8TEM-Claude (16/12, voce 454): argomento per la riga di comando di Windows dentro virgolette: le virgolette si
     // tolgono (come prima) e le barre rovesciate finali si raddoppiano, altrimenti «\"» chiuderebbe male l'argomento
     // (revisione avversaria del 16/12: «--log-dir=C:\x\» rovinava il riavvio).
@@ -226,6 +277,7 @@ namespace nbm
       QString version;     // vuoto = niente di nuovo
       QString url;
       QString digest;
+      qint64 size {0};     // voce 454 seguito: dimensione dell'allegato secondo GitHub (0 = non nota)
       int drafts {0};
     };
 
@@ -252,6 +304,7 @@ namespace nbm
               best.version = version;
               best.url = asset["url"].toString ();
               best.digest = asset["digest"].toString ();
+              best.size = asset["size"].toVariant ().toLongLong ();
               break;   // il primo pacchetto giusto; prima vinceva l'ultimo .nbmpkg qualsiasi
             }
         }
