@@ -419,6 +419,68 @@ private slots:
     QVERIFY(!hasEffect(plan, Effect::Kind::RequestLogQso));
   }
 
+  // IC8TEM-Claude (17/12, voce 482, IK0NHT): «Permetti la TX sulla stessa frequenza del DX». Il DX (W1AW, 815 Hz)
+  // risponde a K9XYZ mentre lo chiamo sulla sua frequenza: con la scelta accesa la TX prosegue (niente stop, il piano lo
+  // segna), spenta come WSJT-X; Fox/Hound e contest tengono lo stop; lontano dal DX non cambia nulla.
+  void sameFrequencyStopFollowsOption_data()
+  {
+    QTest::addColumn<QString>("mode");
+    QTest::addColumn<bool>("allow");
+    QTest::addColumn<int>("specOp");
+    QTest::addColumn<int>("txFrequency");
+    QTest::addColumn<bool>("stops");
+    QTest::addColumn<bool>("kept");
+    int const none = int(SpecialOperatingActivity::NONE);
+    QTest::newRow("ft8-allowed") << QString {"FT8"} << true << none << 815 << false << true;
+    QTest::newRow("ft8-allowed-30hz") << QString {"FT8"} << true << none << 845 << false << true;
+    QTest::newRow("ft4-allowed") << QString {"FT4"} << true << none << 815 << false << true;
+    QTest::newRow("ft8-off-like-wsjtx") << QString {"FT8"} << false << none << 815 << true << false;
+    QTest::newRow("ft8-contest") << QString {"FT8"} << true << int(SpecialOperatingActivity::NA_VHF) << 815 << true << false;
+    QTest::newRow("ft8-fox") << QString {"FT8"} << true << int(SpecialOperatingActivity::FOX) << 815 << true << false;
+    QTest::newRow("ft8-far-away") << QString {"FT8"} << true << none << 1500 << false << false;
+    QTest::newRow("q65-same-freq-keeps-stop") << QString {"Q65"} << true << none << 815 << true << false;
+    QTest::newRow("jt65-same-freq-keeps-stop") << QString {"JT65"} << true << none << 815 << true << false;
+  }
+
+  void sameFrequencyStopFollowsOption()
+  {
+    QFETCH(QString, mode);
+    QFETCH(bool, allow);
+    QFETCH(int, specOp);
+    QFETCH(int, txFrequency);
+    QFETCH(bool, stops);
+    QFETCH(bool, kept);
+    auto snapshot = baseSnapshot();
+    snapshot.mode = mode;
+    snapshot.specOp = static_cast<SpecialOperatingActivity>(specOp);
+    snapshot.qsoProgress = QsoProgress::Replying;
+    snapshot.txFrequency = txFrequency;
+    snapshot.allowTxOnDxFrequency = allow;
+    auto const message = decode("K9XYZ W1AW -10", mode == "FT4" ? "+" : (mode == "FT8" ? "~" : ":"), "0605", 815);
+    QVERIFY(message.isStandardMessage());
+    auto const plan = DecodedMessageReaction::planAutoSequence(
+      message, snapshot, DecodedMessageReaction::AutoSequencePhase::StandardDecode, 25, 50);
+    QCOMPARE(hasEffect(plan, Effect::Kind::ClickStopTx), stops);
+    QCOMPARE(hasEffect(plan, Effect::Kind::LogStopped), stops);
+    QCOMPARE(plan.txOnDxFrequencyKept, kept);
+    QVERIFY(!hasEffect(plan, Effect::Kind::ProcessSyntheticMessageNow));
+  }
+
+  void sameFrequencyOptionKeepsUnrestrictedStop()
+  {
+    // tolleranza infinita (fase tardiva, regola che non guarda la frequenza): resta anche con la scelta accesa
+    auto snapshot = baseSnapshot();
+    snapshot.mode = "Q65";
+    snapshot.qsoProgress = QsoProgress::Replying;
+    snapshot.allowTxOnDxFrequency = true;
+    auto const message = decode("K9XYZ W1AW -10", ":", "0605", 1500);
+    auto const plan = DecodedMessageReaction::planAutoSequence(
+      message, snapshot, DecodedMessageReaction::AutoSequencePhase::StandardDecode, 25,
+      std::numeric_limits<unsigned>::max());
+    QVERIFY(hasEffect(plan, Effect::Kind::ClickStopTx));
+    QVERIFY(!plan.txOnDxFrequencyKept);
+  }
+
   void msk144StopTolerance_data()
   {
     QTest::addColumn<unsigned>("stopTolerance");

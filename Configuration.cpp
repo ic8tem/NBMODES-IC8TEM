@@ -1203,6 +1203,7 @@ private:
   QCheckBox * nbm_fsk441_n_ {nullptr};   // IC8TEM-Claude (11/12, voce 210): secondo decoder FSK441 «N» (NBM/Fsk441MotoreN)
   QSpinBox * nbm_ms_giveup_ {nullptr};   // IC8TEM-Claude (6/12, voce 9b): QSO random MS, minuti senza ping poi CQ (NBM/MsGiveUpMin)
   QSpinBox * nbm_dx_not_decoded_ {nullptr};        // IC8TEM-Claude (11/12, voce 250): NBM/DxNotDecodedPeriods
+  QCheckBox * nbm_tx_on_dx_freq_ {nullptr};        // IC8TEM-Claude (17/12, voce 482, IK0NHT): NBM/AllowTxOnDxFreq
   QCheckBox * nbm_dx_not_decoded_wait_ {nullptr};  // IC8TEM-Claude (11/12, IK0NHT): poi attendi il DX (NBM/DxNotDecodedWait)
   QCheckBox * nbm_hold_dx_busy_ {nullptr};         // voce 251: NBM/HoldWhenDxBusy
   QCheckBox * nbm_strict_directed_cq_ {nullptr};   // voce 251: NBM/StrictDirectedCq
@@ -4477,6 +4478,16 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
       waitRow->addWidget (nbm_dx_not_decoded_wait_);
       waitRow->addStretch (1);
       grid->addLayout (waitRow, grid->rowCount (), 1, 1, 3);
+      // IC8TEM-Claude (17/12, voce 482, IK0NHT Pierluigi via IC8TEM: «nbmodes si rifiuta di chiamare sulla stessa
+      // frequenza della stazione che si chiama ... Si potrebbe rimuovere?»): la regola di WSJT-X (e di JTDX) che ferma la
+      // TX quando il DX risponde a un altro sulla mia frequenza diventa una scelta, accesa di serie (nbm::txondx)
+      auto * dxFreqRow = new QHBoxLayout;
+      nbm_tx_on_dx_freq_ = new QCheckBox {tr ("Allow TX on the same frequency as the DX")};
+      nbm_tx_on_dx_freq_->setObjectName (QStringLiteral ("nbm_tx_on_dx_freq_check_box"));
+      nbm_tx_on_dx_freq_->setToolTip (tr ("FT8/FT4: when you call the DX on his own frequency and he answers another station, Tx is not stopped (default). Not ticked: Tx stops, as in WSJT-X and JTDX, so as not to cover that QSO. Fox/Hound, contests, Hunt and Multi Answer keep the stop."));
+      dxFreqRow->addWidget (nbm_tx_on_dx_freq_);
+      dxFreqRow->addStretch (1);
+      grid->addLayout (dxFreqRow, grid->rowCount (), 1, 1, 3);
       auto const followWait = [this] (int v) {nbm_dx_not_decoded_wait_->setEnabled (v > 0);};
       connect (nbm_dx_not_decoded_, QOverload<int>::of (&QSpinBox::valueChanged), nbm_dx_not_decoded_wait_, followWait);
     }
@@ -5048,6 +5059,7 @@ void Configuration::impl::initialize_models ()
   // IC8TEM-Claude (11/12, revisione 1.9.0): spenta di serie per la prima release ufficiale (con un DX a slot multipli la
   // TX restava in pausa); chi la vuole la accende qui
   if (nbm_hold_dx_busy_) nbm_hold_dx_busy_->setChecked (settings_->value ("NBM/HoldWhenDxBusy", false).toBool ());
+  if (nbm_tx_on_dx_freq_) nbm_tx_on_dx_freq_->setChecked (settings_->value ("NBM/AllowTxOnDxFreq", true).toBool ());   // voce 482
   if (nbm_strict_directed_cq_) nbm_strict_directed_cq_->setChecked (settings_->value ("NBM/StrictDirectedCq", true).toBool ());
   if (nbm_screen_size_) nbm_screen_size_->setCurrentIndex (qBound (0, settings_->value ("NBM/ScreenSize", 0).toInt (), 2));
   if (nbm_exp_q65_) nbm_exp_q65_->setChecked (settings_->value (nbm::expmodes::settingsKey ("Q65"), false).toBool ());     // voce 270
@@ -7239,6 +7251,7 @@ void Configuration::impl::accept ()
   if (nbm_dx_not_decoded_) settings_->setValue ("NBM/DxNotDecodedPeriods", nbm_dx_not_decoded_->value ());
   if (nbm_dx_not_decoded_wait_) settings_->setValue ("NBM/DxNotDecodedWait", nbm_dx_not_decoded_wait_->isChecked ());
   if (nbm_hold_dx_busy_) settings_->setValue ("NBM/HoldWhenDxBusy", nbm_hold_dx_busy_->isChecked ());
+  if (nbm_tx_on_dx_freq_) settings_->setValue ("NBM/AllowTxOnDxFreq", nbm_tx_on_dx_freq_->isChecked ());   // voce 482
   if (nbm_strict_directed_cq_) settings_->setValue ("NBM/StrictDirectedCq", nbm_strict_directed_cq_->isChecked ());
   if (nbm_screen_size_) settings_->setValue ("NBM/ScreenSize", nbm_screen_size_->currentIndex ());
   if (nbm_exp_q65_) settings_->setValue (nbm::expmodes::settingsKey ("Q65"), nbm_exp_q65_->isChecked ());     // voce 270

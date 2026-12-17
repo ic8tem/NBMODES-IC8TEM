@@ -9935,11 +9935,18 @@ void MainWindow::auto_sequence(DecodedText const& message, unsigned start_tolera
   bool const forMe = words.size () > 1 && Radio::base_callsign (words.value (1)) == Radio::base_callsign (m_config.my_callsign ());
   QString const hisBefore = m_hisCall;
   int const ntxBefore = m_ntx;
-  applyQsoReactionPlan(
-    DecodedMessageReaction::planAutoSequence(
+  auto const plan = DecodedMessageReaction::planAutoSequence(
       message, snapshot, DecodedMessageReaction::AutoSequencePhase::StandardDecode,
-      start_tolerance, stop_tolerance),
-    message);
+      start_tolerance, stop_tolerance);
+  // IC8TEM-Claude (17/12, voce 482): la regola di WSJT-X avrebbe fermato la TX (il DX risponde a un altro entro
+  // 50 Hz dalla mia TX); con «Permetti la TX sulla stessa frequenza del DX» la chiamata prosegue: lo si scrive
+  if (plan.txOnDxFrequencyKept)
+    LOG_INFO ("TX: il DX risponde a un altro vicino alla mia frequenza TX (" << ui->TxFreqSpinBox->value ()
+              << " Hz), la TX prosegue (voce 482, Permetti la TX sulla stessa frequenza del DX): \""
+              << message.string ().left (message.string ().indexOf (QChar::Nbsp) < 0 ? message.string ().size ()
+                                                                                       : message.string ().indexOf (QChar::Nbsp)).trimmed ().toStdString ()
+              << "\"");
+  applyQsoReactionPlan(plan, message);
   if (forMe)
     {
       QString deCall, deGrid;
@@ -12380,6 +12387,10 @@ DecodedMessageReaction::QsoReactionSnapshot MainWindow::qsoReactionSnapshot(
     RigFrequencyChangePolicy::ChangeKind::NominalQsy).allowed;
   snapshot.enableVhfFeatures = m_config.enable_VHF_features();
   snapshot.holdTxFrequency = ui->cbHoldTxFreq->isChecked();
+  // IC8TEM-Claude (17/12, voce 482, IK0NHT: «si potrebbe rimuovere?»): «Permetti la TX sulla stessa frequenza del DX»,
+  // accesa di serie; con Caccia W&P+ o Multi Answer resta la regola di WSJT-X (li' serve a lasciare il DX occupato)
+  snapshot.allowTxOnDxFrequency = nbm::txondx::optionActive (m_settings->value ("NBM/AllowTxOnDxFreq", true).toBool (),
+                                                             m_nbmHuntOn, m_nbmMaOn);
   snapshot.rxFrequencyEnabled = ui->RxFreqSpinBox->isEnabled();
   // IC8TEM-Claude (5/12, Tx1 dal clic destro): scelta dal menu del tasto destro = primo messaggio imposto,
   // solo per la scelta manuale in corso (le scelte automatiche, sintetiche e UDP restano come prima)
