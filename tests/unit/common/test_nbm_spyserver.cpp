@@ -233,6 +233,27 @@ private slots:
     QCOMPARE (spyserver::pickDecimation (device (0, 9), 48000), -1);
   }
 
+  // voce 460 (verifica 451 R1-1, R1-2): limiti del campionamento del server e buffer di lettura di ~250 ms
+  void rateLimitsAndReadBuffer ()
+  {
+    QVERIFY (spyserver::rateAcceptable (2000));
+    QVERIFY (spyserver::rateAcceptable (48000));
+    QVERIFY (spyserver::rateAcceptable (20e6));
+    QVERIFY (!spyserver::rateAcceptable (1000));
+    QVERIFY (!spyserver::rateAcceptable (20e6 + 10));
+    QVERIFY (!spyserver::rateAcceptable (4e9));
+    QVERIFY (!spyserver::rateAcceptable (0));
+    QVERIFY (!spyserver::rateAcceptable (std::nan ("")));
+    // server rotto: 4 GS/s senza stadi -> lo stadio 0 resta fuori dai limiti
+    QVERIFY (!spyserver::rateAcceptable (spyserver::rateFor (device (4000000000u, 0),
+                                                              spyserver::pickDecimation (device (4000000000u, 0), 48000))));
+    QCOMPARE (spyserver::readBufferBytes (48000, spyserver::FormatInt16), qint64 (65536));      // minimo
+    QCOMPARE (spyserver::readBufferBytes (2400000, spyserver::FormatInt16), qint64 (2400000));  // 250 ms
+    QCOMPARE (spyserver::readBufferBytes (2400000, spyserver::FormatFloat), qint64 (4800000));
+    QCOMPARE (spyserver::readBufferBytes (2400000, spyserver::FormatUint8), qint64 (1200000));
+    QCOMPARE (spyserver::readBufferBytes (20e6, spyserver::FormatFloat), qint64 (8 << 20));     // massimo
+  }
+
   void clamp ()
   {
     spyserver::ClientSync s;
@@ -286,6 +307,12 @@ private slots:
     QByteArray fl (reinterpret_cast<char const *> (f), 8);
     QCOMPARE (spyserver::toIq (spyserver::MsgFloatIq, fl, out), 1);
     QCOMPARE (out[0], std::complex<float> (0.25f, -0.5f));
+    // voce 460 (verifica 451 R1-3): NaN e Inf dal server diventano 0
+    float const bad[] {std::nanf (""), INFINITY, -INFINITY, 0.5f};
+    QByteArray fb (reinterpret_cast<char const *> (bad), 16);
+    QCOMPARE (spyserver::toIq (spyserver::MsgFloatIq, fb, out), 2);
+    QCOMPARE (out[0], std::complex<float> (0.f, 0.f));
+    QCOMPARE (out[1], std::complex<float> (0.f, 0.5f));
     QCOMPARE (spyserver::toIq (300, fl, out), 0);                  // FFT: ignorato
   }
 

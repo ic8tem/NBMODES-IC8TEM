@@ -22,6 +22,7 @@ module decoder_callbacks
   character(len=37) :: nbm_period_msgs(NBM_PERIOD_MAX)
   real :: nbm_period_freqs(NBM_PERIOD_MAX)
   real :: nbm_period_dts(NBM_PERIOD_MAX)=0.   ! IC8TEM-Claude (15/12): dt, per la tabella a7 di b8 in aggiunta
+  integer :: nbm_period_ap(NBM_PERIOD_MAX)=0  ! IC8TEM-Claude (17/12, voce 460): tipo AP della riga (7 = a7 di b8)
 
   type :: decoder_callback_context
      ! Callback state is stored on each decoder instead of captured by a nested procedure.
@@ -104,11 +105,12 @@ module decoder_callbacks
 
 contains
 
-  subroutine nbm_period_note(nutc,msg,freq,dt)
+  subroutine nbm_period_note(nutc,msg,freq,dt,ap)
     integer, intent(in) :: nutc
     character(len=37), intent(in) :: msg
     real, intent(in) :: freq
     real, intent(in), optional :: dt
+    integer, intent(in), optional :: ap
     call nbm_src_note_total(nutc)   ! IC8TEM-Claude (6/12): ogni riga FT8 emessa conta nel totale del benchmark
     if(nutc.ne.nbm_period_utc) then
        nbm_period_utc=nutc
@@ -120,6 +122,8 @@ contains
     nbm_period_freqs(nbm_period_n)=freq
     nbm_period_dts(nbm_period_n)=0.
     if(present(dt)) nbm_period_dts(nbm_period_n)=dt
+    nbm_period_ap(nbm_period_n)=0
+    if(present(ap)) nbm_period_ap(nbm_period_n)=ap
   end subroutine nbm_period_note
 
   subroutine jt4_decoded(this,snr,dt,freq,have_sync,sync,is_deep,    &
@@ -663,7 +667,7 @@ contains
     decoded0=decoded
     fdiff=freq-context_nfqso
     if(abs(fdiff).lt.3.0) ltry_a8=.false.
-    call nbm_period_note(context_nutc,decoded,freq,dt)
+    call nbm_period_note(context_nutc,decoded,freq,dt,nap)
 
     annot='  '
     if(nap.eq.10) then

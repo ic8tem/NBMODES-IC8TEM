@@ -7,6 +7,7 @@
 #define NBM_CLUSTER_HPP
 
 #include <QDateTime>
+#include <QElapsedTimer>
 #include <QObject>
 #include <QString>
 #include <QStringList>
@@ -73,6 +74,8 @@ namespace nbm
     // mostrata (la password e' gia' sostituita da «hidden»); queued = il comando aspetta il collegamento
     Q_SIGNAL void fragment (QString const& text);
     Q_SIGNAL void sent (QString const& shown, bool queued);
+    // voce 460: la password salvata e' partita da sola (la finestra Telnet torna al testo normale)
+    Q_SIGNAL void savedPasswordSent ();
 
   private:
     void onReadyRead ();
@@ -96,6 +99,9 @@ namespace nbm
     bool secretNext_ {false};   // voce 409: il server ha chiesto una password, la prossima riga e' segreta
     int promptShown_ {0};       // voce 409: byte dell'invito gia' mostrati con fragment (non si ripetono)
     bool passwordSent_ {false}; // voce 409: password salvata gia' mandata su questo collegamento
+    QElapsedTimer loginTimer_;  // voce 460: dal nominativo (la password salvata risponde solo entro 60 s)
+    bool savedPasswordPossible () const;
+    void sendSavedPassword ();
   };
 }
 

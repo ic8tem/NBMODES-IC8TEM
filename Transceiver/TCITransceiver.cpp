@@ -569,7 +569,9 @@ int TCITransceiver::do_start ()
       }
       if (!_power_) {
         tci_Ready = false;
-        throw error {rig_power_ ? tr ("TCI SDR could not be switched on")
+        // IC8TEM-Claude (17/12, voce 460, verifica 451 R1-6): rig_power_ e' gia' stato azzerato sopra, quindi il
+        // testo diceva sempre «non acceso» anche dopo un tentativo di accensione: conta power_now
+        throw error {power_now ? tr ("TCI SDR could not be switched on")
                                : tr ("TCI SDR is not switched on")};
       }
     }

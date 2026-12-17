@@ -108,6 +108,14 @@ namespace nbm
     // il piu' alto possibile se wanted lo supera. -1 se il server non ne offre nessuno
     int pickDecimation (DeviceInfo const& info, double wanted);
     double rateFor (DeviceInfo const& info, int stage);
+    // IC8TEM-Claude (17/12, voce 460, verifica 451 R1-2): il campionamento scelto dal server deve stare negli stessi
+    // limiti di rate= (2 kS/s - 20 MS/s). Un server rotto od ostile che dichiara 4 GS/s farebbe costruire canali da
+    // ~27 MB l'uno (fino a ~400 MB con i canali larghi) nel thread audio
+    bool rateAcceptable (double fs);
+    // IC8TEM-Claude (17/12, voce 460, verifica 451 R1-1): buffer di lettura di Qt di circa 250 ms di dati nel
+    // formato del flusso (minimo 64 KB, massimo 8 MB). Con 1 s una raffica dopo un intoppo bloccava il thread
+    // audio, che e' anche quello della TX, per 100-250 ms a 2,4 MS/s sul PC vecchio
+    qint64 readBufferBytes (double fs, quint32 format);
     // centro del flusso I/Q dentro i limiti del server (0 = limite assente): senza comando quelli di CLIENT_SYNC
     // (la finestra del ricevitore fermo), col comando quelli dell'apparecchio (DEVICE_INFO), cosi' il cambio di banda
     // non si ferma al bordo della finestra attuale
