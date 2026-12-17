@@ -141,7 +141,10 @@ WideGraph::WideGraph(QSettings * settings, QWidget *parent) :
     m_freq=m_settings->value("Freq",true).toBool();
     ui->cbFreq->setChecked(m_freq);
     ui->widePlot->showFreq(m_freq);
-    int n = m_settings->value("BinsPerPixel",5).toInt();
+    // IC8TEM-Claude (17/12, voce 463, IC8TEM: «lo voglio che si restringa anche a 3000 Hz»): di serie la casella
+    // diceva 5 Bins/Pixel e la cascata ne usava 4 (piu' sotto): con la casella sbagliata il conto dei pixel per
+    // 3000 Hz non tornava. Ora 4 in tutti e due
+    int n = m_settings->value("BinsPerPixel",4).toInt();
     m_bFlatten=false;   // NBMODES-IC8TEM (richiesta IC8TEM 29/11): mai lo spettro appiattito
     m_bScale=m_settings->value("Scale",false).toBool();   // voce 426: spenta di serie
     m_bRef=m_settings->value("UseRef",false).toBool();

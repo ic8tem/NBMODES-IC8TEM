@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+// Provenienza (voce 467): ZAP dall'idea dello ZAP del vecchio WSJT (K1JT e WSJT Development Group); NB2 dall'idea del NB2 di WDSP
+// (Warren Pratt, NR0V). Codice scritto per NBMODES, vedi nbm_mscleaner.hpp e docs/PROVENIENZA.md.
 #include "nbm_mscleaner.hpp"
 
 #include <algorithm>

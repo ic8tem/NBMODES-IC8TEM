@@ -650,6 +650,7 @@ end function extra_known
     deallocate(ddr)
   end subroutine decode_drift
 
+! Provenienza di NB2 (WDSP, NR0V, solo idea) e di ZAP (WSJT, K1JT): voce 467, vedi lib/nbm_blank.f90 e docs/PROVENIENZA.md.
 ! NBMODES-IC8TEM (D4): noise blanker NB2 "con e senza" (idea di MSHV-IC8TEM). Gli impulsi
 ! (blocchi da 1,3 ms oltre 5 volte il valore mediano) vengono azzerati in una copia
 ! dell'audio, poi un passaggio di decodifica sulla copia aggiunge solo i messaggi nuovi

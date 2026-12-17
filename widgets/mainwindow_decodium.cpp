@@ -422,6 +422,11 @@ void MainWindow::nbmAlcCalSettle (int finalAtt, int tries)
   nbmAlcCalRestoreTuneMemory ();
   nbm::VolumeCauseScope const why {"taratura ALC"};   // voce 446: la causa nella riga del registro
   ui->outAttenuation->setValue (finalAtt);
+  // IC8TEM-Claude (17/12, voce 457, revisione): la taratura la chiede l'operatore, il Vol TX tarato e' la sua scelta:
+  // di nuovo 6 dB a disposizione della regolazione automatica
+  nbmAlcSyncBand ();
+  m_nbmAlcGuard.operatorMoved ();
+  nbmAlcSaveDrop ();
 }
 
 // chiusura del programma con la taratura in corso (closeEvent, prima di writeSettings): senza timer e senza finestre.

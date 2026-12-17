@@ -267,6 +267,14 @@ private:
                       double complex *cfilt,double complex *cw_subs,double *endcorr,
                       double *xdd,double complex *cx);
     void subtractft8(double *dd,int *itone,double f0,double dt,bool refdt);
+    // IC8TEM-Claude (17/12, voce 462): buffer grandi di subtractft8, gen_ft8cwaveRx e ft8_downsample, creati al primo
+    // uso e riusati (prima new/delete a ogni segnale sottratto); li libera ~DecoderFt8
+    double *nbm_dphi_rx = nullptr;
+    double complex *nbm_cref_sub = nullptr;
+    double complex *nbm_cfilt_sub = nullptr;
+    double *nbm_xdd_sub = nullptr;
+    double complex *nbm_cx_sub = nullptr;
+    double *nbm_x_ds = nullptr;
 
     bool first_ft8b_2;
     int mcq_ft8_2[29];

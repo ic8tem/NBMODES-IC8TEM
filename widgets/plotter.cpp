@@ -808,12 +808,17 @@ void CPlotter::DrawOverlay()                   //DrawOverlay()
   }
 
   //draw frequency values
-  for( int i=0; i<=grid.scaleDivisionCount; i++) {
-    x = (int)((grid.firstMajorDivisionOffset+i)*grid.pixelsPerDivision
-              - grid.pixelsPerDivision/2);
-    if(int(x+grid.pixelsPerDivision/2) > 70) {
-      rect0.setRect(x,0, (int)grid.pixelsPerDivision, 20);
-      painter0.drawText(rect0, Qt::AlignHCenter|Qt::AlignVCenter,grid.labels[i]);
+  // IC8TEM-Claude (17/12, voce 463, IC8TEM: «lo voglio che si restringa anche a 3000 Hz»): a 1024 px (0-3000 Hz con
+  // 4 Bins/Pixel) la scritta «3000» usciva a meta' dal bordo: ora si sposta dentro, e non si scrive se toccherebbe
+  // la precedente o se la sua tacca e' fuori dall'asse
+  {
+    QVector<int> widths;
+    for (auto const& text : grid.labels) widths << painter0.fontMetrics ().horizontalAdvance (text);
+    auto const lefts = WaterfallScale::axisLabelLefts (grid, widths, m_scale.width ());
+    for (int i = 0; i < lefts.size (); ++i) {
+      if (lefts[i] < 0) continue;
+      rect0.setRect (lefts[i], 0, widths[i], 20);
+      painter0.drawText (rect0, Qt::AlignHCenter|Qt::AlignVCenter, grid.labels[i]);
     }
   }
 
@@ -1126,18 +1131,26 @@ void CPlotter::DrawOverlay()                   //DrawOverlay()
           overPainter.setFont (f);
           auto const cap = msWin ? m_nbmMsCaption : tr ("FTOL ±%1 Hz").arg (m_tol);
           QRect const r = overPainter.fontMetrics ().boundingRect (cap).adjusted (-5, -2, 5, 2);
-          QRect const box {std::min (xa, xb) + 2, std::max (40, (m_h - 30) * 9 / 10) - r.height (), r.width (), r.height ()};
+          // voce 463: con la cascata stretta e RX vicino al bordo destro la didascalia restava tagliata
+          QRect const box {WaterfallScale::keepInside (std::min (xa, xb) + 2, r.width (), m_DialOverlayPixmap.width ()),
+                           std::max (40, (m_h - 30) * 9 / 10) - r.height (), r.width (), r.height ()};
           overPainter.fillRect (box, QColor {10, 16, 42, 200});
           overPainter.setPen (QColor {220, 230, 255});
           overPainter.drawText (box, Qt::AlignCenter, cap);
         }
+      // IC8TEM-Claude (17/12, voce 463, IC8TEM: «lo voglio che si restringa anche a 3000 Hz»): con la cascata stretta
+      // le etichette RX e TX uscivano dal bordo (RX vicino a 0 Hz, TX vicino alla fine della scala, o fuori scala):
+      // restano dentro, e se TX finisce sopra RX scende di una riga
+      QRect rxBox;
       auto label = [&] (int freq, QString const& text, QColor const& bg, QColor const& fg, int dx) {
           QFont f {"Arial"};
           f.setPointSize (9);
           overPainter.setFont (f);
           int const x = drawablePixel (XfromFreq (freq), m_DialOverlayPixmap.width ());
           QRect r = overPainter.fontMetrics ().boundingRect (text).adjusted (-5, -2, 5, 2);
-          r.moveTo (dx < 0 ? x - r.width () - 3 : x + 4, 8);
+          r.moveTo (WaterfallScale::keepInside (dx < 0 ? x - r.width () - 3 : x + 4, r.width (), m_DialOverlayPixmap.width ()), 8);
+          if (dx > 0 && rxBox.isValid () && rxBox.intersects (r)) r.moveTop (rxBox.bottom () + 3);
+          if (dx < 0) rxBox = r;
           overPainter.fillRect (r, bg);
           overPainter.setPen (fg);
           overPainter.drawText (r, Qt::AlignCenter, text);

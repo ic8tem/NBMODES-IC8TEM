@@ -23,6 +23,8 @@ namespace nbm
   };
 
   GpuInfo const& detectGpu ();          // la prima chiamata va fatta dal thread grafico
+  // Solo il nome della scheda (DXGI), senza la sonda OpenGL; uguale a detectGpu ().name (voce 462).
+  QString gpuName ();
   int runGpuProbe (int argc, char * argv[]);   // P1: corpo del processo figlio --nbm-gpu-probe
   int gpuLoadPercent ();                // carico 3D in %; -1 se il sistema non lo fornisce
   qint64 availableRamMB ();             // memoria fisica libera; -1 se non disponibile

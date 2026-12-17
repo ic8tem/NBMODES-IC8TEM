@@ -138,6 +138,17 @@ namespace nbm
       return (ms + 999) / periodMs;
     }
 
+    // IC8TEM-Claude (17/12, voce 457, verifica 451 punto 7: «un errore di calcolo falsa i contatori S+R / solo S / solo
+    // R»): un periodo dell'SDR conta come «decodificato» solo se e' quasi intero, almeno l'80 %. I campioni sono a
+    // 12 kHz e il periodo in ms: 12 campioni al ms, quindi samples >= periodMs * 12 * 0,8. Prima il confronto era
+    // sbagliato di un fattore 1000 (bastavano 144 campioni in FT8) e ogni periodo passava, anche quello di un KiwiSDR
+    // ricollegato a 12 s: le righe della radio diventavano «solo R».
+    inline bool sdrPeriodComplete (qint64 samples12k, qint64 periodMs)
+    {
+      if (samples12k <= 0 || periodMs <= 0) return false;
+      return samples12k * 10 >= periodMs * 12 * 8;
+    }
+
     // --- contatori ------------------------------------------------------------------------------------------------
 
     struct Tally
