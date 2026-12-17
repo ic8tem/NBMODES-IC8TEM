@@ -97,7 +97,7 @@ File per ogni sessione di Claude che lavora su questo progetto. Stato al 17/12/2
   ```
   - Ci sono due posti, cioè al massimo due build insieme (IC8TEM, 16/12: «Sì, due insieme»).
   - Sotto 8 GB di spazio libero il turno non parte e aspetta.
-  - Mentre gira scrive `IN-USO` nella cartella di build (voce 472).
+  - Mentre gira scrive `IN-USO.<sessione>.<PID>` nella cartella di build (voce 472).
   - Ogni sessione compila nella sua cartella `wsjtx-build-<nome>` e non tocca quelle delle altre.
   - Le cartelle si cancellano solo con `NBMODES-build/pulisci-build.sh`, mai a mano.
 - **Test** (albero separato `wsjtx-tests`, condiviso: controlla prima a quale sorgente punta):
