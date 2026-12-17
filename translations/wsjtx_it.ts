@@ -36303,6 +36303,14 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
         <source>(hidden)</source>
         <translation>«nascosto»</translation>
     </message>
+    <message>
+        <source>(not sent: not connected)</source>
+        <translation>(non inviata: non collegato)</translation>
+    </message>
+    <message>
+        <source>(not sent: not logged in)</source>
+        <translation>(non inviata: accesso non finito)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TelnetWindow</name>
