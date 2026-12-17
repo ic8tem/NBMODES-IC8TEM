@@ -353,21 +353,30 @@ namespace nbm
             && backend_->setCenterHz (track2 ? if2 : lowRate ? if2 + 2500.0 : if2 - off2))
           channel2_->setCenter (backend_->centerHz ());
         channel2_->setGain (std::pow (10.0, config_.value ("gainDb", 0.0).toDouble () / 20.0));
-        if (!channel2_->inBand ()) LOG_WARN ("SDR: secondo canale " << qint64 (if2) << " Hz fuori dalla banda dell'SDR");
+        // IC8TEM-Claude (17/12, voce 457, verifica 451 R1-8): gli avvisi una volta per frequenza, non a ogni QSY
+        bool const warnNew = qint64 (if2) != ch2WarnedHz_;
+        if (!channel2_->inBand ())
+          {
+            if (warnNew) LOG_WARN ("SDR: secondo canale " << qint64 (if2) << " Hz fuori dalla banda dell'SDR");
+            ch2WarnedHz_ = qint64 (if2);
+          }
         // IC8TEM-Claude (16/12, voce 44b, revisione): col KiwiSDR audio il flusso e' solo la banda USB sopra la portante
         // del canale principale: un secondo canale su un'altra frequenza sembrava «in banda» a 12 kHz ma prendeva
         // l'immagine rovesciata (sotto) o la banda tagliata a 4900 Hz (sopra), senza avviso. Si spegne e si dice
         else if (track2 && std::abs (if2 - backend_->centerHz ()) >= 1.0)
           {
-            LOG_WARN ("SDR: secondo canale " << qint64 (if2) << " Hz non disponibile col KiwiSDR audio (solo la frequenza della radio)");
+            if (warnNew) LOG_WARN ("SDR: secondo canale " << qint64 (if2) << " Hz non disponibile col KiwiSDR audio (solo la frequenza della radio)");
+            ch2WarnedHz_ = qint64 (if2);
             channel2_.reset ();
             QMutexLocker o {&outMutex_};   // voce 44b su rel1100: pending2_ lo usano anche il thread secondario e pump
             pending2_.clear ();
           }
+        else ch2WarnedHz_ = -1;   // canale buono: un problema che torna si dice di nuovo
       }
     else
       {
         channel2_.reset ();
+        ch2WarnedHz_ = -1;   // IC8TEM-Claude (17/12, voce 457, revisione): riacceso, l'avviso torna
         QMutexLocker o {&outMutex_};
         pending2_.clear ();
       }

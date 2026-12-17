@@ -2169,6 +2169,11 @@ private:
   bool nbmDivOn () const;
   QString nbmDivBand () const;
   bool nbmDivRemoteSecond () const;
+  // IC8TEM-Claude (17/12, voce 457, R2-5): ricevitore lontano del doppio ascolto riletto al massimo ogni 2 s
+  bool nbmDivRemoteSecondNow () const;
+  void nbmDivRefreshCache () const;
+  mutable qint64 m_nbmDivCacheMs {0};
+  mutable bool m_nbmDivRemoteCached {false};
   void nbmDivBrakeLog (DecodedText const& d);
   void nbmDivSync ();
   void nbmDivNoteRadio (DecodedText const& d);
