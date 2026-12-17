@@ -1,6 +1,6 @@
 ---
 title: "NBMODES-IC8TEM — Kullanım kılavuzu"
-subtitle: "Sürüm 1.5.0 · Aralık 2026"
+subtitle: "Sürüm 1.11.0 · Aralık 2026"
 lang: tr
 toc-title: "İçindekiler"
 ---
@@ -15,16 +15,122 @@ Kısaca, WSJT-X ile karşılaştırıldığında şunları elde edersiniz:
 
 - sağda bir komut sütunu ve küçük ekranlar için otomatik düzenleri olan yeniden tasarlanmış bir ana pencere;
 - her periyodu başka kod çözücülerle yeniden okuyup en zayıf sinyalleri kurtaran FT8/FT4 **geç aşaması**;
-- MSHV'nin **Multi Answer** özelliği (aynı anda birden fazla QSO, birleşik mesajlar) ve **Av WP+**;
+- MSHV'nin **Multi Answer** özelliği (aynı anda birden fazla QSO, birleşik mesajlar) ve **Av W&P+**;
 - MSHV'nin meteor scatter modları (FSK441, JTMS, ISCAT, JT6M) ve pingler için bir **MS ekranı**;
 - KST sohbeti, DX cluster, aircraft scatter, EME penceresi, rotor, tropo/Es açılma uyarıları;
-- SDR kaynakları (SDRplay, TCI I/Q, ExtIO, rtl_tcp, SDRangel) ve HF'de **geniş bant dinleme**;
+- SDR kaynakları (SDRplay, TCI I/Q, ExtIO, rtl_tcp, SDRangel, KiwiSDR, SpyServer) ve HF'de **geniş bant dinleme**;
 - şüpheli AP çözümlerini onaylanana kadar bekleten **a priori filtresi**;
-- sessiz güncellemeler, ayrıntılı bir log ve sorun bildirme düğmesi.
+- onaylı otomatik güncellemeler, ayrıntılı bir log ve sorun bildirme düğmesi.
 
 Bu kılavuz program içinde de açılır: **Yardım › NBMODES kılavuzu…** tıklanabilir bir içindekiler, arama (Ctrl+F) ve yazdırmak için **PDF'yi aç** düğmesi olan bir pencere gösterir.
 
-> **Adlar hakkında.** Bu kılavuzda komutlar Türkçe göründükleri gibi yazılmıştır: *Menü › Alt menü › Öğe*. Başka bir dil kullanırsanız adlar değişir ama yerleri aynı kalır.
+> **Adlar hakkında.** Bu kılavuzda komutlar Türkçe göründükleri gibi yazılmıştır: *Menü › Alt menü › Öğe*. Başka bir dil kullanırsanız adlar değişir ama yerleri aynı kalır. 1.11.0'dan itibaren her görünümde tek bir menü vardır, **☰** (ayrıca **Ctrl+Shift+M**): *Dosya › …*, *☰ › Dosya › …* anlamına gelir.
+
+# 1.11.0 sürümündeki yenilikler
+
+1.11.0 arayüzü düzene sokar (her görünümde tek bir ☰ menüsü, her görünümde aynı komutlar, menülerde ipuçları), JTDX'ten vurgulamayı ve çok daha eksiksiz bir ayar aktarımını getirir, otomatik güncellemeleri ve kaydedilen dosyaların temizliğini güvenli hâle getirir; ayrıca sıcak noktalara rotor, KiwiSDR ve SpyServer ile cluster ve uçaklar için metin pencereleri ekler. Yeni bir işlev kapalı olduğu sürece çözümler, dosyalar ve ekran eskisi gibi kalır.
+
+## 1.11.0'a nasıl geçilir (önce bunu okuyun)
+
+- **1.9.0 veya 1.10.0 kullanıyorsanız 1.11.0'ı bir kez elle kurmanız gerekir.** Bu sürümler yeni güncelleme paketini (`.nbmpkg2`) görmez. Kurulum programını GitHub'daki NBMODES-IC8TEM sürümler (releases) sayfasından indirin: 64 bit Windows için **x64** (`NBMODES-IC8TEM-1.11.0-windows-x64-setup.exe`), 32 bit Windows için **x86** (`NBMODES-IC8TEM-1.11.0-windows-x86-setup.exe`); yani sizde olanla aynı türü. Eski sürümün üzerine kurun: ayarlar ve log korunur.
+- **Bundan sonra güncellemeler onaylı ve otomatiktir**: NBMODES yeni sürümü kendisi indirir ve kontrol eder, sonra **«Install now?»** («Şimdi kurulsun mu?») diye sorar ve yalnızca istasyon boştayken kurar (**Kontrol araçları** bölümünde «Otomatik güncellemeler»e bakın).
+- Yeni paket adı 32 bit sürümü kullananları korur: eskiden 64 bit paketi alma riskleri vardı ve bu durumda NBMODES artık başlamıyordu.
+
+## Tek bir ☰ menüsü ve menü ipuçları
+
+- **Her görünümde tek bir menü.** Normal ve JTDX görünümlerinde üstteki mavi çubukta yalnızca **☰ Menü** vardır (Dosya, Görünüm, Kod Çöz… sözcükleri artık orada değil); kompakt ve MSHV görünümlerinde bildiğiniz **☰** düğmesi vardır. **Ctrl+Shift+M** onu her görünümde açar. En üstte **Automation** (otomasyon) bulunur: Multi Answer, Av W&P+, Wait and Pounce, CQ'ya yanıt, DXpedition (Fox/Hound), Lokatörler ve DXCC; altında eskisi gibi Dosya, Görünüm, Kod Çöz, Aksesuarlar, Araçlar, Profiller ve Yardım. Automation öğeleri Aksesuarlar'da da kalır. Bu kılavuzda «Dosya › …», «☰ › Dosya › …» anlamına gelir. Klavye kısayolları değişmedi.
+- **Menu tooltips** (menü ipuçları): fareyi bir menü öğesinin üzerinde durdurursanız ne yaptığını, yayın yaptırıp yaptırmadığını ve neden gri olduğunu görürsünüz. **☰ › Görünüm › Menu tooltips** ile kapatılır (varsayılan olarak açık).
+- Sekmeli pencerelerde sekme adları artık kesilmiyor.
+
+## Görünümler: her yerde aynı komutlar
+
+- **Bir komut her görünümde aynıdır**: Oto Sıra, Yalnızca CQ, F Tol, «Tx CQ» ve TX Frek. Sabit (JTDX görünümünde adı **Tx/Rx Split**) her görünümde aynı şekilde çalışır; asıl komut gri olduğunda kopyaları da gridir. Bir görünüm açık olan bir komutu göstermiyorsa bunu söyler: «⚠ Active, not shown here: …» («açık, burada gösterilmiyor: …»).
+- **Mavi çubukta profil, mod ve bant**: profil adının yazılı olduğu düğme («+» ile yeni profil oluşturulur) üstteki mavi çubukta, başlığın hemen ardından ve ☰ Menü'den öncedir. Mod ve bant satırları **Görünüm › Show the Mode and Band rows** (mod ve bant satırlarını göster) ile veya **Ayarlar › Çeşitli › Mode and Band rows:** (mod ve bant satırları: Otomatik / **Always shown** — her zaman gösterilir / **Always hidden** — her zaman gizlenir) ile gizlenebilir. **Otomatik** (varsayılan) ile pencere 1100 pikselden darsa gizlenirler; gizlendiklerinde mavi çubukta, düğmelerdekiyle aynı mod ve bantları içeren **Mod** ve **Bant** açılır listeleri görünür.
+- **Küçük pencerelerde normal görünüm**: yaklaşık 1440×900'ün altında Durum sütunu bir **Durum** düğmesine katlanır; 1100 pikselin altında çözüm pencereleri genişler.
+- **Kompakt görünüm**: Multi Answer kapalıyken kartın komutlarını içeren **Commands** (komutlar) kutusu vardır ve düğmelerin altında her zaman **Vol RX**, **Vol TX** ve **TX Frek. Sabit** bulunur.
+- **JTDX görünümü**: çözümlerle sağ bölüm arasındaki ayırıcı taşınabilir ve konumu kaydedilir; Fox kartı 1024×768'de tamamen görünür.
+- **MSHV görünümü**: yer azaldığında önce spektrum küçülür, böylece çözümler ve komutlar tam kalır; MSK144'e geçerken komutlar artık yerinden kaymıyor.
+- **Daha dar spektrum**: 4:3 monitörlerde şelale 1024 pikselde 0-3000 Hz'e kadar daralır, başlık alt satıra geçer ve JTDX'teki gibi **Scale** (ölçek) kutusu vardır.
+- Varsayılan olarak **0-3000 Hz ses spektrumu**: ilk açılışta spektrum 0-3000 Hz gösterir ve **Başlangıç** başlıkta her zaman görünür kalır. **Kod çözme** ise her zaman en az 4000 Hz'e kadar uzanır: 3000 Hz'in üzerindeki sinyaller spektrumda görünmeseler de çözülür.
+- **Ayrı pencerede MS ekranı** üçte bir daha küçük, yazı boyutu aynı.
+- **Yalnızca tıklamadan sonra tekerlek**: Vol RX, Vol TX, AGC ve güç, fare tekerleğiyle yalnızca kaydırıcıya tıkladıktan sonra değişir; böylece fare üzerlerinden geçerken yanlışlıkla değiştirmezsiniz.
+
+**Ana pencere** bölümüne bakın.
+
+## Her görünümde Fox, Hound, SuperFox ve SuperHound
+
+**☰ › Automation** ve **☰ › Kod Çöz › Mod** içinde **DXpedition (Fox/Hound)** alt menüsü: tek bir seçim işaretlidir (Kapalı, Hound, SuperHound, Fox, SuperFox); ayrıca «Fox duyulduğunda otomatik Hound» ve «Normal FT8'de de SuperFox'u tanı» vardır; kırmızı bir düğme durumu gösterir. Fox veya SuperFox ile Multi Answer kapanır ve normal FT8 ile geri gelir. FT8'den çıkınca Fox ve Hound, TX Etkinleştir ile birlikte kendiliğinden kapanır.
+
+## Filtreler, Bypass, vurgulama ve kırmızı satırlar
+
+- Her görünümde Bant Aktivitesi başlığında **Bypass düğmesi**: bir anlığına her şeyi gösterir; Filtreler ve CQ/73 ile asla aynı anda açık olmaz.
+- **Her görünümde aynı dinleme bloğu**: Derinlik, NB2, ZAP, AGCc, Filtreler, Bypass, CQ/73 ve **More…** (daha fazla); **☰ › Kod Çöz** menüsü de aynı gruplara göre sıralanmıştır (**Signal cleaning** — sinyal temizleme, **Lines to show** — gösterilecek satırlar, Meteor saçılımı). Hiçbir seçenek kaldırılmadı.
+- JTDX'teki gibi **Highlight callsigns, grids and countries** (çağrı işaretlerini, gridleri ve ülkeleri vurgula): aradığınız satırlar seçtiğiniz renkte italik büyük harflerle gösterilir, hiçbir şey gizlenmez. JTDX görünümünde «çağrı işaretleri / gridler / ülkeler» satırları artık gizlemek yerine vurgular.
+- **Sizi çağıran her zaman kırmızıdır**: her görünümde ve pencerede kırmızı arka plan ve siyah metin.
+- **Uzunluk sınırı olmayan filtre kutuları**; DXCC filtrelerinde kısa ülke adı da çalışır («Germany»).
+- «Yalnızca CQ/73» filtresi SWL görünümünde ve onaylanmış AP satırlarında da çalışır.
+
+**Renkler, bildirimler ve filtreler** bölümüne bakın.
+
+## JTDX'ten daha eksiksiz aktarım
+
+**☰ › Dosya › Ayarları WSJT-X / JTDX / MSHV'den içe aktar…** artık JTDX'ten iki renk takımını (açık ve koyu), mesaj filtrelerini, Aranan listelerini, uyarıları ve 8 karaktere kadar lokatörü getirir; TCI sesle TCI üzerinden TX sesini de açar. Parolalar ve token'lar asla alınmaz. **Kurulum ve ilk başlatma** bölümüne bakın.
+
+## Kod çözme
+
+- **Birleşik çağrı işaretleri**: çok iş parçacıklı FT8 kod çözücüsünde varsayılan olarak açık olan ek bir bellek, birleşik çağrı işaretli veya «< >» içeren daha fazla satır bulur.
+- **JTDX rc9 ön ucu** ve **ek olarak WSJT-X b8**: FT8 kod çözücüsünün iki deneysel seçeneği, varsayılan olarak kapalı.
+- **MSK144**: bir ping yalnızca bir kez çözülür, çift satır olmaz.
+- **Lokatör arama** (Arama düğmesi, Ctrl+L, çift tıklama) CALL3.TXT'nin bir milyonuncu satırından sonra da çalışır: eskiden OM6KDD'den sonraki çağrı işaretleri bulunamıyordu.
+- **Açık iki NBMODES**: geç aşama çözümleri artık iki kopya arasında karışmıyor.
+
+## Telsiz ve CAT
+
+- **DX'in frekansında TX**: yeni **Allow TX on the same frequency as the DX** («DX ile aynı frekansta TX'e izin ver»; *Ayarlar › Genel*, **Davranış** kutusu) kutusu, güncelleyenler için de **varsayılan olarak açıktır**. FT8 ve FT4'te WSJT-X'in QRM önleyici durdurması kalktı: DX'i kendi frekansında çağırırsanız ve o başkasına yanıt verirse TX devam eder. Durdurma Fox/Hound'da, yarışmalarda, Av W&P+ ile ve Multi Answer ile kalır. WSJT-X ve JTDX davranışını istiyorsanız işareti kaldırın. IK0NHT'nin isteği.
+- **Telsizi programdan açıp kapatma**, JTDX'teki gibi: **☰ › Araçlar › Radio power** (telsiz gücü) ve **Ayarlar › Telsiz** içinde iki kutu.
+- **«Taklit» (Fake It) split**: başka bir kullanımdan kalan VFO B artık gönderme frekansı olmuyor; gönderme frekansı PTT'den önce kontrol edilir.
+- **CAT olmadan** program son kullanılan frekanstan başlar.
+- **ALC**: Vol TX sınırı sabit kalır ve ALC'yi yalnızca 0 veya %100 olarak gönderen telsizlerde artık düşmez.
+- **TX Etkinleştir açıkken bir spota çift tıklama**: bant değişir ve TX Etkinleştir kapanır, böylece eski mesaj yeni bantta yayına çıkmaz.
+- Linux'ta ses kartı açılır listesi kaydırma çubuklu normal bir listedir.
+
+## Log
+
+- Loglanan her QSO'dan sonra durum çubuğu «QSO with … logged (band mode)» («… ile QSO loglandı (bant mod)») yazar.
+- Logdaki RX frekansı RX sesiyle hesaplanır ve Log QSO penceresinde **TX Frequency** (TX frekansı) alanı vardır: PA1HD'nin QO-100 için fikirleri.
+- Log penceresi her QSO'dan sonra güncellenir.
+
+## SDR, geniş bant dinleme, cluster ve uçaklar
+
+- **KiwiSDR** (I/Q ve ses) ve **SpyServer**: ağ alıcıları, yalnızca alış.
+- HF geniş bant dinlemede **DX alerts** (DX uyarıları) sekmesi: çağrılacak her DX için, duyulduğu bantlar ve modlarla bir satır.
+- Doğru sayaçlar ve uzak alıcılar için bir frenle **SDR + telsiz çift dinleme**.
+- **Programla aynı mimaride ExtIO**: 64 bit NBMODES (x64) 64 bit ExtIO DLL'lerini, 32 bit NBMODES (x86) 32 bit ExtIO DLL'lerini yükler (HDSDR için yapılanların neredeyse tamamı). Yanlış mimarideki bir DLL açık bir mesaj verir: DLL ile aynı mimarideki NBMODES'u kurun.
+- Sunucunun metnini gösteren **Telnet cluster** penceresi ve airplanes.live, VHF e Superiori ve OpenSky ile tüm alışverişi gösteren **Aircraft data** (uçak verileri) penceresi.
+- İkinci kanal ve geniş kanallar ayrı bir iş parçacığında: dört veya daha fazla kanalla yaklaşık dörtte bir daha az CPU.
+
+## Rotor ve «Station» penceresi
+
+- **☰ › Araçlar › Station (rotator, power, SWR)…** (istasyon: rotor, güç, SWR): rotor (Turn, Stop, To DX, Long path düğmeleri) ve telsizden gelen güç ölçer tek pencerede.
+- Meteor scatter modlarında **A/B sıcak noktalarına rotor**; taraf sked başında seçilir.
+
+## MSHV gibi makrolar
+
+MSHV'deki gibi Tx1–Tx7 makroları, MSK144, FT8, FT4, Q65 ve JT65 için de, Ayarlar'ın **Tx Makrolar** sekmesindedir; **☰ › Araçlar › MS macros (as MSHV)…** (MS makroları, MSHV gibi) o sekmeyi açar. Varsayılan makrolar öncekiyle aynı mesajları verir.
+
+## Az RAM'li PC'lerde bellek
+
+- **Şelale ve ekran kartı**: bazı ekran kartlarında GPU'nun çizdiği şelale sürekli bellek alıyordu. Artık NBMODES bunu fark eder, çizimi işlemciye taşır ve durum çubuğunda bildirir. **☰ › Görünüm › Şelale ve spektrum çizimi › Otomatik (uygunsa GPU)** ile 7 gün sonra GPU'yu yeniden dener; **Her zaman GPU ile** seçeneğiyle GPU'da kalır.
+- **Panel geçmişi**: 4 GB veya daha az RAM'li PC'lerde çözüm panelleri son 2000 satırı tutar, böylece uzun oturumlarda bellek büyümez.
+
+## Daha güvenli güncellemeler ve kaydedilen dosyalar
+
+- **Onaylı güncellemeler**: yalnızca resmî sürümler, oluşturulacak token yok, asla yayın sırasında değil, indirilen tek bir kopya, kurulumdan önce yedek kopya ve bir şey ters giderse önceki sürüme dönüş.
+- **Kaydedilen dosyaların temizliği**: «Kaydedilen dosyaları 30 gün sonra kaldır» ve «Kaydedilen WAV dosyalarını sakla» yalnızca programın verdiği adları taşıyan dosyaları siler; eskiden birincisi klasördeki tüm eski dosyaları siliyordu.
+
+## Teşekkür
+
+**NB2** (NR0V, LZ2HV, DL2FW) ve **ZAP** (K1JT ve WSJT Development Group) filtrelerinin fikir sahiplerine, QO-100 fikirleri için PA1HD'ye ve bu sürümü deneyen testçilere teşekkürler: IK0LYL, IZ1DNQ, IU1MJS, IW1ACL, IV3DXW, IK3BNO, IZ0BTV, IK5AEQ, IK3JLT, IC8FAX, IZ7AUH, IT9RWB, IW1DQS, IZ0JNY ve diğerleri. Testçiler **Teşekkürler** bölümünde de yer alır.
 
 # 1.5.0 sürümündeki yenilikler
 
@@ -58,7 +164,7 @@ Bu kılavuz program içinde de açılır: **Yardım › NBMODES kılavuzu…** t
 
 ## Kurulum
 
-1. `NBMODES-IC8TEM-…-win64.exe` kurulum programını çalıştırın ve adımları izleyin. NBMODES, WSJT-X ve JTDX'in yanına onlara dokunmadan kurulur: klasörler, ayarlar ve loglar ayrıdır.
+1. `NBMODES-IC8TEM-1.11.0-windows-x64-setup.exe` (64 bit Windows) veya `…-windows-x86-setup.exe` (32 bit Windows) kurulum programını çalıştırın ve adımları izleyin. NBMODES, WSJT-X ve JTDX'in yanına onlara dokunmadan kurulur: klasörler, ayarlar ve loglar ayrıdır. 1.9.0 veya 1.10.0 kullanıyorsanız «1.11.0'a nasıl geçilir» bölümünü okuyun.
 2. Kurulum programı SDRplay API'sini ve ExtIO için Icom DLL'ini içermez: gerekiyorsa üreticilerin sitelerinden indirin.
 3. İlk başlatmada **otomatik kabul testi** çalışır: sesi, CAT'i, test WAV dosyalarında kod çözücüyü, klasörleri ve ağı kontrol eder ve sonucu ayrıntılı loga yazar (`COLLAUDO` satırları). Asla yayın yapmaz.
 
@@ -66,7 +172,7 @@ Bu kılavuz program içinde de açılır: **Yardım › NBMODES kılavuzu…** t
 
 İlk başlatmada bir pencere adım adım şunları önerir:
 
-- WSJT-X, JTDX veya MSHV'den **ayarları içe aktarma** (**Dosya › Ayarları WSJT-X / JTDX / MSHV'den içe aktar…**). Diğer programların dosyaları yalnızca okunur: bir önizleme görürsünüz ve ayarlar Tamam'a bastığınızda geçerli olur;
+- WSJT-X, JTDX veya MSHV'den **ayarları içe aktarma** (**Dosya › Ayarları WSJT-X / JTDX / MSHV'den içe aktar…**). Diğer programların dosyaları yalnızca okunur: bir önizleme görürsünüz ve ayarlar Tamam'a bastığınızda geçerli olur. JTDX'ten renkler (açık ve koyu), mesaj filtreleri, Aranan listeleri, uyarılar ve 8 karaktere kadar lokatör de gelir; parolalar ve token'lar asla alınmaz;
 - QLog, Log4OM, CQRLOG'dan veya bir ADIF dosyasından **logu içe aktarma** (**Dosya › Log › QSO'ları içe aktar**). Orijinal loga asla dokunulmaz;
 - **çağrı işareti, lokatör ve ses kartını** kontrol etme. Ses kartı yoksa hemen bir uyarı bunu söyler.
 
@@ -74,7 +180,7 @@ Her şeyi baştan yapmak için aynı adımlardan geçen **Dosya › Yönlendirme
 
 ## İstasyon profilleri
 
-Birden fazla telsiz veya istasyon kullanıyorsanız her WSJT-X yapılandırması bir **profildir**. Menü çubuğundaki **Profiller** menüsü bunları listeler: etkin olan işaretlidir, diğerleri tek tıklamayla etkinleştirilir (telsiz, ses ve profilin tüm ayarları birlikte değişir).
+Birden fazla telsiz veya istasyon kullanıyorsanız her WSJT-X yapılandırması bir **profildir**. **☰ › Profiller** menüsü bunları listeler: etkin olan işaretlidir, diğerleri tek tıklamayla etkinleştirilir (telsiz, ses ve profilin tüm ayarları birlikte değişir). Normal ve JTDX görünümlerinde profil adının yazılı olduğu düğme («+» ile yeni profil) üstteki mavi çubuktadır.
 
 # Ana pencere
 
@@ -84,7 +190,8 @@ Birden fazla telsiz veya istasyon kullanıyorsanız her WSJT-X yapılandırması
 - **RX Frekansı**: alış frekansınızdaki ve devam eden QSO'nun satırları.
 - **Komut kartı**: Tx1–Tx6 mesajları, frekans, saat, büyük düğmeler (TX Etkinleştir, TX'i Durdur, Monitör, Tune), RX ve TX ses seviyeleri.
 - **Sağ sütun**: katlanabilir **Durum**, **Kuyruklar ve listeler**, **Kod Çöz**, FT8 Activity ve Filtreler kartları. Genişletmek veya daraltmak için kenardaki şeridi sürükleyin; çift tıklama otomatik genişliğe döndürür.
-- **Mod ve bant düğmeleri**: üstte veya sağda bir sütunda (**Görünüm › Bantlar ve modlar sağda**). **Görünüm › Mod ve bant düğmeleri…** ile hangi düğmelerin gösterileceğini seçersiniz.
+- **Mod ve bant düğmeleri**: üstte veya sağda bir sütunda (**Görünüm › Bantlar ve modlar sağda**). **Görünüm › Mod ve bant düğmeleri…** ile hangi düğmelerin gösterileceğini seçersiniz. Satırlar sığmazsa veya **Görünüm › Show the Mode and Band rows** (mod ve bant satırlarını göster) kapalıysa **Mod** ve **Bant** üstteki mavi çubukta açılır listelere dönüşür (*Ayarlar › Çeşitli › Mode and Band rows:* Otomatik / Always shown / Always hidden; Otomatik, pencere genişliği 1100 pikselin altındayken satırları gizler).
+- **Spektrum**: varsayılan olarak 0-3000 Hz gösterir; kod çözme yine de en az 4000 Hz'e kadar uzanır.
 
 ## Otomatik düzen ve küçük ekranlar
 
@@ -94,17 +201,19 @@ Birden fazla telsiz veya istasyon kullanıyorsanız her WSJT-X yapılandırması
 - **Tam yükseklikte Bant Aktivitesi**: çözümler solda tam yükseklikte, komutlar sağda;
 - **Klasik**: WSJT-X düzeni.
 
+Aynı menünün «Görünüm» bölümünde görünümü seçersiniz: **Normal görünüm**, **Kompakt görünüm**, **MSHV görünümü** veya **JTDX görünümü**. 1.11.0'dan itibaren komutlar her görünümde aynıdır; açık olup görünümde gösterilmeyen bir komut «⚠ Active, not shown here: …» («açık, burada gösterilmiyor») olarak listelenir.
+
 Seçilen düzen pencereye sığmazsa NBMODES sığan en yakın düzeni kullanır ve bunu loga yazar («Disposizione finestra» satırı).
 
 ### Kompakt görünüm (yan yana iki NBMODES)
 
 **Görünüm › Kompakt görünüm** (Ctrl+Shift+P), 1920×1080 bir ekranda iki NBMODES'u yan yana tutmak içindir, örneğin her telsize bir tane. Menü çubuğu ve düğmeler yerine tek bir satır vardır:
 
-- **☰** tüm menüleri açar (Ctrl+Shift+M ile de);
+- **☰** menüyü açar; her görünümdekiyle aynıdır (Ctrl+Shift+M ile de) ve en üstte **Automation** vardır;
 - **örnek adı** (`-r` ile verilen, örneğin `nbmodes.exe -r "IC-9700"`) kendi renginde; renk aynı zamanda satırın üst kenarıdır ve **Görünüm › Örnek rengi…** ile değiştirilir;
 - **Bant** ve **Mod** açılır listeleri, ardından frekans, UTC saati, TX periyodu, ses seviyesi ve CAT durumu.
 
-Bant Aktivitesi solda tam yüksekliği alır; sağda RX Frekansı, komut kartı ve altında **Multi Answer** kalır (kapalıyken: **Aç** düğmeli küçük bir kart). Durum, Kuyruklar ve listeler ve Kod Çöz kartları, gösterge ve düğmeler kaybolur. WSPR'de kart sütunu kalır. Tam pencereye dönmek için Ctrl+Shift+P'ye tekrar basın.
+Bant Aktivitesi solda tam yüksekliği alır; sağda RX Frekansı, komut kartı ve altında **Multi Answer** kalır (kapalıyken: **Aç** düğmeli küçük bir kart); Multi Answer kapalıyken kartın komutlarını içeren **Commands** (komutlar) kutusu vardır ve düğmelerin altında her zaman **Vol RX**, **Vol TX** ve **TX Frek. Sabit** bulunur. Durum, Kuyruklar ve listeler ve Kod Çöz kartları, gösterge ve düğmeler kaybolur. WSPR'de kart sütunu kalır. Tam pencereye dönmek için Ctrl+Shift+P'ye tekrar basın.
 
 1600×900'den küçük ekranlarda **Ayarlar › Genel › Ekran** içinde **Küçük ekran** öğesi vardır: daha ince düğmeler ve alanlar ve 8 punto MS Shell Dlg 2 yazı tipi. **Otomatik** ile program başlangıçta karar verir.
 
@@ -114,7 +223,8 @@ Bant Aktivitesi solda tam yüksekliği alır; sağda RX Frekansı, komut kartı 
 
 ## Saat ve periyot
 
-- Büyük **UTC saati** NTP sunucusundan sapmayı da gösterir (varsayılan `pool.ntp.org`, sağ tuşla değiştirilir). ±0,5 s'nin üzerinde kırmızı olur.
+- Büyük **UTC saati** PC saatini gösterir. NTP sunucusundan sapma («NTP +0.03 s», varsayılan `pool.ntp.org`, sağ tuşla değiştirilir) sağ alttaki şerittedir ve ±0,5 s'nin ötesinde kırmızı olur.
+- **Saat uyarısı**: Bant Aktivitesi başlığında, örneğin «⚠ Saat 0.72 s ileri (NTP)» gibi bir uyarı, **Correct** (düzelt) düğmesiyle birlikte görünür: NBMODES Windows saatine dokunmadan kendi periyotlarını ±3 s'ye kadar kaydırır; **Kaldır** PC saatine geri döner; sağ tıklamayla **Otomatik düzelt** seçilir. Düzeltme kaydedilmez.
 - **Periyot çubuğu** sizin periyodunuzda yeşil, alışta gri ve yayında kırmızıdır.
 - **TX 15/45** (veya 00/30) kutusu dakikanın hangi yarısında yayın yaptığınızı söyler.
 
@@ -139,6 +249,8 @@ Frekansta (QRG) şunları yapabilirsiniz:
 - **Transverter kaydırmaları**: **Ayarlar › Frekanslar** içinde, her bant için ayrı RX ve TX kaydırmalarıyla (*Offset TX* sütunu; boş = RX ile aynı).
 - Bir bant **telsiz tarafından reddedilirse** (örneğin yalnızca HF olan bir telsizde 144 MHz), hemen bir uyarı görünür ve frekans düzenlenebilir kalır.
 - **Tek tük CI-V hataları** (IC-7300 ve benzerleri): Hamlib kontrolü kapatmadan önce üç kez dener. Öneri: *CI-V Transceive* kapalı ve aynı CI-V portunda başka program yok.
+- **Telsiz gücü**: **☰ › Araçlar › Radio power** (telsiz gücü) telsizi JTDX'teki gibi açıp kapatır (*Ayarlar › Telsiz* içinde iki kutu).
+- **Taklit** (Fake It) split ile başka bir kullanımdan kalan VFO B artık gönderme frekansı olarak alınmaz.
 
 ### Aynı telsizde birden fazla program
 
@@ -146,13 +258,14 @@ NBMODES diğer programlar için bir **rigctld sunucusu** (127.0.0.1:4532) ve bir
 
 ## Ses
 
-WSJT-X'teki gibi. Ayrıca Durum kartında bir giriş seviyesi göstergesi vardır ve ses yokluğunu bildirir. **Vol RX** ve **Vol TX** seviyeleri büyük düğmeler satırındadır; dB değeri elle yazılabilir.
+WSJT-X'teki gibi. Ayrıca Durum kartında bir giriş seviyesi göstergesi vardır ve ses yokluğunu bildirir. **Vol RX** ve **Vol TX** seviyeleri büyük düğmeler satırındadır; dB değeri elle yazılabilir. **Vol RX**, **Vol TX**, AGC ve güç, fare tekerleğiyle yalnızca kaydırıcıya tıkladıktan sonra değişir.
 
 ## Genel: oto sıra
 
 - **TX watchdog**: müdahale olmadan geçen yayın dakikaları; sonunda TX durur. Aynı değer ana pencerede de vardır.
 - **Yanıtsız tekrar** ve **sonra CQ**: aynı mesaj yanıtsız kaç kez gönderildikten sonra oto sıranın vazgeçeceği (varsayılan 4, 0 = asla). *sonra CQ* kapalıyken (varsayılan) yayın durur (TX Etkinleştir kapanır, DX çağrısı kalır); *sonra CQ* açıkken DX silinir ve program CQ'ya döner. *Oto Sıra* açıkken geçerlidir; Multi Answer, Fox/Hound ve yarışmalarda geçerli değildir.
 - **MS: şu süreden sonra vazgeç**: meteor scatter rastgele QSO'larında (MSK144, FSK441, JTMS, ISCAT, JT6M), Auto açıkken, çağırdığınız istasyondan kaç dakika ping gelmezse programın CQ'ya döneceği (varsayılan 10, 0 = asla).
+- **Allow TX on the same frequency as the DX** («DX ile aynı frekansta TX'e izin ver»; **Davranış** kutusu, varsayılan olarak açık): FT8/FT4'te DX'i kendi frekansında çağırırsanız ve o başkasına yanıt verirse TX devam eder. Kapalıyken TX, WSJT-X ve JTDX'teki gibi durur. Fox/Hound, yarışmalar, Av W&P+ ve Multi Answer durdurmayı korur.
 - **Log filtreleme** (istasyon verilerinin altında): «Mevcut çağrı işaretini kullan» ve «Logu tarih/saatten itibaren filtrele». Yalnızca doğru QSO'ların «daha önce çalışılan» sayılmasını sağlar.
 
 ## Log ve LoTW
@@ -245,6 +358,9 @@ Filtreler kartında **«Çalışılan = tüm bant grubu»**: grubun bir bandınd
 - **Mesaj filtreleri** (JTDX'teki gibi): serbest metni, yarışma ve telemetri mesajlarını gizler.
 - **Yalnızca LoTW istasyonları** ve **LoTW kullanmayan istasyonları gizle**.
 - **UDP filtreleri**: JTAlert, GridTracker ve benzerlerine yalnızca CQ'lar ve size gelen mesajlar gider, belirsiz çözümler asla gitmez.
+- **Bypass** (Bant Aktivitesi başlığı): bir anlığına her şeyi gösterir; Filtreler ve CQ/73 ile asla aynı anda açık olmaz.
+- JTDX'teki gibi **Highlight callsigns, grids and countries** (çağrı işaretlerini, gridleri ve ülkeleri vurgula): aradığınız satırlar sizin renginizde italik büyük harflerle gösterilir, hiçbir şey gizlenmez.
+- Sizi çağıran her görünümde her zaman **kırmızıdır** (kırmızı arka plan, siyah metin).
 
 # QSO yapmak
 
@@ -262,11 +378,11 @@ Birleşik veya standart dışı çağrı işaretlerinde Tx1 gereklidir. Fox/Houn
 
 ## Aranan ve DXpedition
 
-**Aksesuarlar › FT8/FT4 › Aranan (WP) ve DXpedition listeleri…**: çağrı işaretleri, önekler (`*` ile), DXCC varlıkları ve lokatörler. Eşleşen satırlar kendi rengini alır. Aranan bir istasyonla QSO logladığınızda listeden kendiliğinden çıkar.
+**Aksesuarlar › FT8/FT4 › Aranan (W&P) ve DXpedition listeleri…**: çağrı işaretleri, önekler (`*` ile), DXCC varlıkları ve lokatörler. Eşleşen satırlar kendi rengini alır. Aranan bir istasyonla QSO logladığınızda listeden kendiliğinden çıkar. Fox, Hound, SuperFox ve SuperHound **☰ › Automation › DXpedition (Fox/Hound)** içinde seçilir (*Kod Çöz › Mod* içinde de); kırmızı bir düğme durumu gösterir. FT8'den çıkınca Fox ve Hound, TX Etkinleştir ile birlikte kapanır.
 
 # Multi Answer
 
-**Multi Answer** (LZ2HV'nin MSHV'sinden) birden fazla istasyona yanıt verir: birbiri ardına veya WSJT-X Fox'u gibi **eşzamanlı slotlarda** birlikte. **Aksesuarlar › FT8/FT4 › Multi Answer** ile açılır; seçenekler **Multi Answer seçenekleri…** içindedir.
+**Multi Answer** (LZ2HV'nin MSHV'sinden) birden fazla istasyona yanıt verir: birbiri ardına veya WSJT-X Fox'u gibi **eşzamanlı slotlarda** birlikte. **Aksesuarlar › FT8/FT4 › Multi Answer** veya **☰ › Automation › Multi Answer** ile açılır; seçenekler **Multi Answer seçenekleri…** içindedir.
 
 ## Kuyruk
 
@@ -295,9 +411,9 @@ Kilit açılmadan birden fazla slota yalnızca HF'de standart frekanslardan 4 kH
 - Geçmiş periyotların yavaş çözümleri **her zaman** sonraki periyot için **kuyruğa gider**.
 - Multi Answer yalnızca TX'i Durdur, watchdog veya bir hata ile durur. Her seçim logdadır (`MULTI ANSWER` satırları).
 
-# Av WP+
+# Av W&P+
 
-**Av WP+** (WSJT-Z çatallarından) ilginç istasyonları arar ve onları kendisi çağırır. QSO kartındaki **Av WP+** düğmesiyle açılır; ⚙ düğmesi seçenekleri açar.
+**Av W&P+** (WSJT-Z çatallarından) ilginç istasyonları arar ve onları kendisi çağırır. QSO kartındaki **Av W&P+** düğmesiyle açılır (**☰ › Automation** içinde de); ⚙ düğmesi seçenekleri açar.
 
 - **Öncelik kuyruğu**: satıra Ctrl+çift tıklama (satır sonunda ▶ n).
 - **Sonrakinin seçimi**: yeni DXCC, grid veya bant; SNR, LoTW, kıta («kıtamın dışında») veya «en uzak» ile; önce sizi PSK Reporter'da duyanlar (📶).
@@ -338,6 +454,8 @@ Meteor scatter modlarında (WSJT-X Fast Graph yerine) **MS ekranı** açılır:
 - bir pinge **sol tıklama** = dar çözme, **sağ tıklama** = daha geniş çözme, her zaman en yüksek derinlikte;
 - **Oto (sinir ağı)** kutusu: küçük bir ağ meteorları, uçakları, kıvılcımları ve taşıyıcıları tanır ve CPU'nun küçük bir kısmıyla yeniden çözülecek bölgeleri kendisi seçer.
 
+1.11.0'dan itibaren MS ekranı penceresi üçte bir daha küçüktür, yazı boyutu aynıdır.
+
 ## FSK441, JTMS, ISCAT, JT6M, FSK315 ve MSKMS
 
 Bu modlar alışta ve yayında NBMODES içindeki **MSHV çözücülerini ve üreteçlerini** kullanır. Mod MS ekranında seçilir. Satırlar mod adıyla Bant Aktivitesi'ne ve ALL.TXT'ye gider. MSHV çözücüsü zaten tüm pingleri gösterir.
@@ -345,6 +463,10 @@ Bu modlar alışta ve yayında NBMODES içindeki **MSHV çözücülerini ve üre
 ## Sıcak noktalar
 
 MS modu satırlarında MSHV'deki gibi **sıcak nokta açıları** A ve B (doğrudan azimut ± δ, AMS tablosu) görünür.
+
+## MSHV'deki gibi makrolar
+
+MSHV'deki gibi Tx1–Tx7 makroları (MSK144, FT8, FT4, Q65 ve JT65 için de) Ayarlar'ın **Tx Makrolar** sekmesindedir; **☰ › Araçlar › MS macros (as MSHV)…** (MS makroları, MSHV gibi) o sekmeyi açar. Varsayılan makrolar öncekiyle aynı mesajları verir.
 
 # EME
 
@@ -357,7 +479,7 @@ MS modu satırlarında MSHV'deki gibi **sıcak nokta açıları** A ve B (doğru
 
 ## Aircraft scatter
 
-**Aksesuarlar › Aircraft scatter**: 144 MHz ve üstünde, DX lokatörüyle NBMODES uçak konumlarını okur (airplanes.live, yedek olarak OpenSky) ve bir uçak ortak hacmi geçtiğinde uyarır. Pencere uçağı, irtifayı (FL ve metre), pencerenin başlangıcını ve süresini ve Doppler'i gösterir. Seçenekler ufkunuzun altındaki ve geliş açısı çok yüksek olan uçakları dışlar; pencereleri KST ile DX'e gönderebilirsiniz.
+**Aksesuarlar › Aircraft scatter**: 144 MHz ve üstünde, DX lokatörüyle NBMODES uçak konumlarını okur (airplanes.live, yedek olarak OpenSky) ve bir uçak ortak hacmi geçtiğinde uyarır. Pencere uçağı, irtifayı (FL ve metre), pencerenin başlangıcını ve süresini ve Doppler'i gösterir. Seçenekler ufkunuzun altındaki ve geliş açısı çok yüksek olan uçakları dışlar; pencereleri KST ile DX'e gönderebilirsiniz. **☰ › Araçlar › Aircraft data (exchange with the services)…** (uçak verileri: hizmetlerle alışveriş) penceresi airplanes.live, VHF e Superiori ve OpenSky ile yapılan tüm alışverişi gösterir.
 
 ## KST sohbeti
 
@@ -365,7 +487,7 @@ MS modu satırlarında MSHV'deki gibi **sıcak nokta açıları** A ve B (doğru
 
 ## DX cluster
 
-**Aksesuarlar › Chat & Cluster › DX cluster…**: bant ve mod filtreli pencere; tıklama = QSY ve DX çağrısı, çift tıklama = çağır. Bir çözüme sağ tıklayarak cluster'a veya DXSummit'e spot gönderebilirsiniz (her zaman onayla).
+**Aksesuarlar › Chat & Cluster › DX cluster…**: bant ve mod filtreli pencere; tıklama = QSY ve DX çağrısı, çift tıklama = çağır. Bir çözüme sağ tıklayarak cluster'a veya DXSummit'e spot gönderebilirsiniz (her zaman onayla). **Telnet cluster** penceresi sunucunun metnini gösterir.
 
 **DM4X cluster** (dm4x.ddns.net:8500, PSK Reporter spotları): PSK Reporter alt çizgisi açıkken çağrı işaretiniz ve «-7» ile kendiliğinden bağlanır. Sizi spotlayan istasyon hemen, 30 dakika boyunca sarı alt çizgiyle gösterilir; spotlayanın bildirdiği 6 karakterli lokatör CALL3.TXT'yi düzeltir. Bağlantı için 60 s'ye kadar beklenir, yeni denemeler 60 s'den itibaren.
 
@@ -377,6 +499,8 @@ MS modu satırlarında MSHV'deki gibi **sıcak nokta açıları** A ve B (doğru
 ## Rotor
 
 **Araçlar › Rotor (rotctld)…**: Hamlib'in rotctld sunucusuyla bir çözüme çift tıklama anteni DX'e çevirir; DX lobun dışındayken bir uyarı söyler. Aircraft scatter için UDP üzerinden PstRotator da vardır (port 12040).
+
+**☰ › Araçlar › Station (rotator, power, SWR)…** (istasyon: rotor, güç, SWR) rotoru (Turn, Stop, To DX, Long path düğmeleri) ve telsizin güç ölçerini tek pencerede toplar. Meteor scatter modlarında rotor A/B sıcak noktalarına yönelebilir.
 
 # Uydular ve crossband
 
@@ -405,8 +529,10 @@ Nasıl çalışır:
 
 - ayrı kurulmuş SDRplay API'si ile **SDRplay** (RSP1 ve ailesi);
 - **TCI I/Q** (ExpertSDR, SunSDR);
-- Icom DLL'i ile IC-7610 I/Q çıkışı dahil HDSDR için **ExtIO**;
+- Icom DLL'i ile IC-7610 I/Q çıkışı dahil HDSDR için **ExtIO**; DLL, NBMODES ile aynı mimaride olmalıdır (x64 sürümüyle 64 bit DLL, x86 sürümüyle 32 bit DLL);
 - **Ağ üzerinden RTL-SDR (rtl_tcp)**: adres ve seçenekler «Dosya veya DLL» alanında, örneğin `192.168.1.20:1234 gain=30 ppm=-2`; boş = 127.0.0.1:1234;
+- ağ üzerinden **KiwiSDR** (I/Q veya ses), yalnızca alış;
+- ağ üzerinden **SpyServer** (Airspy, HF+, RTL-SDR), yalnızca alış;
 - REST API ile **SDRangel**.
 
 NBMODES'un doğrudan kontrol etmediği SDR'ler SDRangel ile kontrol edilir.
@@ -422,6 +548,7 @@ Aynı I/Q akışından NBMODES **iki frekansı birlikte** dinleyebilir (örneği
 - frekansları virgülle ayırarak yazın, mod ile de (`14.074, 14.080 FT4, 14.090 FT8+FT4`), veya tüm dijital segment boyunca her 2,8 kHz'de bir kanal için **Doldur**'u kullanın;
 - modlar FT8, FT4, FT2 veya karışık (FT8+FT4, FT8+FT4+FT2) olabilir;
 - **Duyulan DX** sekmesi yeni DXCC'leri vurgular; cluster'a veya DXSummit'e spotlar her zaman onay ister; PSK Reporter isteğe bağlıdır ve kapalıdır;
+- **DX alerts** (DX uyarıları) sekmesinde çağrılacak her DX için, duyulduğu bantlar ve modlarla bir satır vardır;
 - küçük bir sinir ağı her kanalın spektrumuna bakar ve sinyal olanlara öncelik verir.
 
 **Kaç kanal?** Eski bir PC'de (2 çekirdek, 4 GB): en fazla yaklaşık **8 FT8 veya FT4 kanalı ya da 4 FT2 ya da 4 FT8+FT4**. Yeni bir PC'de: 20'ye kadar FT8 veya FT4 kanalı. PC yetişemezse durum satırı «N periyot atlandı» der.
@@ -451,7 +578,11 @@ Her test sürümü ayrıntılı logu `NBMODES-verbose.log` veri klasörüne (`%L
 
 ## Otomatik güncellemeler
 
-**Yardım › Otomatik güncellemeler…**: NBMODES GitHub'ı her 30 dakikada bir kontrol eder (bir ağ hatasından sonra bir saat sonra yeniden dener) ve yeni sürümü sessizce indirir. Yalnızca istasyon boştayken kurulur: TX yok, TX Etkinleştir kapalı ve en az 2 dakika boyunca açık pencere yok. Ardından NBMODES aynı telsizle yeniden başlar.
+**Yardım › Otomatik güncellemeler…**: NBMODES GitHub'ı başlatmadan yaklaşık 90 saniye sonra, ardından günde bir kez kontrol eder ve yalnızca resmî sürümlere bakar. Yeni sürümü kendisi indirir, kontrol eder (SHA-256) ve **«Install now?»** («Şimdi kurulsun mu?») diye sorar. **Install now** (şimdi kur) ile istasyon en az 2 dakika boşta kalır kalmaz (TX yok, TX Etkinleştir ve Tune kapalı, açık iletişim penceresi yok) kurar, ardından aynı telsizle yeniden başlar; **Sonra** ile bir sonraki başlatmada yeniden sorar. Kurmadan önce bir yedek kopya alır ve bir şey ters giderse önceki sürüme döner. Bir yayını asla kesmez. GitHub token'ı gerekmez. 1.9.0 veya 1.10.0'dan 1.11.0'ı bir kez elle kurun («1.11.0'a nasıl geçilir» bölümüne bakın).
+
+## Kaydedilen dosyalar
+
+«Kaydedilen dosyaları 30 gün sonra kaldır» ve «Kaydedilen WAV dosyalarını sakla» yalnızca programın verdiği adları taşıyan dosyaları siler, klasördeki başka dosyaları asla silmez.
 
 ## FT8 kod çözücü karşılaştırması
 
@@ -485,7 +616,8 @@ beta8 geçişleri yalnızca tek iş parçacıklı kod çözücüde vardır; SD, 
 | TX başlamıyor | Watchdog doldu mu? Periyotta çok mu geç (FT8'de 4,5 s'nin ötesinde)? Split olmadan crossband etkin mi? |
 | Bant telsiz tarafından reddedildi | Telsizde o bant yok: başka bir frekans veya transverter seçin |
 | AP satırları geç görünüyor | A priori filtresidir: onayı bekleyin veya karşılaştırmada eşiği düşürün |
-| Pencere ekrana sığmıyor | *Görünüm › Ana pencere düzeni › Otomatik* ve 1600×900'ün altında *Küçük ekran* |
+| Pencere ekrana sığmıyor | *Görünüm › Ana pencere düzeni › Otomatik* ve 1600×900'ün altında *Küçük ekran*; ya da kompakt veya JTDX görünümü |
+| Güncellemeler gelmiyor (1.9.0 veya 1.10.0) | 1.11.0'ı GitHub'daki x64 veya x86 kurulum programıyla bir kez elle kurun |
 | Program kapanıyor veya donuyor | *Yardım › Sorun bildir…* ve zip'i gönderin |
 
 # Yararlı kısayollar
@@ -495,6 +627,7 @@ beta8 geçişleri yalnızca tek iş parçacıklı kod çözücüde vardır; SD, 
 | F1 | Çevrimiçi WSJT-X kullanım kılavuzu |
 | F2 | Ayarlar |
 | F3 | Klavye kısayolları |
+| Ctrl+Shift+M | ☰ menüsü (her görünümde) |
 | Esc | TX'i durdur |
 | Alt+F1…F6 | TX'i etkinleştir ve Tx1…Tx6 gönder |
 | Ctrl+Shift+P | Kompakt görünüm |
