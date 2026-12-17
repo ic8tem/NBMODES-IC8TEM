@@ -455,6 +455,37 @@ private Q_SLOTS:
     QFETCH (bool, accepted);
     QCOMPARE (channelAccepts (channel, current, tag, draft, pre), accepted);
   }
+
+  // IC8TEM-Claude (17/12, voce 454 seguito, IC8TEM: «All'avvio, max 1 al giorno»)
+  void startup_check ()
+  {
+    using nbm::version::startupCheckDue;
+    QDateTime const now {QDate {2026, 12, 17}, QTime {22, 0}, Qt::UTC};
+    QVERIFY (startupCheckDue ({}, now));                                   // mai controllato
+    QVERIFY (!startupCheckDue (now.addSecs (-60), now));                   // un minuto fa
+    QVERIFY (!startupCheckDue (now.addSecs (-23 * 3600), now));            // 23 ore fa
+    QVERIFY (!startupCheckDue (now.addSecs (-24 * 3600), now));            // esattamente 24 ore: non ancora
+    QVERIFY (startupCheckDue (now.addSecs (-24 * 3600 - 1), now));         // piu' di 24 ore
+    QVERIFY (startupCheckDue (now.addDays (-30), now));
+    QVERIFY (startupCheckDue (now.addSecs (3600), now));                   // nel futuro: orologio spostato indietro
+    // stesso istante in un altro fuso (ora legale, PC in UTC+1): conta l'istante, non l'ora scritta
+    QDateTime const rome = now.addSecs (-3600).toOffsetFromUtc (3600);
+    QVERIFY (!startupCheckDue (rome, now));
+  }
+
+  void last_check_text ()
+  {
+    using namespace nbm::version;
+    QDateTime const t {QDate {2026, 12, 17}, QTime {21, 30, 15}, Qt::UTC};
+    QCOMPARE (lastCheckText (t), QStringLiteral ("2026-12-17T21:30:15Z"));
+    QCOMPARE (lastCheckText (t.toOffsetFromUtc (3600)), QStringLiteral ("2026-12-17T21:30:15Z"));   // sempre UTC
+    QCOMPARE (lastCheckFromText (lastCheckText (t)), t);
+    QCOMPARE (lastCheckFromText (QStringLiteral ("2026-12-17T21:30:15")), t);   // senza «Z»: UTC
+    QCOMPARE (lastCheckFromText (QStringLiteral ("2026-12-17T22:30:15+01:00")), t);
+    QVERIFY (!lastCheckFromText ({}).isValid ());
+    QVERIFY (!lastCheckFromText (QStringLiteral ("ieri")).isValid ());
+    QVERIFY (startupCheckDue (lastCheckFromText (QStringLiteral ("ieri")), t));   // data rovinata: si controlla
+  }
 };
 
 QTEST_GUILESS_MAIN (TestNbmVersionCompare)

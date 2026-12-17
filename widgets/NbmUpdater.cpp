@@ -61,7 +61,10 @@ namespace
   // IC8TEM-Claude (16/12, voce 454, IC8TEM: «Strada A», «controllo all'avvio e ogni 24 ore con ETag»): prima ogni
   // 30 minuti per ogni istanza; l'API senza autenticazione concede 60 richieste all'ora per indirizzo IP, condivise
   // da tutti i PC dietro lo stesso IP (radio club, rete mobile).
-  int const kCheckEveryMs = 24 * 60 * 60 * 1000;
+  // IC8TEM-Claude (17/12, voce 454 seguito, IC8TEM: «All'avvio, max 1 al giorno»): niente piu' controllo ogni 24 ore
+  // col programma acceso; all'avvio solo se l'ultimo controllo riuscito ha piu' di 24 ore (version::startupCheckDue)
+  int const kStartupCheckDelayMs = 90 * 1000;
+  char const * const kLastCheckKey = "NBM/Update/LastCheckUtc";
   int const kGoodStartMs = 60 * 1000;   // voce 454: dopo 60 s con la finestra aperta l'avvio e' riuscito
   int const kRetryAfterErrorMs = 60 * 60 * 1000;   // dopo un errore di rete (V2)
   int const kTransferTimeoutMs = 60 * 1000;        // voce 454: senza dati per 60 s la richiesta si chiude
@@ -333,8 +336,9 @@ namespace nbm
     , askTimer_ {new QTimer {this}}
     , pumpTimer_ {new QTimer {this}}
   {
-    timer_->setInterval (kCheckEveryMs);
-    connect (timer_, &QTimer::timeout, this, [this] {checkNow (false);});
+    timer_->setSingleShot (true);
+    timer_->setInterval (kRetryAfterErrorMs);
+    connect (timer_, &QTimer::timeout, this, [this] {autoCheck (true);});
     askTimer_->setInterval (kAskEveryMs);
     connect (askTimer_, &QTimer::timeout, this, [this] {maybeAsk ();});
     pumpTimer_->setInterval (kPumpMs);
@@ -488,9 +492,49 @@ namespace nbm
     setStatus (QCoreApplication::translate ("MainWindow", "Automatic updates are only available on Windows"));
     return;
 #endif
-    QTimer::singleShot (90 * 1000, this, [this] {checkNow (false);});
+    started_ = true;
+    QTimer::singleShot (kStartupCheckDelayMs, this, [this] {autoCheck (false);});
     QTimer::singleShot (kGoodStartMs, this, [this] {dropBackupIfStartedWell ();});
-    timer_->start ();
+  }
+
+  // IC8TEM-Claude (17/12, voce 454 seguito, IC8TEM: «All'avvio, max 1 al giorno»): il controllo all'avvio si salta se
+  // l'ultimo riuscito ha meno di 24 ore; la ripresa dopo un errore (V2: «tace e riprova dopo un'ora») non guarda la
+  // data, si ferma al primo controllo riuscito. Mai durante la TX: si riprova 30 s dopo. Il controllo a mano dal menu
+  // (checkNow (true)) non passa di qui e si fa sempre
+  void Updater::autoCheck (bool retry)
+  {
+    if (g_iptt != 0)
+      {
+        QTimer::singleShot (30 * 1000, this, [this, retry] {autoCheck (retry);});
+        return;
+      }
+    if (!retry)
+      {
+        auto const last = version::lastCheckFromText (settings_->value (kLastCheckKey).toString ());
+        if (!version::startupCheckDue (last, QDateTime::currentDateTimeUtc ()))
+          {
+            LOG_INFO ("AGGIORNAMENTO: ultimo controllo riuscito " << version::lastCheckText (last).toStdString ()
+                      << ", meno di 24 ore fa: niente controllo all'avvio (voce 454, al massimo uno al giorno)");
+            setStatus (QCoreApplication::translate ("MainWindow", "Up to date (%1), checked at %2")
+                       .arg (current_, last.toLocalTime ().toString ("dd/MM HH:mm")));
+            return;
+          }
+      }
+    checkNow (false);
+  }
+
+  // controllo riuscito = elenco delle release letto e niente da preparare o da chiedere (aggiornato, o versione gia'
+  // scartata). Con una versione nuova trovata la data non si scrive: al prossimo avvio si controlla di nuovo, cosi'
+  // uno scaricamento interrotto riprende e una domanda rifiutata si rifa' («lo richiede al prossimo avvio»)
+  void Updater::noteCheckOk ()
+  {
+    timer_->stop ();
+    settings_->setValue (kLastCheckKey, version::lastCheckText (QDateTime::currentDateTimeUtc ()));
+  }
+
+  void Updater::retryLater ()
+  {
+    if (started_) timer_->start ();
   }
 
   // IC8TEM-Claude (17/12, voce 454, IC8TEM: copia di riserva «Fino al primo avvio riuscito»): avvio riuscito = finestra
@@ -620,7 +664,6 @@ namespace nbm
     int const http = reply->attribute (QNetworkRequest::HttpStatusCodeAttribute).toInt ();
     if (http == 304 && !lastList_.isEmpty ())
       {
-        if (timer_->isActive () && timer_->interval () != kCheckEveryMs) timer_->start (kCheckEveryMs);
         LOG_INFO ("AGGIORNAMENTO: elenco delle release invariato (304)");
         onReleaseList (lastList_, false);
         return;
@@ -631,12 +674,11 @@ namespace nbm
         // IC8TEM-Claude (6/12, V2 in REQUISITI: «se GitHub non risponde tace e riprova dopo un'ora»):
         // nessun popup (solo la riga di stato e il registro); il prossimo tentativo automatico fra 60 minuti,
         // poi si torna al controllo normale alla prima risposta buona
-        if (timer_->isActive ()) timer_->start (kRetryAfterErrorMs);   // solo se il controllo automatico e' acceso
+        retryLater ();   // solo se il controllo automatico e' partito (start)
         LOG_WARN ("AGGIORNAMENTO: GitHub non risponde (" << http << ", " << reply->errorString ().toStdString () << ")");
         setStatus (QCoreApplication::translate ("MainWindow", "GitHub not reachable: %1").arg (reply->errorString ()));
         return;
       }
-    if (timer_->isActive () && timer_->interval () != kCheckEveryMs) timer_->start (kCheckEveryMs);
     lastList_ = reply->readAll ();
     etag_ = reply->rawHeader ("ETag");
     onReleaseList (lastList_, false);
@@ -663,6 +705,7 @@ namespace nbm
       {
         busy_ = false;
         LOG_INFO ("AGGIORNAMENTO: la " << bestVersion.toStdString () << " era gia' stata scartata con lo stesso digest: non la riscarico");
+        noteCheckOk ();   // voce 454 seguito
         setStatus (QCoreApplication::translate ("MainWindow", "Package %1 discarded: checksum does not match").arg (bestVersion));
         return;
       }
@@ -671,6 +714,7 @@ namespace nbm
         busy_ = false;
         LOG_INFO ("AGGIORNAMENTO: nessuna versione piu' recente di " << current_.toStdString () << " (canale "
                   << chan.toStdString () << ", pacchetto windows-" << version::buildArch ().toStdString () << ")");
+        if (!fake) noteCheckOk ();   // voce 454 seguito
         setStatus (QCoreApplication::translate ("MainWindow", "Up to date (%1), checked at %2").arg (current_, QDateTime::currentDateTime ().toString ("HH:mm")));
         return;
       }
@@ -695,7 +739,7 @@ namespace nbm
     if (!locked)
       {
         busy_ = false;
-        if (timer_->isActive ()) timer_->start (kRetryAfterErrorMs);
+        retryLater ();
         LOG_INFO ("AGGIORNAMENTO: un'altra finestra di NBMODES sta preparando la " << bestVersion.toStdString () << ": riprovo fra un'ora");
         setStatus (QCoreApplication::translate ("MainWindow", "Another NBMODES window is preparing version %1").arg (bestVersion));
         return;
@@ -935,7 +979,7 @@ namespace nbm
       }
     busy_ = false;
     lock_.reset ();
-    if (timer_->isActive ()) timer_->start (kRetryAfterErrorMs);
+    retryLater ();
     LOG_WARN ("AGGIORNAMENTO: scaricamento della " << version.toStdString () << " non riuscito: " << why.toStdString ()
               << (keepPart ? " (la parte scaricata resta, si riprende da li')" : ""));
     setStatus (QCoreApplication::translate ("MainWindow", "Download of %1 failed: %2").arg (version, why));
@@ -1098,7 +1142,7 @@ namespace nbm
       {
         // revisione avversaria: un errore passeggero non fa scegliere una versione piu' vecchia ne' cancellare il
         // pacchetto tenuto; si riprova la stessa fra un'ora (il pacchetto verificato resta, niente riscaricamento)
-        if (timer_->isActive ()) timer_->start (kRetryAfterErrorMs);
+        retryLater ();
         LOG_WARN ("AGGIORNAMENTO: " << version.toStdString () << " non preparata (si riprova fra un'ora): " << why.toStdString ());
       }
     setStatus (why);
