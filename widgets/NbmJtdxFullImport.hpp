@@ -180,7 +180,10 @@ namespace nbm
         {"Common/FT8WideDXCallSearch", "Common/FT8WideDXCallSearch", Conv::Same, Decoder},
         {"Common/NFT8QSORXfreqSensitivity", "Common/NFT8QSORXfreqSensitivity", Conv::Same, Decoder, 1, 3},
         {"Common/NFT8Passes", "Common/NFT8Cycles", Conv::Same, Decoder, 1, 3},     // 2.2.160
-        {"Common/NFT8Cycles", "Common/NFT8Cycles", Conv::Same, Decoder, 1, 3},     // 159 e contest 3.0
+        // IC8TEM-Claude (17/12, voce 465/461): NFT8Cycles e' la chiave di JTDX fino a 2.2.160-rc7 (e del 159 e contest
+        // 3.0), NFT8Passes da rc8 in poi (stringhe dei jtdx.exe rc4..rc10 in C:/JTDX64). JTDX non cancella le chiavi
+        // vecchie: con tutte e due nel file vale NFT8Passes e NFT8Cycles e' un resto (vedi convert)
+        {"Common/NFT8Cycles", "Common/NFT8Cycles", Conv::Same, Decoder, 1, 3},     // 159, fino a rc7, contest 3.0
         {"Common/HideFT8Dupes", "Common/HideFT8Dupes", Conv::Same, Decoder},
         {"Common/SWLMode", "Common/SWL", Conv::Same, Decoder},
         // ---- spettro e cascata
@@ -420,6 +423,11 @@ namespace nbm
           QString const key = QLatin1String (m.jtdx);
           if (!jtdx.contains (key)) continue;
           used.insert (key);
+          if (key == QLatin1String ("Common/NFT8Cycles") && jtdx.contains (QStringLiteral ("Common/NFT8Passes")))
+            {
+              r.never << key;   // resto di una versione vecchia di JTDX: vale NFT8Passes (voce 461)
+              continue;
+            }
           auto const v = jtdx.value (key);
           Change c;
           c.jtdxKey = key;
@@ -539,7 +547,7 @@ namespace nbm
                     else r.skipped << key + ": " + QStringLiteral ("elenco ignorati gia' in uso (%1): accendi a mano «Nascondi › elenco ignorati»")
                                                      .arg (nowList.size ());
                   }
-                else if (!filterOn)
+                else if (!calls && !filterOn)   // voce 461: mai per il filtro nominativi (Nascondi gia' acceso)
                   {
                     // come «nascondi il mio continente»: DXCC no vale solo coi Filtri accesi
                     if (otherFilters) r.skipped << key + ": " + QStringLiteral ("Filtri spenti con altri filtri impostati, accendili a mano");
