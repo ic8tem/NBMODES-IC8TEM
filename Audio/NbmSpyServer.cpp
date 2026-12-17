@@ -128,6 +128,18 @@ namespace nbm
       return double (info.maxRate) / double (1u << stage);
     }
 
+    bool rateAcceptable (double fs)
+    {
+      return fs >= 2000 - 0.5 && fs <= 20e6 + 0.5;
+    }
+
+    qint64 readBufferBytes (double fs, quint32 format)
+    {
+      int const perPair = format == FormatUint8 ? 2 : format == FormatInt24 ? 6 : format == FormatFloat ? 8 : 4;
+      double const bytes = std::max (0.0, fs) * perPair / 4;     // circa 250 ms
+      return std::min<qint64> (8 << 20, std::max<qint64> (65536, qint64 (std::min (bytes, 1e9))));
+    }
+
     int pickDecimation (DeviceInfo const& info, double wanted)
     {
       if (info.maxRate == 0) return -1;
@@ -202,6 +214,10 @@ namespace nbm
               float re, im;
               std::memcpy (&re, u + 8 * i, 4);
               std::memcpy (&im, u + 8 * i + 4, 4);
+              // IC8TEM-Claude (17/12, voce 460, verifica 451 R1-3): NaN/Inf da un server guasto lasciavano il
+              // fondo dello SmartBlanker a NaN (blanker spento senza dirlo fino al riavvio della sorgente)
+              if (!std::isfinite (re)) re = 0.f;
+              if (!std::isfinite (im)) im = 0.f;
               out[size_t (i)] = {re, im};
             }
           break;
@@ -536,6 +552,16 @@ namespace nbm
         return;
       }
     double const fs = rateFor (info_, stage);
+    if (!rateAcceptable (fs))
+      {
+        // IC8TEM-Claude (17/12, voce 460, verifica 451 R1-2): come per lo stadio mancante, niente canali giganti
+        connected_ = false;
+        failure (QString {"SpyServer: campionamento del server fuori dai limiti (%1 S/s, ammessi 2000-20000000)"}
+                 .arg (fs, 0, 'f', 0));
+        if (socket_) socket_->abort ();
+        scheduleReconnect ();
+        return;
+      }
     if (std::fabs (fs - opt_.rate) > 0.5)
       log (QString {"SpyServer: %1 S/s non disponibili, uso %2 S/s"}.arg (qint64 (opt_.rate)).arg (fs, 0, 'f', fs == std::floor (fs) ? 0 : 1));
     if (fs > 3.0e6) log ("SpyServer: campionamento alto, CPU alta sui PC vecchi (meglio rate=48000)", true);
@@ -544,10 +570,10 @@ namespace nbm
         rate_ = fs;
         if (onRate) onRate (rate_);                 // prima dei campioni nuovi: i canali si rifanno
       }
-    // al massimo circa 1 s di dati nel buffer di Qt (8 byte a coppia in float), mai oltre 8 MB (revisione: 80 MB
-    // a 10 MS/s proprio sul PC vecchio che non tiene il passo)
-    socket_->setReadBufferSize (std::min<qint64> (8 << 20, std::max<qint64> (65536, qint64 (fs) * 8)));
     quint32 const format = info_.forcedFormat ? info_.forcedFormat : opt_.format;
+    // al massimo circa 250 ms di dati nel buffer di Qt, mai oltre 8 MB (revisione: 80 MB a 10 MS/s proprio sul PC
+    // vecchio che non tiene il passo; voce 460: prima 1 s in float, una raffica bloccava il thread audio/TX)
+    socket_->setReadBufferSize (readBufferBytes (fs, format));
     send (setSetting (StreamingMode, StreamTypeIq));
     send (setSetting (IqFormat, format));
     send (setSetting (IqDecimation, quint32 (stage)));

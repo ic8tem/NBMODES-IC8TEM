@@ -19870,6 +19870,38 @@ A fine orario (o quando chiudi il programma) ti chiedo se vuoi l&apos;estratto A
         <translation>Nascondi i messaggi con questi nominativi o parole (Filtri › Parole chiave › nascondi)</translation>
     </message>
     <message>
+        <source>Highlight the decodes with these callsigns (italic capitals, in the colour chosen with Colour). Separate with commas or spaces; * = any characters, e.g. 3Y*, */P</source>
+        <translation>Evidenzia le decodifiche con questi nominativi (corsivo maiuscolo, nel colore scelto con Colore). Separali con virgole o spazi; * = qualsiasi carattere, es. 3Y*, */P</translation>
+    </message>
+    <message>
+        <source>Highlight the decodes with these grids in the message (italic capitals, in the colour chosen with Colour), e.g. JN*, KN05</source>
+        <translation>Evidenzia le decodifiche con questi locatori nel messaggio (corsivo maiuscolo, nel colore scelto con Colore), es. JN*, KN05</translation>
+    </message>
+    <message>
+        <source>Highlight the decodes from these countries (italic capitals, in the colour chosen with Colour). Names as in the DXCC list or prefixes, separated by commas, e.g. Italy, OH, HB9</source>
+        <translation>Evidenzia le decodifiche da questi paesi (corsivo maiuscolo, nel colore scelto con Colore). Nomi come nella lista DXCC o prefissi, separati da virgole, es. Italy, OH, HB9</translation>
+    </message>
+    <message>
+        <source>Hide the callsigns, grids and countries rows above RX Frequency to give more room to the decodes. The highlighting keeps working; untick to edit them again</source>
+        <translation>Nasconde le righe nominativi, locatori e paesi sopra Frequenza RX per dare piu&apos; spazio alle decodifiche. L&apos;evidenziazione resta attiva; togli la spunta per modificarle di nuovo</translation>
+    </message>
+    <message>
+        <source>Colour</source>
+        <translation>Colore</translation>
+    </message>
+    <message>
+        <source>Colour of the decodes highlighted by the callsigns, grids and countries rows</source>
+        <translation>Colore delle decodifiche evidenziate dalle righe nominativi, locatori e paesi</translation>
+    </message>
+    <message>
+        <source>Colour of the highlighted decodes</source>
+        <translation>Colore delle decodifiche evidenziate</translation>
+    </message>
+    <message>
+        <source>Highlight callsigns, grids, countries…</source>
+        <translation>Evidenzia nominativi, locatori, paesi…</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6827"/>
         <source>grids:</source>
         <translation>locatori:</translation>
@@ -36303,6 +36335,14 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
         <source>(hidden)</source>
         <translation>«nascosto»</translation>
     </message>
+    <message>
+        <source>(not sent: not connected)</source>
+        <translation>(non inviata: non collegato)</translation>
+    </message>
+    <message>
+        <source>(not sent: not logged in)</source>
+        <translation>(non inviata: accesso non finito)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TelnetWindow</name>
@@ -36612,6 +36652,57 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
     <message>
         <source>Exchange every 30 s. Order: airplanes.live, then OpenSky.</source>
         <translation>Scambio ogni 30 s. Ordine: airplanes.live, poi OpenSky.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::HighlightDialog</name>
+    <message>
+        <source>Highlight callsigns, grids and countries</source>
+        <translation>Evidenzia nominativi, locatori e paesi</translation>
+    </message>
+    <message>
+        <source>The decodes that match are written in italic capitals, in the colour chosen below, in every view. The lines that call me stay red.</source>
+        <translation>Le decodifiche che corrispondono si scrivono in corsivo maiuscolo, nel colore scelto qui sotto, in tutte le viste. Le righe che chiamano me restano rosse.</translation>
+    </message>
+    <message>
+        <source>List switched on</source>
+        <translation>Lista accesa</translation>
+    </message>
+    <message>
+        <source>Callsigns</source>
+        <translation>Nominativi</translation>
+    </message>
+    <message>
+        <source>Separate with commas or spaces; * = any characters, e.g. 3Y*, */P. IC8TEM also matches IC8TEM/P and EA8/IC8TEM</source>
+        <translation>Separati da virgole o spazi; * = qualsiasi carattere, per esempio 3Y*, */P. IC8TEM vale anche per IC8TEM/P e EA8/IC8TEM</translation>
+    </message>
+    <message>
+        <source>Grids</source>
+        <translation>Locatori</translation>
+    </message>
+    <message>
+        <source>The grid written in the message, e.g. JN*, KN05. A 6-character grid also matches its 4-character square, because FT8 messages carry only 4 characters</source>
+        <translation>Il locatore scritto nel messaggio, per esempio JN*, KN05. Un locatore di 6 caratteri vale anche per il suo quadrato di 4, perché i messaggi FT8 ne portano solo 4</translation>
+    </message>
+    <message>
+        <source>Countries</source>
+        <translation>Paesi</translation>
+    </message>
+    <message>
+        <source>Names as in the DXCC list or prefixes, separated by commas, e.g. Italy, OH, HB9</source>
+        <translation>Nomi come nell'elenco DXCC o prefissi, separati da virgole, per esempio Italy, OH, HB9</translation>
+    </message>
+    <message>
+        <source>Colour…</source>
+        <translation>Colore…</translation>
+    </message>
+    <message>
+        <source>Colour of the highlighted decodes</source>
+        <translation>Colore delle decodifiche evidenziate</translation>
+    </message>
+    <message>
+        <source>How a highlighted decode looks</source>
+        <translation>Come appare una decodifica evidenziata</translation>
     </message>
 </context>
 <context>
@@ -37667,6 +37758,10 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
     <message>
         <source>Choose which countries, grids and continents to see. They work with Filters on.</source>
         <translation>Scegli quali Paesi, quadrati e continenti vedere. Valgono con «Filtri accesi».</translation>
+    </message>
+    <message>
+        <source>Callsigns, grids and countries to show in italic capitals, in a colour you choose. They hide nothing.</source>
+        <translation>Nominativi, locatori e paesi da mostrare in corsivo maiuscolo, nel colore che scegli. Non nascondono nulla.</translation>
     </message>
     <message>
         <source>Shows everything for a moment, without losing the filter choices.</source>

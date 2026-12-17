@@ -36,6 +36,42 @@ IC8TEM: «quando hai finito questa unione, devi rileggere tutto quello che ti ho
 - **Documento tecnico sulla decodifica** (14/12): «apri nuova sessione per discussione di un documento tecnico che spieghi come sia effettuata la decodifica nei vari modi (ft8 ft4 q65 msk144 fsk441 etc)»: sessione `doc-decodifica-modi` aperta, nessun commit ancora. Decisione: «JTTY COME FST4 E QRA64 NON MI INTERESSANO DA AGGIUNGERE AL PROGRAMMA, COSì COME JS8CALL».
 - **439**: i rami del cloud toccano solo FT8, nessun file FT4.
 
+## Voce 460 (17/12): punti bassi della verifica 451 — FATTA in parte il 17/12
+
+Dalla verifica 451 (IC8TEM: «fra 6 ore vorrei una nuova verifica su codice principale e su tutti i commit»; report in `NBMODES-build\memoria\verifica-451-17dic.md`), la sessione generale ha assegnato a questa voce i punti bassi e le piccolezze sicure, fuori dai file su cui lavorano altre sessioni. Ramo `v460-punti-bassi` da rel1100 3c0c49cfd.
+- **Fatti** (un commit per gruppo, con prove; commit 452c6c8c1, b8d2d3f43, 9d19db54c, 68a3189f8, 06c10bb13):
+  - SpyServer e KiwiSDR, contro i server rotti od ostili (R1-1, R1-2, R1-3, R1-4);
+  - TCI: il testo d'errore all'avvio (R1-6);
+  - DX cluster: la riga segreta non mandata e la password salvata solo a un invito vero (R5-11, R5-12);
+  - b8 in aggiunta (spento di serie): la Russia asiatica a est, le righe a7 fuori dalla storia FT8SD, il tempo e il caricamento (R2-2, R2-4, R2-7, R2-8);
+  - `tools/recupera-qso.mjs`: MODE/SUBMODE ADIF e le date rotte (R5-14).
+- **Non toccati, perché cadono su file di altre sessioni** (da fare lì):
+  - aggiornatore, sessione 454:
+    - R5-7: un errore passeggero di I/O o di memoria scarta la release per sempre; va scartata in modo permanente solo per un digest sbagliato su un corpo completo;
+    - R5-8: lo script copia anche col processo vecchio vivo;
+    - R5-16: il timer da 10 s resta acceso con gli aggiornamenti spenti; costo nullo, scelta voluta;
+    - R5-17: `nbmodes-carica-release.yml` prende solo gli artefatti `nbmodes-ic8tem-*`, quindi il `.nbmpkg2` x64 non arriva; va accettato e la pubblicazione va fermata se manca uno dei due pacchetti. È già nel «Resta» della voce 454.
+  - doppio ascolto e ALC, voce 457 alla sessione 455:
+    - R3-8: segni `DivMarks`, spenti di serie. `displaytext.cpp` cerca fino a 600 blocchi per segno; cercare solo dal fondo e mai nella finestra RX;
+    - R2-5: impostazioni rilette per ogni riga della radio (`nbmDivRemoteSecond`); serve una cache;
+    - R1-8: una riga LOG_WARN a ogni QSY col secondo canale del KiwiSDR (`NbmSdrInput.cpp:346-365`);
+    - R4-4: avviso ALC a ogni TX (`warnedLimit_` azzerato da `endTx`); una volta per banda o base, insieme alla R4-1.
+  - `mainwindow_nbmlayout.cpp`, quando sarà libero:
+    - R3-6: la casella della frequenza CQ torna attiva a ogni cambio di modo anche con «Tx CQ» spento (~12512); serve `setEnabled (!mshv && ui->cbCQTx->isChecked ())`;
+    - R3-7: il timer da 500 ms gira anche a finestra ridotta a icona;
+    - R3-3: `stat->sizeHint ()` è letto prima del controllo; solo pulizia.
+  - ramo 441, all'unione (sessione 419, dettagli già mandati): R6-2 (jolly come regex), R6-3 (paesi ricalcolati a ogni nbmLoadFilter), R6-4, R6-5, R6-8 (manuale).
+- **Da decidere con IC8TEM:**
+  - R5-6: col lato HOT «Automatico», al cambio d'ora (06, 12, 18 al punto medio) file di stato e rotore non si aggiornano. Il rotore deve girare da solo a metà sked? Se sì: un controllo ogni minuto, solo con HOT acceso e modo MS.
+  - R3-9: nella vista SWL i pulsanti «Solo CQ/73» e Bypass sembrano accesi ma non filtrano. Due strade: grigi con un fumetto, oppure filtri validi anche in SWL.
+  - R3-2: il Fox resta acceso passando da FT8 a FT4, quindi la MA è bloccata. Si lascia così (lo stato è vero), oppure si azzera il Fox all'uscita da FT8 come si fa per l'Hound?
+- **Lasciati di proposito:**
+  - R1-7: avviso rosso falso del KiwiSDR per qualche secondo all'avvio, solo con il centro salvato sopra 32 MHz. La correzione sicura (avvisare solo se resta fuori gamma dopo la prima sintonia) chiede un timer in più: NIT.
+  - R5-13: la tabella dei Dati aerei si rilegge anche a finestra nascosta; pochi ms ogni 30 s.
+  - R2-6: la fase di rc9 in singola precisione non si vede.
+  - R2-9: la rilettura dei .cfg è lo schema di sempre.
+  - Plausibili, da decidere se mai serviranno: R4-3, R5-5, R5-10.
+
 ## Voce 455 (16/12, IZ1DNQ): trasmette nella sotto-banda CW e non sulla frequenza di ricezione — FATTA il 16/12
 
 IC8TEM: «commit iz1dnq: il programma va in trasmissione su sub-banda cw e non in su vfo giusto della ricezione. a prescindere da possibili errori, inserisci nei ringraziamenti anche fabrizio iz1dnq».

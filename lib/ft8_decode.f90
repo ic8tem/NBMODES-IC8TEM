@@ -162,7 +162,7 @@ contains
     real sbase(NH1)
     real candidate(3,MAXCAND)
     logical, intent(in) :: lft8apon,lapcqonly,nagain
-    logical newdat,lsubtract,ldupe,lrefinedt,ltry_a8
+    logical newdat,lsubtract,ldupe,lrefinedt,ltry_a8,lplaus
     logical*1 ldiskdat
     logical la8
     character*12 mycall12,hiscall12,call_1,call_2
@@ -368,13 +368,16 @@ contains
               ! IC8TEM-Claude (16/12, IC8TEM: «si aggiungi contro righe false»): in aggiunta al multithread una
               ! riga nuova non plausibile (nominativo fuori da cty.dat, locatore a piu' di 4500 km dal paese, P5)
               ! si scarta del tutto: niente uscita, niente tabella a7, quindi niente storia FT8SD (lib/nbm_plaus.f90)
+              ! IC8TEM-Claude (17/12, voce 460, verifica 451 R2-8): niente «cycle» per la riga non plausibile, che
+              ! saltava il controllo del tempo di b8 in aggiunta qui sotto
               if(.not.extra_known(this,msg37)) then
-                 if(this%extra_mode) then
-                    if(.not.nbm_plaus_ok(msg37)) cycle
+                 lplaus=.true.
+                 if(this%extra_mode) lplaus=nbm_plaus_ok(msg37)
+                 if(lplaus) then
+                    call this%callback(sync,nsnr,xdt,f1,msg37,iaptype,qual,evidence)
+                    call nbm_src_note(min(ipass,3))   ! IC8TEM-Claude (6/12): passata 1, 2 o 3 di WSJT-X beta8
+                    call ft8_a7_save(jseq,xdt,f1,msg37)  !Enter decode in table
                  endif
-                 call this%callback(sync,nsnr,xdt,f1,msg37,iaptype,qual,evidence)
-                 call nbm_src_note(min(ipass,3))   ! IC8TEM-Claude (6/12): passata 1, 2 o 3 di WSJT-X beta8
-                 call ft8_a7_save(jseq,xdt,f1,msg37)  !Enter decode in table
               else if(.not.this%extra_mode) then
                  call ft8_a7_save(jseq,xdt,f1,msg37)  !Enter decode in table
               endif

@@ -245,7 +245,7 @@ namespace nbm
     bool parseSnd (QByteArray const& body, bool iq, SndFrame * f, std::vector<std::complex<float>>& out, ImaAdpcm * adpcm)
     {
       int const head = 7 + (iq ? 10 : 0);
-      if (body.size () < head || !f) return false;
+      if (body.size () < head || body.size () > MaxSndBytes || !f) return false;   // voce 460: limite di 64 KB
       auto const * u = reinterpret_cast<unsigned char const *> (body.constData ());
       SndFrame s;
       s.flags = u[0];

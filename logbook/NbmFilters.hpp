@@ -87,9 +87,16 @@ namespace nbm
     // true = la riga si mostra. grid puo' essere vuoto (messaggio senza locatore):
     // in quel caso i filtri sui quadrati "si" non la scartano.
     // countriesOnly (voce 145, modi meteor scatter): valgono solo DXCC si'/no
+    // dxccShortName (17/12, IC8TEM: «correggi anche i Filtri DXCC per Germany»): il nome abbreviato che si vede a destra
+    // della riga; cty.dat dice «Fed. Rep. of Germany», lo schermo «Germany», e l operatore scrive quello che vede
     bool accept (QString const& grid, QString const& continent, QString const& dxccName,
-                 QString const& dxccPrefix, bool newOnBand, bool countriesOnly = false) const
+                 QString const& dxccPrefix, bool newOnBand, bool countriesOnly = false,
+                 QString const& dxccShortName = {}) const
     {
+      auto const inList = [&] (QStringList const& list, QStringList const& names) {
+          return dxccMatches (list, dxccName, dxccPrefix) || nameIn (names, dxccName)
+              || (!dxccShortName.isEmpty () && dxccMatches (list, dxccShortName, {}));
+        };
       if (!enabled) return true;
       if (!countriesOnly)
         {
@@ -99,9 +106,8 @@ namespace nbm
           if (!continents.isEmpty () && !continent.isEmpty () && !continents.contains (continent.toUpper ()))
             return false;
         }
-      if (!dxccYes.isEmpty () && !dxccMatches (dxccYes, dxccName, dxccPrefix) && !nameIn (dxccYesNames, dxccName))
-        return false;
-      if (dxccMatches (dxccNo, dxccName, dxccPrefix) || nameIn (dxccNoNames, dxccName)) return false;
+      if (!dxccYes.isEmpty () && !inList (dxccYes, dxccYesNames)) return false;
+      if (inList (dxccNo, dxccNoNames)) return false;
       if (countriesOnly) return true;
       if (!grid.isEmpty ())
         {

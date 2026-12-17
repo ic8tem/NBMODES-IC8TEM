@@ -39,6 +39,9 @@ namespace nbm
     int constexpr DefaultPort = 8073;
     double constexpr NominalRate = 12000.0;       // il server dice quello vero (sample_rate=12001.135...)
     double constexpr PassHz = 5000.0;             // banda I/Q chiesta: -5000..+5000 Hz attorno a freq
+    // IC8TEM-Claude (17/12, voce 460, verifica 451 R1-4): i frame SND veri sono di 0,5-2 KB; uno da 4 MB (server
+    // rotto od ostile) faceva crescere iq_ e i buffer dei canali a 150-200 MB, tenuti fino alla chiusura
+    int constexpr MaxSndBytes = 64 << 10;
     double constexpr MaxCenterHz = 32.0e6;        // i KiwiSDR ricevono fino a 30 MHz (32 sui modelli larghi)
     qint64 constexpr WarnDelayMs = 2000;          // oltre 2 s l'FT8 non decodifica piu' bene
     qint64 constexpr MaxDelayMs = 10000;          // ritardo= al massimo 10 s
@@ -103,7 +106,7 @@ namespace nbm
     // corpo di un «SND» (senza le 3 lettere). iq: modo I/Q (10 byte d'ora GPS prima dei campioni). false se il frame
     // e' troppo corto o compresso (in I/Q il KiwiSDR non comprime mai). Voce 44b, audio (iq false): campioni reali in
     // out[].real (), ADPCM decodificato con adpcm (senza adpcm il frame compresso e' scartato); false anche per un frame
-    // I/Q arrivato in modo audio (altro formato)
+    // I/Q arrivato in modo audio (altro formato); false anche oltre MaxSndBytes (voce 460)
     bool parseSnd (QByteArray const& body, bool iq, SndFrame * f, std::vector<std::complex<float>>& out,
                    ImaAdpcm * adpcm = nullptr);
 

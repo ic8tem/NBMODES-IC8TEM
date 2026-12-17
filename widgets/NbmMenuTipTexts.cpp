@@ -209,6 +209,7 @@ namespace nbm
         {"nbmMenuRows", QT_TRANSLATE_NOOP ("NbmMenuTips", "Filters on the decoded lines: they hide, they do not change decoding."), nullptr, false, false},
         {"nbmActFiltersOn", QT_TRANSLATE_NOOP ("NbmMenuTips", "Turns the chosen filters on or off."), nullptr, false, false},
         {"nbmActFilters", QT_TRANSLATE_NOOP ("NbmMenuTips", "Choose which countries, grids and continents to see. They work with Filters on."), nullptr, false, false},
+        {"nbmActHighlight", QT_TRANSLATE_NOOP ("NbmMenuTips", "Callsigns, grids and countries to show in italic capitals, in a colour you choose. They hide nothing."), nullptr, false, false},
         {"nbmActBypass", QT_TRANSLATE_NOOP ("NbmMenuTips", "Shows everything for a moment, without losing the filter choices."), nullptr, false, false},
         {"nbmActCqOnly", QT_TRANSLATE_NOOP ("NbmMenuTips", "Shows only CQ and 73 lines."), nullptr, false, false},
         {"nbmActOnlyNew", QT_TRANSLATE_NOOP ("NbmMenuTips", "Shows only countries or grids new on this band."), nullptr, false, false},
