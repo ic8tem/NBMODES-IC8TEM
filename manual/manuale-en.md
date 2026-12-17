@@ -188,6 +188,11 @@ Full description in the **Colors, notifications and filters** chapter.
 
 ## Radio and CAT
 
+- **TX on the same frequency as the DX** (item 482): the new box **Allow TX on the same frequency as the DX**
+  (*Settings › General*, **Behavior** box) is **on by default**, also for those who update. This means that in FT8 and
+  FT4 the WSJT-X anti-QRM stop is gone: if you call the DX on their own frequency and they answer someone else, TX goes
+  on. The stop stays in Fox/Hound, in contests, with W&P+ Hunt and with Multi Answer. If you want the WSJT-X and JTDX
+  behaviour, untick it. Asked for by IK0NHT.
 - **Switching the radio on and off** from the program, as in JTDX (item 413): **☰ › Tools › Radio power**, and two boxes in **Settings › Radio**.
 - **«Fake It» split**: a VFO B left over from another use no longer becomes the transmit frequency; the transmit frequency is checked before PTT (item 455).
 - **Without CAT** the program starts again from the last frequency used (item 448).
@@ -1623,6 +1628,7 @@ In the **Behavior** box, on the watchdog row, there are the rules that stop or c
 | **Stop TX if the DX is not decoded for:** | stops TX (the DX call stays) when the station you are calling is not decoded at all, not even while it works others, for that many periods in a row. Values: «never», then from 2 up | never |
 | **then wait for the DX and call again when decoded** | when the stop above trips, NBMODES waits for that DX (orange frame, as with a right click on Enable TX) and calls it again as soon as it is back, at most 3 times | off |
 | **Pause while the DX works another station** | while you call the DX (Tx1/Tx2) and it works someone else, NBMODES does not transmit (Enable TX stays on) and resumes when that QSO ends, or after 4 periods without hearing it | off |
+| **Allow TX on the same frequency as the DX** | FT8/FT4: if you call the DX on their own frequency and they answer someone else, TX goes on. Off: TX stops, as in WSJT-X and JTDX, so as not to cover the station the DX has chosen (it usually transmits right there, in your same period). Fox/Hound, contests, W&P+ Hunt and Multi Answer keep the stop. Asked for by IK0NHT | on |
 | **Directed CQ only if for me** | automatic replies to CQs (Wait and Pounce, «CQ:») skip directed CQs not meant for you: another continent (CQ NA from Europe), CQ DX from your own continent, CQ with a frequency (CQ 145). Double-click always stays free | on |
 
 The repeats and the stop for an undecoded DX apply in FT8, FT4 and FT2 with *Auto Seq* on; not with Multi Answer, Fox/Hound and contests. The stop for an undecoded DX comes from an idea in JTDX 2.2.160; «then wait for the DX…» was born from a request by IK0NHT.
