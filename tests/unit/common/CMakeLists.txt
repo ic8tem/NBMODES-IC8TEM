@@ -1040,6 +1040,13 @@ target_link_libraries (test_nbm_jtdx_fit Qt5::Test)
 add_test (NAME test_nbm_jtdx_fit COMMAND test_nbm_jtdx_fit)
 set_tests_properties (test_nbm_jtdx_fit PROPERTIES TIMEOUT 30)
 
+# IC8TEM-Claude (17/12, voce 456): la finestra si ingrandisce da sola solo al primo avvio (NbmFirstStartWindow.hpp)
+add_executable (test_nbm_first_start_window test_nbm_first_start_window.cpp)
+target_include_directories (test_nbm_first_start_window PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_first_start_window Qt5::Test)
+add_test (NAME test_nbm_first_start_window COMMAND test_nbm_first_start_window)
+set_tests_properties (test_nbm_first_start_window PROPERTIES TIMEOUT 30)
+
 # IC8TEM-Claude (9/12, voce 93): F Tol MSK144 riparte sempre da 500
 add_executable (test_nbm_ftol_start test_nbm_ftol_start.cpp)
 target_include_directories (test_nbm_ftol_start PRIVATE ${CMAKE_SOURCE_DIR})
