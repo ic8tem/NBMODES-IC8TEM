@@ -24,12 +24,11 @@ Regole: il nome di persona compare solo se è già pubblico nel README o nella f
 | IW1DQS | Davide | righe dei pannelli, invio UDP al log (EasyLog), cambio profilo in compatta, evidenziazione di nominativi e locatori, chiamanti in rosso | 109, 300, 440-442 |
 | IU1TKT | Tamara | righe dei pannelli | 109 |
 | IZ0JNY | Ivan | guadagno di ricezione col TCI, ExpertSDR in TCI, rotori e amplificatore in una finestra, schede delle Impostazioni tagliate | 91, 428, 429 |
-| IU6PPX | Cristian | prove delle versioni di collaudo | — |
+| IU6PPX | Cristian | prove delle versioni di collaudo; registro con l'FTDX-10 e il CAT muto, col nominativo del suo club IQ6TC (4/12, «Cerca CAT») | — |
 | IT9FTP | Giuseppe | QO-100 con up-converter, split libero, log del satellite | 300, 432 |
-| IZ8DSX | — | registro con l'IC-9700 in split (12/12) | — |
+| IZ8DSX | Luigi | registro con l'IC-9700 in split (12/12) | — |
 | IU5HIU | Simona | **prove e programmi su Linux**, parametri da riga di comando | 147 |
-| IQ6TC | — | errore CAT con FTDX-10 | — |
-| IC8FAX | — | registri MSK144, vista MSHV che non torna a MSK144 (registro del 15/12) | 415 |
+| IC8FAX | Giacobbe | registri MSK144, vista MSHV che non torna a MSK144 (registro del 15/12) | 415 |
 | IU8RYQ | Claudio | QO-100 a 13 cm, offset con il segno sbagliato | 92 |
 | IU1DOF | — | registro sul motore sensibile e sul doppio NB | — |
 | IK0CHU | Mauro | dimensione dei caratteri nelle finestre | — |
