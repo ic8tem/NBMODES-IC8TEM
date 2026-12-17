@@ -299,6 +299,9 @@ public:
   Q_SLOT virtual void query_rf_power () { Q_EMIT rf_power_level (false, 0); }
   Q_SLOT virtual void set_rf_power (int /* percent */) { Q_EMIT rf_power_level (false, 0); }
   Q_SIGNAL void rf_power_level (bool available, int percent) const;
+  // IC8TEM-Claude (17/12, voce 485): collegamento col programma della radio (TCI) perso / tornato mentre la radio resta
+  // aperta e si riprova da soli ogni 5 s; stale: il server non rispondeva piu' con il collegamento aperto
+  Q_SIGNAL void link_state_changed (bool up, bool stale) const;
   // IC8TEM-Claude (16/12, voce 413, IZ0BTV): spegne la radio via CAT. Lo chiede solo Configuration alla
   // chiusura normale di NBMODES, subito prima di stop (mai per un riavvio del CAT o un errore). Ogni motore
   // controlla da se' di essere collegato e fuori dalla TX; di serie non fa nulla (motore senza comando).

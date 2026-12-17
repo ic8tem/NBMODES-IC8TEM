@@ -638,6 +638,8 @@ public:
   Q_SIGNAL void transceiver_update (Transceiver::TransceiverState const&) const;
   // NBMODES (voce 47): potenza RF letta dalla radio; available = false se la radio non la offre via CAT
   Q_SIGNAL void transceiver_rf_power_level (bool available, int percent) const;
+  // IC8TEM-Claude (17/12, voce 485): collegamento TCI perso / tornato, la radio resta aperta (MainWindow: avviso, niente TX)
+  Q_SIGNAL void transceiver_link_changed (bool up, bool stale) const;
   Q_SIGNAL void transceiver_TCIframesWritten (qint64) const;
   Q_SIGNAL void transceiverReceiveAudio (ReceiveAudio) const;
   Q_SIGNAL void continuousAudioAvailable (JttyReceiveMailboxPtr) const;

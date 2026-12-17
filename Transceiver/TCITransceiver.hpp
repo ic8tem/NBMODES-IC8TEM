@@ -19,6 +19,7 @@
 
 #include <QtWebSockets/QWebSocket>
 #include <QTimer>
+#include <QElapsedTimer>
 #include <QEventLoop>
 #include <QVector>
 #include <mutex>
@@ -266,6 +267,12 @@ private:
   QTimer * linkTimer_ {nullptr};
   bool ready_seen_ {false};
   bool link_polling_ {false};   // tci_link_poll gia' in corso (link_tick o do_poll): niente secondo ripristino
+  // IC8TEM-Claude (17/12, voce 485, IW2DNI con ExpertSDR3): collegamento aperto ma server fermo (NbmTciLink.hpp)
+  bool liveness_check ();         // true: collegamento appeso, appena chiuso
+  bool stale_close_ {false};      // voce 485: la prossima chiusura l'ha fatta liveness_check (server fermo)
+  int wait_depth_ {0};            // attese annidate in corso (mysleepN, attesa del PTT): niente controllo dentro
+  nbm::TciLiveness liveness_;
+  QElapsedTimer liveClock_;
   bool drive_known_ {false};        // voce 120: drive letto dall SDR
   bool frequency_refused_ {false};   // voce 120: l SDR ha rifiutato l ultima frequenza RX (niente TX)
   bool ESDR3;
