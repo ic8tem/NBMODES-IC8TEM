@@ -2463,6 +2463,13 @@ MainWindow::MainWindow(QDir const& temp_directory,
       QDir data {QStandardPaths::writableLocation (QStandardPaths::DataLocation)};
       m_nbmG7 = new nbm::G7Locator {&m_network_manager, data.absoluteFilePath ("CALL3.TXT"), this};
       m_nbmG7->canWrite = [this] { return !(m_nbmCall3 && m_nbmCall3->busy ()); };
+      // IC8TEM-Claude (18/12, voce 487, IC8TEM: «Riga nella barra di stato»): mentre l'indice di CALL3 si rilegge da
+      // capo (oltre 1 s) la barra di stato lo dice; si toglie solo se c'e' ancora quella riga
+      connect (m_nbmG7, &nbm::G7Locator::indexBuilding, this, [this] (bool busy) {
+          auto const text = tr ("Preparing the callsign list…");
+          if (busy) statusBar ()->showMessage (text);
+          else if (statusBar ()->currentMessage () == text) statusBar ()->clearMessage ();
+        });
       // 1/12: il locatore di chi non lo scrive nella riga viene dalla memoria (in aria, poi CALL3.TXT): i colori restano
       nbm::knownGridLookup () = [this] (QString const& call) {
           auto g = m_decodedGridHistory.lookup (call);

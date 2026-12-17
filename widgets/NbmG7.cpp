@@ -666,6 +666,8 @@ namespace nbm
         // l'indirizzo di un indice gia' liberato)
         flushIndex_ = nullptr;
         ownSize_ = ownMs_ = -2;
+        if (buildingTimer_) buildingTimer_->stop ();
+        if (buildingShown_) {buildingShown_ = false; Q_EMIT indexBuilding (false);}
       });
     connect (tick_, &QTimer::timeout, this, &G7Locator::tick);
     tick_->start (60 * 1000);
@@ -778,6 +780,17 @@ namespace nbm
         LOG_INFO ("T1 CALL3: indice riletto da capo in " << t.elapsed () << " ms, " << idx->size () << " voci");
         return idx;
       }));
+    // IC8TEM-Claude (18/12, voce 487, IC8TEM: «Riga nella barra di stato»): circa 4 s con 1,3 milioni di voci sull'i7,
+    // di piu' sui PC vecchi. La riga compare solo se dopo 1 s la rilettura e' ancora in corso
+    if (!buildingTimer_)
+      {
+        buildingTimer_ = new QTimer {this};
+        buildingTimer_->setSingleShot (true);
+        connect (buildingTimer_, &QTimer::timeout, this, [this] {
+            if (loader_.isRunning () && !buildingShown_) {buildingShown_ = true; Q_EMIT indexBuilding (true);}
+          });
+      }
+    buildingTimer_->start (1000);
   }
 
   void G7Locator::request (QString const& raw)
@@ -1175,14 +1188,18 @@ namespace nbm
     return f;
   }
 
-  void G7Locator::waitCloseWrite (int ms)
+  bool G7Locator::waitCloseWrite (int ms)
   {
     auto& f = closeWrite ();
-    if (f.isFinished ()) return;
+    if (f.isFinished ()) return true;
     QElapsedTimer t;
     t.start ();
     while (!f.isFinished () && t.elapsed () < ms) QThread::msleep (20);
-    if (!f.isFinished ()) LOG_WARN ("CALL3.TXT: scrittura di chiusura non finita dopo " << ms / 1000 << " s, si va avanti");
+    if (f.isFinished ()) return true;
+    // IC8TEM-Claude (17/12, voce 487, IC8TEM: «Fino a 30 s»): QSaveFile sostituisce CALL3.TXT solo a scrittura
+    // completa; chi chiama decide se uscire (main.cpp) o andare avanti (cambio di configurazione: la scrittura arriva)
+    LOG_WARN ("CALL3.TXT: salvataggio di chiusura non finito dopo " << ms / 1000 << " s");
+    return false;
   }
 
   // IC8TEM-Claude T1 (4/12): il corpo e' passato in apply_learned (sopra): via veloce riga per riga quando il file

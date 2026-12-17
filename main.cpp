@@ -78,6 +78,7 @@
 #include "widgets/NbmSupportBundle.hpp"   // IC8TEM-Claude (10/12, voce 153): --support-bundle
 #include "widgets/NbmGuiWatch.hpp"        // IC8TEM-Claude (17/12, voce 487): cane da guardia della finestra
 #include "widgets/NbmG7.hpp"              // IC8TEM-Claude (17/12, voce 487): attesa della scrittura di CALL3 alla chiusura
+#include <boost/log/core.hpp>
 #include "widgets/NbmInstance.hpp"   // IC8TEM-Claude (10/12, voce 118): gruppo della barra delle applicazioni
 #include "widgets/NbmInstanceLock.hpp"   // IC8TEM-Claude (17/12, voce 479): copia appesa, blocco orfano, seconda istanza
 #include <QElapsedTimer>
@@ -2073,8 +2074,24 @@ int main(int argc, char *argv[])
       while (!multi_settings.exit () && !result && !automated_test);
       nbm::guiwatch::stop ();   // IC8TEM-Claude (17/12, voce 487)
       // IC8TEM-Claude (17/12, voce 487, revisione): la scrittura di CALL3.TXT partita alla chiusura finisce prima che il
-      // blocco dell'istanza si tolga (una copia avviata subito dopo non la incrocia); la finestra e' gia' sparita
-      nbm::G7Locator::waitCloseWrite (60000);
+      // blocco dell'istanza si tolga (una copia avviata subito dopo non la incrocia); la finestra e' gia' sparita.
+      // IC8TEM: «Fino a 30 s», poi si esce: ~QApplication aspetterebbe il thread senza limite, quindi uscita diretta.
+      // Revisione: le impostazioni scritte alla chiusura stanno ancora nella memoria di QSettings (nessun sync):
+      // prima il sync e il registro, poi TerminateProcess come nelle altre uscite forzate (Configuration.cpp, voce 479:
+      // niente distacco delle DLL con un thread del pool ucciso a meta')
+      if (!nbm::G7Locator::waitCloseWrite (30000))
+        {
+          LOG_WARN ("CALL3.TXT: si esce senza aspettare oltre i 30 s: il file di prima resta intatto (salvataggio atomico),"
+                    " persi solo i nominativi nuovi di questa sessione");
+          multi_settings.settings ()->sync ();
+          boost::log::core::get ()->flush ();
+          std::fflush (nullptr);
+          instance_lock.unlock ();
+#ifdef Q_OS_WIN
+          TerminateProcess (GetCurrentProcess (), static_cast<UINT> (result));
+#endif
+          std::_Exit (result);
+        }
 
       // clean up lazily initialized resources
       jtty_release_fft_resources ();

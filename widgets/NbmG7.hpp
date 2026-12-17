@@ -96,6 +96,11 @@ namespace nbm
   class G7Locator : public QObject
   {
     Q_OBJECT
+  Q_SIGNALS:
+    // IC8TEM-Claude (18/12, voce 487, IC8TEM: «Riga nella barra di stato»): l'indice di CALL3 si rilegge da capo da
+    // oltre 1 s (busy = vero) oppure ha finito (falso, solo dopo un vero). Emesso dal thread della finestra (timer e
+    // QFutureWatcher): chi lo riceve non aspetta niente
+    void indexBuilding (bool busy);
   public:
     G7Locator (QNetworkAccessManager *, QString const& call3_path, QObject * parent = nullptr);
     ~G7Locator ();   // IC8TEM-Claude (5/12, C15): salva il neurone dei locatori alla chiusura
@@ -109,7 +114,7 @@ namespace nbm
     void flushAtClose ();         // voce 487: alla chiusura, scrittura in sottofondo (la finestra non resta ferma)
     // voce 487 (revisione): aspetta al massimo ms la scrittura di flushAtClose. Prima di togliere il blocco dell'istanza
     // (main.cpp), nell'uscita forzata (beforeForcedExit) e nel G7Locator della finestra nuova (cambio di configurazione)
-    static void waitCloseWrite (int ms);
+    static bool waitCloseWrite (int ms);   // vero = scrittura finita (o nessuna)
     static QFuture<void>& closeWrite ();   // la scrittura di chiusura in corso (una per processo)
     bool writing () const {return writing_;}
     QString lastStatus () const {return status_;}
@@ -152,6 +157,8 @@ namespace nbm
     qint64 ownMs_ {-2};
     std::shared_ptr<Call3Index> index_;
     QFutureWatcher<std::shared_ptr<Call3Index>> loader_;
+    QTimer * buildingTimer_ {nullptr};     // voce 487: 1 s dopo l'inizio della rilettura, la riga nella barra di stato
+    bool buildingShown_ {false};
     QHash<QString, QDateTime> asked_;
     QStringList queue_;
     QHash<QString, QString> learned_;      // in attesa di scrittura
