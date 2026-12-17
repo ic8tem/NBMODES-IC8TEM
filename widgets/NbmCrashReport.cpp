@@ -10,6 +10,7 @@
 // - un secondo thread che cade mentre il primo scrive aspetta, invece di far chiudere il processo a meta' rapporto;
 // - il filtro installato prima (CRT di mingw) si chiama ancora dopo il rapporto.
 #include "NbmCrashReport.hpp"
+#include "NbmLazyAlloc.hpp"   // voce 481 A9: nbm::kLazyCommitFailed
 
 #include <QDir>
 #include <QFile>
@@ -74,6 +75,9 @@ namespace nbm
             std::snprintf (g_line, sizeof g_line, "eccezione: 0x%08lX all'indirizzo %p\r\n",
                            static_cast<unsigned long> (g_ep->ExceptionRecord->ExceptionCode), addr);
             writeAll (f, g_line);
+            // IC8TEM-Claude (17/12, voce 481 A9): sollevata dal gestore delle aree audio (DecDataMutex.cpp)
+            if (g_ep->ExceptionRecord->ExceptionCode == nbm::kLazyCommitFailed)
+              writeAll (f, "memoria impegnata esaurita: Windows non ha dato altra memoria alle aree audio (voce 481)\r\n");
             HMODULE mod = nullptr;
             if (GetModuleHandleExW (GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
                                     reinterpret_cast<LPCWSTR> (addr), &mod) && mod)

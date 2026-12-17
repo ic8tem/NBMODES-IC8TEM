@@ -103,8 +103,57 @@ rel1100, CALL3 di serie, cascata alla CPU, FT8 con WAV (3274 righe in ALL.TXT):
 
 Niente cresce senza limite in questi 30 minuti. Lo storico dei pannelli ha il suo tetto: al ritmo di questa prova (3274 righe in 30 minuti) un pannello che riceve tutte le righe arriva a 5000 righe dopo circa 45 minuti. Non ho verificato con una corsa più lunga che la crescita poi si fermi.
 
+## A14 e A9, decise da IC8TEM (17/12 sera)
+
+**A14**, IC8TEM: «Sì, 2000 righe sui 4 GB».
+- Sui PC con meno di 5000 MB di RAM i pannelli delle decodifiche tengono 2000 righe, sopra 5000. Un PC da 4 GB dice 3,2-3,9 GB, uno da 6 GB circa 5,9.
+- Il numero lo fissa `main ()` prima di creare la finestra (`DisplayText::setNbmMaxLines`, `widgets/NbmPanelLines.hpp`); nel registro: «Pannelli delle decodifiche: al massimo N righe».
+- Prova `test_displaytext` (panelLinesFollowRam).
+
+**A9**, IC8TEM: «Sì, stasera».
+- Prima: `dec_data` (48 MB) e l'area del produttore dell'audio (43 MB per sorgente: Detector, TCI) erano impegnate tutte all'avvio (`VirtualAlloc` con `MEM_COMMIT`). Le pagine non toccate non stavano in RAM, ma contavano nella memoria impegnata, quella del «1003 MB impegnata» della foto di IK0LYL.
+- Ora (`DecDataMutex.cpp`, `NbmLazyAlloc.hpp`): solo `MEM_RESERVE`. Un gestore delle eccezioni (`AddVectoredExceptionHandler`, da Windows XP) impegna a pezzi da 1 MB la parte che il programma legge o scrive la prima volta, in C++ come nel Fortran, e l'accesso riparte. Le altre violazioni d'accesso non le tocca: il programma cade come prima.
+- Gli azzeramenti a inizio periodo saltano le pagine mai impegnate (sono già a zero): stesso risultato, nessuna pagina nuova.
+- Il kernel non passa dal gestore: un'API di sistema (ReadFile, WriteFile, fwrite, buffer audio) su pagine mai toccate fallirebbe. Oggi nessun punto lo fa: si copia sempre in un buffer proprio prima (controllato nella revisione: salvataggio WAV, caricamento WAV, memoria condivisa del decoder, Detector, TCI, routine Fortran della GUI). Avviso scritto accanto a `dec_data_t` e `ReceiveAudioStaging`.
+- Memoria impegnata esaurita: prima cadeva all'avvio con `bad_alloc`, ora al primo pezzo che manca con l'eccezione 0xC000012D, e il rapporto di crash scrive «memoria impegnata esaurita».
+- Ritorno a prima, sul campo o col debugger: variabile d'ambiente `NBM_LAZY_COMMIT=0`.
+- Le pagine impegnate restano fino alla chiusura: dopo un modo da 1800 s (FST4W-1800) l'impegnata resta quella di prima della voce. Il processo decoder non cambia.
+
+Revisione avversaria severa. Non ha trovato percorsi nuovi verso un crash. Correzioni fatte dopo:
+- il Detector nasce con 1800 s e il primo `reset` impegnava subito 41 MB: niente più impegno esplicito, solo al primo uso;
+- primo blocco con 1800 s: la GUI scriveva zeri su 43 MB; ora `lazy_zero` tocca solo le pagine impegnate;
+- memoria esaurita riconoscibile (0xC000012D);
+- misura arrotondata alla pagina;
+- base e misura lette una volta sola;
+- al massimo 8 ripetizioni dello stesso indirizzo;
+- `NBM_LAZY_COMMIT=0`.
+
+Prova `test_nbm_lazy_alloc`, 13 casi:
+- accessi oltre la parte impegnata e alla fine dell'area;
+- otto thread insieme;
+- regola del kernel;
+- azzeramento che non impegna;
+- posti della tabella riusati;
+- produttore e consumatore con il Detector appena nato a 1800 s.
+
+A parte:
+- una violazione d'accesso fuori dalle aree fa cadere il programma come prima;
+- con un limite di 96 MB al processo il programma si ferma con 0xC000012D.
+
+Banco nel programma vero (`--test-mode`, registrazioni d'esempio sul CABLE, 4-8 minuti per caso; GUI, MB in uso / impegnata):
+
+| Modo | Prima (rel1100 f6c4fabf2) | Dopo | Decodifiche |
+|---|---|---|---|
+| FT8 | 161 / 336 | 162 / 257 | 433 / 429 righe; differenze 22/17 messaggi, meno di due prove dello stesso exe (44/35) |
+| FT4 | 131 / 307 | 132 / 228 | 232 / 224 righe, stessi 17 messaggi |
+| Q65-30A | 123 / 211 | 124 / 132 | nessuna (registrazioni d'esempio) |
+| JT65B | 150 / 326 | 150 / 246 | nessuna (registrazioni d'esempio) |
+| MSK144 | 135 / 235 | 136 / 154 | 19 / 15 righe, stessi 3 messaggi |
+| FSK441 | 169 / 209 | 134 / 140 | silenzio |
+| WSPR | 129 / 214 | 129 / 138 | nessuna in ALL.TXT |
+
+Decoder uguale. Nessun crash.
+
 ## Proposte (decide IC8TEM)
 
-- **A14 (voce 390)**: storico dei pannelli più corto sui PC fino a 4 GB, `widgets/displaytext.cpp:166` (oggi 5000 righe). Lo storico si accorcia: cambia quello che l'operatore può scorrere.
 - CALL3: un solo vettore di hash per l'indice e la fase tardiva, 5-10 MB.
-- A9 (voce 390): `d2` impegnato solo per il periodo del modo, −90/−140 MB di impegnata; rischio medio.

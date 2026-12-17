@@ -28,6 +28,7 @@
 
 #include "commons.h"
 #include "widgets/NbmFalseDecode.hpp"
+#include "widgets/NbmPanelLines.hpp"
 #include "Configuration.hpp"
 #include "MetaDataRegistry.hpp"
 #include "JttyReceiveLine.hpp"
@@ -245,6 +246,28 @@ private:
   }
 
 private slots:
+  // IC8TEM-Claude (17/12, voce 481 A14, IC8TEM: «Sì, 2000 righe sui 4 GB»): 2000 righe sui PC con 4 GB o meno
+  void panelLinesFollowRam ()
+  {
+    QCOMPARE (nbm::panelMaxLines (3263), 2000);    // 4 GB, Windows 7 a 32 bit
+    QCOMPARE (nbm::panelMaxLines (4007), 2000);    // 4 GB con scheda integrata
+    QCOMPARE (nbm::panelMaxLines (5978), 5000);    // 6 GB
+    QCOMPARE (nbm::panelMaxLines (16310), 5000);
+    QCOMPARE (nbm::panelMaxLines (0), 5000);       // RAM non nota
+    QCOMPARE (DisplayText::nbmMaxLines (), 5000);
+    DisplayText::setNbmMaxLines (nbm::panelMaxLines (4007));
+    {
+      DisplayText display;
+      QCOMPARE (display.document ()->maximumBlockCount (), 2000);
+      QTextCursor cursor {display.document ()};
+      for (int i = 0; i < 2500; ++i) cursor.insertText (QStringLiteral ("riga %1\n").arg (i));
+      QCOMPARE (display.document ()->blockCount (), 2000);
+      QVERIFY (display.document ()->lastBlock ().previous ().text ().startsWith (QStringLiteral ("riga 2499")));
+    }
+    DisplayText::setNbmMaxLines (nbm::kPanelLinesDefault);
+    DisplayText display;
+    QCOMPARE (display.document ()->maximumBlockCount (), 5000);
+  }
   void workedFactsRespectSharedMatchingOptions_data ()
   {
     QTest::addColumn<bool> ("byMode");

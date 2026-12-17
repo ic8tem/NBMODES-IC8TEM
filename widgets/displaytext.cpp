@@ -162,8 +162,8 @@ DisplayText::DisplayText(QWidget *parent)
   viewport ()->setCursor (Qt::ArrowCursor);
   setWordWrapMode (QTextOption::NoWrap);
 
-  // max lines to limit heap usage
-  document ()->setMaximumBlockCount (5000);
+  // max lines to limit heap usage (voce 481 A14: 2000 sui PC con 4 GB o meno, NbmPanelLines.hpp)
+  document ()->setMaximumBlockCount (s_nbmMaxLines);
 
   // context menu erase action
   setContextMenuPolicy (Qt::CustomContextMenu);
@@ -1245,8 +1245,8 @@ void DisplayText::new_period ()
   // voce 8: chi mi chiama resta nella striscia per kKeepPeriods periodi
   m_nbmCallsMe.expire (++m_nbmPeriodCount);
   if (m_config->decodes_from_top ()) {
-    document ()->setMaximumBlockCount (4800);
-    document ()->setMaximumBlockCount (5000);
+    document ()->setMaximumBlockCount (s_nbmMaxLines - 200);
+    document ()->setMaximumBlockCount (s_nbmMaxLines);
   }
   alertsTimer.stop ();
   disconnect (&alertsTimer, &QTimer::timeout, this, &DisplayText::AudioAlerts);

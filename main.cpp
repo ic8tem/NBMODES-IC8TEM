@@ -58,6 +58,9 @@
 #include "nbm_build_info.h"
 #include "nbm_variant.h"   // IC8TEM-Claude 4/12: nome dell'applicazione (normale o COLLAUDO)
 #include "widgets/NbmGpu.hpp"
+#include "widgets/NbmHostDialogs.hpp"   // voce 481 A14: nbm::totalRamMB
+#include "widgets/NbmPanelLines.hpp"
+#include "widgets/displaytext.h"
 #include <cstring>
 #include "widgets/NbmTheme.hpp"
 #include "widgets/NbmToolTipWrap.hpp"   // IC8TEM-Claude 9/12 voce 88: fumetti su piu' righe
@@ -1780,6 +1783,10 @@ int main(int argc, char *argv[])
             }
 #endif
           Configuration::set_secret_store (&secretLoad, &secretStore);   // voce 203: prima della Configurazione
+          // IC8TEM-Claude (17/12, voce 481 A14, IC8TEM: «Sì, 2000 righe sui 4 GB»): storico dei pannelli piu' corto sui PC
+          // con 4 GB o meno, prima di creare i pannelli
+          DisplayText::setNbmMaxLines (nbm::panelMaxLines (nbm::totalRamMB ()));
+          LOG_INFO ("Pannelli delle decodifiche: al massimo " << DisplayText::nbmMaxLines () << " righe (RAM " << nbm::totalRamMB () << " MB)");
           MainWindow w(temp_dir, &multi_settings, decoderSession, downSampleFactor, &splash, env,
                        automated_test, original_style_sheet, std::move (audio_input),
 #ifdef WSJT_ENABLE_LIVE_AUDIO_TEST
