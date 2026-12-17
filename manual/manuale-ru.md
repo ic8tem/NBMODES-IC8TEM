@@ -515,10 +515,10 @@ NBMODES-IC8TEM — свободная программа (GPL-3.0) от **IC8TEM
 
 Особая благодарность **бета-тестерам**:
 
-- **Pierluigi, IK0NHT**
+- **Pierluigi, IK0NHT (ex IU0DHV)**
 - **Giuseppe, IK7FPV**
-- **IW2DNI**
+- **Johan, IW2DNI**
 - **Fabio, IZ7NLJ**
-- Davide, IU2SLB · DK5EW · IW1DQS · IU1TKT · Ivan, IZ0JNY · IU6PPX · IT9FTP · IZ8DSX · Simona, IU5HIU · IQ6TC · IC8FAX · IU8RYQ · IU1DOF · IK0CHU · IK3BNO · IK5AEQ · IZ0BTV · IK3JLT · IZ7AUH · IT9RWB
+- Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamata, IU1TKT · Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · IZ8DSX · Simona, IU5HIU · IQ6TC · IC8FAX · Claudio, IU8RYQ · IU1DOF · Mauro, IK0CHU · Ermanno, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV · Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS · IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL · Gianni, IU8MHG
 
 и всем радиолюбителям, которые пробуют тестовые версии и присылают свои журналы.
