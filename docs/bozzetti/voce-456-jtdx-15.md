@@ -20,13 +20,16 @@ Attività di banda e Frequenza RX alte quanto la finestra, comandi nella terza c
 ![prototipo 1366x697](voce-456/prototipo-B-1366x697.png)
 
 Altre misure: [1280x720](voce-456/prototipo-B-1280x720.png), [1536x864](voce-456/prototipo-B-1536x864.png),
-[1803x925](voce-456/prototipo-B-1803x925.png).
+[1803x925](voce-456/prototipo-B-1803x925.png), [MSK144 a 1536x864](voce-456/prototipo-B-msk144-1536x864.png).
 
 Differenze dal disegno, da sapere prima di scegliere:
 - sotto i comandi resta uno spazio vuoto (circa 185 px a 1366x697, di più sugli schermi più alti): i pulsanti restano
   della loro misura invece di stirarsi. Lì starebbero distanza e azimut del DX (voce 425);
-- le righe si tagliano a circa 42 caratteri a 1366 e 36 a 1280: nei messaggi lunghi (nominativi con /P) il secondo
-  nominativo si legge a metà.
+- le righe si tagliano a circa 41 caratteri a 1366 e 36 a 1280: nei messaggi lunghi (nominativi con /P) il secondo
+  nominativo si legge a metà;
+- in MSK144 la riga dei messaggi ha tre comandi in più: a 1366 e 1280 resta la vista di oggi, le tre colonne partono dai
+  1536 in su;
+- con Multi Answer (o «Code e liste») accesa, e in Echo o WSPR, resta la vista di oggi.
 
 ## Confronto a 1366x697
 

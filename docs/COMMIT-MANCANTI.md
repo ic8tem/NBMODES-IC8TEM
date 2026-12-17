@@ -146,6 +146,7 @@ IC8TEM: «commit iz1dnq: il programma va in trasmissione su sub-banda cw e non i
 - DA FARE: IC8TEM sceglie A o B; poi applicare `v456-nbmlayout.patch` (note fra sessioni, è per B) quando `mainwindow_nbmlayout.cpp` è libero; prova sul 15" di IK0NHT.
 - Da chiedere a IK0NHT: foto o registro di quando «dice che non ci entra» (il programma non ha quella scritta).
 - Da decidere a parte: ingrandire la finestra al primo avvio sugli schermi da 15".
+- Difetti già presenti nella vista JTDX, visti il 17/12 e non corretti (numero da assegnare): in Echo sparisce la colonna dei comandi; con Multi Answer a 1366x697 comandi e Tx6 schiacciati.
 
 ## Voce 454 (16/12, IZ7AUH): token e aggiornamenti automatici da GitHub — STUDIO il 16/12, una correzione
 

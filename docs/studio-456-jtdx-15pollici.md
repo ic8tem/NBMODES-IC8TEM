@@ -58,8 +58,15 @@ Vedi [voce-456-jtdx-15.md](bozzetti/voce-456-jtdx-15.md): **A** (come JTDX vero)
 Compilato con la patch e provato in modalità di prova: tre colonne da 1280x720 in su (col carattere piccolo); a 876x688
 e nelle finestre strette resta la vista di oggi; restringendo e riallargando cambia da sola nei due sensi; uscendo dalla
 vista i comandi tornano al loro posto (vista normale uguale a quella senza patch) e il rientro funziona. A 1366x697:
-34 righe di Attività di banda e 34 di Frequenza RX (oggi 34 e 10). Non provato: cambi di modo dentro la vista (WSPR,
-Fox/Hound, meteor scatter, QO-100), né in aria.
+34 righe di Attività di banda e 34 di Frequenza RX (oggi 34 e 10). Un revisore ha trovato tre difetti,
+corretti: possibile andirivieni fra le due disposizioni, Frequenza RX che ricompariva in Echo/WSPR/QO-100, «Code e
+liste» non contata. Provati anche Echo e ritorno in FT8, MSK144, Multi Answer, arrivo dalla compatta e dalla MSHV,
+altezze da 640 a 550 px (nessun andirivieni). In MSK144 le tre colonne servono almeno 1536 px. Non provati: WSPR,
+QO-100, Fox/Hound, divisore trascinato col mouse, né in aria.
+
+Difetti già presenti nella vista JTDX di oggi, visti durante le prove e non corretti (riprodotti senza la patch):
+- **in Echo sparisce tutta la colonna dei comandi** (restano solo le decodifiche);
+- con **Multi Answer** accesa a 1366x697 la parte alta dei comandi e Tx6 sono schiacciati.
 
 ## Codice
 
