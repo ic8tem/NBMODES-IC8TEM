@@ -5,6 +5,7 @@
 // usa quella; dove stava solo in un pulsante (motore sensibile, doppio ascolto, ZAP, NB2 dei ping...) qui c'e' la sua
 // azione unica, la stessa per blocco, pannello e menu
 #include "mainwindow.h"
+#include "NbmMenuTips.hpp"
 #include "ui_mainwindow.h"
 
 #include <QAction>
@@ -284,7 +285,7 @@ QWidget * MainWindow::nbmListenNewBlock (QWidget * parent, bool captions)
   connect (b, &nbm::listen::Block::filtersMenuRequested, this, [this] (QPoint const& pos) {
       QMenu menu {this};
       menu.setToolTipsVisible (true);
-      menu.addAction (tr ("Filters window…"), this, [this] {nbmFilterDialog ();});
+      nbm::named (menu.addAction (tr ("Filters window…"), this, [this] {nbmFilterDialog ();}), "nbmActFiltersWindow");
       menu.addSeparator ();
       nbmAddGeneralFilterActions (&menu);
       menu.exec (pos);

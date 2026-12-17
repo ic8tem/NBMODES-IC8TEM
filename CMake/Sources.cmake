@@ -137,6 +137,8 @@ set (wsjt_qt_CXXSRCS
   HelpText.cpp
   FoxGuardBands.cpp
   widgets/NbmToolTipWrap.cpp
+  widgets/NbmMenuTips.cpp      # IC8TEM-Claude (16/12, voce 412): fumetti di tutti i menu
+  widgets/NbmMenuTipTexts.cpp
   widgets/NbmWheelGuard.cpp   # IC8TEM-Claude (10/12, voce 113): rotella su caselle e tendine solo dopo un clic
   )
 

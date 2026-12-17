@@ -1405,6 +1405,14 @@ if (WSJT_ENABLE_TESTS)
     LABELS "gui;qso;integration"
     PROCESSORS 1
     TIMEOUT 30)
+  # IC8TEM-Claude (17/12, voce 412): ogni voce di menu ha un fumetto diverso dal nome
+  add_test (NAME test_wsjtx_menu_tips
+    COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CTEST-MENU-TIPS)
+  set_tests_properties (test_wsjtx_menu_tips PROPERTIES
+    ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_MENU_TIPS_CHECK=${CMAKE_BINARY_DIR}/menu-tips.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_menu_tips"
+    LABELS "gui;integration"
+    PROCESSORS 1
+    TIMEOUT 60)
   add_test (NAME test_wsjtx_operating_band
     COMMAND $<TARGET_FILE:wsjtx> --operating-band-test --rig-name CTEST-OPERATING-BAND)
   set_tests_properties (test_wsjtx_operating_band PROPERTIES

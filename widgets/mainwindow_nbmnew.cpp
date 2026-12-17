@@ -3,6 +3,7 @@
 //   N7 chi mi sente (PSK Reporter), N8 avviso tropo/Es, R12 rotore (rotctld), L7 invio log a QRZ/Club Log,
 //   U8 profili di stazione. Tutto si accende dai menu; niente rete finche' non lo accende l'utente.
 #include "mainwindow.h"
+#include "NbmMenuTips.hpp"
 #include "ui_mainwindow.h"
 #include "Logger.hpp"
 #include "widgets/NbmWhoHearsMe.hpp"
@@ -204,6 +205,7 @@ void MainWindow::nbmSetupNewFeatures ()
     auto * sub = new QMenu {tr ("Log upload (QRZ, Club Log)"), this};
     sub->setObjectName (QStringLiteral ("nbmMenuLogUpload"));   // IC8TEM-Claude (5/12, menu ad albero)
     auto * qrz = new QAction {tr ("Upload each QSO to QRZ Logbook"), this};
+    qrz->setObjectName (QStringLiteral ("nbmActUploadQrz"));
     qrz->setCheckable (true);
     qrz->setChecked (m_settings->value ("NBM/Upload/Qrz", false).toBool ());
     connect (qrz, &QAction::toggled, this, [this, askKey] (bool on) {
@@ -217,6 +219,7 @@ void MainWindow::nbmSetupNewFeatures ()
       });
     sub->addAction (qrz);
     auto * club = new QAction {tr ("Upload each QSO to Club Log"), this};
+    club->setObjectName (QStringLiteral ("nbmActUploadClubLog"));
     club->setCheckable (true);
     club->setChecked (m_settings->value ("NBM/Upload/ClubLog", false).toBool ());
     connect (club, &QAction::toggled, this, [this, askKey] (bool on) {
@@ -291,6 +294,7 @@ void MainWindow::nbmSetupNewFeatures ()
               {
                 if (src->isSeparator ()) {menu->addSeparator (); continue;}
                 auto * a = menu->addAction (src->text ());
+                a->setObjectName (src->objectName ());   // voce 412: stesso fumetto della voce copiata
                 a->setCheckable (src->isCheckable ());
                 a->setChecked (src->isChecked ());
                 connect (a, &QAction::triggered, src, &QAction::trigger);
@@ -315,6 +319,7 @@ void MainWindow::nbmSetupNewFeatures ()
         for (auto const& name : all)
           {
             auto * a = menu->addAction (name);
+            a->setObjectName (QStringLiteral ("nbmActConfigSwitch"));   // voce 412
             a->setCheckable (true);
             bool const isCur = (name == current);
             a->setChecked (isCur);
@@ -329,12 +334,13 @@ void MainWindow::nbmSetupNewFeatures ()
           {
             menu->addSeparator ();
             auto * hint = menu->addAction (tr ("Create more profiles from Configurations…"));
+            hint->setObjectName (QStringLiteral ("nbmActProfMore"));   // voce 412
             connect (hint, &QAction::triggered, this, [this] {ui->menuConfig->exec (QCursor::pos ());});
           }
         else
           {
             menu->addSeparator ();
-            auto * manage = menu->addAction (tr ("Manage profiles (Configurations)…"));
+            auto * manage = nbm::named (menu->addAction (tr ("Manage profiles (Configurations)…")), "nbmActProfManage");
             connect (manage, &QAction::triggered, this, [this] {ui->menuConfig->exec (QCursor::pos ());});
           }
       });

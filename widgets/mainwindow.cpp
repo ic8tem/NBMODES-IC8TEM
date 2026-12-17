@@ -196,6 +196,7 @@
 #include "SettingsGroup.hpp"
 #include "Network/Cloudlog.hpp"
 #include "ui_mainwindow.h"
+#include "NbmMenuTips.hpp"
 #include "qmap/decode_ipc.h"
 #include "qmap/shared_memory_key.h"
 #include "moc_mainwindow.cpp"
@@ -2329,6 +2330,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
     call3_now->setObjectName (QStringLiteral ("nbmActCall3Now"));   // IC8TEM-Claude (5/12, menu ad albero)
     connect (call3_now, &QAction::triggered, this, [this] { nbmUpdateCall3 (true); });
     m_nbmCall3Auto = new QAction {tr ("Update CALL3.TXT and LoTW every day"), this};
+    m_nbmCall3Auto->setObjectName (QStringLiteral ("nbmActCall3Auto"));
     m_nbmCall3Auto->setCheckable (true);
     m_nbmCall3Auto->setChecked (m_settings->value ("NBM/DailyUpdates", true).toBool ());
     connect (m_nbmCall3Auto, &QAction::toggled, this, [this] (bool on) { m_settings->setValue ("NBM/DailyUpdates", on); });
@@ -2340,6 +2342,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
       }
 
     m_nbmAdaptLoad = new QAction {tr ("Adapt the decoder to the PC's power"), this};
+    m_nbmAdaptLoad->setObjectName (QStringLiteral ("nbmActAdaptLoad"));
     m_nbmAdaptLoad->setCheckable (true);
     m_nbmAdaptLoad->setToolTip (tr ("Measures how long each decode takes: if the PC cannot finish in time it lowers sensitivity, cycles or depth by itself, and raises them again when there is headroom. Your settings are not changed."));
     m_nbmAdaptLoad->setChecked (m_settings->value ("NBM/AdaptDecodeLoad", true).toBool ());
@@ -2530,6 +2533,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
         // D5: FSK441, JTMS, ISCAT, JT6M = MSK144 come modo della radio + modo MS di MSHV nel display MS
         auto msPill = [this] (QString const& m) {
             auto * a = new QAction {m, this};
+            a->setObjectName (QStringLiteral ("nbmActMsMode") + m);   // voce 412
             a->setCheckable (true);
             a->setToolTip (tr ("%1 with the MSHV decoder and generator (LZ2HV), in the MS display").arg (m));
             connect (a, &QAction::triggered, this, [this, m] {nbmSelectMsMode (m);});
@@ -2621,6 +2625,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
       sub->setObjectName (QStringLiteral ("nbmMenuWorkedBefore"));   // IC8TEM-Claude (5/12, menu ad albero)
       auto add = [this, sub] (QString const& text, char const * key, bool def) {
           auto * a = sub->addAction (text);
+          a->setObjectName (QString::fromLatin1 (key));   // voce 412: nome per il fumetto
           a->setCheckable (true);
           a->setChecked (m_settings->value (key, def).toBool ());
           a->setData (QVariantList {QString::fromLatin1 (key), def});
@@ -2663,6 +2668,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
         for (auto const& t : {tr ("   as a thin yellow line"), tr ("   as a thick yellow line (3x)"), tr ("   as a yellow diamond")})
           {
             auto * a = sub->addAction (t);
+            a->setObjectName (QStringLiteral ("NBM/PskMark%1").arg (i));   // voce 412
             a->setCheckable (true);
             a->setChecked (i == cur);
             group->addAction (a);
@@ -2692,6 +2698,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
     nbmSbitxSetup ();   // IC8TEM-Claude (10/12, voci 181-185): idee dal firmware sBITX di VU3EXH (dopo il riordino dei menu)
     nbmMshvSetSetup ();   // IC8TEM-Claude (11/12, voci 220-234): impostazioni prese da MSHV (dopo il riordino dei menu)
     nbmBuildMainMenu ();   // IC8TEM-Claude (16/12, voce 400): per ultimo, i menu della barra dentro «☰»
+    nbm::applyComboTips (this);   // IC8TEM-Claude (17/12, voce 412): fumetto per le voci delle tendine
 
     m_nbmDaily = new QTimer {this};
     connect (m_nbmDaily, &QTimer::timeout, this, &MainWindow::nbmDailyUpdates);

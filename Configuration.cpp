@@ -1,6 +1,7 @@
 #include "Configuration.hpp"
 #include "logbook/BandGroups.hpp"
 #include "widgets/NbmNotifyPage.hpp"
+#include "widgets/NbmMenuTips.hpp"
 #include "widgets/NbmExtrasPage.hpp"      // voci 230-237 (idee da Decodium 4): scheda «Varie»
 #include "widgets/NbmSettingsSearch.hpp"  // voce 233: «Cerca nelle impostazioni»
 #include "widgets/NbmQo100Page.hpp"   // IC8TEM-Claude (9/12, QO-100)
@@ -3887,6 +3888,7 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     PerformanceTrace::Phase settings_read {"configuration.settings_read"};
     read_settings ();
   }
+  nbm::applyComboTips (this);   // IC8TEM-Claude (17/12, voce 412): fumetto per le voci delle tendine
   nbm::NotifyPage::loadRules (settings_);   // per modo / bip della scheda Notifiche
   {
     SettingsGroup g {settings_, "Configuration"};
@@ -4070,6 +4072,7 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
   ui_->macros_list_view->setTabKeyNavigation (false);
 
   macro_delete_action_ = new QAction {tr ("&Delete"), ui_->macros_list_view};
+  macro_delete_action_->setObjectName (QStringLiteral ("nbmActMacroDelete"));   // voce 412
   ui_->macros_list_view->insertAction (nullptr, macro_delete_action_);
   connect (macro_delete_action_, &QAction::triggered, this, &Configuration::impl::delete_macro);
 
@@ -4157,31 +4160,38 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
 
   // actions
   frequency_delete_action_ = new QAction {tr ("&Delete"), ui_->frequencies_table_view};
+  frequency_delete_action_->setObjectName (QStringLiteral ("nbmActFreqDelete"));   // voce 412
   ui_->frequencies_table_view->insertAction (nullptr, frequency_delete_action_);
   connect (frequency_delete_action_, &QAction::triggered, this, &Configuration::impl::delete_frequencies);
 
   frequency_insert_action_ = new QAction {tr ("&Insert ..."), ui_->frequencies_table_view};
+  frequency_insert_action_->setObjectName (QStringLiteral ("nbmActFreqInsert"));   // voce 412
   ui_->frequencies_table_view->insertAction (nullptr, frequency_insert_action_);
   connect (frequency_insert_action_, &QAction::triggered, this, &Configuration::impl::insert_frequency);
 
   suggested_frequencies_action_ = new QAction {tr ("Add suggested frequencies ..."), ui_->frequencies_table_view};
+  suggested_frequencies_action_->setObjectName (QStringLiteral ("nbmActFreqSuggested"));   // voce 412
   ui_->frequencies_table_view->insertAction (nullptr, suggested_frequencies_action_);
   connect (suggested_frequencies_action_, &QAction::triggered,
            this, &Configuration::impl::show_suggested_frequencies);
 
   load_frequencies_action_ = new QAction {tr ("&Load ..."), ui_->frequencies_table_view};
+  load_frequencies_action_->setObjectName (QStringLiteral ("nbmActFreqLoad"));   // voce 412
   ui_->frequencies_table_view->insertAction (nullptr, load_frequencies_action_);
   connect (load_frequencies_action_, &QAction::triggered, this, &Configuration::impl::load_frequencies);
 
   save_frequencies_action_ = new QAction {tr ("&Save as ..."), ui_->frequencies_table_view};
+  save_frequencies_action_->setObjectName (QStringLiteral ("nbmActFreqSave"));   // voce 412
   ui_->frequencies_table_view->insertAction (nullptr, save_frequencies_action_);
   connect (save_frequencies_action_, &QAction::triggered, this, &Configuration::impl::save_frequencies);
 
   merge_frequencies_action_ = new QAction {tr ("&Merge ..."), ui_->frequencies_table_view};
+  merge_frequencies_action_->setObjectName (QStringLiteral ("nbmActFreqMerge"));   // voce 412
   ui_->frequencies_table_view->insertAction (nullptr, merge_frequencies_action_);
   connect (merge_frequencies_action_, &QAction::triggered, this, &Configuration::impl::merge_frequencies);
 
   reset_frequencies_action_ = new QAction {tr ("&Reset"), ui_->frequencies_table_view};
+  reset_frequencies_action_->setObjectName (QStringLiteral ("nbmActFreqReset"));   // voce 412
   ui_->frequencies_table_view->insertAction (nullptr, reset_frequencies_action_);
   connect (reset_frequencies_action_, &QAction::triggered, this, &Configuration::impl::reset_frequencies);
 
@@ -4309,6 +4319,8 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
   }
 
   // stations actions
+  station_delete_action_.setObjectName (QStringLiteral ("nbmActStationDelete"));   // voce 412
+  station_insert_action_.setObjectName (QStringLiteral ("nbmActStationInsert"));
   ui_->stations_table_view->addAction (&station_delete_action_);
   connect (&station_delete_action_, &QAction::triggered, this, &Configuration::impl::delete_stations);
 
@@ -4660,56 +4672,56 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
   ui_->highlighting_actions_tool_button->setMenu (highlighting_actions_menu);
 
   auto color_presets_menu = new QMenu {ui_->color_presets_tool_button};
-  auto default_colors_action = color_presets_menu->addAction (tr ("Default 1 colors (original)"));
+  auto default_colors_action = nbm::named (color_presets_menu->addAction (tr ("Default 1 colors (original)")), "nbmActColors1");
   connect (default_colors_action, &QAction::triggered, this, [this] {
       apply_color_preset (DecodeHighlightingModel::default_color_preset ());
     });
-  auto default2_colors_action = color_presets_menu->addAction (tr ("Default 2 colors (alternative)"));
+  auto default2_colors_action = nbm::named (color_presets_menu->addAction (tr ("Default 2 colors (alternative)")), "nbmActColors2");
   connect (default2_colors_action, &QAction::triggered, this, [this] {
       apply_color_preset (DecodeHighlightingModel::default2_color_preset ());
     });
   color_presets_menu->addSeparator ();
-  connect (color_presets_menu->addAction (tr ("NBMODES colors (light themes)")), &QAction::triggered, this, [this] {
+  connect (nbm::named (color_presets_menu->addAction (tr ("NBMODES colors (light themes)")), "nbmActColorsLight"), &QAction::triggered, this, [this] {
       apply_color_preset (DecodeHighlightingModel::nbm_color_preset (false));
     });
-  connect (color_presets_menu->addAction (tr ("NBMODES colors (dark themes)")), &QAction::triggered, this, [this] {
+  connect (nbm::named (color_presets_menu->addAction (tr ("NBMODES colors (dark themes)")), "nbmActColorsDark"), &QAction::triggered, this, [this] {
       apply_color_preset (DecodeHighlightingModel::nbm_color_preset (true));
     });
   color_presets_menu->addSeparator ();
-  auto red_green_colors_action = color_presets_menu->addAction (tr ("Red/green color-vision friendly"));
+  auto red_green_colors_action = nbm::named (color_presets_menu->addAction (tr ("Red/green color-vision friendly")), "nbmActColorsRedGreen");
   connect (red_green_colors_action, &QAction::triggered, this, [this] {
       apply_color_preset (DecodeHighlightingModel::red_green_color_vision_preset ());
     });
-  auto blue_yellow_colors_action = color_presets_menu->addAction (tr ("Blue/yellow color-vision friendly"));
+  auto blue_yellow_colors_action = nbm::named (color_presets_menu->addAction (tr ("Blue/yellow color-vision friendly")), "nbmActColorsBlueYellow");
   connect (blue_yellow_colors_action, &QAction::triggered, this, [this] {
       apply_color_preset (DecodeHighlightingModel::blue_yellow_color_vision_preset ());
     });
-  auto high_contrast_colors_action = color_presets_menu->addAction (tr ("High contrast"));
+  auto high_contrast_colors_action = nbm::named (color_presets_menu->addAction (tr ("High contrast")), "nbmActColorsContrast");
   connect (high_contrast_colors_action, &QAction::triggered, this, [this] {
       apply_color_preset (DecodeHighlightingModel::high_contrast_color_preset ());
     });
   color_presets_menu->addSeparator ();
-  auto dark_shack_colors_action = color_presets_menu->addAction (tr ("Dark shack"));
+  auto dark_shack_colors_action = nbm::named (color_presets_menu->addAction (tr ("Dark shack")), "nbmActColorsShack");
   connect (dark_shack_colors_action, &QAction::triggered, this, [this] {
       apply_color_preset (DecodeHighlightingModel::dark_shack_color_preset ());
     });
-  auto solarized_colors_action = color_presets_menu->addAction (tr ("Solarized"));
+  auto solarized_colors_action = nbm::named (color_presets_menu->addAction (tr ("Solarized")), "nbmActColorsSolarized");
   connect (solarized_colors_action, &QAction::triggered, this, [this] {
       apply_color_preset (DecodeHighlightingModel::solarized_color_preset ());
     });
-  auto monochrome_colors_action = color_presets_menu->addAction (tr ("Monochrome"));
+  auto monochrome_colors_action = nbm::named (color_presets_menu->addAction (tr ("Monochrome")), "nbmActColorsMono");
   connect (monochrome_colors_action, &QAction::triggered, this, [this] {
       apply_color_preset (DecodeHighlightingModel::monochrome_color_preset ());
     });
   ui_->color_presets_tool_button->setMenu (color_presets_menu);
 
   auto reset_highlighting_menu = new QMenu {ui_->reset_highlighting_tool_button};
-  auto reset_default_action = reset_highlighting_menu->addAction (tr ("Default 1"));
+  auto reset_default_action = nbm::named (reset_highlighting_menu->addAction (tr ("Default 1")), "nbmActResetColors1");
   connect (reset_default_action, &QAction::triggered, this, [this] {
       reset_highlighting (tr ("Reset all decode highlighting and priorities to Default 1 values"),
                           DecodeHighlightingModel::default_items ());
     });
-  auto reset_default2_action = reset_highlighting_menu->addAction (tr ("Default 2"));
+  auto reset_default2_action = nbm::named (reset_highlighting_menu->addAction (tr ("Default 2")), "nbmActResetColors2");
   connect (reset_default2_action, &QAction::triggered, this, [this] {
       reset_highlighting (tr ("Reset all decode highlighting and priorities to Default 2 values"),
                           DecodeHighlightingModel::default_items2 ());

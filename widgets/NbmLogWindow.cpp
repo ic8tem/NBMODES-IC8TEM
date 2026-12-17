@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // IC8TEM-Claude (7/12, bozzetto approvato): finestra Log come MSHV-IC8TEM. Vedi NbmLogWindow.hpp.
 #include "NbmLogWindow.hpp"
+#include "NbmMenuTips.hpp"
 #include "NbmLogBook.hpp"
 #include "NbmAircraft.hpp"
 #include "NbmImport.hpp"
@@ -77,14 +78,14 @@ namespace nbm
     menuBtn->setText (tr ("☰ Menu"));
     menuBtn->setPopupMode (QToolButton::InstantPopup);
     auto * menu = new QMenu {menuBtn};
-    connect (menu->addAction (tr ("Create new log (with a copy of the old one)")), &QAction::triggered, this, [this] {newLog (true);});
-    connect (menu->addAction (tr ("Create a copy of the log")), &QAction::triggered, this, [this] {
+    connect (nbm::named (menu->addAction (tr ("Create new log (with a copy of the old one)")), "nbmActLogNew"), &QAction::triggered, this, [this] {newLog (true);});
+    connect (nbm::named (menu->addAction (tr ("Create a copy of the log")), "nbmActLogCopy"), &QAction::triggered, this, [this] {
         auto const copy = path_ + QDateTime::currentDateTimeUtc ().toString (QStringLiteral ("'.copia-'yyyyMMdd-HHmmss"));
         if (QFile::copy (path_, copy))
           QMessageBox::information (this, windowTitle (), tr ("Copy saved:\n%1").arg (QDir::toNativeSeparators (copy)));
       });
     menu->addSeparator ();
-    connect (menu->addAction (tr ("Add ADIF to the log (without duplicates)…")), &QAction::triggered, this, [this] {
+    connect (nbm::named (menu->addAction (tr ("Add ADIF to the log (without duplicates)…")), "nbmActLogAddAdif"), &QAction::triggered, this, [this] {
         auto const src = QFileDialog::getOpenFileName (this, tr ("Add ADIF to the log"), QDir::homePath (), tr ("ADIF (*.adi *.adif)"));
         if (src.isEmpty ()) return;
         auto const r = nbm::importQsos (nbm::ImportKind::Adif, src, path_);
@@ -95,22 +96,23 @@ namespace nbm
                                   .arg (r.read).arg (r.written).arg (r.duplicates).arg (r.skipped));
       });
     if (hooks_.importOther)
-      connect (menu->addAction (tr ("Add from QLog / Log4OM / CQRLOG / KLog…")), &QAction::triggered, this, [this] {
+      connect (nbm::named (menu->addAction (tr ("Add from QLog / Log4OM / CQRLOG / KLog…")), "nbmActLogAddOther"), &QAction::triggered, this, [this] {
           hooks_.importOther (0);
           reload ();
         });
     menu->addSeparator ();
-    connect (menu->addAction (tr ("Export selected in ADIF…")), &QAction::triggered, this, [this] {exportAdif (true);});
-    connect (menu->addAction (tr ("Export all in ADIF…")), &QAction::triggered, this, [this] {exportAdif (false);});
-    connect (menu->addAction (tr ("Export in Cabrillo…")), &QAction::triggered, this, [this] {exportCabrillo ();});
-    connect (menu->addAction (tr ("Export in EDI (VHF/UHF contests)…")), &QAction::triggered, this, [this] {exportEdi ();});
-    connect (menu->addAction (tr ("Extract for one station (OQRS)…")), &QAction::triggered, this, [this] {oqrsExtract ();});
+    connect (nbm::named (menu->addAction (tr ("Export selected in ADIF…")), "nbmActLogExportSel"), &QAction::triggered, this, [this] {exportAdif (true);});
+    connect (nbm::named (menu->addAction (tr ("Export all in ADIF…")), "nbmActLogExportAll"), &QAction::triggered, this, [this] {exportAdif (false);});
+    connect (nbm::named (menu->addAction (tr ("Export in Cabrillo…")), "nbmActLogCabrillo"), &QAction::triggered, this, [this] {exportCabrillo ();});
+    connect (nbm::named (menu->addAction (tr ("Export in EDI (VHF/UHF contests)…")), "nbmActLogEdi"), &QAction::triggered, this, [this] {exportEdi ();});
+    connect (nbm::named (menu->addAction (tr ("Extract for one station (OQRS)…")), "nbmActLogOqrs"), &QAction::triggered, this, [this] {oqrsExtract ();});
     // IC8TEM-Claude (7/12, voce 57, IC8TEM: «invio a Club Log, LoTW ed eQSL dalla finestra Log … ok inserisci»):
     // i QSO selezionati (o tutti, dopo conferma) al servizio scelto
     if (hooks_.upload)
       {
         menu->addSeparator ();
         auto * send = menu->addMenu (tr ("Send selected QSOs to"));
+        send->setObjectName (QStringLiteral ("nbmMenuLogSend"));   // voce 412
         int target = 0;
         for (auto const& t : {QStringLiteral ("Club Log"), QStringLiteral ("QRZ Logbook"), QStringLiteral ("eQSL"),
                               QStringLiteral ("LoTW (TQSL)")})
