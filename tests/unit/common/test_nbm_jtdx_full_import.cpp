@@ -4,6 +4,7 @@
 #include <QTemporaryDir>
 #include "widgets/NbmJtdxFullImport.hpp"
 #include "widgets/NbmImportPending.hpp"
+#include "widgets/NbmSettingsImport.hpp"
 
 using namespace nbm;
 
@@ -229,6 +230,15 @@ private Q_SLOTS:
     auto const res3 = jtdxFull::convert (on, on.keys (), {{"Configuration/alert_Enabled", "false"}, {"Configuration/alert_CQ", "true"}});
     QCOMPARE (target (res3, "Configuration/alert_DXCCOB").toBool (), true);
     QVERIFY (!target (res3, "Configuration/alert_Enabled").isValid ());
+  }
+
+  // voce 465: il locatore di JTDX si importa a 4, 6 e 8 caratteri (JN70CN83), non a 5, 7 o 9
+  void voce465GridLengths ()
+  {
+    for (auto const* g : {"JN70", "JN70CN", "JN70CN83", "jn70cn83", "RR99XX99"})
+      QVERIFY2 (nbm::importGridOk (QString::fromLatin1 (g)), g);
+    for (auto const* g : {"", "JN7", "JN70C", "JN70CN8", "JN70CN83A", "JN70CN83AB", "SN70", "JN70YN", "JN70CNA3", "JN70 CN"})
+      QVERIFY2 (!nbm::importGridOk (QString::fromLatin1 (g)), g);
   }
 
   void voce465WantedEntries ()

@@ -349,11 +349,6 @@ namespace
     static QRegularExpression const re {"^[A-Z0-9]{1,3}[0-9][A-Z0-9]{0,4}(/[A-Z0-9]{1,4})?$", QRegularExpression::CaseInsensitiveOption};
     return re;
   }
-  QRegularExpression const& gridRe ()
-  {
-    static QRegularExpression const re {"^[A-R]{2}[0-9]{2}([A-X]{2})?$", QRegularExpression::CaseInsensitiveOption};
-    return re;
-  }
 
   // ---------------------------------------------------------------- WSJT-X / JTDX
   Loaded loadWsjt (SettingsImportSource const& src, QString const& backupDir, Configuration & config, QSettings * settings)
@@ -405,7 +400,7 @@ namespace
       it.label = nbm::SettingsImportDialog::tr ("Locator");
       it.newText = text ("MyGrid").toUpper ();
       it.oldText = oldv ("MyGrid").toString ();
-      it.safe = gridRe ().match (it.newText).hasMatch ();
+      it.safe = nbm::importGridOk (it.newText);
       if (!it.safe) it.note = warn (nbm::SettingsImportDialog::tr ("not a valid locator"));
       it.prefillKey = "grid";
       it.prefillValue = it.newText;
@@ -861,7 +856,7 @@ namespace
       it.label = nbm::SettingsImportDialog::tr ("Locator");
       it.newText = value ("macr_my_loc").toUpper ();
       it.oldText = oldv ("MyGrid").toString ();
-      it.safe = gridRe ().match (it.newText).hasMatch ();
+      it.safe = nbm::importGridOk (it.newText);
       if (!it.safe) it.note = warn (nbm::SettingsImportDialog::tr ("not a valid locator"));
       it.prefillKey = "grid";
       it.prefillValue = it.newText;
