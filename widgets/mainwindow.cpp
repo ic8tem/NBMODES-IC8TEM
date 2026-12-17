@@ -222,6 +222,7 @@
 #include "widgets/qsymonitor.h"
 #include "Network/eqsl.h"
 #include "widgets/NbmWheelGuard.hpp"   // IC8TEM-Claude (16/12, voce 446): nbm::VolumeCauseScope
+#include "widgets/NbmSavedFiles.hpp"   // IC8TEM-Claude (17/12, voce 458): pulizia dei file salvati
 #include "widgets/NbmClockFix.hpp"
 #include "widgets/NbmBandPill.hpp"   // IC8TEM-Claude (16/12, voce 453): pillola di banda -> frequenza per modo
 #include "widgets/NbmTxWindow.hpp"   // IC8TEM-Claude (16/12, voce 455): dial TX vicina alla RX prima del PTT
@@ -15619,7 +15620,14 @@ void MainWindow::handle_transceiver_update (Transceiver::TransceiverState const&
   ui->readFreq->setEnabled (recoveryRequired);
   ui->readFreq->setText (s.split () ? "S" : "");
   updateRigMeters (s);
-  nbmAlc (s);
+  nbmAlcSyncBand ();   // voce 457: il tetto dei 6 dB della banda giusta, dal .ini
+  {
+    // voce 457 (revisione): il Vol TX messo dalla guardia ha la sua causa, cosi' non sembra mai un gesto
+    // dell'operatore (nemmeno col tasto del mouse tenuto giu' su un altro cursore di volume)
+    nbm::VolumeCauseScope const why {"ALC automatico"};
+    nbmAlc (s);
+  }
+  nbmAlcSaveDrop ();
   if (high_swr) showHighSWRWarning (s.swr ());
   // IC8TEM-Claude (16/12, voce 448, IC8TEM: «ricorda sempre l'ultima qrg usata quando ti chiudi», IU1MJS): senza
   // CAT (radio None) si riparte dall'ultima QRG salvata, non dalla 145 MHz della radio finta. Prima di
@@ -16065,6 +16073,19 @@ void MainWindow::on_outAttenuation_valueChanged (int a)
     QToolTip::showText (QCursor::pos (), tt_str, ui->outAttenuation);
   }
   auto const curBand = operatingBandName ();
+  // IC8TEM-Claude (17/12, voce 457, verifica 451 punto 4: «il limite di 6 dB sotto il Vol TX dell'operatore scende un
+  // po' a ogni riavvio, Tune o cambio di banda. Deve restare fermo»): solo un gesto dell'operatore su Vol TX gli
+  // ridà i 6 dB; i valori rimessi dal programma (memoria per banda, Tune, riavvio) e quelli della guardia no
+  if (nbm::AlcGuard::operatorGesture (nbm::volumeChangeCause ()))
+    {
+      nbmAlcSyncBand ();
+      if (m_nbmAlcGuard.dropped ())
+        LOG_INFO ("ALC: Vol TX spostato dall'operatore (" << nbm::volumeChangeCause () << ") a " << a / 10.
+                  << " dB, di nuovo 6 dB a disposizione della regolazione automatica per "
+                  << m_nbmAlcGuard.band ().toStdString ());
+      m_nbmAlcGuard.operatorMoved ();
+      nbmAlcSaveDrop ();
+    }
   if (m_PwrBandSetOK && !tuneDrive && m_config.pwrBandTxMemory ()) {
     m_pwrBandTxMemory[curBand] = a; // remember our Tx pwr
   }
@@ -16077,6 +16098,29 @@ void MainWindow::on_outAttenuation_valueChanged (int a)
   } else {
     Q_EMIT outAttenuationChanged (dBAttn);
   }
+}
+
+// IC8TEM-Claude (17/12, voce 457): la guardia ALC (NbmAlcGuard.hpp) conta quanto ha abbassato Vol TX; il conto sta
+// nel .ini (NBM/AlcDrop/<chiave>), cosi' riavvio, Tune e cambio di banda non le ridanno altri 6 dB. Un conto per ogni
+// Vol TX che il programma tiene da parte (revisione): per banda solo con la memoria potenza TX per banda (senza, Vol TX
+// e' uno solo e anche il conto: «tutte»), e a parte il Tune con la sua memoria potenza Tune («<banda>-Tune»).
+void MainWindow::nbmAlcSyncBand ()
+{
+  auto band = operatingBandName ();
+  if (band.isEmpty ()) band = QStringLiteral ("oob");
+  if (m_tune && !m_footswitchPowerBypass && m_config.pwrBandTuneMemory ()) band += QStringLiteral ("-Tune");
+  else if (!m_config.pwrBandTxMemory ()) band = QStringLiteral ("tutte");
+  if (band == m_nbmAlcGuard.band ()) return;
+  int const dropped = m_settings->value (QStringLiteral ("NBM/AlcDrop/") + band, 0).toInt ();
+  m_nbmAlcGuard.setBand (band, dropped);
+  m_nbmAlcDropSaved = m_nbmAlcGuard.dropped ();
+}
+
+void MainWindow::nbmAlcSaveDrop ()
+{
+  if (m_nbmAlcGuard.band ().isEmpty () || m_nbmAlcGuard.dropped () == m_nbmAlcDropSaved) return;
+  m_nbmAlcDropSaved = m_nbmAlcGuard.dropped ();
+  m_settings->setValue (QStringLiteral ("NBM/AlcDrop/") + m_nbmAlcGuard.band (), m_nbmAlcDropSaved);
 }
 
 void MainWindow::sync_tci_tx_volume (bool force)
@@ -20253,6 +20297,10 @@ void MainWindow::read_ALLCALL7()
   }
 }
 
+// IC8TEM-Claude (17/12, voce 458, segnalata dalla 412: «Remove saved files after 30 days cancella TUTTI i file piu'
+// vecchi di 30 giorni nella cartella di salvataggio, non solo i *.wav e i *.c2. È un rischio di perdita di dati»):
+// solo i *.wav e *.c2 col nome che il programma stesso da' (NbmSavedFiles.hpp); il resto non si tocca mai. Una riga
+// nel registro verboso con quanti file sono stati cancellati.
 void MainWindow::remove_old_files(const QString &directoryPath, int daysOld)
 {
     QDir dir(directoryPath);
@@ -20260,18 +20308,32 @@ void MainWindow::remove_old_files(const QString &directoryPath, int daysOld)
         qWarning() << "Directory does not exist:" << directoryPath;
         return;
     }
-    dir.setFilter(QDir::Files);
-    QDateTime timeThreshold = QDateTime::currentDateTime().addDays(-daysOld);
-    QFileInfoList fileList = dir.entryInfoList();
-    foreach(QFileInfo fileInfo, fileList) {
-        if(fileInfo.lastModified() < timeThreshold) {
-            if(!QFile::remove(fileInfo.absoluteFilePath())) {
-              qWarning() << "Could not delete file:" << fileInfo.absoluteFilePath();
-            } else {
-              qDebug() << "Deleted old file:" << fileInfo.absoluteFilePath();
-            }
+    auto const now = QDateTime::currentDateTime ();
+    auto const threshold = now.addDays (-daysOld);
+    int removed = 0, failed = 0, kept = 0;
+    qint64 bytes = 0;
+    // revisione: niente ordinamento (con «Salva tutto» decine di migliaia di file, PC vecchi), solo file scrivibili
+    // (un archivio messo in sola lettura non si tocca e non riempie il registro), prima la data e poi il nome
+    dir.setSorting (QDir::Unsorted);
+    for (auto const& fileInfo : dir.entryInfoList ({"*.wav", "*.c2"}, QDir::Files | QDir::NoSymLinks | QDir::Writable)) {
+        auto const modified = fileInfo.lastModified ();
+        if (!modified.isValid () || !(modified < threshold)) continue;
+        if (!nbm::savedfiles::removable (fileInfo.fileName (), modified, now, daysOld)) {
+            ++kept;   // vecchio ma col nome non del programma
+            continue;
+        }
+        auto const size = fileInfo.size ();
+        if (QFile::remove (fileInfo.absoluteFilePath ())) {
+            ++removed;
+            bytes += size;
+        } else {
+            ++failed;
+            LOG_WARN ("File salvati: non riesco a cancellare " << QDir::toNativeSeparators (fileInfo.absoluteFilePath ()).toStdString ());
         }
     }
+    LOG_INFO ("File salvati piu' vecchi di " << daysOld << " giorni: cancellati " << removed << " (" << bytes / 1048576
+              << " MB), non cancellati per errore " << failed << ", lasciati " << kept
+              << " *.wav/*.c2 vecchi con un nome non del programma, in " << QDir::toNativeSeparators (dir.absolutePath ()).toStdString ());
 }
 
 void MainWindow::alertQSYmessage ()

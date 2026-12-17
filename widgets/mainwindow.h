@@ -2392,6 +2392,10 @@ private:
   unsigned m_nbmSwr {0};
   void nbmRefreshStatusCard ();
   nbm::AlcGuard m_nbmAlcGuard;   // voce 405
+  // IC8TEM-Claude (17/12, voce 457): banda della guardia ALC e quanto ha abbassato (NBM/AlcDrop/<banda> nel .ini)
+  int m_nbmAlcDropSaved {-1};
+  void nbmAlcSyncBand ();
+  void nbmAlcSaveDrop ();
   QString nbmWsprSpotLine (QStringList const& rxFields, QString const& rxLine, QColor * bg, QColor * fg, bool * strike, bool * bold);
   void nbmLevel (float db, float peakDb);   // barra di livello MS (0 dB = rumore giusto)
   // IC8TEM-Claude (9/12, voce 91, IZ0JNY): guadagno RX regolato via TCI dal livello della barretta

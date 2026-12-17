@@ -8,10 +8,18 @@
 //    risponde solo 0 o 100 % non dice quanto lavora l'ALC;
 //  - servono tre letture di fila sopra la soglia, poi un passo da 0,5 dB al massimo ogni secondo;
 //  - al massimo 6 dB sotto il valore scelto dall'operatore; se l'operatore sposta Vol TX quello diventa il suo valore.
+// IC8TEM-Claude (17/12, voce 457, verifica 451 punto 4: «il limite di 6 dB sotto il Vol TX dell'operatore scende un
+// po' a ogni riavvio, Tune o cambio di banda. Deve restare fermo»): prima il «valore dell'operatore» era ogni Vol TX
+// diverso dall'ultimo messo dalla guardia, quindi anche quello gia' abbassato rimesso dal programma (riavvio, fine
+// Tune, memoria per banda): altri 6 dB ogni volta. Ora la guardia conta quanto ha abbassato lei stessa, per banda
+// (MainWindow lo salva nel .ini), e il conto si azzera solo con un gesto dell'operatore su Vol TX
+// (rotella, cursore, tastiera, valore scritto: nbm::volumeChangeCause della voce 446).
 #ifndef NBM_ALC_GUARD_HPP
 #define NBM_ALC_GUARD_HPP
 
+#include <QString>
 #include <QtGlobal>
+#include <cstring>
 
 namespace nbm
 {
@@ -30,8 +38,6 @@ namespace nbm
     // Restituisce cosa fare; con Lower, *newAtt e' il valore da mettere.
     Action feed (int alc, qint64 nowMs, int att, int attMax, int * newAtt)
     {
-      if (att != lastSet_) userAtt_ = att;     // Vol TX spostato dall'operatore (o primo giro)
-      lastSet_ = att;
       if (alc > 0 && alc < 1000) trustworthy_ = true;
       if (alc <= threshold) {high_ = 0; return Action::None;}
       ++high_;
@@ -43,28 +49,52 @@ namespace nbm
           return Action::OnlyZeroOrFull;
         }
       if (high_ < needHigh || nowMs - lastStepMs_ < stepMs) return Action::None;
-      int const limit = qMin (attMax, userAtt_ + maxDropTenthsDb);
-      if (att >= limit)
+      // voce 457: il margine e' quanto resta dei 6 dB della banda, non la distanza da un valore visto per ultimo
+      int const step = qMin (qMin (stepTenthsDb, maxDropTenthsDb - dropped_), attMax - att);
+      if (step <= 0)
         {
+          // voce 457 (verifica 451, R4-4): l'avviso una volta per banda, non a ogni TX
           if (warnedLimit_) return Action::None;
           warnedLimit_ = true;
           return Action::LimitReached;
         }
       lastStepMs_ = nowMs;
-      lastSet_ = qMin (limit, att + stepTenthsDb);
-      if (newAtt) *newAtt = lastSet_;
+      dropped_ += step;
+      if (newAtt) *newAtt = att + step;
       return Action::Lower;
     }
 
-    // fine della TX: si riparte da capo col conteggio di fila e con l'avviso del limite
-    void endTx () {high_ = 0; warnedLimit_ = false;}
+    // fine della TX: si riparte da capo col conteggio di fila
+    void endTx () {high_ = 0;}
+
+    // voce 457: chiave del Vol TX (banda, «tutte» o «<banda>-Tune») e quanto la guardia l'aveva gia' abbassato (dal
+    // .ini); azzera l'avviso del limite
+    void setBand (QString const& band, int droppedTenthsDb)
+    {
+      band_ = band;
+      dropped_ = qBound (0, droppedTenthsDb, maxDropTenthsDb);
+      warnedLimit_ = false;
+    }
+    QString const& band () const {return band_;}
+    int dropped () const {return dropped_;}
+
+    // voce 457: l'operatore ha spostato Vol TX con un gesto: e' la sua scelta, di nuovo 6 dB a disposizione
+    void operatorMoved () {dropped_ = 0; warnedLimit_ = false;}
+
+    // voce 457: cause della voce 446 (nbm::volumeChangeCause) che sono un gesto dell'operatore
+    static bool operatorGesture (char const * cause)
+    {
+      if (!cause) return false;
+      for (char const * g : {"rotella", "cursore", "tastiera", "valore scritto"})
+        if (!std::strcmp (cause, g)) return true;
+      return false;
+    }
 
     bool trustworthy () const {return trustworthy_;}
-    int userAtt () const {return userAtt_;}
 
   private:
-    int userAtt_ {-1};
-    int lastSet_ {-1};
+    QString band_;
+    int dropped_ {0};   // decimi di dB abbassati dalla guardia sulla banda band_ dall'ultimo gesto dell'operatore
     int high_ {0};
     int fullSeen_ {0};
     qint64 lastStepMs_ {-1000000};
