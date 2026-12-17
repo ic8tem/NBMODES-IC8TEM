@@ -10,6 +10,8 @@
 #include <QAction>
 #include <QResizeEvent>
 #include <QShowEvent>
+#include <QTimer>
+#include <QScopedValueRollback>
 #include <vector>
 
 #include <algorithm>
@@ -26,6 +28,7 @@
 #include "SettingsGroup.hpp"
 #include "PerformanceTrace.hpp"
 #include "widgets/NbmFlowLayout.hpp"
+#include "Logger.hpp"
 #include "moc_widegraph.cpp"
 
 namespace
@@ -171,6 +174,9 @@ WideGraph::WideGraph(QSettings * settings, QWidget *parent) :
     if(ui->widePlot->Reference()) ui->spec2dComboBox->setCurrentIndex(3);
     if(ui->widePlot->Q65_Sync()) ui->spec2dComboBox->setCurrentIndex(4);
     if(ui->widePlot->TotalPower()) ui->spec2dComboBox->setCurrentIndex(5);
+    // IC8TEM-Claude (17/12, voce 483, IU8MHG; IC8TEM: «dobbiamo avere di base la partenza di uno spettro audio che sia
+    // 0-3000hz»): alla prima apertura in assoluto (Bins/Pixel mai salvati) si sceglie la scala per 0-3000 Hz
+    m_nbmAutoBpp = !m_settings->contains ("BinsPerPixel");
     int nbpp=m_settings->value("BinsPerPixel",4).toInt();
     ui->widePlot->setBinsPerPixel(nbpp);
     ui->sbPercent2dPlot->setValue(m_Percent2DScreen);
@@ -245,6 +251,19 @@ WideGraph::WideGraph(QSettings * settings, QWidget *parent) :
           slider->setFixedWidth (110);
           numbered (group (pair.first, slider), pair.first, slider);
         }
+      // IC8TEM-Claude (17/12, voce 483, IC8TEM: «iu8mhg gianni non riesce a scendere di frequenza audio sotto i 500hz»):
+      // Gianni aveva importato StartFreq=500 dal suo WSJT-X.ini (verboso, 16/12 19:40) e la casella «Inizio» stava
+      // fra i comandi nascosti. Ora e' nella testata, sempre in vista: si scende fino a 0 Hz
+      {
+        ui->verticalLayout_4->removeWidget (ui->fStartSpinBox);
+        auto * box = new QWidget {head};
+        box->setObjectName (QStringLiteral ("nbmStartBox"));
+        auto * row = new QHBoxLayout {box};
+        row->setContentsMargins (0, 0, 0, 0);
+        ui->fStartSpinBox->setMinimum (0);
+        row->addWidget (ui->fStartSpinBox);   // la scritta «Inizio» e' gia' dentro la casella, come in WSJT-X
+        m_nbmPaletteHost->addWidget (box);
+      }
       // i cursori dello spettro restano nei comandi, col loro numero
       for (auto pair : {std::make_pair (ui->verticalLayout_8, std::make_pair (tr ("Gain"), ui->gain2dSlider)),
                         std::make_pair (ui->verticalLayout_9, std::make_pair (tr ("Zero"), ui->zero2dSlider))})
@@ -328,6 +347,8 @@ void WideGraph::resizeEvent (QResizeEvent * e)
 {
   nbmFitHeader (e->size ().width ());
   QDialog::resizeEvent (e);
+  // voce 483 (revisione): la vista compatta e la vista MSHV ridimensionano lo Spettro dopo la prima apertura
+  if (m_nbmAutoBpp && isVisible ()) QTimer::singleShot (0, this, [this] {nbmAutoBinsPerPixel ();});
 }
 
 // alla prima apertura il resizeEvent arriva prima che i comandi della testata siano mostrati: il conto si rifa' qui
@@ -335,6 +356,31 @@ void WideGraph::showEvent (QShowEvent * e)
 {
   QDialog::showEvent (e);
   nbmFitHeader (width ());
+  if (m_nbmAutoBpp) QTimer::singleShot (0, this, [this] {nbmAutoBinsPerPixel ();});
+}
+
+// IC8TEM-Claude (17/12, voce 483, IU8MHG; IC8TEM: «di base ... uno spettro audio che sia 0-3000hz»): Bins/Pixel per vedere circa
+// 0-3000 Hz con la larghezza che la cascata ha davvero (si sa solo dopo la prima apertura, e la vista compatta o MSHV
+// la cambiano subito dopo: per 5 s dalla prima scelta si rifa' a ogni ridimensionamento). Poi valgono quelli salvati,
+// e l'operatore li cambia nei comandi dello spettro (se li tocca prima, vale la sua scelta)
+void WideGraph::nbmAutoBinsPerPixel ()
+{
+  if (!m_nbmAutoBpp) return;
+  if (m_nbmAutoSince.isValid () && m_nbmAutoSince.elapsed () > 5000) {m_nbmAutoBpp = false; return;}
+  int const w = ui->widePlot->plotWidth ();
+  if (w < 200) return;   // non ancora disposta: si riprova alla prossima apertura o al prossimo ridimensionamento
+  // risoluzione di FT8/FT4 e dei modi brevi (CPlotter::setNsps), non quella del modo di adesso: la chiave
+  // BinsPerPixel vale per tutti i modi, e con un modo lento (Q65-300) verrebbe 12-48 e gli altri mostrerebbero 5000 Hz
+  int const n = WaterfallScale::binsPerPixelForSpanHz (3000., w, 1500. / 2048.);
+  if (n < 1) return;
+  if (!m_nbmAutoSince.isValid ()) m_nbmAutoSince.start ();
+  if (n == ui->bppSpinBox->value ()) return;
+  {
+    QScopedValueRollback<bool> guard {m_nbmAutoSetting, true};
+    ui->bppSpinBox->setValue (n);
+  }
+  LOG_INFO ("Spettro alla prima apertura: " << w << " px, " << n << " Bins/Pixel, da "
+            << ui->widePlot->startFreq () << " a " << int (ui->widePlot->startFreq () + ui->widePlot->fSpan ()) << " Hz");
 }
 
 WideGraph::~WideGraph ()
@@ -356,7 +402,10 @@ void WideGraph::saveSettings()                                           //saveS
   m_settings->setValue ("Plot2dGain", ui->widePlot->plot2dGain());
   m_settings->setValue ("Plot2dZero", ui->widePlot->plot2dZero());
   m_settings->setValue ("PlotWidth", ui->widePlot->plotWidth ());
-  m_settings->setValue ("BinsPerPixel", ui->bppSpinBox->value ());
+  // voce 483 (revisione): finche' la scelta automatica (circa 0-3000 Hz) non e' avvenuta non si salva, se no al
+  // prossimo avvio la chiave c'e' e la scelta non si fa piu' (Spettro mai aperto, o ancora troppo stretto)
+  bool const keepBpp = !(m_nbmAutoBpp && !m_nbmAutoSince.isValid ());
+  if (keepBpp) m_settings->setValue ("BinsPerPixel", ui->bppSpinBox->value ());
   m_settings->setValue ("SmoothYellow", ui->smoSpinBox->value ());
   m_settings->setValue ("Percent2D",m_Percent2DScreen);
   m_settings->setValue ("WaterfallAvg", ui->waterfallAvgSpinBox->value ());
@@ -366,7 +415,7 @@ void WideGraph::saveSettings()                                           //saveS
   m_settings->setValue ("Reference", ui->widePlot->Reference());
   m_settings->setValue ("Q65_Sync", ui->widePlot->Q65_Sync());
   m_settings->setValue ("TotalPower", ui->widePlot->TotalPower());
-  m_settings->setValue ("BinsPerPixel", ui->widePlot->binsPerPixel ());
+  if (keepBpp) m_settings->setValue ("BinsPerPixel", ui->widePlot->binsPerPixel ());
   m_settings->setValue ("StartFreq", ui->widePlot->startFreq ());
   m_settings->setValue ("WaterfallPalette", m_waterfallPalette);
   m_settings->setValue ("UserPalette", QVariant::fromValue (m_userPalette.colours ()));
@@ -453,6 +502,7 @@ void WideGraph::dataSink2(float s[], float df3, int ihsym, int ndiskdata, float 
 
 void WideGraph::on_bppSpinBox_valueChanged(int n)                            //bpp
 {
+  if (!m_nbmAutoSetting) m_nbmAutoBpp = false;   // voce 483: l'operatore ha scelto, niente piu' scelta automatica
   ui->widePlot->setBinsPerPixel(n);
 }
 

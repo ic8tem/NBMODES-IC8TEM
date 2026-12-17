@@ -21709,6 +21709,10 @@ Avvio?</translation>
         <translation>Chiudi e riapri NBMODES per applicare le impostazioni.</translation>
     </message>
     <message>
+        <source>The spectrum and the decoding will start from %1 Hz (WideGraph/StartFreq in the file): change it with «Start» in the Spectrum window.</source>
+        <translation>Lo spettro e la decodifica partiranno da %1 Hz (WideGraph/StartFreq nel file): si cambia con «Inizio» nella finestra Spettro.</translation>
+    </message>
+    <message>
         <source>ALC at %1%: lower Vol TX</source>
         <translation>ALC al %1%: abbassa Vol TX</translation>
     </message>
@@ -33061,6 +33065,10 @@ In rosso se non è una data valida: in quel caso non si filtra niente</translati
 </context>
 <context>
     <name>nbm::SettingsImportDialog</name>
+    <message>
+        <source>the spectrum and the decoding will start from %1 Hz: change it with «Start» in the Spectrum window</source>
+        <translation>lo spettro e la decodifica partiranno da %1 Hz: si cambia con «Inizio» nella finestra Spettro</translation>
+    </message>
     <message>
         <source>same radio under another name in NBMODES: check the model, then tick it</source>
         <translation>in NBMODES la stessa radio ha un altro nome: controlla il modello, poi spuntala</translation>

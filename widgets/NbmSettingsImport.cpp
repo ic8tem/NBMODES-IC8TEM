@@ -45,6 +45,7 @@
 #include "Audio/AudioDevice.hpp"
 #include "NbmMshvImport.hpp"
 #include "NbmMshvFullImport.hpp"
+#include "NbmImportSpectrumStart.hpp"
 
 #ifdef Q_OS_WIN
 #ifndef NOMINMAX
@@ -345,6 +346,18 @@ namespace
   };
 
   QString warn (QString const& t) {return QString {"⚠ "} + t;}
+
+  // IC8TEM-Claude (17/12, voce 483, IU8MHG; sessione generale: «se il file porta StartFreq sopra 0, importalo pure, ma
+  // scrivi nel riepilogo dell'import che lo spettro e la decodifica partono da quella frequenza»): la riga che porta
+  // WideGraph/StartFreq sopra 0 lo dice, e il registro verboso pure (non se NBMODES parte gia' da li')
+  void spectrumStartNote (Item & it, QSettings * settings)
+  {
+    int const hz = nbm::importSpectrum::startHz (it.pending);
+    if (!hz || settings->value (nbm::importSpectrum::key (), 0).toInt () == hz) return;
+    it.note = warn (nbm::SettingsImportDialog::tr ("the spectrum and the decoding will start from %1 Hz: change it with «Start» in the Spectrum window").arg (hz))
+      + QStringLiteral (" · ") + it.note;
+    LOG_INFO ("Importazione: " << it.label << " porta l'inizio dello spettro a " << hz << " Hz (anche la decodifica parte da li')");
+  }
 
   QRegularExpression const& callRe ()
   {
@@ -785,6 +798,7 @@ namespace
                 it.note = g == nbm::jtdxFull::Radio
                   ? warn (nbm::SettingsImportDialog::tr ("DTR/RTS can key the radio: check the PTT before transmitting"))
                   : nbm::SettingsImportDialog::tr ("used from the next start of NBMODES");
+                spectrumStartNote (it, settings);   // voce 483
                 L.items << it;
               }
             if (!res.skipped.isEmpty ())
@@ -1127,6 +1141,7 @@ namespace
           it.note = g == nbm::mshvFull::Uncertain
             ? warn (nbm::SettingsImportDialog::tr ("meaning not verified: tick it only if you are sure"))
             : nbm::SettingsImportDialog::tr ("used from the next start of NBMODES");
+          spectrumStartNote (it, settings);   // voce 483
           L.items << it;
         }
       auto const offsets = [&] {nbm::MshvSettings ms; ms.values = values; return ms.transverterOffsets ();} ();
