@@ -343,6 +343,66 @@ private Q_SLOTS:
     QVERIFY (!nbm::version::digestMatches (p.digest, QCryptographicHash::hash ("x", QCryptographicHash::Sha256).toHex ()));
   }
 
+  // voce 454 seguito (verifica 451 punto 1): il segno della cartella pronta vale solo se digest, file e byte tornano
+  void ready_marker ()
+  {
+    using nbm::version::readyMarker;
+    using nbm::version::readyMatches;
+    QString const d {"sha256:" + QString {64, QChar {'a'}}};
+    auto const m = readyMarker (d, 312, 271000000);
+    QVERIFY (readyMatches (m, d, 312, 271000000));
+    QVERIFY (!readyMatches (m, d, 311, 271000000));                       // un file sparito (pulizia di %TEMP%)
+    QVERIFY (!readyMatches (m, d, 312, 270999999));                       // un file accorciato
+    QVERIFY (!readyMatches (m, "sha256:" + QString {64, QChar {'b'}}, 312, 271000000));   // release ricaricata
+    QVERIFY (!readyMatches (m, {}, 312, 271000000));                      // senza digest mai
+    QVERIFY (!readyMatches ({}, d, 312, 271000000));                      // segno mancante
+    QVERIFY (!readyMatches (readyMarker (d, 0, 0), d, 0, 0));             // cartella vuota
+    QVERIFY (!readyMatches (m + "x", d, 312, 271000000));                 // segno toccato
+  }
+
+  // voce 454 seguito (verifica 451 punto 1): in %TEMP% resta solo la versione scelta
+  void staging_cleanup ()
+  {
+    using nbm::version::keepInStaging;
+    QVERIFY (keepInStaging ("update.lock", "1.11.0"));
+    QVERIFY (keepInStaging ("apply.log", "1.11.0"));
+    QVERIFY (keepInStaging ("UPDATE.LOCK", {}));
+    QVERIFY (keepInStaging ("1.11.0", "1.11.0"));
+    QVERIFY (keepInStaging ("1.11.0.ready", "1.11.0"));
+    QVERIFY (keepInStaging ("1.11.0.nbmpkg2", "1.11.0"));
+    QVERIFY (keepInStaging ("1.11.0.nbmpkg2.part", "1.11.0"));    // scaricamento interrotto: si riprende (Range)
+    QVERIFY (!keepInStaging ("1.10.1.nbmpkg2.part", "1.11.0"));
+    QVERIFY (!keepInStaging ("1.11.0-4321", "1.11.0"));           // cartelle per PID della prima 454
+    QVERIFY (!keepInStaging ("1.10.1", "1.11.0"));                // versione superata
+    QVERIFY (!keepInStaging ("1.10.1.nbmpkg2", "1.11.0"));
+    QVERIFY (!keepInStaging ("1.11.0", {}));                      // niente da preparare: niente da tenere
+    QVERIFY (!keepInStaging ("apply.cmd", "1.11.0"));
+    QVERIFY (!keepInStaging ("1.11.0.nbmpkg", "1.11.0"));
+    // elenco senza niente di nuovo: si tengono solo le versioni piu' recenti di quella installata
+    QVERIFY (keepInStaging ("1.11.0", {}, "1.10.0"));
+    QVERIFY (keepInStaging ("1.11.0.ready", {}, "1.10.0"));
+    QVERIFY (!keepInStaging ("1.11.0", {}, "1.11.0"));             // gia' installata
+    QVERIFY (!keepInStaging ("1.10.1", {}, "1.11.0"));
+    QVERIFY (!keepInStaging ("1.11.0-4321", {}, "1.10.0"));        // cartelle per PID: sempre via
+    QVERIFY (!keepInStaging ("apply.cmd", {}, "1.10.0"));
+    QVERIFY (!keepInStaging ("cartella", {}, "1.10.0"));
+    QVERIFY (keepInStaging ("apply.log", {}, "1.10.0"));
+    using nbm::version::stagingVersionOf;
+    QCOMPARE (stagingVersionOf ("1.11.0.nbmpkg2.part"), QString {"1.11.0"});
+    QCOMPARE (stagingVersionOf ("1.11.0-rc1-dev2.ready"), QString {"1.11.0-rc1-dev2"});
+    QCOMPARE (stagingVersionOf ("1.11.0-4321"), QString {"1.11.0"});
+    QVERIFY (stagingVersionOf ("apply.cmd").isEmpty ());
+    QVERIFY (stagingVersionOf ("update.lock").isEmpty ());
+  }
+
+  // voce 454 seguito: la dimensione dell'allegato serve a capire se e' arrivato un altro file (pagina di un filtro web)
+  void pick_size ()
+  {
+    QByteArray const rel = R"([{"tag_name":"v1.11.0","draft":false,"prerelease":false,"assets":[
+      {"name":"NBMODES-IC8TEM-1.11.0-windows-x64-update.nbmpkg2","url":"pkg64","size":104857600,"digest":"sha256:00"}]}])";
+    QCOMPARE (pickRelease (rel, "stabile", "1.10.0", "x64").size, qint64 {104857600});
+  }
+
   // voce 454: argomenti del riavvio dentro virgolette per cmd e per il programma
   void quote_arg ()
   {

@@ -6,6 +6,8 @@
 // solo dopo il si' la finestra principale chiama applyAndRestart(), a stazione ferma; un piccolo script copia i file
 // nella cartella di installazione e riavvia NBMODES con gli stessi argomenti (stessa radio).
 // Voce 454: niente token GitHub (quello salvato in passato si cancella), solo release ufficiali.
+// Voce 454 seguito (17/12, verifica 451): il pacchetto si scarica a pezzi su file (pausa durante la TX), si verifica e
+// si scompatta una volta sola in %TEMP%\NBMODES-IC8TEM-update\<versione>; agli avvii dopo basta il segno <versione>.ready.
 #ifndef NBM_UPDATER_HPP
 #define NBM_UPDATER_HPP
 
@@ -15,7 +17,13 @@
 #include <QString>
 #include <QStringList>
 
+#include <atomic>
+#include <functional>
+#include <memory>
+
 class QNetworkAccessManager;
+class QIODevice;
+class QLockFile;
 class QNetworkReply;
 class QSettings;
 class QTimer;
@@ -28,6 +36,7 @@ namespace nbm
     Q_OBJECT
   public:
     Updater (QSettings * settings, QString const& currentVersion, QObject * parent = nullptr);
+    ~Updater () override;
 
     bool enabled () const;
     void setEnabled (bool);
@@ -50,7 +59,10 @@ namespace nbm
 
     static int compareVersions (QString const& a, QString const& b);   // <0, 0, >0
     static QString suffixOf (QString const& version);                    // "-h5" o vuoto
-    static bool unpack (QByteArray const& package, QString const& dir, QString * error);
+    // voce 454 seguito (verifica 451 punto 5): legge il pacchetto a pezzi dal file, mai tutto in memoria;
+    // ioError: errore di disco (si riprova), non pacchetto rovinato; keepGoing: aspetta durante la TX, false = uscita
+    static bool unpack (QIODevice & package, QString const& dir, QString * error, bool * ioError = nullptr,
+                        std::function<bool ()> const& keepGoing = {});
     static bool installDirWritable (QString * dir = nullptr);
     static int runningInstances ();
 
@@ -63,21 +75,40 @@ namespace nbm
     void onReleases (QNetworkReply *);
     void onReleaseList (QByteArray const& json, bool fake);   // fake: elenco di prova, niente scaricamento
     void download (QString const& url, QString const& version, QString const& digest, int hops = 0);
-    void onPackage (QNetworkReply *, QString const& version, QString const& digest);
-    void verifyAndStage (QByteArray const& data, QString const& version, QString const& url, QString const& digest, bool fromCache);
-    void reject (QString const& version, QString const& digest, QString const& why);
+    void onDownloadData ();
+    QString beginBody ();
+    void onDownloadFinished (QNetworkReply *);
+    void downloadFailed (QString const& why, bool keepPart = false);
+    void pump ();
+    void verifyAndStage (QString const& version, QString const& url, QString const& digest, bool fromCache);
+    bool stageIfReady (QString const& version, QString const& digest);
+    void stage (QString const& version, QString const& digest, qint64 bytes);
+    void reject (QString const& version, QString const& digest, QString const& why, bool persist);
     void maybeAsk ();
+    bool acquireLock ();
+    void cleanStaging (QString const& keepVersion);
     QString stagingRoot () const;
     QString packagePath (QString const& version) const;
+    QString stagingDir (QString const& version) const;
+    QString readyPath (QString const& version) const;
 
     QSettings * settings_;
     QString current_;
     QNetworkAccessManager * net_;
     QTimer * timer_;
     QTimer * askTimer_;
+    QTimer * pumpTimer_;                 // voce 454 seguito: legge lo scaricamento e mette in pausa durante la TX
+    struct Download;
+    std::unique_ptr<Download> dl_;       // scaricamento in corso, scritto a pezzi su <versione>.nbmpkg2.part
+    std::unique_ptr<QLockFile> lock_;    // una sola istanza prepara l'aggiornamento alla volta
+    std::shared_ptr<std::atomic<bool>> pause_ {std::make_shared<std::atomic<bool>> (false)};   // TX in corso
+    std::shared_ptr<std::atomic<bool>> cancel_ {std::make_shared<std::atomic<bool>> (false)};  // programma in uscita
+    bool working_ {false};               // verifica e scompattazione nel thread a parte
     QString status_;
     QString stagedVersion_;
     QString stagedDir_;
+    QString stagedDigest_;
+    qint64 wantSize_ {0};                // dimensione dell'allegato secondo GitHub (0 = non nota)
     QStringList rejected_;               // voce 454: pacchetti scartati in questa sessione (non si riscaricano)
     QByteArray etag_;                    // voce 454: ETag dell'ultimo elenco, per If-None-Match
     QByteArray lastList_;                // ultimo elenco ricevuto (si riusa con la risposta 304)

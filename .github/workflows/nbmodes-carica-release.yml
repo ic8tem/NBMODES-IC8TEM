@@ -6,12 +6,18 @@
 #   TITOLO="..."             titolo, solo quando la crea
 #   NOTE=percorso            note di rilascio (in coda ci va da sola la tabella SHA-256 degli allegati)
 #   FILE_RAMO=ramo           ramo provvisorio con i file compilati sul PC di IC8TEM, a pezzi (<file>.parte-*) e SHA256.txt
-#   RUNS="id1 id2 ..."       run da cui prendere gli artefatti «nbmodes-ic8tem-*» (puo' essere vuoto)
+#   RUNS="id1 id2 ..."       run da cui prendere gli artefatti «nbmodes-ic8tem-*» e «wsjtx-<v>-windows-x86_64-update»
+#                            (il pacchetto di aggiornamento x64 di build-windows.yml; puo' essere vuoto)
 # IC8TEM-Claude (13/12, 1.10.0): aggiunti TITOLO, NOTE e FILE_RAMO; la release nasce bozza e si pubblica solo quando i
 # file sono dentro e le impronte tornano (il programma offre l'aggiornamento appena la release e' pubblica).
 # IC8TEM-Claude (16/12, voce 454): ora davvero in quest'ordine (prima la pubblicazione veniva prima del confronto).
 # Una release gia' pubblica che si completa (per esempio coi pacchetti Mac arrivati dopo) riceve i file prima del
 # confronto, come prima: per le versioni nuove conviene creare la release qui, che nasce bozza.
+# IC8TEM-Claude (17/12, voce 454 seguito, verifica 451 R5-17): l'artefatto x64 di build-windows.yml si chiama
+# «wsjtx-<v>-windows-x86_64-update» (nome usato anche dal collaudo) e prima non veniva preso: le release uscivano senza
+# il .nbmpkg2 a 64 bit e gli x64 non si aggiornavano. Ora si prende (solo quello della versione del TAG: una run di
+# collaudo di un'altra versione non passa), e la release non si pubblica se manca uno dei due
+# pacchetti di aggiornamento (windows-x64 e windows-x86).
 name: NBMODES-IC8TEM carica nella release
 
 on:
@@ -49,8 +55,10 @@ jobs:
           fi
           for run in $RUNS; do
             names=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts" \
-                      -q '.artifacts[] | select(.expired == false) | select(.name | startswith("nbmodes-ic8tem-")) | .name')
-            if [ -z "$names" ]; then echo "::error::run $run: nessun artefatto nbmodes-ic8tem-*"; exit 1; fi
+                      -q '.artifacts[] | select(.expired == false)
+                          | select((.name | startswith("nbmodes-ic8tem-")) or (.name == "wsjtx-'"${TAG#v}"'-windows-x86_64-update"))
+                          | .name')
+            if [ -z "$names" ]; then echo "::error::run $run: nessun artefatto nbmodes-ic8tem-* o wsjtx-*-windows-x86_64-update"; exit 1; fi
             for n in $names; do
               echo "== run $run: $n"
               gh run download "$run" -n "$n" -D "dl/$run/$n"
@@ -83,6 +91,11 @@ jobs:
               [ -f "out/$nome" ] || { echo "::error::allegato non controllato in questo giro: $nome (la release resta bozza)"; exit 1; }
             done < impronte.txt
           fi
+          # voce 454 seguito (R5-17): senza uno dei due pacchetti di aggiornamento una parte degli utenti non si aggiorna
+          for arch in x64 x86; do
+            awk -v n="NBMODES-IC8TEM-${TAG#v}-windows-$arch-update.nbmpkg2" '$2 == n && length ($1) == 64 {f = 1} END {exit !f}' impronte.txt \
+              || { echo "::error::manca il pacchetto di aggiornamento windows-$arch (.nbmpkg2): la release resta com'era"; exit 1; }
+          done
           if [ -n "$NOTE" ]; then
             { cat "$NOTE"; printf '\n### SHA-256\n\n```\n'; cat impronte.txt; printf '```\n'; } > note.md
             gh release edit "$TAG" --notes-file note.md
