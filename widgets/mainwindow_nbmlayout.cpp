@@ -41,6 +41,7 @@
 #include "NbmIc7300CheckupDialog.hpp"   // IC8TEM-Claude 10/12, voce 102: collaudo guidato IC-7300
 #include "NbmTxRowsFit.hpp"   // IC8TEM-Claude 9/12, voce 98: Tx1-Tx6 leggibili nella vista JTDX
 #include "NbmJtdxFit.hpp"     // IC8TEM-Claude 16/12, voce 456: vista JTDX a tre colonne sugli schermi da 15"
+#include "NbmMaCardFit.hpp"   // IC8TEM-Claude (17/12, voce 475): scheda Multi Answer piu' piccola fino a 1366 px
 #include "NbmTimerGate.hpp"     // IC8TEM-Claude 9/12, voce 89: timer solo con la voce accesa
 #include "widgets/NbmMaLogic.hpp"   // IC8TEM-Claude 10/12, voce 200: spareggio della tratta nella Caccia
 #include "NbmNotifyPage.hpp"
@@ -8937,6 +8938,22 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
         };
       mk.jtdxSyncs << arrange;
       for (int ms : {100, 400}) QTimer::singleShot (ms, this, arrange);
+      // IC8TEM-Claude (17/12, voce 475, IC8TEM: «Scheda MA piu' piccola»): fino a 1366 px di larghezza la scheda Multi Answer
+      // sotto i comandi stringe margini, spazi ed elenco (scritte uguali), cosi' Tx1-Tx6 restano interi a 1366x697 (NbmMaCardFit.hpp)
+      {
+        auto maTight = [this] {
+            if (!m_nbmMock || !m_nbmMock->listsCard) return;
+            auto const mt = nbm::macard::metrics (nbm::macard::isTight (width (), m_nbmMock->jtdxView));
+            auto * l = qobject_cast<QVBoxLayout *> (m_nbmMock->listsCard->layout ());
+            if (!l) return;
+            QMargins const want {mt.marginH, mt.marginV, mt.marginH, mt.marginV};
+            if (l->contentsMargins () != want) l->setContentsMargins (want);
+            if (l->spacing () != mt.spacing) l->setSpacing (mt.spacing);
+            if (m_nbmMaList && m_nbmMaList->maximumHeight () != mt.listMax) m_nbmMaList->setMaximumHeight (mt.listMax);
+          };
+        mk.jtdxSyncs << maTight;
+        for (int ms : {100, 400}) QTimer::singleShot (ms, this, maTight);
+      }
       if (!mk.jtdxSyncTimer)
         {
           mk.jtdxSyncTimer = new QTimer {this};
@@ -9035,6 +9052,15 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
       // i comandi nuovi delle fasi 2-3 si cancellano (i widget prestati invece si rendono, qui sotto)
       if (mk.jtdxSyncTimer) mk.jtdxSyncTimer->stop ();
       mk.jtdxSyncs.clear ();
+      // voce 475: uscendo dalla vista la scheda Multi Answer torna alle misure di sempre
+      if (mk.listsCard)
+        if (auto * l = qobject_cast<QVBoxLayout *> (mk.listsCard->layout ()))
+          {
+            auto const mt = nbm::macard::metrics (false);
+            l->setContentsMargins (mt.marginH, mt.marginV, mt.marginH, mt.marginV);
+            l->setSpacing (mt.spacing);
+            if (m_nbmMaList) m_nbmMaList->setMaximumHeight (mt.listMax);
+          }
       for (auto const& w : mk.jtdxOwn) delete w.data ();
       mk.jtdxOwn.clear ();
       // si rende al contrario dell'ordine di prestito: le posizioni nei layout restano giuste
