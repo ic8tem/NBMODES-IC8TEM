@@ -55,7 +55,8 @@ su apparecchio o documentazione.
 ## Decisione del 29/11 (IC8TEM)
 
 Gli SDR che NBMODES puo' comandare direttamente li serve NBMODES (motori nativi: SDRplay, IC-7610
-diretto, TCI I/Q, ExtIO a 64 bit, file I/Q; poi quelli con libreria a 64 bit e i protocolli di rete).
+diretto, TCI I/Q, ExtIO della stessa architettura del programma (dalla 1.11.0: 64 bit con la versione a 64 bit,
+32 bit con quella a 32 bit), file I/Q; poi quelli con libreria a 64 bit e i protocolli di rete).
 Tutti gli altri SDR si comandano con SDRangel (API REST, popup 9). Va scritto chiaramente in tutte le
 descrizioni e nelle licenze: README (IT/EN), Informazioni su, dialogo Sorgente SDR, note delle versioni.
 

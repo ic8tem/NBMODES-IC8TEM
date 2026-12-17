@@ -82,7 +82,7 @@ Everything else is IC8TEM's work, written since 26 November 2026, mostly with th
 
 - A radio with **CAT** (serial or USB port, Hamlib, native Icom/Kenwood/Yaesu CAT, TCI, Icom LAN), or without CAT, with PTT only or with VOX.
 - A **sound card** (or the one inside the radio), or audio over TCI or over the Icom network.
-- Alternatively, for receive only: an **SDR** (SDRplay, IC-7610 I/Q port, TCI I/Q, 64-bit ExtIO DLL, rtl_tcp, I/Q WAV file). Transmission always stays on the radio.
+- Alternatively, for receive only: an **SDR** (SDRplay, IC-7610 I/Q port, TCI I/Q, 64-bit or 32-bit ExtIO DLL matching NBMODES, rtl_tcp, KiwiSDR and SpyServer over the network, I/Q WAV file). Transmission always stays on the radio.
 - **Internet** is not required: it is used for the NTP clock, PSK Reporter, cluster, chat, updates and log upload.
 
 ### Tips for old PCs
@@ -3446,7 +3446,7 @@ is not checked, so no false reds appear.
 - **«Receive from the SDR» has no effect with TCI audio.** If **TCI audio RX** is ticked in *Settings › Audio*, the
   audio comes from the radio, not from the SDR. A red box says so and offers three ways: **Enable dual listening**,
   *Tools › HF wide listening (SDR)*, or untick «TCI audio RX».
-- **32-bit ExtIO**: they do not load. Use SDRangel or another source.
+- **ExtIO of the wrong architecture**: a 32-bit ExtIO does not load in 64-bit NBMODES (and a 64-bit one not in 32-bit NBMODES). Install the NBMODES of the same architecture as the DLL, or use SDRangel or another source.
 - **«SDR source error»**: the SDR did not open. The red box gives the reason and adds «Check File › SDR receive source.
   The sound card is not involved.»
 - **No audio**: after 10 seconds without data the **«No receive audio»** box appears, saying which source is missing (for

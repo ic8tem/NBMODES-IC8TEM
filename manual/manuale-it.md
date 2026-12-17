@@ -3676,7 +3676,7 @@ controlla, così non compaiono rossi falsi.
 - **«Ricevi dall'SDR» non ha effetto con l'audio TCI.** Se in *Impostazioni › Audio* è spuntato **Audio RX via TCI**,
   l'audio arriva dalla radio, non dall'SDR. Un riquadro rosso lo dice e propone tre strade: **Attiva doppio ascolto**,
   *Strumenti › Ascolto a banda larga HF (SDR)* oppure togliere la spunta a «Audio RX via TCI».
-- **ExtIO a 32 bit**: non si caricano. Usa SDRangel o un'altra sorgente.
+- **ExtIO dell'architettura sbagliata**: una ExtIO a 32 bit non si carica nel NBMODES a 64 bit (e una a 64 bit non si carica in quello a 32 bit). Installa il NBMODES della stessa architettura della DLL, oppure usa SDRangel o un'altra sorgente.
 - **«Errore della sorgente SDR»**: l'SDR non si è aperto. Il riquadro rosso dice il motivo e aggiunge «Controlla File ›
   Sorgente SDR in ricezione. La scheda audio non c'entra.»
 - **Nessun audio**: dopo 10 secondi senza dati compare il riquadro **«Nessun audio in ricezione»**, che dice da quale
