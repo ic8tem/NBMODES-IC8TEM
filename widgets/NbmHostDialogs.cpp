@@ -116,7 +116,7 @@ namespace nbm
 
   QString HostProfile::key () const
   {
-    return QStringList {cpu, QString::number (cores), avx2 ? "avx2" : "sse2", os, screens, QString::number (ramMB / 512), detectGpu ().name}.join ('|');
+    return QStringList {cpu, QString::number (cores), avx2 ? "avx2" : "sse2", os, screens, QString::number (ramMB / 512), gpuName ()}.join ('|');   // voce 462: senza sonda OpenGL
   }
 
   qint64 totalRamMB ()
