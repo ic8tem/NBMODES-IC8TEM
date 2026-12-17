@@ -111,6 +111,7 @@ namespace nbm
         {"nbmActViewCompact", QT_TRANSLATE_NOOP ("NbmMenuTips", "Small window with the essentials."), nullptr, false, false},
         {"nbmActViewMshv", QT_TRANSLATE_NOOP ("NbmMenuTips", "Layout like MSHV, for meteor scatter."), nullptr, false, false},
         {"nbmActViewJtdx", QT_TRANSLATE_NOOP ("NbmMenuTips", "Layout like JTDX."), nullptr, false, false},
+        {"nbmActViewJtdx2", QT_TRANSLATE_NOOP ("NbmMenuTips", "Layout like JTDX, with the two decode lists side by side."), nullptr, false, false},
         {"nbmActLayoutSide", QT_TRANSLATE_NOOP ("NbmMenuTips", "Moves band and mode buttons to the right side."), nullptr, false, false},
         {"nbmActAsideWindow", QT_TRANSLATE_NOOP ("NbmMenuTips", "Moves the Status and receive options cards to a separate window."), nullptr, false, false},
         {"nbmActCompact", QT_TRANSLATE_NOOP ("NbmMenuTips", "Small window with the essentials."), nullptr, false, false},

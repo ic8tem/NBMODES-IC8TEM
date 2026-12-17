@@ -19934,6 +19934,14 @@ A fine orario (o quando chiudi il programma) ti chiedo se vuoi l&apos;estratto A
         <translation>Disposizione come JTDX: Attività di banda a sinistra a tutta altezza, i comandi sopra e sotto la finestra Frequenza RX, una colonna stretta a destra con potenza, Accorda, Monitor e Ferma</translation>
     </message>
     <message>
+        <source>JTDX view, two columns</source>
+        <translation>Vista JTDX a due colonne</translation>
+    </message>
+    <message>
+        <source>Layout as in JTDX: Band Activity and RX frequency side by side at full width, the commands in a strip below. If the window is too small the usual JTDX view is used</source>
+        <translation>Disposizione come JTDX: Attività di banda e Frequenza RX affiancate a tutta larghezza, i comandi in una fascia sotto. Se la finestra è troppo piccola si usa la solita vista JTDX</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6637"/>
         <source>Spot</source>
         <translation>Spot</translation>
@@ -37534,6 +37542,10 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
     <message>
         <source>Layout like JTDX.</source>
         <translation>Disposizione come JTDX.</translation>
+    </message>
+    <message>
+        <source>Layout like JTDX, with the two decode lists side by side.</source>
+        <translation>Disposizione come JTDX, con le due liste di decodifica affiancate.</translation>
     </message>
     <message>
         <source>Moves band and mode buttons to the right side.</source>

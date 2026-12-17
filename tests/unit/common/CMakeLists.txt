@@ -1033,6 +1033,27 @@ target_link_libraries (test_nbm_normal_fold Qt5::Test)
 add_test (NAME test_nbm_normal_fold COMMAND test_nbm_normal_fold)
 set_tests_properties (test_nbm_normal_fold PROPERTIES TIMEOUT 30)
 
+# IC8TEM-Claude (16/12, voce 456, IK0NHT): vista JTDX a tre colonne sugli schermi da 15" (NbmJtdxFit.hpp)
+add_executable (test_nbm_jtdx_fit test_nbm_jtdx_fit.cpp)
+target_include_directories (test_nbm_jtdx_fit PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_jtdx_fit Qt5::Test)
+add_test (NAME test_nbm_jtdx_fit COMMAND test_nbm_jtdx_fit)
+set_tests_properties (test_nbm_jtdx_fit PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (17/12, voce 456): la finestra si ingrandisce da sola solo al primo avvio (NbmFirstStartWindow.hpp)
+add_executable (test_nbm_first_start_window test_nbm_first_start_window.cpp)
+target_include_directories (test_nbm_first_start_window PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_first_start_window Qt5::Test)
+add_test (NAME test_nbm_first_start_window COMMAND test_nbm_first_start_window)
+set_tests_properties (test_nbm_first_start_window PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (17/12, voce 475): scheda Multi Answer piu' piccola nella vista JTDX fino a 1366 px (NbmMaCardFit.hpp)
+add_executable (test_nbm_ma_card_fit test_nbm_ma_card_fit.cpp)
+target_include_directories (test_nbm_ma_card_fit PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_ma_card_fit Qt5::Test)
+add_test (NAME test_nbm_ma_card_fit COMMAND test_nbm_ma_card_fit)
+set_tests_properties (test_nbm_ma_card_fit PROPERTIES TIMEOUT 30)
+
 # IC8TEM-Claude (9/12, voce 93): F Tol MSK144 riparte sempre da 500
 add_executable (test_nbm_ftol_start test_nbm_ftol_start.cpp)
 target_include_directories (test_nbm_ftol_start PRIVATE ${CMAKE_SOURCE_DIR})
