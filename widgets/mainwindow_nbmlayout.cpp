@@ -40,6 +40,7 @@
 #include "NbmMsMacrosDialog.hpp"   // IC8TEM-Claude 11/12, voce 148: macro MS come MSHV
 #include "NbmIc7300CheckupDialog.hpp"   // IC8TEM-Claude 10/12, voce 102: collaudo guidato IC-7300
 #include "NbmTxRowsFit.hpp"   // IC8TEM-Claude 9/12, voce 98: Tx1-Tx6 leggibili nella vista JTDX
+#include "NbmJtdxFit.hpp"     // IC8TEM-Claude 16/12, voce 456: vista JTDX a tre colonne sugli schermi da 15"
 #include "NbmTimerGate.hpp"     // IC8TEM-Claude 9/12, voce 89: timer solo con la voce accesa
 #include "widgets/NbmMaLogic.hpp"   // IC8TEM-Claude 10/12, voce 200: spareggio della tratta nella Caccia
 #include "NbmNotifyPage.hpp"
@@ -1497,6 +1498,8 @@ namespace
   // avviso a piu' righe porta il minimo a 800 px, con tre righe la finestra cresceva ancora (900 px su uno schermo da 768)
   bool nbmJtdxLow (QWidget const * filt, int h)
   {
+    // voce 456: nelle tre colonne i filtri hanno una colonna loro, sempre su tre righe
+    if (filt && filt->property ("nbmThree").toBool ()) return false;
     return h < 800 || (filt && h < 860 && filt->property ("nbmLowEntry").toBool ());
   }
 
@@ -1538,6 +1541,8 @@ namespace
   {
     auto * band = s->widget (0);
     if (!band) return 0;
+    // voce 456: nelle tre colonne la larghezza la decide nbm::jtdxfit (col divisore trascinato dentro)
+    if (int const three = s->property ("nbmJtdxBandW").toInt (); three > 0) return three;
     // voce 405: il massimo di 60 caratteri vale per la larghezza automatica, non per quella scelta col mouse
     int const w60 = band->property ("nbmW60").toInt ();
     int const full = w60 > 0 ? w60 : band->maximumWidth (), low = band->minimumWidth ();
@@ -8784,6 +8789,12 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
       }
 
       // al loro posto: sopra e sotto Frequenza RX, colonna a destra del corpo
+      // IC8TEM-Claude (16/12, voce 456): anche il pannello Frequenza RX e' in prestito (nelle tre colonne passa accanto
+      // ad Attivita' di banda), preso prima di inserire i comandi: uscendo torna al suo posto
+      int const rhAt = std::max (0, mk.rightLayout->indexOf (ui->rh_decodes_widget));
+      int const rhStretch = mk.rightLayout->stretch (rhAt);
+      borrow (ui->rh_decodes_widget);
+      mk.rightLayout->insertWidget (rhAt, ui->rh_decodes_widget, rhStretch);
       int const rh = mk.rightLayout->indexOf (ui->rh_decodes_widget);
       mk.rightLayout->insertWidget (std::max (rh, 0), mk.jtdxTop, 0);
       mk.rightLayout->insertWidget (mk.rightLayout->indexOf (ui->rh_decodes_widget), filt, 0);
@@ -8793,6 +8804,139 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
           mk.jtdxOwn << lb;
           mk.rightLayout->insertWidget (mk.rightLayout->indexOf (mk.jtdxBottom), lb, 0);
         }
+      // IC8TEM-Claude (16/12, voce 456, IK0NHT: «layout stile jtdx anche per gli schemi da 15'», «spazi vuoti che si
+      // possono ottimizzare»): se ci sta, Attivita' di banda | Frequenza RX | comandi, le due colonne di decodifiche alte
+      // quanto la finestra (nbm::jtdxfit). Si ricontrolla ogni mezzo secondo: finestra di avvio piccola, poi massimizzata
+      if (!mk.jtdxSide)
+        {
+          mk.jtdxSide = box (mk.rightCol, "nbmJtdxRow", false);
+          auto * col = box (mk.jtdxSide, "nbmJtdxColumn", true);
+          static_cast<QBoxLayout *> (col->layout ())->addStretch (1);   // i comandi stanno in alto, alla loro altezza
+          mk.jtdxSide->layout ()->addWidget (col);
+          mk.jtdxSide->hide ();
+        }
+      auto arrange = [this, f = QPointer<QWidget> {filt}, rhStretch] {
+          if (!m_nbmMock || !m_nbmMock->jtdxView || !m_nbmMock->jtdxSide || !f) return;
+          if (QGuiApplication::mouseButtons () & Qt::LeftButton) return;   // non mentre si trascina (voce 405)
+          auto& m = *m_nbmMock;
+          auto * s = ui->decodes_splitter;
+          auto * row = static_cast<QHBoxLayout *> (m.jtdxSide->layout ());
+          auto * col = m.jtdxSide->findChild<QWidget *> (QStringLiteral ("nbmJtdxColumn"), Qt::FindDirectChildrenOnly);
+          QWidget * top = m.jtdxTop, * bottom = m.jtdxBottom;
+          if (!col || !top || !bottom || s->count () != 2) return;
+          auto * lb = bottom->parentWidget ()->findChild<QWidget *> (QStringLiteral ("nbmListenBlock"), Qt::FindDirectChildrenOnly);
+          auto * b = ui->decodedTextBrowser;
+          bool const three = s->property ("nbmJtdxBandW").toInt () > 0;
+          nbm::jtdxfit::Input in;
+          in.width = s->width ();
+          in.height = s->height ();
+          in.gap = s->handleWidth ();
+          in.charW = QFontMetrics {b->contentFont ()}.horizontalAdvance (QLatin1Char ('0'));
+          in.paneExtra = 2 * b->frameWidth () + 2 * int (b->document ()->documentMargin ())
+              + b->verticalScrollBar ()->sizeHint ().width () + 4;
+          // 550 px col carattere da 7 px per cifra (foto del 16/12): i comandi ci stanno interi, «Msg std» e W&P sotto
+          in.sideMin = 550 * std::max (7, ui->tx1->fontMetrics ().horizontalAdvance (QLatin1Char ('0'))) / 7;
+          // l'altezza si stima sempre per la forma a tre colonne (filtri su tre righe, niente se «Nascondi»): se dipendesse
+          // dalla disposizione in corso si andrebbe avanti e indietro ogni mezzo secondo. In piu' non scende mai sotto quella
+          // misurata nelle tre colonne, dove W&P e DXCC vanno sotto i pulsanti (revisione del 17/12)
+          bool const filtersOff = m_settings->value ("NBM/Jtdx/HideFilterRows", false).toBool ();
+          int need = top->sizeHint ().height () + (filtersOff ? 0 : 3 * nbm::txrows::compactRowHeight (ui->tx1) + 4)
+              + (lb ? lb->sizeHint ().height () : 0) + bottom->minimumSizeHint ().height () + 12;
+          if (three) s->setProperty ("nbmJtdxNeedH", std::max (need, s->property ("nbmJtdxNeedH").toInt ()));
+          in.sideNeedH = std::max (need, s->property ("nbmJtdxNeedH").toInt ());
+          // la colonna deve tenere intera anche la riga «Msg std | Macro | CQ | Tx CQ nnn | Rientro CQ | SkipTx1»: in MSK144 ha
+          // tre pezzi in piu' (provato il 17/12: nella colonna da 550 px si schiacciavano). W&P e DXCC non contano (scendono)
+          if (auto * tc = bottom->findChild<QWidget *> (QStringLiteral ("nbmJtdxTx"), Qt::FindDirectChildrenOnly))
+            if (auto * gen = tc->layout () && tc->layout ()->count () ? tc->layout ()->itemAt (0)->layout () : nullptr)
+              {
+                int w = 0;
+                for (int i = 0; i < gen->count (); ++i)
+                  if (auto * x = gen->itemAt (i)->widget ())
+                    {
+                      if (x->isHidden () || x->objectName () == QLatin1String ("nbmJtdxWp")
+                          || x->objectName () == QLatin1String ("nbmJtdxGrid")) continue;
+                      w += x->sizeHint ().width () + gen->spacing ();
+                      if (x == ui->genStdMsgsPushButton)   // si conta la scritta breve, qualunque abbia adesso
+                        w -= x->fontMetrics ().horizontalAdvance (ui->genStdMsgsPushButton->text ())
+                            - x->fontMetrics ().horizontalAdvance (tr ("Std msgs"));
+                    }
+                if (auto * gw = bottom->findChild<QWidget *> (QStringLiteral ("nbmJtdxButtons"), Qt::FindDirectChildrenOnly))
+                  w += gw->sizeHint ().width ();
+                if (auto * vol = bottom->findChild<QWidget *> (QStringLiteral ("nbmJtdxVol"), Qt::FindDirectChildrenOnly))
+                  w += vol->sizeHint ().width ();
+                w += ui->signal_meter_widget->minimumSizeHint ().width () + 18;
+                in.sideMin = std::max (in.sideMin, w);
+              }
+          in.userShare = s->property ("nbmJtdxUserShare").toInt ();
+          in.wasThree = three;
+          auto p = nbm::jtdxfit::plan (in);
+          auto * rhw = ui->rh_decodes_widget;
+          // Frequenza RX spenta dal modo (Echo, WSPR, QO-100...): resta spenta e niente colonna vuota
+          bool const rxOff = rhw->testAttribute (Qt::WA_WState_ExplicitShowHide) && rhw->isHidden ();
+          if (rxOff) p.three = false;
+          // «Code e liste», Multi Answer e simili stanno sotto i comandi nella colonna destra: con loro accesi resta la
+          // disposizione di prima, se no finirebbero sotto le tre colonne togliendo altezza
+          for (int i = 0; p.three && i < m.rightLayout->count (); ++i)
+            if (auto * w = m.rightLayout->itemAt (i)->widget ())
+              if (!w->isHidden () && w != top && w != bottom && w != f.data () && w != rhw && w != lb && w != m.jtdxSide.data ())
+                p.three = false;
+          if (p.three != three)
+            {
+              QList<QWidget *> ws {top, f.data ()};
+              if (lb) ws << lb;
+              ws << bottom;
+              if (p.three)
+                {
+                  int const at = m.rightLayout->indexOf (top);
+                  for (auto * w : ws) m.rightLayout->removeWidget (w);
+                  m.rightLayout->removeWidget (rhw);
+                  auto * cl = static_cast<QBoxLayout *> (col->layout ());
+                  for (auto * w : ws) cl->insertWidget (cl->count () - 1, w, 0);   // prima dello spazio in fondo
+                  row->insertWidget (0, rhw, 1);
+                  m.rightLayout->insertWidget (std::max (at, 0), m.jtdxSide, 1);
+                  m.jtdxSide->show ();
+                }
+              else
+                {
+                  int at = m.rightLayout->indexOf (m.jtdxSide);
+                  row->removeWidget (rhw);
+                  for (auto * w : ws) col->layout ()->removeWidget (w);
+                  m.rightLayout->removeWidget (m.jtdxSide);
+                  m.jtdxSide->hide ();
+                  at = std::max (at, 0);
+                  m.rightLayout->insertWidget (at++, top, 0);
+                  m.rightLayout->insertWidget (at++, f.data (), 0);
+                  m.rightLayout->insertWidget (at++, rhw, rhStretch);
+                  if (lb) m.rightLayout->insertWidget (at++, lb, 0);
+                  m.rightLayout->insertWidget (at, bottom, 0);
+                  m.rightCol->setMinimumWidth (0);
+                }
+              rhw->setVisible (!rxOff);
+              for (auto * w : ws) if (w != f.data ()) w->show ();
+              f->setVisible (!m_settings->value ("NBM/Jtdx/HideFilterRows", false).toBool ());
+              f->setProperty ("nbmThree", p.three);
+              nbmJtdxFiltersOneRow (f, nbmJtdxLow (f, height ()));
+              LOG_INFO ("Vista JTDX: " << (p.three ? "tre colonne" : "comandi sopra e sotto Frequenza RX")
+                        << " (finestra " << width () << "x" << height () << ", corpo " << in.width << "x" << in.height
+                        << ", comandi " << in.sideMin << "x" << in.sideNeedH << ")");
+              nbmFitMainArrangementSoon ();
+            }
+          if (p.three)
+            {
+              row->setSpacing (in.gap);
+              col->setFixedWidth (p.side);
+              // la colonna a larghezza fissa non deve impedire di stringere la finestra (poi si torna a due colonne)
+              m.rightCol->setMinimumWidth (nbm::jtdxfit::paneWidth (in, 20));
+            }
+          s->setProperty ("nbmJtdxBandW", p.three ? p.band : 0);
+          if (p.three)
+            {
+              auto const sz = s->sizes ();
+              if (sz.size () == 2 && sz[0] != p.band) s->setSizes ({p.band, s->width () - s->handleWidth () - p.band});
+            }
+        };
+      mk.jtdxSyncs << arrange;
+      for (int ms : {100, 400}) QTimer::singleShot (ms, this, arrange);
       if (!mk.jtdxSyncTimer)
         {
           mk.jtdxSyncTimer = new QTimer {this};
@@ -8916,6 +9060,9 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
           ++returned;
         }
       mk.jtdxBorrowed.clear ();
+      sp->setProperty ("nbmJtdxBandW", 0);   // voce 456
+      sp->setProperty ("nbmJtdxNeedH", 0);
+      mk.rightCol->setMinimumWidth (0);
       ui->genStdMsgsPushButton->setText (tr ("Generate standard messages"));   // 12/12: accorciato solo nella vista JTDX
       ui->genStdMsgsPushButton->setToolTip (QString {});
       ui->genStdMsgsPushButton->setMinimumWidth (0);
@@ -12304,7 +12451,9 @@ void MainWindow::nbmSetMainArrangement (bool right, bool column)
   // colonna destra vuota (Frequenza RX nascosta in WSPR/FreqCal e scheda a sinistra): via, come prima
   if (mk.rightCol)
     {
-      bool const show = !ui->rh_decodes_widget->isHidden () || (right && !qso->isHidden ());
+      // IC8TEM-Claude (17/12, voce 456): nella vista JTDX i comandi stanno in questa colonna, che quindi resta anche con
+      // Frequenza RX nascosta (Echo, WSPR, QO-100): prima spariva tutta e i comandi con lei
+      bool const show = !ui->rh_decodes_widget->isHidden () || (right && !qso->isHidden ()) || mk.jtdxView;
       if (mk.rightCol->isHidden () == show) mk.rightCol->setVisible (show);
     }
   sp->setProperty ("nbmRightCol", right);   // salvata con le misure (NBM/Layout/MainSplitV2Right)
@@ -14658,13 +14807,15 @@ void MainWindow::nbmListenFillSlots ()
       nbmListenPlaceG19 (false);
       if (mk.g19CmdSync) mk.g19CmdSync ();
     }
-  if (mk.jtdxView && mk.jtdxBottom && mk.rightLayout->indexOf (mk.jtdxBottom) >= 0
-      && !mk.rightCol->findChild<QWidget *> (QStringLiteral ("nbmListenBlock"), Qt::FindDirectChildrenOnly))
-    {
-      auto * lb = nbmListenNewBlock (mk.rightCol, false);
-      mk.jtdxOwn << lb;
-      mk.rightLayout->insertWidget (mk.rightLayout->indexOf (mk.jtdxBottom), lb, 0);
-    }
+  if (mk.jtdxView && mk.jtdxBottom && mk.jtdxBottom->parentWidget ()
+      && !mk.jtdxBottom->parentWidget ()->findChild<QWidget *> (QStringLiteral ("nbmListenBlock"), Qt::FindDirectChildrenOnly))
+    if (auto * host = qobject_cast<QBoxLayout *> (mk.jtdxBottom->parentWidget ()->layout ()))   // voce 456: anche tre colonne
+      if (host->indexOf (mk.jtdxBottom) >= 0)
+        {
+          auto * lb = nbmListenNewBlock (mk.jtdxBottom->parentWidget (), false);
+          mk.jtdxOwn << lb;
+          host->insertWidget (host->indexOf (mk.jtdxBottom), lb, 0);
+        }
   nbmListenPlace ();
 }
 
