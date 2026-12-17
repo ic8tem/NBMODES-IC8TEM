@@ -556,6 +556,8 @@ struct MainWindow::NbmMockup
   bool asideDetached {false};               // la colonna sta nella finestra separata
   bool asideNarrow {false};                 // vista con la colonna destra stretta (compatta, MSHV, JTDX)
   bool asideFolded {false};                 // voce 407: vista normale su finestra piccola, colonna piegata nel pulsante «Stato»
+  QMargins centralMargins;                  // voce 407: margini della finestra prima di stringerli sotto 1100 px
+  bool centralMarginsKept {false};
   int asideScrollMaxW {0};                  // larghezza massima della colonna nel divisore (per rimetterla)
   QPointer<QWidget> body;                   // corpo della finestra (margini compatti)
   QPointer<QListWidget> pileupList;
@@ -10705,6 +10707,26 @@ bool MainWindow::nbmApplyNormalFold ()
     LOG_INFO ("Vista normale: finestra " << width () << "x" << height () << ", colonna Stato "
               << (fold ? "piegata nel pulsante «Stato»" : "al suo posto"));
   mk.asideFolded = fold;
+  // IC8TEM-Claude (17/12, voce 407, IC8TEM: «Allarga le decodifiche»): sotto 1100 px di larghezza i margini ai lati della
+  // finestra si stringono (come gia' nella MSHV): a 1024 px la riga di Attivita' di banda arriva al locatore invece di
+  // finire con la barra orizzontale. La MSHV ha i suoi margini (nbmMshvTighten): li' non si tocca niente
+  if (!mk.mshvView && (mk.centralMarginsKept || ui->verticalLayout_6->contentsMargins ().left () > 0))   // margini a zero = MSHV (nbmMshvTighten): mai da ricordare
+    {
+      auto * cl = ui->verticalLayout_6;
+      if (!mk.centralMarginsKept) {mk.centralMargins = cl->contentsMargins (); mk.centralMarginsKept = true;}
+      QMargins want = mk.centralMargins;
+      if (nbm::normalfold::tightSides (width (), height (), st.normalView))
+        {
+          want.setLeft (std::min (want.left (), 2));
+          want.setRight (std::min (want.right (), 2));
+        }
+      if (cl->contentsMargins () != want)
+        {
+          LOG_INFO ("Vista normale: margini ai lati della finestra " << cl->contentsMargins ().left () << " -> " << want.left () << " px (finestra " << width () << "x" << height () << ")");
+          cl->setContentsMargins (want);
+          changed = true;
+        }
+    }
   if (auto * bars = qobject_cast<nbm::TopBars *> (m_nbmBars.data ()))
     {
       if (auto * b = bars->asideButton ())
@@ -10794,7 +10816,10 @@ void MainWindow::nbmFitMainArrangement ()
   // IC8TEM-Claude (5/12, colonna destra): la colonna sinistra ora sta nel divisore del corpo (mk.body)
   if (auto * bl = mk.body ? qobject_cast<QBoxLayout *> (mk.body->layout ()) : nullptr)
     {
-      QMargins const bm = compactBars ? QMargins {4, 6, 4, 6} : QMargins {6, 12, 6, 12};   // voce 20 (8/12)
+      QMargins bm = compactBars ? QMargins {4, 6, 4, 6} : QMargins {6, 12, 6, 12};   // voce 20 (8/12)
+      // voce 407 («Allarga le decodifiche»): sotto 1100 px anche il corpo tiene solo 2 px ai lati (vedi nbmApplyNormalFold)
+      if (nbm::normalfold::tightSides (width (), height (), !mk.compactView && !mk.mshvView && !mk.jtdxView && !mk.wspr && !mk.g19))
+        bm.setLeft (2), bm.setRight (2);
       if (bl->contentsMargins () != bm) bl->setContentsMargins (bm);
     }
   for (auto * l : {mk.leftLayout, mk.rightLayout})

@@ -1739,3 +1739,10 @@ target_include_directories (test_nbm_band_pill PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_band_pill Qt5::Core Qt5::Test)
 add_test (NAME test_nbm_band_pill COMMAND test_nbm_band_pill)
 set_tests_properties (test_nbm_band_pill PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (17/12, voce 407, verifica notturna 451 punto 3): tendine Modo/Banda della riga unica, solo dall'elenco aperto
+add_executable (test_nbm_popup_only_combo test_nbm_popup_only_combo.cpp)
+target_include_directories (test_nbm_popup_only_combo PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_popup_only_combo Qt5::Widgets Qt5::Test)
+add_test (NAME test_nbm_popup_only_combo COMMAND test_nbm_popup_only_combo)
+set_tests_properties (test_nbm_popup_only_combo PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
