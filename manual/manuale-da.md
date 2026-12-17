@@ -378,7 +378,7 @@ Med sammensatte eller ikke-standard kaldesignaler kræves Tx1. I Fox/Hound beste
 
 ## Ønskede og DXpeditioner
 
-**Tilbehør › FT8/FT4 › Lister over Ønskede (WP) og DXpeditioner…**: kaldesignaler, præfikser (med `*`), DXCC-entiteter og locatorer. Linjer, der passer, får deres farve. Når du logger en QSO med en ønsket station, fjernes den selv fra listen.
+**Tilbehør › FT8/FT4 › Lister over Ønskede (W&P) og DXpeditioner…**: kaldesignaler, præfikser (med `*`), DXCC-entiteter og locatorer. Linjer, der passer, får deres farve. Når du logger en QSO med en ønsket station, fjernes den selv fra listen.
 
 Fox, Hound, SuperFox og SuperHound vælges i **☰ › Automation › DXpedition (Fox/Hound)** (også i *Dekod › Mode*); en rød knap viser tilstanden. Når du forlader FT8, slår Fox og Hound sig fra sammen med Aktiver Tx.
 

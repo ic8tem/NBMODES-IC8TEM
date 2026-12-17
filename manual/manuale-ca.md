@@ -15,7 +15,7 @@ En resum, respecte de WSJT-X tens:
 
 - una finestra principal redissenyada, amb una columna d'ordres a la dreta i disposicions automàtiques per a pantalles petites;
 - la **fase tardana** FT8/FT4, que rellegeix cada període amb altres descodificadors i recupera els senyals més febles;
-- el **Multi Answer** de MSHV (diversos QSO alhora, missatges compostos) i la **Caça WP+**;
+- el **Multi Answer** de MSHV (diversos QSO alhora, missatges compostos) i la **Caça W&P+**;
 - els modes meteor scatter de MSHV (FSK441, JTMS, ISCAT, JT6M) i una **pantalla MS** per als pings;
 - xat KST, DX cluster, aircraft scatter, finestra EME, rotor, avisos d'obertura tropo/Es;
 - fonts SDR (SDRplay, TCI I/Q, ExtIO, rtl_tcp, SDRangel, KiwiSDR, SpyServer) i **escolta de banda ampla** en HF;
@@ -38,7 +38,7 @@ La 1.11.0 posa ordre a la interfície (un sol menú ☰ a totes les vistes, les 
 
 ## Un sol menú ☰ i descripcions als menús
 
-- **Un sol menú a totes les vistes.** A les vistes normal i JTDX la barra blava de dalt només té **☰ Menú** (les paraules Fitxer, Visualitza, Descodificar… ja no hi són); a les vistes compacta i MSHV hi ha el botó **☰** de sempre. **Ctrl+Maj+M** l'obre a totes les vistes. A dalt de tot hi ha **Automation** (automatització: Multi Answer, Caça WP+, Wait and Pounce, Resposta als CQ, DXpedition Fox/Hound, Locators i DXCC); a sota, Fitxer, Visualitza, Descodificar, Accessoris, Eines, Perfils i Ajuda com abans. Els elements d'Automation continuen també a Accessoris. En aquest manual «Fitxer › …» vol dir «☰ › Fitxer › …». Les dreceres de teclat no canvien.
+- **Un sol menú a totes les vistes.** A les vistes normal i JTDX la barra blava de dalt només té **☰ Menú** (les paraules Fitxer, Visualitza, Descodificar… ja no hi són); a les vistes compacta i MSHV hi ha el botó **☰** de sempre. **Ctrl+Maj+M** l'obre a totes les vistes. A dalt de tot hi ha **Automation** (automatització: Multi Answer, Caça W&P+, Wait and Pounce, Resposta als CQ, DXpedition Fox/Hound, Locators i DXCC); a sota, Fitxer, Visualitza, Descodificar, Accessoris, Eines, Perfils i Ajuda com abans. Els elements d'Automation continuen també a Accessoris. En aquest manual «Fitxer › …» vol dir «☰ › Fitxer › …». Les dreceres de teclat no canvien.
 - **Menu tooltips** (descripcions emergents dels menús): si deixes el ratolí quiet sobre un element de menú, veus què fa, si et fa transmetre i per què està en gris. Les desactives amb **☰ › Visualitza › Menu tooltips** (activades per defecte).
 - A les finestres amb pestanyes els noms de les pestanyes ja no es tallen.
 
@@ -86,7 +86,7 @@ Mira el capítol **Colors, notificacions i filtres**.
 
 ## Ràdio i CAT
 
-- **TX a la mateixa freqüència del DX**: la casella nova **Allow TX on the same frequency as the DX** (permet la TX a la mateixa freqüència del DX), a *Configuració › General*, requadre **Comportament**, està **activada per defecte**, també per a qui actualitza. En FT8 i FT4 desapareix l'aturada anti-QRM de WSJT-X: si crides el DX a la seva pròpia freqüència i ell respon a un altre, la TX continua. L'aturada es manté en Fox/Hound, en concursos, amb la Caça WP+ i amb Multi Answer. Si vols el comportament de WSJT-X i JTDX, desmarca-la. A petició d'IK0NHT.
+- **TX a la mateixa freqüència del DX**: la casella nova **Allow TX on the same frequency as the DX** (permet la TX a la mateixa freqüència del DX), a *Configuració › General*, requadre **Comportament**, està **activada per defecte**, també per a qui actualitza. En FT8 i FT4 desapareix l'aturada anti-QRM de WSJT-X: si crides el DX a la seva pròpia freqüència i ell respon a un altre, la TX continua. L'aturada es manté en Fox/Hound, en concursos, amb la Caça W&P+ i amb Multi Answer. Si vols el comportament de WSJT-X i JTDX, desmarca-la. A petició d'IK0NHT.
 - **Engegar i apagar la ràdio** des del programa, com a JTDX: **☰ › Eines › Radio power** (alimentació de la ràdio), i dues caselles a **Configuració › Ràdio**.
 - **Split «Falseja-ho» (Fake It)**: un VFO B que havia quedat d'un altre ús ja no es converteix en la freqüència de transmissió; la freqüència de transmissió es comprova abans del PTT.
 - **Sense CAT**, el programa torna a començar des de la darrera freqüència feta servir.
@@ -264,7 +264,7 @@ Com a WSJT-X. A més, la targeta Estat té un indicador del nivell d'entrada i a
 
 - **Vigilant de TX**: minuts de transmissió sense intervenció després dels quals la TX s'atura. El mateix valor també és a la finestra principal.
 - **Repeticions sense resposta** i **després CQ**: després de quantes transmissions del mateix missatge sense resposta la seqüència automàtica es rendeix (4 per defecte, 0 = mai). Amb *després CQ* apagat (per defecte) la transmissió s'atura (Activa TX apagat, l'indicatiu DX es queda); amb *després CQ* activat s'esborra el DX i el programa torna al CQ. Val amb *Seqüència Automàtica* activada, no amb Multi Answer, Fox/Hound i concursos.
-- **Allow TX on the same frequency as the DX** (permet la TX a la mateixa freqüència del DX; requadre **Comportament**, activada per defecte): en FT8/FT4, si crides el DX a la seva freqüència i ell respon a un altre, la TX continua. Desactivada: la TX s'atura, com a WSJT-X i JTDX. Fox/Hound, concursos, Caça WP+ i Multi Answer mantenen l'aturada.
+- **Allow TX on the same frequency as the DX** (permet la TX a la mateixa freqüència del DX; requadre **Comportament**, activada per defecte): en FT8/FT4, si crides el DX a la seva freqüència i ell respon a un altre, la TX continua. Desactivada: la TX s'atura, com a WSJT-X i JTDX. Fox/Hound, concursos, Caça W&P+ i Multi Answer mantenen l'aturada.
 - **MS: abandona després de**: en els QSO aleatoris per meteor scatter (MSK144, FSK441, JTMS, ISCAT, JT6M), amb Auto activat, després de quants minuts sense un ping de l'estació cridada el programa torna al CQ (10 per defecte, 0 = mai).
 - **Filtratge del log** (sota les dades de l'estació): «Fes servir l'indicatiu actual» i «Filtra el log a partir de la data/hora». Garanteixen que només comptin com a «ja treballats» els QSO correctes.
 
@@ -378,7 +378,7 @@ Amb indicatius compostos o no estàndard Tx1 és obligatori. En Fox/Hound decide
 
 ## Buscats i DXpeditions
 
-**Accessoris › FT8/FT4 › Llistes de buscats (WP) i DXpedition…**: indicatius, prefixos (amb `*`), entitats DXCC i locators. Les línies que hi coincideixen prenen el seu color. Quan registres un QSO amb una estació buscada, surt sola de la llista. Fox, Hound, SuperFox i SuperHound es trien a **☰ › Automation › DXpedition (Fox/Hound)** (també a *Descodificar › Mode*); un botó vermell mostra l'estat. En sortir de l'FT8, Fox i Hound s'apaguen juntament amb Activa TX.
+**Accessoris › FT8/FT4 › Llistes de buscats (W&P) i DXpedition…**: indicatius, prefixos (amb `*`), entitats DXCC i locators. Les línies que hi coincideixen prenen el seu color. Quan registres un QSO amb una estació buscada, surt sola de la llista. Fox, Hound, SuperFox i SuperHound es trien a **☰ › Automation › DXpedition (Fox/Hound)** (també a *Descodificar › Mode*); un botó vermell mostra l'estat. En sortir de l'FT8, Fox i Hound s'apaguen juntament amb Activa TX.
 
 # Multi Answer
 
@@ -411,9 +411,9 @@ Sense desbloqueig, diversos slots només es permeten en HF a més de 4 kHz de le
 - Les descodificacions lentes de períodes passats **van sempre a la cua** per al període següent.
 - Multi Answer només s'atura amb Atura TX, el vigilant o un error. Cada tria és al registre (línies `MULTI ANSWER`).
 
-# Caça WP+
+# Caça W&P+
 
-La **Caça WP+** (dels derivats de WSJT-Z) busca estacions interessants i les crida tota sola. Activa-la amb el botó **Caça WP+** de la targeta QSO (també a **☰ › Automation**); el botó ⚙ obre les opcions.
+La **Caça W&P+** (dels derivats de WSJT-Z) busca estacions interessants i les crida tota sola. Activa-la amb el botó **Caça W&P+** de la targeta QSO (també a **☰ › Automation**); el botó ⚙ obre les opcions.
 
 - **Cua prioritària**: Ctrl+doble clic en una línia (▶ n al final de la línia).
 - **Tria de la següent**: DXCC, quadrícula o banda nous, amb SNR, LoTW, continent («fora del meu continent») o «la més llunyana»; primer les que et senten a PSK Reporter (📶).

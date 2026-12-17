@@ -378,7 +378,7 @@ Med sammansatta eller icke-standard signaler krävs Tx1. I Fox/Hound bestämmer 
 
 ## Eftersökta och DXpeditioner
 
-**Tillbehör › FT8/FT4 › Listor för Eftersökta (WP) och DXpeditioner…**: signaler, prefix (med `*`), DXCC-enheter och lokatorer. Rader som matchar får sin färg. När du loggar ett QSO med en eftersökt station tas den bort ur listan av sig själv.
+**Tillbehör › FT8/FT4 › Listor för Eftersökta (W&P) och DXpeditioner…**: signaler, prefix (med `*`), DXCC-enheter och lokatorer. Rader som matchar får sin färg. När du loggar ett QSO med en eftersökt station tas den bort ur listan av sig själv.
 
 Fox, Hound, SuperFox och SuperHound väljs i **☰ › Automation › DXpedition (Fox/Hound)** (även i *Avkoda › Läge*); en röd knapp visar läget. När du lämnar FT8 stängs Fox och Hound av tillsammans med Aktivera Tx.
 

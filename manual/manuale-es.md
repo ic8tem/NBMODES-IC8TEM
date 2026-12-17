@@ -15,7 +15,7 @@ En resumen, respecto a WSJT-X tiene:
 
 - una ventana principal rediseñada, con una columna de mandos a la derecha y disposiciones automáticas para pantallas pequeñas;
 - la **fase tardía** FT8/FT4, que relee cada periodo con otros decodificadores y recupera las señales más débiles;
-- el **Multi Answer** de MSHV (varios QSO a la vez, mensajes compuestos) y la **Caza WP+**;
+- el **Multi Answer** de MSHV (varios QSO a la vez, mensajes compuestos) y la **Caza W&P+**;
 - los modos meteor scatter de MSHV (FSK441, JTMS, ISCAT, JT6M) y una **pantalla MS** para los pings;
 - chat KST, DX cluster, aircraft scatter, ventana EME, rotor, avisos de apertura tropo/Es;
 - fuentes SDR (SDRplay, TCI I/Q, ExtIO, rtl_tcp, SDRangel, KiwiSDR, SpyServer) y **escucha de banda ancha** en HF;
@@ -38,7 +38,7 @@ La 1.11.0 pone orden en la interfaz (un solo menú ☰ en todas las vistas, los 
 
 ## Un solo menú ☰ y descripciones en los menús
 
-- **Un solo menú en todas las vistas.** En las vistas normal y JTDX la barra azul de arriba solo tiene **☰ Menú** (las palabras Archivo, Ver, Decodifica… ya no están); en las vistas compacta y MSHV está el botón **☰** de siempre. **Ctrl+Mayús+M** lo abre en todas las vistas. Arriba está **Automation** (automatización: Multi Answer, Caza WP+, Wait and Pounce, Respuesta a CQ, DXpedition Fox/Hound, Locators y DXCC); debajo, Archivo, Ver, Decodifica, Accesorios, Herramientas, Perfiles y Ayuda como antes. Los elementos de Automation siguen también en Accesorios. En este manual «Archivo › …» significa «☰ › Archivo › …». Los atajos de teclado no cambian.
+- **Un solo menú en todas las vistas.** En las vistas normal y JTDX la barra azul de arriba solo tiene **☰ Menú** (las palabras Archivo, Ver, Decodifica… ya no están); en las vistas compacta y MSHV está el botón **☰** de siempre. **Ctrl+Mayús+M** lo abre en todas las vistas. Arriba está **Automation** (automatización: Multi Answer, Caza W&P+, Wait and Pounce, Respuesta a CQ, DXpedition Fox/Hound, Locators y DXCC); debajo, Archivo, Ver, Decodifica, Accesorios, Herramientas, Perfiles y Ayuda como antes. Los elementos de Automation siguen también en Accesorios. En este manual «Archivo › …» significa «☰ › Archivo › …». Los atajos de teclado no cambian.
 - **Menu tooltips** (descripciones emergentes de los menús): si deja el ratón quieto sobre un elemento de menú, ve qué hace, si le hace transmitir y por qué está en gris. Se desactivan con **☰ › Ver › Menu tooltips** (activadas por defecto).
 - En las ventanas con pestañas los nombres de las pestañas ya no se cortan.
 
@@ -86,7 +86,7 @@ Véase el capítulo **Colores, notificaciones y filtros**.
 
 ## Radio y CAT
 
-- **TX en la misma frecuencia del DX**: la nueva casilla **Allow TX on the same frequency as the DX** (permitir TX en la misma frecuencia del DX), en *Ajustes › General*, recuadro **Comportamiento**, está **activada por defecto**, también para quien actualiza. En FT8 y FT4 desaparece la parada anti-QRM de WSJT-X: si llama al DX en su propia frecuencia y él responde a otro, la TX sigue. La parada se mantiene en Fox/Hound, en concursos, con la Caza WP+ y con Multi Answer. Si quiere el comportamiento de WSJT-X y JTDX, desmárquela. A petición de IK0NHT.
+- **TX en la misma frecuencia del DX**: la nueva casilla **Allow TX on the same frequency as the DX** (permitir TX en la misma frecuencia del DX), en *Ajustes › General*, recuadro **Comportamiento**, está **activada por defecto**, también para quien actualiza. En FT8 y FT4 desaparece la parada anti-QRM de WSJT-X: si llama al DX en su propia frecuencia y él responde a otro, la TX sigue. La parada se mantiene en Fox/Hound, en concursos, con la Caza W&P+ y con Multi Answer. Si quiere el comportamiento de WSJT-X y JTDX, desmárquela. A petición de IK0NHT.
 - **Encender y apagar la radio** desde el programa, como en JTDX: **☰ › Herramientas › Radio power** (alimentación de la radio), y dos casillas en **Ajustes › Radio**.
 - **Split «Fingir "Split"» (Fake It)**: un VFO B que había quedado de otro uso ya no se convierte en la frecuencia de transmisión; la frecuencia de transmisión se comprueba antes del PTT.
 - **Sin CAT**, el programa arranca de nuevo desde la última frecuencia usada.
@@ -264,7 +264,7 @@ Como en WSJT-X. Además, la tarjeta Estado tiene un indicador del nivel de entra
 
 - **Vigilante de TX**: minutos de transmisión sin intervención tras los cuales la TX se detiene. El mismo valor está también en la ventana principal.
 - **Repeticiones sin respuesta** y **luego CQ**: tras cuántas transmisiones del mismo mensaje sin respuesta la secuencia automática se rinde (4 por defecto, 0 = nunca). Con *luego CQ* apagado (por defecto) la transmisión se detiene (Activar TX apagado, el indicativo DX se queda); con *luego CQ* activado se borra el DX y el programa vuelve al CQ. Vale con *Secuencia Auto.* activada, no con Multi Answer, Fox/Hound y concursos.
-- **Allow TX on the same frequency as the DX** (permitir TX en la misma frecuencia del DX; recuadro **Comportamiento**, activada por defecto): en FT8/FT4, si llama al DX en su frecuencia y él responde a otro, la TX sigue. Desactivada: la TX se detiene, como en WSJT-X y JTDX. Fox/Hound, concursos, Caza WP+ y Multi Answer mantienen la parada.
+- **Allow TX on the same frequency as the DX** (permitir TX en la misma frecuencia del DX; recuadro **Comportamiento**, activada por defecto): en FT8/FT4, si llama al DX en su frecuencia y él responde a otro, la TX sigue. Desactivada: la TX se detiene, como en WSJT-X y JTDX. Fox/Hound, concursos, Caza W&P+ y Multi Answer mantienen la parada.
 - **MS: abandonar tras**: en los QSO aleatorios por meteor scatter (MSK144, FSK441, JTMS, ISCAT, JT6M), con Auto activado, tras cuántos minutos sin un ping de la estación llamada el programa vuelve al CQ (10 por defecto, 0 = nunca).
 - **Filtrado del log** (bajo los datos de la estación): «Usar el indicativo actual» y «Filtrar el log a partir de fecha/hora». Garantizan que solo cuenten como «ya trabajados» los QSO correctos.
 
@@ -378,7 +378,7 @@ Con indicativos compuestos o no estándar Tx1 es obligatorio. En Fox/Hound decid
 
 ## Buscados y DXpediciones
 
-**Accesorios › FT8/FT4 › Listas de buscados (WP) y DXpediciones…**: indicativos, prefijos (con `*`), entidades DXCC y locators. Las líneas coincidentes toman su color. Cuando registra un QSO con una estación buscada, sale sola de la lista. Fox, Hound, SuperFox y SuperHound se eligen en **☰ › Automation › DXpedition (Fox/Hound)** (también en *Decodifica › Modo*); un botón rojo muestra el estado. Al salir de FT8, Fox y Hound se apagan junto con Activar TX.
+**Accesorios › FT8/FT4 › Listas de buscados (W&P) y DXpediciones…**: indicativos, prefijos (con `*`), entidades DXCC y locators. Las líneas coincidentes toman su color. Cuando registra un QSO con una estación buscada, sale sola de la lista. Fox, Hound, SuperFox y SuperHound se eligen en **☰ › Automation › DXpedition (Fox/Hound)** (también en *Decodifica › Modo*); un botón rojo muestra el estado. Al salir de FT8, Fox y Hound se apagan junto con Activar TX.
 
 # Multi Answer
 
@@ -411,9 +411,9 @@ Sin desbloqueo, varios slots solo se permiten en HF a más de 4 kHz de las frecu
 - Las decodificaciones lentas de periodos pasados **van siempre a la cola** para el periodo siguiente.
 - Multi Answer solo se detiene con Detener TX, el vigilante o un error. Cada elección está en el registro (líneas `MULTI ANSWER`).
 
-# Caza WP+
+# Caza W&P+
 
-La **Caza WP+** (de los derivados de WSJT-Z) busca estaciones interesantes y las llama sola. Actívela con el botón **Caza WP+** de la tarjeta QSO (también en **☰ › Automation**); el botón ⚙ abre las opciones.
+La **Caza W&P+** (de los derivados de WSJT-Z) busca estaciones interesantes y las llama sola. Actívela con el botón **Caza W&P+** de la tarjeta QSO (también en **☰ › Automation**); el botón ⚙ abre las opciones.
 
 - **Cola prioritaria**: Ctrl+doble clic en una línea (▶ n al final de la línea).
 - **Elección de la siguiente**: DXCC, cuadrícula o banda nuevos, con SNR, LoTW, continente («fuera de mi continente») o «la más lejana»; primero las que le oyen en PSK Reporter (📶).
