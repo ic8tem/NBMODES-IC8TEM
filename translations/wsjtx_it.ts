@@ -13688,6 +13688,14 @@ Suffissi di tipo 1:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
         <translation>Nascondi i messaggi di telemetria</translation>
     </message>
     <message>
+        <source>Hide partially transmitted messages</source>
+        <translation>Nascondi le TX interrotte</translation>
+    </message>
+    <message>
+        <source>Country prefix beside the name</source>
+        <translation>Prefisso accanto al paese</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.cpp" line="2208"/>
         <source>FT8: hides telemetry messages (a single hexadecimal word).</source>
         <translation>FT8: nasconde i messaggi di telemetria (una sola parola esadecimale).</translation>
@@ -37914,6 +37922,14 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
     <message>
         <source>If the same message is decoded twice in a period, shows it only once.</source>
         <translation>Se lo stesso messaggio è decodificato due volte nel periodo, lo mostra una volta sola.</translation>
+    </message>
+    <message>
+        <source>Message changed within 2 s of the start of a transmission: the line of the dropped message is replaced, as in JTDX.</source>
+        <translation>Messaggio cambiato entro 2 s dall&apos;inizio della trasmissione: la riga del messaggio lasciato si sostituisce, come in JTDX.</translation>
+    </message>
+    <message>
+        <source>Writes the country prefix before the country name on the decoded lines (IT9 Sicily).</source>
+        <translation>Scrive il prefisso del paese prima del suo nome sulle righe decodificate (IT9 Sicily).</translation>
     </message>
     <message>
         <source>A click on the waterfall no longer moves the RX and TX frequencies.</source>

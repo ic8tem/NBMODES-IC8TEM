@@ -29,6 +29,8 @@
 #include "logbook/NbmNotify.hpp"
 #include "logbook/WorkedBefore.hpp"
 #include "widgets/NbmCallInfo.hpp"
+#include "widgets/NbmCtyPrefix.hpp"
+#include "widgets/NbmJtdxFullImport.hpp"
 #include "widgets/NbmDxccAlert.hpp"
 #include "widgets/itoneAndicw.h"
 
@@ -351,6 +353,44 @@ private Q_SLOTS:
     QVERIFY (has (ih9, Highlight::Wanted) && has (ih9, Highlight::DXpedition));
     QVERIFY (!has (it9, Highlight::Wanted) && has (it9, Highlight::DXpedition));
     QVERIFY (!has (ik0, Highlight::Wanted) && has (ik0, Highlight::DXpedition));
+  }
+
+  // IC8TEM-Claude (17/12, voce 465, IC8TEM: «i nomi dei paesi ricercati vanno secondo i prefissi, compreso della
+  // lista wae (is0 it9)»): i paesi Wanted di JTDX (prefissi) passano dall'importazione (cty.dat vero) e i Ricercati
+  // riconoscono la riga dal prefisso del nominativo, WAE compreso, con le entita' WAE spente e accese
+  void wantedCountriesFromJtdxPrefixes ()
+  {
+    QFile file {QFINDTESTDATA ("../../../cty.dat")};
+    QVERIFY (file.open (QIODevice::ReadOnly | QIODevice::Text));
+    auto const table = nbm::cty::parse (QString::fromLatin1 (file.readAll ()));
+    auto const entries = [&table] (char const* jtdx) {
+        return nbm::jtdxFull::countryEntries (QString::fromLatin1 (jtdx), &table, true, {});
+      };
+    QCOMPARE (entries ("IS0"), QStringList {"\"Sardinia\""});
+    QCOMPARE (entries ("IT9"), QStringList {"\"Sicily\""});
+    QCOMPARE (entries ("I"), QStringList {"\"Italy\""});
+    auto& wanted = nbm::wantedList ();
+    for (bool const wae : {false, true})
+      {
+        QVERIFY (open (wae));
+        auto const hit = [this] (char const* message) {
+            return has (decode (QString::fromLatin1 (message), "20m"), Highlight::Wanted);
+          };
+        wanted.entries = entries ("IS0");
+        QVERIFY (hit ("CQ IS0ZZZ JN40"));
+        QVERIFY (!hit ("CQ IT9ZZZ JM67"));
+        QVERIFY (!hit ("CQ I8ZZZ JN70"));
+        wanted.entries = entries ("IT9");
+        QVERIFY (hit ("CQ IT9ZZZ JM67"));
+        QVERIFY (!hit ("CQ IS0ZZZ JN40"));
+        QVERIFY (!hit ("CQ I8ZZZ JN70"));
+        // «Italy» e' il paese DXCC anche della Sicilia (che e' solo WAE); la Sardegna e' un paese DXCC a se'
+        wanted.entries = entries ("I");
+        QVERIFY (hit ("CQ I8ZZZ JN70"));
+        QVERIFY (hit ("CQ IT9ZZZ JM67"));
+        QVERIFY (!hit ("CQ IS0ZZZ JN40"));
+        wanted.entries.clear ();
+      }
   }
 };
 

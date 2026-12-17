@@ -228,6 +228,7 @@
 #include "widgets/NbmClockFix.hpp"
 #include "widgets/NbmBandPill.hpp"   // IC8TEM-Claude (16/12, voce 453): pillola di banda -> frequenza per modo
 #include "widgets/NbmTxWindow.hpp"   // IC8TEM-Claude (16/12, voce 455): dial TX vicina alla RX prima del PTT
+#include "widgets/NbmJtdxLineOptions.hpp"   // IC8TEM-Claude (17/12, voce 465): TX interrotte, prefisso accanto al paese
 #include "widgets/nbm_status_file.hpp"   // voce 134: nbmodes_status.txt per YA-ROT
 #include "Audio/ShortPeriodDecodePolicy.hpp"
 
@@ -2324,6 +2325,17 @@ MainWindow::MainWindow(QDir const& temp_directory,
           insert_after (m, m_nbmHideNonLotw, m_nbmHideContest);
           insert_after (m, m_nbmHideNonLotw, m_nbmHideFreeText);
         }
+      // IC8TEM-Claude (17/12, voce 465, IC8TEM: funzioni nuove «Nascondi le mie TX» e «Prefisso e stato»): due opzioni
+      // delle righe che vengono da JTDX (NbmJtdxLineOptions.hpp). Il fumetto e' in NbmMenuTipTexts.cpp; il posto nel
+      // menu lo da' nbmMenuTree (Decodifica › Righe da mostrare, Vista › Aspetto)
+      auto * partialTx = make (tr ("Hide partially transmitted messages"), {}, "NBM/HidePartialTx");
+      partialTx->setObjectName (QStringLiteral ("nbmActHidePartialTx"));
+      nbm::hidePartialTx () = partialTx->isChecked ();
+      connect (partialTx, &QAction::toggled, this, [] (bool on) {nbm::hidePartialTx () = on;});
+      auto * prefixBeside = make (tr ("Country prefix beside the name"), {}, "NBM/PrefixBesideCountry");
+      prefixBeside->setObjectName (QStringLiteral ("nbmActCountryPrefix"));
+      nbm::prefixBesideCountry () = prefixBeside->isChecked ();
+      connect (prefixBeside, &QAction::toggled, this, [] (bool on) {nbm::prefixBesideCountry () = on;});
     }
 
     auto edit = new QAction {tr ("Edit ignore list..."), this};
