@@ -7374,10 +7374,12 @@ void MainWindow::nbmApplyLayout ()
     }
   if (m_nbmPillStrip)
     {
-      m_nbmPillStrip->setVisible (side && !compact);                          // colonna a destra
+      // voce 478: con le righe Modo e Banda nascoste anche la colonna a destra sparisce (le tendine stanno nella barra blu)
+      bool const rows = !bars || bars->rowsShown ();
+      m_nbmPillStrip->setVisible (side && !compact && rows);                  // colonna a destra
       if (auto * sc = findChild<QScrollArea *> ("nbmPillScroll"))
         {
-          sc->setVisible (side && !compact);
+          sc->setVisible (side && !compact && rows);
           if (side && bars) sc->setFixedWidth (bars->minimumWidth ());
         }
     }
@@ -9190,6 +9192,12 @@ int MainWindow::nbmProfView () const
   // JTDX, oppure fasce in colonna a destra (NBM/Layout/Side): la barra dei menu c'e', la riga delle linguette non ci sta
   if (m_nbmMock->jtdxView || m_settings->value ("NBM/Layout/Side", false).toBool ()) return 2;
   return 0;
+}
+
+// voce 478: la vista ha le righe Modo e Banda (la normale, in alto o a colonna); JTDX, compatta e MSHV hanno le loro tendine
+bool MainWindow::nbmViewHasModeBandRows () const
+{
+  return m_nbmMock && !m_nbmMock->compactView && !m_nbmMock->mshvView && !m_nbmMock->jtdxView;
 }
 
 // sottoprofili: la tendina non aggiunge righe (a 1024x768 la finestra JTDX cresceva da 768 a 794 px). Va nella fascia
@@ -11147,6 +11155,7 @@ bool MainWindow::nbmApplyNormalFold ()
           changed = true;
         }
     }
+  if (nbmApplyModeBandRows ()) changed = true;   // voce 478: in «auto» le righe Modo e Banda si nascondono sotto 1100 px (cambia solo se la scelta cambia)
   if (auto * bars = qobject_cast<nbm::TopBars *> (m_nbmBars.data ()))
     {
       if (auto * b = bars->asideButton ())

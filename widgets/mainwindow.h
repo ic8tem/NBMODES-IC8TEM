@@ -1992,7 +1992,6 @@ private:
   // perdano le decodifiche fatte», bozzetto A, tutte le viste; «la configurazione profilo di wsjtx io vorrei fosse
   // unica sempre»): i sottoprofili (nome, nominativo, locatore) stanno nel .ini, in NBM/SubProfiles. Cambiare
   // profilo cambia solo nominativo e locatore, senza ricreare la finestra (widgets/mainwindow_profili.cpp)
-  QPointer<QWidget> m_nbmProfRow;
   QString m_nbmProfGuardCall;            // nominativo a cui appartengono le guardie dei doppioni in uso
   QHash<QString, QPair<QHash<QString, qint64>, QHash<QString, qint64>>> m_nbmProfGuards;   // guardie degli altri nominativi
   QString m_nbmQsoMyCall, m_nbmQsoMyGrid;   // nominativo e locatore all'inizio dell'ultimo QSO (registrazione a mano dopo un cambio)
@@ -2011,6 +2010,14 @@ private:
   void nbmProfFollowSettings ();         // dalle Impostazioni: il profilo attivo segue il nuovo nominativo
   int nbmProfView () const;              // 0 normale, 1 compatta o MSHV, 2 JTDX o fasce in colonna
   void nbmProfPlaceCombos ();            // mette le due tendine nelle barre che ci sono gia' (niente riga nuova)
+  // voce 478 (IC8TEM 17/12): righe Modo e Banda mostrate o nascoste (NBM/Layout/ModeBandRows: auto = da 1100 px in su, show, hide); nascoste:
+  // le tendine Modo e Banda stanno nella barra blu (widgets/mainwindow_nbmrows.cpp)
+  bool nbmApplyModeBandRows ();   // vero se ha cambiato qualcosa
+  QPointer<QAction> m_nbmRowsAct;          // Vista › Mostra le righe Modo e Banda
+  bool nbmModeBandRowsOn () const;        // la scelta (auto: da 1100 px in su) ora
+  void nbmRowsDemo ();                    // prova a vista con clic veri (NBM_V478_DEMO, solo --test-mode)
+  bool nbmViewHasModeBandRows () const;   // la vista normale (in alto o a colonna): JTDX, compatta e MSHV non le hanno
+  void nbmModeBandRowsSetup ();
   void nbmApplySdrConfig (bool restart);
   // voce 392, revisione della sera punto 9: stato di TX alla sorgente SDR appena cambia (-1 = mai mandato)
   void nbmSdrTxNotify ();

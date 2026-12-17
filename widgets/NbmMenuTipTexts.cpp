@@ -119,6 +119,7 @@ namespace nbm
         {"actionBand_Buttons", QT_TRANSLATE_NOOP ("NbmMenuTips", "Shows the buttons to change HF band with one click."), nullptr, false, false},
         {"actionVHF_UHF_Buttons", QT_TRANSLATE_NOOP ("NbmMenuTips", "Shows the buttons of the bands from 50 MHz up."), nullptr, false, false},
         {"nbmActModeBandButtons", QT_TRANSLATE_NOOP ("NbmMenuTips", "Choose which modes and bands to have as buttons."), nullptr, false, false},
+        {"nbmActModeBandRows", QT_TRANSLATE_NOOP ("NbmMenuTips", "Shows or hides the Mode and Band rows; hidden, the blue bar has the Mode and Band lists."), nullptr, false, false},
         {"nbmActTxCallsMe", QT_TRANSLATE_NOOP ("NbmMenuTips", "Shows under the TX box the stations that are calling you."), nullptr, false, false},
         {"nbmMenuAppearance", QT_TRANSLATE_NOOP ("NbmMenuTips", "Themes, colours and waterfall drawing. Decoding does not change."), nullptr, false, false},
         {"nbmMenuTheme", QT_TRANSLATE_NOOP ("NbmMenuTips", "Colours of the whole program. Changes at once, without restart."), nullptr, true, false},

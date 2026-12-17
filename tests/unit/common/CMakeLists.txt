@@ -1812,6 +1812,12 @@ target_link_libraries (test_nbm_pe_machine Qt5::Test)
 add_test (NAME test_nbm_pe_machine COMMAND test_nbm_pe_machine)
 set_tests_properties (test_nbm_pe_machine PROPERTIES TIMEOUT 30)
 
+# IC8TEM-Claude (17/12, voce 478): cosa sta nella barra blu in alto (profilo, tendine Modo e Banda), secondo la larghezza
+add_executable (test_nbm_header_fit test_nbm_header_fit.cpp)
+target_include_directories (test_nbm_header_fit PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_header_fit Qt5::Test)
+add_test (NAME test_nbm_header_fit COMMAND test_nbm_header_fit)
+set_tests_properties (test_nbm_header_fit PROPERTIES TIMEOUT 30)
 # IC8TEM-Claude (17/12, voce 482, IK0NHT): «Permetti la TX sulla stessa frequenza del DX» (widgets/NbmTxOnDxFreq.hpp)
 add_executable (test_nbm_tx_on_dx_freq test_nbm_tx_on_dx_freq.cpp)
 target_include_directories (test_nbm_tx_on_dx_freq PRIVATE ${CMAKE_SOURCE_DIR})

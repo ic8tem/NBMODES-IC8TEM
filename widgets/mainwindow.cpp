@@ -2607,6 +2607,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
           act->setObjectName (QStringLiteral ("nbmActModeBandButtons"));   // IC8TEM-Claude (5/12, menu ad albero)
           connect (act, &QAction::triggered, this, [this] {nbmModeButtonsDialog ();});
           ui->menuView->addAction (act);
+          nbmModeBandRowsSetup ();   // voce 478: «Mostra le righe Modo e Banda», subito sotto
         }
         connect (bars, &nbm::TopBars::openSpectrum, this, &MainWindow::on_actionWide_Waterfall_triggered);
         connect (bars, &nbm::TopBars::openMsDisplay, this, &MainWindow::nbmShowMsDisplaySoon);
