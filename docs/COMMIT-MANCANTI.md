@@ -36,6 +36,12 @@ IC8TEM: «quando hai finito questa unione, devi rileggere tutto quello che ti ho
 - **Documento tecnico sulla decodifica** (14/12): «apri nuova sessione per discussione di un documento tecnico che spieghi come sia effettuata la decodifica nei vari modi (ft8 ft4 q65 msk144 fsk441 etc)»: sessione `doc-decodifica-modi` aperta, nessun commit ancora. Decisione: «JTTY COME FST4 E QRA64 NON MI INTERESSANO DA AGGIUNGERE AL PROGRAMMA, COSì COME JS8CALL».
 - **439**: i rami del cloud toccano solo FT8, nessun file FT4.
 
+## Voce 463 (17/12, IC8TEM): cascata stretta fino a 3000 Hz — FATTA il 17/12
+IC8TEM: «apri una sessione per restringere la finestra del display a cascata. al momento non si restringe a meno di 5000 Hz, lo voglio che si restringa anche a 3000 Hz».
+- Causa: nella 1.10.0 (df6a29) testata dello Spettro in una riga e comandi in una griglia fissa: minimo circa 1400-1470 px (4100-4300 Hz a 4 Bins/Pixel). Già sbloccata dalla voce 426 in rel1100 (minimo circa 243 px; 0-3000 Hz = 1024 px in FT8 a 4 Bins/Pixel); arriva a IC8TEM con la prossima versione.
+- Fatto (ramo `v463-cascata-3000` da rel1100 3c0c49cfd): con la cascata stretta l'ultima scritta dell'asse, le etichette RX/TX e la didascalia FTOL restano dentro il bordo; Bins/Pixel di serie uguale nella casella e nella cascata (4). Prova `test_waterfall_scale`; foto in `NBMODES-build\foto-463`.
+- Resta: prova a vista di IC8TEM con la sua configurazione (vista JTDX, 4 Bins/Pixel) quando la versione nuova la contiene.
+
 ## Voce 455 (16/12, IZ1DNQ): trasmette nella sotto-banda CW e non sulla frequenza di ricezione — FATTA il 16/12
 
 IC8TEM: «commit iz1dnq: il programma va in trasmissione su sub-banda cw e non in su vfo giusto della ricezione. a prescindere da possibili errori, inserisci nei ringraziamenti anche fabrizio iz1dnq».
