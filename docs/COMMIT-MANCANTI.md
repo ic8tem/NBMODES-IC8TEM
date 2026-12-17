@@ -143,9 +143,9 @@ IC8TEM: «commit iz1dnq: il programma va in trasmissione su sub-banda cw e non i
 
 - IC8TEM: «commit ik0nht pierluigi». Studio `docs/studio-456-jtdx-15pollici.md`, bozzetti `docs/bozzetti/voce-456-jtdx-15.md`.
 - Fatto: foto delle misure di oggi, `widgets/NbmJtdxFit.hpp` + `test_nbm_jtdx_fit`.
-- DA FARE: IC8TEM sceglie A o B; poi applicare `v456-nbmlayout.patch` (note fra sessioni, è per B) quando `mainwindow_nbmlayout.cpp` è libero; prova sul 15" di IK0NHT.
+- SCELTO da IC8TEM il 17/12: **B (tre colonne)** e poi, su richiesta, **anche la A (due colonne come JTDX) come scelta nel menu** (Vista › Disposizione finestra, due voci per la vista JTDX; B di serie; salvata nel .ini; se non ci sta, torna alla disposizione di oggi; ogni voce nuova con objectName e riga in NbmMenuTipTexts.cpp, voce 412). DA FARE: applicare `v456-nbmlayout.patch` (B, note fra sessioni, si applica su rel1100 3c0c49cfd) quando `mainwindow_nbmlayout.cpp` è libero, poi la A; prova sul 15" di IK0NHT.
 - Da chiedere a IK0NHT: foto o registro di quando «dice che non ci entra» (il programma non ha quella scritta).
-- Da decidere a parte: ingrandire la finestra al primo avvio sugli schermi da 15".
+- FATTO il 17/12 (commit 4d4add4a1): la finestra principale parte ingrandita solo al primo avvio, senza geometria nel .ini (`NbmFirstStartWindow.hpp`, `NBM_NO_FIRSTMAX=1` per le prove); prova a video in coda per la build.
 - Difetti già presenti nella vista JTDX, visti il 17/12 e non corretti (numero da assegnare): in Echo sparisce la colonna dei comandi; con Multi Answer a 1366x697 comandi e Tx6 schiacciati.
 
 ## Voce 454 (16/12, IZ7AUH): token e aggiornamenti automatici da GitHub — STUDIO il 16/12, una correzione
