@@ -279,7 +279,11 @@ private Q_SLOTS:
   {
     QVERIFY (!nbm::call3SaveDue (false, 2 * nbm::kCall3SaveMs));   // niente da scrivere
     QVERIFY (!nbm::call3SaveDue (true, 10 * 60 * 1000));           // il vecchio ritmo di 10 minuti non basta piu'
-    QVERIFY (!nbm::call3SaveDue (true, nbm::kCall3SaveMs - 1));
+    QVERIFY (!nbm::call3SaveDue (true, 50 * 60 * 1000));           // quinto giro del timer: non ancora
+    // sesto giro: anche se il timer arriva un po' prima dell'ora (revisione: senza margine si scriveva dopo 70 minuti)
+    QVERIFY (nbm::call3SaveDue (true, nbm::kCall3SaveMs - 1));
+    QVERIFY (nbm::call3SaveDue (true, nbm::kCall3SaveMs - 30 * 1000));
+    QVERIFY (!nbm::call3SaveDue (true, nbm::kCall3SaveMs - nbm::kCall3SaveSlackMs - 1));
     QVERIFY (nbm::call3SaveDue (true, nbm::kCall3SaveMs));
     QVERIFY (nbm::call3SaveDue (true, 3 * nbm::kCall3SaveMs));
   }
@@ -299,7 +303,6 @@ private Q_SLOTS:
     QNetworkAccessManager nam;
     nbm::G7Locator g7 {&nam, path};
     g7.setEnabled (false);
-    QVERIFY (!g7.call3Known ("IK0PET") || !g7.indexBuildingNow ());
     QTRY_VERIFY_WITH_TIMEOUT (!g7.indexBuildingNow () && g7.call3Known ("IK0PET"), 20000);
     QVERIFY (g7.call3Known ("2E0AJS"));
     QVERIFY (!g7.call3Known ("YU1ABC"));

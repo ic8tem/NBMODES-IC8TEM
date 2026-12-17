@@ -63,8 +63,14 @@ namespace nbm
 
   // IC8TEM-Claude (18/12, voce 486, IC8TEM: «Ogni ora e alla chiusura»): CALL3.TXT coi locatori imparati si riscrive al piu'
   // una volta l'ora (il timer gira ogni 10 minuti per il neurone); alla chiusura sempre (G7Locator::flushAtClose)
+  // Un minuto di margine: il timer di 10 minuti non e' preciso al millisecondo e al sesto giro (59:59,999) si
+  // scriverebbe solo al settimo, dopo 70 minuti
   constexpr qint64 kCall3SaveMs = 60 * 60 * 1000;
-  inline bool call3SaveDue (bool pending, qint64 msSinceLastSave) {return pending && msSinceLastSave >= kCall3SaveMs;}
+  constexpr qint64 kCall3SaveSlackMs = 60 * 1000;
+  inline bool call3SaveDue (bool pending, qint64 msSinceLastSave)
+  {
+    return pending && msSinceLastSave >= kCall3SaveMs - kCall3SaveSlackMs;
+  }
 
   // IC8TEM-Claude (5/12, C15): il neurone dei locatori cambiati che si addestra da solo sugli esiti veri.
   // Ogni caso (cambio fatto o prove scartate) resta «in attesa»; l'esito arriva da una decodifica successiva
@@ -171,6 +177,9 @@ namespace nbm
     // dall'indice di prima, salvo i nominativi salvati, finche' la rilettura in sottofondo non e' pronta
     Call3Index const * flushIndex_ {nullptr};   // indice da cui e' partito l'ultimo salvataggio (solo confronto)
     QSet<QString> flushKeys_;                   // nominativi dell'ultimo salvataggio
+    // voce 486 (revisione): salvataggio orario in corso, per la scrittura di chiusura (lo aspetta e ripete il suo lotto)
+    QHash<QString, QString> flushBatch_;
+    QFuture<void> flushFuture_;
     qint64 ownSize_ {-2};
     qint64 ownMs_ {-2};
     std::shared_ptr<Call3Index> index_;

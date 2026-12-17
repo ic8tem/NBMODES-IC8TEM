@@ -6610,7 +6610,9 @@ void MainWindow::closeEvent(QCloseEvent * e)
   // NBMODES-IC8TEM: i locatori trovati su G7VRD entrano in CALL3.TXT anche alla chiusura
   // IC8TEM-Claude (17/12, voce 487): in sottofondo (flushAtClose): la riscrittura di CALL3.TXT teneva ferma la
   // chiusura 3,4-5,1 s nel registro di IC8TEM del 17/12 (06:44:35.98 -> 06:44:41.09)
-  if (m_nbmG7 && !m_nbmG7->writing () && !(m_nbmCall3 && m_nbmCall3->busy ()))
+  // IC8TEM-Claude (18/12, voce 486, revisione): anche con un salvataggio orario in corso (flushAtClose lo aspetta nel
+  // suo thread): col salvataggio ogni ora saltare la chiusura perdeva fino a un'ora di locatori imparati
+  if (m_nbmG7 && !(m_nbmCall3 && m_nbmCall3->busy ()))
     {
       PerformanceTrace::Phase g7_flush {"g7.flush_at_close"};
       m_nbmG7->flushAtClose ();

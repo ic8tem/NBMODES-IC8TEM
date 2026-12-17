@@ -924,7 +924,7 @@ namespace nbm
   bool G7Locator::call3Known (QString const& call)
   {
     if (!index_) return false;
-    if (index_->stampSize == -2 && !writing_ && !loader_.isRunning ()
+    if (index_->stampSize == -2 && !writing_ && !loader_.isRunning () && (!canWrite || canWrite ())
         && (!call3Retry_.isValid () || call3Retry_.elapsed () >= 60000))
       {
         call3Retry_.start ();
@@ -1202,8 +1202,8 @@ namespace nbm
     // tutto a ogni salvataggio: prima ogni 10 minuti (0,4-1 s di disco meccanico e un picco di RAM ogni volta), ora al piu'
     // una volta l'ora; alla chiusura sempre (flushAtClose, voce 487). I locatori in attesa valgono subito lo stesso
     // (overlay_); se il PC si spegne di colpo si perde al piu' un'ora di locatori imparati, che tornano dalle decodifiche
+    // (revisione: l'ora riparte solo da un salvataggio riuscito; se non riesce si riprova al giro dopo, 10 minuti)
     if (!call3SaveDue (!learned_.isEmpty (), call3Saved_.elapsed ())) return;
-    call3Saved_.restart ();
     writing_ = true;
     // voce 447 A6: indice e nominativi di questo salvataggio; il file scritto da un salvataggio prima non vale piu'
     ownSize_ = ownMs_ = -2;
@@ -1221,6 +1221,8 @@ namespace nbm
         auto const r = watcher->result ();
         watcher->deleteLater ();
         writing_ = false;
+        flushBatch_.clear ();   // voce 486
+        if (r.n >= 0) call3Saved_.restart ();   // voce 486 (revisione): l'ora conta dall'ultimo salvataggio riuscito
         if (r.n < 0) {for (auto it = batch.cbegin (); it != batch.cend (); ++it) learned_.insert (it.key (), it.value ());}
         else if (r.n > 0)
           {
@@ -1265,6 +1267,7 @@ namespace nbm
         else   // IC8TEM-Claude (4/12, T1 misura)
           LOG_INFO ("T1 CALL3: aggiornamento non riuscito in " << r.t1Ms << " ms (CALL3.TXT non leggibile o non scrivibile), si riprova");
       });
+    flushBatch_ = batch;   // voce 486 (revisione): per flushAtClose
     watcher->setFuture (QtConcurrent::run ([path, batch] {
         FlushResult r;
         QElapsedTimer t;   // IC8TEM-Claude (4/12, T1 misura)
@@ -1273,6 +1276,7 @@ namespace nbm
         r.t1Ms = t.elapsed ();
         return r;
       }));
+    flushFuture_ = QFuture<void> {watcher->future ()};
   }
 
   void G7Locator::flushNow ()
@@ -1294,11 +1298,22 @@ namespace nbm
   {
     if (neuron_.dirty) neuron_.save (neuronFile ());   // piccolo: resta qui
     writeLearnedFile ();   // parte 3: CALL3-imparati.txt, anche lui in sottofondo
-    if (learned_.isEmpty ()) return;
+    // IC8TEM-Claude (18/12, voce 486, revisione avversaria): col salvataggio ogni ora i locatori in attesa possono
+    // essere un'ora di lavoro. Se un salvataggio orario e' in corso la chiusura non si salta piu' (prima la finestra
+    // non chiamava flushAtClose): il thread di chiusura aspetta quello orario e ripete anche il suo lotto (se e' gia'
+    // scritto non cambia niente; se non e' riuscito, va scritto ora: il G7Locator che lo rimetteva in coda non c'e' piu')
+    auto batch = learned_;
+    if (writing_)
+      for (auto it = flushBatch_.cbegin (); it != flushBatch_.cend (); ++it)
+        if (!batch.contains (it.key ())) batch.insert (it.key (), it.value ());
+    if (batch.isEmpty ()) return;
     auto const path = path_;
-    auto const batch = learned_;
     learned_.clear ();
-    closeWrite () = QtConcurrent::run ([path, batch] {apply_learned (path, batch, nullptr);});
+    auto previous = writing_ ? flushFuture_ : QFuture<void> {};
+    closeWrite () = QtConcurrent::run ([path, batch, previous] () mutable {
+        previous.waitForFinished ();
+        apply_learned (path, batch, nullptr);
+      });
   }
 
   // IC8TEM-Claude (17/12, voce 487, revisione avversaria): la scrittura di chiusura non deve incrociarsi con un'altra
