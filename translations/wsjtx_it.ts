@@ -34822,6 +34822,59 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
     </message>
 </context>
 <context>
+    <name>GuiWatch</name>
+    <message>
+        <source>Close</source>
+        <translation>Chiudi</translation>
+    </message>
+    <message>
+        <source>Wait</source>
+        <translation>Aspetta</translation>
+    </message>
+    <message>
+        <source>NBMODES is not responding</source>
+        <translation>NBMODES non risponde</translation>
+    </message>
+    <message>
+        <source>NBMODES has not responded for %1 s.</source>
+        <translation>NBMODES non risponde da %1 s.</translation>
+    </message>
+    <message>
+        <source>I prepared the support package in:
+%1
+Send it to IC8TEM with a few words on what you were doing.</source>
+        <translation>Ho preparato il pacchetto per l&apos;assistenza in:
+%1
+Mandalo a IC8TEM con due parole su cosa stavi facendo.</translation>
+    </message>
+    <message>
+        <source>I could not prepare the support package (Help menu, when NBMODES works again).</source>
+        <translation>Non sono riuscito a preparare il pacchetto per l&apos;assistenza (menu Aiuto, quando NBMODES funziona di nuovo).</translation>
+    </message>
+    <message>
+        <source>WARNING: the radio was asked to transmit. Before closing, NBMODES tries to release the PTT; if the radio stays in transmission, switch it to receive by hand.</source>
+        <translation>ATTENZIONE: alla radio era stato chiesto di trasmettere. Prima di chiudere NBMODES prova a togliere il PTT; se la radio resta in trasmissione, mettila in ricezione a mano.</translation>
+    </message>
+    <message>
+        <source>Close the program?
+
+Close: NBMODES closes now (the latest changes to the window, band and mode may not be saved).
+Wait: give it more time; this message goes away by itself if NBMODES recovers.</source>
+        <translation>Chiudo il programma?
+
+Chiudi: NBMODES si chiude subito (le ultime modifiche a finestra, banda e modo possono non essere salvate).
+Aspetta: gli dai altro tempo; se NBMODES si riprende questo messaggio sparisce da solo.</translation>
+    </message>
+    <message>
+        <source>I could not confirm that the PTT was released: the radio may still be transmitting.
+
+Switch the radio to receive by hand (or turn it off) now.</source>
+        <translation>Non ho la conferma che il PTT sia stato tolto: la radio potrebbe essere ancora in trasmissione.
+
+Metti subito la radio in ricezione a mano (o spegnila).</translation>
+    </message>
+</context>
+<context>
     <name>SupportBundle</name>
     <message>
         <source>Cannot write %1</source>

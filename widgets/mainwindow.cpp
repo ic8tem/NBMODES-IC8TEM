@@ -16,6 +16,7 @@
 #include "NbmMsPriori.hpp"   // IC8TEM-Claude (8/12, voce 23)
 #include "NbmFsk441Seq.hpp"   // IC8TEM-Claude (11/12, voce 178): CW ID e QSY FSK441
 #include "NbmG7.hpp"
+#include "NbmGuiWatch.hpp"   // IC8TEM-Claude (17/12, voce 487): cane da guardia della finestra
 #include "NbmMaLogic.hpp"
 #include "NbmLogGuard.hpp"   // IC8TEM-Claude (9/12, voce 5 + V11): log all'RR73 e niente doppio log
 #include "NbmGpu.hpp"
@@ -6567,6 +6568,8 @@ void MainWindow::closeEvent(QCloseEvent * e)
   if (jttyDrainInProgress()) { closeAfterJttyDrain(); e->ignore(); return; }
   if (m_closing) { e->accept(); return; }
   m_closing = true;
+  // IC8TEM-Claude (17/12, voce 487): la chiusura confermata non e' un blocco (aspetta la radio fino a 10 s, voce 479)
+  nbm::guiwatch::disarm ();
   m_decoderBackend->prepareForClose ();
   drainJttyReceive();
   auto const active_run = PerformanceTrace::current_run ();
