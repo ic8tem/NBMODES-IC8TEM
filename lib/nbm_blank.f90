@@ -1,4 +1,8 @@
 ! SPDX-License-Identifier: GPL-3.0-or-later
+! Provenienza (voce 467): il pulsante NB2 della riga «Segnale» prende nome e modo di trovare gli impulsi dal noise blanker NB2 di
+! WDSP (Warren Pratt, NR0V, GPLv2 o successiva), solo come idea; il secondo passaggio «con e senza» e' un'idea di MSHV-IC8TEM
+! (IC8TEM, su MSHV di LZ2HV); la riparazione a predizione lineare segue mshv/HvDecoderMs/hvmsknoise.h (da UHSDR, Michael Wild,
+! DL2FW, GPLv3). Il codice e' scritto per NBMODES. Vedi docs/PROVENIENZA.md.
 ! NBMODES-IC8TEM (voce 370, IC8TEM: «prova la proposta 1 su FT4 e Q65», «le altre 1 2 3 5 compila», 12/12):
 ! noise blanker NB2 «con e senza» comune a FT8, FT4 e Q65. Stessa idea e stessa soglia del passaggio FT8
 ! (lib/ft8_decode.f90, decode_blanked, D4): i blocchi da 16 campioni (1,3 ms) con valore efficace oltre 5 volte
