@@ -91,6 +91,7 @@ namespace nbm
     {
       prefix = prefix.trimmed ().toUpper ();
       prefix.remove ('"');
+      prefix.remove ('*');   // voce 461: il filtro paesi di JTDX scrive le WAE come nel cty.dat («*IT9», «*TA1»)
       if (prefix.isEmpty () || t.isEmpty ()) return -1;
       auto const p = t.byPrimary.constFind (prefix);
       if (p != t.byPrimary.cend ()) return *p;
