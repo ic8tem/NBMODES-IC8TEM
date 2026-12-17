@@ -917,6 +917,19 @@ namespace nbm
     return heard_.value (c);
   }
 
+  // IC8TEM-Claude (18/12, voce 486): vedi NbmG7.hpp
+  bool G7Locator::call3Known (QString const& call)
+  {
+    if (!index_) return false;
+    if (index_->stampSize == -2 && !writing_ && !loader_.isRunning ()
+        && (!call3Retry_.isValid () || call3Retry_.elapsed () >= 60000))
+      {
+        call3Retry_.start ();
+        reloadIndex ();
+      }
+    return index_->known (call);
+  }
+
   bool G7Locator::call3Grid (QString const& call, QString * grid)
   {
     if (grid) grid->clear ();

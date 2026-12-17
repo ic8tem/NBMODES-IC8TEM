@@ -9,6 +9,7 @@
 // del cluster. Nessun file a parte: CALL3.TXT si riscrive al massimo ogni 10 minuti e alla chiusura.
 #include <QObject>
 #include <QDateTime>
+#include <QElapsedTimer>   // voce 486
 #include <QFutureWatcher>
 #include <QHash>
 #include <QSet>
@@ -130,6 +131,13 @@ namespace nbm
     // dopo il caricamento (tasto «Aggiungi», scaricamento dalle Impostazioni, modifica a mano): allora l'indice si
     // rilegge in sottofondo e chi chiama legge il file con Call3Index::scan
     bool call3Grid (QString const& call, QString * grid);
+    // IC8TEM-Claude (18/12, voce 486, IC8TEM: «Sì, nella 1.11.0» per un solo indice per CALL3 e fase tardiva): la fase
+    // tardiva chiede qui se un nominativo e' in CALL3.TXT (anche senza locatore) invece di leggersi il file in un secondo
+    // indice. L'indice si costruisce in un thread e passa qui nel thread della finestra (finished del loader); da li' lo
+    // usano solo il thread della finestra (questa funzione, lookup, patch) e nessun altro thread: niente blocchi da
+    // condividere. false finche' l'indice non e' pronto; se l'ultima lettura del file non e' riuscita (antivirus,
+    // sostituzione in corso: timbro -2) si rilegge in sottofondo, al massimo ogni 60 s
+    bool call3Known (QString const& call);
     // 1/12: impara dai locatori decodificati in aria. Nominativo assente: entra. Locatore diverso da CALL3.TXT
     // (stazione spostata o portatile): entra solo se sentito in almeno 3 periodi diversi, in 2 minuti diversi,
     // mai con una decodifica incerta; le voci a mano e del cluster non si toccano. Ogni caso nel registro.
@@ -166,6 +174,7 @@ namespace nbm
     QHash<QString, QString> heard_;        // sentiti in aria, assenti da CALL3.TXT (solo per questa sessione)          // prove di locatore cambiato, per nominativo
     QTimer * tick_;
     QTimer * flushTimer_;
+    QElapsedTimer call3Retry_;   // voce 486: ultima rilettura dopo una lettura non riuscita (call3Known)
     // IC8TEM-Claude (17/12, voce 487): righe di CALL3-imparati.txt in attesa (nominativo -> riga), scritte insieme in
     // sottofondo 20 s dopo la prima (writeLearnedFile) invece che una riscrittura del file per ogni locatore
     QHash<QString, QString> learnedFile_;

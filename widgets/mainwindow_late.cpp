@@ -15,6 +15,7 @@
 #include "widgets/NbmApBenchmark.hpp"   // IC8TEM-Claude (5/12, filtro a priori, revisione)
 #include "widgets/NbmPskValidate.hpp"
 #include "widgets/NbmLateBatch.hpp"   // voce 484
+#include "widgets/NbmG7.hpp"          // voce 486: CALL3 dall'indice dei locatori
 #include "widgets/NbmPskConfirm.hpp"
 #include "widgets/NbmApPskQuery.hpp"
 #include "Decoder/DecoderAnnotations.hpp"
@@ -537,9 +538,12 @@ void MainWindow::nbmLateDbPrefetch ()
 {
   if (m_nbmLateDbLoaded || m_nbmLateDbLoading) return;
   m_nbmLateDbLoading = true;
+  // IC8TEM-Claude (18/12, voce 486, IC8TEM: «Sì, nella 1.11.0» per un solo indice per CALL3 e fase tardiva): qui solo i due
+  // ALLCALL7 (100 mila righe). CALL3.TXT (1,32 milioni di righe, circa 10 MB in un secondo indice) non si legge piu': per
+  // CALL3 si chiede all'indice dei locatori (G7Locator::call3Known), costruito in sottofondo all'avvio e poi usato solo
+  // nel thread della finestra, come questa funzione
   QStringList const paths {m_decoderDataDir.absoluteFilePath ("ALLCALL7.TXT"),
-                           m_config.writeable_data_dir ().absoluteFilePath ("ALLCALL7.TXT"),
-                           m_config.writeable_data_dir ().absoluteFilePath ("CALL3.TXT")};
+                           m_config.writeable_data_dir ().absoluteFilePath ("ALLCALL7.TXT")};
   m_nbmLateDbFuture = QtConcurrent::run ([paths] {
       auto db = std::make_shared<nbm::late::CallDb> ();
       for (auto const& path : paths)
@@ -602,7 +606,10 @@ bool MainWindow::nbmLatePlausible (QString const& message, QString * why)
       if (!callRe.match (x).hasMatch () || x.size () > 11) {*why = "formato: " + x; return false;}
       ++calls;
       auto const base = x.contains ('/') ? x.section ('/', 0, 0).size () >= 3 ? x.section ('/', 0, 0) : x.section ('/', 1, 1) : x;
+      // voce 486: CALL3 dall'indice dei locatori (anche i nominativi senza locatore)
+      auto const inCall3 = [this] (QString const& c) {return m_nbmG7 && m_nbmG7->call3Known (c);};
       if (!m_nbmLateDb.contains (x) && !m_nbmLateDb.contains (base) && !m_nbmLateCalls.contains (x) && !m_nbmLateCalls.contains (base)
+          && !inCall3 (x) && !inCall3 (base)
           && x != m_config.my_callsign ()
           && (dxCall.size () < 3 || (x != dxCall && Radio::base_callsign (x) != dxBase)))
         {*why = "nominativo sconosciuto: " + x; return false;}
