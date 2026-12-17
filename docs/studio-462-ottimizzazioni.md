@@ -69,7 +69,7 @@ CPU in % di un core (su 2 core il massimo è 200%). RAM in MB. pf/s = page fault
 
 | # | Punto | Misura prima | Guadagno atteso (PC vecchio, 2 core) | Rischio | File | Stato |
 |---|---|---|---|---|---|---|
-| 1 | MSK144: il ping appena finito si ridecodifica a profondità 3 anche quando `mskrtd` lo ha già decodificato in tempo reale | 37,5% dei campioni del processo con ping densi; processo grafico 64% di un core su i7 a 2 core | **20-35% di un core** con MSK144 attivo [stima]: saltare la decodifica automatica del ping se il tempo reale ha già una riga nello stesso tratto, o farla a profondità 2 | medio: i ping corti decodificati solo dalla seconda passata vanno contati sulle registrazioni | `widgets/mainwindow_nbmlayout.cpp` (`nbmPingPick`) | **solo proposta** (file vietato in questa voce) |
+| 1 | MSK144: il ping appena finito si ridecodifica a profondità 3 (`nbmPingPick`) | 37,5% dei campioni del processo con ping densi; processo grafico 64% di un core su i7 a 2 core | **fatto come voce 473** (ping decodificato una volta sola): le doppie che ritrovavano la riga di mskrtd si saltano, ma la CPU non scende in modo misurabile: delle 12 decodifiche automatiche della misura solo 4 erano doppioni, le altre cadono su ping che nessun decoder decodifica (anche le giunture fra le registrazioni da 15 s). Stima di prima (20-35% di un core) **sbagliata** | basso | `widgets/NbmPingDisplay.cpp`, `widgets/NbmPingOnce.hpp` | fatto (voce 473) |
 | 2 | Hamlib a livello TRACE (`rig_set_debug (RIG_DEBUG_TRACE)`): Hamlib formatta e salva ogni messaggio, poi la `debug_callback` lo riformatta | thread CAT 0,2-0,6 s di CPU ogni 40 s a riposo (0,5-1,5% di un core) | 0,5-1% di un core sempre [stima]; di più con le radio che rispondono molto | medio: abbassare il livello di Hamlib quando il registro non tiene le righe di debug toglie anche il testo che Hamlib aggiunge ai messaggi di errore (`add2debugmsgsave`); provato solo il salto della formattazione nella callback: **nessun guadagno misurato**, annullato | `Transceiver/HamlibTransceiver.cpp` | proposta |
 | 3 | Fase tardiva FT8: ~9 MB allocati e liberati per ogni segnale sottratto | 1000-2200 pf/s nel processo grafico; banco: 1.322.000 page fault su 40 periodi | **page fault -93% (banco), -83% (programma)**; CPU uguale entro il rumore sull'i7; sul PC vecchio meno lavoro del sistema per azzerare pagine e meno pressione sulla RAM da 4 GB [stima: piccolo guadagno di CPU] | basso: buffer riusati per istanza (un thread per istanza), ogni lettura trova gli stessi valori di prima; +11 MB fissi per istanza usata | `mshv/HvDecoderMs/decoderft8.cpp`, `decoderms.h` | **fatto** |
 | 4 | Sonda GPU a ogni avvio solo per il nome della scheda nella chiave del profilo del PC | secondo `nbmodes.exe --nbm-gpu-probe`: 0,7-0,9 s di finestra ferma, 0,3-0,4 s di CPU, picco 75 MB; DXGI dà lo stesso nome in 12-14 ms 0,7-0,9 s (i7, 2 core) di finestra ferma in meno all'avvio, 2-3 s sui PC sotto i 6 GB [stima] | basso: stesso nome, stessa chiave; se DXGI non risponde si torna alla sonda | `widgets/NbmGpu.cpp/.hpp`, `widgets/NbmHostDialogs.cpp` | **fatto** |
@@ -119,8 +119,8 @@ Revisione avversaria delle correzioni: nessun problema grave; corretti il commen
 
 ## 6. Cosa propongo a IC8TEM
 
-1. **MSK144** (punto 1): il guadagno più grande per i PC vecchi; va fatto nella sessione che può toccare
-   `mainwindow_nbmlayout.cpp`, con il confronto delle righe sulle registrazioni MSK144.
+1. **MSK144** (punto 1): fatto come voce 473, senza guadagno misurabile di CPU (vedi la tabella). Per ridurre davvero
+   il costo servirebbe limitare le decodifiche automatiche sui ping che mskrtd non decodifica: è una scelta di IC8TEM.
 2. **Piani FFTW della prima fase tardiva** (punto 5): provare `FFTW_ESTIMATE` sul banco `nbm_ft8_late_bench` (righe
    identiche o no, tempo del primo periodo).
 3. **File di drift** (punto 6) e **QSettings per riga** (punto 7): piccoli e sicuri, nelle sessioni dei loro file.
