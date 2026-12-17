@@ -203,6 +203,8 @@ Full description in the **Colors, notifications and filters** chapter.
 - **ALC**: the Vol TX limit stays fixed and no longer drops with radios that send the ALC only as 0 or 100 % (items 405 and 457).
 - **Double click on a spot with Enable Tx on**: the band changes and Enable Tx switches off, so the old message does not go out on the new band (item 459).
 - On Linux the sound card drop-down is a normal list with a scroll bar (item 449).
+- **Radios on TCI** (item 485): if the SDR program (ExpertSDR, Thetis…) stops answering with the connection still open, or the RX audio no longer arrives, NBMODES notices it, says so in the status bar and reconnects by itself every 5 seconds; it does not transmit until the connection is back.
+- **A second NBMODES on the same radio** (item 485): the second copy starts without CAT instead of hanging while it fights the first one for the radio.
 
 ## Log
 
@@ -235,10 +237,19 @@ The Tx1–Tx7 macros as in MSHV, also for MSK144, FT8, FT4, Q65 and JT65, are in
 - **Waterfall and graphics card** (item 481): with some graphics cards the waterfall drawn by the GPU kept taking memory. Now NBMODES notices it, moves the drawing to the processor and says so in the status bar. With **☰ › View › Waterfall and spectrum drawing › Automatic (GPU if suitable)** it tries the GPU again after 7 days (a new driver may have fixed the fault); with **Always with the GPU** it stays on the GPU.
 - **Panel history** (item 481): on PCs with 4 GB of RAM or less the decode panels keep the last 2000 lines, so memory does not grow in long sessions. On the other PCs the history stays as it was.
 
+## Closing, hangs and logs
+
+- **No more hang on closing** (item 487): NBMODES closes even if the radio or a connection does not answer.
+- **Hang warning** (item 487): if the window stays frozen for 60 seconds, NBMODES says so and prepares a zip file with the logs to send for support.
+- **Callsign list** (item 487): while NBMODES prepares the callsign list, a line in the status bar says it is working on it, so it does not look frozen.
+- **Verbose logs** (item 487): the last 30 days are kept, then they are deleted by themselves.
+
 ## Safer updates and saved files
 
 - **Updates with confirmation** (item 454): only official versions, no token to create, never during transmission, a single downloaded copy, a backup copy before installing and a return to the previous version if something goes wrong.
 - **Cleaning of the saved files** (items 458 and 474): «Remove saved files after 30 days» and «Keep saved WAV files» delete only the files with the names the program gives them; before, the first one deleted everything old in the folder. See «Saved files and folder cleaning» in the **Checking tools** chapter.
+- **Update check at most once a day** (item 461): NBMODES does not ask GitHub at every start; **Check now** always checks right away.
+- **Start screen** (item 489): it shows up again once with every new version, even if you had hidden it, so you see what has changed.
 
 ## Thanks
 

@@ -248,6 +248,11 @@ da WSJT-X, JTDX o MSHV» nel capitolo **Installazione e primo avvio**.
 - **Doppio clic su uno spot con Abilita TX acceso**: si cambia banda e Abilita TX si spegne, così il messaggio vecchio
   non parte sulla banda nuova (voce 459).
 - Su Linux la tendina delle schede audio è un elenco normale con la barra di scorrimento (voce 449).
+- **Radio col TCI** (voce 485): se il programma dell'SDR (ExpertSDR, Thetis…) smette di rispondere col collegamento
+  ancora aperto, o l'audio RX non arriva più, NBMODES se ne accorge, lo scrive nella barra di stato e si ricollega da
+  solo ogni 5 secondi; finché il collegamento non torna non trasmette.
+- **Secondo NBMODES sulla stessa radio** (voce 485): la seconda copia parte senza CAT invece di bloccarsi contendendo
+  la radio alla prima.
 
 ## Log
 
@@ -293,6 +298,15 @@ di prima (voce 427). Vedi «Macro come in MSHV» nel capitolo **Meteor scatter**
 - **Storico dei pannelli** (voce 481): sui PC con 4 GB di RAM o meno i pannelli delle decodifiche tengono le ultime
   2000 righe, così la memoria non cresce nelle sessioni lunghe. Sugli altri PC lo storico resta com'era.
 
+## Chiusura, blocchi e registri
+
+- **Niente più blocco alla chiusura** (voce 487): NBMODES si chiude anche se la radio o un collegamento non rispondono.
+- **Avviso di blocco** (voce 487): se la finestra resta ferma per 60 secondi, NBMODES lo dice e prepara un file zip con
+  i registri da mandare per l'assistenza.
+- **Elenco dei nominativi** (voce 487): mentre NBMODES prepara l'elenco dei nominativi, una riga nella barra di stato
+  dice che ci sta lavorando, così non sembra fermo.
+- **Registri verbosi** (voce 487): si tengono gli ultimi 30 giorni, poi si cancellano da soli.
+
 ## Aggiornamenti e file salvati più sicuri
 
 - **Aggiornamenti con conferma** (voce 454): solo versioni ufficiali, nessun token da creare, mai durante la
@@ -301,6 +315,10 @@ di prima (voce 427). Vedi «Macro come in MSHV» nel capitolo **Meteor scatter**
 - **Pulizia dei file salvati** (voci 458 e 474): «Rimuovi i file salvati dopo 30 giorni» e «Conserva i WAV salvati»
   cancellano solo i file col nome che dà il programma; prima la prima cancellava tutto quello che era vecchio nella
   cartella. Vedi «File salvati e pulizia della cartella» nel capitolo **Strumenti di controllo**.
+- **Controllo degli aggiornamenti al massimo una volta al giorno** (voce 461): NBMODES non interroga GitHub a ogni
+  avvio; **Controlla ora** controlla sempre subito.
+- **Schermata di avvio** (voce 489): ricompare una volta a ogni versione nuova, anche se l'avevi nascosta, così vedi
+  cosa è cambiato.
 
 ## Ringraziamenti
 
