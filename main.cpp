@@ -115,6 +115,7 @@
 #include "Radio.hpp"
 #include "models/FrequencyList.hpp"
 #include "widgets/SplashScreen.hpp"
+#include "widgets/NbmSplashRule.hpp"   // IC8TEM-Claude 17/12, voce 489: una volta a ogni versione
 #include "widgets/NbmFontEngine.hpp"   // IC8TEM-Claude 12/12, voce 390 B1
 #include "widgets/MessageBox.hpp"       // last to avoid nasty MS macro definitions
 
@@ -1504,10 +1505,20 @@ int main(int argc, char *argv[])
 
       SplashScreen splash;
       {
-        // change this key if you want to force a new splash screen
-        // for a new version, the user will be able to re-disable it
-        // if they wish
-        QString splash_flag_name {"Splash_v1.7"};
+        // IC8TEM-Claude (17/12, voce 489, decisione di IC8TEM): la schermata spenta con «Non mostrare più» ricompare
+        // una volta a ogni versione nuova. Si ricorda la versione per cui e' stata spenta (NbmSplashOffForVersion) al
+        // posto della chiave fissa Splash_v1.7 di WSJT-X, che qui si converte e si toglie (regole in NbmSplashRule.hpp)
+        auto const splash_version = QCoreApplication::applicationVersion ();
+        auto const splash_legacy = multi_settings.common_value (nbm::splash::legacyKey (), QVariant {});
+        auto const splash_off_for = nbm::splash::migratedOffVersion (
+            multi_settings.common_value (nbm::splash::offForVersionKey ()).toString (),
+            splash_legacy.isValid (), splash_legacy.toBool ());
+        if (splash_legacy.isValid ())
+          {
+            if (!splash_off_for.isEmpty ())
+              multi_settings.set_common_value (nbm::splash::offForVersionKey (), splash_off_for);
+            multi_settings.remove_common_value (nbm::splash::legacyKey ());
+          }
 #if defined(WSJT_TSAN_TEST_PROFILE)
         // GCC TSan cannot track Qt's instrumented SVG setjmp/longjmp rasterizer.
         auto const skip_splash = automated_test;
@@ -1515,10 +1526,10 @@ int main(int argc, char *argv[])
         auto const skip_splash = false;
 #endif
         if (!skip_splash
-            && multi_settings.common_value (splash_flag_name, true).toBool ())
+            && nbm::splash::shouldShow (splash_off_for, splash_version))
           {
-            QObject::connect (&splash, &SplashScreen::disabled, [&, splash_flag_name] {
-                multi_settings.set_common_value (splash_flag_name, false);
+            QObject::connect (&splash, &SplashScreen::disabled, [&, splash_version] {
+                multi_settings.set_common_value (nbm::splash::offForVersionKey (), splash_version);
                 splash.close ();
               });
             splash.show ();
