@@ -16,6 +16,7 @@
 #include "NbmQo100.hpp"
 #include "NbmMshvEngine.hpp"
 #include "NbmDecodeBand.hpp"   // voce 483 seguito
+#include "widegraph.h"   // voce 483 seguito: Fmax () dello spettro
 #include "models/Bands.hpp"
 #include "models/StationList.hpp"
 #include "widgets/NbmQo100View.hpp"
