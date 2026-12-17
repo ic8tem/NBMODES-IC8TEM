@@ -31,6 +31,21 @@ namespace nbm
       char Description[32];
       FtHandle ftHandle;
     };
+    // IC8TEM-Claude (17/12, voce 461): le funzioni del D3XX su Windows sono WINAPI (__stdcall), come nel D2XX: verificato
+    // sulla FTD3XX.dll a 32 bit (ret 4/8/0xc/0x18, cioe' la funzione toglie i suoi argomenti). Con i puntatori cdecl
+    // la build a 32 bit sbilanciava lo stack a ogni chiamata; a 64 bit la convenzione e' una sola e non cambia nulla.
+#if defined (_WIN32)
+#define NBM_D3XX_CALL __stdcall
+#else
+#define NBM_D3XX_CALL
+#endif
+    using CreateList_t = uint32_t (NBM_D3XX_CALL *) (uint32_t *);
+    using GetList_t = uint32_t (NBM_D3XX_CALL *) (FtNode *, uint32_t *);
+    using Create_t = uint32_t (NBM_D3XX_CALL *) (void *, uint32_t, FtHandle *);
+    using Close_t = uint32_t (NBM_D3XX_CALL *) (FtHandle);
+    using SetPipeTimeout_t = uint32_t (NBM_D3XX_CALL *) (FtHandle, unsigned char, uint32_t);
+    using AbortPipe_t = uint32_t (NBM_D3XX_CALL *) (FtHandle, unsigned char);
+    using Pipe_t = uint32_t (NBM_D3XX_CALL *) (FtHandle, unsigned char, unsigned char *, uint32_t, uint32_t *, uintptr_t);
     unsigned char constexpr CmdOut = 0x02, CmdIn = 0x82, IqIn = 0x84;
     uint32_t constexpr OpenByIndex = 0x10;
 
@@ -99,15 +114,15 @@ namespace nbm
           }
         if (!lib_.isLoaded ()) return false;
         auto r = [&] (char const * s) {return lib_.resolve (s);};
-        createList_ = reinterpret_cast<uint32_t (*) (uint32_t *)> (r ("FT_CreateDeviceInfoList"));
-        getList_ = reinterpret_cast<uint32_t (*) (FtNode *, uint32_t *)> (r ("FT_GetDeviceInfoList"));
-        create_ = reinterpret_cast<uint32_t (*) (void *, uint32_t, FtHandle *)> (r ("FT_Create"));
-        close_ = reinterpret_cast<uint32_t (*) (FtHandle)> (r ("FT_Close"));
-        setPipeTimeout_ = reinterpret_cast<uint32_t (*) (FtHandle, unsigned char, uint32_t)> (r ("FT_SetPipeTimeout"));
-        abortPipe_ = reinterpret_cast<uint32_t (*) (FtHandle, unsigned char)> (r ("FT_AbortPipe"));
+        createList_ = reinterpret_cast<CreateList_t> (r ("FT_CreateDeviceInfoList"));
+        getList_ = reinterpret_cast<GetList_t> (r ("FT_GetDeviceInfoList"));
+        create_ = reinterpret_cast<Create_t> (r ("FT_Create"));
+        close_ = reinterpret_cast<Close_t> (r ("FT_Close"));
+        setPipeTimeout_ = reinterpret_cast<SetPipeTimeout_t> (r ("FT_SetPipeTimeout"));
+        abortPipe_ = reinterpret_cast<AbortPipe_t> (r ("FT_AbortPipe"));
         // Windows: ultimo argomento LPOVERLAPPED (nullptr); Linux/macOS: timeout in ms
-        writePipe_ = reinterpret_cast<uint32_t (*) (FtHandle, unsigned char, unsigned char *, uint32_t, uint32_t *, uintptr_t)> (r ("FT_WritePipe"));
-        readPipe_ = reinterpret_cast<uint32_t (*) (FtHandle, unsigned char, unsigned char *, uint32_t, uint32_t *, uintptr_t)> (r ("FT_ReadPipe"));
+        writePipe_ = reinterpret_cast<Pipe_t> (r ("FT_WritePipe"));
+        readPipe_ = reinterpret_cast<Pipe_t> (r ("FT_ReadPipe"));
         return createList_ && getList_ && create_ && close_ && writePipe_ && readPipe_;
       }
 
@@ -168,14 +183,14 @@ namespace nbm
       }
 
       QLibrary lib_;
-      uint32_t (*createList_) (uint32_t *) {};
-      uint32_t (*getList_) (FtNode *, uint32_t *) {};
-      uint32_t (*create_) (void *, uint32_t, FtHandle *) {};
-      uint32_t (*close_) (FtHandle) {};
-      uint32_t (*setPipeTimeout_) (FtHandle, unsigned char, uint32_t) {};
-      uint32_t (*abortPipe_) (FtHandle, unsigned char) {};
-      uint32_t (*writePipe_) (FtHandle, unsigned char, unsigned char *, uint32_t, uint32_t *, uintptr_t) {};
-      uint32_t (*readPipe_) (FtHandle, unsigned char, unsigned char *, uint32_t, uint32_t *, uintptr_t) {};
+      CreateList_t createList_ {};
+      GetList_t getList_ {};
+      Create_t create_ {};
+      Close_t close_ {};
+      SetPipeTimeout_t setPipeTimeout_ {};
+      AbortPipe_t abortPipe_ {};
+      Pipe_t writePipe_ {};
+      Pipe_t readPipe_ {};
       FtHandle h_ {nullptr};
       double center_ {0};
       std::atomic<bool> run_ {false};
