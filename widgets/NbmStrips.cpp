@@ -1,7 +1,13 @@
 #include "NbmStrips.hpp"
 #include "NbmPopupOnlyCombo.hpp"   // voce 407: le tendine della riga unica cambiano solo dall elenco aperto
+#include "NbmHeaderFit.hpp"        // voce 478: cosa sta nella barra blu, secondo la larghezza
+#include "Logger.hpp"
 
 #include <QAction>
+#include <QCoreApplication>
+#include <QMenuBar>
+#include <QResizeEvent>
+#include <QTimer>
 #include <QComboBox>
 #include <QFrame>
 #include <QHBoxLayout>
@@ -89,6 +95,7 @@ namespace nbm
     h->setSpacing (16);
     auto * title = new QLabel {"NBMODES-IC8TEM", headerLeft_};
     title->setObjectName ("nbmTitle");
+    title_ = title;
     auto tf = title->font ();
     tf.setBold (true);
     tf.setPointSizeF (tf.pointSizeF () * 1.6);
@@ -148,6 +155,35 @@ namespace nbm
     asideButton_->setToolTip (tr ("On a small window the Status, Queues and lists and Receive options cards are folded to leave "
                                   "room to the decodes: this button shows them again."));
     asideButton_->hide ();
+    asideButton_->installEventFilter (this);   // voce 478: il suo comparire cambia la misura dell'angolo della barra blu
+
+    // voce 478 (IC8TEM 17/12): nell'angolo destro della barra blu, prima dei pulsanti: la pillola del profilo (la riempie
+    // la finestra), le tendine Modo e Banda (solo con le righe nascoste) e «Stato». Tutto nascosto finche' non serve
+    headerExtra_ = new QWidget {headerRight_};
+    headerExtra_->setObjectName ("nbmHeaderExtra");
+    extraLayout_ = new QHBoxLayout {headerExtra_};
+    extraLayout_->setContentsMargins (0, 0, 0, 0);
+    extraLayout_->setSpacing (8);
+    profileSlot_ = new QWidget {headerLeft_};   // IC8TEM 17/12: «subito dopo il titolo», a sinistra, prima di ☰ Menu
+    profileSlot_->setObjectName ("nbmProfileSlot");
+    auto * ps = new QHBoxLayout {profileSlot_};
+    ps->setContentsMargins (0, 0, 0, 0);
+    ps->setSpacing (4);
+    qobject_cast<QHBoxLayout *> (headerLeft_->layout ())->addWidget (profileSlot_);
+    hdrModeLabel_ = new QLabel {tr ("Mode"), headerExtra_};
+    hdrMode_ = makeCombo (headerExtra_, "nbmHeaderMode", modes_);
+    hdrBandLabel_ = new QLabel {tr ("Band"), headerExtra_};
+    hdrBand_ = makeCombo (headerExtra_, "nbmHeaderBand", bands_);
+    hdrMode_->setToolTip (tr ("Mode: choose it from the list (the Mode row is hidden; show it again in View › Show the Mode and Band rows)"));
+    hdrBand_->setToolTip (tr ("Band: choose it from the list (the Band row is hidden; show it again in View › Show the Mode and Band rows)"));
+    extraLayout_->addWidget (hdrModeLabel_);
+    extraLayout_->addWidget (hdrMode_);
+    extraLayout_->addWidget (hdrBandLabel_);
+    extraLayout_->addWidget (hdrBand_);
+    for (auto * w : {static_cast<QWidget *> (profileSlot_), static_cast<QWidget *> (hdrModeLabel_), static_cast<QWidget *> (hdrMode_),
+                     static_cast<QWidget *> (hdrBandLabel_), static_cast<QWidget *> (hdrBand_), headerExtra_})
+      w->hide ();
+    qobject_cast<QHBoxLayout *> (headerRight_->layout ())->insertWidget (0, headerExtra_);
     connect (asideButton_, &QPushButton::clicked, this, &TopBars::asideToggled);
   }
 
@@ -269,7 +305,7 @@ namespace nbm
   void TopBars::adoptBandButtons (QList<QList<QPushButton *>> const& groups)
   {
     auto * parent = bands_->parentWidget ();
-    parent->show ();
+    // voce 478: le fasce si mostrano da applyRowsVisibility (con le righe nascoste dalle opzioni restano nascoste)
     int insertAt = bands_->count () - 1;
     bool first = true;
     for (auto const& g : groups)
@@ -306,13 +342,14 @@ namespace nbm
     hint->setVisible (!side_);
     bands_->addWidget (asideButton_);   // voce 407
     applySideWidths ();
+    applyRowsVisibility ();
   }
 
   void TopBars::setBandSource (QComboBox * bands)
   {
     bandSource_ = bands;
     if (!bands) return;
-    bands_->parentWidget ()->show ();
+    // (le fasce si mostrano da applyRowsVisibility)
     auto * m = bands->model ();
     connect (m, &QAbstractItemModel::modelReset, this, &TopBars::rebuildBands);
     connect (m, &QAbstractItemModel::rowsInserted, this, &TopBars::rebuildBands);
@@ -322,6 +359,7 @@ namespace nbm
         for (int k = 0; k < bandPills_.size (); ++k) bandPills_[k]->setChecked (k == i);
       });
     rebuildBands ();
+    applyRowsVisibility ();
   }
 
   void TopBars::rebuildBands ()
@@ -352,6 +390,7 @@ namespace nbm
   {
     wspr_ = wspr;
     if (msButton_) msButton_->setText (wspr ? tr ("Spot map") : tr ("Open MS display"));
+    scheduleHeaderFit ();   // voce 478: il testo del pulsante cambia la misura dell angolo
     if (bandHint_) bandHint_->setText (wspr ? tr ("underlined orange = in the band hopping rotation")
                                             : bandHintText ());
   }
@@ -368,12 +407,6 @@ namespace nbm
   {
     return QString {"<a href='modes' style='color:%1'>⚙ %2</a>"}
       .arg (linkColor_, (side ? tr ("Choose modes and bands") : tr ("Modes: View › Mode buttons")).toHtmlEscaped ());
-  }
-
-  void TopBars::addExtraRow (QWidget * row)
-  {
-    extraRow_ = row;
-    if (auto * v = qobject_cast<QVBoxLayout *> (layout ())) v->addWidget (row);
   }
 
   QList<QPushButton *> TopBars::shownPills (FlowLayout * l) const
@@ -408,9 +441,9 @@ namespace nbm
     return need;
   }
 
-  void TopBars::fillCombo (QComboBox * c, QList<QPushButton *> const& pills)
+  bool TopBars::fillCombo (QComboBox * c, QList<QPushButton *> const& pills)
   {
-    if (c->view ()->isVisible ()) return;   // tendina aperta: non si tocca sotto il mouse
+    if (c->view ()->isVisible ()) return false;   // tendina aperta: non si tocca sotto il mouse
     bool same = c->count () == pills.size ();
     for (int i = 0; same && i < pills.size (); ++i) same = c->itemText (i) == pills[i]->text ();
     if (!same)
@@ -429,18 +462,46 @@ namespace nbm
         if (pills[i]->isChecked () || (selected_ && selected_ (pills[i]))) current = i;
       }
     if (c->currentIndex () != current) c->setCurrentIndex (current);
+    return !same;
   }
 
   void TopBars::syncOneRow ()
   {
-    if (!oneStrip_) return;
-    fillCombo (modeCombo_, shownPills (modes_));
-    fillCombo (bandCombo_, shownPills (bands_));
-    for (int i = 0; i < toggles_->count (); ++i)
-      if (auto * copy = qobject_cast<QPushButton *> (toggles_->itemAt (i)->widget ()))
-        if (auto * b = modes_->parentWidget ()->findChild<QPushButton *> (copy->property ("nbmPillName").toString ()))
-          copy->setChecked (b->isChecked ());
-    placeExtraRow ();
+    // le tendine della riga unica e quelle della barra blu (voce 478) hanno gli stessi modi e le stesse bande delle pillole
+    if (oneStrip_)
+      {
+        fillCombo (modeCombo_, shownPills (modes_));
+        fillCombo (bandCombo_, shownPills (bands_));
+        for (int i = 0; i < toggles_->count (); ++i)
+          if (auto * copy = qobject_cast<QPushButton *> (toggles_->itemAt (i)->widget ()))
+            if (auto * b = modes_->parentWidget ()->findChild<QPushButton *> (copy->property ("nbmPillName").toString ()))
+              copy->setChecked (b->isChecked ());
+      }
+    if (hdrMode_ && hdrBand_)
+      {
+        bool const changed = fillCombo (hdrMode_, shownPills (modes_)) | fillCombo (hdrBand_, shownPills (bands_));
+        hdrMode_->setEnabled (hdrMode_->count () > 0);
+        hdrBand_->setEnabled (hdrBand_->count () > 0);
+        if (changed && wantCombos_ && !rowsShown_) scheduleHeaderFit ();   // piu' o meno voci cambiano la larghezza
+      }
+  }
+
+  // una tendina che cambia modo o banda facendo il clic della pillola giusta: le pillole restano il comando vero
+  QComboBox * TopBars::makeCombo (QWidget * parent, char const * name, FlowLayout * pills)
+  {
+    auto * c = new QComboBox {parent};
+    c->setObjectName (name);
+    c->setFocusPolicy (Qt::StrongFocus);   // la rotella sopra, senza un clic, non cambia banda o modo (NbmWheelGuard)
+    new PopupOnlyCombo {c};   // ... e nemmeno dopo un clic: ne rotella ne frecce, solo l elenco aperto (451, punto 3)
+    c->setSizeAdjustPolicy (QComboBox::AdjustToContents);
+    c->setMaxVisibleItems (30);
+    connect (c, QOverload<int>::of (&QComboBox::activated), this, [this, c, pills] (int i) {
+        auto const shown = shownPills (pills);
+        if (i >= 0 && i < shown.size () && shown[i]->text () == c->itemText (i)) shown[i]->click ();
+        c->clearFocus ();   // scelta fatta: la rotella torna a non toccarla
+        syncOneRow ();
+      });
+    return c;
   }
 
   void TopBars::setOneRow (bool on)
@@ -460,19 +521,8 @@ namespace nbm
             auto * lab = new QLabel {label, oneStrip_};
             lab->setObjectName ("nbmStripLabel");
             oneLayout_->addWidget (lab);
-            auto * c = new QComboBox {oneStrip_};
-            c->setObjectName (name);
-            c->setFocusPolicy (Qt::StrongFocus);   // la rotella sopra, senza un clic, non cambia banda o modo (NbmWheelGuard)
-            new PopupOnlyCombo {c};   // ... e nemmeno dopo un clic: ne rotella ne frecce, solo l elenco aperto (451, punto 3)
-            c->setSizeAdjustPolicy (QComboBox::AdjustToContents);
-            c->setMaxVisibleItems (30);
+            auto * c = makeCombo (oneStrip_, name, pills);
             oneLayout_->addWidget (c);
-            connect (c, QOverload<int>::of (&QComboBox::activated), this, [this, c, pills] (int i) {
-                auto const shown = shownPills (pills);
-                if (i >= 0 && i < shown.size () && shown[i]->text () == c->itemText (i)) shown[i]->click ();
-                c->clearFocus ();   // scelta fatta: la rotella torna a non toccarla
-                syncOneRow ();
-              });
             return c;
           };
         modeCombo_ = combo (tr ("Mode"), "nbmOneRowMode", modes_);
@@ -494,52 +544,60 @@ namespace nbm
         v->insertWidget (0, oneStrip_);
       }
     oneRow_ = on;
-    bool const asideHidden = asideButton_->isHidden ();
-    if (on)
-      {
-        bands_->removeWidget (asideButton_);
-        oneLayout_->addWidget (asideButton_);
-      }
-    else
-      {
-        oneLayout_->removeWidget (asideButton_);
-        asideButton_->setParent (bands_->parentWidget ());
-        bands_->addWidget (asideButton_);
-      }
-    asideButton_->setVisible (!asideHidden);
-    bool const bandsUsed = bandSource_ || !bandGroups_.isEmpty ();
-    modes_->parentWidget ()->setVisible (!on);
-    bands_->parentWidget ()->setVisible (!on && bandsUsed);
-    oneStrip_->setVisible (on);
+    placeAsideButton ();
+    applyRowsVisibility ();
     if (on) syncOneRow ();
-    else placeExtraRow ();
     updateGeometry ();
   }
 
-  // la riga dei profili: accanto alle tendine se ci sta, altrimenti sulla sua riga (con 4-5 profili il minimo della
-  // finestra superava lo schermo)
-  void TopBars::placeExtraRow ()
+  // il pulsante «Stato» sta in coda alle bande, in fondo alla riga unica o, con le righe nascoste, nella barra blu
+  void TopBars::placeAsideButton ()
   {
-    auto * v = qobject_cast<QVBoxLayout *> (layout ());
-    if (!v || !extraRow_ || !oneStrip_) return;
-    bool const inStrip = oneLayout_->indexOf (extraRow_) >= 0;
-    int const rowWidth = extraRow_->isHidden () ? 0 : extraRow_->sizeHint ().width ();
-    int const stripWidth = oneStrip_->sizeHint ().width () - (inStrip ? rowWidth + oneLayout_->spacing () : 0);
-    bool const beside = oneRow_ && stripWidth + oneLayout_->spacing () + rowWidth <= width ();
-    if (beside == inStrip) return;
-    bool const hidden = extraRow_->isHidden ();
-    if (beside)
+    AsideAt const want = !rowsShown_ ? AsideAt::Header : (oneRow_ ? AsideAt::OneRow : AsideAt::Bands);
+    if (want == asideAt_) return;
+    bool const hidden = asideButton_->isHidden ();
+    switch (asideAt_)
       {
-        v->removeWidget (extraRow_);
-        oneLayout_->insertWidget (oneLayout_->indexOf (asideButton_) - 1, extraRow_);   // prima dello stiramento
+      case AsideAt::Bands: bands_->removeWidget (asideButton_); break;
+      case AsideAt::OneRow: if (oneLayout_) oneLayout_->removeWidget (asideButton_); break;
+      case AsideAt::Header: if (extraLayout_) extraLayout_->removeWidget (asideButton_); break;
       }
-    else
+    switch (want)
       {
-        oneLayout_->removeWidget (extraRow_);
-        extraRow_->setParent (this);
-        v->addWidget (extraRow_);
+      case AsideAt::Bands: asideButton_->setParent (bands_->parentWidget ()); bands_->addWidget (asideButton_); break;
+      case AsideAt::OneRow: asideButton_->setParent (oneStrip_); oneLayout_->addWidget (asideButton_); break;
+      case AsideAt::Header: asideButton_->setParent (headerExtra_); extraLayout_->addWidget (asideButton_); break;
       }
-    extraRow_->setVisible (!hidden);
+    asideAt_ = want;
+    asideButton_->setVisible (!hidden);
+  }
+
+  void TopBars::applyRowsVisibility ()
+  {
+    bool const bandsUsed = bandSource_ || !bandGroups_.isEmpty ();
+    modes_->parentWidget ()->setVisible (rowsShown_ && !oneRow_);
+    bands_->parentWidget ()->setVisible (rowsShown_ && !oneRow_ && bandsUsed);
+    if (oneStrip_) oneStrip_->setVisible (rowsShown_ && oneRow_);
+  }
+
+  void TopBars::setVisible (bool visible)
+  {
+    visibleWanted_ = visible;
+    QWidget::setVisible (visible && rowsShown_);
+  }
+
+  void TopBars::setRowsShown (bool shown)
+  {
+    if (shown == rowsShown_) return;
+    // la disposizione chiede show () o hide () della barra senza sapere delle righe: si ricorda quello che voleva, con le
+    // righe di nuovo visibili la barra torna se la finestra la vuole (la mainwindow la ridispone subito dopo)
+    rowsShown_ = shown;
+    placeAsideButton ();
+    applyRowsVisibility ();
+    QWidget::setVisible (visibleWanted_ && rowsShown_);
+    if (hdrMode_) syncOneRow ();
+    updateGeometry ();
+    scheduleHeaderFit ();
   }
 
   void TopBars::setLinkColor (QString const& color)
@@ -564,6 +622,11 @@ namespace nbm
   {
     // il programma rimostra i pulsanti del gruppo HF o VHF/UHF a ogni cambio di frequenza: quelli
     // nascosti dall'operatore si rinascondono subito, prima che vengano disegnati
+    // voce 478: la barra blu rifa i conti quando cambia la sua larghezza e quando «Stato» compare o sparisce
+    if ((o == bar_.data () && e->type () == QEvent::Resize)
+        || (o == asideButton_ && (e->type () == QEvent::Show || e->type () == QEvent::Hide
+                                   || e->type () == QEvent::ShowToParent || e->type () == QEvent::HideToParent)))
+      scheduleHeaderFit ();
     if (e->type () == QEvent::Show && hiddenBands_.contains (o->objectName ()))
       if (auto * w = qobject_cast<QWidget *> (o)) QMetaObject::invokeMethod (w, "hide", Qt::QueuedConnection);
     return QWidget::eventFilter (o, e);
@@ -649,7 +712,7 @@ namespace nbm
 
   void TopBars::setCompact (bool compact)
   {
-    subtitle_->setVisible (!compact);
+    subtitle_->setVisible (!compact && subtitleFit_);
     // IC8TEM-Claude (4/12, layout 1.3.13): sugli schermi bassi (768 righe) i due collegamenti «Modi: Vista ›»
     // e «Bande: Vista ›» occupano due righe intere (circa 50 px tolti alle decodifiche): si nascondono,
     // le stesse voci restano nel menu Vista
@@ -658,5 +721,116 @@ namespace nbm
     if (bandHint_) bandHint_->setVisible (!side_ && !compact);
     headerLeft_->layout ()->setContentsMargins (20, compact ? 2 : 8, 24, compact ? 2 : 8);
     headerRight_->layout ()->setContentsMargins (8, compact ? 2 : 8, 20, compact ? 2 : 8);
+    scheduleHeaderFit ();   // voce 478: il sottotitolo e i margini cambiano la misura dell angolo
+  }
+
+  // ---- barra blu (voce 478) ----
+  void TopBars::attachMenuBar (QMenuBar * bar)
+  {
+    if (bar_ == bar) return;
+    if (bar_) bar_->removeEventFilter (this);
+    bar_ = bar;
+    if (bar_) bar_->installEventFilter (this);   // la larghezza della barra decide cosa ci sta (fitHeader)
+    scheduleHeaderFit ();
+  }
+
+  void TopBars::setHeaderWants (bool profile, bool combos)
+  {
+    if (profile == wantProfile_ && combos == wantCombos_) return;
+    wantProfile_ = profile;
+    wantCombos_ = combos;
+    if (combos) syncOneRow ();   // le tendine si riempiono prima di essere misurate
+    fitHeader ();
+  }
+
+  int TopBars::headerFirstButtonIndex () const
+  {
+    auto * l = headerRight_->layout ();
+    return headerExtra_ && l ? l->indexOf (headerExtra_) + 1 : 0;
+  }
+
+  void TopBars::scheduleHeaderFit ()
+  {
+    if (fitPending_) return;
+    fitPending_ = true;
+    QTimer::singleShot (0, this, [this] {fitHeader ();});
+  }
+
+  // cosa sta nella barra blu: le misure sono quelle dei pezzi (non quelle che si vedono adesso), cosi' la scelta non rimbalza
+  void TopBars::fitHeader ()
+  {
+    fitPending_ = false;
+    if (!bar_ || bar_->width () < 200) return;   // la barra non e' ancora disposta
+    bool const showCombos = wantCombos_ && !rowsShown_;
+    auto * const slotLayout = profileSlot_->layout ();
+    bool const slotFilled = slotLayout && slotLayout->count () > 0;
+    int const gap = std::max (0, headerRight_->layout ()->spacing ());
+    bool const compact = property ("nbmCompact").toBool ();
+    headerfit::Widths w;
+    {
+      QMargins const m = headerLeft_->layout ()->contentsMargins ();
+      w.title = m.left () + m.right () + title_->sizeHint ().width ();
+      w.subtitle = compact ? 0 : subtitle_->sizeHint ().width () + headerLeft_->layout ()->spacing ();
+    }
+    {
+      QFontMetrics const fm {bar_->font ()};
+      int mw = 20;   // il pulsante «»» dei menu che non entrano
+      for (auto * a : bar_->actions ())
+        if (a->isVisible ()) mw += fm.horizontalAdvance (QString {a->text ()}.remove ('&')) + 28;
+      w.menus = mw;
+    }
+    {
+      auto * l = headerRight_->layout ();
+      QMargins const m = l->contentsMargins ();
+      int b = m.left () + m.right (), n = 0;
+      for (int i = 0; i < l->count (); ++i)
+        if (auto * it = l->itemAt (i)->widget ())
+          if (it != headerExtra_ && !it->isHidden ()) b += it->sizeHint ().width () + (n++ ? gap : 0);
+      w.buttons = b;
+    }
+    w.profile = slotFilled ? profileSlot_->sizeHint ().width () + headerLeft_->layout ()->spacing () : 0;
+    {
+      int c = 0;
+      for (auto * x : {static_cast<QWidget *> (hdrModeLabel_), static_cast<QWidget *> (hdrMode_),
+                       static_cast<QWidget *> (hdrBandLabel_), static_cast<QWidget *> (hdrBand_)})
+        c += x->sizeHint ().width () + extraLayout_->spacing ();
+      if (asideAt_ == AsideAt::Header && !asideButton_->isHidden ()) c += asideButton_->sizeHint ().width () + extraLayout_->spacing ();
+      w.combos = c + gap;
+      w.labels = hdrModeLabel_->sizeHint ().width () + hdrBandLabel_->sizeHint ().width () + 2 * extraLayout_->spacing ();
+    }
+    auto const p = headerfit::plan (bar_->width (), w, wantProfile_ && slotFilled, showCombos);
+    bool changed = false;
+    auto set = [&changed] (QWidget * x, bool on) {
+        if (x->isHidden () == on) {x->setVisible (on); changed = true;}
+      };
+    subtitleFit_ = p.subtitle;
+    set (subtitle_, p.subtitle && !compact);
+    set (profileSlot_, p.profile);
+    set (hdrMode_, p.combos);
+    set (hdrBand_, p.combos);
+    set (hdrModeLabel_, p.combos && p.labels);
+    set (hdrBandLabel_, p.combos && p.labels);
+    bool const asideHere = asideAt_ == AsideAt::Header && !asideButton_->isHidden ();
+    set (headerExtra_, p.combos || asideHere);
+    if (changed)
+      {
+        LOG_INFO ("Barra blu: finestra " << bar_->width () << " px, servono titolo " << w.title << " + sottotitolo " << w.subtitle
+                  << " + menu " << w.menus << " + pulsanti " << w.buttons << " + profilo " << w.profile << " + tendine " << w.combos
+                  << " (etichette " << w.labels << "): sottotitolo " << p.subtitle << ", etichette " << p.labels
+                  << ", profilo " << p.profile << ", tendine " << p.combos);
+        headerLeft_->updateGeometry ();
+        headerRight_->updateGeometry ();
+        // l'angolo della barra dei menu non si ridispone da solo: rimettere gli angoli la fa rimisurare (QMenuBar::setCornerWidget
+        // chiama il suo aggiornamento); i due widget tornano visibili
+        bar_->setCornerWidget (headerLeft_, Qt::TopLeftCorner);
+        bar_->setCornerWidget (headerRight_, Qt::TopRightCorner);
+        headerLeft_->show ();
+        headerRight_->show ();
+      }
+    if (p.profile != profileInHeader_)
+      {
+        profileInHeader_ = p.profile;
+        Q_EMIT profileHeaderChanged (p.profile);
+      }
   }
 }

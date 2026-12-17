@@ -357,6 +357,7 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_v450.cpp   # IC8TEM-Claude (16/12, voce 450, IV3DXW): doppio ascolto misurabile, freno dei ricevitori lontani
   widgets/mainwindow_late.cpp
   widgets/mainwindow_profili.cpp
+  widgets/mainwindow_nbmrows.cpp   # IC8TEM-Claude (17/12, voce 478): righe Modo e Banda mostrate o nascoste, tendine nella barra blu
   widgets/mainwindow_cqreturn.cpp
   widgets/mainwindow_apfilter.cpp
   widgets/mainwindow_mspriori.cpp

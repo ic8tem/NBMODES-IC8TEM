@@ -5,8 +5,10 @@
 //     in NBM/SubProfiles.
 //   - Cambiare profilo applica nominativo e locatore come quando si salvano le Impostazioni, senza riavviare e senza
 //     ricreare la finestra principale: le decodifiche restano in finestra da sole.
-//   - Vista normale: linguette sotto le fasce Modo e Banda; «+» aggiunge un profilo (piccolo dialogo: nome, nominativo,
-//     locatore); tasto destro su una linguetta: Modifica ed Elimina. Viste JTDX e compatta: tendina nella riga di stato.
+//   - Vista normale (voce 478, IC8TEM 17/12: «la pillola profilo la metterei nel fascione blu»): pillola col nome del profilo nella
+//     barra blu in alto, subito dopo il titolo (IC8TEM 17/12), col menu dei profili; «+» accanto aggiunge un profilo (piccolo dialogo: nome, nominativo,
+//     locatore); Modifica ed Elimina stanno nel menu della pillola. Se la barra blu non ha posto (finestra stretta) e nelle viste
+//     JTDX e compatta: pulsante nella barra di stato (voce 440).
 //   - Niente cambio durante la TX.
 #include "mainwindow.h"
 #include "NbmMenuTips.hpp"
@@ -176,16 +178,22 @@ void MainWindow::nbmProfFollowSettings ()
 void MainWindow::nbmProfRefresh ()
 {
   int const view = nbmProfView ();
-  if (m_nbmProfRow) m_nbmProfRow->setVisible (view == 0);
+  // voce 478: nelle viste con la barra blu (normale, JTDX, fasce in colonna) la pillola del profilo sta nella barra blu se ci
+  // sta (finestra larga abbastanza); se no, e nelle viste senza la barra blu (compatta, MSHV), il pulsante nella barra di stato
+  // (voce 440). Mai tutti e due. Con le righe Modo e Banda nascoste la barra blu ha anche le tendine Modo e Banda, ma solo
+  // nella vista normale: le altre viste non hanno le righe
+  auto * bars = qobject_cast<nbm::TopBars *> (m_nbmBars.data ());
+  bool const rowsHidden = !nbmModeBandRowsOn ();
+  if (bars) bars->setHeaderWants (view == 0 || view == 2, rowsHidden && nbmViewHasModeBandRows ());
+  bool const inHeader = bars && bars->profileInHeader ();
   // se la fascia compatta l'ha fatta cedere per mancanza di spazio, resta nascosta (nbm::compactbar::Fitter)
   if (m_nbmProfCombo) m_nbmProfCombo->setVisible (view == 1 && !nbm::compactbar::Fitter::yielded (m_nbmProfCombo));   // voce 440: con poco spazio cede, resta il pulsante in basso
   // IC8TEM-Claude (17/12, voce 440, IC8TEM 15/12: «SULLA FINESTRA COMPATTA NON APPARE IL CAMBIO PROFILI», foto di IW1DQS):
   // il «▾» nella barra in alto tagliava i pulsanti (13/12) e la tendina della fascia compatta cede per prima con poco
   // spazio, cosi' nelle viste piccole il cambio non si vedeva piu'. Ora il pulsante col nome del profilo sta nella barra di
-  // stato in basso (c'e' spazio, non cresce nulla) nella vista JTDX e nella fascia in basso della compatta; nella vista
-  // normale c'e' la riga dei profili; in MSHV e con le fasce in colonna la barra di stato e' nascosta: restano la tendina
-  // (se c'e' spazio) e ☰ › Profili
-  if (m_nbmProfBtn) m_nbmProfBtn->setVisible (view != 0);
+  // stato in basso (c'e' spazio, non cresce nulla) nella vista JTDX e nella fascia in basso della compatta; in MSHV e con le
+  // fasce in colonna la barra di stato e' nascosta: restano la tendina (se c'e' spazio) e ☰ › Profili
+  if (m_nbmProfBtn) m_nbmProfBtn->setVisible (!inHeader);
   // la fascia in basso della vista compatta (e MSHV) non e' la barra di stato: li' un secondo pulsante, stesso menu
   if (m_nbmProfBtn)
     if (auto * foot = findChild<QWidget *> (QStringLiteral ("nbmCompactFoot")))
@@ -215,51 +223,6 @@ void MainWindow::nbmProfRebuild ()
 {
   auto const list = loadList (m_settings);
   int const active = loadActive (m_settings, list.size ());
-  if (m_nbmProfRow)
-    {
-      auto * l = qobject_cast<QHBoxLayout *> (m_nbmProfRow->layout ());
-      while (l->count ())
-        {
-          auto * item = l->takeAt (0);
-          if (auto * w = item->widget ()) w->deleteLater ();
-          delete item;
-        }
-      auto * lab = new QLabel {tr ("Profiles"), m_nbmProfRow};
-      lab->setObjectName (QStringLiteral ("nbmStripLabel"));
-      l->addWidget (lab);
-      for (int i = 0; i < list.size (); ++i)
-        {
-          auto * b = new QPushButton {QString {list[i].name}.replace ('&', "&&"), m_nbmProfRow};   // «&» non e' una scorciatoia
-          b->setCheckable (true);
-          {
-            QFont f = b->font ();   // larghezza col grassetto della linguetta attiva, come Modo e Banda (altrimenti «Profilo '»)
-            f.setBold (true);
-            b->setMinimumWidth (QFontMetrics {f}.horizontalAdvance (list[i].name) + 28);
-          }
-          b->setProperty ("nbmPill", true);   // stesso aspetto delle pillole di Modo e Banda: l'attiva e' piena
-          b->setChecked (i == active);
-          b->setFocusPolicy (Qt::NoFocus);
-          b->setToolTip (QString {"%1 · %2"}.arg (list[i].call, list[i].grid));
-          b->setContextMenuPolicy (Qt::CustomContextMenu);
-          connect (b, &QPushButton::clicked, this, [this, i] {nbmProfSwitch (i);});
-          connect (b, &QPushButton::customContextMenuRequested, this, [this, i, b, n = list.size ()] (QPoint const& pt) {
-              QMenu m;
-              auto * edit = nbm::named (m.addAction (tr ("Edit…")), "nbmActSubProfEdit");
-              auto * del = nbm::named (m.addAction (tr ("Delete…")), "nbmActSubProfDelete");
-              del->setEnabled (n > 1);
-              auto * chosen = m.exec (b->mapToGlobal (pt));
-              if (chosen == edit) nbmProfEdit (i);
-              else if (chosen == del) nbmProfRemove (i);
-            });
-          l->addWidget (b);
-        }
-      auto * plus = new QPushButton {QStringLiteral ("+"), m_nbmProfRow};
-      plus->setFocusPolicy (Qt::NoFocus);
-      plus->setToolTip (tr ("New profile: name, callsign and grid locator"));
-      connect (plus, &QPushButton::clicked, this, [this] {nbmProfEdit (-1);});
-      l->addWidget (plus);
-      l->addStretch (1);
-    }
   if (auto const combo = m_nbmProfCombo)
     {
       QSignalBlocker b {combo.data ()};
@@ -304,12 +267,21 @@ void MainWindow::nbmProfRebuild ()
         m_nbmProfBtn->setToolTip (tr ("Profile: %1").arg (list[active].call.isEmpty () ? list[active].name
                                                           : QString {"%1 · %2"}.arg (list[active].name, list[active].call)));
     }
+  // voce 478: la pillola nella barra blu ha lo stesso testo, lo stesso fumetto e lo stesso menu del pulsante della barra di stato
+  if (m_nbmProfBtn)
+    if (auto * bars = qobject_cast<nbm::TopBars *> (m_nbmBars.data ()))
+      if (auto * hb = bars->profileSlot ()->findChild<QPushButton *> (QStringLiteral ("nbmProfHeaderBtn")))
+        {
+          hb->setText (m_nbmProfBtn->text ());
+          hb->setToolTip (m_nbmProfBtn->toolTip ());
+          bars->refitHeader ();   // un nome piu' lungo o piu' corto cambia la misura
+        }
   nbmProfRefresh ();
 }
 
 void MainWindow::nbmProfSetup ()
 {
-  if (m_nbmProfRow || m_nbmProfCombo) return;
+  if (m_nbmProfCombo) return;
   m_nbmProfGuardCall = m_config.my_callsign ().trimmed ().toUpper ();
   // primo avvio: un profilo solo, col nominativo e il locatore di adesso
   if (loadList (m_settings).isEmpty ())
@@ -319,17 +291,7 @@ void MainWindow::nbmProfSetup ()
     }
   else nbmProfFollowSettings ();   // nominativo cambiato fuori dal programma: il profilo attivo lo segue
 
-  if (auto * bars = qobject_cast<nbm::TopBars *> (m_nbmBars.data ()))
-    {
-      m_nbmProfRow = new QWidget {bars};
-      m_nbmProfRow->setObjectName (QStringLiteral ("nbmProfileRow"));
-      m_nbmProfRow->setAttribute (Qt::WA_StyledBackground);
-      auto * l = new QHBoxLayout {m_nbmProfRow};
-      l->setContentsMargins (20, 5, 20, 5);
-      l->setSpacing (6);
-      bars->addExtraRow (m_nbmProfRow);
-    }
-  // tendina nelle viste senza la riga delle linguette: dentro barre che ci sono gia' (nbmProfPlaceCombos), senza etichetta
+  // tendina nelle viste senza la barra blu: dentro barre che ci sono gia' (nbmProfPlaceCombos), senza etichetta
   auto makeCombo = [this] () {
       auto * c = new QComboBox {this};
       c->setToolTip (tr ("Profile (callsign and grid locator); the decodes stay"));
@@ -359,6 +321,28 @@ void MainWindow::nbmProfSetup ()
   m_nbmProfBtn->setMenu (new QMenu {m_nbmProfBtn});
   m_nbmProfBtn->setFocusPolicy (Qt::NoFocus);
   m_nbmProfBtn->setSizePolicy (QSizePolicy::Fixed, QSizePolicy::Fixed);
+  // voce 478 (IC8TEM 17/12: «la pillola profilo la metterei nel fascione blu»): pillola col nome del profilo e «+» nella barra
+  // blu in alto, subito dopo il titolo. Stesso menu del pulsante della barra di stato: se la barra blu non ha posto, resta quello
+  if (auto * bars = qobject_cast<nbm::TopBars *> (m_nbmBars.data ()))
+    {
+      bars->attachMenuBar (menuBar ());
+      auto * slot = bars->profileSlot ();
+      auto * hl = qobject_cast<QHBoxLayout *> (slot->layout ());
+      auto * pill = new QPushButton {QStringLiteral ("▾"), slot};
+      pill->setObjectName (QStringLiteral ("nbmProfHeaderBtn"));
+      pill->setFocusPolicy (Qt::NoFocus);
+      pill->setSizePolicy (QSizePolicy::Fixed, QSizePolicy::Fixed);
+      pill->setMenu (m_nbmProfBtn->menu ());   // il menu e' del pulsante della barra di stato, si ricostruisce sul posto
+      hl->addWidget (pill);
+      auto * plus = new QPushButton {QStringLiteral ("+"), slot};
+      plus->setObjectName (QStringLiteral ("nbmProfHeaderPlus"));
+      plus->setFocusPolicy (Qt::NoFocus);
+      plus->setSizePolicy (QSizePolicy::Fixed, QSizePolicy::Fixed);
+      plus->setToolTip (tr ("New profile: name, callsign and grid locator"));
+      connect (plus, &QPushButton::clicked, this, [this] {nbmProfEdit (-1);});
+      hl->addWidget (plus);
+      connect (bars, &nbm::TopBars::profileHeaderChanged, this, [this] {QTimer::singleShot (0, this, &MainWindow::nbmProfRefresh);});
+    }
   nbmProfPlaceCombos ();
   nbmProfRebuild ();
 }

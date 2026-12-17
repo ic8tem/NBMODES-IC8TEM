@@ -33690,6 +33690,14 @@ La radio si ricollega quando premi OK: controlla il PTT prima di trasmettere.</t
 <context>
     <name>nbm::TopBars</name>
     <message>
+        <source>Mode: choose it from the list (the Mode row is hidden; show it again in View › Show the Mode and Band rows)</source>
+        <translation>Modo: si sceglie dall&apos;elenco (la riga Modo è nascosta; si rimostra in Vista › Mostra le righe Modo e Banda)</translation>
+    </message>
+    <message>
+        <source>Band: choose it from the list (the Band row is hidden; show it again in View › Show the Mode and Band rows)</source>
+        <translation>Banda: si sceglie dall&apos;elenco (la riga Banda è nascosta; si rimostra in Vista › Mostra le righe Modo e Banda)</translation>
+    </message>
+    <message>
         <source>Status</source>
         <translation>Stato</translation>
     </message>
@@ -35809,6 +35817,30 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
 <context>
     <name>nbm::ExtrasPage</name>
     <message>
+        <source>Main window</source>
+        <translation>Finestra principale</translation>
+    </message>
+    <message>
+        <source>Automatic (hidden below 1100 px of window width)</source>
+        <translation>Automatico (nascoste sotto 1100 px di larghezza della finestra)</translation>
+    </message>
+    <message>
+        <source>Always shown</source>
+        <translation>Sempre mostrate</translation>
+    </message>
+    <message>
+        <source>Always hidden</source>
+        <translation>Sempre nascoste</translation>
+    </message>
+    <message>
+        <source>Mode and Band rows:</source>
+        <translation>Righe Modo e Banda:</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The Mode and Band buttons under the blue bar at the top (normal view).&lt;/p&gt;&lt;p&gt;Hidden: the two rows go away, the decodes get the height, and the blue bar has the Mode and Band lists instead. Which modes and bands are offered is still chosen in View › Mode and band buttons.&lt;/p&gt;&lt;p&gt;Automatic: hidden when the window is narrower than 1100 px, shown when it is wider. A choice made here, or by hand in the View menu, holds at every width.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;I pulsanti dei modi e delle bande sotto la barra blu in alto (vista normale).&lt;/p&gt;&lt;p&gt;Nascoste: le due righe spariscono, le decodifiche prendono l&apos;altezza e la barra blu ha al loro posto le tendine Modo e Banda. Quali modi e quali bande si offrono si sceglie sempre in Vista › Pulsanti dei modi e delle bande.&lt;/p&gt;&lt;p&gt;Automatico: nascoste con la finestra più stretta di 1100 px, mostrate se è più larga. Una scelta fatta qui, o a mano nel menu Vista, vale a ogni larghezza.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmExtrasPage.cpp" line="28"/>
         <source>Slow PC</source>
         <translation>PC lento</translation>
@@ -36842,6 +36874,10 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Show the Mode and Band rows</source>
+        <translation>Mostra le righe Modo e Banda</translation>
+    </message>
+    <message>
         <source>ZAP carriers (MSK144)</source>
         <translation>ZAP portanti (MSK144)</translation>
     </message>
@@ -37101,6 +37137,10 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
 </context>
 <context>
     <name>NbmMenuTips</name>
+    <message>
+        <source>Shows or hides the Mode and Band rows; hidden, the blue bar has the Mode and Band lists.</source>
+        <translation>Mostra o nasconde le righe Modo e Banda; nascoste, la barra blu ha le tendine Modo e Banda.</translation>
+    </message>
     <message>
         <source>Recordings, logs, lists, import and Settings.</source>
         <translation>Registrazioni, log, elenchi, importazione e Impostazioni.</translation>

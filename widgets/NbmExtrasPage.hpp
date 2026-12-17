@@ -2,13 +2,14 @@
 // NBMODES-IC8TEM, voci 230, 231, 232, 236, 237 (11/12, idee da Decodium 4 di IU8LMC): scheda «Varie» delle
 // Impostazioni. Tutto spento di serie tranne l'avviso di ingresso saturo (solo un messaggio nella barra di stato).
 // Chiavi: NBM/ProcPriority, NBM/RxAutoLevel, NBM/RxClipWarn, NBM/AlcTarget, NBM/UdpExtra, NBM/WeakRr73,
-// NBM/WeakRr73Snr, NBM/WeakRr73Extra.
+// NBM/WeakRr73Snr, NBM/WeakRr73Extra; voce 478: NBM/Layout/ModeBandRows (righe Modo e Banda della vista normale).
 #pragma once
 
 #include <QWidget>
 
 class QSettings;
 class QCheckBox;
+class QComboBox;
 class QSpinBox;
 class QLineEdit;
 class QLabel;
@@ -28,6 +29,7 @@ namespace nbm
     void checkUdp ();
 
     QSettings * settings_;
+    QComboBox * modeBandRows_;   // voce 478: NBM/Layout/ModeBandRows (auto, show, hide)
     QCheckBox * priority_;
     QCheckBox * rxAuto_;
     QCheckBox * rxClip_;
