@@ -77,6 +77,9 @@
 #include "widgets/NbmImportPending.hpp"
 #include "widgets/NbmSupportBundle.hpp"   // IC8TEM-Claude (10/12, voce 153): --support-bundle
 #include "widgets/NbmInstance.hpp"   // IC8TEM-Claude (10/12, voce 118): gruppo della barra delle applicazioni
+#include "widgets/NbmInstanceLock.hpp"   // IC8TEM-Claude (17/12, voce 479): copia appesa, blocco orfano, seconda istanza
+#include <QElapsedTimer>
+#include <QThread>
 #include "widgets/NbmKeychain.hpp"   // IC8TEM-Claude (10/12, voce 203): chiave Wavelog nel portachiavi
 #include "Configuration.hpp"
 #ifdef Q_OS_WIN
@@ -323,6 +326,244 @@ namespace
         return LockFileAction::Retry;
       }
     return LockFileAction::Stop;
+  }
+
+  // IC8TEM-Claude (17/12, voce 479, tester IK0LYL Gaetano, IC8TEM: «l'ho terminato con la X praticamente sperando che si
+  // riprendesse al riavvio mi è uscita quella dice vuoi una seconda istanza [...] si è riavviato chiedendomi come se
+  // fosse la prima volta»): il blocco dell'istanza era di una copia rimasta viva senza finestre dopo la X. Prima di
+  // proporre la seconda istanza si guarda chi tiene il blocco (nbm::instance::judge, prova test_nbm_instance_lock):
+  // morto -> si riprende la configurazione normale senza chiedere; vivo senza finestre -> si aspetta che finisca di
+  // chiudersi; vivo e fermo -> per prima cosa «Chiudi la copia bloccata e riparti normalmente».
+  enum class BusyLock
+  {
+    Retry,            // il blocco ora e' libero (o lo e' diventato): si riprova a prenderlo
+    SecondInstance,   // l'operatore vuole una seconda istanza per un'altra radio
+    Ask,              // NBMODES aperto davvero (o non si puo' sapere): le domande di sempre
+    Quit              // annullato
+  };
+
+#ifdef Q_OS_WIN
+  struct NbmWindowScan
+  {
+    DWORD pid;
+    int visible = 0;
+    int asked = 0;
+    bool responds = false;
+  };
+
+  BOOL CALLBACK nbm_scan_windows (HWND hwnd, LPARAM lp)
+  {
+    auto * s = reinterpret_cast<NbmWindowScan *> (lp);
+    DWORD p = 0;
+    GetWindowThreadProcessId (hwnd, &p);
+    if (p != s->pid || !IsWindowVisible (hwnd)) return TRUE;
+    ++s->visible;
+    // al piu' tre finestre interrogate, 2 s ciascuna: una finestra appesa con SMTO_ABORTIFHUNG risponde subito «no»
+    if (!s->responds && s->asked < 3)
+      {
+        ++s->asked;
+        DWORD_PTR result = 0;
+        if (SendMessageTimeoutW (hwnd, WM_NULL, 0, 0, SMTO_ABORTIFHUNG | SMTO_BLOCK, 2000, &result)) s->responds = true;
+      }
+    return TRUE;
+  }
+
+  // percorso dell'eseguibile del processo (QueryFullProcessImageNameW: Windows Vista e successivi, quindi anche Win7)
+  QString nbm_process_path (HANDLE h)
+  {
+    wchar_t buf[1024];
+    DWORD n = sizeof buf / sizeof buf[0];
+    return QueryFullProcessImageNameW (h, 0, buf, &n) ? QString::fromWCharArray (buf, int (n)) : QString {};
+  }
+#endif
+
+  nbm::instance::LockOwner probe_lock_owner (QLockFile const& lock, qint64& pid)
+  {
+    nbm::instance::LockOwner o;
+    QString host, app;
+    pid = 0;
+    if (!lock.getLockInfo (&pid, &host, &app) || pid <= 0) return o;
+    o.infoKnown = true;
+    o.sameHost = host.isEmpty () || host == QSysInfo::machineHostName ();
+    if (!o.sameHost) return o;
+#ifdef Q_OS_WIN
+    HANDLE h = OpenProcess (PROCESS_QUERY_LIMITED_INFORMATION | SYNCHRONIZE, FALSE, DWORD (pid));
+    if (!h)
+      {
+        // processo che non si puo' aprire (altro utente, amministratore): esiste, ma non si decide al suo posto
+        o.alive = GetLastError () == ERROR_ACCESS_DENIED;
+        o.sameProgram = o.alive;
+        return o;
+      }
+    o.alive = WaitForSingleObject (h, 0) == WAIT_TIMEOUT;
+    {
+      FILETIME created, exited, kernel, user, now;
+      if (GetProcessTimes (h, &created, &exited, &kernel, &user))
+        {
+          GetSystemTimeAsFileTime (&now);
+          auto const ticks = [] (FILETIME const& f) {return (qint64 (f.dwHighDateTime) << 32) | f.dwLowDateTime;};
+          o.ageMs = (ticks (now) - ticks (created)) / 10000;   // unita' da 100 ns
+          if (o.ageMs < 0) o.ageMs = -1;
+        }
+    }
+    auto const path = nbm_process_path (h);
+    o.sameProgram = path.isEmpty () || nbm::instance::sameProgramName (path, QCoreApplication::applicationFilePath ());
+    CloseHandle (h);
+    if (o.alive && o.sameProgram)
+      {
+        NbmWindowScan scan {DWORD (pid)};
+        EnumWindows (nbm_scan_windows, reinterpret_cast<LPARAM> (&scan));
+        o.windows = scan.visible;
+        o.responds = scan.responds;
+      }
+#else
+    // fuori da Windows QLockFile toglie gia' da solo i blocchi dei processi morti: qui restano quelli vivi
+    o.alive = true;
+    o.sameProgram = true;
+#endif
+    return o;
+  }
+
+  // aspetta che la copia senza finestre finisca di chiudersi da sola (con una finestrella e «Non aspettare»)
+  bool wait_owner_exit (qint64 pid, int ms)
+  {
+#ifdef Q_OS_WIN
+    HANDLE h = OpenProcess (SYNCHRONIZE, FALSE, DWORD (pid));
+    if (!h) return true;
+    QProgressDialog progress {QCoreApplication::translate ("main", "The previous %1 is still closing: waiting for it to finish...")
+                                .arg (NBM_APP_LABEL),
+                              QCoreApplication::translate ("main", "Don't wait"), 0, ms};
+    progress.setWindowTitle (NBM_APP_LABEL);
+    progress.setMinimumDuration (500);
+    progress.setAutoClose (false);
+    QElapsedTimer t;
+    t.start ();
+    bool gone = false;
+    while (!gone && t.elapsed () < ms && !progress.wasCanceled ())
+      {
+        gone = WaitForSingleObject (h, 200) == WAIT_OBJECT_0;
+        progress.setValue (int (std::min<qint64> (t.elapsed (), ms)));
+        QCoreApplication::processEvents ();
+      }
+    CloseHandle (h);
+    return gone;
+#else
+    Q_UNUSED (pid);
+    Q_UNUSED (ms);
+    return false;
+#endif
+  }
+
+  // chiude la copia bloccata (come da Gestione attivita'), solo se e' davvero il nostro eseguibile
+  bool terminate_owner (qint64 pid, QString& why)
+  {
+#ifdef Q_OS_WIN
+    HANDLE h = OpenProcess (PROCESS_TERMINATE | PROCESS_QUERY_LIMITED_INFORMATION | SYNCHRONIZE, FALSE, DWORD (pid));
+    if (!h)
+      {
+        why = QStringLiteral ("OpenProcess non riuscito (errore %1)").arg (GetLastError ());
+        return false;
+      }
+    auto const path = nbm_process_path (h);
+    if (!path.isEmpty () && !nbm::instance::sameProgramName (path, QCoreApplication::applicationFilePath ()))
+      {
+        CloseHandle (h);
+        why = QStringLiteral ("il PID %1 e' ora di un altro programma (%2)").arg (pid).arg (QFileInfo {path}.fileName ());
+        return false;
+      }
+    bool ok = WaitForSingleObject (h, 0) == WAIT_OBJECT_0;   // si e' chiusa da sola nel frattempo
+    if (!ok && TerminateProcess (h, 1))
+      ok = WaitForSingleObject (h, 10000) == WAIT_OBJECT_0;
+    if (!ok) why = QStringLiteral ("TerminateProcess non riuscito o processo non uscito entro 10 s (errore %1)").arg (GetLastError ());
+    CloseHandle (h);
+    return ok;
+#else
+    Q_UNUSED (pid);
+    why = QStringLiteral ("non disponibile su questo sistema");
+    return false;
+#endif
+  }
+
+  BusyLock ask_about_stuck_copy (qint64 pid, bool offerSecond, QStringList& notes)
+  {
+    QMessageBox box {QMessageBox::Warning, NBM_APP_LABEL,
+                     QCoreApplication::translate ("main", "%1 is already running, but that copy does not respond "
+                                                          "(it may have got stuck while closing).").arg (NBM_APP_LABEL)};
+    box.setInformativeText (QCoreApplication::translate ("main", "«Close the stuck copy and start normally» closes it as "
+                                                                 "Task Manager would and starts with your usual settings."));
+    auto * close_button = box.addButton (QCoreApplication::translate ("main", "Close the stuck copy and start normally"),
+                                         QMessageBox::AcceptRole);
+    QPushButton * second_button = offerSecond
+      ? box.addButton (QCoreApplication::translate ("main", "Second instance for another radio..."), QMessageBox::ActionRole)
+      : nullptr;
+    auto * cancel_button = box.addButton (QMessageBox::Cancel);
+    box.setDefaultButton (close_button);
+    box.setEscapeButton (cancel_button);
+    box.exec ();
+    if (box.clickedButton () == close_button)
+      {
+        QString why;
+        if (terminate_owner (pid, why))
+          {
+            notes << QStringLiteral ("Avvio: copia bloccata (PID %1) chiusa su richiesta dell'operatore, si riparte "
+                                     "con la configurazione normale").arg (pid);
+            return BusyLock::Retry;
+          }
+        notes << QStringLiteral ("Avvio: la copia bloccata (PID %1) non si e' potuta chiudere: %2").arg (pid).arg (why);
+        // IC8TEM-Claude (17/12, voce 479, IK0LYL: «impossibile chiudere da gestione attività in windows»): se nemmeno
+        // TerminateProcess la chiude, la copia e' ferma dentro il driver della porta della radio (USB-seriale): Windows
+        // la chiude solo quando il driver molla la chiamata, e di solito basta staccare il cavo USB della radio
+        QMessageBox::warning (nullptr, NBM_APP_LABEL,
+                              QCoreApplication::translate ("main", "Windows cannot close the stuck copy (%1): it is "
+                                                                   "held inside the driver of the radio's port.\n\n"
+                                                                   "Unplug the radio's USB cable for a few seconds (or "
+                                                                   "switch the radio off), plug it in again and start %2 "
+                                                                   "again. If it is still stuck, restart Windows.").arg (why, NBM_APP_LABEL));
+        return BusyLock::Quit;
+      }
+    if (second_button && box.clickedButton () == second_button) return BusyLock::SecondInstance;
+    return BusyLock::Quit;
+  }
+
+  BusyLock resolve_busy_lock (QLockFile& lock, QString const& path, bool offerSecond, QStringList& notes)
+  {
+    qint64 pid = 0;
+    auto owner = probe_lock_owner (lock, pid);
+    auto verdict = nbm::instance::judge (owner);
+    if (verdict == nbm::instance::LockVerdict::Closing)
+      {
+        notes << QStringLiteral ("Avvio: la copia precedente (PID %1) e' viva senza finestre, si aspetta che finisca di "
+                                 "chiudersi (al massimo %2 s)").arg (pid).arg (nbm::instance::kClosingWaitMs / 1000);
+        wait_owner_exit (pid, nbm::instance::kClosingWaitMs);
+        owner = probe_lock_owner (lock, pid);
+        verdict = owner.infoKnown ? nbm::instance::afterWait (owner) : nbm::instance::LockVerdict::Orphan;
+      }
+    switch (verdict)
+      {
+      case nbm::instance::LockVerdict::Orphan:
+        {
+          auto const removal = remove_stale_lock_file (lock, path);
+          notes << QStringLiteral ("Avvio: blocco dell'istanza orfano (PID %1 non piu' attivo): %2").arg (pid)
+            .arg (removal.removed ? QStringLiteral ("tolto, configurazione normale") : QStringLiteral ("non tolto: ") + removal.error);
+          return removal.removed ? BusyLock::Retry : BusyLock::Ask;
+        }
+      case nbm::instance::LockVerdict::Hung:
+        // revisione: una finestra occupata per piu' di 2 s (decodifica pesante su un PC lento) non e' una copia
+        // bloccata: si riprova due volte, 3 s l'una dall'altra, prima di proporre di chiuderla
+        for (int again = 0; again < 2 && owner.windows > 0 && !owner.responds; ++again)
+          {
+            QThread::msleep (3000);
+            owner = probe_lock_owner (lock, pid);
+          }
+        if (!owner.infoKnown || !owner.alive) return BusyLock::Retry;   // si e' chiusa nel frattempo
+        if (owner.windows > 0 && owner.responds) return BusyLock::Ask;
+        notes << QStringLiteral ("Avvio: la copia precedente (PID %1, finestre visibili %2) non risponde").arg (pid).arg (owner.windows);
+        return ask_about_stuck_copy (pid, offerSecond, notes);
+      case nbm::instance::LockVerdict::Closing:   // non arriva qui (afterWait), per il compilatore
+      case nbm::instance::LockVerdict::Running:
+        break;
+      }
+    return BusyLock::Ask;
   }
 
   bool test_mode_requested (int argc, char * argv[])
@@ -811,6 +1052,23 @@ int main(int argc, char *argv[])
       bool const nbm_support_bundle = parser.isSet (nbm_support_bundle_option);   // voce 153
       bool const nbm_check = parser.isSet (nbm_check_option);   // voce 211
 
+      QStringList nbm_lock_notes;   // voce 479: cosa si e' deciso sul blocco dell'istanza, nel registro appena c'e'
+      // IC8TEM-Claude (17/12, voce 479, revisione): le finestre sul blocco dell'istanza (copia appesa, seconda istanza)
+      // compaiono prima che si carichi la lingua (piu' sotto, «load UI translations»): si carica qui dall'ini
+      // principale, come fa --check, e si toglie appena prima della lingua vera (i QTranslator si staccano da soli)
+      std::unique_ptr<L10nLoader> nbm_early_l10n;
+      if (!nbm_view_cfg && !nbm_support_bundle && !nbm_check)
+        {
+          auto language = parser.value (lang_option);
+          if (!parser.isSet (lang_option))
+            {
+              QDir const cfgDir {QStandardPaths::writableLocation (QStandardPaths::ConfigLocation)};
+              QSettings const st {cfgDir.absoluteFilePath (a.applicationName () + ".ini"), QSettings::IniFormat};
+              language = st.value ("MultiSettings/UiLanguage").toString ();
+              if (!L10nLoader::available_languages ().contains (language)) language.clear ();
+            }
+          nbm_early_l10n.reset (new L10nLoader {&a, locale, language});
+        }
       // support for multiple instances running from a single installation
       if (parser.isSet (rig_option) || parser.isSet (test_option) || automated_test)
         {
@@ -838,26 +1096,50 @@ int main(int argc, char *argv[])
           // invece di fermarsi propone una seconda istanza (per un'altra radio) con un nome proprio,
           // come avviarlo con -r <radio>.
           QDir const temp {QStandardPaths::writableLocation (QStandardPaths::TempLocation)};
-          QLockFile probe {temp.absoluteFilePath (a.applicationName () + ".lock")};
+          auto const probe_path = temp.absoluteFilePath (a.applicationName () + ".lock");
+          QLockFile probe {probe_path};
           probe.setStaleLockTime (0);
           qint64 pid = 0;
           QString host, app;
-          if (!probe.tryLock (0) && probe.error () == QLockFile::LockFailedError
-              && probe.getLockInfo (&pid, &host, &app) && pid > 0)
+          // voce 479: prima si guarda chi tiene il blocco (copia morta, in chiusura, appesa); la seconda istanza solo
+          // se NBMODES e' aperto davvero o se l'operatore la sceglie
+          auto busy = BusyLock::Retry;
+          for (int round = 0; round < 3 && busy == BusyLock::Retry; ++round)
+            {
+              if (probe.tryLock (0))
+                {
+                  probe.unlock ();   // libero: lo prende il blocco vero, piu' avanti, senza domande
+                  break;
+                }
+              if (probe.error () != QLockFile::LockFailedError || !probe.getLockInfo (&pid, &host, &app) || pid <= 0)
+                break;   // come prima: ci pensa il blocco vero, con la sua domanda
+              busy = resolve_busy_lock (probe, probe_path, true, nbm_lock_notes);
+              if (busy == BusyLock::Quit) return 0;
+            }
+          if (busy == BusyLock::Ask || busy == BusyLock::SecondInstance)
             {
               bool ok = false;
               auto const name = QInputDialog::getText (nullptr, NBM_APP_LABEL,
-                  a.translate ("main", NBM_APP_LABEL " is already open.\n\n"
+                  a.translate ("main", "%1 is already open.\n\n"
                                        "To use another radio at the same time, give this instance a name "
-                                       "(e.g. IC9700). Each instance keeps its own settings; next time you can "
-                                       "start it directly with  -r <name>."),
+                                       "(e.g. IC9700). It starts with a copy of your settings, without the radio: "
+                                       "choose its radio in Settings › Radio. Next time you can start it directly "
+                                       "with  -r <name>.").arg (NBM_APP_LABEL),
                   QLineEdit::Normal, "IC9700", &ok).trimmed ();
               if (!ok || name.isEmpty () || name.contains (QRegularExpression {R"([\\/,])"}))
                 return 0;
+              // voce 479: la seconda istanza nuova parte dalle impostazioni della principale (senza la radio), non da un
+              // .ini vuoto che sembra un primo avvio
+              QDir const cfg {QStandardPaths::writableLocation (QStandardPaths::ConfigLocation)};
+              auto const base_ini = cfg.absoluteFilePath (a.applicationName () + ".ini");
               a.setApplicationName (a.applicationName () + " - " + name);
+              // la cartella di configurazione dipende dal nome dell'applicazione (MultiSettings: ConfigLocation/<nome>.ini)
+              auto const new_ini = QDir {QStandardPaths::writableLocation (QStandardPaths::ConfigLocation)}
+                .absoluteFilePath (a.applicationName () + ".ini");
+              if (nbm::instance::prepareSecondInstanceIni (base_ini, new_ini))
+                nbm_lock_notes << QStringLiteral ("Avvio: seconda istanza «%1» nuova, impostazioni copiate dalla principale "
+                                                  "senza radio (CAT None, PTT VOX)").arg (name);
             }
-          else
-            probe.unlock ();
         }
 
 #ifdef WSJT_ENABLE_LIVE_AUDIO_TEST
@@ -1007,6 +1289,8 @@ int main(int argc, char *argv[])
       // NBMODES-IC8TEM: marca di provenienza della build (commit, ramo, data, CI, ufficiale/modificata)
       LOG_INFO ("BUILD commit " NBM_BUILD_COMMIT " ramo " NBM_BUILD_BRANCH " del " NBM_BUILD_DATE
                 << " (" NBM_BUILD_KIND ")" << (NBM_BUILD_CI_RUN[0] ? " CI #" NBM_BUILD_CI_RUN " " NBM_BUILD_CI_URL : ""));
+      for (auto const& note : nbm_lock_notes) LOG_INFO (note.toStdString ());   // voce 479
+      nbm_lock_notes.clear ();
       process_bootstrap.finish ();
       PerformanceTrace::milestone ("logging.ready");
       PerformanceTrace::Phase process_prepare {"process.prepare"};
@@ -1111,10 +1395,21 @@ int main(int argc, char *argv[])
       auto const instance_lock_path = temp_dir.absoluteFilePath (a.applicationName () + ".lock");
       QLockFile instance_lock {instance_lock_path};
       instance_lock.setStaleLockTime (0);
+      int nbm_lock_rounds = 0;
       while (!instance_lock.tryLock ())
         {
           if (QLockFile::LockFailedError == instance_lock.error ())
             {
+              // IC8TEM-Claude (17/12, voce 479, IK0LYL): anche qui (istanze con -r, o dopo la scelta della seconda
+              // istanza) prima si guarda chi tiene il blocco: orfano -> tolto; copia appesa -> «chiudi la copia bloccata»
+              if (nbm_lock_rounds++ < 3)
+                {
+                  auto const busy = resolve_busy_lock (instance_lock, instance_lock_path, false, nbm_lock_notes);
+                  for (auto const& note : nbm_lock_notes) LOG_INFO (note.toStdString ());
+                  nbm_lock_notes.clear ();
+                  if (busy == BusyLock::Retry) continue;
+                  if (busy == BusyLock::Quit) return 0;   // annullato dall'operatore (o copia non chiudibile, gia' detto)
+                }
               switch (query_lock_file_recovery (instance_lock, instance_lock_path))
                 {
                 case LockFileAction::RemoveLockFile:
@@ -1149,6 +1444,13 @@ int main(int argc, char *argv[])
             }
         }
 
+      // IC8TEM-Claude (17/12, voce 479, IK0LYL): se alla chiusura il thread della radio resta fermo nel driver,
+      // Configuration esce di forza; prima toglie questo blocco (il processo puo' restare vivo finche' il driver tiene
+      // la porta, e Gestione attivita' non lo chiude). La guardia stacca l'aggancio prima che il blocco sparisca
+      nbm::instance::beforeForcedExit () = [&instance_lock] {instance_lock.unlock ();};
+      struct NbmForcedExitGuard {~NbmForcedExitGuard () {nbm::instance::beforeForcedExit () = nullptr;}} nbm_forced_exit_guard;
+      Q_UNUSED (nbm_forced_exit_guard);
+
       // IC8TEM-Claude (10/12, voce 122): valori importati da JTDX messi da parte con il programma aperto;
       // si applicano qui, con il blocco d'istanza preso e prima che Configuration e MainWindow li leggano
       {
@@ -1162,6 +1464,7 @@ int main(int argc, char *argv[])
       DecoderIpc::Session decoderSession;
 
       // load UI translations
+      nbm_early_l10n.reset ();   // voce 479: quella provvisoria delle finestre sul blocco
       auto language = parser.value (lang_option);
       if (!parser.isSet (lang_option))
         {

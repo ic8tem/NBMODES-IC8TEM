@@ -242,6 +242,12 @@
 #include <vector>
 #include <utility>
 #include <iostream>
+#include <cstdio>
+#include <cstdlib>
+#ifdef Q_OS_WIN
+#include <qt_windows.h>   // voce 479: TerminateProcess nell'uscita forzata
+#endif
+#include <boost/log/core.hpp>   // voce 479: flush del registro prima dell'uscita immediata
 
 #include "pimpl_impl.hpp"
 #include "Logger.hpp"
@@ -261,8 +267,10 @@
 #include "item_delegates/MessageItemDelegate.hpp"
 #include "Transceiver/TransceiverFactory.hpp"
 #include "Transceiver/NbmRigPower.hpp"   // voce 413
+#include "Transceiver/NbmCatWatch.hpp"   // IC8TEM-Claude (17/12, voce 479)
 #include "Transceiver/CatAutoDetect.hpp"
 #include "Transceiver/NbmRigCatalog.hpp"   // IC8TEM-Claude (11/12, voce 41)
+#include "widgets/NbmInstanceLock.hpp"   // IC8TEM-Claude (17/12, voce 479): uscita forzata
 #include "Transceiver/Transceiver.hpp"
 #include "models/Bands.hpp"
 #include "models/IARURegions.hpp"
@@ -906,6 +914,8 @@ private:
   QPushButton * cat_auto_detect_button_ {nullptr};
   bool cat_auto_detect_running_ {false};
   bool cat_auto_detect_on_show_ {false};
+  bool open_rig_failure_reported_ {false};   // voce 479: open_rig ha gia' passato il guasto (riquadro rosso)
+  bool have_rig_box_open_ {false};           // voce 479: finestra «Failed to open connection to rig» gia' aperta
   //bool set_mode ();
   void close_rig (bool failed = false);
   TransceiverFactory::ParameterPack gather_rig_data ();
@@ -1105,6 +1115,11 @@ private:
   Configuration * const self_;  // back pointer to public interface
 
   QThread * transceiver_thread_;
+  // IC8TEM-Claude (17/12, voce 479, IK0LYL): «ping» vuoto al thread della radio ogni 5 s (cat_watch_tick)
+  QObject * cat_ping_marker_ {nullptr};
+  nbm::cat::ThreadWatch cat_watch_;
+  QElapsedTimer cat_watch_clock_;
+  void cat_watch_tick ();
   TransceiverFactory transceiver_factory_;
   QList<QMetaObject::Connection> rig_connections_;
 
@@ -4758,6 +4773,18 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
 
   transceiver_thread_ = new QThread {this};
   transceiver_thread_->start ();
+  {
+    // IC8TEM-Claude (17/12, voce 479, tester IK0LYL): se il thread della radio resta fermo in una chiamata alla porta
+    // nessun errore arriva mai e i cambi di banda restano in coda per sempre. Un oggetto vuoto vive nel thread della
+    // radio e ogni 5 s gli si manda un ping: se non torna entro 45 s si avvisa (cat_thread_stuck_changed)
+    cat_ping_marker_ = new QObject;
+    cat_ping_marker_->moveToThread (transceiver_thread_);
+    connect (transceiver_thread_, &QThread::finished, cat_ping_marker_, &QObject::deleteLater);
+    cat_watch_clock_.start ();
+    auto * cat_watch_timer = new QTimer {this};
+    connect (cat_watch_timer, &QTimer::timeout, this, [this] {cat_watch_tick ();});
+    cat_watch_timer->start (5000);
+  }
 
   ui_->eqsluser_edit->setText (eqsl_username_);
   ui_->eqslpasswd_edit->setText (eqsl_passwd_);
@@ -4770,7 +4797,30 @@ Configuration::impl::~impl ()
   {
     PerformanceTrace::Phase transceiver_thread {"transceiver_thread.shutdown"};
     transceiver_thread_->quit ();
-    transceiver_thread_->wait ();
+    // IC8TEM-Claude (17/12, voce 479, tester IK0LYL, IC8TEM: «l'ho terminato con la X praticamente sperando che si
+    // riprendesse al riavvio mi è uscita quella dice vuoi una seconda istanza»): qui si aspettava il thread della radio
+    // SENZA limite, e solo dopo si salvavano le impostazioni. Con Hamlib fermo in una chiamata sulla porta (CAT in
+    // riconnessione da ore) la finestra spariva ma il processo restava vivo per sempre, con il blocco dell'istanza:
+    // il riavvio lo vedeva «gia' aperto». Ora al massimo 10 s; poi si salva tutto, si scrive il perche' nel registro e
+    // si esce subito (il thread fermo in Hamlib non si puo' distruggere: QThread chiuderebbe il programma con un errore).
+    if (!transceiver_thread_->wait (10000))
+      {
+        LOG_ERROR ("Chiusura: il thread della radio non si e' fermato entro 10 s (CAT bloccato in Hamlib o nel driver"
+                   " della porta): impostazioni salvate, uscita immediata senza aspettarlo");
+        settings_->setValue ("NBM/TciAudio12kSent", nbm::tciopt::sent12k.load ());
+        write_settings ();
+        settings_->sync ();
+        boost::log::core::get ()->flush ();
+        std::fflush (nullptr);
+        if (auto const& release = nbm::instance::beforeForcedExit ()) release ();   // blocco dell'istanza (main.cpp)
+        // revisione: niente ExitProcess (std::_Exit): con il thread fermo che tiene un lock del loader o dell'heap il
+        // distacco delle DLL potrebbe bloccarsi anche lui. Si salta pure MultiSettings::exit (cambio di configurazione
+        // chiesto proprio ora): le impostazioni sono gia' salvate qui sopra.
+#ifdef Q_OS_WIN
+        TerminateProcess (GetCurrentProcess (), 0);
+#endif
+        std::_Exit (0);
+      }
   }
   // audio TCI a 12 kHz: dopo la chiusura della radio (do_stop riporta l'SDR a 48000) si salva lo stato vero
   settings_->setValue ("NBM/TciAudio12kSent", nbm::tciopt::sent12k.load ());
@@ -9564,10 +9614,22 @@ bool Configuration::impl::have_rig ()
 {
   if (manual_off_) return false;   // voce 413: radio spenta a mano, il CAT resta chiuso
   if (cat_auto_detect_running_) return false;   // la ricerca automatica del CAT sta usando la porta
+  open_rig_failure_reported_ = false;
   if (!open_rig ())
     {
-      MessageBox::critical_message (this, tr ("Rig control error")
-                                    , tr ("Failed to open connection to rig"));
+      // IC8TEM-Claude (17/12, voce 479, tester IK0LYL, IC8TEM: «vivo che non rispondeva»): se la radio non si crea
+      // (eccezione nella costruzione: impostazione rifiutata, porta sbagliata) il guasto e' gia' passato alla finestra
+      // principale, che mostra il riquadro rosso e riprova da sola ogni 5/30 s. Qui c'era in piu' una finestra modale
+      // «Failed to open connection to rig» a ogni tentativo: con la riconnessione automatica si accumulavano e
+      // bloccavano tutta la finestra (anche dietro la principale). Resta solo per i rifiuti non gia' segnalati.
+      if (open_rig_failure_reported_)
+        LOG_WARN ("CAT: apertura della radio non riuscita (gia' segnalata nel riquadro rosso), niente finestra modale");
+      else if (!have_rig_box_open_)   // mai una dentro l'altra (il controllo della riconnessione gira ogni 500 ms)
+        {
+          QScopedValueRollback<bool> open {have_rig_box_open_, true};
+          MessageBox::critical_message (this, tr ("Rig control error")
+                                        , tr ("Failed to open connection to rig"));
+        }
     }
   return rig_active_;
 }
@@ -9817,6 +9879,7 @@ bool Configuration::impl::open_rig (bool force)
         }
       catch (std::exception const& e)
         {
+          open_rig_failure_reported_ = true;   // voce 479: il guasto lo mostra handle_transceiver_failure
           handle_transceiver_failure (e.what ());
         }
 
@@ -10334,6 +10397,41 @@ void Configuration::impl::handle_transceiver_update (TransceiverState const& sta
           dispatch_frequencies ();
         }
     }
+}
+
+void Configuration::impl::cat_watch_tick ()
+{
+  if (cat_auto_detect_running_) return;   // la ricerca delle impostazioni CAT tiene il thread occupato apposta
+  qint64 const now = cat_watch_clock_.elapsed ();
+  switch (cat_watch_.tick (now, rig_active_))
+    {
+    case nbm::cat::ThreadWatch::Tick::SendPing:
+      // il ritorno passa dalla coda della finestra: se impl sparisce prima, Qt toglie l'evento con lui
+      QMetaObject::invokeMethod (cat_ping_marker_, [this] {
+          QMetaObject::invokeMethod (this, [this] {
+              qint64 const back = cat_watch_clock_.elapsed ();
+              if (cat_watch_.pong (back))
+                {
+                  LOG_WARN ("CAT: il thread della radio risponde di nuovo (era fermo da " << cat_watch_.lastDelayMs () / 1000 << " s)");
+                  Q_EMIT self_->cat_thread_stuck_changed (false, cat_watch_.lastDelayMs ());
+                }
+            }, Qt::QueuedConnection);
+        }, Qt::QueuedConnection);
+      break;
+    case nbm::cat::ThreadWatch::Tick::Stuck:
+      LOG_ERROR ("CAT: il thread della radio non risponde da " << cat_watch_.waitingMs (now) / 1000
+                 << " s (chiamata ferma in Hamlib o nel driver della porta " << rig_params_.serial_port.toStdString ()
+                 << "): i comandi, cambi di banda compresi, restano in coda finche' non si sblocca");
+      Q_EMIT self_->cat_thread_stuck_changed (true, cat_watch_.waitingMs (now));
+      break;
+    case nbm::cat::ThreadWatch::Tick::Nothing:
+      break;
+    }
+}
+
+bool Configuration::cat_thread_stuck () const
+{
+  return m_->cat_watch_.stuck ();
 }
 
 void Configuration::impl::handle_transceiver_failure (QString const& reason)
