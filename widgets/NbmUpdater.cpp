@@ -34,6 +34,7 @@
 #include <QSaveFile>
 #include <QSettings>
 #include <QStandardPaths>
+#include <QStorageInfo>
 #include <QThreadPool>
 #include <QThread>
 #include <QTimer>
@@ -114,6 +115,87 @@ namespace
         ++*files;
         *bytes += it.fileInfo ().size ();
       }
+  }
+
+  // IC8TEM-Claude (17/12, voce 454 seguito, copia di riserva): spazio che serve sul disco dell'installazione. La copia
+  // di riserva tiene i file che si sostituiscono (dimensione vecchia); robocopy scrive sopra, quindi serve in piu' solo
+  // la crescita (file nuovi o piu' grandi); 64 MB di margine per Windows e per il registro.
+  qint64 spaceNeeded (QString const& staged, QString const& inst, qint64 * backup = nullptr)
+  {
+    qint64 keep = 0, grow = 0;
+    QDir const src {staged}, dst {inst};
+    QDirIterator it {staged, QDir::Files | QDir::Hidden | QDir::System, QDirIterator::Subdirectories};
+    while (it.hasNext ())
+      {
+        it.next ();
+        QFileInfo const old {dst.filePath (src.relativeFilePath (it.filePath ()))};
+        qint64 const was = old.isFile () ? old.size () : 0;
+        keep += was;
+        grow += qMax<qint64> (0, it.fileInfo ().size () - was);
+      }
+    if (backup) *backup = keep;
+    return keep + grow + 64 * 1024 * 1024;
+  }
+
+  // lo script che aspetta la chiusura, fa la copia di riserva, copia la nuova versione e riavvia. Percorsi e argomenti
+  // stanno nelle variabili d'ambiente NBM_UPD_* (vedi applyAndRestart). Una funzione a parte per provarlo da solo.
+  QString applyScript (QString const& pid)
+  {
+    QString script;
+    script += "@echo off\r\n";
+    script += "set S=%SystemRoot%\\System32\r\n";
+    script += "set n=0\r\n";
+    script += QString {"echo %date% %time% NBMODES %NBM_UPD_FROM% verso %NBM_UPD_TO%: attendo la chiusura (PID %1)> \"%NBM_UPD_LOG%\"\r\n"}.arg (pid);
+    script += ":wait\r\n";
+    script += QString {"\"%S%\\tasklist.exe\" /FI \"PID eq %1\" 2>nul | \"%S%\\find.exe\" \" %1 \" >nul\r\n"}.arg (pid);
+    script += "if errorlevel 1 goto copy\r\n";
+    script += "set /a n+=1\r\n";
+    // IC8TEM-Claude (17/12, voce 454 seguito, verifica 451 R5-8): prima, dopo 120 giri (2-4 minuti) si copiava anche col
+    // processo vecchio ancora vivo (chiusura bloccata da CAT o Hamlib): robocopy saltava exe e DLL bloccati e sostituiva
+    // il resto (installazione mista), poi partiva una seconda istanza sulla stessa radio. Ora si rinuncia: niente copia,
+    // niente avvio, una riga nel registro; al prossimo avvio NBMODES lo dice e riprova (al massimo due volte).
+    script += "if %n% GEQ 120 goto giveup\r\n";
+    script += "\"%S%\\ping.exe\" -n 2 127.0.0.1 >nul\r\n";
+    script += "goto wait\r\n";
+    script += ":copy\r\n";
+    script += "\"%S%\\ping.exe\" -n 3 127.0.0.1 >nul\r\n";
+    // IC8TEM-Claude (17/12, voce 454 seguito, sessione generale): copia di riserva dei soli file che si sostituiscono in
+    // <installazione>\.nbm-old. Primo robocopy: l'albero della nuova versione con file vuoti (/CREATE); secondo: da
+    // installazione a riserva solo i file che ci sono gia' (/XL salta quelli che la riserva non ha). Se la copia vera
+    // si ferma a meta' (antivirus, disco) si rimettono i vecchi (/MIN:1 salta i segnaposto vuoti dei file nuovi).
+    // Senza /IS i file rimasti uguali (quelli che la copia non e' riuscita a scrivere, magari ancora bloccati) si saltano.
+    script += "if exist \"%NBM_UPD_BAK%\" rmdir /s /q \"%NBM_UPD_BAK%\"\r\n";
+    script += "\"%S%\\robocopy.exe\" \"%NBM_UPD_SRC%\" \"%NBM_UPD_BAK%\" /E /CREATE /XJ /R:2 /W:1 /NP /NJH /NJS /NFL /NDL >> \"%NBM_UPD_LOG%\"\r\n";
+    script += "if errorlevel 8 goto nobackup\r\n";
+    script += "\"%S%\\robocopy.exe\" \"%NBM_UPD_DST%\" \"%NBM_UPD_BAK%\" /E /XL /IS /IT /XJ /XD \"%NBM_UPD_BAK%\" /R:15 /W:1 /NP /NJH /NJS /NFL /NDL >> \"%NBM_UPD_LOG%\"\r\n";
+    script += "if errorlevel 8 goto nobackup\r\n";
+    script += "echo %date% %time% copia di riserva fatta>> \"%NBM_UPD_LOG%\"\r\n";
+    script += "\"%S%\\robocopy.exe\" \"%NBM_UPD_SRC%\" \"%NBM_UPD_DST%\" /E /XJ /R:15 /W:1 /NP /NJH /NJS >> \"%NBM_UPD_LOG%\"\r\n";
+    script += "set rc=%errorlevel%\r\n";
+    script += "echo robocopy %rc%>> \"%NBM_UPD_LOG%\"\r\n";
+    script += "if %rc% GEQ 8 goto restore\r\n";
+    script += "rmdir /s /q \"%NBM_UPD_BAK%\"\r\n";
+    script += "start \"\" \"%NBM_UPD_EXE%\"%NBM_UPD_ARGS%\r\n";
+    script += "goto :eof\r\n";
+    script += ":restore\r\n";
+    script += "\"%S%\\robocopy.exe\" \"%NBM_UPD_BAK%\" \"%NBM_UPD_DST%\" /E /MIN:1 /XJ /R:15 /W:1 /NP /NJH /NJS /NFL /NDL >> \"%NBM_UPD_LOG%\"\r\n";
+    script += "if errorlevel 8 goto restorefailed\r\n";
+    script += "echo %date% %time% copia non riuscita: rimessa la versione di prima dalla copia di riserva>> \"%NBM_UPD_LOG%\"\r\n";
+    script += "rmdir /s /q \"%NBM_UPD_BAK%\"\r\n";
+    script += "start \"\" \"%NBM_UPD_EXE%\"%NBM_UPD_ARGS%\r\n";
+    script += "goto :eof\r\n";
+    script += ":restorefailed\r\n";
+    script += "echo %date% %time% copia non riuscita e versione di prima NON rimessa del tutto: i file vecchi restano in %NBM_UPD_BAK%>> \"%NBM_UPD_LOG%\"\r\n";
+    script += "start \"\" \"%NBM_UPD_EXE%\"%NBM_UPD_ARGS%\r\n";
+    script += "goto :eof\r\n";
+    script += ":nobackup\r\n";
+    script += "echo %date% %time% copia di riserva non riuscita: aggiornamento non fatto, niente copiato>> \"%NBM_UPD_LOG%\"\r\n";
+    script += "if exist \"%NBM_UPD_BAK%\" rmdir /s /q \"%NBM_UPD_BAK%\"\r\n";
+    script += "start \"\" \"%NBM_UPD_EXE%\"%NBM_UPD_ARGS%\r\n";
+    script += "goto :eof\r\n";
+    script += ":giveup\r\n";
+    script += QString {"echo %date% %time% NBMODES (PID %1) ancora aperto dopo 4 minuti: aggiornamento non fatto, niente copiato>> \"%NBM_UPD_LOG%\"\r\n"}.arg (pid);
+    return script;
   }
 
   // IC8TEM-Claude (17/12, voce 454 seguito, revisione avversaria): un thread solo, a priorita' minima, tutto per
@@ -586,7 +668,7 @@ namespace nbm
     // revisione avversaria: solo https (http solo verso questo PC, per la prova); niente file:, data: e simili
     if (u.scheme () != "https" && !(u.scheme () == "http" && QHostAddress {u.host ()}.isLoopback ()))
       {
-        downloadFailed (QCoreApplication::translate ("MainWindow", "address not allowed"));
+        downloadFailed (QCoreApplication::translate ("MainWindow", "address not allowed"), dl_->written > 0);   // .part non toccato
         return;
       }
     QNetworkRequest rq {u};
@@ -628,6 +710,8 @@ namespace nbm
     if (dl_->base > 0 && status == 206)
       {
         auto const range = reply->rawHeader ("Content-Range");   // "bytes 1234-5678/9999"
+        // terza revisione: qui il .part si cancella apposta (keepPart resta falso): un server che risponde sempre con un
+        // altro intervallo farebbe riprovare all'infinito la stessa ripresa; da zero invece si guarisce
         if (!range.startsWith ("bytes " + QByteArray::number (dl_->base) + '-'))
           return QCoreApplication::translate ("MainWindow", "incomplete download");
         dl_->resumed = true;
@@ -702,7 +786,7 @@ namespace nbm
       {
         if (dl_->hops >= 5)
           {
-            downloadFailed (QCoreApplication::translate ("MainWindow", "too many redirects"));
+            downloadFailed (QCoreApplication::translate ("MainWindow", "too many redirects"), dl_->written > 0);
             return;
           }
         auto const next = reply->url ().resolved (QUrl {QString::fromUtf8 (reply->rawHeader ("Location"))});
@@ -790,7 +874,11 @@ namespace nbm
               {
                 dl_->failWhy = QCoreApplication::translate ("MainWindow", "no data for 60 s");
                 dl_->keepPart = dl_->written > 0;
-                dl_->reply->abort ();
+                // terza revisione: come in onDownloadData, niente abort () se Qt ha gia' registrato un errore (finished e'
+                // gia' in coda e legge failWhy). Regola fissa: dopo abort () non si tocca dl_ (finished arriva dentro abort
+                // e downloadFailed lo azzera).
+                auto * r = dl_->reply.data ();
+                if (r->isRunning () && r->error () == QNetworkReply::NoError) r->abort ();
               }
           }
       }
@@ -1144,6 +1232,22 @@ namespace nbm
         setStatus (QCoreApplication::translate ("MainWindow", "Version %1 ready: waiting until the other NBMODES windows are closed").arg (stagedVersion_));
         return false;
       }
+    // IC8TEM-Claude (17/12, voce 454 seguito, sessione generale): sui PC vecchi il disco e' piccolo. Senza spazio per la
+    // copia di riserva e per la crescita dei file non si aggiorna (una copia a meta' lascerebbe NBMODES rotto).
+    {
+      qint64 backup = 0;
+      qint64 const need = spaceNeeded (stagedDir_, inst, &backup);
+      QStorageInfo const disk {inst};
+      if (disk.isValid () && disk.bytesAvailable () >= 0 && disk.bytesAvailable () < need)
+        {
+          LOG_WARN ("AGGIORNAMENTO: spazio insufficiente su " << QDir::toNativeSeparators (disk.rootPath ()).toStdString () << ": "
+                    << disk.bytesAvailable () / (1024 * 1024) << " MB liberi, ne servono " << need / (1024 * 1024)
+                    << " (copia di riserva " << backup / (1024 * 1024) << " MB): non aggiorno");
+          setStatus (QCoreApplication::translate ("MainWindow", "Not enough disk space on %1 to update safely: %2 MB free, %3 MB needed")
+                     .arg (QDir::toNativeSeparators (disk.rootPath ())).arg (disk.bytesAvailable () / (1024 * 1024)).arg (need / (1024 * 1024)));
+          return false;
+        }
+    }
     auto const pid = QString::number (QCoreApplication::applicationPid ());
     auto const nat =[] (QString const& p) {return QDir::toNativeSeparators (p);};
     // IC8TEM-Claude (16/12, voce 454, revisione avversaria): percorsi, versioni e argomenti non stanno piu' scritti nello
@@ -1161,30 +1265,8 @@ namespace nbm
     env.insert ("NBM_UPD_DST", nat (inst));
     env.insert ("NBM_UPD_EXE", nat (QDir {inst}.filePath ("bin/nbmodes.exe")));
     env.insert ("NBM_UPD_ARGS", args);
-    QString script;
-    script += "@echo off\r\n";
-    script += "set S=%SystemRoot%\\System32\r\n";
-    script += "set n=0\r\n";
-    script += QString {"echo %date% %time% NBMODES %NBM_UPD_FROM% verso %NBM_UPD_TO%: attendo la chiusura (PID %1)> \"%NBM_UPD_LOG%\"\r\n"}.arg (pid);
-    script += ":wait\r\n";
-    script += QString {"\"%S%\\tasklist.exe\" /FI \"PID eq %1\" 2>nul | \"%S%\\find.exe\" \" %1 \" >nul\r\n"}.arg (pid);
-    script += "if errorlevel 1 goto copy\r\n";
-    script += "set /a n+=1\r\n";
-    // IC8TEM-Claude (17/12, voce 454 seguito, verifica 451 R5-8): prima, dopo 120 giri (2-4 minuti) si copiava anche col
-    // processo vecchio ancora vivo (chiusura bloccata da CAT o Hamlib): robocopy saltava exe e DLL bloccati e sostituiva
-    // il resto (installazione mista), poi partiva una seconda istanza sulla stessa radio. Ora si rinuncia: niente copia,
-    // niente avvio, una riga nel registro; al prossimo avvio NBMODES lo dice e riprova (al massimo due volte).
-    script += "if %n% GEQ 120 goto giveup\r\n";
-    script += "\"%S%\\ping.exe\" -n 2 127.0.0.1 >nul\r\n";
-    script += "goto wait\r\n";
-    script += ":copy\r\n";
-    script += "\"%S%\\ping.exe\" -n 3 127.0.0.1 >nul\r\n";
-    script += "\"%S%\\robocopy.exe\" \"%NBM_UPD_SRC%\" \"%NBM_UPD_DST%\" /E /XJ /R:15 /W:1 /NP /NJH /NJS >> \"%NBM_UPD_LOG%\"\r\n";
-    script += "echo robocopy %errorlevel%>> \"%NBM_UPD_LOG%\"\r\n";
-    script += "start \"\" \"%NBM_UPD_EXE%\"%NBM_UPD_ARGS%\r\n";
-    script += "goto :eof\r\n";
-    script += ":giveup\r\n";
-    script += QString {"echo %date% %time% NBMODES (PID %1) ancora aperto dopo 4 minuti: aggiornamento non fatto, niente copiato>> \"%NBM_UPD_LOG%\"\r\n"}.arg (pid);
+    env.insert ("NBM_UPD_BAK", nat (QDir {inst}.filePath (".nbm-old")));
+    QString const script = applyScript (pid);
     QString const path = QDir {stagingRoot ()}.filePath ("apply.cmd");
     QSaveFile f {path};
     if (!f.open (QIODevice::WriteOnly) || f.write (script.toLatin1 ()) < 0 || !f.commit ())

@@ -3752,6 +3752,10 @@ to one source only.
 - Then NBMODES asks **"Install now?"**. The question never appears while transmitting.
   - **Install now**: the update starts as soon as the station is idle (no TX, **Enable Tx** and Tune off, no dialog
     window open) for at least **2 minutes** in a row. Then NBMODES restarts with the same radio and the same parameters.
+    Before copying, the files being replaced are set aside in the `.nbm-old` folder inside the installation: if the
+    copy stops halfway (for example an antivirus locks a file), the previous version is put back and NBMODES starts as
+    before. If the disk does not have enough space, the update does not start and the status bar says how many MB are
+    needed.
   - **Later**: NBMODES asks again at the next start, without downloading it again.
 
 ### The options

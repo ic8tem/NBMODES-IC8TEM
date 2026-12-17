@@ -15393,6 +15393,11 @@ Più tardi: te lo richiedo al prossimo avvio.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>Not enough disk space on %1 to update safely: %2 MB free, %3 MB needed</source>
+        <translation>Spazio insufficiente su %1 per aggiornare in sicurezza: %2 MB liberi, ne servono %3</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
         <source>cannot read %1</source>
         <translation>impossibile leggere %1</translation>
     </message>
