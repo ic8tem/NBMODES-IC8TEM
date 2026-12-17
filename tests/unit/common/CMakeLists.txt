@@ -658,6 +658,7 @@ set_tests_properties (test_nbm_bypass PROPERTIES
 add_executable (test_nbm_listen test_nbm_listen.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmListenBlock.cpp)
 set_target_properties (test_nbm_listen PROPERTIES AUTOMOC ON)
 target_include_directories (test_nbm_listen PRIVATE ${CMAKE_SOURCE_DIR})
+target_compile_definitions (test_nbm_listen PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")   # voce 460: righe AP confermate
 target_link_libraries (test_nbm_listen Qt5::Widgets Qt5::Test)
 add_test (NAME test_nbm_listen COMMAND test_nbm_listen)
 set_tests_properties (test_nbm_listen PROPERTIES

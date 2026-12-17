@@ -98,8 +98,10 @@ void MainWindow::nbmApShowReleased (nbm::ApEntry const& e, QString const& mark)
     }
   // IC8TEM-Claude (5/12, filtro a priori, revisione): ora e' mostrata: la fase tardiva non la ripresenta come nuova
   nbmLateNoteDecode (e.d.message);
+  // IC8TEM-Claude (17/12, voce 460, IC8TEM: «Filtrare davvero»): anche la riga AP confermata passa da «Solo CQ/73»,
+  // come le righe normali (prima il valore di serie false la mostrava sempre)
   ui->decodedTextBrowser->displayDecodedText (dt, m_config.my_callsign (), m_mode, m_config.DXCC (),
-                                              m_logBook, m_currentBandPeriod, m_config.ppfx ());
+                                              m_logBook, m_currentBandPeriod, m_config.ppfx (), nbmCqOnlyFilters ());
   if (nbmLateShowRight (dt))
     ui->decodedTextBrowser2->displayDecodedText (dt, m_config.my_callsign (), m_mode, m_config.DXCC (),
                                                  m_logBook, nominalRxBand (), m_config.ppfx ());

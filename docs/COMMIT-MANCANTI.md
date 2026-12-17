@@ -61,10 +61,11 @@ Dalla verifica 451 (IC8TEM: «fra 6 ore vorrei una nuova verifica su codice prin
     - R3-7: il timer da 500 ms gira anche a finestra ridotta a icona;
     - R3-3: `stat->sizeHint ()` è letto prima del controllo; solo pulizia.
   - ramo 441, all'unione (sessione 419, dettagli già mandati): R6-2 (jolly come regex), R6-3 (paesi ricalcolati a ogni nbmLoadFilter), R6-4, R6-5, R6-8 (manuale).
-- **Da decidere con IC8TEM:**
-  - R5-6: col lato HOT «Automatico», al cambio d'ora (06, 12, 18 al punto medio) file di stato e rotore non si aggiornano. Il rotore deve girare da solo a metà sked? Se sì: un controllo ogni minuto, solo con HOT acceso e modo MS.
-  - R3-9: nella vista SWL i pulsanti «Solo CQ/73» e Bypass sembrano accesi ma non filtrano. Due strade: grigi con un fumetto, oppure filtri validi anche in SWL.
-  - R3-2: il Fox resta acceso passando da FT8 a FT4, quindi la MA è bloccata. Si lascia così (lo stato è vero), oppure si azzera il Fox all'uscita da FT8 come si fa per l'Hound?
+- **Decisi da IC8TEM e FATTI il 17/12** (commit ee75d231f, 37abcb31b, uniti in rel1100 22e56a74c):
+  - R3-9, «Filtrare davvero»: nella vista SWL «Solo CQ/73» filtra come nelle altre viste (il Bypass filtrava già);
+  - R3-2, «Sì, spegni il Fox»: uscendo dall'FT8 si spengono Fox, Hound, SuperFox e SuperHound, coda del Fox svuotata, messaggio nella barra;
+  - R5-6, «No, solo a inizio sked»: il rotore resta com'è (voce 403);
+  - trovato nella revisione di R3-9, stessa scelta «Filtrare davvero»: le righe AP confermate dal filtro a priori (`mainwindow_apfilter.cpp`, `nbmApShowReleased`) passavano sempre, anche con «Solo CQ/73» acceso. Ora passano da «Solo CQ/73» come le righe normali. Prova `test_nbm_listen` (ap_released_line_follows_cq_only).
 - **Lasciati di proposito:**
   - R1-7: avviso rosso falso del KiwiSDR per qualche secondo all'avvio, solo con il centro salvato sopra 32 MHz. La correzione sicura (avvisare solo se resta fuori gamma dopo la prima sintonia) chiede un timer in più: NIT.
   - R5-13: la tabella dei Dati aerei si rilegge anche a finestra nascosta; pochi ms ogni 30 s.
