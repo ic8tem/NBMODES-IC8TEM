@@ -22,7 +22,7 @@ Regole: il nome di persona compare solo se è già pubblico nel README o nella f
 | IU2SLB | Davide | prove delle versioni di collaudo | — |
 | DK5EW | Erwin | richieste per MSHV, prove | — |
 | IW1DQS | Davide | righe dei pannelli, invio UDP al log (EasyLog), cambio profilo in compatta, evidenziazione di nominativi e locatori, chiamanti in rosso | 109, 300, 440-442 |
-| IU1TKT | Tamata | righe dei pannelli | 109 |
+| IU1TKT | Tamara | righe dei pannelli | 109 |
 | IZ0JNY | Ivan | guadagno di ricezione col TCI, ExpertSDR in TCI, rotori e amplificatore in una finestra, schede delle Impostazioni tagliate | 91, 428, 429 |
 | IU6PPX | Cristian | prove delle versioni di collaudo | — |
 | IT9FTP | Giuseppe | QO-100 con up-converter, split libero, log del satellite | 300, 432 |
@@ -40,7 +40,7 @@ Regole: il nome di persona compare solo se è già pubblico nel README o nella f
 | IZ7AUH | Francesco | il CQ continua dopo la risposta con Auto Seq acceso; token e aggiornamenti automatici | 431, 454 |
 | IT9RWB | Carmelo | profili interi (CAT, audio e COM) per più radio | 437 |
 | IU1MJS | Maurizio | senza CAT la frequenza si perdeva a ogni riavvio | 448 |
-| IV3DXW | — | proposta di combinare più ricevitori (ricordando i lavori di S52D), studio | 450 |
+| IV3DXW | Claudio | proposta di combinare più ricevitori (ricordando i lavori di S52D), studio | 450 |
 | IW1ACL | Paolo | tendina delle schede audio vuota su Linux Mint con tutti i dispositivi ALSA | 449 |
 | IZ1DNQ | Fabrizio | trasmissione nella sotto-banda CW (14,020 MHz) invece che sulla frequenza di ricezione, con HRD e «Fake It» | 455 |
 | IK0LYL | Gaetano | blocco dopo ore con l'FTDX-10 in riconnessione CAT e riavvio come seconda istanza; RAM alta con CALL3 grande | 479, 481 |

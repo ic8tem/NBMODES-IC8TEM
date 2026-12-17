@@ -166,16 +166,18 @@ CAboutDlg::CAboutDlg(QWidget *parent) :
     // IC8TEM-Claude (17/12, IC8TEM: «IK0LYL GAETANO, IU6PPX CRISTIAN, IW2DNI JOHAN», «iu2slb davide», «lui è pierluigi, ex iu0dhv»):
     // nomi aggiunti ai nominativi già presenti; Gaetano, IK0LYL nuovo (voci 479 e 481); poi «carmelo it9rwb, claudio iu8ryq,
     // gianni iu8mhg, ermanno ik3bno, mauro ik0chu, simona iu5hiu (anche per i programmi su linux), erwin dk5ew, davide iw1dqs,
-    // tamata iu1tkt, giuseppe it9ftp, luca ik5aeq, simone iz0btv, francesco iz7auh, angelo ik3jlt»: Gianni, IU8MHG nuovo
+    // tamata iu1tkt (poi «iu1tkt tamara»), giuseppe it9ftp, luca ik5aeq, simone iz0btv, francesco iz7auh, angelo ik3jlt»: Gianni, IU8MHG nuovo
     + "<b>" + QCoreApplication::translate ("CAboutDlg", "Thanks to the beta testers") + "</b>" + br
     + QCoreApplication::translate ("CAboutDlg", "Special thanks to:") + " "
     + "Pierluigi, IK0NHT (ex IU0DHV) &mdash; Giuseppe, IK7FPV &mdash; Johan, IW2DNI &mdash; Fabio, IZ7NLJ" + br
     + QCoreApplication::translate ("CAboutDlg", "Testers:") + " "
-    + "Davide, IU2SLB &middot; Erwin, DK5EW &middot; Davide, IW1DQS &middot; Tamata, IU1TKT &middot; Ivan, IZ0JNY &middot; Cristian, IU6PPX &middot; Giuseppe, IT9FTP &middot; "
+    + "Davide, IU2SLB &middot; Erwin, DK5EW &middot; Davide, IW1DQS &middot; Tamara, IU1TKT &middot; Ivan, IZ0JNY &middot; Cristian, IU6PPX &middot; Giuseppe, IT9FTP &middot; "
       "IZ8DSX &middot; Simona, IU5HIU &middot; IQ6TC &middot; IC8FAX &middot; Claudio, IU8RYQ &middot; IU1DOF &middot; Mauro, IK0CHU &middot; "
-      "Ermanno, IK3BNO &middot; Luca, IK5AEQ &middot; Simone, IZ0BTV &middot; Angelo, IK3JLT &middot; Francesco, IZ7AUH &middot; Carmelo, IT9RWB &middot; Maurizio, IU1MJS &middot; IV3DXW &middot; Paolo, IW1ACL &middot; Fabrizio, IZ1DNQ &middot; Gaetano, IK0LYL &middot; Gianni, IU8MHG" + br
+      "Ermanno, IK3BNO &middot; Luca, IK5AEQ &middot; Simone, IZ0BTV &middot; Angelo, IK3JLT &middot; Francesco, IZ7AUH &middot; Carmelo, IT9RWB &middot; Maurizio, IU1MJS &middot; Claudio, IV3DXW &middot; Paolo, IW1ACL &middot; Fabrizio, IZ1DNQ &middot; Gaetano, IK0LYL &middot; Gianni, IU8MHG" + br
     // IC8TEM-Claude (16/12, voce 443): PA1HD, idee del suo WSJT-X per il QO-100 (rifatte da capo, nessuna riga copiata)
     + QCoreApplication::translate ("CAboutDlg", "Ideas for QO-100 (RX frequency in the log, TX frequency in the Log QSO window):") + " PA1HD" + br
+    // IC8TEM-Claude (17/12, IC8TEM: «multi answer slot è una idea uguale a quella di hristo lz2hv, scrivilo nei ringraziamenti e sul manuale»)
+    + QCoreApplication::translate ("CAboutDlg", "Multi Answer with simultaneous slots: the same idea as") + " Hristo, LZ2HV (MSHV)" + br
     + QCoreApplication::translate ("CAboutDlg", "and to all the radio amateurs who try the test versions and send their logs.") + br + br
     + QCoreApplication::translate ("CAboutDlg", "NBMODES-IC8TEM and WSJT-X are distributed under the") + br
     + QCoreApplication::translate ("CAboutDlg", "GNU General Public License version 3 (GPL)") + br + br
