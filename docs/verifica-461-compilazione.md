@@ -68,13 +68,20 @@ nuovi sotto l'antivirus, sommato a 1048 test in parallelo. Consiglio per la suit
   - nessun `long` nel codice nuovo; frequenze e tempi sempre in `qint64` o `double`;
   - protocolli SpyServer e Kiwi letti byte per byte, senza struct;
   - nessuna funzione C++20 o di gcc recente.
-- **Difetti a 32 bit fuori dal codice nuovo**, in `Audio/NbmSdr*` (della sessione SDR, solo segnalati):
-  - `Audio/NbmSdrExtIo.cpp:66`: rifiuta le DLL ExtIO con macchina `0x14c` (32 bit) anche nella build a 32 bit, dove sono
-    le uniche caricabili, con il messaggio «NBMODES is 64-bit». Va messo sotto `#if defined (_WIN64)`, e a 32 bit va
-    rifiutato `0x8664`. Sicuro.
-  - `Audio/NbmSdrIcomD3xx.cpp:102-110`: i puntatori alle funzioni di FTD3XX sono cdecl, mentre la DLL è `WINAPI`
-    (`__stdcall`). A 64 bit non cambia nulla; a 32 bit sbilancia lo stack a ogni chiamata. Probabile.
-  - La callback di ExtIO (`NbmSdrExtIo.cpp:33/132`) è `__stdcall`: da confrontare con `LC_ExtIO_Types.h`.
+- **Difetti a 32 bit in `Audio/NbmSdr*`**, corretti su richiesta della generale (secondo commit della 461); a 64 bit
+  il comportamento non cambia:
+  - `Audio/NbmSdrExtIo.cpp`: rifiutava le DLL ExtIO con macchina `0x14c` (32 bit) anche nella build a 32 bit, dove sono
+    le uniche caricabili. Ora il controllo sta in `Audio/NbmPeMachine.hpp` e si rifiuta solo la DLL di architettura
+    diversa dall'eseguibile (messaggi per «DLL a 64 bit in NBMODES a 32 bit» e «altro processore», tradotti).
+    Test nuovo `test_nbm_pe_machine` (intestazioni finte, offset ai limiti, l'eseguibile del test stesso).
+  - `Audio/NbmSdrIcomD3xx.cpp`: i puntatori alle funzioni di FTD3XX erano cdecl. Verificato sulla `FTD3XX.dll` a 32 bit
+    (quella di N1MM): tutte le funzioni usate finiscono con `ret 4/8/0xc/0x18`, cioè sono `__stdcall`, come nel D2XX
+    (`ftd2xx.h`: `WINAPI`). Ora `__stdcall` su Windows (macro `NBM_D3XX_CALL`), niente altrove.
+  - La callback di ExtIO era `__stdcall`, ma la DLL la chiama **cdecl**: nella `ExtIO_SDRplay_RSP1A.dll` a 32 bit dopo
+    ogni `call` alla callback c'è `add esp,0x10`. A 32 bit i 16 byte si toglievano due volte (stack rotto a ogni blocco
+    I/Q). Ora è cdecl. Le funzioni esportate (InitHW `ret 0xc`, StartHW `ret 4`, SetCallback `ret 4`) restano
+    `__stdcall`, come già scritto.
+  - La build a 32 bit qui non si compila (nessuna toolchain i686): la verifica la fa il workflow `nbmodes-win32.yml`.
 
 ## 4. Patch e rami in fila su `widgets/mainwindow_nbmlayout.cpp`
 
@@ -116,6 +123,7 @@ Se qualcuno di questi lavori deve entrare, va trasformato in patch o commit e ri
 
 ## Da decidere
 
-1. `Audio/NbmSdrExtIo.cpp:66` (ExtIO inutilizzabile a 32 bit) e `NbmSdrIcomD3xx.cpp` (stdcall): alla sessione SDR.
+1. ~~`Audio/NbmSdrExtIo.cpp:66` e `NbmSdrIcomD3xx.cpp`~~: corretti dalla 461 (vedi § 3); la sessione SDR va avvisata
+   perché tocca i suoi file.
 2. Ordine di unione: ramo 456 **prima** di `v456-nbmlayout.patch`; quando si unisce la 441, fumetto di `nbmActHighlight`.
 3. Suite completa: `--repeat after-timeout:2`, oppure accettare i timeout del primo giro come antivirus.
