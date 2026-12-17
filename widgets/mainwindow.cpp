@@ -2624,6 +2624,17 @@ MainWindow::MainWindow(QDir const& temp_directory,
         // schermi piccoli (1366x768 e simili): fascia compatta
         if (auto * scr = screen ()) bars->setCompact (scr->availableGeometry ().height () < 800);
       }
+    else
+      {
+        // IC8TEM-Claude (17/12, voce 479b): il giro dei tentativi di riconnessione (CAT e scheda audio, voce 31) e'
+        // nel timer di nbmBuildMockupLayout, che in --test-mode senza NBM_TEST_GUI non si costruisce: le prove col rig
+        // finto non vedevano mai un tentativo (con rigctl di rete senza server, ne' dopo aver avviato rigctld).
+        // Senza la disposizione NBM lo stesso giro ogni 500 ms (nbmReconnectTick non usa i suoi riquadri senza
+        // controllare che ci siano). Fuori dal modo di prova la disposizione c'e' sempre: per gli operatori non cambia.
+        auto * t = new QTimer {this};
+        connect (t, &QTimer::timeout, this, [this] {nbmReconnectTick ();});
+        t->start (500);
+      }
     QTimer::singleShot (0, this, &MainWindow::nbmProfSetup);   // IC8TEM-Claude (12/12): sottoprofili per nominativo
     nbmBandScheduleSetup ();   // IC8TEM-Claude (4/12, JTDX-2): voci «Bande programmate FT8» (menù FT8/FT4)
     nbmRxHopSetup ();          // IC8TEM-Claude (10/12, voce 202): ascolto a rotazione delle bande, solo RX
