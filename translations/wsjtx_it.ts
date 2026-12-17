@@ -13991,6 +13991,16 @@ Doppio clic: di nuovo la larghezza automatica.</translation>
         <translation>RAM libera %1 MB: %2</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow.cpp"/>
+        <source>drawn by the CPU: with the GPU the memory kept growing (until the program is closed)</source>
+        <translation>disegnato dalla CPU: con la GPU la memoria continuava a crescere (fino alla chiusura del programma)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp"/>
+        <source>With the GPU the waterfall kept taking memory (%1 MB more): now drawn by the CPU</source>
+        <translation>Con la GPU il waterfall continuava a prendere memoria (%1 MB in più): ora lo disegna la CPU</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1656"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10788"/>
         <source>UTC · dB · DT · Freq · Message</source>
@@ -23494,6 +23504,11 @@ Cifra + mio suffisso = %SO   Cifra + suo suffisso = %SH</translation>
         <location filename="../widgets/NbmGpu.cpp" line="229"/>
         <source>drawn by the CPU: less than 6 GB of RAM</source>
         <translation>disegnato dalla CPU: meno di 6 GB di RAM</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmGpu.cpp"/>
+        <source>drawn by the CPU: with this graphics card the GPU waterfall kept taking more memory</source>
+        <translation>disegnato dalla CPU: con questa scheda grafica il waterfall sulla GPU continuava a prendere memoria</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="239"/>
