@@ -1,6 +1,6 @@
 ---
 title: "NBMODES-IC8TEM — User manual"
-subtitle: "Version 1.10.0 · December 2026"
+subtitle: "Version 1.11.0 · December 2026"
 lang: en
 toc-title: "Contents"
 ---
@@ -34,7 +34,7 @@ The table says what NBMODES takes from each program (code, or only the idea, rew
 | **WSJT-X 3.3.0-beta8** | all the modes and decoders (FT8, FT4, FST4, Q65, JT65, JT9, JT4, WSPR, MSK144, Echo), Fox/Hound and SuperFox, the usual files and folders (ALL.TXT, wsjtx.log), CAT with Hamlib |
 | **JTDX** | decode colours, filters, notifications, auto-sequence rules (ideas rewritten), the **JTDX view** (*View › Main window arrangement › JTDX view*: a layout like JTDX, written for NBMODES), some translations; the multithreaded FT8 decoder had already come from JTDX inside beta8 |
 | **MSHV** (LZ2HV) | the meteor scatter modes FSK441, JTMS, ISCAT, JT6M, MSKMS, the **meteor scatter display**, the **Multi Answer** (MSHV idea, rewritten), the **MS macros**, the **MSHV view** (a layout like MSHV, written for NBMODES) |
-| **Written for NBMODES** (IC8TEM) | the FT8/FT4 **late phase** (every period read again with other decoders), the **Multi Answer with simultaneous slots**, the **Hunt W&P+**, the **call lock** on a callsign (right click on Enable Tx), the **automatic Hound**, the **a-priori filter**, reception from an **SDR** and **wideband listening** on HF, **sub-profiles** per callsign, the **Back to CQ** button, the **compact view** for two NBMODES side by side, silent updates, a detailed log, an automatic acceptance test and a button to report problems |
+| **Written for NBMODES** (IC8TEM) | the FT8/FT4 **late phase** (every period read again with other decoders), the **Multi Answer with simultaneous slots**, the **Hunt W&P+**, the **call lock** on a callsign (right click on Enable Tx), the **automatic Hound**, the **a-priori filter**, reception from an **SDR** and **wideband listening** on HF, **sub-profiles** per callsign, the **Back to CQ** button, the **compact view** for two NBMODES side by side, automatic updates with confirmation, a detailed log, an automatic acceptance test and a button to report problems |
 
 You also get: KST chat, DX cluster, aircraft scatter, EME window, rotator, tropo and Es opening alerts, the Wednesday FT8 Activity, log upload to Club Log, QRZ, LoTW and Wavelog, and an OQRS extract for one station.
 
@@ -117,7 +117,8 @@ The manual exists in 21 languages. If your language has no manual, the English o
 
 In this manual commands are written as they appear in English: *Menu › Submenu › Item*. Example: **File › Log › Log…** means: open the File menu, then the Log submenu, then click the «Log…» item.
 
-- In the **compact** and **MSHV** views there is no menu bar: the same menus are in the **☰** button of the top strip (also with Ctrl+Shift+M), with, in addition, the «Operating» section at the top.
+- **Since 1.11.0 there is a single menu, ☰, in every view.** In the normal and JTDX views the bar at the top has only **☰ Menu** (the words File, View, Decode… are no longer there); in the compact and MSHV views it is the **☰** button of the top strip. **Ctrl+Shift+M** opens it in every view. Inside you find, at the top, **Automation** (Multi Answer, Hunt W&P+, Wait and Pounce, answer to CQs, DXpedition Fox/Hound, Locators and DXCC) and then, as before, **File**, **View**, **Decode**, **Accessories**, **Tools**, **Profiles** and **Help**. When the manual writes **File › Log › Log…** it means **☰ › File › Log › Log…**. The keyboard shortcuts (also Alt+letter) stay the same.
+- If you stop the mouse on a menu item a **tooltip** appears: it says what the item does, whether it makes you transmit and why it is grey. You turn them off with **☰ › View › Menu tooltips** (on by default).
 - The language is chosen in **Settings › General**, «Display» box, **Language (requires restart):** field, or at start-up with `--language <code>` (for example `nbmodes.exe --language it`), which takes precedence. There are 37 translation files (English has two, American and British); Arabic, Hebrew and Urdu are read from right to left. The standard buttons (OK, Cancel, Yes, No) are translated where Qt has the translation.
 - If you use another language the names change, but the position of the commands stays the same.
 - In the 15 languages added last (Arabic, Czech, Greek, Hebrew, Hindi, Indonesian, Icelandic, Korean, Lithuanian, Norwegian, Dutch, Romanian, Slovak, Thai, Urdu) the original WSJT-X texts are also translated since 1.10.0; some new NBMODES windows stay in English, and the manual is the English one.
@@ -126,6 +127,109 @@ In this manual commands are written as they appear in English: *Menu › Submenu
 ## How to read the «What is new» chapters
 
 The chapters that follow tell what changed version by version, from the newest to the oldest. For each new feature there is a short explanation and a reference to the chapter where the function is described in full. If you are using NBMODES for the first time you can skip them and go to **Installation and first start**. The numbers in brackets («item 350») are those of IC8TEM's work list: they are useful when you report a problem.
+
+# What is new in 1.11.0
+
+1.11.0 puts the interface in order (a single ☰ menu in every view, the same commands in every view, tooltips in the menus), brings from JTDX the highlighting and a much more complete import of the settings, makes the automatic updates and the cleaning of the saved files safe, and adds the rotator on the HOT spots, KiwiSDR and SpyServer, and text windows for the cluster and the aircraft. Wherever a new function is off, decodes, files and screen stay as in 1.10.0.
+
+## How to move to 1.11.0 (read this first)
+
+- **If you have 1.9.0 or 1.10.0 you must install 1.11.0 once by hand.** Those versions do not see the new update package (`.nbmpkg2`). Download the installer from the NBMODES-IC8TEM releases page on GitHub: **x64** (`NBMODES-IC8TEM-1.11.0-windows-x64-setup.exe`) for 64-bit Windows, **x86** (`…-windows-x86-setup.exe`) for 32-bit Windows, the same type you had. Install it over the old version: settings and log stay.
+- **After that, updates are automatic with confirmation**: NBMODES downloads and checks the new version by itself, then asks «Install now?» and installs only when the station is idle (see «Automatic updates» in the **Checking tools** chapter).
+- The new package name protects those who use the 32-bit version: before, they risked taking the 64-bit package and no longer starting.
+
+## A single ☰ menu and menu tooltips
+
+- **A single menu in every view** (item 400). In the normal and JTDX views the bar at the top has only **☰ Menu**; in the compact and MSHV views there is the usual ☰ button. **Ctrl+Shift+M** opens it in every view. At the top there is **Automation** (Multi Answer, Hunt W&P+, Wait and Pounce, answer to CQs, DXpedition Fox/Hound, Locators and DXCC); below, File, View, Decode, Accessories, Tools, Profiles and Help as before. The Automation items also stay in Accessories. In this manual «File › …» means «☰ › File › …».
+- **Menu tooltips** (item 412): if you stop the mouse on an item you see what it does, whether it makes you transmit and why it is grey. You turn them off with **☰ › View › Menu tooltips**.
+- In the windows with tabs the tab names are no longer cut (item 429).
+
+See «Language and command names» in the **What NBMODES is** chapter.
+
+## The views: the same commands everywhere
+
+- **A command is one and the same in every view** (items 420 and 445): Auto Seq, CQ only, F Tol, «Tx CQ», Hold Tx Freq (called Tx/Rx Split in the JTDX view) work the same way in every view, and the copies are grey when the real command is grey. If a view does not show a command that is on, it says so: «⚠ Active, not shown here: …».
+- **Compact view**: with Multi Answer off there is the **Commands** box with the commands of the card (item 405), and below the buttons always **Vol RX**, **Vol TX** and **Hold Tx Freq** (item 424).
+- **JTDX view**: the divider between the decodes and the right part can be moved and stays saved (item 405); the Fox card is shown whole at 1024×768 (item 402).
+- **MSHV view** with rows in percent (item 406): when space is short the spectrum gives way first, so decodes and commands stay whole; switching to MSK144 the commands no longer jump out of place (item 415).
+- **Normal view in small windows** (item 407): below 1440×900 the Status column folds into a button, below 1100 pixels the decodes get wider; Mode and Band become drop-down lists when the pills do not fit.
+- **Sub-profiles** visible in every view (item 440): a button with the profile name in the status bar of the JTDX view and in the bottom strip of the compact view.
+- **Narrower spectrum** (items 426 and 463): on 4:3 monitors the waterfall goes down to 0-3000 Hz in 1024 pixels, the header wraps, and there is the **Scale** box as in JTDX.
+- **MS display in a separate window** one third smaller, with the same text size (item 464).
+- **Wheel only after a click** (item 446): Vol RX, Vol TX, AGC and Power change with the wheel only after a click on the slider, so you do not change them by mistake when the mouse passes over them.
+
+Full description in the **The main window** chapter.
+
+## Fox, Hound, SuperFox and SuperHound in every view
+
+**DXpedition (Fox/Hound)** submenu in **☰ › Automation** and in **☰ › Decode › Mode**, with a single choice marked (Off, Hound, SuperHound, Fox, SuperFox), plus «Automatic Hound» and «Recognize SuperFox»; a red button shows the state (item 402). With Fox or SuperFox the Multi Answer switches off and comes back with normal FT8 (item 445). Leaving FT8, Fox and Hound switch off by themselves, together with Enable Tx (item 460). See «Automatic Hound and SuperFox» in the **Making a QSO** chapter.
+
+## Filters, Bypass, Highlight and red lines
+
+- **Bypass button** in the header of Band Activity, in every view (item 399): it shows everything for a moment; it is never on together with Filters and CQ/73.
+- **The same listening block in every view** (item 410): Depth, NB2, ZAP, AGCc, Filters, Bypass, CQ/73 and More…, with the **☰ › Decode** menu ordered in the same groups (Signal cleaning, Lines to show, Meteor scatter). No option was removed.
+- **Highlight callsigns, grids and countries** as in JTDX (item 441): the lines you are looking for in italic capitals in the colour you choose, without hiding anything. In the JTDX view the three rows «callsigns / grids / countries» now **highlight** instead of hiding.
+- **Whoever calls you is always red** (item 442): red background and black text in every view and window.
+- **Filter boxes without a length limit** (item 444), and the short country name also works in the DXCC filters («Germany»).
+- «Only CQ/73» also filters in the SWL view and on the confirmed AP lines (item 460).
+
+Full description in the **Colors, notifications and filters** chapter.
+
+## More complete import from JTDX
+
+**☰ › File › Import settings from WSJT-X / JTDX / MSHV…** now brings from JTDX the two colour sets (light and dark), the message filters, the Wanted lists into Wanted, the alerts and the locator up to 8 characters; with TCI audio it also turns on TX audio via TCI (items 465 and 428). Passwords and tokens are never taken. See «Importing the settings from WSJT-X, JTDX or MSHV» in the **Installation and first start** chapter.
+
+## Decoding
+
+- **Compound callsigns**: an extra memory in the multithreaded FT8 decoder, on by default, finds more lines with compound callsigns or «< >» (item 439).
+- **JTDX rc9 front end** and **WSJT-X b8 in addition**: two experimental options of the FT8 decoder, off by default (item 439).
+- **MSK144**: a ping is decoded only once, no double lines (item 473).
+- **Locator lookup** (Lookup button, Ctrl+L, double click) also beyond one million lines of CALL3.TXT: before, the callsigns after OM6KDD were not found (item 419).
+
+## Radio and CAT
+
+- **Switching the radio on and off** from the program, as in JTDX (item 413): **☰ › Tools › Radio power**, and two boxes in **Settings › Radio**.
+- **«Fake It» split**: a VFO B left over from another use no longer becomes the transmit frequency; the transmit frequency is checked before PTT (item 455).
+- **Without CAT** the program starts again from the last frequency used (item 448).
+- **«23 cm» pill**: if the radio does not change band the bar says so, with a tip for the IC-9700 and similar radios (item 453).
+- **ALC**: the Vol TX limit stays fixed and no longer drops with radios that send the ALC only as 0 or 100 % (items 405 and 457).
+- **Double click on a spot with Enable Tx on**: the band changes and Enable Tx switches off, so the old message does not go out on the new band (item 459).
+- On Linux the sound card drop-down is a normal list with a scroll bar (item 449).
+
+## Log
+
+- After every logged QSO the status bar says «QSO with … logged (band mode)» (item 452).
+- RX frequency of the log computed with the RX audio, and **TX Frequency** field in the Log QSO window: ideas by PA1HD for QO-100 (item 443).
+- The log window is updated after every QSO and the Log QSO button no longer stays silent (item 405).
+
+## SDR, wide listening, cluster and aircraft
+
+- **KiwiSDR** (I/Q and audio) and **SpyServer**: network receivers, receive only (item 44b). See «SDR sources».
+- **DX alerts** tab in HF wideband listening: one row for each DX to call, with the bands and modes where it is heard (item 62).
+- **Dual listening SDR + radio** that can be measured: correct «S+R / S only / R only» counters and a brake for distant receivers (items 450 and 457).
+- **32-bit SDR**: in the 32-bit version the 32-bit ExtIO DLLs are loaded (item 461).
+- **Telnet cluster** window with the server text, and **Aircraft data** window with every exchange with airplanes.live, VHF e Superiori and OpenSky, plus the VHF e Superiori backup source (item 409).
+- Second channel and wide channels in a separate thread: about a quarter less CPU with four channels or more (item 380).
+
+## Rotator and the «Station» window
+
+- **☰ › Tools › Station (rotator, power, SWR)…**: rotator (Turn, Stop, To DX, Long path) and power meter from the radio in one window (item 428).
+- **Rotator on the HOT A/B spots** in the meteor scatter modes, with the side chosen at the start of the sked; the HOT spots also in the status file for YA-ROT (item 403).
+
+Full description in the **VHF: tropo, aircraft, chat and rotator** chapter.
+
+## Macros like MSHV
+
+The Tx1–Tx7 macros as in MSHV, also for MSK144, FT8, FT4, Q65 and JT65, are in the **Tx Macros** tab of the Settings; **☰ › Tools › MS macros (as MSHV)…** opens that tab. The default macros give the same messages as before (item 427). See «Macros as in MSHV» in the **Meteor scatter** chapter.
+
+## Safer updates and saved files
+
+- **Updates with confirmation** (item 454): only official versions, no token to create, never during transmission, a single downloaded copy, a backup copy before installing and a return to the previous version if something goes wrong.
+- **Cleaning of the saved files** (items 458 and 474): «Remove saved files after 30 days» and «Keep saved WAV files» delete only the files with the names the program gives them; before, the first one deleted everything old in the folder. See «Saved files and folder cleaning» in the **Checking tools** chapter.
+
+## Thanks
+
+The credits include the authors of the ideas of the **NB2** filters (NR0V, LZ2HV, DL2FW) and **ZAP** (K1JT and the WSJT Development Group) (item 467), PA1HD for the QO-100 ideas, and the testers who tried this version: IZ1DNQ, IU1MJS, IW1ACL, IV3DXW, IK3BNO, IZ0BTV, IK5AEQ, IK3JLT, IC8FAX, IZ7AUH, IT9RWB, IW1DQS, IZ0JNY and the others. Full list in the **Credits** chapter.
 
 # What is new in 1.10.0
 
@@ -573,6 +677,24 @@ and UDP.
 
 The other programs' files are first copied and then read from the copy: nothing is deleted or moved.
 
+**What is taken from JTDX (since 1.11.0).** Besides callsign, locator (also with 8 characters), audio, radio and UDP:
+
+- **both colour sets** of JTDX, the light one and the dark one, which go into the «light theme» and «dark theme» sets of
+  **Settings › Notifications**, with the **RR73/73** box;
+- the «hide messages» filters **free text**, **contest** and **telemetry** and «hide my continent» (which turns the
+  Filters on only if you had not already prepared others);
+- the JTDX **Wanted** lists (callsigns, prefixes with `*`, locators), which are added to **Wanted** at the next start
+  without removing the ones you had, with «remove after logging»;
+- the JTDX alerts, which go into **Settings › Alert sounds** and really play there (see «Beeps and alert sounds» in
+  the **Colors, notifications and filters** chapter);
+- with the JTDX TCI audio, **TCI audio RX** and **TCI audio TX** are turned on together (before, the radio did not
+  modulate).
+
+Not taken: passwords, tokens and keys; the «Wanted» countries and states; the JTDX filters by callsign or country (which
+hide); the word filter; «hide my TX», «CQ only», the timed bands, the automatic answer rules, the contest profiles and
+the JTDX decoder settings. In the detailed log one line says how many keys were in the file, how many were imported and
+how many ignored.
+
 > **Warning:** if you close the welcome window with **Later**, the imported values that were meant to go into the
 > Settings are discarded.
 > Importing is still available in **File › Import settings from WSJT-X / JTDX / MSHV…**.
@@ -665,7 +787,7 @@ In NBMODES there are **two different things** called «Profiles». It is good no
 | | Sub-profiles per callsign (new in 1.10.0) | «Profiles» menu on the menu bar (old) |
 |---|---|---|
 | What changes | **only** callsign and locator | the whole WSJT-X configuration: radio, audio, every setting |
-| Where | «Profiles» tabs, drop-down or «▾» button, depending on the view | **Profiles** menu on the menu bar |
+| Where | «Profiles» tabs, drop-down or button with the profile name and «▾», depending on the view | **☰ › Profiles** |
 | The window | stays open, the decodes stay | closes and reopens with the new configuration |
 | When to use it | same station, different callsigns (home, /P, club) | different stations in one program (instances are better) |
 
@@ -689,19 +811,15 @@ It depends on the view you use:
 | View | How they look | How to switch |
 |---|---|---|
 | **Normal view** | a **«Profiles»** row under the Mode and Band strips, with one **tab** per profile and the **«+»** button; the active tab is filled, like the Mode and Band pills | click the tab |
-| **Compact view** and **MSHV view** | a **drop-down** in the top strip, right after «Locators and DXCC…» (or «DXCC…»); it shows only the name and is at most 120 pixels wide | choose from the drop-down |
-| **JTDX view** and **Bands and modes on the right** | a small **«▾» button** on the menu bar, to the left of **Open spectrum**; its menu lists the profiles as «name · callsign», with a tick on the active one | choose from the button's menu |
+| **Compact view** | a **drop-down** in the top strip, if there is room, and (since 1.11.0) a **button with the profile name and «▾»** in the bottom strip, always visible | from the drop-down or from the button's menu |
+| **JTDX view** | a **button with the profile name and «▾»** in the status bar at the bottom (since 1.11.0) | choose from the button's menu |
+| **MSHV view** and **Bands and modes on the right** | the drop-down in the top strip, if there is room, and the **☰ › Profiles** menu | from the drop-down or from the menu |
 
-When you hover the mouse over a tab, the tooltip «callsign · locator» appears. On the drop-down the tooltip says
-«Profile (callsign and grid locator); the decodes stay». On the «▾» button the tooltip says «Profile: name · callsign»
-for the active profile.
+When you hover the mouse over a tab, the tooltip «callsign · locator» appears. On the button with the name the tooltip
+says «Profile: …» with the active profile; on the button, names longer than 14 characters are shortened.
 
-At the bottom of every drop-down (and of the «▾» button's menu) there are three items: **New profile…**, **Edit this
-profile…** and **Delete this profile…** (the last one only if there are at least two profiles).
-
-> **Narrow screens:** in the top strip of the compact and MSHV views the profiles drop-down is the **first piece to
-> disappear** if the strip does not fit the window width. If you do not see it, widen the window or switch to the
-> normal view for a moment.
+In the button's menu there are the profiles (the tick is on the active one) and three items: **New profile…**, **Edit
+this profile…** and **Delete this profile…** (the last one only if there are at least two profiles).
 
 ### The first profile
 
@@ -712,14 +830,14 @@ empty).
 ### Creating a sub-profile
 
 1. In the normal view press **«+»** at the end of the Profiles row (tooltip: «New profile: name, callsign and grid
-   locator»). In the other views open the drop-down (or the «▾» button) and choose **New profile…**.
+   locator»). In the other views open the drop-down (or the button with the profile name) and choose **New profile…**.
 2. The **«New profile»** window opens with three fields:
    - **Name**: what you want to call it (for example «Portable»). It must differ from the others, even just in capital
      and small letters.
    - **Callsign**: 3 to 12 characters; letters, digits and «/» (the «/» not at the start or at the end). It must contain
      at least one letter and one digit.
    - **Grid locator**: 4, 6, 8 or 10 characters (JN35, JN35ab, …). It cannot be left empty.
-3. Press **OK**. The new profile appears among the tabs (or in the drop-down, or in the «▾» button's menu) but **does
+3. Press **OK**. The new profile appears among the tabs (or in the drop-down, or in the menu of the button with the profile name) but **does
    not become active** by itself: to use it, click its tab (or choose it from the list).
 
 The callsign is written in capitals and the locator in the right form (JN35ab) even if you type it differently.
@@ -736,7 +854,7 @@ If something is wrong, the reason appears in red under the fields and the window
 ### Switching profile
 
 1. Make sure you are not transmitting and do not have a QSO half done (see the table below).
-2. Click the profile tab (or choose it from the drop-down or from the «▾» button's menu).
+2. Click the profile tab (or choose it from the drop-down or from the menu of the button with the profile name).
 3. The tab becomes filled: from now on callsign and locator are those of the profile.
 
 The detailed log keeps a line `PROFILO: cambio a …, le decodifiche restano`.
@@ -767,14 +885,14 @@ callsign in use.
 ### Editing or deleting a profile
 
 - **Normal view:** right-click a tab › **Edit…** or **Delete…**.
-- **Other views:** from the drop-down or the «▾» button's menu, **Edit this profile…** or **Delete this profile…**
+- **Other views:** from the drop-down or the menu of the button with the profile name, **Edit this profile…** or **Delete this profile…**
   (they act on the active profile).
 
 **Edit** opens the **«Edit profile»** window with the same three fields and the same rules as before. If you change the
 callsign or locator of the active profile, they apply at once.
 
 **Delete** asks for confirmation («Delete profile …?»). The last remaining profile cannot be deleted (on the tab the item
-is grey; in the drop-down and in the «▾» menu the item is not there). If you delete the active profile, the one that
+is grey; in the drop-down and in the button's menu the item is not there). If you delete the active profile, the one that
 takes its place in the list (or the last one) becomes active.
 
 ### What happens when you switch profile
@@ -827,9 +945,9 @@ callsign.
 
 - **«I created the profile but the callsign did not change»:** creating a profile does not activate it. Click its tab.
 - **«I cannot see the drop-down in the compact view»:** the strip is too narrow and the drop-down has made room for the
-  rest. Widen the window.
-- **«I cannot find the profiles drop-down in the JTDX view»:** there is no drop-down there but the small «▾» button on
-  the menu bar, to the left of **Open spectrum**.
+  rest. Use the button with the profile name in the bottom strip (since 1.11.0).
+- **«I cannot find the profiles drop-down in the JTDX view»:** there is no drop-down there but the button with the
+  profile name and «▾» in the status bar at the bottom (since 1.11.0).
 - **«Switching is refused even though I am not transmitting»:** probably Enable Tx is on, or the Log QSO window is open,
   or there is a DX call with the QSO half done. Read the reason in the «Profiles» window.
 - **«I expected a different radio and audio»:** sub-profiles do not change them. For a different station use another
@@ -837,7 +955,7 @@ callsign.
 
 ## The old «Profiles» menu (Configurations)
 
-The menu bar still has the **Profiles** menu of earlier versions. It lists the WSJT-X **configurations**: the one in use
+**☰ › Profiles** still has the **Profiles** menu of earlier versions. It lists the WSJT-X **configurations**: the one in use
 is ticked and grey; with a single configuration the item at the bottom is **Create more profiles from
 Configurations…**, with several configurations **Manage profiles (Configurations)…**. Choosing another configuration
 changes radio, audio and all the settings, and the main window closes and reopens: the decodes on screen are lost.
@@ -896,6 +1014,16 @@ is handy when Band activity is full and you do not want to search for the line w
 volumes, W&P, Hunt and Watchdog move under Tx1–Tx6, and Macro, Log QSO, Clear and Ignore go to a second row. It only
 happens when the normal shape does not fit: on a 1024×768 screen, even with the right column beside it, nothing is cut.
 
+**Small windows (since 1.11.0).** Below about 1440×900 the **Status** column folds into a **Status** button: one click
+opens it. It stays open by itself when Fox, Q65 Pile-up or Multi Answer need it. Below about 1100 pixels of width the
+margins get narrower and the decode windows get wider (about 350 pixels each at 1024×768). So all the commands stay
+visible even on a small laptop.
+
+**The wheel on the sliders.** Vol RX, Vol TX, AGC and the **Power** slider (the radio's power via CAT) change with the
+mouse wheel **only after a click** on the slider or on its value, and for 30 seconds. Before, it was enough to pass over
+them with the mouse to change volume or power without wanting to. Every volume change is written in the detailed log
+with its cause.
+
 ### Right column
 
 The collapsible cards:
@@ -919,6 +1047,9 @@ The pills are the buttons of the modes (FT8, FT4, MSK144…) and of the bands (2
 a column on the right edge with **View › Main window arrangement › Bands and modes on the right**.
 
 - **View › Mode and band buttons…** chooses which pills to show.
+- If the pills do not fit in one row, **Mode** and **Band** become two drop-down lists on one row (since 1.11.0). They
+  change only when you choose from the open list: wheel, arrows and letters do nothing, so you do not change band by
+  mistake.
 - Bands can also be turned off in **File › Settings › Frequencies › Bands shown** (as in MSHV): it is the same choice.
   A band that is turned off also disappears from the band drop-down in the compact and MSHV views; its frequencies stay
   in the list.
@@ -964,11 +1095,11 @@ VHF radio, or using a small screen.
 **How to turn it on:** **View › Compact view** or **Ctrl+Shift+P**. Press Ctrl+Shift+P again to go back to the full
 window.
 
-Instead of the menu bar and the pills there is **a single row** (the «strip»). From the left:
+Instead of the **☰ Menu** row and the pills there is **a single row** (the «strip»). From the left:
 
-- **☰**: opens all the menus (also with **Ctrl+Shift+M**). At the top there is the «Operating» section with Multi
-  Answer and its options, Hunt W&P+ and its options, Wait and Pounce, Locators and DXCC; below, all the menus of the
-  menu bar;
+- **☰**: opens the menu (also with **Ctrl+Shift+M**), the same as in every view: at the top **Automation** (Multi
+  Answer and its options, Hunt W&P+ and its options, Wait and Pounce, answer to CQs, DXpedition Fox/Hound, Locators and
+  DXCC), below File, View, Decode, Accessories, Tools, Profiles and Help;
 - the **instance name** (the one given with `-r`) with the dot in its color; the color is also the top border of the
   strip and is changed with **View › Instance color…**;
 - the **Band** and **Mode** drop-downs;
@@ -977,12 +1108,20 @@ Instead of the menu bar and the pills there is **a single row** (the «strip»).
   drop-down;
 - the audio level bar (the **Filters** are in the listening block, in the right-hand column);
 - **W&P** and **Locators and DXCC…**;
-- the **sub-profiles** drop-down;
+- the **sub-profiles** drop-down (with little room it gives way; since 1.11.0 the button with the profile name is also
+  in the bottom strip);
 - at the far right the CAT status (in the MSHV view also the audio level in dB, which there replaces the small bar).
 
 Band activity takes the full height on the left. On the right there remain RX Frequency, the command card and, in FT8
-and FT4, the **Multi Answer** card with its switch (on/off also from ☰), the slots and the queue; when it is off, it shows
-a line of explanation. The Status and Receive options cards, the legend and the pills disappear (to see the cards use
+and FT4, the **Multi Answer** card with its switch (on/off also from ☰), the slots and the queue.
+
+**The «Commands» box (since 1.11.0).** With Multi Answer off, in its place there is the **Commands** box with the
+commands that in the normal view are in the card: Tx/Rx with **Tx ← Rx** and **Rx ← Tx**, Report, Generate messages,
+the answer to CQ, Macro, Stop, Ignore, Hunt W&P+, Bypass, CQ only, Watchdog TX, AGC, F Tol, T/R and Submode, plus the
+**Tx CQ nnn** row with **Back to CQ** (grey in the FSK441, JTMS, ISCAT, JT6M and MSKMS modes, where the CQ with the
+frequency is the Tx7 macro). Under the buttons there is always the row **Vol RX**, **Vol TX** and **Hold Tx Freq nnn Hz**
+(the last one only in the modes that use it). If a command that is on cannot be seen in this view, the strip says so:
+«⚠ Active, not shown here: F Tol · T/R…». The box is hidden with Fox and in Q65 Pile-up. The Status and Receive options cards, the legend and the pills disappear (to see the cards use
 the separate window); Queues and lists comes back only for Fox and for the Q65 Pile-up. In WSPR the card column stays.
 
 The first time, the **Spectrum** places itself under the window, the same width; after that it stays where you move it.
@@ -1014,6 +1153,10 @@ the command card.
   Band activity at full height on the left with Tx Messages and the command card on the right; otherwise the classic
   arrangement stays.
 - It also fits a 1024×740 window.
+- **Rows in percent (since 1.11.0).** When height is short the spectrum (or the MS display) gives way first, down to its
+  minimum, and it never gets taller than before: decodes and commands stay whole. At 1024×768 in MSK144 Band activity
+  shows about 9 lines. Switching from another mode to MSK144 the commands no longer jump to the right of Tx1–Tx6 when
+  they do not fit there.
 
 ### JTDX view
 
@@ -1027,7 +1170,14 @@ Things to know:
   countries) to save space; the filters stay active and the choice is kept from one start to the next;
 - in the VHF modes you also see the **Tx CQ** box with its frequency and the **Back to CQ** button next to it;
 - if the row is narrow, «Generate standard messages» becomes **Std msgs** (the tooltip shows the full label);
-- sub-profiles are chosen from the small «▾» button on the menu bar, to the left of **Open spectrum**.
+- sub-profiles are chosen from the button with the profile name and «▾» in the status bar at the bottom (since 1.11.0);
+- **the divider** between Band activity and the right part can be dragged and its width stays saved (since 1.11.0); a
+  double click on the handle goes back to the automatic width;
+- **Auto Seq**, CQ only, F Tol and the «Tx CQ» box work as in the normal view; **Tx/Rx Split** is the same command as
+  «Hold Tx Freq» in the other views, and the choice stays when you switch between FT8 and FT4;
+- there is the **DXpedition** button for Fox and Hound (see «Automatic Hound and SuperFox») and the Fox card is shown
+  whole even at 1024×768;
+- the commands that are on but that this view does not show are listed in the status bar («⚠ Active, not shown here: …»).
 
 ### Bands and modes on the right («column»)
 
@@ -1035,7 +1185,7 @@ Things to know:
 when on, it moves the mode and band pills into a column on the right edge (not both positions at once); when off, the
 pills go back to the top. The choice is kept from one start to the next. It is useful on wide but short screens, for
 example 1366×768: the rows gained in height go to the decodes. In this arrangement the row of profile tabs is not there:
-sub-profiles are chosen from the «▾» button on the menu bar.
+sub-profiles are chosen from **☰ › Profiles**.
 
 ## Normal view arrangement and small screens
 
@@ -1060,6 +1210,21 @@ start):** with three choices:
 
 On small screens, if you have not chosen a font yourself, the default one is **MS Shell Dlg 2 at 10 points** (in
 1.10.0; before it was 8 points and hard to read). The choice applies from the next start.
+
+### The spectrum on 4:3 monitors and narrow windows
+
+Since 1.11.0 the **Spectrum** window (the waterfall) can be made much narrower:
+
+- before, it did not go below about 1300-1400 pixels; now the waterfall goes down to about 243 pixels, and 0-3000 Hz fit
+  in 1024 pixels (with a new settings file **Bins/Pixel** starts at 4);
+- the header with the controls wraps instead of widening the window, and the sliders show their number;
+- scales and the RX, TX and F Tol labels stay inside the border;
+- the **Controls** box (shows or hides the spectrum controls) is always in the header, also in the compact view; it is
+  the same choice as **☰ › View › Spectrum controls**;
+- there is the **Scale** box as in JTDX (off by default).
+
+**Example.** On a 1280×1024 (4:3) monitor with the JTDX view, put the Spectrum under the main window, 1024 pixels wide:
+with Bins/Pixel 4 you see the whole FT8 band from 0 to 3000 Hz.
 
 ### Tips for old PCs
 
@@ -1156,8 +1321,12 @@ beside the digits, type `144.360`, OK. To go back down by 10 kHz, just turn the 
 
 ## Common mistakes in the main window
 
-- **«I cannot see menus and pills»:** you are in the compact or MSHV view. Use **☰** (or Ctrl+Shift+M) for the menus,
-  or Ctrl+Shift+P to leave the compact view, or **View › Main window arrangement › Normal view**.
+- **«I can no longer see File, View, Decode…»:** since 1.11.0 they are all inside **☰ Menu** (or Ctrl+Shift+M), in
+  every view.
+- **«I cannot see the pills»:** you are in the compact or MSHV view. Ctrl+Shift+P leaves the compact view, or use **☰ ›
+  View › Main window arrangement › Normal view**.
+- **«The volume changes by itself»:** since 1.11.0 the wheel on the volume and power sliders works only after a click;
+  if the volume still drops, look in the detailed log for the line with the cause of the change.
 - **«I cannot see the Status card»:** in the compact, MSHV and JTDX views the card column is not there. Turn on **Status
   and receive options cards in a separate window**.
 - **«I chose an arrangement but the window does not change»:** it does not fit the window and NBMODES has chosen the
@@ -1263,6 +1432,12 @@ Things to know in 1.10.0:
 - **Native CAT:** the radio's split is not available; if you choose «Rig» the warning «choose Split Operation "Fake It"» appears.
 - **ExpertSDR** (TCI) sometimes switches split back on by itself when changing band: if NBMODES did not ask for it, it switches it off again at once.
 
+New things in 1.11.0:
+
+- **Fake It and VFO B.** With «Fake It» a VFO B left over from another use (for example CW) no longer becomes the transmit frequency. Before PTT NBMODES checks the radio's transmit frequency: if it is more than 3 kHz off it corrects it; if it cannot, it **does not transmit** and writes «Tx not started: the Tx dial …», asking you to check Split Operation and the radio's VFO B.
+- **Without CAT** (radio «None») frequency, mode and band are remembered on closing, and the next start begins from there. Before, it started again from 144.174.
+- **«23 cm» pill.** In FT8 it goes to 1296.174, in FT4 to 1296.170. If after a few seconds the radio is still on the previous band, the status bar says so; with the IC-9700, IC-9100 and IC-910 it suggests swapping MAIN and SUB, because the two cannot be on the same band.
+
 > **Common mistake:** Split «Rig» on a radio that does not handle VFO B well over CAT. Symptom: you transmit on a frequency different from the one you see. Try **Fake It**.
 
 ### SDR radios with TCI
@@ -1305,6 +1480,18 @@ The link follows the Icom protocol as documented by wfview (Elliott Liggett W6EL
 - **Halt Tx when SWR stays above** [threshold] **for** [seconds]: off by default. It needs the box above (Hamlib) or a TCI radio. If during transmission the SWR stays above the threshold (2.5 by default) for the chosen seconds (2 by default, from 0 to 10; with 0 the box shows «2 readings»: two high readings in a row are enough), NBMODES stops TX, shows a warning and writes the reason in the detailed log. It does not act on bands with a transverter. The threshold (from 1.2 to 5.0) is the same as in *Tools › TX power and SWR › Stop TX above SWR*. The idea (SWR above threshold for 2 s in a row, then TX stops) is by VU3EXH, from the sBITX firmware.
 
 > **Tip:** if the check trips «for nothing» while the tuner works in the first instants, raise the seconds instead of raising the threshold.
+
+**Switching the radio on and off (since 1.11.0, as in JTDX).** The same tab has two boxes, off by default: **Switch on
+the radio at startup** and **Switch off the radio when closing**. By hand: **☰ › Tools › Radio power › Switch on the
+radio** and **Switch off the radio…**. Switching off always asks for confirmation and never happens while transmitting
+or with Enable Tx on; after switching off by hand the CAT does not reopen by itself. It works with the Hamlib radios that
+allow it and with the native Kenwood and Yaesu CAT; with Icom radios only switching off, with TCI only switching on.
+
+**ALC and Vol TX.** With **☰ › Tools › TX power and SWR › Lower Vol TX when the radio's ALC works** (on by default)
+NBMODES lowers Vol TX when the radio's ALC works too hard, at most 6 dB below the value you chose, and says so in the
+status bar. Since 1.11.0 that limit stays fixed (before, it dropped a little at every restart, Tune or band change) and
+Vol TX no longer drops with radios that send the ALC only as 0 or 100 % (for example the Elecraft K4). The limit is
+reset when you move Vol TX yourself or do the ALC calibration.
 
 ### When CAT drops
 
@@ -1520,7 +1707,7 @@ The **Extras** tab gathers some ideas taken from Decodium 4.0 Core Shannon, the 
 
 This chapter explains how NBMODES finds the signals in the audio: when it decodes, what it does so as not to lose weak stations, how it adapts to a slow PC and how it defends itself from noise. Almost everything works by itself with the default settings. The items are in two places:
 
-- the **Decode** menu in the menu bar (in the compact and MSHV views the same menus are in the **☰** button of the top strip);
+- the **☰ › Decode** menu (the same in every view);
 - the **listening block**, the same in every view, with its **More…** panel.
 
 ## The listening block
@@ -1535,11 +1722,14 @@ Where: in the normal and classic views in the **Receive options** card; in the c
 - **Dashed grey** = does nothing in this mode; the tooltip says where it works. It can still be clicked.
 - **Grey with ✓** = on, but with no effect in this mode.
 - **NB2** is a single button: in FT8, FT4 and Q65 it is "NB2 with and without", in MSK144 "NB2 that spares the pings".
-- **Bypass** lets every line through: switching it on switches off Filters and CQ/73, and the other way round.
+- **Bypass** lets every line through: switching it on switches off Filters and CQ/73, and the other way round. Since
+  1.11.0 there is also a **Bypass** button in the header of **Band activity**, in every view and always visible (see
+  «Filters»).
+- The depth button shows the choice in use: **Fast ▾**, **Normal ▾** or **Deep ▾**.
 - **Right-click on Filters**: Filters window…, Only LoTW stations, Hide worked before, Worked = whole band group, Only new.
 - **More (n)**: opens the panel; **n** says how many of its choices differ from the default.
 
-The panel has three columns: **Decoding**, **Signal cleaning** and **Lines to show**. The same entries are in **☰ › Decode**, in the submenus **Signal cleaning**, **Lines to show** and **Meteor scatter**.
+The panel (**Reception options**) has three columns: **Decoding** (depth, sensitive engine, **JTDX rc9 front end (experimental)**, **WSJT-X b8 in addition (experimental)**, late phase, AP history, a-priori filter, false decodes, drift recovery, adaptation to the PC, candidate reduction, 2nd FSK441 decoder, MSK144 decoder, SWL, SDR dual listening, radio RX filter), **Signal cleaning** (NB2 with and without, AGCc, NB2 that spares the pings, ZAP carriers, No impulses, FST4 noise blanker) and **Lines to show** (filters, only new, Bypass, CQ/73, worked before, LoTW, band groups, FT8 duplicates). The same entries are in **☰ › Decode**, in the submenus **Signal cleaning**, **Lines to show** and **Meteor scatter**.
 
 
 > **Old PC (Windows 7, 4 GB, 2 cores)**: keep on only the rows with one or two bars. Switch on the rows with three or four bars (sensitive engine, double noise blanker, drift recovery, dual listening) only when you really need them: impulse noise, VHF with drift, signals at the limit. The superldpc row has three bars but it is always active and cannot be switched off.
@@ -1697,6 +1887,19 @@ The tick in the drop-down stays: the engine starts again by itself. When you swi
 
 > **Old PC**: in FT8 the cost is small, in FT4 it is not (+45% CPU). On a 2-core PC in FT4 leave it off.
 
+## Two experimental options: JTDX rc9 front end and WSJT-X b8 in addition
+
+In 1.11.0 the multithreaded FT8 decoder has two more choices, **off by default** and meant for tests:
+
+- **JTDX rc9 front end (experimental)**: the spectrum floor and the carrier subtraction of JTDX 2.2.160-rc9. It is off
+  because in the tests it lost some real lines and added false ones.
+- **WSJT-X b8 in addition (experimental)**: it also runs the WSJT-X 3.3.0-beta8 decoder together with the multithreaded
+  one. It applies only to WAV files opened from disk: on the air the beta8 decoder already works in the late phase.
+
+Where: **☰ › Decode** or the **More…** panel, **Decoding** column. FT8 only, only with the multithreaded decoder.
+
+> **Old PC:** leave them off. They bring no extra lines on the air and they cost CPU.
+
 ## Drift (from 144 MHz)
 
 ### What it is for
@@ -1772,6 +1975,10 @@ Some long or special callsigns (DL50SANTA, 7O73T, 6W/IK2HKT) travel as a «hash�
 - the hash table is saved in the file `nbm_hashcalls.txt` (at most 1000 lines) and is also passed to the late phase: after a restart a line like «IZ7NLJ <7O73T> -10» comes out already resolved;
 - the late phase considers the callsign written in the **DX Call** box as known.
 
+In 1.11.0 the multithreaded FT8 decoder has an extra memory for **compound callsigns** and the lines with «< >» (on by
+default, with no menu item): on 15 minutes of real audio it gave 76 more lines and 6 fewer than 1.10.0, with the same
+CPU.
+
 The **<...> calls** filter (Filters window, see below) hides lines with unresolved callsigns, which you could not answer anyway.
 
 ## Noise and interference
@@ -1812,7 +2019,8 @@ This chapter explains how to read the line colors in Band Activity, how to chang
 
 Colors follow JTDX: **the color always applies to the whole line**.
 
-- The **text** tells the message type: CQ and 73 in the «CQ» color, messages **for you** in bold in the «My Call in message» color, lines of your DX with other stations in grey.
+- The **text** tells the message type: CQ and 73 in the «CQ» color, lines of your DX with other stations in grey.
+- **Whoever calls you is always red** (since 1.11.0): every line addressed to your callsign (also with /P or with a prefix) has a **red background and black bold text**, before any other color (new, worked before, highlighting). It applies in every view and in every decode window: Band Activity, RX Frequency, wideband listening, the MS ping list, SuperFox lines. It cannot be adjusted.
 - The **background** tells what is new: DXCC, grid, prefix, callsign (also CQ zone, ITU zone, state), both «overall» and «on the band/mode». A line with something new is also in **bold**.
 - **Worked before**: by default the line has a **green background** («Worked before» color); in **View › Appearance › Worked before** you can choose **Strikethrough** or **Underline** instead.
 - By default the novelty colors apply only to the lines to work (CQ, 73 and who calls you), so Band Activity does not turn into a harlequin. To color reports, R-xx, RRR and RR73 too, switch on **View › Appearance › Worked before › Colour every line (CQ, reports, RRR, 73)**: it is the same choice as **Highlight other standard messages** in **Settings › Notifications**.
@@ -1843,7 +2051,7 @@ In the dark themes normal text is almost white, so grey and bold stand out more 
   - with **Colour every line** on, the lines of QSOs between others (reports, R-xx, RR73) that are not CQ or 73;
   - **uncertain decodes** and doubtful ones with the ⚠ (these have a grey of their own, not the «Other standard message» one).
 - **Bold**:
-  - messages **for you**, in the «My Call in message» color (red by default in the light theme, dark red in the dark theme), as in JTDX;
+  - messages **for you**, always on a red background with black text (since 1.11.0, in every theme);
   - lines with something **new** (new DXCC, grid, prefix or callsign): the whole line has the novelty background.
 
 **Example.** You have K1ABC in the DX box. K1ABC is finishing a QSO with another station: his lines are grey. When he calls CQ again the line goes back to the CQ color and you can call him.
@@ -1859,6 +2067,8 @@ The line colors are here (the old WSJT-X Colors tab is now called **Log and LoTW
 3. Click a button of the table (**Transmitted message**, **CQ/73 in message**, **My Call in message**, **Other standard message**, the novelty rows, **Worked before**) and choose the color. Next to it you see the preview on a «K1ABC» line.
 4. **Default colours** brings the chosen set back to the default colors (**Cancel** discards everything).
 5. Press **OK**.
+
+Since 1.11.0 the lines addressed to you are always red with black text, whatever the «My Call in message» color.
 
 The **RR73/73** box next to the table decides whether lines with RR73 or 73 also get the CQ color (the button becomes «CQ/73 in message» or «CQ in message»).
 
@@ -1890,7 +2100,10 @@ The **RR73/73** box next to the table decides whether lines with RR73 or 73 also
 - **Highlight other standard messages** (checks for novelties also on reports, RRR and 73) and **Inverse text/background color**;
 - **Markers**: **red / my call in message**, **blue / my call at QSO**, **Hide hint char**, **Other standard messages** (a mark at the end of the line instead of the background color). By default only **red / my call in message** is on (and the mark for the other standard messages); **blue / my call at QSO** is off.
 
-> **Sound alerts**: in NBMODES they never sound, by design. The boxes **Beep as well**, **Beep on my call** and **Beep on 1st decoded message** stay for compatibility with the settings imported from JTDX: instead, the log writes a line «BIP (senza suono…)» (beep, without sound).
+> **Beeps and alert sounds: two different things.**
+>
+> - The boxes **Beep as well**, **Beep on my call** and **Beep on 1st decoded message** of this tab never sound, by design: they stay for compatibility with the JTDX settings, and instead the log writes a line «BIP (senza suono…)» (beep, without sound).
+> - The **Settings › Alert sounds** tab instead **really plays** WAV files (my callsign, DX, new DXCC, grid, zones…) when the **Enable Audio Alerts** button is on (off by default). The sound comes out of the Windows default sound card: do not turn it on if the radio is connected to that card. Since 1.11.0 the import from JTDX brings the JTDX alerts there and, if it finds some that are on, it also turns on this button. If however you had already ticked other alerts (CQ, continent, Wanted, QSY), the button stays off and the final message of the import tells you to turn it on by hand.
 
 ### Desktop notification for DXCC
 
@@ -1915,6 +2128,7 @@ With the band full, Band Activity scrolls too fast. Filters hide the lines you a
 
 ### Switching the filters on and off
 
+- In every view: the **Bypass** button in the header of **Band Activity** (since 1.11.0, always visible, orange when on). Bypass shows everything for a moment without losing the filter choices: switching it on switches off **Filters** and **CQ/73**; switching on one of the two switches off Bypass. When you switch Bypass off, Filters and CQ/73 do **not** come back on by themselves. If the header is narrow, the «Clear» button next to it becomes «✕».
 - In every view: the **Filters** button of the listening block (green = on). Click: switches on or off. **Right-click**: **Filters window…**, **Only LoTW stations**, **Hide worked before**, **Worked = whole band group (HF / VHF-up)**, **Only new DXCC or grids on the band**.
 - Menu: **☰ › Decode › Lines to show**.
 
@@ -1926,7 +2140,7 @@ At the top the **Filters on** pill. Then:
 
 1. **Applies to**: **decodes**, **cluster**, **Wait and Pounce**, **sound alerts**; **only new (band)**; the pill **only for W&P and CQ: First (everything is shown)** uses the filters only to choose whom to call, while Band Activity still shows everything. In the **Worked:** row there is the band group pill.
 2. **Continents**: one pill per continent (on = shown) and the pill **hide my continent** (taken from your callsign, as in JTDX).
-3. **DXCC** and **Grids**: for each a **show only** row and a **hide** row. DXCC by name or prefix (e.g. «Italy, OH, SP»), grids with 4 or 6 characters with `*` as a wildcard (e.g. «JN*, KN05, JO6*»).
+3. **DXCC** and **Grids**: for each a **show only** row and a **hide** row. DXCC by name, by prefix or with the short name you see on the right of the line (since 1.11.0 «Germany» works for «Fed. Rep. of Germany»; e.g. «Italy, OH, SP»), grids with 4 or 6 characters with `*` as a wildcard (e.g. «JN*, KN05, JO6*»). Since 1.11.0 all the text boxes of the filters (DXCC, grids, keywords, territories) **have no length limit**: before, they stopped at 32767 characters without warning.
 4. **Keywords (callsign or words of the message)**: **hide**, **show only**, **always pass**, words separated by commas (e.g. «TEST, /QRP»); **look only at the callsign of the calling station** applies the words only to the sender.
 5. **Worked and ignored stations**: a table with three rows and three columns (**worked before**, **worked today**, **ignore list**):
    - **Hide**: the line is not shown; in addition the **not on LoTW** pill;
@@ -1943,28 +2157,51 @@ At the bottom: **Reset** (all continents visible; DXCC, grid and keyword boxes e
 ### What always passes
 
 - Lines **for you** (also with the base callsign: «IZ7NLJ» if you use «IZ7NLJ/P») and those of the **DX in progress** always pass the filters of the window.
-- Message type filters never hide messages with your callsign; the **Bypass** button of the listening block overrides all of them.
+- Message type filters never hide messages with your callsign.
+- The **Bypass** button overrides all of them: with Bypass on, not even Only LoTW, Hide worked before, continents, territories, keywords and ignored stations hide anything, even if they stay ticked.
 - In the meteor scatter modes only countries apply (DXCC show only/hide); continents, grids, «only new» and «hide worked before» do not remove lines.
 
 ### Only LoTW stations
 
 **Only LoTW stations** (More… panel) and the **not on LoTW** pill (Hide row of the Filters window) are the same choice, «Hide stations that do not use LoTW». It hides the callsigns that have not uploaded to LoTW within the days set in **Settings › Log and LoTW**. Stations calling you always stay visible.
 
-### JTDX view: filter rows and the «Hide» box
+### Highlight callsigns, grids and countries (as in JTDX)
 
-In the JTDX view, above **Rx Frequency**, there are three rows as in JTDX:
+**What it is for.** To make the stations you are looking for jump out at you, without hiding anything. The lines that
+match your lists are written in **ITALIC CAPITALS** in the colour you choose (purple by default), in every view and also
+in the SuperFox lines. It is the function of the «callsign / grid / country» rows of JTDX, new in 1.11.0.
 
-- **callsigns:** = the «hide» keywords of the Filters window, with the **List switched on** box;
-- **grids:** = grids to hide (e.g. «JN*, KN05»);
-- **countries:** = DXCC to hide (e.g. «Italy, OH, SP»).
+**Where.** **☰ › Decode › Lines to show › Highlight callsigns, grids, countries…**. The «Highlight callsigns, grids and
+countries» window opens with three boxes (**Callsigns**, **Grids**, **Countries**: each one switches on its list), the
+multi-line fields (with no length limit) and the **Colour…** button with the sample. In the JTDX view the same lists are
+also in the three rows above Rx Frequency (see below).
 
-Each row has the **Clr** button that empties it. Grids and countries apply with the filters on.
+**What to write.**
 
-Next to **Wanted** there is the **Hide** box (new in 1.10.0):
+- **Callsigns**: exact, or the base callsign, which also works for the forms with a prefix or suffix («IC8TEM» also
+  works for IC8TEM/P and EA8/IC8TEM), or with `*` (for example «3Y*», which also works for LA/3Y0J).
+- **Grids**: the one written in the message; a 6-character locator also works for its 4-character square.
+- **Countries**: name, prefix or the short name you see on the right of the line («Germany» works for «Fed. Rep. of
+  Germany»).
+
+**Example.** Write «3Y*» in Callsigns and «Bouvet» in Countries, tick the two boxes and press OK. When 3Y0J calls CQ his
+line comes out in purple italic capitals: you see it at once even with the band full.
+
+The lines calling you stay red (red wins). On the grey lines (doubtful ones, or those of your DX working someone else)
+only the italic capitals remain.
+
+### JTDX view: highlight rows and the «Hide» box
+
+In the JTDX view, above **Rx Frequency**, there are three rows as in JTDX: **callsigns:**, **grids:** and **countries:**.
+**Since 1.11.0 they highlight** the lines (before, they hid them): they are a copy of the lists of the «Highlight
+callsigns, grids and countries» window, and what you write here you also find there. Each row has its **List switched
+on** box and the **Clr** button that empties it; next to **Wanted** there is the **Colour** button.
+
+Next to **Wanted** there is also the **Hide** box:
 
 1. Tick **Hide**: the three rows disappear and the decodes get more room.
-2. The filters **stay active**: only the row for typing them is hidden.
-3. To edit them again, untick it.
+2. The highlighting **stays active**: only the row for typing it is hidden.
+3. To edit it again, untick it.
 
 The choice is kept from one start to the next; by default it is off.
 
@@ -1981,7 +2218,8 @@ JTAlert, GridTracker and the other programs connected via UDP receive the NBMODE
 
 - «I no longer see anyone»: often **Only new DXCC or grids on the band** is on; with many countries worked it hides almost everything. Switch it off from the right-click on the **Filters** button of the listening block or with the **only new (band)** pill of the Filters window.
 - «W&P calls stations I have already worked»: switch on **Ignore › worked before** in the Filters window (or switch off **Ans. B4** in the JTDX view).
-- «I hid the filter rows in the JTDX view and cannot find them»: untick **Hide** next to Wanted.
+- «I hid the highlight rows in the JTDX view and cannot find them»: untick **Hide** next to Wanted, or use **☰ › Decode › Lines to show › Highlight callsigns, grids, countries…**.
+- «I wrote some countries in the rows of the JTDX view to hide them, and now the lines get coloured»: since 1.11.0 those rows highlight. To hide a country use the **DXCC › hide** row of the Filters window.
 - Looking for a hidden line: it is in ALL.TXT (**File › Decode history (ALL.TXT)…**).
 
 # Making a QSO
@@ -2098,6 +2336,16 @@ Example: your CQ is answered by G4ABC (already worked on 20 m, about 1400 km) an
 
 Fox, Hound and NCCC Sprint log as before.
 
+**The message in the bar (1.11.0).** After every logging, also with automatic logging and with the Log QSO button, the
+status bar writes «QSO with K1ABC logged (20m FT8)». So you know the QSO is in the log and you do not press Log QSO a
+second time. If a Log QSO window is already open and waiting, the **Log QSO** button brings it to the front instead of
+staying silent, and the log window, if it is open, is updated after every QSO.
+
+**RX and TX frequency (1.11.0, ideas by PA1HD for QO-100).** The receive frequency of the log (FREQ_RX) is computed with
+the audio of the RX cursor: correct also with QO-100, with satellites and with split. In the **Log QSO** window, under
+«RX Frequency», there is the read-only **TX Frequency** field (in MHz with 6 decimals): it is the transmit frequency that
+goes into the log (the uplink, for satellites).
+
 **No duplicates.** The same callsign, on the same band and in the same mode, is logged automatically **only once within 10 minutes**. In the detailed log: `LOG QSO K1ABC 20m FT8 gia' registrato da meno di 10 minuti: niente seconda registrazione automatica` (already logged less than 10 minutes ago: no second automatic logging). The **Log QSO** button always logs: if you really want a second QSO, press it yourself.
 
 ## Wanted and DXpedition
@@ -2117,7 +2365,20 @@ Matching lines get the **Wanted (W&P)** or **DXpedition** color (*Settings › C
 
 ## Automatic Hound and SuperFox
 
-**Decode › Mode › Automatic Hound when a Fox is heard** (on by default).
+**☰ › Automation › DXpedition (Fox/Hound) › Automatic Hound when a Fox is heard** (on by default).
+
+**The DXpedition menu (since 1.11.0).** In every view there is the **DXpedition (Fox/Hound)** submenu, in **☰ ›
+Automation** and in **☰ › Decode › Mode**, with a single choice marked: **Off (normal FT8)**, **Hound**,
+**SuperHound**, **Fox**, **SuperFox**. Below there are **Automatic Hound when a Fox is heard** and **Recognize SuperFox
+in normal FT8**. A button at the top shows the state and is red when Fox or Hound is on: in the normal and JTDX views it
+is always visible, in the compact and MSHV views only when they are on.
+
+- Every change switches off **Enable Tx**; during transmission it cannot be changed.
+- If a QSO is in progress, and before turning on Fox or SuperFox, the program asks for confirmation.
+- **Off (normal FT8)** goes back to normal FT8.
+- **Leaving FT8** (for example switching to FT4 or MSK144) Fox, SuperFox, Hound and SuperHound switch off by themselves,
+  the Fox queue is emptied and Enable Tx switches off. The status bar says so.
+- With Fox or SuperFox the Multi Answer switches off (see the «Multi Answer» chapter).
 
 **What it is for.** In normal FT8, when the **Fox** of a DXpedition is decoded (compound messages with «RR73;» in two different periods), NBMODES switches to **Hound** by itself:
 
@@ -2134,7 +2395,7 @@ Matching lines get the **Wanted (W&P)** or **DXpedition** color (*Settings › C
 
 **When it does not start.** It does not switch to Hound if you are working another station or have TX on. If you leave Hound by hand, it does not try again for 30 minutes. Without your callsign in the Settings it does not start.
 
-**SuperFox.** **Decode › Mode › Recognize SuperFox in normal FT8**: in the even periods it also tries the SuperFox decoder. The lines appear in Band Activity marked «SuperFox» and are never answered in FT8. A double-click on one of these lines switches to SuperFox Hound; or Automatic Hound does it.
+**SuperFox.** **☰ › Automation › DXpedition (Fox/Hound) › Recognize SuperFox in normal FT8**: in the even periods it also tries the SuperFox decoder. The lines appear in Band Activity marked «SuperFox» and are never answered in FT8. A double-click on one of these lines switches to SuperFox Hound; or Automatic Hound does it.
 
 > **Old PCs.** The SuperFox check costs one extra decode every 30 seconds. For this reason it is on by default only on PCs with at least 4 logical processors (for example 4 cores, or 2 cores with Hyper-Threading); with fewer it is off. On a PC with 2 cores switch it on only if you are expecting a SuperFox.
 
@@ -2167,17 +2428,18 @@ Use it when you call CQ. To call stations yourself (W&P) use **Hunt W&P+** inste
 
 ## Where to find it
 
-- **Accessories › FT8/FT4 › Multi Answer**: switches it on and off. The choice is kept from one start to the next.
-- **Accessories › FT8/FT4 › Multi Answer options…**: the options.
-- In the compact and MSHV views the same items are in the **☰** menu; in the compact view there is also a **Multi Answer** tab with its own switch.
+- **☰ › Automation › Multi Answer**: switches it on and off. The choice is kept from one start to the next.
+- **☰ › Automation › Multi Answer options…**: the options.
+- The same items are also in **☰ › Accessories › FT8/FT4**. In the compact view there is also a **Multi Answer** tab with its own switch.
+- **With Fox or SuperFox the Multi Answer switches off by itself** (since 1.11.0) and cannot be switched on again: the message says «Multi Answer does not work with Fox or SuperFox: it comes back on with normal FT8.». Going back to normal FT8 or to Hound it comes back on, with Enable Tx off.
 - In the normal view, with Multi Answer on, the **Queues and lists** box shows the status, the slots and the queue, with the **⚙** button (Multi Answer options).
 
 ## Switching it on and starting, step by step
 
 Example: you are **IK0NHT** on 20 m FT8 and you want to work whoever answers you.
 
-1. Open **Accessories › FT8/FT4 › Multi Answer options…** and check **TX slots at most** (1 by default). To begin with, leave it at 1.
-2. Switch on **Accessories › FT8/FT4 › Multi Answer**. If Hunt W&P+ was on, it switches off.
+1. Open **☰ › Automation › Multi Answer options…** and check **TX slots at most** (1 by default). To begin with, leave it at 1.
+2. Switch on **☰ › Automation › Multi Answer**. If Hunt W&P+ was on, it switches off.
 3. Select **Tx6** (CQ) and press **Enable Tx**.
 4. Stations that answer you enter the queue. At the end of every decode, Multi Answer answers the first in the queue.
 5. When a QSO is over (RR73 on air), it moves to the next one. If the queue is empty it goes back to CQ **with TX on**: the box says so («Queue empty: CQ follows after the RR73 (Halt to stop)»).
@@ -2387,8 +2649,8 @@ It works only in **FT8 and FT4**. It is useful for hunting new DXCCs, grids or b
 
 ## Switching it on, step by step
 
-1. Press **⚙** next to the **Hunt W&P+** button (or *☰ › Hunt W&P+ options…*) and choose the criteria. By default it calls **new DXCCs** and **new grids or bands**, with a minimum SNR of −18 dB.
-2. Switch on **Hunt W&P+**: button in the normal view next to **W&P** (green dot = on), *☰ › Hunt W&P+* in the compact and MSHV views, **Wanted** box in the JTDX view. If Multi Answer was on, it switches off.
+1. Press **⚙** next to the **Hunt W&P+** button (or *☰ › Automation › Hunt W&P+ options…*) and choose the criteria. By default it calls **new DXCCs** and **new grids or bands**, with a minimum SNR of −18 dB.
+2. Switch on **Hunt W&P+**: button in the normal view next to **W&P** (green dot = on), *☰ › Automation › Hunt W&P+* in every view, **Wanted** box in the JTDX view. If Multi Answer was on, it switches off.
 3. A status line shows the target, the criterion, the QSOs of the session, Auto CQ and listening.
 4. To put a station ahead of all the others: **Ctrl+double-click** its line (priority queue, «▶ n» at the end of the line). In the ⚙ window a click on the callsign removes it.
 
@@ -2607,7 +2869,7 @@ It shows the whole period as a waterfall with the **white power curve**: you see
 
 There are two ways to see it:
 
-- **window of its own** (View › Meteor scatter display): at the top the title, the MS mode pills, **ZAP carriers**, **NB2 (spares the pings)**, **Auto (neural network)**, the **«Previous period»** button and the **«Main window»** button (it brings the main window back to the front). Below them the **«White line level»**, the two panels **«Whole period»** and **«Previous period»**, and at the bottom the session statistics;
+- **window of its own** (**☰ › View › Meteor scatter display**, or the **Open MS display** button): since 1.11.0 it opens small (about 820×570) and can be narrowed down to about 560×450 with text of the same size; the row of controls wraps, «Previous period» and «Main window» stay on the right; size and position are saved by themselves. At the top the title, the MS mode pills, **ZAP carriers**, **NB2 (spares the pings)**, **Auto (neural network)**, the **«Previous period»** button and the **«Main window»** button (it brings the main window back to the front). Below them the **«White line level»**, the two panels **«Whole period»** and **«Previous period»**, and at the bottom the session statistics;
 - **inside the MSHV view** (View › Main window arrangement › MSHV view): the display is part of the window, with more controls (see the table below). Here the statistics are not shown.
 
 Above each panel there is the reminder: **left click: narrow window**, **right click: double window**. Red lines mark the decodes.
@@ -2625,6 +2887,7 @@ The click decode always uses maximum depth and runs in a thread of its own: the 
 
 - **Real time** (MSHV view, on by default): in MSK144 every ping above the noise is decoded as soon as it ends, without waiting for the end of the period.
 - **Auto (neural network)** in the window of its own, or **Decode all** in the MSHV view (they are the same switch, off by default): at the end of every period a small neural network (N1) finds the meteor and aircraft pings (not sparks or carriers) and decodes them by itself, as with a left click. All the neural networks together have a CPU cap of 5%.
+- **One ping, one decode** (1.11.0): in MSK144 the ping that has just ended is not decoded a second time if the real-time decoding already has its line: no more double lines. Your click on the ping always decodes.
 
 ### Session statistics
 
@@ -2705,16 +2968,25 @@ Optional, off by default. You turn it on with the **2nd decoder (N)** box in the
 
 ### Macros as in MSHV
 
-**Tools › MS macros (as MSHV)…** opens the MSHV macro window. It is also under the **Macro** button next to «Generate Std Msgs».
+Since 1.11.0 the Tx1–Tx7 macros as in MSHV are in the **Tx Macros** tab of the Settings, above the usual free-text
+phrases. **☰ › Tools › MS macros (as MSHV)…** and the **Macro** button of the MS display open that tab.
 
-- **Macros by region**: Region 1, 2, 3 (IARU), 7 macros per group.
-- **Macros option for JTMS, FSK441, ISCAT, JT6M**: **Report**, **Locator** or **RSQ and serial number**.
-- A separate group for **MSKMS**.
-- Placeholders: %M (my callsign), %T (his), %R (report), %G4 / %G6 (locator), %QRG (the 3 kHz digits where you listen, for example 370), %N (3-digit serial number).
-- **Set default macros** restores the original values.
-- NBMODES has six Tx lines: MSHV's Tx7 (CQ with the QRG) stays in the window; to call CQ with the QRG put it in Tx6.
+- **Distance unit** and **Macros by region** (Region 1, 2, 3 IARU): the same choices as in the General tab.
+- **Macros option for JTMS, FSK441, ISCAT, JT6M**: **Report**, **Locator** or **RSQ and serial number** (a separate group
+  for MSKMS).
+- **Macros option for MSK144, FT8, FT4, Q65, JT65**, with **Activity type** (Standard, VHF contests, Field Day, Roundup,
+  WW Digi, EME…): the same choice as in the Advanced tab.
+- **Placeholders**: %M (my callsign), %T (his), %R (report), %G4 / %G6 (locator), %QRG (the 3 kHz digits where you
+  listen, for example 370), %N (serial number), plus %O, %H, %SO, %SH as in MSHV.
+- **Generate the messages** rebuilds the Tx lines at once; next to each line a mark says whether the message can be
+  encoded.
+- A line out of format has a **red border** and, when you turn on TX, NBMODES asks for confirmation.
 
-After OK the Tx1-Tx6 lines are rebuilt at once. The auto-sequence follows the messages of these macros.
+The default macros give exactly the same messages as before: if you touch nothing, nothing changes. The special cases
+stay with the program (nonstandard callsigns, MSK144 short messages, EME, Fox/Hound, Multi Answer). In the FSK441, JTMS,
+ISCAT, JT6M and MSKMS modes the CQ with the frequency («CQ 370 …») is the **Tx7** macro, and the «Tx CQ» box is grey.
+
+The auto-sequence follows the messages of these macros.
 
 **Example**: IZ7NLJ works FSK441 in Region 1 with the «Report» type. He calls «CQ 370 IZ7NLJ»; K1ABC answers, NBMODES computes the report from his pings and prepares «K1ABC IZ7NLJ 26».
 
@@ -2730,7 +3002,8 @@ In MS modes, on lines with a locator, NBMODES adds the hot spot angles after dis
 
 To see them, turn on at least one of **«Show distance in messages with grid»** and **«Show azimuth in messages with grid»** in **Settings › General**.
 
-**Example**: from JN70 towards a station 1200 km away with a direct azimuth of 60°, the line shows about «HOT A 49° B 71°». Try one of the two sides first and watch the ping statistics.
+**Example**: from JN70 towards a station 1200 km away with a direct azimuth of 60°, the line shows about «HOT A 49° B 71°». Try one of the two sides first and watch the ping statistics. Since 1.11.0 the rotator can go to the HOT spot by itself:
+see «Rotator on the HOT A/B spots (meteor scatter)» in the **VHF: tropo, aircraft, chat and rotator** chapter.
 
 # EME
 
@@ -2824,6 +3097,22 @@ The second tab, **Rotator**, chooses the rotator protocol (see «Rotator»).
 
 If you have LIVETROPOVHF, NBMODES asks whether it may read its data (read only) to use terrain and refraction instead of the smooth 4/3 earth.
 
+### Where the aircraft come from and the «Aircraft data» window (1.11.0)
+
+The aircraft positions are asked, in this order, of **airplanes.live**, of the backup source **VHF e Superiori** and of
+**OpenSky**; each request waits at most 20 seconds. Requests go out only with aircraft scatter on, from 50 MHz up and
+with both locators (yours and the DX's).
+
+- **☰ › Accessories › Aircraft scatter › Aircraft data (exchange with the services)…** shows every exchange with the
+  services: columns Service, Request, HTTP, Time, Bytes, Limit left and Error, and the tabs **Control table** (for each
+  aircraft: used or discarded, and why), **Received text** and **Request**. The **Only used** and **Stop** boxes help
+  reading. If the window is empty it says why. Tokens and passwords are never shown.
+- **☰ › Accessories › Aircraft scatter › VHF e Superiori source (.feed file)…** (or the button in the Aircraft data
+  window) sets the backup source, a .feed file of Virtual Radar Server; the credentials go into the system keychain.
+
+It is useful when no warnings arrive and you want to understand whether the problem is the service, the network or the
+aircraft filters.
+
 ### Sending the windows to the DX
 
 **Accessories › Aircraft scatter ▸ Aircraft scatter: send the windows to the DX (KST)…** prepares a message for the 144 MHz ON4KST chat with the next windows (with the **«include the frequency and the period»** box). **Send** copies the text: paste it yourself into the KST chat with Ctrl+V. **Edit** makes it writable. If there are no windows in the next 15 minutes NBMODES says so.
@@ -2876,7 +3165,20 @@ If the last message of the chosen station contains a sked request (for example �
 - **Bands** filters (HF, 6 m, 4 m, 2 m, 70 cm, 23 cm) and **Modes** filters (FT8, MSK144, Q65, CW/SSB); **only new grids/DXCC** box.
 - **POTA** button (off by default): reads the Parks on the Air activators every 90 s, only while the window is open; POTA rows have a green background.
 - **Click** on a spot = QSY and DX call; **double-click** = QSY and call. With a CW or SSB spot the double-click only does QSY and callsign, never automatic TX.
-- Buttons **Manual spot…**, **Cluster command…**, **Settings**, **Connect/Disconnect**.
+- Buttons **Manual spot…**, **Cluster command…**, **Settings**, **Connect/Disconnect** and (since 1.11.0)
+  **Telnet / commands…**.
+
+### The cluster Telnet window (1.11.0)
+
+**☰ › Accessories › Chat & Cluster › Telnet cluster…** (or the **Telnet / commands…** button) shows the server text
+just as it arrives, on the same connection as the table: useful to give commands such as `sh/dx 20` and read their
+answer.
+
+- **Command:** box with the history of the commands given, **Send** button.
+- **Stop scrolling**, **Copy**, **Clear**, **Connect**/**Disconnect**; the last 1000 lines are kept.
+- Double click on a «DX de» line: QSY and callsign, never transmission.
+- The password never appears. The saved password is sent only when the server really asks for it; a secret line typed
+  without a connection is not sent, and it says so («(not sent: not connected)»).
 
 ### Sending a spot
 
@@ -2915,20 +3217,57 @@ It works by itself, without the network: it uses only your FT8 and FT4 decodes w
 
 1. Start the rotator server: Hamlib's **rotctld** (usually port 4533) or **PstRotator** with UDP control (port 12040).
 2. Choose the protocol in **Accessories › Aircraft scatter ▸ Aircraft scatter options…**, **Rotator** tab: **rotctld (Hamlib, TCP)** or **PstRotator (UDP)** (PstRotator by default), with Host and Port. **Test (bearing to DX)** turns the antenna towards the locator in the DX box.
-3. Turn the rotator on with **Tools › Rotator (rotctld)…**: enter the address (host:port). An empty box turns the rotator off.
+3. Turn the rotator on with **☰ › Tools › Rotator (rotctld)…**: since 1.11.0 it first asks for the **Protocol:** (**PstRotator (UDP)** or **Hamlib rotctld (TCP)**), then the address (host:port). An empty box turns the rotator off.
 4. From then on, when you choose a DX with a double-click and its locator is known, the antenna turns towards it. If the DX is outside the lobe (25°) the status bar writes «K1ABC is outside the antenna lobe (antenna 40°, DX 75°)».
 
 **Point the rotator** is also in the aircraft scatter warning (azimuth and elevation) and in the KST chat menu.
 
-> **Attention**: Tools › Rotator (rotctld)… changes only address and port. If you use rotctld, check in the **Rotator** tab that the protocol is «rotctld (Hamlib, TCP)».
+> **Attention**: the protocol chosen here and the one in the **Rotator** tab are the same choice. If the antenna does not turn, check that it is the one of your server (PstRotator or rotctld).
+
+### The «Station» window: rotator and power meter
+
+**☰ › Tools › Station (rotator, power, SWR)…** (new in 1.11.0) opens a window that you can keep open next to the main
+one:
+
+- **Rotator** box (if the rotator is on): the **Now** position, the **Azimuth** box with the **Turn** button, **Stop**,
+  **To DX** and **Long path** (with the degrees). With the rotator off it says «Rotator off.» and offers **Rotator
+  settings…**;
+- **Power meter (from the radio)** box: **Power**, **SWR** and **ALC** read from the radio, only in transmission, with
+  the same colour thresholds as the status bar.
+
+With the window closed it asks nothing of the rotator and the radio: it does not weigh on the PC. Amplifier and antenna
+switch will come in a later phase.
+
+### Rotator on the HOT A/B spots (meteor scatter)
+
+**What it is for.** In meteor scatter the trails work better if you point a little to the side of the path (see «Hot
+spots» in the «Meteor scatter» chapter). Since 1.11.0 the rotator can go to those points by itself instead of the
+direct bearing.
+
+**Where.** **☰ › Tools › Meteor scatter HOT A/B for the rotator…**. In the window:
+
+- **Send the rotator to HOT A or HOT B instead of the direct bearing** (off by default);
+- **Hot spot**: **Automatic** (the best side now for sporadic meteors), **HOT A** (left of the path) or **HOT B** (right
+  of the path);
+- **Method**: the AMS table (as WSJT-X) or the geometric calculation, with **Distance from the path** and **Trail
+  height** (the height changes only the elevation).
+
+**How it works.** It applies in MSK144, FSK441, JT6M, JTMS and ISCAT (aircraft scatter always uses the direct bearing).
+With the box on, the rotator (double click on the DX, KST chat) and the azimuth label use the HOT azimuth. With
+**Automatic** the side is chosen **at the start of the sked** and stays the same until you change DX: halfway through the
+sked the antenna does not move, even if with time the best side changes.
+
+**Example.** You make an MSK144 sked with IK0ABC at 900 km. With the box on and «Automatic», at the double click on his
+callsign the rotator goes to the best side at that moment (for example HOT A) and stays there for the whole sked.
 
 ### Status file for rotator programs (YA-ROT and similar)
 
-NBMODES writes `nbmodes_status.txt` and, identical, `wsjtx_status.txt` in the instance's temporary folder: `%TEMP%\NBMODES-IC8TEM` (with several instances, started with `--rig-name=<name>`, `%TEMP%\NBMODES-IC8TEM - <name>`). It is not the folder of **File › Log ▸ Open log directory**, and it is deleted when the program closes.
+NBMODES writes `nbmodes_status.txt` and `wsjtx_status.txt` in the instance's temporary folder: `%TEMP%\NBMODES-IC8TEM` (with several instances, started with `--rig-name=<name>`, `%TEMP%\NBMODES-IC8TEM - <name>`). It is not the folder of **File › Log ▸ Open log directory**, and it is deleted when the program closes.
 
 - One line, fields separated by `;`, like MSHV's `mshv_status.txt`: RX frequency in MHz with a dot; mode; DX callsign; report; TX mode; DX locator (`n/a` when missing).
 - Example: `144.174;FT8;K1ABC;-15;FT8;FN42`.
 - The file is updated as soon as frequency, mode, report, DX callsign or DX locator change, and it is replaced in one go: a reader never finds it half written.
+- **HOT spots (since 1.11.0).** With the HOT box on and a meteor scatter mode, only `nbmodes_status.txt` has three more fields at the end: the HOT azimuth in whole degrees, the letter A or B and the side on the ground (N, E, S or W). Example: `144.36;MSK144;IK0ABC;26;MSK144;JN61;262;A;S`. `wsjtx_status.txt` always stays with six fields, the same as WSJT-X, so the programs that read the WSJT-X file do not find unknown fields. YA-ROT reads the HOT spots from version 1.0.4.
 
 # Satellites and crossband
 
@@ -3025,13 +3364,16 @@ In the **Source** drop-down list you find:
 | Source (start of the name on screen) | What to type in «File or DLL» | Notes |
 |---|---|---|
 | **I/Q WAV file (I left, Q right)** | the WAV file (**Browse…** button) | to test without an SDR, with a recording |
-| **ExtIO DLL, 64-bit only** | the ExtIO DLL | Windows only; almost all ExtIO DLLs made for HDSDR are 32-bit and do **not** work |
+| **ExtIO DLL** | the ExtIO DLL | Windows only; the DLL must have the same architecture as NBMODES (64 or 32 bit, see below) |
 | **SDRplay RSP (SDRplay API 3.x)** | nothing | needs the SDRplay API, installed separately; below it there are **LNA state**, **gain reduction** and **AGC** |
 | **TCI I/Q (ExpertSDR, SunSDR…)** | the address, for example `localhost:40001` | empty = the same TCI server as the radio |
 | **IC-7610 direct, [USB 2] I/Q port** | nothing | needs the FTDI D3XX driver from Icom's USB I/Q package |
 | **I/Q from a stereo sound card (FUNcube, Softrock, FiFi-SDR)** | the name of the sound card | |
 | **SDRangel (all other SDRs)** | the SDRangel program or its start script | API on 127.0.0.1:8091, I/Q on UDP 9998 |
 | **RTL-SDR via network (rtl_tcp)** | address and options, for example `192.168.1.20:1234 gain=30` | empty = 127.0.0.1:1234 |
+| **SpyServer (Airspy, HF+, RTL-SDR via network, receive only…)** (1.11.0) | address and options, for example `192.168.1.20:5555 rate=48000 gain=10` | empty = 127.0.0.1:5555; the sample rate is set by `rate=` (48000 by default), not by the drop-down; `gain=` applies only if the server allows control |
+| **KiwiSDR I/Q (HF receiver via network…)** (1.11.0) | address and options, for example `kiwi.example.org:8073 pwd=secret ritardo=0.8` | 0-30 MHz; follows the radio's frequency; DT is corrected with the KiwiSDR's GPS time |
+| **KiwiSDR audio (USB demodulated by the receiver…)** (1.11.0) | as above, for example `kiwi.example.org:8073 ritardo=1 comp=0` | the lightest on the network; the second channel only on the radio's frequency, no wideband |
 
 NBMODES controls the SDRs in this list directly. **All other SDRs are controlled through SDRangel**, which is a separate
 program and is not included. The SDRplay API, the FTDI D3XX driver and the ExtIO DLLs are not included either: you install
@@ -3040,6 +3382,19 @@ them from the makers' websites.
 **Who made what.** Direct reading of the IC-7610 from the [USB 2] port comes from **ic7610ftdi** by Christoph Berg
 DF7CB (MIT licence). **SDRangel** is by Edouard Griffiths F4EXB (GPLv3): it is a separate program, and NBMODES controls it
 from outside.
+
+**Network receivers (1.11.0): KiwiSDR and SpyServer.** They are for receiving only: transmission always stays on the
+radio and the frequency follows the radio's. `ritardo=` (in seconds; the word is Italian for «delay») compensates the
+network delay; above 2 seconds a warning appears. Errors (for example «KiwiSDR: too many users, all channels are busy;
+new attempt in 30 s») appear in red in the status bar, without windows, and NBMODES tries again every 30 seconds. In dual
+listening these sources always count as a **remote receiver** (see «Dual listening»). With the KiwiSDR the
+**Calibrate…** button does not use the ppm correction. None of the three has been tested with a real server yet: tell
+IC8TEM how it goes.
+
+**The ExtIO DLL must have the same architecture as NBMODES (1.11.0).** 64-bit NBMODES loads 64-bit ExtIO DLLs; 32-bit
+NBMODES loads **32-bit ExtIO DLLs** (almost all the ones made for HDSDR), and the IC-7610 direct also works in 32 bit. A
+DLL of the wrong architecture gives a clear message («this ExtIO DLL is 64-bit and this NBMODES is 32-bit…»). If you
+only have 32-bit ExtIO DLLs, install 32-bit NBMODES. The 32-bit version has not yet been tested with a real SDR.
 
 For **rtl_tcp** the «File or DLL» field accepts, besides the address, these words: `gain=` (from 0 to 60 dB, or `auto`),
 `ppm=` (crystal correction), `agc=0` or `agc=1`, `direct=0`, `1` or `2` (direct sampling, for HF with the dongles that
@@ -3305,7 +3660,17 @@ in the field that is neither a frequency nor a mode, the status line says «not 
   you, **orange** = a Wanted station, **purple** = a new DXCC.
 - **DX heard** tab: one row per callsign and band, the latest on top, with the number of times (**Count**) and, in
   **New**, «DXCC» (new country) or «band» (country already worked, but not on this band).
-- **Double click** on a row: the radio goes to that frequency and the callsign goes into **DX Call**.
+- **DX alerts** tab (new in 1.11.0): one row for each DX worth calling, with all the bands and modes where you hear it
+  (for example «20m FT8, 17m FT4»). Columns **Why**, **Callsign**, **DXCC**, **Heard on**, **dB**, **UTC**, **CQ**. At
+  the top go the new DXCCs, then the new bands, the new modes (FT8/FT4 only), the expeditions and the Wanted stations. A
+  row disappears after 15 minutes without being heard or as soon as the QSO is logged (at most 300 rows). Double click:
+  the radio goes to the DX in its mode (FT8 or FT4), never transmitting; with Enable Tx on or in Fox/Hound it does not
+  move and says so. Right click: spot, always with the confirmation window. No sounds and no automatic spots. In the
+  **New** column of DX heard «mode» can now appear too.
+- **Double click** on a row: the radio goes to that frequency and the callsign goes into **DX Call**. If **Enable Tx**
+  is on, since 1.11.0 the band change switches it off («Spot …: Enable Tx turned off before the QSY»): so the old message
+  does not go out on the new band. If a message is already on the air it finishes its period, then the band changes. It
+  also applies to the spots of the DX cluster and of the Telnet window.
 - **Right click**: **Spot K1ABC to the DX cluster…**, **Spot K1ABC to DXSummit…** (if DXSummit is on), **Tune the radio
   there**. The spot **always** asks for confirmation.
 - At the bottom: the status line («14 channels, FT8 · 120 decodes · last K1ABC on 14.090 MHz»), the **Alerts** and
@@ -3738,7 +4103,7 @@ to one source only.
 
 ### Where it is
 
-**Help › Automatic updates…** (Windows only).
+**☰ › Help › Automatic updates…** (Windows only).
 
 ### How it works
 
@@ -3749,14 +4114,17 @@ to one source only.
   is discarded. While transmitting, download and check stop and resume when TX is over. The package is unpacked **only
   once** in the temporary files folder (`%TEMP%\NBMODES-IC8TEM-update`, about 250 MB); old copies are deleted by
   themselves. If the network or the disk give an error, NBMODES tries again later.
-- Then NBMODES asks **"Install now?"**. The question never appears while transmitting.
+- Then NBMODES asks **"Install now?"** («NBMODES update» window). The question never appears while transmitting or on
+  top of another dialog window, and it does not take the keyboard: an Enter typed during a QSO installs nothing.
   - **Install now**: the update starts as soon as the station is idle (no TX, **Enable Tx** and Tune off, no dialog
     window open) for at least **2 minutes** in a row. Then NBMODES restarts with the same radio and the same parameters.
     Before copying, the files being replaced are set aside in the `.nbm-old` folder inside the installation: if the
     copy stops halfway (for example an antivirus locks a file), the previous version is put back and NBMODES starts as
-    before. If the disk does not have enough space, the update does not start and the status bar says how many MB are
-    needed.
+    before. The backup copy is deleted by itself at the first successful start of the new version. If the disk does not
+    have enough space, the update does not start and the status bar says how many MB are needed.
   - **Later**: NBMODES asks again at the next start, without downloading it again.
+  - If after 4 minutes the old NBMODES is still open (for example closing is blocked by the CAT), the installation gives
+    up: it copies nothing and does not start a second copy. It tries again the next time.
 
 ### The options
 
@@ -3774,6 +4142,26 @@ to one source only.
 > 64-bit package and NBMODES would no longer start.
 
 > **On the air.** If you make a long QSO with Enable Tx on, the update waits: it never interrupts a transmission.
+
+## Saved files and folder cleaning
+
+NBMODES can save the audio of the periods (**☰ › File › Save**) and, so as not to fill the disk, delete the old files.
+The two cleanings are:
+
+- **☰ › File › Save › Keep saved WAV files** › 3, 7, 14, 30 days or Forever (**7 days** by default, chosen at the first
+  start together with «Save all»);
+- **☰ › File › Save › Remove saved files after 30 days** (off by default).
+
+**Since 1.11.0 they delete only the files that the program itself saved**, recognised by their name: `yymmdd_hhmmss.wav`,
+`yymmdd_hhmm.wav` and `yymmdd_hhmm.c2`, `yymmdd_hhmmss_S.wav` (dual listening) and, only for the first one, the pieces of
+the MSK144 pings (`yymmdd_hhmmss_ss.ss.wav`). Every other file in the folder stays where it is. Before, «Remove saved
+files after 30 days» deleted **all** the old files in the folder, even the ones you had put there.
+
+The check starts one minute after start-up and then every 6 hours; the detailed log says how many files it deleted and
+how many it left.
+
+> **Tip:** do not keep your own recordings in the folder of the saved files. They are safe now, but a separate folder is
+> easier to find.
 
 ## Acceptance tests and station check
 
@@ -4082,6 +4470,10 @@ In 1.10.0 the normal view shrinks by itself down to about 600 px of control card
 
 ## Menu items in English
 
+The new menu items and windows of 1.11.0 (for example **Automation**, **DXpedition (Fox/Hound)**, the menu tooltips)
+are in English and Italian; in the other languages they come out in English until the next round of translations. Their
+place in the ☰ menu is the same: look for them with the help of this manual, or switch to English for a moment with
+`nbmodes.exe --language en`.
 
 ## The program closes or freezes
 
@@ -4124,7 +4516,7 @@ Shortcuts save time, above all during a pile-up. The full WSJT-X list is in **He
 | Alt+C | Changes the choice of the «CQ:» drop-down |
 | Alt+B | Turns Best S+P on or off (FT4 only) |
 | Ctrl+F | Goes to the free text message (Tx5) and clears it, in the standard messages tab |
-| Ctrl+L | Looks up the callsign in the database and generates the messages |
+| Ctrl+L | Looks up the callsign in the database and generates the messages (since 1.11.0 it finds the locator even beyond one million lines of CALL3.TXT) |
 | Ctrl+I | Adds the DX Call to the ignore list |
 | Alt+O | Changes operator |
 
@@ -4145,7 +4537,7 @@ Shortcuts save time, above all during a pile-up. The full WSJT-X list is in **He
 | Key | What it does |
 |---|---|
 | Ctrl+Shift+P | Compact view (on and off) |
-| Ctrl+Shift+M | Opens the ☰ menu in the compact view |
+| Ctrl+Shift+M | Opens the ☰ menu (in every view since 1.11.0) |
 | Ctrl+Shift+G | Log window (File › Log › Log…) |
 | Shift+D | Decodes the whole period again |
 | Alt+Z | Restarts the stuck decoder |
@@ -4841,5 +5233,7 @@ Everything else is the work of **IC8TEM**, written with the help of Claude (Anth
 **Special thanks** to Pierluigi, IK0NHT; Giuseppe, IK7FPV; IW2DNI; Fabio, IZ7NLJ.
 
 **Thanks to the testers**: Davide, IU2SLB; DK5EW; IW1DQS; IU1TKT; Ivan, IZ0JNY; IU6PPX; IT9FTP; IZ8DSX; Simona, IU5HIU (tests on Linux); IQ6TC; IC8FAX; IU8RYQ; IU1DOF; IK0CHU; IK3BNO; IK5AEQ; IZ0BTV; IK3JLT; IZ7AUH; IT9RWB; Maurizio, IU1MJS; IV3DXW; Paolo, IW1ACL; Fabrizio, IZ1DNQ.
+
+**Ideas for QO-100**: PA1HD (RX frequency in the log computed with the RX audio, TX frequency in the Log QSO window; ideas rewritten for NBMODES).
 
 And to all the radio amateurs who try the test versions and send their logs.
