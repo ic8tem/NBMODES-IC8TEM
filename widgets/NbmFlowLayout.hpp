@@ -7,6 +7,7 @@
 #define NBM_FLOW_LAYOUT_HPP
 
 #include <QLayout>
+#include <QSet>
 #include <QSpacerItem>
 #include <QWidget>
 #include <algorithm>
@@ -27,11 +28,28 @@ namespace nbm
       items_.insert (std::max (0, std::min (index, int (items_.size ()))), new QWidgetItem {w});
       invalidate ();
     }
+    // IC8TEM-Claude (17/12, voce 464, IC8TEM: «mantenendo inalterata la grandezza delle scritte», richiesta della sessione
+    // generale: «Allinea di nuovo a destra Periodo precedente e Finestra principale»): widget «in coda», allineati al bordo
+    // destro dell'ultima riga se ci stanno, altrimenti su una riga a parte pure a destra. Gli altri usi non cambiano.
+    void addTrailing (QWidget * w)
+    {
+      addChildWidget (w);
+      auto * item = new QWidgetItem {w};
+      items_.append (item);
+      trailing_.insert (item);
+      invalidate ();
+    }
     void addSpacing (int size) {addItem (new QSpacerItem {size, 0, QSizePolicy::Fixed, QSizePolicy::Minimum}); invalidate ();}
     void addStretch (int = 0) {addItem (new QSpacerItem {0, 0, QSizePolicy::Fixed, QSizePolicy::Minimum}); invalidate ();}
     int count () const override {return items_.size ();}
     QLayoutItem * itemAt (int i) const override {return items_.value (i);}
-    QLayoutItem * takeAt (int i) override {return i >= 0 && i < items_.size () ? items_.takeAt (i) : nullptr;}
+    QLayoutItem * takeAt (int i) override
+    {
+      if (i < 0 || i >= items_.size ()) return nullptr;
+      auto * item = items_.takeAt (i);
+      trailing_.remove (item);
+      return item;
+    }
     Qt::Orientations expandingDirections () const override {return {};}
     bool hasHeightForWidth () const override {return true;}
     int heightForWidth (int width) const override {return doLayout (QRect {0, 0, width, 0}, true);}
@@ -82,6 +100,7 @@ namespace nbm
       for (auto * it : items_)
         {
           if (it->isEmpty () && !it->spacerItem ()) continue;
+          if (trailing_.contains (it)) continue;   // voce 464: dopo, a destra
           auto const s = it->sizeHint ();
           if (x + s.width () > area.right () + 1 && !line.isEmpty ())
             {
@@ -94,11 +113,45 @@ namespace nbm
           x += s.width () + h_;
           lineH = std::max (lineH, s.height ());
         }
+      // voce 464: i widget in coda, allineati a destra (sulla stessa riga se ci stanno, altrimenti su una riga a parte)
+      QList<QLayoutItem *> tail;
+      int tailW = 0, tailH = 0;
+      for (auto * it : items_)
+        if (trailing_.contains (it) && !it->isEmpty ())
+          {
+            auto const s = it->sizeHint ();
+            tailW += s.width () + (tail.isEmpty () ? 0 : h_);
+            tailH = std::max (tailH, s.height ());
+            tail << it;
+          }
+      if (!tail.isEmpty ())
+        {
+          bool const sameLine = !line.isEmpty () && (x - area.x ()) + tailW <= area.width ();
+          if (!sameLine && !line.isEmpty ())
+            {
+              flush ();
+              y += lineH + v_;
+              lineH = 0;
+            }
+          lineH = std::max (lineH, tailH);
+          flush ();
+          if (!testOnly)
+            {
+              int lx = std::max (area.x (), area.right () + 1 - tailW);
+              for (auto * it : tail)
+                {
+                  auto const s = it->sizeHint ();
+                  it->setGeometry (QRect {QPoint {lx, y + (lineH - s.height ()) / 2}, s});
+                  lx += s.width () + h_;
+                }
+            }
+        }
       flush ();
       return y + lineH - rect.y () + m.bottom ();
     }
 
     QList<QLayoutItem *> items_;
+    QSet<QLayoutItem *> trailing_;   // voce 464
     int h_, v_;
   };
 }

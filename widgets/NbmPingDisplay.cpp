@@ -39,6 +39,7 @@
 #include <QSettings>
 #include <QSlider>
 #include <QToolTip>
+#include <QTimer>
 #include <QVBoxLayout>
 
 namespace nbm
@@ -523,6 +524,13 @@ namespace nbm
     // restava grigio chiaro di sistema con le scritte chiare del tema scuro (illeggibili); ora prende @back@
     setObjectName ("nbmPingDisplay");
     setAttribute (Qt::WA_StyledBackground);
+    // IC8TEM-Claude (17/12, voce 464, richiesta della sessione generale: «se l'operatore la stringe o la allarga, riparte
+    // dalla sua misura»): la misura e la posizione della finestra a parte si salvano mezzo secondo dopo l'ultimo spostamento
+    // o ridimensionamento fatto dall'operatore (persistGeometry, scritta dalla finestra principale), alla chiusura e all'uscita
+    geomTimer_ = new QTimer {this};
+    geomTimer_->setSingleShot (true);
+    geomTimer_->setInterval (500);
+    connect (geomTimer_, &QTimer::timeout, this, &PingDisplay::flushGeometry);
     // IC8TEM-Claude (17/12, voce 464, IC8TEM: «rimpicciolire questa schermata almeno del 33% mantenendo inalterata la
     // grandezza delle scritte»): partenza 820x570 invece di 1240x880 (-34% e -35%) e margini e spazi piu' stretti (8 -> 4 px,
     // bordo 6x4); chi ha una misura salvata (NBM/PingDisplayGeometry) la tiene: la rimette la finestra principale
@@ -598,10 +606,10 @@ namespace nbm
         refreshList ();
         update ();
       });
-    head->addWidget (periodBtn_);
+    head->addTrailing (periodBtn_);   // voce 464: i due pulsanti restano a destra come prima
     auto * mainBtn = new QPushButton {tr ("Main window"), this};
     connect (mainBtn, &QPushButton::clicked, this, &PingDisplay::mainWindowRequested);
-    head->addWidget (mainBtn);
+    head->addTrailing (mainBtn);
     v->addWidget (head_);
 
     // pannelli del periodo intero e del precedente; a destra (solo nella disposizione MSHV) Tono/Contrasto, 2D/1D, D1/D2
@@ -1525,6 +1533,43 @@ namespace nbm
   {
     QWidget::resizeEvent (e);
     followLayoutMinimum ();
+    userMovedOrResized (e->spontaneous ());
+  }
+
+  // Solo gli spostamenti e i ridimensionamenti del sistema (l'operatore che trascina) e non nel secondo e mezzo dopo la
+  // comparsa (misura e posizione di partenza, minimi del layout): la misura di partenza non si salva come se fosse scelta
+  void PingDisplay::userMovedOrResized (bool spontaneous)
+  {
+    if (!persistGeometry || !spontaneous || embedded_ || !isWindow () || !isVisible ()) return;
+    if (!shownAt_.isValid () || shownAt_.elapsed () < 1500) return;
+    geometryTouched_ = true;
+    geomTimer_->start ();
+  }
+
+  void PingDisplay::moveEvent (QMoveEvent * e)
+  {
+    QWidget::moveEvent (e);
+    userMovedOrResized (e->spontaneous ());
+  }
+
+  void PingDisplay::showEvent (QShowEvent * e)
+  {
+    QWidget::showEvent (e);
+    shownAt_.start ();
+  }
+
+  void PingDisplay::closeEvent (QCloseEvent * e)
+  {
+    flushGeometry ();
+    QWidget::closeEvent (e);
+  }
+
+  void PingDisplay::flushGeometry ()
+  {
+    geomTimer_->stop ();
+    if (!persistGeometry || !geometryTouched_ || embedded_ || !isWindow () || !isVisible ()) return;
+    geometryTouched_ = false;
+    persistGeometry (saveGeometry ());
   }
 
   bool PingDisplay::event (QEvent * e)

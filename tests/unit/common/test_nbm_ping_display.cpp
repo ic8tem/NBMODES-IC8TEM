@@ -274,6 +274,20 @@ private Q_SLOTS:
     // con posto la frase sta tutta (i caratteri del banco di prova sono piu' larghi di quelli del programma: non si prova a 820 px)
     d.resize (1500, 700);
     QTest::qWait (150);
+    // «Periodo precedente» e «Finestra principale» stanno a destra, come prima, a qualunque larghezza (ultima riga)
+    QPushButton * mainBtn = nullptr;
+    for (auto * b : d.findChildren<QPushButton *> ())
+      if (b->text () == "Main window") mainBtn = b;
+    QVERIFY (mainBtn);
+    for (int width : {1500, 820, 640, 560})
+      {
+        d.resize (width, 700);
+        QTest::qWait (150);
+        int const right = mainBtn->mapTo (&d, QPoint {mainBtn->width (), 0}).x ();
+        QVERIFY2 (right >= d.width () - 12 && right <= d.width (), qPrintable (QString ("Finestra principale non a destra: bordo %1 su %2 (larghezza %3)").arg (right).arg (d.width ()).arg (width)));
+      }
+    d.resize (1500, 700);
+    QTest::qWait (150);
     QVERIFY (hint->width () >= hint->sizeHint ().width ());
   }
 

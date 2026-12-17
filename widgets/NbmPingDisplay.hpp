@@ -7,6 +7,8 @@
 #define NBM_PING_DISPLAY_HPP
 
 #include <functional>
+#include <QByteArray>
+#include <QElapsedTimer>
 #include <QImage>
 #include <QList>
 #include <QPointer>
@@ -18,6 +20,7 @@
 #include "lib/nbm_pingcolumn.hpp"   // voce 160: PingColumn
 
 class QLabel;
+class QTimer;
 class QListWidget;
 class QListWidgetItem;
 class QPushButton;
@@ -151,6 +154,11 @@ namespace nbm
     // file WAV per Salva 1 (periodo corrente) e Salva 2 (precedente): percorso completo, vuoto = niente
     std::function<QString (PingPeriod const&)> savePath;
     std::function<QString ()> myCall;   // voce 442: i ping indirizzati a me in rosso
+    // IC8TEM-Claude (17/12, voce 464): la finestra a parte chiama questa con saveGeometry () dopo che l'operatore l'ha spostata
+    // o ridimensionata e alla chiusura; la finestra principale la scrive in NBM/PingDisplayGeometry. Vuota = non si salva
+    // (secondo canale: lo salva la finestra principale a modo suo)
+    std::function<void (QByteArray const&)> persistGeometry;
+    void flushGeometry ();   // salva subito se l'operatore ha cambiato misura o posizione (uscita dal programma)
     Q_SIGNAL void saved (QString const& path, bool ok);
     Q_SIGNAL void liveChanged (bool on);
 
@@ -161,9 +169,16 @@ namespace nbm
   protected:
     void resizeEvent (QResizeEvent * e) override;   // voce 464: altezza minima della finestra a parte secondo la larghezza
     bool event (QEvent * e) override;
+    void moveEvent (QMoveEvent * e) override;
+    void showEvent (QShowEvent * e) override;
+    void closeEvent (QCloseEvent * e) override;
 
   private:
     void followLayoutMinimum ();   // voce 464
+    void userMovedOrResized (bool spontaneous);
+    QTimer * geomTimer_ {nullptr};
+    QElapsedTimer shownAt_;
+    bool geometryTouched_ {false};
     void compute (PingPeriod & p, int upTo);
     void select (double t0, double t1, bool wide);
     void refreshList ();
