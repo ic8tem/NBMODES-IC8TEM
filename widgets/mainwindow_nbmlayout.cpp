@@ -258,6 +258,7 @@
 #include "widgets/NbmFalseDecode.hpp"       // IC8TEM-Claude (11/12, voce 11)
 #include "widgets/NbmVolumeWatch.hpp"       // IC8TEM-Claude (16/12, voce 446): volumi, rotella solo dopo un clic, registro
 #include "widgets/NbmStatoSpie.hpp"         // IC8TEM-Claude (16/12, voce 452): spia AUDIO e conteggio dei periodi vuoti
+#include "widgets/NbmSavedFiles.hpp"        // IC8TEM-Claude (17/12, voce 474): pulizia P2 solo sui file del programma
 
 extern bool filtered;   // IC8TEM-Claude (11/12, voce 210): stato per riga del display (mainwindow.cpp)
 extern bool ignored;
@@ -16336,16 +16337,24 @@ void MainWindow::nbmPruneSavedWav ()
   if (days <= 0) return;
   auto const dir = m_config.save_directory ();
   auto const limit = QDateTime::currentDateTime ().addDays (-days);
-  int removed = 0;
+  int removed = 0, kept = 0;
   qint64 bytes = 0;
-  for (auto const& fi : dir.entryInfoList ({"*.wav", "*.c2"}, QDir::Files | QDir::Writable))
-    if (fi.lastModified () < limit)
-      {
-        bytes += fi.size ();
-        if (QFile::remove (fi.absoluteFilePath ())) ++removed;
-      }
-  if (removed) LOG_INFO ("WAV salvati: tolti " << removed << " file piu' vecchi di " << days << " giorni (" << bytes / 1048576 << " MB) da "
-                         << dir.absolutePath ());
+  // IC8TEM-Claude (17/12, voce 474: «cancella anche i WAV che non sono di WSJT-X», rischio di perdere file
+  // dell'operatore): solo i file che il programma salva da solo (NbmSavedFiles.hpp), mai Salva 1/2 del Display MS,
+  // WAV dell'operatore, JTTY o di altri programmi; niente ordinamento, niente collegamenti
+  QDir unsorted {dir};
+  unsorted.setSorting (QDir::Unsorted);
+  auto const now = QDateTime::currentDateTime ();
+  for (auto const& fi : unsorted.entryInfoList ({"*.wav", "*.c2"}, QDir::Files | QDir::Writable | QDir::NoSymLinks))
+    {
+      auto const modified = fi.lastModified ();
+      if (!modified.isValid () || !(modified < limit)) continue;
+      if (!nbm::savedfiles::removableAutomatic (fi.fileName (), modified, now, days)) {++kept; continue;}
+      auto const size = fi.size ();
+      if (QFile::remove (fi.absoluteFilePath ())) {++removed; bytes += size;}
+    }
+  if (removed || kept) LOG_INFO ("WAV salvati: tolti " << removed << " file piu' vecchi di " << days << " giorni (" << bytes / 1048576 << " MB) da "
+                                 << dir.absolutePath () << ", lasciati " << kept << " *.wav/*.c2 vecchi non salvati dal programma");
 }
 
 // ---------------------------------------------------------------- T1: misura delle risorse
