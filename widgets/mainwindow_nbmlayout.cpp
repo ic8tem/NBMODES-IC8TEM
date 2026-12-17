@@ -2415,11 +2415,37 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
               auto const * hl = head->layout ();
               auto const width = [] (QString const& text, QWidget const * b) {return b->fontMetrics ().horizontalAdvance (text);};
               int const frame = clr->sizeHint ().width () - width (clr->text (), clr);
-              int const need = hl->contentsMargins ().left () + hl->contentsMargins ().right () + title->sizeHint ().width ()
-                  + bp->sizeHint ().width () + width (full, clr) + frame + 8 + 8 + 4 * hl->spacing ();
+              // IC8TEM-Claude (17/12, voce 402): titolo lungo («Stazioni che chiamano la DXpedition IC8TEM» col Fox)
+              // nella colonna stretta della vista JTDX a 1024 px: si accorcia con «…» (testo intero nel fumetto) invece
+              // di restare tagliato a meta' parola. Il testo intero sta in "nbmFullTitle"; se qualcuno cambia il
+              // titolo (modo, WSPR) quello e' il nuovo testo intero. Il titolo corto non cambia mai.
+              QString full_title = title->property ("nbmFullTitle").toString ();
+              if (full_title.isEmpty () || title->text () != title->property ("nbmShownTitle").toString ())
+                full_title = title->text ();
+              int const title_full_w = width (full_title, title);
+              int const title_want = std::min (title_full_w, 20 * title->fontMetrics ().averageCharWidth ());
+              // il «Bypass» della testata non c'e' nella vista JTDX (resta quello dei comandi): niente spazio per lui
+              int const bypass_w = bp->isHidden () ? 0 : bp->sizeHint ().width () + 8;
+              int const others = hl->contentsMargins ().left () + hl->contentsMargins ().right ()
+                  + bypass_w + width (full, clr) + frame + 8 + 4 * hl->spacing ();
+              int const need = others + title_want;
               QString const text = head->width () >= need ? full : QStringLiteral ("✕");
               if (clr->text () != text) clr->setText (text);
+              // il rapporto delle decodifiche si accende solo se c'e' posto anche per il titolo di 20 caratteri; col rapporto
+              // acceso il titolo accorciato deve lasciargli il suo spazio (revisione 17/12)
               bool const show = head->width () >= need + 16 + stat->sizeHint ().width ();
+              int const room = head->width () - (others - width (full, clr) + width (text, clr))
+                  - (show ? 16 + stat->sizeHint ().width () + hl->spacing () : 0);
+              QString const shown = title_full_w > room
+                ? title->fontMetrics ().elidedText (full_title, Qt::ElideRight, std::max (room, 4 * title->fontMetrics ().averageCharWidth ()))
+                : full_title;
+              title->setProperty ("nbmFullTitle", full_title);
+              title->setProperty ("nbmShownTitle", shown);
+              if (title->text () != shown) title->setText (shown);
+              bool const cut = shown != full_title;
+              if (cut) title->setToolTip (full_title);
+              else if (title->property ("nbmTitleCut").toBool ()) title->setToolTip (QString {});   // solo il fumetto messo qui
+              title->setProperty ("nbmTitleCut", cut);
               if (stat && stat->isHidden () == show) stat->setVisible (show);
             }, head};
           head->setProperty ("nbmFitOnLayout", true);
@@ -3613,8 +3639,19 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     // bozzetto: la griglia Tx1-Tx6 e' alta tre righe, i pulsanti grandi stanno subito sotto
     // IC8TEM-Claude (4/12, layout banda a tutta altezza): sei righe quando Tx1-Tx6 sono in colonna;
     // le altre pagine (Coda Fox, Salti di banda) non vanno in colonna: si ricontrolla la disposizione
-    auto cap = [this] (int) {
+    auto cap = [this] (int idx) {
         nbmCapTxTabs (ui->tabWidget, ui->tx1, ui->txb1, m_nbmMock && m_nbmMock->txColumn);
+        // IC8TEM-Claude (17/12, voce 402): vista JTDX, il minimo della scheda e' quello di sei righe Tx1-Tx6 (fitColumn):
+        // la pagina Coda Fox (nove righe di comandi) veniva schiacciata («Invia messaggio» sopra «Testo libero»).
+        // Con quella pagina il minimo e' la sua altezza; tornando ai messaggi, quello di prima
+        if (m_nbmMock && m_nbmMock->jtdxView && ui->tabWidget->property ("nbmJtdxMinH").isValid ())
+          {
+            int h = ui->tabWidget->property ("nbmJtdxMinH").toInt ();
+            if (idx != 0)
+              if (auto * page = ui->tabWidget->widget (idx)) h = std::max (h, page->minimumSizeHint ().height () + 8);   // i comandi, non il contenuto delle liste
+            if (ui->tabWidget->minimumHeight () != h) ui->tabWidget->setMinimumHeight (h);
+            QTimer::singleShot (0, this, [this] {nbmRefreshMockup ();});   // il riquadro «Fox · Hound» va e viene con la pagina
+          }
         nbmFitMainArrangementSoon ();
       };
     connect (tabs, &QTabWidget::currentChanged, this, cap);
@@ -6532,7 +6569,11 @@ void MainWindow::nbmRefreshMockup ()
     // Answer spento (FT8/FT4) il riquadro piccolo con l'interruttore
     if (mk.listsInRight && !mk.g19)   // voce 60: con la colonna G19 decide nbmRefreshCompactMa
       {
-        bool const any = fox || pileup || ma;
+        // IC8TEM-Claude (17/12, voce 402): vista JTDX con la pagina «Coda Fox» davanti (c'e' da sola in Fox): le stesse
+        // liste sono gia' li', e il riquadro «Fox · Hound» sotto toglieva ~65 px alla pagina (a 1024x768 «Testo libero» e
+        // «Invia messaggio» restavano tagliati). Se si passa alla pagina dei messaggi il riquadro torna
+        bool const foxPageShown = mk.jtdxView && ui->tabWidget->currentIndex () == 1;
+        bool const any = (fox && !foxPageShown) || pileup || ma;
         bool moved = false;
         if (mk.listsCard && mk.listsCard->isHidden () == any) {mk.listsCard->setVisible (any); moved = true;}
         bool const off = false;   // IC8TEM-Claude (7/12, bozzetto approvato): Multi Answer si accende da ☰
@@ -8684,6 +8725,26 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
         int const rowH = nbm::txrows::compactRowHeight (ui->tx1);
         for (int i = 0; i < 6; ++i) tb[i]->setMaximumHeight (rowH);
         int const txH = nbm::txrows::fitColumn (ui->tabWidget, tg, rowH);
+        // IC8TEM-Claude (17/12, voce 402): pagina «Coda Fox» nella colonna stretta (vista JTDX a 1024 px): la colonna dei
+        // comandi (Consenti duplicati, S/N, N List, N Slots, Piu' CQ, Ripristina, Testo libero, Invia messaggio) prendeva un
+        // quinto della larghezza e le scritte si tagliavano («Consenti duplica»). Ora prende quanto le serve e le due liste
+        // (Coda, In corso) si stringono (scorrono) e si dividono il resto; righe piu' vicine (nove righe stavano in piu' di
+        // 280 px). Solo in questa vista: le altre non cambiano (si rimette tutto all'uscita)
+        if (!ui->gridLayout->property ("nbmFoxVSpacing").isValid ())   // la spaziatura di serie, una volta sola
+          ui->gridLayout->setProperty ("nbmFoxVSpacing", ui->gridLayout->verticalSpacing ());
+        ui->gridLayout->setColumnStretch (0, 1);
+        ui->gridLayout->setColumnStretch (1, 1);
+        ui->gridLayout->setColumnStretch (2, 0);
+        for (auto * list : {ui->houndQueueTextBrowser, ui->foxTxListTextBrowser})
+          {
+            list->setSizePolicy (QSizePolicy::Expanding, QSizePolicy::Expanding);
+            list->setMinimumWidth (70);
+          }
+        ui->gridLayout->setVerticalSpacing (2);
+        ui->tabWidget->setProperty ("nbmJtdxMinH", txH);   // voce 402: l'altezza minima della scheda con Tx1-Tx6; la pagina Coda Fox ne vuole di piu'
+        if (int const idx = ui->tabWidget->currentIndex ())   // entrando con la pagina Coda Fox gia' davanti
+          if (auto * page = ui->tabWidget->widget (idx))
+            ui->tabWidget->setMinimumHeight (std::max (txH, page->minimumSizeHint ().height () + 8));
         LOG_INFO ("Vista JTDX: Tx1-Tx6 in colonna, riga " << rowH << " px, scheda " << txH << " px");
       }
 
@@ -8876,6 +8937,21 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
       // voce 98: via i minimi delle sei righe; il massimo lo rimette nbmPlaceTxRows (tre o sei righe)
       if (mk.jtdxTabsMin >= 0) nbm::txrows::unfitColumn (ui->tabWidget, ui->gridLayout_6, mk.jtdxTabsMin);
       mk.jtdxTabsMin = -1;
+      if (ui->tabWidget->property ("nbmJtdxMinH").isValid ())
+        {
+          // voce 402: la pagina Coda Fox torna com'era (colonne 2-2-1, liste con la larghezza «giusta», spaziatura di serie)
+          ui->gridLayout->setColumnStretch (0, 2);
+          ui->gridLayout->setColumnStretch (1, 2);
+          ui->gridLayout->setColumnStretch (2, 1);
+          for (auto * list : {ui->houndQueueTextBrowser, ui->foxTxListTextBrowser})
+            {
+              list->setSizePolicy (QSizePolicy::MinimumExpanding, QSizePolicy::Expanding);
+              list->setMinimumWidth (0);
+            }
+          ui->gridLayout->setVerticalSpacing (ui->gridLayout->property ("nbmFoxVSpacing").toInt ());
+          ui->gridLayout->setProperty ("nbmFoxVSpacing", QVariant {});
+        }
+      ui->tabWidget->setProperty ("nbmJtdxMinH", QVariant {});
       for (int i = 0; i < 6; ++i) tb[i]->setMaximumHeight (QWIDGETSIZE_MAX);
       ui->decodedTextBrowser->setNbmWholeLines (false);
       ui->decodedTextBrowser2->setNbmWholeLines (false);
