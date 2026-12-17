@@ -32916,6 +32916,16 @@ In rosso se non è una data valida: in quel caso non si filtra niente</translati
     </message>
     <message>
         <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>this ExtIO DLL is 64-bit and this NBMODES is 32-bit: it cannot be loaded (use the 64-bit NBMODES)</source>
+        <translation>questa DLL ExtIO è a 64 bit e questo NBMODES è a 32 bit: non si può caricare (usa NBMODES a 64 bit)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>this ExtIO DLL is for another processor (PE machine 0x%1): it cannot be loaded</source>
+        <translation>questa DLL ExtIO è per un altro processore (macchina PE 0x%1): non si può caricare</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
         <source>ExtIO DLL not loaded: %1</source>
         <translation>DLL ExtIO non caricata: %1</translation>
     </message>

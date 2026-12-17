@@ -1774,3 +1774,10 @@ target_include_directories (test_nbm_popup_only_combo PRIVATE ${CMAKE_SOURCE_DIR
 target_link_libraries (test_nbm_popup_only_combo Qt5::Widgets Qt5::Test)
 add_test (NAME test_nbm_popup_only_combo COMMAND test_nbm_popup_only_combo)
 set_tests_properties (test_nbm_popup_only_combo PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+# IC8TEM-Claude (17/12, voce 461): architettura delle DLL ExtIO (Audio/NbmPeMachine.hpp), 32 bit accetta 32 bit
+add_executable (test_nbm_pe_machine test_nbm_pe_machine.cpp)
+target_include_directories (test_nbm_pe_machine PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_pe_machine Qt5::Test)
+add_test (NAME test_nbm_pe_machine COMMAND test_nbm_pe_machine)
+set_tests_properties (test_nbm_pe_machine PROPERTIES TIMEOUT 30)
