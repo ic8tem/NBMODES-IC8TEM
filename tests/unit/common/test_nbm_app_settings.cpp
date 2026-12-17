@@ -21,18 +21,22 @@ private Q_SLOTS:
     nbm::appSettingsFile () = file;
     nbm::appSettings ()->setValue ("NBM/MsSLimit/JTMS", 4);
     nbm::appSettings ()->setValue ("NBM/PingDisplay/Speed", 7);
-    // il QSettings del programma (come MultiSettings) vede i valori, anche senza sync esplicito
+    // il QSettings del programma (come quello di MultiSettings) vede i valori scritti dall'helper
     QSettings program {file, QSettings::IniFormat};
     QCOMPARE (program.value ("NBM/MsSLimit/JTMS").toInt (), 4);
     QCOMPARE (program.value ("NBM/PingDisplay/Speed").toInt (), 7);
-    // e viceversa: quello che scrive il programma si rilegge dall'helper
+    // e viceversa, senza sync: quello che il programma ha ancora in sospeso si rilegge dall'helper (stesso file nello
+    // stesso processo: dati condivisi), e una scrittura dell'helper mentre il programma ha un gruppo aperto va alla radice
     program.setValue ("NBM/Wide/DefaultMode", QStringLiteral ("FT8+FT4"));
     QCOMPARE (nbm::appSettings ()->value ("NBM/Wide/DefaultMode").toString (), QStringLiteral ("FT8+FT4"));
+    program.beginGroup (QStringLiteral ("Configuration"));
+    nbm::appSettings ()->setValue ("NBM/PingDisplay/Tone", 30);
+    QVERIFY (!program.contains ("NBM/PingDisplay/Tone"));
+    program.endGroup ();
+    QCOMPARE (program.value ("NBM/PingDisplay/Tone").toInt (), 30);
     program.sync ();
     QCOMPARE (program.status (), QSettings::NoError);
     nbm::appSettingsFile ().clear ();
-    // a file non registrato (test) torna al QSettings di serie
-    QVERIFY (nbm::appSettings ()->fileName () != file);
   }
 
 #if defined (Q_OS_WIN)

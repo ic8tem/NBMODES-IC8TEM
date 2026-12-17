@@ -663,13 +663,15 @@ namespace nbm
       sl->setValue (int (curveLevelDb_));
       auto * val = new QLabel {levelW_};
       val->setMinimumWidth (54);
+      connect (sl, &QSlider::sliderReleased, this, [sl] {nbm::appSettings ()->setValue ("NBM/PingDisplay/CurveLevelDb", sl->value ());});
       levelLabel_ = ll;
       levelSlider_ = sl;
       levelVal_ = val;
-      connect (sl, &QSlider::valueChanged, this, [this] (int db) {
+      connect (sl, &QSlider::valueChanged, this, [this, sl] (int db) {
           curveLevelDb_ = db;
           showLevel (db);
-          nbm::appSettings ()->setValue ("NBM/PingDisplay/CurveLevelDb", db);
+          // voce 461 (secondo giro): trascinando non si riscrive l'.ini a ogni passo, si salva al rilascio
+          if (!sl->isSliderDown ()) nbm::appSettings ()->setValue ("NBM/PingDisplay/CurveLevelDb", db);
           if (full_) full_->update ();
           if (prev_) prev_->update ();
         });
@@ -727,14 +729,16 @@ namespace nbm
           s->setValue (value);
           s->setToolTip (tip);
           s->setMinimumHeight (40);   // voce 406: la colonna si abbassa sulle finestre basse
-          connect (s, &QSlider::valueChanged, this, [this, key, target] (int x) {
+          connect (s, &QSlider::valueChanged, this, [this, s, key, target] (int x) {
               *target = x;
-              nbm::appSettings ()->setValue (QString::fromLatin1 (key), x);
+              // voce 461 (secondo giro): trascinando non si riscrive l'.ini a ogni passo, si salva al rilascio
+              if (!s->isSliderDown ()) nbm::appSettings ()->setValue (QString::fromLatin1 (key), x);
               rebuildImage (current_);
               rebuildImage (previous_);
               full_->update ();
               prev_->update ();
             });
+          connect (s, &QSlider::sliderReleased, this, [s, key] {nbm::appSettings ()->setValue (QString::fromLatin1 (key), s->value ());});
           sliders->addWidget (s, 0, Qt::AlignHCenter);
           return s;
         };
@@ -771,8 +775,9 @@ namespace nbm
       for (auto * x : {b2D_, b1D_, bD1_, bD2_})
         connect (x, &QPushButton::toggled, this, [this] (bool on) {
             if (!on) return;
-            nbm::appSettings ()->setValue ("NBM/PingDisplay/OneDisplay", b1D_->isChecked ());
-            nbm::appSettings ()->setValue ("NBM/PingDisplay/SecondDisplay", bD2_->isChecked ());
+            auto const st = nbm::appSettings ();   // una scrittura per le due chiavi
+            st->setValue ("NBM/PingDisplay/OneDisplay", b1D_->isChecked ());
+            st->setValue ("NBM/PingDisplay/SecondDisplay", bD2_->isChecked ());
             applyPanels ();
           });
       // IC8TEM-Claude (11/12, voce MSHV 234, come «Palette» e i marcatori RX/TX di MSHV): tavolozza del display e righe della
