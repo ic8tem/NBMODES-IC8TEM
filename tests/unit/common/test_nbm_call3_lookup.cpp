@@ -274,6 +274,43 @@ private Q_SLOTS:
       }
   }
 
+  // IC8TEM-Claude (18/12, voce 486, IC8TEM: «Ogni ora e alla chiusura»): CALL3.TXT si riscrive al piu' una volta l'ora
+  void saveEveryHour ()
+  {
+    QVERIFY (!nbm::call3SaveDue (false, 2 * nbm::kCall3SaveMs));   // niente da scrivere
+    QVERIFY (!nbm::call3SaveDue (true, 10 * 60 * 1000));           // il vecchio ritmo di 10 minuti non basta piu'
+    QVERIFY (!nbm::call3SaveDue (true, nbm::kCall3SaveMs - 1));
+    QVERIFY (nbm::call3SaveDue (true, nbm::kCall3SaveMs));
+    QVERIFY (nbm::call3SaveDue (true, 3 * nbm::kCall3SaveMs));
+  }
+
+  // IC8TEM-Claude (18/12, voce 486): segnale per «Preparo l'elenco dei nominativi…» della 487 e la fase tardiva che
+  // chiede all'indice dei locatori (anche i nominativi senza locatore)
+  void indexBuildingAndKnown ()
+  {
+    QTemporaryDir d;
+    QVERIFY (d.isValid ());
+    auto const path = d.filePath ("CALL3.TXT");
+    {
+      QFile f {path};
+      QVERIFY (f.open (QIODevice::WriteOnly));
+      f.write ("// prova\nIK0PET,JN61,,,\n2E0AJS,,,,\n");
+    }
+    QNetworkAccessManager nam;
+    nbm::G7Locator g7 {&nam, path};
+    g7.setEnabled (false);
+    QVERIFY (!g7.call3Known ("IK0PET") || !g7.indexBuildingNow ());
+    QTRY_VERIFY_WITH_TIMEOUT (!g7.indexBuildingNow () && g7.call3Known ("IK0PET"), 20000);
+    QVERIFY (g7.call3Known ("2E0AJS"));
+    QVERIFY (!g7.call3Known ("YU1ABC"));
+    QSignalSpy spy {&g7, &nbm::G7Locator::indexBuilding};
+    g7.reloadIndex ();
+    QTRY_COMPARE_WITH_TIMEOUT (spy.count (), 2, 20000);
+    QCOMPARE (spy.at (0).at (0).toBool (), true);
+    QCOMPARE (spy.at (1).at (0).toBool (), false);
+    QVERIFY (g7.call3Known ("ik0pet"));
+  }
+
   // IC8TEM-Claude (17/12, voce 486): la lettura veloce da' lo stesso indice della lettura di prima (stessi nominativi,
   // locatori, voci fisse e segnaposto), e known () conosce tutti i nominativi che la fase tardiva prendeva da CALL3.TXT
   void sameAsBefore_data ()

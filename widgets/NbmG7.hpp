@@ -61,6 +61,11 @@ namespace nbm
     QSet<QString> placeholders_;
   };
 
+  // IC8TEM-Claude (18/12, voce 486, IC8TEM: «Ogni ora e alla chiusura»): CALL3.TXT coi locatori imparati si riscrive al piu'
+  // una volta l'ora (il timer gira ogni 10 minuti per il neurone); alla chiusura sempre (G7Locator::flushAtClose)
+  constexpr qint64 kCall3SaveMs = 60 * 60 * 1000;
+  inline bool call3SaveDue (bool pending, qint64 msSinceLastSave) {return pending && msSinceLastSave >= kCall3SaveMs;}
+
   // IC8TEM-Claude (5/12, C15): il neurone dei locatori cambiati che si addestra da solo sugli esiti veri.
   // Ogni caso (cambio fatto o prove scartate) resta «in attesa»; l'esito arriva da una decodifica successiva
   // dello stesso nominativo: torna il locatore di CALL3 = cambio sbagliato (o prove scartate giustamente),
@@ -121,6 +126,11 @@ namespace nbm
     QString lastStatus () const {return status_;}
     std::function<bool ()> canWrite;   // falso mentre l'aggiornamento quotidiano riscrive CALL3.TXT
     Q_SIGNAL void statusChanged (QString const&);
+    // IC8TEM-Claude (18/12, voce 486, d'accordo con la 487 per «Preparo l'elenco dei nominativi…» nella barra di stato):
+    // true quando parte la rilettura da capo dell'indice di CALL3.TXT, false quando e' pronta. Tutti e due dal thread
+    // della finestra. La prima rilettura parte nel costruttore, prima di ogni connect: per quella c'e' indexBuildingNow
+    Q_SIGNAL void indexBuilding (bool busy);
+    bool indexBuildingNow () const {return loader_.isRunning ();}
     // scrive in CALL3.TXT i locatori, con le regole di LIVETROPOVHF; restituisce quanti sono entrati
     static int applyLearned (QString const& path, QHash<QString, QString> const& learned);
     static QString pick (QString const& json_value_or_text);
@@ -175,6 +185,7 @@ namespace nbm
     QTimer * tick_;
     QTimer * flushTimer_;
     QElapsedTimer call3Retry_;   // voce 486: ultima rilettura dopo una lettura non riuscita (call3Known)
+    QElapsedTimer call3Saved_;   // voce 486: ultima scrittura di CALL3.TXT coi locatori imparati (ogni ora)
     // IC8TEM-Claude (17/12, voce 487): righe di CALL3-imparati.txt in attesa (nominativo -> riga), scritte insieme in
     // sottofondo 20 s dopo la prima (writeLearnedFile) invece che una riscrittura del file per ogni locatore
     QHash<QString, QString> learnedFile_;

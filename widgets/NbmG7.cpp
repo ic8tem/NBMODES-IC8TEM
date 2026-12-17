@@ -779,11 +779,13 @@ namespace nbm
         // l'indirizzo di un indice gia' liberato)
         flushIndex_ = nullptr;
         ownSize_ = ownMs_ = -2;
+        Q_EMIT indexBuilding (false);   // IC8TEM-Claude (18/12, voce 486, per la riga della 487 nella barra di stato)
       });
     connect (tick_, &QTimer::timeout, this, &G7Locator::tick);
     tick_->start (60 * 1000);
     connect (flushTimer_, &QTimer::timeout, this, &G7Locator::flush);
     flushTimer_->start (10 * 60 * 1000);
+    call3Saved_.start ();   // IC8TEM-Claude (18/12, voce 486): la prima scrittura di CALL3.TXT dopo un'ora
     reloadIndex ();
     // IC8TEM-Claude (5/12, C15): il neurone riprende pesi, conteggi e casi in attesa dalla sessione prima
     neuron_.load (neuronFile ());
@@ -882,6 +884,7 @@ namespace nbm
   void G7Locator::reloadIndex ()
   {
     if (loader_.isRunning ()) return;
+    Q_EMIT indexBuilding (true);   // IC8TEM-Claude (18/12, voce 486): la rilettura da capo parte (false al finished)
     auto const path = path_;
     loader_.setFuture (QtConcurrent::run ([path] {
         // IC8TEM-Claude (4/12, T1 misura): durata della rilettura completa, per confrontarla con la via veloce
@@ -1195,6 +1198,12 @@ namespace nbm
   {
     if (neuron_.dirty) neuron_.save (neuronFile ());   // IC8TEM-Claude (5/12, C15): ogni 10 minuti
     if (learned_.isEmpty () || writing_ || (canWrite && !canWrite ())) return;
+    // IC8TEM-Claude (18/12, voce 486, IC8TEM: «Ogni ora e alla chiusura»): CALL3.TXT (20 MB) si rilegge e si riscrive
+    // tutto a ogni salvataggio: prima ogni 10 minuti (0,4-1 s di disco meccanico e un picco di RAM ogni volta), ora al piu'
+    // una volta l'ora; alla chiusura sempre (flushAtClose, voce 487). I locatori in attesa valgono subito lo stesso
+    // (overlay_); se il PC si spegne di colpo si perde al piu' un'ora di locatori imparati, che tornano dalle decodifiche
+    if (!call3SaveDue (!learned_.isEmpty (), call3Saved_.elapsed ())) return;
+    call3Saved_.restart ();
     writing_ = true;
     // voce 447 A6: indice e nominativi di questo salvataggio; il file scritto da un salvataggio prima non vale piu'
     ownSize_ = ownMs_ = -2;

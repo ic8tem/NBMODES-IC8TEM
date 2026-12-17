@@ -135,6 +135,29 @@ Ha senso farlo: il caricamento veloce costa poco e si sente sui PC vecchi, dove 
 diversi secondi proprio mentre il programma si avvia. Il passaggio a SQLite invece costa molto e non porta niente che
 l'operatore veda.
 
+## 5. Cosa è stato fatto (18/12, notte della 1.11.0)
+
+Risposte di IC8TEM: lettura veloce «Sì, nella 1.11.0», indice unico «Sì, nella 1.11.0», indice binario «Solo se un
+tester ha poca RAM» (scritto in COMMIT-MANCANTI), salvataggio di CALL3 «Ogni ora e alla chiusura». Il lavoro sta sopra
+la voce 487, che aveva già spostato in sottofondo il database della fase tardiva e la scrittura di chiusura.
+
+- **Lettura veloce di CALL3** (`Call3Index::load`):
+  - legge il file a blocchi da 1 MB e guarda le righe sui byte, con le regole di prima; le righe con byte oltre 0x7F
+    passano dalla via di prima;
+  - `test_nbm_call3_lookup` (sameAsBefore) la confronta con la lettura di prima, voce per voce, su un CALL3 difficile
+    (righe a cavallo del blocco da 1 MB e oltre 1 MB comprese), sul grande finto e su quello di serie;
+  - risultato: indice identico; sul CALL3 di serie 0,87 s invece di 13,7 s, col PC carico per tre build.
+- **Un solo indice per CALL3 e fase tardiva**:
+  - il database della fase tardiva legge solo i due ALLCALL7; per CALL3 chiede a `G7Locator::call3Known`, che conosce
+    anche i 56.737 nominativi senza locatore;
+  - l'indice si costruisce in un thread e poi lo usa solo il thread della finestra: nessun dato condiviso;
+  - se l'ultima lettura di CALL3 non è riuscita (antivirus), l'indice si rilegge in sottofondo, al massimo ogni 60 s;
+  - risultato: circa 10 MB in meno.
+- **Salvataggio di CALL3 ogni ora e alla chiusura**: i locatori imparati si scrivono in CALL3.TXT al più una volta
+  l'ora invece che ogni 10 minuti; alla chiusura sempre (in sottofondo, voce 487). Valgono subito lo stesso; se il PC
+  si spegne di colpo si perde al più un'ora di locatori imparati.
+- **Segnale `indexBuilding`** per la riga «Preparo l'elenco dei nominativi…» che la 487 mette nella barra di stato.
+
 ## Come rifare le misure
 
 ```bash
