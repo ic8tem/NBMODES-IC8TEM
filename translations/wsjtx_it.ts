@@ -600,8 +600,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>SDR: SDRplay, IC-7610, TCI I/Q and 64-bit ExtIO controlled by NBMODES-IC8TEM; the other SDRs through SDRangel (F4EXB, GPLv3), a separate program not included. SDRplay API, FTDI D3XX driver and ExtIO DLLs are not included: they are installed from their makers.</source>
-        <translation>SDR: SDRplay, IC-7610, TCI I/Q ed ExtIO a 64 bit comandati da NBMODES-IC8TEM; gli altri SDR tramite SDRangel (F4EXB, GPLv3), programma separato non incluso. API SDRplay, driver FTDI D3XX e DLL ExtIO non sono inclusi: si installano dai costruttori.</translation>
+        <source>SDR: SDRplay, IC-7610, TCI I/Q and ExtIO (same architecture as the program: 64-bit with the 64-bit version, 32-bit with the 32-bit one) controlled by NBMODES-IC8TEM; the other SDRs through SDRangel (F4EXB, GPLv3), a separate program not included. SDRplay API, FTDI D3XX driver and ExtIO DLLs are not included: they are installed from their makers.</source>
+        <translation>SDR: SDRplay, IC-7610, TCI I/Q ed ExtIO (stessa architettura del programma: 64 bit con la versione a 64 bit, 32 bit con quella a 32 bit) comandati da NBMODES-IC8TEM; gli altri SDR tramite SDRangel (F4EXB, GPLv3), programma separato non incluso. API SDRplay, driver FTDI D3XX e DLL ExtIO non sono inclusi: si installano dai costruttori.</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -640,6 +640,14 @@
         <location filename="../widgets/about.cpp"/>
         <source>Ideas for QO-100 (RX frequency in the log, TX frequency in the Log QSO window):</source>
         <translation>Idee per il QO-100 (frequenza RX nel log, frequenza TX nella finestra Log QSO):</translation>
+    </message>
+    <message>
+        <source>W&amp;amp;P+ Hunt: ideas also from</source>
+        <translation>Caccia W&amp;amp;P+: idee anche di</translation>
+    </message>
+    <message>
+        <source>Multi Answer with simultaneous slots: the same idea as</source>
+        <translation>Multi Answer a slot simultanei: idea uguale a quella di</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -2903,6 +2911,14 @@ TCI-client1 e TCI-client2 ricordano ciascuna il proprio indirizzo.</translation>
     <message>
         <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again for up to the Tx watchdog time, then NBMODES waits again, at most 3 times. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
         <translation>Spuntata: quando il DX non è decodificato per i periodi indicati sopra, la TX si ferma come sempre e poi NBMODES resta in attesa di quel DX (come col tasto destro su Abilita TX, cornice arancione): appena viene decodificato di nuovo lo richiama, al massimo per il tempo del watchdog TX, poi torna ad attendere, al massimo 3 volte. Un QSO a log, Halt TX, il tasto destro su Abilita TX, la chiamata a un&apos;altra stazione o il CQ chiudono l&apos;attesa. Non spuntata (di serie): la TX si ferma e basta.</translation>
+    </message>
+    <message>
+        <source>Allow TX on the same frequency as the DX</source>
+        <translation>Permetti la TX sulla stessa frequenza del DX</translation>
+    </message>
+    <message>
+        <source>FT8/FT4: when you call the DX on his own frequency and he answers another station, Tx is not stopped (default). Not ticked: Tx stops, as in WSJT-X and JTDX, so as not to cover that QSO. Fox/Hound, contests, Hunt and Multi Answer keep the stop.</source>
+        <translation>FT8/FT4: se chiami il DX sulla sua frequenza e lui risponde a un&apos;altra stazione, la TX non si ferma (di serie). Non spuntata: la TX si ferma, come in WSJT-X e JTDX, per non coprire quel QSO. Fox/Hound, contest, Caccia e Multi Answer tengono lo stop.</translation>
     </message>
     <message>
         <source>Pause while the DX works another station</source>
@@ -13688,6 +13704,14 @@ Suffissi di tipo 1:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
         <translation>Nascondi i messaggi di telemetria</translation>
     </message>
     <message>
+        <source>Hide partially transmitted messages</source>
+        <translation>Nascondi le TX interrotte</translation>
+    </message>
+    <message>
+        <source>Country prefix beside the name</source>
+        <translation>Prefisso accanto al paese</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.cpp" line="2208"/>
         <source>FT8: hides telemetry messages (a single hexadecimal word).</source>
         <translation>FT8: nasconde i messaggi di telemetria (una sola parola esadecimale).</translation>
@@ -15445,6 +15469,11 @@ Più tardi: te lo richiedo al prossimo avvio.</translation>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18950"/>
         <source>NBMODES looks only at the official releases on GitHub, at start-up and once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
         <translation>NBMODES guarda solo le release ufficiali su GitHub, all&apos;avvio e una volta al giorno, senza nessun token. Il pacchetto si controlla con la sua impronta SHA-256; poi NBMODES chiede «Installo ora?» (mai durante la trasmissione) e si riavvia a stazione ferma.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="19591"/>
+        <source>Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), at start-up and once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>Build di sviluppo: NBMODES guarda solo le release di sviluppo su GitHub (con tag -dev), all&apos;avvio e una volta al giorno, senza nessun token. Il pacchetto si controlla con la sua impronta SHA-256; poi NBMODES chiede «Installo ora?» (mai durante la trasmissione) e si riavvia a stazione ferma.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="210"/>
@@ -18575,6 +18604,11 @@ Controlla l&apos;antenna</translation>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13366"/>
         <source>ExtIO DLL, 64-bit only (most ExtIO for HDSDR are 32-bit)</source>
         <translation>DLL ExtIO, solo a 64 bit (quasi tutte le ExtIO per HDSDR sono a 32 bit)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>ExtIO DLL, same architecture as the program (64-bit with the 64-bit version, 32-bit with the 32-bit one)</source>
+        <translation>DLL ExtIO, stessa architettura del programma (64 bit con la versione a 64 bit, 32 bit con quella a 32 bit)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13367"/>
@@ -37964,6 +37998,14 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
     <message>
         <source>If the same message is decoded twice in a period, shows it only once.</source>
         <translation>Se lo stesso messaggio è decodificato due volte nel periodo, lo mostra una volta sola.</translation>
+    </message>
+    <message>
+        <source>Message changed within 2 s of the start of a transmission: the line of the dropped message is replaced, as in JTDX.</source>
+        <translation>Messaggio cambiato entro 2 s dall&apos;inizio della trasmissione: la riga del messaggio lasciato si sostituisce, come in JTDX.</translation>
+    </message>
+    <message>
+        <source>Writes the country prefix before the country name on the decoded lines (IT9 Sicily).</source>
+        <translation>Scrive il prefisso del paese prima del suo nome sulle righe decodificate (IT9 Sicily).</translation>
     </message>
     <message>
         <source>A click on the waterfall no longer moves the RX and TX frequencies.</source>

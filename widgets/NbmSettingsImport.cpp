@@ -38,6 +38,8 @@
 
 #include "Configuration.hpp"
 #include "Logger.hpp"
+#include "qt_helpers.hpp"
+#include "NbmCtyPrefix.hpp"
 #include "Transceiver/TransceiverFactory.hpp"
 #include "models/IARURegions.hpp"
 #include "Audio/AudioDevice.hpp"
@@ -724,7 +726,25 @@ namespace
             for (auto const& k : nbm::jtdxFull::otherFilterKeys () + nbm::jtdxFull::otherAlertKeys ()
                                  + QStringList {"NBM/Filter/On", "Configuration/alert_Enabled"})
               if (settings->contains (k)) current[k] = settings->value (k);
-            auto const res = nbm::jtdxFull::convert (fullVals, allKeys, current);
+            // IC8TEM-Claude (17/12, voce 465, risposte di IC8TEM): l'elenco ignorati di adesso (niente doppioni) e il
+            // cty.dat che usa il programma (quello aggiornato nella cartella dei dati, se c'e'), per i paesi di JTDX
+            {
+              QFile ig {config.writeable_data_dir ().absoluteFilePath ("ignore.list")};
+              QStringList calls;
+              if (ig.open (QIODevice::ReadOnly | QIODevice::Text))
+                for (auto const& e : QString::fromUtf8 (ig.readAll ()).split (QRegularExpression {"[,;\\s]+"}, Qt::SkipEmptyParts))
+                  calls << e.toUpper ();
+              current[nbm::importPending::ignoreListKey ()] = calls;
+              current["Common/HideIgnored"] = settings->value ("Common/HideIgnored", false);
+            }
+            nbm::cty::Table ctyTable;
+            {
+              QFile ctyFile {writable_override_or_installed_file_path (config.writeable_data_dir (), config.data_dir (), "cty.dat")};
+              if (ctyFile.open (QIODevice::ReadOnly | QIODevice::Text)) ctyTable = nbm::cty::parse (QString::fromLatin1 (ctyFile.readAll ()));
+              LOG_INFO ("Importazione JTDX: cty.dat " << (ctyTable.isEmpty () ? "non letto" : "letto") << ", "
+                        << ctyTable.entities.size () << " paesi (per i paesi Wanted e il filtro paesi)");
+            }
+            auto const res = nbm::jtdxFull::convert (fullVals, allKeys, current, &ctyTable);
             QString const groupName[] {
               nbm::SettingsImportDialog::tr ("Transmission and station"), nbm::SettingsImportDialog::tr ("Decoder"),
               nbm::SettingsImportDialog::tr ("Spectrum and waterfall"), nbm::SettingsImportDialog::tr ("Main window and operating"),

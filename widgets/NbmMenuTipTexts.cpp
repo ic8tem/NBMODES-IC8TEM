@@ -218,6 +218,9 @@ namespace nbm
         {"nbmActOnlyLotw", QT_TRANSLATE_NOOP ("NbmMenuTips", "Shows only the stations that use LoTW."), nullptr, false, false},
         {"nbmActWorkedByGroup", QT_TRANSLATE_NOOP ("NbmMenuTips", "A station worked on one band counts as worked on the whole group (HF or VHF and up)."), nullptr, false, false},
         {"actionHide_FT8_dupe_messages", QT_TRANSLATE_NOOP ("NbmMenuTips", "If the same message is decoded twice in a period, shows it only once."), nullptr, false, false},
+        // IC8TEM-Claude (17/12, voce 465): due opzioni delle righe che vengono da JTDX
+        {"nbmActHidePartialTx", QT_TRANSLATE_NOOP ("NbmMenuTips", "Message changed within 2 s of the start of a transmission: the line of the dropped message is replaced, as in JTDX."), nullptr, false, false},
+        {"nbmActCountryPrefix", QT_TRANSLATE_NOOP ("NbmMenuTips", "Writes the country prefix before the country name on the decoded lines (IT9 Sicily)."), nullptr, false, false},
         {"actionDisable_clicks_on_waterfall", QT_TRANSLATE_NOOP ("NbmMenuTips", "A click on the waterfall no longer moves the RX and TX frequencies."), nullptr, false, false},
         {"actionFull_Duplex_Mode", QT_TRANSLATE_NOOP ("NbmMenuTips", "Keeps receiving while you transmit: for satellites or two antennas."), nullptr, false, false},
         {"nbmActQ65Pileup", QT_TRANSLATE_NOOP ("NbmMenuTips", "For an EME DXpedition: queues the Q65 stations that call."), nullptr, false, false},

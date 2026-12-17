@@ -228,6 +228,7 @@
 #include "widgets/NbmClockFix.hpp"
 #include "widgets/NbmBandPill.hpp"   // IC8TEM-Claude (16/12, voce 453): pillola di banda -> frequenza per modo
 #include "widgets/NbmTxWindow.hpp"   // IC8TEM-Claude (16/12, voce 455): dial TX vicina alla RX prima del PTT
+#include "widgets/NbmJtdxLineOptions.hpp"   // IC8TEM-Claude (17/12, voce 465): TX interrotte, prefisso accanto al paese
 #include "widgets/nbm_status_file.hpp"   // voce 134: nbmodes_status.txt per YA-ROT
 #include "Audio/ShortPeriodDecodePolicy.hpp"
 
@@ -2324,6 +2325,17 @@ MainWindow::MainWindow(QDir const& temp_directory,
           insert_after (m, m_nbmHideNonLotw, m_nbmHideContest);
           insert_after (m, m_nbmHideNonLotw, m_nbmHideFreeText);
         }
+      // IC8TEM-Claude (17/12, voce 465, IC8TEM: funzioni nuove «Nascondi le mie TX» e «Prefisso e stato»): due opzioni
+      // delle righe che vengono da JTDX (NbmJtdxLineOptions.hpp). Il fumetto e' in NbmMenuTipTexts.cpp; il posto nel
+      // menu lo da' nbmMenuTree (Decodifica › Righe da mostrare, Vista › Aspetto)
+      auto * partialTx = make (tr ("Hide partially transmitted messages"), {}, "NBM/HidePartialTx");
+      partialTx->setObjectName (QStringLiteral ("nbmActHidePartialTx"));
+      nbm::hidePartialTx () = partialTx->isChecked ();
+      connect (partialTx, &QAction::toggled, this, [] (bool on) {nbm::hidePartialTx () = on;});
+      auto * prefixBeside = make (tr ("Country prefix beside the name"), {}, "NBM/PrefixBesideCountry");
+      prefixBeside->setObjectName (QStringLiteral ("nbmActCountryPrefix"));
+      nbm::prefixBesideCountry () = prefixBeside->isChecked ();
+      connect (prefixBeside, &QAction::toggled, this, [] (bool on) {nbm::prefixBesideCountry () = on;});
     }
 
     auto edit = new QAction {tr ("Edit ignore list..."), this};
@@ -9924,11 +9936,18 @@ void MainWindow::auto_sequence(DecodedText const& message, unsigned start_tolera
   bool const forMe = words.size () > 1 && Radio::base_callsign (words.value (1)) == Radio::base_callsign (m_config.my_callsign ());
   QString const hisBefore = m_hisCall;
   int const ntxBefore = m_ntx;
-  applyQsoReactionPlan(
-    DecodedMessageReaction::planAutoSequence(
+  auto const plan = DecodedMessageReaction::planAutoSequence(
       message, snapshot, DecodedMessageReaction::AutoSequencePhase::StandardDecode,
-      start_tolerance, stop_tolerance),
-    message);
+      start_tolerance, stop_tolerance);
+  // IC8TEM-Claude (17/12, voce 482): la regola di WSJT-X avrebbe fermato la TX (il DX risponde a un altro entro
+  // 50 Hz dalla mia TX); con «Permetti la TX sulla stessa frequenza del DX» la chiamata prosegue: lo si scrive
+  if (plan.txOnDxFrequencyKept)
+    LOG_INFO ("TX: il DX risponde a un altro vicino alla mia frequenza TX (" << ui->TxFreqSpinBox->value ()
+              << " Hz), la TX prosegue (voce 482, Permetti la TX sulla stessa frequenza del DX): \""
+              << message.string ().left (message.string ().indexOf (QChar::Nbsp) < 0 ? message.string ().size ()
+                                                                                       : message.string ().indexOf (QChar::Nbsp)).trimmed ().toStdString ()
+              << "\"");
+  applyQsoReactionPlan(plan, message);
   if (forMe)
     {
       QString deCall, deGrid;
@@ -12369,6 +12388,10 @@ DecodedMessageReaction::QsoReactionSnapshot MainWindow::qsoReactionSnapshot(
     RigFrequencyChangePolicy::ChangeKind::NominalQsy).allowed;
   snapshot.enableVhfFeatures = m_config.enable_VHF_features();
   snapshot.holdTxFrequency = ui->cbHoldTxFreq->isChecked();
+  // IC8TEM-Claude (17/12, voce 482, IK0NHT: «si potrebbe rimuovere?»): «Permetti la TX sulla stessa frequenza del DX»,
+  // accesa di serie; con Caccia W&P+ o Multi Answer resta la regola di WSJT-X (li' serve a lasciare il DX occupato)
+  snapshot.allowTxOnDxFrequency = nbm::txondx::optionActive (m_settings->value ("NBM/AllowTxOnDxFreq", true).toBool (),
+                                                             m_nbmHuntOn, m_nbmMaOn);
   snapshot.rxFrequencyEnabled = ui->RxFreqSpinBox->isEnabled();
   // IC8TEM-Claude (5/12, Tx1 dal clic destro): scelta dal menu del tasto destro = primo messaggio imposto,
   // solo per la scelta manuale in corso (le scelte automatiche, sintetiche e UDP restano come prima)

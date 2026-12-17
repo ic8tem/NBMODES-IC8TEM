@@ -12,6 +12,7 @@
 #define NBM_JTDX_FULL_IMPORT_HPP
 
 #include <QList>
+#include <QRegularExpression>
 #include <QSet>
 #include <QString>
 #include <QStringList>
@@ -19,6 +20,7 @@
 #include <QVariantMap>
 
 #include "NbmJtdxNotifyImport.hpp"
+#include "NbmCtyPrefix.hpp"
 
 namespace nbm
 {
@@ -38,14 +40,19 @@ namespace nbm
       TciAudio,    // JTDX ha una sola casella per l'audio TCI: in NBMODES vale per RX (TCIAudio) e TX (TCIAudioTX)
       FilterOn,    // voce 465: un filtro della finestra Filtri vale solo con i Filtri accesi: acceso -> anche NBM/Filter/On
       Wanted,      // voce 465: liste «Wanted» di JTDX (separate da virgole) -> voci dell'elenco Ricercati NBM/Wanted
-      Alert        // voce 465: un avviso sonoro acceso accende anche l'interruttore generale alert_Enabled
+      Alert,       // voce 465: un avviso sonoro acceso accende anche l'interruttore generale alert_Enabled
+      // IC8TEM-Claude (17/12, voce 465, risposte di IC8TEM alle domande 2 e 3)
+      WantedCountry, // paesi Wanted di JTDX (prefissi S0, IS0, IT9, JD1/O) -> «"Nome"» del cty.dat, WAE comprese
+      Switch,        // interruttore di una lista di JTDX: lo legge la conversione della lista, qui solo «usato»
+      IgnoreCalls,   // filtro nominativi di JTDX (nasconde) -> elenco ignorati + «Nascondi › elenco ignorati»
+      DxccNo         // filtro paesi di JTDX (nasconde) -> Filtri › DXCC no (prefissi principali del cty.dat)
     };
 
     // IC8TEM-Claude (17/12, voce 465, IC8TEM: «studia i colori di jtdx, le impostazioni, così migliori l'import»):
     // voci dell'elenco Ricercati da una lista Wanted di JTDX. kind: 'C' nominativi (come sono), 'P' prefissi (con
     // l'asterisco, che in NBMODES vuol dire «comincia con»), 'G' locatori (i primi 4 caratteri, solo se validi).
-    // Le voci gia' nell'elenco restano, senza doppioni. I paesi di JTDX sono prefissi DXCC (S0, JD1/O): in NBMODES
-    // un paese si scrive per nome fra virgolette, quindi non si convertono qui (proposta nello studio 465).
+    // Le voci gia' nell'elenco restano, senza doppioni. I paesi di JTDX (prefissi DXCC: S0, JD1/O) li converte
+    // wantedCountries col cty.dat.
     // *dropped = voci scartate (locatori non validi, nominativi con spazi o troppo lunghi), per l'elenco di cio' che
     // non si importa (revisione 465: prima sparivano senza traccia)
     inline QStringList wantedEntries (QVariant const& v, char kind, QStringList list, QStringList * dropped = nullptr)
@@ -72,6 +79,40 @@ namespace nbm
               continue;
             }
           if (!list.contains (e, Qt::CaseInsensitive)) list << e;
+        }
+      return list;
+    }
+
+    // IC8TEM-Claude (17/12, voce 465, IC8TEM: «i nomi dei paesi ricercati vanno secondo i prefissi, compreso della
+    // lista wae (is0 it9)»): ogni prefisso diventa il nome del suo paese fra virgolette («IS0» -> «"Sardinia"»,
+    // «IT9» -> «"Sicily"», non «"Italy"»), come lo confrontano i Ricercati (DecodeClassification: nome DXCC e WAE).
+    // asName false: il prefisso principale del cty.dat (per Filtri › DXCC no, che divide le voci agli spazi); li' le
+    // entita' solo WAE (IT9, IG9, GM/S) non servirebbero a niente, perche' i Filtri guardano il paese DXCC: si
+    // scartano dicendolo (revisione 465). Le voci scartate vanno in *dropped, ognuna col suo perche'.
+    inline QStringList countryEntries (QVariant const& v, cty::Table const* table, bool asName, QStringList list,
+                                       QStringList * dropped = nullptr)
+    {
+      QStringList raw = v.userType () == QMetaType::QStringList ? v.toStringList () : v.toString ().split (',');
+      for (auto e : raw)
+        {
+          e = e.trimmed ().toUpper ();
+          e.remove ('"');
+          if (e.isEmpty ()) continue;
+          int const i = table ? cty::find (*table, e) : -1;
+          if (i < 0)
+            {
+              if (dropped) *dropped << e + (table && !table->isEmpty () ? QStringLiteral (" (paese non trovato nel cty.dat)")
+                                                                        : QStringLiteral (" (cty.dat non letto)"));
+              continue;
+            }
+          auto const& ent = table->entities[i];
+          if (!asName && ent.wae)
+            {
+              if (dropped) *dropped << e + QStringLiteral (" (%1, solo WAE: i Filtri guardano il paese DXCC)").arg (ent.name);
+              continue;
+            }
+          auto const out = asName ? QString {'"' + ent.name + '"'} : ent.primary.toUpper ();
+          if (!list.contains (out, Qt::CaseInsensitive)) list << out;
         }
       return list;
     }
@@ -139,7 +180,10 @@ namespace nbm
         {"Common/FT8WideDXCallSearch", "Common/FT8WideDXCallSearch", Conv::Same, Decoder},
         {"Common/NFT8QSORXfreqSensitivity", "Common/NFT8QSORXfreqSensitivity", Conv::Same, Decoder, 1, 3},
         {"Common/NFT8Passes", "Common/NFT8Cycles", Conv::Same, Decoder, 1, 3},     // 2.2.160
-        {"Common/NFT8Cycles", "Common/NFT8Cycles", Conv::Same, Decoder, 1, 3},     // 159 e contest 3.0
+        // IC8TEM-Claude (17/12, voce 465/461): NFT8Cycles e' la chiave di JTDX fino a 2.2.160-rc7 (e del 159 e contest
+        // 3.0), NFT8Passes da rc8 in poi (stringhe dei jtdx.exe rc4..rc10 in C:/JTDX64). JTDX non cancella le chiavi
+        // vecchie: con tutte e due nel file vale NFT8Passes e NFT8Cycles e' un resto (vedi convert)
+        {"Common/NFT8Cycles", "Common/NFT8Cycles", Conv::Same, Decoder, 1, 3},     // 159, fino a rc7, contest 3.0
         {"Common/HideFT8Dupes", "Common/HideFT8Dupes", Conv::Same, Decoder},
         {"Common/SWLMode", "Common/SWL", Conv::Same, Decoder},
         // ---- spettro e cascata
@@ -186,7 +230,14 @@ namespace nbm
         {"MainWindow/WantedCallCommaList", "NBM/Wanted+", Conv::Wanted, Operating},
         {"MainWindow/WantedPrefixCommaList", "NBM/Wanted+", Conv::Wanted, Operating},
         {"MainWindow/WantedGridCommaList", "NBM/Wanted+", Conv::Wanted, Operating},
+        {"MainWindow/WantedCountryCommaList", "NBM/Wanted+", Conv::WantedCountry, Operating},   // voce 465, domanda 2
         {"Common/ClearWCallAtLog", "NBM/WantedClearAtLog", Conv::Same, Operating},
+        // IC8TEM-Claude (17/12, voce 465, IC8TEM: funzioni nuove «Nascondi le mie TX» e «Prefisso e stato»):
+        // HideTxMessages = «Hide partially transmitted messages» di JTDX; countryPrefix accanto al nome (in JTDX al
+        // posto del nome); stateName = stato USA dal locatore, gia' in NBMODES (Map Grid locator to U.S. State)
+        {"Configuration/HideTxMessages", "NBM/HidePartialTx", Conv::Same, Operating},
+        {"Configuration/countryPrefix", "NBM/PrefixBesideCountry", Conv::Same, Operating},
+        {"Configuration/stateName", "Configuration/MapGridEntity", Conv::Same, Operating},
         // IC8TEM-Claude (17/12, voce 465): avvisi sonori della scheda Alerts di JTDX rc9 = scheda «Avvisi sonori» di
         // NBMODES (chiavi alert_* di WSJT-X, stesso significato, «OB» = sulla banda). Il prefisso nuovo (Px) non c'e'.
         {"Configuration/AlertOnMyCall", "Configuration/alert_MyCall", Conv::Alert, Operating},
@@ -236,6 +287,12 @@ namespace nbm
         {"Common/HideFTContestMessages", "NBM/HideContest", Conv::Same, Filters},
         {"Common/HideTelemetryMessages", "NBM/HideTelemetry", Conv::Same, Filters},
         {"Configuration/HideMsgsWithOwnContinent", "NBM/Filter/HideMyContinent", Conv::FilterOn, Filters},
+        // IC8TEM-Claude (17/12, voce 465, IC8TEM alla domanda 3: «Nascondere, come JTDX»): i filtri per nominativo e
+        // per paese di JTDX nascondono le righe; in NBMODES elenco ignorati (nominativi esatti, anche /P) e DXCC no
+        {"Configuration/EnableCallsignFilter", "", Conv::Switch, Filters},
+        {"Configuration/CallsignFilterList", "NBM/IgnoreList+", Conv::IgnoreCalls, Filters},
+        {"Configuration/EnableCountryFilter", "", Conv::Switch, Filters},
+        {"Configuration/CountryFilterList", "NBM/Filter/DxccNo+", Conv::DxccNo, Filters},
         {"Configuration/hideAfrica", "Common/HideAF", Conv::Same, Filters},
         {"Configuration/hideAntarctica", "Common/HideAN", Conv::Same, Filters},
         {"Configuration/hideAsia", "Common/HideAS", Conv::Same, Filters},
@@ -333,7 +390,9 @@ namespace nbm
     // jtdx: i valori delle chiavi della tabella lette dal file di JTDX ("Sezione/Chiave" -> valore di QSettings);
     // allKeys: tutte le chiavi del file (anche quelle non lette), per l'elenco di quelle senza equivalente;
     // current: i valori attuali di NBMODES per le chiavi di destinazione (per NDepth)
-    inline Result convert (QVariantMap const& jtdx, QStringList const& allKeys, QVariantMap const& current = {})
+    // ctyTable (voce 465): il cty.dat letto, per i paesi Wanted e il filtro paesi; nullptr = quelle voci si scartano
+    inline Result convert (QVariantMap const& jtdx, QStringList const& allKeys, QVariantMap const& current = {},
+                           cty::Table const* ctyTable = nullptr)
     {
       Result r;
       QSet<QString> used;
@@ -364,6 +423,11 @@ namespace nbm
           QString const key = QLatin1String (m.jtdx);
           if (!jtdx.contains (key)) continue;
           used.insert (key);
+          if (key == QLatin1String ("Common/NFT8Cycles") && jtdx.contains (QStringLiteral ("Common/NFT8Passes")))
+            {
+              r.never << key;   // resto di una versione vecchia di JTDX: vale NFT8Passes (voce 461)
+              continue;
+            }
           auto const v = jtdx.value (key);
           Change c;
           c.jtdxKey = key;
@@ -449,6 +513,59 @@ namespace nbm
                   else c.nbm["Configuration/alert_Enabled"] = true;
                 }
               break;
+            case Conv::Switch:
+              continue;   // lo legge la lista (IgnoreCalls, DxccNo)
+            case Conv::IgnoreCalls:
+            case Conv::DxccNo:
+              {
+                bool const calls = m.conv == Conv::IgnoreCalls;
+                if (v.userType () == QMetaType::QStringList) c.jtdxText = v.toStringList ().join (',');
+                auto const sw = calls ? QStringLiteral ("Configuration/EnableCallsignFilter")
+                                      : QStringLiteral ("Configuration/EnableCountryFilter");
+                QStringList nowList = calls ? current.value (QStringLiteral ("NBM/IgnoreList")).toStringList ()
+                  : current.value (QStringLiteral ("NBM/Filter/DxccNo")).toString ().split (QRegularExpression {"[,;\\s]+"}, Qt::SkipEmptyParts);
+                for (auto& e : nowList) e = e.trimmed ().toUpper ();
+                QStringList dropped;
+                auto const next = calls ? wantedEntries (v, 'C', nowList, &dropped)
+                                        : countryEntries (v, ctyTable, false, nowList, &dropped);
+                if (next.size () == nowList.size () && dropped.isEmpty ()) continue;   // lista vuota o gia' tutta li'
+                if (!isTrue (jtdx.value (sw)))
+                  {
+                    // in JTDX la lista c'e' ma il filtro e' spento: in NBMODES nasconderebbe subito, quindi non si copia
+                    r.skipped << key + ": " + QStringLiteral ("filtro spento in JTDX, %1 voci non copiate")
+                                                .arg (next.size () - nowList.size () + dropped.size ());
+                    continue;
+                  }
+                for (auto const& d : dropped) r.skipped << key + ": " + d;
+                if (next.size () == nowList.size ()) continue;
+                c.nbm[to] = QVariant {next.mid (nowList.size ())};
+                // Filtri › Nascondi › elenco ignorati. Revisione 465: se l'elenco ignorati aveva gia' dei nominativi
+                // (magari solo per «Ignora» in sequenza) accenderlo li nasconderebbe tutti: lo si lascia all'operatore
+                if (calls && !isTrue (current.value (QStringLiteral ("Common/HideIgnored"))))
+                  {
+                    if (nowList.isEmpty ()) c.nbm["Common/HideIgnored"] = true;
+                    else r.skipped << key + ": " + QStringLiteral ("elenco ignorati gia' in uso (%1): accendi a mano «Nascondi › elenco ignorati»")
+                                                     .arg (nowList.size ());
+                  }
+                else if (!calls && !filterOn)   // voce 461: mai per il filtro nominativi (Nascondi gia' acceso)
+                  {
+                    // come «nascondi il mio continente»: DXCC no vale solo coi Filtri accesi
+                    if (otherFilters) r.skipped << key + ": " + QStringLiteral ("Filtri spenti con altri filtri impostati, accendili a mano");
+                    else c.nbm["NBM/Filter/On"] = true;
+                  }
+                break;
+              }
+            case Conv::WantedCountry:
+              {
+                QStringList dropped;
+                auto const next = countryEntries (v, ctyTable, true, wanted, &dropped);
+                if (v.userType () == QMetaType::QStringList) c.jtdxText = v.toStringList ().join (',');
+                for (auto const& d : dropped) r.skipped << key + ": " + d;
+                if (next.size () == wanted.size ()) continue;
+                wanted = next;
+                c.nbm[to] = QVariant {wanted.mid (wantedNow.size ())};
+                break;
+              }
             case Conv::Wanted:
               {
                 char const kind = key.endsWith (QLatin1String ("PrefixCommaList")) ? 'P'

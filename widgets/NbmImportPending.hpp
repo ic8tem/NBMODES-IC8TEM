@@ -14,7 +14,9 @@
 #include <QDateTime>
 #include <QDir>
 #include <QFile>
+#include <QFileInfo>
 #include <QMap>
+#include <QRegularExpression>
 #include <QSet>
 #include <QSettings>
 #include <QString>
@@ -30,6 +32,12 @@ namespace nbm
     inline QString fileName () {return QStringLiteral ("nbm-import-in-attesa.ini");}
 
     inline QString path (QString const& dataDir) {return QDir {dataDir}.absoluteFilePath (fileName ());}
+
+    // IC8TEM-Claude (17/12, voce 465): chiavi speciali dei valori in attesa. «NBM/IgnoreList+» non va nelle
+    // impostazioni: aggiunge nominativi al file ignore.list. Le chiavi di commaTextKeys con il «+» aggiungono a un
+    // testo separato da virgole invece che a un elenco.
+    inline QString ignoreListKey () {return QStringLiteral ("NBM/IgnoreList");}
+    inline QStringList commaTextKeys () {return {QStringLiteral ("NBM/Filter/DxccNo")};}
 
     // "[WSPR%20Band%20Hopping]" + "RRR\\RR73" -> "WSPR Band Hopping/RRR/RR73" (come le vede QSettings)
     inline QString settingsKey (QByteArray section, QByteArray const& key)
@@ -111,6 +119,46 @@ namespace nbm
           // IC8TEM-Claude (17/12, voce 465): una chiave che finisce con «+» aggiunge voci all'elenco che c'e' al
           // riavvio (senza doppioni), invece di sostituirlo: cosi' le voci dei Ricercati tolte o aggiunte fra
           // l'importazione e il riavvio (finestra, log di un QSO) non si perdono
+          // IC8TEM-Claude (17/12, voce 465, IC8TEM: filtro nominativi di JTDX -> «Nascondere, come JTDX»): l'elenco
+          // ignorati e' il file ignore.list nella cartella dei dati (la stessa di questo file), un «NOMINATIVO,» per riga
+          if (i.key () == ignoreListKey () + '+')
+            {
+              QFile f {QFileInfo {file}.dir ().absoluteFilePath (QStringLiteral ("ignore.list"))};
+              QString text;
+              if (f.open (QIODevice::ReadOnly | QIODevice::Text)) text = QString::fromUtf8 (f.readAll ());
+              f.close ();
+              QStringList have;
+              for (auto const& e : text.split (QRegularExpression {"[,;\\s]+"}, Qt::SkipEmptyParts)) have << e.toUpper ();
+              QByteArray add;
+              for (auto e : i.value ().toStringList ())
+                {
+                  e = e.trimmed ().toUpper ();
+                  if (e.isEmpty () || e.contains (',') || have.contains (e)) continue;
+                  have << e;
+                  add += e.toUtf8 () + ",\n";
+                }
+              bool ok = true;
+              if (!add.isEmpty ())
+                {
+                  if (!text.isEmpty () && !text.endsWith ('\n')) add.prepend ('\n');
+                  ok = f.open (QIODevice::WriteOnly | QIODevice::Append | QIODevice::Text) && f.write (add) == add.size ();
+                  f.close ();
+                }
+              // revisione 465: chi chiama scrive «done» nel registro; un ignore.list non scritto si vede li'
+              done << (ok ? QStringLiteral ("ignore.list") : QStringLiteral ("ignore.list NON SCRITTO"));
+              continue;
+            }
+          if (i.key ().endsWith ('+') && commaTextKeys ().contains (i.key ().chopped (1)))
+            {
+              // voce 465: Filtri › DXCC no e' testo con le virgole («Italy, OH, SP»), non un elenco
+              auto const key = i.key ().chopped (1);
+              auto list = target->value (key).toString ().split (QRegularExpression {"[,;\\s]+"}, Qt::SkipEmptyParts);
+              for (auto const& e : i.value ().toStringList ())
+                if (!e.trimmed ().isEmpty () && !list.contains (e.trimmed (), Qt::CaseInsensitive)) list << e.trimmed ();
+              target->setValue (key, list.join (QStringLiteral (", ")));
+              done << key;
+              continue;
+            }
           if (i.key ().endsWith ('+'))
             {
               auto const key = i.key ().chopped (1);

@@ -34,7 +34,7 @@ La tabella dice cosa NBMODES prende da ciascun programma (codice oppure solo l'i
 | **WSJT-X 3.3.0-beta8** | tutti i modi e i decoder (FT8, FT4, FST4, Q65, JT65, JT9, JT4, WSPR, MSK144, Echo), Fox/Hound e SuperFox, i file e le cartelle di sempre (ALL.TXT, wsjtx.log), il CAT con Hamlib |
 | **JTDX** | colori delle decodifiche, filtri, notifiche, regole dell'auto-sequenza (idee riscritte), la **Vista JTDX** (*Vista › Disposizione finestra › Vista JTDX*: disposizione come in JTDX, scritta per NBMODES), alcune traduzioni; il decoder FT8 multithread era già arrivato da JTDX dentro la beta8 |
 | **MSHV** (LZ2HV) | i modi meteor scatter FSK441, JTMS, ISCAT, JT6M, MSKMS, il **display meteor scatter**, il **Multi Answer** (idea di MSHV, riscritto), le **Macro MS**, la **Vista MSHV** (disposizione come in MSHV, scritta per NBMODES) |
-| **Scritto per NBMODES** (IC8TEM) | la **fase tardiva** FT8/FT4 (ogni periodo riletto con altri decoder), il **Multi Answer a slot simultanei**, la **Caccia W&P+**, l'**aggancio** di un nominativo (tasto destro su Abilita TX), l'**Hound automatico**, il **filtro a priori**, la ricezione da **SDR** e l'**ascolto a banda larga** in HF, i **sottoprofili** per nominativo, il pulsante **Rientro CQ**, la **Vista compatta** per due NBMODES affiancati, aggiornamenti silenziosi, registro dettagliato, collaudo automatico e pulsante per segnalare i problemi |
+| **Scritto per NBMODES** (IC8TEM) | la **fase tardiva** FT8/FT4 (ogni periodo riletto con altri decoder), il **Multi Answer a slot simultanei** (idea uguale a quella di Hristo, LZ2HV, in MSHV), la **Caccia W&P+**, l'**aggancio** di un nominativo (tasto destro su Abilita TX), l'**Hound automatico**, il **filtro a priori**, la ricezione da **SDR** e l'**ascolto a banda larga** in HF, i **sottoprofili** per nominativo, il pulsante **Rientro CQ**, la **Vista compatta** per due NBMODES affiancati, aggiornamenti silenziosi, registro dettagliato, collaudo automatico e pulsante per segnalare i problemi |
 
 In più trovi: chat KST, DX cluster, aircraft scatter, finestra EME, rotore, avvisi di apertura tropo ed Es, FT8 Activity del mercoledì, invio del log a Club Log, QRZ, LoTW e Wavelog, estratto OQRS per una stazione.
 
@@ -51,7 +51,7 @@ NBMODES è costruito sul lavoro di molti radioamatori. IC8TEM ha studiato e comp
 | MSHV 2.76.7 (attraverso MSHV-IC8TEM, di IC8TEM) | Hrisimir Hristov LZ2HV | decoder dei modi meteor scatter (anche PI4 e FT2), decoder FT8/FT4 dei canali SDR, display MS; idea e limiti del Multi Answer | codice (cartella `mshv/`) e idee |
 | Decodium 4.0 Core Shannon | Martino Merola IU8LMC e Salvatore Raccampo 9H1SR | decoder **superldpc** e terza fonte della fase tardiva | codice |
 | MadModem | Lucian-Ioan Papadopol IZ6NNH | recupero del drift FT8/FT4 (da 144 MHz) | codice portato in C++ |
-| WSJT-Z e i suoi fork | SQ9FVE e collaboratori | idee della Caccia W&P+ e di Info nominativo | idee riscritte |
+| WSJT-Z e i suoi fork; F5UKW | SQ9FVE e collaboratori; F5UKW | idee della Caccia W&P+ e di Info nominativo | idee riscritte |
 | mshv-macos-port e jtdx-vu | Manoj Kumar R VU2CPL | ripresa del collegamento TCI e altre idee di base | idee riscritte; due piccoli file per macOS nella cartella `mshv/` vengono probabilmente da mshv-macos-port (da confermare) |
 | JTSkimmer | Alex Shovkoplyas VE3NEA | idee per l'SDR e la banda larga della 1.10.0 (pausa in TX, correzione ppm, uscite cluster/UDP, uscita I/Q) | solo idee, nessuna riga copiata |
 | altri | DF7CB (ic7610ftdi), SM5BSZ (Linrad), NR0V (WDSP), DL2FW (UHSDR), GW4WND (FSK441-PLUS), IK2JUB (Club Log Universal Listener), wfview e kappanhang, YL3JG (ft8_lib) | I/Q dell'IC-7610, noise blanker, Icom LAN, idee per FSK441 e Club Log; con ft8_lib sono state solo controllate le tabelle LDPC di superldpc | codice (blanker MSK144 portato da UHSDR) o solo idee, vedi **Provenienza del codice: chi ha fatto cosa** |
@@ -2164,7 +2164,7 @@ La **Multi Answer** (protocollo «Multi Answer Auto Seq» di MSHV, di LZ2HV) ser
 Ci sono due modi di lavorare:
 
 - **un solo slot (in fila)**: un QSO alla volta; finito uno, si risponde al primo della coda. Va in FT8, in FT4 e nel Q65 Pile-up;
-- **più slot simultanei** (solo **FT8**): fino a 5 QSO nello stesso periodo, ognuno sulla sua frequenza audio, come il Fox di WSJT-X.
+- **più slot simultanei** (solo **FT8**): fino a 5 QSO nello stesso periodo, ognuno sulla sua frequenza audio, come il Fox di WSJT-X. L'idea è uguale a quella di **Hristo, LZ2HV** in MSHV.
 
 Usala quando fai CQ. Per chiamare tu le stazioni (W&P) usa invece la **Caccia W&P+**: le due funzioni non stanno accese insieme.
 
@@ -2378,7 +2378,7 @@ Ogni scelta è nel registro dettagliato, nelle righe `MULTI ANSWER` (in coda, ri
 
 ## A cosa serve
 
-La **Caccia W&P+** (idee di WSJT-Z e dei suoi fork, di SQ9FVE e collaboratori, riscritte per NBMODES) è il W&P «sempre acceso». Da sola:
+La **Caccia W&P+** (idee di WSJT-Z e dei suoi fork, di SQ9FVE e collaboratori, e di F5UKW, riscritte per NBMODES) è il W&P «sempre acceso». Da sola:
 
 - sceglie chi chiamare fra le stazioni che fanno CQ;
 - lo chiama e porta avanti il QSO;
@@ -3924,15 +3924,23 @@ una fonte sola.
     `.nbm-old` dentro l'installazione: se la copia si ferma a metà (per esempio un antivirus blocca un file), si rimette
     la versione di prima e NBMODES riparte com'era. Se sul disco non c'è abbastanza spazio, l'aggiornamento non parte e la
     barra di stato dice quanti MB servono.
+  - La cartella `.nbm-old` resta **fino al primo avvio riuscito** della versione nuova: quando NBMODES è aperto da
+    almeno un minuto con la finestra principale e senza messaggi di errore, la cancella da solo. Se la versione nuova non
+    parte, la strada più sicura per tornare indietro è reinstallare la versione di prima dalla pagina delle release. In
+    emergenza puoi anche chiudere NBMODES e copiare tutto il contenuto di `.nbm-old` nella cartella di installazione,
+    sovrascrivendo: i file che esistono solo nella versione nuova restano lì, ma la versione di prima non li usa. In tutti
+    e due i casi, quando NBMODES ti richiede «Installo ora?» per la stessa versione, rispondi **Più tardi** e segnala il
+    problema.
   - **Più tardi**: NBMODES lo richiede al prossimo avvio, senza scaricarlo di nuovo.
 
 ### Le opzioni
 
-- **Aggiorna da solo e riavvia**: accesa di serie; spenta, NBMODES non controlla più da solo.
+- **Controlla, scarica e verifica da solo, poi chiede prima di installare**: accesa di serie; spenta, NBMODES non
+  controlla più da solo.
 - **Controlla ora** fa subito un controllo; se avevi risposto «Più tardi», rifà la domanda. In basso si leggono la
   versione installata e lo stato.
-- **Token GitHub** e **Versioni**, se li vedi ancora: non servono e non contano più. Nessun utente deve creare o
-  scrivere un token: NBMODES legge le release pubbliche senza autenticazione. Un token scritto in passato viene tolto
+- Nella finestra non ci sono più **Token GitHub** e **Versioni**: nessun utente deve creare o scrivere un token,
+  NBMODES legge solo le release ufficiali, senza autenticazione. Un token scritto in passato viene tolto
   dal portachiavi al primo avvio di questa versione (riga `AGGIORNAMENTO` nel registro verboso); se ne avevi creato uno
   su github.com, revocalo da lì (Settings › Developer settings).
 
@@ -4975,6 +4983,7 @@ per questi motivi.
 | WDSP | NR0V | GPLv2+ | solo idea | blanker MSK144 e pulsante NB2 |
 | WSJT (ZAP) | K1JT e WSJT Development Group | GPLv3 | solo idea | pulsante ZAP |
 | WSJT-Z | SQ9FVE e collaboratori | GPL-3.0 | solo idee | Caccia W&P+, tema Malva |
+| F5UKW | F5UKW | — | solo idee | Caccia W&P+ |
 | JTSkimmer | VE3NEA | GPL-3.0 | solo idee | voci 380 e 392-394, banda larga e SDR |
 | AetherSDR | KK7GWY | GPLv3 | solo idee | pacchetto per l'assistenza, spot POTA |
 | sBITX (firmware) | VU3EXH | non chiara | solo idee | voci 181-185: TX nel buco libero, CQ persi, ROS, maschera delle portanti |
@@ -5009,12 +5018,12 @@ NBMODES-IC8TEM è un programma libero (GPL-3.0) di **IC8TEM**, basato su **WSJT-
 
 Chi ha realizzato cosa, per ogni modo digitale e per ogni pezzo preso da altri programmi, con autori e licenze, è spiegato nel capitolo «Provenienza del codice: chi ha fatto cosa». Lo stesso elenco è in **Aiuto › Informazioni su NBMODES-IC8TEM** e, file per file, in `docs/PROVENIENZA.md` del sorgente.
 
-Tutto il resto è lavoro di **IC8TEM**, scritto con l'aiuto di Claude (Anthropic): fra l'altro Multi Answer a slot simultanei, fase tardiva, Caccia W&P+, viste, filtri, TCI, temi, ricezione da SDR, FT8 Activity, Hound automatico e aggancio.
+Tutto il resto è lavoro di **IC8TEM**, scritto con l'aiuto di Claude (Anthropic): fra l'altro Multi Answer a slot simultanei (idea uguale a quella di Hristo, LZ2HV), fase tardiva, Caccia W&P+, viste, filtri, TCI, temi, ricezione da SDR, FT8 Activity, Hound automatico e aggancio.
 
 **Autori dei filtri della riga «Segnale»** (voce 467): per **NB2**, Warren Pratt, NR0V (WDSP), Hrisimir Hristov, LZ2HV (MSHV), Michael Wild, DL2FW (UHSDR); per **ZAP**, Joe Taylor, K1JT, e il WSJT Development Group (WSJT). Solo idee: il codice è scritto per NBMODES.
 
-**Un grazie speciale** a Pierluigi, IK0NHT; Giuseppe, IK7FPV; IW2DNI; Fabio, IZ7NLJ.
+**Un grazie speciale** a Pierluigi, IK0NHT (ex IU0DHV); Giuseppe, IK7FPV; Johan, IW2DNI; Fabio, IZ7NLJ.
 
-**Grazie ai tester**: Davide, IU2SLB; DK5EW; IW1DQS; IU1TKT; Ivan, IZ0JNY; IU6PPX; IT9FTP; IZ8DSX; Simona, IU5HIU (prove su Linux); IQ6TC; IC8FAX; IU8RYQ; IU1DOF; IK0CHU; IK3BNO; IK5AEQ; IZ0BTV; IK3JLT; IZ7AUH; IT9RWB; Maurizio, IU1MJS; IV3DXW; Paolo, IW1ACL; Fabrizio, IZ1DNQ.
+**Grazie ai tester**: Davide, IU2SLB; Erwin, DK5EW; Davide, IW1DQS; Tamara, IU1TKT; Ivan, IZ0JNY; Cristian, IU6PPX; Giuseppe, IT9FTP; Luigi, IZ8DSX; Simona, IU5HIU (prove e programmi su Linux); Giacobbe, IC8FAX; Claudio, IU8RYQ; IU1DOF; Mauro, IK0CHU; Ermanno, IK3BNO; Luca, IK5AEQ; Simone, IZ0BTV; Angelo, IK3JLT; Francesco, IZ7AUH; Carmelo, IT9RWB; Maurizio, IU1MJS; Claudio, IV3DXW; Paolo, IW1ACL; Fabrizio, IZ1DNQ; Gaetano, IK0LYL; Gianni, IU8MHG.
 
 E a tutti i radioamatori che provano le versioni di collaudo e mandano i loro registri.

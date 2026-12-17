@@ -1088,6 +1088,28 @@ Section "Uninstall"
   Delete "$INSTDIR\Uninstall.exe"
   DeleteRegKey SHCTX "Software\Microsoft\Windows\CurrentVersion\Uninstall\@CPACK_PACKAGE_INSTALL_REGISTRY_KEY@"
 
+  ; IC8TEM-Claude (17/12, voce 454): la copia di riserva dell'aggiornatore (resta fino al primo avvio riuscito), il suo
+  ; segno e i resti di una sua cancellazione a meta' non sono file installati: senza questo la cartella restava.
+  ; Revisione avversaria, provato: RMDir /r di NSIS entra nelle giunzioni e cancella il contenuto del bersaglio; qui
+  ; gira da amministratore in una cartella dove tutti gli utenti possono scrivere (icacls sopra). rmdir /s /q di cmd
+  ; non le segue (provato). A cmd vanno solo nomi fissi o fatti di sole cifre: un % nel nome lo farebbe espandere.
+  nsExec::Exec '"$SYSDIR\cmd.exe" /c rmdir /s /q "$INSTDIR\.nbm-old"'
+  Pop $R9
+  Delete "$INSTDIR\.nbm-old.ok"
+  FindFirst $0 $1 "$INSTDIR\.nbm-old.cancella-*"
+  nbm_old_loop:
+    StrCmp $1 "" nbm_old_done
+    StrCpy $2 $1 "" 18
+    IntOp $3 $2 + 0
+    StrCmp $3 $2 0 nbm_old_next
+    nsExec::Exec '"$SYSDIR\cmd.exe" /c rmdir /s /q "$INSTDIR\.nbm-old.cancella-$3"'
+    Pop $R9
+  nbm_old_next:
+    FindNext $0 $1
+    Goto nbm_old_loop
+  nbm_old_done:
+  FindClose $0
+
   ;Remove the installation directory if it is empty.
   RMDir "$INSTDIR"
 

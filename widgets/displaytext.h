@@ -171,6 +171,13 @@ private:
 
   Configuration const * m_config;
   bool m_bPrincipalPrefix;
+  // IC8TEM-Claude (17/12, voce 465): ultima scrittura di displayTransmittedText, per «Nascondi le TX interrotte»
+  // (righe scritte, in fondo al pannello, quando e su che frequenza)
+  QStringList m_nbmLastTxLines;
+  qint64 m_nbmLastTxMs {-1};
+  qint32 m_nbmLastTxFreq {-1};
+  QStringList nbmLastBlockTexts (int n) const;
+  void nbmRemoveLastBlocks (int n);
   // stile della prossima riga inserita (NBMODES): consumato da insertText
   bool m_nbmStrike {false};
   bool m_nbmPskUnderline {false};

@@ -34,7 +34,7 @@ The table says what NBMODES takes from each program (code, or only the idea, rew
 | **WSJT-X 3.3.0-beta8** | all the modes and decoders (FT8, FT4, FST4, Q65, JT65, JT9, JT4, WSPR, MSK144, Echo), Fox/Hound and SuperFox, the usual files and folders (ALL.TXT, wsjtx.log), CAT with Hamlib |
 | **JTDX** | decode colours, filters, notifications, auto-sequence rules (ideas rewritten), the **JTDX view** (*View › Main window arrangement › JTDX view*: a layout like JTDX, written for NBMODES), some translations; the multithreaded FT8 decoder had already come from JTDX inside beta8 |
 | **MSHV** (LZ2HV) | the meteor scatter modes FSK441, JTMS, ISCAT, JT6M, MSKMS, the **meteor scatter display**, the **Multi Answer** (MSHV idea, rewritten), the **MS macros**, the **MSHV view** (a layout like MSHV, written for NBMODES) |
-| **Written for NBMODES** (IC8TEM) | the FT8/FT4 **late phase** (every period read again with other decoders), the **Multi Answer with simultaneous slots**, the **Hunt W&P+**, the **call lock** on a callsign (right click on Enable Tx), the **automatic Hound**, the **a-priori filter**, reception from an **SDR** and **wideband listening** on HF, **sub-profiles** per callsign, the **Back to CQ** button, the **compact view** for two NBMODES side by side, silent updates, a detailed log, an automatic acceptance test and a button to report problems |
+| **Written for NBMODES** (IC8TEM) | the FT8/FT4 **late phase** (every period read again with other decoders), the **Multi Answer with simultaneous slots** (the same idea as Hristo, LZ2HV, in MSHV), the **Hunt W&P+**, the **call lock** on a callsign (right click on Enable Tx), the **automatic Hound**, the **a-priori filter**, reception from an **SDR** and **wideband listening** on HF, **sub-profiles** per callsign, the **Back to CQ** button, the **compact view** for two NBMODES side by side, silent updates, a detailed log, an automatic acceptance test and a button to report problems |
 
 You also get: KST chat, DX cluster, aircraft scatter, EME window, rotator, tropo and Es opening alerts, the Wednesday FT8 Activity, log upload to Club Log, QRZ, LoTW and Wavelog, and an OQRS extract for one station.
 
@@ -51,7 +51,7 @@ NBMODES is built on the work of many radio amateurs. IC8TEM studied and compiled
 | MSHV 2.76.7 (through MSHV-IC8TEM, by IC8TEM) | Hrisimir Hristov LZ2HV | decoders of the meteor scatter modes (also PI4 and FT2), FT8/FT4 decoders of the SDR channels, MS display; idea and limits of the Multi Answer | code (`mshv/` folder) and ideas |
 | Decodium 4.0 Core Shannon | Martino Merola IU8LMC and Salvatore Raccampo 9H1SR | **superldpc** decoder and third source of the late phase | code |
 | MadModem | Lucian-Ioan Papadopol IZ6NNH | FT8/FT4 drift recovery (from 144 MHz) | code ported to C++ |
-| WSJT-Z and its forks | SQ9FVE and contributors | ideas for the Hunt W&P+ and Callsign info | ideas rewritten |
+| WSJT-Z and its forks; F5UKW | SQ9FVE and contributors; F5UKW | ideas for the Hunt W&P+ and Callsign info | ideas rewritten |
 | mshv-macos-port and jtdx-vu | Manoj Kumar R VU2CPL | the TCI connection taken up again and other basic ideas | ideas rewritten; two small macOS files in the `mshv/` folder probably come from mshv-macos-port (to be confirmed) |
 | JTSkimmer | Alex Shovkoplyas VE3NEA | ideas for the SDR and wideband listening in 1.10.0 (pause during TX, ppm correction, cluster/UDP outputs, I/Q output) | ideas only, no line copied |
 | others | DF7CB (ic7610ftdi), SM5BSZ (Linrad), NR0V (WDSP), DL2FW (UHSDR), GW4WND (FSK441-PLUS), IK2JUB (Club Log Universal Listener), wfview and kappanhang, YL3JG (ft8_lib) | IC-7610 I/Q, noise blanker, Icom LAN, ideas for FSK441 and Club Log; ft8_lib was only used to check the superldpc LDPC tables | code (MSK144 blanker ported from UHSDR) or ideas only, see **Code provenance: who did what** |
@@ -2161,7 +2161,7 @@ Matching lines get the **Wanted (W&P)** or **DXpedition** color (*Settings › C
 There are two ways of working:
 
 - **one slot (in line)**: one QSO at a time; when one is over, it answers the first in the queue. It works in FT8, in FT4 and in Q65 Pile-up;
-- **several simultaneous slots** (**FT8** only): up to 5 QSOs in the same period, each on its own audio frequency, like the WSJT-X Fox.
+- **several simultaneous slots** (**FT8** only): up to 5 QSOs in the same period, each on its own audio frequency, like the WSJT-X Fox. The idea is the same as **Hristo, LZ2HV**'s in MSHV.
 
 Use it when you call CQ. To call stations yourself (W&P) use **Hunt W&P+** instead: the two functions cannot be on together.
 
@@ -2375,7 +2375,7 @@ Every choice is in the detailed log, in the `MULTI ANSWER` lines (queued, answer
 
 ## What it is for
 
-**Hunt W&P+** (ideas from WSJT-Z and its forks, by SQ9FVE and contributors, rewritten for NBMODES) is W&P «always on». By itself it:
+**Hunt W&P+** (ideas from WSJT-Z and its forks, by SQ9FVE and contributors, and from F5UKW, rewritten for NBMODES) is W&P «always on». By itself it:
 
 - chooses whom to call among the stations calling CQ;
 - calls it and carries the QSO forward;
@@ -3756,15 +3756,22 @@ to one source only.
     copy stops halfway (for example an antivirus locks a file), the previous version is put back and NBMODES starts as
     before. If the disk does not have enough space, the update does not start and the status bar says how many MB are
     needed.
+  - The `.nbm-old` folder stays **until the first successful start** of the new version: when NBMODES has been open
+    for at least a minute with its main window and no error message, it deletes the folder by itself. If the new version
+    does not start, the safest way back is to reinstall the previous version from the releases page. In an emergency you
+    can also close NBMODES and copy the whole content of `.nbm-old` into the installation folder, overwriting: the files
+    that exist only in the new version stay there, but the previous version does not use them. Either way, when NBMODES
+    asks "Install now?" again for the same version, answer **Later** and report the problem.
   - **Later**: NBMODES asks again at the next start, without downloading it again.
 
 ### The options
 
-- **Update by itself and restart**: on by default; when off, NBMODES no longer checks by itself.
+- **Check, download and verify by itself, then ask before installing**: on by default; when off, NBMODES no longer
+  checks by itself.
 - **Check now** checks right away; if you had answered "Later", it asks again. At the bottom you can read the installed
   version and the state.
-- **GitHub token** and **Versions**, if you still see them: they are not needed and no longer count. No user has to
-  create or type a token: NBMODES reads the public releases without authentication. A token typed in the past is
+- The window no longer has **GitHub token** and **Versions**: no user has to create or type a token, NBMODES reads
+  only the official releases, without authentication. A token typed in the past is
   removed from the keychain at the first start of this version (`AGGIORNAMENTO` line in the verbose log); if you had
   created one on github.com, revoke it there (Settings › Developer settings).
 
@@ -4800,6 +4807,7 @@ for these reasons.
 | WDSP | NR0V | GPLv2+ | idea only | MSK144 blanker and NB2 button |
 | WSJT (ZAP) | K1JT and WSJT Development Group | GPLv3 | idea only | ZAP button |
 | WSJT-Z | SQ9FVE and contributors | GPL-3.0 | ideas only | Hunt W&P+, Mauve theme |
+| F5UKW | F5UKW | — | ideas only | Hunt W&P+ |
 | JTSkimmer | VE3NEA | GPL-3.0 | ideas only | items 380 and 392-394, wideband and SDR |
 | AetherSDR | KK7GWY | GPLv3 | ideas only | support package, POTA spots |
 | sBITX (firmware) | VU3EXH | not clear | ideas only | items 181-185: TX in the free gap, missed CQs, SWR, carrier mask |
@@ -4834,12 +4842,12 @@ NBMODES-IC8TEM is free software (GPL-3.0) by **IC8TEM**, based on **WSJT-X 3.3.0
 
 Who made what, for each digital mode and for each piece taken from other programs, with authors and licences, is explained in the «Code provenance: who did what» chapter. The same list is in **Help › About NBMODES-IC8TEM** and, file by file, in `docs/PROVENIENZA.md` of the source.
 
-Everything else is the work of **IC8TEM**, written with the help of Claude (Anthropic): among other things Multi Answer with simultaneous slots, late phase, Hunt W&P+, views, filters, TCI, themes, SDR reception, FT8 Activity, automatic Hound and call lock.
+Everything else is the work of **IC8TEM**, written with the help of Claude (Anthropic): among other things Multi Answer with simultaneous slots (the same idea as Hristo, LZ2HV), late phase, Hunt W&P+, views, filters, TCI, themes, SDR reception, FT8 Activity, automatic Hound and call lock.
 
 **Authors of the «Signal» row filters** (item 467): for **NB2**, Warren Pratt, NR0V (WDSP), Hrisimir Hristov, LZ2HV (MSHV), Michael Wild, DL2FW (UHSDR); for **ZAP**, Joe Taylor, K1JT, and the WSJT Development Group (WSJT). Ideas only: the code is written for NBMODES.
 
-**Special thanks** to Pierluigi, IK0NHT; Giuseppe, IK7FPV; IW2DNI; Fabio, IZ7NLJ.
+**Special thanks** to Pierluigi, IK0NHT (ex IU0DHV); Giuseppe, IK7FPV; Johan, IW2DNI; Fabio, IZ7NLJ.
 
-**Thanks to the testers**: Davide, IU2SLB; DK5EW; IW1DQS; IU1TKT; Ivan, IZ0JNY; IU6PPX; IT9FTP; IZ8DSX; Simona, IU5HIU (tests on Linux); IQ6TC; IC8FAX; IU8RYQ; IU1DOF; IK0CHU; IK3BNO; IK5AEQ; IZ0BTV; IK3JLT; IZ7AUH; IT9RWB; Maurizio, IU1MJS; IV3DXW; Paolo, IW1ACL; Fabrizio, IZ1DNQ.
+**Thanks to the testers**: Davide, IU2SLB; Erwin, DK5EW; Davide, IW1DQS; Tamara, IU1TKT; Ivan, IZ0JNY; Cristian, IU6PPX; Giuseppe, IT9FTP; Luigi, IZ8DSX; Simona, IU5HIU (tests and programs on Linux); Giacobbe, IC8FAX; Claudio, IU8RYQ; IU1DOF; Mauro, IK0CHU; Ermanno, IK3BNO; Luca, IK5AEQ; Simone, IZ0BTV; Angelo, IK3JLT; Francesco, IZ7AUH; Carmelo, IT9RWB; Maurizio, IU1MJS; Claudio, IV3DXW; Paolo, IW1ACL; Fabrizio, IZ1DNQ; Gaetano, IK0LYL; Gianni, IU8MHG.
 
 And to all the radio amateurs who try the test versions and send their logs.

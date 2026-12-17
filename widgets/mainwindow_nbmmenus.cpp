@@ -339,7 +339,7 @@ void MainWindow::nbmMenuTree ()
   place (viewQsy, {ui->actionQSYMessage_Creator, ui->actionQSY_Monitor, ui->actionEnable_QSY_Popups});
   auto * viewLook = newSub (ui->menuView, "nbmMenuAppearance", tr ("Appearance"));
   place (viewLook, {sub ("nbmMenuTheme"), ui->actionUse_Dark_Style, ui->actionColors, SEP,
-                    sub ("nbmMenuWfDraw"), sub ("nbmMenuWorkedBefore")});
+                    sub ("nbmMenuWfDraw"), sub ("nbmMenuWorkedBefore"), act ("nbmActCountryPrefix")});   // voce 465: prefisso accanto al paese
   // IC8TEM-Claude (17/12, voce 412): Vista › «Fumetti nei menu», di serie acceso
   auto * menuTips = new QAction {QCoreApplication::translate ("NbmMenuTips", "Menu tooltips"), this};
   menuTips->setObjectName (QStringLiteral ("nbmActMenuTips"));
@@ -376,7 +376,7 @@ void MainWindow::nbmMenuTree ()
   place (decRows, {act ("nbmActFiltersOn"), act ("nbmActFilters"), act ("nbmActHighlight"), SEP,
                    act ("nbmActBypass"), act ("nbmActCqOnly"), SEP,
                    act ("nbmActOnlyNew"), act ("nbmActHideB4"), act ("nbmActOnlyLotw"), act ("nbmActWorkedByGroup"),
-                   ui->actionHide_FT8_dupe_messages});
+                   ui->actionHide_FT8_dupe_messages, act ("nbmActHidePartialTx")});   // voce 465: TX interrotte (JTDX)
   auto * decPc = newSub (ui->menuDecode, "nbmMenuPcPower", tr ("PC power"));
   place (decPc, {m_nbmAdaptLoad, sub ("nbmMenuThinning")});
   place (ui->menuDecode, {ui->menuMode->menuAction (), SEP,
