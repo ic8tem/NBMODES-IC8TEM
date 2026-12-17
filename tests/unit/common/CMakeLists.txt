@@ -658,6 +658,7 @@ set_tests_properties (test_nbm_bypass PROPERTIES
 add_executable (test_nbm_listen test_nbm_listen.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmListenBlock.cpp)
 set_target_properties (test_nbm_listen PROPERTIES AUTOMOC ON)
 target_include_directories (test_nbm_listen PRIVATE ${CMAKE_SOURCE_DIR})
+target_compile_definitions (test_nbm_listen PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")   # voce 460: righe AP confermate
 target_link_libraries (test_nbm_listen Qt5::Widgets Qt5::Test)
 add_test (NAME test_nbm_listen COMMAND test_nbm_listen)
 set_tests_properties (test_nbm_listen PROPERTIES
@@ -975,6 +976,13 @@ target_link_libraries (test_nbm_ping_stats Qt5::Test)
 add_test (NAME test_nbm_ping_stats COMMAND test_nbm_ping_stats)
 set_tests_properties (test_nbm_ping_stats PROPERTIES TIMEOUT 30)
 
+# IC8TEM-Claude (17/12, voce 464): misure del display MS in finestra a parte e passo delle etichette dei secondi
+add_executable (test_nbm_ping_size test_nbm_ping_size.cpp)
+target_include_directories (test_nbm_ping_size PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_ping_size Qt5::Test)
+add_test (NAME test_nbm_ping_size COMMAND test_nbm_ping_size)
+set_tests_properties (test_nbm_ping_size PROPERTIES TIMEOUT 30)
+
 # IC8TEM-Claude (6/12, voce 9c): decoder MSK144 automatici
 add_executable (test_nbm_msk_decoders test_nbm_msk_decoders.cpp)
 target_include_directories (test_nbm_msk_decoders PRIVATE ${CMAKE_SOURCE_DIR})
@@ -1141,6 +1149,20 @@ target_include_directories (test_nbm_tx_window PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_tx_window Qt5::Test)
 add_test (NAME test_nbm_tx_window COMMAND test_nbm_tx_window)
 set_tests_properties (test_nbm_tx_window PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (17/12, voce 458): la pulizia dei file salvati tocca solo i nomi del programma
+add_executable (test_nbm_saved_files test_nbm_saved_files.cpp)
+target_include_directories (test_nbm_saved_files PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_saved_files Qt5::Test)
+add_test (NAME test_nbm_saved_files COMMAND test_nbm_saved_files)
+set_tests_properties (test_nbm_saved_files PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (17/12, voce 459): doppio clic su uno spot con la TX armata («Cambia e spegni TX»)
+add_executable (test_nbm_spot_qsy test_nbm_spot_qsy.cpp)
+target_include_directories (test_nbm_spot_qsy PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_spot_qsy Qt5::Test)
+add_test (NAME test_nbm_spot_qsy COMMAND test_nbm_spot_qsy)
+set_tests_properties (test_nbm_spot_qsy PROPERTIES TIMEOUT 30)
 
 # IC8TEM-Claude (8/12): log verboso troncato a N giorni e archivio per giorno
 add_executable (test_nbm_verbose_rest test_nbm_verbose_rest.cpp)

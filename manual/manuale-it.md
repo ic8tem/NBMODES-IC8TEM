@@ -1791,6 +1791,8 @@ Il filtro **nominativi <...>** (finestra Filtri, vedi più avanti) nasconde le r
 - **FT4 e Q65** (nuovo nella 1.10.0): un secondo passaggio sulla copia senza impulsi. In FT4 con impulsi le righe sono passate da 10 a 18-19, senza false. Non vale con la media Q65 né con la ripetizione manuale.
 - In aria i passaggi NB2 si fermano poco dopo la fine del periodo, per non ritardare la risposta. Da file WAV non c'è limite di tempo.
 
+**Da dove viene.** Il nome e il modo di trovare gli impulsi vengono dal noise blanker **NB2 di WDSP** di Warren Pratt, **NR0V** (solo idea, GPLv2 o successiva); il secondo passaggio «con e senza» è un'idea di MSHV-IC8TEM (IC8TEM, su MSHV di LZ2HV); la riparazione a predizione lineare, facoltativa, segue il blanker di UHSDR di **Michael Wild, DL2FW**. Il codice è stato scritto per NBMODES (voce 467).
+
 **Esempio.** IK0NHT ha un recinto elettrico del vicino che fa «tic» sul waterfall ogni secondo. Accende NB2: compaiono stazioni deboli che prima mancavano.
 
 > **PC vecchio**: con molti impulsi i passaggi NB2 costano 1-2 secondi su un PC a 2 core. Accendilo solo quando hai davvero disturbi impulsivi.
@@ -2594,6 +2596,8 @@ Due scelte, spente di serie, lavorano prima del decoder MSK144. Sono i pulsanti 
   come un ping non si tocca.
 
 Accendile se vedi righe verticali fisse sulla cascata (ZAP) o scariche dei motori e dei termostati (NB2).
+
+**Da dove vengono.** Lo ZAP segue lo ZAP del vecchio **WSJT** di **Joe Taylor, K1JT**, e del WSJT Development Group (solo idea); l'NB2 segue il noise blanker NB2 di WDSP di **Warren Pratt, NR0V**. Il codice è scritto per NBMODES. Vedi «Provenienza del codice: chi ha fatto cosa».
 
 ### Riga per i periodi vuoti
 
@@ -4650,6 +4654,13 @@ Sono in `mshv/HvDecoderMs/hvmsknoise.h`, scritti per MSHV-IC8TEM e arrivati con 
   robusta.
 - **Blanker d'impulsi:** **solo idea**, dal NB2 di WDSP di **Warren Pratt NR0V**, licenza GPLv2 o successiva.
 
+### Filtri ZAP e NB2 della riga «Segnale»
+
+Sono i pulsanti **ZAP** e **NB2** del blocco di ascolto (voce 467). Il codice è scritto per NBMODES (`lib/nbm_blank.f90`, `lib/ft8_decode.f90`, `lib/nbm_mscleaner.cpp`); da altri programmi sono presi solo nomi e idee:
+
+- **NB2** (azzera gli impulsi, in FT8, FT4, Q65 e MSK144): **solo idea**, dal noise blanker NB2 di WDSP di **Warren Pratt NR0V**, licenza GPLv2 o successiva. Il secondo passaggio «con e senza» in FT8, FT4 e Q65 è un'idea di MSHV-IC8TEM (di IC8TEM, su MSHV di **Hrisimir Hristov LZ2HV**). La riparazione a predizione lineare, facoltativa, segue il blanker di UHSDR di **Michael Wild DL2FW**, GPLv3 (nel blanker MSK144 di sopra c'è il suo codice portato).
+- **ZAP** (toglie le portanti fisse, in MSK144): **solo idea**, dallo ZAP del vecchio WSJT di **Joe Taylor K1JT** e del WSJT Development Group, licenza GPLv3.
+
 ### FSK441-PLUS
 
 **Autore:** Nythbran23 / GW4WND. **Licenza:** MIT. **Indirizzo:** <https://github.com/Nythbran23/FSK441-PLUS>.
@@ -4955,7 +4966,8 @@ per questi motivi.
 | MadModem | IZ6NNH | GPL-3.0 | codice portato | recupero del drift |
 | ft8_lib | YL3JG | MIT | solo verifica delle tabelle | — |
 | UHSDR | DL2FW | GPLv3 | codice portato | blanker MSK144 |
-| WDSP | NR0V | GPLv2+ | solo idea | blanker MSK144 |
+| WDSP | NR0V | GPLv2+ | solo idea | blanker MSK144 e pulsante NB2 |
+| WSJT (ZAP) | K1JT e WSJT Development Group | GPLv3 | solo idea | pulsante ZAP |
 | WSJT-Z | SQ9FVE e collaboratori | GPL-3.0 | solo idee | Caccia W&P+, tema Malva |
 | JTSkimmer | VE3NEA | GPL-3.0 | solo idee | voci 380 e 392-394, banda larga e SDR |
 | AetherSDR | KK7GWY | GPLv3 | solo idee | pacchetto per l'assistenza, spot POTA |
@@ -4992,6 +5004,8 @@ NBMODES-IC8TEM è un programma libero (GPL-3.0) di **IC8TEM**, basato su **WSJT-
 Chi ha realizzato cosa, per ogni modo digitale e per ogni pezzo preso da altri programmi, con autori e licenze, è spiegato nel capitolo «Provenienza del codice: chi ha fatto cosa». Lo stesso elenco è in **Aiuto › Informazioni su NBMODES-IC8TEM** e, file per file, in `docs/PROVENIENZA.md` del sorgente.
 
 Tutto il resto è lavoro di **IC8TEM**, scritto con l'aiuto di Claude (Anthropic): fra l'altro Multi Answer a slot simultanei, fase tardiva, Caccia W&P+, viste, filtri, TCI, temi, ricezione da SDR, FT8 Activity, Hound automatico e aggancio.
+
+**Autori dei filtri della riga «Segnale»** (voce 467): per **NB2**, Warren Pratt, NR0V (WDSP), Hrisimir Hristov, LZ2HV (MSHV), Michael Wild, DL2FW (UHSDR); per **ZAP**, Joe Taylor, K1JT, e il WSJT Development Group (WSJT). Solo idee: il codice è scritto per NBMODES.
 
 **Un grazie speciale** a Pierluigi, IK0NHT; Giuseppe, IK7FPV; IW2DNI; Fabio, IZ7NLJ.
 

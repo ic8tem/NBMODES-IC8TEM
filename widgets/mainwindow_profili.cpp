@@ -178,11 +178,37 @@ void MainWindow::nbmProfRefresh ()
   int const view = nbmProfView ();
   if (m_nbmProfRow) m_nbmProfRow->setVisible (view == 0);
   // se la fascia compatta l'ha fatta cedere per mancanza di spazio, resta nascosta (nbm::compactbar::Fitter)
-  if (m_nbmProfCombo) m_nbmProfCombo->setVisible (view == 1 && !nbm::compactbar::Fitter::yielded (m_nbmProfCombo));
-  // IC8TEM-Claude (13/12, foto JTDX 1024x768 della -13dic-d): il «▾» tagliava ancora i pulsanti della barra; i sottoprofili
-  // sono in testa al menu Profili (mainwindow_nbmnew.cpp), il pulsante resta solo come contenitore del menu
-  if (m_nbmProfBtn) m_nbmProfBtn->setVisible (false);
-  Q_UNUSED (view);
+  if (m_nbmProfCombo) m_nbmProfCombo->setVisible (view == 1 && !nbm::compactbar::Fitter::yielded (m_nbmProfCombo));   // voce 440: con poco spazio cede, resta il pulsante in basso
+  // IC8TEM-Claude (17/12, voce 440, IC8TEM 15/12: «SULLA FINESTRA COMPATTA NON APPARE IL CAMBIO PROFILI», foto di IW1DQS):
+  // il «▾» nella barra in alto tagliava i pulsanti (13/12) e la tendina della fascia compatta cede per prima con poco
+  // spazio, cosi' nelle viste piccole il cambio non si vedeva piu'. Ora il pulsante col nome del profilo sta nella barra di
+  // stato in basso (c'e' spazio, non cresce nulla) nella vista JTDX e nella fascia in basso della compatta; nella vista
+  // normale c'e' la riga dei profili; in MSHV e con le fasce in colonna la barra di stato e' nascosta: restano la tendina
+  // (se c'e' spazio) e ☰ › Profili
+  if (m_nbmProfBtn) m_nbmProfBtn->setVisible (view != 0);
+  // la fascia in basso della vista compatta (e MSHV) non e' la barra di stato: li' un secondo pulsante, stesso menu
+  if (m_nbmProfBtn)
+    if (auto * foot = findChild<QWidget *> (QStringLiteral ("nbmCompactFoot")))
+      {
+        auto * fb = foot->findChild<QToolButton *> (QStringLiteral ("nbmProfFootBtn"));
+        if (!fb)
+          if (auto * l = qobject_cast<QBoxLayout *> (foot->layout ()))
+            {
+              fb = new QToolButton {foot};
+              fb->setObjectName (QStringLiteral ("nbmProfFootBtn"));
+              fb->setPopupMode (QToolButton::InstantPopup);
+              fb->setMenu (m_nbmProfBtn->menu ());   // il menu e' del pulsante principale, si ricostruisce sul posto
+              fb->setAutoRaise (true);
+              fb->setFocusPolicy (Qt::NoFocus);
+              fb->setStyleSheet (m_nbmProfBtn->styleSheet ());
+              l->insertWidget (qMax (0, l->count () - 1), fb);
+            }
+        if (fb)
+          {
+            fb->setText (m_nbmProfBtn->text ());
+            fb->setToolTip (m_nbmProfBtn->toolTip ());
+          }
+      }
 }
 
 void MainWindow::nbmProfRebuild ()
@@ -246,8 +272,14 @@ void MainWindow::nbmProfRebuild ()
       combo->addItem (tr ("Edit this profile…"), -2);
       if (list.size () > 1) combo->addItem (tr ("Delete this profile…"), -3);   // l'ultimo non si elimina
     }
-  if (m_nbmProfBtn)   // JTDX e fasce in colonna: un pulsante piccolo «▾» col menu dei profili (la barra non ha spazio per altro)
+  if (m_nbmProfBtn)   // viste senza la riga dei profili: pulsante col nome e «▾» nella barra di stato, col menu dei profili
     {
+      if (active >= 0 && active < list.size ())
+        {
+          auto shown = list[active].name;
+          if (shown.size () > 14) shown = shown.left (13) + QStringLiteral ("…");   // un nome lungo non allarga la barra
+          m_nbmProfBtn->setText (shown.replace ('&', "&&") + QStringLiteral (" ▾"));
+        }
       auto * menu = m_nbmProfBtn->menu ();
       menu->clear ();
       for (int i = 0; i < list.size (); ++i)
@@ -319,6 +351,10 @@ void MainWindow::nbmProfSetup ()
   m_nbmProfCombo->setMaximumWidth (120);   // fascia compatta: poco spazio (voci 104 e 172)
   m_nbmProfBtn = new QToolButton {this};
   m_nbmProfBtn->setText (QStringLiteral ("▾"));
+  m_nbmProfBtn->setObjectName (QStringLiteral ("nbmProfStatusBtn"));
+  m_nbmProfBtn->setAutoRaise (true);
+  m_nbmProfBtn->setStyleSheet (QStringLiteral ("QToolButton {padding: 0 8px; font-weight: bold;} QToolButton::menu-indicator {image: none;}"));
+  statusBar ()->insertPermanentWidget (0, m_nbmProfBtn);
   m_nbmProfBtn->setPopupMode (QToolButton::InstantPopup);
   m_nbmProfBtn->setMenu (new QMenu {m_nbmProfBtn});
   m_nbmProfBtn->setFocusPolicy (Qt::NoFocus);

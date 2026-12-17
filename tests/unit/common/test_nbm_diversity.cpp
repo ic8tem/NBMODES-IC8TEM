@@ -6,6 +6,7 @@
 #include <QElapsedTimer>
 #include "widgets/NbmDiversity.hpp"
 #include "widgets/nbm_dual_listen.hpp"
+#include "widgets/NbmLineTime.hpp"
 
 using namespace nbm::diversity;
 
@@ -75,6 +76,47 @@ private slots:
     QVERIFY (!blockAuto (true, Kind::SdrOnly, false));
     // SDR locale: resta com'e'
     QVERIFY (!blockAuto (false, Kind::SdrOnly, true));
+  }
+
+  // voce 457 (verifica 451, punto 7): un periodo dell'SDR conta solo se ha almeno l'80 % dei campioni a 12 kHz
+  void sdrPeriodComplete ()
+  {
+    using nbm::diversity::sdrPeriodComplete;
+    QVERIFY (sdrPeriodComplete (180000, 15000));    // FT8 intero
+    QVERIFY (sdrPeriodComplete (144000, 15000));    // FT8 all'80 %
+    QVERIFY (!sdrPeriodComplete (143999, 15000));
+    QVERIFY (!sdrPeriodComplete (36000, 15000));    // KiwiSDR ricollegato a 12 s: 3 s di audio
+    QVERIFY (!sdrPeriodComplete (144, 15000));      // prima bastava questo
+    QVERIFY (sdrPeriodComplete (72000, 7500));      // FT4 all'80 %
+    QVERIFY (!sdrPeriodComplete (71999, 7500));
+    QVERIFY (!sdrPeriodComplete (0, 15000));
+    QVERIFY (!sdrPeriodComplete (180000, 0));
+  }
+
+  // voce 457 (verifica 451 R3-8): dove fermare la ricerca del segno cercando dal fondo
+  void lineTimeStop ()
+  {
+    using nbm::linetime::olderThan;
+    QVERIFY (olderThan (QStringLiteral ("123000 -12  0.1 1500 ~  CQ IK0NHT JN61"), QStringLiteral ("123015")));
+    QVERIFY (!olderThan (QStringLiteral ("123015 -12  0.1 1500 ~  CQ IK0NHT JN61"), QStringLiteral ("123015")));
+    QVERIFY (!olderThan (QStringLiteral ("123030 -12  0.1 1500 ~  CQ IK0NHT JN61"), QStringLiteral ("123015")));  // periodo dopo
+    QVERIFY (!olderThan (QStringLiteral ("---- 20m ----"), QStringLiteral ("123015")));                         // separatore
+    QVERIFY (olderThan (QStringLiteral ("235945 -12"), QStringLiteral ("000015")));                            // mezzanotte
+    QVERIFY (!olderThan (QStringLiteral ("000030 -12"), QStringLiteral ("235945")));
+    QVERIFY (olderThan (QStringLiteral ("1229 -12"), QStringLiteral ("1230")));                                // hhmm
+    QVERIFY (!olderThan (QStringLiteral ("126000 x"), QStringLiteral ("123015")));                             // non un orario
+    QVERIFY (!olderThan (QStringLiteral ("123000"), QStringLiteral ("")));
+    QVERIFY (!olderThan (QStringLiteral ("123000 x"), QStringLiteral ("123015"), 60));   // riga tardiva vicina: avanti
+    QVERIFY (olderThan (QStringLiteral ("122900 x"), QStringLiteral ("123015"), 60));
+  }
+
+  void settingsCache ()   // voce 457 (verifica 451 R2-5)
+  {
+    using nbm::diversity::cacheStale;
+    QVERIFY (cacheStale (10000, 0, 2000));      // mai letti
+    QVERIFY (!cacheStale (11999, 10000, 2000));
+    QVERIFY (cacheStale (12000, 10000, 2000));
+    QVERIFY (cacheStale (9000, 10000, 2000));   // orologio indietro
   }
 
   void lineTimes ()

@@ -1,4 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+// Provenienza (voce 467): pulsanti ZAP e NB2 della riga «Segnale» per MSK144. ZAP: idea dello ZAP del vecchio WSJT (Joe Taylor,
+// K1JT, e WSJT Development Group, GPLv3); NB2: idea del noise blanker NB2 di WDSP (Warren Pratt, NR0V, GPLv2 o successiva).
+// Il codice e' scritto per NBMODES. Vedi docs/PROVENIENZA.md.
 // NBMODES-IC8TEM: pulizia dell'audio per i modi meteor scatter (display MS del bozzetto PingMS)
 // - ZAP portanti: le portanti fisse (birdie, spurie) nella banda 200-2800 Hz si riconoscono dallo
 //   spettro medio degli ultimi secondi e si tolgono con filtri notch stretti, campione per campione

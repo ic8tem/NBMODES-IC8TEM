@@ -78,3 +78,12 @@ if (WSJT_ENABLE_TESTS)
   target_link_libraries (nbm_ms_priori_bench PUBLIC mshvms Qt5::Core)
   set_target_properties (nbm_ms_priori_bench PROPERTIES CXX_EXTENSIONS ON)
 endif ()
+
+# IC8TEM-Claude (17/12, voce 462): banco offline della fase tardiva FT8 di MSHV sui WAV (righe, ms e page fault per
+# periodo), per confrontare il decoder prima e dopo un'ottimizzazione. Solo su richiesta (fuori da «all»), solo Windows (psapi).
+if (WIN32)
+  add_executable (nbm_ft8_late_bench EXCLUDE_FROM_ALL ${CMAKE_SOURCE_DIR}/tools/mshv_ms/ft8_late_bench.cpp)
+  target_include_directories (nbm_ft8_late_bench PRIVATE ${CMAKE_SOURCE_DIR}/mshv)
+  target_link_libraries (nbm_ft8_late_bench PUBLIC mshvms Qt5::Core psapi)
+  set_target_properties (nbm_ft8_late_bench PROPERTIES CXX_EXTENSIONS ON)
+endif ()

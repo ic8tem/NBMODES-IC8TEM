@@ -7,6 +7,8 @@
 #include "NbmNetLearn.hpp"
 #include "NbmMshvSettings.hpp"   // IC8TEM-Claude (11/12, voce 220)
 #include "NbmBoldToggle.hpp"   // IC8TEM-Claude (11/12, IZ7NLJ): «Tempo reale» premuto non piu' tagliato
+#include "NbmFlowLayout.hpp"   // IC8TEM-Claude (17/12, voce 464): la riga dei comandi in alto va a capo
+#include "NbmPingSize.hpp"   // IC8TEM-Claude (17/12, voce 464): misure e passo delle etichette dei secondi
 
 #include <algorithm>
 #include <cmath>
@@ -21,6 +23,7 @@
 #include <QSpinBox>
 #include <QFontDatabase>
 #include <QHBoxLayout>
+#include <QHelpEvent>
 #include <QLabel>
 #include <QMouseEvent>
 #include <QPainter>
@@ -35,6 +38,8 @@
 #include <QSignalBlocker>
 #include <QSettings>
 #include <QSlider>
+#include <QToolTip>
+#include <QTimer>
 #include <QVBoxLayout>
 
 namespace nbm
@@ -161,6 +166,81 @@ namespace nbm
     autoZones = QList<Auto> {};
   }
 
+  // ---------------------------------------------------------------- riga a una linea che si accorcia con «…»
+  // IC8TEM-Claude (17/12, voce 464, IC8TEM: «rimpicciolire questa schermata almeno del 33% mantenendo inalterata la
+  // grandezza delle scritte»): la frase «clic sinistro: finestra stretta · clic destro: finestra doppia» sotto il titolo
+  // di ciascuna cascata chiedeva circa 330 px e con altri 230 del titolo fissava la finestra a oltre 600 px di larghezza.
+  // Ora, se non c'e' posto, si accorcia con «…» e la frase intera sta nel fumetto; il carattere resta quello del tema.
+  // Pezzi colorati (verde = finestra stretta, azzurro = doppia) come prima, disegnati qui perche' il testo ricco non si
+  // puo' accorciare. Larghezza minima: tre «…».
+  class ElidedLabel final : public QLabel
+  {
+  public:
+    struct Seg {QString text; QColor colour;};   // colore non valido = quello del testo del tema
+    ElidedLabel (QList<Seg> segs, QWidget * parent)
+      : QLabel {parent}
+      , segs_ {std::move (segs)}
+    {
+      setSizePolicy (QSizePolicy::Preferred, QSizePolicy::Fixed);
+      setAccessibleName (fullText ());
+    }
+    QString fullText () const
+    {
+      QString s;
+      for (auto const& g : segs_) s += g.text;
+      return s;
+    }
+    QSize sizeHint () const override
+    {
+      return {fontMetrics ().horizontalAdvance (fullText ()) + 2, fontMetrics ().height () + 2};
+    }
+    QSize minimumSizeHint () const override
+    {
+      return {fontMetrics ().horizontalAdvance (QChar {0x2026}) * 3, fontMetrics ().height () + 2};
+    }
+    bool elided () const {return fontMetrics ().horizontalAdvance (fullText ()) + 2 > width ();}
+
+  protected:
+    bool event (QEvent * e) override
+    {
+      if (e->type () == QEvent::ToolTip)
+        {
+          if (elided ()) QToolTip::showText (static_cast<QHelpEvent *> (e)->globalPos (), fullText (), this);
+          else QToolTip::hideText ();
+          return true;
+        }
+      return QLabel::event (e);
+    }
+    void paintEvent (QPaintEvent *) override
+    {
+      QPainter p {this};
+      auto const fm = fontMetrics ();
+      QString const full = fullText ();
+      QString const shown = elided () ? fm.elidedText (full, Qt::ElideRight, width ()) : full;
+      bool const cut = shown != full;
+      int const keep = cut ? std::max (0, int (shown.size ()) - 1) : int (shown.size ());   // senza il «…» finale
+      QColor const fore = palette ().color (foregroundRole ());
+      int x = 0, used = 0;
+      for (auto const& g : segs_)
+        {
+          if (used >= keep) break;
+          QString const part = g.text.left (keep - used);
+          p.setPen (g.colour.isValid () ? g.colour : fore);
+          p.drawText (QPoint {x, fm.ascent () + 1}, part);
+          x += fm.horizontalAdvance (part);
+          used += int (part.size ());
+        }
+      if (cut)
+        {
+          p.setPen (fore);
+          p.drawText (QPoint {x, fm.ascent () + 1}, QString {QChar {0x2026}});
+        }
+    }
+
+  private:
+    QList<Seg> segs_;
+  };
+
   // ---------------------------------------------------------------- pannello (ingrandimento o periodo intero)
   class PingPanel final : public QWidget
   {
@@ -171,7 +251,9 @@ namespace nbm
       , zoom_ {zoom}
       , prev_ {prev}
     {
-      setMinimumHeight (zoom ? 190 : 190);
+      // IC8TEM-Claude (17/12, voce 464, IC8TEM: «rimpicciolire questa schermata almeno del 33% mantenendo inalterata la
+      // grandezza delle scritte»): era 190 per ciascun pannello, la finestra a parte non scendeva sotto i 620 px di altezza
+      setMinimumHeight (pingsize::kPanelMinHeight);
       setMouseTracking (true);
       setCursor (zoom ? Qt::ArrowCursor : Qt::CrossCursor);
       // IC8TEM-Claude (10/12, voce 160): paintEvent riempie sempre tutto il rettangolo: Qt non ridisegna il fondo sotto
@@ -193,7 +275,7 @@ namespace nbm
     {
       auto const& per = prev_ ? owner_->previous_ : owner_->shown ();
       double const T = per.trPeriod > 0 ? per.trPeriod : 30.0;
-      int const left = 44, right = width () - 14, wfTop = 20;
+      int const left = pingsize::kPanelLeft, right = width () - pingsize::kPanelRight, wfTop = 20;   // voce 464: margini
       auto X = [&] (double t) {return left + t / T * (right - left);};
       int const x0 = int (std::floor (X ((fromCol - 1) / 100.0))) - kStripMargin;
       int const x1 = int (std::ceil (X (toCol / 100.0))) + kStripMargin;
@@ -226,7 +308,10 @@ namespace nbm
               b = std::min (T, c + half);
             }
         }
-      int const left = 44, right = width () - 14, axisH = 18, wfTop = axisH + 2;
+      // IC8TEM-Claude (17/12, voce 464, IC8TEM: «rimpicciolire questa schermata almeno del 33% mantenendo inalterata la
+      // grandezza delle scritte»): a sinistra c'erano 44 px di fondo scuro senza niente (il «0» della scala sta sul bordo
+      // della cascata), ora 14 come a destra: la cascata guadagna 30 px di larghezza
+      int const left = pingsize::kPanelLeft, right = width () - pingsize::kPanelRight, axisH = 18, wfTop = axisH + 2;
       int const wfH = int ((height () - wfTop) * kWaterfallShare), pwTop = wfTop + wfH, pwH = height () - pwTop - 4;
       auto X = [&] (double t) {return left + (t - a) / (b - a) * (right - left);};
       // asse dei tempi
@@ -235,12 +320,16 @@ namespace nbm
       f.setPointSizeF (f.pointSizeF () * 0.85);
       p.setFont (f);
       double const step = (b - a) > 10 ? 1.0 : (b - a) > 4 ? 0.5 : 1.0;
+      // IC8TEM-Claude (17/12, voce 464, IC8TEM: «rimpicciolire questa schermata almeno del 33% mantenendo inalterata la
+      // grandezza delle scritte»): con la cascata piu' stretta le etichette dei secondi non si rimpiccioliscono, si
+      // diradano (ogni 2 o 5 s) invece di sovrapporsi; i trattini restano uno al secondo. L'ingrandimento (nascosto) come prima
+      double const labelStep = zoom_ ? 0.0 : pingsize::axisLabelStep (b - a, right - left, QFontMetrics {f}.horizontalAdvance (QString::number (int (std::ceil (b)))));
       for (double t = std::ceil (a / step) * step; t <= b + 1e-6; t += step)
         {
           int const x = int (X (t));
           p.drawLine (x, axisH - 5, x, axisH);
           // voce 160: le scritte fuori dalla zona da ridisegnare non si preparano nemmeno (testo GDI costoso)
-          if ((zoom_ || std::fabs (t - std::round (t)) < 1e-6) && er.intersects (QRect {x - 40, 0, 80, axisH}))
+          if ((zoom_ || pingsize::axisLabelAt (t, labelStep)) && er.intersects (QRect {x - 40, 0, 80, axisH}))
             p.drawText (QRect {x - 20, 0, 40, axisH - 5}, Qt::AlignCenter, QString::number (t, 'g', 3));
         }
       QRect const wf {left, wfTop, right - left, wfH};
@@ -406,7 +495,7 @@ namespace nbm
       if (zoom_) return;
       auto const& per = prev_ ? owner_->previous_ : owner_->shown ();
       if (per.columns == 0) return;
-      int const left = 44, right = width () - 14;
+      int const left = pingsize::kPanelLeft, right = width () - pingsize::kPanelRight;   // voce 464: gli stessi margini del disegno
       double const T = per.trPeriod > 0 ? per.trPeriod : 30.0;
       double const t = (e->pos ().x () - left) / double (right - left) * T;
       if (t < 0 || t > T) return;
@@ -435,14 +524,29 @@ namespace nbm
     // restava grigio chiaro di sistema con le scritte chiare del tema scuro (illeggibili); ora prende @back@
     setObjectName ("nbmPingDisplay");
     setAttribute (Qt::WA_StyledBackground);
-    resize (1240, 880);
+    // IC8TEM-Claude (17/12, voce 464, richiesta della sessione generale: «se l'operatore la stringe o la allarga, riparte
+    // dalla sua misura»): la misura e la posizione della finestra a parte si salvano mezzo secondo dopo l'ultimo spostamento
+    // o ridimensionamento fatto dall'operatore (persistGeometry, scritta dalla finestra principale), alla chiusura e all'uscita
+    geomTimer_ = new QTimer {this};
+    geomTimer_->setSingleShot (true);
+    geomTimer_->setInterval (500);
+    connect (geomTimer_, &QTimer::timeout, this, &PingDisplay::flushGeometry);
+    // IC8TEM-Claude (17/12, voce 464, IC8TEM: «rimpicciolire questa schermata almeno del 33% mantenendo inalterata la
+    // grandezza delle scritte»): partenza 820x570 invece di 1240x880 (-34% e -35%) e margini e spazi piu' stretti (8 -> 4 px,
+    // bordo 6x4); chi ha una misura salvata (NBM/PingDisplayGeometry) la tiene: la rimette la finestra principale
+    resize (pingsize::kDefaultWidth, pingsize::kDefaultHeight);
     auto * v = new QVBoxLayout {this};
-    v->setSpacing (8);
+    v->setSpacing (4);
+    v->setContentsMargins (6, 4, 6, 4);
     v_ = v;
     // la riga in alto (titolo, modi, pulizie, periodo, finestra principale) sta in un widget: nella disposizione MSHV
     // (voce 67) si nasconde tutta insieme
     head_ = new QWidget {this};
-    auto * head = new QHBoxLayout {head_};
+    // IC8TEM-Claude (17/12, voce 464, IC8TEM: «rimpicciolire questa schermata almeno del 33% mantenendo inalterata la
+    // grandezza delle scritte»): la riga era un'unica fila di titolo, 6 modi, nota, ZAP, NB2, Auto, Periodo precedente e
+    // Finestra principale (circa 1450 px: la finestra non scendeva sotto). Ora va a capo quando la finestra e' stretta
+    // (stessa FlowLayout della fascia dei modi); i caratteri sono gli stessi
+    auto * head = new nbm::FlowLayout {head_, 6, 4};
     head->setContentsMargins (0, 0, 0, 0);
     auto * title = new QLabel {tr ("Meteor scatter display"), this};
     title->setObjectName ("nbmCardTitle");
@@ -502,10 +606,10 @@ namespace nbm
         refreshList ();
         update ();
       });
-    head->addWidget (periodBtn_);
+    head->addTrailing (periodBtn_);   // voce 464: i due pulsanti restano a destra come prima
     auto * mainBtn = new QPushButton {tr ("Main window"), this};
     connect (mainBtn, &QPushButton::clicked, this, &PingDisplay::mainWindowRequested);
-    head->addWidget (mainBtn);
+    head->addTrailing (mainBtn);
     v->addWidget (head_);
 
     // pannelli del periodo intero e del precedente; a destra (solo nella disposizione MSHV) Tono/Contrasto, 2D/1D, D1/D2
@@ -519,7 +623,7 @@ namespace nbm
     auto * pv = new QVBoxLayout {panels};
     pv->setContentsMargins (0, 0, 0, 0);
     pv->setSpacing (v->spacing ());
-    auto section = [this, pv] (QLabel *& titleOut, QString const& right) {
+    auto section = [this, pv] (QLabel *& titleOut, QList<ElidedLabel::Seg> const& right) {
         auto * row = new QWidget {this};
         auto * h = new QHBoxLayout {row};
         h->setContentsMargins (0, 0, 0, 0);
@@ -527,8 +631,7 @@ namespace nbm
         titleOut->setTextFormat (Qt::RichText);
         h->addWidget (titleOut);
         h->addStretch (1);
-        auto * r = new QLabel {right, row};
-        r->setTextFormat (Qt::RichText);
+        auto * r = new ElidedLabel {right, row};   // voce 464: se non c'e' posto si accorcia con «…» e ha il fumetto
         r->setObjectName ("nbmMuted");
         h->addWidget (r);
         pv->addWidget (row);
@@ -578,14 +681,16 @@ namespace nbm
       lv->addStretch (1);
       v->addWidget (levelW_);
     }
-    fullRow_ = section (fullTitle_, QString {"<span style='color:#3cd06e'>▭ %1</span> · <span style='color:#7f9cf5'>⬚ %2</span>"}
-                        .arg (tr ("left click: narrow window"), tr ("right click: double window")));
+    // verde = finestra stretta (clic sinistro), azzurro = doppia (clic destro)
+    QList<ElidedLabel::Seg> const clickHint {{QStringLiteral ("▭ ") + tr ("left click: narrow window"), QColor {0x3c, 0xd0, 0x6e}},
+                                             {QStringLiteral (" · "), QColor {}},
+                                             {QStringLiteral ("⬚ ") + tr ("right click: double window"), QColor {0x7f, 0x9c, 0xf5}}};
+    fullRow_ = section (fullTitle_, clickHint);
     full_ = new PingPanel {this, false};
     pv->addWidget (full_, 1);
     // IC8TEM-Claude (7/12, IC8TEM: «oltre al periodo corrente anche lo spettrogramma del periodo precedente, cosi' posso
     // verificare pure sul periodo precedente se ci siano delle decodifiche»): sempre visibile, clic come sopra
-    prevRow_ = section (prevTitle_, QString {"<span style='color:#3cd06e'>▭ %1</span> · <span style='color:#7f9cf5'>⬚ %2</span>"}
-                        .arg (tr ("left click: narrow window"), tr ("right click: double window")));
+    prevRow_ = section (prevTitle_, clickHint);
     prev_ = new PingPanel {this, false, true};
     pv->addWidget (prev_, 1);
     dh->addWidget (panels, 1);
@@ -1407,17 +1512,85 @@ namespace nbm
       }
   }
 
+  // IC8TEM-Claude (17/12, voce 464, IC8TEM: «rimpicciolire questa schermata almeno del 33% mantenendo inalterata la
+  // grandezza delle scritte»): la riga dei comandi in alto va a capo e la riga di riepilogo in basso pure, quindi quanta
+  // altezza serve dipende dalla larghezza (a finestra stretta piu' righe). Qt fissa il minimo della finestra a parte solo
+  // sulla larghezza di quel momento: restringendola le righe in fondo si schiacciavano. Qui il minimo in altezza segue la
+  // larghezza di ogni ridimensionamento (non dentro la finestra principale, dove l'altezza la decide la vista MSHV)
+  // Revisione: setMinimumHeight () rende esplicita anche la larghezza minima (Qt: ogni asse diverso da 0), che da li' non
+  // seguirebbe piu' il layout (casella FSK441 che compare, altra lingua): si impostano insieme, larghezza dal layout e
+  // altezza dalla larghezza, a ogni ridimensionamento e a ogni richiesta del layout
+  void PingDisplay::followLayoutMinimum ()
+  {
+    if (embedded_ || !isWindow () || !layout ()) return;
+    QSize const hint = QWidget::minimumSizeHint ();
+    int const w = hint.width ();
+    int const h = std::max (hint.height (), layout ()->minimumHeightForWidth (width ()));
+    if (w > 0 && h > 0 && (w != minimumWidth () || h != minimumHeight ())) setMinimumSize (w, h);
+  }
+
+  void PingDisplay::resizeEvent (QResizeEvent * e)
+  {
+    QWidget::resizeEvent (e);
+    followLayoutMinimum ();
+    userMovedOrResized (e->spontaneous ());
+  }
+
+  // Solo gli spostamenti e i ridimensionamenti del sistema (l'operatore che trascina) e non nel secondo e mezzo dopo la
+  // comparsa (misura e posizione di partenza, minimi del layout): la misura di partenza non si salva come se fosse scelta
+  void PingDisplay::userMovedOrResized (bool spontaneous)
+  {
+    if (!persistGeometry || !spontaneous || embedded_ || !isWindow () || !isVisible ()) return;
+    if (!shownAt_.isValid () || shownAt_.elapsed () < 1500) return;
+    geometryTouched_ = true;
+    geomTimer_->start ();
+  }
+
+  void PingDisplay::moveEvent (QMoveEvent * e)
+  {
+    QWidget::moveEvent (e);
+    userMovedOrResized (e->spontaneous ());
+  }
+
+  void PingDisplay::showEvent (QShowEvent * e)
+  {
+    QWidget::showEvent (e);
+    shownAt_.start ();
+  }
+
+  void PingDisplay::closeEvent (QCloseEvent * e)
+  {
+    flushGeometry ();
+    QWidget::closeEvent (e);
+  }
+
+  void PingDisplay::flushGeometry ()
+  {
+    geomTimer_->stop ();
+    if (!persistGeometry || !geometryTouched_ || embedded_ || !isWindow () || !isVisible ()) return;
+    geometryTouched_ = false;
+    persistGeometry (saveGeometry ());
+  }
+
+  bool PingDisplay::event (QEvent * e)
+  {
+    bool const done = QWidget::event (e);
+    if (e->type () == QEvent::LayoutRequest) followLayoutMinimum ();   // il layout ha appena ricalcolato (nuovi comandi, lingua)
+    return done;
+  }
+
   void PingDisplay::setEmbedded (bool on)
   {
     if (embedded_ == on) return;
     embedded_ = on;
+    if (on) setMinimumSize (0, 0);   // voce 464: dentro la finestra principale i minimi non sono piu' della finestra a parte
     head_->setVisible (!on);
     stats_->setVisible (!on);
     side_->setVisible (on);
     controls_->setVisible (on);
     status_->setVisible (on);
     // livello della riga bianca, ZAP e NB2: nella riga sotto il display; fuori tornano al loro posto
-    auto * headL = qobject_cast<QHBoxLayout *> (head_->layout ());
+    auto * headL = static_cast<nbm::FlowLayout *> (head_->layout ());   // voce 464: la riga in alto e' una FlowLayout
     if (on)
       {
         v_->removeWidget (levelW_);
@@ -1534,7 +1707,7 @@ namespace nbm
         pn->setFixedHeight (one ? 2 * embeddedPanelH_ + 12 : embeddedPanelH_);
       else
         {
-          pn->setMinimumHeight (190);
+          pn->setMinimumHeight (pingsize::kPanelMinHeight);   // voce 464: era 190
           pn->setMaximumHeight (QWIDGETSIZE_MAX);
         }
   }

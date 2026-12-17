@@ -52,6 +52,7 @@
 #include "models/DecodeHighlightingModel.hpp"
 #include "logbook/logbook.h"
 #include "Logger.hpp"
+#include "widgets/NbmLineTime.hpp"   // IC8TEM-Claude (17/12, voce 457, R3-8): fine della ricerca dei segni
 
 #include "qt_helpers.hpp"
 #include "moc_displaytext.cpp"
@@ -795,7 +796,10 @@ bool DisplayText::nbmUpgradeSourceMark (QString const& hms, QString const& msg)
 // IC8TEM-Claude (16/12, voce 450, IC8TEM: «Strada 1 subito»): segno del doppio ascolto SDR + radio, a scelta
 // (NBM/Sdr/DivMarks). Va in fondo alla riga della radio gia' scritta, dopo lo spazio non separabile: DecodedText
 // scarta tutto quello che lo segue (`string_.left (indexOf (Nbsp))`), quindi doppio clic, risposta e log non cambiano.
-// Una volta sola per riga; si cercano le ultime e le prime 300 righe, come per (WM).
+// Una volta sola per riga.
+// IC8TEM-Claude (17/12, voce 457, verifica 451 R3-8): si cerca solo dal fondo (al massimo 300 righe) e ci si ferma alla
+// prima riga piu' vecchia di un minuto: prima anche le prime 300 righe, cioe' 600 copie di testo per segno e per
+// finestra (nella finestra RX la riga quasi mai c'e'), e una riga vecchia di un altro giorno poteva prendere il segno.
 bool DisplayText::nbmAppendLineMark (QString const& hms, QString const& msg, QString const& mark)
 {
   if (hms.trimmed ().isEmpty () || msg.trimmed ().isEmpty () || mark.isEmpty ()) return false;
@@ -813,10 +817,10 @@ bool DisplayText::nbmAppendLineMark (QString const& hms, QString const& msg, QSt
     };
   int n = 0;
   for (auto b = document ()->lastBlock (); b.isValid () && n < 300; b = b.previous (), ++n)
-    if (tryBlock (b)) return true;
-  n = 0;
-  for (auto b = document ()->firstBlock (); b.isValid () && n < 300; b = b.next (), ++n)
-    if (tryBlock (b)) return true;
+    {
+      if (tryBlock (b)) return true;
+      if (nbm::linetime::olderThan (b.text (), hms, 60)) return false;   // 60 s: righe tardive fuori ordine
+    }
   return false;
 }
 

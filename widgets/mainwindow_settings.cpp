@@ -48,6 +48,8 @@ void MainWindow::writeSettings()
   nbmCarrierMaskSave (true);   // IC8TEM-Claude (10/12, voce 185): la maschera imparata resta fra un avvio e l'altro
   // IC8TEM-Claude (13/12, voce 381): posizione del display MS del secondo canale anche se resta aperto all'uscita
   if (m_nbmPing2 && m_nbmPing2->isVisible ()) m_settings->setValue ("NBM/PingDisplay2Geometry", m_nbmPing2->saveGeometry ());
+  // IC8TEM-Claude (17/12, voce 464): misura e posizione del display MS a parte, se l'operatore le ha cambiate da quando e' aperto
+  if (m_nbmPing) m_nbmPing->flushGeometry ();
   m_settings->beginGroup("MainWindow");
   if (ui->actionSWL_Mode->isChecked ())
     {

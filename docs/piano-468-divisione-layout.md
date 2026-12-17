@@ -116,3 +116,33 @@ Si confrontano la build di rel1100 e quella divisa, nello stesso albero
 - dimensione di `nbmodes.exe` prima e dopo.
 
 Gli esiti sono in fondo a questo file.
+
+## Esiti della prova (17/12, mattina)
+
+Sorgenti: il ramo della sessione «spunti» (rel1100 22e56a74c più le voci 469-472, che non toccano il file),
+cartella `NBMODES-build\wsjtx-build-spunti`, compilata col turno comune, -j 3, `-Werror` acceso.
+
+| | Prima (file intero) | Dopo (`--scrivi`) |
+|---|---|---|
+| Compilazione | OK, 31 min da zero | OK, 5 min (rifatti solo gli 8 file del layout e il collegamento) |
+| Avvisi | 1, `lib/ftrsd/decode_rs.c` (codice C di WSJT-X, non c'entra) | 0 nuovi |
+| Test (7: multianswer_sim, displaytext, ap_filter, version_compare, tx_window, compact_controls e la sua versione in scala) | tutti passati | tutti passati |
+| `nbmodes.exe` | 80 287 577 byte | 80 408 005 byte (+120 KB, +0,15 %: gli aiutanti comuni a collegamento interno sono copiati nei file che li usano) |
+| Foto delle 4 viste a 1500x950 | `foto-468\prima` | `foto-468\dopo` |
+
+**Foto.** Il confronto pixel per pixel (`foto-468\diff-*.png`, in rosso i pixel diversi) trova differenze solo in
+orologi, avanzamento del periodo, ora del banner del collaudo e scarto NTP («+0,03 s» prima, «+0,01 s» dopo: la
+scritta più stretta sposta di qualche pixel le voci vicine). Disposizione, colonne, divisori e barre sono identici
+in tutte e quattro le viste.
+
+**Tipi condivisi.** Nei file oggetto non c'è nessun typeinfo di `(anonymous namespace)::NbmBodySplitter`,
+`NbmVScroll`, `NbmHScroll` o `NbmLeftColumn`. Nell'eseguibile c'è un solo typeinfo per ciascun tipo di
+`nbm_layout_comune`, quindi i `dynamic_cast` fra zone trovano l'oggetto.
+
+**Cosa non copre la prova:**
+- nessun test compila il file del layout, quindi la prova vera sono le foto;
+- la finestra separata della colonna (`nbmSetAsideWindow`) non è stata aperta: il suo `dynamic_cast` è lo stesso
+  controllato sopra;
+- la 32 bit (MXE) e il Mac non sono stati compilati.
+
+Dopo la prova il worktree è tornato com'era: il file diviso non è nel repository.
