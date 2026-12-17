@@ -229,6 +229,8 @@
 #include "widgets/NbmBandPill.hpp"   // IC8TEM-Claude (16/12, voce 453): pillola di banda -> frequenza per modo
 #include "widgets/NbmTxWindow.hpp"   // IC8TEM-Claude (16/12, voce 455): dial TX vicina alla RX prima del PTT
 #include "widgets/NbmJtdxLineOptions.hpp"   // IC8TEM-Claude (17/12, voce 465): TX interrotte, prefisso accanto al paese
+#include "widgets/NbmDecodeBand.hpp"   // IC8TEM-Claude (17/12, voce 483 seguito): decodifica almeno fino a 4000 Hz
+#include "widgets/NbmMshvEngine.hpp"   // voce 483 (seguito): stesso limite alla fase tardiva e al secondo canale SDR
 #include "widgets/nbm_status_file.hpp"   // voce 134: nbmodes_status.txt per YA-ROT
 #include "Audio/ShortPeriodDecodePolicy.hpp"
 
@@ -3691,7 +3693,8 @@ void MainWindow::dataSink(qint64 frames)
 
 // Get power, spectrum, and ihsym
   dec_data.params.nfa=m_wideGraph->nStartFreq();
-  dec_data.params.nfb=m_wideGraph->Fmax();
+  // voce 483 (seguito), IC8TEM: «Decodifica sempre fino a 4000 Hz»: almeno 4000 Hz anche con lo spettro 0-3000 Hz
+  dec_data.params.nfb=nbm::decodeband::highHz (m_wideGraph->Fmax());
   if(m_mode=="FST4") {
     dec_data.params.nfa=ui->sbF_Low->value();
     dec_data.params.nfb=ui->sbF_High->value();
@@ -7478,7 +7481,11 @@ void MainWindow::decode (Ft8MtdDecodeCoordinator::Stage ft8Stage,
   dec_data.params.nfSplit=m_wideGraph->Fmin();  // Not used any more?
   if(dec_data.params.nfSplit==8) dec_data.params.nfSplit=1;
 
-  dec_data.params.nfb=m_wideGraph->Fmax();
+  // voce 483 (seguito), IC8TEM: «Decodifica sempre fino a 4000 Hz»: almeno 4000 Hz anche con lo spettro 0-3000 Hz
+  dec_data.params.nfb=nbm::decodeband::highHz (m_wideGraph->Fmax());
+  // e lo stesso limite per i decoder di MSHV della fase tardiva e del secondo canale SDR (di serie si fermano a 3200 Hz)
+  if (m_nbmLateMshv) m_nbmLateMshv->setDecodeHighHz (dec_data.params.nfb);
+  if (m_nbmMshv2) m_nbmMshv2->setDecodeHighHz (dec_data.params.nfb);
   if(m_mode=="FT8" and SpecOp::HOUND==m_specOp and !ui->cbRxAll->isChecked() and
      !m_config.superFox()) dec_data.params.nfb=1000;
   if(m_mode=="FT8" and SpecOp::FOX == m_specOp ) dec_data.params.nfqso=200;
@@ -7668,7 +7675,7 @@ void MainWindow::decode (Ft8MtdDecodeCoordinator::Stage ft8Stage,
     if(m_specOp==SpecOp::HOUND && !m_config.superFox() && !ui->cbRxAll->isChecked()) {
       dec_data.params.nfb=1000;
     } else {
-      dec_data.params.nfb=m_wideGraph->Fmax();
+      dec_data.params.nfb=nbm::decodeband::highHz (m_wideGraph->Fmax());   // voce 483 (seguito): almeno 4000 Hz
     }
     dec_data.params.ntol=50; // this value is not being used
     dec_data.params.ntrperiod=int(m_TRperiod);
@@ -8301,7 +8308,7 @@ DecodeOperatingContext MainWindow::currentDecodeOperatingContext () const
   context.ft8Sensitivity = m_ft8Sensitivity;
   context.ft8RxFrequencySensitivity = m_nFT8RXfSens;
   context.decodeLowFrequency = m_wideGraph->nStartFreq ();
-  context.decodeHighFrequency = m_wideGraph->Fmax ();
+  context.decodeHighFrequency = nbm::decodeband::highHz (m_wideGraph->Fmax ());   // voce 483 (seguito), come nfb
   context.ft8WideDxCallSearch = m_FT8WideDxCallSearch;
   context.hideFt8DuplicateMessages = ui->actionHide_FT8_dupe_messages->isChecked ();
   context.ft8ApEnabled = ui->actionEnable_AP_FT8->isChecked ();

@@ -1829,6 +1829,13 @@ target_link_libraries (test_nbm_app_settings Qt5::Test)
 add_test (NAME test_nbm_app_settings COMMAND test_nbm_app_settings)
 set_tests_properties (test_nbm_app_settings PROPERTIES TIMEOUT 30)
 
+# IC8TEM-Claude (17/12, voce 483 seguito, IC8TEM: «Decodifica sempre fino a 4000 Hz»): limite alto della decodifica
+add_executable (test_nbm_decode_band test_nbm_decode_band.cpp)
+target_include_directories (test_nbm_decode_band PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_decode_band Qt5::Test)
+add_test (NAME test_nbm_decode_band COMMAND test_nbm_decode_band)
+set_tests_properties (test_nbm_decode_band PROPERTIES TIMEOUT 30)
+
 # IC8TEM-Claude (17/12, voce 478): cosa sta nella barra blu in alto (profilo, tendine Modo e Banda), secondo la larghezza
 add_executable (test_nbm_header_fit test_nbm_header_fit.cpp)
 target_include_directories (test_nbm_header_fit PRIVATE ${CMAKE_SOURCE_DIR})
