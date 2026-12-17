@@ -9030,7 +9030,10 @@ void MainWindow::nbmMshvSyncContent ()
       m_nbmPing->hide ();
       m_nbmPing->setEmbedded (false);
       m_nbmPing->setParent (this, Qt::Window);
-      m_nbmPing->resize (1240, 880);
+      // IC8TEM-Claude (17/12, voce 464, IC8TEM: «rimpicciolire questa schermata almeno del 33% mantenendo inalterata la
+      // grandezza delle scritte»): misura di partenza della finestra a parte 820x570 (era 1240x880); chi ha una misura salvata
+      // la rimette la riga sotto
+      m_nbmPing->resize (nbm::PingDisplay::defaultWindowSize ());
       auto const g = m_settings->value ("NBM/PingDisplayGeometry").toByteArray ();
       if (!g.isEmpty ()) m_nbmPing->restoreGeometry (g);
     }
