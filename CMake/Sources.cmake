@@ -308,6 +308,8 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_nbmhot.cpp
   widgets/mainwindow_nbmcallarm.cpp
   widgets/NbmNtp.cpp
+  widgets/NbmClockPopup.cpp   # IC8TEM-Claude (17/12): popup esterno dell'orologio
+  widgets/mainwindow_orologio.cpp
   widgets/NbmGridWindow.cpp
   widgets/NbmCallInfo.cpp
   widgets/NbmCallInfoOnline.cpp

@@ -5050,6 +5050,11 @@ Errore: %2 - %3</translation>
 <context>
     <name>HamlibTransceiver</name>
     <message>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1"/>
+        <source>. The radio&apos;s port is held by another program, or by a copy of NBMODES that did not close: unplug the radio&apos;s USB cable for a few seconds (or restart Windows).</source>
+        <translation>. La porta della radio è tenuta da un altro programma, o da una copia di NBMODES che non si è chiusa: stacca per qualche secondo il cavo USB della radio (oppure riavvia Windows).</translation>
+    </message>
+    <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="403"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="451"/>
         <source>Hamlib initialisation error</source>
@@ -19934,6 +19939,14 @@ A fine orario (o quando chiudi il programma) ti chiedo se vuoi l&apos;estratto A
         <translation>Disposizione come JTDX: Attività di banda a sinistra a tutta altezza, i comandi sopra e sotto la finestra Frequenza RX, una colonna stretta a destra con potenza, Accorda, Monitor e Ferma</translation>
     </message>
     <message>
+        <source>JTDX view, two columns</source>
+        <translation>Vista JTDX a due colonne</translation>
+    </message>
+    <message>
+        <source>Layout as in JTDX: Band Activity and RX frequency side by side at full width, the commands in a strip below. If the window is too small the usual JTDX view is used</source>
+        <translation>Disposizione come JTDX: Attività di banda e Frequenza RX affiancate a tutta larghezza, i comandi in una fascia sotto. Se la finestra è troppo piccola si usa la solita vista JTDX</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6637"/>
         <source>Spot</source>
         <translation>Spot</translation>
@@ -20119,6 +20132,114 @@ A fine orario (o quando chiudi il programma) ti chiedo se vuoi l&apos;estratto A
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1752"/>
         <source>Correct automatically</source>
         <translation>Correggi da solo</translation>
+    </message>
+    <message>
+        <source>Remove correction</source>
+        <translation>Togli la correzione</translation>
+    </message>
+    <message>
+        <source>The correction goes on in small steps, one per period, up to %1 s.</source>
+        <translation>La correzione prosegue a piccoli passi, uno per periodo, fino a %1 s.</translation>
+    </message>
+    <message>
+        <source>Clock correction removed</source>
+        <translation>Correzione dell&apos;orologio tolta</translation>
+    </message>
+    <message>
+        <source>NBMODES uses the PC time as it is. Automatic correction is off: turn it on again below or with a right click on the NTP offset.</source>
+        <translation>NBMODES usa l&apos;ora del PC così com&apos;è. La correzione automatica è spenta: riaccendila qui sotto o col tasto destro sullo scarto NTP.</translation>
+    </message>
+    <message>
+        <source>NBMODES uses the PC time as it is.</source>
+        <translation>NBMODES usa l&apos;ora del PC così com&apos;è.</translation>
+    </message>
+    <message>
+        <source>Clock correction %1 s</source>
+        <translation>Correzione dell&apos;orologio %1 s</translation>
+    </message>
+    <message>
+        <source>It starts at the beginning of the next period (never while transmitting).</source>
+        <translation>Parte all&apos;inizio del prossimo periodo (mai durante la trasmissione).</translation>
+    </message>
+    <message>
+        <source>Clock correction removed at the beginning of the next period</source>
+        <translation>La correzione dell&apos;orologio si toglie all&apos;inizio del prossimo periodo</translation>
+    </message>
+    <message>
+        <source>Automatic correction is off: turn it on again below or with a right click on the NTP offset.</source>
+        <translation>La correzione automatica è spenta: riaccendila qui sotto o col tasto destro sullo scarto NTP.</translation>
+    </message>
+    <message>
+        <source>⚠ PC clock ahead %1 s: NBMODES corrects 3 s, the most it can</source>
+        <translation>⚠ Orologio del PC avanti %1 s: NBMODES corregge 3 s, il massimo</translation>
+    </message>
+    <message>
+        <source>⚠ PC clock behind %1 s: NBMODES corrects 3 s, the most it can</source>
+        <translation>⚠ Orologio del PC indietro %1 s: NBMODES corregge 3 s, il massimo</translation>
+    </message>
+    <message>
+        <source>NBMODES corrects at most ±3 s.</source>
+        <translation>NBMODES corregge al massimo ±3 s.</translation>
+    </message>
+    <message>
+        <source>Fix the Windows time: Settings › Date &amp; time › Sync now (on Windows 7: Date and Time › Internet Time › Update now).</source>
+        <translation>Sistema l&apos;ora di Windows: Impostazioni › Data/ora › Sincronizza ora (su Windows 7: Data e ora › Ora Internet › Aggiorna).</translation>
+    </message>
+    <message>
+        <source>PC clock ahead %1 s: corrected %2 s</source>
+        <translation>Orologio del PC avanti %1 s: corretto %2 s</translation>
+    </message>
+    <message>
+        <source>PC clock behind %1 s: corrected %2 s</source>
+        <translation>Orologio del PC indietro %1 s: corretto %2 s</translation>
+    </message>
+    <message>
+        <source>Close: it comes back only if the measure changes</source>
+        <translation>Chiudi: torna solo se la misura cambia</translation>
+    </message>
+    <message>
+        <source>Apply the correction by itself: from NTP when a server answers, otherwise from the average DT of the FT8/FT4 decodes</source>
+        <translation>Applica la correzione da solo: da NTP quando un server risponde, altrimenti dal DT medio delle decodifiche FT8/FT4</translation>
+    </message>
+    <message>
+        <source>Measured with the NTP server %1.</source>
+        <translation>Misurato col server NTP %1.</translation>
+    </message>
+    <message>
+        <source>Measured with the average DT of the FT8/FT4 decodes (the NTP server says the PC clock is right).</source>
+        <translation>Misurato col DT medio delle decodifiche FT8/FT4 (per il server NTP l&apos;orologio del PC è giusto).</translation>
+    </message>
+    <message>
+        <source>No NTP server answers: measured with the average DT of the FT8/FT4 decodes.</source>
+        <translation>Nessun server NTP risponde: misurato col DT medio delle decodifiche FT8/FT4.</translation>
+    </message>
+    <message>
+        <source>The NTP server says the PC clock is right: the delay is probably in the audio (sound card or radio). Correcting from the decodes also moves your transmissions.</source>
+        <translation>Per il server NTP l&apos;orologio del PC è giusto: il ritardo è probabilmente nell&apos;audio (scheda audio o radio). Correggere dalle decodifiche sposta anche le tue trasmissioni.</translation>
+    </message>
+    <message>
+        <source>FT8 and FT4 need the clock within ±0.5 s.</source>
+        <translation>FT8 e FT4 vogliono l&apos;orologio entro ±0,5 s.</translation>
+    </message>
+    <message>
+        <source>From now on NBMODES uses PC time %1 s to receive, transmit and timestamp the decodes; the Windows clock is not changed.</source>
+        <translation>Da ora NBMODES usa l&apos;ora del PC %1 s per ricevere, trasmettere e dare l&apos;ora alle decodifiche; l&apos;orologio di Windows non si tocca.</translation>
+    </message>
+    <message>
+        <source>Remove correction (%1 s)</source>
+        <translation>Togli la correzione (%1 s)</translation>
+    </message>
+    <message>
+        <source>NTP server...</source>
+        <translation>Server NTP...</translation>
+    </message>
+    <message>
+        <source>UTC time of this PC and its offset from the NTP server (right click: clock correction and server)</source>
+        <translation>Ora UTC di questo PC e scarto dal server NTP (tasto destro: correzione dell&apos;orologio e server)</translation>
+    </message>
+    <message>
+        <source>The correction shifts only the periods of NBMODES (receive, transmit, UTC time of the decodes); the Windows clock is not changed. Better still: keep Windows synchronized (e.g. Meinberg NTP).</source>
+        <translation>La correzione sposta solo i periodi di NBMODES (ricezione, trasmissione, ora UTC delle decodifiche); l&apos;orologio di Windows non si tocca. Meglio ancora: tenere Windows sincronizzato (per esempio Meinberg NTP).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1755"/>
@@ -21962,6 +22083,46 @@ Migliore adesso per le meteore sporadiche: lato %9 = HOT %10. Al rotore: %11°.<
     <message>
         <source>Generate messages</source>
         <translation>Genera messaggi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio is not connected (NBMODES is reconnecting): %1 is selected and the radio will be moved there as soon as it answers.</source>
+        <translation>La radio non è collegata (NBMODES si sta ricollegando): %1 è scelta e la radio ci andrà appena risponde.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio does not answer (its port is blocked): %1 is selected and the radio will be moved there as soon as it answers.</source>
+        <translation>La radio non risponde (la sua porta è bloccata): %1 è scelta e la radio ci andrà appena risponde.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio does not answer: the connection has been blocked inside the driver of its port for %1 s, so band and frequency changes cannot reach it. Unplug the radio&apos;s USB cable for a few seconds (or switch the radio off and on): NBMODES reconnects by itself.</source>
+        <translation>La radio non risponde: il collegamento è fermo da %1 s dentro il driver della sua porta, quindi i cambi di banda e di frequenza non le arrivano. Stacca per qualche secondo il cavo USB della radio (oppure spegnila e riaccendila): NBMODES si ricollega da solo.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio answers again.</source>
+        <translation>La radio risponde di nuovo.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>TX not started: the band you chose has not reached the radio yet. Wait for the radio to answer, or choose the band again.</source>
+        <translation>TX non avviata: la banda scelta non è ancora arrivata alla radio. Aspetta che la radio risponda, oppure scegli di nuovo la banda.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Details</source>
+        <translation>Dettagli</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Hamlib gave no further details.</source>
+        <translation>Hamlib non ha dato altri dettagli.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Last messages from Hamlib (also in the verbose log):</source>
+        <translation>Ultimi messaggi di Hamlib (anche nel registro verboso):</translation>
     </message>
 </context>
 <context>
@@ -29115,6 +29276,54 @@ To use another radio at the same time, give this instance a name (e.g. IC9700). 
 
 Per usare un&apos;altra radio insieme, dai un nome a questa istanza (es. IC9700). Ogni istanza ha le sue impostazioni; la prossima volta puoi avviarla direttamente con  -r &lt;nome&gt;.</translation>
     </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>The previous %1 is still closing: waiting for it to finish...</source>
+        <translation>La copia precedente di %1 si sta ancora chiudendo: aspetto che finisca...</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Don&apos;t wait</source>
+        <translation>Non aspettare</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>%1 is already running, but that copy does not respond (it may have got stuck while closing).</source>
+        <translation>%1 è già in esecuzione, ma quella copia non risponde (forse si è bloccata durante la chiusura).</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>«Close the stuck copy and start normally» closes it as Task Manager would and starts with your usual settings.</source>
+        <translation>«Chiudi la copia bloccata e riparti normalmente» la chiude come farebbe Gestione attività e riparte con le tue impostazioni di sempre.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Close the stuck copy and start normally</source>
+        <translation>Chiudi la copia bloccata e riparti normalmente</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Second instance for another radio...</source>
+        <translation>Seconda istanza per un&apos;altra radio...</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Windows cannot close the stuck copy (%1): it is held inside the driver of the radio&apos;s port.
+
+Unplug the radio&apos;s USB cable for a few seconds (or switch the radio off), plug it in again and start %2 again. If it is still stuck, restart Windows.</source>
+        <translation>Windows non riesce a chiudere la copia bloccata (%1): è ferma dentro il driver della porta della radio.
+
+Stacca per qualche secondo il cavo USB della radio (oppure spegni la radio), ricollegalo e avvia di nuovo %2. Se resta bloccata, riavvia Windows.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>%1 is already open.
+
+To use another radio at the same time, give this instance a name (e.g. IC9700). It starts with a copy of your settings, without the radio: choose its radio in Settings › Radio. Next time you can start it directly with  -r &lt;name&gt;.</source>
+        <translation>%1 è già aperto.
+
+Per usare un&apos;altra radio insieme, dai un nome a questa istanza (es. IC9700). Parte con una copia delle tue impostazioni, senza la radio: scegli la sua radio in Impostazioni › Radio. La prossima volta puoi avviarla direttamente con  -r &lt;nome&gt;.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>
@@ -31982,6 +32191,10 @@ In rosso se non è una data valida: in quel caso non si filtra niente</translati
 </context>
 <context>
     <name>nbm::NtpCheck</name>
+    <message>
+        <source>network error</source>
+        <translation>errore di rete</translation>
+    </message>
     <message>
         <location filename="../widgets/NbmNtp.cpp" line="38"/>
         <source>no reply</source>
@@ -37176,6 +37389,18 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
         <translation>Mostra o nasconde le righe Modo e Banda; nascoste, la barra blu ha le tendine Modo e Banda.</translation>
     </message>
     <message>
+        <source>Corrects the time used by NBMODES by itself: from NTP, or from the DT of the decodes when no NTP server answers. The Windows clock does not change.</source>
+        <translation>Corregge da solo l&apos;ora usata da NBMODES: da NTP, o dal DT delle decodifiche quando nessun server NTP risponde. L&apos;orologio di Windows non cambia.</translation>
+    </message>
+    <message>
+        <source>Goes back to the PC time as it is and turns off the automatic correction.</source>
+        <translation>Torna all&apos;ora del PC così com&apos;è e spegne la correzione automatica.</translation>
+    </message>
+    <message>
+        <source>The NTP server the PC clock is compared with. If it does not answer, public spare servers are tried.</source>
+        <translation>Il server NTP con cui si confronta l&apos;orologio del PC. Se non risponde, si provano server pubblici di riserva.</translation>
+    </message>
+    <message>
         <source>Recordings, logs, lists, import and Settings.</source>
         <translation>Registrazioni, log, elenchi, importazione e Impostazioni.</translation>
     </message>
@@ -37574,6 +37799,10 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
     <message>
         <source>Layout like JTDX.</source>
         <translation>Disposizione come JTDX.</translation>
+    </message>
+    <message>
+        <source>Layout like JTDX, with the two decode lists side by side.</source>
+        <translation>Disposizione come JTDX, con le due liste di decodifica affiancate.</translation>
     </message>
     <message>
         <source>Moves band and mode buttons to the right side.</source>
