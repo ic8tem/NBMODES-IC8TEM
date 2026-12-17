@@ -51,6 +51,29 @@ namespace
     return !call.isEmpty () && valid_grid (grid);
   }
 
+  // IC8TEM-Claude (17/12, voce 486, IC8TEM: «stanotte»): lettura veloce di CALL3.TXT per Call3Index::load. Il caricamento
+  // costava 7 s di CPU col CALL3 di serie (4,2 s nel registro di IK0LYL), quasi tutti in QString, split ed espressione
+  // regolare per ognuna delle 1,32 milioni di righe. Qui le righe solo ASCII si guardano sui byte con le stesse regole
+  // di split_line (spazi ai lati come QString::trimmed, maiuscole, locatore come valid_grid); quelle con byte oltre 0x7F
+  // passano dalla via di prima. Banco tools/bench486: stesso indice voce per voce in 0,4 s
+  bool qt_space (char c) {return c == ' ' || (c >= '\t' && c <= '\r');}   // QString::isSpace sui caratteri ASCII
+  char ascii_upper (char c) {return c >= 'a' && c <= 'z' ? char (c - 'a' + 'A') : c;}
+  // locatore gia' in maiuscolo, regole di valid_grid
+  bool grid_bytes_ok (char const * g, int n)
+  {
+    if (n != 4 && n != 6) return false;
+    if (g[0] < 'A' || g[0] > 'R' || g[1] < 'A' || g[1] > 'R' || g[2] < '0' || g[2] > '9' || g[3] < '0' || g[3] > '9') return false;
+    return n == 4 || (g[4] >= 'A' && g[4] <= 'X' && g[5] >= 'A' && g[5] <= 'X');
+  }
+  // come Call3Index::hash sul nominativo in maiuscolo (solo ASCII)
+  quint64 call_hash_bytes (char const * b, char const * e)
+  {
+    quint64 h = 1469598103934665603ULL;
+    for (char const * p = b; p < e; ++p) {h ^= quint64 (static_cast<unsigned char> (ascii_upper (*p))); h *= 1099511628211ULL;}
+    return h;
+  }
+  quint64 pack_grid6 (char const * g) {quint64 k = 0; std::memcpy (&k, g, 6); return k;}
+
   QString pick_value (QJsonValue const& v)
   {
     if (v.isString ())
@@ -570,21 +593,92 @@ namespace nbm
     // IC8TEM-Claude (16/12, voce 419): misura dal file (circa 16 byte a riga nel CALL3.TXT di IC8TEM, 1,27 milioni
     // di righe): prima 1.100.000 fisso e oltre si raddoppiava il vettore (35 MB per un momento invece di 20)
     idx->entries_.reserve (std::max<qint64> (1100000, f.size () / 15));
-    QHash<QString, int> counts;
+    // IC8TEM-Claude (17/12, voce 486): locatori a 6 caratteri contati sui byte (niente QString per voce)
+    QHash<quint64, int> counts;
     bool pinned = false;
     QString call, grid;
-    while (!f.atEnd ())
+    auto add = [&] (quint64 key, char const * g, int n) {
+      if (n == 6) ++counts[pack_grid6 (g)];
+      Entry e {key, {}, quint8 (n), quint8 (pinned)};
+      std::memcpy (e.grid, g, size_t (std::min (6, n)));
+      idx->entries_.push_back (e);
+    };
+    // IC8TEM-Claude (17/12, voce 486): nominativo di una riga senza locatore valido, regola di nbm::late::callOfLine
+    // (riga non vuota e non commento, parte prima della prima virgola), almeno 3 caratteri
+    auto noGrid = [&] (QString const& c) {
+      auto const k = c.trimmed ().toUpper ();
+      if (k.size () >= 3) idx->noGrid_.push_back (hash (k));
+    };
+    // via di prima, per le righe con byte oltre 0x7F
+    auto slow = [&] (char const * b, char const * e) {
+      auto const raw = QString::fromLatin1 (b, int (e - b));
+      auto const t = raw.trimmed ();
+      if (t == kManual || t == kCluster) {pinned = true; return;}
+      if (t == kBody) {pinned = false; return;}
+      if (split_line (raw, call, grid))
+        {
+          auto const g = grid.toLatin1 ();
+          add (hash (call), g.constData (), g.size ());
+          return;
+        }
+      if (t.isEmpty () || t.startsWith ("//") || t.startsWith ("ZZZZ")) return;
+      noGrid (t.left (t.indexOf (',')));   // senza virgola: tutta la riga, come callOfLine
+    };
+    // una riga senza '\n'; la via di prima riceveva la riga con '\n' (e '\r'), che trimmed toglie comunque
+    auto line = [&] (char const * b, char const * e) {
+      // la via di prima (QString::fromLatin1 di un QByteArray) si fermava al primo byte zero
+      if (auto const z = static_cast<char const *> (std::memchr (b, 0, size_t (e - b)))) e = z;
+      for (char const * p = b; p < e; ++p)
+        if (static_cast<unsigned char> (*p) >= 0x80) {slow (b, e); return;}
+      while (b < e && qt_space (*b)) ++b;
+      while (e > b && qt_space (e[-1])) --e;
+      int const n = int (e - b);
+      if (!n) return;
+      auto const is = [b, n] (char const * s) {return n == int (std::strlen (s)) && !std::memcmp (b, s, size_t (n));};
+      if (is (kManual) || is (kCluster)) {pinned = true; return;}
+      if (is (kBody)) {pinned = false; return;}
+      if ((n >= 2 && b[0] == '/' && b[1] == '/') || (n >= 4 && !std::memcmp (b, "ZZZZ", 4))) return;
+      char const * c1 = static_cast<char const *> (std::memchr (b, ',', size_t (n)));
+      char const * const ce0 = c1 ? c1 : e;
+      char const * cb = b;
+      char const * ce = ce0;
+      while (cb < ce && qt_space (*cb)) ++cb;
+      while (ce > cb && qt_space (ce[-1])) --ce;
+      if (c1 && cb < ce)
+        {
+          char const * c2 = static_cast<char const *> (std::memchr (c1 + 1, ',', size_t (e - c1 - 1)));
+          char const * gb = c1 + 1;
+          char const * ge = c2 ? c2 : e;
+          while (gb < ge && qt_space (*gb)) ++gb;
+          while (ge > gb && qt_space (ge[-1])) --ge;
+          int const gn = int (ge - gb);
+          char g[6];
+          if (gn == 4 || gn == 6)
+            {
+              for (int i = 0; i < gn; ++i) g[i] = ascii_upper (gb[i]);
+              if (grid_bytes_ok (g, gn)) {add (call_hash_bytes (cb, ce), g, gn); return;}
+            }
+        }
+      if (ce - cb >= 3) idx->noGrid_.push_back (call_hash_bytes (cb, ce));
+    };
+    // a blocchi da 1 MB: niente file intero in memoria (21 MB) e niente QByteArray per riga
+    QByteArray carry;
+    for (;;)
       {
-        auto const raw = QString::fromLatin1 (f.readLine ());
-        auto const t = raw.trimmed ();
-        if (t == kManual || t == kCluster) {pinned = true; continue;}
-        if (t == kBody) {pinned = false; continue;}
-        if (!split_line (raw, call, grid)) continue;
-        if (grid.size () == 6) ++counts[grid];
-        Entry e {hash (call), {}, quint8 (grid.size ()), quint8 (pinned)};
-        std::memcpy (e.grid, grid.toLatin1 ().constData (), std::min<int> (6, grid.size ()));
-        idx->entries_.push_back (e);
+        QByteArray chunk = f.read (1 << 20);
+        if (chunk.isEmpty ()) break;
+        if (!carry.isEmpty ()) {chunk.prepend (carry); carry.clear ();}
+        char const * p = chunk.constData ();
+        char const * const end = p + chunk.size ();
+        while (p < end)
+          {
+            char const * nl = static_cast<char const *> (std::memchr (p, '\n', size_t (end - p)));
+            if (!nl) {carry = QByteArray {p, int (end - p)}; break;}
+            line (p, nl);
+            p = nl + 1;
+          }
       }
+    if (!carry.isEmpty ()) line (carry.constData (), carry.constData () + carry.size ());
     std::stable_sort (idx->entries_.begin (), idx->entries_.end (),
                       [] (Entry const& a, Entry const& b) {return a.key < b.key;});
     // a parità di nominativo vale la prima voce (blocchi a mano e cluster sono in cima)
@@ -593,8 +687,27 @@ namespace nbm
                          idx->entries_.end ());
     idx->entries_.shrink_to_fit ();
     for (auto it = counts.cbegin (); it != counts.cend (); ++it)
-      if (it.value () >= 50) idx->placeholders_.insert (it.key ());
+      if (it.value () >= 50)
+        {
+          quint64 const k = it.key ();
+          idx->placeholders_.insert (QString::fromLatin1 (reinterpret_cast<char const *> (&k), 6));
+        }
+    // voce 486: senza locatore, tolti i doppioni e i nominativi che un locatore ce l'hanno in un'altra riga
+    auto& ng = idx->noGrid_;
+    std::sort (ng.begin (), ng.end ());
+    ng.erase (std::unique (ng.begin (), ng.end ()), ng.end ());
+    auto const& es = idx->entries_;
+    ng.erase (std::remove_if (ng.begin (), ng.end (), [&es] (quint64 k) {
+        auto const it = std::lower_bound (es.begin (), es.end (), k, [] (Entry const& x, quint64 key) {return x.key < key;});
+        return it != es.end () && it->key == k;
+      }), ng.end ());
+    ng.shrink_to_fit ();
     return idx;
+  }
+
+  bool Call3Index::known (QString const& call) const
+  {
+    return lookup (call) || std::binary_search (noGrid_.begin (), noGrid_.end (), hash (call));
   }
 
   int Call3Index::lookup (QString const& call, QString * grid, bool * pinned) const

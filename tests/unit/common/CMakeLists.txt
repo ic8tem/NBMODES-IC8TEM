@@ -1156,8 +1156,10 @@ add_executable (test_nbm_call3_lookup test_nbm_call3_lookup.cpp ${CMAKE_SOURCE_D
   ${CMAKE_SOURCE_DIR}/widgets/NbmNetLearn.cpp ${CMAKE_SOURCE_DIR}/Logger.cpp)
 target_include_directories (test_nbm_call3_lookup PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/widgets)
 target_link_libraries (test_nbm_call3_lookup wsjt_qt wsjt_cxx Qt5::Test Qt5::Network Qt5::Concurrent Boost::log_setup)
+# IC8TEM-Claude (17/12, voce 486): lettura veloce confrontata con quella di prima anche sul CALL3.TXT di serie
+target_compile_definitions (test_nbm_call3_lookup PRIVATE NBM_CALL3_SOURCE="${CMAKE_SOURCE_DIR}/CALL3.TXT")
 add_test (NAME test_nbm_call3_lookup COMMAND test_nbm_call3_lookup)
-set_tests_properties (test_nbm_call3_lookup PROPERTIES TIMEOUT 120)
+set_tests_properties (test_nbm_call3_lookup PROPERTIES TIMEOUT 300)
 
 # IC8TEM-Claude (8/12, bozzetto KST approvato): righe vere di ON4KST (messaggi col nome, diretti, utenti, inviti)
 add_executable (test_nbm_kst_parse test_nbm_kst_parse.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmKstChat.cpp ${CMAKE_SOURCE_DIR}/Logger.cpp)

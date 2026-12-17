@@ -34,6 +34,10 @@ namespace nbm
     // 0 = assente, altrimenti 4 o 6; pinned = voce a mano o dal cluster
     int lookup (QString const& call, QString * grid = nullptr, bool * pinned = nullptr) const;
     int size () const {return int (entries_.size ());}
+    // IC8TEM-Claude (17/12, voce 486, IC8TEM: «stanotte»): nominativo presente in CALL3.TXT, anche in una riga senza
+    // locatore valido («2E0AJS,,,,»: 56.737 nel CALL3 di serie). Serve al filtro anti-falsi della fase tardiva, che prima
+    // rileggeva tutto CALL3.TXT nel thread della finestra in un suo indice (+10 MB); stessa regola di nbm::late::callOfLine
+    bool known (QString const& call) const;
     // C15: locatore a 6 caratteri dato a moltissimi nominativi (es. PM86TF a 447 JA): e' un segnaposto
     // di qualche fonte, non la posizione vera della stazione
     bool placeholder (QString const& grid) const {return grid.size () == 6 && placeholders_.contains (grid);}
@@ -52,6 +56,7 @@ namespace nbm
     qint64 stampMs {-1};
   private:
     std::vector<Entry> entries_;
+    std::vector<quint64> noGrid_;   // voce 486: hash (come hash ()) dei nominativi senza locatore valido, ordinati
     QSet<QString> placeholders_;
   };
 
