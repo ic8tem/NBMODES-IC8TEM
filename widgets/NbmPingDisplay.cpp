@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "widgets/NbmAddressedToMe.hpp"
+#include "NbmMenuTips.hpp"
 #include "NbmPingDisplay.hpp"
 #include "lib/nbm_pingfeatures.hpp"
 #include "NbmFsk441Rx.hpp"   // IC8TEM-Claude (11/12, voce 178): tipo del ping
@@ -727,8 +728,8 @@ namespace nbm
         auto * it = list_->itemAt (pos);
         if (!it || it->data (Qt::UserRole).isNull ()) return;
         QMenu m {this};
-        auto * narrow = m.addAction (tr ("Decode this ping (narrow window)"));
-        auto * wide = m.addAction (tr ("Decode this ping (double window)"));
+        auto * narrow = nbm::named (m.addAction (tr ("Decode this ping (narrow window)")), "nbmActPingNarrow");
+        auto * wide = nbm::named (m.addAction (tr ("Decode this ping (double window)")), "nbmActPingWide");
         auto * chosen = m.exec (list_->viewport ()->mapToGlobal (pos));
         if (chosen == narrow) listPick (it, false, true);
         else if (chosen == wide) listPick (it, true, true);

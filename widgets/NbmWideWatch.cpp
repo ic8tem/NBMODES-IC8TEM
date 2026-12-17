@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "widgets/NbmAddressedToMe.hpp"
+#include "NbmMenuTips.hpp"
 #include "widgets/NbmWideWatch.hpp"
 #include "widgets/NbmMshvEngine.hpp"
 #include "widgets/NbmWideModes.hpp"
@@ -356,10 +357,10 @@ namespace nbm
     if (!rowInfo (t, t->rowAt (p.y ()), ri)) return;
     double const rf = ri.dialHz + ri.audio;
     QMenu m;
-    auto * spot = m.addAction (tr ("Spot %1 to the DX cluster…").arg (ri.call));
+    auto * spot = nbm::named (m.addAction (tr ("Spot %1 to the DX cluster…").arg (ri.call)), "nbmActSpotCluster");
     QAction * dxs {nullptr};
-    if (dxSummitEnabled && dxSummitEnabled ()) dxs = m.addAction (tr ("Spot %1 to DXSummit…").arg (ri.call));
-    auto * tune = m.addAction (tr ("Tune the radio there"));
+    if (dxSummitEnabled && dxSummitEnabled ()) dxs = nbm::named (m.addAction (tr ("Spot %1 to DXSummit…").arg (ri.call)), "nbmActSpotSummit");
+    auto * tune = nbm::named (m.addAction (tr ("Tune the radio there")), "nbmActWideTune");
     auto * got = m.exec (t->viewport ()->mapToGlobal (p));
     if (!got) return;
     if (got == spot || got == dxs) Q_EMIT spotRequested (rf, ri.call, ri.grid, ri.mode, ri.db, got == dxs);

@@ -11,6 +11,7 @@
 // Le funzioni del bozzetto non ancora disponibili sono grigie con "in arrivo".
 
 #include "mainwindow.h"
+#include "NbmMenuTips.hpp"
 #include "NbmWaitPounce.hpp"
 #include "NbmMainMenu.hpp"   // IC8TEM-Claude 16/12, voce 400: un solo menu ☰ in tutte le viste
 #include "NbmDxped.hpp"   // IC8TEM-Claude (16/12, voce 402)
@@ -2264,7 +2265,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
             });
           connect (box, &QWidget::customContextMenuRequested, this, [this, box] (QPoint const& pos) {
               QMenu menu {box};
-              auto * autoFix = menu.addAction (tr ("Correct automatically"));
+              auto * autoFix = nbm::named (menu.addAction (tr ("Correct automatically")), "nbmActAutoFix");
               autoFix->setCheckable (true);
               autoFix->setChecked (m_settings->value ("NBM/ClockFixAuto", false).toBool ());
               autoFix->setToolTip (tr ("Apply the proposed correction as soon as the clock is off by more than 0.5 s"));
@@ -2785,6 +2786,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       arrow->setAutoRaise (false);
       arrow->setMinimumHeight (ui->tuneButton->sizeHint ().height ());
       auto * menu = new QMenu {arrow};
+      menu->setObjectName (QStringLiteral ("nbmMenuTuneArrow"));   // voce 412
       auto * grp = new QActionGroup {menu};
       int const cur = m_settings->value ("NBM/TuneSeconds", 0).toInt ();
       for (int sec : {10, 30, 60, 0})
@@ -2799,7 +2801,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
             });
         }
       menu->addSeparator ();
-      auto * pwr = menu->addAction (tr ("Tune power: use the Vol TX slider"));
+      auto * pwr = nbm::named (menu->addAction (tr ("Tune power: use the Vol TX slider")), "nbmActTunePower");
       pwr->setEnabled (false);
       arrow->setMenu (menu);
       tuneBox->addWidget (arrow);
@@ -4094,6 +4096,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     bodyLayout->addWidget (pillScroll, 0);
 
     m_nbmLayoutSideAct = new QAction {tr ("Bands and modes on the right"), this};
+    m_nbmLayoutSideAct->setObjectName (QStringLiteral ("nbmActLayoutSide"));
     m_nbmLayoutSideAct->setCheckable (true);
     m_nbmLayoutSideAct->setToolTip (tr ("Choose where the band and mode pills go: along the top, or down the right side (not both)"));
     connect (m_nbmLayoutSideAct, &QAction::toggled, this, [this] (bool on) {
@@ -4135,6 +4138,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       for (auto const& ch : choices)
         {
           auto * a = arrMenu->addAction (ch.second);
+          a->setObjectName (QStringLiteral ("nbmActArr_") + ch.first);   // voce 412
           // IC8TEM-Claude (5/12, scelta disposizione): testo base conservato, la voce scelta che non
           // entra dice di quanto (nbmFitMainArrangement)
           a->setProperty ("nbmBaseText", ch.second);
@@ -4317,6 +4321,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   // opzione FT8 Activity del mercoledi' (ft8activity.it) nel menu Strumenti
   {
     m_nbmFt8Activity = new QAction {tr ("FT8 Activity"), this};
+    m_nbmFt8Activity->setObjectName (QStringLiteral ("nbmActFt8Activity"));
     m_nbmFt8Activity->setCheckable (true);
     m_nbmFt8Activity->setToolTip (tr ("Worked before only since the start of the evening, no double slot or SMSG, CALL3.TXT check and all updates"));
     m_nbmFt8Menu->addAction (m_nbmFt8Activity);   // menù FT8/FT4 (prima in Strumenti)
@@ -4348,7 +4353,9 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           });
       }
     sub->addSeparator ();
-    sub->addAction (tr ("(off on bands with a transverter; needs Settings › Radio › check SWR)"))->setEnabled (false);
+    auto * swrNote = sub->addAction (tr ("(off on bands with a transverter; needs Settings › Radio › check SWR)"));
+    swrNote->setObjectName (QStringLiteral ("nbmActSwrNote"));   // voce 412
+    swrNote->setEnabled (false);
     ui->menuTools->addMenu (sub);
     auto * alc = new QAction {tr ("Lower Vol TX when the radio's ALC works"), this};
     alc->setObjectName (QStringLiteral ("nbmActAlc"));   // IC8TEM-Claude (5/12, menu ad albero)
@@ -5068,6 +5075,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     for (auto const& it : items)
       {
         auto * a = menu->addAction (it.second);
+        a->setObjectName (QStringLiteral ("nbmActMskDec%1").arg (int (it.first)));   // voce 412
         a->setCheckable (true);
         a->setChecked (int (it.first) == m_nbmMskChoice);
         grp->addAction (a);
@@ -5172,6 +5180,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     // Multi Answer (M1, M2, M4) e le sue opzioni
     m_nbmMa.load (m_settings);
     m_nbmMaAct = new QAction {tr ("Multi Answer"), this};
+    m_nbmMaAct->setObjectName (QStringLiteral ("nbmActMultiAnswer"));
     m_nbmMaAct->setCheckable (true);
     m_nbmMaAct->setToolTip (tr ("Answers in turn whoever calls me after my CQ, without CQ in between (MSHV protocol)"));
     connect (m_nbmMaAct, &QAction::toggled, this, [this] (bool on) {nbmMaSet (on); nbmRefreshMockup ();});
@@ -5188,6 +5197,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     connect (m_wideGraph.data (), &WideGraph::nbmMarkClicked, this, &MainWindow::nbmMaMarkClicked);
     // D9 (1/12 20:20): FT8 in tre tempi, fase tardiva sullo stesso audio nel periodo successivo
     m_nbmLateAct = new QAction {tr ("FT8/FT4 late phase (3rd decode: beta8, MSHV, Decodium)"), this};
+    m_nbmLateAct->setObjectName (QStringLiteral ("nbmActLatePhase"));
     m_nbmLateAct->setCheckable (true);
     m_nbmLateAct->setToolTip (tr ("After the final decode, the same audio is decoded again during the next period by a "
                                   "separate decoder; new lines arrive marked L (late), only after the anti-false filter, "
@@ -5353,6 +5363,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     nbm::wantedList ().entries = m_settings->value ("NBM/Wanted").toStringList ();
     nbmDxcalApply ();   // voce 235: DXpedition scritte a mano + quelle in corso dal calendario DXCAL (se accese)
     auto * act = new QAction {tr ("Wanted (W&P) and DXpedition lists…"), this};
+    act->setObjectName (QStringLiteral ("nbmActWantedLists"));
     m_nbmFt8Menu->addAction (act);   // menù FT8/FT4 (prima in Strumenti)
     connect (act, &QAction::triggered, this, [this] {
         QDialog dlg {this};
@@ -5577,6 +5588,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   // senza CAT ne' PTT; le sue decodifiche finiscono nel registro e vengono confrontate periodo per periodo
   {
     m_nbmJtdxAct = new QAction {tr ("JTDX in parallel (comparison)"), this};
+    m_nbmJtdxAct->setObjectName (QStringLiteral ("nbmActJtdxParallel"));
     m_nbmJtdxAct->setCheckable (true);
     m_nbmJtdxAct->setToolTip (tr ("Opens JTDX with a copy of its settings without CAT and PTT, compares its decodes with NBMODES in the verbose log and restores everything on close"));
     ui->menuHelp->insertAction (ui->menuHelp->actions ().value (1), m_nbmJtdxAct);
@@ -12102,13 +12114,19 @@ void MainWindow::nbmArrangeMenus ()
   // erano sparse fra Vista, Decodifica e Strumenti. Il sottomenù FT8/FT4 raccoglie gli
   // assistenti operativi del modo (FT8 Activity, Multi Answer, liste Ricercati/W&P).
   m_nbmFt8Menu = new QMenu {tr ("FT8/FT4"), this};
+  m_nbmFt8Menu->setObjectName (QStringLiteral ("nbmMenuFt8"));
   m_nbmAccMenu = new QMenu {tr ("&Accessories"), this};
+  m_nbmAccMenu->setObjectName (QStringLiteral ("nbmMenuAccessories"));
   mb->insertMenu (ui->menuTools->menuAction (), m_nbmAccMenu);   // tra Decodifica e Strumenti
   m_nbmAccMenu->addMenu (m_nbmFt8Menu);
   m_nbmEmeMenu      = m_nbmAccMenu->addMenu (tr ("EME"));
+  m_nbmEmeMenu->setObjectName (QStringLiteral ("nbmMenuEme"));
   m_nbmAircraftMenu = m_nbmAccMenu->addMenu (tr ("Aircraft scatter"));
+  m_nbmAircraftMenu->setObjectName (QStringLiteral ("nbmMenuAircraft"));
   m_nbmChatMenu     = m_nbmAccMenu->addMenu (tr ("Chat && Cluster"));
+  m_nbmChatMenu->setObjectName (QStringLiteral ("nbmMenuChat"));
   m_nbmWinMenu      = m_nbmAccMenu->addMenu (tr ("Windows"));
+  m_nbmWinMenu->setObjectName (QStringLiteral ("nbmMenuWindows"));
 
   // Le azioni nbm (aircraft, KST, cluster, EME, finestra Locatori, WSPR) si agganciano
   // da sole ai sottomenù nelle rispettive nbmSetup*, chiamate dopo questa funzione.
@@ -13472,6 +13490,7 @@ void MainWindow::nbmBuildWsprPanels ()
   // "Chi ti ha ricevuto": si spegne dal menu Vista
   {
     auto * act = new QAction {tr ("WSPR: who copied you (WSPRnet)"), this};
+    act->setObjectName (QStringLiteral ("nbmActWsprWho"));
     act->setCheckable (true);
     act->setChecked (m_settings->value ("NBM/WsprHeard", true).toBool ());
     m_nbmWinMenu->addAction (act);   // Accessori ▸ Finestre
@@ -14722,9 +14741,11 @@ void MainWindow::nbmSetupCluster ()
           if (!t->isActive ()) t->start ();
     });
   auto * win = new QAction {tr ("DX cluster…"), this};
+  win->setObjectName (QStringLiteral ("nbmActCluster"));
   connect (win, &QAction::triggered, this, [this] {nbmClusterWindow ();});
   m_nbmChatMenu->addAction (win);   // Accessori ▸ Chat & Cluster
   auto * set = new QAction {tr ("DX cluster settings…"), this};
+  set->setObjectName (QStringLiteral ("nbmActClusterSettings"));
   connect (set, &QAction::triggered, this, [this] {nbmClusterSettings ();});
   m_nbmChatMenu->addAction (set);
   auto * telnet = new QAction {tr ("Telnet cluster…"), this};   // IC8TEM-Claude (16/12, voce 409)
@@ -15715,9 +15736,11 @@ void MainWindow::nbmSetupAircraft ()
     m_nbmAircraftMenu->addAction (q65air);
   }
   auto * kst = new QAction {tr ("Aircraft scatter: send the windows to the DX (KST)…"), this};
+  kst->setObjectName (QStringLiteral ("nbmActAircraftKst"));
   connect (kst, &QAction::triggered, this, [this] {nbmAircraftKst ();});
   m_nbmAircraftMenu->addAction (kst);
   auto * opt = new QAction {tr ("Aircraft scatter options…"), this};   // #5/#7 maschera a linguette
+  opt->setObjectName (QStringLiteral ("nbmActAircraftOptions"));
   connect (opt, &QAction::triggered, this, [this] {nbmAircraftOptions ();});
   m_nbmAircraftMenu->addAction (opt);
   // IC8TEM-Claude (16/12, voce 409): scambio dati in chiaro e fonte di riserva VHF e Superiori (file .feed di AirScout)
@@ -15726,11 +15749,13 @@ void MainWindow::nbmSetupAircraft ()
   connect (airData, &QAction::triggered, this, [this] {nbmAirDataWindow ();});
   m_nbmAircraftMenu->addAction (airData);
   auto * vrsFeed = new QAction {tr ("VHF e Superiori source (.feed file)…"), this};
+  vrsFeed->setObjectName (QStringLiteral ("nbmActVrsFeed"));
   connect (vrsFeed, &QAction::triggered, this, [this] {nbm::AirDataWindow::importVrsFeed (this, m_settings);});
   m_nbmAircraftMenu->addAction (vrsFeed);
   // IC8TEM-Claude (10/12, voce 112): qui c'era la seconda «FT8 Activity» (tabellone, chiave NBM/Activity/On) con il suo
   // auto-mercoledi': ora c'e' un solo comando (m_nbmFt8Activity, menu FT8/FT4) che guida anche il tabellone. Restano le Opzioni.
   auto * ftActivityOpt = new QAction {tr ("FT8 Activity options…"), this};
+  ftActivityOpt->setObjectName (QStringLiteral ("nbmActFt8ActivityOptions"));
   connect (ftActivityOpt, &QAction::triggered, this, [this] {nbmActivityOptions ();});
   if (m_nbmFt8Menu) {m_nbmFt8Menu->addAction (ftActivityOpt);}
   else {ui->menuTools->addAction (ftActivityOpt);}
@@ -19418,9 +19443,11 @@ void MainWindow::nbmSetupKst ()
       if (m_nbmKstWin) m_nbmKstWin->updateStation (nbmKstRows ({u}).value (0));
     });
   m_nbmKstAct = new QAction {tr ("KST chat…"), this};
+  m_nbmKstAct->setObjectName (QStringLiteral ("nbmActKst"));
   connect (m_nbmKstAct, &QAction::triggered, this, [this] {nbmKstWindow ();});
   m_nbmChatMenu->addAction (m_nbmKstAct);   // Accessori ▸ Chat & Cluster
   auto * set = new QAction {tr ("KST chat settings…"), this};
+  set->setObjectName (QStringLiteral ("nbmActKstSettings"));
   connect (set, &QAction::triggered, this, [this] {nbmKstSettings ();});
   if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_KST_GRAB"))
     QTimer::singleShot (5000, this, [this] {nbmKstSettings ();});   // voce 105
@@ -19719,18 +19746,22 @@ extern "C" {
 void MainWindow::nbmSetupEme ()
 {
   auto * win = new QAction {tr ("EME window…"), this};
+  win->setObjectName (QStringLiteral ("nbmActEmeWindow"));
   connect (win, &QAction::triggered, this, [this] {nbmEmeWindow ();});
   m_nbmEmeMenu->addAction (win);   // Accessori ▸ EME
   auto * chat = new QAction {tr ("Open EME chat (emechat.com)"), this};
+  chat->setObjectName (QStringLiteral ("nbmActEmeChat"));
   connect (chat, &QAction::triggered, this, [this] {nbmEmeChat ();});
   m_nbmEmeMenu->addAction (chat);
   auto * temps = new QAction {tr ("EME noise temperatures…"), this};
+  temps->setObjectName (QStringLiteral ("nbmActEmeTemps"));
   connect (temps, &QAction::triggered, this, [this] {nbmEmeTemps ();});
   m_nbmEmeMenu->addAction (temps);
 #ifdef Q_OS_WIN
   // riparazione Edge/WebView2 da dentro il programma (richiesta IC8TEM 3/12): se la chat EME
   // dà «Impossibile trovare il file msedge», da qui si reinstalla WebView2 e si controlla Edge.
   auto * repair = new QAction {tr ("Repair Edge / WebView2…"), this};
+  repair->setObjectName (QStringLiteral ("nbmActEmeRepair"));
   repair->setToolTip (tr ("If the EME chat says it cannot find msedge: reinstall the Microsoft Edge WebView2 runtime "
                           "and check the Edge browser (asks for administrator rights)."));
   connect (repair, &QAction::triggered, this, [this] {nbmRepairEdge ();});

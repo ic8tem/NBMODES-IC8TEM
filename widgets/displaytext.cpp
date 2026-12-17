@@ -189,6 +189,7 @@ DisplayText::DisplayText(QWidget *parent)
       menu->exec (mapToGlobal (position));
       delete menu;
     });
+  erase_action_->setObjectName (QStringLiteral ("nbmActErase"));   // voce 412
   connect (erase_action_, &QAction::triggered, this, &DisplayText::erase);
 
   return_to_live_button_->setObjectName (QStringLiteral ("returnToLiveActivityButton"));

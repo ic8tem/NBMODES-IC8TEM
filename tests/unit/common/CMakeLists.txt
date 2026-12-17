@@ -725,6 +725,15 @@ set_tests_properties (test_nbm_tooltip_wrap PROPERTIES
   ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
   TIMEOUT 60)
 
+# IC8TEM-Claude (17/12, voce 412): fumetti dei menu (testo, posizione, tabella)
+add_executable (test_nbm_menu_tips test_nbm_menu_tips.cpp)
+target_link_libraries (test_nbm_menu_tips wsjt_qt wsjt_cxx wsjt_fort_common
+  Boost::log_setup Qt5::Test)
+add_test (NAME test_nbm_menu_tips COMMAND test_nbm_menu_tips)
+set_tests_properties (test_nbm_menu_tips PROPERTIES
+  ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+  TIMEOUT 60)
+
 # IC8TEM-Claude (5/12, C16): lo stesso C16 col log VERO, solo se NBM_C16_REAL_ADIF punta a una copia del log
 # (il log non sta nel repository); senza la variabile la prova si salta
 add_executable (test_nbm_worked_group_reallog test_nbm_worked_group_reallog.cpp)
