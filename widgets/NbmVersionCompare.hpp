@@ -193,8 +193,10 @@ namespace nbm
 
     // IC8TEM-Claude (17/12, voce 454 seguito, IC8TEM: «All'avvio, max 1 al giorno»): il controllo automatico si fa
     // solo all'avvio e solo se l'ultimo controllo riuscito (elenco delle release letto, anche 304, anche quello a mano)
-    // ha piu' di 24 ore. Mai fatto, data illeggibile o nel futuro (orologio spostato indietro): si controlla.
-    qint64 constexpr kMinCheckGapMs = 24LL * 60 * 60 * 1000;
+    // ha piu' di 20 ore (sessione generale, 18/12: margine perche' chi accende ogni giorno alla stessa ora abbia il
+    // controllo tutti i giorni; la data si scrive 90 s dopo l'avvio, con 24 ore cadeva a giorni alterni).
+    // Mai fatto, data illeggibile o nel futuro (orologio spostato indietro): si controlla.
+    qint64 constexpr kMinCheckGapMs = 20LL * 60 * 60 * 1000;
     inline bool startupCheckDue (QDateTime const& lastOkUtc, QDateTime const& nowUtc)
     {
       if (!lastOkUtc.isValid () || !nowUtc.isValid ()) return true;

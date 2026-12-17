@@ -36,6 +36,25 @@ IC8TEM: «quando hai finito questa unione, devi rileggere tutto quello che ti ho
 - **Documento tecnico sulla decodifica** (14/12): «apri nuova sessione per discussione di un documento tecnico che spieghi come sia effettuata la decodifica nei vari modi (ft8 ft4 q65 msk144 fsk441 etc)»: sessione `doc-decodifica-modi` aperta, nessun commit ancora. Decisione: «JTTY COME FST4 E QRA64 NON MI INTERESSANO DA AGGIUNGERE AL PROGRAMMA, COSì COME JS8CALL».
 - **439**: i rami del cloud toccano solo FT8, nessun file FT4.
 
+## Voce 461 (secondo giro, 17-18/12): tre cose da fare dopo, non urgenti — DA FARE
+
+Dal controllo degli errori della 461 (report `docs/verifica-461-compilazione.md` § 6); la sessione generale il 18/12:
+«vanno in COMMIT-MANCANTI, non stanotte».
+
+1. **Aggiornamenti, una data per istanza e per configurazione.** `NBM/Update/LastCheckUtc` (voce 454 seguito) sta nel
+   .ini della configurazione corrente: con due radio (`--rig-name`, un .ini ciascuna) o con più configurazioni di
+   MultiSettings (al cambio le chiavi si spostano) i controlli all'avvio possono essere due o più al giorno. Come
+   `Rejected`, `Failed` e `Pending`. Se si vuole un solo controllo per PC: data in un valore comune
+   (`MultiSettings::set_common_value`, oggi l'Updater riceve solo un `QSettings*`) o in un file accanto alla cartella
+   di stage degli aggiornamenti.
+2. **Secondo display MS con le chiavi del primo.** Il secondo display (secondo canale SDR) legge e scrive le stesse
+   chiavi del primo (`NBM/MsSLimit`, livelli, tono e contrasto in `widgets/NbmPingDisplay.cpp`): spostando uno
+   slider del secondo cambia quello salvato del primo al prossimo avvio. Da decidere se le vuole separate (prefisso
+   per canale) o uguali di proposito.
+3. **Import JTDX senza potenza.** `RigPower` e `RigPower_off` del JTDX.ini non sono nella tabella di
+   `widgets/NbmJtdxFullImport.hpp`: la potenza in TX e quella a TX spenta non arrivano. Vedere a cosa corrispondono in
+   NBMODES (potenza memorizzata per banda?) prima di aggiungerle.
+
 ## Voce 483 (17/12, IU8MHG): spettro audio di base 0-3000 Hz, «Inizio» sempre in vista — FATTA il 17/12
 IC8TEM: «iu8mhg gianni non riesce a scendere di frequenza audio sotto i 500hz. sarà questa anche una impostazione modificabile, ma dobbiamo avere di base la partenza di uno spettro audio che sia 0-3000hz. va citato nei ringraziamenti. ti metto anche il verboso».
 - Causa (pacchetto di assistenza di Gianni, 1.10.0, 17/12 17:22 UTC): il 16/12 alle 19:40 Gianni ha importato 276 valori dal suo WSJT-X.ini, fra cui `WideGraph/StartFreq=500` e `HideControls=true`. La casella «Inizio» stava fra i comandi nascosti dello Spettro (Vista › Comandi dello spettro, spenti di serie), quindi non la trovava; con lo spettro da 500 Hz anche il decodificatore cerca solo da 500 Hz in su (`nfa` = inizio dello spettro). Nei profili HF/VHF lo spettro non c'è.

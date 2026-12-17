@@ -463,9 +463,12 @@ private Q_SLOTS:
     QDateTime const now {QDate {2026, 12, 17}, QTime {22, 0}, Qt::UTC};
     QVERIFY (startupCheckDue ({}, now));                                   // mai controllato
     QVERIFY (!startupCheckDue (now.addSecs (-60), now));                   // un minuto fa
-    QVERIFY (!startupCheckDue (now.addSecs (-23 * 3600), now));            // 23 ore fa
-    QVERIFY (!startupCheckDue (now.addSecs (-24 * 3600), now));            // esattamente 24 ore: non ancora
-    QVERIFY (startupCheckDue (now.addSecs (-24 * 3600 - 1), now));         // piu' di 24 ore
+    QVERIFY (!startupCheckDue (now.addSecs (-19 * 3600), now));            // 19 ore fa
+    QVERIFY (!startupCheckDue (now.addSecs (-20 * 3600), now));            // esattamente 20 ore: non ancora
+    QVERIFY (startupCheckDue (now.addSecs (-20 * 3600 - 1), now));         // piu' di 20 ore
+    // margine (18/12): chi accende ogni giorno alla stessa ora (data scritta 90 s dopo l'avvio) controlla tutti i giorni
+    QVERIFY (startupCheckDue (now.addSecs (-24 * 3600 + 120), now));
+    QVERIFY (startupCheckDue (now.addSecs (-24 * 3600), now));
     QVERIFY (startupCheckDue (now.addDays (-30), now));
     QVERIFY (startupCheckDue (now.addSecs (3600), now));                   // nel futuro: orologio spostato indietro
     // stesso istante in un altro fuso (ora legale, PC in UTC+1): conta l'istante, non l'ora scritta

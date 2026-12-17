@@ -3911,7 +3911,7 @@ una fonte sola.
 ### Come funziona
 
 - NBMODES controlla GitHub circa 90 secondi dopo l'avvio, **al massimo una volta al giorno**: se l'ultimo controllo
-  riuscito è di meno di un giorno prima, all'avvio non controlla; col programma acceso non controlla più. Se GitHub non
+  riuscito è di meno di 20 ore prima, all'avvio non controlla; col programma acceso non controlla più. Se GitHub non
   risponde non mostra finestre e riprova dopo **un'ora**. «Controlla ora» si può usare sempre.
 - Guarda solo le **versioni ufficiali** pubblicate su GitHub, mai le versioni di prova.
 - La versione nuova si scarica da sola e si controlla con la sua impronta **SHA-256**: se non torna, il file si scarta.

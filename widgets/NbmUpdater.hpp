@@ -51,7 +51,7 @@ namespace nbm
     bool ready () const {return !stagedVersion_.isEmpty () && confirmed_;}
 
     // voce 454 seguito (IC8TEM: «All'avvio, max 1 al giorno»): controllo 90 s dopo l'avvio solo se l'ultimo
-    // controllo riuscito ha piu' di 24 ore; niente controlli periodici col programma acceso
+    // controllo riuscito ha piu' di 20 ore (margine sul giorno); niente controlli periodici col programma acceso
     void start ();
     void checkNow (bool manual = false);
     // copia i file e riavvia; false (con il motivo in statusText) se non si puo'

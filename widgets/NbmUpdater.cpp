@@ -62,7 +62,7 @@ namespace
   // 30 minuti per ogni istanza; l'API senza autenticazione concede 60 richieste all'ora per indirizzo IP, condivise
   // da tutti i PC dietro lo stesso IP (radio club, rete mobile).
   // IC8TEM-Claude (17/12, voce 454 seguito, IC8TEM: «All'avvio, max 1 al giorno»): niente piu' controllo ogni 24 ore
-  // col programma acceso; all'avvio solo se l'ultimo controllo riuscito ha piu' di 24 ore (version::startupCheckDue)
+  // col programma acceso; all'avvio solo se l'ultimo controllo riuscito ha piu' di 20 ore (version::startupCheckDue)
   int const kStartupCheckDelayMs = 90 * 1000;
   char const * const kLastCheckKey = "NBM/Update/LastCheckUtc";
   int const kGoodStartMs = 60 * 1000;   // voce 454: dopo 60 s con la finestra aperta l'avvio e' riuscito
@@ -498,7 +498,7 @@ namespace nbm
   }
 
   // IC8TEM-Claude (17/12, voce 454 seguito, IC8TEM: «All'avvio, max 1 al giorno»): il controllo all'avvio si salta se
-  // l'ultimo riuscito ha meno di 24 ore; la ripresa dopo un errore (V2: «tace e riprova dopo un'ora») non guarda la
+  // l'ultimo riuscito ha meno di 20 ore (margine sul giorno); la ripresa dopo un errore (V2: «tace e riprova dopo un'ora») non guarda la
   // data, si ferma al primo controllo riuscito. Mai durante la TX: si riprova 30 s dopo. Il controllo a mano dal menu
   // (checkNow (true)) non passa di qui e si fa sempre
   void Updater::autoCheck (bool retry)
@@ -517,7 +517,7 @@ namespace nbm
         if (!version::startupCheckDue (last, QDateTime::currentDateTimeUtc ()))
           {
             LOG_INFO ("AGGIORNAMENTO: ultimo controllo riuscito " << version::lastCheckText (last).toStdString ()
-                      << ", meno di 24 ore fa: niente controllo all'avvio (voce 454, al massimo uno al giorno)");
+                      << ", meno di 20 ore fa: niente controllo all'avvio (voce 454, al massimo uno al giorno)");
             setStatus (QCoreApplication::translate ("MainWindow", "Up to date (%1), checked at %2")
                        .arg (current_, last.toLocalTime ().toString ("dd/MM HH:mm")));
             return;
