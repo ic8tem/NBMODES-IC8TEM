@@ -642,6 +642,10 @@
         <translation>Idee per il QO-100 (frequenza RX nel log, frequenza TX nella finestra Log QSO):</translation>
     </message>
     <message>
+        <source>W&amp;amp;P+ Hunt: ideas also from</source>
+        <translation>Caccia W&amp;amp;P+: idee anche di</translation>
+    </message>
+    <message>
         <source>Multi Answer with simultaneous slots: the same idea as</source>
         <translation>Multi Answer a slot simultanei: idea uguale a quella di</translation>
     </message>

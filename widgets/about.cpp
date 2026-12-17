@@ -116,6 +116,8 @@ CAboutDlg::CAboutDlg(QWidget *parent) :
          " recovery; thanks to IZ6NNH also for sharing ideas.") + br
     + QCoreApplication::translate ("CAboutDlg", "WSJT-Z &mdash; SQ9FVE and contributors, GPLv3: ideas of the W&amp;P+ Hunt (Pounce, priority queue, Auto CQ,"
          " Auto Answer, Auto Call Next), rewritten for NBMODES.") + br
+    // IC8TEM-Claude (17/12, IC8TEM: «w&p preso da idee di wsjt-z e f5ukw»)
+    + QCoreApplication::translate ("CAboutDlg", "W&amp;P+ Hunt: ideas also from") + " F5UKW." + br
     + QCoreApplication::translate ("CAboutDlg", "Ports by Manoj Kumar R, VU2CPL (mshv-macos-port and jtdx-vu, GPLv3): basic functions and ideas.") + br
     + QCoreApplication::translate ("CAboutDlg", "ic7610ftdi (IC-7610 I/Q) &mdash; Christoph Berg, DF7CB, MIT: protocol.") + br
     + QCoreApplication::translate ("CAboutDlg", "Icom network protocol as documented by wfview (W6EL, M0VSE and contributors, GPLv3) and kappanhang"

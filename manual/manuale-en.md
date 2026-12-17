@@ -51,7 +51,7 @@ NBMODES is built on the work of many radio amateurs. IC8TEM studied and compiled
 | MSHV 2.76.7 (through MSHV-IC8TEM, by IC8TEM) | Hrisimir Hristov LZ2HV | decoders of the meteor scatter modes (also PI4 and FT2), FT8/FT4 decoders of the SDR channels, MS display; idea and limits of the Multi Answer | code (`mshv/` folder) and ideas |
 | Decodium 4.0 Core Shannon | Martino Merola IU8LMC and Salvatore Raccampo 9H1SR | **superldpc** decoder and third source of the late phase | code |
 | MadModem | Lucian-Ioan Papadopol IZ6NNH | FT8/FT4 drift recovery (from 144 MHz) | code ported to C++ |
-| WSJT-Z and its forks | SQ9FVE and contributors | ideas for the Hunt W&P+ and Callsign info | ideas rewritten |
+| WSJT-Z and its forks; F5UKW | SQ9FVE and contributors; F5UKW | ideas for the Hunt W&P+ and Callsign info | ideas rewritten |
 | mshv-macos-port and jtdx-vu | Manoj Kumar R VU2CPL | the TCI connection taken up again and other basic ideas | ideas rewritten; two small macOS files in the `mshv/` folder probably come from mshv-macos-port (to be confirmed) |
 | JTSkimmer | Alex Shovkoplyas VE3NEA | ideas for the SDR and wideband listening in 1.10.0 (pause during TX, ppm correction, cluster/UDP outputs, I/Q output) | ideas only, no line copied |
 | others | DF7CB (ic7610ftdi), SM5BSZ (Linrad), NR0V (WDSP), DL2FW (UHSDR), GW4WND (FSK441-PLUS), IK2JUB (Club Log Universal Listener), wfview and kappanhang, YL3JG (ft8_lib) | IC-7610 I/Q, noise blanker, Icom LAN, ideas for FSK441 and Club Log; ft8_lib was only used to check the superldpc LDPC tables | code (MSK144 blanker ported from UHSDR) or ideas only, see **Code provenance: who did what** |
@@ -2375,7 +2375,7 @@ Every choice is in the detailed log, in the `MULTI ANSWER` lines (queued, answer
 
 ## What it is for
 
-**Hunt W&P+** (ideas from WSJT-Z and its forks, by SQ9FVE and contributors, rewritten for NBMODES) is W&P «always on». By itself it:
+**Hunt W&P+** (ideas from WSJT-Z and its forks, by SQ9FVE and contributors, and from F5UKW, rewritten for NBMODES) is W&P «always on». By itself it:
 
 - chooses whom to call among the stations calling CQ;
 - calls it and carries the QSO forward;
@@ -4801,6 +4801,7 @@ for these reasons.
 | WDSP | NR0V | GPLv2+ | idea only | MSK144 blanker and NB2 button |
 | WSJT (ZAP) | K1JT and WSJT Development Group | GPLv3 | idea only | ZAP button |
 | WSJT-Z | SQ9FVE and contributors | GPL-3.0 | ideas only | Hunt W&P+, Mauve theme |
+| F5UKW | F5UKW | — | ideas only | Hunt W&P+ |
 | JTSkimmer | VE3NEA | GPL-3.0 | ideas only | items 380 and 392-394, wideband and SDR |
 | AetherSDR | KK7GWY | GPLv3 | ideas only | support package, POTA spots |
 | sBITX (firmware) | VU3EXH | not clear | ideas only | items 181-185: TX in the free gap, missed CQs, SWR, carrier mask |

@@ -51,7 +51,7 @@ NBMODES è costruito sul lavoro di molti radioamatori. IC8TEM ha studiato e comp
 | MSHV 2.76.7 (attraverso MSHV-IC8TEM, di IC8TEM) | Hrisimir Hristov LZ2HV | decoder dei modi meteor scatter (anche PI4 e FT2), decoder FT8/FT4 dei canali SDR, display MS; idea e limiti del Multi Answer | codice (cartella `mshv/`) e idee |
 | Decodium 4.0 Core Shannon | Martino Merola IU8LMC e Salvatore Raccampo 9H1SR | decoder **superldpc** e terza fonte della fase tardiva | codice |
 | MadModem | Lucian-Ioan Papadopol IZ6NNH | recupero del drift FT8/FT4 (da 144 MHz) | codice portato in C++ |
-| WSJT-Z e i suoi fork | SQ9FVE e collaboratori | idee della Caccia W&P+ e di Info nominativo | idee riscritte |
+| WSJT-Z e i suoi fork; F5UKW | SQ9FVE e collaboratori; F5UKW | idee della Caccia W&P+ e di Info nominativo | idee riscritte |
 | mshv-macos-port e jtdx-vu | Manoj Kumar R VU2CPL | ripresa del collegamento TCI e altre idee di base | idee riscritte; due piccoli file per macOS nella cartella `mshv/` vengono probabilmente da mshv-macos-port (da confermare) |
 | JTSkimmer | Alex Shovkoplyas VE3NEA | idee per l'SDR e la banda larga della 1.10.0 (pausa in TX, correzione ppm, uscite cluster/UDP, uscita I/Q) | solo idee, nessuna riga copiata |
 | altri | DF7CB (ic7610ftdi), SM5BSZ (Linrad), NR0V (WDSP), DL2FW (UHSDR), GW4WND (FSK441-PLUS), IK2JUB (Club Log Universal Listener), wfview e kappanhang, YL3JG (ft8_lib) | I/Q dell'IC-7610, noise blanker, Icom LAN, idee per FSK441 e Club Log; con ft8_lib sono state solo controllate le tabelle LDPC di superldpc | codice (blanker MSK144 portato da UHSDR) o solo idee, vedi **Provenienza del codice: chi ha fatto cosa** |
@@ -2378,7 +2378,7 @@ Ogni scelta è nel registro dettagliato, nelle righe `MULTI ANSWER` (in coda, ri
 
 ## A cosa serve
 
-La **Caccia W&P+** (idee di WSJT-Z e dei suoi fork, di SQ9FVE e collaboratori, riscritte per NBMODES) è il W&P «sempre acceso». Da sola:
+La **Caccia W&P+** (idee di WSJT-Z e dei suoi fork, di SQ9FVE e collaboratori, e di F5UKW, riscritte per NBMODES) è il W&P «sempre acceso». Da sola:
 
 - sceglie chi chiamare fra le stazioni che fanno CQ;
 - lo chiama e porta avanti il QSO;
@@ -4976,6 +4976,7 @@ per questi motivi.
 | WDSP | NR0V | GPLv2+ | solo idea | blanker MSK144 e pulsante NB2 |
 | WSJT (ZAP) | K1JT e WSJT Development Group | GPLv3 | solo idea | pulsante ZAP |
 | WSJT-Z | SQ9FVE e collaboratori | GPL-3.0 | solo idee | Caccia W&P+, tema Malva |
+| F5UKW | F5UKW | — | solo idee | Caccia W&P+ |
 | JTSkimmer | VE3NEA | GPL-3.0 | solo idee | voci 380 e 392-394, banda larga e SDR |
 | AetherSDR | KK7GWY | GPLv3 | solo idee | pacchetto per l'assistenza, spot POTA |
 | sBITX (firmware) | VU3EXH | non chiara | solo idee | voci 181-185: TX nel buco libero, CQ persi, ROS, maschera delle portanti |
