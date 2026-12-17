@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // NBMODES-IC8TEM: aggiornamenti da GitHub (richiesta IC8TEM 30/11 sera, rivisti con la voce 454 del 16/12).
-// All'avvio e poi una volta al giorno chiede a GitHub, senza autenticazione, l'elenco delle release pubbliche; se ce
+// All'avvio, al massimo una volta al giorno (voce 454 seguito), chiede a GitHub, senza autenticazione, l'elenco delle release pubbliche; se ce
 // n'e' una piu' recente con il pacchetto di aggiornamento della stessa architettura (.nbmpkg2), lo scarica, controlla
 // lo SHA-256 e lo prepara in una cartella temporanea. Poi chiede all'operatore «Installo ora?» (mai durante la TX):
 // solo dopo il si' la finestra principale chiama applyAndRestart(), a stazione ferma; un piccolo script copia i file

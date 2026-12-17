@@ -503,6 +503,9 @@ namespace nbm
   // (checkNow (true)) non passa di qui e si fa sempre
   void Updater::autoCheck (bool retry)
   {
+    // revisione: gia' in corso (un «Controlla ora» nei primi 90 s), versione gia' pronta o aggiornamenti spenti:
+    // niente da fare, e la riga di stato non si tocca
+    if (busy_ || !stagedVersion_.isEmpty () || !enabled ()) return;
     if (g_iptt != 0)
       {
         QTimer::singleShot (30 * 1000, this, [this, retry] {autoCheck (retry);});
@@ -679,7 +682,18 @@ namespace nbm
         setStatus (QCoreApplication::translate ("MainWindow", "GitHub not reachable: %1").arg (reply->errorString ()));
         return;
       }
-    lastList_ = reply->readAll ();
+    auto const body = reply->readAll ();
+    // voce 454 seguito (revisione): una risposta che non e' l'elenco delle release (pagina di accesso di un Wi-Fi,
+    // corpo troncato) e' un errore, non un controllo riuscito che fermerebbe i controlli per un giorno
+    if (!QJsonDocument::fromJson (body).isArray ())
+      {
+        busy_ = false;
+        retryLater ();
+        LOG_WARN ("AGGIORNAMENTO: la risposta di GitHub non e' l'elenco delle release (" << http << ", " << body.size () << " byte)");
+        setStatus (QCoreApplication::translate ("MainWindow", "GitHub not reachable: %1").arg (QStringLiteral ("HTTP %1").arg (http)));
+        return;
+      }
+    lastList_ = body;
     etag_ = reply->rawHeader ("ETag");
     onReleaseList (lastList_, false);
   }
@@ -730,6 +744,10 @@ namespace nbm
         setStatus (QCoreApplication::translate ("MainWindow", "Test: version %1 would be downloaded (channel %2)").arg (bestVersion, chan));
         return;
       }
+    // voce 454 seguito (revisione): c'e' una versione nuova da preparare o da chiedere: si toglie la data dell'ultimo
+    // controllo riuscito, cosi' al prossimo avvio si controlla di nuovo anche se e' passato meno di un giorno (lo
+    // scaricamento interrotto riprende, la domanda rifiutata si rifa'), anche dopo un «Controlla ora»
+    settings_->remove (kLastCheckKey);
     // IC8TEM-Claude (17/12, voce 454 seguito, verifica 451 punto 1): prima si tolgono le cartelle e i pacchetti
     // vecchi, poi, se la versione e' gia' scompattata e il segno torna, e' pronta subito: niente lettura, niente
     // SHA-256, niente scompattazione a ogni avvio
