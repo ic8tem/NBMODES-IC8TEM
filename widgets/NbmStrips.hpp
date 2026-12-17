@@ -120,6 +120,7 @@ namespace nbm
     bool rowsShown_ {true};
     bool visibleWanted_ {true};
     bool subtitleFit_ {true};
+    int cornerKey_ {-1};
     bool wantProfile_ {false};
     bool wantCombos_ {false};
     bool profileInHeader_ {false};

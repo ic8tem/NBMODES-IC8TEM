@@ -10959,7 +10959,7 @@ bool MainWindow::nbmApplyNormalFold ()
           changed = true;
         }
     }
-  nbmApplyModeBandRows ();   // voce 478: in «auto» le righe Modo e Banda si nascondono sotto 1100 px (cambia solo se la scelta cambia)
+  if (nbmApplyModeBandRows ()) changed = true;   // voce 478: in «auto» le righe Modo e Banda si nascondono sotto 1100 px (cambia solo se la scelta cambia)
   if (auto * bars = qobject_cast<nbm::TopBars *> (m_nbmBars.data ()))
     {
       if (auto * b = bars->asideButton ())

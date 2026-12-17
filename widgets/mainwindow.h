@@ -1984,8 +1984,10 @@ private:
   void nbmProfPlaceCombos ();            // mette le due tendine nelle barre che ci sono gia' (niente riga nuova)
   // voce 478 (IC8TEM 17/12): righe Modo e Banda mostrate o nascoste (NBM/Layout/ModeBandRows: auto = da 1100 px in su, show, hide); nascoste:
   // le tendine Modo e Banda stanno nella barra blu (widgets/mainwindow_nbmrows.cpp)
-  void nbmApplyModeBandRows ();
+  bool nbmApplyModeBandRows ();   // vero se ha cambiato qualcosa
+  QPointer<QAction> m_nbmRowsAct;          // Vista › Mostra le righe Modo e Banda
   bool nbmModeBandRowsOn () const;        // la scelta (auto: da 1100 px in su) ora
+  void nbmRowsDemo ();                    // prova a vista con clic veri (NBM_V478_DEMO, solo --test-mode)
   bool nbmViewHasModeBandRows () const;   // la vista normale (in alto o a colonna): JTDX, compatta e MSHV non le hanno
   void nbmModeBandRowsSetup ();
   void nbmApplySdrConfig (bool restart);

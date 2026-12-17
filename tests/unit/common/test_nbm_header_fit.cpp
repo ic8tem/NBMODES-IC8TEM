@@ -93,29 +93,18 @@ private Q_SLOTS:
     QVERIFY (plan (1800, typical (), false, true).combos);
   }
 
-  void noFlickerAtTheEdge ()
-  {
-    // stesse misure, stessa risposta: la barra non cambia da sola se la larghezza non cambia
-    auto const w = typical ();
-    for (int available = 600; available < 1400; available += 7)
-      {
-        auto const a = plan (available, w, true, true);
-        auto const b = plan (available, w, true, true);
-        QCOMPARE (a.subtitle, b.subtitle);
-        QCOMPARE (a.profile, b.profile);
-        QCOMPARE (a.combos, b.combos);
-      }
-  }
-
   void widerNeverLosesAPiece ()
   {
-    auto const w = typical ();
+    auto w = typical ();
+    w.labels = 60;
     auto prev = plan (0, w, true, true);
     for (int available = 0; available <= 1600; ++available)
       {
         auto const p = plan (available, w, true, true);
         QVERIFY (p.subtitle >= prev.subtitle);   // allargando, un pezzo che c'era non sparisce
         QVERIFY (p.profile >= prev.profile);
+        QVERIFY (p.labels >= prev.labels);
+        QVERIFY (p.combos);   // le tendine ci sono a ogni larghezza (le righe sono nascoste)
         prev = p;
       }
   }

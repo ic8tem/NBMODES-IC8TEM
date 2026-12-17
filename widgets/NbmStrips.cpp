@@ -818,13 +818,18 @@ namespace nbm
                   << " + menu " << w.menus << " + pulsanti " << w.buttons << " + profilo " << w.profile << " + tendine " << w.combos
                   << " (etichette " << w.labels << "): sottotitolo " << p.subtitle << ", etichette " << p.labels
                   << ", profilo " << p.profile << ", tendine " << p.combos);
+      }
+    // l'angolo della barra dei menu non si ridispone da solo: rimettere gli angoli la fa rimisurare (QMenuBar::setCornerWidget
+    // chiama il suo aggiornamento). Anche quando cambia solo la misura (nome del profilo piu' lungo, voci delle tendine)
+    int const cornerKey = headerLeft_->sizeHint ().width () * 4096 + headerRight_->sizeHint ().width ();
+    if (changed || cornerKey != cornerKey_)
+      {
+        cornerKey_ = cornerKey;
         headerLeft_->updateGeometry ();
         headerRight_->updateGeometry ();
-        // l'angolo della barra dei menu non si ridispone da solo: rimettere gli angoli la fa rimisurare (QMenuBar::setCornerWidget
-        // chiama il suo aggiornamento); i due widget tornano visibili
         bar_->setCornerWidget (headerLeft_, Qt::TopLeftCorner);
         bar_->setCornerWidget (headerRight_, Qt::TopRightCorner);
-        headerLeft_->show ();
+        headerLeft_->show ();   // i due widget tornano visibili
         headerRight_->show ();
       }
     if (p.profile != profileInHeader_)
