@@ -1577,6 +1577,11 @@ private:
   QTimer m_nbmTciLinkTimer;                 // rinnova l'avviso nella barra ogni 5 s finche' il collegamento e' giu'
   void nbmTciLinkNote ();
   bool nbmTciLinkBlocksTx ();
+  bool nbmListenOnlyBlocksTx ();            // voce 485: radio comandata da un altro NBMODES, niente TX
+  QString nbmListenOnlyWhy () const;
+  void nbmListenOnlyApplyLock ();           // voce 485: Abilita TX, Tune e CQ grigi col motivo
+  bool m_nbmListenOnlyLocked {false};
+  QList<QPair<bool, QString>> m_nbmListenOnlySaved;
   bool nbmOfflineBandBlocksTx ();                 // voce 479: finestra e radio su bande diverse -> niente TX   // voce 479: la banda scelta a radio ferma, appena risponde
   bool m_nbmRecoverDispatch {false};        // dopo un rifiuto: invia la frequenza scelta anche a Monitor spento
   bool m_nbmFailedTxPath {false};           // la frequenza rifiutata era quella di trasmissione (split)

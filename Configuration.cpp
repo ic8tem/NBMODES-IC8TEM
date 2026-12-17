@@ -269,6 +269,8 @@
 #include "Transceiver/NbmRigPower.hpp"   // voce 413
 #include "Transceiver/NbmCatWatch.hpp"   // IC8TEM-Claude (17/12, voce 479)
 #include "widgets/NbmGuiWatch.hpp"       // IC8TEM-Claude (17/12, voce 487): PTT chiesto e arresto della radio
+#include "Transceiver/NbmRigShare.hpp"   // IC8TEM-Claude (17/12, voce 485): una radio, un solo NBMODES
+#include <QLockFile>
 #include "Transceiver/CatAutoDetect.hpp"
 #include "Transceiver/NbmRigCatalog.hpp"   // IC8TEM-Claude (11/12, voce 41)
 #include "widgets/NbmInstanceLock.hpp"   // IC8TEM-Claude (17/12, voce 479): uscita forzata
@@ -1121,6 +1123,12 @@ private:
   nbm::cat::ThreadWatch cat_watch_;
   QElapsedTimer cat_watch_clock_;
   void cat_watch_tick ();
+  // IC8TEM-Claude (17/12, voce 485): blocco della radio fra istanze (stessa COM o stesso host:porta#RX TCI)
+  nbm::rigshare::Session rig_share_;
+  std::unique_ptr<QLockFile> rig_share_lock_;
+  bool rig_listen_only_ {false};
+  bool rig_share_apply (TransceiverFactory::ParameterPack& data);
+  void rig_share_release (char const * why);
   TransceiverFactory transceiver_factory_;
   QList<QMetaObject::Connection> rig_connections_;
 
@@ -2060,6 +2068,7 @@ QString Configuration::transceiver_power_off_now (bool tx_busy, bool shared)
   LOG_INFO ("voce 413: spegnimento della radio chiesto a mano (Strumenti)");
   m_->manual_off_ = true;   // prima di chiudere: nessuna riapertura nemmeno dentro i segnali di close_rig
   m_->power_off_and_close (false);
+  m_->rig_share_release ("radio spenta a mano");   // voce 485
   return {};
 }
 
@@ -4835,6 +4844,7 @@ Configuration::impl::~impl ()
         boost::log::core::get ()->flush ();
         std::fflush (nullptr);
         if (auto const& release = nbm::instance::beforeForcedExit ()) release ();   // blocco dell'istanza (main.cpp)
+        if (rig_share_lock_) rig_share_lock_->unlock ();   // voce 485: e quello della radio
         // revisione: niente ExitProcess (std::_Exit): con il thread fermo che tiene un lock del loader o dell'heap il
         // distacco delle DLL potrebbe bloccarsi anche lui. Si salta pure MultiSettings::exit (cambio di configurazione
         // chiesto proprio ora): le impostazioni sono gia' salvate qui sopra.
@@ -7447,6 +7457,7 @@ void Configuration::impl::reject ()
       else
         {
           close_rig ();
+          rig_share_release ("Impostazioni annullate senza radio");   // voce 485
         }
     }
 
@@ -9746,6 +9757,8 @@ bool Configuration::impl::open_rig (bool force)
           // sessione (non a ogni riavvio: chi l'ha spenta a mano la ritrova spenta). Il bit va solo alla radio,
           // non in saved_rig_params_, cosi' non fa sembrare cambiate le impostazioni al prossimo OK.
           auto create_data = rig_data;
+          // IC8TEM-Claude (17/12, voce 485): radio gia' comandata da un altro NBMODES -> «None» per questa sessione
+          rig_share_apply (create_data);
           if (!power_on_done_ || power_on_now_)
             {
               power_on_done_ = true;
@@ -10457,6 +10470,98 @@ void Configuration::impl::cat_watch_tick ()
     case nbm::cat::ThreadWatch::Tick::Nothing:
       break;
     }
+}
+
+// IC8TEM-Claude (17/12, voce 485, revisione): CAT chiuso senza riaprirlo (spegnimento a mano, Annulla senza radio):
+// la porta e' libera, il blocco si lascia a un'altra copia (non in close_rig, che gira anche dentro open_rig)
+void Configuration::impl::rig_share_release (char const * why)
+{
+  if (!rig_share_lock_) return;
+  LOG_INFO ("Radio: lascio il blocco di \"" << rig_share_.held ().toStdString () << "\" (" << why << ")");
+  rig_share_lock_.reset ();
+  rig_share_.released ();
+}
+
+bool Configuration::rig_listen_only () const
+{
+  return m_->rig_listen_only_;
+}
+
+// IC8TEM-Claude (17/12, voce 485, decisione di IC8TEM via sessione generale: con due NBMODES aperti sulla stessa radio
+// il secondo «Avvisa e parte senza CAT», riceve solo l'audio, non comanda la radio e non trasmette; IC8TEM: «Stanotte,
+// anche se si ritarda»). Prima di creare la radio: se la sua porta COM (o host:porta#RX del TCI) e' gia' presa da un
+// altro NBMODES vivo, per tutta la sessione si crea la radio «None» con PTT VOX, solo qui: rig_params_ e il .ini non
+// cambiano. La TX la ferma MainWindow (rig_listen_only). Vero se la radio e' in solo ascolto.
+bool Configuration::impl::rig_share_apply (TransceiverFactory::ParameterPack& data)
+{
+  using Step = nbm::rigshare::Session::Step;
+  auto const port_type = transceiver_factory_.CAT_port_type (data.rig_name);
+  bool const tci = TransceiverFactory::Capabilities::tci == port_type;
+  auto const key = nbm::rigshare::key (data.rig_name, tci, data.tci_port,
+                                       TransceiverFactory::Capabilities::serial == port_type, data.serial_port);
+  QString const where = tci ? data.tci_port : data.serial_port;
+  QString const rigName = data.rig_name;
+  auto step = rig_share_.before (key);
+  if (step != Step::Keep)
+    {
+      // radio senza porta da bloccare, o cambiata: quella di prima si lascia agli altri
+      if (rig_share_lock_)
+        {
+          LOG_INFO ("Radio: lascio il blocco di \"" << rig_share_.held ().toStdString () << "\"");
+          rig_share_lock_.reset ();
+          rig_share_.released ();
+        }
+    }
+  if (step == Step::TryLock)
+    {
+      auto const path = QDir {QStandardPaths::writableLocation (QStandardPaths::TempLocation)}
+        .absoluteFilePath (nbm::rigshare::lockFileName (key));
+      auto lock = std::make_unique<QLockFile> (path);
+      lock->setStaleLockTime (0);   // come il blocco dell'istanza: gli orfani (processo morto) li toglie QLockFile
+      // di un altro NBMODES solo se il blocco si legge (PID vivo: gli orfani li ha gia' tolti tryLock); un file
+      // illeggibile (rovinato) non si sa di chi sia: generale, «se non si riesce a leggere o scrivere il blocco,
+      // l'avvio resta normale e lo scrivi nel registro»
+      qint64 pid {0};
+      QString app;
+      auto const result = nbm::rigshare::take (*lock, path, &pid, &app);
+      step = rig_share_.after (key, result);
+      if (step == Step::Keep)
+        {
+          rig_share_lock_ = std::move (lock);
+          LOG_INFO ("Radio: \"" << data.rig_name.toStdString () << "\" su " << where.toStdString ()
+                    << " comandata da questa copia di NBMODES (blocco " << key.toStdString () << ")");
+        }
+      else if (step == Step::Free)
+        {
+          // cartella non scrivibile, file illeggibile: non si sa niente degli altri, si apre la radio come prima
+          LOG_WARN ("Radio: blocco " << path.toStdString () << (lock->error () == QLockFile::LockFailedError
+                                                               ? " presente ma illeggibile" : " non creato")
+                    << " (errore " << int (lock->error ()) << "): la radio si apre come sempre, senza controllo delle"
+                    " altre copie");
+        }
+      else
+        {
+          LOG_WARN ("Radio: \"" << data.rig_name.toStdString () << "\" su " << where.toStdString ()
+                    << " e' gia' comandata da un altro NBMODES (" << app.toStdString () << ", PID " << pid
+                    << "): questa copia parte senza CAT per tutta la sessione, riceve solo l'audio e non trasmette;"
+                    " le impostazioni non cambiano");
+        }
+    }
+  bool const listen = step == Step::ListenOnly;
+  if (listen)
+    {
+      data.rig_name = TransceiverFactory::basic_transceiver_name_;   // «None»: nessuna porta aperta
+      data.ptt_type = TransceiverFactory::PTT_method_VOX;            // nessuna porta per il PTT (e la TX e' ferma)
+      data.split_mode = TransceiverFactory::split_mode_none;
+      data.ptt_port.clear ();                                       // nessuna porta COM per RTS/DTR
+      data.force_dtr = data.force_rts = false;
+    }
+  if (listen != rig_listen_only_)
+    {
+      rig_listen_only_ = listen;
+      Q_EMIT self_->rig_listen_only_changed (listen, rigName, where, tci);
+    }
+  return listen;
 }
 
 bool Configuration::cat_thread_stuck () const

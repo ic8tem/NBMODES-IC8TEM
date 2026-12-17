@@ -495,6 +495,7 @@ bool MainWindow::nbmMaComplete ()
   if (!nbm::ma::modeServed (m_mode, SpecOp::Q65_PILEUP == m_specOp)) return false;   // voce 196: anche Q65 Pile-up (seriale)
   if (m_mode == "Q65" && !m_nbmMaOn) return false;   // voce 196 (revisione): in Q65 niente W2 (prima non girava mai)
   if (nbm::rxhop::txBlocked (m_nbmRxHopOn)) return false;   // voce 202: solo ascolto, niente coda ne' slot
+  if (m_config.rig_listen_only ()) return false;            // voce 485: radio di un altro NBMODES
   auto const now = QDateTime::currentMSecsSinceEpoch ();
   qint64 const period = qint64 ((m_TRperiod > 0 ? m_TRperiod : 15.0) * 1000.0);
   for (auto it = m_nbmMaRecent.begin (); it != m_nbmMaRecent.end ();)
