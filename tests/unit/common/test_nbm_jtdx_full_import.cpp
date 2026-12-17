@@ -154,7 +154,15 @@ private Q_SLOTS:
     QVERIFY (!target (res, "Common/Mode").isValid ());          // T10: NBMODES non ce l'ha
     QVERIFY (!target (res, "Common/TxFreq").isValid ());        // 9999 Hz fuori intervallo
     QVERIFY (res.skipped.join ('|').contains ("Common/Mode: T10"));
-    QVERIFY (res.skipped.join ('|').contains ("Common/NFT8Cycles: 5"));   // contest 3.0: 5 cicli, NBMODES 1..3
+    // voce 461: con NFT8Passes (2.2.160-rc8 e dopo) nel file, NFT8Cycles=5 e' un resto della versione vecchia
+    QVERIFY (!res.skipped.join ('|').contains ("Common/NFT8Cycles"));
+    QVERIFY (res.never.contains ("Common/NFT8Cycles"));
+    QVERIFY (!res.unavailable.contains ("Common/NFT8Cycles"));
+    // senza NFT8Passes (JTDX fino a rc7, 159, contest 3.0) vale NFT8Cycles, con l'intervallo di NBMODES
+    QVariantMap old {{"Common/NFT8Cycles", "2"}};
+    QCOMPARE (target (jtdxFull::convert (old, old.keys ()), "Common/NFT8Cycles").toInt (), 2);
+    old["Common/NFT8Cycles"] = "5";
+    QVERIFY (jtdxFull::convert (old, old.keys ()).skipped.join ('|').contains ("Common/NFT8Cycles: 5"));   // contest 3.0: 5 cicli
   }
 
   void listsUnavailableAndNever ()
@@ -308,6 +316,7 @@ private Q_SLOTS:
     QCOMPARE (nameOf (t, "IS0"), QString {"Sardinia"});   // alias (il principale e' «IS»)
     QCOMPARE (nameOf (t, "IT9"), QString {"Sicily"});     // WAE, non «Italy»
     QCOMPARE (nameOf (t, "it9"), QString {"Sicily"});
+    QCOMPARE (nameOf (t, "*IT9"), QString {"Sicily"});   // voce 461: come le scrive il filtro paesi di JTDX
     QCOMPARE (nameOf (t, "I8"), QString {"Italy"});       // prefisso alias piu' lungo: «I»
     QCOMPARE (nameOf (t, "IH9"), QString {"African Italy"});
     QCOMPARE (nameOf (t, "JD1/O"), QString {"Ogasawara"});          // forma di JTDX di «JD/o»
@@ -377,6 +386,9 @@ private Q_SLOTS:
     // gia' nascosto, con N0CCC gia' nell'elenco: niente doppione
     res = jtdxFull::convert (vals, vals.keys (), {{"NBM/IgnoreList", QStringList {"N0CCC"}}, {"Common/HideIgnored", "true"}});
     QCOMPARE (target (res, "NBM/IgnoreList+").toStringList (), (QStringList {"N0AAA", "N0BBB/P"}));
+    // voce 461: Nascondi gia' acceso e Filtri spenti: il filtro nominativi non tocca i Filtri e non avvisa
+    QVERIFY (!target (res, "NBM/Filter/On").isValid ());
+    for (auto const& s : res.skipped) QVERIFY2 (!s.contains ("Filtri spenti"), qPrintable (s));
     QVERIFY (res.skipped.contains ("Configuration/CallsignFilterList: THIS IS TEXT"));
     QVERIFY (!res.unavailable.contains ("Configuration/EnableCallsignFilter"));
     // filtro spento in JTDX: niente in NBMODES (nasconderebbe subito), detto nell'elenco

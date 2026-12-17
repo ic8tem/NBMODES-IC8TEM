@@ -23,6 +23,7 @@
 #endif
 #include "HamlibVfoRoleState.hpp"
 #include "NbmCatHealth.hpp"
+#include "NbmHamlibError.hpp"
 #include "pimpl_impl.hpp"
 #include "moc_HamlibTransceiver.cpp"
 
@@ -218,6 +219,7 @@ public:
 
   void error_check (int ret_code, QString const& doing) const;
   void set_conf (char const * item, char const * value);
+  void set_conf_optional (char const * item, char const * value);
   QByteArray get_conf (char const * item);
   Transceiver::MODE map_mode (rmode_t) const;
   rmode_t map_mode (Transceiver::MODE mode) const;
@@ -323,8 +325,21 @@ void HamlibTransceiver::impl::error_check (int ret_code, QString const& doing) c
 {
   if (RIG_OK != ret_code)
     {
-      CAT_ERROR ("error: " << rigerror (ret_code));
-      throw error {tr ("Hamlib error: %1 while %2").arg (rigerror (ret_code)).arg (doing)};
+      // IC8TEM-Claude (17/12, voce 479, IK0LYL, FTDX-10): rigerror () di Hamlib >= 4.5 e' tutto il buffer di debug con
+      // la frase dell'errore in fondo; nel riquadro rosso (tagliato a 400 caratteri) restava solo il debug piu' vecchio
+      // («rig_set_conf: ptt_share='1'»), che sembrava la causa. All'operatore la sola frase; il debug nel registro e
+      // nei «Dettagli» (nbm::cat::lastHamlibDetails).
+      auto const text = nbm::cat::splitHamlibError (ret_code, QString::fromLocal8Bit (rigerror (ret_code)));
+      CAT_ERROR ("error: " << text.phrase.toStdString () << " while " << doing.toStdString ()
+                 << (text.details.isEmpty () ? std::string {} : " | debug di Hamlib: " + QString {text.details}.replace (QLatin1Char ('\n'), QStringLiteral (" | ")).toStdString ()));
+      nbm::cat::setLastHamlibDetails (text.details);
+      QString message = tr ("Hamlib error: %1 while %2").arg (text.phrase).arg (doing);
+      // registro di IK0LYL, 17/12 15:22:50 UTC: «serial port COM4 is already open» -> Access denied a ogni tentativo,
+      // con la porta ancora tenuta dalla copia di NBMODES rimasta appesa nel driver. Si dice cosa fare.
+      if (-RIG_EACCESS == ret_code || text.details.contains (QStringLiteral ("is already open")))
+        message += tr (". The radio's port is held by another program, or by a copy of NBMODES that did not close: "
+                       "unplug the radio's USB cable for a few seconds (or restart Windows).");
+      throw error {message};
     }
 }
 
@@ -374,6 +389,22 @@ void HamlibTransceiver::impl::set_conf (char const * item, char const * value)
   if (RIG_CONF_END != token)	// only set if valid for rig model
     {
       error_check (rig_set_conf (rig_.data (), token, value), tr ("setting a configuration item"));
+    }
+}
+
+// IC8TEM-Claude (17/12, voce 479, IK0LYL): impostazioni che migliorano ma non servono (ptt_share, no_xchg): se il
+// backend della radio le rifiuta si saltano con una riga nel registro, invece di un guasto che fa ripartire la
+// riconnessione automatica all'infinito (ogni tentativo ricostruisce la radio e ritrova lo stesso rifiuto)
+void HamlibTransceiver::impl::set_conf_optional (char const * item, char const * value)
+{
+  try
+    {
+      set_conf (item, value);
+    }
+  catch (std::exception const& e)
+    {
+      BOOST_LOG_SEV (*logger_, boost::log::trivial::warning)
+        << "Hamlib: impostazione " << item << "=" << value << " non accettata da questa radio, si salta: " << e.what ();
     }
 }
 
@@ -432,7 +463,7 @@ HamlibTransceiver::HamlibTransceiver (logger_type * logger,
         {
           m_->set_conf ("ptt_type", "RTS");
         }
-      m_->set_conf ("ptt_share", "1");
+      m_->set_conf_optional ("ptt_share", "1");   // voce 479: facoltativa
     }
 
   // do this late to allow any configuration option to be overriden
@@ -574,19 +605,12 @@ HamlibTransceiver::HamlibTransceiver (logger_type * logger,
         {
           m_->set_conf ("ptt_type", "RTS");
         }
-      m_->set_conf ("ptt_share", "1");
+      m_->set_conf_optional ("ptt_share", "1");   // voce 479: facoltativa
     }
 
   // Make Icom CAT split commands less glitchy
   // (30/11) con l'Hamlib di Windows l'IC-7300 rifiuta no_xchg: non e' un errore che deve fermare il CAT
-  try
-    {
-      m_->set_conf ("no_xchg", "1");
-    }
-  catch (std::exception const& e)
-    {
-      LOG_INFO ("Hamlib: no_xchg non accettato dalla radio, si prosegue: " << e.what ());
-    }
+  m_->set_conf_optional ("no_xchg", "1");
 
   // do this late to allow any configuration option to be overriden
   load_user_settings ();

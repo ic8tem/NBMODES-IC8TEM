@@ -3,6 +3,7 @@
 #define WIDEGRAPH_H_
 
 #include <QDialog>
+#include <QElapsedTimer>
 #include <QScopedPointer>
 #include <QDir>
 #include <QHash>
@@ -137,6 +138,11 @@ private:
   QWidget * m_nbmMainBtn {nullptr};
   QByteArray m_nbmFreeGeometry;
   bool m_nbmWasVisible {false};
+  // IC8TEM-Claude (17/12, voce 483, IU8MHG): alla prima apertura Bins/Pixel per circa 0-3000 Hz
+  bool m_nbmAutoBpp {false};
+  bool m_nbmAutoSetting {false};       // la casella la cambia la scelta automatica, non l'operatore
+  QElapsedTimer m_nbmAutoSince;        // dalla prima scelta automatica (5 s per i ridimensionamenti delle viste)
+  void nbmAutoBinsPerPixel ();
   void readPalette ();
   void replot();
   void drawJttyAverage ();

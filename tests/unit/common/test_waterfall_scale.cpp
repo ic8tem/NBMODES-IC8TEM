@@ -4,6 +4,7 @@
 #include <QtTest/QtTest>
 
 #include "widgets/WaterfallScale.hpp"
+#include "widgets/NbmImportSpectrumStart.hpp"
 
 class TestWaterfallScale final
   : public QObject
@@ -25,6 +26,8 @@ private slots:
   void majorTickPositionsUseFullPrecision ();
   void twoHundredHertzDivisionsUseFourMinorTicks ();
   void widthForSpanFt8ThreeAndFiveKilohertz ();
+  void binsPerPixelForAboutThreeKilohertz ();
+  void importedSpectrumStartIsReported ();
   void axisLabelStaysInsideAndSkipsOverlaps ();
   void labelsKeptInsideTheWaterfall ();
   void narrowWaterfallAxisLabelsNeverCutOrOverlap ();
@@ -346,6 +349,47 @@ void TestWaterfallScale::narrowWaterfallAxisLabelsNeverCutOrOverlap ()
       }
     }
   }
+}
+
+// IC8TEM-Claude (17/12, voce 483, IU8MHG: non scendeva sotto 500 Hz; IC8TEM: «di base ... uno spettro audio che sia 0-3000hz»):
+// Bins/Pixel scelti alla prima apertura per vedere circa 3000 Hz con la larghezza che ha la cascata
+void TestWaterfallScale::binsPerPixelForAboutThreeKilohertz ()
+{
+  double const ft8 = 1500.0 / 2048.0;
+  QCOMPARE(WaterfallScale::binsPerPixelForSpanHz(3000.0, 1024, ft8), 4);   // 0-3000 Hz esatti
+  QCOMPARE(WaterfallScale::binsPerPixelForSpanHz(3000.0, 1535, ft8), 3);   // la finestra della foto di IU8MHG
+  QCOMPARE(WaterfallScale::binsPerPixelForSpanHz(3000.0, 800, ft8), 6);    // 0-3516 Hz: mai sotto 3000
+  QCOMPARE(WaterfallScale::binsPerPixelForSpanHz(3000.0, 1200, ft8), 4);   // con 3 si fermava a 2636 Hz
+  QCOMPARE(WaterfallScale::binsPerPixelForSpanHz(3000.0, 1920, ft8), 3);
+  QCOMPARE(WaterfallScale::binsPerPixelForSpanHz(3000.0, 4096, ft8), 1);   // 0-3000 Hz con 1 Bin/Pixel
+  QCOMPARE(WaterfallScale::binsPerPixelForSpanHz(3000.0, 10000, ft8), 1);  // mai sotto 1
+  QCOMPARE(WaterfallScale::binsPerPixelForSpanHz(3000.0, 0, ft8), 0);      // larghezza non nota: non si cambia
+  QCOMPARE(WaterfallScale::binsPerPixelForSpanHz(3000.0, 1024, 0.0), 0);
+  QCOMPARE(WaterfallScale::binsPerPixelForSpanHz(0.0, 1024, ft8), 0);
+  for(int w = 250; w <= 2600; w += 7) {
+    int const bpp = WaterfallScale::binsPerPixelForSpanHz(3000.0, w, ft8);
+    QVERIFY(bpp >= 1);
+    auto scale = scaleWith(ft8, w);
+    scale.setBinsPerPixel(bpp);
+    QVERIFY(scale.spanHz() >= 3000.0 - 0.01);   // arriva a 3000 Hz (anche la decodifica)
+    if(bpp > 1) {
+      scale.setBinsPerPixel(bpp - 1);
+      QVERIFY(scale.spanHz() < 3000.0);          // uno in meno non ci arriva: il piu' fitto possibile
+    }
+  }
+}
+
+// voce 483 (sessione generale): l'import dice da dove partiranno spettro e decodifica se il file porta StartFreq sopra 0
+void TestWaterfallScale::importedSpectrumStartIsReported ()
+{
+  using nbm::importSpectrum::startHz;
+  QCOMPARE(startHz({{"WideGraph/StartFreq", 500}}), 500);                    // il WSJT-X.ini di IU8MHG
+  QCOMPARE(startHz({{"WideGraph/StartFreq", QStringLiteral (" 200 ")}}), 200); // testo letto da un .ini
+  QCOMPARE(startHz({{"WideGraph/StartFreq", 0}}), 0);                        // da 0: niente avviso
+  QCOMPARE(startHz({{"WideGraph/StartFreq", -100}}), 0);
+  QCOMPARE(startHz({{"WideGraph/StartFreq", QStringLiteral ("abc")}}), 0);
+  QCOMPARE(startHz({{"WideGraph/BinsPerPixel", 4}}), 0);                     // chiave assente
+  QCOMPARE(startHz({}), 0);
 }
 
 QTEST_APPLESS_MAIN (TestWaterfallScale)

@@ -62,6 +62,7 @@ namespace
   // 30 minuti per ogni istanza; l'API senza autenticazione concede 60 richieste all'ora per indirizzo IP, condivise
   // da tutti i PC dietro lo stesso IP (radio club, rete mobile).
   int const kCheckEveryMs = 24 * 60 * 60 * 1000;
+  int const kGoodStartMs = 60 * 1000;   // voce 454: dopo 60 s con la finestra aperta l'avvio e' riuscito
   int const kRetryAfterErrorMs = 60 * 60 * 1000;   // dopo un errore di rete (V2)
   int const kTransferTimeoutMs = 60 * 1000;        // voce 454: senza dati per 60 s la richiesta si chiude
   // voce 454: oltre, non e' un pacchetto (i veri pesano 40-100 MB)
@@ -164,6 +165,7 @@ namespace
     // installazione a riserva solo i file che ci sono gia' (/XL salta quelli che la riserva non ha). Se la copia vera
     // si ferma a meta' (antivirus, disco) si rimettono i vecchi (/MIN:1 salta i segnaposto vuoti dei file nuovi).
     // Senza /IS i file rimasti uguali (quelli che la copia non e' riuscita a scrivere, magari ancora bloccati) si saltano.
+    script += "if exist \"%NBM_UPD_BAK%.ok\" del /f /q \"%NBM_UPD_BAK%.ok\"\r\n";
     script += "if exist \"%NBM_UPD_BAK%\" rmdir /s /q \"%NBM_UPD_BAK%\"\r\n";
     script += "\"%S%\\robocopy.exe\" \"%NBM_UPD_SRC%\" \"%NBM_UPD_BAK%\" /E /CREATE /XJ /R:2 /W:1 /NP /NJH /NJS /NFL /NDL >> \"%NBM_UPD_LOG%\"\r\n";
     script += "if errorlevel 8 goto nobackup\r\n";
@@ -172,9 +174,18 @@ namespace
     script += "echo %date% %time% copia di riserva fatta>> \"%NBM_UPD_LOG%\"\r\n";
     script += "\"%S%\\robocopy.exe\" \"%NBM_UPD_SRC%\" \"%NBM_UPD_DST%\" /E /XJ /R:15 /W:1 /NP /NJH /NJS >> \"%NBM_UPD_LOG%\"\r\n";
     script += "set rc=%errorlevel%\r\n";
-    script += "echo robocopy %rc%>> \"%NBM_UPD_LOG%\"\r\n";
+    // redirezione in testa: con «echo robocopy 1>> file» cmd prende «1>>» per un handle e il numero si perde
+    script += ">> \"%NBM_UPD_LOG%\" echo robocopy %rc%\r\n";
     script += "if %rc% GEQ 8 goto restore\r\n";
-    script += "rmdir /s /q \"%NBM_UPD_BAK%\"\r\n";
+    // IC8TEM-Claude (17/12, voce 454, IC8TEM: la copia di riserva si tiene «Fino al primo avvio riuscito»): qui non si
+    // cancella piu'; il segno <installazione>\.nbm-old.ok (fuori dalla riserva, cosi' la riserva contiene solo i file
+    // vecchi) dice a NBMODES che la copia e' finita bene e che, se la versione nuova parte bene, la riserva si puo'
+    // togliere (Updater::dropBackupIfStartedWell). Se l'avvio fallisce, resta.
+    // via i segnaposto vuoti dei file nuovi (/CREATE): nella riserva restano solo i file della versione di prima, e chi
+    // torna indietro a mano puo' ricopiarla tutta sopra l'installazione senza mettere file vuoti al posto dei nuovi
+    script += "for /r \"%NBM_UPD_BAK%\" %%f in (*) do if %%~zf==0 del /f /q \"%%f\" >nul 2>&1\r\n";
+    script += "> \"%NBM_UPD_BAK%.ok\" echo %NBM_UPD_FROM% %NBM_UPD_TO%\r\n";
+    script += "echo %date% %time% copia riuscita: la copia di riserva resta fino al primo avvio riuscito>> \"%NBM_UPD_LOG%\"\r\n";
     script += "start \"\" \"%NBM_UPD_EXE%\"%NBM_UPD_ARGS%\r\n";
     script += "goto :eof\r\n";
     script += ":restore\r\n";
@@ -185,7 +196,7 @@ namespace
     script += "start \"\" \"%NBM_UPD_EXE%\"%NBM_UPD_ARGS%\r\n";
     script += "goto :eof\r\n";
     script += ":restorefailed\r\n";
-    script += "echo %date% %time% copia non riuscita e versione di prima NON rimessa del tutto: i file vecchi restano in %NBM_UPD_BAK%>> \"%NBM_UPD_LOG%\"\r\n";
+    script += "echo %date% %time% copia non riuscita e versione di prima NON rimessa del tutto: i file vecchi restano in \"%NBM_UPD_BAK%\">> \"%NBM_UPD_LOG%\"\r\n";
     script += "start \"\" \"%NBM_UPD_EXE%\"%NBM_UPD_ARGS%\r\n";
     script += "goto :eof\r\n";
     script += ":nobackup\r\n";
@@ -478,7 +489,79 @@ namespace nbm
     return;
 #endif
     QTimer::singleShot (90 * 1000, this, [this] {checkNow (false);});
+    QTimer::singleShot (kGoodStartMs, this, [this] {dropBackupIfStartedWell ();});
     timer_->start ();
+  }
+
+  // IC8TEM-Claude (17/12, voce 454, IC8TEM: copia di riserva «Fino al primo avvio riuscito»): avvio riuscito = finestra
+  // principale aperta e nessuna finestra modale (gli errori di avvio, per esempio jt9 che non parte, sono finestre
+  // modali sopra la principale) in due controlli di fila a 60 s l'uno dall'altro (revisione avversaria: il primo
+  // controllo arriva 60 s dopo la costruzione, sui PC vecchi la finestra puo' essere aperta da un attimo). Un avvio che
+  // si chiude o si blocca prima non arriva qui. Si cancella solo una riserva col segno .nbm-old.ok (copia finita bene);
+  // senza segno i file vecchi possono servire e si lasciano. Prima si rinomina (un colpo solo: o c'e' la riserva intera
+  // o non c'e'), poi si cancella nel thread dell'aggiornatore, anche i resti di un giro rimasto a meta'. removeTree non
+  // entra nei collegamenti; un .nbm-old che e' un collegamento non si tocca.
+  void Updater::dropBackupIfStartedWell (int triesLeft, QString const& installDir)
+  {
+    QDir bin {QCoreApplication::applicationDirPath ()};
+    QDir inst = bin;
+    if (bin.dirName ().compare ("bin", Qt::CaseInsensitive) == 0) inst.cdUp ();
+    if (!installDir.isEmpty ()) inst.setPath (installDir);
+    QString const bak = inst.filePath (".nbm-old"), mark = inst.filePath (".nbm-old.ok");
+    QFileInfo const bakInfo {bak};
+    bool const hasBak = bakInfo.isDir () && !bakInfo.isSymLink () && !bakInfo.isJunction ();
+    auto const filters = QDir::Dirs | QDir::Files | QDir::Hidden | QDir::System | QDir::NoDotAndDotDot;
+    bool const leftovers = !inst.entryList ({".nbm-old.cancella-*"}, filters).isEmpty ();
+    if (!hasBak && QFileInfo::exists (mark)) QFile::remove (mark);   // segno rimasto solo
+    bool drop = false;
+    if (hasBak && !QFileInfo::exists (mark))
+      LOG_WARN ("AGGIORNAMENTO: la copia di riserva " << QDir::toNativeSeparators (bak).toStdString ()
+                << " resta: l'ultimo aggiornamento non e' finito bene e i file della versione di prima sono li'");
+    else if (hasBak)
+      {
+        bool shown = false;
+        for (auto * w : QApplication::topLevelWidgets ())
+          if (w->inherits ("QMainWindow") && w->isVisible ()) {shown = true; break;}
+        bool const good = shown && !QApplication::activeModalWidget ();
+        if (good && goodStartSeen_) drop = true;
+        else
+          {
+            goodStartSeen_ = good;
+            if (triesLeft > 0)
+              QTimer::singleShot (kGoodStartMs, this, [this, triesLeft, installDir] {dropBackupIfStartedWell (triesLeft - 1, installDir);});
+            return;
+          }
+      }
+    if (drop)
+      {
+        QString const dropping = inst.filePath (QStringLiteral (".nbm-old.cancella-%1").arg (QCoreApplication::applicationPid ()));
+        if (!QDir {}.rename (bak, dropping))
+          {
+            LOG_WARN ("AGGIORNAMENTO: avvio riuscito, ma la copia di riserva " << QDir::toNativeSeparators (bak).toStdString ()
+                      << " non si puo' togliere ora (permessi o file in uso): si riprova al prossimo avvio");
+            return;
+          }
+        QFile::remove (mark);
+        LOG_INFO ("AGGIORNAMENTO: avvio riuscito, si cancella la copia di riserva della versione di prima");
+      }
+    else if (!leftovers) return;
+    QString const root = inst.absolutePath ();
+    auto * watcher = new QFutureWatcher<bool> {this};
+    connect (watcher, &QFutureWatcher<bool>::finished, this, [watcher, root] {
+        if (watcher->result ())
+          LOG_INFO ("AGGIORNAMENTO: copia di riserva cancellata da " << QDir::toNativeSeparators (root).toStdString ());
+        else
+          LOG_WARN ("AGGIORNAMENTO: copia di riserva cancellata solo in parte in " << QDir::toNativeSeparators (root).toStdString ()
+                    << ": si riprova al prossimo avvio");
+        watcher->deleteLater ();
+      });
+    watcher->setFuture (QtConcurrent::run (workerPool (), [root, filters] {
+        bool ok = true;
+        QDir const r {root};
+        for (auto const& n : r.entryList ({".nbm-old.cancella-*"}, filters))
+          ok = removeTree (r.filePath (n)) && ok;
+        return ok;
+      }));
   }
 
   void Updater::checkNow (bool manual)

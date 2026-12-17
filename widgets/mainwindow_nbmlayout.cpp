@@ -40,6 +40,8 @@
 #include "NbmMsMacrosDialog.hpp"   // IC8TEM-Claude 11/12, voce 148: macro MS come MSHV
 #include "NbmIc7300CheckupDialog.hpp"   // IC8TEM-Claude 10/12, voce 102: collaudo guidato IC-7300
 #include "NbmTxRowsFit.hpp"   // IC8TEM-Claude 9/12, voce 98: Tx1-Tx6 leggibili nella vista JTDX
+#include "NbmJtdxFit.hpp"     // IC8TEM-Claude 16/12, voce 456: vista JTDX a tre colonne sugli schermi da 15"
+#include "NbmMaCardFit.hpp"   // IC8TEM-Claude (17/12, voce 475): scheda Multi Answer piu' piccola fino a 1366 px
 #include "NbmTimerGate.hpp"     // IC8TEM-Claude 9/12, voce 89: timer solo con la voce accesa
 #include "widgets/NbmMaLogic.hpp"   // IC8TEM-Claude 10/12, voce 200: spareggio della tratta nella Caccia
 #include "NbmNotifyPage.hpp"
@@ -246,6 +248,7 @@
 #include "logbook/AD1CCty.hpp"
 #include "models/DecodeHighlightingModel.hpp"
 #include "Transceiver/NbmCatHealth.hpp"
+#include "Transceiver/NbmHamlibError.hpp"   // voce 479: «Dettagli» del riquadro rosso del CAT
 #include "widgets/NbmManualWindow.hpp"
 #include "widgets/NbmDecoderBench.hpp"
 #include "widgets/NbmClockFix.hpp"
@@ -793,6 +796,8 @@ struct MainWindow::NbmMockup
   };
   bool jtdxView {false};                   // NBM/Layout/Jtdx
   QPointer<QAction> viewJtdxAct;
+  QPointer<QAction> viewJtdx2Act;          // voce 466: vista JTDX a due colonne (NBM/Jtdx/Style = two)
+  QPointer<QWidget> jtdxStrip;             // voce 466: fascia dei comandi sotto le due colonne di decodifiche
   QPointer<QWidget> jtdxTop;               // comandi sopra Frequenza RX
   QPointer<QWidget> jtdxBottom;            // pulsanti, Tx1-Tx6 e livello sotto Frequenza RX
   QPointer<QWidget> jtdxSide;              // voce 162: non piu' usata (Vol TX accanto allo strumento, i pulsanti fra le coppie)
@@ -1497,6 +1502,10 @@ namespace
   // avviso a piu' righe porta il minimo a 800 px, con tre righe la finestra cresceva ancora (900 px su uno schermo da 768)
   bool nbmJtdxLow (QWidget const * filt, int h)
   {
+    // voce 456: nelle tre colonne i filtri hanno una colonna loro, sempre su tre righe
+    if (filt && filt->property ("nbmThree").toBool ()) return false;
+    // voce 466: nelle due colonne i filtri stanno in una riga sola (blocco largo meta' finestra)
+    if (filt && filt->property ("nbmTwo").toBool ()) return true;
     return h < 800 || (filt && h < 860 && filt->property ("nbmLowEntry").toBool ());
   }
 
@@ -1538,6 +1547,8 @@ namespace
   {
     auto * band = s->widget (0);
     if (!band) return 0;
+    // voce 456: nelle tre colonne la larghezza la decide nbm::jtdxfit (col divisore trascinato dentro)
+    if (int const three = s->property ("nbmJtdxBandW").toInt (); three > 0) return three;
     // voce 405: il massimo di 60 caratteri vale per la larghezza automatica, non per quella scelta col mouse
     int const w60 = band->property ("nbmW60").toInt ();
     int const full = w60 > 0 ? w60 : band->maximumWidth (), low = band->minimumWidth ();
@@ -2224,9 +2235,25 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     err->setTextFormat (Qt::RichText);
     err->setTextInteractionFlags (Qt::TextBrowserInteraction);
     err->hide ();
-    connect (err, &QLabel::linkActivated, err, &QWidget::hide);
+    // voce 479: «Dettagli» apre il debug di Hamlib e lascia il riquadro dov'e'
+    connect (err, &QLabel::linkActivated, err, [err] (QString const& link) {if (link != QLatin1String ("catdetails")) err->hide ();});
     // IC8TEM-Claude (9/12, voce 31): al posto della finestra «Rig Control Error» il riquadro porta alle Impostazioni
     connect (err, &QLabel::linkActivated, this, [this] (QString const& link) {
+        // IC8TEM-Claude (17/12, voce 479, IK0LYL, FTDX-10): il riquadro mostra solo la frase dell'errore; il debug grezzo
+        // di Hamlib (prima riempiva il riquadro e nascondeva la causa) si legge qui, in una finestra non modale
+        if (link == QLatin1String ("catdetails"))
+          {
+            auto * box = new QMessageBox {QMessageBox::Information, tr ("Rig Control Error"),
+                                          m_nbmCatLastError, QMessageBox::Close, this};
+            box->setAttribute (Qt::WA_DeleteOnClose);
+            box->setWindowModality (Qt::NonModal);
+            auto const details = nbm::cat::lastHamlibDetails ();
+            box->setInformativeText (details.isEmpty () ? tr ("Hamlib gave no further details.")
+                                                        : tr ("Last messages from Hamlib (also in the verbose log):"));
+            if (!details.isEmpty ()) box->setDetailedText (details);
+            box->show ();
+            return;
+          }
         if ((link != QLatin1String ("settings") && link != QLatin1String ("catsearch")) || inSettings) return;
         if (link == QLatin1String ("catsearch")) m_config.request_cat_auto_detect ();   // ricerca automatica nella scheda Radio
         else m_config.select_tab (1);
@@ -2263,90 +2290,9 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           m_nbmStatLabel->setToolTip (tr ("Decodes in the last period · when the decoder delivered them, counted from the end of the period (average) · average DT of the decoded stations"));
           hl->addSpacing (16);
           hl->addWidget (m_nbmStatLabel);
-          // IC8TEM-Claude (9/12, voce 2): avviso dell'orologio dentro la testata (non una finestra che blocca):
-          // «⚠ Orologio avanti 0,72 s (NTP)  [Correggi +0,72 s] [✕]»; con la correzione in uso «⏱ corretto ... [Togli]»
-          // riga sua sotto la testata (nella testata stretta il testo si tagliava)
-          // nel pannello stretto (finestra piccola) testo sopra e pulsanti sotto, invece di tagliare testo e pulsanti
-          struct ClockBox : QFrame
-          {
-            using QFrame::QFrame;
-            QBoxLayout * outer {nullptr};
-            QLabel * text {nullptr};
-            QWidget * row {nullptr};
-            void relayout ()
-            {
-              if (!outer || !text || !row) return;
-              auto const m = outer->contentsMargins ();
-              int const need = m.left () + m.right () + outer->spacing () + 8
-                + text->fontMetrics ().horizontalAdvance (text->text ()) + row->sizeHint ().width ();
-              bool const narrow = width () < need;
-              auto const dir = narrow ? QBoxLayout::TopToBottom : QBoxLayout::LeftToRight;
-              if (outer->direction () != dir) outer->setDirection (dir);
-              if (text->wordWrap () != narrow) text->setWordWrap (narrow);
-            }
-            void resizeEvent (QResizeEvent * e) override {QFrame::resizeEvent (e); relayout ();}
-            bool event (QEvent * e) override
-            {
-              if (e->type () == QEvent::LayoutRequest) relayout ();   // testo o pulsanti cambiati
-              return QFrame::event (e);
-            }
-          };
-          auto * box = new ClockBox {head->parentWidget ()};
-          box->setObjectName ("nbmClockWarn");
-          box->setContextMenuPolicy (Qt::CustomContextMenu);
-          box->setSizePolicy (QSizePolicy::Ignored, QSizePolicy::Preferred);   // larga quanto il pannello, mai di piu'
-          auto * bl = new QBoxLayout {QBoxLayout::LeftToRight, box};
-          bl->setContentsMargins (10, 3, 6, 3);
-          bl->setSpacing (4);
-          m_nbmClockBox = box;
-          m_nbmClockText = new QLabel {box};
-          m_nbmClockText->setObjectName ("nbmClockWarnText");
-          bl->addWidget (m_nbmClockText);
-          auto * row = new QWidget {box};
-          auto * rl = new QHBoxLayout {row};
-          rl->setContentsMargins (0, 0, 0, 0);
-          rl->setSpacing (4);
-          bl->addWidget (row, 1);
-          box->outer = bl;
-          box->text = m_nbmClockText;
-          box->row = row;
-          auto button = [row, rl] (QString const& name) {
-            auto * b = new QToolButton {row};
-            b->setObjectName (name);
-            b->setAutoRaise (false);
-            b->setCursor (Qt::PointingHandCursor);
-            rl->addWidget (b);
-            return b;
-          };
-          m_nbmClockFixBtn = button (QStringLiteral ("nbmClockFix"));
-          m_nbmClockUndoBtn = button (QStringLiteral ("nbmClockUndo"));
-          m_nbmClockUndoBtn->setText (tr ("Remove"));
-          m_nbmClockUndoBtn->setToolTip (tr ("Go back to the PC clock as it is (correction 0 s)"));
-          rl->addSpacing (8);   // la ✕ un po' staccata da Correggi: meno clic sbagliati
-          m_nbmClockHideBtn = button (QStringLiteral ("nbmClockHide"));
-          m_nbmClockHideBtn->setText (QStringLiteral ("✕"));
-          m_nbmClockHideBtn->setToolTip (tr ("Hide this warning until the measure changes"));
-          rl->addStretch (1);
-          connect (m_nbmClockFixBtn, &QToolButton::clicked, this, [this] {nbmClockFixApply (m_nbmClockSuggest, QStringLiteral ("a mano"));});
-          connect (m_nbmClockUndoBtn, &QToolButton::clicked, this, [this] {nbmClockFixApply (0., QStringLiteral ("tolta a mano"));});
-          connect (m_nbmClockHideBtn, &QToolButton::clicked, this, [this] {
-              m_nbmClockHidden = m_nbmClockSuggest;
-              nbmClockFixRefresh ();
-            });
-          connect (box, &QWidget::customContextMenuRequested, this, [this, box] (QPoint const& pos) {
-              QMenu menu {box};
-              auto * autoFix = nbm::named (menu.addAction (tr ("Correct automatically")), "nbmActAutoFix");
-              autoFix->setCheckable (true);
-              autoFix->setChecked (m_settings->value ("NBM/ClockFixAuto", false).toBool ());
-              autoFix->setToolTip (tr ("Apply the proposed correction as soon as the clock is off by more than 0.5 s"));
-              if (menu.exec (box->mapToGlobal (pos)) == autoFix)
-                {
-                  m_settings->setValue ("NBM/ClockFixAuto", autoFix->isChecked ());
-                  nbmClockFixRefresh ();
-                }
-            });
-          box->hide ();
-          QTimer::singleShot (4000, this, [this] {nbmClockFixRefresh ();});   // primo controllo (poi NTP e decodifiche)
+          // IC8TEM-Claude (17/12, voce 476): l'avviso dell'orologio e' un popup esterno (widgets/mainwindow_orologio.cpp),
+          // non piu' una riga sotto questa testata; primo controllo 4 s dopo l'avvio (poi NTP e decodifiche)
+          QTimer::singleShot (4000, this, [this] {nbmClockStart ();});
         }
       hl->addStretch (1);
       auto * cols = label (h.right, "nbmPanelCols", head);
@@ -2452,7 +2398,6 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           head->installEventFilter (fitHead);
         }
       h.layout->insertWidget (0, head);
-      if (h.title == ui->lh_decodes_title_label && m_nbmClockBox) h.layout->insertWidget (1, m_nbmClockBox);   // voce 2
       h.headings->hide ();
       h.headings->setMaximumHeight (0);   // WSJT-X la rimostra al cambio modo: resta a zero
       h.layout->setSpacing (0);
@@ -4357,21 +4302,13 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     auto * clock = new QLabel {legend};
     clock->setObjectName ("nbmClock");
     clock->setContextMenuPolicy (Qt::CustomContextMenu);
-    clock->setToolTip (tr ("UTC time of this PC and its offset from the NTP server (right click: choose the server)"));
+    clock->setToolTip (tr ("UTC time of this PC and its offset from the NTP server (right click: clock correction and server)"));
     l->addWidget (clock);
     auto * ntp = new nbm::NtpCheck {this};
     ntp->setServer (m_settings->value ("NBM/NtpServer", "pool.ntp.org").toString ());
     m_nbmNtp = ntp;   // voce 2: la misura serve anche all'avviso nella testata
-    connect (ntp, &nbm::NtpCheck::measured, this, [this] {nbmClockFixRefresh ();});
-    connect (clock, &QWidget::customContextMenuRequested, this, [this, ntp] {
-        bool ok {false};
-        auto const srv = QInputDialog::getText (this, tr ("NTP server"), tr ("NTP server to compare the PC clock with:"),
-                                                QLineEdit::Normal, ntp->server (), &ok).trimmed ();
-        if (!ok || srv.isEmpty ()) return;
-        m_settings->setValue ("NBM/NtpServer", srv);
-        ntp->setServer (srv);
-        ntp->query ();
-      });
+    // voce 476: correzione automatica, togli la correzione, server NTP (widgets/mainwindow_orologio.cpp)
+    connect (clock, &QWidget::customContextMenuRequested, this, [this, clock] (QPoint const& pos) {nbmClockMenu (clock, pos);});
     auto * clockTick = new QTimer {clock};
     connect (clockTick, &QTimer::timeout, clock, [this, clock, ntp] {
         // 1/12: l'ora sta nell'orologio grande della scheda QSO; qui resta solo lo scarto NTP
@@ -4394,7 +4331,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         // si misura ogni 10 minuti; prima ogni secondo si rimettevano uguali, con un evento di cambio del fumetto)
         if (clock->text () != t) clock->setText (t);
         auto const tip = ntp->valid () ? tr ("PC clock offset from %1: %2 s (positive = PC ahead). FT8 needs it within ±0.5 s.")
-                                            .arg (ntp->server ()).arg (ntp->offsetSeconds (), 0, 'f', 3)
+                                            .arg (ntp->usedServer ().isEmpty () ? ntp->server () : ntp->usedServer ()).arg (ntp->offsetSeconds (), 0, 'f', 3)
                                          : tr ("NTP server %1: %2").arg (ntp->server (), ntp->error ().isEmpty () ? tr ("waiting") : ntp->error ());
         if (clock->toolTip () != tip) clock->setToolTip (tip);
       });
@@ -5784,7 +5721,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
                       << ui->tabWidget->maximumHeight () << "; banda " << (s->sizes ().value (0)) << " px (max "
                       << (s->widget (0) ? s->widget (0)->maximumWidth () : 0) << "), colonna " << s->sizes ().value (1)
                       << " px (min " << (s->widget (1) ? s->widget (1)->minimumSizeHint ().width () : 0) << "), filtri x="
-                      << (filt ? filt->mapTo (s, QPoint {}).x () : -1) << " w=" << (filt ? filt->width () : -1)
+                      << (filt && s->isAncestorOf (filt) ? filt->mapTo (s, QPoint {}).x () : -1) << " w=" << (filt ? filt->width () : -1)   // voce 466: nelle due colonne i filtri stanno nella fascia, fuori dal divisore
                       << " min=" << (filt ? filt->minimumSizeHint ().width () : -1) << ", Frequenza RX h=" << ui->decodedTextBrowser2->height ());
           }
         // IC8TEM-Claude (10/12, voce 104): fascia in alto della vista compatta. «tagliati» elenca i pezzi visibili piu'
@@ -6124,6 +6061,7 @@ void MainWindow::nbmApplyTooltips ()
                   QAction * a = id == QLatin1String ("mshv") ? m_nbmMock->viewMshvAct.data ()
                       : id == QLatin1String ("compact") ? m_nbmMock->viewCompactAct.data ()
                       : id == QLatin1String ("jtdx") ? m_nbmMock->viewJtdxAct.data ()
+                      : id == QLatin1String ("jtdx2") ? m_nbmMock->viewJtdx2Act.data ()   // voce 466
                       : id == QLatin1String ("normal") ? m_nbmMock->viewNormalAct.data ()
                       // O9: anche il modo, per vedere lo spettro o il display MS nella disposizione MSHV
                       : id == QLatin1String ("ft8") ? ui->actionFT8
@@ -6774,8 +6712,8 @@ void MainWindow::nbmCatReconnectStart (QString const& reason)
       // collegamento alle Impostazioni (scheda Radio) prima di «chiudi»
       auto t = m_nbmMock->errorBanner->text ();
       t.replace (QStringLiteral ("<a href=\"close\">"),
-                 QStringLiteral ("<a href=\"settings\">%1</a> &nbsp;&nbsp;<a href=\"catsearch\">%2</a> &nbsp;&nbsp;<a href=\"close\">")
-                 .arg (tr ("Settings").toHtmlEscaped (), tr ("Find CAT settings...").toHtmlEscaped ()));
+                 QStringLiteral ("<a href=\"catdetails\">%3</a> &nbsp;&nbsp;<a href=\"settings\">%1</a> &nbsp;&nbsp;<a href=\"catsearch\">%2</a> &nbsp;&nbsp;<a href=\"close\">")
+                 .arg (tr ("Settings").toHtmlEscaped (), tr ("Find CAT settings...").toHtmlEscaped (), tr ("Details").toHtmlEscaped ()));
       m_nbmMock->errorBanner->setText (t);
     }
 }
@@ -7453,10 +7391,12 @@ void MainWindow::nbmApplyLayout ()
     }
   if (m_nbmPillStrip)
     {
-      m_nbmPillStrip->setVisible (side && !compact);                          // colonna a destra
+      // voce 478: con le righe Modo e Banda nascoste anche la colonna a destra sparisce (le tendine stanno nella barra blu)
+      bool const rows = !bars || bars->rowsShown ();
+      m_nbmPillStrip->setVisible (side && !compact && rows);                  // colonna a destra
       if (auto * sc = findChild<QScrollArea *> ("nbmPillScroll"))
         {
-          sc->setVisible (side && !compact);
+          sc->setVisible (side && !compact && rows);
           if (side && bars) sc->setFixedWidth (bars->minimumWidth ());
         }
     }
@@ -7837,6 +7777,19 @@ void MainWindow::nbmBuildCompact ()
                             tr ("Layout as in JTDX: Band Activity on the left at full height, the commands above and below the RX "
                                 "frequency window, a narrow column on the right with power, Tune, Monitor and Stop"),
                             "nbmActViewJtdx");
+      // IC8TEM-Claude (17/12, voce 466, IC8TEM: «sì, tutte e due come scelta nel menu»): la forma «come JTDX» con le due liste
+      // affiancate e i comandi in una fascia sotto, accanto alla vista JTDX a tre colonne (che resta la scelta di serie)
+      mk.viewJtdx2Act = add (tr ("JTDX view, two columns"),
+                             tr ("Layout as in JTDX: Band Activity and RX frequency side by side at full width, the commands in a strip "
+                                 "below. If the window is too small the usual JTDX view is used"),
+                             "nbmActViewJtdx2");
+      auto setStyle = [this] (bool two) {
+          auto const want = two ? QStringLiteral ("two") : QStringLiteral ("three");
+          if (m_settings->value ("NBM/Jtdx/Style").toString () == want) return;
+          m_settings->setValue ("NBM/Jtdx/Style", want);
+          LOG_INFO ("Vista JTDX: forma a " << (two ? "due" : "tre") << " colonne scelta dall'operatore");
+          QTimer::singleShot (0, this, [this] {if (m_nbmMock) for (auto const& f : m_nbmMock->jtdxSyncs) f ();});
+        };
       auto setJtdx = [this] (bool on) {
           if (!m_nbmMock || m_nbmMock->jtdxView == on) return;
           m_settings->setValue ("NBM/Layout/Jtdx", on);
@@ -7864,8 +7817,14 @@ void MainWindow::nbmBuildCompact ()
           setMshv (true);
           nbmSyncViewActions ();
         });
-      connect (mk.viewJtdxAct.data (), &QAction::triggered, this, [setJtdx, this] {
+      connect (mk.viewJtdxAct.data (), &QAction::triggered, this, [setJtdx, setStyle, this] {
+          setStyle (false);
           setJtdx (true);   // esce da sola dalla compatta e dalla MSHV (nbmApplyJtdxLayout)
+          nbmSyncViewActions ();
+        });
+      connect (mk.viewJtdx2Act.data (), &QAction::triggered, this, [setJtdx, setStyle, this] {
+          setStyle (true);
+          setJtdx (true);
           nbmSyncViewActions ();
         });
       nbmSyncViewActions ();
@@ -7901,7 +7860,9 @@ void MainWindow::nbmSyncViewActions ()
   set (mk.viewNormalAct, !mk.compactView && !mk.mshvView && !mk.jtdxView);
   set (mk.viewCompactAct, mk.compactView);
   set (mk.viewMshvAct, mk.mshvView && !mk.compactView);
-  set (mk.viewJtdxAct, mk.jtdxView && !mk.compactView && !mk.mshvView);
+  bool const jtdxTwo = m_settings->value ("NBM/Jtdx/Style").toString () == QLatin1String ("two");   // voce 466
+  set (mk.viewJtdxAct, mk.jtdxView && !mk.compactView && !mk.mshvView && !jtdxTwo);
+  set (mk.viewJtdx2Act, mk.jtdxView && !mk.compactView && !mk.mshvView && jtdxTwo);
 }
 
 // IC8TEM-Claude (8/12, voce 67, bozzetto docs/bozzetti/MSHV-approvato.*, IC8TEM: «si va bene, inizia a compilare»).
@@ -8784,6 +8745,12 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
       }
 
       // al loro posto: sopra e sotto Frequenza RX, colonna a destra del corpo
+      // IC8TEM-Claude (16/12, voce 456): anche il pannello Frequenza RX e' in prestito (nelle tre colonne passa accanto
+      // ad Attivita' di banda), preso prima di inserire i comandi: uscendo torna al suo posto
+      int const rhAt = std::max (0, mk.rightLayout->indexOf (ui->rh_decodes_widget));
+      int const rhStretch = mk.rightLayout->stretch (rhAt);
+      borrow (ui->rh_decodes_widget);
+      mk.rightLayout->insertWidget (rhAt, ui->rh_decodes_widget, rhStretch);
       int const rh = mk.rightLayout->indexOf (ui->rh_decodes_widget);
       mk.rightLayout->insertWidget (std::max (rh, 0), mk.jtdxTop, 0);
       mk.rightLayout->insertWidget (mk.rightLayout->indexOf (ui->rh_decodes_widget), filt, 0);
@@ -8793,6 +8760,234 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
           mk.jtdxOwn << lb;
           mk.rightLayout->insertWidget (mk.rightLayout->indexOf (mk.jtdxBottom), lb, 0);
         }
+      // IC8TEM-Claude (16/12, voce 456, IK0NHT: «layout stile jtdx anche per gli schemi da 15'», «spazi vuoti che si
+      // possono ottimizzare»): se ci sta, Attivita' di banda | Frequenza RX | comandi, le due colonne di decodifiche alte
+      // quanto la finestra (nbm::jtdxfit). Si ricontrolla ogni mezzo secondo: finestra di avvio piccola, poi massimizzata
+      if (!mk.jtdxSide)
+        {
+          mk.jtdxSide = box (mk.rightCol, "nbmJtdxRow", false);
+          auto * col = box (mk.jtdxSide, "nbmJtdxColumn", true);
+          static_cast<QBoxLayout *> (col->layout ())->addStretch (1);   // i comandi stanno in alto, alla loro altezza
+          mk.jtdxSide->layout ()->addWidget (col);
+          mk.jtdxSide->hide ();
+        }
+      auto arrange = [this, f = QPointer<QWidget> {filt}, rhStretch] {
+          if (!m_nbmMock || !m_nbmMock->jtdxView || !m_nbmMock->jtdxSide || !f) return;
+          if (QGuiApplication::mouseButtons () & Qt::LeftButton) return;   // non mentre si trascina (voce 405)
+          auto& m = *m_nbmMock;
+          auto * s = ui->decodes_splitter;
+          auto * row = static_cast<QHBoxLayout *> (m.jtdxSide->layout ());
+          auto * col = m.jtdxSide->findChild<QWidget *> (QStringLiteral ("nbmJtdxColumn"), Qt::FindDirectChildrenOnly);
+          QWidget * top = m.jtdxTop, * bottom = m.jtdxBottom;
+          if (!col || !top || !bottom || s->count () != 2) return;
+          auto * lb = bottom->parentWidget ()->findChild<QWidget *> (QStringLiteral ("nbmListenBlock"), Qt::FindDirectChildrenOnly);
+          auto * b = ui->decodedTextBrowser;
+          // voce 466: 0 = comandi sopra e sotto Frequenza RX, 1 = tre colonne (B), 2 = due colonne con la fascia sotto (A)
+          int const mode = s->property ("nbmJtdxMode").toInt ();
+          bool const three = mode == 1;
+          bool const styleTwo = m_settings->value ("NBM/Jtdx/Style").toString () == QLatin1String ("two");
+          nbm::jtdxfit::Input in;
+          in.width = s->width ();
+          // voce 466: nelle due colonne la fascia dei comandi sta sotto il divisore, ma il corpo e' sempre tutta la finestra
+          in.height = s->height () + (mode == 2 && m.jtdxStrip && m.jtdxStrip->isVisible () ? m.jtdxStrip->height () + m.leftLayout->spacing () : 0);
+          in.gap = s->handleWidth ();
+          in.charW = QFontMetrics {b->contentFont ()}.horizontalAdvance (QLatin1Char ('0'));
+          in.paneExtra = 2 * b->frameWidth () + 2 * int (b->document ()->documentMargin ())
+              + b->verticalScrollBar ()->sizeHint ().width () + 4;
+          // 550 px col carattere da 7 px per cifra (foto del 16/12): i comandi ci stanno interi, «Msg std» e W&P sotto
+          in.sideMin = 550 * std::max (7, ui->tx1->fontMetrics ().horizontalAdvance (QLatin1Char ('0'))) / 7;
+          // l'altezza si stima sempre per la forma a tre colonne (filtri su tre righe, niente se «Nascondi»): se dipendesse
+          // dalla disposizione in corso si andrebbe avanti e indietro ogni mezzo secondo. In piu' non scende mai sotto quella
+          // misurata nelle tre colonne, dove W&P e DXCC vanno sotto i pulsanti (revisione del 17/12)
+          bool const filtersOff = m_settings->value ("NBM/Jtdx/HideFilterRows", false).toBool ();
+          int need = top->sizeHint ().height () + (filtersOff ? 0 : 3 * nbm::txrows::compactRowHeight (ui->tx1) + 4)
+              + (lb ? lb->sizeHint ().height () : 0) + bottom->minimumSizeHint ().height () + 12;
+          if (three) s->setProperty ("nbmJtdxNeedH", std::max (need, s->property ("nbmJtdxNeedH").toInt ()));
+          in.sideNeedH = std::max (need, s->property ("nbmJtdxNeedH").toInt ());
+          // la colonna deve tenere intera anche la riga «Msg std | Macro | CQ | Tx CQ nnn | Rientro CQ | SkipTx1»: in MSK144 ha
+          // tre pezzi in piu' (provato il 17/12: nella colonna da 550 px si schiacciavano). W&P e DXCC non contano (scendono)
+          if (auto * tc = bottom->findChild<QWidget *> (QStringLiteral ("nbmJtdxTx"), Qt::FindDirectChildrenOnly))
+            if (auto * gen = tc->layout () && tc->layout ()->count () ? tc->layout ()->itemAt (0)->layout () : nullptr)
+              {
+                int w = 0;
+                for (int i = 0; i < gen->count (); ++i)
+                  if (auto * x = gen->itemAt (i)->widget ())
+                    {
+                      if (x->isHidden () || x->objectName () == QLatin1String ("nbmJtdxWp")
+                          || x->objectName () == QLatin1String ("nbmJtdxGrid")) continue;
+                      w += x->sizeHint ().width () + gen->spacing ();
+                      if (x == ui->genStdMsgsPushButton)   // si conta la scritta breve, qualunque abbia adesso
+                        w -= x->fontMetrics ().horizontalAdvance (ui->genStdMsgsPushButton->text ())
+                            - x->fontMetrics ().horizontalAdvance (tr ("Std msgs"));
+                    }
+                if (auto * gw = bottom->findChild<QWidget *> (QStringLiteral ("nbmJtdxButtons"), Qt::FindDirectChildrenOnly))
+                  w += gw->sizeHint ().width ();
+                if (auto * vol = bottom->findChild<QWidget *> (QStringLiteral ("nbmJtdxVol"), Qt::FindDirectChildrenOnly))
+                  w += vol->sizeHint ().width ();
+                w += ui->signal_meter_widget->minimumSizeHint ().width () + 18;
+                in.sideMin = std::max (in.sideMin, w);
+              }
+          in.userShare = s->property ("nbmJtdxUserShare").toInt ();
+          in.wasThree = three;
+          auto p = nbm::jtdxfit::plan (in);
+          // voce 466: la forma a due colonne. L'altezza della fascia: il blocco piu' alto fra quello dei comandi in alto con la
+          // riga dei filtri (una sola) e quello con la riga dell'ascolto e i pulsanti; non scende mai sotto quella misurata
+          // quando la forma e' in uso. L'altezza del corpo e' quella di tutta la finestra, fascia compresa
+          auto in2 = in;
+          {
+            int const need2 = std::max (top->sizeHint ().height () + (filtersOff ? 0 : nbm::txrows::compactRowHeight (ui->tx1) + 4),
+                                        (lb ? lb->sizeHint ().height () + 3 : 0) + bottom->minimumSizeHint ().height ()) + 8;
+            if (mode == 2) s->setProperty ("nbmJtdxNeed2", std::max (need2, s->property ("nbmJtdxNeed2").toInt ()));
+            in2.sideNeedH = std::max (need2, s->property ("nbmJtdxNeed2").toInt ());
+            in2.height = in.height;
+            in2.wasThree = mode == 2;
+            in2.rowH = QFontMetrics {b->contentFont ()}.height ();
+          }
+          auto const p2 = nbm::jtdxfit::planTwo (in2);
+          auto * rhw = ui->rh_decodes_widget;
+          // Frequenza RX spenta dal modo (Echo, WSPR, QO-100...): resta spenta e niente colonna vuota
+          bool const rxOff = rhw->testAttribute (Qt::WA_WState_ExplicitShowHide) && rhw->isHidden ();
+          // voce 466 (revisione): se le due colonne scelte non ci stanno ma le tre si, si usano le tre (la vista JTDX di serie)
+          int want = styleTwo && p2.two ? 2 : (p.three ? 1 : 0);
+          if (rxOff) want = 0;
+          // «Code e liste», Multi Answer e simili stanno sotto i comandi nella colonna destra: con loro accesi le tre colonne
+          // non si usano (finirebbero sotto, togliendo altezza). Nelle due colonne restano sotto Frequenza RX, nel suo pannello
+          for (int i = 0; want == 1 && i < m.rightLayout->count (); ++i)
+            if (auto * w = m.rightLayout->itemAt (i)->widget ())
+              if (!w->isHidden () && w != top && w != bottom && w != f.data () && w != rhw && w != lb && w != m.jtdxSide.data ())
+                want = 0;
+          if (want != mode)
+            {
+              QList<QWidget *> ws {top, f.data ()};
+              if (lb) ws << lb;
+              ws << bottom;
+              // 1) si torna alla forma di partenza (comandi sopra e sotto Frequenza RX)
+              if (mode == 2)
+                {
+                  for (auto * w : ws)
+                    if (auto * pl = w->parentWidget () ? w->parentWidget ()->layout () : nullptr) pl->removeWidget (w);
+                  if (m.jtdxStrip)
+                    {
+                      m.leftLayout->removeWidget (m.jtdxStrip);
+                      m.jtdxStrip->hide ();
+                    }
+                  int at = std::max (0, m.rightLayout->indexOf (rhw));
+                  m.rightLayout->insertWidget (at++, top, 0);
+                  m.rightLayout->insertWidget (at++, f.data (), 0);
+                  ++at;   // Frequenza RX
+                  if (lb) m.rightLayout->insertWidget (at++, lb, 0);
+                  m.rightLayout->insertWidget (at, bottom, 0);
+                  m.rightCol->setMinimumWidth (0);
+                }
+              else if (mode == 1)
+                {
+                  int at = m.rightLayout->indexOf (m.jtdxSide);
+                  row->removeWidget (rhw);
+                  for (auto * w : ws) col->layout ()->removeWidget (w);
+                  m.rightLayout->removeWidget (m.jtdxSide);
+                  m.jtdxSide->hide ();
+                  at = std::max (at, 0);
+                  m.rightLayout->insertWidget (at++, top, 0);
+                  m.rightLayout->insertWidget (at++, f.data (), 0);
+                  m.rightLayout->insertWidget (at++, rhw, rhStretch);
+                  if (lb) m.rightLayout->insertWidget (at++, lb, 0);
+                  m.rightLayout->insertWidget (at, bottom, 0);
+                  m.rightCol->setMinimumWidth (0);
+                }
+              // 2) ... e alla forma nuova
+              if (want == 2)
+                {
+                  if (!m.jtdxStrip)
+                    {
+                      auto * strip = new QWidget {m.leftLayout->parentWidget ()};
+                      strip->setObjectName (QStringLiteral ("nbmJtdxStrip"));
+                      auto * h = new QHBoxLayout {strip};
+                      h->setContentsMargins (0, 0, 0, 0);
+                      for (char const * n : {"nbmJtdxBlock1", "nbmJtdxBlock2"})
+                        {
+                          auto * blk = new QWidget {strip};
+                          blk->setObjectName (QString::fromLatin1 (n));
+                          auto * v = new QVBoxLayout {blk};
+                          v->setContentsMargins (0, 0, 0, 0);
+                          v->setSpacing (3);
+                          v->addStretch (1);   // i comandi stanno in alto, alla loro altezza
+                          // la larghezza la decide la fascia (meta' e meta'): i minimi dei comandi non tengono ferma la finestra
+                          blk->setSizePolicy (QSizePolicy::Ignored, QSizePolicy::Preferred);
+                          h->addWidget (blk, 1);
+                        }
+                      strip->hide ();
+                      m.jtdxStrip = strip;
+                    }
+                  static_cast<QHBoxLayout *> (m.jtdxStrip->layout ())->setSpacing (in.gap);
+                  auto * l1 = static_cast<QBoxLayout *> (m.jtdxStrip->findChild<QWidget *> (QStringLiteral ("nbmJtdxBlock1"), Qt::FindDirectChildrenOnly)->layout ());
+                  auto * l2 = static_cast<QBoxLayout *> (m.jtdxStrip->findChild<QWidget *> (QStringLiteral ("nbmJtdxBlock2"), Qt::FindDirectChildrenOnly)->layout ());
+                  for (auto * w : ws) m.rightLayout->removeWidget (w);
+                  l1->insertWidget (l1->count () - 1, top, 0);
+                  l1->insertWidget (l1->count () - 1, f.data (), 0);
+                  if (lb) l2->insertWidget (l2->count () - 1, lb, 0);
+                  l2->insertWidget (l2->count () - 1, bottom, 0);
+                  m.leftLayout->insertWidget (m.leftLayout->indexOf (s) + 1, m.jtdxStrip, 0);
+                  m.jtdxStrip->show ();
+                }
+              else if (want == 1)
+                {
+                  int const at = m.rightLayout->indexOf (top);
+                  for (auto * w : ws) m.rightLayout->removeWidget (w);
+                  m.rightLayout->removeWidget (rhw);
+                  auto * cl = static_cast<QBoxLayout *> (col->layout ());
+                  for (auto * w : ws) cl->insertWidget (cl->count () - 1, w, 0);   // prima dello spazio in fondo
+                  row->insertWidget (0, rhw, 1);
+                  m.rightLayout->insertWidget (std::max (at, 0), m.jtdxSide, 1);
+                  m.jtdxSide->show ();
+                }
+              rhw->setVisible (!rxOff);
+              for (auto * w : ws) if (w != f.data ()) w->show ();
+              f->setVisible (!m_settings->value ("NBM/Jtdx/HideFilterRows", false).toBool ());
+              f->setProperty ("nbmThree", want == 1);
+              f->setProperty ("nbmTwo", want == 2);
+              nbmJtdxFiltersOneRow (f, nbmJtdxLow (f, height ()));
+              LOG_INFO ("Vista JTDX: " << (want == 1 ? "tre colonne" : want == 2 ? "due colonne come JTDX, comandi in una fascia sotto"
+                                                                                  : "comandi sopra e sotto Frequenza RX")
+                        << " (finestra " << width () << "x" << height () << ", corpo " << in.width << "x" << (want == 2 ? in2.height : in.height)
+                        << ", comandi " << in.sideMin << "x" << (want == 2 ? in2.sideNeedH : in.sideNeedH) << ")");
+              nbmFitMainArrangementSoon ();
+            }
+          if (want == 1)
+            {
+              row->setSpacing (in.gap);
+              col->setFixedWidth (p.side);
+              // la colonna a larghezza fissa non deve impedire di stringere la finestra (poi si torna a due colonne)
+              m.rightCol->setMinimumWidth (nbm::jtdxfit::paneWidth (in, 20));
+            }
+          int const bandW = want == 1 ? p.band : want == 2 ? p2.band : 0;
+          s->setProperty ("nbmJtdxMode", want);
+          if (want != 2) s->setProperty ("nbmJtdxNeed2", 0);   // la misura della fascia si rifa' a ogni entrata
+          s->setProperty ("nbmJtdxBandW", bandW);
+          if (bandW > 0)
+            {
+              auto const sz = s->sizes ();
+              if (sz.size () == 2 && sz[0] != bandW) s->setSizes ({bandW, s->width () - s->handleWidth () - bandW});
+            }
+        };
+      mk.jtdxSyncs << arrange;
+      for (int ms : {100, 400}) QTimer::singleShot (ms, this, arrange);
+      // IC8TEM-Claude (17/12, voce 475, IC8TEM: «Scheda MA piu' piccola»): fino a 1366 px di larghezza la scheda Multi Answer
+      // sotto i comandi stringe margini, spazi ed elenco (scritte uguali), cosi' Tx1-Tx6 restano interi a 1366x697 (NbmMaCardFit.hpp)
+      {
+        auto maTight = [this] {
+            if (!m_nbmMock || !m_nbmMock->listsCard) return;
+            auto const mt = nbm::macard::metrics (nbm::macard::isTight (
+                width (), m_nbmMock->jtdxView && ui->decodes_splitter->property ("nbmJtdxMode").toInt () != 2));
+            auto * l = qobject_cast<QVBoxLayout *> (m_nbmMock->listsCard->layout ());
+            if (!l) return;
+            QMargins const want {mt.marginH, mt.marginV, mt.marginH, mt.marginV};
+            if (l->contentsMargins () != want) l->setContentsMargins (want);
+            if (l->spacing () != mt.spacing) l->setSpacing (mt.spacing);
+            if (m_nbmMaList && m_nbmMaList->maximumHeight () != mt.listMax) m_nbmMaList->setMaximumHeight (mt.listMax);
+          };
+        mk.jtdxSyncs << maTight;
+        for (int ms : {100, 400}) QTimer::singleShot (ms, this, maTight);
+      }
       if (!mk.jtdxSyncTimer)
         {
           mk.jtdxSyncTimer = new QTimer {this};
@@ -8891,6 +9086,21 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
       // i comandi nuovi delle fasi 2-3 si cancellano (i widget prestati invece si rendono, qui sotto)
       if (mk.jtdxSyncTimer) mk.jtdxSyncTimer->stop ();
       mk.jtdxSyncs.clear ();
+      // voce 466: la fascia dei comandi sotto le due colonne se ne va (i widget tornano ai loro posti piu' sotto)
+      if (mk.jtdxStrip)
+        {
+          if (mk.leftLayout) mk.leftLayout->removeWidget (mk.jtdxStrip);
+          mk.jtdxStrip->hide ();
+        }
+      // voce 475: uscendo dalla vista la scheda Multi Answer torna alle misure di sempre
+      if (mk.listsCard)
+        if (auto * l = qobject_cast<QVBoxLayout *> (mk.listsCard->layout ()))
+          {
+            auto const mt = nbm::macard::metrics (false);
+            l->setContentsMargins (mt.marginH, mt.marginV, mt.marginH, mt.marginV);
+            l->setSpacing (mt.spacing);
+            if (m_nbmMaList) m_nbmMaList->setMaximumHeight (mt.listMax);
+          }
       for (auto const& w : mk.jtdxOwn) delete w.data ();
       mk.jtdxOwn.clear ();
       // si rende al contrario dell'ordine di prestito: le posizioni nei layout restano giuste
@@ -8916,6 +9126,11 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
           ++returned;
         }
       mk.jtdxBorrowed.clear ();
+      sp->setProperty ("nbmJtdxBandW", 0);   // voce 456
+      sp->setProperty ("nbmJtdxNeedH", 0);
+      sp->setProperty ("nbmJtdxMode", 0);   // voce 466
+      sp->setProperty ("nbmJtdxNeed2", 0);
+      mk.rightCol->setMinimumWidth (0);
       ui->genStdMsgsPushButton->setText (tr ("Generate standard messages"));   // 12/12: accorciato solo nella vista JTDX
       ui->genStdMsgsPushButton->setToolTip (QString {});
       ui->genStdMsgsPushButton->setMinimumWidth (0);
@@ -8994,6 +9209,12 @@ int MainWindow::nbmProfView () const
   // JTDX, oppure fasce in colonna a destra (NBM/Layout/Side): la barra dei menu c'e', la riga delle linguette non ci sta
   if (m_nbmMock->jtdxView || m_settings->value ("NBM/Layout/Side", false).toBool ()) return 2;
   return 0;
+}
+
+// voce 478: la vista ha le righe Modo e Banda (la normale, in alto o a colonna); JTDX, compatta e MSHV hanno le loro tendine
+bool MainWindow::nbmViewHasModeBandRows () const
+{
+  return m_nbmMock && !m_nbmMock->compactView && !m_nbmMock->mshvView && !m_nbmMock->jtdxView;
 }
 
 // sottoprofili: la tendina non aggiunge righe (a 1024x768 la finestra JTDX cresceva da 768 a 794 px). Va nella fascia
@@ -10951,6 +11172,7 @@ bool MainWindow::nbmApplyNormalFold ()
           changed = true;
         }
     }
+  if (nbmApplyModeBandRows ()) changed = true;   // voce 478: in «auto» le righe Modo e Banda si nascondono sotto 1100 px (cambia solo se la scelta cambia)
   if (auto * bars = qobject_cast<nbm::TopBars *> (m_nbmBars.data ()))
     {
       if (auto * b = bars->asideButton ())
@@ -12304,7 +12526,9 @@ void MainWindow::nbmSetMainArrangement (bool right, bool column)
   // colonna destra vuota (Frequenza RX nascosta in WSPR/FreqCal e scheda a sinistra): via, come prima
   if (mk.rightCol)
     {
-      bool const show = !ui->rh_decodes_widget->isHidden () || (right && !qso->isHidden ());
+      // IC8TEM-Claude (17/12, voce 456): nella vista JTDX i comandi stanno in questa colonna, che quindi resta anche con
+      // Frequenza RX nascosta (Echo, WSPR, QO-100): prima spariva tutta e i comandi con lei
+      bool const show = !ui->rh_decodes_widget->isHidden () || (right && !qso->isHidden ()) || mk.jtdxView;
       if (mk.rightCol->isHidden () == show) mk.rightCol->setVisible (show);
     }
   sp->setProperty ("nbmRightCol", right);   // salvata con le misure (NBM/Layout/MainSplitV2Right)
@@ -14658,13 +14882,15 @@ void MainWindow::nbmListenFillSlots ()
       nbmListenPlaceG19 (false);
       if (mk.g19CmdSync) mk.g19CmdSync ();
     }
-  if (mk.jtdxView && mk.jtdxBottom && mk.rightLayout->indexOf (mk.jtdxBottom) >= 0
-      && !mk.rightCol->findChild<QWidget *> (QStringLiteral ("nbmListenBlock"), Qt::FindDirectChildrenOnly))
-    {
-      auto * lb = nbmListenNewBlock (mk.rightCol, false);
-      mk.jtdxOwn << lb;
-      mk.rightLayout->insertWidget (mk.rightLayout->indexOf (mk.jtdxBottom), lb, 0);
-    }
+  if (mk.jtdxView && mk.jtdxBottom && mk.jtdxBottom->parentWidget ()
+      && !mk.jtdxBottom->parentWidget ()->findChild<QWidget *> (QStringLiteral ("nbmListenBlock"), Qt::FindDirectChildrenOnly))
+    if (auto * host = qobject_cast<QBoxLayout *> (mk.jtdxBottom->parentWidget ()->layout ()))   // voce 456: anche tre colonne
+      if (host->indexOf (mk.jtdxBottom) >= 0)
+        {
+          auto * lb = nbmListenNewBlock (mk.jtdxBottom->parentWidget (), false);
+          mk.jtdxOwn << lb;
+          host->insertWidget (host->indexOf (mk.jtdxBottom), lb, 0);
+        }
   nbmListenPlace ();
 }
 
@@ -17410,7 +17636,7 @@ void MainWindow::nbmSdrDialog ()
   form->addRow (enabled);
   auto * backend = new QComboBox;
   QMap<QString, QString> labels {{"file", tr ("I/Q WAV file (I left, Q right)")},
-                                 {"extio", tr ("ExtIO DLL, 64-bit only (most ExtIO for HDSDR are 32-bit)")},
+                                 {"extio", tr ("ExtIO DLL, same architecture as the program (64-bit with the 64-bit version, 32-bit with the 32-bit one)")},
                                  {"ic7610", tr ("IC-7610 direct, [USB 2] I/Q port (FTDI D3XX driver from the Icom package)")},
                                  {"soundiq", tr ("I/Q from a stereo sound card (FUNcube, Softrock, FiFi-SDR; sound card name in File or DLL)")},
                                  {"sdrplay", tr ("SDRplay RSP (SDRplay API 3.x)")},
@@ -18494,11 +18720,7 @@ void MainWindow::nbmDecodeStatsDone ()
   auto const dt = m_nbmStatN ? m_nbmStatDtSum / m_nbmStatN : 0.;
   // IC8TEM-Claude (7/12): DT medio FT8 smorzato sui periodi, per pesare i candidati come il DT center di JTDX
   if (m_mode == "FT8" && m_nbmStatN >= 3) m_nbmDtCenter = 0.7 * m_nbmDtCenter + 0.3 * dt;
-  // IC8TEM-Claude (9/12, voce 2): DT medio per l'avviso dell'orologio, solo FT8/FT4 (negli altri modi il DT
-  // non dice l'ora: MSK144 e i modi MS lo danno dal ping); al cambio di modo si ricomincia
-  if (m_mode != m_nbmDtTrackMode) {m_nbmDtTrack.clear (); m_nbmDtTrackMode = m_mode;}
-  if ((m_mode == "FT8" || m_mode == "FT4") && !m_transmitting) m_nbmDtTrack.addPeriod (dt, m_nbmStatN);
-  nbmClockFixRefresh ();
+  // voce 2 -> 476: il DT per l'orologio lo raccolgono nbmClockDtLine/nbmClockDtDone (widgets/mainwindow_orologio.cpp)
   // tutte le decodifiche del periodo, comprese quelle filtrate o nascoste (richiesta del 30/11)
   QString const count = m_nbmStatShown < m_nbmStatN
     ? tr ("%1 decodes (%2 shown)").arg (m_nbmStatN).arg (m_nbmStatShown)
@@ -18511,103 +18733,7 @@ void MainWindow::nbmDecodeStatsDone ()
                            .arg (dt >= 0 ? "+" + QString::number (dt, 'f', 2) : QString::number (dt, 'f', 2)));
 }
 
-// IC8TEM-Claude (9/12, COMMIT-MANCANTI voce 2): avviso dell'orologio nella testata di Attivita' di banda.
-// Misure: scarto NTP (barra di stato) e DT medio delle decodifiche FT8/FT4; regole in widgets/NbmClockFix.hpp.
-void MainWindow::nbmClockFixRefresh ()
-{
-  if (!m_nbmClockBox || !m_nbmClockText) return;
-  namespace cf = nbm::clockfix;
-  cf::Measures m;
-  if (m_nbmNtp && m_nbmNtp->valid ())
-    {
-      m.ntpValid = true;
-      m.ntpOffset = m_nbmNtp->offsetSeconds ();
-      m.ntpDelay = m_nbmNtp->delaySeconds ();
-    }
-  // prove a vista senza toccare l'orologio di Windows: NBM_TEST_GUI=1 NBM_TEST_CLOCK_NTP=0.72 finge lo scarto NTP
-  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_TEST_CLOCK_NTP"))
-    {
-      m.ntpValid = true;
-      m.ntpOffset = qEnvironmentVariable ("NBM_TEST_CLOCK_NTP").toDouble ();
-      m.ntpDelay = 0.03;
-    }
-  bool const dtMode = m_mode == "FT8" || m_mode == "FT4";
-  m.dtReady = dtMode && m_nbmDtTrack.ready ();
-  m.dtMedian = m_nbmDtTrack.median ();
-  m.correction = cf::correctionSeconds ();
-  auto const a = cf::advise (m);
-  m_nbmClockSuggest = a.suggested;
-  auto sec = [] (double s) {return (s >= 0 ? QStringLiteral ("+") : QString {}) + QString::number (s, 'f', 2);};
-  bool const autoFix = m_settings->value ("NBM/ClockFixAuto", false).toBool ();
-  if (a.warn && a.canFix && autoFix)
-    {
-      nbmClockFixApply (a.suggested, a.source == cf::Source::Ntp ? QStringLiteral ("automatica da NTP")
-                                                                  : QStringLiteral ("automatica dal DT medio"));
-      return;
-    }
-  bool const hidden = a.warn && qAbs (a.suggested - m_nbmClockHidden) < 0.2;
-  QString const src = a.source == cf::Source::Ntp ? QStringLiteral ("NTP") : tr ("avg DT");
-  QString tip = tr ("PC clock offset from the NTP server: %1 · average DT of the last %2 FT8/FT4 periods: %3 · correction in use: %4 s")
-    .arg (m.ntpValid ? sec (m.ntpOffset) + " s" : tr ("not measured"))
-    .arg (m_nbmDtTrack.periods ())
-    .arg (m.dtReady ? sec (m.dtMedian) + " s" : tr ("not enough decodes"))
-    .arg (sec (m.correction));
-  tip += "\n" + tr ("The correction shifts only the periods of NBMODES (receive, transmit, UTC time of the decodes); "
-                    "the Windows clock is not changed. Better still: keep Windows synchronized (e.g. Meinberg NTP). "
-                    "Right click: correct automatically.");
-  QString css;
-  if (a.warn && !hidden)
-    {
-      m_nbmClockText->setText (a.error >= 0 ? tr ("⚠ Clock ahead %1 s (%2)").arg (QString::number (a.error, 'f', 2), src)
-                                            : tr ("⚠ Clock behind %1 s (%2)").arg (QString::number (-a.error, 'f', 2), src));
-      m_nbmClockFixBtn->setText (tr ("Correct %1 s").arg (sec (a.suggested)));
-      m_nbmClockFixBtn->setToolTip (tr ("NBMODES uses PC time %1 s from now on").arg (sec (-a.suggested)));
-      m_nbmClockFixBtn->setVisible (a.canFix);
-      m_nbmClockHideBtn->setVisible (true);
-      css = QStringLiteral ("QFrame#nbmClockWarn {background: #c0392b; border-radius: 4px;}"
-                            "QFrame#nbmClockWarn QLabel {color: white; font-weight: 700;}"
-                            "QFrame#nbmClockWarn QToolButton {color: #1d1d1d; background: #ffd76a; border: none; border-radius: 3px; padding: 0 6px; font-weight: 700;}"
-                            "QFrame#nbmClockWarn QToolButton#nbmClockHide {background: transparent; color: white;}");
-    }
-  else if (m.correction != 0.)
-    {
-      m_nbmClockText->setText (tr ("⏱ corrected %1 s").arg (sec (m.correction)));
-      m_nbmClockFixBtn->setVisible (false);
-      m_nbmClockHideBtn->setVisible (false);
-      css = QStringLiteral ("QFrame#nbmClockWarn {background: transparent; border: 1px solid #6b8a6b; border-radius: 4px;}"
-                            "QFrame#nbmClockWarn QToolButton {background: transparent; border: 1px solid #6b8a6b; border-radius: 3px; padding: 0 6px;}");
-    }
-  else
-    {
-      if (m_nbmClockBox->isVisible ()) m_nbmClockBox->hide ();
-      return;
-    }
-  m_nbmClockUndoBtn->setVisible (m.correction != 0.);
-  if (m_nbmClockBox->styleSheet () != css) m_nbmClockBox->setStyleSheet (css);
-  m_nbmClockBox->setToolTip (tip);
-  m_nbmClockText->setToolTip (tip);
-  if (!m_nbmClockBox->isVisible ()) m_nbmClockBox->show ();
-}
-
-void MainWindow::nbmClockFixApply (double seconds, QString const& why)
-{
-  namespace cf = nbm::clockfix;
-  double const before = cf::correctionSeconds ();
-  cf::setCorrectionSeconds (seconds);
-  double const after = cf::correctionSeconds ();
-  if (after != before)
-    {
-      // le decodifiche gia' viste erano misurate con l'ora di prima: DT da rifare, DT center spostato della differenza
-      m_nbmDtTrack.clear ();
-      m_nbmDtCenter -= after - before;
-      LOG_INFO ("OROLOGIO: correzione " << before << " -> " << after << " s (" << why.toStdString () << ")"
-                << (m_nbmNtp && m_nbmNtp->valid () ? QStringLiteral (", NTP %1 s").arg (m_nbmNtp->offsetSeconds (), 0, 'f', 3).toStdString () : std::string {}));
-      statusBar ()->showMessage (after != 0. ? tr ("Clock correction %1 s: NBMODES now uses PC time %2 s").arg (after, 0, 'f', 2).arg (-after, 0, 'f', 2)
-                                             : tr ("Clock correction removed: NBMODES uses the PC time as it is"), 5000);
-    }
-  m_nbmClockHidden = 1e9;
-  nbmClockFixRefresh ();
-}
+// IC8TEM-Claude (17/12, voce 476): nbmClockFixRefresh e nbmClockFixApply stanno in widgets/mainwindow_orologio.cpp
 
 // ---- #1 FT8 Activity: tabellone QSO x moltiplicatori (1 punto a QSO, punteggio = QSO x mult) ----
 void MainWindow::nbmActivityRefresh ()
