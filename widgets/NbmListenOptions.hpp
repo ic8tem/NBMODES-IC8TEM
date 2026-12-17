@@ -71,6 +71,14 @@ namespace nbm
       return where.isEmpty () || where.contains (mode);
     }
 
+    // IC8TEM-Claude (17/12, voce 460, verifica 451 R3-9, IC8TEM: «Filtrare davvero»): «Solo CQ/73» filtra se la
+    // casella e' visibile per il modo (nbm::shown). La vista SWL nasconde la scheda che la contiene, ma il pulsante
+    // CQ/73 del blocco Ascolto resta acceso e visibile: li' filtra anche lui, solo nei modi dove vale
+    inline bool cqOnlyFilters (bool checked, bool boxShown, bool swlView, QString const& mode)
+    {
+      return checked && (boxShown || (swlView && applies (CqOnly, mode)));
+    }
+
     // il pulsante «NB2» del blocco e' uno solo: in MSK144 comanda l'NB2 che risparmia i ping, se no quello con e senza
     inline Id blockNb2 (QString const& mode) {return mode == "MSK144" ? Nb2Pings : Nb2;}
 

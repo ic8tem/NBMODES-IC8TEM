@@ -373,7 +373,7 @@ void MainWindow::nbmMenuTree ()
   auto * decClean = newSub (ui->menuDecode, "nbmMenuClean", tr ("Signal cleaning"));
   place (decClean, {act ("nbmActNb2"), act ("nbmActMsNb"), act ("nbmActMsZap"), m_nbmAgcc, act ("nbmActFskNoClicks")});
   auto * decRows = newSub (ui->menuDecode, "nbmMenuRows", tr ("Lines to show"));
-  place (decRows, {act ("nbmActFiltersOn"), act ("nbmActFilters"), SEP,
+  place (decRows, {act ("nbmActFiltersOn"), act ("nbmActFilters"), act ("nbmActHighlight"), SEP,
                    act ("nbmActBypass"), act ("nbmActCqOnly"), SEP,
                    act ("nbmActOnlyNew"), act ("nbmActHideB4"), act ("nbmActOnlyLotw"), act ("nbmActWorkedByGroup"),
                    ui->actionHide_FT8_dupe_messages});

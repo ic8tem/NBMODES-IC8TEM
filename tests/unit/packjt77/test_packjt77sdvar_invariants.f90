@@ -4,7 +4,8 @@ program test_packjt77sdvar_invariants
   use packjt77_test_helpers
   use ft8var_codec_context, only: ft8sdvar,ft8svar,tonesdvar
   use ft8_mod1, only : idtone56_valid,idtone56,itone56,msg,mycall, &
-       hiscall,nlasttx,csyncsd_valid,csyncsdcq_valid,seed_ft8_qso_message
+       hiscall,nlasttx,csyncsd_valid,csyncsdcq_valid,seed_ft8_qso_message, &
+       idtone76_valid,msgsd76
   implicit none
 
   integer :: ntests
@@ -19,6 +20,7 @@ program test_packjt77sdvar_invariants
   call expect_invalid_sd_template_is_not_scored()
   call expect_ft8svar_last_grid_template_is_valid()
   call expect_failed_qso_template_invalidates_sync()
+  call expect_hashed_qso_template_is_valid()
   call expect_failed_cq_template_invalidates_sync()
   call expect_genft8sdvar_rejects_hash_call_without_recording_hashes()
 
@@ -145,27 +147,59 @@ contains
   subroutine expect_failed_qso_template_invalidates_sync()
     character(len=37) :: msgd
 
-    csyncsd_valid=.true.
-    msgd='<PJ4/K1ABC> W9XYZ -01'
+! IC8TEM-Claude (17/12, voce 461): un primo nominativo di oltre 14 caratteri non entra in c1/c2 di tonesdvar,
+! nessuno dei 76 modelli si codifica e il sincronismo del thread 1 resta non valido. Prima della voce 439 qui c'era
+! '<PJ4/K1ABC> W9XYZ -01', che dal 15/12 (efd311439, call composti senza DX call) e' invece un modello valido.
+    csyncsd_valid(1)=.true.
+    msgd='ABCDEFGHIJKLMNOP W9XYZ -01'
 
-    call tonesdvar(msgd,flag_false)
+    call tonesdvar(msgd,flag_false,1)
 
     call assert_true('failed QSO template invalidates sync', &
-         .not.logical(csyncsd_valid))
+         .not.logical(csyncsd_valid(1)))
+
+! hash non risolto, come arriva dal decoder: tutte le 76 righe contengono <...> e il codificatore le rifiuta
+    csyncsd_valid(1)=.true.
+    msgd='<...> W9XYZ -01'
+
+    call tonesdvar(msgd,flag_false,1)
+
+    call assert_true('unresolved hash QSO template invalidates sync', &
+         .not.logical(csyncsd_valid(1)))
 
     ntests=ntests+1
   end subroutine expect_failed_qso_template_invalidates_sync
 
+  subroutine expect_hashed_qso_template_is_valid()
+    character(len=37) :: msgd
+
+! IC8TEM-Claude (17/12, voce 461): dal 15/12 (efd311439) FT8SD costruisce i modelli anche per un nominativo
+! composto fra < >, senza DX call; con la voce 439 i modelli stanno nella copia del thread (qui il thread 1).
+    call clear_all_state('','')
+    csyncsd_valid(1)=.false.
+    msgd='<PJ4/K1ABC> W9XYZ -01'
+
+    call tonesdvar(msgd,flag_false,1)
+
+    call assert_true('hashed QSO template gives sync',logical(csyncsd_valid(1)))
+    call assert_true('hashed QSO template first row valid', &
+         logical(idtone76_valid(1,1)))
+    call assert_text_equal('hashed QSO template first row', &
+         '<PJ4/K1ABC> W9XYZ +09',msgsd76(1,1))
+
+    ntests=ntests+1
+  end subroutine expect_hashed_qso_template_is_valid
+
   subroutine expect_failed_cq_template_invalidates_sync()
     character(len=37) :: msgd
 
-    csyncsdcq_valid=.true.
+    csyncsdcq_valid(1)=.true.
     msgd='CQ PJ4/K1ABC'
 
-    call tonesdvar(msgd,flag_true)
+    call tonesdvar(msgd,flag_true,1)
 
     call assert_true('failed CQ template invalidates sync', &
-         .not.logical(csyncsdcq_valid))
+         .not.logical(csyncsdcq_valid(1)))
 
     ntests=ntests+1
   end subroutine expect_failed_cq_template_invalidates_sync

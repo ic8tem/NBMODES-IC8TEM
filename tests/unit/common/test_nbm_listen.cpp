@@ -2,6 +2,7 @@
 // azioni di sempre, il pulsante NB2 unico, il conto di «Altro» e la forma a una o due righe
 #include <QActionGroup>
 #include <QCheckBox>
+#include <QFile>
 #include <QPushButton>
 #include <QToolButton>
 #include <QtTest/QtTest>
@@ -35,6 +36,34 @@ private slots:
     QVERIFY (applies (Rc9Jtdx, "FT8") && !applies (Rc9Jtdx, "FT4") && !applies (B8Extra, "MSK144"));
     QCOMPARE (blockNb2 ("MSK144"), Nb2Pings);
     QCOMPARE (blockNb2 ("FT8"), Nb2);
+  }
+
+  // voce 460 (verifica 451 R3-9, IC8TEM: «Filtrare davvero»): nella vista SWL la casella e' nascosta ma CQ/73 filtra
+  void cq_only_filters_also_in_swl_view ()
+  {
+    QVERIFY (cqOnlyFilters (true, true, false, "FT8"));        // vista normale, casella visibile
+    QVERIFY (!cqOnlyFilters (false, true, false, "FT8"));      // spenta
+    QVERIFY (!cqOnlyFilters (true, false, false, "FT8"));      // nascosta dal modo fuori dalla vista SWL: come prima
+    QVERIFY (cqOnlyFilters (true, false, true, "FT8"));        // vista SWL: scheda nascosta, filtra lo stesso
+    QVERIFY (cqOnlyFilters (true, false, true, "JT65"));
+    QVERIFY (!cqOnlyFilters (true, false, true, "Q65"));       // vista SWL ma modo dove non vale
+    QVERIFY (!cqOnlyFilters (true, false, true, "MSK144"));
+    QVERIFY (!cqOnlyFilters (false, false, true, "FT8"));
+  }
+
+  // voce 460 (IC8TEM: «Filtrare davvero»): anche la riga AP confermata e mostrata nella finestra di sinistra passa
+  // da «Solo CQ/73» (mainwindow_apfilter.cpp chiamava displayDecodedText col valore di serie false)
+  void ap_released_line_follows_cq_only ()
+  {
+    QFile f {QStringLiteral (NBM_SOURCE_DIR "/widgets/mainwindow_apfilter.cpp")};
+    QVERIFY (f.open (QIODevice::ReadOnly | QIODevice::Text));
+    QString const src = QString::fromUtf8 (f.readAll ());
+    int const start = src.indexOf (QStringLiteral ("void MainWindow::nbmApShowReleased"));
+    QVERIFY (start >= 0);
+    int const at = src.indexOf (QStringLiteral ("ui->decodedTextBrowser->displayDecodedText"), start);
+    QVERIFY (at > start);
+    int const end = src.indexOf (';', at);
+    QVERIFY (src.mid (at, end - at).contains (QStringLiteral ("nbmCqOnlyFilters ()")));
   }
 
   void buttons_drive_the_existing_holders ()

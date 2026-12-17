@@ -24,6 +24,10 @@ private slots:
   void divisionCountsIgnoreTinyFloatingPointOvershoot ();
   void majorTickPositionsUseFullPrecision ();
   void twoHundredHertzDivisionsUseFourMinorTicks ();
+  void widthForSpanFt8ThreeAndFiveKilohertz ();
+  void axisLabelStaysInsideAndSkipsOverlaps ();
+  void labelsKeptInsideTheWaterfall ();
+  void narrowWaterfallAxisLabelsNeverCutOrOverlap ();
 };
 
 namespace
@@ -260,6 +264,88 @@ void TestWaterfallScale::twoHundredHertzDivisionsUseFourMinorTicks ()
   QCOMPARE(grid.minorDivisionCount, 4);
   QCOMPARE(grid.overlayDivisionCount, 9);
   QCOMPARE(grid.scaleDivisionCount, 8);
+}
+
+// IC8TEM-Claude (17/12, voce 463, IC8TEM: «lo voglio che si restringa anche a 3000 Hz»): pixel che servono per N Hz
+void TestWaterfallScale::widthForSpanFt8ThreeAndFiveKilohertz ()
+{
+  double const ft8 = 1500.0 / 2048.0;   // bin della cascata in FT8 (CPlotter::setNsps)
+  QCOMPARE(WaterfallScale::widthForSpanHz(3000.0, 4, ft8), 1024);
+  QCOMPARE(WaterfallScale::widthForSpanHz(5000.0, 4, ft8), 1707);
+  QCOMPARE(WaterfallScale::widthForSpanHz(4000.0, 4, ft8), 1366);
+  QCOMPARE(WaterfallScale::widthForSpanHz(3000.0, 1, ft8), 4096);   // oltre MAX_SCREENSIZE: con 1 Bin/Pixel non si puo'
+  QCOMPARE(WaterfallScale::widthForSpanHz(3000.0, 0, ft8), 4096);   // Bins/Pixel 0 vale 1, come setBinsPerPixel
+  QCOMPARE(WaterfallScale::widthForSpanHz(0.0, 4, ft8), 0);
+  QCOMPARE(WaterfallScale::widthForSpanHz(3000.0, 4, 0.0), 0);
+  for(int bpp : {2, 3, 4, 5, 7, 10}) {
+    for(double span : {3000.0, 4000.0, 5000.0}) {
+      int const w = WaterfallScale::widthForSpanHz(span, bpp, ft8);
+      auto scale = scaleWith(ft8, w);
+      scale.setBinsPerPixel(bpp);
+      QVERIFY(scale.spanHz() >= span - 0.01);           // con w pixel la scala arriva a span
+      scale.setWidth(w - 1);
+      QVERIFY(scale.spanHz() < span);                   // un pixel in meno non ci arriva
+    }
+  }
+}
+
+void TestWaterfallScale::axisLabelStaysInsideAndSkipsOverlaps ()
+{
+  QCOMPARE(WaterfallScale::axisLabelLeft(500, 40, 1000, -1000), 480);   // in mezzo: centrata sulla tacca
+  QCOMPARE(WaterfallScale::axisLabelLeft(1024, 36, 1024, 900), 988);    // «3000» a 1024 px: spinta dentro
+  QCOMPARE(WaterfallScale::axisLabelLeft(1010, 36, 1024, 900), 988);
+  QCOMPARE(WaterfallScale::axisLabelLeft(1025, 36, 1024, 900), -1);     // tacca fuori dall'asse
+  QCOMPARE(WaterfallScale::axisLabelLeft(-1, 36, 1024, -1000), -1);
+  QCOMPARE(WaterfallScale::axisLabelLeft(10, 36, 1024, -1000), 0);      // al bordo sinistro
+  QCOMPARE(WaterfallScale::axisLabelLeft(1024, 36, 1024, 990), -1);     // spostata toccherebbe la precedente
+  QCOMPARE(WaterfallScale::axisLabelLeft(1024, 36, 1024, 984), 988);    // 4 px di stacco bastano
+  QCOMPARE(WaterfallScale::axisLabelLeft(20, 40, 30, -1000), -1);       // scritta piu' larga dell'asse
+  QCOMPARE(WaterfallScale::axisLabelLeft(20, 0, 30, -1000), -1);
+}
+
+void TestWaterfallScale::labelsKeptInsideTheWaterfall ()
+{
+  QCOMPARE(WaterfallScale::keepInside(100, 60, 1024), 100);
+  QCOMPARE(WaterfallScale::keepInside(1000, 60, 1024), 964);   // TX vicino alla fine della scala
+  QCOMPARE(WaterfallScale::keepInside(-50, 60, 1024), 0);      // RX vicino a 0 Hz
+  QCOMPARE(WaterfallScale::keepInside(10, 60, 40), 0);         // piu' larga della cascata: dal bordo sinistro
+}
+
+// la stessa funzione che usa CPlotter::DrawOverlay, dalla larghezza minima della finestra Spettro (243 px) a 5000 Hz,
+// con Start 0 e 200 e scritte larghe come in Arial 12 a 96 DPI (9 px a cifra) e al 125% (11 px): nessuna scritta esce
+// dall'asse o tocca la vicina, ognuna copre ancora la sua tacca (frequenza calcolata a parte), a 1024 px c'e' «3000»
+void TestWaterfallScale::narrowWaterfallAxisLabelsNeverCutOrOverlap ()
+{
+  double const ft8 = 1500.0 / 2048.0;
+  for(int perDigit : {9, 11}) {
+    for(int start : {0, 200}) {
+      for(int width = 243; width <= 1707; ++width) {
+        auto scale = scaleWith(ft8, width, start);
+        scale.setBinsPerPixel(4);
+        auto const grid = scale.gridLayout();
+        QVector<int> widths;
+        for(auto const& text : grid.labels) widths << perDigit * text.size();
+        auto const lefts = WaterfallScale::axisLabelLefts(grid, widths, width);
+        QCOMPARE(lefts.size(), grid.labels.size());
+        int previousRight = -1000;
+        int drawn = 0;
+        bool has3000 = false;
+        for(int i = 0; i < lefts.size(); ++i) {
+          if(lefts[i] < 0) continue;
+          ++drawn;
+          auto const where = qPrintable(QString {"%1 px, Start %2, %3"}.arg(width).arg(start).arg(grid.labels[i]));
+          QVERIFY2(lefts[i] >= 0 && lefts[i] + widths[i] <= width, where);
+          QVERIFY2(lefts[i] >= previousRight + 4, where);
+          int const tick = int((grid.labels[i].toInt() - start) / scale.hzPerPixel());
+          QVERIFY2(tick >= lefts[i] - 1 && tick <= lefts[i] + widths[i] + 1, where);
+          previousRight = lefts[i] + widths[i];
+          if(grid.labels[i] == QLatin1String("3000")) has3000 = true;
+        }
+        QVERIFY(drawn >= 2);
+        if(start == 0 && width == 1024) QVERIFY(has3000);
+      }
+    }
+  }
 }
 
 QTEST_APPLESS_MAIN (TestWaterfallScale)

@@ -123,6 +123,10 @@ CAboutDlg::CAboutDlg(QWidget *parent) :
     + QCoreApplication::translate ("CAboutDlg", "MSK144 noise tools (MSHV-IC8TEM): linear prediction blanker ported from alt_noise_blanking() of the UHSDR"
          " firmware by Michael Wild, DL2FW (GPLv3); impulse blanker after NB2 of WDSP (Warren Pratt, NR0V, GPLv2 or later).")
     + br
+    + QCoreApplication::translate ("CAboutDlg", "Signal filters (Signal row), code written for NBMODES: NB2 follows the NB2 noise blanker of WDSP"
+         " (Warren Pratt, NR0V, GPLv2 or later), with the \"with and without\" second pass from MSHV-IC8TEM (IC8TEM, on MSHV by LZ2HV)"
+         " and the optional linear prediction repair as in the UHSDR blanker (Michael Wild, DL2FW, GPLv3); ZAP follows the ZAP of the old WSJT"
+         " (Joe Taylor, K1JT, and the WSJT Development Group).") + br
     + QCoreApplication::translate ("CAboutDlg", "Ideas rewritten without copying code: SDR noise blanker in the spirit of Linrad (Leif Asbrink, SM5BSZ); FSK441 weak-ping summing from"
          " FSK441-PLUS (GW4WND, MIT); Club Log sending rules from Club Log Universal Listener (IK2JUB, MIT).") + br
     + QCoreApplication::translate ("CAboutDlg", "Ideas from JTSkimmer (Alex Shovkoplyas, VE3NEA, GPLv3) rewritten in C++ without copying code: pause of the SDR decodes during TX, ppm correction, blanker threshold, colours and alerts of the wide band, DX cluster/UDP outputs, I/Q output for QMAP/MAP65.") + br + br

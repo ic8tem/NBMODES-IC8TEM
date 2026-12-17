@@ -76,9 +76,26 @@ namespace
   }
 }
 
+// IC8TEM-Claude (17/12, voce 457, verifica 451 R2-5): nbmDivOn e nbmDivRemoteSecond girano per ogni riga della radio;
+// il ricevitore lontano (3-4 letture del .ini e per TCI anche un URL) si rilegge al massimo ogni 2 s; SameFreq si legge
+// sempre (una lettura sola), cosi' accendere o spegnere il doppio ascolto vale subito (revisione avversaria)
+void MainWindow::nbmDivRefreshCache () const
+{
+  qint64 const now = QDateTime::currentMSecsSinceEpoch ();
+  if (!nbm::diversity::cacheStale (now, m_nbmDivCacheMs, 2000)) return;
+  m_nbmDivCacheMs = now;
+  m_nbmDivRemoteCached = nbmDivRemoteSecondNow ();
+}
+
 bool MainWindow::nbmDivOn () const
 {
   return m_settings->value ("NBM/Sdr/SameFreq", false).toBool ();
+}
+
+bool MainWindow::nbmDivRemoteSecond () const
+{
+  nbmDivRefreshCache ();
+  return m_nbmDivRemoteCached;
 }
 
 QString MainWindow::nbmDivBand () const
@@ -89,7 +106,7 @@ QString MainWindow::nbmDivBand () const
 
 // IC8TEM (16/12): «kiwisdr, kiwisdr-audio, spyserver, e rtl_tcp/TCI solo se l'host non è locale». L'host e' quello che
 // usa davvero la sorgente (rtl_tcp: indirizzo predefinito se il campo e' vuoto; TCI: anche il controllo della radio)
-bool MainWindow::nbmDivRemoteSecond () const
+bool MainWindow::nbmDivRemoteSecondNow () const
 {
   auto const backend = m_settings->value ("NBM/Sdr/Backend", "file").toString ();
   auto const device = m_settings->value ("NBM/Sdr/Device").toString ();
@@ -183,7 +200,8 @@ void MainWindow::nbmDivSdrPeriod (QString const& utc, QVector<short> const& samp
   qint64 const now = nowMs ();
   qint64 const start = nbm::diversity::lineMs (now, utc);
   qint64 const per = m_nbmDiv.periodMs ();
-  if (qint64 (samples.size ()) * 1000 >= per * 12 * 8 / 10) m_nbmDiv.noteSdrDecoded (start, nbmDivBand ());
+  // voce 457 (verifica 451, punto 7): soglia dell'80 % in NbmDiversity.hpp, prima sbagliata di un fattore 1000
+  if (nbm::diversity::sdrPeriodComplete (samples.size (), per)) m_nbmDiv.noteSdrDecoded (start, nbmDivBand ());
   else LOG_INFO ("Doppio ascolto (voce 450): periodo " << utc << " dell'SDR incompleto (" << samples.size ()
                  << " campioni), le righe della radio non contano come solo R");
   // solo con «Salva tutto» nel menu File, come il WAV della radio (con «Salva solo i decodificati» quello si cancella)

@@ -36,6 +36,86 @@ IC8TEM: «quando hai finito questa unione, devi rileggere tutto quello che ti ho
 - **Documento tecnico sulla decodifica** (14/12): «apri nuova sessione per discussione di un documento tecnico che spieghi come sia effettuata la decodifica nei vari modi (ft8 ft4 q65 msk144 fsk441 etc)»: sessione `doc-decodifica-modi` aperta, nessun commit ancora. Decisione: «JTTY COME FST4 E QRA64 NON MI INTERESSANO DA AGGIUNGERE AL PROGRAMMA, COSì COME JS8CALL».
 - **439**: i rami del cloud toccano solo FT8, nessun file FT4.
 
+## Voce 464 (17/12): display MS più piccolo del 33% — FATTA il 17/12
+
+IC8TEM (foto del display MS): «rimpicciolire questa schermata almeno del 33% mantenendo inalterata la grandezza delle scritte».
+- Finestra a parte da 820x570 (era 1240x880, di fatto 1707x919 per la riga dei comandi), minimo circa 560x450; stessi caratteri; riga in alto a capo, frase dei clic con «…» e fumetto, scala dei secondi diradata, margine sinistro 14 px, pannelli minimi 100 px, altezza minima che segue la larghezza (`widgets/NbmPingDisplay.cpp`, funzioni pure in `widgets/NbmPingSize.hpp`).
+- Prove `test_nbm_ping_size`, `test_nbm_ping_display`; foto prima/dopo in `NBMODES-build\foto-464`.
+- Seguito: la misura della finestra a parte si salva (`NBM/PingDisplayGeometry`, dopo uno spostamento o ridimensionamento dell'operatore, alla chiusura e all'uscita) e «Periodo precedente» e «Finestra principale» tornano a destra.
+
+## Voce 459 (17/12, verifica 451 punto 2): doppio clic su uno spot con Abilita TX acceso — FATTA il 17/12
+IC8TEM: «Cambia e spegni TX».
+- `MainWindow::nbmSpotQsy` (`mainwindow.cpp`) con la regola pura `widgets/NbmSpotQsy.hpp`: TX armata → Abilita TX spento come Halt (anche per la Multi Answer) e QSY; messaggio in aria (stessa regola di `nominal_qsy_locked`: coda del PTT, PTT della radio, TX JTTY) → Abilita TX spento, lo spot aspetta la fine del periodo (timer 250 ms, al massimo 330 s); Tune → niente; uno spot nuovo prende il posto di quello in attesa. QSY rifiutato → niente nominativo, messaggi, nota RX o Abilita TX.
+- Usata dal Telnet (`mainwindow_nbm409.cpp`), dall'ascolto largo e dalla tabella cluster (`mainwindow_nbmlayout.cpp`, con il via della sessione generale; patch in `NBMODES-build/memoria/v459-nbmlayout.patch`). Revisione avversaria: corretti la MA che riaccendeva la TX, il timer che non guardava il PTT della radio, il QSY rifiutato che cambiava lo stesso nominativo e accendeva la TX sulla banda vecchia, lo spot vecchio che vinceva su quello nuovo, il testo Fox/Hound.
+- Da provare a vista (Rig=None, senza TX): doppio clic con Abilita TX acceso → spento e riga nella barra di stato.
+## Voce 474 (17/12, dalla 458): la pulizia P2 dei WAV cancellava anche i file non di WSJT-X — FATTA il 17/12
+- `nbmPruneSavedWav` (`mainwindow_nbmlayout.cpp`, via della sessione generale per l'include e il ciclo) usa `nbm::savedfiles::removableAutomatic`: nomi del programma (regola della 458) più gli spezzoni dei ping MSK144 `yyMMdd_hhmmss_ss.ss.wav`. Elenco con Writable/NoSymLinks, data prima del nome, conteggio dei lasciati nel registro. Prova `automaticPrune` in `test_nbm_saved_files`.
+
+## Voce 458 (17/12, dalla 412): «Remove saved files after 30 days» cancellava ogni file vecchio della cartella Save — FATTA il 17/12
+
+- Prima: `MainWindow::remove_old_files` cancellava all'avvio TUTTI i file più vecchi di 30 giorni nella cartella di salvataggio (documenti, WAV dell'operatore, qualunque cosa).
+- Ora: solo *.wav e *.c2 col nome di WSJT-X che il programma stesso dà (`widgets/NbmSavedFiles.hpp`), riga nel registro verboso con quanti cancellati; prova `test_nbm_saved_files`.
+- **Resta un rischio vero (file in fila, non toccato):** `nbmPruneSavedWav` in `mainwindow_nbmlayout.cpp` (P2, «WAV salvati conservati per N giorni») è **acceso di serie a 7 giorni** (`mainwindow_settings.cpp`, `WavOnByDefault`), gira 60 s dopo l'avvio e poi ogni 6 ore e cancella ancora ogni *.wav/*.c2 scrivibile più vecchio (Salva 1/2 del Display MS, WAV dell'operatore, JTTY, WAV di altri programmi nella stessa cartella). Rimedio: usare `nbm::savedfiles::removable` anche lì (voce a sé, quando il file è libero).
+- Lasciati apposta (nome non WSJT-X): spezzoni dei ping MSK144 `<periodo>_<ss.s>s.wav`, Display MS, JTTY. Se IC8TEM vuole anche gli spezzoni dei ping, si aggiunge il loro formato.
+
+## Voce 457 (17/12, verifica 451 punti 4 e 7): tetto ALC che scende e contatori del doppio ascolto — FATTA il 17/12
+
+- ALC automatico (voce 405): tetto dei 6 dB contato da quanto ha abbassato la guardia, salvato in `NBM/AlcDrop/<chiave>` (banda con la memoria potenza TX per banda, «tutte» senza, «<banda>-Tune» per il Tune con la sua memoria), azzerato solo da un gesto dell'operatore su Vol TX o dalla taratura ALC; avviso del limite una volta per banda. Revisione avversaria: corretti il conto per banda con un solo Vol TX (si sommava 6 dB per banda), il Tune che consumava il margine della TX, la taratura che non lo ridava, la causa «ALC automatico». Prove nuove in `test_nbm_alc_guard` (riavvio, fine Tune, banda, avviso).
+- Doppio ascolto (voce 450): soglia dell'80 % del periodo SDR corretta (`nbm::diversity::sdrPeriodComplete`, prima sbagliata di un fattore 1000); prova in `test_nbm_diversity`.
+- Secondo commit, verifica 451 punti R3-8, R2-5, R1-8 (R4-4 già nel primo): `DisplayText::nbmAppendLineMark` cerca solo dal fondo e si ferma alla prima riga più vecchia di un minuto (`widgets/NbmLineTime.hpp`); `nbmDivRemoteSecond` rilegge il .ini al massimo ogni 2 s (`nbm::diversity::cacheStale`; `nbmDivOn` legge sempre, così accendere il doppio ascolto vale subito); `Audio/NbmSdrInput.cpp` avvisa del secondo canale una volta per frequenza. Prove in `test_nbm_diversity` (`lineTimeStop`, `settingsCache`).
+- Da provare in aria: radio con ALC vero (IC-7300/IC-9700), drive alto, poi riavvio, Tune e cambio banda: Vol TX non deve scendere oltre 6 dB dal valore scelto.
+
+## Voce 467 (17/12): autori dei filtri ZAP e NB2 nei ringraziamenti — FATTA il 17/12 (solo testi)
+
+IC8TEM: «inserisci nei ringraziamenti chi ha prodotto il filtro zap e chi ha prodotto il filtro nb2».
+- Ramo `claude/v467-autori-zap-nb2-6e13d0` da rel1100 (1db5d293f). Nessun codice funzionale: solo testi e commenti.
+- Trovato (prove scritte): **NB2** = idea del noise blanker NB2 di WDSP, Warren Pratt NR0V (GPLv2+), con il «con e senza» di MSHV-IC8TEM (IC8TEM su MSHV di LZ2HV) e la riparazione LPC come in `hvmsknoise.h` (UHSDR, Michael Wild DL2FW); **ZAP** = idea dello ZAP del vecchio WSJT (Joe Taylor K1JT e WSJT Development Group). Il codice è scritto per NBMODES.
+- Aggiunto in `widgets/about.cpp` (e `translations/wsjtx_it.ts`), `README.md` (tabella e Ringraziamenti/Thanks), `manual/manuale-it.md` e `manuale-en.md` (capitoli ZAP/NB2, Provenienza, tabella, Crediti), `docs/PROVENIENZA.md`, `docs/COLLABORATORI.md`; righe di provenienza in `lib/nbm_blank.f90`, `lib/nbm_mscleaner.*`, `lib/ft8_decode.f90`.
+- Da fare dopo l'unione: rigenerare `manual_it.html`, `manual_en.html` e i PDF col flusso del manuale (`manual/build-manual.sh`, CI `nbmodes-manuale.yml`); qui sono stati toccati solo i sorgenti `.md`.
+- Incerto, da chiedere a IC8TEM se vuole una prova in più: l'origine del «con e senza» (nessuna prova scritta che venga da WDSP; il commento dice solo «idea di MSHV-IC8TEM»).
+
+## Voce 460 (17/12): punti bassi della verifica 451 — FATTA in parte il 17/12
+
+Dalla verifica 451 (IC8TEM: «fra 6 ore vorrei una nuova verifica su codice principale e su tutti i commit»; report in `NBMODES-build\memoria\verifica-451-17dic.md`), la sessione generale ha assegnato a questa voce i punti bassi e le piccolezze sicure, fuori dai file su cui lavorano altre sessioni. Ramo `v460-punti-bassi` da rel1100 3c0c49cfd.
+- **Fatti** (un commit per gruppo, con prove; commit 452c6c8c1, b8d2d3f43, 9d19db54c, 68a3189f8, 06c10bb13):
+  - SpyServer e KiwiSDR, contro i server rotti od ostili (R1-1, R1-2, R1-3, R1-4);
+  - TCI: il testo d'errore all'avvio (R1-6);
+  - DX cluster: la riga segreta non mandata e la password salvata solo a un invito vero (R5-11, R5-12);
+  - b8 in aggiunta (spento di serie): la Russia asiatica a est, le righe a7 fuori dalla storia FT8SD, il tempo e il caricamento (R2-2, R2-4, R2-7, R2-8);
+  - `tools/recupera-qso.mjs`: MODE/SUBMODE ADIF e le date rotte (R5-14).
+- **Non toccati, perché cadono su file di altre sessioni** (da fare lì):
+  - aggiornatore, sessione 454 (FATTI il 17/12 nel commit «Voce 454 seguito (verifica 451)» e, per R5-17, nel commit del workflow: dettagli alla voce 454):
+    - ~~R5-7~~ FATTO: un errore passeggero di I/O o di memoria scarta la release per sempre; va scartata in modo permanente solo per un digest sbagliato su un corpo completo;
+    - ~~R5-8~~ FATTO (rinuncia dopo 4 minuti, niente copiato): lo script copia anche col processo vecchio vivo;
+    - ~~R5-16~~ FATTO (riaccendere ripropone la domanda; il timer si ferma con gli aggiornamenti spenti): il timer da 10 s resta acceso con gli aggiornamenti spenti; costo nullo, scelta voluta;
+    - ~~R5-17~~ FATTO: `nbmodes-carica-release.yml` prende solo gli artefatti `nbmodes-ic8tem-*`, quindi il `.nbmpkg2` x64 non arriva; va accettato e la pubblicazione va fermata se manca uno dei due pacchetti. È già nel «Resta» della voce 454.
+  - doppio ascolto e ALC, voce 457 alla sessione 455:
+    - R3-8: segni `DivMarks`, spenti di serie. `displaytext.cpp` cerca fino a 600 blocchi per segno; cercare solo dal fondo e mai nella finestra RX;
+    - R2-5: impostazioni rilette per ogni riga della radio (`nbmDivRemoteSecond`); serve una cache;
+    - R1-8: una riga LOG_WARN a ogni QSY col secondo canale del KiwiSDR (`NbmSdrInput.cpp:346-365`);
+    - R4-4: avviso ALC a ogni TX (`warnedLimit_` azzerato da `endTx`); una volta per banda o base, insieme alla R4-1.
+  - `mainwindow_nbmlayout.cpp`, quando sarà libero:
+    - R3-6: la casella della frequenza CQ torna attiva a ogni cambio di modo anche con «Tx CQ» spento (~12512); serve `setEnabled (!mshv && ui->cbCQTx->isChecked ())`;
+    - R3-7: il timer da 500 ms gira anche a finestra ridotta a icona;
+    - R3-3: `stat->sizeHint ()` è letto prima del controllo; solo pulizia.
+  - ramo 441, all'unione (sessione 419, dettagli già mandati): R6-2 (jolly come regex), R6-3 (paesi ricalcolati a ogni nbmLoadFilter), R6-4, R6-5, R6-8 (manuale).
+- **Decisi da IC8TEM e FATTI il 17/12** (commit ee75d231f, 37abcb31b, uniti in rel1100 22e56a74c):
+  - R3-9, «Filtrare davvero»: nella vista SWL «Solo CQ/73» filtra come nelle altre viste (il Bypass filtrava già);
+  - R3-2, «Sì, spegni il Fox»: uscendo dall'FT8 si spengono Fox, Hound, SuperFox e SuperHound, coda del Fox svuotata, messaggio nella barra;
+  - R5-6, «No, solo a inizio sked»: il rotore resta com'è (voce 403);
+  - trovato nella revisione di R3-9, stessa scelta «Filtrare davvero»: le righe AP confermate dal filtro a priori (`mainwindow_apfilter.cpp`, `nbmApShowReleased`) passavano sempre, anche con «Solo CQ/73» acceso. Ora passano da «Solo CQ/73» come le righe normali. Prova `test_nbm_listen` (ap_released_line_follows_cq_only).
+- **Lasciati di proposito:**
+  - R1-7: avviso rosso falso del KiwiSDR per qualche secondo all'avvio, solo con il centro salvato sopra 32 MHz. La correzione sicura (avvisare solo se resta fuori gamma dopo la prima sintonia) chiede un timer in più: NIT.
+  - R5-13: la tabella dei Dati aerei si rilegge anche a finestra nascosta; pochi ms ogni 30 s.
+  - R2-6: la fase di rc9 in singola precisione non si vede.
+  - R2-9: la rilettura dei .cfg è lo schema di sempre.
+  - Plausibili, da decidere se mai serviranno: R4-3, R5-5, R5-10.
+## Voce 463 (17/12, IC8TEM): cascata stretta fino a 3000 Hz — FATTA il 17/12
+IC8TEM: «apri una sessione per restringere la finestra del display a cascata. al momento non si restringe a meno di 5000 Hz, lo voglio che si restringa anche a 3000 Hz».
+- Causa: nella 1.10.0 (df6a29) testata dello Spettro in una riga e comandi in una griglia fissa: minimo circa 1400-1470 px (4100-4300 Hz a 4 Bins/Pixel). Già sbloccata dalla voce 426 in rel1100 (minimo circa 243 px; 0-3000 Hz = 1024 px in FT8 a 4 Bins/Pixel); arriva a IC8TEM con la prossima versione.
+- Fatto (ramo `v463-cascata-3000` da rel1100 3c0c49cfd): con la cascata stretta l'ultima scritta dell'asse, le etichette RX/TX e la didascalia FTOL restano dentro il bordo; Bins/Pixel di serie uguale nella casella e nella cascata (4). Prova `test_waterfall_scale`; foto in `NBMODES-build\foto-463`.
+- Resta: prova a vista di IC8TEM con la sua configurazione (vista JTDX, 4 Bins/Pixel) quando la versione nuova la contiene.
+
 ## Voce 455 (16/12, IZ1DNQ): trasmette nella sotto-banda CW e non sulla frequenza di ricezione — FATTA il 16/12
 
 IC8TEM: «commit iz1dnq: il programma va in trasmissione su sub-banda cw e non in su vfo giusto della ricezione. a prescindere da possibili errori, inserisci nei ringraziamenti anche fabrizio iz1dnq».

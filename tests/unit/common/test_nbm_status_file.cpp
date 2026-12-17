@@ -132,6 +132,14 @@ void TestNbmStatusFile::hot_fields ()
   QCOMPARE (p.size (), 9);
   QCOMPARE (p.at (5), QStringLiteral ("JN61"));
   QCOMPARE (p.at (6), QStringLiteral ("262"));
+
+  // verifica 451, R5-5: i campi HOT solo nella riga di nbmodes_status.txt; wsjtx_status.txt sempre di sei campi
+  auto const two = lines (144360000u, "MSK144", "IK0ABC", 26, "MSK144", "JN61", hotFields (262, 'A', 'S'));
+  QCOMPARE (two.wsjtx, QStringLiteral ("144.36;MSK144;IK0ABC;26;MSK144;JN61\n"));
+  QCOMPARE (two.nbmodes, QStringLiteral ("144.36;MSK144;IK0ABC;26;MSK144;JN61;262;A;S\n"));
+  auto const off = lines (144174000u, "FT8", "IK0ABC", -15, "FT8", "", QString {});
+  QCOMPARE (off.wsjtx, off.nbmodes);   // HOT spento o altro modo: le due righe sono uguali, come prima
+  QCOMPARE (off.wsjtx, QStringLiteral ("144.174;FT8;IK0ABC;-15;FT8;n/a\n"));
 }
 
 QTEST_GUILESS_MAIN (TestNbmStatusFile)

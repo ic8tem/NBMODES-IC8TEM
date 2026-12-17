@@ -1,6 +1,7 @@
 #include "NbmAddressedToMe.hpp"
 #include "displaytext.h"
 #include "NbmJtdxLine.hpp"
+#include "NbmJtdxHighlight.hpp"
 #include "NbmBandLineFit.hpp"
 #include "NbmEmeDt.hpp"
 #include "NbmLogTally.hpp"
@@ -51,6 +52,7 @@
 #include "models/DecodeHighlightingModel.hpp"
 #include "logbook/logbook.h"
 #include "Logger.hpp"
+#include "widgets/NbmLineTime.hpp"   // IC8TEM-Claude (17/12, voce 457, R3-8): fine della ricerca dei segni
 
 #include "qt_helpers.hpp"
 #include "moc_displaytext.cpp"
@@ -794,7 +796,10 @@ bool DisplayText::nbmUpgradeSourceMark (QString const& hms, QString const& msg)
 // IC8TEM-Claude (16/12, voce 450, IC8TEM: «Strada 1 subito»): segno del doppio ascolto SDR + radio, a scelta
 // (NBM/Sdr/DivMarks). Va in fondo alla riga della radio gia' scritta, dopo lo spazio non separabile: DecodedText
 // scarta tutto quello che lo segue (`string_.left (indexOf (Nbsp))`), quindi doppio clic, risposta e log non cambiano.
-// Una volta sola per riga; si cercano le ultime e le prime 300 righe, come per (WM).
+// Una volta sola per riga.
+// IC8TEM-Claude (17/12, voce 457, verifica 451 R3-8): si cerca solo dal fondo (al massimo 300 righe) e ci si ferma alla
+// prima riga piu' vecchia di un minuto: prima anche le prime 300 righe, cioe' 600 copie di testo per segno e per
+// finestra (nella finestra RX la riga quasi mai c'e'), e una riga vecchia di un altro giorno poteva prendere il segno.
 bool DisplayText::nbmAppendLineMark (QString const& hms, QString const& msg, QString const& mark)
 {
   if (hms.trimmed ().isEmpty () || msg.trimmed ().isEmpty () || mark.isEmpty ()) return false;
@@ -812,10 +817,10 @@ bool DisplayText::nbmAppendLineMark (QString const& hms, QString const& msg, QSt
     };
   int n = 0;
   for (auto b = document ()->lastBlock (); b.isValid () && n < 300; b = b.previous (), ++n)
-    if (tryBlock (b)) return true;
-  n = 0;
-  for (auto b = document ()->firstBlock (); b.isValid () && n < 300; b = b.next (), ++n)
-    if (tryBlock (b)) return true;
+    {
+      if (tryBlock (b)) return true;
+      if (nbm::linetime::olderThan (b.text (), hms, 60)) return false;   // 60 s: righe tardive fuori ordine
+    }
   return false;
 }
 
@@ -996,6 +1001,26 @@ void DisplayText::insertText(QString const& text, QColor bg, QColor fg
              : (luma (back) < 0.5 ? QColor {Qt::white} : QColor {Qt::black});
         }
     }
+  // IC8TEM-Claude (16/12, IC8TEM: «mi serve una evidenziazione in corsivo maiuscolo ed un colore a scelta dell'utente,
+  // così come avviene nel listato di jtdx»): riga che corrisponde alle liste nominativi / locatori / paesi della vista
+  // JTDX. Il colore scelto vale anche sulle righe con lo sfondo colorato (CQ), tranne quando sullo sfondo non si
+  // leggerebbe: li' resta il colore di prima, e la riga e' comunque in corsivo maiuscolo
+  // revisione: la riga rossa «mi chiama» (voce 442) vince e non si tocca; il colore scelto si usa solo se si legge
+  // (differenza di luminosita' 0.4 sugli sfondi colorati, 0.25 sul fondo del pannello, come sopra)
+  bool const nbmHlRow = m_nbmHlColor.isValid () && !m_nbmToMeRow;
+  if (nbmHlRow)
+    {
+      QColor const back = bg.isValid () ? bg : palette ().base ().color ();
+      double const need = bg.isValid () ? 0.4 : 0.25;
+      // revisione 1: sui temi scuri (Notte, Nero) il viola di serie non arrivava alla soglia e si perdeva. Ora il colore
+      // scelto si schiarisce sui fondi scuri (si scurisce sui chiari) finche' si legge: resta della stessa tinta
+      QColor hc = m_nbmHlColor;
+      for (int i = 0; i < 8 && qAbs (luma (hc) - luma (back)) < need; ++i)
+        hc = luma (back) < 0.5 ? hc.lighter (125) : hc.darker (125);
+      if (qAbs (luma (hc) - luma (back)) >= need) fg = hc;
+      format.setFontItalic (true);
+      format.setFontCapitalization (QFont::AllUppercase);
+    }
   if (fg.isValid ())
     {
       format.setForeground (fg);
@@ -1015,6 +1040,7 @@ void DisplayText::insertText(QString const& text, QColor bg, QColor fg
     }
   format.setFontWeight (m_nbmBold ? QFont::Bold : char_font_.weight ());
   m_nbmStrike = m_nbmUnderline = m_nbmBold = m_nbmPskUnderline = false;
+  m_nbmHlColor = QColor {};
   int const blockMark = m_nbmBlockMark;
   m_nbmBlockMark = 0;
   auto const markColor = m_nbmMarkColor;
@@ -1106,7 +1132,8 @@ void DisplayText::insertText(QString const& text, QColor bg, QColor fg
           bc.setBlockFormat (bf);
         }
       // IC8TEM-Claude (7/12, JTDX «Show DX»): paese/prefisso nel colore «mio nominativo nel messaggio»
-      if (m_nbmMarkerAt >= 0 && m_nbmShowDxEnd > m_nbmMarkerAt + 1 && m_nbmShowDxEnd <= block.length () - 1)
+      // voce 441, revisione: non sulla riga evidenziata, che resta tutta in un colore
+      if (!nbmHlRow && m_nbmMarkerAt >= 0 && m_nbmShowDxEnd > m_nbmMarkerAt + 1 && m_nbmShowDxEnd <= block.length () - 1)
         {
           QTextCursor dc {block};
           dc.setPosition (block.position () + m_nbmMarkerAt + 1);
@@ -1365,6 +1392,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
                                      DecodeClassification const * classification,
                                      QString const * emeFlagsLine)
 {
+  bool nbmGreyRow = false;   // voce 441: riga grigia (dubbia N2/N5/MS, CQ non per me): l'evidenza non la ricolora
   nbm::colourBand () = logBook.alert_band (currentBand);   // C5; IC8TEM-Claude (5/12, V9): banda di salita col crossband
   auto const ownClassification = classification ? DecodeClassification {}
     : classifyDecode (decodedText, mode, currentBand, logBook, &m_config->lotw_users ());
@@ -1733,6 +1761,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
           fg = QColor {0x9a, 0x9a, 0x9a};
           bg = QColor {};
           m_nbmBold = false;
+          nbmGreyRow = true;
         }
     }
     // LoTW: niente colore, solo il pallino in fondo a destra (aggiunto a fine riga)
@@ -1749,6 +1778,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
           {
             fg = QColor {0x90, 0x90, 0x90};
             m_nbmBold = false;
+            nbmGreyRow = true;
             message = message.trimmed () + QStringLiteral ("  ⊘ CQ ") + w;
           }
         else if (nbm::isActivityCq (w))
@@ -1853,6 +1883,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
               fg = QColor {0x9a, 0x9a, 0x9a};
               bg = QColor {};
               m_nbmBold = false;
+              nbmGreyRow = true;
               message = message.trimmed () + (message.contains (QChar::Nbsp) ? QStringLiteral ("  ⚠") : QString {QChar::Nbsp} + QStringLiteral (" ⚠"));
               nbmMark |= 64;   // fumetto N2 sopra il ⚠ (viewportEvent)
             }
@@ -1873,6 +1904,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
         fg = QColor {0x9a, 0x9a, 0x9a};
         bg = QColor {};
         m_nbmBold = false;
+        nbmGreyRow = true;
         message = message.trimmed () + (message.contains (QChar::Nbsp) ? QStringLiteral ("  ⚠") : QString {QChar::Nbsp} + QStringLiteral (" ⚠"));
         nbmMark |= 128;   // fumetto N5 sopra il ⚠ (viewportEvent)
       }
@@ -1958,6 +1990,36 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
       m_nbmStrike = m_nbmUnderline = false;
     }
   m_nbmToMeRow = nbmMyCallLine;
+  // IC8TEM-Claude (16/12, voce 441): liste della vista JTDX (vedi NbmJtdxHighlight.hpp). Il mittente o il destinatario,
+  // il locatore scritto nel messaggio, il paese del mittente (DXCC o, se diverso, WAE); mai le righe trasmesse.
+  // Revisione: il locatore e' quello del messaggio (facts.grid puo' venire dai locatori gia' noti, e la riga senza
+  // locatore si sarebbe colorata lo stesso); il destinatario solo se e' un nominativo (non CQ, QRZ, DE); sulle righe
+  // grigie solo corsivo maiuscolo, il grigio resta (nbmHl = fg). Le righe indirizzate a me (voce 442) le salta insertText
+  // Revisione 2: nelle righe composte Fox/Hound («A RR73; B <FOX> -10») ogni riga ha il suo destinatario (A, B): la
+  // decisione e' riga per riga (nbmHlFor), il mittente, il locatore e il paese valgono per tutte e due
+  bool nbmHlCommon = false;
+  bool const nbmHlOn = !nbmTxLine && nbm::jtdxHighlight ().any ();
+  if (nbmHlOn)
+    {
+      auto const& hl = nbm::jtdxHighlight ();
+      auto const country = [&hl] (AD1CCty::EntityIdentity const& id) {
+          return (!id.name.isEmpty () || !id.primary_prefix.isEmpty ()) && hl.matchesCountry (id.name, id.primary_prefix, id.abbreviated_name);
+        };
+      QString hlSender, hlGrid;
+      decodedText.deCallAndGrid (hlSender, hlGrid);
+      if (!hlGrid.contains (Radio::decoded_grid_pattern ())) hlGrid.clear ();
+      nbmHlCommon = hl.matchesCall (facts.sender) || (!facts.sender.isEmpty () && hl.matchesGrid (hlGrid))
+          || (facts.entity && (country (facts.entity->dxcc) || country (facts.entity->wae)));
+    }
+  auto const nbmHlFor = [&] (QString const& to) {
+      if (!nbmHlOn) return QColor {};
+      auto const& hl = nbm::jtdxHighlight ();
+      auto bare = to;
+      bare.remove (QLatin1Char {'<'}).remove (QLatin1Char {'>'});
+      if (!nbmHlCommon && !(Radio::is_callsign (bare) && hl.matchesCall (bare))) return QColor {};
+      return nbmGreyRow && fg.isValid () ? fg : (hl.color.isValid () ? hl.color : nbm::JtdxHighlight::defaultColor ());
+    };
+  QColor const nbmHl = nbmHlFor (decodedText.call ());
   m_nbmBlockMark |= nbmMark;
   m_nbmMarkColor = nbmMarkColor;
   // messaggio composto della DXpedition (Fox/Hound): «A RR73; B <FOX> -10» su due righe come JTDX,
@@ -1982,6 +2044,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
         if (!toMe (m.captured (2))) m_nbmBlockMark &= ~(8 | 16);
         m_nbmBlockMark |= 4;
         m_nbmToMeRow = nbmMyCallLine && toMe (m.captured (2));
+        m_nbmHlColor = nbmHlFor (m.captured (2));
         insertText (prefix + m.captured (2) + ' ' + fox + " RR73", bg, fg, decodedText.call (), dxCall);
         m_nbmPskUnderline = keepPsk;
         m_nbmStrike = keepStrike;
@@ -1993,6 +2056,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
         if (m.captured (5).size ()) second += ' ' + m.captured (5);
         second += m.captured (6);
         m_nbmToMeRow = nbmMyCallLine && toMe (m.captured (3));
+        m_nbmHlColor = nbmHlFor (m.captured (3));
         insertText (second, bg, fg, decodedText.call (), dxCall);
         // voce 8: nella striscia «chi mi chiama» solo il rigo col mio nominativo
         if (nbmMyCallLine)
@@ -2036,6 +2100,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
       // Show DX: fino alla fine del paese (prima della sigla a priori, se c'e')
       if (nbm::workedStyle ().showDx && st.countryEnd > st.marker + 1) m_nbmShowDxEnd = st.countryEnd;
     }
+  m_nbmHlColor = nbmHl;
   insertText (nbmJtdxStyle ? message : message.trimmed (), bg, fg, decodedText.call (), dxCall);
   if (!decodesFromTop ()) nbmRemember ();
   // IC8TEM-Claude (9/12, voce 8): chi mi chiama resta in vista (striscia in cima) anche se la riga scorre via

@@ -15,7 +15,8 @@ module ft8_engine_kernel
   use ft8var_rc9, only: rc9_prepare   ! IC8TEM-Claude (15/12): porting rc9 in ft8var
   use decoder_callbacks, only: decoder_callback_context,counting_ft8_decoder, &
        counting_ft8_decodervar,ft8_decoded,ft8_decodedvar, &
-       nbm_period_utc,nbm_period_n,nbm_period_msgs,nbm_period_freqs,nbm_period_dts
+       nbm_period_utc,nbm_period_n,nbm_period_msgs,nbm_period_freqs,nbm_period_dts, &
+       nbm_period_ap
   use decode_completion_module, only: decode_completion_result,reset_decode_completion, &
        set_decode_completion,write_decode_progress
   use sfrx_engine, only: sfrx_decode
@@ -898,12 +899,17 @@ contains
        enddo
     endif
     ! IC8TEM-Claude (16/12): le righe nuove di b8 entrano anche nella storia del multithread (even/odd di
-    ! ft8_mod1), che al periodo dopo dello stesso turno le cerca con FT8SD come fa con le sue. Stessi filtri
+    ! ft8_mod1), che al periodo dopo dello stesso turno le cerca con FT8SD come fa con le sue. Filtri come quelli
     ! del multithread (ft8_decodevar): niente hash, niente '/', non le righe che cominciano col proprio call.
+    ! IC8TEM-Claude (17/12, voce 460, verifica 451 R2-4): il multithread controlla anche i3 (i3=0/3 e testo libero
+    ! restano fuori da soli: genft8sdvar li rifiuta) ma non ha righe a7. Le a7 di b8 (iaptype 7, ft8_decode) sono le
+    ! piu' a rischio di falsi (es. «IW1FWJ F1PBZ R+47»): non entrano nella storia, altrimenti FT8SD le cercherebbe
+    ! al periodo dopo.
     nsecp=mod(params%nutc,100)
     if(lran .and. nbm_period_utc.eq.params%nutc .and. mod(nsecp,15).eq.0) then
        do i=nbefore+1,nbm_period_n
           m37=nbm_period_msgs(i)
+          if(nbm_period_ap(i).eq.7) cycle         ! voce 460: righe a7 di b8
           if(index(m37,'<').gt.0) cycle
           if(index(m37,'/').gt.0 .and. m37(1:3).ne.'CQ ') cycle
           ispc=index(m37,' ')

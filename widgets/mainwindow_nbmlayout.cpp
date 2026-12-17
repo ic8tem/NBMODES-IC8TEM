@@ -21,6 +21,8 @@
 #include "nbm_variant.h"   // IC8TEM-Claude 4/12: NBM_COLLAUDO (niente aggiornamenti, finestra Collaudo)
 #include "NbmBypass.hpp"          // IC8TEM-Claude 16/12, voce 399: Bypass in tutte le viste, mai insieme ai Filtri
 #include "NbmKeywordFilters.hpp"   // IC8TEM-Claude 8/12, voce 65: filtri a parole chiave nella finestra Filtri
+#include "NbmJtdxHighlight.hpp"    // 16/12: righe nominativi / locatori / paesi della vista JTDX, da evidenziare
+#include "NbmHighlightDialog.hpp"   // voce 441: finestra «Evidenzia» da ogni vista
 
 #include <QAction>
 #include <QCheckBox>
@@ -137,6 +139,7 @@
 #include <QTime>
 #include <QTimeEdit>
 #include <QIcon>
+#include <QPixmap>
 #include <QStandardPaths>
 #include <QStatusBar>
 #include <QTimer>
@@ -254,6 +257,8 @@
 #include "widgets/NbmFt8Activity.hpp"       // IC8TEM-Claude (10/12, voce 112)
 #include "widgets/NbmFalseDecode.hpp"       // IC8TEM-Claude (11/12, voce 11)
 #include "widgets/NbmVolumeWatch.hpp"       // IC8TEM-Claude (16/12, voce 446): volumi, rotella solo dopo un clic, registro
+#include "widgets/NbmStatoSpie.hpp"         // IC8TEM-Claude (16/12, voce 452): spia AUDIO e conteggio dei periodi vuoti
+#include "widgets/NbmSavedFiles.hpp"        // IC8TEM-Claude (17/12, voce 474): pulizia P2 solo sui file del programma
 
 extern bool filtered;   // IC8TEM-Claude (11/12, voce 210): stato per riga del display (mainwindow.cpp)
 extern bool ignored;
@@ -552,6 +557,8 @@ struct MainWindow::NbmMockup
   bool asideDetached {false};               // la colonna sta nella finestra separata
   bool asideNarrow {false};                 // vista con la colonna destra stretta (compatta, MSHV, JTDX)
   bool asideFolded {false};                 // voce 407: vista normale su finestra piccola, colonna piegata nel pulsante «Stato»
+  QMargins centralMargins;                  // voce 407: margini della finestra prima di stringerli sotto 1100 px
+  bool centralMarginsKept {false};
   int asideScrollMaxW {0};                  // larghezza massima della colonna nel divisore (per rimetterla)
   QPointer<QWidget> body;                   // corpo della finestra (margini compatti)
   QPointer<QListWidget> pileupList;
@@ -3314,6 +3321,9 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     mk.rxGain->setPageStep (3);
     mk.rxGain->setMinimumWidth (90);   // opzione 3 (3/12): larghezza minima usabile, lo slider non scende sotto
     mk.rxGain->setValue (m_settings->value ("NBM/RxGainDb", 0).toInt ());
+    // IC8TEM-Claude (16/12, voce 452, IK3BNO a -41 dB con l'ingresso saturo): il cursore non aveva fumetto
+    mk.rxGain->setToolTip (tr ("Receive volume: raises or lowers the audio after the sound card. If the sound card input is "
+                               "saturated, lower the radio or Windows recording level: Vol RX cannot undo it"));
     mk.rxGainValue = new NbmSliderValue {mk.rxGain, 1., 0, tr (" dB"), qso};
     mk.rxGainValue->setToolTip (tr ("Receive volume in dB: type a value or use the slider"));
     labelOver (rxGrp, rxLabel, mk.rxGainValue);
@@ -3747,6 +3757,11 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       act->setObjectName (QStringLiteral ("nbmActFilters"));   // IC8TEM-Claude (5/12, menu ad albero)
       connect (act, &QAction::triggered, this, [this] {nbmFilterDialog (); nbmListenRefresh ();});
       ui->menuTools->addAction (act);
+      // voce 441 (IC8TEM: «In tutte le viste»): le liste da evidenziare, le stesse delle righe della vista JTDX
+      auto * hlAct = new QAction {tr ("Highlight callsigns, grids, countries…"), this};
+      hlAct->setObjectName (QStringLiteral ("nbmActHighlight"));
+      connect (hlAct, &QAction::triggered, this, [this] {nbm::HighlightDialog d {m_settings, [this] {nbmLoadFilter ();}, this}; d.exec ();});
+      ui->menuTools->addAction (hlAct);
       if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_FILTER_DEMO"))
         QTimer::singleShot (5000, this, [this] {nbmFilterDialog ();});
       if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_SETTINGS_DEMO"))
@@ -6951,6 +6966,10 @@ void MainWindow::nbmEnsurePingDisplay ()
         });
       auto const g = m_settings->value ("NBM/PingDisplayGeometry").toByteArray ();
       if (!g.isEmpty ()) m_nbmPing->restoreGeometry (g);
+      // IC8TEM-Claude (17/12, voce 464, richiesta della sessione generale: «se l'operatore la stringe o la allarga, riparte
+      // dalla sua misura»): la chiave era letta qui sopra ma non la scriveva nessuno; ora la scrive la finestra stessa dopo
+      // uno spostamento o ridimensionamento dell'operatore, alla chiusura e all'uscita (writeSettings)
+      m_nbmPing->persistGeometry = [this] (QByteArray const& geometry) {m_settings->setValue ("NBM/PingDisplayGeometry", geometry);};
       // IC8TEM-Claude (8/12, voce 67): Salva 1/2 nella cartella Save, nome come MSHV (nominativo e modo) piu' data e ora
       m_nbmPing->savePath = [this] (nbm::PingPeriod const& p) {
           QString call = m_hisCall.trimmed ().isEmpty () ? QStringLiteral ("NOCALL") : m_hisCall.trimmed ();
@@ -8156,8 +8175,15 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
         g->addWidget (sp2, 4, 2);
       }
 
-      // le righe dei filtri di JTDX, sopra Frequenza RX: nominativi (parole chiave «nascondi»), locatori e paesi
-      // (finestra Filtri, «nascondi»). Il (pre/suf)fisso di JTDX non c'e': in NBMODES non esiste un filtro cosi'
+      // le righe di JTDX sopra Frequenza RX: nominativi, locatori e paesi da evidenziare. Il (pre/suf)fisso di JTDX non
+      // c'e' come riga a parte: nei nominativi si scrive con l'asterisco (3Y*, */P).
+      // IC8TEM-Claude (16/12, IC8TEM: «le caselle di call locatore dxcc che sono un sistema di evidenziazione proveniente
+      // dal codice di jtdx, oggi non trovano riscontro in nbmodes, non funzionano. mi serve una evidenziazione in corsivo
+      // maiuscolo ed un colore a scelta dell'utente, così come avviene nel listato di jtdx»; scelte: «Evidenziare»,
+      // «Tutta la riga», «Uno solo»): prima le tre righe erano le liste «nascondi» della finestra Filtri (parole chiave,
+      // locatori, DXCC), che restano li' come prima. Ora ogni riga e' una lista sua (NBM/Jtdx/Hl*), con la spunta
+      // che la accende; le decodifiche che corrispondono si scrivono in corsivo maiuscolo nel colore scelto col pulsante
+      // «Colore» accanto a «Nascondi» (vedi NbmJtdxHighlight.hpp e DisplayText::insertText)
       auto * filt = own (new QWidget {mk.rightCol});
       filt->setObjectName ("nbmJtdxFilters");
       {
@@ -8173,7 +8199,11 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
             auto * lab = new QLabel {label, filt};
             lab->setProperty ("nbmFiltRC", r * 10);
             fg->addWidget (lab, r, 0);
-            auto * e = new QLineEdit {get (), filt};
+            auto * e = new QLineEdit {filt};
+            // IC8TEM: «non deve essere limitata a 32000 caratteri (come jtdx), ma avere lunghezza illimitata»: il
+            // massimo di QLineEdit e' 32767 caratteri, il resto si perdeva. Il limite va tolto prima di setText
+            e->setMaxLength (std::numeric_limits<int>::max ());
+            e->setText (get ());
             e->setProperty ("nbmFiltRC", r * 10 + 1);
             e->setToolTip (tip);
             fg->addWidget (e, r, 1);
@@ -8195,32 +8225,32 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
                 mirror (on, getOn, setOn);
               }
           };
-        auto kwSet = [this] (std::function<void (nbm::KeywordFilters&)> change) {
-            auto kw = m_config.keyword_filters ();
-            change (kw);
-            m_config.set_keyword_filters (kw);
-            nbmLoadFilter ();
-          };
-        row (0, tr ("callsigns:"), tr ("Hide the messages with these callsigns or words (Filters › Keywords › hide)"),
-             [this] {return nbm::KeywordFilters::joinBoxes (m_config.keyword_filters ().black);},
-             [this, kwSet] (QString const& t) {
-               kwSet ([&t] (nbm::KeywordFilters& kw) {kw.black = nbm::KeywordFilters::splitToBoxes (t);});
-               LOG_INFO ("Vista JTDX: filtro nominativi [" << t << "]");
-             },
-             [this] {return m_config.keyword_filters ().blacklisted;},
-             [kwSet] (bool v) {kwSet ([v] (nbm::KeywordFilters& kw) {kw.blacklisted = v;});});
-        auto settingRow = [&] (int r, QString const& label, QString const& tip, QString const& key) {
+        auto hlRow = [&] (int r, QString const& label, QString const& tip, QString const& key, QString const& onKey) {
             row (r, label, tip, [this, key] {return m_settings->value (key).toString ();},
                  [this, key] (QString const& t) {
                    m_settings->setValue (key, t);
                    nbmLoadFilter ();
-                   LOG_INFO ("Vista JTDX: filtro " << key << " [" << t << "]");
-                 }, {}, {});
+                   // liste anche lunghissime: nel registro solo quante voci e l'inizio
+                   LOG_INFO ("Vista JTDX: evidenzia " << key << " " << t.size () << " caratteri ["
+                             << t.left (80) << (t.size () > 80 ? "..." : "") << "]");
+                 },
+                 [this, onKey] {return m_settings->value (onKey, true).toBool ();},
+                 [this, onKey] (bool v) {
+                   m_settings->setValue (onKey, v);
+                   nbmLoadFilter ();
+                   LOG_INFO ("Vista JTDX: evidenzia " << onKey << (v ? " accesa" : " spenta"));
+                 });
           };
-        settingRow (1, tr ("grids:"), tr ("Hide these grids, e.g. JN*, KN05 (Filters › Grids › hide; with Filters on)"),
-                    QStringLiteral ("NBM/Filter/GridNo"));
-        settingRow (2, tr ("countries:"), tr ("Hide these countries, e.g. Italy, OH, SP (Filters › DXCC › hide; with Filters on)"),
-                    QStringLiteral ("NBM/Filter/DxccNo"));
+        hlRow (0, tr ("callsigns:"), tr ("Highlight the decodes with these callsigns (italic capitals, in the colour chosen "
+                                         "with Colour). Separate with commas or spaces; * = any characters, e.g. 3Y*, */P"),
+               QStringLiteral ("NBM/Jtdx/HlCalls"), QStringLiteral ("NBM/Jtdx/HlCallsOn"));
+        hlRow (1, tr ("grids:"), tr ("Highlight the decodes with these grids in the message (italic capitals, in the colour "
+                                     "chosen with Colour), e.g. JN*, KN05"),
+               QStringLiteral ("NBM/Jtdx/HlGrids"), QStringLiteral ("NBM/Jtdx/HlGridsOn"));
+        hlRow (2, tr ("countries:"), tr ("Highlight the decodes from these countries (italic capitals, in the colour chosen "
+                                         "with Colour). Names as in the DXCC list or prefixes, separated by commas, e.g. "
+                                         "Italy, OH, HB9"),
+               QStringLiteral ("NBM/Jtdx/HlCountries"), QStringLiteral ("NBM/Jtdx/HlCountriesOn"));
       }
       // voce 291: casella accanto a Ricercati; la scelta resta fra un avvio e l'altro (NBM/Jtdx/HideFilterRows)
       {
@@ -8228,7 +8258,7 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
         own (hide);
         hide->setObjectName ("nbmJtdxHideFilters");
         hide->setToolTip (tr ("Hide the callsigns, grids and countries rows above RX Frequency to give more room to the "
-                              "decodes. The filters keep working; untick to edit them again"));
+                              "decodes. The highlighting keeps working; untick to edit them again"));
         hide->setChecked (m_settings->value ("NBM/Jtdx/HideFilterRows", false).toBool ());
         connect (hide, &QCheckBox::toggled, this, [this, f = QPointer<QWidget> {filt}] (bool on) {
             m_settings->setValue ("NBM/Jtdx/HideFilterRows", on);
@@ -8236,6 +8266,32 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
             LOG_INFO ("Vista JTDX: righe dei filtri " << (on ? "nascoste" : "mostrate") << " dall'operatore");
           });
         wantedRow->addWidget (hide);
+        // 16/12: il colore delle righe evidenziate (uno solo per le tre liste), con il campione nel pulsante
+        auto * colour = new QPushButton {tr ("Colour"), wantedCell};
+        own (colour);
+        colour->setObjectName ("nbmJtdxHlColour");
+        colour->setToolTip (tr ("Colour of the decodes highlighted by the callsigns, grids and countries rows"));
+        auto const showColour = [this, b = QPointer<QPushButton> {colour}] {
+            if (!b) return;
+            QPixmap px {12, 12};
+            px.fill (nbm::jtdxHighlight ().color);
+            b->setIcon (QIcon {px});
+          };
+        showColour ();
+        // revisione: il colore cambiato da Strumenti › Evidenzia si vede anche qui (riallineamento ogni 500 ms)
+        mk.jtdxSyncs << [showColour, last = nbm::jtdxHighlight ().color] () mutable {
+            auto const c = nbm::jtdxHighlight ().color;
+            if (c != last) {last = c; showColour ();}
+          };
+        connect (colour, &QPushButton::clicked, this, [this, showColour] {
+            auto const c = QColorDialog::getColor (nbm::jtdxHighlight ().color, this, tr ("Colour of the highlighted decodes"));
+            if (!c.isValid ()) return;
+            m_settings->setValue ("NBM/Jtdx/HlColor", c.name ());
+            nbmLoadFilter ();
+            showColour ();
+            LOG_INFO ("Vista JTDX: colore delle righe evidenziate " << c.name ());
+          });
+        wantedRow->addWidget (colour);
         wantedRow->addStretch (1);
       }
       for (QWidget * w : std::initializer_list<QWidget *> {ui->readFreq, ui->bandComboBox, ui->TxFreqSpinBox, ui->rptSpinBox,
@@ -8736,10 +8792,7 @@ void MainWindow::nbmProfPlaceCombos ()
       l->insertWidget (l->indexOf (m_nbmMock->compactGrid) + 1, m_nbmProfCombo);
       if (m_nbmMock->compactBarFit) m_nbmMock->compactBarFit->setExtra (m_nbmProfCombo);   // primo pezzo che cede
     }
-  if (auto * bars = qobject_cast<nbm::TopBars *> (m_nbmBars.data ()))
-    if (m_nbmProfBtn)
-      if (auto * l = qobject_cast<QBoxLayout *> (bars->headerRight ()->layout ()))
-        l->insertWidget (0, m_nbmProfBtn);
+  // voce 440: il pulsante dei profili sta nella barra di stato (nbmProfSetup), non piu' nella barra dei menu
 }
 
 void MainWindow::nbmApplyCompact (bool on)
@@ -9026,7 +9079,10 @@ void MainWindow::nbmMshvSyncContent ()
       m_nbmPing->hide ();
       m_nbmPing->setEmbedded (false);
       m_nbmPing->setParent (this, Qt::Window);
-      m_nbmPing->resize (1240, 880);
+      // IC8TEM-Claude (17/12, voce 464, IC8TEM: «rimpicciolire questa schermata almeno del 33% mantenendo inalterata la
+      // grandezza delle scritte»): misura di partenza della finestra a parte 820x570 (era 1240x880); chi ha una misura salvata
+      // la rimette la riga sotto
+      m_nbmPing->resize (nbm::PingDisplay::defaultWindowSize ());
       auto const g = m_settings->value ("NBM/PingDisplayGeometry").toByteArray ();
       if (!g.isEmpty ()) m_nbmPing->restoreGeometry (g);
     }
@@ -10656,6 +10712,26 @@ bool MainWindow::nbmApplyNormalFold ()
     LOG_INFO ("Vista normale: finestra " << width () << "x" << height () << ", colonna Stato "
               << (fold ? "piegata nel pulsante «Stato»" : "al suo posto"));
   mk.asideFolded = fold;
+  // IC8TEM-Claude (17/12, voce 407, IC8TEM: «Allarga le decodifiche»): sotto 1100 px di larghezza i margini ai lati della
+  // finestra si stringono (come gia' nella MSHV): a 1024 px la riga di Attivita' di banda arriva al locatore invece di
+  // finire con la barra orizzontale. La MSHV ha i suoi margini (nbmMshvTighten): li' non si tocca niente
+  if (!mk.mshvView && (mk.centralMarginsKept || ui->verticalLayout_6->contentsMargins ().left () > 0))   // margini a zero = MSHV (nbmMshvTighten): mai da ricordare
+    {
+      auto * cl = ui->verticalLayout_6;
+      if (!mk.centralMarginsKept) {mk.centralMargins = cl->contentsMargins (); mk.centralMarginsKept = true;}
+      QMargins want = mk.centralMargins;
+      if (nbm::normalfold::tightSides (width (), height (), st.normalView))
+        {
+          want.setLeft (std::min (want.left (), 2));
+          want.setRight (std::min (want.right (), 2));
+        }
+      if (cl->contentsMargins () != want)
+        {
+          LOG_INFO ("Vista normale: margini ai lati della finestra " << cl->contentsMargins ().left () << " -> " << want.left () << " px (finestra " << width () << "x" << height () << ")");
+          cl->setContentsMargins (want);
+          changed = true;
+        }
+    }
   if (auto * bars = qobject_cast<nbm::TopBars *> (m_nbmBars.data ()))
     {
       if (auto * b = bars->asideButton ())
@@ -10745,7 +10821,10 @@ void MainWindow::nbmFitMainArrangement ()
   // IC8TEM-Claude (5/12, colonna destra): la colonna sinistra ora sta nel divisore del corpo (mk.body)
   if (auto * bl = mk.body ? qobject_cast<QBoxLayout *> (mk.body->layout ()) : nullptr)
     {
-      QMargins const bm = compactBars ? QMargins {4, 6, 4, 6} : QMargins {6, 12, 6, 12};   // voce 20 (8/12)
+      QMargins bm = compactBars ? QMargins {4, 6, 4, 6} : QMargins {6, 12, 6, 12};   // voce 20 (8/12)
+      // voce 407 («Allarga le decodifiche»): sotto 1100 px anche il corpo tiene solo 2 px ai lati (vedi nbmApplyNormalFold)
+      if (nbm::normalfold::tightSides (width (), height (), !mk.compactView && !mk.mshvView && !mk.jtdxView && !mk.wspr && !mk.g19))
+        bm.setLeft (2), bm.setRight (2);
       if (bl->contentsMargins () != bm) bl->setContentsMargins (bm);
     }
   for (auto * l : {mk.leftLayout, mk.rightLayout})
@@ -12540,19 +12619,24 @@ void MainWindow::nbmLevel (float db, float peakDb)
       auto& mk = *m_nbmMock;
       mk.audioAvg = mk.audioAvg < 0 ? db : 0.9f * mk.audioAvg + 0.1f * db;
       float const a = mk.audioAvg;
-      int const st = (a < 10.f) ? 0 : (a < 20.f) ? 1 : (peakDb >= 85.f || a > 65.f) ? 4 : (a > 45.f) ? 3 : 2;
+      // IC8TEM-Claude (16/12, voce 452, IK3BNO): isteresi di 2 dB sulle fasce (a 45 dB cambiava ogni pochi secondi) e
+      // fascia «ingresso saturo» quando la scheda taglia prima del Vol RX (nbm::spie, provata da test_nbm_stato_spie)
+      int const st = nbm::spie::audioBand (a, peakDb, mk.audioState,
+                                           nbm::spie::clippedRecently (m_nbmRxClipLastMs, QDateTime::currentMSecsSinceEpoch (),
+                                                                       m_TRperiod > 0 ? m_TRperiod : 15.));
       // IC8TEM-Claude (12/12, voce 390, revisione): dopo lo stop del Monitor («—») o il riavvio della scheda audio
       // («riavvio della scheda…») il testo non ha più il numero: prima la spia restava così finché non cambiava la
       // fascia. Ora si riscrive tutta anche quando manca il numero (nel registro solo i cambi di fascia, come prima)
       bool const stateChange = st != mk.audioState;
       if (stateChange || !mk.statusAudio->text ().contains (QLatin1String (" dB</b>")))
         {
-          static char const * const col[] = {"#d93025", "#d98a00", "#139650", "#d98a00", "#d93025"};
+          static char const * const col[] = {"#d93025", "#d98a00", "#139650", "#d98a00", "#d93025", "#d93025"};
           QString const advice[] = {tr ("too low: raise the receiver or sound card level"),
                                     tr ("low: a little more level would help"),
                                     tr ("OK"),
                                     tr ("high: lower it a little"),
-                                    tr ("too high: overload, lower the level")};
+                                    tr ("too high: overload, lower the level"),
+                                    tr ("sound card input saturated: lower the radio or Windows recording level, not Vol RX")};
           mk.statusAudio->setText (QString {"<b style='color:%1'>● %2 dB</b> · %3"}.arg (col[st]).arg (int (a + 0.5)).arg (advice[st].toHtmlEscaped ()));
           if (stateChange && mk.audioState >= 0)
             LOG_INFO ("AUDIO livello " << int (a + 0.5) << " dB (picco " << int (peakDb + 0.5) << "): " << advice[st].toStdString ());
@@ -14089,7 +14173,7 @@ void MainWindow::nbmLoadFilter ()
   f.dxccNo = nbm::DecodeFilter::parseList (m_settings->value ("NBM/Filter/DxccNo").toString ());
   // IC8TEM-Claude (10/12, voce 145, IC8TEM: «ad esempio DL, OK, HB9»): i prefissi scritti valgono per il loro paese
   // (HB9 -> Svizzera anche se cty.dat la chiama «HB»); i nomi trovati si confrontano col paese della riga
-  auto const namesOf = [this] (QStringList const& entries) {
+  auto const namesOf = [this] (QStringList const& entries, char const * who = "Filtri") {   // voce 441: «Evidenzia»
     QStringList names;
     auto const * cty = m_logBook.countries ();
     if (!cty) return names;
@@ -14107,16 +14191,31 @@ void MainWindow::nbmLoadFilter ()
         for (int i = 0; same && i < more.size (); ++i) same = cty->lookup (e + more[i]).dxcc.name == name;
         if (!same)
           {
-            LOG_INFO ("Filtri: voce DXCC " << e.toStdString () << " ambigua (piu' paesi), ignorata");
+            LOG_INFO (who << ": voce DXCC " << e.toStdString () << " ambigua (piu' paesi), ignorata");
             continue;
           }
-        LOG_INFO ("Filtri: voce DXCC " << e.toStdString () << " = " << name.toStdString ());
+        LOG_INFO (who << ": voce DXCC " << e.toStdString () << " = " << name.toStdString ());
         if (!names.contains (name)) names << name;
       }
     return names;
   };
   f.dxccYesNames = namesOf (f.dxccYes);
   f.dxccNoNames = namesOf (f.dxccNo);
+  // IC8TEM-Claude (16/12): liste da evidenziare della vista JTDX (NbmJtdxHighlight.hpp); i prefissi dei paesi si
+  // traducono nel loro paese come nei Filtri (OH = Finlandia, HB9 = Svizzera)
+  {
+    auto & hl = nbm::jtdxHighlight ();
+    hl.calls = nbm::JtdxHighlight::parseWords (m_settings->value ("NBM/Jtdx/HlCalls").toString ());
+    hl.grids = nbm::JtdxHighlight::parseWords (m_settings->value ("NBM/Jtdx/HlGrids").toString ());
+    hl.countries = nbm::JtdxHighlight::parseCountries (m_settings->value ("NBM/Jtdx/HlCountries").toString ());
+    hl.countryNames = namesOf (hl.countries, "Evidenzia");
+    hl.callsOn = m_settings->value ("NBM/Jtdx/HlCallsOn", true).toBool ();
+    hl.gridsOn = m_settings->value ("NBM/Jtdx/HlGridsOn", true).toBool ();
+    hl.countriesOn = m_settings->value ("NBM/Jtdx/HlCountriesOn", true).toBool ();
+    QColor const c {m_settings->value ("NBM/Jtdx/HlColor").toString ()};
+    hl.color = c.isValid () ? c : nbm::JtdxHighlight::defaultColor ();
+    hl.prepare ();
+  }
   f.gridYes = nbm::DecodeFilter::parseList (m_settings->value ("NBM/Filter/GridYes").toString ());
   f.gridNo = nbm::DecodeFilter::parseList (m_settings->value ("NBM/Filter/GridNo").toString ());
   f.onlyNew = m_settings->value ("NBM/Filter/OnlyNew", false).toBool ();
@@ -14154,7 +14253,7 @@ bool MainWindow::nbmFilterAccepts (DecodedText const& decoded)
   // voce 145: nei modi meteor scatter della finestra Filtri valgono solo i paesi (DXCC si'/no); continenti, «nascondi
   // il mio continente» e quadrati restano spenti come l'8/12 (voce 74, «deve scrivere tutto nella finestra principale»)
   return m_nbmFilter.accept (grid.left (4), QString {AD1CCty::continent (looked_up.continent)},
-                             id.name, id.primary_prefix, newOnBand, nbmIsMsMode ());
+                             id.name, id.primary_prefix, newOnBand, nbmIsMsMode (), id.abbreviated_name);
 }
 
 // IC8TEM-Claude (9/12, IC8TEM): opzioni generali dei filtri come voci spuntabili (menu del pulsante Filtri della vista
@@ -14405,10 +14504,16 @@ void MainWindow::nbmFilterDialog ()
       g->setHorizontalSpacing (10);
       g->setVerticalSpacing (8);
       g->setColumnStretch (1, 1);
-      auto * y = new QLineEdit {m_settings->value (yesKey).toString (), box};
+      // IC8TEM-Claude (16/12, IC8TEM: «non deve essere limitata a 32000 caratteri (come jtdx), ma avere lunghezza
+      // illimitata»): QLineEdit tiene al massimo 32767 caratteri; il limite si toglie prima di scrivere il testo
+      auto * y = new QLineEdit {box};
+      y->setMaxLength (std::numeric_limits<int>::max ());
+      y->setText (m_settings->value (yesKey).toString ());
       y->setPlaceholderText (hint);
       y->setClearButtonEnabled (true);
-      auto * n = new QLineEdit {m_settings->value (noKey).toString (), box};
+      auto * n = new QLineEdit {box};
+      n->setMaxLength (std::numeric_limits<int>::max ());
+      n->setText (m_settings->value (noKey).toString ());
       n->setClearButtonEnabled (true);
       g->addWidget (new QLabel {tr ("show only"), box}, 0, 0);
       g->addWidget (y, 0, 1);
@@ -14436,7 +14541,9 @@ void MainWindow::nbmFilterDialog ()
       auto * cb = new QCheckBox {label, kwBox};
       cb->setChecked (on);
       cb->setToolTip (tip);
-      auto * e = new QLineEdit {nbm::KeywordFilters::joinBoxes (boxes), kwBox};
+      auto * e = new QLineEdit {kwBox};
+      e->setMaxLength (std::numeric_limits<int>::max ());   // 16/12: senza il limite di 32767 caratteri
+      e->setText (nbm::KeywordFilters::joinBoxes (boxes));
       e->setClearButtonEnabled (true);
       e->setPlaceholderText (tr ("words separated by commas, e.g. TEST, /QRP"));
       e->setToolTip (tip);
@@ -14549,7 +14656,9 @@ void MainWindow::nbmFilterDialog ()
       {
         auto * l = new QLabel {tr ("Territory %1").arg (t + 1), terr};
         l->setObjectName ("nbmMuted");
-        auto * e = new QLineEdit {kw.territory.value (t), terr};
+        auto * e = new QLineEdit {terr};
+        e->setMaxLength (std::numeric_limits<int>::max ());   // 16/12: senza il limite di 32767 caratteri
+        e->setText (kw.territory.value (t));
         e->setClearButtonEnabled (true);
         e->setToolTip (tr ("Country name (or part of it) as in the DXCC list, e.g. Italy"));
         tg->addWidget (l, 3 + t, 0);
@@ -14947,22 +15056,35 @@ void MainWindow::nbmClusterWindow ()
       auto const dx = table->item (row, 2)->text ();
       auto const grid = table->item (row, 3)->text ();
       LOG_INFO ("DX cluster: QSY " << kHz << " kHz su " << dx << (call ? " e chiamata" : ""));
-      if (!m_transmitting) requestNominalFrequencyChange (Frequency (qRound64 (kHz * 1000.0)), FrequencyRequestOrigin::User);
-      ui->dxCallEntry->setText (dx);
-      if (!grid.isEmpty ()) ui->dxGridEntry->setText (grid);
-      genStdMsgs (m_rpt);
-      // IC8TEM-Claude (10/12, voce 154, revisione): spot in SSB o CW (quasi tutti i POTA, con il pulsante HF): il doppio
-      // clic fa solo QSY e nominativo, mai la TX automatica in un modo digitale sopra una stazione in fonia
-      if (call && it->data (Qt::UserRole).toString () == QLatin1String {"CW/SSB"})
-        {
-          LOG_INFO ("DX cluster: spot CW/SSB, niente TX automatica");
-          return;
-        }
-      if (call)
-        {
-          ui->txrb1->setChecked (true);
-          setAutoTxEnabled (true, TxControlOrigin::Local);
-        }
+      bool const voice = it->data (Qt::UserRole).toString () == QLatin1String {"CW/SSB"};
+      auto apply = [this, kHz, dx, grid, call, voice] {
+          // QSY rifiutato (TX o Tune): niente nominativo e soprattutto niente Abilita TX sulla banda vecchia
+          if (!requestNominalFrequencyChange (Frequency (qRound64 (kHz * 1000.0)), FrequencyRequestOrigin::User))
+            {
+              LOG_INFO ("DX cluster: QSY verso " << dx << " rifiutato, niente nominativo ne' TX");
+              return;
+            }
+          ui->dxCallEntry->setText (dx);
+          if (!grid.isEmpty ()) ui->dxGridEntry->setText (grid);
+          genStdMsgs (m_rpt);
+          // IC8TEM-Claude (10/12, voce 154, revisione): spot in SSB o CW (quasi tutti i POTA, con il pulsante HF): il doppio
+          // clic fa solo QSY e nominativo, mai la TX automatica in un modo digitale sopra una stazione in fonia
+          if (call && voice)
+            {
+              LOG_INFO ("DX cluster: spot CW/SSB, niente TX automatica");
+              return;
+            }
+          if (call)
+            {
+              ui->txrb1->setChecked (true);
+              setAutoTxEnabled (true, TxControlOrigin::Local);
+            }
+        };
+      // IC8TEM-Claude (17/12, voce 459, IC8TEM: «Cambia e spegni TX»): il clic (solo QSY) con Abilita TX acceso lo
+      // spegne; il doppio clic chiama di proposito il DX nuovo (Tx1 rigenerato), ma con un messaggio in aria aspetta la
+      // fine del periodo (prima nominativo e messaggi cambiavano in aria e la radio restava sulla banda vecchia)
+      if (call && !RigFrequencyChangePolicy::nominal_qsy_locked (rigFrequencyActivity ())) {apply (); return;}
+      nbmSpotQsy (QStringLiteral ("DX cluster"), dx + QStringLiteral (" ") + QString::number (kHz, 'f', 1) + QStringLiteral (" kHz"), apply);
     };
   connect (table, &QTableWidget::cellClicked, this, [qsy] (int r, int) {qsy (r, false);});
   connect (table, &QTableWidget::cellDoubleClicked, this, [qsy] (int r, int) {qsy (r, true);});
@@ -15042,7 +15164,8 @@ void MainWindow::nbmClusterRefresh ()
       if (onlyNew && !isNew) continue;
       if (m_nbmFilter.enabled && m_nbmFilter.forCluster
           && !m_nbmFilter.accept (grid.left (4), QString {AD1CCty::continent (looked_up.continent)},
-                                  looked_up.dxcc.name, looked_up.dxcc.primary_prefix, isNew))
+                                  looked_up.dxcc.name, looked_up.dxcc.primary_prefix, isNew, false,
+                                  looked_up.dxcc.abbreviated_name))
         continue;
       bool const lotw = m_config.lotw_users ().user (dx);
       rows.append ({QStringList {s[0].toDateTime ().toString ("hh:mm"), QString::number (s[1].toDouble (), 'f', 1), dx, grid,
@@ -16231,16 +16354,24 @@ void MainWindow::nbmPruneSavedWav ()
   if (days <= 0) return;
   auto const dir = m_config.save_directory ();
   auto const limit = QDateTime::currentDateTime ().addDays (-days);
-  int removed = 0;
+  int removed = 0, kept = 0;
   qint64 bytes = 0;
-  for (auto const& fi : dir.entryInfoList ({"*.wav", "*.c2"}, QDir::Files | QDir::Writable))
-    if (fi.lastModified () < limit)
-      {
-        bytes += fi.size ();
-        if (QFile::remove (fi.absoluteFilePath ())) ++removed;
-      }
-  if (removed) LOG_INFO ("WAV salvati: tolti " << removed << " file piu' vecchi di " << days << " giorni (" << bytes / 1048576 << " MB) da "
-                         << dir.absolutePath ());
+  // IC8TEM-Claude (17/12, voce 474: «cancella anche i WAV che non sono di WSJT-X», rischio di perdere file
+  // dell'operatore): solo i file che il programma salva da solo (NbmSavedFiles.hpp), mai Salva 1/2 del Display MS,
+  // WAV dell'operatore, JTTY o di altri programmi; niente ordinamento, niente collegamenti
+  QDir unsorted {dir};
+  unsorted.setSorting (QDir::Unsorted);
+  auto const now = QDateTime::currentDateTime ();
+  for (auto const& fi : unsorted.entryInfoList ({"*.wav", "*.c2"}, QDir::Files | QDir::Writable | QDir::NoSymLinks))
+    {
+      auto const modified = fi.lastModified ();
+      if (!modified.isValid () || !(modified < limit)) continue;
+      if (!nbm::savedfiles::removableAutomatic (fi.fileName (), modified, now, days)) {++kept; continue;}
+      auto const size = fi.size ();
+      if (QFile::remove (fi.absoluteFilePath ())) {++removed; bytes += size;}
+    }
+  if (removed || kept) LOG_INFO ("WAV salvati: tolti " << removed << " file piu' vecchi di " << days << " giorni (" << bytes / 1048576 << " MB) da "
+                                 << dir.absolutePath () << ", lasciati " << kept << " *.wav/*.c2 vecchi non salvati dal programma");
 }
 
 // ---------------------------------------------------------------- T1: misura delle risorse
@@ -17771,29 +17902,47 @@ void MainWindow::nbmWideWatch ()
           //    FT8 con la TX armata) e lo si dice.
           // FT2 e MSK144 non sono modi della finestra principale (o non da qui): solo la frequenza, e lo si dice
           bool const mainMode = mode == QLatin1String ("FT8") || mode == QLatin1String ("FT4");
+          // IC8TEM-Claude (17/12, voce 459, IC8TEM: «Cambia e spegni TX»): con Abilita TX acceso si va sullo spot e
+          // Abilita TX si spegne, con un messaggio in aria lo spot si prende a fine periodo (nbmSpotQsy, mainwindow.cpp);
+          // prima nello stesso modo la radio si spostava con la TX armata e partiva il messaggio vecchio sulla banda nuova
+          auto const what = call + QStringLiteral (" ") + QString::number (rf / 1e6, 'f', 4) + QStringLiteral (" MHz");
           if (mainMode && mode != m_mode)
             {
-              if (m_transmitting || m_auto || m_specOp == SpecOp::FOX || m_specOp == SpecOp::HOUND)
+              if (m_specOp == SpecOp::FOX || m_specOp == SpecOp::HOUND)
                 {
-                  LOG_INFO ("Ascolto a banda larga: niente QSY verso " << call << " in " << mode << " (TX o Fox/Hound)");
-                  showStatusMessage (tr ("%1 is in %2: the radio does not move while TX is enabled or in Fox/Hound mode").arg (call, mode));
+                  LOG_INFO ("Ascolto a banda larga: niente QSY verso " << call << " in " << mode << " (Fox/Hound)");
+                  showStatusMessage (tr ("%1 is in %2: the radio does not move in Fox/Hound mode").arg (call, mode));
                   return;
                 }
-              LOG_INFO ("Ascolto a banda larga: cambio di modo " << m_mode << " -> " << mode << " per " << call);
-              requestModeChange ({mode, ModeEntry::RetunePolicy::Explicit, Frequency (qRound64 (rf)), false, true});
-              QTimer::singleShot (150, this, [this, audio, call, mode] {
-                  if (m_mode != mode) return;
-                  if (audio > 0) ui->RxFreqSpinBox->setValue (audio);
-                  if (!call.isEmpty ()) ui->dxCallEntry->setText (call);
+              nbmSpotQsy (QStringLiteral ("Ascolto a banda larga"), what, [this, rf, audio, call, mode] {
+                  if (m_specOp == SpecOp::FOX || m_specOp == SpecOp::HOUND) return;
+                  if (RigFrequencyChangePolicy::nominal_qsy_locked (rigFrequencyActivity ()))
+                    {
+                      LOG_INFO ("Ascolto a banda larga: cambio di modo per " << call << " rifiutato (TX o Tune)");
+                      return;
+                    }
+                  LOG_INFO ("Ascolto a banda larga: cambio di modo " << m_mode << " -> " << mode << " per " << call);
+                  requestModeChange ({mode, ModeEntry::RetunePolicy::Explicit, Frequency (qRound64 (rf)), false, true});
+                  QTimer::singleShot (150, this, [this, audio, call, mode] {
+                      if (m_mode != mode) return;
+                      if (audio > 0) ui->RxFreqSpinBox->setValue (audio);
+                      if (!call.isEmpty ()) ui->dxCallEntry->setText (call);
+                    });
                 });
               activateWindow ();
               return;
             }
-          if (!m_transmitting) requestNominalFrequencyChange (Frequency (qRound64 (rf)), FrequencyRequestOrigin::User);
-          if (!mainMode && !mode.isEmpty () && mode != m_mode)
-            showStatusMessage (tr ("%1 is in %2: only the frequency was set").arg (call, mode));
-          if (audio > 0) ui->RxFreqSpinBox->setValue (audio);
-          if (!call.isEmpty ()) ui->dxCallEntry->setText (call);
+          nbmSpotQsy (QStringLiteral ("Ascolto a banda larga"), what, [this, rf, audio, call, mode, mainMode] {
+              if (!requestNominalFrequencyChange (Frequency (qRound64 (rf)), FrequencyRequestOrigin::User))
+                {
+                  LOG_INFO ("Ascolto a banda larga: QSY verso " << call << " rifiutato, nota e nominativo non cambiati");
+                  return;
+                }
+              if (!mainMode && !mode.isEmpty () && mode != m_mode)
+                showStatusMessage (tr ("%1 is in %2: only the frequency was set").arg (call, mode));
+              if (audio > 0) ui->RxFreqSpinBox->setValue (audio);
+              if (!call.isEmpty ()) ui->dxCallEntry->setText (call);
+            });
           activateWindow ();
         });
     }
@@ -17907,6 +18056,17 @@ void MainWindow::nbmDecodeStatsDone ()
     nbm::decoderBench::record (m_config.temp_dir ().absolutePath (), m_config.writeable_data_dir ().absolutePath (),
                                m_mode, nominalRxBand (), double (m_operatingFrequency.rx ()) / 1.e6, m_hsymStop);
   if (!m_nbmStatLabel || m_diskData) return;
+  // IC8TEM-Claude (16/12, voce 452, IK3BNO): in un periodo senza righe (anche quando si trasmette) restava il conteggio del
+  // periodo prima, nel registro, nel riquadro, nella media del DT e nel confronto con JTDX/MSHV. Solo FT8/FT4: le righe
+  // hanno l'ora del periodo (hhmmss); il periodo e' quello della decodifica appena finita (m_nbmStatDecodedPeriod)
+  if ((m_mode == "FT8" || m_mode == "FT4")
+      && nbm::spie::countIsStale (m_nbmStatKey, nbm::spie::periodKey (m_nbmStatDecodedPeriod)))
+    {
+      m_nbmStatKey = nbm::spie::periodKey (m_nbmStatDecodedPeriod);
+      m_nbmStatN = 0;
+      m_nbmStatShown = 0;
+      m_nbmStatDtSum = 0.;
+    }
   {
     // registro dettagliato (30/11): decodifiche per sistema, CPU e RAM del programma e del decoder
     static double lastGui = -1, lastDec = -1;

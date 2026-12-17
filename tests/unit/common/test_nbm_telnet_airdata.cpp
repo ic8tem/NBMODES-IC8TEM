@@ -189,6 +189,8 @@ private Q_SLOTS:
     QTRY_VERIFY_WITH_TIMEOUT (got.contains ("salvataprova\r\n"), 5000);
     QTRY_VERIFY_WITH_TIMEOUT (got.contains ("set/page 0\r\n"), 5000);
     QVERIFY (!client.expectsSecret ());   // il comando d'avvio non e' una password
+    // voce 460 (revisione): dopo la password salvata il campo della finestra torna al testo normale
+    QTRY_COMPARE (w.findChild<QLineEdit *> ("nbmTelnetCommand")->echoMode (), QLineEdit::Normal);
     // «set/password»: la password salvata NON parte una seconda volta
     peer->write ("\r\nEnter old password:\x1b[0m");
     peer->write (QByteArray {"\xff\xfb\x01", 3});
@@ -209,6 +211,84 @@ private Q_SLOTS:
     QTRY_VERIFY (!client.isConnected ());
     client.sendCommand ("segretainattesa", true);
     QVERIFY (!w.shownLines ().join ('\n').contains ("segretainattesa"));
+    // voce 460 (verifica 451 R5-11): la finestra dice che la riga non e' partita, non che aspetta
+    QVERIFY (w.shownLines ().join ('\n').contains ("(hidden) (not sent: not connected)"));
+    QTest::qWait (300);
+    QVERIFY (!client.isConnected ());                 // nessuna riconnessione per la riga buttata
+    QVERIFY (!w.shownLines ().join ('\n').contains ("(hidden) (waiting for the connection)"));
+    client.disconnectFromCluster ();
+  }
+
+  // voce 460 (verifica 451 R5-12): la password salvata risponde solo a un invito che finisce con «password:»; una
+  // riga che la nomina in mezzo non la fa partire, e lo spot arrivato nello stesso pezzo non si perde
+  void telnetSavedPasswordOnlyOnPrompt ()
+  {
+    QTcpServer server;
+    QVERIFY (server.listen (QHostAddress::LocalHost));
+    QTcpSocket * peer = nullptr;
+    QByteArray got;
+    connect (&server, &QTcpServer::newConnection, this, [&] {
+        peer = server.nextPendingConnection ();
+        connect (peer, &QTcpSocket::readyRead, this, [&] {
+            got += peer->readAll ();
+            if (got.endsWith ("IZ0TST-3\r\n"))
+              peer->write ("Talk: the password: is on the web site ok\r\n"
+                           "DX de I4XYZ:     144174.0  SP9ABC       KN09 FT8 -12 dB               1331Z\r\n");
+          });
+        peer->write ("login: ");
+      });
+    ClusterClient client;
+    ClusterSettings s;
+    s.server = QStringLiteral ("127.0.0.1:%1").arg (server.serverPort ());
+    s.callsign = QStringLiteral ("IZ0TST-3");
+    s.password = QStringLiteral ("salvatadue");
+    s.autoReconnect = false;
+    client.setSettings (s);
+    QStringList spots;
+    connect (&client, &ClusterClient::spot, this, [&] (ClusterSpot const& sp) {spots << sp.dx;});
+    client.connectToCluster ();
+    QTRY_VERIFY_WITH_TIMEOUT (spots.contains ("SP9ABC"), 5000);
+    // una riga intera che finisce con «password?» ma non e' l'invito (MOTD, talk): niente password
+    peer->write ("To change it, what is your password?\r\n");
+    QTest::qWait (300);
+    QVERIFY (!got.contains ("salvatadue"));          // il talk non e' un invito
+    // spot e invito nello stesso pezzo: lo spot arriva, poi parte la password
+    peer->write ("DX de I4XYZ:     144175.0  OK1ABC       JN79 FT8 -10 dB               1332Z\r\nPassword: ");
+    QTRY_VERIFY (got.contains ("salvatadue\r\n"));
+    QVERIFY (spots.contains ("OK1ABC"));
+    QVERIFY (!client.expectsSecret ());
+    // una seconda richiesta non la rimanda
+    peer->write ("\r\nPassword: ");
+    QTRY_VERIFY (client.expectsSecret ());
+    QCOMPARE (got.count ("salvatadue"), 1);
+    client.disconnectFromCluster ();
+  }
+
+  // voce 460 (revisione): l'invito come riga intera corta («Password:» con a capo) fa partire la password salvata
+  void telnetSavedPasswordLinePrompt ()
+  {
+    QTcpServer server;
+    QVERIFY (server.listen (QHostAddress::LocalHost));
+    QTcpSocket * peer = nullptr;
+    QByteArray got;
+    connect (&server, &QTcpServer::newConnection, this, [&] {
+        peer = server.nextPendingConnection ();
+        connect (peer, &QTcpSocket::readyRead, this, [&] {
+            got += peer->readAll ();
+            if (got.endsWith ("IZ0TST-4\r\n")) peer->write ("Enter your password:\r\n");
+          });
+        peer->write ("login: ");
+      });
+    ClusterClient client;
+    ClusterSettings s;
+    s.server = QStringLiteral ("127.0.0.1:%1").arg (server.serverPort ());
+    s.callsign = QStringLiteral ("IZ0TST-4");
+    s.password = QStringLiteral ("salvatatre");
+    s.autoReconnect = false;
+    client.setSettings (s);
+    client.connectToCluster ();
+    QTRY_VERIFY_WITH_TIMEOUT (got.contains ("salvatatre\r\n"), 5000);
+    QVERIFY (!client.expectsSecret ());
     client.disconnectFromCluster ();
   }
 
