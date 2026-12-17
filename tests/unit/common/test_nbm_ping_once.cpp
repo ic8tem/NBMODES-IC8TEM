@@ -48,12 +48,41 @@ private slots:
     QCOMPARE (choose (false, 0.0, 4.13, 7.0, 7.7, 30.0, {4.7}), Choice::Skip);
   }
 
-  // a fine periodo l'audio si ferma: il ping finito negli ultimi istanti non aspetta oltre periodS - kEndS
+  // a fine periodo non si aspetta: da periodS - kEndS la decisione e' subito
   void endOfPeriod ()
   {
-    QCOMPARE (choose (false, 29.0, 29.6, 29.5, 29.6, 30.0, {}), Choice::Wait);
-    QCOMPARE (choose (false, 29.0, 29.7, 29.5, 30.0 - kEndS, 30.0, {}), Choice::Decode);
+    QCOMPARE (choose (false, 27.9, 28.4, 28.3, 28.6, 30.0, {}), Choice::Wait);
+    QCOMPARE (choose (false, 28.4, 29.1, 29.0, 30.0 - kEndS, 30.0, {}), Choice::Decode);
     QCOMPARE (choose (false, 14.0, 14.7, 14.6, 15.0 - kEndS, 15.0, {14.5}), Choice::Skip);
+  }
+
+  // controllo della sessione generale: l'attesa non fa perdere il ping a fine periodo quando parte il periodo dopo.
+  // Si simulano le chiamate di runLive (blocchi audio di 3584 campioni, una chiamata quando sono passate 100 colonne,
+  // cioe' 1 s): ogni ping che prima della voce 473 si decideva (finito almeno 0,3 s prima di una chiamata del periodo)
+  // si decide anche ora entro l'ultima chiamata del periodo
+  void noPingLostAtPeriodEnd ()
+  {
+    for (double const T : {15.0, 30.0})
+      {
+        std::vector<double> calls;
+        double last = 0;
+        for (int n = 1; n * 3584 / 12000.0 <= T + 1e-9; ++n)
+          {
+            double const now = n * 3584 / 12000.0;
+            if (now - last >= 1.0 - 1e-9) {calls.push_back (now); last = now;}
+          }
+        for (double e = 0.5; e <= T; e += 0.01)
+          {
+            bool before = false, decided = false;
+            for (double c : calls)
+              if (e <= c - 0.3)
+                {
+                  before = true;
+                  if (choose (false, e - 0.5, e + 0.1, e, c, T, {}) != Choice::Wait) {decided = true; break;}
+                }
+            if (before && !decided) QFAIL (qPrintable (QString {"ping finito a %1 s di %2 s mai deciso"}.arg (e).arg (T)));
+          }
+      }
   }
 
   // il clic dell'operatore decodifica sempre, anche un ping gia' decodificato o appena finito
