@@ -3760,11 +3760,12 @@ to one source only.
 
 ### The options
 
-- **Update by itself and restart**: on by default; when off, NBMODES no longer checks by itself.
+- **Check, download and verify by itself, then ask before installing**: on by default; when off, NBMODES no longer
+  checks by itself.
 - **Check now** checks right away; if you had answered "Later", it asks again. At the bottom you can read the installed
   version and the state.
-- **GitHub token** and **Versions**, if you still see them: they are not needed and no longer count. No user has to
-  create or type a token: NBMODES reads the public releases without authentication. A token typed in the past is
+- The window no longer has **GitHub token** and **Versions**: no user has to create or type a token, NBMODES reads
+  only the official releases, without authentication. A token typed in the past is
   removed from the keychain at the first start of this version (`AGGIORNAMENTO` line in the verbose log); if you had
   created one on github.com, revoke it there (Settings › Developer settings).
 
