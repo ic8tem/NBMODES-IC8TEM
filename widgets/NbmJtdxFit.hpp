@@ -30,7 +30,8 @@ namespace nbm
       int charW {0};       // larghezza di un carattere delle decodifiche
       int paneExtra {0};   // barra di scorrimento, cornice e margini di un pannello di decodifiche
       int userShare {0};   // larghezza di Attività di banda scelta col mouse, in millesimi (0 = automatica)
-      bool wasThree {false};
+      bool wasThree {false};   // la disposizione e' gia' in questa forma (tre colonne o due colonne): niente margine per restarci
+      int rowH {16};           // altezza di una riga di decodifiche (solo per le due colonne)
     };
 
     struct Plan
@@ -65,6 +66,40 @@ namespace nbm
           p.rx = std::min (decodes - p.band, high);
         }
       p.side = avail - p.band - p.rx;                   // il resto ai comandi: niente strisce vuote
+      return p;
+    }
+
+    // IC8TEM-Claude (17/12, voce 466, IC8TEM: «la A come scelta nel menu»): la forma «come JTDX». Attivita' di banda e Frequenza RX
+    // affiancate, meta' e meta' (o come le ha tirate l'operatore), e sotto di loro, a tutta larghezza, la fascia dei comandi in due blocchi
+    // (in.sideMin = larghezza minima di un blocco, in.sideNeedH = altezza della fascia, in.height = altezza di tutto il corpo
+    // della finestra: fascia compresa). Se non ci sta resta la disposizione di prima (comandi sopra e sotto Frequenza RX).
+    constexpr int minRows = 8;         // righe di decodifiche che devono restare, almeno, sopra la fascia
+    constexpr int rowsHeader = 40;     // titolo del pannello sopra le righe
+
+    struct Plan2
+    {
+      bool two {false};
+      int band {0};        // Attivita' di banda
+      int rx {0};          // Frequenza RX
+      int stripH {0};      // altezza che si da alla fascia dei comandi
+    };
+
+    inline Plan2 planTwo (Input const& in)
+    {
+      Plan2 p;
+      if (in.width <= 0 || in.charW <= 0 || in.sideMin <= 0 || in.sideNeedH <= 0) return p;
+      int const low = paneWidth (in, minChars);
+      int const margin = in.wasThree ? 0 : enterMargin;
+      int const total = in.width - in.gap;                        // le due colonne di decodifiche
+      if (total < 2 * in.sideMin + in.gap + margin) return p;     // la fascia: due blocchi
+      if (total < 2 * low) return p;
+      if (in.height < in.sideNeedH + rowsHeader + minRows * std::max (in.rowH, 1) + margin) return p;
+      p.two = true;
+      p.band = total / 2;
+      if (in.userShare > 0 && in.userShare < 1000)
+        p.band = std::max (low, std::min (total * in.userShare / 1000, total - low));
+      p.rx = total - p.band;
+      p.stripH = in.sideNeedH;
       return p;
     }
 

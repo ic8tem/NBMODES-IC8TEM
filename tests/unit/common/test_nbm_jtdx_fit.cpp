@@ -116,6 +116,97 @@ private slots:
     QCOMPARE (rows (30, 40, 16), 0);
     QCOMPARE (rows (610, 40, 0), 0);
   }
+
+  // ---- voce 466: due colonne come JTDX, fascia dei comandi sotto
+  // 1366x768 ingrandita: corpo 1342x610, fascia alta 250, blocchi da 550
+  void two_laptop_1366 ()
+  {
+    auto in = small15 (1342, 610);
+    in.sideNeedH = 250;
+    auto const p = planTwo (in);
+    QVERIFY (p.two);
+    QCOMPARE (p.band + p.rx + in.gap, in.width);
+    QVERIFY (p.band >= paneWidth (in, 60));   // righe intere con paese e stato
+    QCOMPARE (p.stripH, 250);
+  }
+
+  void two_needs_two_blocks_in_width ()
+  {
+    auto in = small15 (1100, 700);
+    in.sideNeedH = 250;
+    QVERIFY (!planTwo (in).two);               // 2 x 550 + gap non ci stanno
+    in.width = 1160;
+    QVERIFY (planTwo (in).two);
+  }
+
+  void two_needs_rows_above_the_strip ()
+  {
+    auto in = small15 (1342, 0);
+    in.sideNeedH = 250;
+    in.height = 250 + rowsHeader + minRows * in.rowH;     // appena le righe minime, ma serve il margine per entrare
+    QVERIFY (!planTwo (in).two);
+    in.height += enterMargin;
+    QVERIFY (planTwo (in).two);
+    in.wasThree = true;                                   // restarci non vuole margine
+    in.height -= enterMargin;
+    QVERIFY (planTwo (in).two);
+    in.height -= 1;
+    QVERIFY (!planTwo (in).two);
+  }
+
+  void two_user_share ()
+  {
+    auto in = small15 (1342, 610);
+    in.sideNeedH = 250;
+    in.userShare = 300;
+    auto const p = planTwo (in);
+    QVERIFY (p.two);
+    QCOMPARE (p.band + p.rx + in.gap, in.width);
+    QVERIFY (p.band < p.rx);
+    in.userShare = 50;                                    // non scende sotto il minimo
+    QCOMPARE (planTwo (in).band, paneWidth (in, minChars));
+    in.userShare = 990;
+    QCOMPARE (planTwo (in).rx, paneWidth (in, minChars));
+  }
+
+  // restarci non vuole il margine nemmeno in larghezza: dentro con 2 blocchi + gap + mezzo margine, fuori se ci si entra
+  void two_width_hysteresis ()
+  {
+    auto in = small15 (0, 700);
+    in.sideNeedH = 250;
+    in.width = 2 * in.sideMin + 2 * in.gap + enterMargin / 2;
+    QVERIFY (!planTwo (in).two);
+    in.wasThree = true;
+    QVERIFY (planTwo (in).two);
+  }
+
+  void two_row_height_zero_is_safe ()
+  {
+    auto in = small15 (1342, 610);
+    in.sideNeedH = 250;
+    in.rowH = 0;                                          // trattato come 1: niente divisioni, niente righe negative
+    QVERIFY (planTwo (in).two);
+  }
+
+  void two_share_out_of_range_is_even ()
+  {
+    auto in = small15 (1342, 610);
+    in.sideNeedH = 250;
+    in.userShare = 0;
+    QCOMPARE (planTwo (in).band, planTwo (in).rx + 0);    // metà e metà (differenza di un pixel al massimo)
+    in.userShare = 1000;
+    auto const p = planTwo (in);
+    QVERIFY (p.band + p.rx + in.gap == in.width);
+  }
+
+  void two_unknown_input_is_not_two ()
+  {
+    Input in;
+    QVERIFY (!planTwo (in).two);
+    in = small15 (1342, 610);
+    in.sideNeedH = 0;
+    QVERIFY (!planTwo (in).two);                          // senza altezza della fascia non si sa se ci sta
+  }
 };
 
 QTEST_APPLESS_MAIN (TestNbmJtdxFit)

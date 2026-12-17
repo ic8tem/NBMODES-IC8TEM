@@ -45,3 +45,21 @@ Consigliata **B**: «prima le decodifiche», 24 righe in più di oggi (prototipo
 riga (con la barra orizzontale sì).
 
 Quando B non ci sta (finestra piccola, finestra di avvio 876x688, carattere molto grande) resta la vista di oggi.
+
+## A provata davvero (voce 466: «sì, tutte e due come scelta nel menu»)
+
+Vista › Disposizione finestra › **Vista JTDX a due colonne** (la «Vista JTDX» resta quella a tre colonne, di serie). Attività di banda e
+Frequenza RX affiancate a tutta larghezza, metà e metà (o come le tira l'operatore col divisore), i comandi in una fascia sotto,
+in due blocchi: in alto a sinistra frequenza, orologio, TX, banda, Spot, ▲▼, DT, Ricerca e i filtri (una riga); a destra ascolto,
+pulsanti, Tx1-Tx6, livello e Vol TX. Con Multi Answer accesa la scheda sta sotto Frequenza RX, nel suo pannello.
+
+![A 1366x697](voce-456/prototipo-A-1366x697.png)
+
+Altre misure: [1280x720](voce-456/prototipo-A-1280x720.png), [1536x864](voce-456/prototipo-A-1536x864.png),
+[1803x925](voce-456/prototipo-A-1803x925.png), [con Multi Answer a 1366x697](voce-456/prototipo-A-ma-1366x697.png).
+
+- a 1366x697: 20 righe per pannello (non le 24 del disegno: la fascia è alta circa 250 px, W&P e DXCC vanno sotto i pulsanti)
+  con righe da circa 80 caratteri, paese compreso;
+- serve una finestra larga almeno 2 blocchi da 550 px (circa 1130 px) e alta quanto la fascia più 8 righe; se no, e in Echo, WSPR,
+  QO-100, e in MSK144 sotto i 1600 px circa, resta la vista di oggi (comandi sopra e sotto Frequenza RX);
+- cambiando fra le due viste JTDX dal menu la finestra si riassesta da sola entro mezzo secondo.
