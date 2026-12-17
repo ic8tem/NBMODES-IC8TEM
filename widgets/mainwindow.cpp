@@ -7483,33 +7483,11 @@ void MainWindow::decode (Ft8MtdDecodeCoordinator::Stage ft8Stage,
 
   // voce 483 (seguito), IC8TEM: «Decodifica sempre fino a 4000 Hz»: almeno 4000 Hz anche con lo spettro 0-3000 Hz
   dec_data.params.nfb=nbm::decodeband::highHz (m_wideGraph->Fmax());
-  // e lo stesso limite per i decoder di MSHV della fase tardiva e del secondo canale SDR (di serie si fermano a 3200 Hz)
-  if (m_nbmLateMshv) m_nbmLateMshv->setDecodeHighHz (dec_data.params.nfb);
+  // e lo stesso limite per il decoder di MSHV del secondo canale SDR (di serie si ferma a 3200 Hz)
   if (m_nbmMshv2) m_nbmMshv2->setDecodeHighHz (dec_data.params.nfb);
   if(m_mode=="FT8" and SpecOp::HOUND==m_specOp and !ui->cbRxAll->isChecked() and
      !m_config.superFox()) dec_data.params.nfb=1000;
   if(m_mode=="FT8" and SpecOp::FOX == m_specOp ) dec_data.params.nfqso=200;
-  // IC8TEM-Claude (11/12, voce 253, JTDX «Use Rig Rx bw info»): FT8/FT4 solo dentro il filtro RX letto dal CAT
-  if ((m_mode == "FT8" || m_mode == "FT4") && SpecOp::NONE == m_specOp && !m_diskData
-      && m_settings->value ("NBM/UseRigRxBw", false).toBool ())
-    {
-      int nfa = dec_data.params.nfa;
-      int nfb = dec_data.params.nfb;
-      int const low = nbm::rigpassband::lowHz;
-      int const high = nbm::rigpassband::highHz;
-      nbm::rigpassband::clamp (nfa, nfb, low, high);
-      if (nfa != dec_data.params.nfa || nfb != dec_data.params.nfb)
-        {
-          static int lastLow {-1}, lastHigh {-1};
-          if (low != lastLow || high != lastHigh)
-            LOG_INFO ("Decodifica dentro il filtro RX della radio " << low << "-" << high << " Hz: " << nfa << "-" << nfb
-                      << " Hz invece di " << dec_data.params.nfa << "-" << dec_data.params.nfb << " (voce 253)");
-          lastLow = low;
-          lastHigh = high;
-          dec_data.params.nfa = nfa;
-          dec_data.params.nfb = nfb;
-        }
-    }
   dec_data.params.b_even_seq=(dec_data.params.nutc%10)==0;
   dec_data.params.b_superfox=(m_config.superFox() and (SpecOp::FOX == m_specOp or SpecOp::HOUND == m_specOp));
   if(dec_data.params.b_superfox and dec_data.params.b_even_seq and m_ihsym<50) return;
@@ -7681,6 +7659,32 @@ void MainWindow::decode (Ft8MtdDecodeCoordinator::Stage ft8Stage,
     dec_data.params.ntrperiod=int(m_TRperiod);
     dec_data.params.lwidedxcsearch=m_FT8WideDxCallSearch ? 1 : 0;
   }
+  // IC8TEM-Claude (11/12, voce 253, JTDX «Use Rig Rx bw info»): FT8/FT4 solo dentro il filtro RX letto dal CAT
+  // voce 483 seguito (revisione): dopo il blocco del FT8 multithread, che riscriveva nfa/nfb e rendeva inutile il taglio
+  if ((m_mode == "FT8" || m_mode == "FT4") && SpecOp::NONE == m_specOp && !m_diskData
+      && m_settings->value ("NBM/UseRigRxBw", false).toBool ())
+    {
+      int nfa = dec_data.params.nfa;
+      int nfb = dec_data.params.nfb;
+      int const low = nbm::rigpassband::lowHz;
+      int const high = nbm::rigpassband::highHz;
+      nbm::rigpassband::clamp (nfa, nfb, low, high);
+      if (nfa != dec_data.params.nfa || nfb != dec_data.params.nfb)
+        {
+          static int lastLow {-1}, lastHigh {-1};
+          if (low != lastLow || high != lastHigh)
+            LOG_INFO ("Decodifica dentro il filtro RX della radio " << low << "-" << high << " Hz: " << nfa << "-" << nfb
+                      << " Hz invece di " << dec_data.params.nfa << "-" << dec_data.params.nfb << " (voce 253)");
+          lastLow = low;
+          lastHigh = high;
+          dec_data.params.nfa = nfa;
+          dec_data.params.nfb = nfb;
+        }
+    }
+  // voce 484 / 483 seguito (revisione): banda davvero data al decoder, per la fase tardiva (dataSink riscrive
+  // dec_data.params.nfa/nfb a ogni blocco audio, prima che la fase tardiva la legga)
+  m_nbmDecodeNfa = dec_data.params.nfa;
+  m_nbmDecodeNfb = dec_data.params.nfb;
   auto const dateTime = m_dateTime.toLatin1().leftJustified (sizeof dec_data.params.datetime, ' ', true);
   ::memcpy(dec_data.params.datetime, dateTime.constData (), sizeof dec_data.params.datetime);
   ::memcpy(dec_data.params.mycall, (m_config.my_callsign()+"            ").toLatin1(),12);
