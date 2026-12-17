@@ -1230,7 +1230,7 @@ set_tests_properties (test_nbm_tx_switch PROPERTIES TIMEOUT 30)
 # IC8TEM-Claude (9/12, voce 2): avviso e correzione dell'orologio (NTP e DT medio)
 add_executable (test_nbm_clockfix test_nbm_clockfix.cpp)
 target_include_directories (test_nbm_clockfix PRIVATE ${CMAKE_SOURCE_DIR})
-target_link_libraries (test_nbm_clockfix Qt5::Test)
+target_link_libraries (test_nbm_clockfix Qt5::Test Qt5::Network)
 add_test (NAME test_nbm_clockfix COMMAND test_nbm_clockfix)
 set_tests_properties (test_nbm_clockfix PROPERTIES TIMEOUT 30)
 # IC8TEM-Claude (9/12, voce 5 + V11): log quando parte il mio RR73 e niente doppio log (stesso nominativo, banda e

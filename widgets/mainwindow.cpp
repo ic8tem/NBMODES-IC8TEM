@@ -8628,6 +8628,7 @@ void MainWindow::endDecode (DecodeOwner owner, DecodeEndState state)
   if (DecodeEndState::Completed == state)
     {
       nbmDecodeStatsDone ();
+      nbmClockDtDone ();   // voce 476
       Q_EMIT decodeCycleCompleted (m_decodeCycleGeneration);
     }
   else
@@ -9533,6 +9534,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
 
         nbmCallArmCollect (decodedtext);    // voce 90: aggancio del nominativo, PRIMA dei filtri
         nbmDecodeStatsLine (decodedtext);   // NBMODES (30/11): nel conto anche le righe filtrate o nascoste
+        nbmClockDtLine (decodedtext);   // IC8TEM-Claude (17/12, voce 476): DT delle righe affidabili per l'orologio
         nbmTxGapNote (decodedtext);   // IC8TEM-Claude (10/12, voce 181): frequenze occupate, anche dalle righe nascoste
         if (!applyFiltering(decodedtext, filtered, &classification)) return;
         nbmSnrTrendNote (decodedtext);   // IC8TEM-Claude (10/12, voce 182): andamento dell'SNR (solo con MA o Caccia accese)

@@ -392,6 +392,10 @@ namespace nbm
         {"nbmActMaRepeat", QT_TRANSLATE_NOOP ("NbmMenuTips", "Calls this station again, starting the tries from zero. Transmits."), nullptr, false, false},
         {"nbmActMaBack", QT_TRANSLATE_NOOP ("NbmMenuTips", "Puts this station back in the queue."), nullptr, false, false},
         {"nbmActAutoFix", QT_TRANSLATE_NOOP ("NbmMenuTips", "Lets the program correct this value by itself."), nullptr, false, false},
+        // IC8TEM-Claude (17/12, voce 476): tasto destro sullo scarto NTP della barra di stato
+        {"nbmActClockAuto", QT_TRANSLATE_NOOP ("NbmMenuTips", "Corrects the time used by NBMODES by itself: from NTP, or from the DT of the decodes when no NTP server answers. The Windows clock does not change."), nullptr, false, false},
+        {"nbmActClockUndo", QT_TRANSLATE_NOOP ("NbmMenuTips", "Goes back to the PC time as it is and turns off the automatic correction."), nullptr, false, false},
+        {"nbmActClockServer", QT_TRANSLATE_NOOP ("NbmMenuTips", "The NTP server the PC clock is compared with. If it does not answer, public spare servers are tried."), nullptr, false, false},
         {"nbmMenuTuneArrow", QT_TRANSLATE_NOOP ("NbmMenuTips", "How long Tune stays on. Tune transmits a carrier."), nullptr, true, false},
         {"nbmActTunePower", QT_TRANSLATE_NOOP ("NbmMenuTips", "To lower the Tune power move the Vol TX slider."), nullptr, false, false},
         {"nbmActFiltersWindow", QT_TRANSLATE_NOOP ("NbmMenuTips", "Opens the window with all the filters on the decoded lines."), nullptr, false, false},

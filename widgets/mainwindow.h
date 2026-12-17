@@ -163,7 +163,7 @@ namespace nbm {class WhoHearsMe; class TropoAlert; class Rotator; class LogUploa
 namespace nbm {class ApFilterService; struct ApEntry;}   // IC8TEM-Claude (5/12, filtro a priori)
 namespace nbm {namespace listen {class Hub; class Panel;}}   // IC8TEM-Claude (16/12, voce 410)
 namespace nbm {class MsPrioriCore; struct MsVerdict;}   // IC8TEM-Claude (8/12, voce 23, riconoscitore MS a priori)
-namespace nbm {class NtpCheck;}   // IC8TEM-Claude (9/12, voce 2)
+namespace nbm {class NtpCheck; class ClockPopup;}   // IC8TEM-Claude (9/12, voce 2; popup 17/12)
 namespace nbm {namespace wavelog {class Queue;}}   // IC8TEM-Claude (10/12, voce 203)
 namespace nbm {namespace station {struct Context;}}   // IC8TEM-Claude (10/12, voce 211)
 namespace nbm {namespace txlock {class Shared;}}      // IC8TEM-Claude (10/12, voce 212)
@@ -1384,12 +1384,11 @@ private:
   QAction * m_nbmOnlyCqEnds {nullptr};
   // NBMODES: rapporto delle decodifiche nella testata «Attivita' di banda»
   QPointer<QLabel> m_nbmStatLabel;
-  // IC8TEM-Claude (9/12, voce 2): avviso dell'orologio nella testata e correzione dell'ora del programma
-  QPointer<QWidget> m_nbmClockBox;
-  QPointer<QLabel> m_nbmClockText;
-  QPointer<QToolButton> m_nbmClockFixBtn;
-  QPointer<QToolButton> m_nbmClockUndoBtn;
-  QPointer<QToolButton> m_nbmClockHideBtn;
+  // IC8TEM-Claude (9/12, voce 2): correzione dell'ora del programma; dal 17/12 l'avviso e' un popup esterno
+  // (widgets/NbmClockPopup.hpp, widgets/mainwindow_orologio.cpp) e non piu' una riga dentro Attivita' di banda
+  QPointer<nbm::ClockPopup> m_nbmClockPopup;
+  bool m_nbmClockStarted {false};   // primo controllo 4 s dopo l'avvio
+  bool m_nbmClockPopupWarn {false};  // il popup mostra un avviso (non una correzione appena fatta)
   // IC8TEM-Claude (11/12, voce 350, IC8TEM: «un bottone per il rientro sulla frequenza di CQ»): dove si chiamava CQ
   nbm::cqret::Memo m_nbmCqMemo;
   QPointer<QToolButton> m_nbmCqReturnBtn;
@@ -1403,12 +1402,33 @@ private:
   void nbmCqReturnMemorize (QString const& message);
   void nbmCqReturnClicked ();
   nbm::NtpCheck * m_nbmNtp {nullptr};
-  nbm::clockfix::DtTracker m_nbmDtTrack;
-  QString m_nbmDtTrackMode;
   double m_nbmClockHidden {1e9};       // proposta ignorata con la ✕ (riappare se cambia di oltre 0,2 s)
   double m_nbmClockSuggest {0.};
   void nbmClockFixRefresh ();
-  void nbmClockFixApply (double seconds, QString const& why);
+  // target: dove porta la correzione a passi (NaN = questo passo e' gia' l'arrivo)
+  void nbmClockFixApply (double seconds, QString const& why, bool showPopup = true, double target = std::nan (""));
+  void nbmClockQueue (double seconds, double target, QString const& why, bool automatic);   // solo in coda al periodo, mai in TX
+  void nbmClockDtLine (DecodedText const& d);   // voce 476: DT delle righe affidabili per l'orologio
+  void nbmClockDtDone ();
+  nbm::clockfix::DtPeriods m_nbmClockDt;
+  QString m_nbmClockDtMode;
+  bool m_nbmClockQueued {false};      // una correzione aspetta il momento buono
+  bool m_nbmClockQueuedAuto {false};
+  bool m_nbmClockTimerOn {false};
+  double m_nbmClockQueuedValue {0.};
+  double m_nbmClockQueuedTarget {0.};
+  QString m_nbmClockQueuedWhy;
+  qint64 m_nbmClockLastAutoMs {0};          // ora del PC dell'ultimo passo automatico (uno per periodo)
+  bool m_nbmClockShortLogged {false};
+  bool m_nbmClockUndoing {false};           // «Togli» in attesa dell'inizio del periodo
+  bool m_nbmClockUndoTurnedOffAuto {false};
+  QStringList nbmClockPeriodsNow () const;  // periodo appena finito e appena cominciato (hhmmss)
+  double m_nbmClockTotal {0.};   // scarto vero dell'orologio (anche oltre i ±3 s che si correggono)
+  QString nbmClockWindowsHowTo () const;   // come sistemare l'ora di Windows (IC8TEM: «Avvisa e corregge fino a 3 s»)
+  void nbmClockMenu (QWidget * at, QPoint const& pos);   // tasto destro sullo scarto NTP della barra di stato
+  void nbmClockStart ();   // popup e collegamenti con NTP, 4 s dopo la disposizione della finestra
+  void nbmClockUndo ();    // «Togli»: correzione a 0 e correzione automatica spenta
+  QString m_nbmClockSrcText;   // da dove viene la proposta in corso (per il testo del popup dopo la correzione)
   QPointer<QSpinBox> m_nbmWatchdogSpin;
   QPointer<nbm::GridWindow> m_nbmGridWin;
   void nbmGridWindow ();

@@ -20134,6 +20134,114 @@ A fine orario (o quando chiudi il programma) ti chiedo se vuoi l&apos;estratto A
         <translation>Correggi da solo</translation>
     </message>
     <message>
+        <source>Remove correction</source>
+        <translation>Togli la correzione</translation>
+    </message>
+    <message>
+        <source>The correction goes on in small steps, one per period, up to %1 s.</source>
+        <translation>La correzione prosegue a piccoli passi, uno per periodo, fino a %1 s.</translation>
+    </message>
+    <message>
+        <source>Clock correction removed</source>
+        <translation>Correzione dell&apos;orologio tolta</translation>
+    </message>
+    <message>
+        <source>NBMODES uses the PC time as it is. Automatic correction is off: turn it on again below or with a right click on the NTP offset.</source>
+        <translation>NBMODES usa l&apos;ora del PC così com&apos;è. La correzione automatica è spenta: riaccendila qui sotto o col tasto destro sullo scarto NTP.</translation>
+    </message>
+    <message>
+        <source>NBMODES uses the PC time as it is.</source>
+        <translation>NBMODES usa l&apos;ora del PC così com&apos;è.</translation>
+    </message>
+    <message>
+        <source>Clock correction %1 s</source>
+        <translation>Correzione dell&apos;orologio %1 s</translation>
+    </message>
+    <message>
+        <source>It starts at the beginning of the next period (never while transmitting).</source>
+        <translation>Parte all&apos;inizio del prossimo periodo (mai durante la trasmissione).</translation>
+    </message>
+    <message>
+        <source>Clock correction removed at the beginning of the next period</source>
+        <translation>La correzione dell&apos;orologio si toglie all&apos;inizio del prossimo periodo</translation>
+    </message>
+    <message>
+        <source>Automatic correction is off: turn it on again below or with a right click on the NTP offset.</source>
+        <translation>La correzione automatica è spenta: riaccendila qui sotto o col tasto destro sullo scarto NTP.</translation>
+    </message>
+    <message>
+        <source>⚠ PC clock ahead %1 s: NBMODES corrects 3 s, the most it can</source>
+        <translation>⚠ Orologio del PC avanti %1 s: NBMODES corregge 3 s, il massimo</translation>
+    </message>
+    <message>
+        <source>⚠ PC clock behind %1 s: NBMODES corrects 3 s, the most it can</source>
+        <translation>⚠ Orologio del PC indietro %1 s: NBMODES corregge 3 s, il massimo</translation>
+    </message>
+    <message>
+        <source>NBMODES corrects at most ±3 s.</source>
+        <translation>NBMODES corregge al massimo ±3 s.</translation>
+    </message>
+    <message>
+        <source>Fix the Windows time: Settings › Date &amp; time › Sync now (on Windows 7: Date and Time › Internet Time › Update now).</source>
+        <translation>Sistema l&apos;ora di Windows: Impostazioni › Data/ora › Sincronizza ora (su Windows 7: Data e ora › Ora Internet › Aggiorna).</translation>
+    </message>
+    <message>
+        <source>PC clock ahead %1 s: corrected %2 s</source>
+        <translation>Orologio del PC avanti %1 s: corretto %2 s</translation>
+    </message>
+    <message>
+        <source>PC clock behind %1 s: corrected %2 s</source>
+        <translation>Orologio del PC indietro %1 s: corretto %2 s</translation>
+    </message>
+    <message>
+        <source>Close: it comes back only if the measure changes</source>
+        <translation>Chiudi: torna solo se la misura cambia</translation>
+    </message>
+    <message>
+        <source>Apply the correction by itself: from NTP when a server answers, otherwise from the average DT of the FT8/FT4 decodes</source>
+        <translation>Applica la correzione da solo: da NTP quando un server risponde, altrimenti dal DT medio delle decodifiche FT8/FT4</translation>
+    </message>
+    <message>
+        <source>Measured with the NTP server %1.</source>
+        <translation>Misurato col server NTP %1.</translation>
+    </message>
+    <message>
+        <source>Measured with the average DT of the FT8/FT4 decodes (the NTP server says the PC clock is right).</source>
+        <translation>Misurato col DT medio delle decodifiche FT8/FT4 (per il server NTP l&apos;orologio del PC è giusto).</translation>
+    </message>
+    <message>
+        <source>No NTP server answers: measured with the average DT of the FT8/FT4 decodes.</source>
+        <translation>Nessun server NTP risponde: misurato col DT medio delle decodifiche FT8/FT4.</translation>
+    </message>
+    <message>
+        <source>The NTP server says the PC clock is right: the delay is probably in the audio (sound card or radio). Correcting from the decodes also moves your transmissions.</source>
+        <translation>Per il server NTP l&apos;orologio del PC è giusto: il ritardo è probabilmente nell&apos;audio (scheda audio o radio). Correggere dalle decodifiche sposta anche le tue trasmissioni.</translation>
+    </message>
+    <message>
+        <source>FT8 and FT4 need the clock within ±0.5 s.</source>
+        <translation>FT8 e FT4 vogliono l&apos;orologio entro ±0,5 s.</translation>
+    </message>
+    <message>
+        <source>From now on NBMODES uses PC time %1 s to receive, transmit and timestamp the decodes; the Windows clock is not changed.</source>
+        <translation>Da ora NBMODES usa l&apos;ora del PC %1 s per ricevere, trasmettere e dare l&apos;ora alle decodifiche; l&apos;orologio di Windows non si tocca.</translation>
+    </message>
+    <message>
+        <source>Remove correction (%1 s)</source>
+        <translation>Togli la correzione (%1 s)</translation>
+    </message>
+    <message>
+        <source>NTP server...</source>
+        <translation>Server NTP...</translation>
+    </message>
+    <message>
+        <source>UTC time of this PC and its offset from the NTP server (right click: clock correction and server)</source>
+        <translation>Ora UTC di questo PC e scarto dal server NTP (tasto destro: correzione dell&apos;orologio e server)</translation>
+    </message>
+    <message>
+        <source>The correction shifts only the periods of NBMODES (receive, transmit, UTC time of the decodes); the Windows clock is not changed. Better still: keep Windows synchronized (e.g. Meinberg NTP).</source>
+        <translation>La correzione sposta solo i periodi di NBMODES (ricezione, trasmissione, ora UTC delle decodifiche); l&apos;orologio di Windows non si tocca. Meglio ancora: tenere Windows sincronizzato (per esempio Meinberg NTP).</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1755"/>
         <source>Apply the proposed correction as soon as the clock is off by more than 0.5 s</source>
         <translation>Applica la correzione proposta appena l&apos;orologio è fuori di oltre 0,5 s</translation>
@@ -32084,6 +32192,10 @@ In rosso se non è una data valida: in quel caso non si filtra niente</translati
 <context>
     <name>nbm::NtpCheck</name>
     <message>
+        <source>network error</source>
+        <translation>errore di rete</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmNtp.cpp" line="38"/>
         <source>no reply</source>
         <translation>nessuna risposta</translation>
@@ -37236,6 +37348,18 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
 </context>
 <context>
     <name>NbmMenuTips</name>
+    <message>
+        <source>Corrects the time used by NBMODES by itself: from NTP, or from the DT of the decodes when no NTP server answers. The Windows clock does not change.</source>
+        <translation>Corregge da solo l&apos;ora usata da NBMODES: da NTP, o dal DT delle decodifiche quando nessun server NTP risponde. L&apos;orologio di Windows non cambia.</translation>
+    </message>
+    <message>
+        <source>Goes back to the PC time as it is and turns off the automatic correction.</source>
+        <translation>Torna all&apos;ora del PC così com&apos;è e spegne la correzione automatica.</translation>
+    </message>
+    <message>
+        <source>The NTP server the PC clock is compared with. If it does not answer, public spare servers are tried.</source>
+        <translation>Il server NTP con cui si confronta l&apos;orologio del PC. Se non risponde, si provano server pubblici di riserva.</translation>
+    </message>
     <message>
         <source>Recordings, logs, lists, import and Settings.</source>
         <translation>Registrazioni, log, elenchi, importazione e Impostazioni.</translation>

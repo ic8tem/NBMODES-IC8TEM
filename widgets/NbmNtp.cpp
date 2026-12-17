@@ -34,10 +34,7 @@ namespace nbm
     connect (sock_, &QUdpSocket::readyRead, this, &NtpCheck::readReply);
     connect (timer_, &QTimer::timeout, this, &NtpCheck::query);
     timeout_->setSingleShot (true);
-    connect (timeout_, &QTimer::timeout, this, [this] {
-        error_ = tr ("no reply");
-        LOG_WARN ("NTP: nessuna risposta da " << server_.toStdString ());
-      });
+    connect (timeout_, &QTimer::timeout, this, [this] {next (tr ("no reply"));});
   }
 
   void NtpCheck::start (int intervalMs)
@@ -48,11 +45,23 @@ namespace nbm
 
   void NtpCheck::query ()
   {
-    QHostInfo::lookupHost (server_, this, [this] (QHostInfo const& info) {
+    round_ = serverList (server_);
+    index_ = 0;
+    tryServer ();
+  }
+
+  void NtpCheck::tryServer ()
+  {
+    ++gen_;
+    waiting_ = false;
+    timeout_->stop ();
+    quint32 const gen = gen_;
+    QString const host = round_.value (index_);
+    QHostInfo::lookupHost (host, this, [this, gen, host] (QHostInfo const& info) {
+        if (gen != gen_) return;   // nel frattempo e' partita un'altra ronda
         if (info.error () != QHostInfo::NoError || info.addresses ().isEmpty ())
           {
-            error_ = tr ("server not found");
-            LOG_WARN ("NTP: server " << server_.toStdString () << " non trovato");
+            next (tr ("server not found"));
             return;
           }
         QHostAddress addr;
@@ -66,9 +75,37 @@ namespace nbm
         quint32 const frac = quint32 ((sentAt_ + kEpoch - double (secs)) * 4294967296.);
         qToBigEndian<quint32> (quint32 (secs), reinterpret_cast<uchar *> (pkt.data ()) + 40);
         qToBigEndian<quint32> (frac, reinterpret_cast<uchar *> (pkt.data ()) + 44);
-        sock_->writeDatagram (pkt, addr, 123);
+        sentTs_ = pkt.mid (40, 8);
+        addr_ = addr;
+        waiting_ = true;
+        if (sock_->writeDatagram (pkt, addr, 123) < 0)
+          {
+            next (tr ("network error"));
+            return;
+          }
         timeout_->start (3000);
       });
+  }
+
+  void NtpCheck::next (QString const& why)
+  {
+    waiting_ = false;
+    timeout_->stop ();
+    LOG_WARN ("NTP: " << round_.value (index_).toStdString () << ": " << why.toStdString ());
+    if (++index_ < round_.size ())
+      {
+        tryServer ();
+        return;
+      }
+    ++gen_;
+    error_ = why;
+    // nessun server: la misura vecchia resta buona per mezz'ora, poi l'avviso passa al DT medio delle decodifiche
+    if (valid_ && QDateTime::currentMSecsSinceEpoch () - lastOkMs_ > kKeepValidMs)
+      {
+        valid_ = false;
+        LOG_WARN ("NTP: nessun server risponde da oltre 30 minuti, misura scaduta");
+      }
+    Q_EMIT failed ();
   }
 
   void NtpCheck::readReply ()
@@ -76,19 +113,28 @@ namespace nbm
     while (sock_->hasPendingDatagrams ())
       {
         QByteArray d (int (sock_->pendingDatagramSize ()), '\0');
-        sock_->readDatagram (d.data (), d.size ());
+        QHostAddress from;
+        sock_->readDatagram (d.data (), d.size (), &from);
         double const t4 = nowUnix ();
-        if (d.size () < 48) continue;
+        if (!waiting_ || d.size () < 48) continue;
+        // solo la risposta del server interrogato adesso (non quella in ritardo di un server gia' scartato)
+        if (!from.isEqual (addr_, QHostAddress::ConvertV4MappedToIPv4)) continue;
         auto const* p = reinterpret_cast<uchar const *> (d.constData ());
-        if ((p[0] & 0x07) != 4 || p[1] == 0) continue;   // non e' una risposta di un server sincronizzato
+        if ((p[0] & 0x07) != 4 || p[1] == 0 || p[1] >= 16) continue;   // non e' una risposta di un server sincronizzato
+        if ((p[0] >> 6) == 3) continue;                                // LI = 3: orologio del server non sincronizzato
+        if (d.mid (24, 8) != sentTs_) continue;   // risposta a una domanda vecchia (originate timestamp diverso)
+        waiting_ = false;
         timeout_->stop ();
+        ++gen_;
         double const t2 = readTs (p + 32), t3 = readTs (p + 40);
         // il PC e' avanti quando l'offset del server e' negativo: lo mostro col segno del PC
         offset_ = -offsetFrom (sentAt_, t2, t3, t4);
         delay_ = (t4 - sentAt_) - (t3 - t2);
         valid_ = true;
+        lastOkMs_ = QDateTime::currentMSecsSinceEpoch ();
+        used_ = round_.value (index_);
         error_.clear ();
-        LOG_INFO ("NTP " << server_.toStdString () << ": orologio del PC " << (offset_ >= 0 ? "avanti " : "indietro ")
+        LOG_INFO ("NTP " << used_.toStdString () << ": orologio del PC " << (offset_ >= 0 ? "avanti " : "indietro ")
                   << qAbs (offset_) << " s, ritardo di rete " << delay_ << " s");
         Q_EMIT measured (offset_, delay_);
       }
