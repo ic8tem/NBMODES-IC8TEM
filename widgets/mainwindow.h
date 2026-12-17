@@ -248,6 +248,7 @@ class MMTTYIF;
 
 #include "NbmShown.hpp"   // nbm::shown (voci 405 e 420)
 #include "NbmAlcGuard.hpp"   // voce 405
+#include "NbmGpuLeakGuard.hpp"   // voce 481
 
 class MainWindow
   : public MultiGeometryWidget<3, QMainWindow>
@@ -1838,6 +1839,9 @@ private:
   QTimer * m_nbmRamWatch {nullptr};          // NBMODES-IC8TEM: controllo della RAM libera
   int m_nbmLowRam {0};                        // 0 normale ... 3 massima riduzione
   qint64 m_nbmLowRamChanged {0};
+  // IC8TEM-Claude (17/12, voce 481): memoria che cresce senza fermarsi con la cascata su GPU (NbmGpuLeakGuard.hpp)
+  nbm::GpuLeakGuard m_nbmGpuLeak;
+  bool m_nbmGpuLeakSeen {false};             // scattata in questa sessione: cascata alla CPU fino alla chiusura
   void nbmApplyGpuWaterfall ();
   void nbmRamWatchdog ();
   struct NbmMockup;                           // NBMODES-IC8TEM: finestra principale del bozzetto Main.dc
