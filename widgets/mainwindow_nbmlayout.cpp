@@ -5596,6 +5596,11 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     wiz->setObjectName (QStringLiteral ("nbmActGuidedReconfig"));   // IC8TEM-Claude (5/12, menu ad albero)
     connect (wiz, &QAction::triggered, this, [this] {nbmReinitWizard ();});
     ui->menuFile->insertAction (ui->menuFile->actions ().value (2), wiz);
+    // IC8TEM-Claude (17/12, richiesta IC8TEM): guida interattiva radio/HRD, richiamabile anche dal menu
+    auto * radioGuide = new QAction {tr ("Radio && HRD setup guide…"), this};
+    radioGuide->setObjectName (QStringLiteral ("nbmActRadioHrdGuide"));
+    connect (radioGuide, &QAction::triggered, this, [this] {nbmRadioHrdGuide ();});
+    ui->menuFile->insertAction (wiz, radioGuide);
     // IC8TEM-Claude (10/12, voce 147, IU5HIU: «un parametro che forza il setup»): --force-setup riapre il primo avvio
     // una volta sola: tolta dall'ambiente, non si ripresenta al cambio di configurazione (la finestra si ricrea)
     // ne' nei processi avviati dopo
@@ -12461,6 +12466,80 @@ void MainWindow::nbmReinitWizard ()
   LOG_INFO ("Riconfigurazione guidata: terminata");
 }
 
+// IC8TEM-Claude (17/12, richiesta IC8TEM: «una guida interattiva, al primo avvio, circa le impostazioni
+// della radio e di HRD»): guida passo-passo con scelta interattiva fra controllo diretto (CAT/Hamlib) e
+// Ham Radio Deluxe (HRD). Non scrive da sola i parametri del rig (restano valide le prove «Test CAT» /
+// «Test PTT» del riquadro Radio): spiega e porta alle Impostazioni › Radio (select_tab 1) e › Audio
+// (select_tab 2). Richiamata dal popup di primo avvio e dal menu (accanto alla riconfigurazione guidata).
+void MainWindow::nbmRadioHrdGuide ()
+{
+  LOG_INFO ("Guida radio/HRD: aperta");
+  QDialog dlg {this};
+  dlg.setWindowTitle (tr ("Radio and HRD setup guide"));
+  auto * l = new QVBoxLayout {&dlg};
+
+  auto * intro = new QLabel {tr ("NBMODES has to control your radio: read the frequency and key the PTT. "
+                                 "Choose how the radio is connected, then follow the steps and finish in Settings."), &dlg};
+  intro->setWordWrap (true);
+  l->addWidget (intro);
+
+  auto * choice = new QComboBox {&dlg};
+  choice->addItem (tr ("Direct control (CAT / Hamlib)"));
+  choice->addItem (tr ("Through HRD (Ham Radio Deluxe)"));
+  l->addWidget (choice);
+
+  auto * stack = new QStackedWidget {&dlg};
+
+  auto * catPage = new QWidget {stack};
+  {
+    auto * cl = new QVBoxLayout {catPage};
+    cl->setContentsMargins (0, 0, 0, 0);
+    auto * t = new QLabel {tr ("1. In Settings › Radio choose your radio model.\n"
+                              "2. Set the CAT serial port and its baud rate (the same as in the radio's menu).\n"
+                              "3. Choose the PTT method (CAT, RTS, DTR or VOX); for RTS/DTR also set the PTT port.\n"
+                              "4. Press «Test CAT»: the fields turn green when the frequency is read. Then «Test PTT» keys the radio."), catPage};
+    t->setWordWrap (true);
+    cl->addWidget (t);
+  }
+  stack->addWidget (catPage);
+
+  auto * hrdPage = new QWidget {stack};
+  {
+    auto * hl = new QVBoxLayout {hrdPage};
+    hl->setContentsMargins (0, 0, 0, 0);
+    auto * t = new QLabel {tr ("1. Start Ham Radio Deluxe and connect it to the radio (its Rig Control) before NBMODES uses it.\n"
+                              "2. In Settings › Radio choose the radio «Ham Radio Deluxe»: the «CAT port» field becomes «Network Server».\n"
+                              "3. In «Network Server» type the address of the computer running HRD and the port (default localhost:7809; "
+                              "leave it empty if HRD runs on this same computer).\n"
+                              "4. Set the PTT method (usually CAT, handled by HRD).\n"
+                              "5. Press «Test CAT»: it turns green when it reads the frequency from HRD."), hrdPage};
+    t->setWordWrap (true);
+    hl->addWidget (t);
+  }
+  stack->addWidget (hrdPage);
+
+  l->addWidget (stack);
+  connect (choice, QOverload<int>::of (&QComboBox::currentIndexChanged), stack, &QStackedWidget::setCurrentIndex);
+
+  auto * audio = new QLabel {tr ("Audio: the radio's receive audio must reach NBMODES, or nothing is decoded. Set the input and "
+                                "output sound cards in Settings › Audio (or use the radio's TCI / SDR audio)."), &dlg};
+  audio->setWordWrap (true);
+  l->addWidget (audio);
+
+  auto * buttons = new QDialogButtonBox {&dlg};
+  auto * bRadio = buttons->addButton (tr ("Open Settings › Radio"), QDialogButtonBox::ActionRole);
+  auto * bAudio = buttons->addButton (tr ("Open Settings › Audio"), QDialogButtonBox::ActionRole);
+  buttons->addButton (tr ("Close"), QDialogButtonBox::RejectRole);
+  connect (bRadio, &QPushButton::clicked, &dlg, [this] {m_config.select_tab (1); on_actionSettings_triggered ();});
+  connect (bAudio, &QPushButton::clicked, &dlg, [this] {m_config.select_tab (2); on_actionSettings_triggered ();});
+  connect (buttons, &QDialogButtonBox::rejected, &dlg, &QDialog::reject);
+  l->addWidget (buttons);
+
+  dlg.resize (600, dlg.sizeHint ().height ());
+  dlg.exec ();
+  LOG_INFO ("Guida radio/HRD: chiusa");
+}
+
 void MainWindow::nbmSyncGridColors ()
 {
   // la finestra Locatori riprende i colori «quadrato nuovo» / «DXCC nuovo» dalle regole di
@@ -12620,15 +12699,22 @@ void MainWindow::nbmFirstRun ()
   l->addWidget (instancesText);
   auto * buttons = new QDialogButtonBox {&dlg};
   bSettings = buttons->addButton (tr ("Open settings"), QDialogButtonBox::AcceptRole);
+  // IC8TEM-Claude (17/12, richiesta IC8TEM): dal primo avvio si apre la guida interattiva radio/HRD.
+  // Usa done(2) per distinguerla da «Open settings» (Accepted) e «Later» (Rejected).
+  auto * bGuide = buttons->addButton (tr ("Radio & HRD guide…"), QDialogButtonBox::ActionRole);
+  connect (bGuide, &QPushButton::clicked, &dlg, [&dlg] {dlg.done (2);});
   buttons->addButton (tr ("Later"), QDialogButtonBox::RejectRole);
   connect (buttons, &QDialogButtonBox::accepted, &dlg, &QDialog::accept);
   connect (buttons, &QDialogButtonBox::rejected, &dlg, &QDialog::reject);
   l->addWidget (buttons);
   dlg.resize (560, dlg.sizeHint ().height ());
-  bool const openSettings = dlg.exec () == QDialog::Accepted;
+  int const firstRunResult = dlg.exec ();
+  bool const openSettings = firstRunResult == QDialog::Accepted;
+  bool const openGuide = firstRunResult == 2;   // IC8TEM-Claude (17/12): bottone «Radio & HRD guide…»
   // IC8TEM-Claude (4/12, import impostazioni): con "Later" (o chiudendo) i valori importati non
   // restano in attesa: comparirebbero senza avviso alla prossima apertura delle Impostazioni
-  if (!openSettings && !m_config.nbm_prefill ().isEmpty ())
+  // (con la guida radio/HRD si va comunque alle Impostazioni, quindi i valori non si scartano)
+  if (!openSettings && !openGuide && !m_config.nbm_prefill ().isEmpty ())
     {
       LOG_INFO ("Primo avvio: Impostazioni non aperte, valori importati non applicati e scartati ("
                 << m_config.nbm_prefill ().keys ().join (", ") << "); l'importazione resta nel menu File");
@@ -12641,6 +12727,7 @@ void MainWindow::nbmFirstRun ()
   if (!m_settings->contains ("NBM/Rules/Modes/1296")) m_settings->setValue ("NBM/Rules/Modes/1296", QString {});   // libero
   m_settings->setValue ("NBM/FirstRunDone", true);
   if (openSettings) QTimer::singleShot (0, ui->actionSettings, &QAction::trigger);
+  else if (openGuide) QTimer::singleShot (0, this, [this] {nbmRadioHrdGuide ();});   // IC8TEM-Claude (17/12)
 }
 
 // ======================================================================================
