@@ -5742,18 +5742,20 @@ void MainWindow::stopWCTimeout()
   auto_tx_mode(false);
 }
 
-// IC8TEM-Claude (10/12, voce 134): wsjtx_status.txt e, uguale, nbmodes_status.txt (YA-ROT) nella
+// IC8TEM-Claude (10/12, voce 134): wsjtx_status.txt e nbmodes_status.txt (YA-ROT) nella
 // cartella temporanea dell'istanza; scrittura atomica (file temporaneo e rinomina), chi legge non
 // trova mai il file a meta'. Chiamata da statusChanged e a ogni cambio del locatore DX.
+// Verifica 451, R5-5 (17/12): i campi HOT solo in nbmodes_status.txt, wsjtx_status.txt sempre di sei campi come WSJT-X.
 void MainWindow::writeStatusFiles ()
 {
-  auto const text = nbm::status_file::line (m_operatingFrequency.rx (), m_mode, m_hisCall,
-                                            ui->rptSpinBox->value (), m_mode, m_hisGrid,
-                                            nbmHotStatusFields ());   // voce 403: azimut HOT;A|B;lato, solo MS e casella accesa
+  auto const lines = nbm::status_file::lines (m_operatingFrequency.rx (), m_mode, m_hisCall,
+                                              ui->rptSpinBox->value (), m_mode, m_hisGrid,
+                                              nbmHotStatusFields ());   // voce 403: azimut HOT;A|B;lato, solo MS e casella accesa
+  auto const& text = lines.nbmodes;   // la riga completa: se non cambia, non cambia neanche quella di sei campi
   if (text == m_lastStatusFileText) return;   // niente da cambiare: non riscrive a ogni chiamata
   QString error;
   auto const wsjtxPath = m_config.temp_dir ().absoluteFilePath (nbm::status_file::wsjtxFileName ());
-  if (!nbm::status_file::writeAtomic (wsjtxPath, text, &error)) {
+  if (!nbm::status_file::writeAtomic (wsjtxPath, lines.wsjtx, &error)) {
     m_lastStatusFileText.clear ();
     if (m_splash && m_splash->isVisible ()) m_splash->hide ();
     MessageBox::warning_message (this, tr ("Status File Error")

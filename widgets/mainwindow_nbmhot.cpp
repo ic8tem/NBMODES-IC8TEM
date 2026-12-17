@@ -159,9 +159,10 @@ void MainWindow::nbmShowHotOptions ()
   src->setWordWrap (true);
   src->setStyleSheet ("color:#6d6d6d;font-size:11px;");
   v->addWidget (src);
-  // revisione: YA-ROT che legge il file di stato riceve solo il locatore e sceglie da solo (YA-ROT 1.0.1, 13 gradi)
+  // revisione: YA-ROT fino alla 1.0.3 riceve dal file di stato solo il locatore e sceglie da solo (13 gradi); la 1.0.4
+  // legge l'azimut HOT da nbmodes_status.txt (verifica 451, R5-5: non piu' da wsjtx_status.txt)
   auto * yarot = new QLabel {tr ("Valid for the rotator driven by NBMODES (Tools › Rotator: rotctld or PstRotator UDP, also towards YA-ROT). "
-                                 "YA-ROT reading the status file gets only the locator and computes HOT by itself."), &dlg};
+                                 "YA-ROT 1.0.4 reads the HOT azimuth from nbmodes_status.txt; older versions get only the locator and compute HOT by themselves."), &dlg};
   yarot->setWordWrap (true);
   yarot->setStyleSheet ("color:#6d6d6d;font-size:11px;");
   v->addWidget (yarot);

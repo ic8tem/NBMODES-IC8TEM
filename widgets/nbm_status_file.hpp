@@ -13,6 +13,8 @@
 // tre campi in piu': azimut HOT (gradi interi 0-359);lettera A o B;lato sul terreno N, E, S o W
 //   es. 144.36;MSK144;IK0ABC;26;MSK144;JN61;262;A;S
 // Altrimenti la riga resta di sei campi come prima: i lettori vecchi (YA-ROT 1.0.1) leggono i primi sei.
+// Verifica 451, punto R5-5 (17/12): i campi HOT vanno SOLO in nbmodes_status.txt (YA-ROT 1.0.4 lo legge al posto di
+// wsjtx_status.txt quando c'e'); wsjtx_status.txt resta sempre di sei campi, uguale a WSJT-X, per i lettori di terzi.
 //
 // Funzioni pure per provarle in test_nbm_status_file; la scrittura passa da
 // QSaveFile (file temporaneo e poi rinomina) così chi legge non trova mai un
@@ -48,6 +50,21 @@ namespace nbm
       return frequencyMHz (rxHz) + ';' + mode + ';' + hisCall + ';'
         + QString::number (report) + ';' + txMode + ';' + grid
         + (hot.isEmpty () ? QString {} : QStringLiteral (";") + hot) + '\n';
+    }
+
+    // Verifica 451, R5-5: le due righe dello stesso stato. wsjtx_status.txt sempre di sei campi come WSJT-X;
+    // nbmodes_status.txt con i campi HOT in coda, se ci sono
+    struct Lines
+    {
+      QString wsjtx;
+      QString nbmodes;
+    };
+
+    inline Lines lines (quint64 rxHz, QString const& mode, QString const& hisCall,
+                        int report, QString const& txMode, QString const& hisGrid, QString const& hot)
+    {
+      return {line (rxHz, mode, hisCall, report, txMode, hisGrid),
+              line (rxHz, mode, hisCall, report, txMode, hisGrid, hot)};
     }
 
     // Voce 403: i tre campi HOT in coda alla riga, «262;A;S». Vuoto (nessun campo) se l'azimut non e' valido.
