@@ -3928,11 +3928,12 @@ una fonte sola.
 
 ### Le opzioni
 
-- **Aggiorna da solo e riavvia**: accesa di serie; spenta, NBMODES non controlla più da solo.
+- **Controlla, scarica e verifica da solo, poi chiede prima di installare**: accesa di serie; spenta, NBMODES non
+  controlla più da solo.
 - **Controlla ora** fa subito un controllo; se avevi risposto «Più tardi», rifà la domanda. In basso si leggono la
   versione installata e lo stato.
-- **Token GitHub** e **Versioni**, se li vedi ancora: non servono e non contano più. Nessun utente deve creare o
-  scrivere un token: NBMODES legge le release pubbliche senza autenticazione. Un token scritto in passato viene tolto
+- Nella finestra non ci sono più **Token GitHub** e **Versioni**: nessun utente deve creare o scrivere un token,
+  NBMODES legge solo le release ufficiali, senza autenticazione. Un token scritto in passato viene tolto
   dal portachiavi al primo avvio di questa versione (riga `AGGIORNAMENTO` nel registro verboso); se ne avevi creato uno
   su github.com, revocalo da lì (Settings › Developer settings).
 

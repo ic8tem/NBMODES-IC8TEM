@@ -19580,32 +19580,23 @@ void MainWindow::nbmUpdaterDialog ()
   QDialog dlg {this};
   dlg.setWindowTitle (tr ("Automatic updates"));
   auto * l = new QVBoxLayout {&dlg};
-  auto * on = new QCheckBox {tr ("Update by itself and restart (only when not transmitting and Enable Tx is off)"), &dlg};
+  // IC8TEM-Claude (16/12, voce 454, IC8TEM: «iz7auh mi ha mostrato finestra di token: serve?» — NO, «Strada A»,
+  // «Con conferma»): via il campo del token e la scelta delle versioni (solo release ufficiali); la casella dice che
+  // prima di installare NBMODES chiede.
+  auto * on = new QCheckBox {tr ("Check, download and verify by itself, then ask before installing"), &dlg};
   on->setChecked (m_nbmUpdater->enabled ());
   l->addWidget (on);
-  auto * form = new QFormLayout;
-  auto * chan = new QComboBox {&dlg};
 #ifdef NBM_SVILUPPO
-  // voce 29: la build di sviluppo vede solo il canale «sviluppo» (release -dev) e non lo cambia
-  chan->addItem (tr ("Development builds only (releases tagged -dev)"), "sviluppo");
-  chan->setEnabled (false);
+  // revisione 17/12: la build di sviluppo guarda le release -dev (canale «sviluppo»), non quelle ufficiali
+  auto * help = new QLabel {tr ("Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), "
+                                "at start-up and once a day, without any token. The package is checked with its SHA-256 "
+                                "fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when "
+                                "the station is idle."), &dlg};
 #else
-  chan->addItem (tr ("Test versions (drafts, need the token)"), "collaudo");
-  chan->addItem (tr ("Public versions only"), "stabile");
+  auto * help = new QLabel {tr ("NBMODES looks only at the official releases on GitHub, at start-up and once a day, "
+                                "without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks "
+                                "«Install now?» (never while transmitting) and restarts when the station is idle."), &dlg};
 #endif
-  chan->setCurrentIndex (qMax (0, chan->findData (m_nbmUpdater->channel ())));
-  form->addRow (tr ("Versions:"), chan);
-  auto * tok = new QLineEdit {&dlg};
-  tok->setEchoMode (QLineEdit::Password);
-  bool const hadToken = !m_nbmUpdater->token ().isEmpty ();
-  tok->setPlaceholderText (hadToken ? tr ("saved in the system keychain (write a new one to replace it)")
-                                    : tr ("github_pat_…"));
-  form->addRow (tr ("GitHub token:"), tok);
-  l->addLayout (form);
-  auto * help = new QLabel {tr ("Test versions are draft releases, visible only to the author and the collaborators. "
-                                "To see them NBMODES needs a personal GitHub token: github.com › Settings › Developer settings › "
-                                "Fine-grained tokens, repository NBMODES-IC8TEM only, permission Contents: Read and write "
-                                "(GitHub shows drafts only to those who can write). The token stays only in the system keychain."), &dlg};
   help->setWordWrap (true);
   l->addWidget (help);
   auto * status = new QLabel {&dlg};
@@ -19618,16 +19609,7 @@ void MainWindow::nbmUpdaterDialog ()
   l->addWidget (status);
   auto * box = new QDialogButtonBox {QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dlg};
   auto * check = box->addButton (tr ("Check now"), QDialogButtonBox::ActionRole);
-  auto apply = [this, on, chan, tok] {
-      m_nbmUpdater->setEnabled (on->isChecked ());
-      m_nbmUpdater->setChannel (chan->currentData ().toString ());
-      if (!tok->text ().trimmed ().isEmpty ())
-        {
-          if (!m_nbmUpdater->setToken (tok->text ()))
-            nbmShowError (tr ("GitHub token"), tr ("The system keychain is not available: the token was not saved."));
-          tok->clear ();
-        }
-    };
+  auto apply = [this, on] {m_nbmUpdater->setEnabled (on->isChecked ());};
   connect (check, &QPushButton::clicked, &dlg, [this, apply] {apply (); m_nbmUpdater->checkNow (true);});
   connect (box, &QDialogButtonBox::accepted, &dlg, [&dlg, apply] {apply (); dlg.accept ();});
   connect (box, &QDialogButtonBox::rejected, &dlg, &QDialog::reject);
