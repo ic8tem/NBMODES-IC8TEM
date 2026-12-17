@@ -73,14 +73,14 @@ Stato: **importata** = c'era già (7/12, voce 122); **nuova** = aggiunta con la 
 
 | Chiave JTDX | Significato | Proposta |
 |---|---|---|
-| `MainWindow/WantedCountryCommaList` | Wanted per paese, scritti per **prefisso DXCC** (es. S0, JD1/O) | NBMODES li vuole per nome fra virgolette: convertirli col cty.dat al momento dell'importazione (domanda 2) |
+| `MainWindow/WantedCountryCommaList` | Wanted per paese, scritti per **prefisso DXCC** (es. S0, JD1/O) | **fatta** (risposta 2): nome dal cty.dat, WAE comprese |
 | `MainWindow/ShowWanted`, `WantedStateCommaList` | mostra i Wanted; Wanted per stato USA | NBMODES colora i Ricercati sempre; gli stati USA come Ricercati non ci sono |
 | `Common/ClearWGridAtLog`, `ClearStateAtLog` | togli locatore / stato dopo il log, separato dai nominativi | NBMODES ha un interruttore solo |
-| `EnableCallsignFilter` + `CallsignFilterList`, `EnableCountryFilter` + `CountryFilterList` | filtri di JTDX: **nascondono** le righe dei nominativi / paesi della lista | equivalenti: lista nera (nominativi) e Filtri › DXCC no (`NBM/Filter/DxccNo`, accetta i prefissi). Non importati: nascondono stazioni, e la 441 ha fatto delle tre caselle della vista JTDX un'**evidenziazione** (domanda 3) |
+| `EnableCallsignFilter` + `CallsignFilterList`, `EnableCountryFilter` + `CountryFilterList` | filtri di JTDX: **nascondono** le righe dei nominativi / paesi della lista | **fatta** (risposta 3): elenco ignorati + «Nascondi › elenco ignorati», e Filtri › DXCC no |
 | `EnableContent` + `Content` | nasconde i messaggi liberi con quelle parole (AVI, GIF, JPG…) | manca; si può fare come lista nera di parole |
 | `ShowCQMsgsOnly`, `ShowCQ73MsgsOnly` | solo CQ; solo CQ e 73 | c'è solo «CQ, RR73 e 73» (`ShowCQRRR73MsgsOnly`) e la casella «CQ only» di WSJT-X |
-| `HideTxMessages` | non scrive le proprie TX in Attività di banda | manca (NBMODES le mostra in giallo, C7) |
-| `countryPrefix`, `stateName` | prefisso accanto al paese; nome dello stato USA | mancano |
+| `HideTxMessages` | «Hide partially transmitted messages»: la riga TX di un messaggio cambiato entro 2 s non resta (corretto il 17/12: prima qui c'era «non scrive le proprie TX») | **fatta** (`NBM/HidePartialTx`) |
+| `countryPrefix`, `stateName` | prefisso al posto del nome; stato USA dal locatore | **fatte**: prefisso accanto al nome (`NBM/PrefixBesideCountry`), stato = `MapGridEntity` |
 | `callsignLogFiltering`, `gridLogFiltering`, `timeFromLogFiltering` | «già lavorato» calcolato dal log a partire da una data | manca (NBMODES guarda tutto il log) |
 | `differentBackground`, `cyanBackground`, `yellowBackground` | colore di fondo della finestra della frequenza RX (solo rc9) | da capire in JTDX rc9 (non nel codice pubblico) |
 | `AlertOnNewPx`, `AlertOnNewPxOB` | avviso sonoro per prefisso nuovo | NBMODES non ha l'avviso prefisso |
@@ -106,7 +106,14 @@ Stato: **importata** = c'era già (7/12, voce 122); **nuova** = aggiunta con la 
 Il registro verboso ora ha una riga così (solo numeri):
 `Importazione JTDX: 638 chiavi nel file, N importate, M ignorate (...)`.
 
-## Domande per IC8TEM
+## Risposte di IC8TEM (17/12) e cosa è cambiato
+
+1. «Sì, va bene così»: nessun cambio.
+2. «i nomi dei paesi ricercati vanno secondo i prefissi, compreso della lista wae (is0 it9)»: `WantedCountryCommaList` → Ricercati, ogni prefisso col nome del suo paese dal cty.dat (`widgets/NbmCtyPrefix.hpp`; IS0 «"Sardinia"», IT9 «"Sicily"», JD1/O «"Ogasawara"»); un prefisso sconosciuto finisce nell'elenco dei non importati.
+3. «Nascondere, come JTDX»: `CallsignFilterList` → elenco ignorati (`ignore.list`, al riavvio) + «Nascondi › elenco ignorati»; `CountryFilterList` → «DXCC no» col prefisso principale. Solo se il filtro è acceso in JTDX.
+4. «Nascondi le mie TX» e «Prefisso e stato». **Correzione dello studio**: nel codice di JTDX `HideTxMessages` è «Hide partially transmitted messages» (tooltip: la riga del messaggio trasmesso per meno di 2 s non resta), non «non scrive le proprie TX». Fatta così (`NBM/HidePartialTx`); per non vedere affatto le proprie TX c'è `Tx2QSO`, già importata. `countryPrefix` in JTDX scrive il prefisso al posto del nome (in NBMODES c'era già: `PrincipalPrefix`); per IC8TEM «accanto»: `NBM/PrefixBesideCountry`, «IT9 Sicily». `stateName` → `Configuration/MapGridEntity` (già in NBMODES). Poi IC8TEM: «USA e Canada»: anche la provincia canadese, dal nominativo (lo `state_data.bin` di JTDX ha solo gli stati USA).
+
+## Domande per IC8TEM (17/12, con le risposte sopra)
 
 1. In JTDX «don't show it» nasconde le righe dei già lavorati; in NBMODES va su «Nascondi già lavorati» (`HideB4`),
    che nasconde anche i CQ di chi hai già collegato. Va bene così?
