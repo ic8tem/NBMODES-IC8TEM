@@ -183,7 +183,8 @@ void MainWindow::nbmDivSdrPeriod (QString const& utc, QVector<short> const& samp
   qint64 const now = nowMs ();
   qint64 const start = nbm::diversity::lineMs (now, utc);
   qint64 const per = m_nbmDiv.periodMs ();
-  if (qint64 (samples.size ()) * 1000 >= per * 12 * 8 / 10) m_nbmDiv.noteSdrDecoded (start, nbmDivBand ());
+  // voce 457 (verifica 451, punto 7): soglia dell'80 % in NbmDiversity.hpp, prima sbagliata di un fattore 1000
+  if (nbm::diversity::sdrPeriodComplete (samples.size (), per)) m_nbmDiv.noteSdrDecoded (start, nbmDivBand ());
   else LOG_INFO ("Doppio ascolto (voce 450): periodo " << utc << " dell'SDR incompleto (" << samples.size ()
                  << " campioni), le righe della radio non contano come solo R");
   // solo con «Salva tutto» nel menu File, come il WAV della radio (con «Salva solo i decodificati» quello si cancella)

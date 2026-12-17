@@ -77,6 +77,21 @@ private slots:
     QVERIFY (!blockAuto (false, Kind::SdrOnly, true));
   }
 
+  // voce 457 (verifica 451, punto 7): un periodo dell'SDR conta solo se ha almeno l'80 % dei campioni a 12 kHz
+  void sdrPeriodComplete ()
+  {
+    using nbm::diversity::sdrPeriodComplete;
+    QVERIFY (sdrPeriodComplete (180000, 15000));    // FT8 intero
+    QVERIFY (sdrPeriodComplete (144000, 15000));    // FT8 all'80 %
+    QVERIFY (!sdrPeriodComplete (143999, 15000));
+    QVERIFY (!sdrPeriodComplete (36000, 15000));    // KiwiSDR ricollegato a 12 s: 3 s di audio
+    QVERIFY (!sdrPeriodComplete (144, 15000));      // prima bastava questo
+    QVERIFY (sdrPeriodComplete (72000, 7500));      // FT4 all'80 %
+    QVERIFY (!sdrPeriodComplete (71999, 7500));
+    QVERIFY (!sdrPeriodComplete (0, 15000));
+    QVERIFY (!sdrPeriodComplete (180000, 0));
+  }
+
   void lineTimes ()
   {
     QCOMPARE (lineMs (k1030 + 5000, "103000"), k1030);

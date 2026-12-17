@@ -36,6 +36,19 @@ IC8TEM: «quando hai finito questa unione, devi rileggere tutto quello che ti ho
 - **Documento tecnico sulla decodifica** (14/12): «apri nuova sessione per discussione di un documento tecnico che spieghi come sia effettuata la decodifica nei vari modi (ft8 ft4 q65 msk144 fsk441 etc)»: sessione `doc-decodifica-modi` aperta, nessun commit ancora. Decisione: «JTTY COME FST4 E QRA64 NON MI INTERESSANO DA AGGIUNGERE AL PROGRAMMA, COSì COME JS8CALL».
 - **439**: i rami del cloud toccano solo FT8, nessun file FT4.
 
+## Voce 458 (17/12, dalla 412): «Remove saved files after 30 days» cancellava ogni file vecchio della cartella Save — FATTA il 17/12
+
+- Prima: `MainWindow::remove_old_files` cancellava all'avvio TUTTI i file più vecchi di 30 giorni nella cartella di salvataggio (documenti, WAV dell'operatore, qualunque cosa).
+- Ora: solo *.wav e *.c2 col nome di WSJT-X che il programma stesso dà (`widgets/NbmSavedFiles.hpp`), riga nel registro verboso con quanti cancellati; prova `test_nbm_saved_files`.
+- **Resta un rischio vero (file in fila, non toccato):** `nbmPruneSavedWav` in `mainwindow_nbmlayout.cpp` (P2, «WAV salvati conservati per N giorni») è **acceso di serie a 7 giorni** (`mainwindow_settings.cpp`, `WavOnByDefault`), gira 60 s dopo l'avvio e poi ogni 6 ore e cancella ancora ogni *.wav/*.c2 scrivibile più vecchio (Salva 1/2 del Display MS, WAV dell'operatore, JTTY, WAV di altri programmi nella stessa cartella). Rimedio: usare `nbm::savedfiles::removable` anche lì (voce a sé, quando il file è libero).
+- Lasciati apposta (nome non WSJT-X): spezzoni dei ping MSK144 `<periodo>_<ss.s>s.wav`, Display MS, JTTY. Se IC8TEM vuole anche gli spezzoni dei ping, si aggiunge il loro formato.
+
+## Voce 457 (17/12, verifica 451 punti 4 e 7): tetto ALC che scende e contatori del doppio ascolto — FATTA il 17/12
+
+- ALC automatico (voce 405): tetto dei 6 dB contato da quanto ha abbassato la guardia, salvato in `NBM/AlcDrop/<chiave>` (banda con la memoria potenza TX per banda, «tutte» senza, «<banda>-Tune» per il Tune con la sua memoria), azzerato solo da un gesto dell'operatore su Vol TX o dalla taratura ALC; avviso del limite una volta per banda. Revisione avversaria: corretti il conto per banda con un solo Vol TX (si sommava 6 dB per banda), il Tune che consumava il margine della TX, la taratura che non lo ridava, la causa «ALC automatico». Prove nuove in `test_nbm_alc_guard` (riavvio, fine Tune, banda, avviso).
+- Doppio ascolto (voce 450): soglia dell'80 % del periodo SDR corretta (`nbm::diversity::sdrPeriodComplete`, prima sbagliata di un fattore 1000); prova in `test_nbm_diversity`.
+- Da provare in aria: radio con ALC vero (IC-7300/IC-9700), drive alto, poi riavvio, Tune e cambio banda: Vol TX non deve scendere oltre 6 dB dal valore scelto.
+
 ## Voce 467 (17/12): autori dei filtri ZAP e NB2 nei ringraziamenti — FATTA il 17/12 (solo testi)
 
 IC8TEM: «inserisci nei ringraziamenti chi ha prodotto il filtro zap e chi ha prodotto il filtro nb2».
