@@ -179,6 +179,9 @@ Vedi «Lingua e nomi dei comandi» nel capitolo **Che cos'è NBMODES**.
 - **Spettro** più stretto (voci 426 e 463): sui monitor 4:3 la cascata scende fino a 0-3000 Hz in 1024 pixel, la testata
   va a capo, c'è la casella **Scala** come in JTDX.
 - **Display MS in finestra a parte** più piccolo di un terzo, con le scritte uguali (voce 464).
+- **Spettro audio da 0 a 3000 Hz** di base (voce 483): alla prima apertura lo spettro mostra 0-3000 Hz e **Inizio**
+  resta sempre in vista nella testata. La **decodifica** però arriva sempre almeno fino a 4000 Hz: i segnali sopra i
+  3000 Hz si decodificano anche se nello spettro non li vedi.
 - **Rotella solo dopo un clic** (voce 446): Vol RX, Vol TX, AGC e Potenza cambiano con la rotella solo dopo un clic sul
   cursore, così non si cambiano per sbaglio passandoci sopra col mouse.
 
@@ -224,11 +227,13 @@ da WSJT-X, JTDX o MSHV» nel capitolo **Installazione e primo avvio**.
 - **MSK144**: un ping si decodifica una volta sola, niente righe doppie (voce 473).
 - **Ricerca del locatore** (pulsante Ricerca, Ctrl+L, doppio clic) anche oltre il milione di righe di CALL3.TXT: prima
   i nominativi dopo OM6KDD non si trovavano (voce 419).
+- **Due NBMODES aperti** (voce 484): le decodifiche della fase tardiva non si mescolano più fra le due copie; prima una
+  copia poteva mostrare righe tardive che venivano dall'altra.
 
 ## Radio e CAT
 
 - **TX sulla stessa frequenza del DX** (voce 482): la casella nuova **Permetti la TX sulla stessa frequenza del DX**
-  (*Impostazioni › Generale*, riquadro **Comportamento**) è **accesa di serie**, anche per chi aggiorna. Vuol dire che
+  (*Impostazioni › Generale*, riquadro **Comportamento**) è **accesa di serie**, anche per chi aggiorna dalla 1.10.0. Vuol dire che
   in FT8 e FT4 non c'è più lo stop anti-QRM di WSJT-X: se chiami il DX sulla sua frequenza e lui risponde a un altro,
   la TX continua. Lo stop resta in Fox/Hound, nei contest, con la Caccia W&P+ e con la Multi Answer. Se vuoi il
   comportamento di WSJT-X e JTDX, togli la spunta. Chiesta da IK0NHT.
@@ -278,6 +283,15 @@ Descrizione completa nel capitolo **VHF: tropo, aerei, chat e rotore**.
 Le macro Tx1–Tx7 come in MSHV, anche per MSK144, FT8, FT4, Q65 e JT65, stanno nella scheda **Tx Macros** delle
 Impostazioni; **☰ › Strumenti › Macro MS (come MSHV)…** apre quella scheda. Le macro di serie danno gli stessi messaggi
 di prima (voce 427). Vedi «Macro come in MSHV» nel capitolo **Meteor scatter**.
+
+## Memoria sui PC con poca RAM
+
+- **Cascata e scheda grafica** (voce 481): con alcune schede grafiche la cascata disegnata dalla GPU continuava a
+  prendere memoria. Ora NBMODES se ne accorge, passa il disegno al processore e lo scrive nella barra di stato. Con
+  **☰ › Vista › Disegno di waterfall e spettro › Automatico (GPU se adatta)** riprova la GPU dopo 7 giorni (un driver
+  nuovo può aver corretto il difetto); con **Sempre con la GPU** resta sulla GPU.
+- **Storico dei pannelli** (voce 481): sui PC con 4 GB di RAM o meno i pannelli delle decodifiche tengono le ultime
+  2000 righe, così la memoria non cresce nelle sessioni lunghe. Sugli altri PC lo storico resta com'era.
 
 ## Aggiornamenti e file salvati più sicuri
 

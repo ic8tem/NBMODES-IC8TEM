@@ -156,6 +156,7 @@ See «Language and command names» in the **What NBMODES is** chapter.
 - **Sub-profiles** visible in every view (item 440): a button with the profile name in the status bar of the JTDX view and in the bottom strip of the compact view.
 - **Narrower spectrum** (items 426 and 463): on 4:3 monitors the waterfall goes down to 0-3000 Hz in 1024 pixels, the header wraps, and there is the **Scale** box as in JTDX.
 - **MS display in a separate window** one third smaller, with the same text size (item 464).
+- **Audio spectrum from 0 to 3000 Hz** by default (item 483): when first opened the spectrum shows 0-3000 Hz and **Start** always stays in view in the header. **Decoding**, however, always reaches at least 4000 Hz: signals above 3000 Hz are decoded even if you do not see them in the spectrum.
 - **Wheel only after a click** (item 446): Vol RX, Vol TX, AGC and Power change with the wheel only after a click on the slider, so you do not change them by mistake when the mouse passes over them.
 
 Full description in the **The main window** chapter.
@@ -186,10 +187,12 @@ Full description in the **Colors, notifications and filters** chapter.
 - **MSK144**: a ping is decoded only once, no double lines (item 473).
 - **Locator lookup** (Lookup button, Ctrl+L, double click) also beyond one million lines of CALL3.TXT: before, the callsigns after OM6KDD were not found (item 419).
 
+- **Two NBMODES open** (item 484): the late-phase decodes no longer mix between the two copies; before, one copy could show late lines that came from the other.
+
 ## Radio and CAT
 
 - **TX on the same frequency as the DX** (item 482): the new box **Allow TX on the same frequency as the DX**
-  (*Settings › General*, **Behavior** box) is **on by default**, also for those who update. This means that in FT8 and
+  (*Settings › General*, **Behavior** box) is **on by default**, also for those who update from 1.10.0. This means that in FT8 and
   FT4 the WSJT-X anti-QRM stop is gone: if you call the DX on their own frequency and they answer someone else, TX goes
   on. The stop stays in Fox/Hound, in contests, with W&P+ Hunt and with Multi Answer. If you want the WSJT-X and JTDX
   behaviour, untick it. Asked for by IK0NHT.
@@ -226,6 +229,11 @@ Full description in the **VHF: tropo, aircraft, chat and rotator** chapter.
 ## Macros like MSHV
 
 The Tx1–Tx7 macros as in MSHV, also for MSK144, FT8, FT4, Q65 and JT65, are in the **Tx Macros** tab of the Settings; **☰ › Tools › MS macros (as MSHV)…** opens that tab. The default macros give the same messages as before (item 427). See «Macros as in MSHV» in the **Meteor scatter** chapter.
+
+## Memory on PCs with little RAM
+
+- **Waterfall and graphics card** (item 481): with some graphics cards the waterfall drawn by the GPU kept taking memory. Now NBMODES notices it, moves the drawing to the processor and says so in the status bar. With **☰ › View › Waterfall and spectrum drawing › Automatic (GPU if suitable)** it tries the GPU again after 7 days (a new driver may have fixed the fault); with **Always with the GPU** it stays on the GPU.
+- **Panel history** (item 481): on PCs with 4 GB of RAM or less the decode panels keep the last 2000 lines, so memory does not grow in long sessions. On the other PCs the history stays as it was.
 
 ## Safer updates and saved files
 
