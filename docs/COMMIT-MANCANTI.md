@@ -36,6 +36,15 @@ IC8TEM: «quando hai finito questa unione, devi rileggere tutto quello che ti ho
 - **Documento tecnico sulla decodifica** (14/12): «apri nuova sessione per discussione di un documento tecnico che spieghi come sia effettuata la decodifica nei vari modi (ft8 ft4 q65 msk144 fsk441 etc)»: sessione `doc-decodifica-modi` aperta, nessun commit ancora. Decisione: «JTTY COME FST4 E QRA64 NON MI INTERESSANO DA AGGIUNGERE AL PROGRAMMA, COSì COME JS8CALL».
 - **439**: i rami del cloud toccano solo FT8, nessun file FT4.
 
+## Voce 467 (17/12): autori dei filtri ZAP e NB2 nei ringraziamenti — FATTA il 17/12 (solo testi)
+
+IC8TEM: «inserisci nei ringraziamenti chi ha prodotto il filtro zap e chi ha prodotto il filtro nb2».
+- Ramo `claude/v467-autori-zap-nb2-6e13d0` da rel1100 (1db5d293f). Nessun codice funzionale: solo testi e commenti.
+- Trovato (prove scritte): **NB2** = idea del noise blanker NB2 di WDSP, Warren Pratt NR0V (GPLv2+), con il «con e senza» di MSHV-IC8TEM (IC8TEM su MSHV di LZ2HV) e la riparazione LPC come in `hvmsknoise.h` (UHSDR, Michael Wild DL2FW); **ZAP** = idea dello ZAP del vecchio WSJT (Joe Taylor K1JT e WSJT Development Group). Il codice è scritto per NBMODES.
+- Aggiunto in `widgets/about.cpp` (e `translations/wsjtx_it.ts`), `README.md` (tabella e Ringraziamenti/Thanks), `manual/manuale-it.md` e `manuale-en.md` (capitoli ZAP/NB2, Provenienza, tabella, Crediti), `docs/PROVENIENZA.md`, `docs/COLLABORATORI.md`; righe di provenienza in `lib/nbm_blank.f90`, `lib/nbm_mscleaner.*`, `lib/ft8_decode.f90`.
+- Da fare dopo l'unione: rigenerare `manual_it.html`, `manual_en.html` e i PDF col flusso del manuale (`manual/build-manual.sh`, CI `nbmodes-manuale.yml`); qui sono stati toccati solo i sorgenti `.md`.
+- Incerto, da chiedere a IC8TEM se vuole una prova in più: l'origine del «con e senza» (nessuna prova scritta che venga da WDSP; il commento dice solo «idea di MSHV-IC8TEM»).
+
 ## Voce 460 (17/12): punti bassi della verifica 451 — FATTA in parte il 17/12
 
 Dalla verifica 451 (IC8TEM: «fra 6 ore vorrei una nuova verifica su codice principale e su tutti i commit»; report in `NBMODES-build\memoria\verifica-451-17dic.md`), la sessione generale ha assegnato a questa voce i punti bassi e le piccolezze sicure, fuori dai file su cui lavorano altre sessioni. Ramo `v460-punti-bassi` da rel1100 3c0c49cfd.

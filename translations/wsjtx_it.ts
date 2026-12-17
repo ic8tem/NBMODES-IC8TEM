@@ -576,6 +576,11 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
+        <source>Signal filters (Signal row), code written for NBMODES: NB2 follows the NB2 noise blanker of WDSP (Warren Pratt, NR0V, GPLv2 or later), with the &quot;with and without&quot; second pass from MSHV-IC8TEM (IC8TEM, on MSHV by LZ2HV) and the optional linear prediction repair as in the UHSDR blanker (Michael Wild, DL2FW, GPLv3); ZAP follows the ZAP of the old WSJT (Joe Taylor, K1JT, and the WSJT Development Group).</source>
+        <translation>Filtri della riga «Segnale», codice scritto per NBMODES: NB2 segue il noise blanker NB2 di WDSP (Warren Pratt, NR0V, GPLv2 o successiva), con il secondo passaggio «con e senza» di MSHV-IC8TEM (IC8TEM, su MSHV di LZ2HV) e la riparazione a predizione lineare, facoltativa, come nel blanker di UHSDR (Michael Wild, DL2FW, GPLv3); ZAP segue lo ZAP del vecchio WSJT (Joe Taylor, K1JT, e il WSJT Development Group).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
         <source>Ideas from JTSkimmer (Alex Shovkoplyas, VE3NEA, GPLv3) rewritten in C++ without copying code: pause of the SDR decodes during TX, ppm correction, blanker threshold, colours and alerts of the wide band, DX cluster/UDP outputs, I/Q output for QMAP/MAP65.</source>
         <translation>Idee di JTSkimmer (Alex Shovkoplyas, VE3NEA, GPLv3) riscritte in C++ senza copiare codice: pausa delle decodifiche SDR durante la TX, correzione ppm, soglia del blanker, colori e avvisi della banda larga, uscite cluster DX/UDP, uscita I/Q per QMAP/MAP65.</translation>
     </message>
