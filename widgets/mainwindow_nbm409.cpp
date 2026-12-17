@@ -45,12 +45,21 @@ void MainWindow::nbmTelnetWindow ()
         }
     });
   // doppio clic su una riga «DX de»: QSY e nominativo, mai la TX (scelta del bozzetto approvato il 14/12)
+  // IC8TEM-Claude (17/12, voce 459, IC8TEM: «Cambia e spegni TX»): con la TX armata Abilita TX si spegne (nbmSpotQsy);
+  // con un messaggio in aria anche nominativo e messaggi aspettano la fine del periodo (prima cambiavano in aria)
   connect (w, &nbm::TelnetWindow::spotActivated, this, [this] (nbm::ClusterSpot const& s) {
       LOG_INFO ("Telnet cluster: QSY " << s.kHz << " kHz su " << s.dx);
-      if (!m_transmitting) requestNominalFrequencyChange (Frequency (qRound64 (s.kHz * 1000.0)), FrequencyRequestOrigin::User);
-      ui->dxCallEntry->setText (s.dx);
-      if (!s.grid.isEmpty ()) ui->dxGridEntry->setText (s.grid);
-      genStdMsgs (m_rpt);
+      nbmSpotQsy (QStringLiteral ("Telnet cluster"), s.dx + QStringLiteral (" ") + QString::number (s.kHz, 'f', 1)
+                  + QStringLiteral (" kHz"), [this, s] {
+          if (!requestNominalFrequencyChange (Frequency (qRound64 (s.kHz * 1000.0)), FrequencyRequestOrigin::User))
+            {
+              LOG_INFO ("Telnet cluster: QSY verso " << s.dx << " rifiutato, nominativo non cambiato");
+              return;
+            }
+          ui->dxCallEntry->setText (s.dx);
+          if (!s.grid.isEmpty ()) ui->dxGridEntry->setText (s.grid);
+          genStdMsgs (m_rpt);
+        });
     });
   LOG_INFO ("Telnet cluster: finestra aperta");
   w->show ();

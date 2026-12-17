@@ -36,6 +36,13 @@ IC8TEM: «quando hai finito questa unione, devi rileggere tutto quello che ti ho
 - **Documento tecnico sulla decodifica** (14/12): «apri nuova sessione per discussione di un documento tecnico che spieghi come sia effettuata la decodifica nei vari modi (ft8 ft4 q65 msk144 fsk441 etc)»: sessione `doc-decodifica-modi` aperta, nessun commit ancora. Decisione: «JTTY COME FST4 E QRA64 NON MI INTERESSANO DA AGGIUNGERE AL PROGRAMMA, COSì COME JS8CALL».
 - **439**: i rami del cloud toccano solo FT8, nessun file FT4.
 
+## Voce 459 (17/12, verifica 451 punto 2): doppio clic su uno spot con Abilita TX acceso — FATTA il 17/12
+
+IC8TEM: «Cambia e spegni TX».
+- `MainWindow::nbmSpotQsy` (`mainwindow.cpp`) con la regola pura `widgets/NbmSpotQsy.hpp`: TX armata → Abilita TX spento come Halt (anche per la Multi Answer) e QSY; messaggio in aria (stessa regola di `nominal_qsy_locked`: coda del PTT, PTT della radio, TX JTTY) → Abilita TX spento, lo spot aspetta la fine del periodo (timer 250 ms, al massimo 330 s); Tune → niente; uno spot nuovo prende il posto di quello in attesa. QSY rifiutato → niente nominativo, messaggi, nota RX o Abilita TX.
+- Usata dal Telnet (`mainwindow_nbm409.cpp`), dall'ascolto largo e dalla tabella cluster (`mainwindow_nbmlayout.cpp`, con il via della sessione generale; patch in `NBMODES-build/memoria/v459-nbmlayout.patch`). Revisione avversaria: corretti la MA che riaccendeva la TX, il timer che non guardava il PTT della radio, il QSY rifiutato che cambiava lo stesso nominativo e accendeva la TX sulla banda vecchia, lo spot vecchio che vinceva su quello nuovo, il testo Fox/Hound.
+- Da provare a vista (Rig=None, senza TX): doppio clic con Abilita TX acceso → spento e riga nella barra di stato.
+
 ## Voce 474 (17/12, dalla 458): la pulizia P2 dei WAV cancellava anche i file non di WSJT-X — FATTA il 17/12
 
 - `nbmPruneSavedWav` (`mainwindow_nbmlayout.cpp`, via della sessione generale per l'include e il ciclo) usa `nbm::savedfiles::removableAutomatic`: nomi del programma (regola della 458) più gli spezzoni dei ping MSK144 `yyMMdd_hhmmss_ss.ss.wav`. Elenco con Writable/NoSymLinks, data prima del nome, conteggio dei lasciati nel registro. Prova `automaticPrune` in `test_nbm_saved_files`.

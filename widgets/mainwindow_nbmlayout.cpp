@@ -15052,22 +15052,35 @@ void MainWindow::nbmClusterWindow ()
       auto const dx = table->item (row, 2)->text ();
       auto const grid = table->item (row, 3)->text ();
       LOG_INFO ("DX cluster: QSY " << kHz << " kHz su " << dx << (call ? " e chiamata" : ""));
-      if (!m_transmitting) requestNominalFrequencyChange (Frequency (qRound64 (kHz * 1000.0)), FrequencyRequestOrigin::User);
-      ui->dxCallEntry->setText (dx);
-      if (!grid.isEmpty ()) ui->dxGridEntry->setText (grid);
-      genStdMsgs (m_rpt);
-      // IC8TEM-Claude (10/12, voce 154, revisione): spot in SSB o CW (quasi tutti i POTA, con il pulsante HF): il doppio
-      // clic fa solo QSY e nominativo, mai la TX automatica in un modo digitale sopra una stazione in fonia
-      if (call && it->data (Qt::UserRole).toString () == QLatin1String {"CW/SSB"})
-        {
-          LOG_INFO ("DX cluster: spot CW/SSB, niente TX automatica");
-          return;
-        }
-      if (call)
-        {
-          ui->txrb1->setChecked (true);
-          setAutoTxEnabled (true, TxControlOrigin::Local);
-        }
+      bool const voice = it->data (Qt::UserRole).toString () == QLatin1String {"CW/SSB"};
+      auto apply = [this, kHz, dx, grid, call, voice] {
+          // QSY rifiutato (TX o Tune): niente nominativo e soprattutto niente Abilita TX sulla banda vecchia
+          if (!requestNominalFrequencyChange (Frequency (qRound64 (kHz * 1000.0)), FrequencyRequestOrigin::User))
+            {
+              LOG_INFO ("DX cluster: QSY verso " << dx << " rifiutato, niente nominativo ne' TX");
+              return;
+            }
+          ui->dxCallEntry->setText (dx);
+          if (!grid.isEmpty ()) ui->dxGridEntry->setText (grid);
+          genStdMsgs (m_rpt);
+          // IC8TEM-Claude (10/12, voce 154, revisione): spot in SSB o CW (quasi tutti i POTA, con il pulsante HF): il doppio
+          // clic fa solo QSY e nominativo, mai la TX automatica in un modo digitale sopra una stazione in fonia
+          if (call && voice)
+            {
+              LOG_INFO ("DX cluster: spot CW/SSB, niente TX automatica");
+              return;
+            }
+          if (call)
+            {
+              ui->txrb1->setChecked (true);
+              setAutoTxEnabled (true, TxControlOrigin::Local);
+            }
+        };
+      // IC8TEM-Claude (17/12, voce 459, IC8TEM: «Cambia e spegni TX»): il clic (solo QSY) con Abilita TX acceso lo
+      // spegne; il doppio clic chiama di proposito il DX nuovo (Tx1 rigenerato), ma con un messaggio in aria aspetta la
+      // fine del periodo (prima nominativo e messaggi cambiavano in aria e la radio restava sulla banda vecchia)
+      if (call && !RigFrequencyChangePolicy::nominal_qsy_locked (rigFrequencyActivity ())) {apply (); return;}
+      nbmSpotQsy (QStringLiteral ("DX cluster"), dx + QStringLiteral (" ") + QString::number (kHz, 'f', 1) + QStringLiteral (" kHz"), apply);
     };
   connect (table, &QTableWidget::cellClicked, this, [qsy] (int r, int) {qsy (r, false);});
   connect (table, &QTableWidget::cellDoubleClicked, this, [qsy] (int r, int) {qsy (r, true);});
@@ -17885,29 +17898,47 @@ void MainWindow::nbmWideWatch ()
           //    FT8 con la TX armata) e lo si dice.
           // FT2 e MSK144 non sono modi della finestra principale (o non da qui): solo la frequenza, e lo si dice
           bool const mainMode = mode == QLatin1String ("FT8") || mode == QLatin1String ("FT4");
+          // IC8TEM-Claude (17/12, voce 459, IC8TEM: «Cambia e spegni TX»): con Abilita TX acceso si va sullo spot e
+          // Abilita TX si spegne, con un messaggio in aria lo spot si prende a fine periodo (nbmSpotQsy, mainwindow.cpp);
+          // prima nello stesso modo la radio si spostava con la TX armata e partiva il messaggio vecchio sulla banda nuova
+          auto const what = call + QStringLiteral (" ") + QString::number (rf / 1e6, 'f', 4) + QStringLiteral (" MHz");
           if (mainMode && mode != m_mode)
             {
-              if (m_transmitting || m_auto || m_specOp == SpecOp::FOX || m_specOp == SpecOp::HOUND)
+              if (m_specOp == SpecOp::FOX || m_specOp == SpecOp::HOUND)
                 {
-                  LOG_INFO ("Ascolto a banda larga: niente QSY verso " << call << " in " << mode << " (TX o Fox/Hound)");
-                  showStatusMessage (tr ("%1 is in %2: the radio does not move while TX is enabled or in Fox/Hound mode").arg (call, mode));
+                  LOG_INFO ("Ascolto a banda larga: niente QSY verso " << call << " in " << mode << " (Fox/Hound)");
+                  showStatusMessage (tr ("%1 is in %2: the radio does not move in Fox/Hound mode").arg (call, mode));
                   return;
                 }
-              LOG_INFO ("Ascolto a banda larga: cambio di modo " << m_mode << " -> " << mode << " per " << call);
-              requestModeChange ({mode, ModeEntry::RetunePolicy::Explicit, Frequency (qRound64 (rf)), false, true});
-              QTimer::singleShot (150, this, [this, audio, call, mode] {
-                  if (m_mode != mode) return;
-                  if (audio > 0) ui->RxFreqSpinBox->setValue (audio);
-                  if (!call.isEmpty ()) ui->dxCallEntry->setText (call);
+              nbmSpotQsy (QStringLiteral ("Ascolto a banda larga"), what, [this, rf, audio, call, mode] {
+                  if (m_specOp == SpecOp::FOX || m_specOp == SpecOp::HOUND) return;
+                  if (RigFrequencyChangePolicy::nominal_qsy_locked (rigFrequencyActivity ()))
+                    {
+                      LOG_INFO ("Ascolto a banda larga: cambio di modo per " << call << " rifiutato (TX o Tune)");
+                      return;
+                    }
+                  LOG_INFO ("Ascolto a banda larga: cambio di modo " << m_mode << " -> " << mode << " per " << call);
+                  requestModeChange ({mode, ModeEntry::RetunePolicy::Explicit, Frequency (qRound64 (rf)), false, true});
+                  QTimer::singleShot (150, this, [this, audio, call, mode] {
+                      if (m_mode != mode) return;
+                      if (audio > 0) ui->RxFreqSpinBox->setValue (audio);
+                      if (!call.isEmpty ()) ui->dxCallEntry->setText (call);
+                    });
                 });
               activateWindow ();
               return;
             }
-          if (!m_transmitting) requestNominalFrequencyChange (Frequency (qRound64 (rf)), FrequencyRequestOrigin::User);
-          if (!mainMode && !mode.isEmpty () && mode != m_mode)
-            showStatusMessage (tr ("%1 is in %2: only the frequency was set").arg (call, mode));
-          if (audio > 0) ui->RxFreqSpinBox->setValue (audio);
-          if (!call.isEmpty ()) ui->dxCallEntry->setText (call);
+          nbmSpotQsy (QStringLiteral ("Ascolto a banda larga"), what, [this, rf, audio, call, mode, mainMode] {
+              if (!requestNominalFrequencyChange (Frequency (qRound64 (rf)), FrequencyRequestOrigin::User))
+                {
+                  LOG_INFO ("Ascolto a banda larga: QSY verso " << call << " rifiutato, nota e nominativo non cambiati");
+                  return;
+                }
+              if (!mainMode && !mode.isEmpty () && mode != m_mode)
+                showStatusMessage (tr ("%1 is in %2: only the frequency was set").arg (call, mode));
+              if (audio > 0) ui->RxFreqSpinBox->setValue (audio);
+              if (!call.isEmpty ()) ui->dxCallEntry->setText (call);
+            });
           activateWindow ();
         });
     }

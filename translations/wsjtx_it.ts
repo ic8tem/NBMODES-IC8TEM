@@ -14200,6 +14200,21 @@ Doppio clic: di nuovo la larghezza automatica.</translation>
         <translation>TX non avviata: la dial di trasmissione %1 MHz è a %2 kHz dalla dial di ricezione %3 MHz (limite %4 kHz). Controlla l&apos;Operazione in Split (Impostazioni › Radio) e il VFO B della radio</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow.cpp" line="16127"/>
+        <source>Spot %1 not taken: Tune is on</source>
+        <translation>Spot %1 non preso: Tune acceso</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="16135"/>
+        <source>Spot %1: Enable Tx turned off before the QSY</source>
+        <translation>Spot %1: Abilita TX spento prima del QSY</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="16147"/>
+        <source>Spot %1: Enable Tx turned off; the message on air ends its period, then QSY</source>
+        <translation>Spot %1: Abilita TX spento; il messaggio in aria finisce il suo periodo, poi QSY</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_txswitch.cpp" line="113"/>
         <source>Tx message not changed: %1 s into the period the new message would no longer decode; it goes out in the next Tx period</source>
         <translation>Messaggio TX non cambiato: a %1 s dall&apos;inizio del periodo il messaggio nuovo non si decodificherebbe più; parte al prossimo periodo di TX</translation>
@@ -21816,8 +21831,8 @@ Migliore adesso per le meteore sporadiche: lato %9 = HOT %10. Al rotore: %11°.<
         <translation>Vale per il rotore comandato da NBMODES (Strumenti › Rotore: rotctld o PstRotator UDP, anche verso YA-ROT). YA-ROT che legge il file di stato riceve solo il locatore e calcola l&apos;HOT da solo.</translation>
     </message>
     <message>
-        <source>%1 is in %2: the radio does not move while TX is enabled or in Fox/Hound mode</source>
-        <translation>%1 è in %2: la radio non si sposta con Abilita TX acceso o in Fox/Hound</translation>
+        <source>%1 is in %2: the radio does not move in Fox/Hound mode</source>
+        <translation>%1 è in %2: la radio non si sposta in Fox/Hound</translation>
     </message>
     <message>
         <source>%1 is in %2: only the frequency was set</source>
