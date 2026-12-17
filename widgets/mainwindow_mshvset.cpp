@@ -140,7 +140,10 @@ void MainWindow::nbmMshvApplyStatics ()
   for (auto const& mode : {QStringLiteral ("JTMS"), QStringLiteral ("ISCAT"), QStringLiteral ("JT6M")})
     {
       auto const spec = nbm::mshvset::sLimitSpec (mode);
-      nbm::MshvEngine::setSLimit (mode, m_settings->value (nbm::mshvset::sLimitKey (mode), spec.def).toInt ());
+      // IC8TEM-Claude (17/12, voce 461 secondo giro): letto dove lo salva il display MS (QSettings {}, come le altre
+      // NBM/PingDisplay/*), non da m_settings: prima, dopo un riavvio, il display mostrava il valore dell'utente e il
+      // motore decodificava con quello di serie finche' non si ritoccava la casella
+      nbm::MshvEngine::setSLimit (mode, nbm::mshvset::clampSLimit (mode, QSettings {}.value (nbm::mshvset::sLimitKey (mode), spec.def).toInt ()));
     }
   nbm::MshvEngine::setMskRx (ui->cbShMsgs->isChecked (), ui->cbSWL->isChecked ());
 }
