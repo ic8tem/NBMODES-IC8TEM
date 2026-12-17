@@ -2481,6 +2481,9 @@ MainWindow::MainWindow(QDir const& temp_directory,
           grp->addAction (a);
           connect (a, &QAction::triggered, this, [this, i] {
               m_settings->setValue ("NBM/GpuWaterfall", i);
+              // IC8TEM-Claude (17/12, voce 481): «Sempre con la GPU» scelto a mano vale anche dopo lo scatto della
+              // guardia della memoria (che riparte da capo e puo' scattare di nuovo) e toglie il ricordo della scheda
+              if (i == int (nbm::GpuWaterfall::On)) {m_nbmGpuLeakSeen = false; m_settings->remove ("NBM/GpuLeakCard");}
               nbmApplyGpuWaterfall ();
             });
         }
@@ -21579,14 +21582,61 @@ void MainWindow::nbmApplyGpuWaterfall ()
 {
   if (!m_wideGraph) return;
   QString why;
-  bool const want = nbm::gpuWaterfallWanted (m_settings, &why) && m_nbmLowRam < 1
+  bool const wanted = nbm::gpuWaterfallWanted (m_settings, &why)
     && (!QStandardPaths::isTestModeEnabled () || qEnvironmentVariableIsSet ("NBM_TEST_GPU"));
+  bool const want = wanted && m_nbmLowRam < 1 && !m_nbmGpuLeakSeen;
+  // memoria impegnata letta prima di spegnere la GPU: distruggere la vista OpenGL la libera (prova al rilascio)
+  double const commitBefore = m_nbmGpuLeak.running () && !want ? nbm::ownCommitMB () : -1.;
   m_wideGraph->setGpuRendering (want);
+  // IC8TEM-Claude (17/12, voce 481, IC8TEM: «abbiamo troppa ram consumata»): con la cascata su GPU si sorveglia la
+  // memoria impegnata (NbmGpuLeakGuard.hpp); la guardia riparte da capo a ogni accensione della GPU. Se la GPU la
+  // spegne il cane da guardia della RAM, la guardia guarda se la memoria scende (prova al rilascio)
+  if (want) {if (!m_nbmGpuLeak.running ()) m_nbmGpuLeak.start (nbm::monoMs ());}
+  else if (wanted && m_nbmLowRam >= 1 && !m_nbmGpuLeakSeen)
+    {if (m_nbmGpuLeak.running ()) m_nbmGpuLeak.pause (nbm::monoMs (), commitBefore);}
+  else m_nbmGpuLeak.stop ();
+  if (wanted && m_nbmGpuLeakSeen) why = tr ("drawn by the CPU: with the GPU the memory kept growing (until the program is closed)");
   qInfo () << "NBM waterfall:" << why << "->" << (want ? "GPU" : "CPU");
 }
 
 void MainWindow::nbmRamWatchdog ()
 {
+  // IC8TEM-Claude (17/12, voce 481, IC8TEM: «abbiamo troppa ram consumata»): nel registro di IK0LYL la cascata su GPU
+  // faceva crescere la memoria di ~35 MB a periodo fino a 5,8 GB impegnati; qui sotto (RAM libera < 500 MB) la si
+  // fermava solo per 60 s e poi si tornava alla GPU. Se la guardia vede la crescita (o il calo dopo lo spegnimento), la
+  // cascata va alla CPU fino alla chiusura del programma e, in «Auto», per 30 giorni con la stessa scheda
+  // (NBM/GpuLeakCard = «scheda|data», letto da gpuWaterfallWanted; «Sempre con la GPU» dal menu lo toglie)
+
+  // solo per le prove (--test-mode con NBM_TEST_GPU e NBM_TEST_GPU_LEAK=<MB ogni 10 s>): la perdita del driver di
+  // IK0LYL simulata con memoria impegnata e scritta finche' la cascata e' su GPU; la si libera quando torna alla CPU
+  static std::vector<std::unique_ptr<char[]>> testLeak;
+  if (QStandardPaths::isTestModeEnabled () && qEnvironmentVariableIsSet ("NBM_TEST_GPU_LEAK"))
+    {
+      if (m_nbmGpuLeak.running ())
+        {
+          auto const mb = qBound (1, qEnvironmentVariableIntValue ("NBM_TEST_GPU_LEAK"), 200);
+          testLeak.emplace_back (new char[size_t (mb) << 20]);
+          std::memset (testLeak.back ().get (), 1, size_t (mb) << 20);
+        }
+      else testLeak.clear ();
+    }
+  if (m_nbmGpuLeak.watching () && m_nbmGpuLeak.sample (nbm::monoMs (), nbm::ownCommitMB ()))
+    {
+      m_nbmGpuLeakSeen = true;
+      auto const card = nbm::gpuName ();
+      bool const autoSet = nbm::gpuWaterfallSetting (m_settings) == nbm::GpuWaterfall::Auto;
+      if (autoSet && !card.isEmpty ())
+        m_settings->setValue ("NBM/GpuLeakCard", card + '|' + QDate::currentDate ().toString (Qt::ISODate));
+      auto const mb = qRound (m_nbmGpuLeak.grownMB ());
+      LOG_WARN (QString {"NBM waterfall: %1 con la cascata su GPU (%2): cascata alla CPU fino alla chiusura%3"}
+                .arg (m_nbmGpuLeak.byRelease ()
+                      ? QString {"memoria impegnata scesa di %1 MB allo spegnimento per poca RAM"}.arg (mb)
+                      : QString {"memoria impegnata cresciuta di %1 MB in meno di 10 minuti"}.arg (mb))
+                .arg (card)
+                .arg (autoSet ? QString {" e, in Auto, per 30 giorni"} : QString {}));
+      nbmApplyGpuWaterfall ();
+      showStatusMessage (tr ("With the GPU the waterfall kept taking memory (%1 MB more): now drawn by the CPU").arg (mb));
+    }
   auto const free = nbm::availableRamMB ();
   if (free < 0) return;
   auto const now = QDateTime::currentMSecsSinceEpoch ();

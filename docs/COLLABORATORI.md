@@ -30,7 +30,7 @@ Regole: il nome di persona compare solo se è già pubblico nel README o nella f
 | IU5HIU | Simona | **prove e programmi su Linux**, parametri da riga di comando | 147 |
 | IC8FAX | Giacobbe | registri MSK144, vista MSHV che non torna a MSK144 (registro del 15/12) | 415 |
 | IU8RYQ | Claudio | QO-100 a 13 cm, offset con il segno sbagliato | 92 |
-| IU1DOF | — | registro sul motore sensibile e sul doppio NB | — |
+| IU1DOF | Mario | registro sul motore sensibile e sul doppio NB | — |
 | IK0CHU | Mauro | dimensione dei caratteri nelle finestre | — |
 | IK3BNO | Ermanno | divisore bloccato nella vista JTDX, Auto Seq in compatta | 405 |
 | IK5AEQ | Luca | MSK144 contro MSHV, chiamata split e TX CQ | 416, 420 |

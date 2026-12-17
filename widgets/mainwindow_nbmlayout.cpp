@@ -2379,7 +2379,9 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
               if (clr->text () != text) clr->setText (text);
               // il rapporto delle decodifiche si accende solo se c'e' posto anche per il titolo di 20 caratteri; col rapporto
               // acceso il titolo accorciato deve lasciargli il suo spazio (revisione 17/12)
-              bool const show = head->width () >= need + 16 + stat->sizeHint ().width ();
+              // IC8TEM-Claude (17/12, voce 460, verifica 451 R3-3): stat letto solo dopo il controllo che c'e' (pulizia,
+              // oggi non puo' mancare); senza rapporto il titolo si accorcia lo stesso
+              bool const show = stat && head->width () >= need + 16 + stat->sizeHint ().width ();
               int const room = head->width () - (others - width (full, clr) + width (text, clr))
                   - (show ? 16 + stat->sizeHint ().width () + hl->spacing () : 0);
               QString const shown = title_full_w > room
@@ -10228,6 +10230,9 @@ void MainWindow::nbmG19BuildCommands (std::function<QWidget * (QWidget *)> const
       mk.g19CmdTimer = new QTimer {this};
       mk.g19CmdTimer->setInterval (500);
       connect (mk.g19CmdTimer.data (), &QTimer::timeout, this, [this] {
+          // IC8TEM-Claude (17/12, voce 460, verifica 451 R3-7): niente lavoro a finestra ridotta a icona; al ripristino
+          // il giro dopo (al massimo 500 ms) rimette tutto in ordine
+          if (isMinimized ()) return;
           if (m_nbmMock && m_nbmMock->g19CmdSync) m_nbmMock->g19CmdSync ();
         });
       // visibilita', copie e spazio: alla scheda Multi Answer quando e' accesa, se no a Frequenza RX; il riquadro alto
@@ -13215,7 +13220,10 @@ void MainWindow::nbmCqTxSyncEnabled ()
       ui->cbCQTx->setEnabled (on);
       if (modeOk && mshv) LOG_INFO ("Tx CQ in grigio: " << m_nbmPing->msMode () << " e' un modo di MSHV");
     }
-  if (ui->sbCQTxFreq->isEnabled () == mshv) ui->sbCQTxFreq->setEnabled (!mshv);
+  // IC8TEM-Claude (17/12, voce 460, verifica 451 R3-6): la frequenza CQ e' attiva solo con «Tx CQ» acceso e usabile,
+  // come la dava on_cbCQTx_toggled; prima a ogni cambio di modo tornava attiva anche con la casella spenta
+  bool const freqOn = on && ui->cbCQTx->isChecked ();
+  if (ui->sbCQTxFreq->isEnabled () != freqOn) ui->sbCQTxFreq->setEnabled (freqOn);
 }
 
 void MainWindow::nbmLevel (float db, float peakDb)
