@@ -2,6 +2,7 @@
 // azioni di sempre, il pulsante NB2 unico, il conto di «Altro» e la forma a una o due righe
 #include <QActionGroup>
 #include <QCheckBox>
+#include <QFile>
 #include <QPushButton>
 #include <QToolButton>
 #include <QtTest/QtTest>
@@ -48,6 +49,21 @@ private slots:
     QVERIFY (!cqOnlyFilters (true, false, true, "Q65"));       // vista SWL ma modo dove non vale
     QVERIFY (!cqOnlyFilters (true, false, true, "MSK144"));
     QVERIFY (!cqOnlyFilters (false, false, true, "FT8"));
+  }
+
+  // voce 460 (IC8TEM: «Filtrare davvero»): anche la riga AP confermata e mostrata nella finestra di sinistra passa
+  // da «Solo CQ/73» (mainwindow_apfilter.cpp chiamava displayDecodedText col valore di serie false)
+  void ap_released_line_follows_cq_only ()
+  {
+    QFile f {QStringLiteral (NBM_SOURCE_DIR "/widgets/mainwindow_apfilter.cpp")};
+    QVERIFY (f.open (QIODevice::ReadOnly | QIODevice::Text));
+    QString const src = QString::fromUtf8 (f.readAll ());
+    int const start = src.indexOf (QStringLiteral ("void MainWindow::nbmApShowReleased"));
+    QVERIFY (start >= 0);
+    int const at = src.indexOf (QStringLiteral ("ui->decodedTextBrowser->displayDecodedText"), start);
+    QVERIFY (at > start);
+    int const end = src.indexOf (';', at);
+    QVERIFY (src.mid (at, end - at).contains (QStringLiteral ("nbmCqOnlyFilters ()")));
   }
 
   void buttons_drive_the_existing_holders ()
