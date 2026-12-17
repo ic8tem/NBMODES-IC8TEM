@@ -1283,14 +1283,23 @@ void MainWindow::nbmMaMarkClicked (QString const& key, bool right, QPoint const&
       // risponde come dalla coda (TX accesa, mai dopo Halt, watchdog o errore). Senza riga decodificata
       // (rimessa in coda dalla tacca) anche in seriale va in cima alla coda.
       if (got == now) nbmMaAnswerNow (row, QStringLiteral ("tacca"));
-      else if (got == remove)
-        {
-          LOG_INFO ("MULTI ANSWER tolto dalla coda " << call.toStdString () << ": non torna in coda finche' la MA resta accesa");
-          m_nbmMaQueue.removeAt (row);
-          m_nbmMaIgnored.insert (Radio::base_callsign (call));   // 4/12: se richiama non rientra
-          nbmMaDropFromTx (call);   // se la TX era gia' per lui (auto-sequenza), si torna al CQ
-        }
+      else if (got == remove) nbmMaRemoveQueued (row, QStringLiteral ("tacca"));
     }
+  nbmMaRefresh ();
+}
+
+// IC8TEM-Claude (17/12, voce 445 1.2, bozzetti approvati da IC8TEM: «Tutto»): «togli dalla coda» per il tasto destro
+// sulla tacca e per il Ctrl+clic nella coda (vista normale e compatta). Prima il Ctrl+clic aveva una logica sua senza
+// nbmMaDropFromTx: se la TX era gia' per quella stazione continuava a chiamarla invece di tornare al CQ
+void MainWindow::nbmMaRemoveQueued (int row, QString const& how)
+{
+  if (row < 0 || row >= m_nbmMaQueue.size ()) return;
+  auto const call = m_nbmMaQueue[row].call;
+  LOG_INFO ("MULTI ANSWER tolto dalla coda " << call.toStdString () << " (" << how.toStdString ()
+            << "): non torna in coda finche' la MA resta accesa");
+  m_nbmMaQueue.removeAt (row);
+  m_nbmMaIgnored.insert (Radio::base_callsign (call));   // 4/12: se richiama non rientra
+  nbmMaDropFromTx (call);   // se la TX era gia' per lui (auto-sequenza), si torna al CQ
   nbmMaRefresh ();
 }
 
