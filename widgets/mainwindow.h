@@ -1887,6 +1887,9 @@ private:
   void nbmSetupMsHot ();
   void nbmShowHotOptions ();
   QString nbmHotStatusFields () const;   // IC8TEM 16/12: «Azimut HOT nel file di stato»
+  // IC8TEM 17/12 (verifica 451, R5-6): «No, solo a inizio sked»; HOT del DX in corso con il lato fissato all'inizio
+  bool nbmHotForDx (nbm::hot::Result * r) const;
+  mutable nbm::hot::SkedLatch m_nbmHotSked;
   void nbmWhoHearsMeWindow ();
   void nbmTropoObserve (QString const& call, QString const& grid, QString const& band, int snr);
   QPointer<nbm::WhoHearsMe> m_nbmWho;

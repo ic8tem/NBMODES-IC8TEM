@@ -198,6 +198,38 @@ private slots:
     QCOMPARE (chosenGeo (b), 'N');
   }
 
+  void sked_side_fixed_at_start ()
+  {
+    // IC8TEM 17/12: «No, solo a inizio sked». Tratta verso ovest: al mattino il migliore e' il nord, al pomeriggio il sud
+    Options o;
+    auto const morning = compute (40.55, 14.2, 40.5, -3.0, utcFor (10., 5.6), o);
+    auto const afternoon = compute (40.55, 14.2, 40.5, -3.0, utcFor (14., 5.6), o);
+    QCOMPARE (morning.bestGeo, 'N');
+    QCOMPARE (afternoon.bestGeo, 'S');
+    QVERIFY (morning.best != afternoon.best);
+
+    SkedLatch l;
+    auto const k = skedKey ("ea4abc", "IN80");
+    QCOMPARE (skedSide (l, k, Side::Auto, morning.best), morning.best);     // inizio dello sked: il migliore adesso
+    QCOMPARE (skedSide (l, k, Side::Auto, afternoon.best), morning.best);   // a meta' sked passa mezzogiorno: resta
+    QCOMPARE (skedSide (l, skedKey (" EA4ABC", "in80do"), Side::Auto, afternoon.best), morning.best);   // locatore piu' preciso
+
+    auto const r = withChosen (afternoon, l.side);   // azimut e lato sul terreno del lato fissato, con i numeri di adesso
+    QCOMPARE (r.chosen, morning.best);
+    QCOMPARE (r.chosenAz, morning.best == Side::A ? afternoon.azA : afternoon.azB);
+    QCOMPARE (chosenGeo (r), 'N');
+    QCOMPARE (rotorAzimuth (azInt (r.directAz), true, "MSK144", r), azInt (r.chosenAz));
+
+    // DX nuovo: si sceglie di nuovo
+    QCOMPARE (skedSide (l, skedKey ("F5XYZ", "IN80"), Side::Auto, afternoon.best), afternoon.best);
+    QCOMPARE (skedSide (l, skedKey ("F5XYZ", "JN03"), Side::Auto, morning.best), morning.best);   // altro quadrato
+    // A o B scelti a mano passano sempre e lo sked fissato si scorda
+    QCOMPARE (skedSide (l, k, Side::B, Side::A), Side::B);
+    QVERIFY (l.key.isEmpty ());
+    QCOMPARE (skedSide (l, k, Side::Auto, afternoon.best), afternoon.best);
+    QCOMPARE (withChosen (afternoon, Side::Auto).chosen, afternoon.best);
+  }
+
   void invalid_paths ()
   {
     Options o;

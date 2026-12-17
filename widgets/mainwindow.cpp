@@ -13722,8 +13722,8 @@ void MainWindow::on_dxGridEntry_textChanged (QString const& grid)
     int nd=nDkm;
     if(m_config.miles()) nd=nDmiles;
     nbm::hot::Result hot;
-    if (nbm::hot::isMsMode (m_mode) && nbmHotFor (m_hisGrid, &hot)) {
-      // voce 403: A a sinistra e B a destra (come YA-MS e la riga di decodifica), lato migliore per l'ora di adesso,
+    if (nbm::hot::isMsMode (m_mode) && nbmHotForDx (&hot)) {   // IC8TEM 17/12: lettera fissata all'inizio dello sked
+      // voce 403: A a sinistra e B a destra (come YA-MS e la riga di decodifica), lato migliore all'inizio dello sked,
       // oppure quello scelto nella finestrella HOT; prima c'erano le lettere di azdist.f90 e solo in MSK144
       t = t.asprintf ("Az: %d   %c: %d   El: %d   %d", nAz, nbm::hot::letter (hot.chosen).toLatin1 (),
                       nbm::hot::azInt (hot.chosenAz), qRound (hot.elDeg), nd);

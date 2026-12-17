@@ -78,7 +78,9 @@ int MainWindow::nbmRotorTarget (int directAz, QString const& hisGrid, QString * 
 {
   bool const on = m_settings->value ("NBM/Rotor/Hot/On", false).toBool ();
   nbm::hot::Result r;
-  bool const ok = on && nbm::hot::isMsMode (m_mode) && nbmHotFor (hisGrid, &r);
+  // il DX in corso usa il lato fissato all'inizio dello sked (IC8TEM 17/12); un altro locatore (KST) si calcola adesso
+  bool const ok = on && nbm::hot::isMsMode (m_mode)
+    && (hisGrid == m_hisGrid ? nbmHotForDx (&r) : nbmHotFor (hisGrid, &r));
   int const az = nbm::hot::rotorAzimuth (directAz, on, m_mode, ok ? r : nbm::hot::Result {});
   if (ok && note)
     *note = tr ("Rotator: HOT %1 %2° (direct %3°, %4 side; the DX points to HOT %5)")
@@ -172,6 +174,16 @@ void MainWindow::nbmShowHotOptions ()
       o.side = sideFromKey (side->currentData ().toString ());
       return o;
     };
+  // IC8TEM 17/12: con le opzioni gia' salvate e il DX in corso vale il lato fissato all'inizio dello sked
+  auto const saved = nbmHotOptions ();
+  auto sameOptions = [saved] (nbm::hot::Options const& o) {
+      return o.side == saved.side && o.method == saved.method && (o.method == nbm::hot::Method::AmsTable || o.sideKm == saved.sideKm);
+    };
+  auto fixedFor = [=] (nbm::hot::Result const& r, nbm::hot::Options const& o, QString const& grid) {
+      if (o.side != nbm::hot::Side::Auto || !sameOptions (o) || m_nbmHotSked.side == nbm::hot::Side::Auto
+          || m_nbmHotSked.key != nbm::hot::skedKey (m_hisCall, grid)) return r;
+      return nbm::hot::withChosen (r, m_nbmHotSked.side);
+    };
   auto refresh = [=] {
       km->setEnabled (geo->isChecked ());
       auto const grid = ui->dxGridEntry->text ().trimmed ();
@@ -183,13 +195,17 @@ void MainWindow::nbmShowHotOptions ()
           result->setText (tr ("Enter the DX call and locator to see the azimuth."));
           return;
         }
+      auto const fixed = fixedFor (r, o, grid);
       result->setText (tr ("%1 %2: %3 km, direct %4°\nHOT A %5° · HOT B %6° · offset %7° · elevation %8°\n"
                            "Best now for sporadic meteors: %9 side = HOT %10. Sent to the rotator: %11°.")
                        .arg (call, grid).arg (qRound (r.distKm)).arg (nbm::hot::azInt (r.directAz))
                        .arg (nbm::hot::azInt (r.azA)).arg (nbm::hot::azInt (r.azB))
                        .arg (QString::number (r.offsetDeg, 'f', 1)).arg (QString::number (r.elDeg, 'f', 0))
                        .arg (geoName (r.bestGeo)).arg (nbm::hot::letter (r.best))
-                       .arg (nbm::hot::rotorAzimuth (nbm::hot::azInt (r.directAz), on->isChecked (), m_mode, r)));
+                       .arg (nbm::hot::rotorAzimuth (nbm::hot::azInt (r.directAz), on->isChecked (), m_mode, fixed)));
+      if (fixed.chosen != r.chosen && on->isChecked () && nbm::hot::isMsMode (m_mode))
+        result->setText (result->text () + QLatin1Char {'\n'}
+                         + tr ("Side fixed at the start of the sked: HOT %1 until the DX changes.").arg (nbm::hot::letter (fixed.chosen)));
     };
   connect (side, QOverload<int>::of (&QComboBox::currentIndexChanged), &dlg, refresh);
   connect (ams, &QRadioButton::toggled, &dlg, refresh);
@@ -203,6 +219,11 @@ void MainWindow::nbmShowHotOptions ()
   connect (bb, &QDialogButtonBox::rejected, &dlg, &QDialog::reject);
   v->addWidget (bb);
   if (dlg.exec () != QDialog::Accepted) return;
+  if (!sameOptions (options ()))
+    {
+      m_nbmHotSked = nbm::hot::SkedLatch {};   // opzioni nuove: il lato si sceglie di nuovo adesso
+      LOG_INFO ("HOT: opzioni cambiate, lato dello sked scelto di nuovo");
+    }
   m_settings->setValue ("NBM/Rotor/Hot/On", on->isChecked ());
   m_settings->setValue ("NBM/Rotor/Hot/Side", side->currentData ().toString ());
   m_settings->setValue ("NBM/Rotor/Hot/Method", geo->isChecked () ? "km" : "ams");
@@ -221,6 +242,24 @@ QString MainWindow::nbmHotStatusFields () const
 {
   if (!m_settings->value ("NBM/Rotor/Hot/On", false).toBool () || !nbm::hot::isMsMode (m_mode) || m_hisGrid.size () < 4) return {};
   nbm::hot::Result r;
-  if (!nbmHotFor (m_hisGrid, &r)) return {};
+  if (!nbmHotForDx (&r)) return {};
   return nbm::status_file::hotFields (nbm::hot::azInt (r.chosenAz), nbm::hot::letter (r.chosen).toLatin1 (), nbm::hot::chosenGeo (r));
+}
+
+// IC8TEM 17/12 (verifica 451, punto R5-6), «No, solo a inizio sked»: per il DX in corso, con il lato Automatico, il
+// lato si sceglie all'inizio dello sked e resta fino al cambio di DX (nominativo o quadrato a 4 caratteri) o delle
+// opzioni HOT. A meta' sked il rotore resta fermo anche se il lato migliore cambia con l'ora: file di stato, rotore
+// ed etichetta Az danno sempre la stessa lettera. Niente timer: il calcolo si fa solo quando serviva gia'.
+bool MainWindow::nbmHotForDx (nbm::hot::Result * r) const
+{
+  if (m_hisGrid.size () < 4) return false;
+  auto const o = nbmHotOptions ();
+  if (!nbmHotFor (m_hisGrid, r, &o)) return false;
+  auto const before = m_nbmHotSked.key;
+  auto const side = nbm::hot::skedSide (m_nbmHotSked, nbm::hot::skedKey (m_hisCall, m_hisGrid), o.side, r->best);
+  if (o.side == nbm::hot::Side::Auto && m_nbmHotSked.key != before)
+    LOG_INFO ("HOT: inizio sked con " << m_hisCall.toStdString () << " " << m_hisGrid.toStdString () << ", lato "
+              << QString {nbm::hot::letter (side)}.toStdString () << " fissato fino al cambio di DX");
+  *r = nbm::hot::withChosen (*r, side);
+  return true;
 }
