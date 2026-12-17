@@ -78,6 +78,8 @@
 #include "widgets/NbmSupportBundle.hpp"   // IC8TEM-Claude (10/12, voce 153): --support-bundle
 #include "widgets/NbmGuiWatch.hpp"        // IC8TEM-Claude (17/12, voce 487): cane da guardia della finestra
 #include "widgets/NbmG7.hpp"              // IC8TEM-Claude (17/12, voce 487): attesa della scrittura di CALL3 alla chiusura
+#include "widgets/NbmHousekeeping.hpp"   // IC8TEM-Claude (17/12, voce 487): registri vecchi e avanzo della 484
+#include <QtConcurrent/QtConcurrentRun>
 #include <boost/log/core.hpp>
 #include "widgets/NbmInstance.hpp"   // IC8TEM-Claude (10/12, voce 118): gruppo della barra delle applicazioni
 #include "widgets/NbmInstanceLock.hpp"   // IC8TEM-Claude (17/12, voce 479): copia appesa, blocco orfano, seconda istanza
@@ -1609,6 +1611,19 @@ int main(int argc, char *argv[])
         if (a.font () != font) a.setFont (font);
         if (a.styleSheet () != style_sheet) a.setStyleSheet (style_sheet);
       };
+      // IC8TEM-Claude (17/12, voce 487, IC8TEM: «30 giorni» per i registri verbosi vecchi e «Sì, al primo avvio» per
+      // %TEMP%\NBMODES-tardiva): pulizie in sottofondo, una volta per processo (widgets/NbmHousekeeping.hpp)
+      if (!automated_test)
+        {
+          auto old_late = QDir::temp ().absoluteFilePath (QStringLiteral ("NBMODES-tardiva"));
+          if (QStandardPaths::isTestModeEnabled ())   // prove: mai la cartella vera, solo quella data
+            old_late = qEnvironmentVariable ("NBM_TEST_OLD_LATE_DIR", QStringLiteral ("<nessuna>"));
+          QDir const housekeeping_data {QStandardPaths::writableLocation (QStandardPaths::AppLocalDataLocation)};
+          QtConcurrent::run ([housekeeping_data, old_late] {
+              for (auto const& line : nbm::housekeeping::runAtStart (housekeeping_data, old_late, QDateTime::currentDateTime ()))
+                LOG_INFO (line.toStdString ());
+            });
+        }
       do
         {
           PerformanceTrace::Phase runtime_prepare {"runtime.prepare"};
@@ -2023,7 +2038,7 @@ int main(int argc, char *argv[])
                                     multi_settings.settings ()->fileName (), a.applicationName (), QDir::homePath (),
                                     QStandardPaths::isTestModeEnabled (), nbm::support::screensText ());
               auto * nbm_gui_beat = new QTimer {&w};
-              QObject::connect (nbm_gui_beat, &QTimer::timeout, &w, [&w] {nbm::guiwatch::beat (w.decoderBusy ());});
+              QObject::connect (nbm_gui_beat, &QTimer::timeout, &w, [&w] {nbm::guiwatch::beat (w.decoderBusy (), QApplication::activeModalWidget () != nullptr);});
               nbm_gui_beat->start (1000);
             }
           result = a.exec();

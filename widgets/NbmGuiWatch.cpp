@@ -48,6 +48,8 @@ namespace nbm
       std::atomic<bool> g_reset {false};
       std::atomic<bool> g_exiting {false};        // stop (): niente piu' registro dal thread di guardia          // nuova finestra (cambio di configurazione): il conto riparte
       std::atomic<bool> g_decoderBusy {false};
+      std::atomic<bool> g_modal {false};          // all'ultimo battito c'era un dialog modale aperto
+      std::atomic<bool> g_explicit {false};       // soglia data con NBM_GUI_WATCH_S (prove): niente aumenti
       // ultimo evento consegnato a un oggetto della finestra: se la finestra si ferma dentro un evento, e' questo
       std::atomic<char const *> g_lastClass {nullptr};
       std::atomic<char const *> g_lastParentClass {nullptr};
@@ -106,12 +108,13 @@ namespace nbm
         auto const* parent = g_lastParentClass.load ();
         return QStringLiteral ("FINESTRA FERMA da %1 s: ultimo evento in consegna %2 a %3%4; ultima azione dell'utente: %5;"
                                " PTT/Tune chiesti alla radio: %6; thread della radio fermo (voce 479): %7;"
-                               " decoder occupato: %8; battiti della finestra: %9")
+                               " decoder occupato: %8; battiti della finestra: %9; dialog modale o lavoro lungo: %10")
           .arg (stallMs / 1000).arg (eventName (g_lastType.load ()))
           .arg (cls ? QString::fromLatin1 (cls) : QStringLiteral ("?"))
           .arg (parent ? QStringLiteral (" (figlio di %1)").arg (QString::fromLatin1 (parent)) : QString {})
           .arg (action, yesNo (board ().txRequested.load ()), yesNo (board ().catStuck.load ()), yesNo (g_decoderBusy.load ()))
-          .arg (g_beat.load ());
+          .arg (g_beat.load ())
+          .arg (yesNo (g_modal.load () || board ().paused.load () > 0));
       }
 
       // lavoro che puo' bloccarsi (registro con la sua coda piena, disco lento) in un thread a parte con un limite:
@@ -273,6 +276,7 @@ namespace nbm
         {
           QElapsedTimer clock;
           clock.start ();
+          qint64 startedAt = 0;
           Tracker tracker;
           bool zipDone = false;
           QString zipPath;
@@ -280,7 +284,7 @@ namespace nbm
           while (!isInterruptionRequested ())
             {
               QThread::msleep (1000);
-              if (g_reset.exchange (false)) {tracker = Tracker {}; zipDone = false;}
+              if (g_reset.exchange (false)) {tracker = Tracker {}; zipDone = false; startedAt = clock.elapsed ();}
               if (!g_armed.load ()) {tracker = Tracker {}; continue;}
               qint64 threshold;
               {
@@ -288,6 +292,9 @@ namespace nbm
                 if (!lock.try_lock_for (std::chrono::milliseconds (500))) continue;
                 threshold = g_threshold;
               }
+              if (!g_explicit.load ())
+                threshold = effectiveThresholdMs (threshold, clock.elapsed () - startedAt,
+                                                  board ().paused.load () > 0, g_modal.load ());
               auto const v = tracker.step (clock.elapsed (), g_beat.load (), threshold);
               switch (v)
                 {
@@ -376,6 +383,7 @@ namespace nbm
       bool ok = false;
       qint64 env = qEnvironmentVariableIntValue ("NBM_GUI_WATCH_S", &ok);
       qint64 const threshold = thresholdMs (QThread::idealThreadCount (), ok ? env : -1);
+      g_explicit.store (ok && env > 0);
       {
         std::lock_guard<std::timed_mutex> lock {g_mutex};
         g_inputs.dataDir = dataDir;
@@ -421,9 +429,10 @@ namespace nbm
 #endif
     }
 
-    void beat (bool decoderBusy)
+    void beat (bool decoderBusy, bool modalOpen)
     {
       g_decoderBusy.store (decoderBusy, std::memory_order_relaxed);
+      g_modal.store (modalOpen, std::memory_order_relaxed);
       g_beat.fetch_add (1);
     }
 

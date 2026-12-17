@@ -27,14 +27,32 @@ namespace nbm
 {
   namespace guiwatch
   {
-    // soglia di serie: 30 s; sui PC con 2 processori logici o meno 45 s (Windows 7, 4 GB: un clic su Impostazioni o
-    // un import ADIF possono tenere la finestra parecchi secondi). envSeconds: NBM_GUI_WATCH_S (-1 = non data);
-    // 0 = cane da guardia spento; i valori dati si tengono fra 10 e 600 s. Restituisce 0 se spento.
+    // IC8TEM-Claude (17/12, voce 487, IC8TEM: «60 s»): soglia di serie 60 s su tutti i PC (orologio monotono del
+    // thread di guardia). envSeconds: NBM_GUI_WATCH_S (-1 = non data); 0 = cane da guardia spento; i valori dati si
+    // tengono fra 10 e 600 s. Restituisce 0 se spento. logicalCores resta per il registro e per eventuali ritocchi
     inline qint64 thresholdMs (int logicalCores, qint64 envSeconds)
     {
+      Q_UNUSED (logicalCores);
       if (envSeconds == 0) return 0;
       if (envSeconds > 0) return qBound<qint64> (10, envSeconds, 600) * 1000;
-      return logicalCores > 0 && logicalCores <= 2 ? 45000 : 30000;
+      return 60000;
+    }
+
+    // IC8TEM-Claude (17/12, voce 487, sessione generale: «sospendila durante avvio, import ADIF, Impostazioni e
+    // dialog modali»): niente falsi allarmi sui PC lenti. Nei primi 3 minuti dall'avvio e con un dialog modale aperto
+    // all'ultimo battito la soglia sale a 3 minuti; con una pausa (Impostazioni, import ADIF) a 10 minuti. Non spenta
+    // del tutto: un blocco vero dentro un dialog (o subito dopo la sua chiusura, quando l'ultimo battito diceva
+    // ancora «dialog aperto») si vede lo stesso
+    static constexpr qint64 kStartupMs = 180000;
+    static constexpr qint64 kModalMs = 180000;
+    static constexpr qint64 kPausedMs = 600000;
+    inline qint64 effectiveThresholdMs (qint64 base, qint64 sinceStartMs, bool paused, bool modal = false)
+    {
+      if (base <= 0) return 0;
+      if (paused) return qMax (base, kPausedMs);
+      if (modal) return qMax (base, kModalMs);
+      if (sinceStartMs < kStartupMs) return qMax (base, kStartupMs);
+      return base;
     }
 
     // seconda domanda dopo «Aspetta»: fermo da almeno ancora max(soglia, 60 s)
@@ -125,7 +143,7 @@ namespace nbm
     // avvia il thread di guardia; dataDir/iniPath/instance/homeDir/screens per il pacchetto per l'assistenza
     void start (QString const& dataDir, QString const& iniPath, QString const& instance, QString const& homeDir,
                 bool testMode, QString const& screens);
-    void beat (bool decoderBusy);   // ogni secondo, dal QTimer della finestra
+    void beat (bool decoderBusy, bool modalOpen = false);   // ogni secondo, dal QTimer della finestra
     void disarm ();                 // chiusura normale: da qui in poi non si guarda piu'
     void stop ();                   // fine del programma: ferma e aspetta il thread di guardia
     void noteUserAction (QString const& what);   // ultima azione dell'utente (clic, tasto), dal filtro degli eventi
@@ -136,6 +154,7 @@ namespace nbm
     {
       std::atomic<bool> txRequested {false};   // PTT o Tune chiesti alla radio
       std::atomic<bool> catStuck {false};      // voce 479: thread della radio fermo
+      std::atomic<int> paused {0};             // lavori lunghi voluti nel thread della finestra (Pause)
       std::mutex mutex;
       // come fermare la radio da un altro thread: accoda Transceiver::stop nel thread della radio e chiama done (dal
       // thread della radio) quando e' stata eseguita. Vuota = nessuna radio
@@ -144,6 +163,15 @@ namespace nbm
     inline Board& board () {static Board b; return b;}
     inline void setTxRequested (bool on) {board ().txRequested.store (on);}
     inline void setCatStuck (bool on) {board ().catStuck.store (on);}
+    // pausa per la durata di un lavoro lungo nel thread della finestra (Impostazioni, import ADIF): la soglia sale a
+    // 10 minuti (effectiveThresholdMs). Solo header: va bene anche nelle librerie e nei test
+    struct Pause
+    {
+      Pause () {++board ().paused;}
+      ~Pause () {--board ().paused;}
+      Pause (Pause const&) = delete;
+      Pause& operator= (Pause const&) = delete;
+    };
     inline void setRigStop (std::function<void (std::function<void ()> done)> f)
     {
       std::lock_guard<std::mutex> lock {board ().mutex};

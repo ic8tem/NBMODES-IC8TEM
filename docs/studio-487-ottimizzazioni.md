@@ -28,7 +28,7 @@ caricamenti a durata nota.
 | 4 | Kill del decoder: `waitForFinished (5000)` nel timer | codice | riprova ogni 500 ms, finestra viva |
 | 5 | Avvisi modali impilati: ALL.TXT non apribile (uno per riga decodificata), registro TX, errore WAV a ogni periodo, errori SSL di ogni richiesta HTTPS automatica | codice | uno alla volta, gli altri nel registro |
 
-Revisione avversaria della parte 1 (corretti): la scrittura di chiusura di CALL3.TXT si aspetta (al massimo 60 s,
+Revisione avversaria della parte 1 (corretti): la scrittura di chiusura di CALL3.TXT si aspetta (al massimo 30 s, decisione di IC8TEM «Fino a 30 s», poi si esce con il file di prima intatto;
 finestra già sparita) prima di togliere il blocco dell'istanza, 10 s nell'uscita forzata della 479 e 30 s nella
 finestra nuova del cambio di configurazione (`G7Locator::waitCloseWrite`); il database della fase tardiva parte già
 alla prima decodifica (anche col primo periodo a metà), con un errore del thread che non si ripete a ogni riga; i
@@ -47,7 +47,7 @@ registro. Restano possibili blocchi di «mem_qmap» nel modo Q65 (spento di seri
 
 ## 2. Cane da guardia della finestra (parte 2)
 
-Vedi `widgets/NbmGuiWatch.hpp`. Soglia 30 s (45 s con 2 processori logici o meno), sospensione del PC riconosciuta,
+Vedi `widgets/NbmGuiWatch.hpp`. Soglia 60 s su tutti i PC (IC8TEM: «60 s»); 3 minuti nei primi 3 minuti dall'avvio, 10 minuti con Impostazioni, import ADIF o un dialog modale aperto; sospensione del PC riconosciuta,
 mai chiusura automatica (pulsante di serie «Aspetta»). Prova: `test_nbm_gui_watch`; `--test-mode` con
 `NBM_TEST_GUI_HANG=<s>` e `NBM_GUI_WATCH_ANSWER=close|wait`.
 

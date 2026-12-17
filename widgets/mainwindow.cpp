@@ -4969,6 +4969,8 @@ void MainWindow::nbmProfApplyStation ()
 
 void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settings dialog)
 {
+  // IC8TEM-Claude (17/12, voce 487): Impostazioni = lavoro lungo voluto, il cane da guardia alza la soglia a 10 minuti
+  nbm::guiwatch::Pause const nbm_watch_pause;
   // IC8TEM-Claude (4/12, impostazioni e decodifiche, IC8TEM: «se apro le impostazioni sembra che il
   // programma si blocchi e non stampi le decodifiche di quel periodo»): prima che la finestra compaia
   // il thread dell'interfaccia lavora (porte seriali, valori, impaginazione di tutte le schede): su un
