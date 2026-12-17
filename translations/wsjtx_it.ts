@@ -6789,6 +6789,10 @@ Errore (%2):%3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Preparing the callsign list…</source>
+        <translation>Preparo l&apos;elenco dei nominativi…</translation>
+    </message>
+    <message>
         <source>Telnet cluster…</source>
         <translation>Telnet cluster…</translation>
     </message>

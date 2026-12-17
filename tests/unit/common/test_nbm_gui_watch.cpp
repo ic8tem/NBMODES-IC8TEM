@@ -28,11 +28,12 @@ private:
 private Q_SLOTS:
   void soglie ()
   {
-    QCOMPARE (nbm::guiwatch::thresholdMs (8, -1), qint64 {30000});
-    QCOMPARE (nbm::guiwatch::thresholdMs (4, -1), qint64 {30000});
-    QCOMPARE (nbm::guiwatch::thresholdMs (2, -1), qint64 {45000});   // PC vecchi: 2 processori logici
-    QCOMPARE (nbm::guiwatch::thresholdMs (1, -1), qint64 {45000});
-    QCOMPARE (nbm::guiwatch::thresholdMs (0, -1), qint64 {30000});   // numero sconosciuto
+    // IC8TEM: «60 s» su tutti i PC
+    QCOMPARE (nbm::guiwatch::thresholdMs (8, -1), qint64 {60000});
+    QCOMPARE (nbm::guiwatch::thresholdMs (4, -1), qint64 {60000});
+    QCOMPARE (nbm::guiwatch::thresholdMs (2, -1), qint64 {60000});
+    QCOMPARE (nbm::guiwatch::thresholdMs (1, -1), qint64 {60000});
+    QCOMPARE (nbm::guiwatch::thresholdMs (0, -1), qint64 {60000});
     QCOMPARE (nbm::guiwatch::thresholdMs (8, 0), qint64 {0});        // spento
     QCOMPARE (nbm::guiwatch::thresholdMs (8, 3), qint64 {10000});    // minimo 10 s
     QCOMPARE (nbm::guiwatch::thresholdMs (2, 20), qint64 {20000});
@@ -116,14 +117,46 @@ private Q_SLOTS:
     QCOMPARE (run (t, now, beat, 1, false, 30000), Verdict::Hung);
   }
 
-  void soglieDeiPcVecchi ()
+  void sogliaDiSerie60s ()
   {
     Tracker t;
     qint64 now = 0;
     quint64 beat = 0;
-    run (t, now, beat, 5, true, 45000);
-    QCOMPARE (run (t, now, beat, 44, false, 45000), Verdict::Ok);
-    QCOMPARE (run (t, now, beat, 1, false, 45000), Verdict::Hung);
+    run (t, now, beat, 5, true, 60000);
+    QCOMPARE (run (t, now, beat, 59, false, 60000), Verdict::Ok);
+    QCOMPARE (run (t, now, beat, 1, false, 60000), Verdict::Hung);
+  }
+
+  // avvio, Impostazioni, import ADIF e dialog modali: soglia piu' alta, non spenta
+  void avvioEPause ()
+  {
+    using nbm::guiwatch::effectiveThresholdMs;
+    QCOMPARE (effectiveThresholdMs (60000, 0, false), qint64 {180000});        // appena avviato
+    QCOMPARE (effectiveThresholdMs (60000, 179999, false), qint64 {180000});
+    QCOMPARE (effectiveThresholdMs (60000, 180000, false), qint64 {60000});    // dopo 3 minuti
+    QCOMPARE (effectiveThresholdMs (60000, 3600000, true), qint64 {600000});   // pausa (Impostazioni, import ADIF)
+    QCOMPARE (effectiveThresholdMs (60000, 0, true), qint64 {600000});
+    QCOMPARE (effectiveThresholdMs (60000, 3600000, false, true), qint64 {180000});   // dialog modale aperto
+    QCOMPARE (effectiveThresholdMs (60000, 3600000, true, true), qint64 {600000});
+    QCOMPARE (effectiveThresholdMs (0, 3600000, true), qint64 {0});            // spento resta spento
+    QCOMPARE (effectiveThresholdMs (600000, 3600000, false), qint64 {600000});
+    QCOMPARE (nbm::guiwatch::board ().paused.load (), 0);
+    {
+      nbm::guiwatch::Pause const a;
+      {
+        nbm::guiwatch::Pause const b;
+        QCOMPARE (nbm::guiwatch::board ().paused.load (), 2);
+      }
+      QCOMPARE (nbm::guiwatch::board ().paused.load (), 1);
+    }
+    QCOMPARE (nbm::guiwatch::board ().paused.load (), 0);
+    // la soglia puo' cambiare a blocco gia' in corso: una pausa finita lascia scattare l'allarme subito
+    Tracker t;
+    qint64 now = 0;
+    quint64 beat = 0;
+    run (t, now, beat, 5, true, 60000);
+    QCOMPARE (run (t, now, beat, 120, false, 600000), Verdict::Ok);
+    QCOMPARE (run (t, now, beat, 1, false, 60000), Verdict::Hung);
   }
 
   void tabellone ()
