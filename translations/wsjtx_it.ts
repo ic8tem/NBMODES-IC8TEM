@@ -5050,6 +5050,11 @@ Errore: %2 - %3</translation>
 <context>
     <name>HamlibTransceiver</name>
     <message>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1"/>
+        <source>. The radio&apos;s port is held by another program, or by a copy of NBMODES that did not close: unplug the radio&apos;s USB cable for a few seconds (or restart Windows).</source>
+        <translation>. La porta della radio è tenuta da un altro programma, o da una copia di NBMODES che non si è chiusa: stacca per qualche secondo il cavo USB della radio (oppure riavvia Windows).</translation>
+    </message>
+    <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="403"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="451"/>
         <source>Hamlib initialisation error</source>
@@ -21971,6 +21976,46 @@ Migliore adesso per le meteore sporadiche: lato %9 = HOT %10. Al rotore: %11°.<
         <source>Generate messages</source>
         <translation>Genera messaggi</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio is not connected (NBMODES is reconnecting): %1 is selected and the radio will be moved there as soon as it answers.</source>
+        <translation>La radio non è collegata (NBMODES si sta ricollegando): %1 è scelta e la radio ci andrà appena risponde.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio does not answer (its port is blocked): %1 is selected and the radio will be moved there as soon as it answers.</source>
+        <translation>La radio non risponde (la sua porta è bloccata): %1 è scelta e la radio ci andrà appena risponde.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio does not answer: the connection has been blocked inside the driver of its port for %1 s, so band and frequency changes cannot reach it. Unplug the radio&apos;s USB cable for a few seconds (or switch the radio off and on): NBMODES reconnects by itself.</source>
+        <translation>La radio non risponde: il collegamento è fermo da %1 s dentro il driver della sua porta, quindi i cambi di banda e di frequenza non le arrivano. Stacca per qualche secondo il cavo USB della radio (oppure spegnila e riaccendila): NBMODES si ricollega da solo.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio answers again.</source>
+        <translation>La radio risponde di nuovo.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>TX not started: the band you chose has not reached the radio yet. Wait for the radio to answer, or choose the band again.</source>
+        <translation>TX non avviata: la banda scelta non è ancora arrivata alla radio. Aspetta che la radio risponda, oppure scegli di nuovo la banda.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Details</source>
+        <translation>Dettagli</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Hamlib gave no further details.</source>
+        <translation>Hamlib non ha dato altri dettagli.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Last messages from Hamlib (also in the verbose log):</source>
+        <translation>Ultimi messaggi di Hamlib (anche nel registro verboso):</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
@@ -29122,6 +29167,54 @@ To use another radio at the same time, give this instance a name (e.g. IC9700). 
         <translation type="vanished">NBMODES-IC8TEM è già aperto.
 
 Per usare un&apos;altra radio insieme, dai un nome a questa istanza (es. IC9700). Ogni istanza ha le sue impostazioni; la prossima volta puoi avviarla direttamente con  -r &lt;nome&gt;.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>The previous %1 is still closing: waiting for it to finish...</source>
+        <translation>La copia precedente di %1 si sta ancora chiudendo: aspetto che finisca...</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Don&apos;t wait</source>
+        <translation>Non aspettare</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>%1 is already running, but that copy does not respond (it may have got stuck while closing).</source>
+        <translation>%1 è già in esecuzione, ma quella copia non risponde (forse si è bloccata durante la chiusura).</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>«Close the stuck copy and start normally» closes it as Task Manager would and starts with your usual settings.</source>
+        <translation>«Chiudi la copia bloccata e riparti normalmente» la chiude come farebbe Gestione attività e riparte con le tue impostazioni di sempre.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Close the stuck copy and start normally</source>
+        <translation>Chiudi la copia bloccata e riparti normalmente</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Second instance for another radio...</source>
+        <translation>Seconda istanza per un&apos;altra radio...</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Windows cannot close the stuck copy (%1): it is held inside the driver of the radio&apos;s port.
+
+Unplug the radio&apos;s USB cable for a few seconds (or switch the radio off), plug it in again and start %2 again. If it is still stuck, restart Windows.</source>
+        <translation>Windows non riesce a chiudere la copia bloccata (%1): è ferma dentro il driver della porta della radio.
+
+Stacca per qualche secondo il cavo USB della radio (oppure spegni la radio), ricollegalo e avvia di nuovo %2. Se resta bloccata, riavvia Windows.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>%1 is already open.
+
+To use another radio at the same time, give this instance a name (e.g. IC9700). It starts with a copy of your settings, without the radio: choose its radio in Settings › Radio. Next time you can start it directly with  -r &lt;name&gt;.</source>
+        <translation>%1 è già aperto.
+
+Per usare un&apos;altra radio insieme, dai un nome a questa istanza (es. IC9700). Parte con una copia delle tue impostazioni, senza la radio: scegli la sua radio in Impostazioni › Radio. La prossima volta puoi avviarla direttamente con  -r &lt;nome&gt;.</translation>
     </message>
 </context>
 <context>

@@ -672,6 +672,11 @@ public:
   // the fault condition has been rectified or is transient.
   Q_SIGNAL void transceiver_failure (QString const& reason) const;
 
+  // IC8TEM-Claude (17/12, voce 479, tester IK0LYL): il thread della radio non risponde da 45 s (chiamata ferma nel
+  // driver della porta): vero finche' non torna a rispondere. Il segnale dice i cambi (nbm::cat::ThreadWatch)
+  bool cat_thread_stuck () const;
+  Q_SIGNAL void cat_thread_stuck_changed (bool stuck, qint64 waitingMs) const;
+
   // signal announces audio devices are being enumerated
   //
   // As this can take some time, particularly on Linux, consumers

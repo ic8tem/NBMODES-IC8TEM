@@ -1724,6 +1724,25 @@ MainWindow::MainWindow(QDir const& temp_directory,
   connect (&m_config, &Configuration::transceiver_jtty_enqueue_failed, this, &MainWindow::onJttyBackendEnqueueFailed);
   connect (&m_config, &Configuration::transceiver_closing, this, &MainWindow::handle_transceiver_closing);
   connect (&m_config, &Configuration::transceiver_failure, this, &MainWindow::handle_transceiver_failure);
+  // IC8TEM-Claude (17/12, voce 479, tester IK0LYL, FTDX-10): thread della radio fermo nel driver della porta. Prima non
+  // lo diceva nessuno (niente errore, niente riconnessione): la finestra sembrava non rispondere ai pulsanti delle bande
+  connect (&m_config, &Configuration::cat_thread_stuck_changed, this, [this] (bool stuck, qint64 waitingMs) {
+      if (m_closing) return;
+      if (stuck)
+        {
+          QString const text = tr ("The radio does not answer: the connection has been blocked inside the driver of its "
+                                   "port for %1 s, so band and frequency changes cannot reach it. Unplug the radio's USB "
+                                   "cable for a few seconds (or switch the radio off and on): NBMODES reconnects by "
+                                   "itself.").arg (waitingMs / 1000);
+          nbmShowError (tr ("Rig Control Error"), text);
+          statusBar ()->showMessage (text, 30000);
+        }
+      else
+        {
+          statusBar ()->showMessage (tr ("The radio answers again."), 8000);
+          if (m_nbmOfflineBand) nbmApplyOfflineBand ("thread della radio di nuovo libero");
+        }
+    });
   connect (&m_config, &Configuration::udp_server_changed, m_messageClient, &MessageClient::set_server);
   connect (&m_config, &Configuration::udp_server_port_changed, m_messageClient, &MessageClient::set_server_port);
   connect (&m_config, &Configuration::udp_TTL_changed, m_messageClient, &MessageClient::set_TTL);
@@ -10243,7 +10262,8 @@ void MainWindow::guiUpdate()
        && can_start_transmit (m_mode, m_bTxTime, fTR, msgLength, m_tune)
        && nbmCrossbandTxOk (true)   // IC8TEM-Claude (5/12, B2): crossband, mai TX sulla frequenza sbagliata
        && nbmTxLockOk ()            // IC8TEM-Claude (10/12, voce 212): mai insieme a un'altra istanza del gruppo
-       && nbmTxWindowOk (ms / qint64 (1000.0 * m_TRperiod))) {   // voce 455 (IZ1DNQ): mai una dial TX lontana dalla RX
+       && nbmTxWindowOk (ms / qint64 (1000.0 * m_TRperiod))   // voce 455 (IZ1DNQ): mai una dial TX lontana dalla RX
+       && !nbmOfflineBandBlocksTx ()) {                       // voce 479: mai TX con la banda non ancora sulla radio
       setBestSPArmed (false);
       //### Allow late starts
       icw[0]=m_ncw;
@@ -15610,7 +15630,15 @@ void MainWindow::handle_transceiver_update (Transceiver::TransceiverState const&
   Transceiver::TransceiverState old_state {m_rigState};
   if (!old_state.online () && s.online ()) s_nbmRigOnlineMs = QDateTime::currentMSecsSinceEpoch ();   // voce IZ7NLJ 12/12
   // IC8TEM-Claude (9/12, voce 31): la radio risponde di nuovo dopo i tentativi automatici ogni 5 s
-  if (s.online () && m_nbmCatReconnect.retrying ()) nbmCatReconnectDone ();
+  if (s.online () && m_nbmCatReconnect.retrying ())
+    {
+      nbmCatReconnectDone ();
+      if (m_nbmOfflineBand) nbmApplyOfflineBand ("radio di nuovo collegata");   // voce 479
+    }
+  // IC8TEM-Claude (17/12, voce 479, IK0LYL): banda scelta mentre il CAT era in riconnessione: appena la radio risponde
+  // diventa un cambio di banda normale (con le sue guardie: mai in TX). Un attimo dopo il collegamento, cosi' la prima
+  // lettura della radio e il modo sono gia' arrivati; se l'operatore nel frattempo ha cambiato banda vale l'ultima.
+  else if (s.online () && !old_state.online () && m_nbmOfflineBand) nbmApplyOfflineBand ("radio di nuovo collegata");
   bool const high_swr = stopForHighSWR (s);
   // IC8TEM-Claude (5/12, B2): crossband, PTT premuto da qualunque percorso (anche JTTY, beacon)
   // con la radio non sul dial TX della coppia: TX fermata subito, prima di far partire l'audio
@@ -17300,6 +17328,44 @@ bool MainWindow::requestNominalFrequencyChange (Frequency frequency,
   return true;
 }
 
+void MainWindow::nbmApplyOfflineBand (char const * why)
+{
+  QTimer::singleShot (1500, this, [this, why] {
+      Frequency const f = m_nbmOfflineBand;
+      if (!f || m_closing || !m_rigState.online () || m_config.cat_thread_stuck ()) return;
+      bool const ok = !m_transmitting && requestNominalFrequencyChange (f, FrequencyRequestOrigin::User);
+      LOG_INFO ("BANDA: " << why << ", " << f << " Hz scelti mentre la radio non rispondeva "
+                << (ok ? "chiesti alla radio" : "NON mandati (radio che rifiuta: vedi sopra); TX ferma finche' non si "
+                                                 "sceglie di nuovo la banda"));
+      // se non parte, m_nbmOfflineBand resta: la TX resta ferma (nbmOfflineBandBlocksTx) finche' l'operatore non
+      // sceglie di nuovo una banda, che passa dalla strada normale e lo azzera
+      if (ok)
+        {
+          m_nbmOfflineBand = 0;
+          setXIT (ui->TxFreqSpinBox->value ());
+        }
+    });
+}
+
+// IC8TEM-Claude (17/12, voce 479, revisione): con una banda scelta a radio scollegata o ferma la finestra mostra la
+// banda nuova e la radio e' ancora sulla vecchia. Con PTT via VOX o RTS su un'altra porta si trasmetterebbe sulla banda
+// vecchia credendo di essere sulla nuova: la TX non parte finche' la banda non e' arrivata alla radio.
+bool MainWindow::nbmOfflineBandBlocksTx ()
+{
+  if (!m_nbmOfflineBand) return false;
+  static qint64 lastNoteMs = 0;
+  qint64 const nowMs = QDateTime::currentMSecsSinceEpoch ();
+  if (nowMs - lastNoteMs > 30000)
+    {
+      lastNoteMs = nowMs;
+      LOG_WARN ("TX non avviata: " << m_nbmOfflineBand << " Hz scelti mentre la radio non rispondeva non sono ancora "
+                "arrivati alla radio");
+      statusBar ()->showMessage (tr ("TX not started: the band you chose has not reached the radio yet. Wait for the "
+                                     "radio to answer, or choose the band again."), 15000);
+    }
+  return true;
+}
+
 bool MainWindow::tryRequestNominalFrequencyChange (Frequency frequency,
                                                    FrequencyRequestOrigin origin, bool monitoring)
 {
@@ -17311,6 +17377,41 @@ bool MainWindow::tryRequestNominalFrequencyChange (Frequency frequency,
       LOG_INFO ("CAT: " << frequency << " Hz fuori dalle gamme dichiarate dalla radio, non inviata");
       nbmRigBandWarning (frequency, true);
       return false;
+    }
+  // IC8TEM-Claude (17/12, voce 479, tester IK0LYL, FTDX-10, IC8TEM: «cercavo di cambiare la banda con i pulsanti che sono
+  // sopra [...] però vivo che non rispondeva»): col CAT in riconnessione (tentativo 35) il clic su una banda veniva
+  // scartato in silenzio. Dopo il primo giro fallito il modo radio resta «ceduto» e prepare_radio_mode non puo'
+  // ripartire senza una frequenza letta dalla radio; oppure la richiesta precedente resta in sospeso. La riga del
+  // perche' andava solo nella barra di stato, che nella disposizione NBM e' nascosta: sembrava che il programma non
+  // rispondesse. (Revisione: dopo un guasto m_rigState resta «online», perche' lo stato offline arriva con la generazione
+  // vecchia e Configuration lo scarta: conta is_transceiver_online, che close_rig azzera.) Ora la banda si sceglie lo stesso (finestra, decoder, messaggi), lo si dice accanto al puntatore e la
+  // radio ci va appena risponde (handle_transceiver_update). Niente CAT qui: la riconnessione resta al suo ritmo.
+  // Stessa strada se il thread della radio e' fermo nel driver (Configuration::cat_thread_stuck): la radio e'
+  // «collegata» ma nessun comando parte, e il cambio di banda resterebbe in coda dietro la chiamata ferma.
+  bool const nbm_cat_stuck = !m_config.is_tci () && m_config.cat_thread_stuck ();
+  if (origin == FrequencyRequestOrigin::User && !m_config.is_tci ()
+      && ((m_nbmCatReconnect.retrying () && !m_config.is_transceiver_online ()) || nbm_cat_stuck))
+    {
+      if (m_transmitting) return false;
+      m_operatingFrequency.requestNominal (frequency, [] (RigFrequency::Request const&) { return true; }, false);
+      m_nbmOfflineBand = frequency;
+      ++m_nbmBandPillSeq;
+      QString const band = m_config.bands ()->find (frequency);
+      LOG_INFO ("BANDA: " << frequency << " Hz (" << band.toStdString () << ") scelta "
+                << (nbm_cat_stuck ? "col thread della radio fermo" : "col CAT in riconnessione") << " (tentativo "
+                << m_nbmCatReconnect.attempts () << "): la radio ci andra' appena risponde");
+      QString const where = band.isEmpty () ? QString::number (frequency / 1.e6, 'f', 3) + " MHz" : band;
+      QString const text = nbm_cat_stuck
+        ? tr ("The radio does not answer (its port is blocked): %1 is selected and the radio will be moved there as soon "
+              "as it answers.").arg (where)
+        : tr ("The radio is not connected (NBMODES is reconnecting): %1 is selected and the radio will be "
+              "moved there as soon as it answers.").arg (where);
+      statusBar ()->showMessage (text, 10000);
+      QToolTip::showText (QCursor::pos (), text, this, {}, 8000);
+      m_pendingModeRetune.cancel ();
+      synchronizeOperatingBandState (FrequencyChangeIntent::NominalRequest);
+      genCQMsg ();
+      return true;
     }
   if (origin == FrequencyRequestOrigin::User && m_operatingFrequency.recoveryRequired ())
     {
@@ -17338,6 +17439,7 @@ bool MainWindow::tryRequestNominalFrequencyChange (Frequency frequency,
       return false;
     }
   ++m_nbmBandPillSeq;   // IC8TEM-Claude (16/12, voce 453): una richiesta nuova annulla il controllo della pillola di prima
+  m_nbmOfflineBand = 0; // voce 479: una richiesta partita davvero vale piu' della banda scelta a radio scollegata
 
   genCQMsg ();
   return true;
