@@ -8,6 +8,7 @@
 #include "NbmTwoNonStd.hpp"   // IC8TEM-Claude (12/12, voce 261)
 #include "NbmHostDialogs.hpp"
 #include "NbmLogWindow.hpp"   // voce 405: refreshIfIdle dopo ogni QSO
+#include "NbmListenOptions.hpp"   // voce 460: «Solo CQ/73» anche nella vista SWL
 #include "NbmCallLists.hpp"
 #include "NbmLazyAlloc.hpp"
 #include "NbmCall3.hpp"
@@ -4581,7 +4582,7 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
 
       ui->decodedTextBrowser->displayDecodedText (decodedtext, m_config.my_callsign (), m_mode, m_config.DXCC (),
         m_logBook, m_currentBandPeriod, m_config.ppfx (),
-        nbm::shown (ui->cbCQonly) && ui->cbCQonly->isChecked(),
+        nbmCqOnlyFilters (),
         haveFSpread, fSpread, bDisplayPoints, m_points, distance, m_muted);
       nbm::decodeSourceMark () = 0;   // consumato: la provenienza marca solo la riga appena mostrata
       if(m_position != 0) ui->decodedTextBrowser->horizontalScrollBar()->setValue(m_position);
@@ -6773,6 +6774,15 @@ bool MainWindow::pendingCqAutoRespondIntent() const
 void MainWindow::on_actionSWL_Mode_triggered (bool checked)
 {
   select_geometry (checked ? 1 : ui->cbMenus->isChecked () ? 0 : 2);
+}
+
+// IC8TEM-Claude (17/12, voce 460, verifica 451 R3-9, IC8TEM: «Filtrare davvero»): nella vista SWL la casella «Solo CQ/73»
+// sta nella scheda nascosta e nbm::shown la dava spenta, mentre il pulsante CQ/73 del blocco Ascolto restava acceso
+bool MainWindow::nbmCqOnlyFilters () const
+{
+  // !isHidden: la casella stessa la nasconde solo il modo (anche JT9/JT65 con le funzioni VHF), la vista SWL nasconde la scheda
+  return nbm::listen::cqOnlyFilters (ui->cbCQonly->isChecked (), nbm::shown (ui->cbCQonly),
+                                     ui->actionSWL_Mode->isChecked () && !ui->cbCQonly->isHidden (), m_mode);
 }
 
 void MainWindow::trim_view (bool checked)
@@ -11228,7 +11238,7 @@ void MainWindow::guiUpdate()
         auto t = tr ("Receiving");
         // switching tx_status_label text and color when filters are enabled
         if (((SpecOp::NONE==m_specOp or SpecOp::HOUND==m_specOp) && !m_config.filters_for_Wait_and_Pounce_only() &&
-             (m_config.Blacklisted () or m_config.Whitelisted ())) or (ui->cbCQonly->isChecked() && nbm::shown (ui->cbCQonly))
+             (m_config.Blacklisted () or m_config.Whitelisted ())) or nbmCqOnlyFilters ()
               or ui->actionHideToday->isChecked() or ui->actionHideIgnored->isChecked()
               or ui->actionHideTerritory1->isChecked() or ui->actionHideTerritory2->isChecked()
               or ui->actionHideTerritory3->isChecked() or ui->actionHideTerritory4->isChecked()
@@ -21078,7 +21088,7 @@ void MainWindow::displayDecodedTextLine(const DecodedText& decodedtext, const QB
     displayed = ui->decodedTextBrowser->displayDecodedText (
       decodedtextJT, m_config.my_callsign (), m_mode, m_config.DXCC (),
       m_logBook, m_currentBandPeriod, m_config.ppfx (),
-      nbm::shown (ui->cbCQonly) && ui->cbCQonly->isChecked(),
+      nbmCqOnlyFilters (),
       haveFSpread, fSpread, bDisplayPoints, m_points, distance, m_muted, &classification, &fullJtLine);
   } else {
     if (ui->actionHide_AP_info->isVisible() && ui->actionHide_AP_info->isChecked()) {
@@ -21089,13 +21099,13 @@ void MainWindow::displayDecodedTextLine(const DecodedText& decodedtext, const QB
       displayed = ui->decodedTextBrowser->displayDecodedText (
         decodedtext2, m_config.my_callsign (), m_mode, m_config.DXCC (),
         m_logBook, m_currentBandPeriod, m_config.ppfx (),
-        nbm::shown (ui->cbCQonly) && ui->cbCQonly->isChecked(),
+        nbmCqOnlyFilters (),
         haveFSpread, fSpread, bDisplayPoints, m_points, distance, m_muted, &classification);
     } else {
       displayed = ui->decodedTextBrowser->displayDecodedText (
         decodedtext, m_config.my_callsign (), m_mode, m_config.DXCC (),
         m_logBook, m_currentBandPeriod, m_config.ppfx (),
-        nbm::shown (ui->cbCQonly) && ui->cbCQonly->isChecked(),
+        nbmCqOnlyFilters (),
         haveFSpread, fSpread, bDisplayPoints, m_points, distance, m_muted, &classification);
     }
   }

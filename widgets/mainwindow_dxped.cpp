@@ -11,6 +11,7 @@
 
 #include <QBoxLayout>
 #include <QDir>
+#include <QFile>
 #include <QMenu>
 #include <QMenuBar>
 #include <QStandardPaths>
@@ -297,6 +298,54 @@ void MainWindow::nbmDxpedApply (nbm::dxped::Choice wanted)
   QString status {wanted == Choice::Off ? tr ("Fox and Hound off. Enable Tx is off.")
                                         : tr ("%1 on. Enable Tx is off.").arg (nbm::dxped::name (wanted))};
   if (!m_nbmDxpedMaNote.isEmpty ()) status += ' ' + m_nbmDxpedMaNote;   // voce 445: Multi Answer spenta o riaccesa
+  showStatusMessage (status);
+}
+
+// IC8TEM-Claude (17/12, voce 460, verifica 451 R3-2, IC8TEM: «Sì, spegni il Fox»): passando dall'FT8 a un altro modo
+// prima si spegneva solo lo Hound; il Fox (e il SuperFox) restava acceso in FT4, MSK144...: menu e pulsante dicevano
+// «Fox» e la Multi Answer restava bloccata. Ora si spengono tutti e quattro, la coda del Fox si svuota e la barra lo
+// dice. Chiamata dai setup dei modi non FT8, dopo m_mode: niente set_mode qui (nbmDxpedApply rimetterebbe l'FT8).
+// La casella SuperFox delle Impostazioni resta com'e' (preferenza dell'operatore)
+void MainWindow::nbmDxpedLeave (QString const& mode)
+{
+  // mode: il modo d'arrivo quando il setup passa da un altro (Echo usa setupJT4: la barra deve dire Echo)
+  QString const to = mode.isEmpty () ? m_mode : mode;
+  auto const current = nbmDxpedCurrent ();
+  if (!nbm::dxped::offOutsideFt8 (current, to))
+    {
+      m_specOp = m_config.special_op_id ();
+      return;
+    }
+  m_nbmDxpedMaNote.clear ();   // voce 445: l'avviso sulla Multi Answer lo scrive nbmDxpedSync
+  if (m_auto) auto_tx_mode (false);
+  if (nbm::dxped::isHound (current))
+    {
+      // revisione: Hound acceso da solo per un SuperFox: la casella SuperFox torna com'era (come in nbmDxpedApply)
+      if (m_nbmHoundAuto.autoActive () && m_nbmHoundAutoSaved.saved) nbmSuperFoxSetMode (m_nbmHoundAutoSaved.superFox);
+      m_nbmHoundAuto.manualExit (nbmHoundAutoPeriod ());
+      m_nbmHoundAutoSaved.saved = false;
+    }
+  ui->houndButton->setChecked (false);
+  ui->cbAutoSeq->setEnabled (true);   // revisione: il Fox in setupFT8 la mette in grigio
+  m_config.setSpecial_None ();
+  m_specOp = m_config.special_op_id ();
+  if (nbm::dxped::isFox (current))
+    {
+      // la coda del Fox come FoxReset, ma senza cancellare la finestra delle decodifiche
+      QFile::remove (m_config.temp_dir ().absoluteFilePath ("houndcallers.txt"));
+      ui->houndQueueTextBrowser->clear ();
+      ui->foxTxListTextBrowser->clear ();
+      m_houndQueue.clear ();
+      m_foxQSO.clear ();
+      m_foxQSOinProgress.clear ();
+      writeFoxQSO (" Reset: mode change");
+    }
+  if (ui->tabWidget->currentIndex () == fox_queue_tab_index) ui->tabWidget->setCurrentIndex (0);
+  nbmDxpedSync ();
+  LOG_INFO ("Fox/Hound spento uscendo dall'FT8 (" << nbm::dxped::name (current).toStdString () << " -> "
+            << to.toStdString () << ")");
+  QString status {tr ("%1 is only for FT8: off in %2. Enable Tx is off.").arg (nbm::dxped::name (current), to)};
+  if (!m_nbmDxpedMaNote.isEmpty ()) status += ' ' + m_nbmDxpedMaNote;   // voce 445: Multi Answer riaccesa
   showStatusMessage (status);
 }
 

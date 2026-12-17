@@ -22,6 +22,19 @@ class TestNbmDxped : public QObject
   }
 
 private Q_SLOTS:
+  // voce 460 (verifica 451 R3-2, IC8TEM: «Sì, spegni il Fox»): fuori dall'FT8 si spengono tutti e quattro
+  void offOutsideFt8AllFour ()
+  {
+    for (auto c : {Choice::Hound, Choice::SuperHound, Choice::Fox, Choice::SuperFox})
+      {
+        QVERIFY (offOutsideFt8 (c, "FT4"));
+        QVERIFY (offOutsideFt8 (c, "MSK144"));
+        QVERIFY (offOutsideFt8 (c, "Q65"));
+        QVERIFY (!offOutsideFt8 (c, "FT8"));
+      }
+    QVERIFY (!offOutsideFt8 (Choice::Off, "FT4"));
+  }
+
   void choiceFollowsSettings ()
   {
     QVERIFY (choiceOf (false, false, false) == Choice::Off);
