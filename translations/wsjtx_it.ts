@@ -24761,6 +24761,11 @@ Errore(%2): %3</translation>
         <source>NBMODES-IC8TEM startup information. Esc to close.</source>
         <translation>Informazioni di avvio di NBMODES-IC8TEM. Esc per chiudere.</translation>
     </message>
+    <message>
+        <location filename="../widgets/SplashScreen.cpp" line="20"/>
+        <source>Do not show this again</source>
+        <translation>Non mostrare più</translation>
+    </message>
 </context>
 <context>
     <name>StationDialog</name>

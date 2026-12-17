@@ -16,7 +16,8 @@ class SplashScreen::impl
 {
 public:
   impl ()
-    : checkbox_ {"Do not show this again"}
+    // IC8TEM-Claude (17/12, voce 489): la scritta era fissa in inglese, ora si traduce («Non mostrare più»)
+    : checkbox_ {QCoreApplication::translate ("SplashScreen", "Do not show this again")}
   {
     main_layout_.addStretch ();
     main_layout_.addWidget (&checkbox_, 0, Qt::AlignRight);
@@ -63,6 +64,23 @@ SplashScreen::SplashScreen ()
 
 SplashScreen::~SplashScreen ()
 {
+}
+
+// IC8TEM-Claude (17/12, voce 489, IC8TEM: «non funziona il tickbox di eliminazione dal prossimo avvio»): quando
+// all'avvio si apre una finestra modale (primo avvio, messaggi con exec, domande) Qt disabilita tutte le altre
+// finestre, anche questa, che pero' resta in primo piano (WindowStaysOnTopHint) fino ai 20 s di MainWindow. Prova
+// del 17/12 su una copia della 1.10.0 (--test-mode --force-setup): dalla comparsa della finestra del primo avvio la
+// schermata risulta disabilitata per Windows per 15 s, la casella non riceve piu' i clic del mouse e la schermata
+// copre la finestra a cui si deve rispondere. Qt manda WindowBlocked proprio in quel momento: si nasconde, come gia'
+// fa MainWindow prima di alcuni messaggi d'errore (m_splash->hide ()). Le finestre modali solo verso un'altra
+// finestra (WindowModal) non la bloccano: per quelle non arriva niente e la schermata resta.
+bool SplashScreen::event (QEvent * e)
+{
+  if (QEvent::WindowBlocked == e->type () && isVisible ())
+    {
+      hide ();
+    }
+  return QSplashScreen::event (e);
 }
 
 bool SplashScreen::eventFilter (QObject * object, QEvent * event)

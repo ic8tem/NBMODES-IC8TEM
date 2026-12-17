@@ -1169,6 +1169,7 @@ set_tests_properties (test_nbm_kst_parse PROPERTIES TIMEOUT 30)
 # IC8TEM-Claude (11/12, voce 350): pulsante «Rientro CQ», decisioni pure in widgets/NbmCqReturn.hpp
 add_executable (test_nbm_cq_return test_nbm_cq_return.cpp)
 target_include_directories (test_nbm_cq_return PRIVATE ${CMAKE_SOURCE_DIR})
+target_compile_definitions (test_nbm_cq_return PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")   # voce 460: Tx CQ dopo le Impostazioni
 target_link_libraries (test_nbm_cq_return Qt5::Test)
 add_test (NAME test_nbm_cq_return COMMAND test_nbm_cq_return)
 set_tests_properties (test_nbm_cq_return PROPERTIES TIMEOUT 30)
@@ -1848,3 +1849,13 @@ target_include_directories (test_nbm_hamlib_error PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_hamlib_error Qt5::Core Qt5::Test)
 add_test (NAME test_nbm_hamlib_error COMMAND test_nbm_hamlib_error)
 set_tests_properties (test_nbm_hamlib_error PROPERTIES TIMEOUT 30)
+# IC8TEM-Claude (17/12, voce 489, IC8TEM: «non funziona il tickbox di eliminazione dal prossimo avvio»): casella della
+# schermata d'avvio (clic, finestra modale che la bloccava, scritta tradotta)
+add_executable (test_nbm_splash_checkbox test_nbm_splash_checkbox.cpp)
+set_target_properties (test_nbm_splash_checkbox PROPERTIES AUTOMOC ON)
+target_include_directories (test_nbm_splash_checkbox PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_splash_checkbox wsjt_qt Qt5::Widgets Qt5::Test)
+add_test (NAME test_nbm_splash_checkbox COMMAND test_nbm_splash_checkbox)
+set_tests_properties (test_nbm_splash_checkbox PROPERTIES
+  ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+  TIMEOUT 60)

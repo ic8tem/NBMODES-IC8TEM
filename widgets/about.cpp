@@ -175,7 +175,7 @@ CAboutDlg::CAboutDlg(QWidget *parent) :
     + "Pierluigi, IK0NHT (ex IU0DHV) &mdash; Giuseppe, IK7FPV &mdash; Johan, IW2DNI &mdash; Fabio, IZ7NLJ" + br
     + QCoreApplication::translate ("CAboutDlg", "Testers:") + " "
     + "Davide, IU2SLB &middot; Erwin, DK5EW &middot; Davide, IW1DQS &middot; Tamara, IU1TKT &middot; Ivan, IZ0JNY &middot; Cristian, IU6PPX &middot; Giuseppe, IT9FTP &middot; "
-      "Luigi, IZ8DSX &middot; Simona, IU5HIU &middot; Giacobbe, IC8FAX &middot; Claudio, IU8RYQ &middot; IU1DOF &middot; Mauro, IK0CHU &middot; "
+      "Luigi, IZ8DSX &middot; Simona, IU5HIU &middot; Giacobbe, IC8FAX &middot; Claudio, IU8RYQ &middot; Mario, IU1DOF &middot; Mauro, IK0CHU &middot; "
       "Ermanno, IK3BNO &middot; Luca, IK5AEQ &middot; Simone, IZ0BTV &middot; Angelo, IK3JLT &middot; Francesco, IZ7AUH &middot; Carmelo, IT9RWB &middot; Maurizio, IU1MJS &middot; Claudio, IV3DXW &middot; Paolo, IW1ACL &middot; Fabrizio, IZ1DNQ &middot; Gaetano, IK0LYL &middot; Gianni, IU8MHG" + br
     // IC8TEM-Claude (16/12, voce 443): PA1HD, idee del suo WSJT-X per il QO-100 (rifatte da capo, nessuna riga copiata)
     + QCoreApplication::translate ("CAboutDlg", "Ideas for QO-100 (RX frequency in the log, TX frequency in the Log QSO window):") + " PA1HD" + br
