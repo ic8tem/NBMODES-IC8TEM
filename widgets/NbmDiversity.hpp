@@ -149,6 +149,13 @@ namespace nbm
       return samples12k * 10 >= periodMs * 12 * 8;
     }
 
+    // IC8TEM-Claude (17/12, voce 457, verifica 451 R2-5): valori letti dalle impostazioni da rileggere (mai letti, scaduti,
+    // o l'orologio del PC tornato indietro)
+    inline bool cacheStale (qint64 nowMs, qint64 lastMs, qint64 ttlMs)
+    {
+      return lastMs <= 0 || nowMs < lastMs || nowMs - lastMs >= ttlMs;
+    }
+
     // --- contatori ------------------------------------------------------------------------------------------------
 
     struct Tally

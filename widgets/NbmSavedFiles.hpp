@@ -31,6 +31,24 @@ namespace nbm
       if (days <= 0 || !lastModified.isValid () || !now.isValid ()) return false;
       return isProgramSavedName (fileName) && lastModified < now.addDays (-days);
     }
+
+    // IC8TEM-Claude (17/12, voce 474: la pulizia P2 «WAV salvati conservati per N giorni», accesa di serie a 7 giorni,
+    // cancellava ogni *.wav/*.c2 vecchio della cartella, anche quelli dell'operatore): oltre ai nomi di WSJT-X, gli
+    // spezzoni dei ping MSK144 che il programma salva da solo (voce 9a): <periodo yyMMdd_hhmmss>_<ss.s>s.wav
+    inline bool isPingSliceName (QString const& fileName)
+    {
+      static QRegularExpression const re {QStringLiteral ("^\\d{6}_\\d{6}_\\d{2}\\.\\ds\\.wav$"),
+                                          QRegularExpression::CaseInsensitiveOption};
+      return re.match (fileName).hasMatch ();
+    }
+
+    // voce 474: regola della pulizia P2, i file che il programma salva in automatico (nomi di WSJT-X e spezzoni dei
+    // ping); mai i Salva 1/2 del Display MS, i WAV dell'operatore, JTTY o altri programmi
+    inline bool removableAutomatic (QString const& fileName, QDateTime const& lastModified, QDateTime const& now, int days)
+    {
+      if (days <= 0 || !lastModified.isValid () || !now.isValid ()) return false;
+      return (isProgramSavedName (fileName) || isPingSliceName (fileName)) && lastModified < now.addDays (-days);
+    }
   }
 }
 
