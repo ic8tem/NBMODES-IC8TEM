@@ -263,8 +263,6 @@ rmode_t HamlibTransceiver::impl::dummy_mode_ {RIG_MODE_NONE};
 int HamlibTransceiver::impl::debug_callback (enum rig_debug_level_e level, rig_ptr_t arg, char const * format, va_list ap)
 {
   auto logger = reinterpret_cast<logger_type *> (arg);
-  auto message = QString::vasprintf (format, ap);
-  va_end (ap);
   auto severity = boost::log::trivial::trace;
   switch (level)
     {
@@ -275,6 +273,21 @@ int HamlibTransceiver::impl::debug_callback (enum rig_debug_level_e level, rig_p
     case RIG_DEBUG_TRACE: severity = boost::log::trivial::trace; break;
     default: break;
     };
+  // IC8TEM-Claude (17/12, voce 462, IC8TEM: «valutare nuove ottimizzazioni cpu gpu ram»): Hamlib e' a livello TRACE,
+  // quindi ogni interrogazione della radio (500 ms) manda qui decine di messaggi, ognuno formattato con vasprintf in
+  // un QString. I registri tengono RIGCTRL solo da info in su (da debug con «CAT della radio in dettaglio»): le righe
+  // trace e quasi tutte le debug finivano scartate dopo la formattazione. Ora si chiede prima al registro se la riga
+  // verrebbe tenuta (open_record, lo stesso controllo di BOOST_LOG_SEV) e si formatta solo in quel caso. Misura con
+  // Rig=None a riposo: il thread CAT era la meta' della CPU del processo grafico. Il messaggio «wrong reply» delle
+  // Yaesu passa sempre dalla strada di prima, perche' va contato anche quando la riga non si scrive.
+  if (!std::strstr (format, "wrong reply")
+      && (level == RIG_DEBUG_NONE || !logger->open_record (boost::log::keywords::severity = severity)))
+    {
+      va_end (ap);
+      return 0;
+    }
+  auto message = QString::vasprintf (format, ap);
+  va_end (ap);
   // IC8TEM-Claude (5/12, IC8TEM: «risposte di cat che non interessano, semplicemente ignorare»): con la porta
   // CAT condivisa (ripartitore com0com) arrivano le risposte alle domande di un altro programma. Hamlib le
   // scarta e ripete la domanda: non sono errori. Si contano e restano solo nel registro dettagliato.
