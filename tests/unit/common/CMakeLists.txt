@@ -805,6 +805,13 @@ target_link_libraries (test_nbm_late_calldb Qt5::Test)
 add_test (NAME test_nbm_late_calldb COMMAND test_nbm_late_calldb)
 set_tests_properties (test_nbm_late_calldb PROPERTIES TIMEOUT 60)
 
+# IC8TEM-Claude (17/12, voce 484): lotti tardivi che non vengono dall'audio del periodo (WAV di un'altra istanza)
+add_executable (test_nbm_late_batch test_nbm_late_batch.cpp)
+target_include_directories (test_nbm_late_batch PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_late_batch Qt5::Test)
+add_test (NAME test_nbm_late_batch COMMAND test_nbm_late_batch)
+set_tests_properties (test_nbm_late_batch PROPERTIES TIMEOUT 60)
+
 # IC8TEM-Claude (10/12, voci 181, 183, 184, 185): idee dal firmware sBITX di VU3EXH, funzioni pure scritte da zero
 # (TX nel buco libero, CQ persi, protezione SWR con valori finti, maschera delle portanti con il suo costo per riga)
 add_executable (test_nbm_sbitx_ideas test_nbm_sbitx_ideas.cpp)
