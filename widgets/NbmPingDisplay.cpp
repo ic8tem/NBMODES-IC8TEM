@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "widgets/NbmAddressedToMe.hpp"
+#include "NbmMenuTips.hpp"
 #include "NbmPingDisplay.hpp"
 #include "lib/nbm_pingfeatures.hpp"
 #include "NbmFsk441Rx.hpp"   // IC8TEM-Claude (11/12, voce 178): tipo del ping
@@ -82,12 +83,15 @@ namespace nbm
 
     // IC8TEM-Claude (11/12, voce MSHV 234, come le tavolozze di MSHV): 0 = blu del bozzetto (di serie), 1 = grigi (dal nero al
     // bianco), 2 = classica (nero, blu, verde, giallo, rosso). Solo il disegno: la decodifica non cambia
+    // IC8TEM-Claude (16/12, voce 447 A2, IC8TEM: «Sì, tutte e sei»): colori come tre interi costanti e non QColor
+    // costruiti e letti a ogni pixel (25.600 pixel al secondo in MSK144, anche col display chiuso): stessi conti, stessi
+    // pixel di prima (QColor (r, g, b).red () == r)
+    struct Rgb3 {int r, g, b;};
     QRgb colour (float v, int palette = 0)   // 0 = rumore, 1 = segnale forte
     {
       v = std::max (0.f, std::min (1.f, v));
-      auto mix = [] (QColor const& x, QColor const& y, float t) {
-          return qRgb (int (x.red () + (y.red () - x.red ()) * t), int (x.green () + (y.green () - x.green ()) * t),
-                       int (x.blue () + (y.blue () - x.blue ()) * t));
+      auto mix = [] (Rgb3 const& x, Rgb3 const& y, float t) {
+          return qRgb (int (x.r + (y.r - x.r) * t), int (x.g + (y.g - x.g) * t), int (x.b + (y.b - x.b) * t));
         };
       if (palette == 1)
         {
@@ -96,14 +100,25 @@ namespace nbm
         }
       if (palette == 2)
         {
-          static QColor const k[] {{0x00, 0x00, 0x00}, {0x10, 0x30, 0xc0}, {0x10, 0xb0, 0x40}, {0xf0, 0xe0, 0x20}, {0xf0, 0x30, 0x20}};
+          static Rgb3 const k[] {{0x00, 0x00, 0x00}, {0x10, 0x30, 0xc0}, {0x10, 0xb0, 0x40}, {0xf0, 0xe0, 0x20}, {0xf0, 0x30, 0x20}};
           float const s = v * 4.f;
           int const i = std::min (3, int (s));
           return mix (k[i], k[i + 1], s - i);
         }
-      QColor const a {0x22, 0x34, 0xa8}, b {0x5c, 0xb8, 0x7a}, c {0xf6, 0xe0, 0x5a};   // blu del bozzetto, verde, giallo
+      static Rgb3 const a {0x22, 0x34, 0xa8}, b {0x5c, 0xb8, 0x7a}, c {0xf6, 0xe0, 0x5a};   // blu del bozzetto, verde, giallo
       return v < 0.5f ? mix (a, b, v * 2) : mix (b, c, (v - 0.5f) * 2);
     }
+
+    // voce 447 A2: nero e scala di Tono/Contrasto (voce 67), calcolati una volta per colonna o per immagine e non per
+    // pixel (std::pow a ogni pixel). Stessi float di mapColour, quindi stessi colori
+    struct ColourScale
+    {
+      float offset, scale;
+      int palette;
+      ColourScale (int tone, int contrast, int pal)
+        : offset {3.f - (tone - 50) * 0.3f}, scale {22.f * std::pow (2.f, (50 - contrast) / 25.f)}, palette {pal} {}
+      QRgb operator () (float rel) const {return colour ((rel - offset) / scale, palette);}
+    };
 
     // IC8TEM-Claude (10/12, voce 160, IC8TEM: «una nuova ottimizzazione delle risorse cpu e ram»): le colonne di
     // pingSegments si calcolano una volta sola, quando arrivano i campioni. Prima runLive, updateSegs, runAuto e
@@ -495,10 +510,12 @@ namespace nbm
 
     // pannelli del periodo intero e del precedente; a destra (solo nella disposizione MSHV) Tono/Contrasto, 2D/1D, D1/D2
     auto * display = new QWidget {this};
+    display_ = display;
     auto * dh = new QHBoxLayout {display};
     dh->setContentsMargins (0, 0, 0, 0);
     dh->setSpacing (6);
     auto * panels = new QWidget {display};
+    panelsW_ = panels;
     auto * pv = new QVBoxLayout {panels};
     pv->setContentsMargins (0, 0, 0, 0);
     pv->setSpacing (v->spacing ());
@@ -601,7 +618,7 @@ namespace nbm
           s->setRange (0, 100);
           s->setValue (value);
           s->setToolTip (tip);
-          s->setMinimumHeight (60);
+          s->setMinimumHeight (40);   // voce 406: la colonna si abbassa sulle finestre basse
           connect (s, &QSlider::valueChanged, this, [this, key, target] (int x) {
               *target = x;
               QSettings {}.setValue (QString::fromLatin1 (key), x);
@@ -711,8 +728,8 @@ namespace nbm
         auto * it = list_->itemAt (pos);
         if (!it || it->data (Qt::UserRole).isNull ()) return;
         QMenu m {this};
-        auto * narrow = m.addAction (tr ("Decode this ping (narrow window)"));
-        auto * wide = m.addAction (tr ("Decode this ping (double window)"));
+        auto * narrow = nbm::named (m.addAction (tr ("Decode this ping (narrow window)")), "nbmActPingNarrow");
+        auto * wide = nbm::named (m.addAction (tr ("Decode this ping (double window)")), "nbmActPingWide");
         auto * chosen = m.exec (list_->viewport ()->mapToGlobal (pos));
         if (chosen == narrow) listPick (it, false, true);
         else if (chosen == wide) listPick (it, true, true);
@@ -961,6 +978,17 @@ namespace nbm
     refreshList ();
   }
 
+  void PingDisplay::setCleaningShown (bool on)
+  {
+    zap_->setVisible (on);
+    nb_->setVisible (on);
+  }
+
+  void PingDisplay::applyFskNoClicks (bool on)
+  {
+    if (fskNoClicks_) fskNoClicks_->setChecked (on);
+  }
+
   void PingDisplay::setCleaning (bool zap, bool nb)
   {
     QSignalBlocker b1 {zap_}, b2 {nb_};
@@ -1048,6 +1076,28 @@ namespace nbm
     zoom_->update ();
     full_->update ();
     prev_->update ();
+  }
+
+  // IC8TEM-Claude (16/12, voce 447 A3, IC8TEM: «Sì, tutte e sei»): il display del secondo canale chiuso teneva i due periodi
+  // (circa 14 MB a 30 s: immagine, rel, campioni). Si liberano davvero (assegnazione: clear () dei QVector tiene la
+  // memoria) e si riparte come a un periodo nuovo: alla riapertura feed ricostruisce il periodo in corso dal buffer del
+  // secondo canale. I due periodi escono come al cambio di periodo (statistica della sessione): prima, alla riapertura,
+  // il periodo fermo diventava il precedente e ci entrava lo stesso
+  void PingDisplay::releasePeriods ()
+  {
+    accountPeriod (previous_);
+    accountPeriod (current_);
+    current_ = PingPeriod {};
+    previous_ = PingPeriod {};
+    lastK_ = 0;
+    completedSent_ = false;
+    liveTried_.clear ();
+    liveCols_ = 0;
+    stripCols_ = -1;
+    feedN_ = 0;
+    selT0_ = selT1_ = -1;
+    prevSelT0_ = prevSelT1_ = -1;
+    refreshList ();
   }
 
   void PingDisplay::setFskRx (int thresholdDb, bool partial)
@@ -1166,7 +1216,14 @@ namespace nbm
             // IC8TEM-Claude (6/12, voce 9d): il periodo che esce del tutto (le righe della doppia passata e dei
             // clic arrivano anche dopo la sua fine) entra nella statistica della sessione
             accountPeriod (previous_);
-            previous_ = current_;
+            // IC8TEM-Claude (16/12, voce 447 A3, IC8TEM: «Sì, tutte e sei»): spostamento e non copia. Con la copia i dati
+            // restavano condivisi e current_.clear () qui sotto li ricopiava (circa 3,8 MB a 30 s: campioni, rel, potenza)
+            // solo per svuotarli, a ogni cambio di periodo e in tutti e due i display
+            previous_ = std::move (current_);
+            // stato pulito subito, col periodo nuovo: refreshList qui sotto legge current_ (un oggetto spostato no)
+            current_ = PingPeriod {};
+            current_.utc = utc;
+            current_.trPeriod = trPeriod;
             if (!showPrevious_) selT0_ = selT1_ = -1;
             prevSelT0_ = prevSelT1_ = -1;
             prev_->update ();
@@ -1179,6 +1236,7 @@ namespace nbm
         liveCols_ = 0;
         current_.utc = utc;
         current_.trPeriod = trPeriod;
+        current_.samples.reserve (int (trPeriod * 12000));   // voce 447 A3: il periodo intero, niente riallocazioni
         lastK_ = 0;
       }
     int const n = std::min (k, int (trPeriod * 12000));
@@ -1283,11 +1341,19 @@ namespace nbm
         p.power.fill (-200.f, total);
         p.rel.fill (-100.f, total * kBinsAll);
       }
-    std::vector<std::complex<float>> buf (kFft);
+    // voce 447 A2: buf e col riusati (prima due allocazioni a ogni blocco audio). compute gira solo nel thread grafico,
+    // una chiamata alla volta anche coi due display (principale e secondo canale)
+    static std::vector<std::complex<float>> buf (kFft);
     static std::vector<float> window;
     if (window.empty ())
       for (int i = 0; i < kFft; ++i) window.push_back (0.5f - 0.5f * std::cos (2 * float (M_PI) * i / (kFft - 1)));
-    std::vector<float> col (kBinsAll);
+    static std::vector<float> col (kBinsAll);
+    if (p.columns >= total || p.columns * kHop + kFft > upTo) {ensureColumns (p); return;}
+    ColourScale const toColour {tone_, contrast_, palette_};
+    // voce 447 A2: scrittura diretta nella riga dell'immagine (RGB32, come setPixel: qRgb ha gia' l'alfa 0xff);
+    // bits () stacca l'immagine una volta sola se e' condivisa
+    auto * const bits = reinterpret_cast<QRgb *> (p.waterfall.bits ());
+    int const stride = p.waterfall.bytesPerLine () / int (sizeof (QRgb));
     while (p.columns < total && p.columns * kHop + kFft <= upTo)
       {
         int const s0 = p.columns * kHop;
@@ -1313,7 +1379,7 @@ namespace nbm
         for (int b = 0; b < kBinsAll; ++b)
           {
             rel[b] = col[b] - binNoise;
-            p.waterfall.setPixel (p.columns, kBinsAll - 1 - b, mapColour (rel[b]));
+            bits[(kBinsAll - 1 - b) * stride + p.columns] = toColour (rel[b]);
           }
         ++p.columns;
       }
@@ -1324,9 +1390,7 @@ namespace nbm
   // A 50/50 il colore e' quello di prima: (rel - 3) / 22
   QRgb PingDisplay::mapColour (float rel) const
   {
-    float const offset = 3.f - (tone_ - 50) * 0.3f;
-    float const scale = 22.f * std::pow (2.f, (50 - contrast_) / 25.f);
-    return colour ((rel - offset) / scale, palette_);
+    return ColourScale {tone_, contrast_, palette_} (rel);
   }
 
   void PingDisplay::rebuildImage (PingPeriod & p) const
@@ -1335,7 +1399,8 @@ namespace nbm
     for (int b = 0; b < kBinsAll; ++b)
       {
         auto * line = reinterpret_cast<QRgb *> (p.waterfall.scanLine (kBinsAll - 1 - b));
-        for (int c = 0; c < p.columns; ++c) line[c] = mapColour (p.rel[c * kBinsAll + b]);
+        ColourScale const toColour {tone_, contrast_, palette_};   // voce 447 A2: niente pow per pixel (768.000 a scatto)
+        for (int c = 0; c < p.columns; ++c) line[c] = toColour (p.rel[c * kBinsAll + b]);
         // voce MSHV 234 (revisione): le colonne non ancora arrivate prendono il fondo della tavolozza scelta
         QRgb const bg = colour (0.f, palette_);
         for (int c = p.columns; c < p.waterfall.width (); ++c) line[c] = bg;
@@ -1476,10 +1541,21 @@ namespace nbm
 
   void PingDisplay::setEmbeddedPanelHeight (int h)
   {
-    h = qBound (80, h, 400);
+    h = qBound (minEmbeddedPanelHeight, h, 400);
     if (h == embeddedPanelH_) return;
     embeddedPanelH_ = h;
     if (embedded_) applyPanels ();
+  }
+
+  int PingDisplay::embeddedHeightFor (int panelH) const
+  {
+    if (!embedded_ || !display_ || !panelsW_ || !side_) return minimumSizeHint ().height ();
+    bool const one = b1D_->isChecked ();
+    int const now = one ? 2 * embeddedPanelH_ + 12 : 2 * embeddedPanelH_;
+    int const want = one ? 2 * panelH + 12 : 2 * panelH;
+    int const around = minimumSizeHint ().height () - display_->minimumSizeHint ().height ();   // righe sotto
+    int const headers = panelsW_->minimumSizeHint ().height () - now;
+    return around + std::max (side_->minimumSizeHint ().height (), headers + want);
   }
 
   void PingDisplay::setStatusInfo (QString const& txMessage, QString const& levelHtml, QString const& levelTip)

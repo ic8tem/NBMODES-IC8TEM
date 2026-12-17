@@ -23,6 +23,7 @@
 #include "widegraph.h"
 #include "messageaveraging.h"
 #include "widgets/NbmWaitPounce.hpp"   // IC8TEM-Claude (10/12, voce 101): nbm::wp::selfShown
+#include "widgets/NbmWheelGuard.hpp"   // IC8TEM-Claude (16/12, voce 446): nbm::VolumeCauseScope
 
 using SpecOp = Configuration::SpecialOperatingActivity;
 
@@ -650,6 +651,7 @@ void MainWindow::setTuneEnabled (bool checked, TxControlOrigin origin)
       m_pwrBandTxMemory[curBand] = ui->outAttenuation->value(); // remember our Tx pwr
       m_PwrBandSetOK = false;
       if (m_pwrBandTuneMemory.contains(curBand)) {
+        nbm::VolumeCauseScope const why {"memoria potenza Tune"};   // IC8TEM-Claude (16/12, voce 446): causa nel registro
         ui->outAttenuation->setValue(m_pwrBandTuneMemory[curBand].toInt()); // set to Tune pwr
       }
       m_PwrBandSetOK = true;

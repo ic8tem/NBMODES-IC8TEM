@@ -1,0 +1,71 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Voce 410: un blocco solo per decodifica, pulizia e righe</title><style>
+*{box-sizing:border-box}body{margin:0;background:#e9edf2;font:13px Inter,"Segoe UI",Arial,sans-serif;color:#1e293b;padding:18px;width:1240px}
+h1{font-size:19px;margin:0 0 4px}h2{font-size:15px;margin:22px 0 8px}p{margin:0 0 8px}.mut{color:#5b6b80}
+.card{background:#fff;border:1px solid #d5dce5;border-radius:8px;padding:12px}
+.blk{display:inline-flex;gap:6px;align-items:center;background:#f4f6f9;border:1px solid #d5dce5;border-radius:7px;padding:5px 7px}
+.blk.two{flex-direction:column;align-items:stretch;gap:5px;width:316px}
+.grp{display:flex;gap:4px;align-items:center}.two .grp>.b{flex:1}
+.cap{font-size:11px;color:#5b6b80;width:48px}.sep{width:1px;height:22px;background:#c3ccd7;margin:0 3px}
+.b{background:#fff;border:1px solid #b9c3cf;border-radius:5px;padding:4px 8px;text-align:center;white-space:nowrap;font-size:12.5px;cursor:default}
+.b.on{background:#1f7a2e;border-color:#2fa443;color:#fff;font-weight:600}
+.b.off{background:#eceff3;color:#98a3b1;border-style:dashed}
+.modes{display:grid;grid-template-columns:70px 1fr;gap:7px 10px;align-items:center}.modes b{text-align:right}
+.views{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.win{background:#f3f5f7;border:1px solid #2c384f;border-radius:6px;height:250px;padding:6px;display:flex;flex-direction:column;gap:5px;font-size:11px}
+.r{display:flex;gap:5px}.f{flex:1}.z{background:#fff;border:1px solid #d5dce5;border-radius:4px;padding:4px 6px;color:#5b6b80;overflow:hidden}
+.dark{background:#1e293b;color:#cbd5e1;border-color:#1e293b}.wf{background:#1d3fb0;color:#dbeafe}
+.win .blk{transform-origin:left top;border:2px solid #d97706;background:#fff8ea;padding:3px 5px}.win .b{font-size:10.5px;padding:2px 5px}.win .cap{font-size:10px;width:42px}.win .blk.two{width:270px}
+.pan{width:960px;background:#fff;border:1px solid #94a3b8;border-radius:8px;box-shadow:0 6px 20px #0003;padding:12px}
+.cols{display:grid;grid-template-columns:1.12fr 1fr 1fr;gap:12px}.cols h3{font-size:13px;margin:0 0 2px}.cols .s{font-size:11px;color:#5b6b80;margin-bottom:7px}
+.o{display:flex;gap:6px;align-items:center;padding:3px 0;border-top:1px solid #eef1f5}.o .n{flex:1}.o small{color:#5b6b80}
+.o.no .n,.o.no small{color:#98a3b1}.k{width:15px;height:15px;border:1px solid #8694a6;border-radius:3px;font-size:11px;line-height:13px;text-align:center;flex:none}
+.k.y{background:#1f7a2e;border-color:#1f7a2e;color:#fff}.tip{display:inline-block;background:#fffbe6;border:1px solid #d6c36a;border-radius:4px;padding:6px 9px;margin:4px 8px 0 0;max-width:580px;vertical-align:top}
+.sel{border:1px solid #b9c3cf;border-radius:4px;padding:1px 6px;background:#fff}
+</style></head><body>
+<h1>Voce 410: un blocco solo, uguale in tutte le viste</h1>
+<p class="mut">APPROVATO da IC8TEM il 14/12. Corretto il 16/12 con la sua decisione del 15/12: Bypass supera tutti i filtri e spegne Filtri. Nessuna opzione tolta: cambiano solo posto e aspetto. Le misure vere si prendono in prova.</p>
+
+<h2>1. Il blocco</h2>
+<div class="card"><p>Finestra larga, una riga:</p><div data-m="FT8"></div>
+<p style="margin-top:10px">Posto stretto, due righe, stesso ordine:</p><div data-m="FT8" data-two="1"></div>
+<p style="margin-top:10px"><span class="b on">verde</span> acceso &nbsp; <span class="b">bianco</span> spento &nbsp; <span class="b off">grigio</span> in questo modo non fa niente &nbsp; <span class="b off">✓ grigio</span> acceso, ma qui senza effetto &nbsp; <b>Altro (2)</b> = due scelte del pannello diverse da quelle di serie</p>
+<span class="tip"><b>ZAP, grigio in FT8</b><br>In FT8 non ha effetto: ZAP toglie le portanti solo in MSK144.</span><span class="tip"><b>Bypass</b><br>Solo righe: non tocca audio e decoder. Fa passare tutte le righe: nessun filtro le nasconde. Accendendolo si spegne Filtri.</span></div>
+
+<h2>2. Lo stesso blocco nei vari modi</h2>
+<div class="card modes" id="modes"></div>
+
+<h2>3. «Altro…»: il pannello con tutto il resto</h2>
+<div class="pan"><div class="cols"><div><h3>Decodifica</h3><div class="s">quanto lavora il decoder</div><div id="c1"></div></div><div><h3>Pulizia del segnale</h3><div class="s">cambia l'audio prima del decoder</div><div id="c2"></div></div><div><h3>Righe da mostrare</h3><div class="s">non tocca né audio né decoder</div><div id="c3"></div></div></div></div>
+<p class="mut" style="margin-top:6px">Esempio in FT8. Le righe grigie valgono in altri modi e restano cliccabili, come oggi nei menu. Pannello largo 960 px: entra a 1024x768.</p>
+
+<h2>4. Dove sta in ogni vista (blocco in arancio)</h2>
+<div class="views">
+<div><b>Normale e classica</b>, al posto delle caselle di «Opzioni ascolto»<div class="win"><div class="z dark">≡ · Modo · Banda</div><div class="r f"><div class="z f">Attività di banda</div><div class="z f">Frequenza RX<br><br>scheda dei comandi<br><br><span class="mut">con la colonna chiusa il blocco passa qui, sopra Abilita TX</span></div><div style="width:284px;display:flex;flex-direction:column;gap:5px"><div class="z">Stato</div><div class="z">Code e liste</div><div data-m="FT8" data-two="1"></div></div></div></div></div>
+<div><b>Compatta</b>, sotto i pulsanti; «Filtri» lascia la fascia in alto<div class="win"><div class="z">≡ · 2 m · FT8 · 144,174 000 · 20:25:00 · TX 15/45 · W&amp;P · Locatori</div><div class="r f"><div class="z f">Attività di banda</div><div style="width:284px;display:flex;flex-direction:column;gap:5px"><div class="z">Frequenza RX</div><div class="z">Tx1-Tx6</div><div class="z">Abilita TX · Ferma TX · Monitor · Accorda<br>Log QSO · Decodifica · Auto · Cancella</div><div data-m="FT8" data-two="1"></div><div class="z f">Multi Answer o riquadro Comandi</div></div></div></div></div>
+<div><b>MSHV</b>, nella riga dei pulsanti della griglia 406<div class="win"><div class="z">≡ · 2 m · MSK144 · 144,150 000 · TX 2nd</div><div class="z wf" style="height:62px">display MS</div><div class="z">Velocità · Inizio · Banda · Salva 1/2 · Livello <span class="mut">(ora ci sta intero)</span></div><div class="r f"><div class="z f">Attività di banda</div><div class="z f">Messaggi Tx</div></div><div data-m="MSK144"></div><div class="z">Tx1-Tx6 · corrispondente · volumi</div></div></div>
+<div><b>JTDX</b>, sotto Frequenza RX; la griglia dei pulsanti perde una riga<div class="win"><div class="z dark">≡ · frequenza · ora · TX 15/45</div><div class="r f"><div class="z" style="width:118px">Attività di banda</div><div class="f" style="display:flex;flex-direction:column;gap:5px"><div class="z f">Frequenza RX</div><div data-m="FT8" data-nocap="1"></div><div class="r"><div class="z" style="width:170px">Abilita TX | Ferma TX<br>Log QSO | Cancella<br>… 7 righe invece di 8</div><div class="z f">Tx1-Tx6</div></div></div></div></div></div>
+</div>
+<h2>5. Gli stessi tre gruppi nel menu ≡</h2>
+<style>.mn{display:flex;gap:10px;align-items:flex-start}.mn>div{background:#fff;border:1px solid #94a3b8;border-radius:6px;padding:6px 0;flex:1}.mn h4{margin:0;padding:3px 10px 5px;font-size:12px;border-bottom:1px solid #d5dce5}.mn i{display:block;font-style:normal;padding:2.5px 10px;font-size:12px}.mn .nw{color:#1f7a2e;font-weight:600}.mn .mv{color:#b45309;font-weight:600}.mn .ar{background:#eaf1fb}.mn hr{border:0;border-top:1px solid #d5dce5;margin:3px 0}</style>
+<div class="mn"><div style="flex:.6"><h4>≡</h4><i>Automatismi ▸</i><i>File ▸</i><i>Vista ▸</i><i class="ar"><b>Decodifica ▸</b></i><i>Accessori ▸</i><i>Strumenti ▸</i><i>Profili ▸</i><i>Aiuto ▸</i></div>
+<div><h4>Decodifica</h4><i>Modo ▸</i><hr><i>Veloce, Normale, Profondo</i><hr><i class="nw">Motore sensibile (sperimentale)</i><i>Fase tardiva FT8/FT4</i><i>Riduci decodifiche false</i><i>Recupero drift · Drift massimo ▸</i><i class="nw">Doppio ascolto SDR + radio</i><i>Solo dentro il filtro RX della radio</i><hr><i>Parametri ▸</i><i>AP e media ▸</i><i class="nw">Meteor scatter ▸</i><i>Potenza del PC ▸</i><hr><i class="ar nw">Pulizia del segnale ▸</i><i class="ar nw">Righe da mostrare ▸</i><hr><i>le altre voci di oggi</i></div>
+<div><h4>Pulizia del segnale</h4><i class="mv">NB2 con e senza (FT8, FT4, Q65)</i><i class="nw">NB2 che risparmia i ping (MSK144)</i><i class="nw">ZAP portanti (MSK144)</i><i class="mv">AGCc, compensazione AGC (FT8)</i><i class="nw">No impulsi (FSK441)</i><div style="height:12px"></div><h4>Meteor scatter</h4><i class="mv">Decoder MSK144 ▸</i><i class="nw">FSK441: 2° decoder (N)</i><i class="nw">MSK144: messaggi corti di altri (SWL)</i><i class="mv">Riga per i periodi senza decodifiche</i></div>
+<div><h4>Righe da mostrare</h4><i class="mv">Filtri accesi</i><i class="mv">Finestra Filtri…</i><hr><i class="nw">Bypass</i><i class="nw">CQ/73</i><hr><i class="nw">Solo nuovi DXCC o quadrati sulla banda</i><i class="nw">Nascondi già lavorati</i><i class="nw">Solo stazioni LoTW</i><i class="mv">Lavorato = gruppo di bande</i><i class="mv">Nascondi duplicati FT8</i></div></div>
+<p class="mut" style="margin-top:6px"><span style="color:#1f7a2e;font-weight:600">Verde</span> = oggi nei menu non c'è. <span style="color:#b45309;font-weight:600">Arancio</span> = c'è già, cambia posto. I sottomenu di ≡ restano quelli che hai già confermato; cambia solo l'interno di Decodifica.</p>
+<script>
+const M={FT8:{d:1,n:1,z:0,a:1,f:1,c:1},FT4:{d:1,n:1,z:0,a:0,f:1,c:1},Q65:{d:1,n:1,z:0,a:0,f:1,c:0},MSK144:{d:1,n:1,z:1,a:0,f:1,c:0},FSK441:{d:0,n:0,z:0,a:0,f:0,c:0},JT6M:{d:0,n:0,z:0,a:0,f:0,c:0}};
+const on={FT8:'nf',FT4:'nf',Q65:'nf',MSK144:'zf',FSK441:'f',JT6M:'f'};
+function blk(m,two,nocap){const s=M[m],o=on[m];const b=(k,t)=>`<span class="b ${s[k]===0?'off':o.includes(k)?'on':''}">${s[k]===0&&o.includes(k)?'✓ ':''}${t}</span>`;
+const cap=t=>nocap?'':`<span class="cap">${t}</span>`;
+const g1=`<div class="grp">${cap('Segnale')}${b('d','Profondo ▾')}${b('n','NB2')}${b('z','ZAP')}${b('a','AGCc')}</div>`;
+const g2=`<div class="grp">${cap('Righe')}${b('f','Filtri')}<span class="b">Bypass</span>${b('c','CQ/73')}<span class="b">Altro (2)</span></div>`;
+return `<div class="blk ${two?'two':''}">${g1}${two?'':'<span class="sep"></span>'}${g2}</div>`}
+document.querySelectorAll('[data-m]').forEach(e=>e.innerHTML=blk(e.dataset.m,e.dataset.two,e.dataset.nocap));
+const why={FT8:'',FT4:'AGCc e ZAP non valgono',Q65:'in più, niente CQ/73',MSK144:'NB2 qui è quello che risparmia i ping; Filtri vale solo per i DXCC',FSK441:'valgono No impulsi e 2° decoder, sul display e in Altro',JT6M:'le righe si vedono tutte'};
+modes.innerHTML=Object.keys(M).map(m=>`<b>${m}</b><div>${blk(m)} <span class="mut">${why[m]}</span></div>`).join('');
+const o=(y,n,w,no,x)=>`<div class="o ${no?'no':''}"><span class="k ${y?'y':''}">${y?'✓':''}</span><span class="n">${n}</span>${x||''}<small>${w}</small></div>`;
+const L=(n,x)=>`<div class="o"><span class="n">${n}</span>${x}</div>`,S=t=>`<span class="sel">${t} ▾</span>`;
+c1.innerHTML=L('Profondità',S('Profondo'))+o(1,'Motore sensibile','FT8, FT4')+o(1,'Fase tardiva','FT8, FT4')+o(1,'AP storico','FT8')+o(1,'Filtro a priori','righe AP',0,S('−22 dB'))+o(0,'Riduci decodifiche false','FT8')+o(1,'Recupero drift','FT8, da 144 MHz',0,S('±5'))+o(1,'Adatta il decoder al PC','dal vivo')+L('Riduzione candidati (CL)',S('Auto'))+o(0,'2° decoder (N)','FSK441',1)+L('<span style="color:#98a3b1">Decoder MSK144</span>',S('Auto'))+o(0,'SWL','MSK144',1)+o(0,'Doppio ascolto SDR + radio','con SDR')+o(0,'Solo nel filtro RX della radio','FT8, FT4, TCI')+'<div class="o no"><span class="n">superldpc e decoder SD: sempre accesi</span></div>';
+c2.innerHTML=o(1,'NB2 con e senza','FT8, FT4, Q65')+o(0,'AGCc, compensazione AGC','FT8')+o(0,'NB2, risparmia i ping','MSK144',1)+o(0,'ZAP portanti','MSK144',1)+o(1,'No impulsi','FSK441',1)+L('<span style="color:#98a3b1">Noise blanker FST4</span>',S('0 %'));
+c3.innerHTML=o(1,'Filtri accesi','DXCC, quadrati, continenti')+o(0,'Solo nuovi','con Filtri accesi')+o(0,'Bypass','spegne Filtri')+o(0,'CQ/73','FT8, FT4, JT65, JT9')+o(0,'Nascondi già lavorati','sulla banda')+o(0,'Solo stazioni LoTW','')+o(0,'Lavorato = gruppo di bande','HF, VHF-up')+o(1,'Nascondi duplicati FT8','FT8')+'<div style="margin-top:10px"><span class="b">Finestra Filtri…</span> <span class="b">Locatori e DXCC…</span></div>';
+</script></body></html>

@@ -64,6 +64,7 @@ private slots:
   void guardedApplyProtectsMutationBoundary ();
   void txPathFrequencyRequiresSplit ();
   void observedTxFrequencyNeedsSplit ();
+  void observedTxFrequencyIgnoredWithFakeIt ();
   void acceptedRequestControlsDependentCommit ();
   void rejectedRequestStopsMonitoringItStarted ();
 };
@@ -195,6 +196,18 @@ void TestRigFrequencyChangePolicy::observedTxFrequencyNeedsSplit ()
   QCOMPARE (RigFrequencyChangePolicy::adopted_tx_frequency (144277000ull, true), 144277000ull);
   QCOMPARE (RigFrequencyChangePolicy::adopted_tx_frequency (0ull, true), 0ull);
   static_assert (RigFrequencyChangePolicy::adopted_tx_frequency (7074000ull, false) == 0ull, "senza split niente TX");
+}
+
+void TestRigFrequencyChangePolicy::observedTxFrequencyIgnoredWithFakeIt ()
+{
+  // IZ1DNQ (16/12, HRD 6.10, «Fake It», log 19:01:30): VFO B letto 14,020 MHz (CW), TX del programma 14,074: col Fake It
+  // la lettura non sostituisce la TX chiesta; con lo split «Radio» il VFO B e' davvero la TX; con «None» niente TX
+  QCOMPARE (RigFrequencyChangePolicy::adopted_tx_frequency (14020000ull, 14074000ull, true, true), 14074000ull);
+  QCOMPARE (RigFrequencyChangePolicy::adopted_tx_frequency (14020000ull, 0ull, true, true), 0ull);
+  QCOMPARE (RigFrequencyChangePolicy::adopted_tx_frequency (14020000ull, 14074000ull, true, false), 14020000ull);
+  QCOMPARE (RigFrequencyChangePolicy::adopted_tx_frequency (14020000ull, 14074000ull, false, false), 0ull);
+  static_assert (RigFrequencyChangePolicy::adopted_tx_frequency (14020000ull, 14072500ull, true, true) == 14072500ull,
+                 "Fake It: la TX la decide il programma");
 }
 
 void TestRigFrequencyChangePolicy::acceptedRequestControlsDependentCommit ()

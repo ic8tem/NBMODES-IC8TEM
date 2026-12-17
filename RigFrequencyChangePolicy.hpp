@@ -88,6 +88,17 @@ namespace RigFrequencyChangePolicy
     return splitMode ? observed : F {};
   }
 
+  // IC8TEM-Claude (16/12, IC8TEM: «il programma va in trasmissione su sub-banda cw e non in su vfo giusto della
+  // ricezione», IZ1DNQ log 19:01:30): con Split operation «Fake It» la radio lavora in simplex e la frequenza TX la
+  // decide solo il programma. HRD (e Hamlib, OmniRig) leggono lo stesso il VFO B della radio (per IZ1DNQ 14,020 MHz,
+  // rimasto dal CW) e quella lettura diventava la frequenza TX in cache: al PTT il Fake It portava la radio su 14,020
+  // invece che su 14,074. Col Fake It la lettura del VFO B non si adotta: resta la TX chiesta dal programma (current).
+  template<typename F>
+  constexpr F adopted_tx_frequency (F observed, F current, bool splitMode, bool emulatedSplit)
+  {
+    return emulatedSplit ? current : adopted_tx_frequency (observed, splitMode);
+  }
+
   template<typename Action>
   bool applyIfAllowed (ChangeKind kind, Activity const& activity,
                        bool correctionsAllowedWhileTransmitting, Action action)

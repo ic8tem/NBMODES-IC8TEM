@@ -36,6 +36,7 @@
 #include "logbook/NbmLists.hpp"
 #include "widgets/NbmDecodeHistory.hpp"
 #include "widgets/NbmDecodiumIdeas.hpp"
+#include "widgets/NbmWheelGuard.hpp"   // voce 446: VolumeCauseScope
 
 extern qint32 g_iptt;   // widgets/mainwindow.cpp (PTT acceso)
 extern bool blocked;   // widgets/mainwindow.cpp (log appena accettato: 50 ms)
@@ -217,6 +218,10 @@ void MainWindow::nbmRxAutoFeed (float db, float peakDb)
       int const clipped = fresh ? counted : 0;
       bool const transmitted = m_nbmRxPeriodTx;
       m_nbmRxPeriodTx = tx;
+      // IC8TEM-Claude (16/12, voce 452, IK3BNO: spia AUDIO «OK» con la scheda audio al fondo scala): la spia misura dopo
+      // il Vol RX, il conto dei campioni saturi viene prima. Con la stessa soglia dell'avviso (40 campioni, solo
+      // ricezione) la spia passa a «ingresso saturo» per due periodi (nbm::spie::clippedRecently)
+      if (!transmitted && !m_diskData && clipped >= nbm::rxclip::Params {}.minClipped) m_nbmRxClipLastMs = now;
       if (m_nbmRxClipOn && !m_diskData && nbm::rxclip::endPeriod (m_nbmRxClip, nbm::rxclip::Params {}, clipped, transmitted, now))
         {
           showStatusMessage (tr ("Sound card input saturated (%1 samples at full scale): lower the USB/AF level of the "
@@ -241,6 +246,7 @@ void MainWindow::nbmRxAutoFeed (float db, float peakDb)
           int const v = nbm::tciagc::applyStep (cur, step, slider->minimum (), slider->maximum ());
           if (v != cur)
             {
+              nbm::VolumeCauseScope const cause {"Vol RX automatico"};   // voce 446: la causa nella riga del registro
               slider->setValue (v);   // stesso percorso del cursore: guadagno e NBM/RxGainDb
               LOG_INFO ("Vol RX automatico (voce 231): livello medio fuori fascia, " << cur << " -> " << v << " dB");
             }
@@ -339,6 +345,7 @@ void MainWindow::nbmAlcCalProcess ()
       // IC8TEM-Claude (11/12, revisione 1.9.0): i passi intermedi non vanno nelle memorie di potenza per banda
       // (on_outAttenuation_valueChanged le scrive solo con m_PwrBandSetOK)
       QScopedValueRollback<bool> noMemory {m_PwrBandSetOK, false};
+      nbm::VolumeCauseScope const why {"taratura ALC"};   // voce 446: la causa nella riga del registro
       ui->outAttenuation->setValue (next);
     }
   if (r != nbm::alccal::Result::Running) nbmAlcCalFinish (int (r));
@@ -359,6 +366,7 @@ void MainWindow::nbmAlcCalFinish (int result)
   if (m_tune)
     {
       QScopedValueRollback<bool> noMemory {m_PwrBandSetOK, false};
+      nbm::VolumeCauseScope const why {"taratura ALC"};   // voce 446: la causa nella riga del registro
       ui->outAttenuation->setValue (m_nbmAlcCalTuneAtt);
     }
   nbmAlcCalRestoreTuneMemory ();
@@ -412,6 +420,7 @@ void MainWindow::nbmAlcCalSettle (int finalAtt, int tries)
       return;
     }
   nbmAlcCalRestoreTuneMemory ();
+  nbm::VolumeCauseScope const why {"taratura ALC"};   // voce 446: la causa nella riga del registro
   ui->outAttenuation->setValue (finalAtt);
 }
 
@@ -426,6 +435,7 @@ void MainWindow::nbmAlcCalAbortNow ()
   nbmAlcCalRestoreTuneMemory ();
   {
     QScopedValueRollback<bool> noMemory {m_PwrBandSetOK, false};
+    nbm::VolumeCauseScope const why {"taratura ALC"};   // voce 446: la causa nella riga del registro
     ui->outAttenuation->setValue (m_nbmAlcCalTxAtt);
   }
   LOG_INFO ("TARATURA ALC: interrotta dalla chiusura del programma, Vol TX " << m_nbmAlcCalTxAtt / 10.

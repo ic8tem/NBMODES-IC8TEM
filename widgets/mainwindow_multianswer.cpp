@@ -3,6 +3,7 @@
 // In questa versione gli slot trasmettono uno alla volta: la coda di chi mi chiama viene servita in ordine,
 // senza CQ in mezzo; gli slot simultanei (come il Fox) arrivano con la rc6b.
 #include "mainwindow.h"
+#include "NbmMenuTips.hpp"
 #include "widgets/widegraph.h"
 #include "ui_mainwindow.h"
 
@@ -1218,9 +1219,9 @@ void MainWindow::nbmMaMarkClicked (QString const& key, bool right, QPoint const&
       int idx = -1;
       for (int i = 0; i < m_nbmMaSlots.size (); ++i) if (m_nbmMaSlots[i].call == call) idx = i;
       bool const single = idx < 0 && m_nbmMaTarget == call;
-      auto * close = menu.addAction (tr ("Close the slot of %1").arg (call));
-      auto * repeat = menu.addAction (tr ("Repeat (tries start again)"));
-      auto * back = menu.addAction (tr ("Back to the queue"));
+      auto * close = nbm::named (menu.addAction (tr ("Close the slot of %1").arg (call)), "nbmActMaClose");
+      auto * repeat = nbm::named (menu.addAction (tr ("Repeat (tries start again)")), "nbmActMaRepeat");
+      auto * back = nbm::named (menu.addAction (tr ("Back to the queue")), "nbmActMaBack");
       auto * got = menu.exec (globalPos);
       if (!got) return;
       // revisione 4/12: il menu ha un suo ciclo di eventi, nel frattempo una passata del decoder puo' aver

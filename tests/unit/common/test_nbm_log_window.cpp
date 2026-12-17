@@ -163,6 +163,43 @@ private Q_SLOTS:
     QVERIFY (!onDisk ().contains ("I10AA"));
   }
 #endif
+
+  // IC8TEM-Claude (16/12, voce 447 A1): misura, solo con NBM_MISURE=1 (prima e dopo, su 2 core). Log di 10.000 QSO,
+  // finestra aperta, un QSO in piu' e la rilettura che fa il programma dopo il log (refreshIfIdle)
+  void misura447 ()
+  {
+    if (!qEnvironmentVariableIsSet ("NBM_MISURE")) QSKIP ("solo con NBM_MISURE");
+    {
+      QFile f {path_};
+      QVERIFY (f.open (QIODevice::WriteOnly));
+      f.write ("prova\n<EOH>\n");
+      for (int i = 0; i < 10000; ++i)
+        f.write (QStringLiteral ("<CALL:6>K%1 <QSO_DATE:8>2026%2%3 <TIME_ON:6>%4 <TIME_OFF:6>%4 <BAND:3>20m <MODE:3>FT8 "
+                                 "<FREQ:9>14.074512 <RST_SENT:3>-10 <RST_RCVD:3>-12 <GRIDSQUARE:4>JN%5 <NAME:5>Mario "
+                                 "<COMMENT:24>commento di prova lungo <EOR>\n")
+                 .arg (10000 + i).arg (1 + i % 12, 2, 10, QChar ('0')).arg (1 + i % 28, 2, 10, QChar ('0'))
+                 .arg (i % 240000, 6, 10, QChar ('0')).arg (10 + i % 80).toUtf8 ());
+    }
+    QSettings s {dir_.filePath ("s.ini"), QSettings::IniFormat};
+    QElapsedTimer t;
+    t.start ();
+    nbm::LogWindow w {path_, &s, {}};
+    w.show ();
+    QTest::qWait (50);
+    qInfo ("misura447 log: apertura con 10.000 QSO %lld ms", t.elapsed ());
+    QList<qint64> ms;
+    for (int round = 0; round < 5; ++round)
+      {
+        append ("IZ8M" + QByteArray::number (round));
+        t.restart ();
+        w.refreshIfIdle ();
+        ms << t.elapsed ();
+        QCoreApplication::processEvents ();
+      }
+    std::sort (ms.begin (), ms.end ());
+    qInfo ("misura447 log: rilettura dopo un QSO, mediana %lld ms (min %lld, max %lld)", ms[2], ms.first (), ms.last ());
+    QCOMPARE (w.findChild<QTableWidget *> ()->rowCount (), 10005);
+  }
 };
 
 QTEST_MAIN (TestNbmLogWindow)

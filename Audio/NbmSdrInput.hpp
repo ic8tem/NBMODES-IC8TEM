@@ -56,6 +56,15 @@ namespace nbm
     std::function<void (int code, int detail)> onHealth;
     virtual bool stopped () const {return false;}
     virtual void setTransmitting (bool) {}                              // in TX il motore non giudica il flusso
+    // IC8TEM-Claude (16/12, voce 44b S7, KiwiSDR): ritardo (ms) fra l'ora vera dei campioni e il loro arrivo (sorgenti
+    // in rete via Internet, 0,5-1,5 s): la sorgente lo toglie dall'ora dei campioni, cosi' il DT resta giusto.
+    // onWarning: avviso per l'operatore (gia' tradotto), nella barra di stato senza popup (server pieno, password...)
+    virtual qint64 latencyMs () const {return 0;}
+    std::function<void (QString const&)> onWarning;
+    // IC8TEM-Claude (16/12, voce 44b S7, KiwiSDR audio): il flusso e' l'audio USB gia' demodulato sulla frequenza
+    // chiesta (dato come (2x, 0) centrato sulla portante): il centro va sempre sulla sintonia della radio, a ogni
+    // spostamento, non solo quando il canale esce dalla banda
+    virtual bool tracksDial () const {return false;}
   };
 
   // nomi dei motori disponibili su questa piattaforma (file sempre; extio solo Windows; ...)
@@ -120,6 +129,8 @@ namespace nbm
     // voce 380, punto 3: il thread dei canali secondari e' acceso (per le prove)
     bool sideRunning () const {return side_.joinable ();}
     int wideDecimation () const {return wideDecK_;}   // voce 380, punto 4: passi della decimazione comune (prove)
+    // IC8TEM-Claude (16/12, voce 44b S7): avviso del motore per l'operatore (KiwiSDR pieno, password, ritardo alto)
+    Q_SIGNAL void sdrWarning (QString text) const;
 
   private:
     void startSdr (AudioDevice * sink, bool main);   // main: l'SDR e' la ricezione principale
@@ -228,6 +239,11 @@ namespace nbm
     int health_ {0};                                   // ultimo onHealth (nbm::tciiq::Cause) e ricevitore estraneo
     int healthDetail_ {-1};
     bool centerLogged_ {false};                        // riga del centro gia' riscritta col centro vero (dds)
+    // IC8TEM-Claude (16/12, voce 44b S7): ritardo del motore tolto dall'ora dei campioni (Detector e canali a 12 kHz)
+    qint64 latencyApplied_ {0};
+    qint64 latencyChangedMs_ {0};
+    bool wideBlocked_ {false};                         // voce 44b: KiwiSDR audio, nessun canale a banda larga
+    AudioStreamDescriptor descriptor_;                 // descrittore mandato al Detector (senza il ritardo)
     bool tx_ {false};
     // IC8TEM-Claude (12/12, voce 392, F20 di JTSkimmer): pausa dei canali SDR durante la propria TX (config txPause)
     qint64 txEndMs_ {0};                               // fine dell'ultima TX

@@ -6,7 +6,7 @@ subroutine cwfilter(first,knowledge,render_legacy)
 
   use ft8_mod1, only : windowc1,windowx,pivalue,facx,mcq,m73,mrrr,one,twopi,facc1,dt,csync,idtone25,csynccq, &
                        idtone25_valid, &
-                       NFILT1,endcorr,ctwkw,ctwkn,ctwk256
+                       NFILT1,endcorr,ctwkw,ctwkn,ctwk256,ctwk05
   use jt65_mod9, only: load_callsign_database, callsign_database_available
   use prog_args ! path to files
   use streaming_emit, only: streaming_emit_enabled
@@ -137,6 +137,17 @@ subroutine cwfilter(first,knowledge,render_legacy)
         phi=mod(phi+dphi,twopi)
       enddo
       k=k+1
+    enddo
+! IC8TEM-Claude (15/12, porting rc9): tabella della rc9 per la ricerca in frequenza di ft8b,
+! k*0.5 Hz con k=-7..7 (verificata sul dump dell'inizializzazione del binario, centro a 0x11a7a60)
+    do k=-7,7
+      delf=k*0.5
+      dphi=twopi*delf*dt2
+      phi=0.0
+      do i=1,32
+        ctwk05(k,i)=cmplx(cos(phi),sin(phi))
+        phi=mod(phi+dphi,twopi)
+      enddo
     enddo
 ! lcqsignal
     delf=3.125

@@ -623,20 +623,22 @@ jobs:
           fi
 
       # NBMODES-IC8TEM: pacchetto per gli aggiornamenti silenziosi, stessi file dell'installatore
-      - name: Package silent update (.nbmpkg)
+      # IC8TEM-Claude (16/12, voce 454, IC8TEM: «Nome nuovo del pacchetto»): .nbmpkg2, cosi' le 1.9.0 e 1.10.0 (che
+      # prendono qualsiasi .nbmpkg, anche a 32 bit) non lo vedono; chi le ha reinstalla a mano una volta
+      - name: Package update (.nbmpkg2)
         shell: pwsh
         run: |
           $exe = Get-ChildItem -Path "wsjtx-build/_CPack_Packages" -Recurse -File -Filter "nbmodes.exe" | Where-Object { $_.Directory.Name -eq "bin" } | Select-Object -First 1
           if (-not $exe) { Get-ChildItem -Path "wsjtx-build/_CPack_Packages" -Recurse -Depth 3 -Directory | ForEach-Object { $_.FullName }; throw "payload NSIS non trovato" }
           $payload = $exe.Directory.Parent
           Write-Host "payload: $($payload.FullName)"
-          python .github/scripts/make-nbm-update-pkg.py $payload.FullName "wsjtx-build/NBMODES-IC8TEM-${{ inputs.version }}-windows-x64-update.nbmpkg"
+          python .github/scripts/make-nbm-update-pkg.py $payload.FullName "wsjtx-build/NBMODES-IC8TEM-${{ inputs.version }}-windows-x64-update.nbmpkg2"
 
       - name: Upload update package artifact
         uses: actions/upload-artifact@v7
         with:
           name: wsjtx-${{ inputs.version }}-windows-x86_64-update
-          path: wsjtx-build/NBMODES-IC8TEM-${{ inputs.version }}-windows-x64-update.nbmpkg
+          path: wsjtx-build/NBMODES-IC8TEM-${{ inputs.version }}-windows-x64-update.nbmpkg2
           retention-days: ${{ inputs.artifact_retention_days }}
 
       - name: Upload NSIS failure diagnostics

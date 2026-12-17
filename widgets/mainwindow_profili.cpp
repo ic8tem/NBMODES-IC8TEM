@@ -9,6 +9,7 @@
 //     locatore); tasto destro su una linguetta: Modifica ed Elimina. Viste JTDX e compatta: tendina nella riga di stato.
 //   - Niente cambio durante la TX.
 #include "mainwindow.h"
+#include "NbmMenuTips.hpp"
 #include "ui_mainwindow.h"
 #include "Logger.hpp"
 #include "widgets/NbmStrips.hpp"
@@ -217,8 +218,8 @@ void MainWindow::nbmProfRebuild ()
           connect (b, &QPushButton::clicked, this, [this, i] {nbmProfSwitch (i);});
           connect (b, &QPushButton::customContextMenuRequested, this, [this, i, b, n = list.size ()] (QPoint const& pt) {
               QMenu m;
-              auto * edit = m.addAction (tr ("Edit…"));
-              auto * del = m.addAction (tr ("Delete…"));
+              auto * edit = nbm::named (m.addAction (tr ("Edit…")), "nbmActSubProfEdit");
+              auto * del = nbm::named (m.addAction (tr ("Delete…")), "nbmActSubProfDelete");
               del->setEnabled (n > 1);
               auto * chosen = m.exec (b->mapToGlobal (pt));
               if (chosen == edit) nbmProfEdit (i);
@@ -253,15 +254,20 @@ void MainWindow::nbmProfRebuild ()
         {
           auto * a = menu->addAction (QString {list[i].call.isEmpty () ? list[i].name : QString {"%1 · %2"}.arg (list[i].name, list[i].call)}
                                       .replace ('&', "&&"));
+          a->setObjectName (QStringLiteral ("nbmActProfSwitch"));   // voce 412
           a->setCheckable (true);
           a->setChecked (i == active);
           connect (a, &QAction::triggered, this, [this, i] {nbmProfSwitch (i);});
         }
       menu->addSeparator ();
-      connect (menu->addAction (tr ("New profile…")), &QAction::triggered, this, [this] {nbmProfEdit (-1);});
-      connect (menu->addAction (tr ("Edit this profile…")), &QAction::triggered, this, [this, active] {nbmProfEdit (active);});
+      auto * create = menu->addAction (tr ("New profile…"));
+      create->setObjectName (QStringLiteral ("nbmActProfNew"));   // voce 412
+      connect (create, &QAction::triggered, this, [this] {nbmProfEdit (-1);});
+      auto * edit = menu->addAction (tr ("Edit this profile…"));
+      edit->setObjectName (QStringLiteral ("nbmActProfEdit"));
+      connect (edit, &QAction::triggered, this, [this, active] {nbmProfEdit (active);});
       if (list.size () > 1)
-        connect (menu->addAction (tr ("Delete this profile…")), &QAction::triggered, this, [this, active] {nbmProfRemove (active);});
+        connect (nbm::named (menu->addAction (tr ("Delete this profile…")), "nbmActProfDelete"), &QAction::triggered, this, [this, active] {nbmProfRemove (active);});
       if (active >= 0 && active < list.size ())
         m_nbmProfBtn->setToolTip (tr ("Profile: %1").arg (list[active].call.isEmpty () ? list[active].name
                                                           : QString {"%1 · %2"}.arg (list[active].name, list[active].call)));

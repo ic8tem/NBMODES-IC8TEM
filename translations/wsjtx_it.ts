@@ -14100,6 +14100,36 @@ Doppio clic: di nuovo la larghezza automatica.</translation>
         <translation>La radio, via CAT, dice di non poter andare su %1: la frequenza non è stata cambiata.</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow.cpp" line="0"/>
+        <source>No frequency for the %1 band in %2: add one in File › Settings › Frequencies.</source>
+        <translation>Nessuna frequenza per la banda %1 in %2: aggiungila in File › Impostazioni › Frequenze.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>The radio has not confirmed %1 MHz (%2).</source>
+        <translation>La radio non ha confermato %1 MHz (%2).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>The radio did not go to %1 MHz (%2): it is still on %3 MHz.</source>
+        <translation>La radio non è andata su %1 MHz (%2): è ancora su %3 MHz.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>%1: MAIN and SUB cannot be on the same band. If %2 is on the SUB receiver, swap MAIN/SUB on the radio (or move SUB to another band) and click again.</source>
+        <translation>%1: MAIN e SUB non possono stare sulla stessa banda. Se %2 è sul ricevitore SUB, scambia MAIN/SUB sulla radio (o porta SUB su un&apos;altra banda) e clicca di nuovo.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>%1: 23 cm needs the optional 23 cm unit; MAIN and SUB cannot be on the same band either (swap MAIN/SUB on the radio and click again).</source>
+        <translation>%1: i 23 cm richiedono il modulo opzionale da 23 cm; inoltre MAIN e SUB non possono stare sulla stessa banda (scambia MAIN/SUB sulla radio e clicca di nuovo).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>Check that the radio has this band and accepts it via CAT.</source>
+        <translation>Controlla che la radio abbia questa banda e che la accetti via CAT.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_band.cpp" line="310"/>
         <source>The radio did not accept %1 via CAT (perhaps it does not have this band, or it does not answer on it).</source>
         <translation>La radio non ha accettato via CAT %1 (forse non ha questa banda, o non risponde su questa banda).</translation>
@@ -14153,6 +14183,16 @@ Doppio clic: di nuovo la larghezza automatica.</translation>
         <location filename="../widgets/mainwindow.cpp" line="9461"/>
         <source>Tx not started: %1 s into the period would cut the start of the message; it starts in the next Tx period</source>
         <translation>TX non avviata: a %1 s dall&apos;inizio del periodo si taglierebbe l&apos;inizio del messaggio; parte al prossimo periodo di TX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="15413"/>
+        <source>Tx not started: the Tx dial %1 MHz is %2 kHz away from the Rx dial %3 MHz (limit %4 kHz). The Tx frequency has been sent again; check Split Operation (Settings › Radio) and VFO B on the rig</source>
+        <translation>TX non avviata: la dial di trasmissione %1 MHz è a %2 kHz dalla dial di ricezione %3 MHz (limite %4 kHz). La frequenza TX è stata rimandata; controlla l&apos;Operazione in Split (Impostazioni › Radio) e il VFO B della radio</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="15415"/>
+        <source>Tx not started: the Tx dial %1 MHz is %2 kHz away from the Rx dial %3 MHz (limit %4 kHz). Check Split Operation (Settings › Radio) and VFO B on the rig</source>
+        <translation>TX non avviata: la dial di trasmissione %1 MHz è a %2 kHz dalla dial di ricezione %3 MHz (limite %4 kHz). Controlla l&apos;Operazione in Split (Impostazioni › Radio) e il VFO B della radio</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_txswitch.cpp" line="113"/>
@@ -15264,6 +15304,59 @@ Se altre istanze condividono questo log, perdono anche loro questi contatti.</tr
         <translation>Versione %1 pronta: NBMODES si riavvia da solo quando non trasmetti</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="306"/>
+        <source>Checking %1…</source>
+        <translation>Controllo della %1…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="404"/>
+        <source>Version %1 downloaded and verified: waiting for your OK</source>
+        <translation>Versione %1 scaricata e verificata: aspetto il tuo via</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="436"/>
+        <source>Version %1 downloaded and verified: turn on automatic updates to install it</source>
+        <translation>Versione %1 scaricata e verificata: per installarla accendi gli aggiornamenti automatici</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="483"/>
+        <source>Version %1 ready: you will be asked again at the next start</source>
+        <translation>Versione %1 pronta: te lo richiedo al prossimo avvio</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="432"/>
+        <source>NBMODES update</source>
+        <translation>Aggiornamento di NBMODES</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="434"/>
+        <source>NBMODES %1 is downloaded and verified (SHA-256).
+
+Install now? NBMODES restarts with the same radio as soon as you are not transmitting and Enable Tx is off for 2 minutes.
+
+Later: you will be asked again at the next start.</source>
+        <translation>NBMODES %1 è scaricato e verificato (SHA-256).
+
+Installo ora? NBMODES si riavvia con la stessa radio appena non trasmetti e Abilita TX resta spento per 2 minuti.
+
+Più tardi: te lo richiedo al prossimo avvio.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="441"/>
+        <source>Install now</source>
+        <translation>Installa ora</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18947"/>
+        <source>Check, download and verify by itself, then ask before installing</source>
+        <translation>Controlla, scarica e verifica da solo, poi chiede prima di installare</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18950"/>
+        <source>NBMODES looks only at the official releases on GitHub, at start-up and once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>NBMODES guarda solo le release ufficiali su GitHub, all&apos;avvio e una volta al giorno, senza nessun token. Il pacchetto si controlla con la sua impronta SHA-256; poi NBMODES chiede «Installo ora?» (mai durante la trasmissione) e si riavvia a stazione ferma.</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmUpdater.cpp" line="210"/>
         <source>Downloading %1…</source>
         <translation>Scarico la %1…</translation>
@@ -15506,6 +15599,21 @@ Se altre istanze condividono questo log, perdono anche loro questi contatti.</tr
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>SpyServer (Airspy, HF+, RTL-SDR via network, receive only; address in File or DLL, e.g. 192.168.1.20:5555 rate=48000 gain=10, empty = 127.0.0.1:5555)</source>
         <translation>SpyServer (Airspy, HF+, RTL-SDR via rete, solo ricezione; indirizzo in File o DLL, es. 192.168.1.20:5555 rate=48000 gain=10, vuoto = 127.0.0.1:5555)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>KiwiSDR I/Q (HF receiver via network, 0-30 MHz, receive only, follows the radio; address in File or DLL, e.g. kiwi.example.org:8073 pwd=secret ritardo=0.8)</source>
+        <translation>KiwiSDR I/Q (ricevitore HF via rete, 0-30 MHz, solo ricezione, segue la radio; indirizzo in File o DLL, es. kiwi.example.org:8073 pwd=segreto ritardo=0,8)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With KiwiSDR the correction is not used: the receiver keeps its clock right with GPS.</source>
+        <translation>Col KiwiSDR la correzione non si usa: il ricevitore tiene giusto il suo orologio col GPS.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>KiwiSDR audio (USB demodulated by the receiver, lightest on the network, 0-30 MHz, receive only, follows the radio; address in File or DLL, e.g. kiwi.example.org:8073 pwd=secret ritardo=1 comp=0)</source>
+        <translation>KiwiSDR audio (USB demodulata dal ricevitore, la più leggera in rete, 0-30 MHz, solo ricezione, segue la radio; indirizzo in File o DLL, es. kiwi.example.org:8073 pwd=segreto ritardo=1 comp=0)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3114"/>
@@ -16856,6 +16964,26 @@ Controlla l&apos;antenna</translation>
         <translation>Motore sensibile (sperimentale)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>JTDX rc9 front end (experimental)</source>
+        <translation>Parte JTDX rc9 (sperimentale)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>FT8 multithread · JTDX 2.2.160-rc9 baseline and carrier removal</source>
+        <translation>FT8 multithread · fondo spettrale e sottrazione portanti di JTDX 2.2.160-rc9</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>WSJT-X b8 in addition (experimental)</source>
+        <translation>WSJT-X b8 in aggiunta (sperimentale)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>FT8 multithread · extra lines when decoding files; on air the late phase already runs b8</source>
+        <translation>FT8 multithread · righe in più dai file aperti; in aria b8 c&apos;è già nella fase tardiva</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3496"/>
         <source>FT8 multithread/FT4 · retries what the others missed, lines with «?»</source>
         <translation>FT8 multithread/FT4 · riprova ciò che gli altri non hanno decodificato, righe con «?»</translation>
@@ -18197,6 +18325,86 @@ Controlla l&apos;antenna</translation>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>S+R %1 · S only %2</source>
         <translation>S+R %1 · solo S %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>S+R %1 · S only %2 · R only %3 (%4, from %5 UTC)</source>
+        <translation>S+R %1 · solo S %2 · solo R %3 (%4, dalle %5 UTC)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked « S») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
+        <translation>Doppio ascolto (S = SDR, R = radio): righe sentite da tutti e due (S+R), solo dall&apos;SDR (segnate « S») e solo dalla radio, a blocchi di 15 minuti (00, 15, 30, 45), contate a periodo finito. Nel registro verboso c&apos;è una riga per periodo e un riassunto ogni 15 minuti.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>S+R %1 · S only %2 · R only %3</source>
+        <translation>S+R %1 · solo S %2 · solo R %3</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>S-R %1 dB</source>
+        <translation>S-R %1 dB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Previous 15 minutes (%1 UTC)</source>
+        <translation>15 minuti precedenti (%1 UTC)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Since the program started</source>
+        <translation>Dall&apos;avvio del programma</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Remote receiver: the lines heard only by the SDR do not start automatic answers.</source>
+        <translation>Ricevitore lontano: le righe sentite solo dall&apos;SDR non fanno partire risposte automatiche.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Mark the radio lines «S+R» (with «S +n dB» when the SDR heard better) and «R»</source>
+        <translation>Segna le righe della radio «S+R» (con «S +n dB» se l&apos;SDR ha sentito meglio) e «R»</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Save the SDR audio of each period next to the radio WAV (…_S.wav)</source>
+        <translation>Salva l&apos;audio dell&apos;SDR di ogni periodo accanto al WAV della radio (…_S.wav)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>For comparing the two receivers later. Only with File › Save › Save all, like the radio WAV. About 360 kB every 15 s.</source>
+        <translation>Per confrontare i due ricevitori dopo. Solo con File › Salva › «Salva tutto l&apos;audio», come il WAV della radio. Circa 360 kB ogni 15 s.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>UDP reply refused: the line was heard only by the remote SDR</source>
+        <translation>Risposta UDP rifiutata: la riga l&apos;ha sentita solo l&apos;SDR remoto</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>QSO with %1 logged (%2 %3)</source>
+        <translation>QSO con %1 registrato (%2 %3)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>sound card input saturated: lower the radio or Windows recording level, not Vol RX</source>
+        <translation>ingresso della scheda audio saturo: abbassa il livello della radio o di registrazione di Windows, non il Vol RX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Receive volume: raises or lowers the audio after the sound card. If the sound card input is saturated, lower the radio or Windows recording level: Vol RX cannot undo it</source>
+        <translation>Volume di ricezione: alza o abbassa l&apos;audio dopo la scheda audio. Se l&apos;ingresso della scheda è saturo abbassa il livello della radio o di registrazione di Windows: il Vol RX non lo ripara</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>UDP free text refused: the station was heard only by the remote SDR</source>
+        <translation>Testo libero UDP rifiutato: la stazione l&apos;ha sentita solo l&apos;SDR remoto</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>UDP DX call refused: the station was heard only by the remote SDR</source>
+        <translation>DX call via UDP rifiutato: la stazione l&apos;ha sentita solo l&apos;SDR remoto</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
@@ -22949,6 +23157,71 @@ Cifra + mio suffisso = %SO   Cifra + suo suffisso = %SH</translation>
         <location filename="../Audio/NbmSpyServer.cpp" line="1"/>
         <source>SpyServer (Airspy, network)</source>
         <translation>SpyServer (Airspy, via rete)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: cannot read «%1» (example: kiwi.example.org:8073 pwd=secret ritardo=0.8)</source>
+        <translation>KiwiSDR: non riesco a leggere «%1» (esempio: kiwi.example.org:8073 pwd=segreto ritardo=0,8)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: write the address of the receiver in File or DLL (example: kiwi.example.org:8073)</source>
+        <translation>KiwiSDR: scrivi l&apos;indirizzo del ricevitore in File o DLL (esempio: kiwi.example.org:8073)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR I/Q</source>
+        <translation>KiwiSDR I/Q</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR audio</source>
+        <translation>KiwiSDR audio</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
+        <translation>KiwiSDR: troppi utenti, tutti i canali sono occupati; nuovo tentativo tra 30 s</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
+        <translation>KiwiSDR: password rifiutata, o nessun posto libero senza password (pwd= in File o DLL); nuovo tentativo tra 30 s</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
+        <translation>KiwiSDR: ricevitore spento o in aggiornamento; nuovo tentativo tra 30 s</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver sends to another address (%1): write it in File or DLL</source>
+        <translation>KiwiSDR: il ricevitore rimanda a un altro indirizzo (%1): scrivilo in File o DLL</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
+        <translation>KiwiSDR: tempo massimo del ricevitore finito (%1); nuovo tentativo tra 30 s</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: delay %1 s is too much for FT8 (above 2 s)</source>
+        <translation>KiwiSDR: ritardo di %1 s, troppo per l&apos;FT8 (oltre 2 s)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver sends no GPS time, DT not corrected (write ritardo= in File or DLL)</source>
+        <translation>KiwiSDR: il ricevitore non manda l&apos;ora GPS, DT non corretto (scrivi ritardo= in File o DLL)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: network delay %1 s is too much for FT8 (above 2 s)</source>
+        <translation>KiwiSDR: ritardo di rete di %1 s, troppo per l&apos;FT8 (oltre 2 s)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: %1 MHz is outside the range of the receiver (0-30 MHz)</source>
+        <translation>KiwiSDR: %1 MHz è fuori dalla gamma del ricevitore (0-30 MHz)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="154"/>
@@ -33307,6 +33580,14 @@ La radio si ricollega quando premi OK: controlla il PTT prima di trasmettere.</t
 <context>
     <name>nbm::TopBars</name>
     <message>
+        <source>Status</source>
+        <translation>Stato</translation>
+    </message>
+    <message>
+        <source>On a small window the Status, Queues and lists and Receive options cards are folded to leave room to the decodes: this button shows them again.</source>
+        <translation>Su una finestra piccola le schede Stato, Code e liste e Opzioni ascolto si piegano per lasciare posto alle decodifiche: questo pulsante le mostra di nuovo.</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmStrips.cpp" line="263"/>
         <source>Two sets of band buttons: HF (160 m - 70 cm, with 8 m and 4 m) or VHF/UHF (8 m - 1,25 cm),
 switched in View › VHF / UHF Buttons. The frequency used on each band comes from
@@ -36414,6 +36695,1901 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
     <message>
         <source>How a highlighted decode looks</source>
         <translation>Come appare una decodifica evidenziata</translation>
+    </message>
+</context>
+<context>
+    <name>MainWindow</name>
+    <message>
+        <source>ZAP carriers (MSK144)</source>
+        <translation>ZAP portanti (MSK144)</translation>
+    </message>
+    <message>
+        <source>Fixed carriers (birdies, spurs) inside the audio band are found from the average spectrum and removed with narrow notches before the decoder (MSK144).</source>
+        <translation>Le portanti fisse (fischi, spurie) nella banda audio si trovano dallo spettro medio e si tolgono con filtri stretti prima del decoder (MSK144).</translation>
+    </message>
+    <message>
+        <source>NB2 that spares the pings (MSK144)</source>
+        <translation>NB2 che risparmia i ping (MSK144)</translation>
+    </message>
+    <message>
+        <source>Only short impulses (up to about 8 ms) far above the noise are blanked; a longer rise like a ping is left untouched (MSK144).</source>
+        <translation>Si tolgono solo gli impulsi corti (fino a circa 8 ms) molto sopra il rumore; una salita più lunga, come un ping, resta intatta (MSK144).</translation>
+    </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 2° decoder (N)</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), optional, off by default</source>
+        <translation>Secondo decoder FSK441 (N), facoltativo, spento di serie</translation>
+    </message>
+    <message>
+        <source>No clicks (FSK441)</source>
+        <translation>No impulsi (FSK441)</translation>
+    </message>
+    <message>
+        <source>FSK441: pings shorter than about 25 ms with the same energy over the whole band and without the 4 FSK441 tones (wideband clicks, e.g. a thermostat) are discarded before decoding, in MSHV and in «N». A click with the mouse always decodes. Each one is written in the verbose log as IMPULSO SCARTATO</source>
+        <translation>FSK441: i ping più corti di circa 25 ms, con la stessa energia su tutta la banda e senza i 4 toni FSK441 (scatti a larga banda, per esempio un termostato), si scartano prima della decodifica, in MSHV e in «N». Il clic del mouse decodifica sempre. Ognuno è scritto nel registro dettagliato come IMPULSO SCARTATO</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Trattieni le AP deboli non confermate</translation>
+    </message>
+    <message>
+        <source>The a-priori filter; statistics and held lines are in Tools › A-priori benchmark</source>
+        <translation>Il filtro a priori; statistiche e righe trattenute sono in Strumenti › Benchmark a priori</translation>
+    </message>
+    <message>
+        <source>CQ/73 (CQ only)</source>
+        <translation>CQ/73 (solo CQ)</translation>
+    </message>
+    <message>
+        <source>MSK144: short messages of others (SWL)</source>
+        <translation>MSK144: messaggi corti di altri (SWL)</translation>
+    </message>
+    <message>
+        <source>Decoding depth</source>
+        <translation>Profondità di decodifica</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>Fase tardiva FT8/FT4</translation>
+    </message>
+    <message>
+        <source>AP lines</source>
+        <translation>righe AP</translation>
+    </message>
+    <message>
+        <source>Only a-priori decodes weaker than this are held</source>
+        <translation>Si trattengono solo le decodifiche a priori più deboli di questo valore</translation>
+    </message>
+    <message>
+        <source>Drift recovery</source>
+        <translation>Recupero drift</translation>
+    </message>
+    <message>
+        <source>FT8, from 144 MHz</source>
+        <translation>FT8, da 144 MHz</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC</source>
+        <translation>Adatta il decoder al PC</translation>
+    </message>
+    <message>
+        <source>live</source>
+        <translation>dal vivo</translation>
+    </message>
+    <message>
+        <source>Candidate thinning (CL)</source>
+        <translation>Riduzione dei candidati (CL)</translation>
+    </message>
+    <message>
+        <source>2nd decoder (N)</source>
+        <translation>2° decoder (N)</translation>
+    </message>
+    <message>
+        <source>Which MSK144 decoders run</source>
+        <translation>Quali decoder MSK144 lavorano</translation>
+    </message>
+    <message>
+        <source>SWL: short messages of others</source>
+        <translation>SWL: messaggi corti di altri</translation>
+    </message>
+    <message>
+        <source>with SDR</source>
+        <translation>con SDR</translation>
+    </message>
+    <message>
+        <source>Only inside the radio RX filter</source>
+        <translation>Solo nel filtro RX della radio</translation>
+    </message>
+    <message>
+        <source>FT8, FT4, TCI</source>
+        <translation>FT8, FT4, TCI</translation>
+    </message>
+    <message>
+        <source>NB2 with and without</source>
+        <translation>NB2 con e senza</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation</source>
+        <translation>AGCc, compensazione AGC</translation>
+    </message>
+    <message>
+        <source>NB2 that spares the pings</source>
+        <translation>NB2 che risparmia i ping</translation>
+    </message>
+    <message>
+        <source>ZAP carriers</source>
+        <translation>ZAP portanti</translation>
+    </message>
+    <message>
+        <source>No clicks</source>
+        <translation>No impulsi</translation>
+    </message>
+    <message>
+        <source>DXCC, grids, continents</source>
+        <translation>DXCC, quadrati, continenti</translation>
+    </message>
+    <message>
+        <source>Only new</source>
+        <translation>Solo nuovi</translation>
+    </message>
+    <message>
+        <source>with Filters on</source>
+        <translation>con Filtri accesi</translation>
+    </message>
+    <message>
+        <source>switches Filters off</source>
+        <translation>spegne Filtri</translation>
+    </message>
+    <message>
+        <source>CQ/73</source>
+        <translation>CQ/73</translation>
+    </message>
+    <message>
+        <source>on this band</source>
+        <translation>sulla banda</translation>
+    </message>
+    <message>
+        <source>Worked = whole band group</source>
+        <translation>Lavorato = gruppo di bande</translation>
+    </message>
+    <message>
+        <source>HF, VHF-up</source>
+        <translation>HF, VHF e su</translation>
+    </message>
+    <message>
+        <source>Meteor scatter</source>
+        <translation>Meteor scatter</translation>
+    </message>
+    <message>
+        <source>Signal cleaning</source>
+        <translation>Pulizia del segnale</translation>
+    </message>
+    <message>
+        <source>Lines to show</source>
+        <translation>Righe da mostrare</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::listen::Block</name>
+    <message>
+        <source>Signal</source>
+        <translation>Segnale</translation>
+    </message>
+    <message>
+        <source>Lines</source>
+        <translation>Righe</translation>
+    </message>
+    <message>
+        <source>Filters</source>
+        <translation>Filtri</translation>
+    </message>
+    <message>
+        <source>Bypass</source>
+        <translation>Bypass</translation>
+    </message>
+    <message>
+        <source>More…</source>
+        <translation>Altro…</translation>
+    </message>
+    <message>
+        <source>Depth</source>
+        <translation>Profondità</translation>
+    </message>
+    <message>
+        <source>Decoding depth</source>
+        <translation>Profondità di decodifica</translation>
+    </message>
+    <message>
+        <source>More (%1)</source>
+        <translation>Altro (%1)</translation>
+    </message>
+    <message>
+        <source>All the other reception options; the number says how many differ from the default</source>
+        <translation>Tutte le altre opzioni di ascolto; il numero dice quante sono diverse da quelle di serie</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::listen::Panel</name>
+    <message>
+        <source>Reception options</source>
+        <translation>Opzioni di ascolto</translation>
+    </message>
+    <message>
+        <source>Decoding</source>
+        <translation>Decodifica</translation>
+    </message>
+    <message>
+        <source>how hard the decoder works</source>
+        <translation>quanto lavora il decoder</translation>
+    </message>
+    <message>
+        <source>Signal cleaning</source>
+        <translation>Pulizia del segnale</translation>
+    </message>
+    <message>
+        <source>changes the audio before the decoder</source>
+        <translation>cambia l&apos;audio prima del decoder</translation>
+    </message>
+    <message>
+        <source>Lines to show</source>
+        <translation>Righe da mostrare</translation>
+    </message>
+    <message>
+        <source>touches neither audio nor decoder</source>
+        <translation>non tocca né audio né decoder</translation>
+    </message>
+    <message>
+        <source>superldpc and SD decoder: always on</source>
+        <translation>superldpc e decoder SD: sempre accesi</translation>
+    </message>
+</context>
+<context>
+    <name>NbmListen</name>
+    <message>
+        <source>No effect in %1: it works in %2.</source>
+        <translation>In %1 non ha effetto: vale in %2.</translation>
+    </message>
+    <message>
+        <source>No effect in %1.</source>
+        <translation>In %1 non ha effetto.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmMenuTips</name>
+    <message>
+        <source>Recordings, logs, lists, import and Settings.</source>
+        <translation>Registrazioni, log, elenchi, importazione e Impostazioni.</translation>
+    </message>
+    <message>
+        <source>What you see on screen: windows, arrangement, colours.</source>
+        <translation>Che cosa si vede: finestre, disposizione, colori.</translation>
+    </message>
+    <message>
+        <source>Mode and receive: how deep to decode and which lines to show.</source>
+        <translation>Modo e ricezione: quanto a fondo decodificare e quali righe mostrare.</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 helpers, EME, aircraft scatter, chat, cluster and separate windows.</source>
+        <translation>Aiuti FT8/FT4, EME, aerei, chat, cluster e finestre separate.</translation>
+    </message>
+    <message>
+        <source>Crossband, station control, transmit protections, servers, calibration and tests.</source>
+        <translation>Crossband, controllo della stazione, protezioni in trasmissione, server, calibrazione e prove.</translation>
+    </message>
+    <message>
+        <source>Manuals, shortcuts, updates and problem reports.</source>
+        <translation>Manuali, scorciatoie, aggiornamenti e segnalazione dei difetti.</translation>
+    </message>
+    <message>
+        <source>Switch between saved sets of callsign, radio and settings.</source>
+        <translation>Passa tra gruppi salvati di nominativo, radio e impostazioni.</translation>
+    </message>
+    <message>
+        <source>What the program may do by itself: answer, call and queue stations. Automatic sequences can transmit.</source>
+        <translation>Che cosa il programma può fare da solo: rispondere, chiamare, mettere in coda. Le sequenze automatiche trasmettono.</translation>
+    </message>
+    <message>
+        <source>Answers several stations calling you, one after another. Transmits.</source>
+        <translation>Risponde a più stazioni che ti chiamano, una dopo l&apos;altra. Trasmette.</translation>
+    </message>
+    <message>
+        <source>How many stations to follow together and how many times to repeat.</source>
+        <translation>Quante stazioni seguire insieme e quante volte ripetere.</translation>
+    </message>
+    <message>
+        <source>Looks for the wanted stations and calls them by itself. Transmits.</source>
+        <translation>Cerca le stazioni ricercate e le chiama da solo. Trasmette.</translation>
+    </message>
+    <message>
+        <source>What to hunt and how long to insist.</source>
+        <translation>Che cosa cacciare e quanto insistere.</translation>
+    </message>
+    <message>
+        <source>Waits for a chosen station and calls it as soon as it is heard. Transmits.</source>
+        <translation>Aspetta una stazione scelta e la chiama appena la sente. Trasmette.</translation>
+    </message>
+    <message>
+        <source>Which station to answer after your CQ, and which one Wait and Pounce calls. Transmits.</source>
+        <translation>A chi rispondere dopo il tuo CQ, e chi chiama Wait and Pounce. Trasmette.</translation>
+    </message>
+    <message>
+        <source>After your CQ answers also stations already in the log. Transmits.</source>
+        <translation>Dopo il tuo CQ risponde anche a chi è già a log. Trasmette.</translation>
+    </message>
+    <message>
+        <source>Window with worked and missing locators and DXCC.</source>
+        <translation>Finestra con quadrati e DXCC lavorati e mancanti.</translation>
+    </message>
+    <message>
+        <source>Work a DXpedition (Hound) or be the DXpedition (Fox).</source>
+        <translation>Lavora una DXpedition (Hound) oppure fai tu la DXpedition (Fox).</translation>
+    </message>
+    <message>
+        <source>Normal FT8, without DXpedition mode.</source>
+        <translation>FT8 normale, senza modo DXpedition.</translation>
+    </message>
+    <message>
+        <source>You call the Fox of a DXpedition.</source>
+        <translation>Sei tu a chiamare il Fox di una DXpedition.</translation>
+    </message>
+    <message>
+        <source>You call a Fox that uses SuperFox.</source>
+        <translation>Chiami un Fox che usa SuperFox.</translation>
+    </message>
+    <message>
+        <source>You are the DXpedition and answer several stations together. Transmits.</source>
+        <translation>Sei tu la DXpedition e rispondi a più stazioni insieme. Trasmette.</translation>
+    </message>
+    <message>
+        <source>You are the DXpedition with the SuperFox signal. Transmits.</source>
+        <translation>Sei tu la DXpedition col segnale SuperFox. Trasmette.</translation>
+    </message>
+    <message>
+        <source>Turns Hound on by itself when a Fox is heard.</source>
+        <translation>Accende da solo Hound quando si sente un Fox.</translation>
+    </message>
+    <message>
+        <source>Also looks for a SuperFox signal while you are in normal FT8.</source>
+        <translation>Cerca il segnale SuperFox anche mentre sei in FT8 normale.</translation>
+    </message>
+    <message>
+        <source>Opens a recorded WAV file and decodes it in the current mode.</source>
+        <translation>Apre un file WAV registrato e lo decodifica nel modo attuale.</translation>
+    </message>
+    <message>
+        <source>Opens and decodes the WAV that follows the last one, in the same folder.</source>
+        <translation>Apre e decodifica il WAV che viene dopo quello appena aperto, nella stessa cartella.</translation>
+    </message>
+    <message>
+        <source>Decodes one after another all the WAV files left in the folder.</source>
+        <translation>Decodifica uno dopo l&apos;altro tutti i WAV rimasti nella cartella.</translation>
+    </message>
+    <message>
+        <source>Which audio recordings and text files to keep on disk.</source>
+        <translation>Quali registrazioni audio e quali file di testo tenere sul disco.</translation>
+    </message>
+    <message>
+        <source>No recordings: less disk space. Decodes stay in ALL.TXT.</source>
+        <translation>Nessuna registrazione: occupa meno disco. Le decodifiche restano in ALL.TXT.</translation>
+    </message>
+    <message>
+        <source>Keeps the WAV only of periods where something was decoded.</source>
+        <translation>Tiene il WAV solo dei periodi in cui è stato decodificato qualcosa.</translation>
+    </message>
+    <message>
+        <source>Keeps the WAV of every period: good to study signals, but fills the disk quickly.</source>
+        <translation>Tiene il WAV di ogni periodo: utile per studiare i segnali, ma riempie il disco in fretta.</translation>
+    </message>
+    <message>
+        <source>At start deletes ALL files older than 30 days in the save folder, not only recordings.</source>
+        <translation>All&apos;avvio cancella TUTTI i file più vecchi di 30 giorni nella cartella di salvataggio, non solo gli audio.</translation>
+    </message>
+    <message>
+        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
+        <translation>Dopo quanti giorni cancellare i WAV salvati. «Per sempre» li tiene, salvo la voce dei 30 giorni.</translation>
+    </message>
+    <message>
+        <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
+        <translation>Cancella tutte le registrazioni della cartella di salvataggio. Non si recuperano.</translation>
+    </message>
+    <message>
+        <source>How to keep ALL.TXT, the file with all decodes: one file, one per year or one per month.</source>
+        <translation>Come tenere ALL.TXT, il file con tutte le decodifiche: un file solo, uno all&apos;anno o uno al mese.</translation>
+    </message>
+    <message>
+        <source>A single ALL.TXT for everything: easy to search, but it keeps growing.</source>
+        <translation>Un solo ALL.TXT per tutto: comodo da cercare, ma cresce sempre.</translation>
+    </message>
+    <message>
+        <source>A new file starts every year.</source>
+        <translation>Ogni anno comincia un file nuovo.</translation>
+    </message>
+    <message>
+        <source>A new file starts every month: advised if you decode a lot.</source>
+        <translation>Ogni mese comincia un file nuovo: consigliato se decodifichi molto.</translation>
+    </message>
+    <message>
+        <source>Stops writing decodes to disk: new ones do not enter the decode history.</source>
+        <translation>Non scrive più le decodifiche sul disco: quelle nuove non entrano nello storico.</translation>
+    </message>
+    <message>
+        <source>Deletes the ALL.TXT file in use. Files of earlier months or years stay.</source>
+        <translation>Cancella il file ALL.TXT in uso. Quelli dei mesi o anni precedenti restano.</translation>
+    </message>
+    <message>
+        <source>How much to write in the program&apos;s internal log.</source>
+        <translation>Quanto scrivere nel registro interno del programma.</translation>
+    </message>
+    <message>
+        <source>Writes only the important events.</source>
+        <translation>Scrive solo gli eventi importanti.</translation>
+    </message>
+    <message>
+        <source>Writes many more details: only to study a problem.</source>
+        <translation>Scrive molti più dettagli: solo per studiare un problema.</translation>
+    </message>
+    <message>
+        <source>Does not write the program events.</source>
+        <translation>Non scrive gli eventi del programma.</translation>
+    </message>
+    <message>
+        <source>Receive from an SDR (also over the network) instead of the sound card.</source>
+        <translation>Riceve da un SDR (anche via rete) invece che dalla scheda audio.</translation>
+    </message>
+    <message>
+        <source>Everything about the log: window, copies, import, upload, Cabrillo.</source>
+        <translation>Tutto ciò che riguarda il log: finestra, copie, importazione, invio online, Cabrillo.</translation>
+    </message>
+    <message>
+        <source>Window with the QSOs in the log: search, correct, send.</source>
+        <translation>Finestra con i QSO a log: cercare, correggere, inviare.</translation>
+    </message>
+    <message>
+        <source>A warning when you call a station already worked on this band and mode.</source>
+        <translation>Un avviso se chiami una stazione già collegata su questa banda e modo.</translation>
+    </message>
+    <message>
+        <source>Once a day keeps a copy of the log, for the last 14 days.</source>
+        <translation>Una volta al giorno tiene una copia del log, per gli ultimi 14 giorni.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the daily copies of the log.</source>
+        <translation>Apre la cartella con le copie giornaliere del log.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the reports written when the program closes by itself: useful to report the fault.</source>
+        <translation>Apre la cartella con i rapporti scritti quando il programma si chiude da solo: servono per segnalare il difetto.</translation>
+    </message>
+    <message>
+        <source>Opens the NBMODES data folder: wsjtx.log, ALL.TXT and the other files.</source>
+        <translation>Apre la cartella dei dati di NBMODES: wsjtx.log, ALL.TXT e gli altri file.</translation>
+    </message>
+    <message>
+        <source>Opens the folder that contains the ADIF log.</source>
+        <translation>Apre la cartella che contiene il log ADIF.</translation>
+    </message>
+    <message>
+        <source>Copies into the NBMODES log the QSOs made with another program.</source>
+        <translation>Copia nel log di NBMODES i QSO fatti con un altro programma.</translation>
+    </message>
+    <message>
+        <source>Sends each QSO to the online logs by itself. Needs the Internet.</source>
+        <translation>Invio da solo di ogni QSO ai log online. Serve Internet.</translation>
+    </message>
+    <message>
+        <source>As soon as you save a QSO it is sent to QRZ.com. Needs the key of your Logbook.</source>
+        <translation>Appena salvi un QSO lo manda a QRZ.com. Serve la chiave del tuo Logbook.</translation>
+    </message>
+    <message>
+        <source>As soon as you save a QSO it is sent to Club Log. Needs your Club Log login.</source>
+        <translation>Appena salvi un QSO lo manda a Club Log. Servono le credenziali di Club Log.</translation>
+    </message>
+    <message>
+        <source>Countries worked and confirmed according to Club Log, and Telegram alerts for the missing ones.</source>
+        <translation>Paesi lavorati e confermati secondo Club Log, e avvisi su Telegram per quelli che ti mancano.</translation>
+    </message>
+    <message>
+        <source>Writes the log of the current contest in Cabrillo format, to send to the organisers.</source>
+        <translation>Scrive il log del contest in corso in formato Cabrillo, da mandare agli organizzatori.</translation>
+    </message>
+    <message>
+        <source>Writes the Cabrillo log for the ARRL EME contest.</source>
+        <translation>Scrive il log Cabrillo per il contest ARRL EME.</translation>
+    </message>
+    <message>
+        <source>Empties the contest log and starts over. Export the Cabrillo first if you need it.</source>
+        <translation>Svuota il log del contest e ricomincia da capo. Prima esporta il Cabrillo se ti serve.</translation>
+    </message>
+    <message>
+        <source>Deletes the ADIF log: QSOs and worked-before colours disappear. Only the daily copies can bring it back.</source>
+        <translation>Cancella il log ADIF: spariscono i QSO e i colori «già lavorato». Si recupera solo dalle copie giornaliere.</translation>
+    </message>
+    <message>
+        <source>Deletes wsjtx.log, the plain list of QSOs. The ADIF log does not change.</source>
+        <translation>Cancella wsjtx.log, l&apos;elenco semplice dei QSO. Il log ADIF non cambia.</translation>
+    </message>
+    <message>
+        <source>Lists used by the program: ignored stations, locators, callers.</source>
+        <translation>Elenchi usati dal programma: stazioni escluse, locatori, chiamanti.</translation>
+    </message>
+    <message>
+        <source>Add or remove the callsigns you do not want to see or call.</source>
+        <translation>Aggiungi o togli i nominativi che non vuoi vedere né chiamare.</translation>
+    </message>
+    <message>
+        <source>Empties the list: ignored stations become visible again.</source>
+        <translation>Svuota l&apos;elenco: le stazioni escluse tornano visibili.</translation>
+    </message>
+    <message>
+        <source>Downloads now the list of callsigns and locators used for distance and bearing. Needs the Internet.</source>
+        <translation>Scarica subito l&apos;elenco di nominativi e locatori usato per distanza e direzione. Serve Internet.</translation>
+    </message>
+    <message>
+        <source>Once a day downloads the locators and the list of LoTW users by itself.</source>
+        <translation>Una volta al giorno scarica da solo i locatori e l&apos;elenco di chi usa LoTW.</translation>
+    </message>
+    <message>
+        <source>Looks up with G7VRD the locators of the stations that do not send it.</source>
+        <translation>Cerca con G7VRD i locatori delle stazioni che non lo mandano.</translation>
+    </message>
+    <message>
+        <source>Deletes the stored compound callsigns: useful if WSPR or FST4W show a wrong callsign.</source>
+        <translation>Cancella i nominativi composti memorizzati: utile se WSPR o FST4W mostrano un nominativo sbagliato.</translation>
+    </message>
+    <message>
+        <source>Empties the list of recently heard Q65 stations.</source>
+        <translation>Svuota l&apos;elenco delle stazioni Q65 sentite da poco.</translation>
+    </message>
+    <message>
+        <source>How much of the detailed log to keep, used to understand problems.</source>
+        <translation>Quanto conservare del registro dettagliato, che serve per capire i problemi.</translation>
+    </message>
+    <message>
+        <source>Days kept in the file in use: fewer days, lighter file.</source>
+        <translation>Giorni tenuti nel file in uso: meno giorni, file più leggero.</translation>
+    </message>
+    <message>
+        <source>After how many days archived logs are deleted.</source>
+        <translation>Dopo quanti giorni cancellare i registri archiviati.</translation>
+    </message>
+    <message>
+        <source>Opens the folder where NBMODES-verbose.log is.</source>
+        <translation>Apre la cartella dove sta NBMODES-verbose.log.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the logs of past days.</source>
+        <translation>Apre la cartella dei registri dei giorni passati.</translation>
+    </message>
+    <message>
+        <source>Copies callsign, locator, radio and audio from a program already installed on this PC.</source>
+        <translation>Copia nominativo, locatore, radio e audio da un programma già installato su questo PC.</translation>
+    </message>
+    <message>
+        <source>Saves your NBMODES settings to a file, as a copy or for another PC.</source>
+        <translation>Salva le impostazioni di NBMODES in un file, come copia o per un altro PC.</translation>
+    </message>
+    <message>
+        <source>Loads NBMODES settings saved before to a file.</source>
+        <translation>Riprende le impostazioni di NBMODES salvate prima in un file.</translation>
+    </message>
+    <message>
+        <source>Guides you step by step through callsign, radio and audio again.</source>
+        <translation>Ti guida passo per passo a rifare nominativo, radio e audio.</translation>
+    </message>
+    <message>
+        <source>Callsign, radio, audio, frequencies, colours and everything else.</source>
+        <translation>Nominativo, radio, audio, frequenze, colori e tutto il resto.</translation>
+    </message>
+    <message>
+        <source>Closes NBMODES. A transmission in progress stops.</source>
+        <translation>Chiude NBMODES. Se stai trasmettendo, la trasmissione si ferma.</translation>
+    </message>
+    <message>
+        <source>Search past decodes in ALL.TXT.</source>
+        <translation>Cerca fra le decodifiche passate di ALL.TXT.</translation>
+    </message>
+    <message>
+        <source>Opens the large window with waterfall and spectrum.</source>
+        <translation>Apre la finestra grande con cascata e spettro.</translation>
+    </message>
+    <message>
+        <source>Shows the pings of the meteor scatter modes (MSK144, FSK441…).</source>
+        <translation>Mostra i ping dei modi meteor scatter (MSK144, FSK441…).</translation>
+    </message>
+    <message>
+        <source>A second meteor scatter display, for the second receive channel.</source>
+        <translation>Un secondo display meteor scatter, per il secondo canale di ascolto.</translation>
+    </message>
+    <message>
+        <source>Shows or hides the gain, zero and speed controls of the spectrum.</source>
+        <translation>Mostra o nasconde i comandi di guadagno, zero e velocità dello spettro.</translation>
+    </message>
+    <message>
+        <source>Panel with what is known about the chosen callsign.</source>
+        <translation>Riquadro con quello che si sa del nominativo scelto.</translation>
+    </message>
+    <message>
+        <source>Messages to agree with the DX on another frequency.</source>
+        <translation>Messaggi per accordarsi con il DX su un&apos;altra frequenza.</translation>
+    </message>
+    <message>
+        <source>Prepares a message asking the DX to move to another frequency or mode.</source>
+        <translation>Prepara un messaggio che chiede al DX di spostarsi su un&apos;altra frequenza o modo.</translation>
+    </message>
+    <message>
+        <source>List of the QSY requests received.</source>
+        <translation>Elenco delle richieste di QSY ricevute.</translation>
+    </message>
+    <message>
+        <source>Opens a notice when someone asks you to change frequency.</source>
+        <translation>Apre un avviso quando qualcuno ti chiede di cambiare frequenza.</translation>
+    </message>
+    <message>
+        <source>How the panels of the main window are laid out.</source>
+        <translation>Come sono disposti i riquadri della finestra principale.</translation>
+    </message>
+    <message>
+        <source>Chooses by itself the layout that fits the window best.</source>
+        <translation>Sceglie da solo la disposizione che entra meglio nella finestra.</translation>
+    </message>
+    <message>
+        <source>The decode list takes the whole height: more lines are visible.</source>
+        <translation>L&apos;elenco delle decodifiche occupa tutta l&apos;altezza: si vedono più righe.</translation>
+    </message>
+    <message>
+        <source>The two lists above and the controls below, as in WSJT-X.</source>
+        <translation>I due elenchi sopra e i comandi sotto, come in WSJT-X.</translation>
+    </message>
+    <message>
+        <source>All panels, for a large window.</source>
+        <translation>Tutti i riquadri, per una finestra grande.</translation>
+    </message>
+    <message>
+        <source>Small window with the essentials.</source>
+        <translation>Finestra piccola con l&apos;essenziale.</translation>
+    </message>
+    <message>
+        <source>Layout like MSHV, for meteor scatter.</source>
+        <translation>Disposizione come MSHV, per il meteor scatter.</translation>
+    </message>
+    <message>
+        <source>Layout like JTDX.</source>
+        <translation>Disposizione come JTDX.</translation>
+    </message>
+    <message>
+        <source>Moves band and mode buttons to the right side.</source>
+        <translation>Sposta i pulsanti di bande e modi sul lato destro.</translation>
+    </message>
+    <message>
+        <source>Moves the Status and receive options cards to a separate window.</source>
+        <translation>Porta le schede Stato e Opzioni ascolto in una finestra a parte.</translation>
+    </message>
+    <message>
+        <source>A colour to tell this copy of the program from the others.</source>
+        <translation>Un colore per distinguere questa copia del programma dalle altre.</translation>
+    </message>
+    <message>
+        <source>Shows the buttons to change HF band with one click.</source>
+        <translation>Mostra i pulsanti per cambiare banda in HF con un clic.</translation>
+    </message>
+    <message>
+        <source>Shows the buttons of the bands from 50 MHz up.</source>
+        <translation>Mostra i pulsanti delle bande dai 50 MHz in su.</translation>
+    </message>
+    <message>
+        <source>Choose which modes and bands to have as buttons.</source>
+        <translation>Scegli quali modi e quali bande avere come pulsanti.</translation>
+    </message>
+    <message>
+        <source>Shows under the TX box the stations that are calling you.</source>
+        <translation>Mostra sotto il riquadro TX le stazioni che ti stanno chiamando.</translation>
+    </message>
+    <message>
+        <source>Themes, colours and waterfall drawing. Decoding does not change.</source>
+        <translation>Temi, colori e disegno della cascata. Non cambia la decodifica.</translation>
+    </message>
+    <message>
+        <source>Colours of the whole program. Changes at once, without restart.</source>
+        <translation>Colori di tutto il programma. Cambia subito, senza riavviare.</translation>
+    </message>
+    <message>
+        <source>Dark background: easier on the eyes at night.</source>
+        <translation>Fondo scuro: stanca meno la vista di notte.</translation>
+    </message>
+    <message>
+        <source>Colours of the decoded lines: CQ, new country, new grid, my callsign.</source>
+        <translation>Colori delle righe decodificate: CQ, nuovo Paese, nuovo quadrato, mio nominativo.</translation>
+    </message>
+    <message>
+        <source>Who draws the waterfall: graphics card or processor. Change it only if the waterfall stutters.</source>
+        <translation>Chi disegna la cascata: scheda grafica o processore. Cambialo solo se la cascata va a scatti.</translation>
+    </message>
+    <message>
+        <source>Hides the steady carriers that the program has learned.</source>
+        <translation>Nasconde le portanti fisse che il programma ha imparato.</translation>
+    </message>
+    <message>
+        <source>How to mark stations already in the log and those that received you.</source>
+        <translation>Come segnare le stazioni già a log e quelle che ti hanno ricevuto.</translation>
+    </message>
+    <message>
+        <source>Colours also reports and greetings, not only CQ.</source>
+        <translation>Colora anche rapporti e saluti, non solo i CQ.</translation>
+    </message>
+    <message>
+        <source>Green background on stations already worked.</source>
+        <translation>Sfondo verde sulle stazioni già lavorate.</translation>
+    </message>
+    <message>
+        <source>Struck-through line on stations already worked, as in JTDX. Excludes Underline.</source>
+        <translation>Riga barrata sulle stazioni già lavorate, come in JTDX. Esclude «Sottolineato».</translation>
+    </message>
+    <message>
+        <source>Underlined line on stations already worked. Excludes Strikethrough.</source>
+        <translation>Riga sottolineata sulle stazioni già lavorate. Esclude «Barrato».</translation>
+    </message>
+    <message>
+        <source>Marks in yellow who received your signal according to PSK Reporter. Needs the Internet.</source>
+        <translation>Segna in giallo chi ha ricevuto il tuo segnale secondo PSK Reporter. Serve Internet.</translation>
+    </message>
+    <message>
+        <source>Shape of the “has copied me” mark: the least visible.</source>
+        <translation>Forma del segno «mi ha ricevuto»: il meno evidente.</translation>
+    </message>
+    <message>
+        <source>Shape of the “has copied me” mark: visible from far away.</source>
+        <translation>Forma del segno «mi ha ricevuto»: si vede da lontano.</translation>
+    </message>
+    <message>
+        <source>Shape of the “has copied me” mark: a diamond instead of the line.</source>
+        <translation>Forma del segno «mi ha ricevuto»: un rombo invece della linea.</translation>
+    </message>
+    <message>
+        <source>A mark at the end of the line for LoTW users: the QSO is more likely to be confirmed.</source>
+        <translation>Un segno in fondo alla riga per chi usa LoTW: più probabile la conferma del QSO.</translation>
+    </message>
+    <message>
+        <source>Listening only: hides the lower controls to enlarge the decode windows.</source>
+        <translation>Solo ascolto: nasconde i comandi in basso per allargare i riquadri delle decodifiche.</translation>
+    </message>
+    <message>
+        <source>Draws text with less processor load. Applies from the next start.</source>
+        <translation>Disegna il testo con meno lavoro per il processore. Vale dal prossimo avvio.</translation>
+    </message>
+    <message>
+        <source>Changes the mode. The radio goes to the frequency of the new mode.</source>
+        <translation>Cambia modo. La radio va sulla frequenza del nuovo modo.</translation>
+    </message>
+    <message>
+        <source>Very weak signals on long and medium waves: slow periods, from 15 seconds to half an hour.</source>
+        <translation>Segnali debolissimi in onde lunghe e medie: periodi lenti, da 15 secondi a mezz&apos;ora.</translation>
+    </message>
+    <message>
+        <source>Contests and quick QSOs: 7.5 second periods. Less sensitive than FT8.</source>
+        <translation>Contest e QSO veloci: periodi di 7,5 secondi. Meno sensibile di FT8.</translation>
+    </message>
+    <message>
+        <source>The most used: 15 second periods, a QSO in about a minute.</source>
+        <translation>Il più usato: periodi di 15 secondi, un QSO in circa un minuto.</translation>
+    </message>
+    <message>
+        <source>Weak signals on microwaves and EME: 60 second periods.</source>
+        <translation>Segnali deboli in microonde e EME: periodi di 60 secondi.</translation>
+    </message>
+    <message>
+        <source>Weak signals on HF with very narrow bandwidth: 60 second periods.</source>
+        <translation>Segnali deboli in HF con banda molto stretta: periodi di 60 secondi.</translation>
+    </message>
+    <message>
+        <source>EME and weak signals on VHF: 60 second periods. If locked, unlock it in Settings › General.</source>
+        <translation>EME e segnali deboli in VHF: periodi di 60 secondi. Se bloccato si sblocca in Impostazioni › Generale.</translation>
+    </message>
+    <message>
+        <source>EME, tropo, ionoscatter and aircraft scatter: copes with weak unstable signals. If locked, unlock it in Settings › General.</source>
+        <translation>EME, tropo, ionoscatter e aerei: regge segnali deboli e instabili. Se bloccato si sblocca in Impostazioni › Generale.</translation>
+    </message>
+    <message>
+        <source>Free typing from the keyboard, as in RTTY.</source>
+        <translation>Scrittura libera da tastiera, come in RTTY.</translation>
+    </message>
+    <message>
+        <source>Meteor scatter: catches pings lasting fractions of a second. From 28 MHz up.</source>
+        <translation>Meteor scatter: raccoglie ping di frazioni di secondo. Da 28 MHz in su.</translation>
+    </message>
+    <message>
+        <source>Like WSPR but for long and medium waves: measures propagation, no QSOs. Can transmit by itself.</source>
+        <translation>Come WSPR ma per onde lunghe e medie: misura la propagazione, niente QSO. Può trasmettere da solo.</translation>
+    </message>
+    <message>
+        <source>Measures propagation with low power, no QSOs. Can transmit by itself.</source>
+        <translation>Misura la propagazione con bassa potenza, niente QSO. Può trasmettere da solo.</translation>
+    </message>
+    <message>
+        <source>Listens to your echo from the Moon. Transmits at intervals when TX is enabled.</source>
+        <translation>Ascolta la tua eco dalla Luna. Trasmette a intervalli quando abiliti la TX.</translation>
+    </message>
+    <message>
+        <source>Only Q65 and JT65, aircraft scatter off; click again to go back.</source>
+        <translation>Solo Q65 e JT65, aerei spenti; un altro clic torna indietro.</translation>
+    </message>
+    <message>
+        <source>Measures the frequency error of the radio with reference stations. Does not transmit.</source>
+        <translation>Misura l&apos;errore di frequenza della radio con stazioni campione. Non trasmette.</translation>
+    </message>
+    <message>
+        <source>The lightest: for slow PCs. Misses the weakest signals.</source>
+        <translation>Il più leggero: per PC lenti. Perde i segnali più deboli.</translation>
+    </message>
+    <message>
+        <source>A compromise between speed and weak signals.</source>
+        <translation>Compromesso tra velocità e segnali deboli.</translation>
+    </message>
+    <message>
+        <source>Finds more weak signals, but keeps the processor busier.</source>
+        <translation>Trova più segnali deboli, ma impegna di più il processore.</translation>
+    </message>
+    <message>
+        <source>Trial decoder that looks for weaker signals: more work for the PC.</source>
+        <translation>Decoder in prova che cerca segnali più deboli: più lavoro per il PC.</translation>
+    </message>
+    <message>
+        <source>Trial signal preparation taken from JTDX rc9.</source>
+        <translation>Preparazione del segnale presa da JTDX rc9, in prova.</translation>
+    </message>
+    <message>
+        <source>Also runs the WSJT-X b8 decoder: a few more stations, more work for the PC.</source>
+        <translation>Fa girare anche il decoder WSJT-X b8: qualche stazione in più, più lavoro per il PC.</translation>
+    </message>
+    <message>
+        <source>A third, later decoding pass: finds some more stations, uses the processor more.</source>
+        <translation>Una terza decodifica più tardi: trova qualche stazione in più, usa di più il processore.</translation>
+    </message>
+    <message>
+        <source>Drops unlikely FT8 decodes: fewer invented lines, some weak signals lost.</source>
+        <translation>Scarta le decodifiche FT8 poco credibili: meno righe inventate, qualche segnale debole perso.</translation>
+    </message>
+    <message>
+        <source>Recovers signals that slide in frequency, from 144 MHz up.</source>
+        <translation>Recupera i segnali che scivolano in frequenza, dai 144 MHz in su.</translation>
+    </message>
+    <message>
+        <source>How far in frequency a signal may slide while it is searched.</source>
+        <translation>Di quanto può scivolare in frequenza un segnale mentre lo si cerca.</translation>
+    </message>
+    <message>
+        <source>Turn on Drift recovery first.</source>
+        <translation>Accendi prima «Recupero drift».</translation>
+    </message>
+    <message>
+        <source>Listens with the SDR and with the radio together: doubles the load on the PC.</source>
+        <translation>Ascolta insieme con l&apos;SDR e con la radio: raddoppia il lavoro del PC.</translation>
+    </message>
+    <message>
+        <source>Decodes only what passes through the radio&apos;s receive filter.</source>
+        <translation>Decodifica solo ciò che passa dal filtro di ricezione della radio.</translation>
+    </message>
+    <message>
+        <source>Fine settings of the FT8 decoder. On a slow PC, PC power is enough.</source>
+        <translation>Regolazioni fini del decoder FT8. Se il PC è lento basta «Potenza del PC».</translation>
+    </message>
+    <message>
+        <source>Uses several processor cores together: decodes sooner. Advised with 2 cores or more.</source>
+        <translation>Usa più nuclei del processore insieme: decodifica prima. Consigliato con 2 nuclei o più.</translation>
+    </message>
+    <message>
+        <source>How many cores to use for FT8. Auto is almost always fine.</source>
+        <translation>Quanti nuclei usare per FT8. «Auto» va bene quasi sempre.</translation>
+    </message>
+    <message>
+        <source>How many times to go over the same period: more cycles, more signals and more work for the PC.</source>
+        <translation>Quante volte ripassare lo stesso periodo: più cicli, più segnali e più lavoro per il PC.</translation>
+    </message>
+    <message>
+        <source>Cycles used with TX off: when only listening there is more time to decode.</source>
+        <translation>Cicli usati quando la TX è spenta: in solo ascolto c&apos;è più tempo per decodificare.</translation>
+    </message>
+    <message>
+        <source>How much to insist near your RX frequency, where the DX answers.</source>
+        <translation>Quanto insistere vicino alla tua frequenza RX, dove risponde il DX.</translation>
+    </message>
+    <message>
+        <source>How weak the signals to look for: more sensitive finds more, but may err more.</source>
+        <translation>Quanto deboli i segnali da cercare: più sensibile trova di più, ma può sbagliare di più.</translation>
+    </message>
+    <message>
+        <source>Looks only for safe signals: the fastest.</source>
+        <translation>Cerca solo i segnali sicuri: il più veloce.</translation>
+    </message>
+    <message>
+        <source>Accepts weaker signals.</source>
+        <translation>Accetta segnali più deboli.</translation>
+    </message>
+    <message>
+        <source>Low thresholds and one more pass: the most sensitive and the slowest.</source>
+        <translation>Soglie basse e una passata in più: il più sensibile e il più lento.</translation>
+    </message>
+    <message>
+        <source>When to start decoding. Early: more time to answer. Late: more signals.</source>
+        <translation>Quando cominciare a decodificare. Prima: più tempo per rispondere. Dopo: più segnali.</translation>
+    </message>
+    <message>
+        <source>Decodes twice: once early, once when the period is over.</source>
+        <translation>Decodifica due volte: una presto, una a periodo finito.</translation>
+    </message>
+    <message>
+        <source>Decodes three times while the period ends: first lines sooner, more work for the PC.</source>
+        <translation>Decodifica tre volte mentre il periodo finisce: prime righe prima, più lavoro per il PC.</translation>
+    </message>
+    <message>
+        <source>Starts before the end of the period: for slow PCs. May miss late stations.</source>
+        <translation>Comincia prima della fine del periodo: per PC lenti. Può perdere le stazioni in ritardo.</translation>
+    </message>
+    <message>
+        <source>Starts at the usual moment.</source>
+        <translation>Comincia al momento consueto.</translation>
+    </message>
+    <message>
+        <source>Waits longer: hears also stations whose clock is late.</source>
+        <translation>Aspetta di più: sente anche le stazioni con l&apos;orologio in ritardo.</translation>
+    </message>
+    <message>
+        <source>Looks for the callsign in DX Call over the whole audio band, not only at the RX frequency.</source>
+        <translation>Cerca il nominativo scritto in DX Call su tutta la banda audio, non solo sulla frequenza RX.</translation>
+    </message>
+    <message>
+        <source>Help for weak signals: information already known (AP) and summing of several periods.</source>
+        <translation>Aiuti per i segnali deboli: informazioni già note (AP) e somma di più periodi.</translation>
+    </message>
+    <message>
+        <source>Uses the stations heard before to decode them again when weaker.</source>
+        <translation>Usa le stazioni già sentite per ritrovarle quando sono più deboli.</translation>
+    </message>
+    <message>
+        <source>Shows a weak AP decode only when a second one confirms it: fewer false lines.</source>
+        <translation>Mostra una AP debole solo se una seconda la conferma: meno righe false.</translation>
+    </message>
+    <message>
+        <source>Uses what is already known (your callsign, the DX) to decode weaker signals.</source>
+        <translation>Usa quello che si sa già (il tuo nominativo, il DX) per decodificare segnali più deboli.</translation>
+    </message>
+    <message>
+        <source>Uses what is already known (your callsign, the DX) to decode weaker JT65 signals.</source>
+        <translation>Usa quello che si sa già (il tuo nominativo, il DX) per decodificare segnali JT65 più deboli.</translation>
+    </message>
+    <message>
+        <source>Looks on purpose for the callsign written in DX Call.</source>
+        <translation>Cerca di proposito il nominativo scritto in DX Call.</translation>
+    </message>
+    <message>
+        <source>Removes the a1, a2… marks at the end of lines decoded with AP help.</source>
+        <translation>Toglie le sigle a1, a2… in fondo alle righe decodificate con l&apos;aiuto AP.</translation>
+    </message>
+    <message>
+        <source>Sums several periods of the same message to bring out very weak signals.</source>
+        <translation>Somma più periodi dello stesso messaggio per tirare fuori segnali debolissimi.</translation>
+    </message>
+    <message>
+        <source>Compares the signal with known callsigns: helps in EME.</source>
+        <translation>Confronta il segnale con i nominativi conosciuti: aiuta in EME.</translation>
+    </message>
+    <message>
+        <source>After a successful decode the sum of periods starts again from zero.</source>
+        <translation>Dopo una decodifica riuscita la somma dei periodi riparte da zero.</translation>
+    </message>
+    <message>
+        <source>Meteor scatter decoders and helps.</source>
+        <translation>Decoder e aiuti per il meteor scatter.</translation>
+    </message>
+    <message>
+        <source>Which decoder to use for MSK144 pings.</source>
+        <translation>Quale decoder usare per i ping MSK144.</translation>
+    </message>
+    <message>
+        <source>Sums the frames of one ping: helps with weak pings.</source>
+        <translation>Somma le trame dello stesso ping: aiuta con i ping deboli.</translation>
+    </message>
+    <message>
+        <source>Writes a line also for periods with no decodes, to see that reception goes on.</source>
+        <translation>Scrive una riga anche per i periodi senza decodifiche, per vedere che la ricezione va.</translation>
+    </message>
+    <message>
+        <source>A second FSK441 decoder next to the first one.</source>
+        <translation>Un secondo decoder FSK441 accanto al primo.</translation>
+    </message>
+    <message>
+        <source>Also shows the short MSK144 messages between other stations.</source>
+        <translation>Mostra anche i messaggi corti MSK144 fra altre stazioni.</translation>
+    </message>
+    <message>
+        <source>For slow PCs: how to lighten the decoder.</source>
+        <translation>Per PC lenti: come alleggerire il decoder.</translation>
+    </message>
+    <message>
+        <source>If the PC cannot finish in time it lowers the decoder effort by itself, and raises it again later.</source>
+        <translation>Se il PC non finisce in tempo abbassa da solo l&apos;impegno del decoder, e lo rialza dopo.</translation>
+    </message>
+    <message>
+        <source>Examines fewer FT8 candidates, so a slow PC finishes in time.</source>
+        <translation>Esamina meno candidati FT8, così un PC lento finisce in tempo.</translation>
+    </message>
+    <message>
+        <source>Noise blanker and other cleaning of the received signal.</source>
+        <translation>Noise blanker e altre pulizie del segnale ricevuto.</translation>
+    </message>
+    <message>
+        <source>Removes impulse noise, decoding both with and without it.</source>
+        <translation>Toglie i disturbi a impulsi, decodificando con e senza.</translation>
+    </message>
+    <message>
+        <source>Removes impulse noise without cutting meteor pings.</source>
+        <translation>Toglie i disturbi a impulsi senza tagliare i ping delle meteore.</translation>
+    </message>
+    <message>
+        <source>Removes steady carriers before decoding MSK144.</source>
+        <translation>Toglie le portanti fisse prima di decodificare MSK144.</translation>
+    </message>
+    <message>
+        <source>Compensates the gain changes caused by the radio&apos;s AGC.</source>
+        <translation>Compensa gli sbalzi di livello dovuti all&apos;AGC della radio.</translation>
+    </message>
+    <message>
+        <source>Removes clicks before decoding FSK441.</source>
+        <translation>Toglie gli impulsi prima di decodificare FSK441.</translation>
+    </message>
+    <message>
+        <source>Filters on the decoded lines: they hide, they do not change decoding.</source>
+        <translation>Filtri sulle righe decodificate: nascondono, non cambiano la decodifica.</translation>
+    </message>
+    <message>
+        <source>Turns the chosen filters on or off.</source>
+        <translation>Accende o spegne i filtri scelti.</translation>
+    </message>
+    <message>
+        <source>Choose which countries, grids and continents to see. They work with Filters on.</source>
+        <translation>Scegli quali Paesi, quadrati e continenti vedere. Valgono con «Filtri accesi».</translation>
+    </message>
+    <message>
+        <source>Callsigns, grids and countries to show in italic capitals, in a colour you choose. They hide nothing.</source>
+        <translation>Nominativi, locatori e paesi da mostrare in corsivo maiuscolo, nel colore che scegli. Non nascondono nulla.</translation>
+    </message>
+    <message>
+        <source>Shows everything for a moment, without losing the filter choices.</source>
+        <translation>Mostra tutto per un momento, senza perdere le scelte dei filtri.</translation>
+    </message>
+    <message>
+        <source>Shows only CQ and 73 lines.</source>
+        <translation>Mostra solo le righe CQ e 73.</translation>
+    </message>
+    <message>
+        <source>Shows only countries or grids new on this band.</source>
+        <translation>Mostra solo Paesi o quadrati nuovi su questa banda.</translation>
+    </message>
+    <message>
+        <source>Hides the stations already in the log.</source>
+        <translation>Nasconde le stazioni già a log.</translation>
+    </message>
+    <message>
+        <source>Shows only the stations that use LoTW.</source>
+        <translation>Mostra solo le stazioni che usano LoTW.</translation>
+    </message>
+    <message>
+        <source>A station worked on one band counts as worked on the whole group (HF or VHF and up).</source>
+        <translation>Una stazione collegata su una banda vale per tutto il gruppo (HF oppure VHF e oltre).</translation>
+    </message>
+    <message>
+        <source>If the same message is decoded twice in a period, shows it only once.</source>
+        <translation>Se lo stesso messaggio è decodificato due volte nel periodo, lo mostra una volta sola.</translation>
+    </message>
+    <message>
+        <source>A click on the waterfall no longer moves the RX and TX frequencies.</source>
+        <translation>Un clic sulla cascata non sposta più le frequenze RX e TX.</translation>
+    </message>
+    <message>
+        <source>Keeps receiving while you transmit: for satellites or two antennas.</source>
+        <translation>Continua a ricevere mentre trasmetti: per satelliti o due antenne.</translation>
+    </message>
+    <message>
+        <source>For an EME DXpedition: queues the Q65 stations that call.</source>
+        <translation>Per chi è in DXpedition EME: mette in coda le stazioni Q65 che chiamano.</translation>
+    </message>
+    <message>
+        <source>Sets Q65 with one click for each use: EME, ionoscatter, tropo, aircraft. The radio frequency does not change.</source>
+        <translation>Imposta Q65 con un clic per ogni uso: EME, ionoscatter, tropo, aerei. La frequenza della radio non cambia.</translation>
+    </message>
+    <message>
+        <source>Largest number of JT65 stations per period: on slow PCs the decoder finishes in time.</source>
+        <translation>Numero massimo di stazioni JT65 per periodo: sui PC lenti il decoder finisce in tempo.</translation>
+    </message>
+    <message>
+        <source>Activity, several answers, wanted stations and band schedule for FT8 and FT4.</source>
+        <translation>Attività, risposte a più stazioni, ricercati e bande a orario per FT8 e FT4.</translation>
+    </message>
+    <message>
+        <source>Worked before only since the start of the evening, for the FT8 Activity.</source>
+        <translation>«Già lavorato» solo dall&apos;inizio della serata, per l&apos;FT8 Activity.</translation>
+    </message>
+    <message>
+        <source>Times, bands and rules of the score.</source>
+        <translation>Orari, bande e regole del punteggio.</translation>
+    </message>
+    <message>
+        <source>The callsigns you are looking for: the program warns you when it hears them.</source>
+        <translation>I nominativi che cerchi: il programma ti avvisa quando li sente.</translation>
+    </message>
+    <message>
+        <source>At each UTC hour moves to the FT8 band chosen for it, never during a QSO.</source>
+        <translation>A ogni ora UTC va sulla banda FT8 scelta, mai durante un QSO.</translation>
+    </message>
+    <message>
+        <source>Choose the FT8 band for each hour of the day (UTC).</source>
+        <translation>Scegli la banda FT8 per ogni ora del giorno (UTC).</translation>
+    </message>
+    <message>
+        <source>Changes band every few periods, listening only. Transmission stays blocked.</source>
+        <translation>Cambia banda ogni tanti periodi, solo ascolto. La trasmissione resta bloccata.</translation>
+    </message>
+    <message>
+        <source>Choose the bands and how many periods to stay on each.</source>
+        <translation>Scegli le bande e quanti periodi restare su ognuna.</translation>
+    </message>
+    <message>
+        <source>After receiving RR73 sends a last 73. Transmits.</source>
+        <translation>Dopo aver ricevuto RR73 manda un ultimo 73. Trasmette.</translation>
+    </message>
+    <message>
+        <source>Tools for contacts via the Moon.</source>
+        <translation>Strumenti per i collegamenti via Luna.</translation>
+    </message>
+    <message>
+        <source>Moon position, Doppler and signal degradation.</source>
+        <translation>Posizione della Luna, Doppler e degradazione del segnale.</translation>
+    </message>
+    <message>
+        <source>Graph of the echo from the Moon in Echo mode.</source>
+        <translation>Grafico dell&apos;eco dalla Luna nel modo Eco.</translation>
+    </message>
+    <message>
+        <source>When the Moon is visible both to you and to the DX.</source>
+        <translation>Quando la Luna è visibile sia da te sia dal DX.</translation>
+    </message>
+    <message>
+        <source>Opens the EME operators&apos; chat. Needs the Internet.</source>
+        <translation>Apre la chat degli operatori EME. Serve Internet.</translation>
+    </message>
+    <message>
+        <source>Noise temperature of your receive system, band by band: used to compute Dgrd.</source>
+        <translation>Temperatura di rumore del tuo sistema ricevente, banda per banda: serve a calcolare il Dgrd.</translation>
+    </message>
+    <message>
+        <source>Reinstalls the Microsoft component needed by the EME chat.</source>
+        <translation>Reinstalla il componente Microsoft che serve alla chat EME.</translation>
+    </message>
+    <message>
+        <source>VHF and higher contacts by reflection on aircraft.</source>
+        <translation>Collegamenti VHF e oltre col riflesso sugli aerei.</translation>
+    </message>
+    <message>
+        <source>Shows when an aircraft will be halfway between you and the DX.</source>
+        <translation>Mostra quando un aereo sarà a metà strada fra te e il DX.</translation>
+    </message>
+    <message>
+        <source>Sets Q65-15B with Max Drift 50, suited to the fast reflections from aircraft.</source>
+        <translation>Imposta Q65-15B con Max Drift 50, adatto ai riflessi veloci degli aerei.</translation>
+    </message>
+    <message>
+        <source>Writes for the KST chat the times when an aircraft will be halfway: you paste and send it.</source>
+        <translation>Prepara per la chat KST gli orari in cui un aereo sarà a metà strada: lo incolli e lo mandi tu.</translation>
+    </message>
+    <message>
+        <source>Distance, altitude and alerts for aircraft.</source>
+        <translation>Distanza, quota e avvisi per gli aerei.</translation>
+    </message>
+    <message>
+        <source>Which services to get aircraft data from, and what to send them.</source>
+        <translation>Da quali servizi prendere i dati degli aerei, e che cosa mandare.</translation>
+    </message>
+    <message>
+        <source>Loads a file that says where to read aircraft positions.</source>
+        <translation>Carica un file che dice da dove leggere le posizioni degli aerei.</translation>
+    </message>
+    <message>
+        <source>DX cluster and operators&apos; chat. Needs the Internet.</source>
+        <translation>DX cluster e chat degli operatori. Serve Internet.</translation>
+    </message>
+    <message>
+        <source>DX spots in real time. Double click: the radio goes to the frequency.</source>
+        <translation>Spot dei DX in tempo reale. Doppio clic: la radio va sulla frequenza.</translation>
+    </message>
+    <message>
+        <source>Cluster address, login and filters.</source>
+        <translation>Indirizzo del cluster, accesso e filtri.</translation>
+    </message>
+    <message>
+        <source>The cluster as plain text, where you can type commands.</source>
+        <translation>Il cluster in solo testo, dove si possono scrivere i comandi.</translation>
+    </message>
+    <message>
+        <source>ON4KST chat to arrange contacts on VHF, UHF, microwaves, 6 m and low bands.</source>
+        <translation>Chat ON4KST per accordarsi in VHF, UHF, microonde, 6 m e bande basse.</translation>
+    </message>
+    <message>
+        <source>Callsign, password and room of the KST chat.</source>
+        <translation>Nominativo, password e stanza della chat KST.</translation>
+    </message>
+    <message>
+        <source>Separate windows with lists and graphs.</source>
+        <translation>Finestre separate con elenchi e grafici.</translation>
+    </message>
+    <message>
+        <source>List of the stations active now, with points and priority.</source>
+        <translation>Elenco delle stazioni attive adesso, con punti e priorità.</translation>
+    </message>
+    <message>
+        <source>Which periods are being summed.</source>
+        <translation>Quali periodi si stanno sommando.</translation>
+    </message>
+    <message>
+        <source>Needs JT4 or JT65 mode with VHF features.</source>
+        <translation>Serve il modo JT4 o JT65 con le funzioni VHF.</translation>
+    </message>
+    <message>
+        <source>The QSOs made in the current contest.</source>
+        <translation>I QSO fatti nel contest in corso.</translation>
+    </message>
+    <message>
+        <source>The QSOs made when you are the Fox.</source>
+        <translation>I QSO fatti quando sei tu il Fox.</translation>
+    </message>
+    <message>
+        <source>Who received your WSPR transmission, with distance and dB. Needs the Internet.</source>
+        <translation>Chi ha ricevuto la tua trasmissione WSPR, con distanza e dB. Serve Internet.</translation>
+    </message>
+    <message>
+        <source>Map and list of who is receiving you according to PSK Reporter. Needs the Internet.</source>
+        <translation>Mappa ed elenco di chi ti sta ricevendo secondo PSK Reporter. Serve Internet.</translation>
+    </message>
+    <message>
+        <source>CQs heard while you were busy, to call them back.</source>
+        <translation>I CQ sentiti mentre eri occupato, per richiamarli.</translation>
+    </message>
+    <message>
+        <source>Transmit on one band and receive on another: satellites and split.</source>
+        <translation>Trasmetti su una banda e ricevi su un&apos;altra: satelliti e split.</translation>
+    </message>
+    <message>
+        <source>With an SDR listens to FT8 and FT4 on several HF bands together. Receive only.</source>
+        <translation>Con un SDR ascolta FT8 e FT4 su più bande HF insieme. Solo ricezione.</translation>
+    </message>
+    <message>
+        <source>Rotator, power and SWR of your station in one window.</source>
+        <translation>Rotore, potenza e ROS della stazione in una finestra.</translation>
+    </message>
+    <message>
+        <source>Turns the antenna with PstRotator or rotctld: click a decode to point it there.</source>
+        <translation>Gira l&apos;antenna con PstRotator o rotctld: clic su una decodifica per puntarla.</translation>
+    </message>
+    <message>
+        <source>Shows where to point the antenna for meteor scatter at this hour.</source>
+        <translation>Dice dove puntare l&apos;antenna per il meteor scatter a quest&apos;ora.</translation>
+    </message>
+    <message>
+        <source>The ready messages for FSK441, JTMS, ISCAT and JT6M.</source>
+        <translation>I messaggi pronti per FSK441, JTMS, ISCAT e JT6M.</translation>
+    </message>
+    <message>
+        <source>Protections and warnings while you transmit.</source>
+        <translation>Protezioni e avvisi mentre trasmetti.</translation>
+    </message>
+    <message>
+        <source>Stops TX if the SWR stays above this value for a few seconds. Needs check SWR in Settings › Radio.</source>
+        <translation>Ferma la TX se il ROS resta oltre questo valore per qualche secondo. Serve il controllo ROS in Impostazioni › Radio.</translation>
+    </message>
+    <message>
+        <source>If the radio&apos;s ALC works, lowers the TX volume by itself: cleaner signal.</source>
+        <translation>Se l&apos;ALC della radio interviene abbassa da solo il volume TX: segnale più pulito.</translation>
+    </message>
+    <message>
+        <source>A warning if the ALC stays over half scale while transmitting.</source>
+        <translation>Un avviso se in trasmissione l&apos;ALC resta sopra metà scala.</translation>
+    </message>
+    <message>
+        <source>A warning if the transmitted power drops under half.</source>
+        <translation>Un avviso se la potenza in trasmissione scende sotto la metà.</translation>
+    </message>
+    <message>
+        <source>How long Tune stays on. Tune transmits a carrier.</source>
+        <translation>Per quanto tempo resta acceso Accorda. Accorda trasmette una portante.</translation>
+    </message>
+    <message>
+        <source>Lets the log and other programs use the radio together with NBMODES.</source>
+        <translation>Permette a log e altri programmi di usare la radio insieme a NBMODES.</translation>
+    </message>
+    <message>
+        <source>Lets other programs on this PC control the radio through NBMODES.</source>
+        <translation>Lascia comandare la radio, attraverso NBMODES, ad altri programmi su questo PC.</translation>
+    </message>
+    <message>
+        <source>Lets programs that use TCI connect to NBMODES.</source>
+        <translation>Lascia collegare a NBMODES i programmi che usano TCI.</translation>
+    </message>
+    <message>
+        <source>Switch the radio on and off from the PC, if the model allows it.</source>
+        <translation>Accende e spegne la radio dal PC, se il modello lo permette.</translation>
+    </message>
+    <message>
+        <source>Switches on the radio through the control cable.</source>
+        <translation>Accende la radio dal cavo di controllo.</translation>
+    </message>
+    <message>
+        <source>Switches off the radio, after a confirmation.</source>
+        <translation>Spegne la radio, dopo una conferma.</translation>
+    </message>
+    <message>
+        <source>Precision adjustments of reception: rarely needed.</source>
+        <translation>Regolazioni di precisione della ricezione: servono di rado.</translation>
+    </message>
+    <message>
+        <source>Deletes the measurement and goes back to the uncorrected spectrum.</source>
+        <translation>Cancella la misura e torna allo spettro senza correzione.</translation>
+    </message>
+    <message>
+        <source>Measures the radio&apos;s filter on noise only: then the spectrum looks flat.</source>
+        <translation>Misura il filtro della radio sul solo rumore: poi lo spettro appare piatto.</translation>
+    </message>
+    <message>
+        <source>Measures the phase of the radio&apos;s filter: improves MSK144.</source>
+        <translation>Misura la fase del filtro della radio: migliora MSK144.</translation>
+    </message>
+    <message>
+        <source>Shows and applies the measured phase correction.</source>
+        <translation>Mostra e applica la correzione di fase misurata.</translation>
+    </message>
+    <message>
+        <source>In FreqCal mode listens to the reference stations in turn and measures the radio error. Does not transmit.</source>
+        <translation>Nel modo FreqCal ascolta a turno le stazioni campione e misura l&apos;errore della radio. Non trasmette.</translation>
+    </message>
+    <message>
+        <source>Computes the correction from the measurements and, if you confirm, applies it.</source>
+        <translation>Calcola la correzione dalle misure fatte e, se confermi, la applica.</translation>
+    </message>
+    <message>
+        <source>Checks of the program and comparisons with other decoders.</source>
+        <translation>Verifiche del programma e confronti con altri decoder.</translation>
+    </message>
+    <message>
+        <source>Checks the program and the PC by itself and shows a summary. Changes nothing.</source>
+        <translation>Controlla da solo programma e PC e mostra un riepilogo. Non cambia nulla.</translation>
+    </message>
+    <message>
+        <source>Runs JTDX on the same audio to compare the decodes.</source>
+        <translation>Fa decodificare a JTDX lo stesso audio, per confrontare.</translation>
+    </message>
+    <message>
+        <source>Runs MSHV on the same audio to compare the decodes.</source>
+        <translation>Fa decodificare a MSHV lo stesso audio, per confrontare.</translation>
+    </message>
+    <message>
+        <source>Runs a series of checks by itself and writes a report.</source>
+        <translation>Fa da solo una serie di controlli e scrive un resoconto.</translation>
+    </message>
+    <message>
+        <source>Measures what the a-priori information adds on sample signals.</source>
+        <translation>Misura quanto rendono le informazioni a priori su segnali campione.</translation>
+    </message>
+    <message>
+        <source>Guided test with an IC-7300 on HF, step by step. Some steps transmit.</source>
+        <translation>Prova guidata con un IC-7300 in HF, passo per passo. Alcuni passi trasmettono.</translation>
+    </message>
+    <message>
+        <source>Map of who receives you and whom you receive according to PSK Reporter.</source>
+        <translation>Mappa di chi ti riceve e di chi ricevi secondo PSK Reporter.</translation>
+    </message>
+    <message>
+        <source>Prepares a message to agree on another frequency.</source>
+        <translation>Prepara un messaggio per accordarsi su un&apos;altra frequenza.</translation>
+    </message>
+    <message>
+        <source>With several copies open, prevents them from transmitting together.</source>
+        <translation>Con più copie aperte, impedisce che trasmettano insieme.</translation>
+    </message>
+    <message>
+        <source>Sets the audio level using Tune and the ALC of the radio. Transmits.</source>
+        <translation>Regola il livello audio con Accorda e l&apos;ALC della radio. Trasmette.</translation>
+    </message>
+    <message>
+        <source>Creates another profile, for example portable or a special callsign.</source>
+        <translation>Crea un altro profilo, per esempio portatile o nominativo speciale.</translation>
+    </message>
+    <message>
+        <source>Changes name and callsign of the profile in use.</source>
+        <translation>Cambia nome e nominativo del profilo in uso.</translation>
+    </message>
+    <message>
+        <source>Complete configurations are created in the Configurations menu.</source>
+        <translation>Le configurazioni complete si creano nel menu Configurazioni.</translation>
+    </message>
+    <message>
+        <source>The NBMODES manual.</source>
+        <translation>Il manuale di NBMODES.</translation>
+    </message>
+    <message>
+        <source>The WSJT-X guide on the official site, in English. Needs the Internet.</source>
+        <translation>La guida di WSJT-X sul sito ufficiale, in inglese. Serve Internet.</translation>
+    </message>
+    <message>
+        <source>The WSJT-X guide installed on the PC: works without the Internet.</source>
+        <translation>La guida di WSJT-X installata sul PC: funziona senza Internet.</translation>
+    </message>
+    <message>
+        <source>The WSJT-X release notes on the official site, in English. Needs the Internet.</source>
+        <translation>Le note di rilascio di WSJT-X sul sito ufficiale, in inglese. Serve Internet.</translation>
+    </message>
+    <message>
+        <source>Short guides to single modes, in English.</source>
+        <translation>Guide brevi per singoli modi, in inglese.</translation>
+    </message>
+    <message>
+        <source>How to work a DXpedition: Fox and Hound.</source>
+        <translation>Come collegare una DXpedition: Fox e Hound.</translation>
+    </message>
+    <message>
+        <source>How to work a DXpedition that uses SuperFox.</source>
+        <translation>Come collegare una DXpedition che usa SuperFox.</translation>
+    </message>
+    <message>
+        <source>Getting started with FST4 and FST4W.</source>
+        <translation>Per cominciare con FST4 e FST4W.</translation>
+    </message>
+    <message>
+        <source>Getting started with Q65.</source>
+        <translation>Per cominciare con Q65.</translation>
+    </message>
+    <message>
+        <source>For those who use MAP65 in EME with a wideband receiver.</source>
+        <translation>Per chi usa MAP65 in EME con un ricevitore a larga banda.</translation>
+    </message>
+    <message>
+        <source>For those who use QMAP to see the whole EME band.</source>
+        <translation>Per chi usa QMAP per vedere tutta la banda EME.</translation>
+    </message>
+    <message>
+        <source>Useful files from the Internet.</source>
+        <translation>File utili da Internet.</translation>
+    </message>
+    <message>
+        <source>Sample recordings to try the decoders without a radio.</source>
+        <translation>Registrazioni di esempio per provare i decoder senza radio.</translation>
+    </message>
+    <message>
+        <source>Good and bad days for EME during the year.</source>
+        <translation>Giorni buoni e cattivi per l&apos;EME durante l&apos;anno.</translation>
+    </message>
+    <message>
+        <source>All the key combinations.</source>
+        <translation>Tutte le combinazioni di tasti.</translation>
+    </message>
+    <message>
+        <source>What click, double click and right click do with Ctrl, Shift and Alt.</source>
+        <translation>Che cosa fanno clic, doppio clic e tasto destro con Ctrl, Maiusc e Alt.</translation>
+    </message>
+    <message>
+        <source>Prefixes and suffixes that fit in a normal JT65 message.</source>
+        <translation>Prefissi e suffissi che entrano in un messaggio JT65 normale.</translation>
+    </message>
+    <message>
+        <source>Suggests the best settings for processor, memory and screen of this PC.</source>
+        <translation>Propone le regolazioni migliori per processore, memoria e schermo di questo PC.</translation>
+    </message>
+    <message>
+        <source>How much memory and processor NBMODES is using now.</source>
+        <translation>Quanta memoria e quanto processore usa NBMODES adesso.</translation>
+    </message>
+    <message>
+        <source>Checks for a new version and lets you choose when to install it. Needs the Internet.</source>
+        <translation>Controlla se c&apos;è una versione nuova e scegli quando installarla. Serve Internet.</translation>
+    </message>
+    <message>
+        <source>Writes to IC8TEM a fault or an idea.</source>
+        <translation>Scrive a IC8TEM un difetto o un&apos;idea.</translation>
+    </message>
+    <message>
+        <source>Collects logs and settings in one file to send for help, without passwords.</source>
+        <translation>Raccoglie registri e impostazioni in un file da mandare per avere aiuto, senza password.</translation>
+    </message>
+    <message>
+        <source>Authors and licence of the program.</source>
+        <translation>Autori e licenza del programma.</translation>
+    </message>
+    <message>
+        <source>Rules for using the WSJT-X name.</source>
+        <translation>Regole sull&apos;uso del nome WSJT-X.</translation>
+    </message>
+    <message>
+        <source>Version, authors and thanks.</source>
+        <translation>Versione, autori e ringraziamenti.</translation>
+    </message>
+    <message>
+        <source>Deletes what the neural networks have learned from your signals.</source>
+        <translation>Cancella quello che le reti neurali hanno imparato dai tuoi segnali.</translation>
+    </message>
+    <message>
+        <source>Checks audio, radio, clock and settings and says what to fix.</source>
+        <translation>Controlla audio, radio, orologio e impostazioni e dice che cosa correggere.</translation>
+    </message>
+    <message>
+        <source>Shows these explanations when the pointer rests on a menu entry.</source>
+        <translation>Mostra queste spiegazioni quando il puntatore si ferma su una voce di menu.</translation>
+    </message>
+    <message>
+        <source>Recommended: today it uses both decoders.</source>
+        <translation>Consigliato: oggi usa tutti e due i decoder.</translation>
+    </message>
+    <message>
+        <source>Always uses both: more pings caught.</source>
+        <translation>Usa sempre tutti e due: più ping raccolti.</translation>
+    </message>
+    <message>
+        <source>One decoder only: less work for the PC, a few pings fewer.</source>
+        <translation>Un decoder solo: meno lavoro per il PC, qualche ping in meno.</translation>
+    </message>
+    <message>
+        <source>MSHV decoder only: less work for the PC, a few pings fewer.</source>
+        <translation>Solo il decoder di MSHV: meno lavoro per il PC, qualche ping in meno.</translation>
+    </message>
+    <message>
+        <source>The choices apply from the next start of the program.</source>
+        <translation>Le scelte valgono dal prossimo avvio del programma.</translation>
+    </message>
+    <message>
+        <source>The SWR stop does not work on bands with a transverter.</source>
+        <translation>Il blocco per ROS non lavora sulle bande col transverter.</translation>
+    </message>
+    <message>
+        <source>Does not answer by itself: you choose with a double click.</source>
+        <translation>Non risponde da solo: scegli tu con un doppio clic.</translation>
+    </message>
+    <message>
+        <source>Answers the first station decoded. Transmits.</source>
+        <translation>Risponde alla prima stazione decodificata. Trasmette.</translation>
+    </message>
+    <message>
+        <source>Answers the farthest station. Transmits.</source>
+        <translation>Risponde alla stazione più lontana. Trasmette.</translation>
+    </message>
+    <message>
+        <source>Answers the strongest signal: a safer QSO. Transmits.</source>
+        <translation>Risponde al segnale più forte: QSO più sicuro. Trasmette.</translation>
+    </message>
+    <message>
+        <source>Answers the weakest signal. Transmits.</source>
+        <translation>Risponde al segnale più debole. Trasmette.</translation>
+    </message>
+    <message>
+        <source>Callers in random order.</source>
+        <translation>Chiamanti in ordine casuale.</translation>
+    </message>
+    <message>
+        <source>Callers in callsign order.</source>
+        <translation>Chiamanti in ordine di nominativo.</translation>
+    </message>
+    <message>
+        <source>Callers in locator order.</source>
+        <translation>Chiamanti in ordine di quadrato.</translation>
+    </message>
+    <message>
+        <source>Strongest signals first.</source>
+        <translation>Prima i segnali più forti.</translation>
+    </message>
+    <message>
+        <source>Farthest stations first.</source>
+        <translation>Prima le stazioni più lontane.</translation>
+    </message>
+    <message>
+        <source>Most recently heard stations first.</source>
+        <translation>Prima le stazioni sentite più di recente.</translation>
+    </message>
+    <message>
+        <source>Callers grouped by continent.</source>
+        <translation>Chiamanti raggruppati per continente.</translation>
+    </message>
+    <message>
+        <source>Highest score first.</source>
+        <translation>Prima il punteggio più alto.</translation>
+    </message>
+    <message>
+        <source>With a compound callsign, the full call goes in the first message.</source>
+        <translation>Con un nominativo composto il nominativo intero va nel primo messaggio.</translation>
+    </message>
+    <message>
+        <source>The full call goes in the report message.</source>
+        <translation>Il nominativo intero va nel messaggio col rapporto.</translation>
+    </message>
+    <message>
+        <source>The full call goes only in the final 73.</source>
+        <translation>Il nominativo intero va solo nel 73 finale.</translation>
+    </message>
+    <message>
+        <source>Keeps the DTR line high: some interfaces need it to be powered.</source>
+        <translation>Tiene alta la linea DTR: ad alcune interfacce serve per alimentarsi.</translation>
+    </message>
+    <message>
+        <source>Keeps the DTR line low.</source>
+        <translation>Tiene bassa la linea DTR.</translation>
+    </message>
+    <message>
+        <source>Keeps the RTS line high: some interfaces need it to be powered.</source>
+        <translation>Tiene alta la linea RTS: ad alcune interfacce serve per alimentarsi.</translation>
+    </message>
+    <message>
+        <source>Keeps the RTS line low.</source>
+        <translation>Tiene bassa la linea RTS.</translation>
+    </message>
+    <message>
+        <source>Switches to this profile: callsign, locator and radio settings saved with it.</source>
+        <translation>Passa a questo profilo: nominativo, quadrato e impostazioni salvate con lui.</translation>
+    </message>
+    <message>
+        <source>Deletes the profile in use, after a confirmation.</source>
+        <translation>Elimina il profilo in uso, dopo una conferma.</translation>
+    </message>
+    <message>
+        <source>Opens the Configurations: create, copy, rename and delete them.</source>
+        <translation>Apre le Configurazioni: per crearle, copiarle, rinominarle ed eliminarle.</translation>
+    </message>
+    <message>
+        <source>Restarts the program with this configuration: radio, audio and everything else.</source>
+        <translation>Riavvia il programma con questa configurazione: radio, audio e tutto il resto.</translation>
+    </message>
+    <message>
+        <source>This is the one in use.</source>
+        <translation>È quella in uso adesso.</translation>
+    </message>
+    <message>
+        <source>Changes name, callsign and locator of this profile.</source>
+        <translation>Cambia nome, nominativo e quadrato di questo profilo.</translation>
+    </message>
+    <message>
+        <source>Deletes this profile, after a confirmation.</source>
+        <translation>Elimina questo profilo, dopo una conferma.</translation>
+    </message>
+    <message>
+        <source>What you can do with this configuration.</source>
+        <translation>Che cosa si può fare con questa configurazione.</translation>
+    </message>
+    <message>
+        <source>Restarts the program with this configuration.</source>
+        <translation>Riavvia il programma con questa configurazione.</translation>
+    </message>
+    <message>
+        <source>Creates a copy of this configuration.</source>
+        <translation>Crea una copia di questa configurazione.</translation>
+    </message>
+    <message>
+        <source>Copies the settings of this configuration over another one.</source>
+        <translation>Copia le impostazioni di questa configurazione sopra un&apos;altra.</translation>
+    </message>
+    <message>
+        <source>Brings this configuration back to the factory settings.</source>
+        <translation>Riporta questa configurazione alle impostazioni di partenza.</translation>
+    </message>
+    <message>
+        <source>Changes the name of this configuration.</source>
+        <translation>Cambia il nome di questa configurazione.</translation>
+    </message>
+    <message>
+        <source>Deletes this configuration.</source>
+        <translation>Elimina questa configurazione.</translation>
+    </message>
+    <message>
+        <source>Shows the raw text sent by the KST server.</source>
+        <translation>Mostra il testo così come arriva dal server KST.</translation>
+    </message>
+    <message>
+        <source>Asks the server again for the list of users.</source>
+        <translation>Richiede di nuovo al server l&apos;elenco degli utenti.</translation>
+    </message>
+    <message>
+        <source>Starts an empty log, keeping a copy of the old one.</source>
+        <translation>Comincia un log vuoto, tenendo una copia di quello vecchio.</translation>
+    </message>
+    <message>
+        <source>Saves a copy of the log next to it, with date and time.</source>
+        <translation>Salva accanto al log una copia con data e ora.</translation>
+    </message>
+    <message>
+        <source>Adds the QSOs of an ADIF file, skipping those already there.</source>
+        <translation>Aggiunge i QSO di un file ADIF, saltando quelli già presenti.</translation>
+    </message>
+    <message>
+        <source>Adds the QSOs from the database of another logbook program.</source>
+        <translation>Aggiunge i QSO dal database di un altro programma di log.</translation>
+    </message>
+    <message>
+        <source>Writes only the selected QSOs to an ADIF file.</source>
+        <translation>Scrive in un file ADIF solo i QSO selezionati.</translation>
+    </message>
+    <message>
+        <source>Writes the whole log to an ADIF file.</source>
+        <translation>Scrive tutto il log in un file ADIF.</translation>
+    </message>
+    <message>
+        <source>Writes the log in Cabrillo format for a contest.</source>
+        <translation>Scrive il log in formato Cabrillo per un contest.</translation>
+    </message>
+    <message>
+        <source>Writes the log in EDI format for VHF and UHF contests.</source>
+        <translation>Scrive il log in formato EDI per i contest VHF e UHF.</translation>
+    </message>
+    <message>
+        <source>Extracts the QSOs with one station, to answer a QSL request.</source>
+        <translation>Estrae i QSO con una stazione, per rispondere a una richiesta di QSL.</translation>
+    </message>
+    <message>
+        <source>Sends the selected QSOs (or all, after a confirmation) to this service. Needs the Internet.</source>
+        <translation>Manda i QSO selezionati (o tutti, dopo conferma) a questo servizio. Serve Internet.</translation>
+    </message>
+    <message>
+        <source>Decodes again only this ping, with a narrow window.</source>
+        <translation>Decodifica di nuovo solo questo ping, con una finestra stretta.</translation>
+    </message>
+    <message>
+        <source>Decodes again this ping with a window twice as long.</source>
+        <translation>Decodifica di nuovo questo ping con una finestra larga il doppio.</translation>
+    </message>
+    <message>
+        <source>Sends a spot of this station to the DX cluster: everybody sees it.</source>
+        <translation>Manda al DX cluster uno spot di questa stazione: lo vedono tutti.</translation>
+    </message>
+    <message>
+        <source>Sends a spot of this station to DXSummit: everybody sees it.</source>
+        <translation>Manda a DXSummit uno spot di questa stazione: lo vedono tutti.</translation>
+    </message>
+    <message>
+        <source>Moves the radio to the frequency of this signal.</source>
+        <translation>Porta la radio sulla frequenza di questo segnale.</translation>
+    </message>
+    <message>
+        <source>Empties this list of decodes. The saved log does not change.</source>
+        <translation>Svuota questo elenco di decodifiche. Il log salvato non cambia.</translation>
+    </message>
+    <message>
+        <source>Stops following this station.</source>
+        <translation>Smette di seguire questa stazione.</translation>
+    </message>
+    <message>
+        <source>Calls this station again, starting the tries from zero. Transmits.</source>
+        <translation>Richiama questa stazione, contando di nuovo i tentativi da zero. Trasmette.</translation>
+    </message>
+    <message>
+        <source>Puts this station back in the queue.</source>
+        <translation>Rimette questa stazione in coda.</translation>
+    </message>
+    <message>
+        <source>Lets the program correct this value by itself.</source>
+        <translation>Lascia che il programma corregga da solo questo valore.</translation>
+    </message>
+    <message>
+        <source>To lower the Tune power move the Vol TX slider.</source>
+        <translation>Per abbassare la potenza di Accorda usa il cursore Vol TX.</translation>
+    </message>
+    <message>
+        <source>Opens the window with all the filters on the decoded lines.</source>
+        <translation>Apre la finestra con tutti i filtri sulle righe decodificate.</translation>
+    </message>
+    <message>
+        <source>Adds a frequency to the table.</source>
+        <translation>Aggiunge una frequenza alla tabella.</translation>
+    </message>
+    <message>
+        <source>Removes the selected rows from the table.</source>
+        <translation>Toglie dalla tabella le righe selezionate.</translation>
+    </message>
+    <message>
+        <source>Adds the suggested frequencies that are missing.</source>
+        <translation>Aggiunge le frequenze consigliate che mancano.</translation>
+    </message>
+    <message>
+        <source>Replaces the table with the one of a file.</source>
+        <translation>Sostituisce la tabella con quella di un file.</translation>
+    </message>
+    <message>
+        <source>Saves the table to a file.</source>
+        <translation>Salva la tabella in un file.</translation>
+    </message>
+    <message>
+        <source>Adds to the table the frequencies of a file.</source>
+        <translation>Aggiunge alla tabella le frequenze di un file.</translation>
+    </message>
+    <message>
+        <source>Brings the table back to the factory frequencies.</source>
+        <translation>Riporta la tabella alle frequenze di partenza.</translation>
+    </message>
+    <message>
+        <source>Adds a band to the station table.</source>
+        <translation>Aggiunge una banda alla tabella della stazione.</translation>
+    </message>
+    <message>
+        <source>Removes the selected rows.</source>
+        <translation>Toglie le righe selezionate.</translation>
+    </message>
+    <message>
+        <source>Removes the selected messages.</source>
+        <translation>Toglie i messaggi selezionati.</translation>
+    </message>
+    <message>
+        <source>Choose the text colour of this kind of line.</source>
+        <translation>Sceglie il colore del testo di questo tipo di riga.</translation>
+    </message>
+    <message>
+        <source>Leaves the normal text colour.</source>
+        <translation>Lascia il colore normale del testo.</translation>
+    </message>
+    <message>
+        <source>Choose the background colour of this kind of line.</source>
+        <translation>Sceglie il colore di sfondo di questo tipo di riga.</translation>
+    </message>
+    <message>
+        <source>Removes the background colour.</source>
+        <translation>Toglie il colore di sfondo.</translation>
+    </message>
+    <message>
+        <source>Brings this item back to the Default 1 colours.</source>
+        <translation>Riporta questa voce ai colori Default 1.</translation>
+    </message>
+    <message>
+        <source>The original colours of WSJT-X.</source>
+        <translation>I colori originali di WSJT-X.</translation>
+    </message>
+    <message>
+        <source>The second set of colours of WSJT-X.</source>
+        <translation>La seconda serie di colori di WSJT-X.</translation>
+    </message>
+    <message>
+        <source>NBMODES colours suited to light themes.</source>
+        <translation>Colori NBMODES adatti ai temi chiari.</translation>
+    </message>
+    <message>
+        <source>NBMODES colours suited to dark themes.</source>
+        <translation>Colori NBMODES adatti ai temi scuri.</translation>
+    </message>
+    <message>
+        <source>For those who confuse red and green.</source>
+        <translation>Per chi confonde il rosso col verde.</translation>
+    </message>
+    <message>
+        <source>For those who confuse blue and yellow.</source>
+        <translation>Per chi confonde il blu col giallo.</translation>
+    </message>
+    <message>
+        <source>Very strong colours, readable from far away.</source>
+        <translation>Colori molto netti, leggibili da lontano.</translation>
+    </message>
+    <message>
+        <source>Soft colours for a dim room.</source>
+        <translation>Colori tenui per una stanza poco illuminata.</translation>
+    </message>
+    <message>
+        <source>The Solarized palette.</source>
+        <translation>La tavolozza Solarized.</translation>
+    </message>
+    <message>
+        <source>No colours, only shades of grey.</source>
+        <translation>Niente colori, solo toni di grigio.</translation>
+    </message>
+    <message>
+        <source>Goes back to the Default 1 colours. Your choices are lost.</source>
+        <translation>Torna ai colori Default 1. Le tue scelte si perdono.</translation>
+    </message>
+    <message>
+        <source>Goes back to the Default 2 colours. Your choices are lost.</source>
+        <translation>Torna ai colori Default 2. Le tue scelte si perdono.</translation>
+    </message>
+    <message>
+        <source>Menu tooltips</source>
+        <translation>Fumetti nei menu</translation>
     </message>
 </context>
 </TS>

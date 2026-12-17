@@ -13,6 +13,7 @@ DecodeHighlightingListView::DecodeHighlightingListView (QWidget * parent)
 {
   auto * fg_colour_action = new QAction {tr ("&Foreground color ..."), this};
   addAction (fg_colour_action);
+  fg_colour_action->setObjectName (QStringLiteral ("nbmActHlFg"));   // voce 412
   connect (fg_colour_action, &QAction::triggered, [this] (bool /*checked*/) {
       auto const& index = currentIndex ();
       if (!model () || !index.isValid ())
@@ -31,6 +32,7 @@ DecodeHighlightingListView::DecodeHighlightingListView (QWidget * parent)
 
   auto * unset_fg_colour_action = new QAction {tr ("&Unset foreground color"), this};
   addAction (unset_fg_colour_action);
+  unset_fg_colour_action->setObjectName (QStringLiteral ("nbmActHlFgOff"));   // voce 412
   connect (unset_fg_colour_action, &QAction::triggered, [this] (bool /*checked*/) {
       auto const& index = currentIndex ();
       if (model () && index.isValid ())
@@ -41,6 +43,7 @@ DecodeHighlightingListView::DecodeHighlightingListView (QWidget * parent)
 
   auto * bg_colour_action = new QAction {tr ("&Background color ..."), this};
   addAction (bg_colour_action);
+  bg_colour_action->setObjectName (QStringLiteral ("nbmActHlBg"));   // voce 412
   connect (bg_colour_action, &QAction::triggered, [this] (bool /*checked*/) {
       auto const& index = currentIndex ();
       if (!model () || !index.isValid ())
@@ -59,6 +62,7 @@ DecodeHighlightingListView::DecodeHighlightingListView (QWidget * parent)
 
   auto * unset_bg_colour_action = new QAction {tr ("U&nset background color"), this};
   addAction (unset_bg_colour_action);
+  unset_bg_colour_action->setObjectName (QStringLiteral ("nbmActHlBgOff"));   // voce 412
   connect (unset_bg_colour_action, &QAction::triggered, [this] (bool /*checked*/) {
       auto const& index = currentIndex ();
       if (model () && index.isValid ())
@@ -69,6 +73,7 @@ DecodeHighlightingListView::DecodeHighlightingListView (QWidget * parent)
 
   auto * defaults_action = new QAction {tr ("&Reset this item to Default 1"), this};
   addAction (defaults_action);
+  defaults_action->setObjectName (QStringLiteral ("nbmActHlDefault"));   // voce 412
   connect (defaults_action, &QAction::triggered, [this] (bool /*checked*/) {
       auto const& index = currentIndex ();
       if (!model () || !index.isValid ())

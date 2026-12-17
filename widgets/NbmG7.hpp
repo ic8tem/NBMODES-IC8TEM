@@ -139,6 +139,12 @@ namespace nbm
     bool enabled_ {true};
     bool busy_ {false};
     bool writing_ {false};
+    // IC8TEM-Claude (16/12, voce 447 A6): CALL3.TXT cambiato dal salvataggio di G7 (non da fuori): call3Grid risponde
+    // dall'indice di prima, salvo i nominativi salvati, finche' la rilettura in sottofondo non e' pronta
+    Call3Index const * flushIndex_ {nullptr};   // indice da cui e' partito l'ultimo salvataggio (solo confronto)
+    QSet<QString> flushKeys_;                   // nominativi dell'ultimo salvataggio
+    qint64 ownSize_ {-2};
+    qint64 ownMs_ {-2};
     std::shared_ptr<Call3Index> index_;
     QFutureWatcher<std::shared_ptr<Call3Index>> loader_;
     QHash<QString, QDateTime> asked_;

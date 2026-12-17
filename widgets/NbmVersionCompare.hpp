@@ -117,12 +117,106 @@ namespace nbm
     //  - "collaudo": anche bozze e pre-release, mai -dev
     //  - "sviluppo": solo -dev (bozze e pre-release comprese); le build di sviluppo non vedono altro
     // Il suffisso (-h5, -local...) deve restare lo stesso, come prima; il confronto delle versioni e' a parte.
+    // IC8TEM-Claude (16/12, voce 454, IC8TEM: «Strada A», «canale solo stabile, niente token»): le build normali
+    // stanno sempre sul canale «stabile», qualunque cosa ci sia salvata (il vecchio di serie era «collaudo»);
+    // la build di sviluppo resta su «sviluppo».
+    inline QString effectiveChannel (bool developmentBuild)
+    {
+      return developmentBuild ? QStringLiteral ("sviluppo") : QStringLiteral ("stabile");
+    }
+
     inline bool channelAccepts (QString const& channel, QString const& current, QString const& tag, bool draft, bool pre)
     {
       bool const dev = channel == QLatin1String {"sviluppo"};
       if (channel == QLatin1String {"stabile"} && (draft || pre)) return false;
       if (isDev (tag) != dev) return false;
       return channelSuffix (tag) == channelSuffix (current);
+    }
+
+    // IC8TEM-Claude (16/12, voce 454, IC8TEM: «commit iz7auh: dobbiamo fissare i token per aggiornamenti automatici»):
+    // architettura di questa build, come la scrivono i nomi dei pacchetti ("x64" o "x86"; vuota fuori da Windows).
+    inline QString buildArch ()
+    {
+#if defined (_WIN64)
+      return QStringLiteral ("x64");
+#elif defined (_WIN32)
+      return QStringLiteral ("x86");
+#else
+      return {};
+#endif
+    }
+
+    // IC8TEM-Claude (16/12, voce 454, IC8TEM: «Nome nuovo del pacchetto»): i pacchetti nuovi finiscono con .nbmpkg2.
+    // Le 1.9.0 e 1.10.0 cercano «.nbmpkg» e a 32 bit avrebbero preso quello a 64 bit: con il nome nuovo non lo vedono
+    // piu' (chi le ha reinstalla a mano una volta). Questo codice, a sua volta, non prende mai i .nbmpkg vecchi.
+    inline QLatin1String packageSuffix () {return QLatin1String {".nbmpkg2"};}
+
+    // IC8TEM-Claude (16/12, voce 454): il pacchetto va bene solo se e' della stessa architettura della build.
+    // Le release 1.9.0 e 1.10.0 hanno un solo .nbmpkg, quello a 64 bit, e l'installatore a 32 bit (stessa versione,
+    // stesso codice) lo avrebbe preso: su Windows a 32 bit l'eseguibile copiato non parte piu', e lo script di
+    // applicazione non puo' accorgersene. Ora serve "-windows-x64-" o "-windows-x86-" nel nome; un nome senza
+    // architettura, o un'architettura vuota, non si accettano mai.
+    inline bool packageMatchesArch (QString const& assetName, QString const& arch)
+    {
+      if (arch.isEmpty () || !assetName.endsWith (packageSuffix (), Qt::CaseInsensitive)) return false;
+      return assetName.contains (QStringLiteral ("-windows-%1-").arg (arch), Qt::CaseInsensitive);
+    }
+
+    // IC8TEM-Claude (16/12, voce 454): il campo «digest» di GitHub ("sha256:<64 cifre esadecimali>") e lo SHA-256
+    // calcolato sul file. Vuoto, altro algoritmo o lunghezza sbagliata: falso (il pacchetto si scarta).
+    inline bool digestMatches (QString const& digest, QByteArray const& sha256Hex)
+    {
+      if (!digest.startsWith (QLatin1String {"sha256:"}, Qt::CaseInsensitive)) return false;
+      auto const want = digest.mid (7).trimmed ().toLatin1 ().toLower ();
+      return want.size () == 64 && want == sha256Hex.toLower ();
+    }
+
+    // IC8TEM-Claude (16/12, voce 454, IC8TEM: «Con conferma»): la domanda «Installo ora?» si fa solo con un pacchetto
+    // pronto e verificato, non ancora confermato ne' rifiutato in questa sessione, senza TX e senza un'altra finestra
+    // di dialogo aperta, e una volta sola alla volta. Un rifiuto vale fino al prossimo avvio.
+    struct AskState
+    {
+      bool staged {false};        // pacchetto scaricato, SHA-256 verificato e aperto
+      bool confirmed {false};     // l'operatore ha detto si'
+      bool refused {false};       // l'operatore ha detto «Piu' tardi» in questa sessione
+      bool transmitting {false};  // PTT acceso
+      bool modalOpen {false};     // un'altra finestra di dialogo modale aperta
+      bool askOpen {false};       // la domanda e' gia' sullo schermo
+      bool updatesOn {true};      // casella degli aggiornamenti accesa (spenta: dopo il si' non installerebbe mai)
+    };
+
+    inline bool shouldAsk (AskState const& s)
+    {
+      return s.staged && s.updatesOn && !s.confirmed && !s.refused && !s.transmitting && !s.modalOpen && !s.askOpen;
+    }
+
+    // IC8TEM-Claude (16/12, voce 454): la versione viene dal tag della release e finisce in percorsi e nello script
+    // di applicazione: solo cifre, lettere, punto, trattino e trattino basso, mai «..».
+    inline QString safeName (QString v)
+    {
+      static QRegularExpression const bad {"[^0-9A-Za-z._-]"};
+      v.replace (bad, QStringLiteral ("_"));
+      while (v.contains (QLatin1String {".."})) v.replace (QLatin1String {".."}, QStringLiteral ("_"));
+      return v.isEmpty () ? QStringLiteral ("_") : v;
+    }
+
+    // IC8TEM-Claude (16/12, voce 454, revisione avversaria): un pacchetto scartato (SHA-256 sbagliato o rovinato) si
+    // ricorda fra un avvio e l'altro insieme al suo digest: non si riscarica a ogni avvio, ma se la release viene
+    // ricaricata con un file diverso (digest nuovo) si riprova.
+    inline QString rejectedKey (QString const& version, QString const& digest)
+    {
+      return version + QLatin1Char {' '} + digest;
+    }
+
+    // IC8TEM-Claude (16/12, voce 454): argomento per la riga di comando di Windows dentro virgolette: le virgolette si
+    // tolgono (come prima) e le barre rovesciate finali si raddoppiano, altrimenti «\"» chiuderebbe male l'argomento
+    // (revisione avversaria del 16/12: «--log-dir=C:\x\» rovinava il riavvio).
+    inline QString quoteArg (QString a)
+    {
+      a.remove (QLatin1Char {'"'});
+      int n = 0;
+      while (n < a.size () && a.at (a.size () - 1 - n) == QLatin1Char {'\\'}) ++n;
+      return QLatin1Char {'"'} + a + QString (n, QLatin1Char {'\\'}) + QLatin1Char {'"'};
     }
 
     // IC8TEM-Claude (9/12, voce 29 provata senza release vere): la scelta della release dall'elenco
@@ -135,8 +229,9 @@ namespace nbm
       int drafts {0};
     };
 
+    // arch: buildArch () nel programma; voce 454: solo il pacchetto di quella architettura
     inline Pick pickRelease (QByteArray const& json, QString const& channel, QString const& current,
-                             QStringList const& failed = {})
+                             QString const& arch, QStringList const& failed = {})
     {
       Pick best;
       for (auto const& v : QJsonDocument::fromJson (json).array ())
@@ -153,10 +248,11 @@ namespace nbm
           for (auto const& a : r["assets"].toArray ())
             {
               auto const asset = a.toObject ();
-              if (!asset["name"].toString ().endsWith (".nbmpkg")) continue;
+              if (!packageMatchesArch (asset["name"].toString (), arch)) continue;
               best.version = version;
               best.url = asset["url"].toString ();
               best.digest = asset["digest"].toString ();
+              break;   // il primo pacchetto giusto; prima vinceva l'ultimo .nbmpkg qualsiasi
             }
         }
       return best;

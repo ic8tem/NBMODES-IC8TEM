@@ -28072,6 +28072,14 @@ Das Funkgerät wird beim Drücken von OK neu verbunden: vor dem Senden die PTT p
 <context>
     <name>nbm::TopBars</name>
     <message>
+        <source>Status</source>
+        <translation>Status</translation>
+    </message>
+    <message>
+        <source>On a small window the Status, Queues and lists and Receive options cards are folded to leave room to the decodes: this button shows them again.</source>
+        <translation>In einem kleinen Fenster werden die Karten Status, Warteschlangen und Listen und Empfangsoptionen eingeklappt, damit die Dekodierungen Platz haben: diese Schaltfläche zeigt sie wieder.</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmStrips.cpp" line="86"/>
         <source>narrow-band digital modes
 by Costantino IC8TEM</source>

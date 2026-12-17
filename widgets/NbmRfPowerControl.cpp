@@ -8,8 +8,11 @@
 #include <QSlider>
 #include <QTimer>
 
+#include <memory>
+
 #include "Configuration.hpp"
 #include "Logger.hpp"
+#include "widgets/NbmVolumeWatch.hpp"   // IC8TEM-Claude (16/12, voce 446): rotella solo dopo un clic, causa nel registro
 
 namespace
 {
@@ -43,16 +46,26 @@ QWidget * nbm::addRfPowerControl (QBoxLayout * row, QWidget * parent, Configurat
   box->hide ();   // finche' la radio non dice di offrirla
   row->addWidget (box);
 
+  // IC8TEM-Claude (16/12, voce 446, IC8TEM: "Si', correggi"; dalla sessione generale: "cambiare la potenza via CAT
+  // senza volerlo e' peggio del volume"): come Vol RX e Vol TX, la rotella passata sopra il cursore cambiava la
+  // potenza della radio senza clic. Ora la rotella vale solo dopo un clic sinistro sul cursore o sulle sue scritte
+  // ("Potenza", "NN%"), per 30 s (widgets/NbmWheelGuard.cpp), e la riga del registro dice da quanto a quanto e
+  // perche' (prima: "l'operatore chiede N%" anche per la rotella passata per caso).
+  nbm::guardVolumeWheel (slider, label);
+  nbm::guardVolumeWheel (slider, value);
+  auto const log = std::make_shared<nbm::RfPowerLog> ();
+
   // un solo comando alla radio quando il cursore si ferma (trascinamento, rotella o tasti)
   auto * send = new QTimer {box};
   send->setSingleShot (true);
   send->setInterval (300);
-  QObject::connect (send, &QTimer::timeout, box, [slider, config] {
-      LOG_INFO ("Potenza RF: l'operatore chiede " << slider->value () << "%");
+  QObject::connect (send, &QTimer::timeout, box, [slider, config, log] {
+      LOG_INFO (log->finish (slider->value ()).toStdString ());
       config->transceiver_rf_power (slider->value ());
     });
-  QObject::connect (slider, &QSlider::valueChanged, box, [slider, value, send] (int v) {
+  QObject::connect (slider, &QSlider::valueChanged, box, [slider, value, send, log] (int v) {
       value->setText (QStringLiteral ("%1%").arg (v));
+      log->changed (nbm::volumeChangeCause ());
       if (!slider->isSliderDown ()) send->start ();
     });
   QObject::connect (slider, &QSlider::sliderReleased, box, [send] { send->start (); });
@@ -69,10 +82,11 @@ QWidget * nbm::addRfPowerControl (QBoxLayout * row, QWidget * parent, Configurat
 
   // lettura dalla radio: aggiorna il cursore senza rimandare nulla alla radio
   QObject::connect (config, &Configuration::transceiver_rf_power_level, box,
-    [box, slider, value, send] (bool available, int percent) {
+    [box, slider, value, send, log] (bool available, int percent) {
       if (!available)
         {
           send->stop ();
+          log->reset ();   // voce 446: il gruppo di cambi non partito non vale per la radio riaperta
           box->hide ();
           return;
         }
@@ -81,6 +95,7 @@ QWidget * nbm::addRfPowerControl (QBoxLayout * row, QWidget * parent, Configurat
           QSignalBlocker b {slider};
           slider->setValue (percent);
           value->setText (QStringLiteral ("%1%").arg (percent));
+          log->baseline (percent);
         }
       box->show ();
     });

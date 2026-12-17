@@ -42,6 +42,9 @@ module ft8_mtd_residual
   integer(int64), allocatable, save :: worker_epoch(:)
   integer(int64), allocatable, save :: worker_spectrum_generation(:)
   integer(int64), allocatable, save :: worker_spectrum_epoch(:)
+! IC8TEM-Claude (16/12, voce 439, revisione 3.1): residuo del worker cambiato fuori dai commit (sottrazione di una
+! portante di ft8var_rc9): al passo dopo si riparte dal residuo canonico e niente cache del sync grossolano
+  logical, allocatable, save :: worker_dirty(:)
   integer, save :: active_workers=0
   integer, save :: coarse_team_size=0
   logical, save :: coarse_frame_active=.false.
@@ -93,6 +96,7 @@ contains
     worker_epoch(1:active_workers)=current_epoch
     worker_spectrum_generation(1:active_workers)=-1_int64
     worker_spectrum_epoch(1:active_workers)=current_epoch
+    worker_dirty(1:active_workers)=.false.
     call wsjt_tsan_release_ft8_mtd()
 !$omp end critical(ft8_mtd_canonical)
   end subroutine mtd_prepare
@@ -113,6 +117,7 @@ contains
     if(allocated(worker_epoch)) deallocate(worker_epoch)
     if(allocated(worker_spectrum_generation)) deallocate(worker_spectrum_generation)
     if(allocated(worker_spectrum_epoch)) deallocate(worker_spectrum_epoch)
+    if(allocated(worker_dirty)) deallocate(worker_dirty)
     if(.not.allocated(canonical_residual)) allocate(canonical_residual(mtd_residual_samples))
     if(.not.allocated(post_pass3_residual)) allocate(post_pass3_residual(mtd_residual_samples))
 
@@ -125,6 +130,8 @@ contains
     allocate(worker_epoch(nworkers))
     allocate(worker_spectrum_generation(nworkers))
     allocate(worker_spectrum_epoch(nworkers))
+    allocate(worker_dirty(nworkers))
+    worker_dirty=.false.
   end subroutine ensure_capacity
 
   subroutine mtd_publish_worker(worker,spectrum_required)
@@ -136,11 +143,15 @@ contains
 !$omp critical(ft8_mtd_canonical)
     call wsjt_tsan_acquire_ft8_mtd()
     keep_residual=present(spectrum_required).and.worker_generation(worker).ge.0_int64.and. &
-         worker_epoch(worker).eq.current_epoch.and.worker_generation(worker).eq.canonical_generation
+         worker_epoch(worker).eq.current_epoch.and.worker_generation(worker).eq.canonical_generation.and. &
+         .not.worker_dirty(worker)
     keep_spectrum=keep_residual.and.worker_spectrum_generation(worker).ge.0_int64.and. &
          worker_spectrum_epoch(worker).eq.current_epoch.and. &
          worker_spectrum_generation(worker).eq.canonical_generation
-    if(.not.keep_residual) mtd_worker_residual(:,worker)=canonical_residual
+    if(.not.keep_residual) then
+       mtd_worker_residual(:,worker)=canonical_residual
+       worker_dirty(worker)=.false.
+    endif
     worker_generation(worker)=canonical_generation
     worker_epoch(worker)=current_epoch
     if(.not.keep_spectrum) then
@@ -176,6 +187,7 @@ contains
     endif
     if(refresh_residual) then
        mtd_worker_residual(:,worker)=canonical_residual
+       worker_dirty(worker)=.false.
        worker_generation(worker)=canonical_generation
        worker_epoch(worker)=current_epoch
        newdat1=.true.
@@ -196,6 +208,17 @@ contains
     call wsjt_tsan_release_ft8_mtd()
 !$omp end critical(ft8_mtd_canonical)
   end subroutine mtd_refresh_candidate
+
+  subroutine mtd_invalidate_spectrum(worker)
+! IC8TEM-Claude (15/12, porting rc9): il residuo del worker e' cambiato fuori dal sistema dei commit
+! (sottrazione di una portante di ft8var_rc9): al prossimo candidato lo spettro va ricalcolato.
+    integer, intent(in) :: worker
+
+    call assert_worker(worker)
+    worker_spectrum_generation(worker)=-1_int64
+    worker_spectrum_epoch(worker)=-1_int64     ! mtd_refresh_candidate confronta l'epoca: forza newdat1
+    worker_dirty(worker)=.true.                ! revisione 3.1: al passo dopo si riparte dal residuo canonico
+  end subroutine mtd_invalidate_spectrum
 
   subroutine mtd_mark_spectrum_current(worker)
     integer, intent(in) :: worker
@@ -282,6 +305,7 @@ contains
     if(size(residual).ne.mtd_residual_samples) return
     if(.not.c_associated(c_loc(residual(1)),c_loc(mtd_worker_residual(1,worker)))) return
     if(worker_generation(worker).lt.0_int64) return
+    if(worker_dirty(worker)) return
     ! Cache keys describe this worker's snapshot, not the latest canonical residual.
     call mtd_capture_generation(worker,epoch,generation)
     valid=.true.
@@ -318,7 +342,10 @@ contains
        endif
     endif
     if(outcome.eq.mtd_commit_conflict .or. outcome.eq.mtd_commit_duplicate .or. &
-         outcome.eq.mtd_commit_independent) residual=canonical_residual
+         outcome.eq.mtd_commit_independent) then
+       residual=canonical_residual
+       worker_dirty(worker)=.false.
+    endif
     worker_generation(worker)=canonical_generation
     worker_epoch(worker)=current_epoch
     call wsjt_tsan_release_ft8_mtd()

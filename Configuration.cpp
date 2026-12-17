@@ -1,6 +1,7 @@
 #include "Configuration.hpp"
 #include "logbook/BandGroups.hpp"
 #include "widgets/NbmNotifyPage.hpp"
+#include "widgets/NbmMenuTips.hpp"
 #include "widgets/NbmExtrasPage.hpp"      // voci 230-237 (idee da Decodium 4): scheda «Varie»
 #include "widgets/NbmSettingsSearch.hpp"  // voce 233: «Cerca nelle impostazioni»
 #include "widgets/NbmQo100Page.hpp"   // IC8TEM-Claude (9/12, QO-100)
@@ -291,11 +292,20 @@
 #include "widgets/NbmFlexDaxLogic.hpp"      // NBMODES-IC8TEM (voce 280)
 #include "widgets/NbmBandVisibility.hpp"   // IC8TEM-Claude (9/12, voce 18)
 #include "NbmAddressCheck.hpp"           // IC8TEM-Claude (9/12, voce 105)
+#include "widgets/NbmAudioDeviceCombo.hpp"   // IC8TEM-Claude (16/12, voce 449, IW1ACL): tendine delle schede audio
 #include "ui_Configuration.h"
 #include "moc_Configuration.cpp"
 
 namespace
 {
+  // IC8TEM-Claude (16/12, voce 449, IW1ACL): la casella «Nascondi i sottodispositivi ALSA CARD» filtra solo fuori
+  // da Windows (come prima: su Windows, anche sotto Wine, i nomi non hanno «CARD=»)
+#ifdef WIN32
+  constexpr bool kNbmAlsaCardFilter {false};
+#else
+  constexpr bool kNbmAlsaCardFilter {true};
+#endif
+
   bool is_psk_reporter_destination (QString host)
   {
     host = host.trimmed ();
@@ -1364,6 +1374,7 @@ private:
   bool rig_power_on_ {false};
   bool rig_power_off_ {false};
   bool power_on_done_ {false};
+  bool rig_emulates_split_ {false};   // voce 455: la radio aperta e' avvolta nel «Fake It»
   bool power_on_now_ {false};
   // spenta a mano (Strumenti): il CAT resta chiuso, niente riaperture da sole (cambio di banda, QSY, riprova
   // dopo un errore) finche' l'utente non sceglie Accendi, preme OK nelle Impostazioni o il pulsante della frequenza
@@ -1469,6 +1480,7 @@ private:
   bool bLowSidelobes_;
   bool sortAlphabetically_;
   bool hideCARD_;
+  void nbm_log_audio_card_filter () const;   // IC8TEM-Claude (16/12, voce 449, IW1ACL): riga del registro
   bool AzElExtraLines_;
   bool pwrBandTxMemory_;
   bool pwrBandTuneMemory_;
@@ -1921,6 +1933,15 @@ void Configuration::enable_calibration (bool on)
 bool Configuration::is_transceiver_online () const
 {
   return m_->rig_active_;
+}
+
+void Configuration::outgoing_dials (Frequency * rx, Frequency * tx) const
+{
+  auto const& state = m_->cached_rig_state_;
+  // come send_transceiver: senza split la TX in cache non va alla radio
+  auto const txRig = RigFrequencyChangePolicy::adopted_tx_frequency (state.tx_frequency (), m_->split_mode ());
+  if (rx) *rx = m_->frequency_adapter_.decode (RigFrequency::Path::Rx, state.frequency ());
+  if (tx) *tx = txRig ? m_->frequency_adapter_.decode (RigFrequency::Path::Tx, txRig) : Frequency {0};
 }
 
 bool Configuration::is_dummy_rig () const
@@ -2642,22 +2663,41 @@ QDir Configuration::voice_directory () const
 
 // IC8TEM-Claude (8/12, voce 65): una casella puo' contenere piu' parole separate da virgola (la finestra Filtri
 // mette nell'ultima casella le parole oltre la dodicesima): expand() le riapre in parole singole
+// IC8TEM-Claude (16/12, voce 447 A7, IC8TEM: «Sì, fai la A7»): le tre liste si chiedono a ogni riga decodificata (filtri
+// e evidenziazione). Riaprirle ogni volta costava 12-15 µs a riga con liste corte e 10-14 ms con 32.000 caratteri (voce
+// 444): 0,5-0,7 s per periodo FT8 da 50 righe sul PC di sviluppo. Ora si riaprono solo quando le caselle cambiano: il
+// confronto delle 12 caselle con quelle dell'ultima volta e' quasi gratis (testi condivisi). Stesso risultato di expand
+namespace
+{
+  QStringList cachedExpand (QStringList const& boxes, int which)
+  {
+    thread_local QStringList keys[3];
+    thread_local QStringList values[3];
+    if (boxes != keys[which])
+      {
+        keys[which] = boxes;
+        values[which] = nbm::KeywordFilters::expand (boxes);
+      }
+    return values[which];
+  }
+}
+
 QStringList Configuration::pass_keywords() const
 {
-  return nbm::KeywordFilters::expand ({m_->Pass1_, m_->Pass2_, m_->Pass3_, m_->Pass4_, m_->Pass5_, m_->Pass6_,
-          m_->Pass7_, m_->Pass8_, m_->Pass9_, m_->Pass10_, m_->Pass11_, m_->Pass12_});
+  return cachedExpand ({m_->Pass1_, m_->Pass2_, m_->Pass3_, m_->Pass4_, m_->Pass5_, m_->Pass6_,
+          m_->Pass7_, m_->Pass8_, m_->Pass9_, m_->Pass10_, m_->Pass11_, m_->Pass12_}, 0);
 }
 
 QStringList Configuration::blacklist_keywords() const
 {
-  return nbm::KeywordFilters::expand ({m_->Blacklist1_, m_->Blacklist2_, m_->Blacklist3_, m_->Blacklist4_, m_->Blacklist5_, m_->Blacklist6_,
-          m_->Blacklist7_, m_->Blacklist8_, m_->Blacklist9_, m_->Blacklist10_, m_->Blacklist11_, m_->Blacklist12_});
+  return cachedExpand ({m_->Blacklist1_, m_->Blacklist2_, m_->Blacklist3_, m_->Blacklist4_, m_->Blacklist5_, m_->Blacklist6_,
+          m_->Blacklist7_, m_->Blacklist8_, m_->Blacklist9_, m_->Blacklist10_, m_->Blacklist11_, m_->Blacklist12_}, 1);
 }
 
 QStringList Configuration::whitelist_keywords() const
 {
-  return nbm::KeywordFilters::expand ({m_->Whitelist1_, m_->Whitelist2_, m_->Whitelist3_, m_->Whitelist4_, m_->Whitelist5_, m_->Whitelist6_,
-          m_->Whitelist7_, m_->Whitelist8_, m_->Whitelist9_, m_->Whitelist10_, m_->Whitelist11_, m_->Whitelist12_});
+  return cachedExpand ({m_->Whitelist1_, m_->Whitelist2_, m_->Whitelist3_, m_->Whitelist4_, m_->Whitelist5_, m_->Whitelist6_,
+          m_->Whitelist7_, m_->Whitelist8_, m_->Whitelist9_, m_->Whitelist10_, m_->Whitelist11_, m_->Whitelist12_}, 2);
 }
 
 nbm::KeywordFilters Configuration::keyword_filters () const
@@ -3848,6 +3888,7 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     PerformanceTrace::Phase settings_read {"configuration.settings_read"};
     read_settings ();
   }
+  nbm::applyComboTips (this);   // IC8TEM-Claude (17/12, voce 412): fumetto per le voci delle tendine
   nbm::NotifyPage::loadRules (settings_);   // per modo / bip della scheda Notifiche
   {
     SettingsGroup g {settings_, "Configuration"};
@@ -3875,6 +3916,11 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
         settings_->setValue ("SeenSuggestedFrequencyKeys", suggestion_notice_state_.seen_keys ());
       }
   }
+
+  // IC8TEM-Claude (16/12, voce 449, IW1ACL: «forse appare una finestra trasparente ma vuota»): elenco classico con al
+  // massimo 12 voci e la barra di scorrimento anche con gli stili di Linux, popup largo quanto la tendina e opaco
+  nbm::audiolist::setupDeviceCombo (ui_->sound_input_combo_box);
+  nbm::audiolist::setupDeviceCombo (ui_->sound_output_combo_box);
 
   // set up dynamic loading of audio devices
   connect (ui_->sound_input_combo_box, &LazyFillComboBox::about_to_show_popup, [this] () {
@@ -4026,6 +4072,7 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
   ui_->macros_list_view->setTabKeyNavigation (false);
 
   macro_delete_action_ = new QAction {tr ("&Delete"), ui_->macros_list_view};
+  macro_delete_action_->setObjectName (QStringLiteral ("nbmActMacroDelete"));   // voce 412
   ui_->macros_list_view->insertAction (nullptr, macro_delete_action_);
   connect (macro_delete_action_, &QAction::triggered, this, &Configuration::impl::delete_macro);
 
@@ -4113,31 +4160,38 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
 
   // actions
   frequency_delete_action_ = new QAction {tr ("&Delete"), ui_->frequencies_table_view};
+  frequency_delete_action_->setObjectName (QStringLiteral ("nbmActFreqDelete"));   // voce 412
   ui_->frequencies_table_view->insertAction (nullptr, frequency_delete_action_);
   connect (frequency_delete_action_, &QAction::triggered, this, &Configuration::impl::delete_frequencies);
 
   frequency_insert_action_ = new QAction {tr ("&Insert ..."), ui_->frequencies_table_view};
+  frequency_insert_action_->setObjectName (QStringLiteral ("nbmActFreqInsert"));   // voce 412
   ui_->frequencies_table_view->insertAction (nullptr, frequency_insert_action_);
   connect (frequency_insert_action_, &QAction::triggered, this, &Configuration::impl::insert_frequency);
 
   suggested_frequencies_action_ = new QAction {tr ("Add suggested frequencies ..."), ui_->frequencies_table_view};
+  suggested_frequencies_action_->setObjectName (QStringLiteral ("nbmActFreqSuggested"));   // voce 412
   ui_->frequencies_table_view->insertAction (nullptr, suggested_frequencies_action_);
   connect (suggested_frequencies_action_, &QAction::triggered,
            this, &Configuration::impl::show_suggested_frequencies);
 
   load_frequencies_action_ = new QAction {tr ("&Load ..."), ui_->frequencies_table_view};
+  load_frequencies_action_->setObjectName (QStringLiteral ("nbmActFreqLoad"));   // voce 412
   ui_->frequencies_table_view->insertAction (nullptr, load_frequencies_action_);
   connect (load_frequencies_action_, &QAction::triggered, this, &Configuration::impl::load_frequencies);
 
   save_frequencies_action_ = new QAction {tr ("&Save as ..."), ui_->frequencies_table_view};
+  save_frequencies_action_->setObjectName (QStringLiteral ("nbmActFreqSave"));   // voce 412
   ui_->frequencies_table_view->insertAction (nullptr, save_frequencies_action_);
   connect (save_frequencies_action_, &QAction::triggered, this, &Configuration::impl::save_frequencies);
 
   merge_frequencies_action_ = new QAction {tr ("&Merge ..."), ui_->frequencies_table_view};
+  merge_frequencies_action_->setObjectName (QStringLiteral ("nbmActFreqMerge"));   // voce 412
   ui_->frequencies_table_view->insertAction (nullptr, merge_frequencies_action_);
   connect (merge_frequencies_action_, &QAction::triggered, this, &Configuration::impl::merge_frequencies);
 
   reset_frequencies_action_ = new QAction {tr ("&Reset"), ui_->frequencies_table_view};
+  reset_frequencies_action_->setObjectName (QStringLiteral ("nbmActFreqReset"));   // voce 412
   ui_->frequencies_table_view->insertAction (nullptr, reset_frequencies_action_);
   connect (reset_frequencies_action_, &QAction::triggered, this, &Configuration::impl::reset_frequencies);
 
@@ -4265,6 +4319,8 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
   }
 
   // stations actions
+  station_delete_action_.setObjectName (QStringLiteral ("nbmActStationDelete"));   // voce 412
+  station_insert_action_.setObjectName (QStringLiteral ("nbmActStationInsert"));
   ui_->stations_table_view->addAction (&station_delete_action_);
   connect (&station_delete_action_, &QAction::triggered, this, &Configuration::impl::delete_stations);
 
@@ -4616,56 +4672,56 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
   ui_->highlighting_actions_tool_button->setMenu (highlighting_actions_menu);
 
   auto color_presets_menu = new QMenu {ui_->color_presets_tool_button};
-  auto default_colors_action = color_presets_menu->addAction (tr ("Default 1 colors (original)"));
+  auto default_colors_action = nbm::named (color_presets_menu->addAction (tr ("Default 1 colors (original)")), "nbmActColors1");
   connect (default_colors_action, &QAction::triggered, this, [this] {
       apply_color_preset (DecodeHighlightingModel::default_color_preset ());
     });
-  auto default2_colors_action = color_presets_menu->addAction (tr ("Default 2 colors (alternative)"));
+  auto default2_colors_action = nbm::named (color_presets_menu->addAction (tr ("Default 2 colors (alternative)")), "nbmActColors2");
   connect (default2_colors_action, &QAction::triggered, this, [this] {
       apply_color_preset (DecodeHighlightingModel::default2_color_preset ());
     });
   color_presets_menu->addSeparator ();
-  connect (color_presets_menu->addAction (tr ("NBMODES colors (light themes)")), &QAction::triggered, this, [this] {
+  connect (nbm::named (color_presets_menu->addAction (tr ("NBMODES colors (light themes)")), "nbmActColorsLight"), &QAction::triggered, this, [this] {
       apply_color_preset (DecodeHighlightingModel::nbm_color_preset (false));
     });
-  connect (color_presets_menu->addAction (tr ("NBMODES colors (dark themes)")), &QAction::triggered, this, [this] {
+  connect (nbm::named (color_presets_menu->addAction (tr ("NBMODES colors (dark themes)")), "nbmActColorsDark"), &QAction::triggered, this, [this] {
       apply_color_preset (DecodeHighlightingModel::nbm_color_preset (true));
     });
   color_presets_menu->addSeparator ();
-  auto red_green_colors_action = color_presets_menu->addAction (tr ("Red/green color-vision friendly"));
+  auto red_green_colors_action = nbm::named (color_presets_menu->addAction (tr ("Red/green color-vision friendly")), "nbmActColorsRedGreen");
   connect (red_green_colors_action, &QAction::triggered, this, [this] {
       apply_color_preset (DecodeHighlightingModel::red_green_color_vision_preset ());
     });
-  auto blue_yellow_colors_action = color_presets_menu->addAction (tr ("Blue/yellow color-vision friendly"));
+  auto blue_yellow_colors_action = nbm::named (color_presets_menu->addAction (tr ("Blue/yellow color-vision friendly")), "nbmActColorsBlueYellow");
   connect (blue_yellow_colors_action, &QAction::triggered, this, [this] {
       apply_color_preset (DecodeHighlightingModel::blue_yellow_color_vision_preset ());
     });
-  auto high_contrast_colors_action = color_presets_menu->addAction (tr ("High contrast"));
+  auto high_contrast_colors_action = nbm::named (color_presets_menu->addAction (tr ("High contrast")), "nbmActColorsContrast");
   connect (high_contrast_colors_action, &QAction::triggered, this, [this] {
       apply_color_preset (DecodeHighlightingModel::high_contrast_color_preset ());
     });
   color_presets_menu->addSeparator ();
-  auto dark_shack_colors_action = color_presets_menu->addAction (tr ("Dark shack"));
+  auto dark_shack_colors_action = nbm::named (color_presets_menu->addAction (tr ("Dark shack")), "nbmActColorsShack");
   connect (dark_shack_colors_action, &QAction::triggered, this, [this] {
       apply_color_preset (DecodeHighlightingModel::dark_shack_color_preset ());
     });
-  auto solarized_colors_action = color_presets_menu->addAction (tr ("Solarized"));
+  auto solarized_colors_action = nbm::named (color_presets_menu->addAction (tr ("Solarized")), "nbmActColorsSolarized");
   connect (solarized_colors_action, &QAction::triggered, this, [this] {
       apply_color_preset (DecodeHighlightingModel::solarized_color_preset ());
     });
-  auto monochrome_colors_action = color_presets_menu->addAction (tr ("Monochrome"));
+  auto monochrome_colors_action = nbm::named (color_presets_menu->addAction (tr ("Monochrome")), "nbmActColorsMono");
   connect (monochrome_colors_action, &QAction::triggered, this, [this] {
       apply_color_preset (DecodeHighlightingModel::monochrome_color_preset ());
     });
   ui_->color_presets_tool_button->setMenu (color_presets_menu);
 
   auto reset_highlighting_menu = new QMenu {ui_->reset_highlighting_tool_button};
-  auto reset_default_action = reset_highlighting_menu->addAction (tr ("Default 1"));
+  auto reset_default_action = nbm::named (reset_highlighting_menu->addAction (tr ("Default 1")), "nbmActResetColors1");
   connect (reset_default_action, &QAction::triggered, this, [this] {
       reset_highlighting (tr ("Reset all decode highlighting and priorities to Default 1 values"),
                           DecodeHighlightingModel::default_items ());
     });
-  auto reset_default2_action = reset_highlighting_menu->addAction (tr ("Default 2"));
+  auto reset_default2_action = nbm::named (reset_highlighting_menu->addAction (tr ("Default 2")), "nbmActResetColors2");
   connect (reset_default2_action, &QAction::triggered, this, [this] {
       reset_highlighting (tr ("Reset all decode highlighting and priorities to Default 2 values"),
                           DecodeHighlightingModel::default_items2 ());
@@ -9205,6 +9261,24 @@ void Configuration::impl::on_cbSortAlphabetically_clicked (bool)
 void Configuration::impl::on_cbHideCARD_clicked (bool)
 {
   hideCARD_ = ui_->cbHideCARD->isChecked();
+  // IC8TEM-Claude (16/12, voce 449, IW1ACL: «quando abilito la visualizzazione di tutte le schede audio LINUX: forse
+  // appare una finestra trasparente ma vuota»): il registro verboso dice quanti dispositivi ci sono, per capire dai
+  // registri dei tester su Linux. Le tendine non si toccano qui (si riempiono, come prima, appena prima di aprirsi):
+  // ricaricarle al clic cambiava in silenzio la scheda scelta (voce «(Not found)» persa, scelta tenuta anche con Annulla).
+  nbm_log_audio_card_filter ();
+}
+
+// IC8TEM-Claude (16/12, voce 449, IW1ACL): conta solo i nomi (availableDevices non apre i dispositivi ALSA)
+void Configuration::impl::nbm_log_audio_card_filter () const
+{
+  auto names = [] (QAudio::Mode mode) {
+      QStringList list;
+      for (auto const& p : QAudioDeviceInfo::availableDevices (mode)) list << p.deviceName ();
+      return list;
+    };
+  auto const in = nbm::audiolist::countDevices (names (QAudio::AudioInput), hideCARD_, kNbmAlsaCardFilter);
+  auto const out = nbm::audiolist::countDevices (names (QAudio::AudioOutput), hideCARD_, kNbmAlsaCardFilter);
+  LOG_INFO (nbm::audiolist::cardFilterLogLine (hideCARD_, kNbmAlsaCardFilter, in, out).toStdString ());
 }
 
 void Configuration::impl::on_Blacklist1_editingFinished ()
@@ -9596,6 +9670,7 @@ bool Configuration::impl::open_rig (bool force)
                 }
             }
           auto rig = transceiver_factory_.create (create_data, transceiver_thread_);
+          rig_emulates_split_ = transceiver_factory_.emulates_split (create_data.rig_name, create_data.split_mode);
           cached_rig_state_ = Transceiver::TransceiverState {};
           cached_rig_state_.txvolume (txvolume);
           cached_rig_state_.receive_policy (receive_policy);
@@ -9983,7 +10058,10 @@ void Configuration::impl::handle_frequency_observation (RigFrequency::Evidence c
     {
       if (evidence.path == RigFrequency::Path::Rx) cached_rig_state_.frequency (evidence.value);
       // 12/12 (IZ8DSX): senza split il VFO B letto all'apertura non diventa la frequenza TX (vedi la politica)
-      else cached_rig_state_.tx_frequency (RigFrequencyChangePolicy::adopted_tx_frequency (evidence.value, split_mode ()));
+      // 16/12 (IZ1DNQ, HRD con «Fake It»): col Fake It il VFO B letto non diventa la TX (vedi la politica)
+      else cached_rig_state_.tx_frequency (RigFrequencyChangePolicy::adopted_tx_frequency (
+        evidence.value, cached_rig_state_.tx_frequency (), split_mode (),
+        rig_emulates_split_));
       cached_rig_state_.frequency_request (evidence.path, {});
     }
   Q_EMIT self_->frequency_observation (*translated);
@@ -10377,15 +10455,15 @@ void Configuration::impl::load_audio_devices(QAudio::Mode mode, QComboBox * comb
     std::vector<std::pair<QString, audio_info_type>> device_items;
 
     Q_FOREACH(auto const& p, devices) {
+      // IC8TEM-Claude (16/12, voce 449, IW1ACL): prima il filtro sul nome (non apre il dispositivo), poi il formato:
+      // con ALSA supportedCodecs() apre ogni dispositivo, inutile farlo per quelli che si nascondono comunque
+      if (nbm::audiolist::hiddenByCardFilter (p.deviceName (), hideCARD_, kNbmAlsaCardFilter)) {
+          continue; // skip ALSA devices on Linux -- we never use them
+      }
       // Check if the device supports the "audio/pcm" codec
       if (!p.supportedCodecs().contains("audio/pcm")) {
           continue; // Skip devices that do not support "audio/pcm"
       }
-#ifndef WIN32
-      if (hideCARD_ && p.deviceName().contains("CARD=")) {
-          continue; // skip ALSA devices on Linux -- we never use them
-      }
-#endif
       // Convert supported channel counts into something we can store in the item model
       QList<QVariant> channel_counts;
       auto scc = p.supportedChannelCounts();
@@ -10428,6 +10506,8 @@ void Configuration::impl::load_audio_devices(QAudio::Mode mode, QComboBox * comb
     }
     combo_box->setCurrentIndex (current_index);
   }
+  // IC8TEM-Claude (16/12, voce 449, IW1ACL): il popup accorcia i nomi lunghi, il fumetto della voce li mostra interi
+  nbm::audiolist::setFullNameTooltips (combo_box);
 }
 
 

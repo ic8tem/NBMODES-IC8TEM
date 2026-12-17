@@ -195,13 +195,13 @@ Full description in the **The main window** chapter.
 
 A third decoding engine, **off by default**, for those who want to try for the last weak lines. In FT8 (only with the multithreaded decoder) it tries again the signals that the other decoders did not decode; in FT4 it makes one more pass. Its lines come out with a grey **«?»**: check them before answering.
 
-1. In the normal view open the **Receive options** card in the right-hand column.
-2. Click the **Decoders** button: a drop-down opens with the check marks (✓ on, ☐ off) and the CPU load bars.
+1. In the listening block (see "The listening block") press **More…**.
+2. In the **Decoding** column:
 3. Tick **Sensitive engine (experimental)**.
 
 In the tests it found 3 more lines in 50 periods in FT8 (CPU about +4%), and about 5 more lines in a thousand in FT4 (CPU about +45%). If the PC cannot keep up, the engine pauses by itself and the bar says «· sensitive engine paused». With the engine off FT8 and FT4 give the same lines as before.
 
-> **Note:** the Sensitive engine is **not** in the Decode menu: it is only in the **Decoders** button of the Receive options card (normal view, or the separate window of the cards).
+> The same choice is in **☰ › Decode › Sensitive engine (experimental)**.
 
 ### Noise blanker against impulse noise
 
@@ -902,7 +902,7 @@ The collapsible cards:
 
 - **Status** (radio, TX, network, audio: explained further on);
 - **Queues and lists** (the Multi Answer queue, or Fox and Hound, or the Q65 Pile-up);
-- **Receive options**, with the filters and the **Decoder** button (the decoders in use and their CPU load);
+- **Receive options**, with the **listening block** (depth, signal cleaning, lines to show);
 - **FT8 Activity**, which appears only when the Wednesday FT8 Activity is on.
 
 One click on the title opens or closes a card. Drag the strip on the edge to widen or narrow the column; double-click the
@@ -975,8 +975,7 @@ Instead of the menu bar and the pills there is **a single row** (the «strip»).
 - the large **frequency** (wheel and click as in the normal view) and the **UTC time**;
 - the **TX period** box (one click switches between the first and second period, as in JTDX) and the RX periods
   drop-down;
-- the **Filters** button (click: turns the filters on or off; right-click: LoTW only, hide worked, band groups, new
-  only and the **Filters window…**) with the small audio level bar;
+- the audio level bar (the **Filters** are in the listening block, in the right-hand column);
 - **W&P** and **Locators and DXCC…**;
 - the **sub-profiles** drop-down;
 - at the far right the CAT status (in the MSHV view also the audio level in dB, which there replaces the small bar).
@@ -1522,24 +1521,26 @@ The **Extras** tab gathers some ideas taken from Decodium 4.0 Core Shannon, the 
 This chapter explains how NBMODES finds the signals in the audio: when it decodes, what it does so as not to lose weak stations, how it adapts to a slow PC and how it defends itself from noise. Almost everything works by itself with the default settings. The items are in two places:
 
 - the **Decode** menu in the menu bar (in the compact and MSHV views the same menus are in the **☰** button of the top strip);
-- the **Decoders** button in the **Receive options** card, in the right-hand column of the normal view. In the compact, MSHV and JTDX views the card is not shown: to get it choose **View › Main window arrangement › Status and receive options cards in a separate window**.
+- the **listening block**, the same in every view, with its **More…** panel.
 
-## The «Decoders» button
+## The listening block
 
-A click on **Decoders** opens a drop-down list with all the decoding engines, from the lightest (at the top) to the heaviest (at the bottom). On the left of each row there is **✓** (on) or **☐** (off); on the right the bars **▮▮▯▯** tell how much it weighs on the CPU. A click on a row switches it on or off.
+Eight controls, always in the same order and in every view:
 
-| Row of the drop-down | What it does | Default |
-|---|---|---|
-| **Depth (only one)**: Fast, Normal, Deep | how hard the decoder works; Deep makes more passes and uses AP. It is the same choice as **Decode › Fast / Normal / Deep** | the one chosen in the menu |
-| **False decode filter** | JTDX rules against false decodes; the discarded lines stay marked in ALL.TXT. It is **Decode › Reduce false decodes** | as in the menu |
-| **AP history** | FT8: a-priori decoding with the callsigns heard recently (JTDX «hint» decoding) | on |
-| **SD decoder (MSHV)** | FT8, in the QSO with the DX | always active |
-| **superldpc + OSD (Decodium)** | FT8/FT4/FT2, OSD order 0–3 | always active |
-| **Sensitive engine (experimental)** | retries the signals the others did not decode; see below | off |
-| **Double noise blanker** | decodes with and without noise blanker and merges; it is **Decode › Noise blanker NB2 (with and without)** | off |
-| **Drift recovery (MadModem)** | from 144 MHz up, signals that slide in frequency | off |
-| **Multiple FTOL Q65** | greyed out: it will come in the next versions | — |
-| **Dual listening SDR + radio** | see the chapter «SDR and wideband listening» | off |
+**Signal:** [Depth ▾] [NB2] [ZAP] [AGCc]  **Lines:** [Filters] [Bypass] [CQ/73] [More…]
+
+Where: in the normal and classic views in the **Receive options** card; in the compact view below the buttons of the right-hand column; in the MSHV view above **Enable Tx** (also in the normal view when the cards are in a separate window); in the JTDX view below Rx Frequency.
+
+- **Green** = on (Bypass on is orange).
+- **Dashed grey** = does nothing in this mode; the tooltip says where it works. It can still be clicked.
+- **Grey with ✓** = on, but with no effect in this mode.
+- **NB2** is a single button: in FT8, FT4 and Q65 it is "NB2 with and without", in MSK144 "NB2 that spares the pings".
+- **Bypass** lets every line through: switching it on switches off Filters and CQ/73, and the other way round.
+- **Right-click on Filters**: Filters window…, Only LoTW stations, Hide worked before, Worked = whole band group, Only new.
+- **More (n)**: opens the panel; **n** says how many of its choices differ from the default.
+
+The panel has three columns: **Decoding**, **Signal cleaning** and **Lines to show**. The same entries are in **☰ › Decode**, in the submenus **Signal cleaning**, **Lines to show** and **Meteor scatter**.
+
 
 > **Old PC (Windows 7, 4 GB, 2 cores)**: keep on only the rows with one or two bars. Switch on the rows with three or four bars (sensitive engine, double noise blanker, drift recovery, dual listening) only when you really need them: impulse noise, VHF with drift, signals at the limit. The superldpc row has three bars but it is always active and cannot be switched off.
 
@@ -1673,7 +1674,7 @@ It is a third decoding engine, in addition to the usual two. It retries only the
 
 ### Where it is
 
-**Decoders** button of the **Receive options** card › **Sensitive engine (experimental)**. Under the name there is the note «FT8 multithread/FT4 · retries what the others missed, lines with «?»». It is **not** in the Decode menu. It is **off by default**.
+Listening block › **More…** › **Sensitive engine (experimental)**, or **☰ › Decode › Sensitive engine (experimental)**. It is **off by default**.
 
 ### How it works
 
@@ -1706,7 +1707,7 @@ On VHF and higher some FT8 signals slide in frequency during the period (cold tr
 
 - **Decode › Drift recovery (from 144 MHz)** (off by default);
 - **Decode › Largest drift searched** ▸ from ±2 to ±6 Hz/s (default **±5 Hz/s**; the items are greyed out if recovery is off);
-- the same choices are in the **Decoders** drop-down (row **Drift recovery (MadModem)**, with the note «from 144 MHz up · max ±5 Hz/s · quadratic dechirp»).
+- the same choices are in the **More…** panel of the listening block (row **Drift recovery**).
 
 ### How it works
 
@@ -1779,7 +1780,7 @@ The **<...> calls** filter (Filters window, see below) hides lines with unresolv
 
 **What it is for.** Sparks, electric fences, power lines and car ignitions make short, strong pulses that cover the weak signals.
 
-**Where.** **Decode › Noise blanker NB2 (with and without)**, or the **Double noise blanker** row («decode with and without NB, then merge») of the **Decoders** button. Off by default.
+**Where.** The **NB2** button of the listening block, or **☰ › Decode › Signal cleaning › Noise blanker NB2 (with and without)**. Off by default.
 
 **How it works.** The normal decode stays as it is. Afterwards, if there are pulses in the audio, NBMODES zeroes them in a **copy** of the audio and decodes the copy again; only the new messages are added. If there are no pulses nothing happens and it costs nothing.
 
@@ -1869,7 +1870,7 @@ The **RR73/73** box next to the table decides whether lines with RR73 or 73 also
 
 **What it is for.** Those who work a lot on HF often want to see as «new» only the stations they have never worked on any HF band.
 
-**Where.** The box **Worked = whole band group (HF / VHF-up)**: in the **Receive options** card, in **Tools** and in the **Worked:** row of the Filters window. Off by default.
+**Where.** The choice **Worked = whole band group (HF / VHF-up)**: in the **More…** panel, in **☰ › Decode › Lines to show** and in the **Worked:** row of the Filters window. Off by default.
 
 **How it works.** A callsign worked on one band of the group counts as worked on all the bands of the group. The groups are **HF** (1.8–28 MHz) and **VHF-up** (from 50 MHz up). 8 m (40 MHz) stays band by band. From 50 MHz up a station that is a new DXCC or a new locator **on the band** still remains to be worked. It applies to «Hide/Ignore worked before» and to the colors of new callsigns.
 
@@ -1912,11 +1913,10 @@ With the band full, Band Activity scrolls too fast. Filters hide the lines you a
 
 ### Switching the filters on and off
 
-- Normal view: the **Filters on** box in the **Receive options** card, with next to it the **Filters…** button that opens the window.
-- Compact and MSHV views: the **Filters** button in the top strip (green = on). The JTDX view does not have this button: use the **Tools** menu (below). Click: switches on or off. **Right-click**: **Filters window…**, **Only LoTW stations**, **Hide worked before**, **Worked = whole band group (HF / VHF-up)**, **Only new DXCC or grids on the band**.
-- Menu: **Tools › Filters on** and **Tools › Filters: DXCC, grids, continents…**.
+- In every view: the **Filters** button of the listening block (green = on). Click: switches on or off. **Right-click**: **Filters window…**, **Only LoTW stations**, **Hide worked before**, **Worked = whole band group (HF / VHF-up)**, **Only new DXCC or grids on the band**.
+- Menu: **☰ › Decode › Lines to show**.
 
-In the **Receive options** card there are also, close at hand, **Only LoTW stations** and **Hide worked before** (stations already worked on this band).
+The **More…** panel also has **Only LoTW stations** and **Hide worked before** (stations already worked on this band).
 
 ### The «Filters: DXCC, grids, continents» window
 
@@ -1941,12 +1941,12 @@ At the bottom: **Reset** (all continents visible; DXCC, grid and keyword boxes e
 ### What always passes
 
 - Lines **for you** (also with the base callsign: «IZ7NLJ» if you use «IZ7NLJ/P») and those of the **DX in progress** always pass the filters of the window.
-- Message type filters never hide messages with your callsign; the **BP** (Bypass) box overrides all of them. In the JTDX view the **Bypass** button does the same.
+- Message type filters never hide messages with your callsign; the **Bypass** button of the listening block overrides all of them.
 - In the meteor scatter modes only countries apply (DXCC show only/hide); continents, grids, «only new» and «hide worked before» do not remove lines.
 
 ### Only LoTW stations
 
-**Only LoTW stations** (Receive options card) and the **not on LoTW** pill (Hide row of the Filters window) are the same choice, «Hide stations that do not use LoTW». It hides the callsigns that have not uploaded to LoTW within the days set in **Settings › Log and LoTW**. Stations calling you always stay visible.
+**Only LoTW stations** (More… panel) and the **not on LoTW** pill (Hide row of the Filters window) are the same choice, «Hide stations that do not use LoTW». It hides the callsigns that have not uploaded to LoTW within the days set in **Settings › Log and LoTW**. Stations calling you always stay visible.
 
 ### JTDX view: filter rows and the «Hide» box
 
@@ -1977,7 +1977,7 @@ JTAlert, GridTracker and the other programs connected via UDP receive the NBMODE
 
 ### Common mistakes
 
-- «I no longer see anyone»: often **Only new DXCC or grids on the band** is on; with many countries worked it hides almost everything. Switch it off from the right-click on the **Filters** button (compact and MSHV views) or with the **only new (band)** pill of the Filters window.
+- «I no longer see anyone»: often **Only new DXCC or grids on the band** is on; with many countries worked it hides almost everything. Switch it off from the right-click on the **Filters** button of the listening block or with the **only new (band)** pill of the Filters window.
 - «W&P calls stations I have already worked»: switch on **Ignore › worked before** in the Filters window (or switch off **Ans. B4** in the JTDX view).
 - «I hid the filter rows in the JTDX view and cannot find them»: untick **Hide** next to Wanted.
 - Looking for a hidden line: it is in ALL.TXT (**File › Decode history (ALL.TXT)…**).
@@ -3208,7 +3208,7 @@ receivers. A weak station heard by only one of the two is not lost. It works in 
 
 - When you tick «Receive from the SDR» with a radio connected, the **«Dual listening available»** window asks: «Do you
   want to decode both sources together?». Answer **Enable dual listening** or **One source only**.
-- You can also switch it on and off from the **«Decoders»** button of the **«Receive options»** card, item **Dual
+- You can also switch it on and off from the **«More…»** panel of the listening block, item **Dual
   listening SDR + radio**. If you have not chosen the SDR yet, the source window opens first.
 
 **What you see.**
@@ -3216,8 +3216,29 @@ receivers. A weak station heard by only one of the two is not lost. It works in 
 - The radio's lines stay as always.
 - The lines that **only the SDR** decoded end with an **«S»** in Band Activity.
 - A line that both have read (in the same period or in the next one, also in FT4) appears only once, as a radio line: it
-  is an «S+R». The S+R lines and the «S only» lines are counted in the **SDR** row of the **Status** card (for example
-  «S+R 12 · S only 3», since the program started) and in the detailed log.
+  is an «S+R».
+- The **SDR** row of the **Status** card counts the lines of the current 15-minute block (00, 15, 30, 45) on the radio's
+  band: for example «S+R 120 · S only 14 · R only 30 (40m, from 10:30 UTC)». «R only» are the lines that only the radio
+  has. Periods are counted when they are over. An «R only» counts only in periods that the SDR received almost whole, so
+  not while you transmit or while the SDR is stopped. Several MSK144 pings of the same message count once. The tooltip
+  shows the previous block, the totals since start and the mean dB difference between SDR and radio on the S+R lines.
+  The detailed log has one line per period («DIVERSITA' periodo …») and one line every 15 minutes («DIVERSITA' 15
+  minuti 10:30-10:45 UTC 40m: …»). They are for comparing two antennas: one on the radio and one on the SDR, swapped in
+  blocks of 15 minutes.
+- The **«Dual listening available»** window has two boxes, off by default. The first puts a mark at the end of the radio
+  lines: «[S+R]» if the SDR heard it too, «[S+R, S +3 dB]» if the SDR heard it 3 dB better, «[R]» if only the radio heard
+  it. Double click, answer and log do not change. The second saves the SDR audio of each period next to the radio WAV,
+  as «yymmdd_hhmmss_S.wav». It works only with File › Save › «Save all».
+- **Remote receiver.** If the second channel comes from a distant receiver, the «S only» lines start **nothing
+  automatic**: Wait features, W&P and answer to CQ. The same goes for answers that come from other programs via UDP: a
+  Reply on one of those lines (remembered for 15 minutes), or a Free Text or a DX call (Configure) towards a station
+  heard in the last 3 minutes only on those lines and not heard by the radio in the last 15. That station may not be
+  heard from home. The lines still go to the other programs (spots and maps). Your double click stays
+  free. The detailed log reports every answer stopped, and the status bar reports the UDP ones. Remote means:
+  **KiwiSDR** (I/Q and audio) and **SpyServer**, always. **rtl_tcp**, **TCI** and **SDRangel** are remote if the address
+  is neither this PC nor the home network. Home network means 127.x.x.x, 10.x.x.x, 172.16-31.x.x, 192.168.x.x,
+  169.254.x.x, local IPv6 addresses, or a name without a domain («raspberrypi») or ending in .local, .lan, .home,
+  .internal. A short Tailscale name also counts as home. With a home SDR nothing changes.
 - In a mode other than FT8, FT4 and MSK144 the SDR row says «dual listening paused: the second channel is decoded only in
   MSK144, FT8 and FT4».
 - If the radio is still decoding (on slow PCs the final pass arrives late), the SDR line waits until the end of decoding
@@ -3717,19 +3738,30 @@ to one source only.
 
 ### How it works
 
-- NBMODES checks GitHub about 90 seconds after start-up and then every **30 minutes**. If GitHub does not answer it shows
-  no windows and retries after **one hour**.
-- The new version is downloaded silently.
-- It is installed **only when the station is idle**: no TX, **Enable Tx** off, Tune off and no dialog window open, for at
-  least **2 minutes** in a row. Then NBMODES restarts with the same radio and the same parameters.
+- NBMODES checks GitHub about 90 seconds after start-up and then **once a day**. If GitHub does not answer it shows no
+  windows and retries after **one hour**.
+- It looks only at the **official versions** published on GitHub, never at test versions.
+- The new version is downloaded by itself and checked with its **SHA-256** fingerprint: if it does not match, the file
+  is discarded.
+- Then NBMODES asks **"Install now?"**. The question never appears while transmitting.
+  - **Install now**: the update starts as soon as the station is idle (no TX, **Enable Tx** and Tune off, no dialog
+    window open) for at least **2 minutes** in a row. Then NBMODES restarts with the same radio and the same parameters.
+  - **Later**: NBMODES asks again at the next start, without downloading it again.
 
 ### The options
 
-- **Update by itself and restart (only when not transmitting and Enable Tx is off)**: on by default.
-- **Versions:** **Test versions (drafts, need the token)** or **Public versions only**. Test versions (drafts) can be
-  seen only with a personal **GitHub token:**, which stays in the keychain; without a token you still receive the public
-  versions.
-- **Check now** checks right away. At the bottom you can read the installed version and the state.
+- **Update by itself and restart**: on by default; when off, NBMODES no longer checks by itself.
+- **Check now** checks right away; if you had answered "Later", it asks again. At the bottom you can read the installed
+  version and the state.
+- **GitHub token** and **Versions**, if you still see them: they are not needed and no longer count. No user has to
+  create or type a token: NBMODES reads the public releases without authentication. A token typed in the past is
+  removed from the keychain at the first start of this version (`AGGIORNAMENTO` line in the verbose log); if you had
+  created one on github.com, revoke it there (Settings › Developer settings).
+
+> **From 1.9.0 or 1.10.0.** These versions do not see the new update package (`.nbmpkg2`): to move to the next version
+> download and install the installer from the releases page **once by hand** (64-bit or 32-bit, like the one you had).
+> After that, updates are automatic again. The new name protects 32-bit users, who would otherwise have taken the
+> 64-bit package and NBMODES would no longer start.
 
 > **On the air.** If you make a long QSO with Enable Tx on, the update waits: it never interrupts a transmission.
 
@@ -3984,7 +4016,7 @@ On old PCs (Windows 7, 4 GB of RAM, 2 cores) the typical symptoms are: decodes t
 **What you can do:**
 
 1. Leave **Decode › PC power › FT8 candidate thinning (slow PCs) › Automatic (only when the PC is at its limit)**. On a very slow PC you can fix it at 40 % (in the tests: 13 % less time for 0.2 % fewer lines).
-2. Do not turn on the **Sensitive engine (experimental)** («Decoders» button of the «Receive options» card): it is off by default and in FT4 it costs about 45 % more CPU. If you turn it on and the PC cannot cope, it pauses by itself: in the log the line «Motore sensibile sospeso» («sensitive engine paused») appears (in the JTDX view the status bar also says so with « · sensitive engine paused»).
+2. Do not turn on the **Sensitive engine (experimental)** («More…» panel of the listening block): it is off by default and in FT4 it costs about 45 % more CPU. If you turn it on and the PC cannot cope, it pauses by itself: in the log the line «Motore sensibile sospeso» («sensitive engine paused») appears (in the JTDX view the status bar also says so with « · sensitive engine paused»).
 3. Leave **View › Text with FreeType (less CPU, after restart)** on (Windows only, on by default): it draws the characters with much less CPU.
 4. Close the windows you do not use (cluster, chat, maps, wide listening) and the other heavy programs, such as a browser with many tabs.
 5. With a TCI radio try **Settings › Radio › «Audio at 12 kHz»**: the SDR sends a quarter of the data.
@@ -4283,7 +4315,7 @@ them, he did not touch the code. The waveforms that go on air are always the WSJ
 
 **In NBMODES:** **already in beta8** (`lib/ft8var`). It is the FT8 decoder that NBMODES uses by default (**Decode ›
 Parameters › Use multithreaded FT8 decoder**, on by default). It also contains the "SD" decoder (JTDX ft8s/ft8sd, the
-same one that MSHV ported to C++): in the **"Decoders"** button of the **"Receive options"** tab it is called **"SD
+same one that MSHV ported to C++): in the **"More…"** panel of the listening block it is called **"SD
 decoder (MSHV)"** and it runs by itself in the QSO with the DX, always on. The **"False decode filter"** item of the
 same button also uses the JTDX rules.
 
@@ -4307,7 +4339,7 @@ bit by bit against ft8_lib (see below).
 **What IC8TEM wrote:** `nbm_sldpc.cpp`: it chooses AVX2 or SSE2 by itself according to the CPU, inserts superldpc into
 the multithreaded decoder and checks the consistency of AP decodes.
 
-**Where you see it:** **"Decoders"** button of the **"Receive options"** tab, line **"superldpc + OSD (Decodium)"**,
+**Where you see it:** **"More…"** panel of the listening block, line **"superldpc + OSD (Decodium)"**,
 always on. There is nothing to adjust.
 
 > **Old PCs.** On CPUs without AVX2 (for example a Core 2, or a Core i3/i5/i7 up to the third generation, such as Ivy
@@ -4367,7 +4399,7 @@ Two studies, both on the bench, without secretly changing anything on air:
    so NBMODES stays compatible (IC8TEM's decision, 8/12).
 2. **LDPC and superldpc parameters** (item 391, 12/12). Different numbers were tried for FT8, FT4 and MSK144 on
    synthetic and real WAV files. Result: by default **nothing changes**. From this came the **Sensitive engine
-   (experimental)**, off by default, in the **"Decoders"** button of the **"Receive options"** tab. It retries only what
+   (experimental)**, off by default, in the **"More…"** panel of the listening block. It retries only what
    the other decoders did not find: in FT8 with superldpc on a sensitive preset, in FT4 with one more OSD pass. Its lines
    come out with "?". In FT8 it runs only with the multithreaded decoder. On slow PCs it switches itself off when the
    adaptation to the PC has to lighten the decoder, and comes back when the PC can cope. The engine code is IC8TEM's;
@@ -4788,6 +4820,6 @@ Everything else is the work of **IC8TEM**, written with the help of Claude (Anth
 
 **Special thanks** to Pierluigi, IK0NHT; Giuseppe, IK7FPV; IW2DNI; Fabio, IZ7NLJ.
 
-**Thanks to the testers**: Davide, IU2SLB; DK5EW; IW1DQS; IU1TKT; Ivan, IZ0JNY; IU6PPX; IT9FTP; IZ8DSX; Simona, IU5HIU (tests on Linux); IQ6TC; IC8FAX; IU8RYQ; IU1DOF; IK0CHU; IK3BNO; IK5AEQ; IZ0BTV; IK3JLT; IZ7AUH; IT9RWB.
+**Thanks to the testers**: Davide, IU2SLB; DK5EW; IW1DQS; IU1TKT; Ivan, IZ0JNY; IU6PPX; IT9FTP; IZ8DSX; Simona, IU5HIU (tests on Linux); IQ6TC; IC8FAX; IU8RYQ; IU1DOF; IK0CHU; IK3BNO; IK5AEQ; IZ0BTV; IK3JLT; IZ7AUH; IT9RWB; Maurizio, IU1MJS; IV3DXW; Paolo, IW1ACL; Fabrizio, IZ1DNQ.
 
 And to all the radio amateurs who try the test versions and send their logs.

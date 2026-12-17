@@ -62,6 +62,7 @@ namespace nbm
     QStringList loaded_;      // com'erano sul disco all'ultima lettura (nbm::logbook::rebase)
     qint64 loadedSize_ {-1};
     QDateTime loadedTime_;
+    bool retryQueued_ {false};   // voce 447 A1: rilettura da riprovare dopo una finestra di dialogo
     QTableWidget * table_;
     QLineEdit * find_;
     QCheckBox * fictOn_;

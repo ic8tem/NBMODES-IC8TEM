@@ -258,6 +258,7 @@ void MainWindow::nbmWaitPounceSetup ()
               a->setCheckable (true);
               a->setChecked (combo->currentIndex () == i);
               a->setEnabled (combo->isEnabled ());
+              a->setToolTip (combo->itemData (i, Qt::ToolTipRole).toString ());   // voce 412
               grp->addAction (a);
               QObject::connect (a, &QAction::triggered, combo, [combo, i] {if (combo->currentIndex () != i) combo->setCurrentIndex (i);});
             }
