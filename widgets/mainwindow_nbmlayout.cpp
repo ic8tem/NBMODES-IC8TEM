@@ -254,6 +254,7 @@
 #include "widgets/NbmFt8Activity.hpp"       // IC8TEM-Claude (10/12, voce 112)
 #include "widgets/NbmFalseDecode.hpp"       // IC8TEM-Claude (11/12, voce 11)
 #include "widgets/NbmVolumeWatch.hpp"       // IC8TEM-Claude (16/12, voce 446): volumi, rotella solo dopo un clic, registro
+#include "widgets/NbmStatoSpie.hpp"         // IC8TEM-Claude (16/12, voce 452): spia AUDIO e conteggio dei periodi vuoti
 
 extern bool filtered;   // IC8TEM-Claude (11/12, voce 210): stato per riga del display (mainwindow.cpp)
 extern bool ignored;
@@ -3314,6 +3315,9 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     mk.rxGain->setPageStep (3);
     mk.rxGain->setMinimumWidth (90);   // opzione 3 (3/12): larghezza minima usabile, lo slider non scende sotto
     mk.rxGain->setValue (m_settings->value ("NBM/RxGainDb", 0).toInt ());
+    // IC8TEM-Claude (16/12, voce 452, IK3BNO a -41 dB con l'ingresso saturo): il cursore non aveva fumetto
+    mk.rxGain->setToolTip (tr ("Receive volume: raises or lowers the audio after the sound card. If the sound card input is "
+                               "saturated, lower the radio or Windows recording level: Vol RX cannot undo it"));
     mk.rxGainValue = new NbmSliderValue {mk.rxGain, 1., 0, tr (" dB"), qso};
     mk.rxGainValue->setToolTip (tr ("Receive volume in dB: type a value or use the slider"));
     labelOver (rxGrp, rxLabel, mk.rxGainValue);
@@ -12540,19 +12544,24 @@ void MainWindow::nbmLevel (float db, float peakDb)
       auto& mk = *m_nbmMock;
       mk.audioAvg = mk.audioAvg < 0 ? db : 0.9f * mk.audioAvg + 0.1f * db;
       float const a = mk.audioAvg;
-      int const st = (a < 10.f) ? 0 : (a < 20.f) ? 1 : (peakDb >= 85.f || a > 65.f) ? 4 : (a > 45.f) ? 3 : 2;
+      // IC8TEM-Claude (16/12, voce 452, IK3BNO): isteresi di 2 dB sulle fasce (a 45 dB cambiava ogni pochi secondi) e
+      // fascia «ingresso saturo» quando la scheda taglia prima del Vol RX (nbm::spie, provata da test_nbm_stato_spie)
+      int const st = nbm::spie::audioBand (a, peakDb, mk.audioState,
+                                           nbm::spie::clippedRecently (m_nbmRxClipLastMs, QDateTime::currentMSecsSinceEpoch (),
+                                                                       m_TRperiod > 0 ? m_TRperiod : 15.));
       // IC8TEM-Claude (12/12, voce 390, revisione): dopo lo stop del Monitor («—») o il riavvio della scheda audio
       // («riavvio della scheda…») il testo non ha più il numero: prima la spia restava così finché non cambiava la
       // fascia. Ora si riscrive tutta anche quando manca il numero (nel registro solo i cambi di fascia, come prima)
       bool const stateChange = st != mk.audioState;
       if (stateChange || !mk.statusAudio->text ().contains (QLatin1String (" dB</b>")))
         {
-          static char const * const col[] = {"#d93025", "#d98a00", "#139650", "#d98a00", "#d93025"};
+          static char const * const col[] = {"#d93025", "#d98a00", "#139650", "#d98a00", "#d93025", "#d93025"};
           QString const advice[] = {tr ("too low: raise the receiver or sound card level"),
                                     tr ("low: a little more level would help"),
                                     tr ("OK"),
                                     tr ("high: lower it a little"),
-                                    tr ("too high: overload, lower the level")};
+                                    tr ("too high: overload, lower the level"),
+                                    tr ("sound card input saturated: lower the radio or Windows recording level, not Vol RX")};
           mk.statusAudio->setText (QString {"<b style='color:%1'>● %2 dB</b> · %3"}.arg (col[st]).arg (int (a + 0.5)).arg (advice[st].toHtmlEscaped ()));
           if (stateChange && mk.audioState >= 0)
             LOG_INFO ("AUDIO livello " << int (a + 0.5) << " dB (picco " << int (peakDb + 0.5) << "): " << advice[st].toStdString ());
@@ -17907,6 +17916,17 @@ void MainWindow::nbmDecodeStatsDone ()
     nbm::decoderBench::record (m_config.temp_dir ().absolutePath (), m_config.writeable_data_dir ().absolutePath (),
                                m_mode, nominalRxBand (), double (m_operatingFrequency.rx ()) / 1.e6, m_hsymStop);
   if (!m_nbmStatLabel || m_diskData) return;
+  // IC8TEM-Claude (16/12, voce 452, IK3BNO): in un periodo senza righe (anche quando si trasmette) restava il conteggio del
+  // periodo prima, nel registro, nel riquadro, nella media del DT e nel confronto con JTDX/MSHV. Solo FT8/FT4: le righe
+  // hanno l'ora del periodo (hhmmss); il periodo e' quello della decodifica appena finita (m_nbmStatDecodedPeriod)
+  if ((m_mode == "FT8" || m_mode == "FT4")
+      && nbm::spie::countIsStale (m_nbmStatKey, nbm::spie::periodKey (m_nbmStatDecodedPeriod)))
+    {
+      m_nbmStatKey = nbm::spie::periodKey (m_nbmStatDecodedPeriod);
+      m_nbmStatN = 0;
+      m_nbmStatShown = 0;
+      m_nbmStatDtSum = 0.;
+    }
   {
     // registro dettagliato (30/11): decodifiche per sistema, CPU e RAM del programma e del decoder
     static double lastGui = -1, lastDec = -1;
