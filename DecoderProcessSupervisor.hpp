@@ -110,6 +110,7 @@ private:
   QTimer m_shutdownTimer;
   QTimer m_terminateTimer;
   QTimer m_killTimer;
+  int m_killExtraWaits {0};   // IC8TEM-Claude (17/12, voce 487): attese di 500 ms dopo il kill (al massimo 10)
   QTimer m_startTimer;
   QElapsedTimer m_startClock;
   int m_startLimitMs {kStartLimitMs};

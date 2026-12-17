@@ -79,6 +79,8 @@
 #include "MultiSettings.hpp"
 #include "widgets/NbmImportPending.hpp"
 #include "widgets/NbmSupportBundle.hpp"   // IC8TEM-Claude (10/12, voce 153): --support-bundle
+#include "widgets/NbmGuiWatch.hpp"        // IC8TEM-Claude (17/12, voce 487): cane da guardia della finestra
+#include "widgets/NbmG7.hpp"              // IC8TEM-Claude (17/12, voce 487): attesa della scrittura di CALL3 alla chiusura
 #include "widgets/NbmInstance.hpp"   // IC8TEM-Claude (10/12, voce 118): gruppo della barra delle applicazioni
 #include "widgets/NbmInstanceLock.hpp"   // IC8TEM-Claude (17/12, voce 479): copia appesa, blocco orfano, seconda istanza
 #include <QElapsedTimer>
@@ -1451,7 +1453,8 @@ int main(int argc, char *argv[])
       // IC8TEM-Claude (17/12, voce 479, IK0LYL): se alla chiusura il thread della radio resta fermo nel driver,
       // Configuration esce di forza; prima toglie questo blocco (il processo puo' restare vivo finche' il driver tiene
       // la porta, e Gestione attivita' non lo chiude). La guardia stacca l'aggancio prima che il blocco sparisca
-      nbm::instance::beforeForcedExit () = [&instance_lock] {instance_lock.unlock ();};
+      // IC8TEM-Claude (17/12, voce 487, revisione): prima la scrittura di CALL3.TXT della chiusura (al massimo 10 s)
+      nbm::instance::beforeForcedExit () = [&instance_lock] {nbm::G7Locator::waitCloseWrite (10000); instance_lock.unlock ();};
       struct NbmForcedExitGuard {~NbmForcedExitGuard () {nbm::instance::beforeForcedExit () = nullptr;}} nbm_forced_exit_guard;
       Q_UNUSED (nbm_forced_exit_guard);
 
@@ -2028,7 +2031,20 @@ int main(int argc, char *argv[])
             }
           splash.raise ();
           QObject::connect (&a, SIGNAL (lastWindowClosed()), &a, SLOT (quit()));
+          // IC8TEM-Claude (17/12, voce 487, IC8TEM: «se comunque dovesse bloccarsi, puoi proporre un popup in cui
+          // annunci la chiusura per blocco e se riesci a preparare lo zip per l'assistenza»): cane da guardia della
+          // finestra (widgets/NbmGuiWatch). Un battito al secondo dal ciclo degli eventi; non nelle prove automatiche
+          if (!automated_test)
+            {
+              nbm::guiwatch::start (QStandardPaths::writableLocation (QStandardPaths::AppLocalDataLocation),
+                                    multi_settings.settings ()->fileName (), a.applicationName (), QDir::homePath (),
+                                    QStandardPaths::isTestModeEnabled (), nbm::support::screensText ());
+              auto * nbm_gui_beat = new QTimer {&w};
+              QObject::connect (nbm_gui_beat, &QTimer::timeout, &w, [&w] {nbm::guiwatch::beat (w.decoderBusy ());});
+              nbm_gui_beat->start (1000);
+            }
           result = a.exec();
+          nbm::guiwatch::disarm ();
           PerformanceTrace::milestone ("event_loop.exit");
           if (startup_smoke_test && !startup_smoke_ready)
             {
@@ -2073,6 +2089,10 @@ int main(int argc, char *argv[])
 
         }
       while (!multi_settings.exit () && !result && !automated_test);
+      nbm::guiwatch::stop ();   // IC8TEM-Claude (17/12, voce 487)
+      // IC8TEM-Claude (17/12, voce 487, revisione): la scrittura di CALL3.TXT partita alla chiusura finisce prima che il
+      // blocco dell'istanza si tolga (una copia avviata subito dopo non la incrocia); la finestra e' gia' sparita
+      nbm::G7Locator::waitCloseWrite (60000);
 
       // clean up lazily initialized resources
       jtty_release_fft_resources ();

@@ -8,6 +8,7 @@
 #include <QFileInfo>
 #include <QDateTime>
 #include <QElapsedTimer>   // IC8TEM-Claude (4/12, T1 misura)
+#include <QThread>         // voce 487: attesa della scrittura di chiusura
 #include <cmath>
 #include <string>          // IC8TEM-Claude (4/12, T1 misura)
 #include <QJsonArray>
@@ -20,6 +21,7 @@
 #include <QSaveFile>
 #include <QSet>
 #include <QTimer>
+#include <QMutex>        // voce 487: un salvataggio di CALL3-imparati.txt alla volta
 #include <QUrl>
 #include <QtConcurrent/QtConcurrentRun>
 #include <algorithm>
@@ -657,6 +659,7 @@ namespace nbm
     , tick_ {new QTimer {this}}
     , flushTimer_ {new QTimer {this}}
   {
+    waitCloseWrite (30000);   // voce 487: cambio di configurazione, la finestra di prima puo' star scrivendo CALL3.TXT
     connect (&loader_, &QFutureWatcher<std::shared_ptr<Call3Index>>::finished, this, [this] {
         index_ = loader_.result ();
         // voce 447 A6 (revisione): indice nuovo, la risposta dall'indice di prima finisce qui (e nessun confronto con
@@ -678,6 +681,7 @@ namespace nbm
 
   G7Locator::~G7Locator ()
   {
+    writeLearnedFile ();   // IC8TEM-Claude (17/12, voce 487): righe di CALL3-imparati.txt ancora in attesa
     if (neuron_.dirty) neuron_.save (neuronFile ());
   }
 
@@ -925,26 +929,58 @@ namespace nbm
 
   // C15: i locatori cambiati confermati in aria restano anche quando CALL3.TXT viene riscritto dalle fonti
   // (prima la riscrittura rimetteva il locatore vecchio delle fonti): CALL3-imparati.txt accanto a CALL3.TXT
+  // IC8TEM-Claude (17/12, voce 487 parte 3, IC8TEM: «poi a ruota studia le ottimizzazioni di cpu-gpu-ram»): prima ogni
+  // locatore (soprattutto dagli spot DM4X del cluster, ~1440 in 16 ore nel registro di IC8TEM del 16-17/12, a raffiche
+  // all'avvio) leggeva, divideva in righe e riscriveva tutto CALL3-imparati.txt (10.300 righe, 257 KB) nel thread della
+  // finestra: misurato su copia 18-58 ms a chiamata sull'i7, punte di 2,35 s (QSaveFile e antivirus), ~370 MB scritti
+  // su disco per sessione. Ora le righe si raccolgono e si scrivono insieme in sottofondo 20 s dopo la prima, e alla
+  // chiusura. Stesso file, stesse righe (una per nominativo, l'ultima vince).
   void G7Locator::rememberLearned (QString const& call, QString const& grid)
   {
-    QFileInfo const fi {path_};
-    QString const file = fi.absolutePath () + "/CALL3-imparati.txt";
-    QStringList lines;
-    {
-      QFile f {file};
-      if (f.open (QIODevice::ReadOnly | QIODevice::Text))
-        for (auto const& l : QString::fromLatin1 (f.readAll ()).split ('\n'))
-          if (!l.trimmed ().isEmpty () && !l.startsWith (call + ',')) lines << l.trimmed ();
-    }
-    if (lines.isEmpty () || !lines.first ().startsWith ("//"))
-      lines.prepend ("// Locatori cambiati imparati in aria da NBMODES-IC8TEM (nominativo,locatore,data UTC): valgono sopra le fonti");
-    lines << call + ',' + grid + ',' + QDateTime::currentDateTimeUtc ().toString ("yyyy-MM-dd");
-    QSaveFile sf {file};
-    if (sf.open (QIODevice::WriteOnly | QIODevice::Text))
+    learnedFile_.insert (call, call + ',' + grid + ',' + QDateTime::currentDateTimeUtc ().toString ("yyyy-MM-dd"));
+    if (!learnedTimer_)
       {
-        sf.write ((lines.join ('\n') + '\n').toLatin1 ());
-        sf.commit ();
+        learnedTimer_ = new QTimer {this};
+        learnedTimer_->setSingleShot (true);
+        connect (learnedTimer_, &QTimer::timeout, this, &G7Locator::writeLearnedFile);
       }
+    if (!learnedTimer_->isActive ()) learnedTimer_->start (20000);
+  }
+
+  void G7Locator::writeLearnedFile ()
+  {
+    if (learnedTimer_) learnedTimer_->stop ();
+    if (learnedFile_.isEmpty ()) return;
+    QString const file = QFileInfo {path_}.absolutePath () + "/CALL3-imparati.txt";
+    auto const batch = learnedFile_;
+    learnedFile_.clear ();
+    QtConcurrent::run ([file, batch] {
+        // un salvataggio alla volta: due scritture insieme perderebbero le righe della prima
+        static QMutex mutex;
+        QMutexLocker lock {&mutex};
+        QStringList lines;
+        {
+          QFile f {file};
+          if (f.open (QIODevice::ReadOnly | QIODevice::Text))
+            for (auto const& l : QString::fromLatin1 (f.readAll ()).split ('\n'))
+              {
+                auto const t = l.trimmed ();
+                if (t.isEmpty ()) continue;
+                auto const comma = t.indexOf (',');
+                if (comma > 0 && batch.contains (t.left (comma))) continue;   // sostituita da quella nuova
+                lines << t;
+              }
+        }
+        if (lines.isEmpty () || !lines.first ().startsWith ("//"))
+          lines.prepend ("// Locatori cambiati imparati in aria da NBMODES-IC8TEM (nominativo,locatore,data UTC): valgono sopra le fonti");
+        for (auto it = batch.cbegin (); it != batch.cend (); ++it) lines << it.value ();
+        QSaveFile sf {file};
+        if (sf.open (QIODevice::WriteOnly | QIODevice::Text))
+          {
+            sf.write ((lines.join ('\n') + '\n').toLatin1 ());
+            sf.commit ();
+          }
+      });
   }
 
   bool G7Locator::clusterCorrection (QString const& call0, QString const& grid0)
@@ -1109,6 +1145,44 @@ namespace nbm
     if (neuron_.dirty) neuron_.save (neuronFile ());   // IC8TEM-Claude (5/12, C15): alla chiusura
     if (learned_.isEmpty ()) return;
     if (applyLearned (path_, learned_) >= 0) learned_.clear ();
+  }
+
+  // IC8TEM-Claude (17/12, voce 487, IC8TEM: «cerca prima eventuali fonti di blocco del programma e prova a correggerle»,
+  // registro di IC8TEM del 17/12, ore UTC): ogni chiusura restava ferma 3,4-5,1 s nel thread della finestra fra
+  // «RETI: apprendimento salvato» e decoder.shutdown (06:44:35.98 -> 06:44:41.09; uguale alle 06:52 e il 16/12 alle
+  // 22:47). Era flushNow: riscrive CALL3.TXT (20 MB, 1,27 milioni di righe; «via veloce in 2516-3149 ms» sull'i7) e su un
+  // PC vecchio con disco lento puo' durare molto di piu', con la finestra bianca e chi chiude da Gestione attivita'.
+  // Qui la scrittura va nel thread di sottofondo: la finestra si chiude subito e il processo aspetta la fine della
+  // scrittura in ~QCoreApplication (che attende il pool globale dei thread). Il file si scrive con QSaveFile: se il
+  // processo venisse ucciso a meta', CALL3.TXT resta quello di prima. Il lambda non tocca this (apply_learned e' libera).
+  void G7Locator::flushAtClose ()
+  {
+    if (neuron_.dirty) neuron_.save (neuronFile ());   // piccolo: resta qui
+    writeLearnedFile ();   // parte 3: CALL3-imparati.txt, anche lui in sottofondo
+    if (learned_.isEmpty ()) return;
+    auto const path = path_;
+    auto const batch = learned_;
+    learned_.clear ();
+    closeWrite () = QtConcurrent::run ([path, batch] {apply_learned (path, batch, nullptr);});
+  }
+
+  // IC8TEM-Claude (17/12, voce 487, revisione avversaria): la scrittura di chiusura non deve incrociarsi con un'altra
+  // istanza appena avviata (il blocco dell'istanza si toglieva prima), con la finestra nuova del cambio di
+  // configurazione (stesso processo) ne' essere tagliata dall'uscita forzata della voce 479 (TerminateProcess)
+  QFuture<void>& G7Locator::closeWrite ()
+  {
+    static QFuture<void> f;
+    return f;
+  }
+
+  void G7Locator::waitCloseWrite (int ms)
+  {
+    auto& f = closeWrite ();
+    if (f.isFinished ()) return;
+    QElapsedTimer t;
+    t.start ();
+    while (!f.isFinished () && t.elapsed () < ms) QThread::msleep (20);
+    if (!f.isFinished ()) LOG_WARN ("CALL3.TXT: scrittura di chiusura non finita dopo " << ms / 1000 << " s, si va avanti");
   }
 
   // IC8TEM-Claude T1 (4/12): il corpo e' passato in apply_learned (sopra): via veloce riga per riga quando il file

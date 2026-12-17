@@ -1859,3 +1859,9 @@ add_test (NAME test_nbm_splash_checkbox COMMAND test_nbm_splash_checkbox)
 set_tests_properties (test_nbm_splash_checkbox PROPERTIES
   ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
   TIMEOUT 60)
+# IC8TEM-Claude (17/12, voce 487): cane da guardia della finestra (soglie, blocco, sospensione, messaggio aperto)
+add_executable (test_nbm_gui_watch test_nbm_gui_watch.cpp)
+target_include_directories (test_nbm_gui_watch PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_gui_watch Qt5::Core Qt5::Test)
+add_test (NAME test_nbm_gui_watch COMMAND test_nbm_gui_watch)
+set_tests_properties (test_nbm_gui_watch PROPERTIES TIMEOUT 30)

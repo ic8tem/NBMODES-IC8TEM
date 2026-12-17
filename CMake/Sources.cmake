@@ -327,6 +327,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmRxHop.cpp
   widgets/NbmCollaudo.cpp
   widgets/NbmSupportBundle.cpp
+  widgets/NbmGuiWatch.cpp
   widgets/NbmAirCheckupWindow.cpp
   widgets/mainwindow_band.cpp
   widgets/mainwindow_crossband.cpp

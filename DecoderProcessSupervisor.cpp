@@ -45,6 +45,7 @@ DecoderProcessSupervisor::DecoderProcessSupervisor (Transport& transport,
           || QProcess::NotRunning == m_process.state ()) return;
       m_phase = Phase::Killing;
       m_process.kill ();
+      m_killExtraWaits = 0;   // voce 487
       m_killTimer.start (2000);
     });
   m_killTimer.setSingleShot (true);
@@ -56,8 +57,17 @@ DecoderProcessSupervisor::DecoderProcessSupervisor (Transport& transport,
       // questo timer: «Non e' stato possibile arrestare il sottoprocesso» e chiusura del programma mentre il
       // decoder nuovo partiva gia'. Prima di arrendersi si aspetta ancora fino a 5 s la fine vera; se arriva,
       // processFinished avvia il sostituto come sempre.
-      if (m_process.waitForFinished (5000) || QProcess::NotRunning == m_process.state ()) return;
+      // IC8TEM-Claude (17/12, voce 487, IC8TEM: «cerca prima eventuali fonti di blocco del programma»): l'attesa era
+      // waitForFinished (5000), che ferma la finestra fino a 5 s (orologio, cascata, clic). Ora si riguarda ogni
+      // 500 ms fino agli stessi 5 s, con la finestra viva: la fine del processo arriva da sola a processFinished
+      if (m_process.waitForFinished (0) || QProcess::NotRunning == m_process.state ()) return;
       if (Phase::Killing != m_phase) return;
+      if (m_killExtraWaits < 10)
+        {
+          ++m_killExtraWaits;
+          m_killTimer.start (500);
+          return;
+        }
       Q_EMIT failed (failure (DecoderBackend::Failure::Kind::StopFailed));
     });
   m_startTimer.setSingleShot (true);

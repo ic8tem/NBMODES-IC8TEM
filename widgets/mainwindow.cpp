@@ -16,6 +16,7 @@
 #include "NbmMsPriori.hpp"   // IC8TEM-Claude (8/12, voce 23)
 #include "NbmFsk441Seq.hpp"   // IC8TEM-Claude (11/12, voce 178): CW ID e QSY FSK441
 #include "NbmG7.hpp"
+#include "NbmGuiWatch.hpp"   // IC8TEM-Claude (17/12, voce 487): cane da guardia della finestra
 #include "NbmMaLogic.hpp"
 #include "NbmLogGuard.hpp"   // IC8TEM-Claude (9/12, voce 5 + V11): log all'RR73 e niente doppio log
 #include "NbmGpu.hpp"
@@ -553,6 +554,9 @@ QString ALLCALL7 = "";
 QString m_hisCall0 = "";
 QString earlyDecodes = "";  //ft8md
 
+// IC8TEM-Claude (17/12, voce 487): avvisi modali aperti (uno alla volta, vedi write_all); azzerati in ~MainWindow
+static bool nbm_all_box_open = false;
+static bool nbm_tx_box_open = false;
 QSharedMemory mem_qmap;                     //Memory segment to be shared (optionally) with QMAP
 QMapDecodeBlock qmapcom {};
 QMapSharedMemory * ipc_qmap {nullptr};
@@ -1583,7 +1587,16 @@ MainWindow::MainWindow(QDir const& temp_directory,
       auto const& result = m_saveWAVWatcher.future ().result ();
       if (!result.isEmpty ())   // error
         {
-          MessageBox::critical_message (this, tr("Error Writing WAV File"), result);
+          // IC8TEM-Claude (17/12, voce 487): con «Salva tutto» e il disco pieno o staccato l'errore torna a ogni
+          // periodo; l'avviso modale si apriva dentro il gestore e il successivo gli si apriva sopra. Uno alla volta
+          static bool nbm_wav_box_open = false;
+          LOG_WARN ("WAV: " << result.toStdString ());
+          if (!nbm_wav_box_open)
+            {
+              nbm_wav_box_open = true;
+              MessageBox::critical_message (this, tr("Error Writing WAV File"), result);
+              nbm_wav_box_open = false;
+            }
         }
     });
 
@@ -2847,6 +2860,7 @@ void MainWindow::on_the_minute ()
 //--------------------------------------------------- MainWindow destructor
 MainWindow::~MainWindow()
 {
+  nbm_all_box_open = nbm_tx_box_open = false;   // IC8TEM-Claude (17/12, voce 487): la finestra nuova puo' riavvisare
   nbmTxLockShutdown ();   // IC8TEM-Claude (10/12, voce 212): anche se closeEvent non e' passato
   m_footswitch.disconnect (this);
   m_footswitch.stop ();
@@ -6583,6 +6597,8 @@ void MainWindow::closeEvent(QCloseEvent * e)
   if (jttyDrainInProgress()) { closeAfterJttyDrain(); e->ignore(); return; }
   if (m_closing) { e->accept(); return; }
   m_closing = true;
+  // IC8TEM-Claude (17/12, voce 487): la chiusura confermata non e' un blocco (aspetta la radio fino a 10 s, voce 479)
+  nbm::guiwatch::disarm ();
   m_decoderBackend->prepareForClose ();
   drainJttyReceive();
   auto const active_run = PerformanceTrace::current_run ();
@@ -6611,10 +6627,23 @@ void MainWindow::closeEvent(QCloseEvent * e)
     PerformanceTrace::Phase settings_write {"mainwindow.settings_write"};
     writeSettings ();
   }
-  nbmStationReferenceAtClose ();   // IC8TEM-Claude (10/12, voce 211): prima chiusura regolare, impronta di riferimento
-  nbmNetsSave ();   // IC8TEM-Claude (11/12, voce 11): quello che le reti hanno imparato
+  // IC8TEM-Claude (17/12, voce 487): le fasi della chiusura nel registro (PERF shutdown), per vedere chi la ferma
+  {
+    PerformanceTrace::Phase station_reference {"mainwindow.station_reference"};
+    nbmStationReferenceAtClose ();   // IC8TEM-Claude (10/12, voce 211): prima chiusura regolare, impronta di riferimento
+  }
+  {
+    PerformanceTrace::Phase nets_save {"mainwindow.nets_save"};
+    nbmNetsSave ();   // IC8TEM-Claude (11/12, voce 11): quello che le reti hanno imparato
+  }
   // NBMODES-IC8TEM: i locatori trovati su G7VRD entrano in CALL3.TXT anche alla chiusura
-  if (m_nbmG7 && !m_nbmG7->writing () && !(m_nbmCall3 && m_nbmCall3->busy ())) m_nbmG7->flushNow ();
+  // IC8TEM-Claude (17/12, voce 487): in sottofondo (flushAtClose): la riscrittura di CALL3.TXT teneva ferma la
+  // chiusura 3,4-5,1 s nel registro di IC8TEM del 17/12 (06:44:35.98 -> 06:44:41.09)
+  if (m_nbmG7 && !m_nbmG7->writing () && !(m_nbmCall3 && m_nbmCall3->busy ()))
+    {
+      PerformanceTrace::Phase g7_flush {"g7.flush_at_close"};
+      m_nbmG7->flushAtClose ();
+    }
   nbm::knownGridLookup () = {};   // la finestra si chiude: niente piu' ricerche dei locatori
   if(m_astroWidget) m_astroWidget.reset ();
   if(m_QSYMessageCreatorWidget) {
@@ -11120,7 +11149,14 @@ void MainWindow::guiUpdate()
         FrequencyRequestOrigin::Automatic);
     }
   } else {
-    if (qmap_decoder_region_available && ipc_qmap && mem_qmap.lock ()) {
+    // IC8TEM-Claude (17/12, voce 487, IC8TEM: «cerca prima eventuali fonti di blocco del programma»): qui si prendeva il
+    // semaforo di sistema «mem_qmap» 10 volte al secondo anche senza QMAP. La chiave e' la stessa per QMAP e per tutte le
+    // istanze di NBMODES (seconda istanza per un'altra radio) e QSharedMemory::lock non ha limite di tempo: se un altro
+    // processo muore mentre lo tiene (chiusura forzata, voce 479) il semaforo di Windows non torna libero e la finestra
+    // resta ferma qui per sempre. Ora si guarda prima, senza lock, se QMAP ha chiesto qualcosa (un int, letto ogni
+    // 100 ms: una lettura vecchia si corregge al giro dopo) e si prende il lock solo allora.
+    if (qmap_decoder_region_available && ipc_qmap
+        && *static_cast<volatile int *> (&ipc_qmap->decodes.kHzRequested) != 0 && mem_qmap.lock ()) {
       ipc_qmap->decodes.kHzRequested=0;
       mem_qmap.unlock ();
     }
@@ -11130,7 +11166,10 @@ void MainWindow::guiUpdate()
     QByteArray qmap_decodeRow;
     QMapClickAction qmap_clickAction=QMapClickAction::None;
     bool qmap_hasClickRequest=false;
-    if (qmap_click_mailbox_available && ipc_qmap && mem_qmap.lock ()) {
+    // IC8TEM-Claude (17/12, voce 487): lock solo se QMAP ha lasciato un clic (vedi sopra)
+    if (qmap_click_mailbox_available && ipc_qmap
+        && *static_cast<volatile QMapClickAction *> (&ipc_qmap->click.action) != QMapClickAction::None
+        && mem_qmap.lock ()) {
       if (ipc_qmap->click.action != QMapClickAction::None) {
         qmap_decodeRow = QByteArray {ipc_qmap->click.selectedDecode,
                                     static_cast<int> (QMapDecodeRowSize)};
@@ -17905,9 +17944,16 @@ void MainWindow::write_transmit_entry (QString const& file_name)
     {
       auto const& message = tr ("Cannot open \"%1\" for append: %2")
         .arg (f.fileName ()).arg (f.errorString ());
-      QTimer::singleShot (0, this, [=] {                   // don't block guiUpdate
-          MessageBox::warning_message (this, tr ("Log File Error"), message);
-        });
+      // IC8TEM-Claude (17/12, voce 487): un solo avviso aperto alla volta (vedi write_all)
+      LOG_WARN ("Registro: " << message.toStdString ());
+      if (!nbm_tx_box_open)
+        {
+          nbm_tx_box_open = true;
+          QTimer::singleShot (0, this, [=] {                   // don't block guiUpdate
+              MessageBox::warning_message (this, tr ("Log File Error"), message);
+              nbm_tx_box_open = false;
+            });
+        }
     }
 }
 
@@ -19332,8 +19378,18 @@ void MainWindow::write_all(QString txRx, QString message,
   } else {
     auto const& message2 = tr ("Cannot open \"%1\" for append: %2")
         .arg (f.fileName ()).arg (f.errorString ());
-    QTimer::singleShot (0, this, [=] {                   // don't block guiUpdate
-      MessageBox::warning_message(this, tr ("Log File Error"), message2); });
+    // IC8TEM-Claude (17/12, voce 487, IC8TEM: «cerca prima eventuali fonti di blocco del programma»): write_all si
+    // chiama per ogni riga decodificata; con ALL.TXT bloccato (antivirus, editor) partiva un avviso modale per riga,
+    // uno sopra l'altro (ogni exec annidato fa partire il singleShot seguente): decine di finestre per periodo e un
+    // programma che sembra fermo. Ora un solo avviso aperto alla volta; gli altri casi vanno nel registro.
+    LOG_WARN ("ALL.TXT: " << message2.toStdString ());
+    if (!nbm_all_box_open)
+      {
+        nbm_all_box_open = true;
+        QTimer::singleShot (0, this, [=] {                   // don't block guiUpdate
+          MessageBox::warning_message(this, tr ("Log File Error"), message2);
+          nbm_all_box_open = false; });
+      }
   }
  }
 }

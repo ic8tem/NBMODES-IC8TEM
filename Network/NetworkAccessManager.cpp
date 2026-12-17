@@ -27,8 +27,21 @@ void NetworkAccessManager::filter_SSL_errors (QNetworkReply * reply, QList<QSslE
           message += '\n' + reply->request ().url ().toDisplayString () + ": " + error.errorString ();
         }
     }
+  // IC8TEM-Claude (17/12, voce 487, IC8TEM: "cerca prima eventuali fonti di blocco del programma"): molte richieste
+  // HTTPS partono da sole (G7VRD, PSKReporter, filtro AP, log); su Windows 7 con certificati radice vecchi ognuna
+  // apriva la sua domanda modale sopra la precedente. Una sola alla volta: le altre richieste, finche' l'utente non ha
+  // risposto, falliscono come con "Abort" (nessuna eccezione nuova accettata senza chiedere)
+  static bool box_open = false;
+  if (new_errors.size () && box_open)
+    {
+      // revisione: nel registro quale richiesta e' andata persa (i servizi che non riprovano da soli si rifanno a mano)
+      qWarning ("SSL: richiesta %s non fatta, c'e' gia' una domanda aperta sui certificati",
+                qPrintable (reply->request ().url ().toDisplayString ()));
+      return;
+    }
   if (new_errors.size ())
     {
+      struct Open {Open () {box_open = true;} ~Open () {box_open = false;}} open;
       QString certs;
       for (auto const& cert : reply->sslConfiguration ().peerCertificateChain ())
         {

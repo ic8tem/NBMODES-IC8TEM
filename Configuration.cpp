@@ -268,6 +268,7 @@
 #include "Transceiver/TransceiverFactory.hpp"
 #include "Transceiver/NbmRigPower.hpp"   // voce 413
 #include "Transceiver/NbmCatWatch.hpp"   // IC8TEM-Claude (17/12, voce 479)
+#include "widgets/NbmGuiWatch.hpp"       // IC8TEM-Claude (17/12, voce 487): PTT chiesto e arresto della radio
 #include "Transceiver/CatAutoDetect.hpp"
 #include "Transceiver/NbmRigCatalog.hpp"   // IC8TEM-Claude (11/12, voce 41)
 #include "widgets/NbmInstanceLock.hpp"   // IC8TEM-Claude (17/12, voce 479): uscita forzata
@@ -4795,6 +4796,15 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     auto * cat_watch_timer = new QTimer {this};
     connect (cat_watch_timer, &QTimer::timeout, this, [this] {cat_watch_tick ();});
     cat_watch_timer->start (5000);
+    // IC8TEM-Claude (17/12, voce 487, IC8TEM: «se comunque dovesse bloccarsi, puoi proporre un popup in cui annunci la
+    // chiusura»): se la finestra e' ferma e l'utente sceglie di chiudere, il cane da guardia (altro thread) ferma la
+    // radio prima di uscire. Il segnale emesso da quel thread arriva in coda al thread della radio (connessione
+    // automatica fra thread diversi); Transceiver::stop toglie il PTT e lo split come la chiusura normale. Il marcatore
+    // accodato dopo dice che stop e' stato eseguito (gli eventi dello stesso thread si eseguono in ordine).
+    nbm::guiwatch::setRigStop ([this] (std::function<void ()> done) {
+        Q_EMIT stop_transceiver ();
+        QMetaObject::invokeMethod (cat_ping_marker_, [done] {done ();}, Qt::QueuedConnection);
+      });
   }
 
   ui_->eqsluser_edit->setText (eqsl_username_);
@@ -4805,6 +4815,7 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
 
 Configuration::impl::~impl ()
 {
+  nbm::guiwatch::setRigStop ({});   // IC8TEM-Claude (17/12, voce 487): il cane da guardia non tocca piu' questa radio
   {
     PerformanceTrace::Phase transceiver_thread {"transceiver_thread.shutdown"};
     transceiver_thread_->quit ();
@@ -10178,6 +10189,7 @@ void Configuration::impl::transceiver_ptt (bool on)
   if (on && !self_->radio_mode_ready ()) return;
   cached_rig_state_.online (true); // we want the rig online
   cached_rig_state_.ptt (on);
+  nbm::guiwatch::setTxRequested (cached_rig_state_.ptt () || cached_rig_state_.tune ());   // voce 487
   // qDebug () << "Configuration::impl::transceiver_ptt: n:" << transceiver_command_number_ + 1 << "on:" << on;
   LOG_TRACE ("emitting set_transceiver: requested state:" << cached_rig_state_);
   send_transceiver (on ? configured_mode () : Transceiver::UNK);
@@ -10205,6 +10217,7 @@ void Configuration::impl::transceiver_tune (bool on)
   cached_rig_state_.online (true); // we want the rig online
   //cached_rig_state_.ptt (on);
   cached_rig_state_.tune (on);
+  nbm::guiwatch::setTxRequested (cached_rig_state_.ptt () || cached_rig_state_.tune ());   // voce 487
   // qDebug () << "Configuration::impl::transceiver_ptt: n:" << transceiver_command_number_ + 1 << "on:" << on;
   LOG_TRACE ("emitting set_transceiver: requested state:" << cached_rig_state_);
   send_transceiver ();
@@ -10430,6 +10443,7 @@ void Configuration::impl::cat_watch_tick ()
                   LOG_WARN ("CAT: il thread della radio risponde di nuovo (era fermo da " << cat_watch_.lastDelayMs () / 1000 << " s)");
                   Q_EMIT self_->cat_thread_stuck_changed (false, cat_watch_.lastDelayMs ());
                 }
+              nbm::guiwatch::setCatStuck (false);   // voce 487
             }, Qt::QueuedConnection);
         }, Qt::QueuedConnection);
       break;
@@ -10438,6 +10452,7 @@ void Configuration::impl::cat_watch_tick ()
                  << " s (chiamata ferma in Hamlib o nel driver della porta " << rig_params_.serial_port.toStdString ()
                  << "): i comandi, cambi di banda compresi, restano in coda finche' non si sblocca");
       Q_EMIT self_->cat_thread_stuck_changed (true, cat_watch_.waitingMs (now));
+      nbm::guiwatch::setCatStuck (true);   // voce 487
       break;
     case nbm::cat::ThreadWatch::Tick::Nothing:
       break;
@@ -10468,6 +10483,7 @@ void Configuration::impl::handle_transceiver_failure (QString const& reason)
 
 void Configuration::impl::close_rig (bool failed)
 {
+  nbm::guiwatch::setTxRequested (false);   // IC8TEM-Claude (17/12, voce 487, revisione): radio chiusa, niente PTT chiesto
   set_test_ptt_state (TestPttState::Idle);
   frequency_adapter_.new_connection ();
   deferred_frequency_retry_scheduled_ = false;
