@@ -1820,6 +1820,14 @@ target_link_libraries (test_nbm_pe_machine Qt5::Test)
 add_test (NAME test_nbm_pe_machine COMMAND test_nbm_pe_machine)
 set_tests_properties (test_nbm_pe_machine PROPERTIES TIMEOUT 30)
 
+# IC8TEM-Claude (17/12, voce 461 secondo giro): impostazioni del display MS e della banda larga nello stesso .ini del
+# programma (widgets/NbmAppSettings.hpp); QSettings {} senza organizzazione su Windows non salvava niente
+add_executable (test_nbm_app_settings test_nbm_app_settings.cpp)
+target_include_directories (test_nbm_app_settings PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_app_settings Qt5::Test)
+add_test (NAME test_nbm_app_settings COMMAND test_nbm_app_settings)
+set_tests_properties (test_nbm_app_settings PROPERTIES TIMEOUT 30)
+
 # IC8TEM-Claude (17/12, voce 478): cosa sta nella barra blu in alto (profilo, tendine Modo e Banda), secondo la larghezza
 add_executable (test_nbm_header_fit test_nbm_header_fit.cpp)
 target_include_directories (test_nbm_header_fit PRIVATE ${CMAKE_SOURCE_DIR})
