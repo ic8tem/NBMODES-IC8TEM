@@ -338,6 +338,7 @@ namespace
 extern qint32 g_iptt;
 extern bool keep_msk144_frequency;   // IC8TEM-Claude (11/12, voce 178): QSY FSK441 come la QSY MSK144 col Ctrl+doppio clic
 extern bool msk144qsy;
+extern bool HoldTxFreqStatus;   // voce 445: prova delle copie (mainwindow.cpp)
 
 namespace
 {
@@ -813,6 +814,8 @@ struct MainWindow::NbmMockup
   QPointer<QPushButton> g19Auto;           // «Auto» = Auto Seq come pulsante
   QPointer<QWidget> g19Vit;                // voci 405 e 424: Vol RX, Vol TX e Blocca Freq TX sotto i pulsanti
   QPointer<QPushButton> g19Hold;           // interruttore Blocca Freq TX (specchio di cbHoldTxFreq)
+  QPointer<QToolButton> hiddenNote;        // voce 445: «Attivi e non visibili qui» nella barra di stato
+  QString hiddenNoteClosed;                // ... chiusa col clic per questi valori (torna se cambiano)
   QPointer<QLabel> g19TxLabel;             // «Vol TX» o «Pwr TX» (WSPR)
   // voce 405, punto 5 (bozzetto voce-405-riquadro-comandi.html approvato il 16/12): riquadro «Comandi» con la Multi
   // Answer spenta o fuori da FT8/FT4. Caselle vere prese in prestito (g19Borrowed), pulsanti copie legate agli originali
@@ -1092,6 +1095,63 @@ namespace
     int minH_;
     bool pending_ {false};
     int vpW_ {-1};   // larghezza della vista seguita (trackViewportWidth), -1 = non seguita
+  };
+
+  // IC8TEM-Claude (17/12, voce 445 1.3, bozzetti approvati da IC8TEM: «Tutto»): la copia di un comando e' grigia quando
+  // lo e' il vero (Auto Seq in Fox/Hound, Blocca Freq TX durante la TX in split). Prima le copie restavano cliccabili e
+  // cambiavano uno stato che WSJT-X in quel momento vieta. Nessun timer: Qt manda QEvent::EnabledChange al vero (anche
+  // quando cambia un contenitore sopra di lui)
+  class NbmFollowEnabled final : public QObject
+  {
+  public:
+    NbmFollowEnabled (QWidget * copy, QWidget * src) : QObject {copy}, copy_ {copy}, src_ {src}
+    {
+      src->installEventFilter (this);
+      sync ();
+    }
+  protected:
+    bool eventFilter (QObject * o, QEvent * e) override
+    {
+      if (o == src_ && e->type () == QEvent::EnabledChange) sync ();
+      return false;
+    }
+  private:
+    void sync ()
+    {
+      if (copy_ && src_ && copy_->isEnabled () != src_->isEnabled ()) copy_->setEnabled (src_->isEnabled ());
+    }
+    QPointer<QWidget> copy_;
+    QPointer<QWidget> src_;
+  };
+
+  // IC8TEM-Claude (17/12, voce 445 1.5): CL della vista JTDX passa solo per i valori delle voci del menu «riduzione dei
+  // candidati» (5 = Auto, 25, 40, 60, 100): ogni passo chiama la voce del menu, non una seconda copia del suo gestore
+  class NbmStepsSpinBox final : public QSpinBox
+  {
+  public:
+    NbmStepsSpinBox (QList<int> steps, QWidget * parent) : QSpinBox {parent}, steps_ {std::move (steps)}
+    {
+      lineEdit ()->setReadOnly (true);   // niente valori scritti a mano: solo i passi
+    }
+    void stepBy (int n) override
+    {
+      int v = value ();
+      for (; n > 0; --n)
+        {
+          auto const it = std::upper_bound (steps_.cbegin (), steps_.cend (), v);
+          if (it == steps_.cend ()) break;
+          v = *it;
+        }
+      for (; n < 0; ++n)
+        {
+          auto const it = std::lower_bound (steps_.cbegin (), steps_.cend (), v);
+          if (it == steps_.cbegin ()) break;
+          v = *(it - 1);
+        }
+      setValue (v);
+    }
+  private:
+    QList<int> steps_;
   };
 
   // IC8TEM-Claude (5/12, colonna destra): maniglia fra la parte principale e la colonna delle schede.
@@ -3887,12 +3947,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       });
     connect (m_nbmMaList, &QListWidget::itemClicked, this, [this, queueRow] (QListWidgetItem * it) {
         if (!(QGuiApplication::keyboardModifiers () & Qt::ControlModifier)) return;
-        int const row = queueRow (it);
-        if (row < 0) return;
-        LOG_INFO ("MULTI ANSWER tolto dalla coda " << m_nbmMaQueue[row].call.toStdString ());
-        m_nbmMaIgnored.insert (Radio::base_callsign (m_nbmMaQueue[row].call));   // 4/12: se richiama non rientra
-        m_nbmMaQueue.removeAt (row);
-        nbmMaRefresh ();
+        // voce 445 (1.2): la stessa funzione del «togli» del tasto destro (se la TX era per lui si torna al CQ)
+        nbmMaRemoveQueued (queueRow (it), QStringLiteral ("Ctrl+clic"));
       });
     l->addWidget (m_nbmMaList);
     // D3: chiamanti del Pile-up Q65 (elenco tsil.3q di WSJT-X, come la finestra di MSHV-IC8TEM):
@@ -6247,11 +6303,74 @@ void MainWindow::nbmApplyTooltips ()
     }
 }
 
+// IC8TEM-Claude (17/12, voce 445, bozzetti approvati da IC8TEM: «Tutto», punto 2): le viste compatta e JTDX nascondono
+// la scheda dei comandi; F Tol, T/R, sottomodo e Fast9 restano li' dentro e contano lo stesso (nbm::shown, voce 420),
+// ma non si vedono. Una scritta li elenca col loro valore quando il modo li usa e non sono sullo schermo: nella JTDX
+// nella barra di stato, nella compatta in fondo alla colonna destra (li' la barra di stato e' sempre nascosta,
+// revisione); un clic la chiude finche' i valori non cambiano. Fuori elenco: Solo CQ (e' nel blocco di ascolto, voce 410)
+// e Tx 1° (la fascia in alto mostra i secondi della TX). F Tol, T/R e sottomodo non hanno un valore di serie unico
+// (dipende dal modo): si mostrano sempre quando il modo li usa. Costo: qualche confronto ogni 2 s (nbmRefreshMockup)
+void MainWindow::nbmRefreshHiddenNote ()
+{
+  if (!m_nbmMock) return;
+  auto& mk = *m_nbmMock;
+  QStringList items;
+  if (mk.g19 || mk.jtdxView)
+    {
+      auto hidden = [] (QWidget * w) {return w && nbm::shown (w) && !w->isVisible ();};
+      // in Q65 con le code la scheda mostra gia' «FTOL ±N Hz» (revisione): niente doppione
+      if (hidden (ui->sbFtol) && !(mk.q65Ftol && mk.q65Ftol->isVisible ())) items << tr ("F Tol %1").arg (ui->sbFtol->value ());
+      if (hidden (ui->sbTR)) items << tr ("T/R %1 s").arg (ui->sbTR->value ());
+      if (hidden (ui->sbSubmode)) items << tr ("Submode %1").arg (ui->sbSubmode->text ());
+      if (hidden (ui->cbFast9) && ui->cbFast9->isChecked ()) items << QStringLiteral ("Fast9");
+    }
+  auto const sig = items.join (QStringLiteral (" · "));
+  QWidget * const home = mk.jtdxView ? static_cast<QWidget *> (statusBar ()) : mk.g19 ? mk.g19Side.data () : nullptr;
+  if (!sig.isEmpty () && home && !mk.hiddenNote)
+    {
+      mk.hiddenNote = new QToolButton {home};
+      mk.hiddenNote->setObjectName ("nbmHiddenNote");
+      mk.hiddenNote->setAutoRaise (true);
+      mk.hiddenNote->setMaximumWidth (360);   // revisione: non allarga la finestra sugli schermi piccoli (testo accorciato)
+      connect (mk.hiddenNote.data (), &QToolButton::clicked, this, [this] {
+          if (!m_nbmMock || !m_nbmMock->hiddenNote) return;
+          m_nbmMock->hiddenNoteClosed = m_nbmMock->hiddenNote->property ("nbmSig").toString ();
+          m_nbmMock->hiddenNote->hide ();
+          LOG_INFO ("Vista: chiusa la scritta dei comandi attivi e non visibili (" << m_nbmMock->hiddenNoteClosed << ")");
+        });
+    }
+  if (!mk.hiddenNote) return;
+  auto& note = *mk.hiddenNote;
+  // al suo posto: barra di stato (JTDX) o in fondo alla colonna della compatta
+  if (home && note.parentWidget () != home)
+    {
+      if (note.parentWidget () == statusBar ()) statusBar ()->removeWidget (&note);
+      else if (note.parentWidget () && note.parentWidget ()->layout ()) note.parentWidget ()->layout ()->removeWidget (&note);
+      if (home == statusBar ()) statusBar ()->addPermanentWidget (&note);
+      else if (auto * bl = qobject_cast<QBoxLayout *> (home->layout ())) bl->addWidget (&note);
+      else note.setParent (home);
+    }
+  if (sig != mk.hiddenNoteClosed) mk.hiddenNoteClosed.clear ();   // valori cambiati: la scritta torna
+  bool const want = home && !sig.isEmpty () && mk.hiddenNoteClosed.isEmpty ();
+  if (note.property ("nbmSig").toString () != sig)
+    {
+      note.setProperty ("nbmSig", sig);
+      auto const full = QStringLiteral ("⚠ ") + tr ("Active, not shown here: %1").arg (sig);
+      note.setText (note.fontMetrics ().elidedText (full, Qt::ElideRight, 340));
+      note.setToolTip (full + QStringLiteral ("\n") + tr ("These commands of the normal view are hidden in this view but "
+                                                         "still work with these values. Change them in the normal or MSHV "
+                                                         "view. Click to hide this note."));
+      if (!sig.isEmpty ()) LOG_INFO ("Vista: comandi attivi e non visibili qui: " << sig);
+    }
+  if (note.isHidden () == want) note.setVisible (want);
+}
+
 void MainWindow::nbmRefreshMockup ()
 {
   if (!m_nbmMock) return;
   auto& mk = *m_nbmMock;
   nbmRefreshWspr ();
+  nbmRefreshHiddenNote ();   // voce 445
   // cambio di modo: barra MS o strumento di WSJT-X, avviso AGC entrando nei modi MS
   if (mk.lastMode != m_mode)
     {
@@ -7446,7 +7565,11 @@ void MainWindow::nbmBuildCompact ()
   mk.compactPeriod->setProperty ("nbmTxToggle", true);
   mk.compactPeriod->setCursor (Qt::PointingHandCursor);
   mk.compactPeriod->installEventFilter (this);
-  l->addWidget (nbmMakeRxPeriodCombo (bar));   // IC8TEM-Claude (9/12, voce 97): RX in un solo periodo, accanto a «TX 1st/odd»
+  {
+    auto * rp = nbmMakeRxPeriodCombo (bar);   // IC8TEM-Claude (9/12, voce 97): RX in un solo periodo, accanto a «TX 1st/odd»
+    rp->setProperty ("nbmRxPeriodInBar", true);   // voce 445: si nasconde se quello sotto Tx1-Tx6 e' gia' sullo schermo
+    l->addWidget (rp);
+  }
   // IC8TEM-Claude (16/12, voce 410): il «Filtri» della fascia e' passato nel blocco di ascolto (NbmListenBlock)
   {
     // IC8TEM-Claude (8/12, voce 60, IC8TEM: «il livello lo sposti affianco a filtri e riformuli compattando»):
@@ -8007,10 +8130,12 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
       put (ui->dxCallEntry, 3, 0);
       put (ui->dxGridEntry, 3, 1);
       put (ui->RxFreqSpinBox, 3, 2);
-      // riga 4: Cerca, Aggiungi, [Tx/Rx split, Ricercati: fase 2], AutoSeq
+      // riga 4: Cerca, Aggiungi, [Tx/Rx split, Ricercati: fase 2]
+      // IC8TEM-Claude (17/12, voce 445, bozzetti approvati: «resta AutoTX, come in JTDX»): Auto Seq e AutoTX erano lo
+      // stesso comando due volte nella vista. Resta AutoTX (riga 3), che lo segue nei due versi anche quando e' grigio;
+      // la casella vera resta nella scheda nascosta dalla vista e conta lo stesso (nbm::shown, voce 420)
       put (ui->lookupButton, 4, 0);
       put (ui->addButton, 4, 1);
-      put (ui->cbAutoSeq, 4, 4);
 
       // IC8TEM-Claude (8/12, IC8TEM: «procedi con fase 2 e 3»): i comandi del bozzetto che NBMODES aveva solo nei menu o
       // nelle Impostazioni. Sono widget nuovi della vista (uscendo si cancellano) e ognuno resta allineato a quello che
@@ -8056,14 +8181,18 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
         auto * h = new QHBoxLayout {w};
         h->setContentsMargins (0, 0, 0, 0);
         h->setSpacing (3);
-        auto * up = pushB (QStringLiteral ("▲"), tr ("Tx frequency = Rx frequency"), w);
-        auto * dn = pushB (QStringLiteral ("▼"), tr ("Rx frequency = Tx frequency"), w);
+        // IC8TEM-Claude (17/12, voce 445, bozzetti approvati: «diventano i pulsanti veri Tx=Rx e Rx=Tx»): il clic passa
+        // dal pulsante vero di WSJT-X (stesso fumetto, grigio quando lo e' lui), non piu' una chiamata a parte
+        auto * up = pushB (QStringLiteral ("▲"), ui->pbR2T->toolTip (), w);
+        auto * dn = pushB (QStringLiteral ("▼"), ui->pbT2R->toolTip (), w);
         up->setObjectName ("nbmJtdxR2T");
         dn->setObjectName ("nbmJtdxT2R");
         h->addWidget (up);
         h->addWidget (dn);
-        connect (up, &QPushButton::clicked, this, [this] {on_pbR2T_clicked ();});
-        connect (dn, &QPushButton::clicked, this, [this] {on_pbT2R_clicked ();});
+        connect (up, &QPushButton::clicked, ui->pbR2T, &QPushButton::click);
+        connect (dn, &QPushButton::clicked, ui->pbT2R, &QPushButton::click);
+        new NbmFollowEnabled {up, ui->pbR2T};
+        new NbmFollowEnabled {dn, ui->pbT2R};
         g->addWidget (w, 2, 2);
       }
       // riga 3: DT = ritardo fra PTT e audio TX (Impostazioni)
@@ -8114,13 +8243,15 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
                   [this] (bool v) {if (m_nbmHuntBtn) m_nbmHuntBtn->setChecked (v);});
           wantedRow->addWidget (w);
         }
-      g->addWidget (wantedCell, 4, 3);
+      // voce 445: senza Auto Seq (doppione di AutoTX) la cella a destra e' libera: Ricercati, Nascondi e Colore la prendono
+      // (a 876 px di finestra erano tagliati in «Ric», «Na»)
+      g->addWidget (wantedCell, 4, 3, 1, 2);
       // IC8TEM-Claude (9/12, IC8TEM: «CL è la percentuale di candidate list thinning ... Autotx è uguale al comando AutoSeq
       // ... TX/RX split è la copia del comando "blocca la freq tx". Per opportunità puoi scegliere anche le formulazioni
       // da JTDX che non necessitano di traduzioni»): scritte di JTDX, suggerimenti gia' tradotti dei comandi che copiano
       // riga 2: CL = riduzione dei candidati FT8 in percentuale libera (NBM/CandThin, come il menu Decodifica; Auto = 0)
       {
-        auto * cl = new QSpinBox {mk.jtdxTop};
+        auto * cl = new NbmStepsSpinBox {{5, 25, 40, 60, 100}, mk.jtdxTop};   // voce 445 (1.5): i valori del menu
         own (cl);
         cl->setObjectName ("nbmJtdxCl");
         cl->setPrefix (QStringLiteral ("CL "));
@@ -8137,28 +8268,22 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
         cl->setValue (fromSetting ());
         cl->setMinimumWidth (0);
         cl->setSizePolicy (QSizePolicy::Expanding, cl->sizePolicy ().verticalPolicy ());
+        // IC8TEM-Claude (17/12, voce 445 1.5, bozzetti approvati): prima CL scriveva da se' NBM/CandThin, con una copia del
+        // gestore del menu e valori (5 in 5) che il menu non ha: il menu restava senza spunta. Ora ogni passo chiama la
+        // voce del menu col valore uguale (impostazione, decoder che riparte, registro verboso); si scrive solo con le
+        // frecce, la rotellina o i tasti su e giu'
         connect (cl, QOverload<int>::of (&QSpinBox::valueChanged), this, [this, menu] (int v) {
             int const val = v < 10 ? 0 : v;
             if (m_settings->value ("NBM/CandThin", 0).toInt () == val) return;
-            m_settings->setValue ("NBM/CandThin", val);
-            cancelPendingFt8Decode ("decoder setting changed");   // come il menu: il regolatore riparte da 0
-            m_nbmLoad.reset ();
-            // il menu segue: la voce col valore uguale, nessuna se il valore non e' fra quelle
-            if (menu)
-              {
-                static int const values[] {0, 100, 60, 40, 25};   // le voci del menu, nell'ordine (mainwindow.cpp)
-                auto const acts = menu->actions ();
-                for (int i = 0; i < acts.size (); ++i)
-                  {
-                    auto * a = acts[i];
-                    auto * grp = a->actionGroup ();
-                    if (grp) grp->setExclusive (false);
-                    QSignalBlocker k {a};
-                    a->setChecked (i < 5 && values[i] == val);
-                    if (grp) grp->setExclusive (true);
-                  }
-              }
-            LOG_INFO ("Vista JTDX: CL (riduzione dei candidati FT8) " << (val == 0 ? std::string {"automatico"} : std::to_string (val) + "%"));
+            static int const values[] {0, 100, 60, 40, 25};   // le voci del menu, nell'ordine (mainwindow.cpp)
+            auto const acts = menu ? menu->actions () : QList<QAction *> {};
+            for (int i = 0; i < 5 && i < acts.size (); ++i)
+              if (values[i] == val)
+                {
+                  acts[i]->trigger ();
+                  LOG_INFO ("Vista JTDX: CL " << (val == 0 ? std::string {"Auto"} : std::to_string (val) + "%") << " (voce del menu)");
+                  break;
+                }
             nbmListenRefresh ();
           });
         mk.jtdxSyncs << [cl = QPointer<QSpinBox> {cl}, fromSetting] {
@@ -8171,10 +8296,17 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
         auto * at = pushB (QStringLiteral ("AutoTX"), ui->cbAutoSeq->toolTip (), mk.jtdxTop);
         at->setObjectName ("nbmJtdxAutoTx");
         mirror (at, [this] {return ui->cbAutoSeq->isChecked ();}, [this] (bool v) {ui->cbAutoSeq->setChecked (v);});
+        new NbmFollowEnabled {at, ui->cbAutoSeq};   // voce 445 (1.3): grigio quando lo e' Auto Seq
         g->addWidget (at, 3, 4);
         auto * sp2 = pushB (QStringLiteral ("Tx/Rx Split"), ui->cbHoldTxFreq->toolTip (), mk.jtdxTop);
         sp2->setObjectName ("nbmJtdxTxRxSplit");
-        mirror (sp2, [this] {return ui->cbHoldTxFreq->isChecked ();}, [this] (bool v) {ui->cbHoldTxFreq->setChecked (v);});
+        // IC8TEM-Claude (17/12, voce 445 1.1): come il clic sulla casella vera (on_cbHoldTxFreq_clicked salva la scelta
+        // in HoldTxFreqStatus); prima solo setChecked e al cambio FT8/FT4/FST4 la casella tornava come prima
+        mirror (sp2, [this] {return ui->cbHoldTxFreq->isChecked ();}, [this] (bool v) {
+            ui->cbHoldTxFreq->setChecked (v);
+            on_cbHoldTxFreq_clicked (v);
+          });
+        new NbmFollowEnabled {sp2, ui->cbHoldTxFreq};
         g->addWidget (sp2, 4, 2);
       }
 
@@ -8394,8 +8526,11 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
         skip->setObjectName ("nbmJtdxSkipTx1");
         skip->setToolTip (tr ("Start the QSO from Tx 2, without Tx 1 (the same as a double click on Tx 1)"));
         own (skip);
+        // IC8TEM-Claude (17/12, voce 445 1.9): come il doppio clic su Tx 1 di WSJT-X: se il prossimo messaggio era il
+        // Tx1 si passa al Tx2 (on_txrb1_doubleClicked), se no cambia solo la scelta (on_txb1_doubleClicked)
         mirror (skip, [this] {return !ui->tx1->isEnabled ();}, [this] (bool v) {
-            toggle_tx1_enabled_preference ();
+            if (ui->txrb1->isChecked ()) on_txrb1_doubleClicked ();
+            else on_txb1_doubleClicked ();
             LOG_INFO ("Vista JTDX: SkipTx1 " << (v ? "acceso" : "spento"));
           });
         gen->addWidget (skip);
@@ -9268,12 +9403,7 @@ void MainWindow::nbmApplyCompactSide (bool on)
         });
       connect (mk.maQueue.data (), &QTreeWidget::itemClicked, this, [this, queueRow] (QTreeWidgetItem * it) {
           if (!(QGuiApplication::keyboardModifiers () & Qt::ControlModifier)) return;
-          int const row = queueRow (it);
-          if (row < 0) return;
-          LOG_INFO ("MULTI ANSWER tolto dalla coda " << m_nbmMaQueue[row].call.toStdString () << " (vista compatta)");
-          m_nbmMaIgnored.insert (Radio::base_callsign (m_nbmMaQueue[row].call));
-          m_nbmMaQueue.removeAt (row);
-          nbmMaRefresh ();
+          nbmMaRemoveQueued (queueRow (it), QStringLiteral ("Ctrl+clic nella vista compatta"));   // voce 445 (1.2)
         });
       cl->addWidget (mk.maQueue, 10);
       mk.maFoot = label (tr ("double click = answer now · Ctrl+click = remove · right click: close, repeat"), "nbmMuted", c);
@@ -9381,6 +9511,7 @@ void MainWindow::nbmApplyCompactSide (bool on)
           connect (ui->cbAutoSeq, &QCheckBox::toggled, mk.g19Auto.data (), [this] (bool v) {
               if (m_nbmMock && m_nbmMock->g19Auto && m_nbmMock->g19Auto->isChecked () != v) m_nbmMock->g19Auto->setChecked (v);
             });
+          new NbmFollowEnabled {mk.g19Auto, ui->cbAutoSeq};   // voce 445 (1.3)
           mk.g19Auto->hide ();
         }
       mk.g19Auto->setChecked (ui->cbAutoSeq->isChecked ());
@@ -9499,6 +9630,9 @@ void MainWindow::nbmApplyCompactSide (bool on)
               connect (d, &QSlider::valueChanged, src, [src] (int v) {if (src->value () != v) src->setValue (v);});
               connect (src, &QSlider::valueChanged, d, [d] (int v) {if (d->value () != v) d->setValue (v);});
               connect (src, &QSlider::rangeChanged, d, &QSlider::setRange);
+              // IC8TEM-Claude (17/12, voce 445 1.10): lasciando la copia si «lascia» anche il vero, che scrive il
+              // valore nel registro verboso (Vol RX); prima dalla vista compatta non restava traccia
+              connect (d, &QSlider::sliderReleased, src, &QSlider::sliderReleased);
               auto * v = new NbmSliderValue {d, scale, decimals, tr (" dB"), m_nbmMock->g19Vit};
               v->setToolTip (tip);
               return std::make_pair (d, v);
@@ -9534,7 +9668,13 @@ void MainWindow::nbmApplyCompactSide (bool on)
             };
           holdText ();
           mk.g19Hold->setChecked (ui->cbHoldTxFreq->isChecked ());
-          connect (mk.g19Hold.data (), &QPushButton::toggled, this, [this] (bool v) {if (ui->cbHoldTxFreq->isChecked () != v) ui->cbHoldTxFreq->setChecked (v);});
+          // voce 445 (1.1): come il clic sulla casella vera (HoldTxFreqStatus: la scelta resta al cambio di modo)
+          connect (mk.g19Hold.data (), &QPushButton::toggled, this, [this] (bool v) {
+              if (ui->cbHoldTxFreq->isChecked () == v) return;
+              ui->cbHoldTxFreq->setChecked (v);
+              on_cbHoldTxFreq_clicked (v);
+            });
+          new NbmFollowEnabled {mk.g19Hold, ui->cbHoldTxFreq};   // voce 445 (1.3)
           connect (ui->cbHoldTxFreq, &QCheckBox::toggled, mk.g19Hold.data (), [this] (bool v) {
               if (m_nbmMock && m_nbmMock->g19Hold && m_nbmMock->g19Hold->isChecked () != v) m_nbmMock->g19Hold->setChecked (v);
             });
@@ -12296,6 +12436,156 @@ void MainWindow::nbmBuildMainMenu ()
                         m_nbmMock ? m_nbmMock->compactBar : nullptr,
                         m_nbmMock ? static_cast<QWidget *> (m_nbmMock->compactWp) : nullptr);
   if (qEnvironmentVariableIsSet ("NBM_DXPED_DEMO")) QTimer::singleShot (9000, this, [this] {nbmDxpedDemo ();});
+  // IC8TEM-Claude (17/12, voce 445): prova delle copie dei comandi (solo --test-mode con NBM_TEST_GUI e
+  // NBM_V445_DEMO=cartella). Per ogni copia: si cambia la copia e si guarda il vero, poi il contrario; il grigio; il
+  // cambio di modo. Una foto per passo, «Prova 445 ...: ESITO OK/NON OK» nel registro. Nessuna radio, nessuna TX
+  if (QStandardPaths::isTestModeEnabled () && qEnvironmentVariableIsSet ("NBM_TEST_GUI")
+      && qEnvironmentVariableIsSet ("NBM_V445_DEMO"))
+    QTimer::singleShot (9000, this, [this] {
+        auto const dir = qEnvironmentVariable ("NBM_V445_DEMO");
+        QDir {}.mkpath (dir);
+        m_settings->setValue ("NBM/AgcReminderOff", true);   // niente finestra AGC entrando in MSK144
+        auto w = [this] (char const * name) {return findChild<QAbstractButton *> (QLatin1String {name});};
+        auto act = [this] (char const * name) {if (auto * a = findChild<QAction *> (QLatin1String {name})) a->trigger ();};
+        auto check = [this, dir] (QString const& step, bool ok, QString const& what) {
+            LOG_INFO ("Prova 445 " << step << ": " << (ok ? "ESITO OK" : "ESITO NON OK") << " " << what);
+            this->grab ().save (QDir {dir}.filePath (step + ".png"));
+            // finestra modale o altro sopra: la foto di tutta la finestra attiva
+            if (!ok)
+              if (auto * top = QApplication::activeModalWidget ())
+                top->grab ().save (QDir {dir}.filePath (step + "-modale.png"));
+          };
+        auto menuChecked = [this] {
+            auto * m = findChild<QMenu *> (QStringLiteral ("nbmMenuThinning"));
+            if (!m) return -1;
+            auto const acts = m->actions ();
+            for (int i = 0; i < acts.size (); ++i) if (acts[i]->isChecked ()) return i;
+            return -1;
+          };
+        auto rxPeriods = [this] {
+            int n = 0;
+            for (auto * c : findChildren<QComboBox *> (QStringLiteral ("nbmRxPeriod"))) if (c->isVisible ()) ++n;
+            return n;
+          };
+        auto steps = std::make_shared<QList<std::function<void ()>>> ();
+        auto const hold0 = ui->cbHoldTxFreq->isChecked ();
+        // --- vista JTDX
+        *steps << [act] {act ("nbmActViewJtdx");}
+               << [this, w, check] {
+                    auto * sp = w ("nbmJtdxTxRxSplit");
+                    if (sp) sp->click ();
+                    check ("01-jtdx-split-copia", sp && sp->isChecked () == ui->cbHoldTxFreq->isChecked () && HoldTxFreqStatus == sp->isChecked ()
+                           && !ui->cbAutoSeq->isVisible () && nbm::shown (ui->cbAutoSeq) && w ("nbmJtdxAutoTx"),
+                           QStringLiteral ("split=%1 vero=%2 stato=%3 autoseqVisibile=%4").arg (sp && sp->isChecked ())
+                           .arg (ui->cbHoldTxFreq->isChecked ()).arg (HoldTxFreqStatus).arg (ui->cbAutoSeq->isVisible ()));
+                  }
+               << [this] {ui->actionFT4->trigger ();}
+               << [this] {ui->actionFT8->trigger ();}
+               << [this, w, check, hold0] {
+                    auto * sp = w ("nbmJtdxTxRxSplit");
+                    check ("02-jtdx-split-cambio-modo", ui->cbHoldTxFreq->isChecked () == !hold0 && sp && sp->isChecked () == !hold0,
+                           QStringLiteral ("vero=%1 split=%2").arg (ui->cbHoldTxFreq->isChecked ()).arg (sp && sp->isChecked ()));
+                    ui->cbHoldTxFreq->click ();   // il contrario: dal vero alla copia
+                  }
+               << [this, w, check] {
+                    auto * sp = w ("nbmJtdxTxRxSplit");
+                    bool const back = sp && sp->isChecked () == ui->cbHoldTxFreq->isChecked ();
+                    ui->cbAutoSeq->setEnabled (false);
+                    ui->pbR2T->setEnabled (false);
+                    bool const grey = w ("nbmJtdxAutoTx") && !w ("nbmJtdxAutoTx")->isEnabled ()
+                      && w ("nbmJtdxR2T") && !w ("nbmJtdxR2T")->isEnabled ();
+                    ui->cbAutoSeq->setEnabled (true);
+                    ui->pbR2T->setEnabled (true);
+                    bool const again = w ("nbmJtdxAutoTx")->isEnabled () && w ("nbmJtdxR2T")->isEnabled ();
+                    check ("03-jtdx-vero-copia-grigio", back && grey && again,
+                           QStringLiteral ("dalVero=%1 grigio=%2 riacceso=%3").arg (back).arg (grey).arg (again));
+                  }
+               << [this, check, menuChecked] {
+                    auto * cl = findChild<QSpinBox *> (QStringLiteral ("nbmJtdxCl"));
+                    if (cl) {cl->setValue (5); cl->stepBy (1);}
+                    int const up = m_settings->value ("NBM/CandThin", -1).toInt ();
+                    int const mUp = menuChecked ();
+                    if (cl) cl->stepBy (-1);
+                    int const down = m_settings->value ("NBM/CandThin", -1).toInt ();
+                    int const mDown = menuChecked ();
+                    check ("04-jtdx-cl-menu", cl && up == 25 && mUp == 4 && down == 0 && mDown == 0,
+                           QStringLiteral ("su=%1 (voce %2) giu=%3 (voce %4)").arg (up).arg (mUp).arg (down).arg (mDown));
+                    if (auto * m = findChild<QMenu *> (QStringLiteral ("nbmMenuThinning"))) m->actions ().value (2)->trigger ();   // 60%
+                  }
+               << [this, w, check] {
+                    auto * cl = findChild<QSpinBox *> (QStringLiteral ("nbmJtdxCl"));
+                    bool const follows = cl && cl->value () == 60;
+                    if (auto * m = findChild<QMenu *> (QStringLiteral ("nbmMenuThinning"))) m->actions ().value (0)->trigger ();   // Auto
+                    ui->txrb1->setChecked (true);
+                    if (auto * sk = w ("nbmJtdxSkipTx1")) sk->click ();
+                    check ("05-jtdx-cl-dal-menu", follows, QStringLiteral ("cl=%1").arg (cl ? cl->value () : -1));
+                  }
+               << [this, w, check] {
+                    bool const ok = !ui->tx1->isEnabled () && ui->txrb2->isChecked ();
+                    check ("06-jtdx-skiptx1", ok, QStringLiteral ("tx1=%1 txrb2=%2").arg (ui->tx1->isEnabled ()).arg (ui->txrb2->isChecked ()));
+                    if (auto * sk = w ("nbmJtdxSkipTx1")) sk->click ();   // torna come prima
+                  }
+        // --- vista compatta
+               << [act] {act ("nbmActCompact");}
+               << [this, check] {
+                    auto * h = findChild<QPushButton *> (QStringLiteral ("nbmG19Hold"));
+                    if (h) h->click ();
+                    check ("07-compatta-blocca-copia", h && h->isChecked () == ui->cbHoldTxFreq->isChecked () && HoldTxFreqStatus == h->isChecked (),
+                           QStringLiteral ("copia=%1 vero=%2 stato=%3").arg (h && h->isChecked ()).arg (ui->cbHoldTxFreq->isChecked ()).arg (HoldTxFreqStatus));
+                  }
+               << [this] {ui->actionFT4->trigger ();}
+               << [this] {ui->actionFT8->trigger ();}
+               << [this, check] {
+                    auto * h = findChild<QPushButton *> (QStringLiteral ("nbmG19Hold"));
+                    auto * a = findChild<QPushButton *> (QStringLiteral ("nbmG19Auto"));
+                    bool const kept = h && h->isChecked () == ui->cbHoldTxFreq->isChecked () && ui->cbHoldTxFreq->isChecked () == HoldTxFreqStatus;
+                    ui->cbHoldTxFreq->setEnabled (false);
+                    ui->cbAutoSeq->setEnabled (false);
+                    bool const grey = h && !h->isEnabled () && a && !a->isEnabled ();
+                    ui->cbHoldTxFreq->setEnabled (true);
+                    ui->cbAutoSeq->setEnabled (true);
+                    bool const again = h && h->isEnabled () && a && a->isEnabled ();
+                    check ("08-compatta-modo-grigio", kept && grey && again,
+                           QStringLiteral ("tenuto=%1 grigio=%2 riacceso=%3").arg (kept).arg (grey).arg (again));
+                    if (ui->cbHoldTxFreq->isChecked ()) ui->cbHoldTxFreq->click ();
+                  }
+               // MSK144 (F Tol e T/R; Q65 e JT65 sono bloccati dalla voce 270 con un avviso)
+               << [this] {QTimer::singleShot (0, this, [this] {ui->actionMSK144->trigger ();});}   // una modale non ferma la prova
+               << [this, check] {
+                    // nella compatta F Tol e T/R stanno nel riquadro Comandi: sono sullo schermo, niente scritta
+                    auto * n = findChild<QToolButton *> (QStringLiteral ("nbmHiddenNote"));
+                    bool const ftolShown = ui->sbFtol->isVisible () && ui->sbTR->isVisible ();
+                    check ("09-compatta-msk144-niente-scritta", ftolShown && (!n || !n->isVisible ()),
+                           QStringLiteral ("modo %1, F Tol visibile %2, scritta %3").arg (m_mode).arg (ftolShown).arg (n && n->isVisible ()));
+                  }
+               << [check, rxPeriods] {check ("10-compatta-msk144-periodi", rxPeriods () == 1, QStringLiteral ("visibili=%1").arg (rxPeriods ()));}
+               << [act] {act ("nbmActViewMshv");}
+               << [this, check, rxPeriods] {
+                    auto * n = findChild<QToolButton *> (QStringLiteral ("nbmHiddenNote"));
+                    check ("11-mshv-msk144-periodi", rxPeriods () == 1 && (!n || !n->isVisible ()), QStringLiteral ("visibili=%1").arg (rxPeriods ()));
+                  }
+               << [act] {act ("nbmActViewNormal");}
+               << [check, rxPeriods] {check ("12-normale-msk144-periodi", rxPeriods () == 1, QStringLiteral ("visibili=%1").arg (rxPeriods ()));}
+               << [act] {act ("nbmActViewJtdx");}
+               << [this, check] {
+                    auto * n = findChild<QToolButton *> (QStringLiteral ("nbmHiddenNote"));
+                    bool const shown = n && n->isVisible () && n->parentWidget () == statusBar () && n->toolTip ().contains (QStringLiteral ("F Tol"));
+                    auto const text = n ? n->text () : QStringLiteral ("nessuna scritta");
+                    if (n) n->click ();
+                    check ("13-jtdx-msk144-scritta", shown && n && !n->isVisible (), QStringLiteral ("modo %1, %2").arg (m_mode, text));
+                  }
+               << [act] {act ("nbmActViewNormal");}
+               << [this] {QTimer::singleShot (0, this, [this] {ui->actionFT8->trigger ();});}
+               << [this] {LOG_INFO ("Prova 445: fine"); QTimer::singleShot (1000, this, [this] {close ();});};
+        auto next = std::make_shared<std::function<void (int)>> ();
+        *next = [this, steps, next] (int i) {
+            if (i >= steps->size ()) return;
+            (*steps)[i] ();
+            QTimer::singleShot (2500, this, [next, i] {(*next) (i + 1);});
+          };
+        LOG_INFO ("Prova 445: inizio, finestra " << width () << "x" << height ());
+        (*next) (0);
+      });
   LOG_INFO ("Menu unico: ☰ in tutte le viste, Automatismi in testa");
 }
 
@@ -14364,18 +14654,12 @@ void MainWindow::nbmAddGeneralFilterActions (QMenu * menu, bool withOnlyNew)
       a->setToolTip (grp->toolTip ());
       connect (a, &QAction::toggled, grp, &QCheckBox::setChecked);
     }
-  if (withOnlyNew)
+  // IC8TEM-Claude (17/12, voce 445 1.8, bozzetti approvati): «solo nuovi» e' la voce del menu Decodifica (voce 410),
+  // la stessa azione, non piu' una seconda che scriveva da se' l'impostazione
+  if (withOnlyNew && m_nbmOnlyNewAct)
     {
-      auto * a = menu->addAction (tr ("Only new DXCC or grids on the band"));
-      a->setCheckable (true);
-      a->setChecked (m_nbmFilter.onlyNew);
-      a->setToolTip (tr ("With the filters on, only stations that are a new DXCC or a new grid on this band are shown: with many countries worked it can hide almost everything"));
-      connect (a, &QAction::toggled, this, [this] (bool on) {
-          m_settings->setValue ("NBM/Filter/OnlyNew", on);
-          m_nbmFilter.onlyNew = on;
-          LOG_INFO ("Filtri: solo nuovi DXCC o quadrati sulla banda " << (on ? "acceso" : "spento") << " dal pulsante Filtri");
-          nbmListenRefresh ();
-        });
+      m_nbmOnlyNewAct->setChecked (m_nbmFilter.onlyNew);
+      menu->addAction (m_nbmOnlyNewAct);
     }
 }
 

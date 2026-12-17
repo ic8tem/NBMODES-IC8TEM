@@ -1508,6 +1508,7 @@ private:
   bool nbmMaComplete ();               // true se ha gia' deciso la prossima trasmissione
   void nbmMaQsoLogged (QString const& call);
   void nbmMaDropFromTx (QString const& call);   // tacca/coda: via subito i messaggi per quel nominativo
+  void nbmMaRemoveQueued (int row, QString const& how);   // voce 445 (1.2): «togli dalla coda», una sola strada
   void nbmMaTxStarted (qint64 atMs = -1);
   void nbmMaRefresh ();
   bool m_nbmMaOn {false};
@@ -1815,6 +1816,7 @@ private:
   NbmMockup * m_nbmMock {nullptr};
   void nbmBuildMockupLayout (nbm::TopBars * bars);
   void nbmRefreshMockup ();
+  void nbmRefreshHiddenNote ();   // voce 445: «Attivi e non visibili qui» nelle viste compatta e JTDX
   void nbmShowMsDisplaySoon ();
   void nbmEnsurePingDisplay ();   // crea il display MS senza aprirlo (voce 67)
   void nbmSyncLowerPanel ();

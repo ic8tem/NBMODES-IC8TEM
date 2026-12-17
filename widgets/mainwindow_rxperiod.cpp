@@ -127,6 +127,13 @@ void MainWindow::nbmSyncRxPeriodCombos ()
     m_nbmPing->rxExcluded = [this] (QString const& utc) {return !nbmRxPeriodDecodes (utc.left (6).toInt (), false);};
   auto const mode = nbmRxPeriodMode ();
   int const v = nbmRxPeriodChoice ();
+  // IC8TEM-Claude (17/12, voce 445, bozzetti approvati da IC8TEM: «Tutto»): nella vista MSHV «RX: periodi» compariva due
+  // volte, nella fascia in alto e nella riga sotto Tx1-Tx6. Quello della fascia si nasconde quando la riga sotto Tx1-Tx6
+  // e' sullo schermo (il contenitore dove sta adesso, che le viste spostano); nella compatta resta quello della fascia
+  bool rowShown {false};
+  for (auto const& cb : m_nbmRxPeriodCombos)
+    if (cb && !cb->property ("nbmRxPeriodInBar").toBool () && cb->parentWidget () && cb->parentWidget ()->isVisible ())
+      rowShown = true;
   for (auto const& cb : m_nbmRxPeriodCombos)
     {
       if (!cb) continue;
@@ -136,7 +143,7 @@ void MainWindow::nbmSyncRxPeriodCombos ()
       auto const css = v != nbm::rxperiod::Both ? QStringLiteral ("QComboBox#nbmRxPeriod {background: #f3c969; color: #1d2a1d; font-weight: 700;}")
                                                 : QString {};
       if (cb->styleSheet () != css) cb->setStyleSheet (css);
-      bool const want = !mode.isEmpty ();
+      bool const want = !mode.isEmpty () && !(rowShown && cb->property ("nbmRxPeriodInBar").toBool ());
       if (cb->isVisibleTo (cb->parentWidget ()) != want) cb->setVisible (want);
     }
 }

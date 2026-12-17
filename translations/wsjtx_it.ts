@@ -36424,6 +36424,26 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
         <translation>Multi Answer di nuovo accesa (Fox spento). Abilita TX è spento.</translation>
     </message>
     <message>
+        <source>Active, not shown here: %1</source>
+        <translation>Attivi e non visibili qui: %1</translation>
+    </message>
+    <message>
+        <source>F Tol %1</source>
+        <translation>F Tol %1</translation>
+    </message>
+    <message>
+        <source>T/R %1 s</source>
+        <translation>T/R %1 s</translation>
+    </message>
+    <message>
+        <source>Submode %1</source>
+        <translation>Sottomodo %1</translation>
+    </message>
+    <message>
+        <source>These commands of the normal view are hidden in this view but still work with these values. Change them in the normal or MSHV view. Click to hide this note.</source>
+        <translation>Questi comandi della vista normale qui sono nascosti ma funzionano con questi valori. Si cambiano nella vista normale o MSHV. Clic per nascondere questa scritta.</translation>
+    </message>
+    <message>
         <source>Multi Answer will be turned off while Fox is on; it comes back on with normal FT8.</source>
         <translation>La Multi Answer verrà spenta finché il Fox è acceso; si riaccende con l&apos;FT8 normale.</translation>
     </message>
