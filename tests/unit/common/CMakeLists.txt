@@ -56,10 +56,12 @@ target_include_directories (test_configuration_radio PRIVATE
 target_link_libraries (test_configuration_radio wsjt_qt wsjt_cxx wsjt_fort_common
   Boost::log_setup Qt5::Test tci_simulator)
 add_test (NAME test_configuration_radio COMMAND test_configuration_radio)
+# IC8TEM-Claude (17/12, voce 461): 180 s invece di 90. Da solo passa in 64-67 s, ma nella suite a -j3 superava i 90 s
+# (anche nella 412): lento sotto carico, non rotto.
 set_tests_properties (test_configuration_radio PROPERTIES
   ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
   LABELS "frequency-control;threading"
-  TIMEOUT 90)
+  TIMEOUT 180)
 if (WSJT_ENABLE_TSAN)
   set_property (TEST test_configuration_radio APPEND PROPERTY ENVIRONMENT
     "TSAN_OPTIONS=halt_on_error=1:exitcode=66")
