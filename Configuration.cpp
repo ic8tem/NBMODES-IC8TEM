@@ -1932,9 +1932,10 @@ bool Configuration::highlight_blue () const {return m_->highlight_blue_;}
 bool Configuration::bSpecialOp () const {return m_->bSpecialOp_;}
 bool Configuration::alternate_erase_button () const {return m_->alternate_erase_button_;}
 bool Configuration::show_country_names () const {return m_->show_country_names_;}
-bool Configuration::highlight_DXcall () const {return m_->highlight_DXcall_;}
+// IC8TEM-Claude (18/12, voce 502, IC8TEM: «le sottolineature rosse e blu su ww5tt sono originate da te, togliamole in ogni vista gui», foto di IU1DOF): «Evidenzia il nominativo DX» (rosso) e «Evidenzia il locatore DX» (blu) di WSJT-X Improved erano accesi di serie e coprivano i colori di riga di NBMODES. Spenti in ogni vista; le caselle non si vedono piu'. L'avviso sonoro del DX (alert_DXcall) resta.
+bool Configuration::highlight_DXcall () const {return false;}
 bool Configuration::clear_DXcall () const {return m_->clear_DXcall_;}
-bool Configuration::highlight_DXgrid () const {return m_->highlight_DXgrid_;}
+bool Configuration::highlight_DXgrid () const {return false;}   // voce 502, vedi sopra
 bool Configuration::clear_DXgrid () const {return m_->clear_DXgrid_;}
 // IC8TEM-Claude (4/12, da JTDX): DX Call e DX Grid vuoti all'uscita
 bool Configuration::clear_dx_on_exit () const {return m_->clear_dx_on_exit_;}
@@ -5181,6 +5182,8 @@ void Configuration::impl::initialize_models ()
   ui_->cbHighlightDXcall->setChecked(highlight_DXcall_);
   ui_->cbClearDXcall->setChecked(clear_DXcall_);
   ui_->cbHighlightDXgrid->setChecked(highlight_DXgrid_);
+  ui_->cbHighlightDXcall->hide ();   // voce 502: evidenza rossa/blu del DX tolta in ogni vista
+  ui_->cbHighlightDXgrid->hide ();
   ui_->cbClearDXgrid->setChecked(clear_DXgrid_);
   ui_->cbClearDxOnExit->setChecked (clear_dx_on_exit_);   // IC8TEM-Claude (4/12, da JTDX)
   if (tci_agc_check_box_) tci_agc_check_box_->setChecked (tci_auto_agc_);   // voce 91
