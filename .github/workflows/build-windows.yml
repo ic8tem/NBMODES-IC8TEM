@@ -250,8 +250,10 @@ jobs:
           msystem: UCRT64
           update: true
           cache: ${{ !inputs.cold_build }}
+          # IC8TEM-Claude (18/12, build x64 della 1.11.0): «Run tests» e «Publish test summary» usano python3 nella
+          # shell MSYS2; non arrivava piu' come dipendenza e il passo usciva con 127. Ora e' in elenco
           install: >-
-            git make tar curl zstd patch
+            git make tar curl zstd patch python
             mingw-w64-ucrt-x86_64-gcc
             mingw-w64-ucrt-x86_64-gcc-fortran
             mingw-w64-ucrt-x86_64-libgomp

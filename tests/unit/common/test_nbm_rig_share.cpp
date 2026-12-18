@@ -3,6 +3,7 @@
 
 #include <QtTest>
 #include <QLockFile>
+#include <QProcess>
 #include <QTemporaryDir>
 #include "Transceiver/NbmRigShare.hpp"
 
@@ -103,11 +104,29 @@ private:
     QTemporaryDir dir;
     QVERIFY (dir.isValid ());
     auto const path = dir.filePath (rs::lockFileName ("cat-com4"));
+    // IC8TEM-Claude (18/12, build x64 di GitHub della 1.11.0): prima il PID era un numero inventato (2147483644). Windows
+    // riusa i PID e un numero fisso non e' sicuramente libero. Ora il PID e' quello vero di un processo appena finito
+    // (questa prova lanciata con -help); e il nome del PC e' scritto come lo legge QLockFile (sotto)
+    qint64 deadPid = 0;
+    {
+      QProcess child;
+      child.start (QCoreApplication::applicationFilePath (), {QStringLiteral ("-help")});
+      QVERIFY (child.waitForStarted (10000));
+      deadPid = child.processId ();
+      QVERIFY (child.waitForFinished (10000));
+    }
+    QVERIFY (deadPid > 0);
     {
       QFile f {path};
       QVERIFY (f.open (QIODevice::WriteOnly));
-      f.write (QByteArray::number (2147483644) + '\n' + QCoreApplication::applicationName ().toUtf8 () + '\n'
-               + QSysInfo::machineHostName ().toUtf8 () + '\n');
+      // il nome del PC come lo scrive QLockFile di Qt 5 su Windows: la variabile COMPUTERNAME (la shell MSYS2 di
+      // GitHub non la passa: QSysInfo::machineHostName dava «IC8TEM» contro «» e il blocco non sembrava di questo PC)
+#ifdef Q_OS_WIN
+      QByteArray const host = qgetenv ("COMPUTERNAME");
+#else
+      QByteArray const host = QSysInfo::machineHostName ().toUtf8 ();
+#endif
+      f.write (QByteArray::number (deadPid) + '\n' + QCoreApplication::applicationName ().toUtf8 () + '\n' + host + '\n');
     }
     QLockFile lock {path};
     lock.setStaleLockTime (0);
