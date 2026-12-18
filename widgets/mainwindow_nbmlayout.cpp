@@ -5654,17 +5654,23 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           if (m_closing) return;
           m_multi_settings->set_common_value (nbm::news::seenForVersionKey (), newsVersion);
           LOG_INFO ("Novità della versione " << newsVersion.toStdString () << ": finestrella mostrata (una volta sola)");
+          // revisione avversaria: tutto nel testo principale, in testo semplice (l'informativeText resta AutoText e
+          // una traduzione con «<» lo farebbe leggere come HTML, senza a capo)
           auto * box = new QMessageBox {QMessageBox::Information, tr ("What's new in NBMODES-IC8TEM %1").arg (nbm::news::newsVersion ()),
-                                        tr ("The 10 news of version %1:").arg (nbm::news::newsVersion ()), QMessageBox::Close, this};
+                                        tr ("The 10 news of version %1:").arg (nbm::news::newsVersion ()) + QStringLiteral ("\n\n")
+                                        + nbm::news::text () + QStringLiteral ("\n\n")
+                                        + tr ("Everything is explained in the manual: ☰ › Help › NBMODES manual."),
+                                        QMessageBox::Close, this};
           box->setAttribute (Qt::WA_DeleteOnClose);
           box->setWindowModality (Qt::NonModal);
           box->setTextFormat (Qt::PlainText);
-          box->setInformativeText (nbm::news::text () + QStringLiteral ("\n\n")
-                                   + tr ("Everything is explained in the manual: Help › NBMODES manual."));
           auto * manual = box->addButton (tr ("Open the manual"), QMessageBox::ActionRole);
           connect (manual, &QPushButton::clicked, this, [this] {
               if (auto * act = findChild<QAction *> (QStringLiteral ("nbmActManual"))) act->trigger ();
             });
+          // revisione avversaria: la schermata d'avvio (sempre in primo piano, si chiude dopo 20 s e torna proprio alla
+          // versione nuova, voce 489) copriva le novita' e si prendeva l'Esc
+          if (m_splash && m_splash->isVisible ()) m_splash->hide ();
           box->show ();
           // prova a vista (solo NBM_TEST_GUI): NBM_NEWS_GRAB=<png> fotografa la finestrella e la chiude
           auto const grab = qEnvironmentVariable ("NBM_NEWS_GRAB");

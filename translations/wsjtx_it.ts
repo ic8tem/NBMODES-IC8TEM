@@ -21550,8 +21550,8 @@ Avvio?</translation>
         <translation>Le 10 novità della versione %1:</translation>
     </message>
     <message>
-        <source>Everything is explained in the manual: Help › NBMODES manual.</source>
-        <translation>Tutto è spiegato nel manuale: Aiuto › Manuale NBMODES.</translation>
+        <source>Everything is explained in the manual: ☰ › Help › NBMODES manual.</source>
+        <translation>Tutto è spiegato nel manuale: ☰ › Aiuto › Manuale NBMODES.</translation>
     </message>
     <message>
         <source>Open the manual</source>
