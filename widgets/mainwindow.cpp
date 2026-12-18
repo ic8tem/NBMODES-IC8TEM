@@ -1408,6 +1408,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
   auto resetFt8Backpressure = [this] (QAction *) {
       cancelPendingFt8Decode ("decoder setting changed");
       m_nbmLoad.reset ();   // NBMODES-IC8TEM: nuove impostazioni dell'utente, si riparte da livello 0
+      nbmBandGuardReset ("impostazioni del decoder cambiate");   // voce 490
     };
   connect (DepthGroup, &QActionGroup::triggered, this, resetFt8Backpressure);
   connect (FT8CyclesGroup, &QActionGroup::triggered, this, resetFt8Backpressure);
@@ -2452,6 +2453,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
     connect (m_nbmAdaptLoad, &QAction::toggled, this, [this] (bool on) {
         m_settings->setValue ("NBM/AdaptDecodeLoad", on);
         m_nbmLoad.reset ();
+        nbmBandGuardReset (on ? "adattamento al PC acceso" : "adattamento al PC spento");   // voce 490
         showStatusMessage (on ? tr ("Decoder adaptation to the PC on") : tr ("Decoder adaptation to the PC off: your settings apply"));
       });
     if (auto * m = menu_of (ui->actionDeepestDecode)) {m->addSeparator (); m->addAction (m_nbmAdaptLoad);}
@@ -2510,6 +2512,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
                 // IC8TEM-Claude (5/12, D11): cambiano i gradini del regolatore, si riparte da livello 0 (come gli altri menu del decoder)
                 cancelPendingFt8Decode ("decoder setting changed");
                 m_nbmLoad.reset ();
+                nbmBandGuardReset ("riduzione dei candidati cambiata");   // voce 490
                 LOG_INFO ("OPZIONE riduzione dei candidati FT8: " << a->text ().toStdString ());
               });
           }
@@ -3776,7 +3779,7 @@ void MainWindow::dataSink(qint64 frames)
 // Get power, spectrum, and ihsym
   dec_data.params.nfa=m_wideGraph->nStartFreq();
   // voce 483 (seguito), IC8TEM: «Decodifica sempre fino a 4000 Hz»: almeno 4000 Hz anche con lo spettro 0-3000 Hz
-  dec_data.params.nfb=nbm::decodeband::highHz (m_wideGraph->Fmax());
+  dec_data.params.nfb=nbmDecodeHighHz ();
   if(m_mode=="FST4") {
     dec_data.params.nfa=ui->sbF_Low->value();
     dec_data.params.nfb=ui->sbF_High->value();
@@ -7574,7 +7577,10 @@ void MainWindow::decode (Ft8MtdDecodeCoordinator::Stage ft8Stage,
   qint32 depth {m_ndepth};
   // IC8TEM-Claude (11/12, voce 191): il livello misurato in un altro modo non vale qui, si riparte da 0
   if (m_nbmLoad.follow_mode (m_mode + '/' + QString::number (m_TRperiod)))
-    LOG_INFO ("NBM decode load: nuovo modo " << m_mode.toStdString () << " " << m_TRperiod << " s, livello 0");
+    {
+      LOG_INFO ("NBM decode load: nuovo modo " << m_mode.toStdString () << " " << m_TRperiod << " s, livello 0");
+      nbmBandGuardReset ("nuovo modo");   // voce 490: la misura di un altro modo non vale qui
+    }
   // NBMODES-IC8TEM: profondità ridotta se il PC non ce la fa (FT4, FT8 a un solo thread e, dalla voce 191, Q65)
   if (nbmAdaptActive () && nbm::adapt_by_depth (m_mode, nbmUsesFt8Mtd ()))
     depth = (depth & ~7) | nbm::depth_at (depth & 7, m_nbmLoad.level ());
@@ -7595,7 +7601,7 @@ void MainWindow::decode (Ft8MtdDecodeCoordinator::Stage ft8Stage,
   if(dec_data.params.nfSplit==8) dec_data.params.nfSplit=1;
 
   // voce 483 (seguito), IC8TEM: «Decodifica sempre fino a 4000 Hz»: almeno 4000 Hz anche con lo spettro 0-3000 Hz
-  dec_data.params.nfb=nbm::decodeband::highHz (m_wideGraph->Fmax());
+  dec_data.params.nfb=nbmDecodeHighHz ();
   // e lo stesso limite per il decoder di MSHV del secondo canale SDR (di serie si ferma a 3200 Hz)
   if (m_nbmMshv2) m_nbmMshv2->setDecodeHighHz (dec_data.params.nfb);
   if(m_mode=="FT8" and SpecOp::HOUND==m_specOp and !ui->cbRxAll->isChecked() and
@@ -7766,7 +7772,7 @@ void MainWindow::decode (Ft8MtdDecodeCoordinator::Stage ft8Stage,
     if(m_specOp==SpecOp::HOUND && !m_config.superFox() && !ui->cbRxAll->isChecked()) {
       dec_data.params.nfb=1000;
     } else {
-      dec_data.params.nfb=nbm::decodeband::highHz (m_wideGraph->Fmax());   // voce 483 (seguito): almeno 4000 Hz
+      dec_data.params.nfb=nbmDecodeHighHz ();   // voce 483 (seguito): almeno 4000 Hz
     }
     dec_data.params.ntol=50; // this value is not being used
     dec_data.params.ntrperiod=int(m_TRperiod);
@@ -8425,7 +8431,10 @@ DecodeOperatingContext MainWindow::currentDecodeOperatingContext () const
   context.ft8Sensitivity = m_ft8Sensitivity;
   context.ft8RxFrequencySensitivity = m_nFT8RXfSens;
   context.decodeLowFrequency = m_wideGraph->nStartFreq ();
-  context.decodeHighFrequency = nbm::decodeband::highHz (m_wideGraph->Fmax ());   // voce 483 (seguito), come nfb
+  // voce 483 (seguito), come nfb. Voce 490 (revisione): qui il limite PIENO, non quello ridotto da BandGuard. E' parte
+  // dell'identita' della finale FT8 in coda (hasSameFt8PendingIdentity): con il valore ridotto, la riduzione decisa a
+  // fine decodifica faceva scartare come «obsoleta» proprio la finale in coda del PC in ritardo, e il periodo andava perso
+  context.decodeHighFrequency = nbm::decodeband::highHz (m_wideGraph->Fmax (), false);
   context.ft8WideDxCallSearch = m_FT8WideDxCallSearch;
   context.hideFt8DuplicateMessages = ui->actionHide_FT8_dupe_messages->isChecked ();
   context.ft8ApEnabled = ui->actionEnable_AP_FT8->isChecked ();
@@ -21790,6 +21799,22 @@ bool MainWindow::nbmAdaptActive () const
   return m_nbmAdaptLoad && m_nbmAdaptLoad->isChecked () && !m_diskData;
 }
 
+// IC8TEM-Claude (18/12, voce 490, IC8TEM: «Ridurre solo se non ce la fa»): limite alto della decodifica (nfb) del
+// decoder principale, della fase tardiva e del secondo canale SDR. Ridotto a 3000 Hz solo con l'adattamento al PC
+// acceso (menu del decoder, di serie acceso) e solo dopo che il decoder non ce l'ha fatta (BandGuard)
+int MainWindow::nbmDecodeHighHz () const
+{
+  return nbm::decodeband::highHz (m_wideGraph->Fmax (), nbmAdaptActive () && m_nbmBandGuard.reduced ());
+}
+
+void MainWindow::nbmBandGuardReset (char const * why)
+{
+  bool const was = m_nbmBandGuard.reduced ();
+  m_nbmBandGuard.reset ();
+  if (was && nbm::decodeband::highHz (m_wideGraph->Fmax (), true) != nbmDecodeHighHz ())
+    LOG_INFO ("DECODIFICA: banda di nuovo fino a " << nbmDecodeHighHz () << " Hz (" << why << ")");
+}
+
 bool MainWindow::nbmUsesFt8Mtd () const
 {
   return "FT8" == m_mode && m_multithreadFT8;
@@ -21812,6 +21837,38 @@ void MainWindow::nbmObserveDecodeTime (QString const& mode, qint64 elapsedMs, do
                      : q65 ? nbm::q65_max_level (m_ndepth & 7, nbmQ65Eme ())
                            : nbm::depth_max_level (m_ndepth & 7);
   auto const budget = q65 ? nbm::q65_budget_ms (trPeriod) : nbm::decode_budget_ms (trPeriod);
+  // IC8TEM-Claude (18/12, voce 490, IC8TEM: «Ridurre solo se non ce la fa»): la stessa misura decide la banda. Due
+  // decodifiche su tre oltre il tempo (dopo le prime due): fino a 3000 Hz invece di 4000 (dalla decodifica dopo); di nuovo 4000 dopo una
+  // serie di decodifiche veloci. Solo nel registro verboso
+  // revisione: in Hound senza «Rx All Freqs» la decodifica si ferma a 1000 Hz e non dice niente dei 4000
+  bool const houndNarrow = m_specOp == SpecOp::HOUND && !m_config.superFox () && !ui->cbRxAll->isChecked ();
+  auto const fullHz = nbm::decodeband::highHz (m_wideGraph->Fmax (), false);
+  auto const reducedHz = nbm::decodeband::highHz (m_wideGraph->Fmax (), true);
+  switch (houndNarrow ? nbm::decodeband::BandGuard::Change::None : m_nbmBandGuard.observe (elapsedMs, budget))
+    {
+    case nbm::decodeband::BandGuard::Change::Reduced:
+      if (reducedHz == fullHz)   // revisione: spettro scelto oltre 4000 Hz, la riduzione non cambia niente
+        {
+          LOG_INFO ("DECODIFICA: il decoder non finisce in tempo (" << elapsedMs << " ms su " << budget << " utili, "
+                    << mode.toStdString () << "), ma lo spettro va fino a " << fullHz << " Hz: banda lasciata com'e'");
+          break;
+        }
+      LOG_INFO ("DECODIFICA: banda ridotta, limite alto " << reducedHz << " Hz invece di " << fullHz
+                << " Hz: il decoder non finisce in tempo (" << elapsedMs << " ms su " << budget << " utili, "
+                << nbm::decodeband::BandGuard::kLateToReduce << " decodifiche su " << nbm::decodeband::BandGuard::kWindow
+                << " oltre il tempo, " << mode.toStdString () << "); si torna a " << fullHz << " Hz dopo "
+                << m_nbmBandGuard.need () << " decodifiche di fila sotto il " << nbm::decodeband::BandGuard::kFastPct
+                << "% del tempo");
+      break;
+    case nbm::decodeband::BandGuard::Change::Restored:
+      if (reducedHz != fullHz)
+        LOG_INFO ("DECODIFICA: banda di nuovo fino a " << fullHz << " Hz (" << m_nbmBandGuard.need ()
+                << " decodifiche di fila sotto il " << nbm::decodeband::BandGuard::kFastPct << "% del tempo, "
+                << mode.toStdString () << ")");
+      break;
+    default:
+      break;
+    }
   int const before = m_nbmLoad.level ();
   if (!m_nbmLoad.observe (elapsedMs, budget, maxLevel, mtd ? thinSteps : 0)) return;
   int const level = m_nbmLoad.level ();
