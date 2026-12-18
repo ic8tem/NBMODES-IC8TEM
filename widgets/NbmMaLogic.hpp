@@ -635,6 +635,127 @@ namespace nbm
       return int (std::count_if (txMsgs.cbegin (), txMsgs.cend (),
                                  [] (auto const& m) {return !m.first.startsWith (QLatin1String ("CQ "));}));
     }
+
+    // IC8TEM-Claude (18/12, voce 499, IC8TEM: «Ferma MA e Caccia»): banda cambiata dalla manopola della radio con la
+    // Multi Answer o la Caccia W&P+ accese. Prima la coda restava quella della banda vecchia e la MA rispondeva, sulla
+    // banda nuova, a chi l'aveva chiamata sull'altra. Ora, se il CAT legge una banda diversa da quella su cui lavorano,
+    // NBMODES ferma TX, MA e Caccia e svuota la coda. Non sono un cambio di banda:
+    //  - un piccolo spostamento dentro la stessa banda (la banda resta quella);
+    //  - le letture della banda di TRASMISSIONE di lavoro quando e' diversa da quella di ricezione: lo split «Fake It»
+    //    porta il VFO sulla frequenza TX durante la trasmissione (e a volte ci resta un attimo dopo), e col crossband
+    //    (B2) o col QO-100 con due transverter (RX 10 GHz, TX 2,4 GHz) quella frequenza e' su un'altra banda. Nello
+    //    split sulla stessa banda le letture della TX sono gia' sulla banda di lavoro;
+    //  - le letture fuori banda o vuote (manopola che attraversa il bordo, lettura sbagliata del CAT): si aspetta;
+    //  - i cambi chiesti da NBMODES (pulsanti delle bande, bande programmate, rotazione, QSY, ripristino della
+    //    frequenza): la banda di lavoro diventa quella nuova (moved) e per kAfterRequestMs le letture non contano
+    //    (la radio ci arriva dopo, e prima puo' ancora dire la frequenza vecchia).
+    // La TX in corso non conta: con la MA che trasmette a ogni periodo FT8 (12,6 s su 15) una pausa dopo la TX non
+    // lascerebbe mai spazio al controllo. Una banda nuova vale solo se dopo kConfirmMs e' ancora quella (confirm): una
+    // lettura isolata non ferma niente. Se la radio torna sulla banda di lavoro prima, niente.
+    class BandKnobGuard
+    {
+    public:
+      static constexpr qint64 kAfterRequestMs = 5000;
+      static constexpr qint64 kConfirmMs = 1500;
+      static constexpr qint64 kGiveUpMs = 60000;   // banda incerta (fuori banda, VFO di TX) per un minuto: si lascia
+
+      enum class Act {Nothing, Wait, Stop};
+
+      // banda valida per decidere: «OOB» (fuori dalle bande) o vuota no
+      static bool validBand (QString const& band)
+      {
+        return !band.isEmpty () && band.compare (QLatin1String ("OOB"), Qt::CaseInsensitive) != 0;
+      }
+
+      // ogni lettura della radio. band = banda della RX adesso; txBand = banda della TX (dial di trasmissione) adesso;
+      // active = MA o Caccia accese (col CAT in linea). Wait: richiamare confirm fra kConfirmMs. Stop: fermare tutto
+      Act observe (qint64 now, QString const& band, QString const& txBand, bool active)
+      {
+        if (!active)
+          {
+            // spente: la banda di lavoro segue la radio, cosi' all'accensione e' gia' quella giusta
+            settle (band, txBand);
+            candidate_.clear ();
+            return Act::Nothing;
+          }
+        if (!validBand (home_)) {settle (band, txBand); candidate_.clear (); return Act::Nothing;}
+        if (band == home_)
+          {
+            settle (band, txBand);
+            candidate_.clear ();
+            return Act::Nothing;
+          }
+        if (!validBand (band) || txArtifact (band)
+            || (lastRequest_ && now - lastRequest_ >= 0 && now - lastRequest_ < kAfterRequestMs))
+          return candidate_.isEmpty () ? Act::Nothing : Act::Wait;
+        if (band != candidate_)
+          {
+            candidate_ = band;
+            candidateSince_ = now;
+          }
+        return Act::Wait;
+      }
+
+      // kConfirmMs dopo una lettura con la banda nuova: e' ancora quella?
+      Act confirm (qint64 now, QString const& band, bool active)
+      {
+        // spente nel frattempo, o NBMODES ha cambiato banda lui (moved toglie la candidata)
+        if (!active || candidate_.isEmpty ()) {candidate_.clear (); return Act::Nothing;}
+        if (band == home_) {candidate_.clear (); return Act::Nothing;}   // la radio e' tornata
+        if (!validBand (band) || txArtifact (band))
+          {
+            if (now - candidateSince_ >= kGiveUpMs) {candidate_.clear (); return Act::Nothing;}
+            return Act::Wait;   // si riguarda dopo
+          }
+        if (band != candidate_)
+          {
+            // un'altra banda ancora (manopola che gira): si riparte da quella
+            candidate_ = band;
+            candidateSince_ = now;
+            return Act::Wait;
+          }
+        if (now - candidateSince_ < kConfirmMs) return Act::Wait;
+        stoppedFrom_ = home_;
+        home_ = band;
+        homeTx_.clear ();
+        candidate_.clear ();
+        return Act::Stop;
+      }
+
+      // NBMODES ha chiesto una frequenza: la banda di lavoro e' quella chiesta (vuota: solo l'ora della richiesta)
+      void moved (qint64 now, QString const& band = {}, QString const& txBand = {})
+      {
+        lastRequest_ = now ? now : 1;
+        if (validBand (band)) settle (band, txBand);
+        candidate_.clear ();
+      }
+
+      QString home () const {return home_;}
+      QString homeTx () const {return homeTx_;}
+      QString candidate () const {return candidate_;}
+      QString stoppedFrom () const {return stoppedFrom_;}   // banda di lavoro prima dell'ultimo Stop
+
+    private:
+      void settle (QString const& band, QString const& txBand)
+      {
+        if (!validBand (band)) return;
+        home_ = band;
+        if (validBand (txBand)) homeTx_ = txBand;
+      }
+
+      // lettura del VFO di trasmissione (Fake It) quando la TX di lavoro e' su un'altra banda
+      bool txArtifact (QString const& band) const
+      {
+        return validBand (homeTx_) && homeTx_ != home_ && band == homeTx_;
+      }
+
+      QString home_;
+      QString homeTx_;
+      QString candidate_;
+      QString stoppedFrom_;
+      qint64 candidateSince_ {0};
+      qint64 lastRequest_ {0};
+    };
   }
 }
 

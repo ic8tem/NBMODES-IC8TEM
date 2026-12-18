@@ -163,3 +163,89 @@ bool MainWindow::nbmCatPortCheck (char const * why, bool failing)
   if (!m_nbmCatPort.missing ()) m_nbmCatPortPoll.stop ();
   return m_nbmCatPort.missing ();
 }
+
+// IC8TEM-Claude (18/12, voce 499, IC8TEM: «Ferma MA e Caccia»): banda cambiata dalla manopola della radio con la Multi
+// Answer o la Caccia W&P+ accese. La regola (Fake It, crossband, QO-100, letture fuori banda, cambi chiesti da NBMODES,
+// conferma dopo 1,5 s) e' in nbm::ma::BandKnobGuard (widgets/NbmMaLogic.hpp, prova test_nbm_multianswer_sim).
+// Chiamata da synchronizeOperatingBandState a ogni lettura della radio e a ogni cambio chiesto da NBMODES.
+void MainWindow::nbmBandKnobObserve (bool nbmodesRequest)
+{
+  if (!m_nbmBandKnobTimer.interval ())
+    {
+      m_nbmBandKnobTimer.setSingleShot (true);
+      m_nbmBandKnobTimer.setInterval (int (nbm::ma::BandKnobGuard::kConfirmMs) + 100);
+      connect (&m_nbmBandKnobTimer, &QTimer::timeout, this, [this] {nbmBandKnobConfirm ();});
+    }
+  qint64 const now = QDateTime::currentMSecsSinceEpoch ();
+  QString const band = nominalRxBand ();
+  QString const txBand = m_config.bands ()->find (m_operatingFrequency.tx ());   // vuota senza TX nota
+  if (nbmodesRequest)
+    {
+      // Solo un cambio di RX mandato davvero alla radio (dispatchNominalFrequency, nbmRecoverWithFrequency) sposta la
+      // banda di lavoro. setXIT passa di qui anche subito dopo una lettura della manopola (tx = rx nuova + xit, con lo
+      // split acceso) e alla fine di ogni TX: se spostasse la banda di lavoro lo stop non arriverebbe mai.
+      bool const asked = m_nbmBandKnobAskedMs && now - m_nbmBandKnobAskedMs >= 0 && now - m_nbmBandKnobAskedMs < 2000;
+      if (asked)
+        {
+          m_nbmBandKnobAskedMs = 0;
+          m_nbmBandKnob.moved (now, band, txBand);
+        }
+      return;
+    }
+  // senza CAT (radio None, solo ascolto, radio non in linea) nessuna manopola: la banda di lavoro segue e basta
+  bool const cat = m_config.is_transceiver_online () && !m_config.is_dummy_rig () && m_rigState.online ();
+  bool const active = cat && (m_nbmMaOn || m_nbmHuntOn);
+  using Act = nbm::ma::BandKnobGuard::Act;
+  if (m_nbmBandKnob.observe (now, band, txBand, active) == Act::Wait && !m_nbmBandKnobTimer.isActive ())
+    m_nbmBandKnobTimer.start ();
+}
+
+void MainWindow::nbmBandKnobConfirm ()
+{
+  if (m_closing) return;
+  qint64 const now = QDateTime::currentMSecsSinceEpoch ();
+  bool const cat = m_config.is_transceiver_online () && !m_config.is_dummy_rig () && m_rigState.online ();
+  using Act = nbm::ma::BandKnobGuard::Act;
+  QString const band = nominalRxBand ();
+  switch (m_nbmBandKnob.confirm (now, band, cat && (m_nbmMaOn || m_nbmHuntOn)))
+    {
+    case Act::Wait: m_nbmBandKnobTimer.start (); break;
+    case Act::Stop: nbmBandKnobStop (m_nbmBandKnob.stoppedFrom (), band); break;
+    case Act::Nothing: break;
+    }
+}
+
+void MainWindow::nbmBandKnobStop (QString const& from, QString const& to)
+{
+  bool const ma = m_nbmMaOn;
+  bool const hunt = m_nbmHuntOn;
+  bool const txOn = m_auto || m_transmitting || m_tune || g_iptt == 1;
+  int const queued = m_nbmMaQueue.size () + m_nbmMaSlots.size ();
+  LOG_WARN ("BANDA: la radio e' passata da " << from.toStdString () << " a " << to.toStdString ()
+            << " (manopola o comando della radio) con " << (ma ? "Multi Answer" : "") << (ma && hunt ? " e " : "")
+            << (hunt ? "Caccia W&P+" : "") << " accese: " << (txOn ? "TX fermata, " : "")
+            << (ma ? "Multi Answer spenta" : "") << (ma && hunt ? ", " : "") << (hunt ? "Caccia spenta" : "")
+            << ", coda della banda vecchia svuotata (" << queued << " chiamate e slot)");
+  m_nbmHuntTxBlocked = m_nbmMaHalt = true;
+  if (txOn) requestTxStop (TxEvidence::TxStopReason::UserHalt);
+  // nbmMaSet (false) svuota coda, slot, bersaglio, prove, lasciati, ignorati e messaggi della TX; qui anche le
+  // risposte del periodo e chi ho chiamato (W2): erano tutte della banda vecchia
+  if (ma) nbmMaSet (false);
+  m_nbmMaQueue.clear ();
+  m_nbmMaSlots.clear ();
+  m_nbmMaSlotRx.clear ();
+  m_nbmMaToMe.clear ();
+  m_nbmMaRecent.clear ();
+  m_nbmMaTxMsgs.clear ();
+  m_nbmMaWaveMsgs.clear ();
+  m_nbmMaTarget.clear ();
+  m_nbmMaTxTo.clear ();
+  m_nbmMaHeardTarget = false;
+  m_nbmMaCqAfterQso = false;
+  m_nbmMaPrevDriving = false;
+  if (hunt) nbmHuntSet (false, tr ("band changed on the radio"));
+  m_nbmHuntCallers.clear ();
+  if (ma) nbmMaRefresh ();
+  showStatusMessage (tr ("The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of "
+                         "the old band cleared. Turn them on again on the new band.").arg (from, to));
+}

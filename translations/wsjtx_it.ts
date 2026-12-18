@@ -22138,6 +22138,16 @@ Migliore adesso per le meteore sporadiche: lato %9 = HOT %10. Al rotore: %11°.<
         <translation>La porta %1 della radio è tornata: mi ricollego. La trasmissione resta spenta finché non la riattivi.</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>band changed on the radio</source>
+        <translation>banda cambiata sulla radio</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of the old band cleared. Turn them on again on the new band.</source>
+        <translation>La radio è passata da %1 a %2: trasmissione, Multi Answer e Caccia fermate, chiamate della banda vecchia tolte. Riaccendile sulla banda nuova.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.cpp" line="1"/>
         <source>TCI connection lost</source>
         <translation>Collegamento TCI perso</translation>

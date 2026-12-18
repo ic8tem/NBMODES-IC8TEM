@@ -941,6 +941,131 @@ private slots:
     QVERIFY (msgs.contains (QStringLiteral ("JA1AAA IC8TEM RR73")));
     QCOMPARE (m.logBook, (QStringList {"K1BBB", "VK2CCC"}));
   }
+  // IC8TEM-Claude (18/12, voce 499, IC8TEM: «Ferma MA e Caccia»): banda cambiata dalla manopola con MA o Caccia
+  // accese (nbm::ma::BandKnobGuard)
+  void bandKnobStopsOnlyOnARealBandChange ()
+  {
+    using G = nbm::ma::BandKnobGuard;
+    using A = G::Act;
+    G g;
+    QString const b20 = QStringLiteral ("20m"), b17 = QStringLiteral ("17m");
+    // spente: la banda di lavoro segue la radio
+    QCOMPARE (g.observe (1000, b20, b20, false), A::Nothing);
+    QCOMPARE (g.home (), b20);
+    // accese, piccolo spostamento dentro la banda: niente
+    QCOMPARE (g.observe (2000, b20, b20, true), A::Nothing);
+    // manopola su 17 m: si aspetta la conferma
+    QCOMPARE (g.observe (10000, b17, b20, true), A::Wait);
+    QCOMPARE (g.confirm (10000 + G::kConfirmMs - 1, b17, true), A::Wait);
+    QCOMPARE (g.confirm (10000 + G::kConfirmMs, b17, true), A::Stop);
+    QCOMPARE (g.stoppedFrom (), b20);
+    QCOMPARE (g.home (), b17);
+    // dopo lo stop la banda nuova e' quella di lavoro: niente secondo stop
+    QCOMPARE (g.observe (20000, b17, b17, true), A::Nothing);
+  }
+
+  void bandKnobBackBeforeConfirmDoesNothing ()
+  {
+    using G = nbm::ma::BandKnobGuard;
+    using A = G::Act;
+    G g;
+    QString const b40 = QStringLiteral ("40m"), b30 = QStringLiteral ("30m");
+    g.observe (0, b40, b40, false);
+    QCOMPARE (g.observe (5000, b30, b40, true), A::Wait);
+    QCOMPARE (g.observe (5500, b40, b40, true), A::Nothing);   // tornata sulla banda di lavoro
+    QCOMPARE (g.confirm (7000, b40, true), A::Nothing);
+    // lettura isolata (CAT sbagliato) e poi di nuovo la banda di lavoro al momento della conferma
+    QCOMPARE (g.observe (8000, b30, b40, true), A::Wait);
+    QCOMPARE (g.confirm (9600, b40, true), A::Nothing);
+  }
+
+  // fuori banda (manopola che attraversa il bordo) o lettura vuota: non ferma; la banda dopo si'
+  void bandKnobOutOfBandWaits ()
+  {
+    using G = nbm::ma::BandKnobGuard;
+    using A = G::Act;
+    G g;
+    QString const b20 = QStringLiteral ("20m"), b17 = QStringLiteral ("17m");
+    g.observe (0, b20, b20, false);
+    QCOMPARE (g.observe (1000, QString {}, b20, true), A::Nothing);
+    QCOMPARE (g.observe (1100, QStringLiteral ("OOB"), b20, true), A::Nothing);
+    QCOMPARE (g.observe (1200, b17, b20, true), A::Wait);
+    QCOMPARE (g.confirm (2800, QString {}, true), A::Wait);   // di nuovo fuori banda: si riguarda
+    QCOMPARE (g.confirm (4400, b17, true), A::Stop);
+  }
+
+  // cambi chiesti da NBMODES (pulsanti, bande programmate, rotazione): mai uno stop, nemmeno con la lettura vecchia
+  // che arriva dopo la richiesta
+  void bandKnobIgnoresNbmodesRequests ()
+  {
+    using G = nbm::ma::BandKnobGuard;
+    using A = G::Act;
+    G g;
+    QString const b20 = QStringLiteral ("20m"), b15 = QStringLiteral ("15m");
+    g.observe (0, b20, b20, true);
+    g.moved (10000);                 // dispatchNominalFrequency
+    g.moved (10000, b15, b15);       // synchronizeOperatingBandState (NominalRequest)
+    QCOMPARE (g.home (), b15);
+    QCOMPARE (g.observe (10200, b20, b20, true), A::Nothing);   // la radio dice ancora la frequenza vecchia
+    QCOMPARE (g.observe (11000, b15, b15, true), A::Nothing);
+    // richiesta fatta mentre una banda nuova aspettava la conferma: vale quella di NBMODES
+    QCOMPARE (g.observe (30000, b20, b15, true), A::Wait);
+    g.moved (30500, b15, b15);
+    QCOMPARE (g.confirm (31600, b20, true), A::Nothing);
+  }
+
+  // split «Fake It» crossband o QO-100 con due transverter: durante (e subito dopo) la TX il VFO e' sulla banda di
+  // trasmissione, che non e' un cambio di banda. Nello split sulla stessa banda la TX e' gia' sulla banda di lavoro
+  void bandKnobIgnoresFakeItTxVfo ()
+  {
+    using G = nbm::ma::BandKnobGuard;
+    using A = G::Act;
+    G g;
+    QString const rx = QStringLiteral ("3cm"), tx = QStringLiteral ("13cm");   // QO-100: RX 10489, TX 2400
+    g.observe (0, rx, tx, false);
+    QCOMPARE (g.homeTx (), tx);
+    QCOMPARE (g.observe (1000, tx, tx, true), A::Nothing);   // TX: il VFO legge 2400
+    QCOMPARE (g.observe (13000, rx, tx, true), A::Nothing);  // fine TX
+    // crossband 6 m / 2 m: la radio resta sulla TX un attimo dopo la fine (ripristino del Fake It)
+    G x;
+    QString const b6 = QStringLiteral ("6m"), b2 = QStringLiteral ("2m"), b4 = QStringLiteral ("4m");
+    x.observe (0, b6, b2, false);
+    QCOMPARE (x.observe (5000, b2, b2, true), A::Nothing);
+    QCOMPARE (x.observe (6000, b6, b2, true), A::Nothing);
+    // la manopola porta davvero la RX su 4 m (anche con la MA che trasmette: la TX in corso non conta)
+    QCOMPARE (x.observe (7000, b4, b2, true), A::Wait);
+    QCOMPARE (x.confirm (8000, b2, true), A::Wait);           // lettura della TX in mezzo: si riguarda
+    QCOMPARE (x.confirm (9000, b4, true), A::Stop);
+  }
+
+  // FT8 con la MA che trasmette a ogni periodo: la banda nuova si vede anche fra una TX e l'altra (nessuna pausa)
+  void bandKnobDuringContinuousTx ()
+  {
+    using G = nbm::ma::BandKnobGuard;
+    using A = G::Act;
+    G g;
+    QString const b20 = QStringLiteral ("20m"), b40 = QStringLiteral ("40m");
+    g.observe (0, b20, b20, false);
+    QCOMPARE (g.observe (13000, b40, b40, true), A::Wait);   // letta fra la fine della TX e il periodo dopo
+    QCOMPARE (g.confirm (14600, b40, true), A::Stop);        // gia' dentro la TX dopo: si ferma lo stesso
+  }
+
+  // banda incerta per un minuto: la candidata si lascia, niente stop tardivo
+  void bandKnobGivesUpAfterAMinute ()
+  {
+    using G = nbm::ma::BandKnobGuard;
+    using A = G::Act;
+    G g;
+    QString const b20 = QStringLiteral ("20m"), b17 = QStringLiteral ("17m");
+    g.observe (0, b20, b20, false);
+    QCOMPARE (g.observe (1000, b17, b20, true), A::Wait);
+    QCOMPARE (g.confirm (2000, QString {}, true), A::Wait);
+    QCOMPARE (g.confirm (1000 + G::kGiveUpMs, QString {}, true), A::Nothing);
+    QVERIFY (g.candidate ().isEmpty ());
+    // MA spenta mentre aspettava: niente
+    QCOMPARE (g.observe (70000, b17, b20, true), A::Wait);
+    QCOMPARE (g.confirm (72000, b17, false), A::Nothing);
+  }
 };
 
 QTEST_GUILESS_MAIN (TestNbmMultiAnswerSim)

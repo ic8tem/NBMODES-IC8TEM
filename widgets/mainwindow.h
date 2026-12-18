@@ -1593,6 +1593,14 @@ private:
   void nbmCatPortSetup ();
   bool nbmCatPortCheck (char const * why, bool failing = false);   // vero se la porta manca
   bool nbmCatPortPresent (QString const& port) const;
+  // IC8TEM-Claude (18/12, voce 499, IC8TEM: «Ferma MA e Caccia»): banda cambiata dalla manopola della radio con MA o
+  // Caccia accese (regola in nbm::ma::BandKnobGuard)
+  nbm::ma::BandKnobGuard m_nbmBandKnob;
+  QTimer m_nbmBandKnobTimer;                // conferma della banda nuova dopo kConfirmMs
+  qint64 m_nbmBandKnobAskedMs {0};          // ora dell'ultimo cambio di RX mandato davvero alla radio da NBMODES
+  void nbmBandKnobObserve (bool nbmodesRequest);
+  void nbmBandKnobConfirm ();
+  void nbmBandKnobStop (QString const& from, QString const& to);
   bool nbmOfflineBandBlocksTx ();                 // voce 479: finestra e radio su bande diverse -> niente TX   // voce 479: la banda scelta a radio ferma, appena risponde
   bool m_nbmRecoverDispatch {false};        // dopo un rifiuto: invia la frequenza scelta anche a Monitor spento
   bool m_nbmFailedTxPath {false};           // la frequenza rifiutata era quella di trasmissione (split)

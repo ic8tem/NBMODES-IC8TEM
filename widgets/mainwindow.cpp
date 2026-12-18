@@ -17501,6 +17501,7 @@ bool MainWindow::dispatchNominalFrequency (RigFrequency::Request const& request,
                                            bool monitoring)
 {
   if (!nominalFrequencyChangeAllowed (origin)) return false;
+  m_nbmBandKnob.moved (QDateTime::currentMSecsSinceEpoch ());   // voce 499: cambio chiesto da NBMODES, non la manopola
   auto const accepted = !((monitoring || m_transmitting) && m_config.transceiver_online ())
     || m_config.request_frequency (request, RigFrequencyChangePolicy::ChangeKind::NominalQsy);
   if (!accepted && origin == FrequencyRequestOrigin::User)
@@ -17508,6 +17509,9 @@ bool MainWindow::dispatchNominalFrequency (RigFrequency::Request const& request,
       statusBar ()->showMessage (
         tr ("Stop transmitting or tuning before changing the dial frequency."), 5000);
     }
+  // voce 499: solo un cambio mandato davvero alla radio sposta la banda di lavoro (a Monitor spento resta li')
+  if (accepted && (monitoring || m_transmitting) && m_config.transceiver_online ())
+    m_nbmBandKnobAskedMs = QDateTime::currentMSecsSinceEpoch ();
   return accepted;
 }
 
