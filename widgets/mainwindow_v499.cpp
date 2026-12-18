@@ -249,3 +249,34 @@ void MainWindow::nbmBandKnobStop (QString const& from, QString const& to)
   showStatusMessage (tr ("The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of "
                          "the old band cleared. Turn them on again on the new band.").arg (from, to));
 }
+
+// IC8TEM-Claude (18/12, voce 499, IC8TEM: «Copia di sicurezza»): copia dell'ultimo .ini buono (widgets/NbmIniBackup.hpp).
+// QSettings scrive il .ini da solo poco dopo ogni modifica; qui, una volta al minuto, se il file e' cambiato ed e' sano
+// diventa la copia di sicurezza. All'avvio la rimette main.cpp, alla chiusura la aggiorna main.cpp dopo l'ultimo sync.
+// Costo: un'occhiata alla data del file al minuto; la lettura (decine di kB) solo quando e' cambiato.
+void MainWindow::nbmIniBackupSetup ()
+{
+  auto * t = new QTimer {this};
+  connect (t, &QTimer::timeout, this, [this] {nbmIniBackupTick ();});
+  t->start (60000);
+  QTimer::singleShot (15000, this, [this] {nbmIniBackupTick ();});   // la prima subito dopo l'avvio
+}
+
+void MainWindow::nbmIniBackupTick ()
+{
+  QString const ini = m_settings->fileName ();
+  if (ini.isEmpty () || !m_nbmIniWatch.changed (ini)) return;
+  static auto lastBad = nbm::inibackup::Health::Good;   // nel registro una volta per guasto, non ogni minuto
+  nbm::inibackup::Health health {nbm::inibackup::Health::Good};
+  if (nbm::inibackup::keep (ini, &health))
+    LOG_INFO ("Impostazioni: copia di sicurezza aggiornata (" << nbm::inibackup::backupPath (ini).toStdString () << ")");
+  else if (health != nbm::inibackup::Health::Good)
+    {
+      // mai copiare un file rovinato sopra la copia buona; si riguarda al giro dopo (puo' essere a meta' scrittura)
+      m_nbmIniWatch.forget ();
+      if (health != lastBad)
+        LOG_WARN ("Impostazioni: il .ini ora e' " << nbm::inibackup::healthText (health)
+                  << ": copia di sicurezza NON aggiornata (resta quella di prima)");
+    }
+  lastBad = health;
+}

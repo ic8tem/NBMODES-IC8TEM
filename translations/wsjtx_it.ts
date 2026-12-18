@@ -29437,6 +29437,22 @@ To use another radio at the same time, give this instance a name (e.g. IC9700). 
 
 Per usare un&apos;altra radio insieme, dai un nome a questa istanza (es. IC9700). Parte con una copia delle tue impostazioni, senza la radio: scegli la sua radio in Impostazioni › Radio. La prossima volta puoi avviarla direttamente con  -r &lt;nome&gt;.</translation>
     </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>The settings file was damaged (probably the PC was switched off while it was being saved).</source>
+        <translation>Il file delle impostazioni era rovinato (probabilmente il PC si è spento mentre lo salvava).</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>NBMODES has put back the last good copy of your settings by itself. Check the radio and audio settings; changes made after that copy may be missing.
+
+The damaged file is kept as:
+%1</source>
+        <translation>NBMODES ha rimesso da solo l&apos;ultima copia buona delle tue impostazioni. Controlla le impostazioni della radio e dell&apos;audio: le modifiche fatte dopo quella copia possono mancare.
+
+Il file rovinato è conservato come:
+%1</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>

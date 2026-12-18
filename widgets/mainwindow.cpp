@@ -1765,6 +1765,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
         }
     });
   nbmCatPortSetup ();   // IC8TEM-Claude (18/12, voce 499, IC8TEM: «Riconnette da solo»): porta COM del CAT sparita
+  nbmIniBackupSetup ();   // IC8TEM-Claude (18/12, voce 499, IC8TEM: «Copia di sicurezza»): copia dell'ultimo .ini buono
   // IC8TEM-Claude (17/12, voce 485, tester IW2DNI, SunSDR + ExpertSDR3; decisione di IC8TEM via sessione generale: se
   // ExpertSDR smette di rispondere NBMODES «Riconnette da solo», con un avviso nella barra, un tentativo ogni 5 s come
   // col CAT, e non trasmette finche' il collegamento non e' tornato). I tentativi li fa TCITransceiver (voce 36, e la
