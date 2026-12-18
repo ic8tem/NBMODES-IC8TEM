@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // NBMODES-IC8TEM: aggiornamenti da GitHub (richiesta IC8TEM 30/11 sera, rivisti con la voce 454 del 16/12).
-// All'avvio e poi una volta al giorno chiede a GitHub, senza autenticazione, l'elenco delle release pubbliche; se ce
+// All'avvio, al massimo una volta al giorno (voce 454 seguito), chiede a GitHub, senza autenticazione, l'elenco delle release pubbliche; se ce
 // n'e' una piu' recente con il pacchetto di aggiornamento della stessa architettura (.nbmpkg2), lo scarica, controlla
 // lo SHA-256 e lo prepara in una cartella temporanea. Poi chiede all'operatore «Installo ora?» (mai durante la TX):
 // solo dopo il si' la finestra principale chiama applyAndRestart(), a stazione ferma; un piccolo script copia i file
@@ -50,7 +50,9 @@ namespace nbm
     // pronto da installare: pacchetto verificato E confermato dall'operatore (voce 454)
     bool ready () const {return !stagedVersion_.isEmpty () && confirmed_;}
 
-    void start ();                       // primo controllo dopo 90 s, poi ogni 24 ore
+    // voce 454 seguito (IC8TEM: «All'avvio, max 1 al giorno»): controllo 90 s dopo l'avvio solo se l'ultimo
+    // controllo riuscito ha piu' di 20 ore (margine sul giorno); niente controlli periodici col programma acceso
+    void start ();
     void checkNow (bool manual = false);
     // copia i file e riavvia; false (con il motivo in statusText) se non si puo'
     bool applyAndRestart (QStringList const& arguments);
@@ -89,6 +91,9 @@ namespace nbm
     void stage (QString const& version, QString const& digest, qint64 bytes);
     void reject (QString const& version, QString const& digest, QString const& why, bool persist);
     void maybeAsk ();
+    void autoCheck (bool retry);         // voce 454 seguito: controllo automatico (all'avvio o ripresa dopo un errore)
+    void noteCheckOk ();                 // voce 454 seguito: data dell'ultimo controllo riuscito, in UTC
+    void retryLater ();                  // dopo un errore: un tentativo fra un'ora (V2), solo se start () e' stata chiamata
     bool acquireLock ();
     void cleanStaging (QString const& keepVersion);
     QString stagingRoot () const;
@@ -99,7 +104,8 @@ namespace nbm
     QSettings * settings_;
     QString current_;
     QNetworkAccessManager * net_;
-    QTimer * timer_;
+    QTimer * timer_;                     // voce 454 seguito: solo la ripresa dopo un errore (una volta)
+    bool started_ {false};
     QTimer * askTimer_;
     QTimer * pumpTimer_;                 // voce 454 seguito: legge lo scaricamento e mette in pausa durante la TX
     struct Download;

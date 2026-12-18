@@ -44,6 +44,7 @@ inline std::atomic<quint64>& receiveAudioEpochCounter ()
 // IC8TEM-Claude (11/12, voce 180 = T1 #14, piano T1 secondo giro): il produttore usa solo l'audio (d2) e il
 // numero di campioni (params.kin). Prima teneva un dec_data_t intero: ss e savg (5,0 MB) prenotati per niente,
 // per ogni sorgente (scheda audio e TCI). Stessi nomi dei campi, cosi' Detector e TCITransceiver non cambiano.
+// voce 481 A9: area solo riservata e impegnata al primo uso (NbmLazyAlloc.hpp): mai direttamente a un'API di sistema
 struct ReceiveAudioStaging
 {
   short int d2[NTMAX*RX_SAMPLE_RATE];
@@ -134,7 +135,9 @@ public:
         if (block->epoch < epoch_ || block->start != 0) return false;
         auto const clearFrames = std::min (NTMAX * RX_SAMPLE_RATE,
           std::max ({periodFrames_, block->periodFrames, target.params.kin}));
-        std::fill_n (target.d2, clearFrames, short {0});
+        // voce 481 A9: stessi zeri di prima, ma le pagine mai impegnate non si toccano (sono gia' a zero): dopo un
+        // periodo lungo o un primo blocco con 1800 s non si impegnano 43 MB per scriverci zeri
+        nbm::lazy_zero (target.d2, std::size_t (clearFrames) * sizeof target.d2[0]);
         periodFrames_ = block->periodFrames;
         target.params.kin = 0;
         epoch_ = block->epoch;

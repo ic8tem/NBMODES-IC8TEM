@@ -1563,6 +1563,65 @@ private slots:
     QCOMPARE (writes (), 1);
   }
 
+  // IC8TEM-Claude (17/12, voce 485, IW2DNI con ExpertSDR3): il collegamento resta aperto e il server risponde ai ping,
+  // ma l'audio RX smette di arrivare. Prima NBMODES restava sordo per sempre; ora dopo 10 s richiede «audio_start»,
+  // senza chiudere il collegamento e senza guasti. Il server muto (nemmeno i pong) non si puo' fare con
+  // QWebSocketServer, che risponde ai ping da solo: quel caso lo prova test_nbm_tci_link (TciLiveness).
+  void stopped_rx_audio_is_requested_again_without_reconnecting ()
+  {
+    // rig con «Audio RX via TCI» scelto (tci__audio), come IW2DNI
+    RigHarness harness {[] (Transceiver::logger_type * logger, QString const& address) {
+        return std::unique_ptr<Transceiver> {new TCITransceiver {logger, {}, QStringLiteral ("0"), address, true, tci__audio}};
+      }};
+    QVERIFY (harness.listen ());
+    auto& server = harness.server ();
+    harness.set_command_handler ([&server] (QString const& verb, QStringList const& args, int) {
+        if (verb != QStringLiteral ("audio_start")) return false;
+        server.send_text (QStringLiteral ("audio_start:%1").arg (args.value (0)));
+        return true;
+      });
+    QVERIFY2 (harness.start (), qPrintable (harness.diagnostics ()));
+    auto const failure_cursor = harness.failure_count ();
+    auto const generation = server.connection_generation ();
+    auto const requests = [&server, generation] {
+        int n {0};
+        for (auto const& m : server.messages (Direction::ClientToServer, QStringLiteral ("audio_start")))
+          if (m.connection_generation == generation) ++n;
+        return n;
+      };
+    QCOMPARE (requests (), 1);   // quella dell'avvio
+    auto const audio_packet = [&server] {
+        QByteArray bytes;
+        if (!TciStream::prepare_float_frame (&bytes, 2 * 256)) return false;
+        auto * header = TciStream::header (&bytes);
+        header->receiver = 0;
+        header->sampleRate = 48000;
+        header->format = TciStream::Float32Format;
+        header->type = TciStream::RxAudioStream;
+        header->length = 2 * 256;
+        header->channels = 2;
+        return server.send_binary (bytes);
+      };
+    // revisione: 12 s di audio (piu' dei 10 s della soglia) senza nessuna richiesta, cosi' la prova fallisce se
+    // l'audio arrivato non venisse contato
+    QElapsedTimer streaming;
+    streaming.start ();
+    while (streaming.elapsed () < 12000)
+      {
+        QVERIFY (audio_packet ());
+        QTest::qWait (40);
+      }
+    QCOMPARE (requests (), 1);
+    QElapsedTimer quiet;
+    quiet.start ();
+    // poi l'audio si ferma: nessun messaggio dal server, solo i pong automatici ai ping di NBMODES
+    QVERIFY2 (server.wait_for ([&] {return requests () > 1;}, 14000), qPrintable (harness.diagnostics ()));
+    QVERIFY2 (quiet.elapsed () >= 9000, qPrintable (QString::number (quiet.elapsed ())));
+    QCOMPARE (server.connection_generation (), generation);   // il collegamento vivo non si chiude
+    QVERIFY (server.client_connected ());
+    QCOMPARE (harness.failure_count (), failure_cursor);
+  }
+
   void split_and_tx_vfo_settle_before_ptt ()
   {
     RigHarness harness;
@@ -1840,6 +1899,9 @@ private slots:
     QVERIFY2 (harness.start (), qPrintable (harness.diagnostics ()));
     auto const failure_cursor = harness.failure_count ();
     auto const first_generation = harness.server ().connection_generation ();
+    // IC8TEM-Claude (17/12, voce 485, IC8TEM: «Riconnette da solo»): la finestra sa che il collegamento e' giu' (avviso,
+    // niente TX) e quando torna
+    QSignalSpy link {&harness.rig (), &Transceiver::link_state_changed};
 
     QElapsedTimer elapsed;
     elapsed.start ();
@@ -1857,6 +1919,11 @@ private slots:
         return false;
       }, 4000));
     QCOMPARE (harness.failure_count (), failure_cursor);
+    QVERIFY2 (harness.server ().wait_for ([&link] {return link.size () >= 2;}, 4000), qPrintable (harness.diagnostics ()));
+    QCOMPARE (link.size (), 2);
+    QCOMPARE (link.at (0).at (0).toBool (), false);   // giu'
+    QCOMPARE (link.at (0).at (1).toBool (), false);   // chiuso dal server, non per silenzio
+    QCOMPARE (link.at (1).at (0).toBool (), true);    // tornato
 
     auto requested = state_from (harness);
     requested.frequency (14074125);

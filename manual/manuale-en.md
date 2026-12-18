@@ -3742,8 +3742,9 @@ to one source only.
 
 ### How it works
 
-- NBMODES checks GitHub about 90 seconds after start-up and then **once a day**. If GitHub does not answer it shows no
-  windows and retries after **one hour**.
+- NBMODES checks GitHub about 90 seconds after start-up, **at most once a day**: if the last successful check was less
+  than 20 hours ago it does not check at start-up; while the program stays open it does not check again. If GitHub does
+  not answer it shows no windows and retries after **one hour**. "Check now" can always be used.
 - It looks only at the **official versions** published on GitHub, never at test versions.
 - The new version is downloaded by itself and checked with its **SHA-256** fingerprint: if it does not match, the file
   is discarded. While transmitting, download and check stop and resume when TX is over. The package is unpacked **only

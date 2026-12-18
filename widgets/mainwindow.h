@@ -249,6 +249,7 @@ class MMTTYIF;
 #include "NbmShown.hpp"   // nbm::shown (voci 405 e 420)
 #include "NbmAlcGuard.hpp"   // voce 405
 #include "NbmGpuLeakGuard.hpp"   // voce 481
+#include "Transceiver/NbmTciLink.hpp"   // voce 485: nbm::TciLinkStatus
 
 class MainWindow
   : public MultiGeometryWidget<3, QMainWindow>
@@ -1554,6 +1555,8 @@ private:
   // tardivi (utc): la protezione dei lotti conta solo le righe che il principale poteva vedere (Hound 200-1000 Hz,
   // cascata stretta)
   QList<QPair<QString, QPair<int, int>>> m_nbmLateBand;
+  int m_nbmDecodeNfa {200};    // voce 483 seguito: banda dell'ultima decodifica del decoder principale
+  int m_nbmDecodeNfb {4000};
   QList<QPair<QString, qint64>> m_nbmLateFreq;   // IC8TEM-Claude (6/12, revisione): frequenza dei periodi tardivi (utc, Hz), in ordine di arrivo
   bool m_nbmLatePending {false};
   bool m_nbmLateLine {false};
@@ -1571,6 +1574,16 @@ private:
   bool m_nbmFreqFailurePending {false};     // il prossimo rigFailure viene da una frequenza rifiutata
   Frequency m_nbmOfflineBand {0};            // voce 479: banda scelta col CAT in riconnessione, da mandare al ritorno
   void nbmApplyOfflineBand (char const * why);
+  // IC8TEM-Claude (17/12, voce 485): collegamento TCI giu' (ExpertSDR fermo o chiuso), il TCI riprova da solo ogni 5 s
+  nbm::TciLinkStatus m_nbmTciLink;
+  QTimer m_nbmTciLinkTimer;                 // rinnova l'avviso nella barra ogni 5 s finche' il collegamento e' giu'
+  void nbmTciLinkNote ();
+  bool nbmTciLinkBlocksTx ();
+  bool nbmListenOnlyBlocksTx ();            // voce 485: radio comandata da un altro NBMODES, niente TX
+  QString nbmListenOnlyWhy () const;
+  void nbmListenOnlyApplyLock ();           // voce 485: Abilita TX, Tune e CQ grigi col motivo
+  bool m_nbmListenOnlyLocked {false};
+  QList<QPair<bool, QString>> m_nbmListenOnlySaved;
   bool nbmOfflineBandBlocksTx ();                 // voce 479: finestra e radio su bande diverse -> niente TX   // voce 479: la banda scelta a radio ferma, appena risponde
   bool m_nbmRecoverDispatch {false};        // dopo un rifiuto: invia la frequenza scelta anche a Monitor spento
   bool m_nbmFailedTxPath {false};           // la frequenza rifiutata era quella di trasmissione (split)

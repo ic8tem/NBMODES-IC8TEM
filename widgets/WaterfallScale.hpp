@@ -82,8 +82,8 @@ public:
 
   // IC8TEM-Claude (17/12, voce 483, IU8MHG Gianni non scendeva sotto 500 Hz; IC8TEM: «dobbiamo avere di base la partenza di
   // uno spettro audio che sia 0-3000hz»): i Bins/Pixel piu' fitti (interi, almeno 1) con cui widthPx pixel arrivano
-  // ALMENO a spanHz: il bordo destro della cascata e' anche il limite alto della decodifica (nfb = Fmax), quindi mai
-  // sotto (revisione: arrotondando al piu' vicino con 1200 px si fermava a 2636 Hz). FT8: 1024 px -> 4 (0-3000 Hz),
+  // ALMENO a spanHz (il limite alto della decodifica e' il bordo destro della cascata se va oltre 4000 Hz: voce 483
+  // seguito, widgets/NbmDecodeBand.hpp), quindi mai sotto (revisione: arrotondando al piu' vicino con 1200 px si fermava a 2636 Hz). FT8: 1024 px -> 4 (0-3000 Hz),
   // 1535 px -> 3 (0-3373 Hz), 800 px -> 6 (0-3516 Hz). 0 se larghezza o risoluzione non sono note: chi chiama non cambia
   static int binsPerPixelForSpanHz(double spanHz, int widthPx, double fftBinWidthHz)
   {

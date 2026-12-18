@@ -58,6 +58,9 @@
 #include "nbm_build_info.h"
 #include "nbm_variant.h"   // IC8TEM-Claude 4/12: nome dell'applicazione (normale o COLLAUDO)
 #include "widgets/NbmGpu.hpp"
+#include "widgets/NbmHostDialogs.hpp"   // voce 481 A14: nbm::totalRamMB
+#include "widgets/NbmPanelLines.hpp"
+#include "widgets/displaytext.h"
 #include <cstring>
 #include "widgets/NbmTheme.hpp"
 #include "widgets/NbmToolTipWrap.hpp"   // IC8TEM-Claude 9/12 voce 88: fumetti su piu' righe
@@ -78,6 +81,9 @@
 #include "widgets/NbmSupportBundle.hpp"   // IC8TEM-Claude (10/12, voce 153): --support-bundle
 #include "widgets/NbmGuiWatch.hpp"        // IC8TEM-Claude (17/12, voce 487): cane da guardia della finestra
 #include "widgets/NbmG7.hpp"              // IC8TEM-Claude (17/12, voce 487): attesa della scrittura di CALL3 alla chiusura
+#include "widgets/NbmHousekeeping.hpp"   // IC8TEM-Claude (17/12, voce 487): registri vecchi e avanzo della 484
+#include <QtConcurrent/QtConcurrentRun>
+#include <boost/log/core.hpp>
 #include "widgets/NbmInstance.hpp"   // IC8TEM-Claude (10/12, voce 118): gruppo della barra delle applicazioni
 #include "widgets/NbmInstanceLock.hpp"   // IC8TEM-Claude (17/12, voce 479): copia appesa, blocco orfano, seconda istanza
 #include <QElapsedTimer>
@@ -117,6 +123,7 @@
 #include "Radio.hpp"
 #include "models/FrequencyList.hpp"
 #include "widgets/SplashScreen.hpp"
+#include "widgets/NbmSplashRule.hpp"   // IC8TEM-Claude 17/12, voce 489: una volta a ogni versione
 #include "widgets/NbmFontEngine.hpp"   // IC8TEM-Claude 12/12, voce 390 B1
 #include "widgets/MessageBox.hpp"       // last to avoid nasty MS macro definitions
 
@@ -1507,10 +1514,20 @@ int main(int argc, char *argv[])
 
       SplashScreen splash;
       {
-        // change this key if you want to force a new splash screen
-        // for a new version, the user will be able to re-disable it
-        // if they wish
-        QString splash_flag_name {"Splash_v1.7"};
+        // IC8TEM-Claude (17/12, voce 489, decisione di IC8TEM): la schermata spenta con «Non mostrare più» ricompare
+        // una volta a ogni versione nuova. Si ricorda la versione per cui e' stata spenta (NbmSplashOffForVersion) al
+        // posto della chiave fissa Splash_v1.7 di WSJT-X, che qui si converte e si toglie (regole in NbmSplashRule.hpp)
+        auto const splash_version = QCoreApplication::applicationVersion ();
+        auto const splash_legacy = multi_settings.common_value (nbm::splash::legacyKey (), QVariant {});
+        auto const splash_off_for = nbm::splash::migratedOffVersion (
+            multi_settings.common_value (nbm::splash::offForVersionKey ()).toString (),
+            splash_legacy.isValid (), splash_legacy.toBool ());
+        if (splash_legacy.isValid ())
+          {
+            if (!splash_off_for.isEmpty ())
+              multi_settings.set_common_value (nbm::splash::offForVersionKey (), splash_off_for);
+            multi_settings.remove_common_value (nbm::splash::legacyKey ());
+          }
 #if defined(WSJT_TSAN_TEST_PROFILE)
         // GCC TSan cannot track Qt's instrumented SVG setjmp/longjmp rasterizer.
         auto const skip_splash = automated_test;
@@ -1518,10 +1535,10 @@ int main(int argc, char *argv[])
         auto const skip_splash = false;
 #endif
         if (!skip_splash
-            && multi_settings.common_value (splash_flag_name, true).toBool ())
+            && nbm::splash::shouldShow (splash_off_for, splash_version))
           {
-            QObject::connect (&splash, &SplashScreen::disabled, [&, splash_flag_name] {
-                multi_settings.set_common_value (splash_flag_name, false);
+            QObject::connect (&splash, &SplashScreen::disabled, [&, splash_version] {
+                multi_settings.set_common_value (nbm::splash::offForVersionKey (), splash_version);
                 splash.close ();
               });
             splash.show ();
@@ -1608,6 +1625,19 @@ int main(int argc, char *argv[])
         if (a.font () != font) a.setFont (font);
         if (a.styleSheet () != style_sheet) a.setStyleSheet (style_sheet);
       };
+      // IC8TEM-Claude (17/12, voce 487, IC8TEM: «30 giorni» per i registri verbosi vecchi e «Sì, al primo avvio» per
+      // %TEMP%\NBMODES-tardiva): pulizie in sottofondo, una volta per processo (widgets/NbmHousekeeping.hpp)
+      if (!automated_test)
+        {
+          auto old_late = QDir::temp ().absoluteFilePath (QStringLiteral ("NBMODES-tardiva"));
+          if (QStandardPaths::isTestModeEnabled ())   // prove: mai la cartella vera, solo quella data
+            old_late = qEnvironmentVariable ("NBM_TEST_OLD_LATE_DIR", QStringLiteral ("<nessuna>"));
+          QDir const housekeeping_data {QStandardPaths::writableLocation (QStandardPaths::AppLocalDataLocation)};
+          QtConcurrent::run ([housekeeping_data, old_late] {
+              for (auto const& line : nbm::housekeeping::runAtStart (housekeeping_data, old_late, QDateTime::currentDateTime ()))
+                LOG_INFO (line.toStdString ());
+            });
+        }
       do
         {
           PerformanceTrace::Phase runtime_prepare {"runtime.prepare"};
@@ -1783,6 +1813,10 @@ int main(int argc, char *argv[])
             }
 #endif
           Configuration::set_secret_store (&secretLoad, &secretStore);   // voce 203: prima della Configurazione
+          // IC8TEM-Claude (17/12, voce 481 A14, IC8TEM: «Sì, 2000 righe sui 4 GB»): storico dei pannelli piu' corto sui PC
+          // con 4 GB o meno, prima di creare i pannelli
+          DisplayText::setNbmMaxLines (nbm::panelMaxLines (nbm::totalRamMB ()));
+          LOG_INFO ("Pannelli delle decodifiche: al massimo " << DisplayText::nbmMaxLines () << " righe (RAM " << nbm::totalRamMB () << " MB)");
           MainWindow w(temp_dir, &multi_settings, decoderSession, downSampleFactor, &splash, env,
                        automated_test, original_style_sheet, std::move (audio_input),
 #ifdef WSJT_ENABLE_LIVE_AUDIO_TEST
@@ -2022,7 +2056,7 @@ int main(int argc, char *argv[])
                                     multi_settings.settings ()->fileName (), a.applicationName (), QDir::homePath (),
                                     QStandardPaths::isTestModeEnabled (), nbm::support::screensText ());
               auto * nbm_gui_beat = new QTimer {&w};
-              QObject::connect (nbm_gui_beat, &QTimer::timeout, &w, [&w] {nbm::guiwatch::beat (w.decoderBusy ());});
+              QObject::connect (nbm_gui_beat, &QTimer::timeout, &w, [&w] {nbm::guiwatch::beat (w.decoderBusy (), QApplication::activeModalWidget () != nullptr);});
               nbm_gui_beat->start (1000);
             }
           result = a.exec();
@@ -2073,8 +2107,24 @@ int main(int argc, char *argv[])
       while (!multi_settings.exit () && !result && !automated_test);
       nbm::guiwatch::stop ();   // IC8TEM-Claude (17/12, voce 487)
       // IC8TEM-Claude (17/12, voce 487, revisione): la scrittura di CALL3.TXT partita alla chiusura finisce prima che il
-      // blocco dell'istanza si tolga (una copia avviata subito dopo non la incrocia); la finestra e' gia' sparita
-      nbm::G7Locator::waitCloseWrite (60000);
+      // blocco dell'istanza si tolga (una copia avviata subito dopo non la incrocia); la finestra e' gia' sparita.
+      // IC8TEM: «Fino a 30 s», poi si esce: ~QApplication aspetterebbe il thread senza limite, quindi uscita diretta.
+      // Revisione: le impostazioni scritte alla chiusura stanno ancora nella memoria di QSettings (nessun sync):
+      // prima il sync e il registro, poi TerminateProcess come nelle altre uscite forzate (Configuration.cpp, voce 479:
+      // niente distacco delle DLL con un thread del pool ucciso a meta')
+      if (!nbm::G7Locator::waitCloseWrite (30000))
+        {
+          LOG_WARN ("CALL3.TXT: si esce senza aspettare oltre i 30 s: il file di prima resta intatto (salvataggio atomico),"
+                    " persi solo i nominativi nuovi di questa sessione");
+          multi_settings.settings ()->sync ();
+          boost::log::core::get ()->flush ();
+          std::fflush (nullptr);
+          instance_lock.unlock ();
+#ifdef Q_OS_WIN
+          TerminateProcess (GetCurrentProcess (), static_cast<UINT> (result));
+#endif
+          std::_Exit (result);
+        }
 
       // clean up lazily initialized resources
       jtty_release_fft_resources ();

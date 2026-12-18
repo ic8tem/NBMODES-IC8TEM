@@ -1325,14 +1325,18 @@ namespace nbm
     return f;
   }
 
-  void G7Locator::waitCloseWrite (int ms)
+  bool G7Locator::waitCloseWrite (int ms)
   {
     auto& f = closeWrite ();
-    if (f.isFinished ()) return;
+    if (f.isFinished ()) return true;
     QElapsedTimer t;
     t.start ();
     while (!f.isFinished () && t.elapsed () < ms) QThread::msleep (20);
-    if (!f.isFinished ()) LOG_WARN ("CALL3.TXT: scrittura di chiusura non finita dopo " << ms / 1000 << " s, si va avanti");
+    if (f.isFinished ()) return true;
+    // IC8TEM-Claude (17/12, voce 487, IC8TEM: «Fino a 30 s»): QSaveFile sostituisce CALL3.TXT solo a scrittura
+    // completa; chi chiama decide se uscire (main.cpp) o andare avanti (cambio di configurazione: la scrittura arriva)
+    LOG_WARN ("CALL3.TXT: salvataggio di chiusura non finito dopo " << ms / 1000 << " s");
+    return false;
   }
 
   // IC8TEM-Claude T1 (4/12): il corpo e' passato in apply_learned (sopra): via veloce riga per riga quando il file

@@ -47,6 +47,27 @@ IC8TEM, 18/12, sulla domanda dello studio `docs/studio-486-sqlite.md`: «Solo se
 - Costo: 4-6 ore; a ogni salvataggio dei locatori (ora ogni ora) va riscritto anche il .idx (19 MB).
 - Quando: solo se un tester con poca RAM lo chiede o se il registro mostra la RAM al limite con il CALL3 grande.
 
+## Voce 489 (17/12, IC8TEM): casella «Non mostrare più» della schermata d'avvio — FATTA il 17/12, resta il menu Aiuto
+IC8TEM: «c'è un problema con la schermata di avvio prima della gui principale: non funziona il tickbox di eliminazione dal prossimo avvio».
+- Fatto (commit 3f861ba0d, unito in rel1100 con 86ba3c4d8): la schermata si nasconde quando una finestra modale la blocca (prima restava in primo piano, disabilitata, con la casella sorda); casella tradotta; «una volta a ogni versione» con `NbmSplashOffForVersion` in [MultiSettings] (il vecchio `Splash_v1.7=false` diventa 1.10.0). Prova `test_nbm_splash_checkbox`.
+- **Da fare dopo la 1.11.0**: una voce nel menu Aiuto per riaccendere la schermata d'avvio (togliere `NbmSplashOffForVersion` dal gruppo comune con `MultiSettings::remove_common_value`), con il suo fumetto in `widgets/NbmMenuTipTexts.cpp` (voce 412) e il posto nel riordino dei menu (`widgets/mainwindow_nbmmenus.cpp`, `place (ui->menuHelp, …)`). Oggi, una volta spenta, la schermata torna solo alla versione nuova successiva. Lasciata fuori stanotte perché tocca il menu ad albero e i fumetti.
+## Voce 461 (secondo giro, 17-18/12): tre cose da fare dopo, non urgenti — DA FARE
+Dal controllo degli errori della 461 (report `docs/verifica-461-compilazione.md` § 6); la sessione generale il 18/12:
+«vanno in COMMIT-MANCANTI, non stanotte».
+1. **Aggiornamenti, una data per istanza e per configurazione.** `NBM/Update/LastCheckUtc` (voce 454 seguito) sta nel
+   .ini della configurazione corrente: con due radio (`--rig-name`, un .ini ciascuna) o con più configurazioni di
+   MultiSettings (al cambio le chiavi si spostano) i controlli all'avvio possono essere due o più al giorno. Come
+   `Rejected`, `Failed` e `Pending`. Se si vuole un solo controllo per PC: data in un valore comune
+   (`MultiSettings::set_common_value`, oggi l'Updater riceve solo un `QSettings*`) o in un file accanto alla cartella
+   di stage degli aggiornamenti.
+2. **Secondo display MS con le chiavi del primo.** Il secondo display (secondo canale SDR) legge e scrive le stesse
+   chiavi del primo (`NBM/MsSLimit`, livelli, tono e contrasto in `widgets/NbmPingDisplay.cpp`): spostando uno
+   slider del secondo cambia quello salvato del primo al prossimo avvio. Da decidere se le vuole separate (prefisso
+   per canale) o uguali di proposito.
+3. **Import JTDX senza potenza.** `RigPower` e `RigPower_off` del JTDX.ini non sono nella tabella di
+   `widgets/NbmJtdxFullImport.hpp`: la potenza in TX e quella a TX spenta non arrivano. Vedere a cosa corrispondono in
+   NBMODES (potenza memorizzata per banda?) prima di aggiungerle.
+
 ## Voce 483 (17/12, IU8MHG): spettro audio di base 0-3000 Hz, «Inizio» sempre in vista — FATTA il 17/12
 IC8TEM: «iu8mhg gianni non riesce a scendere di frequenza audio sotto i 500hz. sarà questa anche una impostazione modificabile, ma dobbiamo avere di base la partenza di uno spettro audio che sia 0-3000hz. va citato nei ringraziamenti. ti metto anche il verboso».
 - Causa (pacchetto di assistenza di Gianni, 1.10.0, 17/12 17:22 UTC): il 16/12 alle 19:40 Gianni ha importato 276 valori dal suo WSJT-X.ini, fra cui `WideGraph/StartFreq=500` e `HideControls=true`. La casella «Inizio» stava fra i comandi nascosti dello Spettro (Vista › Comandi dello spettro, spenti di serie), quindi non la trovava; con lo spettro da 500 Hz anche il decodificatore cerca solo da 500 Hz in su (`nfa` = inizio dello spettro). Nei profili HF/VHF lo spettro non c'è.

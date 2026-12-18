@@ -135,6 +135,8 @@ bool MainWindow::canEnableAutoTx (TxControlOrigin origin, TxEnableIntent intent)
   // IC8TEM-Claude (10/12, voce 202): ascolto a rotazione (solo RX): Abilita TX non si accende da nessuna origine
   // (pulsante, tasti, UDP, Multi Answer, Caccia, Ricercati)
   if (nbm::rxhop::txBlocked (m_nbmRxHopOn)) return false;
+  // IC8TEM-Claude (17/12, voce 485): radio comandata da un altro NBMODES (solo ascolto): da nessuna origine
+  if (m_config.rig_listen_only ()) return false;
   // IC8TEM-Claude (12/12, voce 396, registri di IW2DNI): dopo lo stop per ROS alta nessun percorso automatico (Reply UDP
   // di un programma esterno, Aggancio, Wait, Caccia…) riaccende la TX; la riaccende solo l'operatore (origine Local)
   if (origin == TxControlOrigin::Automatic && nbmSwrTxBlocked ()) return false;
@@ -600,6 +602,13 @@ void MainWindow::setTuneEnabled (bool checked, TxControlOrigin origin)
     {
       ui->tuneButton->setChecked (false);
       showStatusMessage (tr ("Band rotation listening (RX only): transmission blocked"));
+      return;
+    }
+  // IC8TEM-Claude (17/12, voce 485): radio comandata da un altro NBMODES (solo ascolto): Tune non si accende
+  if (checked && m_config.rig_listen_only ())
+    {
+      ui->tuneButton->setChecked (false);
+      showStatusMessage (tr ("Listen only: the radio is controlled by another NBMODES, no transmission."));
       return;
     }
   if (checked) endQsoRepeat (QsoRepeatEnd::Superseded);

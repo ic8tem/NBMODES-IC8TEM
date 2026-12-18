@@ -850,7 +850,10 @@ void TestConfigurationDialogLayout::selectedTabKeepsItsWidth ()
       // margini interni, bordo e margine esterno della scheda (stile del tema, oppure pillole)
       int const chrome = pills ? 11 + 11 + 2 + 5 : 14 + 14 + 2;
       auto selected_font = bar->font ();
-      selected_font.setWeight (QFont::DemiBold);
+      // voce 461 (secondo giro): il peso col quale si disegna la scheda scelta e' quello del foglio di stile
+      // («font-weight: 600»), che Qt 5 converte in 600 / 8 = 75 = QFont::Bold. Con DemiBold (63) Tahoma su Windows
+      // usciva in semigrassetto sintetico, 2 pixel piu' largo di come si disegna davvero: falso allarme
+      selected_font.setWeight (qMin (600 / 8, 99));
       auto const needed = QFontMetrics {selected_font}.size (Qt::TextShowMnemonic, bar->tabText (index)).width ();
       auto const available = bar->tabRect (index).width () - chrome;
       QVERIFY2 (needed <= available,

@@ -638,6 +638,8 @@ public:
   Q_SIGNAL void transceiver_update (Transceiver::TransceiverState const&) const;
   // NBMODES (voce 47): potenza RF letta dalla radio; available = false se la radio non la offre via CAT
   Q_SIGNAL void transceiver_rf_power_level (bool available, int percent) const;
+  // IC8TEM-Claude (17/12, voce 485): collegamento TCI perso / tornato, la radio resta aperta (MainWindow: avviso, niente TX)
+  Q_SIGNAL void transceiver_link_changed (bool up, bool stale) const;
   Q_SIGNAL void transceiver_TCIframesWritten (qint64) const;
   Q_SIGNAL void transceiverReceiveAudio (ReceiveAudio) const;
   Q_SIGNAL void continuousAudioAvailable (JttyReceiveMailboxPtr) const;
@@ -675,6 +677,9 @@ public:
   // IC8TEM-Claude (17/12, voce 479, tester IK0LYL): il thread della radio non risponde da 45 s (chiamata ferma nel
   // driver della porta): vero finche' non torna a rispondere. Il segnale dice i cambi (nbm::cat::ThreadWatch)
   bool cat_thread_stuck () const;
+  // IC8TEM-Claude (17/12, voce 485): la radio e' comandata da un altro NBMODES, questa copia e' in solo ascolto (niente TX)
+  bool rig_listen_only () const;
+  Q_SIGNAL void rig_listen_only_changed (bool listenOnly, QString const& rigName, QString const& where, bool tci) const;
   Q_SIGNAL void cat_thread_stuck_changed (bool stuck, qint64 waitingMs) const;
 
   // signal announces audio devices are being enumerated

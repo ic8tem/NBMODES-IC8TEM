@@ -50,6 +50,7 @@ EmulateSplitTransceiver::EmulateSplitTransceiver (logger_type * logger,
     Q_EMIT failure (reason);
   });
   connect (wrapped_.get (), &Transceiver::rf_power_level, this, &Transceiver::rf_power_level);
+  connect (wrapped_.get (), &Transceiver::link_state_changed, this, &Transceiver::link_state_changed);   // voce 485
 }
 
 void EmulateSplitTransceiver::set (TransceiverState const& s, unsigned sequence_number) noexcept

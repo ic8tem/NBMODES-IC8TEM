@@ -18,6 +18,7 @@
 #include <QUuid>
 
 #include "Logger.hpp"
+#include "NbmGuiWatch.hpp"   // IC8TEM-Claude (17/12, voce 487): pausa del cane da guardia della finestra
 
 namespace
 {
@@ -173,6 +174,8 @@ QString nbm::qsoKey (QString const& rec)
 
 nbm::ImportResult nbm::importQsos (ImportKind kind, QString const& sourcePath, QString const& nbmLogPath)
 {
+  // IC8TEM-Claude (17/12, voce 487): un import grande su un PC vecchio tiene la finestra a lungo, non e' un blocco
+  nbm::guiwatch::Pause const watchPause;
   ImportResult r;
   QStringList records;
 

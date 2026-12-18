@@ -187,6 +187,7 @@ void MainWindow::nbmLateMaybeStart ()
           m_nbmLateMshvLines.clear ();
           m_nbmLateMshvUtc = m_nbmLateUtc;
           m_nbmLateMshvStartMs = now;
+          m_nbmLateMshv->setDecodeHighHz (m_nbmDecodeNfb);   // voce 483 seguito: come il decoder principale
           m_nbmLateMshv->decodePeriod (m_nbmLateBuf.constData (), m_nbmLateBuf.size (), m_nbmLateUtc);
         }
     }
@@ -339,7 +340,8 @@ void MainWindow::nbmLateMaybeStart ()
     m_nbmLateProc->setProcessEnvironment (env);
   }
   // voce 484 (revisione): banda della decodifica finale appena conclusa, per la protezione dei lotti in nbmLateIngest
-  m_nbmLateBand.append (qMakePair (m_nbmLateUtc, qMakePair (int (dec_data.params.nfa), int (dec_data.params.nfb))));
+  // voce 483 seguito (revisione): la banda salvata in decode (), non dec_data, che dataSink riscrive a ogni blocco
+  m_nbmLateBand.append (qMakePair (m_nbmLateUtc, qMakePair (m_nbmDecodeNfa, m_nbmDecodeNfb)));
   while (m_nbmLateBand.size () > 8) m_nbmLateBand.removeFirst ();
   m_nbmLateStartMs = now;
   nbmLateDbPrefetch ();   // IC8TEM-Claude (17/12, voce 487): il database pronto prima delle prime righe tardive
