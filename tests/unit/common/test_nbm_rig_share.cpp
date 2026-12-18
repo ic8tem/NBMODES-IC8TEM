@@ -208,6 +208,18 @@ private:
     QCOMPARE (s.after ("cat-com7", rs::Session::Lock::Taken), Step::Keep);
     QVERIFY (rs::okReleasesListenOnly (true, s.before ("cat-com7")));
     QVERIFY (!rs::okReleasesListenOnly (true, s.before ("cat-com4")));   // OK tornando alla COM4: resta in solo ascolto
+    // revisione avversaria: copia NORMALE con la COM4, Test CAT sulla COM5 di un altro NBMODES (solo ascolto), poi
+    // Annulla: riaperta la COM4 (nostra) il ritorno e' in sospeso e la chiusura delle Impostazioni lo conferma
+    rs::Session n;
+    QCOMPARE (n.after ("cat-com4", rs::Session::Lock::Taken), Step::Keep);
+    n.released ();                                                          // radio cambiata: blocco lasciato
+    QCOMPARE (n.after ("cat-com5", rs::Session::Lock::Busy), Step::ListenOnly);
+    a = rs::afterOpen (false, true, true);
+    QVERIFY (a.listenOnly);
+    QCOMPARE (n.after ("cat-com4", rs::Session::Lock::Taken), Step::Keep);   // Annulla riapre la COM4
+    a = rs::afterOpen (a.listenOnly, false, true);
+    QVERIFY (a.pendingOff);
+    QVERIFY (rs::okReleasesListenOnly (a.pendingOff, n.before ("cat-com4")));   // la TX torna
     // senza Impostazioni aperte (avvio, riconnessione) una radio libera toglie il solo ascolto come prima
     a = rs::afterOpen (true, false, false);
     QVERIFY (!a.listenOnly);
