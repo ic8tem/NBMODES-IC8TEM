@@ -324,7 +324,16 @@ void MainWindow::nbmLateMaybeStart ()
       m_nbmLateProc = new QProcess {this};
       nbm::trackChildProcess (m_nbmLateProc.data ());   // IC8TEM-Claude (4/12, risorse): CPU anche da finito
       connect (m_nbmLateProc.data (), QOverload<int, QProcess::ExitStatus>::of (&QProcess::finished), this,
-               [this] (int, QProcess::ExitStatus) {nbmLateFinished ();});
+               [this, proc = m_nbmLateProc.data ()] (int code, QProcess::ExitStatus st) {
+                 // IC8TEM-Claude (18/12, voce 496, IC8TEM: «Riavvio da solo»): il decoder tardivo e' gia' un processo
+                 // nuovo a ogni periodo, quindi «riparte da solo» al periodo dopo; qui solo la riga nel registro (proc e'
+                 // il processo che manda il segnale, vivo anche se la finestra si sta smontando)
+                 if (st != QProcess::NormalExit || code != 0)
+                   LOG_WARN ("FASE TARDIVA " << proc->property ("utc").toString ().toStdString ()
+                             << ": decoder tardivo uscito da solo (codice " << code
+                             << (st != QProcess::NormalExit ? ", crash" : "") << "), riparte al periodo dopo");
+                 nbmLateFinished ();
+               });
     }
   m_nbmLateProc->setProperty ("utc", m_nbmLateUtc);
   m_nbmLateProc->setWorkingDirectory (tmp.absolutePath ());
@@ -345,7 +354,16 @@ void MainWindow::nbmLateMaybeStart ()
   while (m_nbmLateBand.size () > 8) m_nbmLateBand.removeFirst ();
   m_nbmLateStartMs = now;
   nbmLateDbPrefetch ();   // IC8TEM-Claude (17/12, voce 487): il database pronto prima delle prime righe tardive
+#ifdef Q_OS_WIN
+  // IC8TEM-Claude (18/12, voce 496): niente finestra «ha smesso di funzionare» se il decoder tardivo va in crash (come
+  // Decodium sopra): resterebbe vivo e la fase tardiva salterebbe ogni periodo dopo («non ha ancora finito»)
+  UINT const oldLateErrMode = SetErrorMode (0);
+  SetErrorMode (oldLateErrMode | SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX | SEM_NOOPENFILEERRORBOX);
+#endif
   m_nbmLateProc->start (exe, args);
+#ifdef Q_OS_WIN
+  SetErrorMode (oldLateErrMode);
+#endif
   nbmPriorityLateChild (m_nbmLateProc.data ());   // voce 232: sotto il normale (solo con l'opzione)
   LOG_INFO ("FASE TARDIVA " << m_nbmLateUtc.toStdString () << ": avviata (finale in " << finalMs << " ms, "
             << m_nbmLateSeen.size () << " righe note)");

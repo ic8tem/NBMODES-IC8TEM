@@ -2913,6 +2913,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
     m_nbmDaily->start (60 * 60 * 1000);
     QTimer::singleShot (20000, this, &MainWindow::nbmDailyUpdates);
   }
+  nbmV496Setup ();   // IC8TEM-Claude (18/12, voce 496): collegamenti all'avvio (widgets/mainwindow_v496.cpp)
 
 // this must be the last statement of constructor
   runtime_initialize.finish ();
@@ -8414,6 +8415,11 @@ void MainWindow::handleDecoderFailure (DecoderBackend::Failure const& failure)
 {
   m_bestSP.failRequest ();
   using Kind = DecoderBackend::Failure::Kind;
+  // IC8TEM-Claude (18/12, voce 496, revisione): il decoder rilanciato dopo un'uscita da solo che non parte si riprova
+  // (5, 15, 60 s) invece di chiudere il programma (widgets/mainwindow_v496.cpp)
+  // voce 496 pezzo 4 (IC8TEM: «Spiego cosa fare»): decoder o sua DLL mancante (antivirus): popup, niente riprove
+  if (nbmDecoderFileMissing (failure)) return;
+  if (nbmDecoderReplacementFailed (failure)) return;
   switch (failure.kind)
     {
     case Kind::StartError:
@@ -8448,6 +8454,14 @@ void MainWindow::handleDecoderFailure (DecoderBackend::Failure const& failure)
     case Kind::Exit:
       {
         if (m_closing || !m_valid) return;
+        // IC8TEM-Claude (18/12, voce 496, IC8TEM: «Riavvio da solo»): il decoder uscito dopo l'avvio si riavvia,
+        // niente piu' messaggio e chiusura del programma (widgets/mainwindow_v496.cpp). Il codice sotto resta per le
+        // prove automatiche, che vogliono vedere l'errore
+        if (!m_automated_test)
+          {
+            nbmDecoderExited (failure);
+            return;
+          }
         auto const failed = subProcessFailed (
           failure.program, failure.arguments, failure.code,
           failure.crashed ? QProcess::CrashExit : QProcess::NormalExit,
@@ -14158,7 +14172,12 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
                              request ? request->data.mode : mode, QDateTime::currentMSecsSinceEpoch ());
   QString date = QSO_date_on.toString("yyyyMMdd");
   m_lastloggedcall=call; //ft8md
-  if (!m_logBook.add (call, grid, m_config.bands()->find(dial_freq), mode, ADIF))
+  // IC8TEM-Claude (18/12, voce 496, IC8TEM: «File di riserva e riprova»): con il log bloccato da un altro programma il
+  // QSO va nel file di riserva accanto al log (avviso leggero nella barra) e nel log appena si libera
+  // (widgets/mainwindow_v496.cpp); il messaggio di prima solo se non si scrive neanche la riserva. Un QSO in riserva
+  // e' al sicuro: esce dai Ricercati come uno nel log (revisione)
+  auto const nbmAdif = nbmAdifLog (call, grid, m_config.bands()->find(dial_freq), mode, ADIF);
+  if (nbmAdif == 2)
     {
       // IC8TEM-Claude (4/12, log IK0NHT): traccia nel log verboso anche l'errore di scrittura
       LOG_WARN ("LOG QSO " << call.toStdString () << ": impossibile scrivere nel registro \""
@@ -14174,7 +14193,9 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
       // IC8TEM-Claude (16/12, voce 452, IC8TEM: «Messaggio nella barra»): col Log automatico il pulsante Log QSO
       // registra senza finestra e senza segni, e IK3BNO l'ha premuto sette volte (D2UY 8 volte nel log). Ora ogni
       // registrazione riuscita, automatica o a mano, lo dice nella barra di stato
-      showStatusMessage (tr ("QSO with %1 logged (%2 %3)").arg (call, m_config.bands ()->find (dial_freq), mode));
+      // voce 496: col QSO in riserva resta l'avviso rosso di nbmAdifLog
+      if (nbmAdif == 0)
+        showStatusMessage (tr ("QSO with %1 logged (%2 %3)").arg (call, m_config.bands ()->find (dial_freq), mode));
       // voce 405: la finestra Log aperta mostra subito il QSO
       // IC8TEM-Claude (16/12, voce 447 A1, IC8TEM: «Sì, tutte e sei»): 4 s dopo e non subito. Il log arriva dopo RR73/73,
       // a fine periodo e vicino all'inizio della TX e delle passate tardive, che partono da timer del thread grafico: con

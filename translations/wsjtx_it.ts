@@ -18574,6 +18574,72 @@ Controlla l&apos;antenna</translation>
         <translation>QSO con %1 registrato (%2 %3)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Decoder restarted</source>
+        <translation>Decoder riavviato</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>The decoder closed by itself %1 times in the last 10 minutes. NBMODES restarted it each time and decoding goes on.
+
+If it keeps happening, create the support package (Help menu) and send it to IC8TEM together with the WAV files &quot;NBMODES-decoder-...wav&quot; saved in the same folder.</source>
+        <translation>Il decoder si è chiuso da solo %1 volte negli ultimi 10 minuti. NBMODES lo ha riavviato ogni volta e la decodifica continua.
+
+Se succede ancora, crea il pacchetto per l&apos;assistenza (menu Aiuto) e mandalo a IC8TEM insieme ai file WAV &quot;NBMODES-decoder-...wav&quot; salvati nella stessa cartella.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Decoder closed by itself: restarted</source>
+        <translation>Il decoder si è chiuso da solo: riavviato</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Log file locked: QSO with %1 kept in the reserve file, it goes into the log as soon as the file is free</source>
+        <translation>Log bloccato: QSO con %1 nel file di riserva, va nel log appena il file si libera</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>QSOs from the reserve file added to the log: %1</source>
+        <translation>QSO del file di riserva aggiunti al log: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>a DLL needed by %1 (Windows code %2). On Windows 7 the Windows update KB2999226 (Universal C Runtime) may be missing.</source>
+        <translation>una DLL che serve a %1 (codice di Windows %2). Su Windows 7 potrebbe mancare l&apos;aggiornamento di Windows KB2999226 (Universal C Runtime).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Decoder file missing</source>
+        <translation>Manca un file del decoder</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Often the antivirus has moved it to quarantine. Open the antivirus, look in the quarantine (or protection history), restore the file and allow it, for example by adding the NBMODES folder to the exclusions. Otherwise reinstall NBMODES.
+
+Until the file is back, decoding does not start.</source>
+        <translation>NBMODES non riesce ad avviare il decoder perché questo file manca o è bloccato:
+
+%1
+
+Spesso è l&apos;antivirus che l&apos;ha messo in quarantena. Apri l&apos;antivirus, guarda nella quarantena (o nella cronologia della protezione), ripristina il file e consentilo, per esempio aggiungendo la cartella di NBMODES alle esclusioni. Altrimenti reinstalla NBMODES.
+
+Finché il file non torna, la decodifica non parte.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Retry</source>
+        <translation>Riprova</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>NBMODES will now close.</source>
+        <translation>Ora NBMODES si chiude.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>sound card input saturated: lower the radio or Windows recording level, not Vol RX</source>
         <translation>ingresso della scheda audio saturo: abbassa il livello della radio o di registrazione di Windows, non il Vol RX</translation>

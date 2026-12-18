@@ -359,6 +359,7 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_dxped.cpp   # IC8TEM-Claude (16/12, voce 402)
   widgets/mainwindow_v448.cpp   # IC8TEM-Claude (16/12, voce 448, IU1MJS): QRG senza CAT
   widgets/mainwindow_v450.cpp   # IC8TEM-Claude (16/12, voce 450, IV3DXW): doppio ascolto misurabile, freno dei ricevitori lontani
+  widgets/mainwindow_v496.cpp   # IC8TEM-Claude (18/12, voce 496): decoder riavviato da solo, ADIF di riserva, finestre sullo schermo
   widgets/mainwindow_late.cpp
   widgets/mainwindow_profili.cpp
   widgets/mainwindow_nbmrows.cpp   # IC8TEM-Claude (17/12, voce 478): righe Modo e Banda mostrate o nascoste, tendine nella barra blu

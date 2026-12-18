@@ -6,6 +6,16 @@
 
 #include <QIODevice>
 
+#ifdef Q_OS_WIN
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN
+#endif
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
+#endif
+
 DecoderProcessSupervisor::DecoderProcessSupervisor (Transport& transport,
                                                     DecoderDiagnostics::LineSink sink,
                                                     QObject * parent)
@@ -112,8 +122,19 @@ void DecoderProcessSupervisor::launch ()
   m_diagnostics.reset ();
   auto const command = m_transport.command ();
   m_process.setProcessEnvironment (command.environment);
+#ifdef Q_OS_WIN
+  // IC8TEM-Claude (18/12, voce 496, IC8TEM: «Riavvio da solo»): il figlio eredita la modalita' d'errore al momento della
+  // creazione. Senza SEM_NOGPFAULTERRORBOX un crash del decoder apre la finestra «ha smesso di funzionare» di Windows
+  // (anche su Windows 7) e il processo resta vivo finche' qualcuno non la chiude: la decodifica ferma e nessun riavvio.
+  // Come per Decodium in mainwindow_late.cpp: solo per questo avvio
+  UINT const oldErrMode = ::SetErrorMode (0);
+  ::SetErrorMode (oldErrMode | SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX | SEM_NOOPENFILEERRORBOX);
+#endif
   m_process.start (command.program, command.arguments,
                    QIODevice::ReadWrite | QIODevice::Unbuffered);
+#ifdef Q_OS_WIN
+  ::SetErrorMode (oldErrMode);
+#endif
   m_startClock.start ();
   m_startTimer.start (kStartStepMs);
   Q_EMIT launched ();
@@ -228,6 +249,11 @@ QByteArray DecoderProcessSupervisor::diagnosticsTail ()
 void DecoderProcessSupervisor::processError (QProcess::ProcessError error)
 {
   if (stopped ()) return;
+  // IC8TEM-Claude (18/12, voce 496 pezzo 4, revisione): un crash durante l'avvio (anche l'uscita del caricatore di
+  // Windows per una DLL che manca, 0xC0000135, che Qt conta come crash) arriva prima qui (Crashed) e poi in
+  // processFinished: lo riporta solo processFinished, come StartExit con il codice vero, cosi' la finestra distingue
+  // la DLL mancante (popup) da un crash qualsiasi (riprove del pezzo 1). StartError resta per FailedToStart e simili
+  if (starting () && QProcess::Crashed == error) return;
   if (starting ())
     {
       failStartup (DecoderBackend::Failure::Kind::StartError, m_process.errorString ());
@@ -237,6 +263,11 @@ void DecoderProcessSupervisor::processError (QProcess::ProcessError error)
        || Phase::Terminating == m_phase
        || Phase::Killing == m_phase)
       && QProcess::Crashed == error) return;
+  // IC8TEM-Claude (18/12, voce 496, IC8TEM: «Riavvio da solo»): un crash del decoder gia' pronto arriva due volte, prima
+  // qui (Crashed, processo ancora «Running») e subito dopo in processFinished (Exit con crashed). Prima era una
+  // ProcessError (messaggio e chiusura del programma); ora lo riporta solo processFinished, cosi' la finestra lo riavvia
+  // una volta sola e lo conta una volta sola
+  if (Phase::Ready == m_phase && QProcess::Crashed == error) return;
   Q_EMIT failed (failure (DecoderBackend::Failure::Kind::ProcessError, m_process.errorString ()));
 }
 
