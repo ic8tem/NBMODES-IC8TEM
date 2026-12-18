@@ -120,10 +120,46 @@ La CPU della GUI più alta con la fase tardiva viene dal numero di passate, non 
    per i confronti con la versione pubblicata.
 3. **Rifare il giro corto dopo le voci 491-497** (domanda di IC8TEM del 18/12): FT8, FT8 con fase tardiva e
    CALL3, decoder da solo, a PC fermo (senza build delle altre sessioni), sulla build con le voci unite.
-4. **4000 Hz sui PC a 2 core** (solo se IC8TEM vuole; oggi niente da cambiare): quando il regolatore del carico
+4. ~~**4000 Hz sui PC a 2 core**~~ decisa e fatta, vedi sotto (prima proposta: solo se IC8TEM vuole): quando il regolatore del carico
    sale, prima di togliere cicli e sensibilità potrebbe riportare il limite alto a 3000 Hz (−10% di CPU in FT8).
    Cambia le decodifiche sopra 3000 Hz solo sui PC al limite. La decisione «Decodifica sempre fino a 4000 Hz»
    resta com’è finché IC8TEM non dice altro.
+
+## 4. Fatto dopo: 3000 Hz solo se il PC non ce la fa (18/12)
+
+IC8TEM, 18/12, sui 4000 Hz: «Ridurre solo se non ce la fa». Le misure dicono che serve: sui 2 core la decodifica
+finale FT8 ha superato il tempo utile (4 s) in molti periodi, e su un PC vecchio 2-3 volte più lento per core il
+costo dei 4000 Hz (+0,5-0,8 s di CPU a periodo) arriva proprio sul limite.
+
+- `nbm::decodeband::BandGuard` (widgets/NbmDecodeBand.hpp), funzione pura: guarda la stessa misura del regolatore
+  del carico (durata della decodifica finale dal vivo contro il tempo utile: 4 s FT8, 2 s FT4, quello del Q65).
+  - **riduce** quando 2 delle ultime 3 decodifiche sono oltre il tempo (una sola lenta non basta; anche un PC a
+    cavallo del limite viene ridotto); le prime 2 dopo l’avvio, un nuovo modo o un cambio delle impostazioni non
+    contano (la prima dopo l’avvio durava 7-17 s anche sull’i7);
+  - **torna a 4000 Hz** dopo 20 decodifiche di fila sotto il 60% del tempo (misurate a 3000 Hz: con il +11-27% dei
+    4000 Hz restano sotto l’80%); se ricade entro 40 decodifiche dal ritorno l’attesa raddoppia (40, 80, al massimo
+    160: 40 minuti in FT8);
+  - nuovo modo o periodo, impostazioni del decoder cambiate, adattamento acceso o spento: di nuovo 4000 Hz.
+- Il limite ridotto vale per il decoder principale, la fase tardiva (MSHV e beta8 ricevono lo stesso `nfb`), il
+  secondo canale SDR e QO-100. Hound resta a 1000 Hz; uno spettro più largo di 4000 Hz scelto dall’operatore vince.
+- Solo con «Adatta il decoder alla potenza del PC» acceso (di serie acceso) e mai nelle decodifiche da file.
+- Registro verboso: «DECODIFICA: banda ridotta, limite alto 3000 Hz invece di 4000 Hz: il decoder non finisce in
+  tempo (… ms su … utili, 2 decodifiche di fila, FT8); si torna a 4000 Hz dopo 20 decodifiche …» e «DECODIFICA:
+  banda di nuovo fino a 4000 Hz (…)». Nessun messaggio nella finestra.
+- Prova `test_nbm_decode_band`: 15 PASS (10 casi nuovi: avvio, una lenta non basta, 2 su 3, PC a cavallo del limite,
+  PC veloce mai ridotto, ritorno dopo 20 veloci, una oltre il 60% azzera il conto, raddoppio fino a 160, ricaduta
+  lontana senza raddoppio, reset, valori non validi).
+- Revisione avversaria, corretti: (1) il limite ridotto entrava nell’identità della finale FT8 in coda
+  (`DecodeOperatingContext::decodeHighFrequency`) e la riduzione la faceva scartare come «obsoleta», perdendo proprio
+  il periodo del PC in ritardo: ora l’identità usa il limite pieno; (2) registro falso con lo spettro oltre 4000 Hz;
+  (3) «2 di fila» non scattava su un PC a cavallo del limite: ora 2 su 3; (4) falso positivo all’avvio; (5) Hound a
+  1000 Hz contava. Lasciati: la prova dal vivo (LiveAudioTestController) accetta 3000 o 4000; l’attesa raddoppiata
+  vale per tutti i modi della sessione.
+- Ordine con il regolatore del carico: la banda e il regolatore guardano le stesse decodifiche. Il regolatore sale già
+  alla prima in ritardo, la banda alla seconda su tre: se il primo gradino del regolatore basta, la banda resta a
+  4000 Hz. Da far confermare a IC8TEM (l’alternativa è ridurre prima la banda e poi cicli e sensibilità).
+
+Prova nel programma vero (`--test-mode`, 2 core): vedi sotto quando la build è pronta.
 
 ## Come rifare le misure
 

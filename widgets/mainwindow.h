@@ -63,6 +63,7 @@ namespace DecoderIpc {class Session;}
 namespace nbm {class CallInfo; class GridWindow; class JtdxCompanion; class MshvCompanion; class HuntDialog; class Updater; class LiveTropoData;}
 namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "NbmDecodeLoad.hpp"
+#include "NbmDecodeBand.hpp"   // voce 490: banda a 3000 Hz quando il PC non ce la fa
 
 #include "DecodedGridHistory.hpp"
 #include "MultiGeometryWidget.hpp"
@@ -1856,6 +1857,11 @@ private:
   void nbmDailyUpdates ();
   QAction * m_nbmAdaptLoad {nullptr};      // NBMODES-IC8TEM: adatta il decoder alla potenza del PC
   nbm::DecodeLoadGovernor m_nbmLoad;
+  // IC8TEM-Claude (18/12, voce 490, IC8TEM: «Ridurre solo se non ce la fa»): decodifica fino a 3000 Hz invece di 4000
+  // sui PC dove il decoder non finisce in tempo (widgets/NbmDecodeBand.hpp)
+  nbm::decodeband::BandGuard m_nbmBandGuard;
+  int nbmDecodeHighHz () const;   // limite alto della decodifica: almeno 4000 Hz, 3000 se ridotto
+  void nbmBandGuardReset (char const * why);
   bool nbmAdaptActive () const;
   bool nbmUsesFt8Mtd () const;
   void nbmObserveDecodeTime (QString const& mode, qint64 elapsedMs, double trPeriod);
