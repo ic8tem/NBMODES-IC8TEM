@@ -18,6 +18,13 @@ namespace nbm
       if (!testMode) return Net::Allowed;
       return fakeListSet ? Net::FakeList : Net::Blocked;
     }
+    // IC8TEM-Claude (18/12, voce 492 terzo punto, IC8TEM: «niente download in prova»): i file scaricati da
+    // Impostazioni dalla parte WSJT-X: CALL3.TXT di WSJT-X Improved (pulsanti CALL3 e CALL3 EME), cty.dat,
+    // l'elenco LoTW (all'avvio, una volta al giorno o dal pulsante), libhamlib-4.dll, Aiuto -> «Scarica campioni»
+    // (elenco e file) e «Aggiorna ora» del calendario DXpedition. In prova si usa il file che c'e'
+    inline Net fileDownload (bool testMode) {return testMode ? Net::Blocked : Net::Allowed;}
+    // LoTW: in prova il file si legge se c'e', ma non si scarica mai (neanche se manca)
+    inline bool lotwFetch (bool fetch, bool testMode) {return fetch && fileDownload (testMode) == Net::Allowed;}
   }
 }
 #endif

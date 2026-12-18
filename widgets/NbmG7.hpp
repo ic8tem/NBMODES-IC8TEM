@@ -33,7 +33,7 @@ namespace nbm
     struct Entry { quint64 key; char grid[6]; quint8 len; quint8 pinned; };
     static quint64 hash (QString const& call);
     static std::shared_ptr<Call3Index> load (QString const& path);
-    // 0 = assente, altrimenti 4 o 6; pinned = voce a mano o dal cluster
+    // 0 = assente, altrimenti 4 o 6; pinned = voce a mano, fissa (NBMODES-FISSI) o dal cluster
     int lookup (QString const& call, QString * grid = nullptr, bool * pinned = nullptr) const;
     int size () const {return int (entries_.size ());}
     // IC8TEM-Claude (17/12, voce 486, IC8TEM: «stanotte»): nominativo presente in CALL3.TXT, anche in una riga senza

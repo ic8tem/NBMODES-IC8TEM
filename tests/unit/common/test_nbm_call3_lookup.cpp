@@ -29,6 +29,43 @@ using nbm::Call3Index;
 
 namespace
 {
+  // IC8TEM-Claude (18/12, voce 492 seguito, sessione generale: «correggilo»): righe come quelle del CALL3.TXT di serie e di
+  // quello dell'aggiornamento quotidiano (segnaposto con la spiegazione dopo, blocco // [NBMODES-FISSI], cluster con la
+  // data). Prima tutto finiva in testa e in fondo si aggiungevano tre blocchi vuoti con le voci imparate, sotto quelle
+  // vecchie (la prima vince: una stazione spostata restava col locatore vecchio)
+  QByteArray seriesCall3 ()
+  {
+    return QByteArray {
+      "// CALL3.TXT di NBMODES-IC8TEM, 2026-12-08 (dal CALL3.TXT di LIVETROPOVHF del 2026-12-04, stesso formato e stesse regole)\n"
+      "// Version: NBMODES 2026-12-08\n"
+      "// Contains 7 unique callsigns.\n"
+      "//\n"
+      "// [LIVETROPOVHF-MANUALI] voci inserite a mano: valgono sopra tutto e restano agli aggiornamenti / manual entries: win over everything and survive updates\n"
+      "IK8ZZZ,JN70AA,,,\n"
+      "// [NBMODES-FISSI] locatori dai log ADIF di IC8TEM: valgono sopra cluster e fonti e restano agli aggiornamenti / fixed locators from IC8TEM's logs\n"
+      "IK0PET,JN61FU,,,\n"
+      "I0AMW,JN61,,,\n"
+      "// [LIVETROPOVHF-CLUSTER] locatore a 6 caratteri dichiarato dalla stazione negli spot automatici (DM4X, RBN), data dell'ultima conferma / locator declared by the station itself\n"
+      "YU4DUI,KN04FS,2026-12-01,,\n"
+      "// [LIVETROPOVHF-FONTI] tutte le altre voci / all other entries\n"
+      "1A3A,JN61FV93,,,\n"       // locatore a 8 caratteri: 56.737 righe cosi' nel CALL3.TXT di serie (revisione)
+      "2E0AJS,IO91WM57,,,\n"
+      "DL1ABC,JO62,,,\n"
+      "OH2BH,KP20IC,,,\n"
+      "W1AW,FN31PR,,,\n"};
+  }
+  QByteArray readAllOf (QString const& path)
+  {
+    QFile f {path};
+    return f.open (QIODevice::ReadOnly) ? f.readAll () : QByteArray {};
+  }
+  void writeAllOf (QString const& path, QByteArray const& bytes)
+  {
+    QFile f {path};
+    QVERIFY (f.open (QIODevice::WriteOnly | QIODevice::Truncate));
+    QCOMPARE (f.write (bytes), qint64 (bytes.size ()));
+  }
+
   // IC8TEM-Claude (17/12, voce 486, IC8TEM: «stanotte»): Call3Index::load come era prima della lettura veloce (QString,
   // split ed espressione regolare per riga), copiata qui per confrontare voce per voce. Riempie anche i nominativi che la
   // fase tardiva prendeva da CALL3.TXT (nbm::late::callOfLine su ogni riga)
@@ -69,8 +106,11 @@ namespace
           if (lc.size () >= 3) r.late.insert (QString::fromLatin1 (lc));
           auto const raw = QString::fromLatin1 (bytes);
           auto const t = raw.trimmed ();
-          if (t == "// [LIVETROPOVHF-MANUALI]" || t == "// [LIVETROPOVHF-CLUSTER]") {pinned = true; continue;}
-          if (t == "// [LIVETROPOVHF-FONTI]") {pinned = false; continue;}
+          // voce 492 seguito (18/12): segnaposto anche con la spiegazione dopo e blocco FISSI, come Call3Updater::merge
+          // (prima il confronto era esatto e sul CALL3 di serie a mano, fisse e cluster non risultavano fissate)
+          if (t.startsWith ("// [LIVETROPOVHF-MANUALI]") || t.startsWith ("// [NBMODES-FISSI]")
+              || t.startsWith ("// [LIVETROPOVHF-CLUSTER]")) {pinned = true; continue;}
+          if (t.startsWith ("// [LIVETROPOVHF-FONTI]")) {pinned = false; continue;}
           if (!split_line (raw, call, grid)) continue;
           if (grid.size () == 6) ++r.counts[grid];
           if (!r.first.contains (call)) r.first.insert (call, qMakePair (grid, pinned));
@@ -88,7 +128,11 @@ namespace
     out += "// CALL3 difficile della prova voce 486\n";
     out += "// [LIVETROPOVHF-MANUALI]\n";
     out += "  dl1abc , jn70ab ,,,\n";            // voce a mano, minuscole e spazi
-    out += "// [LIVETROPOVHF-CLUSTER]\n";
+    // voce 492 seguito: blocco FISSI con la spiegazione dopo il segnaposto, come nel CALL3 di serie, e un commento «// [»
+    out += "// [NBMODES-FISSI] locatori fissi / fixed locators\n";
+    out += "I0AMW,JN61,,,\n";
+    out += "// [ALTRO] un commento qualsiasi\n";
+    out += "// [LIVETROPOVHF-CLUSTER] localit\xE0 dichiarata\n";   // revisione: segnaposto per la via lenta (byte > 0x7F)
     out += "\tW2XYZ\t,\tFN20\t,x\n";              // tabulazioni
     out += "  // [LIVETROPOVHF-FONTI]  \r\n";     // marcatore con spazi e CR
     out += "DL1ABC,JO62,,,\n";                   // doppione della voce a mano: vale quella
@@ -367,6 +411,135 @@ private Q_SLOTS:
     QVERIFY (!QFile::exists (pending));   // voce 492: scritto, il file a parte non serve piu'
   }
 
+  // voce 492 seguito: apply_learned sul CALL3.TXT di serie (seriesCall3, sopra), via veloce e via completa
+  void applyLearnedSeriesLayout ()
+  {
+    QTemporaryDir d;
+    QVERIFY (d.isValid ());
+    auto const path = d.filePath ("CALL3.TXT");
+    writeAllOf (path, seriesCall3 ());
+    QHash<QString, QString> const learned {
+      {"ZZ9XYZ", "JN70AB"},     // nuovo
+      {"OH2BH", "!KP20LE"},     // stazione spostata: si sostituisce
+      {"DL1ABC", "JO62QM"},     // da 4 a 6 caratteri dello stesso quadrato
+      {"IK0PET", "!JN61FV"},    // voce fissa: non si tocca
+      {"YU4DUI", "!KN04AA"},    // cluster: non si tocca
+      {"IK8ZZZ", "!JN70BB"},    // a mano: non si tocca
+      {"1A3A", "JN61FV"}};      // riga senza locatore valido: la voce nuova la sostituisce
+    QCOMPARE (nbm::G7Locator::applyLearned (path, learned), 4);
+    QByteArray const expect {
+      "// CALL3.TXT di NBMODES-IC8TEM, 2026-12-08 (dal CALL3.TXT di LIVETROPOVHF del 2026-12-04, stesso formato e stesse regole)\n"
+      "// Version: NBMODES 2026-12-08\n"
+      "// Contains 7 unique callsigns.\n"
+      "//\n"
+      "// [LIVETROPOVHF-MANUALI] voci inserite a mano: valgono sopra tutto e restano agli aggiornamenti / manual entries: win over everything and survive updates\n"
+      "IK8ZZZ,JN70AA,,,\n"
+      "// [NBMODES-FISSI] locatori dai log ADIF di IC8TEM: valgono sopra cluster e fonti e restano agli aggiornamenti / fixed locators from IC8TEM's logs\n"
+      "IK0PET,JN61FU,,,\n"
+      "I0AMW,JN61,,,\n"
+      "// [LIVETROPOVHF-CLUSTER] locatore a 6 caratteri dichiarato dalla stazione negli spot automatici (DM4X, RBN), data dell'ultima conferma / locator declared by the station itself\n"
+      "YU4DUI,KN04FS,2026-12-01,,\n"
+      "// [LIVETROPOVHF-FONTI] tutte le altre voci / all other entries\n"
+      "1A3A,JN61FV,,,\n"
+      "2E0AJS,IO91WM57,,,\n"        // tenuta com'era (prima la via completa la perdeva)
+      "DL1ABC,JO62QM,,,\n"
+      "OH2BH,KP20LE,,,\n"
+      "W1AW,FN31PR,,,\n"
+      "ZZ9XYZ,JN70AB,,,\n"};
+    auto const fast = readAllOf (path);
+    QCOMPARE (fast, expect);   // le voci al loro posto, nessun blocco in piu'
+    // via completa (righe con CR LF: la via veloce non le prende) = stesso file, byte per byte
+    QByteArray crlf = seriesCall3 ();
+    crlf.replace ("\n", "\r\n");
+    writeAllOf (path, crlf);
+    QCOMPARE (nbm::G7Locator::applyLearned (path, learned), 4);
+    QCOMPARE (readAllOf (path), expect);
+    // l'indice legge il risultato: la stazione spostata e quella nuova hanno il locatore nuovo, le voci fisse il loro
+    auto const idx = Call3Index::load (path);
+    QString g;
+    QCOMPARE (idx->lookup ("OH2BH", &g), 6);
+    QCOMPARE (g, QStringLiteral ("KP20LE"));
+    bool pinned = false;
+    QCOMPARE (idx->lookup ("IK0PET", &g, &pinned), 6);
+    QCOMPARE (g, QStringLiteral ("JN61FU"));
+    // voce 492 seguito: segnaposto con la spiegazione riconosciuti anche dall'indice: a mano, fisse e cluster fissate
+    QVERIFY (pinned);
+    QVERIFY (idx->lookup ("IK8ZZZ", &g, &pinned) && pinned);
+    QVERIFY (idx->lookup ("YU4DUI", &g, &pinned) && pinned);
+    QVERIFY (idx->lookup ("OH2BH", &g, &pinned) && !pinned);
+    QVERIFY (idx->known ("2E0AJS"));   // la fase tardiva lo conosce ancora
+    QCOMPARE (idx->lookup ("1A3A", &g), 6);
+    // una seconda scrittura resta pulita
+    QCOMPARE (nbm::G7Locator::applyLearned (path, {{"AB1CDE", "FN42"}}), 1);
+    auto const again = readAllOf (path);
+    QCOMPARE (again.count ("// [LIVETROPOVHF-FONTI]"), 1);
+    QCOMPARE (again.count ("// [NBMODES-FISSI]"), 1);
+    QVERIFY (again.contains ("\nAB1CDE,FN42,,,\nDL1ABC,JO62QM,,,\n"));
+  }
+
+  // un file gia' sporcato dalla via di prima si ripulisce alla prima scrittura senza perdere voci; le voci dei blocchi
+  // doppi in fondo (i locatori imparati scritti allora) valgono, salvo sopra le voci fisse, a mano e del cluster
+  void applyLearnedCleansDirtyFile ()
+  {
+    QTemporaryDir d;
+    QVERIFY (d.isValid ());
+    auto const path = d.filePath ("CALL3.TXT");
+    // come lo lasciava la via di prima: il file intero (senza righe vuote) e in fondo i tre segnaposto nudi
+    QByteArray const dirty = seriesCall3 ()
+      + "// [LIVETROPOVHF-MANUALI]\n"
+        "W1AW,FN31PQ,,,\n"   // revisione: voce a mano aggiunta sotto il segnaposto nudo, dopo la stessa fra le fonti
+        "// [LIVETROPOVHF-CLUSTER]\n// [LIVETROPOVHF-FONTI]\n"
+        "IK0PET,JN61FV,,,\nOH2BH,KP20LE,,,\nZZ9XYZ,JN70AB,,,\n";
+    writeAllOf (path, dirty);
+    QCOMPARE (nbm::G7Locator::applyLearned (path, {{"AB1CDE", "FN42"}}), 1);
+    auto const text = readAllOf (path);
+    for (auto const m : {"// [LIVETROPOVHF-MANUALI]", "// [NBMODES-FISSI]", "// [LIVETROPOVHF-CLUSTER]", "// [LIVETROPOVHF-FONTI]"})
+      QVERIFY2 (text.count (m) == 1, m);
+    QVERIFY (text.contains ("// [LIVETROPOVHF-FONTI] tutte le altre voci"));   // il segnaposto resta con la spiegazione
+    QVERIFY2 (text.endsWith ("// [LIVETROPOVHF-FONTI] tutte le altre voci / all other entries\n"
+                             "1A3A,JN61FV93,,,\n2E0AJS,IO91WM57,,,\n"
+                             "AB1CDE,FN42,,,\nDL1ABC,JO62,,,\nOH2BH,KP20LE,,,\nZZ9XYZ,JN70AB,,,\n"), text.constData ());
+    // W1AW e' a mano: una volta sola, nel blocco a mano (come Call3Updater::merge), non anche fra le fonti
+    QVERIFY (text.contains ("\nIK8ZZZ,JN70AA,,,\nW1AW,FN31PQ,,,\n// [NBMODES-FISSI]"));
+    QCOMPARE (text.count ("W1AW,"), 1);
+    QVERIFY (text.contains ("\nIK0PET,JN61FU,,,\nI0AMW,JN61,,,\n// [LIVETROPOVHF-CLUSTER]"));
+    QVERIFY (!text.contains ("IK0PET,JN61FV"));   // sotto la voce fissa non valeva neanche prima
+    QVERIFY (text.contains ("\nYU4DUI,KN04FS,2026-12-01,,\n"));
+    // nessun nominativo perso: tutti quelli del file sporcato ci sono ancora
+    for (auto const c : {"IK8ZZZ", "IK0PET", "I0AMW", "YU4DUI", "1A3A", "2E0AJS", "DL1ABC", "OH2BH", "W1AW", "ZZ9XYZ"})
+      QVERIFY2 (text.contains (QByteArray {"\n"} + c + ','), c);
+    // e dopo la pulizia la scrittura successiva prende la via veloce: stesso risultato della via completa
+    QByteArray const clean = text;
+    QCOMPARE (nbm::G7Locator::applyLearned (path, {{"AB1CDF", "FN43"}}), 1);
+    auto const fast = readAllOf (path);
+    QByteArray crlf = clean;
+    crlf.replace ("\n", "\r\n");
+    writeAllOf (path, crlf);
+    QCOMPARE (nbm::G7Locator::applyLearned (path, {{"AB1CDF", "FN43"}}), 1);
+    QCOMPARE (readAllOf (path), fast);
+  }
+
+  // IC8TEM-Claude (18/12, voce 492 seguito, revisione avversaria): uno spot del cluster non cambia in memoria una voce
+  // a mano o fissa del CALL3 di serie (segnaposto con la spiegazione dopo); una voce delle fonti invece si'
+  void clusterKeepsPinned ()
+  {
+    QTemporaryDir d;
+    QVERIFY (d.isValid ());
+    auto const path = d.filePath ("CALL3.TXT");
+    writeAllOf (path, seriesCall3 ());
+    QNetworkAccessManager nam;
+    nbm::G7Locator g7 {&nam, path};
+    g7.setEnabled (false);
+    QTRY_VERIFY_WITH_TIMEOUT (!g7.indexBuildingNow () && g7.call3Ready (), 20000);
+    QVERIFY (!g7.clusterCorrection ("IK0PET", "JN61FV"));   // fissa
+    QVERIFY (!g7.clusterCorrection ("IK8ZZZ", "JN70AB"));   // a mano
+    QVERIFY (!g7.clusterCorrection ("YU4DUI", "KN04FT"));   // cluster
+    QVERIFY (g7.clusterCorrection ("OH2BH", "KP20LE"));     // fonti: si'
+    QString g;
+    QVERIFY (g7.call3Grid ("IK0PET", &g));
+    QCOMPARE (g, QStringLiteral ("JN61FU"));
+  }
+
   // IC8TEM-Claude (18/12, voce 492 secondo punto, IC8TEM: «Sì, niente download in prova»): in --test-mode niente
   // aggiornamento di CALL3.TXT e niente controllo degli aggiornamenti; resta solo l'elenco finto da file della voce 29
   void testNoNet ()
@@ -378,6 +551,13 @@ private Q_SLOTS:
     QCOMPARE (programUpdate (false, true), Net::Allowed);   // fuori dalle prove la variabile non conta
     QCOMPARE (programUpdate (true, false), Net::Blocked);
     QCOMPARE (programUpdate (true, true), Net::FakeList);
+    // voce 492 terzo punto: pulsanti di scaricamento della parte WSJT-X (CALL3, CALL3 EME, cty.dat, libhamlib) e LoTW
+    QCOMPARE (fileDownload (false), Net::Allowed);
+    QCOMPARE (fileDownload (true), Net::Blocked);
+    QVERIFY (lotwFetch (true, false));
+    QVERIFY (!lotwFetch (true, true));    // in prova mai, neanche se il file manca
+    QVERIFY (!lotwFetch (false, false));  // fuori dalle prove si scarica solo quando serve, come prima
+    QVERIFY (!lotwFetch (false, true));
   }
 
   // IC8TEM-Claude (18/12, voce 492, IC8TEM: «File a parte»): le regole di CALL3-in-attesa.txt, senza file
@@ -653,6 +833,11 @@ private Q_SLOTS:
         QCOMPARE (idx->lookup ("DL1ABC", &g, &p), 6);
         QVERIFY (p);
         QCOMPARE (g, QString {"JN70AB"});
+        p = false;
+        QCOMPARE (idx->lookup ("I0AMW", &g, &p), 4);   // voce 492 seguito: blocco FISSI con la spiegazione
+        QVERIFY (p);
+        QVERIFY (!idx->known ("// [ALTRO] un commento qualsiasi"));
+        QVERIFY (idx->lookup ("W2XYZ", &g, &p) == 4 && p);   // dopo il segnaposto CLUSTER letto dalla via lenta
         QCOMPARE (idx->lookup ("VK2ZZZ"), 4);
         QCOMPARE (idx->lookup ("HB9ABC", &g), 6);
         QCOMPARE (g, QString {"JN47AB"});
