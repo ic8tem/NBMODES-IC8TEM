@@ -20774,6 +20774,94 @@ Ako se to nastavi događati, izradite paket za podršku (izbornik Pomoć) i poš
         <source>QSOs from the reserve file added to the log: %1</source>
         <translation>QSO-i iz pričuvne datoteke dodani u dnevnik: %1</translation>
     </message>
+    <message>
+        <source>NBMODES was using a lot of memory (%1 MB): older lines of the decode panels and the late decoding cache were cleared. Everything keeps working.</source>
+        <translation>NBMODES je koristio puno memorije (%1 MB): starije linije ploča dekodiranja i predmemorija kasnog dekodiranja su očišćene. Sve i dalje radi.</translation>
+    </message>
+    <message>
+        <source>The radio stays in %1 and does not accept %2: transmission stopped. Check the mode on the radio, then press Enable Tx.</source>
+        <translation>Radio ostaje u %1 i ne prihvaća %2: odašiljanje zaustavljeno. Provjerite vrstu rada na radiju, zatim pritisnite Omogući TX.</translation>
+    </message>
+    <message>
+        <source>The radio was in %1: NBMODES put it back in %2.</source>
+        <translation>Radio je bio u %1: NBMODES ga je vratio u %2.</translation>
+    </message>
+    <message>
+        <source>The radio was in a mode not suited to digital modes: transmission stopped and the radio put back in its digital mode. Press Enable Tx to go on.</source>
+        <translation>Radio je bio u vrsti rada koja nije prikladna za digitalne vrste rada: odašiljanje zaustavljeno, a radio vraćen u svoj digitalni način. Pritisnite Omogući TX za nastavak.</translation>
+    </message>
+    <message>
+        <source>Duplicate: %1 is already in the log on %2 %3 (%4 min ago). The QSO was logged anyway.</source>
+        <translation>Duplikat: %1 je već u dnevniku na %2 %3 (prije %4 min). QSO je ipak zapisan.</translation>
+    </message>
+    <message>
+        <source>What's new in NBMODES-IC8TEM %1</source>
+        <translation>Novosti u NBMODES-IC8TEM %1</translation>
+    </message>
+    <message>
+        <source>The 10 news of version %1:</source>
+        <translation>10 novosti verzije %1:</translation>
+    </message>
+    <message>
+        <source>Everything is explained in the manual: ☰ › Help › NBMODES manual.</source>
+        <translation>Sve je objašnjeno u priručniku: ☰ › Pomoć › Priručnik NBMODES.</translation>
+    </message>
+    <message>
+        <source>Open the manual</source>
+        <translation>Otvori priručnik</translation>
+    </message>
+    <message>
+        <source>Decoder file missing</source>
+        <translation>Nedostaje datoteka dekodera</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Often the antivirus has moved it to quarantine. Open the antivirus, look in the quarantine (or protection history), restore the file and allow it, for example by adding the NBMODES folder to the exclusions. Otherwise reinstall NBMODES.
+
+Until the file is back, decoding does not start.</source>
+        <translation>NBMODES ne može pokrenuti dekoder jer ova datoteka nedostaje ili je blokirana:
+
+%1
+
+Često ju je antivirus premjestio u karantenu. Otvorite antivirus, pogledajte karantenu (ili povijest zaštite), vratite datoteku i dopustite je, na primjer dodavanjem mape NBMODES među izuzeća. Inače ponovno instalirajte NBMODES.
+
+Dok se datoteka ne vrati, dekodiranje se ne pokreće.</translation>
+    </message>
+    <message>
+        <source>a DLL needed by %1 (Windows code %2). On Windows 7 the Windows update KB2999226 (Universal C Runtime) may be missing.</source>
+        <translation>DLL koji treba %1 (Windows kod %2). Na Windows 7 možda nedostaje Windows ažuriranje KB2999226 (Universal C Runtime).</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Pokušaj ponovno</translation>
+    </message>
+    <message>
+        <source>NBMODES will now close.</source>
+        <translation>NBMODES će se sada zatvoriti.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared (USB cable unplugged, or radio switched off?). NBMODES checks every 5 s and reconnects by itself as soon as the port is back; transmission stays off until you enable it again.</source>
+        <translation>Port %1 radija je nestao (USB kabel iskopčan ili radio isključen?). NBMODES provjerava svakih 5 s i sam se ponovno spaja čim se port vrati; odašiljanje ostaje isključeno dok ga ponovno ne uključite.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared.</source>
+        <translation>Port %1 radija je nestao.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 is back: reconnecting. Transmission stays off until you enable it again.</source>
+        <translation>Port %1 radija se vratio: ponovno spajanje. Odašiljanje ostaje isključeno dok ga ponovno ne uključite.</translation>
+    </message>
+    <message>
+        <source>band changed on the radio</source>
+        <translation>opseg promijenjen na radiju</translation>
+    </message>
+    <message>
+        <source>The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of the old band cleared. Turn them on again on the new band.</source>
+        <translation>Radio je prešao s %1 na %2: odašiljanje, Multi Answer i Hunt zaustavljeni, pozivi starog opsega obrisani. Ponovno ih uključite na novom opsegu.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -27605,6 +27693,20 @@ To use another radio at the same time, give this instance a name (e.g. IC9700). 
 
 Da biste istodobno koristili drugi radio, dajte ovoj instanci naziv (npr. IC9700). Pokreće se s kopijom vaših postavki, bez radija: odaberite njezin radio u Postavke › Radio. Sljedeći put možete je pokrenuti izravno s  -r &lt;naziv&gt;.</translation>
     </message>
+    <message>
+        <source>The settings file was damaged (probably the PC was switched off while it was being saved).</source>
+        <translation>Datoteka postavki bila je oštećena (vjerojatno je računalo isključeno dok se spremala).</translation>
+    </message>
+    <message>
+        <source>NBMODES has put back the last good copy of your settings by itself. Check the radio and audio settings; changes made after that copy may be missing.
+
+The damaged file is kept as:
+%1</source>
+        <translation>NBMODES je sam vratio posljednju dobru kopiju vaših postavki. Provjerite postavke radija i zvuka; promjene napravljene nakon te kopije mogu nedostajati.
+
+Oštećena datoteka sačuvana je kao:
+%1</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>
@@ -29975,6 +30077,58 @@ Crveno ako datum nije ispravan: tada se ništa ne filtrira</translation>
         <location filename="../widgets/NbmManualWindow.cpp" line="136"/>
         <source>The PDF manual could not be opened: %1</source>
         <translation>PDF priručnik nije moguće otvoriti: %1</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>Priručnik</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce</source>
+        <translation>Wait and Pounce</translation>
+    </message>
+    <message>
+        <source>Search the manual (Ctrl+F)…</source>
+        <translation>Traži u priručniku (Ctrl+F)…</translation>
+    </message>
+    <message>
+        <source>Type one or more words, in any order. The results open under this line: Enter opens the first, the arrow keys choose, Esc closes. It also finds the menu entries (☰ › …).</source>
+        <translation>Upišite jednu ili više riječi, bilo kojim redoslijedom. Rezultati se otvaraju ispod ovog retka: Enter otvara prvi, strelice biraju, Esc zatvara. Pronalazi i stavke izbornika (☰ › …).</translation>
+    </message>
+    <message>
+        <source>Previous place in this page where the words you searched appear</source>
+        <translation>Prethodno mjesto na ovoj stranici gdje se pojavljuju tražene riječi</translation>
+    </message>
+    <message>
+        <source>Next place in this page where the words you searched appear</source>
+        <translation>Sljedeće mjesto na ovoj stranici gdje se pojavljuju tražene riječi</translation>
+    </message>
+    <message>
+        <source>Menu</source>
+        <translation>Izbornik</translation>
+    </message>
+    <message>
+        <source>Nothing found for “%1”. Try fewer or different words.</source>
+        <translation>Ništa nije pronađeno za „%1“. Pokušajte s manje riječi ili s drugim riječima.</translation>
+    </message>
+    <message>
+        <source>No results · %1 ms</source>
+        <translation>Nema rezultata · %1 ms</translation>
+    </message>
+    <message>
+        <source>Preparing the search index…</source>
+        <translation>Priprema indeksa pretraživanja…</translation>
+    </message>
+    <message>
+        <source>Where it is: ☰ › %1</source>
+        <translation>Gdje se nalazi: ☰ › %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n result(s) for “%1” · Enter opens, arrows choose, Esc closes · %2 ms</source>
+        <translation>
+            <numerusform>%n rezultat za „%1“ · Enter otvara, strelice biraju, Esc zatvara · %2 ms</numerusform>
+            <numerusform>%n rezultata za „%1“ · Enter otvara, strelice biraju, Esc zatvara · %2 ms</numerusform>
+            <numerusform>%n rezultata za „%1“ · Enter otvara, strelice biraju, Esc zatvara · %2 ms</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -35722,8 +35876,8 @@ Moj sufiks = %O   Njegov sufiks = %H   Razdjelni broj + moj sufiks = %SO   Razdj
         <translation>Kako čuvati ALL.TXT, datoteku sa svim dekodiranjima: jedna datoteka, jedna po godini ili jedna po mjesecu.</translation>
     </message>
     <message>
-        <source>A single ALL.TXT for everything: easy to search, but it keeps growing.</source>
-        <translation>Jedan ALL.TXT za sve: lako pretraživanje, ali stalno raste.</translation>
+        <source>A single ALL.TXT: at the start of every month (UTC) the old one becomes ALL-yyyy-mm.TXT and a new one starts. Nothing is deleted.</source>
+        <translation>Jedan ALL.TXT: na početku svakog mjeseca (UTC) stari postaje ALL-gggg-mm.TXT i počinje novi. Ništa se ne briše.</translation>
     </message>
     <message>
         <source>A new file starts every year.</source>
@@ -37228,6 +37382,49 @@ Moj sufiks = %O   Njegov sufiks = %H   Razdjelni broj + moj sufiks = %SO   Razdj
     <message>
         <source>The start screen, switched off with &quot;Do not show this again&quot;, appears again at the next start.</source>
         <translation>Početni zaslon, isključen s „Ne prikazuj ovo ponovno”, ponovno se pojavljuje pri sljedećem pokretanju.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmNews</name>
+    <message>
+        <source>Simpler window: a single ☰ menu, profile and Mode/Band drop-downs in the blue bar, JTDX view in columns.</source>
+        <translation>Jednostavniji prozor: jedan jedini izbornik ☰, profil i padajući popisi Vrsta rada/Opseg u plavoj traci, JTDX prikaz u stupcima.</translation>
+    </message>
+    <message>
+        <source>0-3000 Hz spectrum by default on new installations, but decoding always reaches at least 4000 Hz, also with the MSHV decoders.</source>
+        <translation>Spektar 0-3000 Hz prema zadanim postavkama kod novih instalacija, ali dekodiranje uvijek seže barem do 4000 Hz, i s MSHV dekoderima.</translation>
+    </message>
+    <message>
+        <source>TX on the same frequency as the DX: now allowed (box on for everybody, can be turned off in Settings). With W&amp;P+ Hunt and Multi Answer the stop stays.</source>
+        <translation>TX na istoj frekvenciji kao DX: sada je dopušten (okvir uključen za sve, može se isključiti u Postavkama). Uz W&amp;P+ Hunt i Multi Answer zaustavljanje ostaje.</translation>
+    </message>
+    <message>
+        <source>No more freezes with the radio: stuck CAT detected with a warning after 45 s, TCI (ExpertSDR, SunSDR) reconnecting by itself, program closing without waits.</source>
+        <translation>Nema više zastoja s radiom: zaglavljeni CAT otkriva se upozorenjem nakon 45 s, TCI (ExpertSDR, SunSDR) se sam ponovno spaja, program se zatvara bez čekanja.</translation>
+    </message>
+    <message>
+        <source>If NBMODES does not respond for 60 s a warning appears with the support zip ready. The program never closes by itself.</source>
+        <translation>Ako NBMODES ne odgovara 60 s, pojavljuje se upozorenje s pripremljenim ZIP-om za podršku. Program se nikad ne zatvara sam.</translation>
+    </message>
+    <message>
+        <source>A second NBMODES on the same radio starts in listen-only mode: no conflicts and no transmission.</source>
+        <translation>Drugi NBMODES na istom radiju pokreće se samo u načinu slušanja: bez sukoba i bez odašiljanja.</translation>
+    </message>
+    <message>
+        <source>Less RAM: about 80 MB less, panel history at 2000 lines on 4 GB PCs and in the 32-bit version, GPU waterfall moved to the CPU if the driver leaks memory.</source>
+        <translation>Manje RAM-a: oko 80 MB manje, povijest ploča od 2000 redaka na računalima s 4 GB i u 32-bitnoj verziji, GPU slap prebačen na CPU ako upravljački program curi memoriju.</translation>
+    </message>
+    <message>
+        <source>Fast CALL3: the callsign list loads in under half a second instead of 7 and is saved every hour. Late &quot;(L)&quot; decodes from two open NBMODES no longer mix.</source>
+        <translation>Brzi CALL3: popis pozivnih znakova učitava se za manje od pola sekunde umjesto za 7 i sprema se svakog sata. Kasna „(L)” dekodiranja iz dva otvorena NBMODES-a više se ne miješaju.</translation>
+    </message>
+    <message>
+        <source>Better JTDX import: light and dark colours, Wanted lists, sound alerts and filters.</source>
+        <translation>Bolji uvoz iz JTDX-a: svijetle i tamne boje, Wanted popisi, zvučna upozorenja i filtri.</translation>
+    </message>
+    <message>
+        <source>Updated manual in Italian, English and 19 more languages.</source>
+        <translation>Ažuriran priručnik na talijanskom, engleskom i još 19 jezika.</translation>
     </message>
 </context>
 </TS>

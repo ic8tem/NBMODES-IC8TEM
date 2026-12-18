@@ -21149,6 +21149,94 @@ Si continua passant, crea el paquet de suport (menú Ajuda) i envia'l a IC8TEM j
         <source>QSOs from the reserve file added to the log: %1</source>
         <translation>QSO del fitxer de reserva afegits al registre: %1</translation>
     </message>
+    <message>
+        <source>NBMODES was using a lot of memory (%1 MB): older lines of the decode panels and the late decoding cache were cleared. Everything keeps working.</source>
+        <translation>NBMODES feia servir molta memòria (%1 MB): s'han esborrat les línies més antigues dels panells de descodificació i la memòria cau de la descodificació tardana. Tot continua funcionant.</translation>
+    </message>
+    <message>
+        <source>The radio stays in %1 and does not accept %2: transmission stopped. Check the mode on the radio, then press Enable Tx.</source>
+        <translation>La ràdio es queda en %1 i no accepta %2: transmissió aturada. Comprova el mode a la ràdio i prem Activa TX.</translation>
+    </message>
+    <message>
+        <source>The radio was in %1: NBMODES put it back in %2.</source>
+        <translation>La ràdio era en %1: NBMODES l'ha tornada a posar en %2.</translation>
+    </message>
+    <message>
+        <source>The radio was in a mode not suited to digital modes: transmission stopped and the radio put back in its digital mode. Press Enable Tx to go on.</source>
+        <translation>La ràdio era en un mode no apte per als modes digitals: transmissió aturada i ràdio tornada al seu mode digital. Prem Activa TX per continuar.</translation>
+    </message>
+    <message>
+        <source>Duplicate: %1 is already in the log on %2 %3 (%4 min ago). The QSO was logged anyway.</source>
+        <translation>Duplicat: %1 ja és al registre a %2 %3 (fa %4 min). El QSO s'ha registrat igualment.</translation>
+    </message>
+    <message>
+        <source>What's new in NBMODES-IC8TEM %1</source>
+        <translation>Novetats de NBMODES-IC8TEM %1</translation>
+    </message>
+    <message>
+        <source>The 10 news of version %1:</source>
+        <translation>Les 10 novetats de la versió %1:</translation>
+    </message>
+    <message>
+        <source>Everything is explained in the manual: ☰ › Help › NBMODES manual.</source>
+        <translation>Tot està explicat al manual: ☰ › Ajuda › Manual de NBMODES.</translation>
+    </message>
+    <message>
+        <source>Open the manual</source>
+        <translation>Obre el manual</translation>
+    </message>
+    <message>
+        <source>Decoder file missing</source>
+        <translation>Falta un fitxer del descodificador</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Often the antivirus has moved it to quarantine. Open the antivirus, look in the quarantine (or protection history), restore the file and allow it, for example by adding the NBMODES folder to the exclusions. Otherwise reinstall NBMODES.
+
+Until the file is back, decoding does not start.</source>
+        <translation>NBMODES no pot iniciar el descodificador perquè aquest fitxer falta o està bloquejat:
+
+%1
+
+Sovint l'antivirus l'ha mogut a la quarantena. Obre l'antivirus, mira a la quarantena (o a l'historial de protecció), restaura el fitxer i permet-lo, per exemple afegint la carpeta de NBMODES a les exclusions. Si no, reinstal·la NBMODES.
+
+Mentre el fitxer no torni, la descodificació no arrenca.</translation>
+    </message>
+    <message>
+        <source>a DLL needed by %1 (Windows code %2). On Windows 7 the Windows update KB2999226 (Universal C Runtime) may be missing.</source>
+        <translation>una DLL que necessita %1 (codi de Windows %2). A Windows 7 pot faltar l'actualització de Windows KB2999226 (Universal C Runtime).</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Torna-ho a provar</translation>
+    </message>
+    <message>
+        <source>NBMODES will now close.</source>
+        <translation>NBMODES es tancarà ara.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared (USB cable unplugged, or radio switched off?). NBMODES checks every 5 s and reconnects by itself as soon as the port is back; transmission stays off until you enable it again.</source>
+        <translation>El port %1 de la ràdio ha desaparegut (cable USB desconnectat o ràdio apagada?). NBMODES comprova cada 5 s i es reconnecta sol tan bon punt el port torna; la transmissió continua apagada fins que la tornis a activar.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared.</source>
+        <translation>El port %1 de la ràdio ha desaparegut.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 is back: reconnecting. Transmission stays off until you enable it again.</source>
+        <translation>El port %1 de la ràdio ha tornat: reconnectant. La transmissió continua apagada fins que la tornis a activar.</translation>
+    </message>
+    <message>
+        <source>band changed on the radio</source>
+        <translation>banda canviada a la ràdio</translation>
+    </message>
+    <message>
+        <source>The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of the old band cleared. Turn them on again on the new band.</source>
+        <translation>La ràdio ha passat de %1 a %2: transmissió, Multi Answer i Hunt aturats, trucades de la banda anterior esborrades. Torna a activar-los a la banda nova.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -28032,6 +28120,20 @@ To use another radio at the same time, give this instance a name (e.g. IC9700). 
 
 Per usar una altra ràdio alhora, dona un nom a aquesta instància (p. ex. IC9700). S'inicia amb una còpia de la teva configuració, sense la ràdio: tria la seva ràdio a Configuració › Ràdio. La propera vegada la pots iniciar directament amb  -r &lt;nom&gt;.</translation>
     </message>
+    <message>
+        <source>The settings file was damaged (probably the PC was switched off while it was being saved).</source>
+        <translation>El fitxer de configuració estava malmès (probablement el PC es va apagar mentre es desava).</translation>
+    </message>
+    <message>
+        <source>NBMODES has put back the last good copy of your settings by itself. Check the radio and audio settings; changes made after that copy may be missing.
+
+The damaged file is kept as:
+%1</source>
+        <translation>NBMODES ha restaurat sol l&apos;última còpia bona de la teva configuració. Comprova la configuració de la ràdio i de l&apos;àudio; els canvis fets després d&apos;aquesta còpia poden faltar.
+
+El fitxer malmès es conserva com a:
+%1</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>
@@ -30402,6 +30504,57 @@ En vermell si no és una data vàlida: aleshores no es filtra res</translation>
         <location filename="../widgets/NbmManualWindow.cpp" line="136"/>
         <source>The PDF manual could not be opened: %1</source>
         <translation>No s&apos;ha pogut obrir el manual PDF: %1</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>Manual</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce</source>
+        <translation>Wait and Pounce</translation>
+    </message>
+    <message>
+        <source>Search the manual (Ctrl+F)…</source>
+        <translation>Cerca al manual (Ctrl+F)…</translation>
+    </message>
+    <message>
+        <source>Type one or more words, in any order. The results open under this line: Enter opens the first, the arrow keys choose, Esc closes. It also finds the menu entries (☰ › …).</source>
+        <translation>Escriu una o més paraules, en qualsevol ordre. Els resultats s&apos;obren sota aquesta línia: Intro obre el primer, les fletxes trien, Esc tanca. També troba les entrades de menú (☰ › …).</translation>
+    </message>
+    <message>
+        <source>Previous place in this page where the words you searched appear</source>
+        <translation>Lloc anterior d&apos;aquesta pàgina on apareixen les paraules cercades</translation>
+    </message>
+    <message>
+        <source>Next place in this page where the words you searched appear</source>
+        <translation>Lloc següent d&apos;aquesta pàgina on apareixen les paraules cercades</translation>
+    </message>
+    <message>
+        <source>Menu</source>
+        <translation>Menú</translation>
+    </message>
+    <message>
+        <source>Nothing found for “%1”. Try fewer or different words.</source>
+        <translation>No s&apos;ha trobat res per a «%1». Prova amb menys paraules o amb paraules diferents.</translation>
+    </message>
+    <message>
+        <source>No results · %1 ms</source>
+        <translation>Cap resultat · %1 ms</translation>
+    </message>
+    <message>
+        <source>Preparing the search index…</source>
+        <translation>Preparant l&apos;índex de cerca…</translation>
+    </message>
+    <message>
+        <source>Where it is: ☰ › %1</source>
+        <translation>On és: ☰ › %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n result(s) for “%1” · Enter opens, arrows choose, Esc closes · %2 ms</source>
+        <translation>
+            <numerusform>%n resultat per a «%1» · Intro obre, fletxes trien, Esc tanca · %2 ms</numerusform>
+            <numerusform>%n resultats per a «%1» · Intro obre, fletxes trien, Esc tanca · %2 ms</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -36145,8 +36298,8 @@ El meu sufix = %O   El seu sufix = %H   Numeral separador + el meu sufix = %SO  
         <translation>Com conservar ALL.TXT, el fitxer amb totes les descodificacions: un fitxer, un per any o un per mes.</translation>
     </message>
     <message>
-        <source>A single ALL.TXT for everything: easy to search, but it keeps growing.</source>
-        <translation>Un sol ALL.TXT per a tot: fàcil de cercar, però no para de créixer.</translation>
+        <source>A single ALL.TXT: at the start of every month (UTC) the old one becomes ALL-yyyy-mm.TXT and a new one starts. Nothing is deleted.</source>
+        <translation>Un únic ALL.TXT: a l'inici de cada mes (UTC) l'antic passa a ser ALL-aaaa-mm.TXT i en comença un de nou. No s'esborra res.</translation>
     </message>
     <message>
         <source>A new file starts every year.</source>
@@ -37651,6 +37804,49 @@ El meu sufix = %O   El seu sufix = %H   Numeral separador + el meu sufix = %SO  
     <message>
         <source>The start screen, switched off with &quot;Do not show this again&quot;, appears again at the next start.</source>
         <translation>La pantalla d'inici, desactivada amb «No ho tornis a mostrar», torna a aparèixer en el proper inici.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmNews</name>
+    <message>
+        <source>Simpler window: a single ☰ menu, profile and Mode/Band drop-downs in the blue bar, JTDX view in columns.</source>
+        <translation>Finestra més senzilla: un únic menú ☰, perfil i desplegables Mode/Banda a la barra blava, vista JTDX en columnes.</translation>
+    </message>
+    <message>
+        <source>0-3000 Hz spectrum by default on new installations, but decoding always reaches at least 4000 Hz, also with the MSHV decoders.</source>
+        <translation>Espectre de 0-3000 Hz per defecte en les instal·lacions noves, però la descodificació arriba sempre almenys a 4000 Hz, també amb els descodificadors MSHV.</translation>
+    </message>
+    <message>
+        <source>TX on the same frequency as the DX: now allowed (box on for everybody, can be turned off in Settings). With W&amp;P+ Hunt and Multi Answer the stop stays.</source>
+        <translation>TX a la mateixa freqüència que el DX: ara permès (casella activada per a tothom, es pot desactivar a Configuració). Amb W&amp;P+ Hunt i Multi Answer es manté l'aturada.</translation>
+    </message>
+    <message>
+        <source>No more freezes with the radio: stuck CAT detected with a warning after 45 s, TCI (ExpertSDR, SunSDR) reconnecting by itself, program closing without waits.</source>
+        <translation>S'acabaren els bloquejos amb la ràdio: CAT bloquejat detectat amb un avís als 45 s, TCI (ExpertSDR, SunSDR) que es reconnecta sol, programa que es tanca sense esperes.</translation>
+    </message>
+    <message>
+        <source>If NBMODES does not respond for 60 s a warning appears with the support zip ready. The program never closes by itself.</source>
+        <translation>Si NBMODES no respon durant 60 s apareix un avís amb el zip de suport a punt. El programa no es tanca mai sol.</translation>
+    </message>
+    <message>
+        <source>A second NBMODES on the same radio starts in listen-only mode: no conflicts and no transmission.</source>
+        <translation>Un segon NBMODES a la mateixa ràdio arrenca en mode només escolta: sense conflictes i sense transmissió.</translation>
+    </message>
+    <message>
+        <source>Less RAM: about 80 MB less, panel history at 2000 lines on 4 GB PCs and in the 32-bit version, GPU waterfall moved to the CPU if the driver leaks memory.</source>
+        <translation>Menys RAM: uns 80 MB menys, historial dels panells a 2000 línies en PC de 4 GB i a la versió de 32 bits, cascada GPU passada a la CPU si el controlador perd memòria.</translation>
+    </message>
+    <message>
+        <source>Fast CALL3: the callsign list loads in under half a second instead of 7 and is saved every hour. Late &quot;(L)&quot; decodes from two open NBMODES no longer mix.</source>
+        <translation>CALL3 ràpid: la llista d'indicatius es carrega en menys de mig segon en lloc de 7 i es desa cada hora. Les descodificacions tardanes «(L)» de dos NBMODES oberts ja no es barregen.</translation>
+    </message>
+    <message>
+        <source>Better JTDX import: light and dark colours, Wanted lists, sound alerts and filters.</source>
+        <translation>Millor importació de JTDX: colors clars i foscos, llistes Wanted, alertes sonores i filtres.</translation>
+    </message>
+    <message>
+        <source>Updated manual in Italian, English and 19 more languages.</source>
+        <translation>Manual actualitzat en italià, anglès i 19 llengües més.</translation>
     </message>
 </context>
 </TS>

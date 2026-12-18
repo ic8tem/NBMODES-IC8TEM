@@ -20986,6 +20986,94 @@ If it keeps happening, create the support package (Help menu) and send it to IC8
         <source>QSOs from the reserve file added to the log: %1</source>
         <translation>QSO из резервного файла добавлены в журнал: %1</translation>
     </message>
+    <message>
+        <source>NBMODES was using a lot of memory (%1 MB): older lines of the decode panels and the late decoding cache were cleared. Everything keeps working.</source>
+        <translation>NBMODES использовал много памяти (%1 МБ): старые строки панелей декодирования и кэш позднего декодирования были очищены. Всё продолжает работать.</translation>
+    </message>
+    <message>
+        <source>The radio stays in %1 and does not accept %2: transmission stopped. Check the mode on the radio, then press Enable Tx.</source>
+        <translation>Радио остаётся в режиме %1 и не принимает %2: передача остановлена. Проверьте режим на радио, затем нажмите Разреш. TX.</translation>
+    </message>
+    <message>
+        <source>The radio was in %1: NBMODES put it back in %2.</source>
+        <translation>Радио было в режиме %1: NBMODES вернул его в режим %2.</translation>
+    </message>
+    <message>
+        <source>The radio was in a mode not suited to digital modes: transmission stopped and the radio put back in its digital mode. Press Enable Tx to go on.</source>
+        <translation>Радио было в режиме, не подходящем для цифровых видов связи: передача остановлена, радио возвращено в цифровой режим. Нажмите Разреш. TX, чтобы продолжить.</translation>
+    </message>
+    <message>
+        <source>Duplicate: %1 is already in the log on %2 %3 (%4 min ago). The QSO was logged anyway.</source>
+        <translation>Дубликат: %1 уже есть в журнале на %2 %3 (%4 мин назад). QSO всё равно записано.</translation>
+    </message>
+    <message>
+        <source>What's new in NBMODES-IC8TEM %1</source>
+        <translation>Что нового в NBMODES-IC8TEM %1</translation>
+    </message>
+    <message>
+        <source>The 10 news of version %1:</source>
+        <translation>10 новинок версии %1:</translation>
+    </message>
+    <message>
+        <source>Everything is explained in the manual: ☰ › Help › NBMODES manual.</source>
+        <translation>Всё объяснено в руководстве: ☰ › Справка › Руководство NBMODES.</translation>
+    </message>
+    <message>
+        <source>Open the manual</source>
+        <translation>Открыть руководство</translation>
+    </message>
+    <message>
+        <source>Decoder file missing</source>
+        <translation>Отсутствует файл декодера</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Often the antivirus has moved it to quarantine. Open the antivirus, look in the quarantine (or protection history), restore the file and allow it, for example by adding the NBMODES folder to the exclusions. Otherwise reinstall NBMODES.
+
+Until the file is back, decoding does not start.</source>
+        <translation>NBMODES не может запустить декодер, потому что этот файл отсутствует или заблокирован:
+
+%1
+
+Часто антивирус перемещает его в карантин. Откройте антивирус, посмотрите карантин (или историю защиты), восстановите файл и разрешите его, например добавив папку NBMODES в исключения. Иначе переустановите NBMODES.
+
+Пока файл не вернётся, декодирование не запустится.</translation>
+    </message>
+    <message>
+        <source>a DLL needed by %1 (Windows code %2). On Windows 7 the Windows update KB2999226 (Universal C Runtime) may be missing.</source>
+        <translation>библиотека DLL, нужная для %1 (код Windows %2). В Windows 7 может отсутствовать обновление Windows KB2999226 (Universal C Runtime).</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Повторить</translation>
+    </message>
+    <message>
+        <source>NBMODES will now close.</source>
+        <translation>Сейчас NBMODES закроется.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared (USB cable unplugged, or radio switched off?). NBMODES checks every 5 s and reconnects by itself as soon as the port is back; transmission stays off until you enable it again.</source>
+        <translation>Порт %1 радио исчез (отключён USB-кабель или выключено радио?). NBMODES проверяет каждые 5 с и переподключается сам, как только порт вернётся; передача остаётся выключенной, пока вы снова её не включите.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared.</source>
+        <translation>Порт %1 радио исчез.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 is back: reconnecting. Transmission stays off until you enable it again.</source>
+        <translation>Порт %1 радио вернулся: переподключаюсь. Передача остаётся выключенной, пока вы снова её не включите.</translation>
+    </message>
+    <message>
+        <source>band changed on the radio</source>
+        <translation>диапазон изменён на радио</translation>
+    </message>
+    <message>
+        <source>The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of the old band cleared. Turn them on again on the new band.</source>
+        <translation>Радио перешло с %1 на %2: передача, Multi Answer и Hunt остановлены, вызовы старого диапазона удалены. Включите их снова на новом диапазоне.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -27790,6 +27878,20 @@ To use another radio at the same time, give this instance a name (e.g. IC9700). 
 
 Чтобы одновременно использовать другое радио, дайте этому экземпляру имя (напр. IC9700). Он запустится с копией ваших настроек, без радио: выберите его радио в Настройки › Радио. В следующий раз его можно запустить сразу с  -r &lt;name&gt; (имя экземпляра).</translation>
     </message>
+    <message>
+        <source>The settings file was damaged (probably the PC was switched off while it was being saved).</source>
+        <translation>Файл настроек был повреждён (вероятно, ПК выключили во время сохранения).</translation>
+    </message>
+    <message>
+        <source>NBMODES has put back the last good copy of your settings by itself. Check the radio and audio settings; changes made after that copy may be missing.
+
+The damaged file is kept as:
+%1</source>
+        <translation>NBMODES сам вернул последнюю хорошую копию ваших настроек. Проверьте настройки радио и звука; изменения, сделанные после этой копии, могут отсутствовать.
+
+Повреждённый файл сохранён как:
+%1</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>
@@ -30160,6 +30262,58 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmManualWindow.cpp" line="136"/>
         <source>The PDF manual could not be opened: %1</source>
         <translation>Не удалось открыть руководство PDF: %1</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>Руководство</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce</source>
+        <translation>Wait and Pounce</translation>
+    </message>
+    <message>
+        <source>Search the manual (Ctrl+F)…</source>
+        <translation>Поиск в руководстве (Ctrl+F)…</translation>
+    </message>
+    <message>
+        <source>Type one or more words, in any order. The results open under this line: Enter opens the first, the arrow keys choose, Esc closes. It also finds the menu entries (☰ › …).</source>
+        <translation>Введите одно или несколько слов в любом порядке. Результаты откроются под этой строкой: Enter открывает первый, стрелки выбирают, Esc закрывает. Поиск находит и пункты меню (☰ › …).</translation>
+    </message>
+    <message>
+        <source>Previous place in this page where the words you searched appear</source>
+        <translation>Предыдущее место на этой странице, где встречаются искомые слова</translation>
+    </message>
+    <message>
+        <source>Next place in this page where the words you searched appear</source>
+        <translation>Следующее место на этой странице, где встречаются искомые слова</translation>
+    </message>
+    <message>
+        <source>Menu</source>
+        <translation>Меню</translation>
+    </message>
+    <message>
+        <source>Nothing found for “%1”. Try fewer or different words.</source>
+        <translation>По запросу «%1» ничего не найдено. Попробуйте меньше слов или другие слова.</translation>
+    </message>
+    <message>
+        <source>No results · %1 ms</source>
+        <translation>Нет результатов · %1 мс</translation>
+    </message>
+    <message>
+        <source>Preparing the search index…</source>
+        <translation>Подготовка поискового индекса…</translation>
+    </message>
+    <message>
+        <source>Where it is: ☰ › %1</source>
+        <translation>Где это находится: ☰ › %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n result(s) for “%1” · Enter opens, arrows choose, Esc closes · %2 ms</source>
+        <translation>
+            <numerusform>%n результат по запросу «%1» · Enter открывает, стрелки выбирают, Esc закрывает · %2 ms</numerusform>
+            <numerusform>%n результата по запросу «%1» · Enter открывает, стрелки выбирают, Esc закрывает · %2 ms</numerusform>
+            <numerusform>%n результатов по запросу «%1» · Enter открывает, стрелки выбирают, Esc закрывает · %2 ms</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -35906,8 +36060,8 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>Как хранить ALL.TXT, файл со всеми декодированиями: один файл, по одному на год или по одному на месяц.</translation>
     </message>
     <message>
-        <source>A single ALL.TXT for everything: easy to search, but it keeps growing.</source>
-        <translation>Один ALL.TXT для всего: удобно искать, но он постоянно растёт.</translation>
+        <source>A single ALL.TXT: at the start of every month (UTC) the old one becomes ALL-yyyy-mm.TXT and a new one starts. Nothing is deleted.</source>
+        <translation>Один ALL.TXT: в начале каждого месяца (UTC) старый становится ALL-гггг-мм.TXT, и начинается новый. Ничего не удаляется.</translation>
     </message>
     <message>
         <source>A new file starts every year.</source>
@@ -37412,6 +37566,49 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>The start screen, switched off with &quot;Do not show this again&quot;, appears again at the next start.</source>
         <translation>Заставка, отключённая флажком «Больше не показывать», снова появится при следующем запуске.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmNews</name>
+    <message>
+        <source>Simpler window: a single ☰ menu, profile and Mode/Band drop-downs in the blue bar, JTDX view in columns.</source>
+        <translation>Более простое окно: одно меню ☰, профиль и выпадающие списки Режим/Диапазон в синей панели, вид JTDX в колонках.</translation>
+    </message>
+    <message>
+        <source>0-3000 Hz spectrum by default on new installations, but decoding always reaches at least 4000 Hz, also with the MSHV decoders.</source>
+        <translation>Спектр 0-3000 Гц по умолчанию в новых установках, но декодирование всегда доходит минимум до 4000 Гц, в том числе с декодерами MSHV.</translation>
+    </message>
+    <message>
+        <source>TX on the same frequency as the DX: now allowed (box on for everybody, can be turned off in Settings). With W&amp;P+ Hunt and Multi Answer the stop stays.</source>
+        <translation>TX на той же частоте, что и DX: теперь разрешено (флажок включён у всех, отключается в Настройках). С W&amp;P+ Hunt и Multi Answer остановка сохраняется.</translation>
+    </message>
+    <message>
+        <source>No more freezes with the radio: stuck CAT detected with a warning after 45 s, TCI (ExpertSDR, SunSDR) reconnecting by itself, program closing without waits.</source>
+        <translation>Больше никаких зависаний с радио: зависший CAT обнаруживается с предупреждением через 45 с, TCI (ExpertSDR, SunSDR) переподключается сам, программа закрывается без ожиданий.</translation>
+    </message>
+    <message>
+        <source>If NBMODES does not respond for 60 s a warning appears with the support zip ready. The program never closes by itself.</source>
+        <translation>Если NBMODES не отвечает 60 с, появляется предупреждение с готовым ZIP для поддержки. Программа никогда не закрывается сама.</translation>
+    </message>
+    <message>
+        <source>A second NBMODES on the same radio starts in listen-only mode: no conflicts and no transmission.</source>
+        <translation>Вторая копия NBMODES на том же радио запускается только на приём: без конфликтов и без передачи.</translation>
+    </message>
+    <message>
+        <source>Less RAM: about 80 MB less, panel history at 2000 lines on 4 GB PCs and in the 32-bit version, GPU waterfall moved to the CPU if the driver leaks memory.</source>
+        <translation>Меньше RAM: примерно на 80 МБ меньше, история панелей 2000 строк на ПК с 4 ГБ и в 32-битной версии, водопад на GPU переносится на CPU, если драйвер теряет память.</translation>
+    </message>
+    <message>
+        <source>Fast CALL3: the callsign list loads in under half a second instead of 7 and is saved every hour. Late &quot;(L)&quot; decodes from two open NBMODES no longer mix.</source>
+        <translation>Быстрый CALL3: список позывных загружается меньше чем за полсекунды вместо 7 и сохраняется каждый час. Поздние декодирования «(L)» от двух открытых NBMODES больше не смешиваются.</translation>
+    </message>
+    <message>
+        <source>Better JTDX import: light and dark colours, Wanted lists, sound alerts and filters.</source>
+        <translation>Лучший импорт из JTDX: светлые и тёмные цвета, списки Wanted, звуковые сигналы и фильтры.</translation>
+    </message>
+    <message>
+        <source>Updated manual in Italian, English and 19 more languages.</source>
+        <translation>Обновлённое руководство на итальянском, английском и ещё 19 языках.</translation>
     </message>
 </context>
 </TS>
