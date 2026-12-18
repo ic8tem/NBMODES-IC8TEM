@@ -20,179 +20,236 @@ div.indice { background-color: #f6f8fb; }
 <body>
 <a name="inizio"></a>
 <p class="titolo">NBMODES-IC8TEM — Посібник користувача</p>
-<p class="sottotitolo">Версія 1.5.0 · грудень 2026</p>
+<p class="sottotitolo">Версія 1.11.0 · грудень 2026</p>
 <div class="indice">
 <ul>
 <li><a href="#nbmodes" id="toc-nbmodes"><span
 class="toc-section-number">1</span> Що таке NBMODES</a></li>
 <li><a href="#section" id="toc-section"><span
-class="toc-section-number">2</span> Що нового у 1.5.0</a></li>
+class="toc-section-number">2</span> Що нового у 1.11.0</a>
+<ul>
 <li><a href="#section-1" id="toc-section-1"><span
-class="toc-section-number">3</span> Що нового у 1.4.1 і 1.4.2</a></li>
+class="toc-section-number">2.1</span> Як перейти на 1.11.0 (прочитайте
+спершу)</a></li>
 <li><a href="#section-2" id="toc-section-2"><span
-class="toc-section-number">4</span> Встановлення й перший запуск</a>
-<ul>
+class="toc-section-number">2.2</span> Одне меню ☰ і підказки в
+меню</a></li>
 <li><a href="#section-3" id="toc-section-3"><span
-class="toc-section-number">4.1</span> Встановлення</a></li>
+class="toc-section-number">2.3</span> Вигляди: ті самі команди
+всюди</a></li>
+<li><a href="#fox-hound-superfox--superhound---"
+id="toc-fox-hound-superfox--superhound---"><span
+class="toc-section-number">2.4</span> Fox, Hound, SuperFox і SuperHound
+в усіх виглядах</a></li>
+<li><a href="#bypass----" id="toc-bypass----"><span
+class="toc-section-number">2.5</span> Фільтри, Bypass, виділення й
+червоні рядки</a></li>
+<li><a href="#jtdx" id="toc-jtdx"><span
+class="toc-section-number">2.6</span> Повніший імпорт із JTDX</a></li>
 <li><a href="#section-4" id="toc-section-4"><span
-class="toc-section-number">4.2</span> Покроковий перший запуск</a></li>
-<li><a href="#section-5" id="toc-section-5"><span
-class="toc-section-number">4.3</span> Профілі станцій</a></li>
-</ul></li>
-<li><a href="#section-6" id="toc-section-6"><span
-class="toc-section-number">5</span> Головне вікно</a>
-<ul>
-<li><a href="#section-7" id="toc-section-7"><span
-class="toc-section-number">5.1</span> Частини вікна</a></li>
-<li><a href="#section-8" id="toc-section-8"><span
-class="toc-section-number">5.2</span> Автоматична розкладка й малі
-екрани</a></li>
-<li><a href="#section-9" id="toc-section-9"><span
-class="toc-section-number">5.3</span> Картка «Стан»</a></li>
-<li><a href="#section-10" id="toc-section-10"><span
-class="toc-section-number">5.4</span> Годинник і період</a></li>
-<li><a href="#section-11" id="toc-section-11"><span
-class="toc-section-number">5.5</span> Частота: клацання й
-коліщатко</a></li>
-</ul></li>
-<li><a href="#section-12" id="toc-section-12"><span
-class="toc-section-number">6</span> Налаштування</a>
-<ul>
+class="toc-section-number">2.7</span> Декодування</a></li>
 <li><a href="#cat" id="toc-cat"><span
-class="toc-section-number">6.1</span> Трансивер (CAT)</a></li>
+class="toc-section-number">2.8</span> Трансивер і CAT</a></li>
+<li><a href="#section-5" id="toc-section-5"><span
+class="toc-section-number">2.9</span> Журнал</a></li>
+<li><a href="#sdr-----" id="toc-sdr-----"><span
+class="toc-section-number">2.10</span> SDR, широкосмуговий прийом,
+кластер і літаки</a></li>
+<li><a href="#station" id="toc-station"><span
+class="toc-section-number">2.11</span> Ротатор і вікно
+«Station»</a></li>
+<li><a href="#mshv" id="toc-mshv"><span
+class="toc-section-number">2.12</span> Макроси як у MSHV</a></li>
+<li><a href="#ram" id="toc-ram"><span
+class="toc-section-number">2.13</span> Пам’ять на ПК із невеликим
+обсягом RAM</a></li>
+<li><a href="#section-6" id="toc-section-6"><span
+class="toc-section-number">2.14</span> Закриття, зависання й
+журнали</a></li>
+<li><a href="#section-7" id="toc-section-7"><span
+class="toc-section-number">2.15</span> Надійніші оновлення й збережені
+файли</a></li>
+<li><a href="#section-8" id="toc-section-8"><span
+class="toc-section-number">2.16</span> Дякуємо</a></li>
+</ul></li>
+<li><a href="#section-9" id="toc-section-9"><span
+class="toc-section-number">3</span> Що нового у 1.5.0</a></li>
+<li><a href="#section-10" id="toc-section-10"><span
+class="toc-section-number">4</span> Що нового у 1.4.1 і 1.4.2</a></li>
+<li><a href="#section-11" id="toc-section-11"><span
+class="toc-section-number">5</span> Встановлення й перший запуск</a>
+<ul>
+<li><a href="#section-12" id="toc-section-12"><span
+class="toc-section-number">5.1</span> Встановлення</a></li>
+<li><a href="#section-13" id="toc-section-13"><span
+class="toc-section-number">5.2</span> Заставка й головне вікно під час
+першого запуску</a></li>
 <li><a href="#section-14" id="toc-section-14"><span
-class="toc-section-number">6.2</span> Аудіо</a></li>
+class="toc-section-number">5.3</span> Покроковий перший запуск</a></li>
 <li><a href="#section-15" id="toc-section-15"><span
-class="toc-section-number">6.3</span> Загальні:
-автопослідовність</a></li>
-<li><a href="#lotw" id="toc-lotw"><span
-class="toc-section-number">6.4</span> Журнал і LoTW</a></li>
+class="toc-section-number">5.4</span> Профілі станцій</a></li>
 </ul></li>
 <li><a href="#section-16" id="toc-section-16"><span
-class="toc-section-number">7</span> Декодування</a>
+class="toc-section-number">6</span> Головне вікно</a>
+<ul>
+<li><a href="#section-17" id="toc-section-17"><span
+class="toc-section-number">6.1</span> Частини вікна</a></li>
+<li><a href="#section-18" id="toc-section-18"><span
+class="toc-section-number">6.2</span> Автоматична розкладка й малі
+екрани</a></li>
+<li><a href="#section-19" id="toc-section-19"><span
+class="toc-section-number">6.3</span> Картка «Стан»</a></li>
+<li><a href="#section-20" id="toc-section-20"><span
+class="toc-section-number">6.4</span> Годинник і період</a></li>
+<li><a href="#section-21" id="toc-section-21"><span
+class="toc-section-number">6.5</span> Частота: клацання й
+коліщатко</a></li>
+</ul></li>
+<li><a href="#section-22" id="toc-section-22"><span
+class="toc-section-number">7</span> Налаштування</a>
+<ul>
+<li><a href="#cat-1" id="toc-cat-1"><span
+class="toc-section-number">7.1</span> Трансивер (CAT)</a></li>
+<li><a href="#section-24" id="toc-section-24"><span
+class="toc-section-number">7.2</span> Аудіо</a></li>
+<li><a href="#section-25" id="toc-section-25"><span
+class="toc-section-number">7.3</span> Загальні:
+автопослідовність</a></li>
+<li><a href="#lotw" id="toc-lotw"><span
+class="toc-section-number">7.4</span> Журнал і LoTW</a></li>
+</ul></li>
+<li><a href="#section-26" id="toc-section-26"><span
+class="toc-section-number">8</span> Декодування</a>
 <ul>
 <li><a href="#ft8--ft4---" id="toc-ft8--ft4---"><span
-class="toc-section-number">7.1</span> FT8 і FT4 у три етапи</a></li>
-<li><a href="#section-17" id="toc-section-17"><span
-class="toc-section-number">7.2</span> Повільні ПК: проріджування
+class="toc-section-number">8.1</span> FT8 і FT4 у три етапи</a></li>
+<li><a href="#section-27" id="toc-section-27"><span
+class="toc-section-number">8.2</span> Повільні ПК: проріджування
 кандидатів</a></li>
-<li><a href="#section-18" id="toc-section-18"><span
-class="toc-section-number">7.3</span> Дрейф (від 144 МГц)</a></li>
+<li><a href="#section-28" id="toc-section-28"><span
+class="toc-section-number">8.3</span> Дрейф (від 144 МГц)</a></li>
 <li><a href="#ap---" id="toc-ap---"><span
-class="toc-section-number">7.4</span> Апріорні декодування (AP) і
+class="toc-section-number">8.4</span> Апріорні декодування (AP) і
 апріорний фільтр</a></li>
-<li><a href="#section-19" id="toc-section-19"><span
-class="toc-section-number">7.5</span> Шуми й завади</a></li>
+<li><a href="#section-29" id="toc-section-29"><span
+class="toc-section-number">8.5</span> Шуми й завади</a></li>
 </ul></li>
-<li><a href="#section-20" id="toc-section-20"><span
-class="toc-section-number">8</span> Кольори, сповіщення й фільтри</a>
+<li><a href="#section-30" id="toc-section-30"><span
+class="toc-section-number">9</span> Кольори, сповіщення й фільтри</a>
 <ul>
-<li><a href="#section-21" id="toc-section-21"><span
-class="toc-section-number">8.1</span> Кольори рядків</a></li>
-<li><a href="#section-23" id="toc-section-23"><span
-class="toc-section-number">8.2</span> Працювали за групою
+<li><a href="#section-31" id="toc-section-31"><span
+class="toc-section-number">9.1</span> Кольори рядків</a></li>
+<li><a href="#section-33" id="toc-section-33"><span
+class="toc-section-number">9.2</span> Працювали за групою
 діапазонів</a></li>
-<li><a href="#section-24" id="toc-section-24"><span
-class="toc-section-number">8.3</span> Сповіщення</a></li>
-<li><a href="#section-25" id="toc-section-25"><span
-class="toc-section-number">8.4</span> Фільтри</a></li>
+<li><a href="#section-34" id="toc-section-34"><span
+class="toc-section-number">9.3</span> Сповіщення</a></li>
+<li><a href="#section-35" id="toc-section-35"><span
+class="toc-section-number">9.4</span> Фільтри</a></li>
 </ul></li>
 <li><a href="#qso" id="toc-qso"><span
-class="toc-section-number">9</span> Проведення QSO</a>
+class="toc-section-number">10</span> Проведення QSO</a>
 <ul>
-<li><a href="#section-26" id="toc-section-26"><span
-class="toc-section-number">9.1</span> Подвійне клацання й перше
+<li><a href="#section-36" id="toc-section-36"><span
+class="toc-section-number">10.1</span> Подвійне клацання й перше
 повідомлення</a></li>
-<li><a href="#section-27" id="toc-section-27"><span
-class="toc-section-number">9.2</span> Автопослідовність</a></li>
+<li><a href="#section-37" id="toc-section-37"><span
+class="toc-section-number">10.2</span> Автопослідовність</a></li>
 <li><a href="#dx-" id="toc-dx-"><span
-class="toc-section-number">9.3</span> Бажані й DX-експедиції</a></li>
+class="toc-section-number">10.3</span> Бажані й DX-експедиції</a></li>
 </ul></li>
 <li><a href="#multi-answer" id="toc-multi-answer"><span
-class="toc-section-number">10</span> Multi Answer</a>
+class="toc-section-number">11</span> Multi Answer</a>
 <ul>
-<li><a href="#section-28" id="toc-section-28"><span
-class="toc-section-number">10.1</span> Черга</a></li>
-<li><a href="#section-29" id="toc-section-29"><span
-class="toc-section-number">10.2</span> Одночасні слоти й складені
+<li><a href="#section-38" id="toc-section-38"><span
+class="toc-section-number">11.1</span> Черга</a></li>
+<li><a href="#section-39" id="toc-section-39"><span
+class="toc-section-number">11.2</span> Одночасні слоти й складені
 повідомлення</a></li>
-<li><a href="#section-30" id="toc-section-30"><span
-class="toc-section-number">10.3</span> Обмеження й
+<li><a href="#section-40" id="toc-section-40"><span
+class="toc-section-number">11.3</span> Обмеження й
 розблокування</a></li>
 <li><a href="#multi-answer-1" id="toc-multi-answer-1"><span
-class="toc-section-number">10.4</span> Пізня фаза й Multi
+class="toc-section-number">11.4</span> Пізня фаза й Multi
 Answer</a></li>
 </ul></li>
-<li><a href="#wp" id="toc-wp"><span class="toc-section-number">11</span>
-Полювання WP+</a></li>
+<li><a href="#wp" id="toc-wp"><span class="toc-section-number">12</span>
+Полювання W&amp;P+</a></li>
 <li><a href="#ft8-activity--" id="toc-ft8-activity--"><span
-class="toc-section-number">12</span> FT8 Activity по середах</a></li>
-<li><a href="#section-31" id="toc-section-31"><span
-class="toc-section-number">13</span> Метеорний зв’язок</a>
+class="toc-section-number">13</span> FT8 Activity по середах</a></li>
+<li><a href="#section-41" id="toc-section-41"><span
+class="toc-section-number">14</span> Метеорний зв’язок</a>
 <ul>
 <li><a href="#msk144" id="toc-msk144"><span
-class="toc-section-number">13.1</span> MSK144</a></li>
+class="toc-section-number">14.1</span> MSK144</a></li>
 <li><a href="#ms" id="toc-ms"><span
-class="toc-section-number">13.2</span> Дисплей MS</a></li>
+class="toc-section-number">14.2</span> Дисплей MS</a></li>
 <li><a href="#fsk441-jtms-iscat-jt6m-fsk315--mskms"
 id="toc-fsk441-jtms-iscat-jt6m-fsk315--mskms"><span
-class="toc-section-number">13.3</span> FSK441, JTMS, ISCAT, JT6M, FSK315
+class="toc-section-number">14.3</span> FSK441, JTMS, ISCAT, JT6M, FSK315
 і MSKMS</a></li>
-<li><a href="#section-32" id="toc-section-32"><span
-class="toc-section-number">13.4</span> Гарячі точки</a></li>
+<li><a href="#section-42" id="toc-section-42"><span
+class="toc-section-number">14.4</span> Гарячі точки</a></li>
+<li><a href="#mshv-1" id="toc-mshv-1"><span
+class="toc-section-number">14.5</span> Макроси як у MSHV</a></li>
 </ul></li>
 <li><a href="#eme" id="toc-eme"><span
-class="toc-section-number">14</span> EME</a></li>
-<li><a href="#section-33" id="toc-section-33"><span
-class="toc-section-number">15</span> УКХ: тропо, літаки, чат і
+class="toc-section-number">15</span> EME</a></li>
+<li><a href="#section-43" id="toc-section-43"><span
+class="toc-section-number">16</span> УКХ: тропо, літаки, чат і
 ротатор</a>
 <ul>
 <li><a href="#aircraft-scatter" id="toc-aircraft-scatter"><span
-class="toc-section-number">15.1</span> Aircraft scatter</a></li>
+class="toc-section-number">16.1</span> Aircraft scatter</a></li>
 <li><a href="#kst" id="toc-kst"><span
-class="toc-section-number">15.2</span> Чат KST</a></li>
+class="toc-section-number">16.2</span> Чат KST</a></li>
 <li><a href="#dx-cluster" id="toc-dx-cluster"><span
-class="toc-section-number">15.3</span> DX cluster</a></li>
+class="toc-section-number">16.3</span> DX cluster</a></li>
 <li><a href="#es" id="toc-es"><span
-class="toc-section-number">15.4</span> Хто мене чує й сповіщення
+class="toc-section-number">16.4</span> Хто мене чує й сповіщення
 тропо/Es</a></li>
-<li><a href="#section-34" id="toc-section-34"><span
-class="toc-section-number">15.5</span> Ротатор</a></li>
+<li><a href="#section-44" id="toc-section-44"><span
+class="toc-section-number">16.5</span> Ротатор</a></li>
 </ul></li>
 <li><a href="#crossband" id="toc-crossband"><span
-class="toc-section-number">16</span> Супутники й crossband</a></li>
+class="toc-section-number">17</span> Супутники й crossband</a></li>
 <li><a href="#sdr---" id="toc-sdr---"><span
-class="toc-section-number">17</span> SDR і широкосмуговий прийом</a>
+class="toc-section-number">18</span> SDR і широкосмуговий прийом</a>
 <ul>
 <li><a href="#sdr" id="toc-sdr"><span
-class="toc-section-number">17.1</span> Джерела SDR</a></li>
+class="toc-section-number">18.1</span> Джерела SDR</a></li>
 <li><a href="#hf" id="toc-hf"><span
-class="toc-section-number">17.2</span> Широкосмуговий прийом HF</a></li>
+class="toc-section-number">18.2</span> Широкосмуговий прийом HF</a></li>
 </ul></li>
-<li><a href="#section-36" id="toc-section-36"><span
-class="toc-section-number">18</span> Журнал і мережеві сервіси</a></li>
-<li><a href="#section-37" id="toc-section-37"><span
-class="toc-section-number">19</span> Засоби контролю</a>
+<li><a href="#section-46" id="toc-section-46"><span
+class="toc-section-number">19</span> Журнал і мережеві сервіси</a></li>
+<li><a href="#section-47" id="toc-section-47"><span
+class="toc-section-number">20</span> Засоби контролю</a>
 <ul>
-<li><a href="#section-38" id="toc-section-38"><span
-class="toc-section-number">19.1</span> Докладний журнал</a></li>
-<li><a href="#section-39" id="toc-section-39"><span
-class="toc-section-number">19.2</span> Повідомити про проблему</a></li>
-<li><a href="#section-40" id="toc-section-40"><span
-class="toc-section-number">19.3</span> Ресурси</a></li>
-<li><a href="#section-41" id="toc-section-41"><span
-class="toc-section-number">19.4</span> Автоматичні оновлення</a></li>
+<li><a href="#section-48" id="toc-section-48"><span
+class="toc-section-number">20.1</span> Докладний журнал</a></li>
+<li><a href="#section-49" id="toc-section-49"><span
+class="toc-section-number">20.2</span> Повідомити про проблему</a></li>
+<li><a href="#nbmodes--" id="toc-nbmodes--"><span
+class="toc-section-number">20.3</span> Коли NBMODES не
+відповідає</a></li>
+<li><a href="#section-50" id="toc-section-50"><span
+class="toc-section-number">20.4</span> Ресурси</a></li>
+<li><a href="#section-51" id="toc-section-51"><span
+class="toc-section-number">20.5</span> Автоматичні оновлення</a></li>
+<li><a href="#section-52" id="toc-section-52"><span
+class="toc-section-number">20.6</span> Збережені файли</a></li>
 <li><a href="#ft8" id="toc-ft8"><span
-class="toc-section-number">19.5</span> Порівняння декодерів FT8</a></li>
+class="toc-section-number">20.7</span> Порівняння декодерів FT8</a></li>
 <li><a href="#jtdx-" id="toc-jtdx-"><span
-class="toc-section-number">19.6</span> JTDX паралельно</a></li>
+class="toc-section-number">20.8</span> JTDX паралельно</a></li>
 </ul></li>
-<li><a href="#section-42" id="toc-section-42"><span
-class="toc-section-number">20</span> Часті проблеми</a></li>
-<li><a href="#section-43" id="toc-section-43"><span
-class="toc-section-number">21</span> Корисні клавіші</a></li>
-<li><a href="#section-44" id="toc-section-44"><span
-class="toc-section-number">22</span> Подяки</a></li>
+<li><a href="#section-53" id="toc-section-53"><span
+class="toc-section-number">21</span> Часті проблеми</a></li>
+<li><a href="#section-54" id="toc-section-54"><span
+class="toc-section-number">22</span> Корисні клавіші</a></li>
+<li><a href="#section-55" id="toc-section-55"><span
+class="toc-section-number">23</span> Подяки</a></li>
 </ul>
 </div>
 <h1 id="nbmodes"><a name="nbmodes"></a><span class="header-section-number">1</span> Що таке
@@ -213,17 +270,17 @@ CPU)…</strong>.</p>
 <li><strong>пізню фазу</strong> FT8/FT4, яка знову читає кожен період
 іншими декодерами й витягає найслабші сигнали;</li>
 <li><strong>Multi Answer</strong> з MSHV (кілька QSO одночасно, складені
-повідомлення) і <strong>Полювання WP+</strong>;</li>
+повідомлення) і <strong>Полювання W&amp;P+</strong>;</li>
 <li>метеорні види зв’язку з MSHV (FSK441, JTMS, ISCAT, JT6M) і
 <strong>дисплей MS</strong> для пінгів;</li>
 <li>чат KST, DX cluster, відбиття від літаків, вікно EME, ротатор,
 сповіщення про проходження тропо/Es;</li>
-<li>джерела SDR (SDRplay, TCI I/Q, ExtIO, rtl_tcp, SDRangel) і
-<strong>широкосмуговий прийом</strong> на КХ;</li>
+<li>джерела SDR (SDRplay, TCI I/Q, ExtIO, rtl_tcp, SDRangel, KiwiSDR,
+SpyServer) і <strong>широкосмуговий прийом</strong> на КХ;</li>
 <li><strong>апріорний фільтр</strong>, що затримує сумнівні
 AP-декодування до підтвердження;</li>
-<li>тихі оновлення, докладний журнал і кнопку, щоб повідомити про
-проблеми.</li>
+<li>автоматичні оновлення з підтвердженням, докладний журнал і кнопку,
+щоб повідомити про проблеми.</li>
 </ul>
 <p>Цей посібник відкривається й усередині програми: <strong>Довідка ›
 Посібник NBMODES…</strong> показує вікно з клікабельним змістом, пошуком
@@ -231,10 +288,354 @@ AP-декодування до підтвердження;</li>
 <blockquote>
 <p><strong>Про назви.</strong> У посібнику команди записано так, як вони
 виглядають українською: <em>Меню › Підменю › Пункт</em>. Іншою мовою
-назви змінюються, але місце лишається тим самим.</p>
+назви змінюються, але місце лишається тим самим. Починаючи з 1.11.0, в
+усіх виглядах є одне меню, <strong>☰</strong> (також
+<strong>Ctrl+Shift+M</strong>): <em>Файл › …</em> означає <em>☰ › Файл
+› …</em>.</p>
 </blockquote>
 <h1 id="section"><a name="section"></a><span class="header-section-number">2</span> Що нового
-у 1.5.0</h1>
+у 1.11.0</h1>
+<p>1.11.0 наводить лад в інтерфейсі (одне меню ☰ в усіх виглядах, ті
+самі команди в усіх виглядах, підказки в меню), переносить із JTDX
+виділення й набагато повніший імпорт налаштувань, робить безпечними
+автоматичні оновлення й очищення збережених файлів, а також додає
+ротатор на гарячі точки, KiwiSDR і SpyServer та текстові вікна для
+кластера й літаків. Поки нова функція вимкнена, декодування, файли й
+екран лишаються такими, як були.</p>
+<h2 id="section-1"><a name="section-1"></a><span class="header-section-number">2.1</span> Як
+перейти на 1.11.0 (прочитайте спершу)</h2>
+<ul>
+<li><strong>Якщо у вас 1.9.0 або 1.10.0, встановіть 1.11.0 один раз
+вручну.</strong> Ці версії не бачать новий пакет оновлення
+(<code>.nbmpkg2</code>). Завантажте інсталятор зі сторінки релізів
+NBMODES-IC8TEM на GitHub: <strong>x64</strong>
+(<code>NBMODES-IC8TEM-1.11.0-windows-x64-setup.exe</code>) для 64-бітної
+Windows, <strong>x86</strong>
+(<code>NBMODES-IC8TEM-1.11.0-windows-x86-setup.exe</code>) для 32-бітної
+Windows — того самого типу, що був у вас. Встановіть його поверх старої
+версії: налаштування й журнал збережуться.</li>
+<li><strong>Далі оновлення приходять автоматично, з
+підтвердженням</strong>: NBMODES сам завантажує й перевіряє нову версію,
+потім питає <strong>«Install now?»</strong> («Встановити зараз?») і
+встановлює її, тільки коли станція в спокої (див. «Автоматичні
+оновлення» в розділі <strong>Засоби контролю</strong>).</li>
+<li>Нова назва пакета захищає тих, хто користується 32-бітною версією:
+раніше вони ризикували отримати 64-бітний пакет, і тоді NBMODES більше
+не запускався.</li>
+</ul>
+<h2 id="section-2"><a name="section-2"></a><span class="header-section-number">2.2</span> Одне
+меню ☰ і підказки в меню</h2>
+<ul>
+<li><strong>Одне меню в усіх виглядах.</strong> У звичайному вигляді й у
+вигляді JTDX у синій смузі вгорі є тільки <strong>☰ Меню</strong> (слів
+Файл, Вигляд, Декодувати… там більше немає); у компактному вигляді й у
+вигляді MSHV — звична кнопка <strong>☰</strong>.
+<strong>Ctrl+Shift+M</strong> відкриває його в будь-якому вигляді. Угорі
+є <strong>Automation</strong> (автоматизація): Multi Answer, Полювання
+W&amp;P+, Wait and Pounce, Відповідь на CQ, DXpedition (Fox/Hound),
+Локатори і DXCC; нижче, як і раніше, Файл, Вигляд, Декодувати,
+Аксесуари, Інструменти, Профілі й Довідка. Пункти Automation лишаються й
+в Аксесуарах. У цьому посібнику «Файл › …» означає «☰ › Файл › …».
+Клавіатурні скорочення не змінилися.</li>
+<li><strong>Menu tooltips</strong> (підказки в меню): якщо затримати
+мишу на пункті меню, видно, що він робить, чи змушує він передавати і
+чому він сірий. Вимикаються вони в <strong>☰ › Вигляд › Menu
+tooltips</strong> (типово ввімкнені).</li>
+<li>У вікнах із вкладками назви вкладок більше не обрізаються.</li>
+</ul>
+<h2 id="section-3"><a name="section-3"></a><span class="header-section-number">2.3</span>
+Вигляди: ті самі команди всюди</h2>
+<ul>
+<li><strong>Команда одна й та сама в усіх виглядах</strong>: Автопосл.,
+Лише CQ, F Tol, «Tx CQ» і Утримувати частоту передачі (у вигляді JTDX
+вона називається <strong>Tx/Rx Split</strong>) працюють однаково в
+будь-якому вигляді, а їхні копії сірі, коли сіра справжня команда. Якщо
+вигляд не показує ввімкнену команду, він про це повідомляє: «⚠ Active,
+not shown here: …» («увімкнено, але тут не показано: …»).</li>
+<li><strong>Профіль, режим і діапазон у синій смузі</strong>:
+<strong>перемикач профілю</strong> з його назвою (і «+» поруч, щоб
+створити новий профіль) стоїть у синій смузі вгорі, одразу після
+заголовка й перед ☰ Меню. Якщо синя смуга надто вузька (вікна вужчі
+приблизно за 900 пікселів), перемикач поступається місцем кнопці з
+назвою профілю внизу; у компактному вигляді й у вигляді MSHV ця кнопка
+стоїть у нижній смузі. Ряди режимів і діапазонів можна сховати через
+<strong>Вигляд › Show the Mode and Band rows</strong> (показувати ряди
+режимів і діапазонів) або в <strong>Налаштування › Різне › Mode and Band
+rows:</strong> (ряди режимів і діапазонів: Автоматично / <strong>Always
+shown</strong> — завжди показані / <strong>Always hidden</strong> —
+завжди сховані). За <strong>Автоматично</strong> (типово) вони сховані,
+коли вікно вужче за 1100 пікселів; тоді в синій смузі з’являються
+випадні списки <strong>Режим</strong> і <strong>Діапазон</strong> з тими
+самими режимами й діапазонами, що й на кнопках.</li>
+<li><strong>Звичайний вигляд у малих вікнах</strong>: нижче приблизно
+1440×900 стовпець «Стан» згортається в кнопку <strong>Стан</strong>;
+нижче 1100 пікселів вікна декодувань стають ширшими.</li>
+<li><strong>Компактний вигляд</strong>: із вимкненим Multi Answer є блок
+<strong>Commands</strong> (команди) з командами картки, а під кнопками
+завжди є <strong>Гучн. RX</strong>, <strong>Гучн. TX</strong> і
+<strong>Утримувати частоту передачі</strong>.</li>
+<li><strong>Вигляд JTDX</strong>: роздільник між декодуваннями й правою
+частиною можна пересувати, і його положення зберігається; картку Fox за
+1024×768 видно повністю.</li>
+<li><strong>Вигляд JTDX у три стовпці</strong>: на 15-дюймових екранах
+(1366×768, 1280×720) Активність на діапазоні, Частота прийому й команди
+стоять поруч. <strong>JTDX view, two columns</strong> (вигляд JTDX, два
+стовпці) — другий варіант у <strong>☰ › Вигляд › Розташування головного
+вікна</strong>: декодування поруч на всю ширину, а команди в смузі
+нижче. До 1366 пікселів картка Multi Answer компактніша.</li>
+<li><strong>Розгорнуте вікно під час першого запуску</strong>: першого
+разу головне вікно відкривається розгорнутим на весь екран; потім воно
+відкривається таким, яким було під час закриття.</li>
+<li><strong>Вигляд MSHV</strong>: коли місця мало, першим поступається
+спектр, тож декодування й команди лишаються цілими; під час переходу на
+MSK144 команди більше не з’їжджають зі своїх місць.</li>
+<li><strong>Вужчий спектр</strong>: на моніторах 4:3 водоспад звужується
+до 0–3000 Гц на 1024 пікселях, заголовок переноситься на другий рядок, і
+є поле <strong>Scale</strong> (масштаб), як у JTDX.</li>
+<li><strong>Звуковий спектр від 0 до 3000 Гц</strong> типово: під час
+першого відкриття спектр показує 0–3000 Гц, а <strong>Початок</strong> у
+заголовку завжди на виду. <strong>Декодування</strong> ж завжди охоплює
+щонайменше 4000 Гц: сигнали вище 3000 Гц декодуються, навіть якщо на
+спектрі їх не видно.</li>
+<li><strong>Дисплей MS в окремому вікні</strong> став на третину меншим,
+із тим самим розміром тексту.</li>
+<li><strong>Коліщатко тільки після клацання</strong>: Гучн. RX, Гучн.
+TX, АРП і потужність змінюються коліщатком миші тільки після клацання на
+повзунку, щоб їх не можна було випадково змінити, коли миша проходить
+над ними.</li>
+</ul>
+<p>Див. розділ <strong>Головне вікно</strong>.</p>
+<h2 id="fox-hound-superfox--superhound---"><a name="fox-hound-superfox--superhound---"></a><span
+class="header-section-number">2.4</span> Fox, Hound, SuperFox і
+SuperHound в усіх виглядах</h2>
+<p>Підменю <strong>DXpedition (Fox/Hound)</strong> у <strong>☰ ›
+Automation</strong> і в <strong>☰ › Декодувати › Режим</strong>, з
+одним позначеним варіантом (Вимк., Hound, SuperHound, Fox, SuperFox), а
+також «Автоматичний Hound, коли чути Fox» і «Розпізнавати SuperFox у
+звичайному FT8»; червона кнопка показує стан. З Fox або SuperFox Multi
+Answer вимикається й повертається разом зі звичайним FT8. Під час виходу
+з FT8 Fox і Hound вимикаються самі, разом із «Дозволити передачу».</p>
+<h2 id="bypass----"><a name="bypass----"></a><span class="header-section-number">2.5</span>
+Фільтри, Bypass, виділення й червоні рядки</h2>
+<ul>
+<li><strong>Кнопка Bypass</strong> у заголовку Активності на діапазоні,
+в будь-якому вигляді: на мить показує все; вона ніколи не ввімкнена
+одночасно з Фільтрами й CQ/73.</li>
+<li><strong>Той самий блок прийому в усіх виглядах</strong>: Глибина,
+NB2, ZAP, AGCc, Фільтри, Bypass, CQ/73 і <strong>More…</strong> (ще), а
+меню <strong>☰ › Декодувати</strong> поділено на ті самі групи
+(<strong>Signal cleaning</strong> — очищення сигналу, <strong>Lines to
+show</strong> — які рядки показувати, Метеорне розсіяння). Жоден
+параметр не прибрано.</li>
+<li><strong>Highlight callsigns, grids and countries</strong> (виділення
+позивних, локаторів і країн), як у JTDX: рядки, які ви шукаєте,
+виділяються курсивом великими літерами вибраного вами кольору, нічого не
+ховаючи. У вигляді JTDX три рядки «позивні / локатори / країни» тепер
+виділяють, а не ховають.</li>
+<li><strong>Хто вас кличе, завжди червоний</strong>: червоне тло й
+чорний текст у будь-якому вигляді й вікні.</li>
+<li><strong>Поля фільтрів без обмеження довжини</strong>, а у фільтрах
+DXCC працює й коротка назва країни («Germany»).</li>
+<li>Фільтр «лише CQ/73» працює також у вигляді SWL і на підтверджених
+AP-рядках.</li>
+</ul>
+<p>Див. розділ <strong>Кольори, сповіщення й фільтри</strong>.</p>
+<h2 id="jtdx"><a name="jtdx"></a><span class="header-section-number">2.6</span> Повніший
+імпорт із JTDX</h2>
+<p><strong>☰ › Файл › Імпорт налаштувань із WSJT-X / JTDX /
+MSHV…</strong> тепер переносить із JTDX обидва набори кольорів (світлий
+і темний), фільтри повідомлень, списки бажаних, сповіщення й локатор до
+8 символів; з аудіо через TCI вмикає також аудіо TX через TCI.
+Переносяться також бажані країни (зокрема території WAE), фільтри JTDX,
+які ховають позивні чи країни (якщо вони були ввімкнені в JTDX),
+<strong>Hide partially transmitted messages</strong> (ховати частково
+передані повідомлення) і кількість проходів FT8. Паролі й токени ніколи
+не переносяться. Див. розділ <strong>Встановлення й перший
+запуск</strong>.</p>
+<h2 id="section-4"><a name="section-4"></a><span class="header-section-number">2.7</span>
+Декодування</h2>
+<ul>
+<li><strong>Складені позивні</strong>: додаткова пам’ять у
+багатопотоковому декодері FT8, типово ввімкнена, знаходить більше рядків
+зі складеними позивними або «&lt; &gt;».</li>
+<li><strong>Вхідний блок JTDX rc9</strong> і <strong>WSJT-X b8 на
+додачу</strong>: два експериментальні параметри декодера FT8, типово
+вимкнені.</li>
+<li><strong>MSK144</strong>: пінг декодується тільки один раз, без
+подвійних рядків.</li>
+<li><strong>Пошук локатора</strong> (кнопка Пошук, Ctrl+L, подвійне
+клацання) працює й після мільйонного рядка CALL3.TXT: раніше позивні
+після OM6KDD не знаходилися.</li>
+<li><strong>Декодування щонайменше до 4000 Гц</strong>: також у пізній
+фазі й на другому каналі SDR, які раніше зупинялися на 3200 Гц.</li>
+<li><strong>Tx CQ одразу сіра</strong>, коли позивний стає складеним,
+також під час закриття Налаштувань і під час зміни підпрофілю; частоту
+CQ можна ввести тільки з увімкненою <strong>Tx CQ</strong>.</li>
+<li><strong>Два відкриті NBMODES</strong>: декодування пізньої фази
+більше не змішуються між двома копіями.</li>
+</ul>
+<h2 id="cat"><a name="cat"></a><span class="header-section-number">2.8</span> Трансивер і
+CAT</h2>
+<ul>
+<li><strong>TX на частоті DX</strong>: новий прапорець <strong>Allow TX
+on the same frequency as the DX</strong> («дозволити TX на тій самій
+частоті, що й DX»; <em>Налаштування › Загальні</em>, блок
+<strong>Поведінка</strong>) <strong>типово ввімкнено</strong>, зокрема й
+у тих, хто оновлюється. У FT8 і FT4 більше немає анти-QRM-зупинки
+WSJT-X: якщо ви кличете DX на його власній частоті, а він відповідає
+іншому, передача триває. Зупинка лишається у Fox/Hound, у змаганнях, із
+Полюванням W&amp;P+ і з Multi Answer. Якщо вам потрібна поведінка WSJT-X
+і JTDX, зніміть прапорець. Запропонував IK0NHT.</li>
+<li><strong>Вмикання й вимикання трансивера</strong> з програми, як у
+JTDX: <strong>☰ › Інструменти › Radio power</strong> (живлення
+трансивера) і два прапорці в <strong>Налаштування ›
+Трансивер</strong>.</li>
+<li><strong>Split «Імітувати» (Fake It)</strong>: VFO B, що лишився від
+іншого використання, більше не стає частотою передачі; частота передачі
+перевіряється перед PTT.</li>
+<li><strong>Без CAT</strong> програма стартує з останньої використаної
+частоти.</li>
+<li><strong>ALC</strong>: межа Гучн. TX лишається сталою й більше не
+падає з трансиверами, які передають ALC тільки як 0 або 100 %.</li>
+<li><strong>Подвійне клацання на споті з увімкненим «Дозволити
+передачу»</strong>: діапазон змінюється, а «Дозволити передачу»
+вимикається, щоб старе повідомлення не пішло в ефір на новому
+діапазоні.</li>
+<li>У Linux випадний список звукових карт — звичайний список зі смугою
+прокручування.</li>
+<li><strong>Трансивери через TCI</strong>: якщо програма SDR (ExpertSDR,
+Thetis…) перестає відповідати за відкритого з’єднання або аудіо RX
+більше не надходить, NBMODES це помічає, повідомляє про це в рядку стану
+й сам перепідключається кожні 5 секунд; доки з’єднання не відновиться,
+він не передає.</li>
+<li><strong>Другий NBMODES на тому самому трансивері</strong>: якщо
+інший NBMODES уже керує тим самим трансивером (той самий COM-порт або
+той самий TCI), друга копія запускається <strong>без CAT, тільки на
+прийом</strong>: вона отримує аудіо, не керує трансивером і не передає.
+Налаштування не змінюються.</li>
+<li><strong>CAT застряг у драйвері</strong>: якщо трансивер не
+відповідає 45 секунд, попередження підкаже, що робити (від’єднати
+USB-кабель на кілька секунд); NBMODES перепідключається сам. Посилання
+<strong>Подробиці</strong> в червоному вікні показує останні
+повідомлення Hamlib, а помилку Hamlib описано одним реченням.</li>
+<li><strong>Копія, що зависла під час закриття</strong>: якщо копія
+NBMODES зависла під час закриття, під час запуску її можна закрити й
+запустити програму як зазвичай.</li>
+<li><strong>Годинник виправляється сам</strong>: якщо годинник ПК
+поспішає чи відстає, NBMODES вимірює розбіжність за сервером NTP (або,
+якщо жоден сервер не відповідає, за середнім DT декодувань) і виправляє
+до 3 секунд для прийому й передачі, не чіпаючи годинник Windows. Див.
+«Годинник і період» у розділі <strong>Головне вікно</strong>.</li>
+</ul>
+<h2 id="section-5"><a name="section-5"></a><span class="header-section-number">2.9</span>
+Журнал</h2>
+<ul>
+<li>Після кожного записаного QSO рядок стану пише «QSO with … logged
+(band mode)» («QSO з … записано (діапазон режим)»).</li>
+<li>Частота RX у журналі обчислюється за аудіо RX, а у вікні запису QSO
+є поле <strong>TX Frequency</strong> (частота TX): ідеї PA1HD для
+QO-100.</li>
+<li>Вікно журналу оновлюється після кожного QSO.</li>
+</ul>
+<h2 id="sdr-----"><a name="sdr-----"></a><span class="header-section-number">2.10</span> SDR,
+широкосмуговий прийом, кластер і літаки</h2>
+<ul>
+<li><strong>KiwiSDR</strong> (I/Q і аудіо) та
+<strong>SpyServer</strong>: мережеві приймачі, тільки прийом.</li>
+<li>Вкладка <strong>DX alerts</strong> (сповіщення про DX) у
+широкосмуговому прийомі HF: по рядку на кожен DX, якого варто покликати,
+з діапазонами й режимами, де його чути.</li>
+<li><strong>Подвійний прийом SDR + трансивер</strong> із правильними
+лічильниками й пригальмовуванням для віддалених приймачів.</li>
+<li><strong>ExtIO тієї самої розрядності, що й програма</strong>:
+64-бітний NBMODES (x64) завантажує 64-бітні DLL ExtIO, 32-бітний NBMODES
+(x86) — 32-бітні DLL ExtIO (майже всі, зроблені для HDSDR). DLL іншої
+розрядності дає зрозуміле повідомлення: встановіть NBMODES тієї самої
+розрядності, що й DLL.</li>
+<li>Вікно <strong>Telnet cluster</strong> (кластер через Telnet) із
+текстом сервера та вікно <strong>Aircraft data</strong> (дані про
+літаки) з усім обміном з airplanes.live, VHF e Superiori і OpenSky.</li>
+<li>Другий канал і широкі канали в окремому потоці: приблизно на чверть
+менше навантаження на процесор із чотирма каналами й більше.</li>
+</ul>
+<h2 id="station"><a name="station"></a><span class="header-section-number">2.11</span> Ротатор
+і вікно «Station»</h2>
+<ul>
+<li><strong>☰ › Інструменти › Station (rotator, power, SWR)…</strong>
+(станція: ротатор, потужність, КСХ): ротатор (кнопки Turn, Stop, To DX,
+Long path) і вимірювач потужності трансивера в одному вікні.</li>
+<li><strong>Ротатор на гарячі точки A/B</strong> у метеорних режимах, зі
+стороною, вибраною на початку скеду.</li>
+</ul>
+<h2 id="mshv"><a name="mshv"></a><span class="header-section-number">2.12</span> Макроси як
+у MSHV</h2>
+<p>Макроси Tx1–Tx7 як у MSHV, також для MSK144, FT8, FT4, Q65 і JT65,
+розміщено на вкладці <strong>Макроси передачі</strong> в Налаштуваннях;
+<strong>☰ › Інструменти › MS macros (as MSHV)…</strong> (макроси MS, як
+у MSHV) відкриває цю вкладку. Типові макроси дають ті самі повідомлення,
+що й раніше.</p>
+<h2 id="ram"><a name="ram"></a><span class="header-section-number">2.13</span> Пам’ять на
+ПК із невеликим обсягом RAM</h2>
+<ul>
+<li><strong>Водоспад і відеокарта</strong>: з деякими відеокартами
+водоспад, який малює GPU, постійно забирав пам’ять. Тепер NBMODES це
+помічає, переносить малювання на процесор і повідомляє про це в рядку
+стану. З <strong>☰ › Вигляд › Вигляд › Малювання водоспаду і спектра ›
+Автоматично (GPU, якщо придатний)</strong> він знову пробує GPU через 7
+днів; із <strong>Завжди через GPU</strong> лишається на GPU.</li>
+<li><strong>Історія панелей</strong>: на ПК із 4 ГБ RAM або менше панелі
+декодувань зберігають останні 2000 рядків (у 32-бітній версії — завжди),
+щоб пам’ять не росла в довгих сеансах.</li>
+<li><strong>Швидший CALL3.TXT</strong>: він читається за частку секунди,
+пізня фаза не тримає в пам’яті його другу копію, а файл зберігається не
+частіше ніж раз на годину й під час закриття.</li>
+</ul>
+<h2 id="section-6"><a name="section-6"></a><span class="header-section-number">2.14</span>
+Закриття, зависання й журнали</h2>
+<ul>
+<li><strong>Більше жодних зависань під час закриття</strong>: трансивер
+чекають не довше 10 секунд, а CALL3.TXT записується у фоні; NBMODES
+закривається, навіть якщо трансивер чи з’єднання не відповідають.</li>
+<li><strong>Попередження про зависання</strong>: якщо NBMODES лишається
+замерзлим 60 секунд, вікно «NBMODES is not responding» («NBMODES не
+відповідає») повідомляє про це й готує на Робочому столі zip-файл
+підтримки, який треба надіслати IC8TEM. Можна вибрати
+<strong>Wait</strong> (чекати) або <strong>Закрити</strong>.</li>
+<li><strong>«Preparing the callsign list…»</strong> («підготовка списку
+позивних…»): цей рядок з’являється в рядку стану, поки NBMODES знову
+читає список позивних, щоб не здавалося, що програма зависла.</li>
+<li><strong>Докладні журнали</strong>: зберігаються останні 30 днів,
+потім видаляються самі.</li>
+</ul>
+<h2 id="section-7"><a name="section-7"></a><span class="header-section-number">2.15</span>
+Надійніші оновлення й збережені файли</h2>
+<ul>
+<li><strong>Оновлення з підтвердженням</strong>: тільки офіційні версії,
+не треба створювати токен, ніколи під час передачі, одна завантажена
+копія, резервна копія перед встановленням і повернення до попередньої
+версії, якщо щось пішло не так.</li>
+<li><strong>Очищення збережених файлів</strong>: «Видаляти збережені
+файли через 30 днів» і «Зберігати записані WAV-файли» видаляють тільки
+файли з тими назвами, які їм дає програма; раніше перший пункт видаляв
+усе старе в теці.</li>
+<li><strong>Перевірка оновлень не частіше ніж раз на день</strong>:
+NBMODES не звертається до GitHub під час кожного запуску;
+<strong>Перевірити зараз</strong> завжди перевіряє одразу.</li>
+<li><strong>Заставка під час запуску</strong>: якщо ви позначили
+<strong>Do not show this again</strong> (більше не показувати), вона
+знову з’являється один раз із кожною новою версією; тепер прапорець
+завжди приймає клацання.</li>
+</ul>
+<h2 id="section-8"><a name="section-8"></a><span class="header-section-number">2.16</span>
+Дякуємо</h2>
+<p>Дякуємо авторам ідей фільтрів <strong>NB2</strong> (NR0V, LZ2HV,
+DL2FW) і <strong>ZAP</strong> (K1JT і WSJT Development Group), PA1HD за
+ідеї для QO-100 і тестерам, які пробували цю версію: IK0LYL, IZ1DNQ,
+IU1MJS, IW1ACL, IV3DXW, IK3BNO, IZ0BTV, IK5AEQ, IK3JLT, IC8FAX, IZ7AUH,
+IT9RWB, IW1DQS, IZ0JNY та іншим. Тестерів названо також у розділі
+<strong>Подяки</strong>.</p>
+<h1 id="section-9"><a name="section-9"></a><span class="header-section-number">3</span> Що
+нового у 1.5.0</h1>
 <ul>
 <li><strong>Вигляд MSHV</strong> (<em>Вигляд › Розташування головного
 вікна › Вигляд MSHV</em>): одне вікно, як у MSHV, з дисплеєм MS
@@ -281,7 +682,7 @@ LDPC(128,90) і LDPC(174,91) у
 <code>docs/LDPC-128-90-vs-174-91.md</code>.</li>
 <li><strong>Linux</strong>: лишається тільки пакет x86_64.</li>
 </ul>
-<h1 id="section-1"><a name="section-1"></a><span class="header-section-number">3</span> Що
+<h1 id="section-10"><a name="section-10"></a><span class="header-section-number">4</span> Що
 нового у 1.4.1 і 1.4.2</h1>
 <ul>
 <li><strong>Декодування в стилі JTDX</strong>: додатні й від’ємні DT в
@@ -320,14 +721,17 @@ Arch/Manjaro/EndeavourOS (x86_64), інсталятор
 (<code>sudo pacman -U …</code>) або архів для роботи без встановлення
 (<code>./nbmodes.sh</code>).</li>
 </ul>
-<h1 id="section-2"><a name="section-2"></a><span class="header-section-number">4</span>
+<h1 id="section-11"><a name="section-11"></a><span class="header-section-number">5</span>
 Встановлення й перший запуск</h1>
-<h2 id="section-3"><a name="section-3"></a><span class="header-section-number">4.1</span>
+<h2 id="section-12"><a name="section-12"></a><span class="header-section-number">5.1</span>
 Встановлення</h2>
 <ol style="list-style-type: decimal">
-<li>Запустіть інсталятор <code>NBMODES-IC8TEM-…-win64.exe</code> і
+<li>Запустіть інсталятор
+<code>NBMODES-IC8TEM-1.11.0-windows-x64-setup.exe</code> (64-бітна
+Windows) або <code>…-windows-x86-setup.exe</code> (32-бітна Windows) і
 пройдіть кроки. NBMODES встановлюється поруч із WSJT-X і JTDX, не
-чіпаючи їх: теки, налаштування й журнали окремі.</li>
+чіпаючи їх: теки, налаштування й журнали окремі. Якщо у вас 1.9.0 або
+1.10.0, прочитайте «Як перейти на 1.11.0».</li>
 <li>В інсталяторі немає API SDRplay і DLL Icom для ExtIO: якщо вони
 потрібні, завантажте їх із сайтів виробників.</li>
 <li>Під час першого запуску виконується <strong>автоматична приймальна
@@ -335,14 +739,31 @@ Arch/Manjaro/EndeavourOS (x86_64), інсталятор
 WAV-файлах, теки й мережу і записує результат у докладний журнал (рядки
 <code>COLLAUDO</code>). Вона ніколи не передає.</li>
 </ol>
-<h2 id="section-4"><a name="section-4"></a><span class="header-section-number">4.2</span>
+<h2 id="section-13"><a name="section-13"></a><span class="header-section-number">5.2</span>
+Заставка й головне вікно під час першого запуску</h2>
+<p>Поки NBMODES запускається, з’являється <strong>заставка</strong>.
+Якщо позначити <strong>Do not show this again</strong> (більше не
+показувати), ви її більше не побачите, але починаючи з 1.11.0 вона знову
+з’являється <strong>один раз із кожною новою версією</strong>. Під час
+першого запуску головне вікно відкривається <strong>розгорнутим на весь
+екран</strong>; потім воно відкривається таким, яким було під час
+закриття.</p>
+<h2 id="section-14"><a name="section-14"></a><span class="header-section-number">5.3</span>
 Покроковий перший запуск</h2>
 <p>Під час першого запуску вікно пропонує крок за кроком:</p>
 <ul>
 <li><strong>імпортувати налаштування</strong> з WSJT-X, JTDX або MSHV
 (<strong>Файл › Імпорт налаштувань із WSJT-X / JTDX / MSHV…</strong>).
 Файли інших програм тільки читаються: ви бачите попередній перегляд, а
-налаштування застосовуються за кнопкою OK;</li>
+налаштування застосовуються за кнопкою OK. З JTDX переносяться також
+кольори (світлі й темні), фільтри повідомлень, списки бажаних,
+сповіщення й локатор до 8 символів, бажані країни (також території WAE,
+наприклад IT9 Сицилія), фільтри JTDX, які ховають позивні чи країни
+(тільки якщо вони були ввімкнені в JTDX: позивні потрапляють до
+<strong>Ignore List</strong> — списку ігнорованих, країни — до фільтрів
+DXCC), <strong>Hide partially transmitted messages</strong> (ховати
+частково передані повідомлення) і кількість проходів FT8; паролі й
+токени ніколи не переносяться;</li>
 <li><strong>імпортувати журнал</strong> із QLog, Log4OM, CQRLOG або з
 файлу ADIF (<strong>Файл › Журнал › Імпорт QSO</strong>). Вихідний
 журнал ніколи не змінюється;</li>
@@ -351,15 +772,28 @@ WAV-файлах, теки й мережу і записує результат 
 </ul>
 <p>Щоб усе переробити спочатку, використайте <strong>Файл › Покрокове
 переналаштування…</strong>, яке проходить ті самі кроки.</p>
-<h2 id="section-5"><a name="section-5"></a><span class="header-section-number">4.3</span>
+<h2 id="section-15"><a name="section-15"></a><span class="header-section-number">5.4</span>
 Профілі станцій</h2>
 <p>Якщо у вас кілька трансиверів або станцій, кожна конфігурація WSJT-X
-— це <strong>профіль</strong>. Меню <strong>Профілі</strong> в рядку
-меню показує їх: активний позначено, інші вмикаються одним клацанням
+— це <strong>профіль</strong>. Меню <strong>☰ › Профілі</strong>
+показує їх: активний позначено, інші вмикаються одним клацанням
 (трансивер, аудіо й усі налаштування профілю змінюються разом).</p>
-<h1 id="section-6"><a name="section-6"></a><span class="header-section-number">5</span> Головне
+<p><strong>Підпрофілі за позивним</strong> — це інше: вони змінюють
+тільки позивний і локатор (наприклад IC8TEM удома й IC8TEM/P у поході),
+а декодування лишаються. У звичайному вигляді й у вигляді JTDX їх
+вибирають <strong>перемикачем профілю</strong> в синій смузі вгорі,
+одразу після заголовка: його меню перелічує профілі (галочка стоїть на
+активному) з пунктами <strong>New profile…</strong> (новий профіль),
+<strong>Edit this profile…</strong> (змінити цей профіль) і
+<strong>Delete this profile…</strong> (видалити цей профіль), а
+<strong>«+»</strong> поруч створює новий. Якщо синя смуга надто вузька
+(вікно вужче приблизно за 900 пікселів), перемикач поступається місцем
+кнопці з назвою профілю внизу; у компактному вигляді й у вигляді MSHV ця
+кнопка стоїть у нижній смузі. Перемикання не виконується, поки ви
+передаєте або QSO не завершено.</p>
+<h1 id="section-16"><a name="section-16"></a><span class="header-section-number">6</span> Головне
 вікно</h1>
-<h2 id="section-7"><a name="section-7"></a><span class="header-section-number">5.1</span>
+<h2 id="section-17"><a name="section-17"></a><span class="header-section-number">6.1</span>
 Частини вікна</h2>
 <ul>
 <li><strong>Активність на діапазоні</strong> (ліворуч): усі декодування
@@ -377,9 +811,18 @@ WAV-файлах, теки й мережу і записує результат 
 <li><strong>Кнопки режимів і діапазонів</strong>: угорі або праворуч
 стовпцем (<strong>Вигляд › Діапазони й види праворуч</strong>). У
 <strong>Вигляд › Кнопки режимів і діапазонів…</strong> вибирається, які
-кнопки показувати.</li>
+кнопки показувати. Якщо ряди не вміщуються або вимкнено пункт
+<strong>Вигляд › Show the Mode and Band rows</strong> (показувати ряди
+режимів і діапазонів), <strong>Режим</strong> і
+<strong>Діапазон</strong> стають випадними списками в синій смузі вгорі
+(<em>Налаштування › Різне › Mode and Band rows:</em> Автоматично /
+Always shown / Always hidden; за Автоматично ряди ховаються, коли вікно
+вужче за 1100 пікселів).</li>
+<li><strong>Спектр</strong>: типово показує 0–3000 Гц; декодування все
+одно охоплює щонайменше 4000 Гц (також пізня фаза й другий канал SDR;
+нижня межа йде за <strong>Початок</strong>).</li>
 </ul>
-<h2 id="section-8"><a name="section-8"></a><span class="header-section-number">5.2</span>
+<h2 id="section-18"><a name="section-18"></a><span class="header-section-number">6.2</span>
 Автоматична розкладка й малі екрани</h2>
 <p><strong>Вигляд › Розташування головного вікна</strong> має три
 варіанти:</p>
@@ -390,16 +833,29 @@ WAV-файлах, теки й мережу і записує результат 
 ліворуч на всю висоту, команди праворуч;</li>
 <li><strong>Класичне</strong>: розкладка WSJT-X.</li>
 </ul>
+<p>У тому самому меню, у розділі «Вигляд», вибирається вигляд:
+<strong>Звичайний вигляд</strong>, <strong>Компактний вигляд</strong>,
+<strong>Вигляд MSHV</strong> або <strong>Вигляд JTDX</strong>. Починаючи
+з 1.11.0, команди в усіх виглядах однакові; увімкнена команда, якої
+немає в поточному вигляді, вказується як «⚠ Active, not shown here: …»
+(«увімкнено, але тут не показано»).</p>
+<p><strong>Вигляд JTDX</strong> використовує <strong>три
+стовпці</strong> (Активність на діапазоні, Частота прийому й команди
+поруч), коли вікно це дозволяє, наприклад на 15-дюймових екранах
+1366×768 або 1280×720. <strong>JTDX view, two columns</strong> (вигляд
+JTDX, два стовпці) ставить декодування поруч на всю ширину, а команди —
+у смугу нижче.</p>
 <p>Якщо вибрана розкладка не вміщується у вікно, NBMODES бере найближчу,
 що вміщується, і пише про це в журнал (рядок «Disposizione
 finestra»).</p>
-<h3 id="nbmodes-"><a name="nbmodes-"></a><span class="header-section-number">5.2.1</span>
+<h3 id="nbmodes-"><a name="nbmodes-"></a><span class="header-section-number">6.2.1</span>
 Компактний вигляд (два NBMODES поруч)</h3>
 <p><strong>Вигляд › Компактний вигляд</strong> (Ctrl+Shift+P) потрібен,
 щоб тримати два NBMODES поруч на екрані 1920×1080, наприклад по одному
 на трансивер. Замість рядка меню й кнопок лишається один рядок:</p>
 <ul>
-<li><strong>☰</strong> відкриває всі меню (також Ctrl+Shift+M);</li>
+<li><strong>☰</strong> відкриває меню, таке саме, як у будь-якому
+вигляді (також Ctrl+Shift+M), з <strong>Automation</strong> угорі;</li>
 <li><strong>ім’я екземпляра</strong> (задане через <code>-r</code>,
 наприклад <code>nbmodes.exe -r "IC-9700"</code>) його кольором; цей
 колір — також верхня межа рядка, він змінюється в <strong>Вигляд › Колір
@@ -409,33 +865,56 @@ finestra»).</p>
 </ul>
 <p>Активність на діапазоні займає всю висоту ліворуч; праворуч лишаються
 Частота прийому, картка команд і під нею <strong>Multi Answer</strong>
-(вимкнено: маленька картка з кнопкою <strong>Увімкнути</strong>). Картки
-Стан, Черги та списки й Декодувати, легенда й кнопки зникають. У WSPR
-стовпець карток лишається. Знову натисніть Ctrl+Shift+P, щоб повернутися
-до повного вікна.</p>
+(вимкнено: маленька картка з кнопкою <strong>Увімкнути</strong>); із
+вимкненим Multi Answer є блок <strong>Commands</strong> (команди) з
+командами картки, а під кнопками завжди є <strong>Гучн. RX</strong>,
+<strong>Гучн. TX</strong> і <strong>Утримувати частоту
+передачі</strong>. Картки Стан, Черги та списки й Декодувати, легенда й
+кнопки зникають. У WSPR стовпець карток лишається. Знову натисніть
+Ctrl+Shift+P, щоб повернутися до повного вікна.</p>
 <p>На екранах, менших за 1600×900, у <strong>Налаштування › Загальні ›
 Екран</strong> є пункт <strong>Малий екран</strong>: тонші кнопки й поля
 і шрифт MS Shell Dlg 2 розміром 8 пунктів. За
 <strong>Автоматично</strong> програма вирішує під час запуску.</p>
-<h2 id="section-9"><a name="section-9"></a><span class="header-section-number">5.3</span> Картка
-«Стан»</h2>
+<h2 id="section-19"><a name="section-19"></a><span class="header-section-number">6.3</span>
+Картка «Стан»</h2>
 <p>Картка <strong>Стан</strong> показує в таблиці: трансивер і CAT, TX,
 потужність і КСХ, поточну активність, останню передачу, Доплер, мережу,
 аудіо, використання RAM і CPU. Якщо трансивер не відповідає, якщо аудіо
 немає понад 10 секунд або CAT втрачає відповіді, попередження
 з’являється тут, а не у спливному вікні.</p>
-<h2 id="section-10"><a name="section-10"></a><span class="header-section-number">5.4</span>
+<h2 id="section-20"><a name="section-20"></a><span class="header-section-number">6.4</span>
 Годинник і період</h2>
 <ul>
-<li>Великий <strong>годинник UTC</strong> показує й розбіжність із
-сервером NTP (типово <code>pool.ntp.org</code>, змінюється правою
-кнопкою). Понад ±0,5 с він червоніє.</li>
+<li>Великий <strong>годинник UTC</strong> показує час ПК. Розбіжність із
+сервером NTP («NTP +0.03 s», типово <code>pool.ntp.org</code>,
+змінюється правою кнопкою) показано в смузі внизу праворуч; понад ±0,5 с
+вона червоніє.</li>
+<li><strong>Автоматична корекція годинника</strong> (починаючи з
+1.11.0): NBMODES вимірює годинник за сервером NTP (або, якщо жоден
+сервер не відповідає понад 30 хвилин, за середнім DT декодувань FT8/FT4)
+і <strong>виправляє його сам</strong> до ±3 с, по одному кроку за
+період, ніколи під час передачі чи налаштування тоном. Він зсуває тільки
+свої періоди (прийом, передача, час UTC декодувань); годинник Windows не
+чіпається. Корекція не зберігається. Маленьке вікно вгорі праворуч у
+головному вікні попереджає, нічого не блокуючи, наприклад «⚠ Годинник
+поспішає на 0.72 с (NTP)», із кнопками <strong>Correct … s</strong>
+(виправити на … с) і <strong>Remove correction</strong> (прибрати
+корекцію) та прапорцем <strong>Виправляти автоматично</strong>. Якщо
+годинник помиляється більш ніж на 3 с, воно просить виправити час
+Windows (<em>Настройки › Час і мова › Дата й час ›
+Синхронізувати</em>).</li>
+<li><strong>Праве клацання на розбіжності NTP</strong> у нижній смузі:
+<strong>Виправляти автоматично</strong> (типово ввімкнено; якщо
+вимкнено, NBMODES тільки попереджає), <strong>Remove correction (…
+s)</strong> (прибрати корекцію) і <strong>Сервер NTP…</strong>, щоб
+вибрати інший сервер.</li>
 <li><strong>Смуга періоду</strong> зелена у вашому періоді, сіра під час
 прийому й червона під час передачі.</li>
 <li>Поле <strong>TX 15/45</strong> (або 00/30) показує, у якій половині
 хвилини ви передаєте.</li>
 </ul>
-<h2 id="section-11"><a name="section-11"></a><span class="header-section-number">5.5</span>
+<h2 id="section-21"><a name="section-21"></a><span class="header-section-number">6.5</span>
 Частота: клацання й коліщатко</h2>
 <p>На частоті (QRG) можна:</p>
 <ul>
@@ -446,7 +925,7 @@ finestra»).</p>
 через 150 мс після останнього кроку. Під час передачі коліщатко нічого
 не робить.</li>
 </ul>
-<h1 id="section-12"><a name="section-12"></a><span class="header-section-number">6</span>
+<h1 id="section-22"><a name="section-22"></a><span class="header-section-number">7</span>
 Налаштування</h1>
 <p>Відкрийте їх через <strong>Файл › Налаштування…</strong> або
 <strong>F2</strong>. Якщо відкрити їх під час прийому, вікно чекає кінця
@@ -458,7 +937,7 @@ finestra»).</p>
 полі</strong>. Без клацання коліщатко прокручує сторінку: нічого не
 змінюється помилково.</p>
 </blockquote>
-<h2 id="cat"><a name="cat"></a><span class="header-section-number">6.1</span> Трансивер
+<h2 id="cat-1"><a name="cat-1"></a><span class="header-section-number">7.1</span> Трансивер
 (CAT)</h2>
 <ul>
 <li>Виберіть трансивер, порт і швидкість, як у WSJT-X. Для
@@ -480,8 +959,33 @@ ExpertSDR сам знову вмикає split, NBMODES знову його ви
 робить три спроби, перш ніж закрити керування. Порада: <em>CI-V
 Transceive</em> вимкнено й жодних інших програм на тому самому порту
 CI-V.</li>
+<li><strong>Живлення трансивера</strong>: <strong>☰ › Інструменти ›
+Radio power</strong> (живлення трансивера) вмикає й вимикає трансивер,
+як у JTDX (два прапорці в <em>Налаштування › Трансивер</em>).</li>
+<li>Зі split <strong>Імітувати</strong> (Fake It) VFO B, що лишився від
+іншого використання, більше не вважається частотою передачі.</li>
+<li><strong>Трансивер не відповідає</strong> (починаючи з 1.11.0): у
+червоному вікні «Збій керування трансивером» є посилання
+<strong>Налаштування</strong>, <strong>Знайти налаштування CAT…</strong>
+і <strong>Подробиці</strong> (останні повідомлення Hamlib). Якщо
+трансивер не відповідає 45 секунд (з’єднання застрягло в драйвері його
+порту), попередження просить від’єднати USB-кабель трансивера на кілька
+секунд (або вимкнути й знову ввімкнути трансивер); NBMODES сам
+перепідключається кожні 5 с, після першої хвилини — кожні 30 с, а
+передача лишається вимкненою, доки ви знову її не дозволите.</li>
+<li><strong>TCI</strong> (починаючи з 1.11.0): якщо програма SDR
+перестає відповідати за відкритого з’єднання, NBMODES через 10 секунд
+знову запитує аудіо RX, а після 20 секунд без ознак життя закриває
+з’єднання й сам перепідключається кожні 5 секунд, ніколи під час
+передачі. Про це повідомляє вікно «TCI connection lost» («з’єднання TCI
+втрачено»); доки з’єднання не відновиться, нічого не передається.</li>
+<li><strong>Закриття й копія, що зависла</strong>: під час закриття
+NBMODES чекає трансивер не довше 10 секунд. Якщо під час наступного
+запуску попередня копія ще висить, кнопка <strong>Close the stuck copy
+and start normally</strong> (закрити копію, що зависла, і запуститися як
+зазвичай) закриває її.</li>
 </ul>
-<h3 id="section-13"><a name="section-13"></a><span class="header-section-number">6.1.1</span>
+<h3 id="section-23"><a name="section-23"></a><span class="header-section-number">7.1.1</span>
 Кілька програм на одному трансивері</h3>
 <p>NBMODES надає <strong>сервер rigctld</strong> (127.0.0.1:4532) і
 <strong>сервер TCI</strong> (ws://127.0.0.1:41001) для інших програм:
@@ -489,13 +993,27 @@ CI-V.</li>
 розгалужувач портів: якщо NBMODES бачить на своєму порту CAT відповіді,
 призначені іншій програмі, він повідомляє про це в картці Стан («CAT:
 немає відповідей»).</p>
-<h2 id="section-14"><a name="section-14"></a><span class="header-section-number">6.2</span>
+<p><strong>Два NBMODES на одному трансивері: тільки прийом</strong>
+(починаючи з 1.11.0). Якщо відкрити другий NBMODES із тим самим
+трансивером (той самий COM-порт або ті самі адреса, порт і приймач TCI),
+з’являється вікно «Radio already in use» («трансивер уже
+використовується»), і друга копія запускається <strong>без CAT, тільки
+на прийом</strong>: вона отримує аудіо (з аудіо через TCI — навіть його
+немає), не керує трансивером і не передає; «Дозволити передачу»,
+Налаштування тоном і CQ сірі. Ваші налаштування не змінюються: щоб
+керувати трансивером звідси, закрийте інший NBMODES і перезапустіть цей.
+Це не стосується rigctld, Omni-Rig, DX Lab, HRD і FLRig, які й так
+ділять трансивер; RX1 і RX2 одного трансивера TCI не блокують одне
+одного.</p>
+<h2 id="section-24"><a name="section-24"></a><span class="header-section-number">7.2</span>
 Аудіо</h2>
 <p>Як у WSJT-X. Крім того, картка Стан має індикатор вхідного рівня й
 попереджає про відсутність аудіо. Гучності <strong>Vol RX</strong> і
 <strong>Vol TX</strong> — у ряду великих кнопок; значення в дБ можна
-ввести вручну.</p>
-<h2 id="section-15"><a name="section-15"></a><span class="header-section-number">6.3</span>
+ввести вручну. <strong>Гучн. RX</strong>, <strong>Гучн. TX</strong>, АРП
+і потужність змінюються коліщатком миші тільки після клацання на
+повзунку.</p>
+<h2 id="section-25"><a name="section-25"></a><span class="header-section-number">7.3</span>
 Загальні: автопослідовність</h2>
 <ul>
 <li><strong>Сторож TX</strong>: хвилини передачі без втручання, після
@@ -511,20 +1029,26 @@ DX стирається і програма повертається до CQ. Д
 (MSK144, FSK441, JTMS, ISCAT, JT6M), з увімкненим Auto, через скільки
 хвилин без пінгу станції, яку кличете, програма повертається до CQ
 (типово 10, 0 = ніколи).</li>
+<li><strong>Allow TX on the same frequency as the DX</strong>
+(«дозволити TX на тій самій частоті, що й DX»; блок
+<strong>Поведінка</strong>, типово ввімкнено): у FT8/FT4, якщо ви
+кличете DX на його частоті, а він відповідає іншому, передача триває.
+Вимкнено: передача зупиняється, як у WSJT-X і JTDX. Fox/Hound, змагання,
+Полювання W&amp;P+ і Multi Answer зберігають зупинку.</li>
 <li><strong>Фільтрування журналу</strong> (під даними станції):
 «Використовувати поточний позивний» і «Фільтрувати журнал починаючи з
 дати/часу». Вони гарантують, що «вже працювали» рахуються тільки
 потрібні QSO.</li>
 </ul>
-<h2 id="lotw"><a name="lotw"></a><span class="header-section-number">6.4</span> Журнал і
+<h2 id="lotw"><a name="lotw"></a><span class="header-section-number">7.4</span> Журнал і
 LoTW</h2>
 <p>Користувачі LoTW: позивний вважається користувачем LoTW, якщо він
 завантажував менш ніж N днів тому <strong>або</strong> після вибраної
 дати. Позначка LoTW у кінці рядка вмикається в <strong>Вигляд ›
 Вигляд</strong>.</p>
-<h1 id="section-16"><a name="section-16"></a><span class="header-section-number">7</span>
+<h1 id="section-26"><a name="section-26"></a><span class="header-section-number">8</span>
 Декодування</h1>
-<h2 id="ft8--ft4---"><a name="ft8--ft4---"></a><span class="header-section-number">7.1</span> FT8
+<h2 id="ft8--ft4---"><a name="ft8--ft4---"></a><span class="header-section-number">8.1</span> FT8
 і FT4 у три етапи</h2>
 <p>NBMODES декодує кожен період FT8 тричі:</p>
 <ol style="list-style-type: decimal">
@@ -552,7 +1076,7 @@ ALLCALL7/CALL3, позивні, почуті за останню годину).<
 <p>У Windows 7 Decodium не запускається (потрібен Qt6): пізня фаза
 триває з beta8 і MSHV.</p>
 </blockquote>
-<h2 id="section-17"><a name="section-17"></a><span class="header-section-number">7.2</span>
+<h2 id="section-27"><a name="section-27"></a><span class="header-section-number">8.2</span>
 Повільні ПК: проріджування кандидатів</h2>
 <p>Якщо декодування не встигає, NBMODES полегшує його східцями
 (<strong>Декодувати › Потужність ПК</strong>):</p>
@@ -565,14 +1089,14 @@ ALLCALL7/CALL3, позивні, почуті за останню годину).<
 робиться саме; також можна зафіксувати рівень або вимкнути його. Рядки
 <code>NBM decode load level</code> у журналі показують поточний
 східець.</p>
-<h2 id="section-18"><a name="section-18"></a><span class="header-section-number">7.3</span> Дрейф
+<h2 id="section-28"><a name="section-28"></a><span class="header-section-number">8.3</span> Дрейф
 (від 144 МГц)</h2>
 <p>На УКХ і вище, коли DX (або сигнал поблизу вашої частоти RX) не
 декодується, NBMODES шукає <strong>лінійний дрейф</strong> до ±5 Гц/с
 (налаштовується від ±2 до ±6 на вкладці Декодувати), виправляє його й
 пробує знову. Рядки, врятовані так, закінчуються на <strong>d</strong>.
 Метод MadModem від IZ6NNH.</p>
-<h2 id="ap---"><a name="ap---"></a><span class="header-section-number">7.4</span> Апріорні
+<h2 id="ap---"><a name="ap---"></a><span class="header-section-number">8.4</span> Апріорні
 декодування (AP) і апріорний фільтр</h2>
 <p>Апріорні декодування (позначені a1…a9, q1…q3) найслабші, але й
 найбільш схильні до помилок. <strong>Апріорний фільтр</strong>
@@ -591,7 +1115,7 @@ ALLCALL7/CALL3, позивні, почуті за останню годину).<
 МГц»). Вікно тесту показує статистику й дає змогу вручну показати
 затримані рядки (позначка <strong>[MAN]</strong>, ніколи не передається
 в автопослідовність) або довіряти відправникові протягом сеансу.</p>
-<h2 id="section-19"><a name="section-19"></a><span class="header-section-number">7.5</span> Шуми
+<h2 id="section-29"><a name="section-29"></a><span class="header-section-number">8.5</span> Шуми
 й завади</h2>
 <ul>
 <li><strong>NB2</strong> (FT8, «з ним і без нього»): один прохід із
@@ -600,9 +1124,9 @@ ALLCALL7/CALL3, позивні, почуті за останню годину).<
 АРП через CAT, є програмне ослаблення RX, налаштовуване для кожного
 діапазону.</li>
 </ul>
-<h1 id="section-20"><a name="section-20"></a><span class="header-section-number">8</span>
+<h1 id="section-30"><a name="section-30"></a><span class="header-section-number">9</span>
 Кольори, сповіщення й фільтри</h1>
-<h2 id="section-21"><a name="section-21"></a><span class="header-section-number">8.1</span>
+<h2 id="section-31"><a name="section-31"></a><span class="header-section-number">9.1</span>
 Кольори рядків</h2>
 <p>Кольори наслідують JTDX: <strong>колір завжди стосується всього
 рядка</strong>.</p>
@@ -618,7 +1142,7 @@ ALLCALL7/CALL3, позивні, почуті за останню годину).<
 <p>Порядок пріоритетів і кольори змінюються в <strong>Налаштування ›
 Кольори</strong>, для всіх діапазонів або за групами (HF, VHF, UHF,
 Up).</p>
-<h3 id="section-22"><a name="section-22"></a><span class="header-section-number">8.1.1</span>
+<h3 id="section-32"><a name="section-32"></a><span class="header-section-number">9.1.1</span>
 Темна тема: сірі та жирні рядки</h3>
 <p>У темних темах звичайний текст майже білий, тому сірий колір і жирний
 шрифт помітніші, ніж у світлій темі. Це не помилки: вони показують, що
@@ -646,20 +1170,20 @@ Up).</p>
 </ul>
 <p>Рядки CQ і 73 мають колір тексту «CQ» (майже білий у темній темі,
 чорний у світлій) і фон новинки, якщо вона є.</p>
-<h2 id="section-23"><a name="section-23"></a><span class="header-section-number">8.2</span>
+<h2 id="section-33"><a name="section-33"></a><span class="header-section-number">9.2</span>
 Працювали за групою діапазонів</h2>
 <p>У картці Фільтри: <strong>«Працювали = уся група
 діапазонів»</strong>: позивний, із яким працювали на одному діапазоні
 групи (КХ 1,8–28 МГц або від 50 МГц), вважається відпрацьованим на всіх.
 Від 50 МГц новий DXCC чи квадрат на діапазоні все одно лишається
 невідпрацьованим.</p>
-<h2 id="section-24"><a name="section-24"></a><span class="header-section-number">8.3</span>
+<h2 id="section-34"><a name="section-34"></a><span class="header-section-number">9.3</span>
 Сповіщення</h2>
 <p><strong>Налаштування › Сповіщення</strong> містять чотири пункти
 JTDX: інші стандартні повідомлення, RR73/73, інверсія тексту й тла, а
 також <strong>позначки</strong> (червоні/сині, сховати символ AP).
 <strong>Звукові сигнали</strong> вимкнено навмисно.</p>
-<h2 id="section-25"><a name="section-25"></a><span class="header-section-number">8.4</span>
+<h2 id="section-35"><a name="section-35"></a><span class="header-section-number">9.4</span>
 Фільтри</h2>
 <ul>
 <li><strong>Інструменти › Фільтри: DXCC, квадрати, континенти…</strong>:
@@ -673,10 +1197,23 @@ JTDX: інші стандартні повідомлення, RR73/73, інве�
 користуються LoTW</strong>.</li>
 <li><strong>Фільтри UDP</strong>: у JTAlert, GridTracker і подібні йдуть
 тільки CQ і повідомлення вам, ніколи сумнівні декодування.</li>
+<li><strong>Bypass</strong> (заголовок Активності на діапазоні): на мить
+показує все; ніколи не ввімкнений одночасно з Фільтрами й CQ/73.</li>
+<li><strong>Highlight callsigns, grids and countries</strong> (виділення
+позивних, локаторів і країн), як у JTDX: рядки, які ви шукаєте,
+виділяються курсивом великими літерами вашого кольору, нічого не
+ховаючи.</li>
+<li>Хто вас кличе, завжди <strong>червоний</strong> (червоне тло, чорний
+текст) у будь-якому вигляді.</li>
+<li><strong>☰ › Декодувати › Lines to show › Hide partially transmitted
+messages</strong> (які рядки показувати › ховати частково передані
+повідомлення; починаючи з 1.11.0, як у JTDX): якщо ви змінюєте
+повідомлення в межах 2 секунд від початку передачі, рядок наполовину
+переданого повідомлення замінюється новим.</li>
 </ul>
-<h1 id="qso"><a name="qso"></a><span class="header-section-number">9</span> Проведення
+<h1 id="qso"><a name="qso"></a><span class="header-section-number">10</span> Проведення
 QSO</h1>
-<h2 id="section-26"><a name="section-26"></a><span class="header-section-number">9.1</span>
+<h2 id="section-36"><a name="section-36"></a><span class="header-section-number">10.1</span>
 Подвійне клацання й перше повідомлення</h2>
 <p><strong>Подвійне клацання</strong> на декодуванні готує QSO. Можна
 почати з <strong>Tx1</strong> (позивні й локатор) або одразу з
@@ -686,7 +1223,7 @@ QSO</h1>
 <p>Зі складеними чи нестандартними позивними Tx1 обов’язковий. У
 Fox/Hound вирішує подвійне клацання; з увімкненим Multi Answer подвійне
 клацання ставить станцію в чергу.</p>
-<h2 id="section-27"><a name="section-27"></a><span class="header-section-number">9.2</span>
+<h2 id="section-37"><a name="section-37"></a><span class="header-section-number">10.2</span>
 Автопослідовність</h2>
 <ul>
 <li>Працює як у WSJT-X, плюс правило JTDX: якщо станція, яку кличете, не
@@ -698,22 +1235,30 @@ Fox/Hound вирішує подвійне клацання; з увімкнен�
 декодувалося б.</li>
 <li>QSO записується в журнал, як у WSJT-X. З Multi Answer той самий
 позивний не записується двічі за 10 хвилин.</li>
+<li><strong>Tx CQ</strong>: частоту CQ поруч із нею можна ввести тільки
+з увімкненою <strong>Tx CQ</strong>. Зі складеним позивним поза коротким
+списком <strong>Tx CQ</strong> сіра; починаючи з 1.11.0 вона стає сірою
+одразу, також коли ви закриваєте Налаштування чи змінюєте
+підпрофіль.</li>
 </ul>
-<h2 id="dx-"><a name="dx-"></a><span class="header-section-number">9.3</span> Бажані й
+<h2 id="dx-"><a name="dx-"></a><span class="header-section-number">10.3</span> Бажані й
 DX-експедиції</h2>
-<p><strong>Аксесуари › FT8/FT4 › Списки бажаних (WP) і
+<p><strong>Аксесуари › FT8/FT4 › Списки бажаних (W&amp;P) і
 DX-експедицій…</strong>: позивні, префікси (із <code>*</code>),
 території DXCC і локатори. Рядки, що збігаються, отримують свій колір.
-Коли ви записуєте QSO з бажаною станцією, вона сама зникає зі
-списку.</p>
-<h1 id="multi-answer"><a name="multi-answer"></a><span class="header-section-number">10</span>
+Коли ви записуєте QSO з бажаною станцією, вона сама зникає зі списку.
+Fox, Hound, SuperFox і SuperHound вибираються в <strong>☰ › Automation
+› DXpedition (Fox/Hound)</strong> (також у <em>Декодувати › Режим</em>);
+червона кнопка показує стан. Під час виходу з FT8 Fox і Hound
+вимикаються разом із «Дозволити передачу».</p>
+<h1 id="multi-answer"><a name="multi-answer"></a><span class="header-section-number">11</span>
 Multi Answer</h1>
 <p><strong>Multi Answer</strong> (із MSHV від LZ2HV) відповідає кільком
 станціям: по черзі або разом в <strong>одночасних слотах</strong>, як
 Fox у WSJT-X. Увімкніть його через <strong>Аксесуари › FT8/FT4 › Multi
-Answer</strong>; параметри — у <strong>Параметри Multi
-Answer…</strong>.</p>
-<h2 id="section-28"><a name="section-28"></a><span class="header-section-number">10.1</span>
+Answer</strong> або <strong>☰ › Automation › Multi Answer</strong>;
+параметри — у <strong>Параметри Multi Answer…</strong>.</p>
+<h2 id="section-38"><a name="section-38"></a><span class="header-section-number">11.1</span>
 Черга</h2>
 <p>Станції, що вас кличуть, потрапляють у чергу в такому порядку:</p>
 <ol style="list-style-type: decimal">
@@ -727,7 +1272,7 @@ RRR);</li>
 <p>Станції, з якими вже працювали, пропускаються. Подвійне клацання на
 рядку — поставити в чергу; Ctrl+клацання — прибрати. Якщо клацнути на
 станцію, яка вас не кликала, QSO починається з Tx1.</p>
-<h2 id="section-29"><a name="section-29"></a><span class="header-section-number">10.2</span>
+<h2 id="section-39"><a name="section-39"></a><span class="header-section-number">11.2</span>
 Одночасні слоти й складені повідомлення</h2>
 <ul>
 <li>З кількома слотами сигнали підсумовуються з рознесенням 60 Гц, як у
@@ -740,14 +1285,14 @@ Fox. Двом станціям відповідають разом складе�
 (як у MSHV).</li>
 <li>Позначки слотів і черги видно на спектрі.</li>
 </ul>
-<h2 id="section-30"><a name="section-30"></a><span class="header-section-number">10.3</span>
+<h2 id="section-40"><a name="section-40"></a><span class="header-section-number">11.3</span>
 Обмеження й розблокування</h2>
 <p>Без розблокування кілька слотів дозволено тільки на КХ далі ніж 4 кГц
 від стандартних частот. На УКХ (≥ 50 МГц), поблизу стандартних частот і
 з FT8 Activity — <strong>1 слот</strong>. Прапорець
 <strong>Розблокувати</strong> (як у MSHV-IC8TEM) знімає ці обмеження:
 користуйтеся ним розважливо.</p>
-<h2 id="multi-answer-1"><a name="multi-answer-1"></a><span class="header-section-number">10.4</span>
+<h2 id="multi-answer-1"><a name="multi-answer-1"></a><span class="header-section-number">11.4</span>
 Пізня фаза й Multi Answer</h2>
 <ul>
 <li>На виклик, знайдений пізньою фазою в межах 3 с за порожньої черги,
@@ -758,11 +1303,12 @@ Fox. Двом станціям відповідають разом складе�
 або помилку. Кожне рішення — у журналі (рядки
 <code>MULTI ANSWER</code>).</li>
 </ul>
-<h1 id="wp"><a name="wp"></a><span class="header-section-number">11</span> Полювання
-WP+</h1>
-<p><strong>Полювання WP+</strong> (з похідних WSJT-Z) шукає цікаві
+<h1 id="wp"><a name="wp"></a><span class="header-section-number">12</span> Полювання
+W&amp;P+</h1>
+<p><strong>Полювання W&amp;P+</strong> (з похідних WSJT-Z) шукає цікаві
 станції й саме їх кличе. Увімкніть його кнопкою <strong>Полювання
-WP+</strong> у картці QSO; кнопка ⚙ відкриває параметри.</p>
+W&amp;P+</strong> у картці QSO (також у <strong>☰ ›
+Automation</strong>); кнопка ⚙ відкриває параметри.</p>
 <ul>
 <li><strong>Пріоритетна черга</strong>: Ctrl+подвійне клацання на рядку
 (▶ n у кінці рядка).</li>
@@ -778,7 +1324,7 @@ WP+</strong> у картці QSO; кнопка ⚙ відкриває парам
 <p>Полювання й Multi Answer <strong>не працюють разом</strong>:
 увімкнення одного вимикає інше. FT8 Activity теж вимикає Полювання.
 Кожне рішення — у журналі (рядки <code>CACCIA</code>).</p>
-<h1 id="ft8-activity--"><a name="ft8-activity--"></a><span class="header-section-number">12</span>
+<h1 id="ft8-activity--"><a name="ft8-activity--"></a><span class="header-section-number">13</span>
 FT8 Activity по середах</h1>
 <p>Для вечора <strong>ft8activity.it</strong>: <strong>Аксесуари ›
 FT8/FT4 › FT8 Activity по середах</strong>.</p>
@@ -809,9 +1355,9 @@ ON4KST (якщо ви під’єднані), PSK Reporter, кластер DM4X.
 квадрата. Порівняння записується в докладний журнал (рядки «FT8
 Activity, locatore»).</li>
 </ul>
-<h1 id="section-31"><a name="section-31"></a><span class="header-section-number">13</span>
+<h1 id="section-41"><a name="section-41"></a><span class="header-section-number">14</span>
 Метеорний зв’язок</h1>
-<h2 id="msk144"><a name="msk144"></a><span class="header-section-number">13.1</span>
+<h2 id="msk144"><a name="msk144"></a><span class="header-section-number">14.1</span>
 MSK144</h2>
 <ul>
 <li><strong>Період T/R за діапазоном</strong>: 30 с на 2 м, 15 с на 6 і
@@ -834,7 +1380,7 @@ MSK144</em>): <strong>Автоматично</strong> (типово) викор�
 <li>У режимах MS <strong>АРП має бути вимкнено</strong>: NBMODES просить
 про це у спливному вікні й вимикає її через CAT, коли може.</li>
 </ul>
-<h2 id="ms"><a name="ms"></a><span class="header-section-number">13.2</span> Дисплей
+<h2 id="ms"><a name="ms"></a><span class="header-section-number">14.2</span> Дисплей
 MS</h2>
 <p>У метеорних режимах відкривається <strong>дисплей MS</strong>
 (замість Швидкого графіка WSJT-X):</p>
@@ -855,18 +1401,27 @@ MS</h2>
 розпізнає метеори, літаки, іскри й несучі та сама вибирає зони для
 повторного декодування, використовуючи малу частку процесора.</li>
 </ul>
+<p>Починаючи з 1.11.0, вікно дисплея MS на третину менше, із тим самим
+розміром тексту.</p>
 <h2 id="fsk441-jtms-iscat-jt6m-fsk315--mskms"><a name="fsk441-jtms-iscat-jt6m-fsk315--mskms"></a><span
-class="header-section-number">13.3</span> FSK441, JTMS, ISCAT, JT6M,
+class="header-section-number">14.3</span> FSK441, JTMS, ISCAT, JT6M,
 FSK315 і MSKMS</h2>
 <p>Ці режими використовують <strong>декодери й генератори MSHV</strong>
 усередині NBMODES, на прийом і на передачу. Режим вибирається в дисплеї
 MS. Рядки йдуть в Активність на діапазоні й в ALL.TXT із назвою режиму.
 Декодер MSHV вже показує всі пінги.</p>
-<h2 id="section-32"><a name="section-32"></a><span class="header-section-number">13.4</span>
+<h2 id="section-42"><a name="section-42"></a><span class="header-section-number">14.4</span>
 Гарячі точки</h2>
 <p>У рядках режимів MS показуються <strong>кути гарячих точок</strong> A
 і B (прямий азимут ± δ, таблиця AMS), як у MSHV.</p>
-<h1 id="eme"><a name="eme"></a><span class="header-section-number">14</span> EME</h1>
+<h2 id="mshv-1"><a name="mshv-1"></a><span class="header-section-number">14.5</span> Макроси
+як у MSHV</h2>
+<p>Макроси Tx1–Tx7 як у MSHV (також для MSK144, FT8, FT4, Q65 і JT65)
+розміщено на вкладці <strong>Макроси передачі</strong> в Налаштуваннях;
+<strong>☰ › Інструменти › MS macros (as MSHV)…</strong> (макроси MS, як
+у MSHV) відкриває її. Типові макроси дають ті самі повідомлення, що й
+раніше.</p>
+<h1 id="eme"><a name="eme"></a><span class="header-section-number">15</span> EME</h1>
 <ul>
 <li><strong>Q65 Pile-up</strong> (<em>Декодувати › Q65 Pile-up (EME
 DX-експедиція)</em>): список тих, хто кличе, у картці Q65, клацання —
@@ -881,17 +1436,20 @@ DX.</li>
 <li><strong>Шумові температури EME…</strong>: шумова температура
 приймача за діапазонами, використовується в розрахунку Dgrd.</li>
 </ul>
-<h1 id="section-33"><a name="section-33"></a><span class="header-section-number">15</span> УКХ:
+<h1 id="section-43"><a name="section-43"></a><span class="header-section-number">16</span> УКХ:
 тропо, літаки, чат і ротатор</h1>
 <h2 id="aircraft-scatter"><a name="aircraft-scatter"></a><span
-class="header-section-number">15.1</span> Aircraft scatter</h2>
+class="header-section-number">16.1</span> Aircraft scatter</h2>
 <p><strong>Аксесуари › Aircraft scatter</strong>: від 144 МГц, за
 локатором DX, NBMODES читає положення літаків (airplanes.live, запасний
 варіант OpenSky) і попереджає, коли літак перетинає спільний об’єм.
 Вікно показує літак, висоту (FL і метри), початок і тривалість вікна та
 Доплер. Параметри виключають літаки нижче вашого горизонту й ті, що
-мають завеликий кут приходу; вікна можна надіслати DX через KST.</p>
-<h2 id="kst"><a name="kst"></a><span class="header-section-number">15.2</span> Чат
+мають завеликий кут приходу; вікна можна надіслати DX через KST. Вікно
+<strong>☰ › Інструменти › Aircraft data (exchange with the
+services)…</strong> (дані про літаки: обмін із сервісами) показує весь
+обмін з airplanes.live, VHF e Superiori і OpenSky.</p>
+<h2 id="kst"><a name="kst"></a><span class="header-section-number">16.2</span> Чат
 KST</h2>
 <p><strong>Аксесуари › Chat &amp; Cluster › Чат KST…</strong>: клієнт
 ON4KST у трьох панелях (повідомлення, станції, введення), з відстанню й
@@ -899,19 +1457,21 @@ ON4KST у трьох панелях (повідомлення, станції, �
 межах 3 хвилин) і зеленим квадратом, якщо станцію підтверджено на PSK
 Reporter. Пароль зберігається тільки в сховищі облікових даних Windows.
 На 160/80 м використовується кімната Low Band.</p>
-<h2 id="dx-cluster"><a name="dx-cluster"></a><span class="header-section-number">15.3</span> DX
+<h2 id="dx-cluster"><a name="dx-cluster"></a><span class="header-section-number">16.3</span> DX
 cluster</h2>
 <p><strong>Аксесуари › Chat &amp; Cluster › DX cluster…</strong>: вікно
 з фільтрами діапазонів і режимів; клацання — QSY і позивний DX, подвійне
 клацання — виклик. Із правого клацання на декодуванні можна надіслати
-спот у кластер або на DXSummit (завжди з підтвердженням).</p>
+спот у кластер або на DXSummit (завжди з підтвердженням). Вікно
+<strong>Telnet cluster</strong> (кластер через Telnet) показує текст
+сервера.</p>
 <p><strong>Кластер DM4X</strong> (dm4x.ddns.net:8500, споти PSK
 Reporter): під’єднується сам, коли увімкнено підкреслення PSK Reporter,
 з вашим позивним і «-7». Хто вас спотить, одразу підкреслюється жовтим
 на 30 хвилин; 6-символьний локатор, заявлений станцією, що спотить,
 виправляє CALL3.TXT. З’єднання очікується до 60 с, нові спроби — з
 інтервалом від 60 с і більше.</p>
-<h2 id="es"><a name="es"></a><span class="header-section-number">15.4</span> Хто мене чує
+<h2 id="es"><a name="es"></a><span class="header-section-number">16.4</span> Хто мене чує
 й сповіщення тропо/Es</h2>
 <ul>
 <li><strong>Аксесуари › Вікна › Хто мене чує (PSK Reporter)…</strong>:
@@ -921,13 +1481,18 @@ Reporter): під’єднується сам, коли увімкнено пі�
 попереджає з напрямком і станціями. Використовуються тільки ваші
 декодування, без мережі.</li>
 </ul>
-<h2 id="section-34"><a name="section-34"></a><span class="header-section-number">15.5</span>
+<h2 id="section-44"><a name="section-44"></a><span class="header-section-number">16.5</span>
 Ротатор</h2>
 <p><strong>Інструменти › Ротатор (rotctld)…</strong>: із сервером
 rotctld із Hamlib подвійне клацання на декодуванні повертає антену на
 DX; попередження повідомляє, коли DX поза пелюсткою. Для aircraft
 scatter є також PstRotator через UDP (порт 12040).</p>
-<h1 id="crossband"><a name="crossband"></a><span class="header-section-number">16</span>
+<p><strong>☰ › Інструменти › Station (rotator, power, SWR)…</strong>
+(станція: ротатор, потужність, КСХ) збирає в одному вікні ротатор
+(кнопки Turn, Stop, To DX, Long path) і вимірювач потужності трансивера.
+У метеорних режимах ротатор може спрямовувати антену на гарячі точки
+A/B.</p>
+<h1 id="crossband"><a name="crossband"></a><span class="header-section-number">17</span>
 Супутники й crossband</h1>
 <p><strong>Інструменти › Crossband RX/TX (супутники,
 рознесення)…</strong> потрібен для прийому й передачі на різних
@@ -956,9 +1521,9 @@ FREQ_RX/BAND_RX, PROP_MODE SAT і SAT_NAME.</li>
 </ol>
 <p><strong>Корекція RX</strong> компенсує дрейф LNB для QO-100:
 підлаштуйте її, доки маяк не стане на своє місце.</p>
-<h1 id="sdr---"><a name="sdr---"></a><span class="header-section-number">17</span> SDR і
+<h1 id="sdr---"><a name="sdr---"></a><span class="header-section-number">18</span> SDR і
 широкосмуговий прийом</h1>
-<h2 id="sdr"><a name="sdr"></a><span class="header-section-number">17.1</span> Джерела
+<h2 id="sdr"><a name="sdr"></a><span class="header-section-number">18.1</span> Джерела
 SDR</h2>
 <p><strong>Файл › Джерело прийому SDR…</strong> підключає SDR замість
 аудіо трансивера (або разом із ним):</p>
@@ -967,21 +1532,26 @@ SDR</h2>
 API SDRplay;</li>
 <li><strong>TCI I/Q</strong> (ExpertSDR, SunSDR);</li>
 <li><strong>ExtIO</strong> для HDSDR, зокрема вихід I/Q IC-7610 із DLL
-Icom;</li>
+Icom; DLL має бути тієї самої розрядності, що й NBMODES (64-бітна DLL із
+версією x64, 32-бітна — із версією x86);</li>
 <li><strong>RTL-SDR через мережу (rtl_tcp)</strong>: адреса й параметри
 в полі «Файл або DLL», наприклад
 <code>192.168.1.20:1234 gain=30 ppm=-2</code>; порожньо =
 127.0.0.1:1234;</li>
+<li><strong>KiwiSDR</strong> (I/Q або аудіо) через мережу, тільки
+прийом;</li>
+<li><strong>SpyServer</strong> (Airspy, HF+, RTL-SDR) через мережу,
+тільки прийом;</li>
 <li><strong>SDRangel</strong> через REST API.</li>
 </ul>
 <p>SDR, якими NBMODES не керує напряму, керуються через SDRangel.</p>
-<h3 id="section-35"><a name="section-35"></a><span class="header-section-number">17.1.1</span>
+<h3 id="section-45"><a name="section-45"></a><span class="header-section-number">18.1.1</span>
 Подвійний прийом</h3>
 <p>З одного потоку I/Q NBMODES може слухати <strong>дві частоти
 одночасно</strong> (наприклад MSK144 на 144,360 і FSK441 на 144,370), із
 двома декодерами й двома дисплеями MS. Передача й далі одна, з
 трансивера.</p>
-<h2 id="hf"><a name="hf"></a><span class="header-section-number">17.2</span>
+<h2 id="hf"><a name="hf"></a><span class="header-section-number">18.2</span>
 Широкосмуговий прийом HF</h2>
 <p><strong>Інструменти › Широкосмуговий прийом HF (SDR)…</strong>
 декодує багато каналів одразу, щоб знайти, де працюють
@@ -995,6 +1565,9 @@ DX-експедиції:</p>
 <li>вкладка <strong>Почуті DX</strong> виділяє нові DXCC; споти в
 кластер чи на DXSummit завжди потребують підтвердження; PSK Reporter
 необов’язковий і вимкнений;</li>
+<li>на вкладці <strong>DX alerts</strong> (сповіщення про DX) — по рядку
+на кожен DX, якого варто покликати, з діапазонами й режимами, де його
+чути;</li>
 <li>маленька нейромережа дивиться на спектр кожного каналу й дає
 пріоритет каналам із сигналом.</li>
 </ul>
@@ -1002,7 +1575,7 @@ DX-експедиції:</p>
 більше приблизно <strong>8 каналів FT8 або FT4, або 4 FT2, або 4
 FT8+FT4</strong>. На сучасному ПК: до 20 каналів FT8 або FT4. Якщо ПК не
 встигає, рядок стану пише «пропущено N періодів».</p>
-<h1 id="section-36"><a name="section-36"></a><span class="header-section-number">18</span> Журнал
+<h1 id="section-46"><a name="section-46"></a><span class="header-section-number">19</span> Журнал
 і мережеві сервіси</h1>
 <ul>
 <li><strong>Журнал ADIF</strong>: як у WSJT-X. «Вже працювали» читається
@@ -1024,15 +1597,18 @@ FT8+FT4</strong>. На сучасному ПК: до 20 каналів FT8 аб�
 <code>// [NBMODES-FISSI]</code>), vhf.csv і call3 з JTDX; під час
 першого запуску нової версії ваш CALL3.TXT один раз перезаписується
 (попередній лишається в CALL3.bak). Ваші ручні записи мають пріоритет
-над усім.</li>
+над усім. Починаючи з 1.11.0 CALL3.TXT читається за частку секунди;
+вивчені локатори записуються не частіше ніж раз на годину й під час
+закриття, а поки список читається знову, рядок стану показує «Preparing
+the callsign list…» («підготовка списку позивних…»).</li>
 <li><strong>Змінені локатори</strong>: коли станція передає локатор,
 відмінний від CALL3, принаймні в 3 періодах за 2 різні хвилини, NBMODES
 його оновлює. Маленька мережа вчиться на реальних результатах і може
 ставати тільки суворішою.</li>
 </ul>
-<h1 id="section-37"><a name="section-37"></a><span class="header-section-number">19</span> Засоби
+<h1 id="section-47"><a name="section-47"></a><span class="header-section-number">20</span> Засоби
 контролю</h1>
-<h2 id="section-38"><a name="section-38"></a><span class="header-section-number">19.1</span>
+<h2 id="section-48"><a name="section-48"></a><span class="header-section-number">20.1</span>
 Докладний журнал</h2>
 <p>Кожна тестова версія пише докладний журнал
 <code>NBMODES-verbose.log</code> у теку даних
@@ -1041,25 +1617,62 @@ FT8+FT4</strong>. На сучасному ПК: до 20 каналів FT8 аб�
 кожне рішення автопослідовності, Multi Answer, Полювання й пізньої фази,
 кожен змінений параметр (було → стало) і заміри ресурсів. Це перше, що
 треба надіслати, коли щось іде не так.</p>
-<h2 id="section-39"><a name="section-39"></a><span class="header-section-number">19.2</span>
+<p>Старі рядки йдуть у теку <code>verbose-archive</code>, по файлу на
+день; починаючи з 1.11.0 файли, старші за <strong>Зберігати в
+архіві</strong> (типово 30 днів), видаляються самі. Поточний файл ніколи
+не видаляється.</p>
+<h2 id="section-49"><a name="section-49"></a><span class="header-section-number">20.2</span>
 Повідомити про проблему</h2>
 <p><strong>Довідка › Повідомити про проблему…</strong> готує zip із
 докладним журналом, ALL.TXT і знімками екрана для надсилання IC8TEM.</p>
-<h2 id="section-40"><a name="section-40"></a><span class="header-section-number">19.3</span>
+<h2 id="nbmodes--"><a name="nbmodes--"></a><span class="header-section-number">20.3</span> Коли
+NBMODES не відповідає</h2>
+<p>Починаючи з 1.11.0 NBMODES стежить за своїм вікном. Якщо воно
+лишається замерзлим <strong>60 секунд</strong> (довше одразу після
+запуску, з відкритим діалоговим вікном або під час довгих операцій),
+програма сама готує пакет підтримки й зберігає його на <strong>Робочому
+столі</strong> (або в Документах), потім відкриває вікно
+<strong>«NBMODES is not responding»</strong> («NBMODES не відповідає»)
+із зазначенням, куди покладено пакет; надішліть його IC8TEM із кількома
+словами про те, що ви робили. Виберіть <strong>Wait</strong> (чекати;
+якщо NBMODES оживе, вікно зникне саме) або <strong>Закрити</strong>
+(NBMODES одразу закривається). Сам по собі NBMODES ніколи не
+закривається.</p>
+<h2 id="section-50"><a name="section-50"></a><span class="header-section-number">20.4</span>
 Ресурси</h2>
 <p><strong>Довідка › Ресурси (RAM і CPU)…</strong> показує RAM і CPU
 кожного процесу у відсотках від ПК. Понад 30 % (середнє за 60 с)
 спрацьовує попередження. Ті самі заміри є в журналі (рядки
 <code>RISORSE</code>) кожні 5 хвилин.</p>
-<h2 id="section-41"><a name="section-41"></a><span class="header-section-number">19.4</span>
+<h2 id="section-51"><a name="section-51"></a><span class="header-section-number">20.5</span>
 Автоматичні оновлення</h2>
 <p><strong>Довідка › Автоматичні оновлення…</strong>: NBMODES перевіряє
-GitHub кожні 30 хвилин (після мережевої помилки — знову через годину) і
-тихо завантажує нову версію. Вона встановлюється, тільки коли станція в
-спокої: немає передачі, Дозволити передачу вимкнено й не відкрито
-жодного вікна щонайменше 2 хвилини. Потім NBMODES перезапускається з тим
-самим трансивером.</p>
-<h2 id="ft8"><a name="ft8"></a><span class="header-section-number">19.5</span> Порівняння
+GitHub приблизно через 90 секунд після запуску, <strong>не частіше ніж
+раз на день</strong> (якщо остання перевірка була менш ніж 20 годин
+тому, він не перевіряє; <strong>Перевірити зараз</strong> працює
+завжди), і дивиться тільки на офіційні версії. Він сам завантажує нову
+версію, перевіряє її (SHA-256) і питає <strong>«Install now?»</strong>
+(«Встановити зараз?»). З <strong>Install now</strong> (встановити зараз)
+він встановлює її, щойно станція щонайменше 2 хвилини в спокої (немає
+передачі, «Дозволити передачу» й Налаштування тоном вимкнено, не
+відкрито жодного діалогового вікна), а потім перезапускається з тим
+самим трансивером; з <strong>Пізніше</strong> він запитає знову під час
+наступного запуску. Перед встановленням він зберігає резервну копію й
+повертається до попередньої версії, якщо щось пішло не так. Резервна
+копія (тека <code>.nbm-old</code>) видаляється під час першого вдалого
+запуску нової версії; якщо нова версія не запускається, встановіть
+попередню заново зі сторінки релізів. Він ніколи не перериває передачу.
+Токен GitHub не потрібен. З 1.9.0 або 1.10.0 встановіть 1.11.0 один раз
+вручну (див. «Як перейти на 1.11.0»). Параметр називається
+<strong>Check, download and verify by itself, then ask before
+installing</strong> (самому перевіряти, завантажувати й звіряти, потім
+питати перед встановленням; типово ввімкнено).</p>
+<h2 id="section-52"><a name="section-52"></a><span class="header-section-number">20.6</span>
+Збережені файли</h2>
+<p>«Видаляти збережені файли через 30 днів» і «Зберігати записані
+WAV-файли» видаляють тільки файли з тими назвами, які їм дає програма, і
+ніколи — інші файли в теці.</p>
+<h2 id="ft8"><a name="ft8"></a><span class="header-section-number">20.7</span> Порівняння
 декодерів FT8</h2>
 <p><strong>Вигляд › Порівняння декодерів FT8…</strong> показує для
 кожного періоду FT8, звідки прийшло кожне декодування:</p>
@@ -1120,13 +1733,13 @@ BP+OSD і FT8S — тільки в багатопотокового. Підсу�
 із ALL.TXT, відкривається в Excel або LibreOffice) і в докладний журнал
 (рядки <code>BENCHMARK DECODER</code>). Декодування пізньої фази тут не
 рахуються: у них свої рядки <code>FASE TARDIVA</code>.</p>
-<h2 id="jtdx-"><a name="jtdx-"></a><span class="header-section-number">19.6</span> JTDX
+<h2 id="jtdx-"><a name="jtdx-"></a><span class="header-section-number">20.8</span> JTDX
 паралельно</h2>
 <p><strong>Інструменти › Тести й порівняння › JTDX паралельно
 (порівняння)</strong>: відкриває JTDX без CAT і PTT на тому самому аудіо
 й порівнює декодування період за періодом. Під час закриття все
 повертається як було.</p>
-<h1 id="section-42"><a name="section-42"></a><span class="header-section-number">20</span> Часті
+<h1 id="section-53"><a name="section-53"></a><span class="header-section-number">21</span> Часті
 проблеми</h1>
 <table>
 <colgroup>
@@ -1174,15 +1787,34 @@ BP+OSD і FT8S — тільки в багатопотокового. Підсу�
 <tr>
 <td>Вікно не вміщується на екрані</td>
 <td><em>Вигляд › Розташування головного вікна › Автоматично</em> і,
-нижче 1600×900, <em>Малий екран</em></td>
+нижче 1600×900, <em>Малий екран</em>; або компактний вигляд чи вигляд
+JTDX</td>
+</tr>
+<tr>
+<td>Оновлення не приходять (1.9.0 або 1.10.0)</td>
+<td>Встановіть 1.11.0 один раз вручну інсталятором x64 або x86 з
+GitHub</td>
+</tr>
+<tr>
+<td>Другий NBMODES не може передавати («тільки прийом»)</td>
+<td>Інший NBMODES керує тим самим трансивером: закрийте його й
+перезапустіть цей</td>
+</tr>
+<tr>
+<td>Трансивер не відповідає, червоне вікно через 45 с</td>
+<td>Від’єднайте USB-кабель трансивера на кілька секунд (або вимкніть і
+ввімкніть трансивер): NBMODES перепідключиться сам</td>
 </tr>
 <tr>
 <td>Програма закривається чи зависає</td>
-<td><em>Довідка › Повідомити про проблему…</em> і надішліть zip</td>
+<td>Якщо вона замерзає на 60 с, вікно «NBMODES is not responding»
+(«NBMODES не відповідає») готує zip на Робочому столі: надішліть його
+IC8TEM. Інакше <em>Довідка › Повідомити про проблему…</em> і надішліть
+zip</td>
 </tr>
 </tbody>
 </table>
-<h1 id="section-43"><a name="section-43"></a><span class="header-section-number">21</span>
+<h1 id="section-54"><a name="section-54"></a><span class="header-section-number">22</span>
 Корисні клавіші</h1>
 <table>
 <thead>
@@ -1205,6 +1837,10 @@ BP+OSD і FT8S — тільки в багатопотокового. Підсу�
 <td>Клавіатурні скорочення</td>
 </tr>
 <tr>
+<td>Ctrl+Shift+M</td>
+<td>Меню ☰ (у будь-якому вигляді)</td>
+</tr>
+<tr>
 <td>Esc</td>
 <td>Припинити передачу</td>
 </tr>
@@ -1220,7 +1856,7 @@ BP+OSD і FT8S — тільки в багатопотокового. Підсу�
 </table>
 <p>Повний список — у <strong>Довідка › Клавіатурні скорочення</strong> і
 <strong>Довідка › Особливі дії мишею</strong>.</p>
-<h1 id="section-44"><a name="section-44"></a><span class="header-section-number">22</span>
+<h1 id="section-55"><a name="section-55"></a><span class="header-section-number">23</span>
 Подяки</h1>
 <p>NBMODES-IC8TEM — вільна програма (GPL-3.0) від
 <strong>IC8TEM</strong>, заснована на:</p>
@@ -1237,9 +1873,17 @@ BP+OSD і FT8S — тільки в багатопотокового. Підсу�
 </ul>
 <p>Особлива подяка <strong>бета-тестерам</strong>:</p>
 <ul>
-<li><strong>Pierluigi, IK0NHT</strong></li>
+<li><strong>Pierluigi, IK0NHT (ex IU0DHV)</strong></li>
+<li><strong>Giuseppe, IK7FPV</strong></li>
+<li><strong>Johan, IW2DNI</strong></li>
 <li><strong>Fabio, IZ7NLJ</strong></li>
-<li><strong>Davide, IU2SLB</strong></li>
+<li>Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamara, IU1TKT ·
+Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · Luigi, IZ8DSX ·
+Simona, IU5HIU · Giacobbe, IC8FAX · Claudio, IU8RYQ · Mario, IU1DOF ·
+Mauro, IK0CHU · Ermanno, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV ·
+Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS
+· Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL ·
+Gianni, IU8MHG</li>
 </ul>
 <p>і всім радіоаматорам, які пробують тестові версії й надсилають свої
 журнали.</p>
