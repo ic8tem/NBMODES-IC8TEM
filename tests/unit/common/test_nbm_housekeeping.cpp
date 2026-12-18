@@ -156,6 +156,101 @@ private slots:
     QVERIFY (hk::runAtStart (data, folder, now.addSecs (7200)).isEmpty ());   // fatto: niente piu'
   }
 
+  // IC8TEM-Claude (18/12, voce 494, IC8TEM: «al massimo 200 MB»): la scelta pura, dalla copia piu' vecchia
+  void tettoScelta ()
+  {
+    QDateTime const t0 {QDate {2026, 12, 1}, QTime {10, 0}};
+    QVector<hk::LogCopy> c {
+      {"b", QDate {2026, 12, 3}, t0.addDays (2), 50},
+      {"a", QDate {2026, 12, 1}, t0, 40},
+      {"c", QDate {}, t0.addDays (5), 30},                       // senza data nel nome: conta l'ultima modifica (6/12)
+      {"d", QDate {2026, 12, 3}, t0.addDays (2).addSecs (-60), 20},
+    };
+    QVERIFY (hk::overCap (c, 10, 200).isEmpty ());                // 150 in tutto: niente
+    QVERIFY (hk::overCap (c, 60, 200).isEmpty ());                // 200 esatti: niente
+    QCOMPARE (hk::overCap (c, 61, 200), (QVector<int> {1}));      // 201: la piu' vecchia (1/12)
+    QCOMPARE (hk::overCap (c, 101, 200), (QVector<int> {1, 3}));  // poi a pari giorno quella modificata prima
+    QCOMPARE (hk::overCap (c, 151, 200), (QVector<int> {1, 3, 0}));
+    // il file in uso da solo oltre il tetto: via tutte tranne la piu' recente (c, 6/12); lui mai
+    QCOMPARE (hk::overCap (c, 500, 200), (QVector<int> {1, 3, 0}));
+    QVERIFY (hk::overCap (c, 500, 0).isEmpty ());                 // 0 = nessun limite
+    QVERIFY (hk::overCap ({}, 500, 200).isEmpty ());
+    QVERIFY (hk::overCap ({c[0]}, 500, 200).isEmpty ());          // una copia sola: e' la piu' recente, resta
+    QCOMPARE (hk::kVerboseCapBytes, qint64 {200} * 1024 * 1024);
+  }
+
+  // su disco: oltre 200 MB si tolgono le copie piu' vecchie delle due cartelle, mai il file in uso (che conta nel
+  // totale), mai un file che non e' una copia, e la copia piu' recente resta sempre
+  void tettoSuDisco ()
+  {
+    QTemporaryDir tmp;
+    QDir const data {tmp.path ()};
+    QVERIFY (data.mkpath ("verbose-archive") && data.mkpath ("verbose-logs"));
+    qint64 const mb = 1024 * 1024;
+    qint64 const kb = 1024;   // prima parte in KB con un tetto di 200 KB: poco disco; runAtStart col tetto vero
+    auto const big = [] (QString const& path, qint64 size, QDateTime const& when) {
+      QFile f {path};
+      QVERIFY (f.open (QIODevice::WriteOnly));
+      QVERIFY (f.resize (size));
+      f.close ();
+      QFile g {path};
+      QVERIFY (g.open (QIODevice::ReadWrite));
+      QVERIFY (g.setFileTime (when, QFileDevice::FileModificationTime));
+    };
+    QDate const today = QDate::currentDate ();
+    QDateTime const now {today, QTime {12, 0}};
+    auto const day = [] (QDate d) {return QStringLiteral ("verbose-archive/NBMODES-verbose-%1.log").arg (d.toString (Qt::ISODate));};
+    big (data.absoluteFilePath (day (today.addDays (-5))), 60 * kb, now);           // nome del 5 giorni fa: la piu' vecchia
+    big (data.absoluteFilePath (day (today.addDays (-2))), 60 * kb, now);
+    big (data.absoluteFilePath ("verbose-logs/NBMODES-verbose.3.log"), 60 * kb, now.addDays (-3));
+    big (data.absoluteFilePath ("verbose-logs/NBMODES-verbose.log"), 60 * kb, now.addDays (-9));   // nome del file in uso: mai
+    big (data.absoluteFilePath ("verbose-archive/altro.log"), 60 * kb, now.addDays (-9));          // non e' una copia
+    big (data.absoluteFilePath ("NBMODES-verbose.log"), 50 * kb, now.addDays (-9));               // in uso: conta, resta
+    // 50 + 60 + 60 + 60 = 230 KB (tetto 200 KB): via la copia di 5 giorni fa (170), basta
+    qint64 total = 0;
+    auto r = hk::capVerboseCopies (data, 200 * kb, &total);
+    QCOMPARE (total, 230 * kb);
+    QCOMPARE (r.files, 1);
+    QCOMPARE (r.bytes, 60 * kb);
+    QVERIFY (!QFile::exists (data.absoluteFilePath (day (today.addDays (-5)))));
+    QVERIFY (QFile::exists (data.absoluteFilePath (day (today.addDays (-2)))));
+    QVERIFY (QFile::exists (data.absoluteFilePath ("verbose-logs/NBMODES-verbose.3.log")));
+    QVERIFY (QFile::exists (data.absoluteFilePath ("verbose-logs/NBMODES-verbose.log")));
+    QVERIFY (QFile::exists (data.absoluteFilePath ("verbose-archive/altro.log")));
+    QVERIFY (QFile::exists (data.absoluteFilePath ("NBMODES-verbose.log")));
+    // il file in uso cresce a 190 KB: 310 KB, via quella di 3 giorni fa in verbose-logs (250 KB); quella di 2 giorni fa
+    // e' la piu' recente e resta anche se si e' ancora oltre (revisione avversaria: mai senza il giorno prima)
+    big (data.absoluteFilePath ("NBMODES-verbose.log"), 190 * kb, now);
+    qint64 after = 0;
+    r = hk::capVerboseCopies (data, 200 * kb, nullptr, &after);
+    QCOMPARE (r.files, 1);
+    QCOMPARE (after, 250 * kb);
+    QVERIFY (!QFile::exists (data.absoluteFilePath ("verbose-logs/NBMODES-verbose.3.log")));
+    QVERIFY (QFile::exists (data.absoluteFilePath (day (today.addDays (-2)))));
+    QVERIFY (QFile::exists (data.absoluteFilePath ("NBMODES-verbose.log")));
+    QCOMPARE (hk::capVerboseCopies (data, 200 * kb).files, 0);
+    // runAtStart lo fa a ogni avvio (anche nello stesso giorno) col tetto vero e lo scrive nel registro (QFile::resize:
+    // su NTFS lo spazio si riserva davvero, ~212 MB per un attimo in %TEMP%, ma non si scrivono zeri)
+    big (data.absoluteFilePath ("NBMODES-verbose.log"), 190 * mb, now);
+    big (data.absoluteFilePath (day (today.addDays (-3))), 20 * mb, now);
+    big (data.absoluteFilePath (day (today.addDays (-1))), 1 * mb, now);
+    // 190 MB + 60 KB + 20 MB + 1 MB: via quella di 3 giorni fa e basta
+    auto lines = hk::runAtStart (data, tmp.path () + "/nessuna", now);
+    QVERIFY2 (lines.join ('\n').contains ("1 copie piu' vecchie tolte"), qPrintable (lines.join ('\n')));
+    QVERIFY (!lines.join ('\n').contains ("ancora"));
+    QVERIFY (!QFile::exists (data.absoluteFilePath (day (today.addDays (-3)))));
+    big (data.absoluteFilePath (day (today.addDays (-4))), 20 * mb, now);
+    lines = hk::runAtStart (data, tmp.path () + "/nessuna", now.addSecs (60));
+    QVERIFY2 (lines.join ('\n').contains ("1 copie piu' vecchie tolte"), qPrintable (lines.join ('\n')));
+    // il file in uso da solo oltre il tetto: via la copia di 2 giorni fa, resta quella di ieri e il registro lo dice
+    big (data.absoluteFilePath ("NBMODES-verbose.log"), 205 * mb, now);
+    lines = hk::runAtStart (data, tmp.path () + "/nessuna", now.addSecs (120));
+    QVERIFY2 (lines.join ('\n').contains ("1 copie piu' vecchie tolte") && lines.join ('\n').contains ("ancora"),
+              qPrintable (lines.join ('\n')));
+    QVERIFY (QFile::exists (data.absoluteFilePath (day (today.addDays (-1)))));
+    QVERIFY (QFile::exists (data.absoluteFilePath ("NBMODES-verbose.log")));
+  }
+
   // una giunzione (o un collegamento) al posto della cartella: non si segue, i file dall'altra parte restano
   void giunzioniNonSeguite ()
   {
