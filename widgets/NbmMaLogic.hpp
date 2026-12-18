@@ -367,6 +367,9 @@ namespace nbm
     // (non mi ha copiato) e un RR73/73 e' di un QSO vecchio o d'altri. tx1 (gli mando il Tx1): conta anche il locatore.
     // state 1/2 (RR73): mi ha gia' mandato R+rapporto, e' a meta' QSO.
     // Seriale: state 1 da ROGER_REPORT in poi, tx1 = REPLYING (Tx1 in aria).
+    // Caso raro lasciato apposta (sessione generale 18/12): since e' l'ultimo periodo decodificato, non quello della
+    // mia prima TX. Con «rispondi subito» a meta' del periodo della stazione la sua chiamata gia' in aria (se porta il
+    // rapporto) arriva in un periodo dopo since e conta come risposta: 4 prove invece di 3.
     inline bool afterStart (QString const& period, QString const& since) {return period != since;}
 
     inline bool answeredNow (QString const& w, int state, bool tx1, QString const& period, QString const& since)

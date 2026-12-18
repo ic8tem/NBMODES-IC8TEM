@@ -411,7 +411,9 @@ void MainWindow::nbmMaAnswerNow (int row, QString const& how)
   auto const e = m_nbmMaQueue.takeAt (row);
   m_nbmMaTarget = e.call;
   m_nbmMaTries = 0;
-  m_nbmMaTargetSince = m_nbmMaPeriod;            // voce 499
+  // voce 499: a meta' del suo periodo la sua chiamata gia' in aria col rapporto contera' come risposta (4 prove
+  // invece di 3): caso raro lasciato apposta, vedi nbm::ma::answeredNow
+  m_nbmMaTargetSince = m_nbmMaPeriod;
   m_nbmMaTargetAnswered = e.qso || e.answered;
   m_nbmMaTxTo.clear ();
   m_nbmMaCqAfterQso = false;
