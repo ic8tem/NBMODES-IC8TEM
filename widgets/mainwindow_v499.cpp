@@ -150,7 +150,10 @@ bool MainWindow::nbmCatPortCheck (char const * why, bool failing)
       // e toglie l'avviso quando risponde (nbmCatReconnectDone)
       m_nbmCatReconnect.reset ();
       m_nbmCatReconnect.setSlowAfter (60000);
-      m_nbmCatReconnect.failed (now, nbm::catport::kSettleMs);
+      // IC8TEM-Claude (18/12, revisione avversaria della generale prima della 1.11.0): la serie di riconnessione (voce 31) dopo la patch
+      // v495-orologio conta col tempo dall'avvio del PC (nbmReconnectTick usa uptimeMs): con l'ora di Windows qui il
+      // tentativo non arrivava mai e il CAT non si riapriva da solo quando la porta tornava
+      m_nbmCatReconnect.failed (nbm::power::uptimeMs (), nbm::catport::kSettleMs);
       m_first_error = false;   // i guasti dei tentativi restano nella serie (niente secondo tentativo immediato)
       // nel riquadro rosso al posto di «porta sparita»; lo toglie nbmCatReconnectDone quando la radio risponde
       nbmShowError (tr ("Rig Control Error"),

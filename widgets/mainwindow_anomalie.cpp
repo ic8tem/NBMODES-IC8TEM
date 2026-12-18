@@ -88,6 +88,9 @@ void MainWindow::nbmPcSuspending ()
   LOG_WARN ("PC in standby o ibernazione (avviso di Windows): "
             << (txOn ? "TX fermata e «Abilita TX» spento" : "TX gia' spenta"));
   if (txOn) requestTxStop (TxEvidence::TxStopReason::Error);
+  // IC8TEM-Claude (18/12, revisione avversaria della generale prima della 1.11.0): stopTx lascia il PTT spento a ptt0Timer (200 ms) e
+  // Windows puo' sospendere prima: qui il PTT si toglie subito, con lo stesso giro di stopTx2
+  if (ptt0Timer.isActive ()) {ptt0Timer.stop (); stopTx2 ();}
 }
 
 void MainWindow::nbmPcResumed (char const * how)

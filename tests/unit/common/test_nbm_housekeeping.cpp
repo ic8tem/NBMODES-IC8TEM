@@ -204,6 +204,8 @@ private slots:
     QVERIFY (hk::lowDiskWavVictims (f, 0, 1000, {}).isEmpty ());
     QVERIFY (hk::savedWavName ("251218_104500.wav") && hk::savedWavName ("251218_1045.WAV") && hk::savedWavName ("251218_104500_S.wav"));
     QVERIFY (!hk::savedWavName ("mio.wav") && !hk::savedWavName ("251218-104500.wav") && !hk::savedWavName ("251218_104500.txt"));
+    // revisione 18/12: un WAV dell'operatore col nome che comincia come i nostri non si tocca
+    QVERIFY (!hk::savedWavName ("251218_1045 IK0ABC.wav") && !hk::savedWavName ("251218_104500 prova.wav") && hk::savedWavName ("251218_104500_12.3s.wav"));
   }
 
   void discoPienoSuDisco ()

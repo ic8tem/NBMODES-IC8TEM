@@ -3,6 +3,7 @@
 //   N7 chi mi sente (PSK Reporter), N8 avviso tropo/Es, R12 rotore (rotctld), L7 invio log a QRZ/Club Log,
 //   U8 profili di stazione. Tutto si accende dai menu; niente rete finche' non lo accende l'utente.
 #include "mainwindow.h"
+#include <limits>
 #include "NbmMenuTips.hpp"
 #include "ui_mainwindow.h"
 #include "Logger.hpp"
@@ -583,7 +584,14 @@ namespace
     {
       int const c = treeWidget () ? treeWidget ()->sortColumn () : 0;
       auto const a = data (c, Qt::UserRole), b = o.data (c, Qt::UserRole);
-      if (a.isValid () && b.isValid ()) return a.toLongLong () < b.toLongLong ();
+      // IC8TEM-Claude (18/12, revisione avversaria della generale prima della 1.11.0): km = -1 (senza locatore) va in fondo, non in cima
+      if (a.isValid () && b.isValid ())
+        {
+          qlonglong x = a.toLongLong (), y = b.toLongLong ();
+          if (x < 0) x = std::numeric_limits<qlonglong>::max ();
+          if (y < 0) y = std::numeric_limits<qlonglong>::max ();
+          return x < y;
+        }
       return text (c) < o.text (c);
     }
   };

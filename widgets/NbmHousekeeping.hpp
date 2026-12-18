@@ -18,6 +18,7 @@
 #ifndef NBM_HOUSEKEEPING_HPP
 #define NBM_HOUSEKEEPING_HPP
 
+#include "NbmSavedFiles.hpp"   // revisione 18/12: savedWavName usa la regola della pulizia P2
 #include <algorithm>
 #include <functional>
 #include <numeric>
@@ -250,12 +251,13 @@ namespace nbm
 
     // solo i nomi che scrive NBMODES nella cartella «save»: yyMMdd_hhmm[ss][...].wav (periodi, spezzoni dei ping, _S della
     // seconda scheda, WAV del QSO). La cartella la sceglie l'operatore: se ci tiene anche WAV suoi, quelli restano
+    // IC8TEM-Claude (18/12, revisione avversaria della generale prima della 1.11.0): prima bastava che il nome cominciasse con
+    // «aammgg_hhmm» e finisse in .wav, quindi anche un WAV dell'operatore come «251218_1045 IK0ABC.wav» poteva sparire.
+    // Ora la stessa regola stretta della pulizia P2 (voci 458 e 474, NbmSavedFiles.hpp), solo .wav
     inline bool savedWavName (QString const& name)
     {
-      if (name.size () < 15 || !name.endsWith (QStringLiteral (".wav"), Qt::CaseInsensitive) || name[6] != QLatin1Char ('_'))
-        return false;
-      for (int i : {0, 1, 2, 3, 4, 5, 7, 8, 9, 10}) if (!name[i].isDigit ()) return false;
-      return true;
+      if (!name.endsWith (QStringLiteral (".wav"), Qt::CaseInsensitive)) return false;
+      return nbm::savedfiles::isProgramSavedName (name) || nbm::savedfiles::isPingSliceName (name);
     }
 
     // nel thread di sottofondo: freeBytes letto da chi chiama (QStorageInfo), cosi' le prove lo danno finto
