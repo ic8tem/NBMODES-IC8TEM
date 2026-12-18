@@ -104,6 +104,27 @@ private Q_SLOTS:
     QCOMPARE (legacyKey (), QStringLiteral ("Splash_v1.7"));
   }
 
+  // IC8TEM-Claude (18/12, voce 491): Aiuto › «Show the start screen again» toglie le chiavi di keysToShowAgain ();
+  // senza di loro la schermata torna al prossimo avvio
+  void showAgainFromHelpMenu ()
+  {
+    using namespace nbm::splash;
+    auto const keys = keysToShowAgain ();
+    QVERIFY (keys.contains (offForVersionKey ()));
+    QVERIFY (keys.contains (legacyKey ()));
+    for (auto const& k : keys) QVERIFY (!k.contains (QLatin1Char {'/'}));
+    // spenta per questa versione, con la chiave nuova o con quella vecchia (per la 1.10.0)
+    QVERIFY (isOffNow ("1.11.0", false, false, "1.11.0"));
+    QVERIFY (isOffNow (QString {}, true, false, "1.10.0"));
+    // gia' accesa: mai spenta, oppure spenta per un'altra versione (al prossimo avvio si mostra comunque)
+    QVERIFY (!isOffNow (QString {}, false, false, "1.11.0"));
+    QVERIFY (!isOffNow ("1.10.0", false, false, "1.11.0"));
+    QVERIFY (!isOffNow (QString {}, true, true, "1.11.0"));
+    // dopo la voce del menu (chiavi tolte = vuote e assenti) la schermata si mostra
+    QVERIFY (!isOffNow (QString {}, false, false, "1.11.0"));
+    QVERIFY (shouldShow (migratedOffVersion (QString {}, false, false), "1.11.0"));
+  }
+
   void checkboxTextGoesThroughTranslation ()
   {
     SplashScreen splash;

@@ -9,6 +9,7 @@
 // Decisioni pure, provate in tests/unit/common/test_nbm_splash_checkbox.cpp.
 
 #include <QString>
+#include <QStringList>
 
 namespace nbm
 {
@@ -39,6 +40,17 @@ namespace nbm
     {
       auto const off = offForVersion.trimmed ();
       return off.isEmpty () || off != currentVersion.trimmed ();
+    }
+
+    // IC8TEM-Claude (18/12, voce 491, IC8TEM: i pezzi «per dopo la 1.11.0» si fanno ora): Aiuto › «Show the start
+    // screen again» toglie queste chiavi dal gruppo comune di MultiSettings; senza nessuna delle due
+    // migratedOffVersion da' vuoto e shouldShow vero, cioe' la schermata ricompare al prossimo avvio. Anche la chiave
+    // vecchia, nel caso (raro) che main.cpp non l'abbia ancora convertita.
+    inline QStringList keysToShowAgain () {return {offForVersionKey (), legacyKey ()};}
+    // la schermata e' spenta adesso? (per il messaggio dopo la voce del menu)
+    inline bool isOffNow (QString const& offFor, bool legacyPresent, bool legacyShow, QString const& currentVersion)
+    {
+      return !shouldShow (migratedOffVersion (offFor, legacyPresent, legacyShow), currentVersion);
     }
   }
 }

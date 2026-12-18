@@ -21522,6 +21522,18 @@ Avvio?</translation>
         <translation>Crea pacchetto per l&apos;assistenza…</translation>
     </message>
     <message>
+        <source>Show the start screen again</source>
+        <translation>Mostra di nuovo la schermata d&apos;avvio</translation>
+    </message>
+    <message>
+        <source>The start screen will appear again at the next start of the program.</source>
+        <translation>La schermata d&apos;avvio ricomparirà al prossimo avvio del programma.</translation>
+    </message>
+    <message>
+        <source>The start screen is already on: it appears at every start of the program.</source>
+        <translation>La schermata d&apos;avvio è già accesa: compare a ogni avvio del programma.</translation>
+    </message>
+    <message>
         <source>A .zip for IC8TEM with the verbose log, the settings without passwords and a description of the PC. Nothing is sent.</source>
         <translation>Un .zip per IC8TEM con il registro verboso, le impostazioni senza password e la descrizione del PC. Non viene inviato nulla.</translation>
     </message>
@@ -38796,6 +38808,10 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
     <message>
         <source>Collects logs and settings in one file to send for help, without passwords.</source>
         <translation>Raccoglie registri e impostazioni in un file da mandare per avere aiuto, senza password.</translation>
+    </message>
+    <message>
+        <source>The start screen, switched off with &quot;Do not show this again&quot;, appears again at the next start.</source>
+        <translation>La schermata d&apos;avvio, spenta con «Non mostrare più», ricompare al prossimo avvio.</translation>
     </message>
     <message>
         <source>Authors and licence of the program.</source>

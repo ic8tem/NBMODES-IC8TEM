@@ -59,6 +59,7 @@
 #include "NbmHunt.hpp"
 #include "NbmUpdater.hpp"
 #include "MultiSettings.hpp"   // IC8TEM-Claude (6/12): m_multi_settings per la lingua del manuale
+#include "NbmSplashRule.hpp"   // IC8TEM-Claude (18/12, voce 491): Aiuto › rivedere la schermata d'avvio
 #include "NbmInstance.hpp"
 #include "NbmMskDecoders.hpp"   // IC8TEM-Claude (6/12, voce 9c)   // IC8TEM-Claude (6/12, vista compatta): nome e colore dell'istanza
 #include "NbmLiveTropo.hpp"
@@ -4702,6 +4703,24 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         nbm::support::showAndCreate (this, in, qEnvironmentVariable ("NBM_SUPPORT_BUNDLE_DIR"));
       });
     ui->menuHelp->addAction (bundle);
+    // IC8TEM-Claude (18/12, voce 491, IC8TEM: i pezzi «per dopo la 1.11.0» si fanno ora; nota della voce 489): dopo
+    // «Non mostrare più» la schermata d'avvio tornava solo con la versione nuova successiva. Questa voce toglie
+    // NbmSplashOffForVersion (e la vecchia Splash_v1.7) dal gruppo comune: la schermata ricompare al prossimo avvio
+    // (regole in NbmSplashRule.hpp, prova test_nbm_splash_checkbox)
+    auto * splashAgain = new QAction {tr ("Show the start screen again"), this};
+    splashAgain->setObjectName (QStringLiteral ("nbmActSplashAgain"));
+    connect (splashAgain, &QAction::triggered, this, [this] {
+        auto const legacy = m_multi_settings->common_value (nbm::splash::legacyKey (), QVariant {});
+        bool const wasOff = nbm::splash::isOffNow (
+            m_multi_settings->common_value (nbm::splash::offForVersionKey ()).toString (),
+            legacy.isValid (), legacy.toBool (), QCoreApplication::applicationVersion ());
+        for (auto const& key : nbm::splash::keysToShowAgain ()) m_multi_settings->remove_common_value (key);
+        LOG_INFO ("Schermata d'avvio: riaccesa dal menu Aiuto (era " << (wasOff ? "spenta" : "gia' accesa") << ")");
+        MessageBox::information_message (this, wasOff
+                                         ? tr ("The start screen will appear again at the next start of the program.")
+                                         : tr ("The start screen is already on: it appears at every start of the program."));
+      });
+    ui->menuHelp->addAction (splashAgain);
     // prova a vista (solo NBM_TEST_GUI): NBM_SUPPORT_GRAB=<png> fotografa la finestra e crea lo zip in NBM_SUPPORT_BUNDLE_DIR
     if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_SUPPORT_GRAB"))
       QTimer::singleShot (6000, bundle, &QAction::trigger);
