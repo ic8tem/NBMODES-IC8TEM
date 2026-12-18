@@ -80,8 +80,8 @@ private slots:
   {
     Index idx;
     idx.add (parseHtml (kHtml, 0));
-    // «radio» c'è in due sezioni, «potenza» solo in quella del ROS: sopra la sezione che le ha tutte e due
-    auto const hits = idx.search (QStringLiteral ("potenza radio"));
+    // «cat» c'è in due sezioni (radio e ROS), «ros» solo in quella del ROS: sopra la sezione che le ha tutte e due
+    auto const hits = idx.search (QStringLiteral ("cat ros"));
     QVERIFY (hits.size () >= 2);
     QCOMPARE (idx.sections ()[hits[0].section].anchor, QStringLiteral ("ros"));
     QCOMPARE (hits[0].matched, 2);
