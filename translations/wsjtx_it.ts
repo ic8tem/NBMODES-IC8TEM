@@ -34954,6 +34954,14 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
         <translation>NBMODES non risponde</translation>
     </message>
     <message>
+        <source>The transmission was stopped (PTT and audio released). It will not restart by itself: Enable TX is switched off when NBMODES recovers.</source>
+        <translation>La trasmissione è stata fermata (PTT e audio tolti). Non riparte da sola: «Abilita TX» si spegne quando NBMODES si riprende.</translation>
+    </message>
+    <message>
+        <source>WARNING: I tried to stop the transmission but the radio did not confirm it. Switch the radio to receive by hand now.</source>
+        <translation>ATTENZIONE: ho provato a fermare la trasmissione ma la radio non l&apos;ha confermato. Metti subito la radio in ricezione a mano.</translation>
+    </message>
+    <message>
         <source>NBMODES has not responded for %1 s.</source>
         <translation>NBMODES non risponde da %1 s.</translation>
     </message>
@@ -37314,6 +37322,22 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>Disk almost full (%1 MB free): %2 saved WAV files older than one day were deleted (%3 MB). The WAV files of the last day are kept.</source>
+        <translation>Disco quasi pieno (%1 MB liberi): tolti %2 WAV salvati più vecchi di un giorno (%3 MB). I WAV dell&apos;ultimo giorno restano.</translation>
+    </message>
+    <message>
+        <source>Disk almost full (%1 MB free). There are no saved WAV files older than one day to delete: free some space on the disk.</source>
+        <translation>Disco quasi pieno (%1 MB liberi). Non ci sono WAV salvati più vecchi di un giorno da togliere: libera un po&apos; di spazio sul disco.</translation>
+    </message>
+    <message>
+        <source>Transmission stopped</source>
+        <translation>Trasmissione fermata</translation>
+    </message>
+    <message>
+        <source>NBMODES did not respond for more than 15 s during the transmission: PTT and audio were released and Enable TX was switched off. Check the radio, then enable TX again by hand.</source>
+        <translation>NBMODES non ha risposto per più di 15 s durante la trasmissione: PTT e audio sono stati tolti e «Abilita TX» è stato spento. Controlla la radio, poi riaccendi la TX a mano.</translation>
+    </message>
     <message>
         <source>Show the Mode and Band rows</source>
         <translation>Mostra le righe Modo e Banda</translation>

@@ -1889,6 +1889,9 @@ private:
   void nbmEnsurePingDisplay ();   // crea il display MS senza aprirlo (voce 67)
   void nbmSyncLowerPanel ();
   void nbmShowError (QString const& title, QString const& text);   // riquadro rosso degli errori
+  // voce 494: la TX e' stata fermata dal cane da guardia a finestra ferma; vero = non trasmettere (Halt gia' fatto)
+  bool nbmGuiWatchTxHeld ();
+  bool m_nbmLowDiskNoted {false};   // voce 494 punto 3: «disco quasi pieno, niente da togliere» gia' detto
   void nbmArrangeMenus ();
   void nbmBuildMainMenu ();     // IC8TEM-Claude (16/12, voce 400): un solo menu ☰ in tutte le viste
   void nbmMenuTree ();          // IC8TEM-Claude (5/12, menu ad albero): menu corti con sottomenu per argomento

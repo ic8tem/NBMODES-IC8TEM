@@ -173,6 +173,113 @@ private Q_SLOTS:
     nbm::guiwatch::setRigStop ({});
     QVERIFY (!nbm::guiwatch::board ().rigStop);
   }
+
+  // IC8TEM-Claude (18/12, voce 494, IC8TEM: «Ferma la TX dopo 15 s»): quando fermare la TX con la finestra ferma
+  void txFermaDopo15s ()
+  {
+    using namespace nbm::guiwatch;
+    QCOMPARE (kTxStopMs, qint64 {15000});
+    QCOMPARE (txStopAfterMs (60000), qint64 {15000});    // di serie: 15 s, l'avviso resta a 60 s
+    QCOMPARE (txStopAfterMs (600000), qint64 {15000});
+    QCOMPARE (txStopAfterMs (10000), qint64 {10000});    // soglia di prova piu' bassa: la TX si ferma prima del messaggio
+    QCOMPARE (txStopAfterMs (0), qint64 {0});            // cane da guardia spento
+    QVERIFY (!shouldStopTx (14999, true, false, 15000));
+    QVERIFY (shouldStopTx (15000, true, false, 15000));
+    QVERIFY (shouldStopTx (40000, true, false, 15000));
+    QVERIFY (!shouldStopTx (40000, false, false, 15000));   // niente PTT ne' Tune chiesti: niente da fermare
+    QVERIFY (!shouldStopTx (40000, true, true, 15000));     // gia' fermata in questo blocco: una volta sola
+    QVERIFY (!shouldStopTx (40000, true, false, 0));        // spento
+    QCOMPARE (txStopOutcome (true, true, true, true), TxStop::Done);
+    QCOMPARE (txStopOutcome (true, true, false, false), TxStop::Done);        // radio senza audio registrato
+    QCOMPARE (txStopOutcome (false, false, true, true), TxStop::Done);        // nessuna radio (VOX): basta l'audio
+    QCOMPARE (txStopOutcome (true, false, true, true), TxStop::Unconfirmed);  // thread della radio fermo
+    QCOMPARE (txStopOutcome (true, true, true, false), TxStop::Unconfirmed);
+    QCOMPARE (txStopOutcome (false, false, false, false), TxStop::Unconfirmed);   // niente da chiamare
+  }
+
+  // il percorso del thread di guardia, simulato: finestra ferma in TX, un passo al secondo, con l'avviso a 60 s
+  void txFermaSimulazione ()
+  {
+    using namespace nbm::guiwatch;
+    auto& b = board ();
+    b.txHeld.store (false);
+    setTxRequested (true);
+    int audioCalls = 0, rigCalls = 0;
+    setAudioStop ([&audioCalls] (std::function<void ()> done) {++audioCalls; done ();});
+    // come Configuration + TransceiverBase::release_ptt: esito vero nel tabellone, poi il segno di fine
+    setRigRelease ([&rigCalls, &b] (std::function<void ()> done) {++rigCalls; b.rigReleaseResult.store (1); done ();});
+    Tracker t;
+    qint64 now = 0;
+    quint64 beat = 0;
+    run (t, now, beat, 5, true, 60000);
+    qint64 stoppedAt = -1;
+    bool hung = false;
+    for (int s = 1; s <= 70; ++s)
+      {
+        now += 1000;
+        auto const v = t.step (now, beat, 60000);
+        if (v != Verdict::Idle && v != Verdict::Suspended
+            && shouldStopTx (t.txStalledMs (now), b.txRequested.load (), b.txHeld.load (), txStopAfterMs (60000)))
+          {
+            b.txHeld.store (true);   // come stopTx in NbmGuiWatch.cpp: prima di tutto il resto
+            b.rigReleaseResult.store (0);
+            std::lock_guard<std::mutex> lock {b.mutex};
+            b.audioStop ([] {});
+            b.rigRelease ([] {});
+            stoppedAt = t.txStalledMs (now);
+          }
+        if (v == Verdict::Hung) {hung = true; QCOMPARE (t.stallMs (), qint64 {60000});}
+      }
+    QCOMPARE (stoppedAt, qint64 {15000});   // a 15 s, una volta sola, anche se la finestra resta ferma 70 s
+    QCOMPARE (audioCalls, 1);
+    QCOMPARE (rigCalls, 1);
+    QCOMPARE (b.rigReleaseResult.load (), 1);
+    QCOMPARE (txStopOutcome (true, b.rigReleaseResult.load () == 1, true, true), TxStop::Done);
+    QVERIFY (hung);                         // l'avviso a 60 s c'e' ancora
+    QVERIFY (txHeld ());
+    // la finestra riparte: vede l'arresto una volta sola (spegne «Abilita TX») e il blocco successivo e' nuovo
+    QCOMPARE (run (t, now, beat, 1, true, 60000), Verdict::Recovered);
+    QVERIFY (takeTxHeld ());
+    QVERIFY (!takeTxHeld ());
+    QVERIFY (!txHeld ());
+    // finestra ferma 20 s senza TX: niente da fermare
+    setTxRequested (false);
+    for (int s = 1; s <= 20; ++s)
+      {
+        now += 1000;
+        auto const v = t.step (now, beat, 60000);
+        QVERIFY (!(v != Verdict::Idle && shouldStopTx (t.stalledMs (now), b.txRequested.load (), b.txHeld.load (), txStopAfterMs (60000))));
+      }
+    QCOMPARE (t.stalledMs (now), qint64 {20000});
+    // ripresa e sospensione: il conto da cui si misura i 15 s riparte da zero
+    run (t, now, beat, 1, true, 60000);
+    QCOMPARE (t.stalledMs (now), qint64 {0});
+    run (t, now, beat, 10, false, 60000);
+    now += 3600 * 1000;
+    QCOMPARE (t.step (now, beat, 60000), Verdict::Suspended);
+    QCOMPARE (t.stalledMs (now), qint64 {0});
+    // revisione avversaria: per la TX la sospensione non azzera (txStalledMs): PC che lavora sul file di paging,
+    // thread di guardia fermo anche lui. 10 s + 1 h senza battiti; al passo dopo la sospensione la TX si ferma
+    QCOMPARE (t.txStalledMs (now), qint64 {10000 + 3600 * 1000});
+    now += 1000;
+    QCOMPARE (t.step (now, beat, 60000), Verdict::Ok);
+    QVERIFY (shouldStopTx (t.txStalledMs (now), true, false, txStopAfterMs (60000)));
+    // sospensione vera del PC: la finestra batte appena il PC si sveglia, niente arresto a vuoto
+    run (t, now, beat, 1, true, 60000);
+    now += 3600 * 1000;
+    QCOMPARE (t.step (now, beat, 60000), Verdict::Suspended);
+    now += 1000;
+    ++beat;
+    t.step (now, beat, 60000);
+    QCOMPARE (t.txStalledMs (now), qint64 {0});
+    QVERIFY (!shouldStopTx (t.txStalledMs (now), true, false, txStopAfterMs (60000)));
+    QCOMPARE (Tracker {}.stalledMs (123456), qint64 {0});   // non armato: mai
+    QCOMPARE (Tracker {}.txStalledMs (123456), qint64 {0});
+    setAudioStop ({});
+    setRigRelease ({});
+    QVERIFY (!b.audioStop && !b.rigRelease);
+    setTxRequested (false);
+  }
 };
 
 QTEST_GUILESS_MAIN (TestNbmGuiWatch)
