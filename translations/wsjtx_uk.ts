@@ -31487,6 +31487,14 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <source>Radio RF power</source>
         <translation>Потужність ВЧ радіостанції</translation>
     </message>
+    <message>
+        <source>Power: set on the radio</source>
+        <translation>Потужність: на трансивері</translation>
+    </message>
+    <message>
+        <source>This radio does not accept the RF power via CAT: set it on the radio. With &quot;Read and display PWR and SWR&quot; ticked in Settings &gt; Radio, NBMODES shows the output power while transmitting, if the radio sends it.</source>
+        <translation>Цей трансивер не приймає ВЧ-потужність через CAT: установіть її на трансивері. Якщо в Налаштування › Трансивер позначено «Зчитувати й показувати потужність і КСХ», NBMODES показує вихідну потужність під час передачі, якщо трансивер її надсилає.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SdrAudioInput</name>

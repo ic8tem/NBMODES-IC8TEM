@@ -31608,6 +31608,14 @@ Crveno ako datum nije ispravan: tada se ništa ne filtrira</translation>
         <source>Radio RF power</source>
         <translation>RF snaga radija</translation>
     </message>
+    <message>
+        <source>Power: set on the radio</source>
+        <translation>Snaga: na radiju</translation>
+    </message>
+    <message>
+        <source>This radio does not accept the RF power via CAT: set it on the radio. With &quot;Read and display PWR and SWR&quot; ticked in Settings &gt; Radio, NBMODES shows the output power while transmitting, if the radio sends it.</source>
+        <translation>Ovaj radio ne prihvaća RF snagu preko CAT-a: namjestite je na radiju. Kad je u Postavke › Radio uključeno „Očitaj i prikaži PWR i SWR“, NBMODES prikazuje izlaznu snagu tijekom predaje, ako je radio šalje.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SdrAudioInput</name>

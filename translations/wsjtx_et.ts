@@ -31616,6 +31616,14 @@ Punane, kui see pole kehtiv kuupäev: siis ei filtreerita midagi</translation>
         <source>Radio RF power</source>
         <translation>Raadio RF-võimsus</translation>
     </message>
+    <message>
+        <source>Power: set on the radio</source>
+        <translation>Võimsus: raadiol</translation>
+    </message>
+    <message>
+        <source>This radio does not accept the RF power via CAT: set it on the radio. With &quot;Read and display PWR and SWR&quot; ticked in Settings &gt; Radio, NBMODES shows the output power while transmitting, if the radio sends it.</source>
+        <translation>See raadio ei võta RF-võimsust CAT kaudu vastu: sea see raadiol. Kui valikus Seaded › Raadio on märgitud „Loe ja näita PWR ja SWR“, näitab NBMODES saatmise ajal väljundvõimsust, kui raadio selle saadab.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SdrAudioInput</name>

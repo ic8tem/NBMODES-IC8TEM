@@ -32751,6 +32751,14 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <source>Radio RF power</source>
         <translation>無線機のRF出力</translation>
     </message>
+    <message>
+        <source>Power: set on the radio</source>
+        <translation>出力：無線機で</translation>
+    </message>
+    <message>
+        <source>This radio does not accept the RF power via CAT: set it on the radio. With &quot;Read and display PWR and SWR&quot; ticked in Settings &gt; Radio, NBMODES shows the output power while transmitting, if the radio sends it.</source>
+        <translation>この無線機は CAT 経由で RF 出力を受け付けません。無線機で設定してください。設定 › 無線機 で「リグのPWRとSWRを表示」にチェックを入れると、無線機が送ってくる場合、NBMODES は送信中に出力を表示します。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SdrAudioInput</name>

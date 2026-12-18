@@ -32335,6 +32335,14 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <source>Radio RF power</source>
         <translation>電台射頻功率</translation>
     </message>
+    <message>
+        <source>Power: set on the radio</source>
+        <translation>功率：在電台上設定</translation>
+    </message>
+    <message>
+        <source>This radio does not accept the RF power via CAT: set it on the radio. With &quot;Read and display PWR and SWR&quot; ticked in Settings &gt; Radio, NBMODES shows the output power while transmitting, if the radio sends it.</source>
+        <translation>此電台不接受透過 CAT 設定射頻功率：請在電台上設定。如果在 設定 › 電台 中勾選了「讀取並顯示功率和駐波比」，且電台會傳送該資料，NBMODES 就會在發射時顯示輸出功率。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SdrAudioInput</name>

@@ -31584,6 +31584,14 @@ Geçerli bir tarih değilse kırmızı gösterilir: bu durumda hiçbir şey filt
         <source>Radio RF power</source>
         <translation>Telsizin RF gücü</translation>
     </message>
+    <message>
+        <source>Power: set on the radio</source>
+        <translation>Güç: telsizden</translation>
+    </message>
+    <message>
+        <source>This radio does not accept the RF power via CAT: set it on the radio. With &quot;Read and display PWR and SWR&quot; ticked in Settings &gt; Radio, NBMODES shows the output power while transmitting, if the radio sends it.</source>
+        <translation>Bu telsiz RF gücünü CAT üzerinden kabul etmiyor: telsizden ayarlayın. Ayarlar › Telsiz içinde “PWR ve SWR&apos;yi oku ve göster” işaretliyse, NBMODES telsiz gönderiyorsa verici çalışırken çıkış gücünü gösterir.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SdrAudioInput</name>
