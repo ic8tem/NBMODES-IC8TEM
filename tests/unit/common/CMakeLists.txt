@@ -1270,7 +1270,7 @@ target_link_libraries (test_nbm_audio_stall Qt5::Test)
 add_test (NAME test_nbm_audio_stall COMMAND test_nbm_audio_stall)
 set_tests_properties (test_nbm_audio_stall PROPERTIES TIMEOUT 30)
 # IC8TEM-Claude (18/12, voce 495): ripresa dopo standby o ibernazione (avviso di Windows, buco del timer, uno solo)
-add_executable (test_nbm_resume test_nbm_resume.cpp)
+add_executable (test_nbm_resume test_nbm_resume.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmPowerEvents.cpp)   # uptimeMs
 target_include_directories (test_nbm_resume PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_resume Qt5::Test)
 add_test (NAME test_nbm_resume COMMAND test_nbm_resume)

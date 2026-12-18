@@ -1151,6 +1151,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
 #endif
         m_activeReceiveAudio = block;
         m_nbmLastRxAudioMs = QDateTime::currentMSecsSinceEpoch ();
+        m_nbmLastRxAudioMono = nbm::power::uptimeMs ();   // voce 495: per il controllo «nessun audio»
         dataSink (frames);
         m_activeReceiveAudio.reset ();
       }

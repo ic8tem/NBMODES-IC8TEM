@@ -49,7 +49,6 @@ QString MainWindow::nbmAudioStalled (qint64 silentMs)
 // qui lo si riapre e basta, come la radio seriale.
 void MainWindow::nbmAnomalySetup ()
 {
-  m_nbmResumeClock.start ();
   QPointer<MainWindow> self {this};
   nbm::power::install ([self] (nbm::power::Event e) {
       if (!self) return;
@@ -57,19 +56,19 @@ void MainWindow::nbmAnomalySetup ()
       // dopo che Windows aveva gia' sospeso il PC, con la radio in TX. Il risveglio invece nel giro normale degli eventi
       if (e == nbm::power::Event::Suspend)
         self->nbmPcSuspending ();
-      else if (self->m_nbmResume.event (self->m_nbmResumeClock.elapsed ()))
+      else if (self->m_nbmResume.event (nbm::power::uptimeMs ()))
         QMetaObject::invokeMethod (self.data (), [self] {if (self) self->nbmPcResumed ("avviso di Windows");},
                                    Qt::QueuedConnection);
     });
   auto * t = new QTimer {this};
   connect (t, &QTimer::timeout, this, [this] {
-#ifdef Q_OS_WIN
-      bool const useWall = false;   // c'e' l'avviso di Windows; l'orologio del PC puo' saltare per la sincronizzazione
-#else
-      bool const useWall = true;    // Linux: l'orologio monotono si ferma durante lo standby
-#endif
-      if (m_nbmResume.tick (m_nbmResumeClock.elapsed (), QDateTime::currentMSecsSinceEpoch (), useWall))
-        nbmPcResumed ("buco nell'orologio di oltre 60 s");
+      // voce 495, generale: decide il tempo dall'avvio del PC (standby compreso); l'ora di Windows, che la voce 476
+      // corregge da sola, finisce solo nel registro
+      if (m_nbmResume.tick (nbm::power::uptimeMs (), QDateTime::currentMSecsSinceEpoch ()))
+        nbmPcResumed ("buco di oltre 60 s nel tempo dall'avvio del PC");
+      else if (qint64 const jump = m_nbmResume.clockJumpMs ())
+        LOG_INFO ("Ora del PC spostata di " << jump / 1000.0 << " s (correzione dell'orologio): non e' uno standby, "
+                  << "radio, audio e TX restano come sono");
     });
   t->start (1000);
   // porte UDP: dopo l'apertura della finestra (il popup non deve stare dietro lo splash). Dopo l'OK delle
@@ -79,7 +78,7 @@ void MainWindow::nbmAnomalySetup ()
 
 void MainWindow::nbmPcSuspending ()
 {
-  qint64 const now = m_nbmResumeClock.elapsed ();
+  qint64 const now = nbm::power::uptimeMs ();
   // lo stesso avviso arriva a ogni finestra di primo livello: uno solo in 10 s
   if (m_nbmSuspendNoticeMs && now - m_nbmSuspendNoticeMs >= 0 && now - m_nbmSuspendNoticeMs < 10000) return;
   m_nbmSuspendNoticeMs = now;
@@ -103,6 +102,7 @@ void MainWindow::nbmPcResumed (char const * how)
   if (txOn) requestTxStop (TxEvidence::TxStopReason::Error);
   // il controllo «nessun audio» conta da adesso: il buco dello standby non e' audio perso
   m_nbmLastRxAudioMs = QDateTime::currentMSecsSinceEpoch ();
+  m_nbmLastRxAudioMono = nbm::power::uptimeMs ();
   QTimer::singleShot (nbm::resume::kReopenDelayMs, this, [this] {nbmReopenAfterResume ();});
 }
 
