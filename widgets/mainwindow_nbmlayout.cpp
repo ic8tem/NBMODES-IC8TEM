@@ -6636,7 +6636,9 @@ void MainWindow::nbmRefreshMockup ()
       && mk.errorBanner->text ().contains (tr ("TCI connection lost")))
     mk.errorBanner->hide ();
 
-  // controllo "nessun audio": in ricezione da piu' di 10 s senza blocchi audio -> riquadro rosso e log
+  // controllo "nessun audio": in ricezione da piu' di 5 s senza blocchi audio -> riquadro rosso e log
+  // IC8TEM-Claude (18/12, voce 495, IC8TEM: «Avviso dopo 5 s e riprova»): prima 10 s; ora 5 s, e la TX si ferma
+  // (nbmAudioStalled). Decisione in nbm::audiostall::decide (test_nbm_audio_stall).
   {
     qint64 const now = QDateTime::currentMSecsSinceEpoch ();
     if (!m_monitoring || m_diskData || m_transmitting) {mk.monitorSince = 0; return;}
@@ -6644,6 +6646,10 @@ void MainWindow::nbmRefreshMockup ()
     // «nessun audio» (l'operatore che ha l'audio non lo vede: senza, la finestra di prova ha 50-130 px in meno)
     if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_GRAB_AUDIO_OK")) {mk.monitorSince = 0; return;}
     if (!mk.monitorSince) mk.monitorSince = now;
+    // voce 495, revisione: dopo lo standby questo giro puo' arrivare prima dell'avviso di risveglio: il buco non e'
+    // audio perso (riquadro «da N s» con N = durata dello standby e scheda riavviata mentre l'USB riparte)
+    if (nbm::audiostall::checkGap (now, m_nbmAudioCheckMs)) mk.monitorSince = now;
+    m_nbmAudioCheckMs = now;
     qint64 const last = qMax (m_nbmLastRxAudioMs, mk.monitorSince);
     auto * sdrIn = qobject_cast<nbm::SdrAudioInput *> (m_soundInput);
     // IC8TEM-Claude (12/12, IC8TEM: «iw2dni è utente sunsdr, ed usa protocollo tci: se attiva la sorgente sdr in ricezione, come fa ad accorgersi che sta realmente ricevendo la seconda fonte?»): la sorgente si
@@ -6657,12 +6663,14 @@ void MainWindow::nbmRefreshMockup ()
     // ascolto SdrAudioInput::start chiuderebbe e riaprirebbe anche l'I/Q del secondo canale a ogni tentativo.
     bool const sdrCfg = sdrIn && m_settings->value ("NBM/Sdr/Enabled", false).toBool ();
     bool const soundcard = !sdrCfg && !m_tci_audio && !m_config.audio_input_device ().isNull ();
-    if (now - last > 10000)
+    auto const stall = nbm::audiostall::decide (now, last, soundcard, mk.noAudioWarned);
+    if (stall.stalled)
       {
-        if (soundcard) m_nbmAudioReconnect.failed (now);
-        if (!mk.noAudioWarned)
+        if (stall.restartSoundcard) m_nbmAudioReconnect.failed (now);
+        if (stall.warnNow)
           {
             mk.noAudioWarned = true;
+            QString const txOff = nbmAudioStalled (now - last);   // voce 495: TX ferma e «Abilita TX» spento
             QString const source = sdr ? tr ("the SDR")
               : m_tci_audio ? tr ("the radio's TCI audio")
               : tr ("sound card «%1»").arg (m_config.audio_input_device ().isNull ()
@@ -6673,6 +6681,7 @@ void MainWindow::nbmRefreshMockup ()
                       << (mk.rxGain ? mk.rxGain->value () : 0) << " dB");
             QString text = tr ("No audio has arrived from %2 for %1 s. Check the input in Settings › Audio and that the radio or the virtual cable is sending audio.").arg ((now - last) / 1000).arg (source);
             if (soundcard) text += QStringLiteral ("\n") + tr ("NBMODES restarts the sound card by itself every 5 s.");
+            if (!txOff.isEmpty ()) text += QStringLiteral ("\n") + txOff;
             nbmShowError (tr ("No receive audio"), text);
           }
       }
