@@ -3162,13 +3162,14 @@ private:
   void on_the_minute ();
   // IC8TEM-Claude (18/12, voce 497): comportamenti anomali, terzo giro (widgets/mainwindow_v497.cpp)
   void nbmV497Minute ();                                           // ogni minuto, da on_the_minute
-  void nbmV497Tip (QString const& text, QWidget * near = nullptr); // avviso leggero: barra e fumetto
+  void nbmV497Tip (QString const& text, QWidget * anchor = nullptr); // avviso leggero: barra e fumetto
   void nbmMemGuardCheck ();                                        // x86 oltre 1,5 GB: «Libera e avvisa»
   nbm::memguard::Guard m_nbmMemGuard;
   bool nbmRigModeFix ();                                           // modo sbagliato: «Rimetto io il modo giusto»
   void nbmRigModeRestoreAfterTx (int tries);                       // modo rimandato a PTT abbassato
+  bool nbmRigBusy () const;                                        // TX in corso, in partenza o in chiusura
   QVector<qint64> m_nbmRigModeAttempts;                            // tentativi (ms), al massimo 2 in 10 minuti
-  void nbmAllTxtMonthly ();                                        // ALL.TXT -> ALL-AAAA-MM.TXT a inizio mese
+  void nbmAllTxtMonthly (QDateTime const& lineUtc);                                        // ALL.TXT -> ALL-AAAA-MM.TXT a inizio mese
   int m_nbmAllTxtMonth {0};                                        // mese (anno*12+mese, UTC) gia' controllato
   qint64 m_nbmAllTxtRetryMs {0};                                   // ultimo tentativo (dopo un rifiuto: 60 s)
   void nbmQsoDuplicateCheck (QString const& call, QString const& band, QString const& mode);   // QSO doppio

@@ -62,36 +62,30 @@ namespace
     return ok && v > 0 ? v : 0;
   }
 
-  // tiene le ultime 'keep' righe di un pannello delle decodifiche (le piu' nuove: in alto con «decodifiche dall'alto»)
-  int trimPanel (DisplayText * panel, int keep, bool newestOnTop)
+  // tiene le ultime 'keep' righe di un pannello delle decodifiche. Revisione: DisplayText aggiunge sempre in fondo
+  // (insertText, QTextCursor::End), anche con «decodifiche dall'alto», che sposta solo la vista: le righe piu' vecchie
+  // sono sempre all'inizio del documento (come in DisplayText::new_period con setMaximumBlockCount)
+  int trimPanel (DisplayText * panel, int keep)
   {
     if (!panel) return 0;
     auto * const doc = panel->document ();
     int const count = doc->blockCount ();
     if (count <= keep) return 0;
     QTextCursor c {doc};
-    if (newestOnTop)
-      {
-        c.setPosition (doc->findBlockByNumber (keep).position ());
-        c.movePosition (QTextCursor::End, QTextCursor::KeepAnchor);
-      }
-    else
-      {
-        c.movePosition (QTextCursor::Start);
-        c.setPosition (doc->findBlockByNumber (count - keep).position (), QTextCursor::KeepAnchor);
-      }
+    c.movePosition (QTextCursor::Start);
+    c.setPosition (doc->findBlockByNumber (count - keep).position (), QTextCursor::KeepAnchor);
     c.removeSelectedText ();
     return count - doc->blockCount ();
   }
 }
 
 // avviso leggero: barra di stato e fumetto accanto a un pulsante visibile (niente finestra da chiudere)
-void MainWindow::nbmV497Tip (QString const& text, QWidget * near)
+void MainWindow::nbmV497Tip (QString const& text, QWidget * anchor)
 {
   showStatusMessage (text);
-  if (!near || !near->isVisible ()) near = ui->autoButton;
-  if (!near || !near->isVisible () || isMinimized ()) return;
-  QToolTip::showText (near->mapToGlobal (QPoint {0, near->height ()}), text, near, {}, 10000);
+  if (!anchor || !anchor->isVisible ()) anchor = ui->autoButton;
+  if (!anchor || !anchor->isVisible () || isMinimized ()) return;
+  QToolTip::showText (anchor->mapToGlobal (QPoint {0, anchor->height ()}), text, anchor, {}, 10000);
 }
 
 // ogni minuto (on_the_minute)
@@ -109,9 +103,8 @@ void MainWindow::nbmMemGuardCheck ()
   if (!nbm::memguard::check (m_nbmMemGuard, qint64 (used), testLimit ? testLimit : nbm::memguard::kLimitMB)) return;
 
   // 1) storico dei pannelli: restano le ultime 200 righe (quelle che l'operatore sta guardando)
-  bool const top = m_config.decodes_from_top ();
-  int const band = trimPanel (ui->decodedTextBrowser, 200, top);
-  int const rx = trimPanel (ui->decodedTextBrowser2, 200, top);
+  int const band = trimPanel (ui->decodedTextBrowser, 200);
+  int const rx = trimPanel (ui->decodedTextBrowser2, 200);
   // 2) cache della fase tardiva: righe gia' viste oltre il minuto e nominativi sentiti oltre 15 minuti (la fase tardiva
   // le ricostruisce da sola; il database dei nominativi resta: ricaricarlo costerebbe di piu')
   qint64 const now = QDateTime::currentMSecsSinceEpoch ();
@@ -142,6 +135,13 @@ void MainWindow::nbmMemGuardCheck ()
                   "cache were cleared. Everything keeps working.").arg (qint64 (used)));
 }
 
+// TX in corso o che sta partendo/finendo: niente cambi di modo (stesso criterio di prepare_radio_mode)
+bool MainWindow::nbmRigBusy () const
+{
+  return m_transmitting || g_iptt == 1 || m_tune || m_jttyTxLifecycle.active ()
+    || RigFrequencyChangePolicy::nominal_qsy_locked (rigFrequencyActivity ());
+}
+
 // IC8TEM-Claude (18/12, voce 497, IC8TEM: «Rimetto io il modo giusto»): chiamata quando il controllo del modo della radio
 // viene ceduto (il CAT legge un modo diverso da quello impostato). true = gestito qui (modo rimandato in ricezione,
 // Abilita TX resta acceso); false = si fa come prima (TX fermata, Abilita TX spento). Decisione in nbm::rigmode::decide
@@ -151,7 +151,9 @@ bool MainWindow::nbmRigModeFix ()
   Situation s;
   s.catControlsMode = m_config.rig_mode_controlled ();
   s.enableTx = m_auto;
-  s.transmitting = m_transmitting || g_iptt == 1 || m_tune || m_jttyTxLifecycle.active ();
+  // revisione: lo stesso criterio di prepare_radio_mode (RigFrequencyChangePolicy::nominal_qsy_locked: anche PTT in
+  // partenza o in chiusura, PTT e Tune letti dalla radio), cosi' un rifiuto di prepare_radio_mode non brucia un tentativo
+  s.transmitting = nbmRigBusy ();
   s.observed = rigMode (m_config.radio_mode_observed ());
   qint64 const now = QDateTime::currentMSecsSinceEpoch ();
   auto const action = decide (s, m_nbmRigModeAttempts, now);
@@ -179,9 +181,12 @@ bool MainWindow::nbmRigModeFix ()
   LOG_WARN ("MODO RADIO: la radio e' in " << name (s.observed).toStdString () << " con Abilita TX acceso: la riporto in "
             << wanted.toStdString () << " via CAT (tentativo " << attempt << " di " << kMaxAttempts
             << "); la TX parte solo a modo confermato");
-  if (!m_config.prepare_radio_mode ())
+  // revisione: prepare_radio_mode puo' dire true lasciando il controllo «ceduto» (radio finta, PTT letto alzato): allora
+  // come prima, TX ferma, invece di restare con Abilita TX acceso e la TX bloccata senza fine
+  if (!m_config.prepare_radio_mode () || m_config.radio_mode_yielded ())
     {
       LOG_WARN ("MODO RADIO: comando del modo non inviato (radio non pronta): TX fermata come prima");
+      QTimer::singleShot (1000, this, [this] {nbmRigModeRestoreAfterTx (0);});
       return false;
     }
   nbmV497Tip (tr ("The radio was in %1: NBMODES put it back in %2.").arg (name (s.observed), wanted));
@@ -192,7 +197,7 @@ bool MainWindow::nbmRigModeFix ()
 void MainWindow::nbmRigModeRestoreAfterTx (int tries)
 {
   if (!m_config.radio_mode_yielded ()) return;   // gia' a posto (l'operatore o la radio)
-  if (m_transmitting || g_iptt == 1 || m_tune || m_jttyTxLifecycle.active ())
+  if (nbmRigBusy ())
     {
       if (tries < 10) QTimer::singleShot (1000, this, [this, tries] {nbmRigModeRestoreAfterTx (tries + 1);});
       else LOG_WARN ("MODO RADIO: PTT ancora alzato dopo 10 s, il modo non si cambia");
@@ -208,12 +213,14 @@ void MainWindow::nbmRigModeRestoreAfterTx (int tries)
 // IC8TEM-Claude (18/12, voce 497, IC8TEM: «Un file al mese»): da write_all, solo con «ALL.TXT unico». Una volta al mese
 // (e alla prima riga dopo l'avvio) si guarda se ALL.TXT e' di un mese passato e lo si rinomina ALL-AAAA-MM.TXT; dopo un
 // rifiuto si riprova al minuto dopo e intanto si continua a scrivere in ALL.TXT
-void MainWindow::nbmAllTxtMonthly ()
+// revisione: decide l'ora della riga (inizio del periodo), non quella del PC: le decodifiche del periodo 23:59:45 scritte
+// dopo la mezzanotte restano nel file del mese vecchio
+void MainWindow::nbmAllTxtMonthly (QDateTime const& lineUtc)
 {
-  auto const now = QDateTime::currentDateTimeUtc ();
+  auto const now = lineUtc.isValid () ? lineUtc.toUTC () : QDateTime::currentDateTimeUtc ();
   int const month = now.date ().year () * 12 + now.date ().month ();
   if (month == m_nbmAllTxtMonth) return;
-  qint64 const ms = now.toMSecsSinceEpoch ();
+  qint64 const ms = QDateTime::currentMSecsSinceEpoch ();
   if (m_nbmAllTxtRetryMs && ms - m_nbmAllTxtRetryMs < 60000) return;
   m_nbmAllTxtRetryMs = ms;
   auto const dir = m_config.writeable_data_dir ();
@@ -245,6 +252,8 @@ void MainWindow::nbmQsoDuplicateCheck (QString const& call, QString const& band,
   int const minutes = int ((age + 30000) / 60000);
   LOG_WARN ("LOG QSO " << call.toStdString () << " doppio: stesso nominativo, banda " << band.toStdString () << " e modo "
             << mode.toStdString () << " gia' nel log da " << age / 1000 << " s; registrato lo stesso");
-  nbmV497Tip (tr ("Duplicate: %1 is already in the log on %2 %3 (%4 min ago). The QSO was logged anyway.")
-                .arg (call, band, mode).arg (minutes), ui->logQSOButton);
+  // revisione: a ciclo d'eventi successivo, dopo la riga «QSO with ... logged» che acceptQSO scrive nella barra
+  auto const text = tr ("Duplicate: %1 is already in the log on %2 %3 (%4 min ago). The QSO was logged anyway.")
+                      .arg (call, band, mode).arg (minutes);
+  QTimer::singleShot (0, this, [this, text] {nbmV497Tip (text, ui->logQSOButton);});
 }

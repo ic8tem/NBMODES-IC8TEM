@@ -19473,7 +19473,7 @@ void MainWindow::write_all(QString txRx, QString message,
     if (ui->actionSplit_ALL_TXT_monthly->isChecked()) file_name=(time.toString("yyyy-MM") + "-" + "ALL.TXT");
     if (mode=="WSPR") file_name="ALL_WSPR.TXT";
     // IC8TEM-Claude (18/12, voce 497, IC8TEM: «Un file al mese»): ALL.TXT unico diviso a inizio mese (UTC)
-    if (file_name == QLatin1String ("ALL.TXT")) nbmAllTxtMonthly ();
+    if (file_name == QLatin1String ("ALL.TXT")) nbmAllTxtMonthly (time);
   } else {
     file_name="all_echo.txt";
     line=message;

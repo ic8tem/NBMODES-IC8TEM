@@ -10,19 +10,29 @@
 //  - due NBMODES con la stessa cartella dei dati: la rinomina si fa sotto un QLockFile (ALL.TXT.lock) e si ricontrolla
 //    la data del file sotto il lucchetto, cosi' il secondo trova gia' l'ALL.TXT nuovo e non lo rinomina;
 //  - un file con lo stesso nome gia' presente non si sovrascrive mai: ALL-AAAA-MM-2.TXT ... -9;
-//  - se Windows rifiuta (ALL.TXT aperto da un altro programma) si scrive ancora in ALL.TXT e si riprova al minuto dopo;
-//  - a cavallo della mezzanotte di fine mese la prima riga del mese nuovo fa la rinomina, prima di aprire il file.
+//  - se Windows rifiuta (ALL.TXT aperto da un altro programma) si scrive ancora in ALL.TXT e si riprova al minuto dopo.
+//    Revisione: intanto la data del file passa al mese nuovo; per non saltare la rinomina si guarda anche la data della
+//    PRIMA riga (aammgg_hhmmss): un file cominciato il mese prima va diviso lo stesso, col nome del mese prima;
+//  - si rinomina con MoveFileW (Windows) o rename (altrove), mai con QFile::rename (e QDir::rename, che in Qt 5 la
+//    chiama): se Windows rifiuta, quella copia tutto il file (centinaia di MB) nel thread della finestra;
+//  - a cavallo della mezzanotte di fine mese decide l'ora della riga (inizio del periodo), non l'ora del PC: le righe
+//    del periodo 23:59:45 restano nel file del mese vecchio, la prima del periodo 00:00:00 fa la rinomina.
 // Chi legge la storia (Storico delle decodifiche, collaudo in aria) usa historyFiles: tutti i file, in ordine di tempo.
 // Funzioni senza finestra, provate da tests/unit/common/test_nbm_alltxt_files.cpp.
 #include <QDate>
 #include <QDateTime>
 #include <QDir>
+#include <QFile>
 #include <QFileInfo>
 #include <QLockFile>
 #include <QRegularExpression>
 #include <QString>
 #include <QStringList>
 #include <algorithm>
+#include <cstdio>
+#if defined (Q_OS_WIN)
+#include <qt_windows.h>   // con NOMINMAX
+#endif
 
 namespace nbm
 {
@@ -42,6 +52,39 @@ namespace nbm
       auto const a = lastWriteUtc.toUTC ().date ();
       auto const b = nowUtc.toUTC ().date ();
       return a.year () * 12 + a.month () < b.year () * 12 + b.month ();
+    }
+
+    inline int monthIndex (QDate const& d) {return d.isValid () ? d.year () * 12 + d.month () - 1 : -1;}
+
+    // data della prima riga di ALL.TXT («aammgg_hhmmss...»); non valida se il file e' vuoto o la riga e' d'altro tipo
+    inline QDate firstLineDate (QByteArray const& head)
+    {
+      if (head.size () < 7 || head[6] != '_') return {};
+      for (int i = 0; i < 6; ++i) if (head[i] < '0' || head[i] > '9') return {};
+      return QDate {2000 + head.mid (0, 2).toInt (), head.mid (2, 2).toInt (), head.mid (4, 2).toInt ()};
+    }
+
+    // il mese da chiudere (vuoto = niente da fare): il mese dell'ultima scrittura se e' passato; oppure, se la data e'
+    // gia' del mese nuovo (rinomina rifiutata e file scritto ancora), il mese prima quando la prima riga e' di allora
+    inline QDate monthToClose (QDateTime const& lastWriteUtc, QDate const& firstLine, QDateTime const& nowUtc)
+    {
+      if (!nowUtc.isValid ()) return {};
+      int const now = monthIndex (nowUtc.toUTC ().date ());
+      if (needsRotation (lastWriteUtc, nowUtc)) return lastWriteUtc.toUTC ().date ();
+      if (monthIndex (firstLine) == now - 1) return firstLine;
+      return {};
+    }
+
+    // rinomina senza copia (mai sovrascrive)
+    inline bool moveNoCopy (QString const& from, QString const& to)
+    {
+#if defined (Q_OS_WIN)
+      return MoveFileW (reinterpret_cast<wchar_t const *> (QDir::toNativeSeparators (from).utf16 ()),
+                        reinterpret_cast<wchar_t const *> (QDir::toNativeSeparators (to).utf16 ())) != 0;
+#else
+      if (QFileInfo::exists (to)) return false;
+      return std::rename (QFile::encodeName (from).constData (), QFile::encodeName (to).constData ()) == 0;
+#endif
     }
 
     // nome libero per il mese del file: ALL-AAAA-MM.TXT, se c'e' gia' ALL-AAAA-MM-2.TXT ... -9; vuoto se tutti presi
@@ -99,8 +142,15 @@ namespace nbm
     {
       Rotation r;
       auto const path = dir.absoluteFilePath (QStringLiteral ("ALL.TXT"));
-      QFileInfo first {path};
-      if (!first.exists () || !needsRotation (first.lastModified ().toUTC (), nowUtc)) return r;
+      auto const toClose = [&path, &nowUtc] {
+        QFileInfo fi {path};
+        if (!fi.exists ()) return QDate {};
+        QFile f {path};
+        QByteArray head;
+        if (f.open (QIODevice::ReadOnly)) head = f.read (16);
+        return monthToClose (fi.lastModified ().toUTC (), firstLineDate (head), nowUtc);
+      };
+      if (!toClose ().isValid ()) return r;
       QLockFile lock {dir.absoluteFilePath (QStringLiteral ("ALL.TXT.lock"))};
       lock.setStaleLockTime (60000);
       if (!lock.tryLock (2000))
@@ -110,19 +160,16 @@ namespace nbm
           return r;
         }
       // sotto il lucchetto si guarda di nuovo: un altro NBMODES puo' averlo appena fatto (e ricominciato ALL.TXT)
-      QFileInfo fi {path};
-      fi.refresh ();
-      if (!fi.exists () || !needsRotation (fi.lastModified ().toUTC (), nowUtc)) return r;
-      auto const target = rotationTarget (dir, fi.lastModified ().toUTC ().date ());
+      auto const month = toClose ();
+      if (!month.isValid ()) return r;
+      auto const target = rotationTarget (dir, month);
       if (target.isEmpty ())
         {
           r.result = Rotation::Result::Failed;
           r.error = QStringLiteral ("nomi ALL-AAAA-MM.TXT tutti presi");
           return r;
         }
-      // QDir::rename e non QFile::rename: quella, se Windows rifiuta, copia tutto il file (centinaia di MB nel thread
-      // della finestra) e poi prova a cancellarlo. Qui solo la rinomina; il nome di arrivo non esiste (non sovrascrive)
-      if (!QDir {dir}.rename (QStringLiteral ("ALL.TXT"), target))
+      if (!moveNoCopy (path, dir.absoluteFilePath (target)))
         {
           r.result = Rotation::Result::Busy;   // di solito aperto da un altro programma: si riprova
           r.error = QStringLiteral ("rinomina rifiutata (file aperto da un altro programma?)");

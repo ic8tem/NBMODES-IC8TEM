@@ -107,6 +107,52 @@ private:
     QCOMPARE (rotate (dir, utc (2026, 12, 1)).result, Rotation::Result::Done);
   }
 
+  // revisione: rinomina rifiutata a mezzanotte (l'altro NBMODES o l'antivirus teneva il file aperto); intanto le righe
+  // del mese nuovo hanno portato la data del file a dicembre. La prima riga e' di novembre: si divide lo stesso
+  Q_SLOT void refusedThenLater ()
+  {
+    QTemporaryDir tmp;
+    QDir const dir {tmp.path ()};
+    write (dir, "ALL.TXT", "261130_235945 riga di novembre\n261201_000015 riga di dicembre\n", utc (2026, 12, 1, 0, 1));
+    auto const r = rotate (dir, utc (2026, 12, 1, 0, 2));
+    QCOMPARE (r.result, Rotation::Result::Done);
+    QCOMPARE (r.target, QStringLiteral ("ALL-2026-11.TXT"));
+  }
+
+  // ALL.TXT aperto da un altro programma (QFile su Windows non concede la cancellazione/rinomina): niente rinomina,
+  // niente copia lasciata in giro, il file resta dov'e'; chiuso, la rinomina riesce
+  Q_SLOT void openElsewhereNoCopy ()
+  {
+    QTemporaryDir tmp;
+    QDir const dir {tmp.path ()};
+    write (dir, "ALL.TXT", "261130_235945 riga\n", utc (2026, 11, 30));
+    {
+      QFile other {dir.absoluteFilePath ("ALL.TXT")};
+      QVERIFY (other.open (QIODevice::ReadOnly));
+      auto const r = rotate (dir, utc (2026, 12, 1));
+#if defined (Q_OS_WIN)
+      QCOMPARE (r.result, Rotation::Result::Busy);
+      QVERIFY (!dir.exists ("ALL-2026-11.TXT"));
+      QVERIFY (dir.exists ("ALL.TXT"));
+#else
+      QCOMPARE (r.result, Rotation::Result::Done);
+#endif
+    }
+    if (dir.exists ("ALL.TXT")) QCOMPARE (rotate (dir, utc (2026, 12, 1)).result, Rotation::Result::Done);
+    QCOMPARE (read (dir, "ALL-2026-11.TXT"), QByteArray {"261130_235945 riga\n"});
+  }
+
+  Q_SLOT void firstLine ()
+  {
+    QCOMPARE (firstLineDate ("261130_235945  14.074 Rx FT8"), (QDate {2026, 11, 30}));
+    QVERIFY (!firstLineDate ("").isValid ());
+    QVERIFY (!firstLineDate ("2026-11-30 riga d'altro tipo").isValid ());
+    // file cominciato due mesi fa ma scritto adesso: non e' il caso della rinomina rifiutata (che dura minuti)
+    QVERIFY (!monthToClose (utc (2026, 12, 10), QDate {2026, 10, 3}, utc (2026, 12, 10, 13)).isValid ());
+    QCOMPARE (monthToClose (utc (2026, 11, 30), QDate {2026, 11, 1}, utc (2026, 12, 1)), (QDate {2026, 11, 30}));
+    QVERIFY (!monthToClose (utc (2026, 12, 1, 0, 1), QDate {2026, 12, 1}, utc (2026, 12, 1, 0, 2)).isValid ());
+  }
+
   Q_SLOT void historyInTimeOrder ()
   {
     QTemporaryDir tmp;
