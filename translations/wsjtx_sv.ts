@@ -20846,6 +20846,18 @@ Tills filen är tillbaka startar inte avkodningen.</translation>
         <source>The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of the old band cleared. Turn them on again on the new band.</source>
         <translation>Radion gick från %1 till %2: sändning, Multi Answer och Hunt stoppade, anropen från det gamla bandet rensade. Slå på dem igen på det nya bandet.</translation>
     </message>
+    <message>
+        <source>Decoder missing: decoding stopped. Click here for what to do</source>
+        <translation>Avkodare saknas: avkodningen är stoppad. Klicka här för att se vad du ska göra</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked, often by the antivirus. Click to see which file and how to restore it.</source>
+        <translation>En avkodarfil saknas eller är blockerad, ofta av antivirusprogrammet. Klicka för att se vilken fil det är och hur du återställer den.</translation>
+    </message>
+    <message>
+        <source>Decoding is stopped until the file is back. The message window explains which file is missing and what to do.</source>
+        <translation>Avkodningen är stoppad tills filen är tillbaka. Meddelandefönstret förklarar vilken fil som saknas och vad du ska göra.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

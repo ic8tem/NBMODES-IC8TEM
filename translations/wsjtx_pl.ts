@@ -21390,6 +21390,18 @@ Dopóki plik nie wróci, dekodowanie się nie uruchomi.</translation>
         <source>The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of the old band cleared. Turn them on again on the new band.</source>
         <translation>Radio przeszło z %1 na %2: nadawanie, Multi Answer i Hunt zatrzymane, wywołania starego pasma usunięte. Włącz je ponownie na nowym paśmie.</translation>
     </message>
+    <message>
+        <source>Decoder missing: decoding stopped. Click here for what to do</source>
+        <translation>Brak dekodera: dekodowanie zatrzymane. Kliknij tutaj, aby zobaczyć, co zrobić</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked, often by the antivirus. Click to see which file and how to restore it.</source>
+        <translation>Brakuje pliku dekodera lub jest zablokowany, często przez antywirus. Kliknij, aby zobaczyć, o który plik chodzi i jak go przywrócić.</translation>
+    </message>
+    <message>
+        <source>Decoding is stopped until the file is back. The message window explains which file is missing and what to do.</source>
+        <translation>Dekodowanie jest zatrzymane, dopóki plik nie wróci. Okno komunikatu wyjaśnia, którego pliku brakuje i co zrobić.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

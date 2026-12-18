@@ -21237,6 +21237,18 @@ Mentre el fitxer no torni, la descodificació no arrenca.</translation>
         <source>The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of the old band cleared. Turn them on again on the new band.</source>
         <translation>La ràdio ha passat de %1 a %2: transmissió, Multi Answer i Hunt aturats, trucades de la banda anterior esborrades. Torna a activar-los a la banda nova.</translation>
     </message>
+    <message>
+        <source>Decoder missing: decoding stopped. Click here for what to do</source>
+        <translation>Falta el descodificador: descodificació aturada. Fes clic aquí per saber què cal fer</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked, often by the antivirus. Click to see which file and how to restore it.</source>
+        <translation>Falta un fitxer del descodificador o està bloquejat, sovint per l&apos;antivirus. Fes clic per veure quin fitxer és i com restaurar-lo.</translation>
+    </message>
+    <message>
+        <source>Decoding is stopped until the file is back. The message window explains which file is missing and what to do.</source>
+        <translation>La descodificació està aturada fins que el fitxer torni. La finestra del missatge explica quin fitxer falta i què cal fer.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
