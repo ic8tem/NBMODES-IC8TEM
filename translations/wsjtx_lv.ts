@@ -20622,6 +20622,30 @@ Divas kopijas vienā portā sajauc savus datus programmā, kas tos saņem. NBMOD
         <source>New port for: %1</source>
         <translation>Jauns ports: %1</translation>
     </message>
+    <message>
+        <source>Decoder restarted</source>
+        <translation>Dekodētājs restartēts</translation>
+    </message>
+    <message>
+        <source>The decoder closed by itself %1 times in the last 10 minutes. NBMODES restarted it each time and decoding goes on.
+
+If it keeps happening, create the support package (Help menu) and send it to IC8TEM together with the WAV files &quot;NBMODES-decoder-...wav&quot; saved in the same folder.</source>
+        <translation>Dekodētājs pēdējo 10 minūšu laikā aizvērās pats %1 reizes. NBMODES to katru reizi restartēja, un dekodēšana turpinās.
+
+Ja tas turpinās, izveidojiet atbalsta pakotni (izvēlne Palīdzība) un nosūtiet to IC8TEM kopā ar tajā pašā mapē saglabātajiem WAV failiem “NBMODES-decoder-...wav”.</translation>
+    </message>
+    <message>
+        <source>Decoder closed by itself: restarted</source>
+        <translation>Dekodētājs aizvērās pats: restartēts</translation>
+    </message>
+    <message>
+        <source>Log file locked: QSO with %1 kept in the reserve file, it goes into the log as soon as the file is free</source>
+        <translation>Žurnāla fails bloķēts: QSO ar %1 paturēts rezerves failā, tas nonāks žurnālā, tiklīdz fails būs brīvs</translation>
+    </message>
+    <message>
+        <source>QSOs from the reserve file added to the log: %1</source>
+        <translation>QSO no rezerves faila pievienoti žurnālam: %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

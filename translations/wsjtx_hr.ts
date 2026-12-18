@@ -20750,6 +20750,30 @@ Dvije kopije na istom portu miješaju svoje podatke u programu koji ih prima. NB
         <source>New port for: %1</source>
         <translation>Novi port za: %1</translation>
     </message>
+    <message>
+        <source>Decoder restarted</source>
+        <translation>Dekoder ponovno pokrenut</translation>
+    </message>
+    <message>
+        <source>The decoder closed by itself %1 times in the last 10 minutes. NBMODES restarted it each time and decoding goes on.
+
+If it keeps happening, create the support package (Help menu) and send it to IC8TEM together with the WAV files &quot;NBMODES-decoder-...wav&quot; saved in the same folder.</source>
+        <translation>Dekoder se sam zatvorio %1 put u posljednjih 10 minuta. NBMODES ga je svaki put ponovno pokrenuo i dekodiranje se nastavlja.
+
+Ako se to nastavi događati, izradite paket za podršku (izbornik Pomoć) i pošaljite ga IC8TEM-u zajedno s WAV datotekama „NBMODES-decoder-...wav” spremljenima u istoj mapi.</translation>
+    </message>
+    <message>
+        <source>Decoder closed by itself: restarted</source>
+        <translation>Dekoder se sam zatvorio: ponovno pokrenut</translation>
+    </message>
+    <message>
+        <source>Log file locked: QSO with %1 kept in the reserve file, it goes into the log as soon as the file is free</source>
+        <translation>Datoteka dnevnika zaključana: QSO s %1 zadržan u pričuvnoj datoteci, ući će u dnevnik čim datoteka bude slobodna</translation>
+    </message>
+    <message>
+        <source>QSOs from the reserve file added to the log: %1</source>
+        <translation>QSO-i iz pričuvne datoteke dodani u dnevnik: %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

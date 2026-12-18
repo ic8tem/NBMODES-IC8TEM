@@ -20943,6 +20943,30 @@ Két példány ugyanazon a porton összekeveri az adatait az őket fogadó progr
         <source>New port for: %1</source>
         <translation>Új port ehhez: %1</translation>
     </message>
+    <message>
+        <source>Decoder restarted</source>
+        <translation>Dekóder újraindítva</translation>
+    </message>
+    <message>
+        <source>The decoder closed by itself %1 times in the last 10 minutes. NBMODES restarted it each time and decoding goes on.
+
+If it keeps happening, create the support package (Help menu) and send it to IC8TEM together with the WAV files &quot;NBMODES-decoder-...wav&quot; saved in the same folder.</source>
+        <translation>A dekóder az elmúlt 10 percben %1 alkalommal magától bezárult. Az NBMODES minden alkalommal újraindította, és a dekódolás folytatódik.
+
+Ha továbbra is előfordul, készítse el a támogatási csomagot (Súgó menü), és küldje el az IC8TEM-nek az ugyanabban a mappában mentett „NBMODES-decoder-...wav” WAV-fájlokkal együtt.</translation>
+    </message>
+    <message>
+        <source>Decoder closed by itself: restarted</source>
+        <translation>A dekóder magától bezárult: újraindítva</translation>
+    </message>
+    <message>
+        <source>Log file locked: QSO with %1 kept in the reserve file, it goes into the log as soon as the file is free</source>
+        <translation>A naplófájl zárolva: a(z) %1 állomással a QSO a tartalékfájlban maradt, a fájl felszabadulása után kerül a naplóba</translation>
+    </message>
+    <message>
+        <source>QSOs from the reserve file added to the log: %1</source>
+        <translation>A tartalékfájlból a naplóhoz adott QSO-k: %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

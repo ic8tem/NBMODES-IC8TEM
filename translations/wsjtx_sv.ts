@@ -20734,6 +20734,30 @@ Två kopior på samma port blandar sina data i programmet som tar emot dem. NBMO
         <source>New port for: %1</source>
         <translation>Ny port för: %1</translation>
     </message>
+    <message>
+        <source>Decoder restarted</source>
+        <translation>Avkodaren omstartad</translation>
+    </message>
+    <message>
+        <source>The decoder closed by itself %1 times in the last 10 minutes. NBMODES restarted it each time and decoding goes on.
+
+If it keeps happening, create the support package (Help menu) and send it to IC8TEM together with the WAV files &quot;NBMODES-decoder-...wav&quot; saved in the same folder.</source>
+        <translation>Avkodaren stängdes av sig själv %1 gånger de senaste 10 minuterna. NBMODES startade om den varje gång och avkodningen fortsätter.
+
+Om det fortsätter, skapa supportpaketet (menyn Hjälp) och skicka det till IC8TEM tillsammans med WAV-filerna ”NBMODES-decoder-...wav” som sparats i samma mapp.</translation>
+    </message>
+    <message>
+        <source>Decoder closed by itself: restarted</source>
+        <translation>Avkodaren stängdes av sig själv: omstartad</translation>
+    </message>
+    <message>
+        <source>Log file locked: QSO with %1 kept in the reserve file, it goes into the log as soon as the file is free</source>
+        <translation>Loggfilen är låst: QSO med %1 sparat i reservfilen, det hamnar i loggen så fort filen är ledig</translation>
+    </message>
+    <message>
+        <source>QSOs from the reserve file added to the log: %1</source>
+        <translation>QSO från reservfilen tillagda i loggen: %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

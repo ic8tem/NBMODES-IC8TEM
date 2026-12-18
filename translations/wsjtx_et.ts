@@ -20748,6 +20748,30 @@ Kaks koopiat samal pordil segavad oma andmed andmeid vastuvõtvas programmis. NB
         <source>New port for: %1</source>
         <translation>Uus port: %1</translation>
     </message>
+    <message>
+        <source>Decoder restarted</source>
+        <translation>Dekooder taaskäivitatud</translation>
+    </message>
+    <message>
+        <source>The decoder closed by itself %1 times in the last 10 minutes. NBMODES restarted it each time and decoding goes on.
+
+If it keeps happening, create the support package (Help menu) and send it to IC8TEM together with the WAV files &quot;NBMODES-decoder-...wav&quot; saved in the same folder.</source>
+        <translation>Dekooder sulgus viimase 10 minuti jooksul %1 korda ise. NBMODES käivitas selle iga kord uuesti ja dekodeerimine jätkub.
+
+Kui see kordub, looge tugipakett (menüü Abi) ja saatke see IC8TEM-ile koos samasse kausta salvestatud WAV-failidega „NBMODES-decoder-...wav“.</translation>
+    </message>
+    <message>
+        <source>Decoder closed by itself: restarted</source>
+        <translation>Dekooder sulgus ise: taaskäivitatud</translation>
+    </message>
+    <message>
+        <source>Log file locked: QSO with %1 kept in the reserve file, it goes into the log as soon as the file is free</source>
+        <translation>Logifail on lukus: QSO jaamaga %1 jäi varufaili, see läheb logisse niipea, kui fail on vaba</translation>
+    </message>
+    <message>
+        <source>QSOs from the reserve file added to the log: %1</source>
+        <translation>Varufailist logisse lisatud QSO-d: %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

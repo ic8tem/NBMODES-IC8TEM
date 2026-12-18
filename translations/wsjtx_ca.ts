@@ -21125,6 +21125,30 @@ Dues còpies al mateix port barregen les seves dades al programa que les rep. NB
         <source>New port for: %1</source>
         <translation>Nou port per a: %1</translation>
     </message>
+    <message>
+        <source>Decoder restarted</source>
+        <translation>Descodificador reiniciat</translation>
+    </message>
+    <message>
+        <source>The decoder closed by itself %1 times in the last 10 minutes. NBMODES restarted it each time and decoding goes on.
+
+If it keeps happening, create the support package (Help menu) and send it to IC8TEM together with the WAV files &quot;NBMODES-decoder-...wav&quot; saved in the same folder.</source>
+        <translation>El descodificador s'ha tancat sol %1 vegades en els últims 10 minuts. NBMODES l'ha reiniciat cada vegada i la descodificació continua.
+
+Si continua passant, crea el paquet de suport (menú Ajuda) i envia'l a IC8TEM juntament amb els fitxers WAV «NBMODES-decoder-...wav» desats a la mateixa carpeta.</translation>
+    </message>
+    <message>
+        <source>Decoder closed by itself: restarted</source>
+        <translation>Descodificador tancat sol: reiniciat</translation>
+    </message>
+    <message>
+        <source>Log file locked: QSO with %1 kept in the reserve file, it goes into the log as soon as the file is free</source>
+        <translation>Fitxer de registre bloquejat: QSO amb %1 guardat al fitxer de reserva, passarà al registre tan bon punt el fitxer sigui lliure</translation>
+    </message>
+    <message>
+        <source>QSOs from the reserve file added to the log: %1</source>
+        <translation>QSO del fitxer de reserva afegits al registre: %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
