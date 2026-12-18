@@ -2722,6 +2722,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
         t->start (500);
       }
     QTimer::singleShot (0, this, &MainWindow::nbmProfSetup);   // IC8TEM-Claude (12/12): sottoprofili per nominativo
+    nbmAnomalySetup ();        // IC8TEM-Claude (18/12, voce 495): standby e risveglio del PC
     nbmBandScheduleSetup ();   // IC8TEM-Claude (4/12, JTDX-2): voci «Bande programmate FT8» (menù FT8/FT4)
     nbmRxHopSetup ();          // IC8TEM-Claude (10/12, voce 202): ascolto a rotazione delle bande, solo RX
     {

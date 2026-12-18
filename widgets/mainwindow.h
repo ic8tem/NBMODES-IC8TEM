@@ -130,6 +130,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "widgets/NbmRxHop.hpp"
 #include "widgets/NbmReconnect.hpp"
 #include "widgets/NbmAudioStall.hpp"   // IC8TEM-Claude (18/12, voce 495): audio fermo
+#include "widgets/NbmResume.hpp"       // IC8TEM-Claude (18/12, voce 495): ripresa dopo standby
 #include "DecodeOperatingContext.hpp"
 #include "DecodeOutputPlan.hpp"
 #include "BestSPController.hpp"
@@ -2514,6 +2515,14 @@ private:
   // spento; restituisce la frase per il riquadro (vuota se la TX era gia' spenta)
   QString nbmAudioStalled (qint64 silentMs);
   qint64 m_nbmAudioCheckMs {0};               // ultimo controllo «nessun audio» (buco dello standby: non conta)
+  // IC8TEM-Claude (18/12, voce 495, IC8TEM: «Spegne Abilita TX e riconnette»): standby o ibernazione del PC
+  void nbmAnomalySetup ();                    // dal costruttore: avvisi di standby e timer del risveglio
+  void nbmPcSuspending ();                    // Windows avvisa che il PC va in standby: TX ferma
+  void nbmPcResumed (char const * how);       // risveglio: «Abilita TX» spento, radio e audio riaperti
+  void nbmReopenAfterResume ();
+  nbm::resume::Detector m_nbmResume;
+  QElapsedTimer m_nbmResumeClock;
+  qint64 m_nbmSuspendNoticeMs {0};            // avviso di standby gia' gestito (arriva a ogni finestra)
   // IC8TEM-Claude (16/12, voce 448, IC8TEM: «ricorda sempre l'ultima qrg usata quando ti chiudi», IU1MJS): senza
   // CAT si riparte dall'ultima QRG usata (widgets/mainwindow_v448.cpp, regola in NbmQrgNoCat.hpp)
   bool m_nbmQrgNoCatStarted {false};          // la radio e' andata online in questa sessione

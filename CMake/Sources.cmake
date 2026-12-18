@@ -320,6 +320,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmFalseDecode.cpp
   widgets/NbmNetLearn.cpp
   widgets/NbmResizeBorder.cpp
+  widgets/NbmPowerEvents.cpp
   widgets/NbmHunt.cpp
   widgets/NbmMultiAnswer.cpp
   widgets/NbmMissedCqWindow.cpp
