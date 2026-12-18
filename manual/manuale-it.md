@@ -100,14 +100,36 @@ Errore comune: accendere tutti i decoder «per decodificare di più». Su un PC 
 
 ## Il manuale dentro il programma
 
-Questo manuale si apre anche dentro NBMODES, senza internet.
+Questo manuale si apre anche dentro NBMODES, senza internet, in una finestra che **non blocca il programma**: puoi
+tenerla aperta accanto alla finestra principale e continuare a usare NBMODES (cambiare banda, guardare le decodifiche…)
+mentre leggi.
 
-1. Scegli **Aiuto › Manuale NBMODES…**.
-2. Si apre la finestra **Manuale NBMODES**. In alto ci sono i pulsanti **Indietro**, **Indice**, la casella **Cerca nel manuale…**, le frecce **▲** e **▼** e il pulsante **Apri il PDF**.
-3. Per cercare una parola premi **Ctrl+F**, scrivi la parola (per esempio «Rientro») e premi Invio; ▼ va alla prossima, ▲ alla precedente. Se la parola non c'è, sotto compare «Non trovato».
-4. I collegamenti dell'indice portano al capitolo; **Indietro** torna dove eri.
-5. **Apri il PDF** apre lo stesso manuale nel tuo lettore PDF, per stamparlo.
-6. **Esc** chiude la finestra.
+1. Scegli **☰ › Aiuto › Manuale NBMODES…**. Le voci di WSJT-X del menu Aiuto restano dove sono.
+2. Si apre la finestra **Manuale NBMODES**, con il cursore già nella riga di ricerca. In alto ci sono: **Indietro**, la
+   riga **Cerca nel manuale (Ctrl+F)…**, le frecce **▲** e **▼** e **Apri il PDF**. Sotto, le pillole dei documenti
+   (**Manuale** e **Wait and Pounce**), l'indice a sinistra e il testo a destra.
+3. **Cercare.** Scrivi una o più parole, in qualsiasi ordine (per esempio «correzione orologio»). Mentre scrivi, sotto la
+   riga si apre l'elenco dei risultati: per ognuno, in grigio dove si trova (documento › capitolo), il titolo della
+   sezione e un pezzo di testo con le parole cercate in grassetto.
+   - **Invio** apre il primo risultato; le **frecce su e giù** scelgono; **Esc** chiude l'elenco (un secondo Esc chiude la
+     finestra). Anche un clic su un risultato lo apre.
+   - Il testo si apre alla sezione giusta e le parole cercate restano **evidenziate in giallo**.
+   - Le maiuscole e gli accenti non contano; «trappola» e «trappole» si trovano a vicenda; basta l'inizio di una parola
+     di almeno 4 lettere. Le sezioni che hanno **tutte** le parole stanno sopra, e contano di più le parole nel titolo.
+   - Sinonimi comuni: «ROS» trova anche «SWR», «cascata» anche «waterfall», «nominativo» anche «callsign», e così via.
+     Chi usa NBMODES in un'altra lingua può cercare anche con le parole inglesi dell'interfaccia.
+   - Se non trovi niente, prova con meno parole o con una parola diversa: la finestra dice «Nessun risultato».
+4. **Voci di menu.** In cima ai risultati compaiono anche le voci di menu che contengono le parole cercate, con il loro
+   percorso (per esempio «☰ › Vista › …»). Il clic **non esegue** la voce: sotto il testo compare «Dove si trova: ☰ › …»,
+   così sai dove andarla a prendere.
+5. **▲ e ▼** cercano le parole scritte nella riga dentro la pagina aperta, una occorrenza alla volta.
+6. I collegamenti dell'indice portano al capitolo; **Indietro** torna dove eri. Un clic sul testo chiude l'elenco dei
+   risultati.
+7. **Apri il PDF** apre lo stesso manuale nel tuo lettore PDF, per stamparlo.
+8. **Esc** chiude l'elenco dei risultati e, se non c'è, la finestra.
+
+La ricerca avviene sul tuo computer, senza rete: l'indice si prepara nel primo istante dopo l'apertura, senza fermare la
+finestra, e se scrivi subito compare «Preparo l'indice di ricerca…» per un attimo.
 
 Il manuale c'è in 21 lingue. Se la tua lingua non ha il manuale, si apre quello inglese.
 
@@ -5005,7 +5027,7 @@ Le scorciatoie fanno risparmiare tempo soprattutto durante un pile-up. L'elenco 
 | Ctrl+O | Apre un file WAV |
 | Ctrl+X / Alt+X | File successivo nella cartella / decodifica i file rimasti |
 
-Nella finestra del manuale (**Aiuto › Manuale NBMODES…**): **Ctrl+F** va alla casella di ricerca, **Esc** chiude.
+Nella finestra del manuale (**Aiuto › Manuale NBMODES…**): **Ctrl+F** va alla riga di ricerca, **Esc** chiude l'elenco dei risultati e poi la finestra.
 
 ## Mouse
 
