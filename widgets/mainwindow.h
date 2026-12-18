@@ -90,6 +90,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "widgets/NbmTxOnDxFreq.hpp"   // IC8TEM-Claude (17/12, voce 482): TX sulla stessa frequenza del DX
 #include "widgets/NbmCatPortWatch.hpp"   // IC8TEM-Claude (18/12, voce 499): porta COM del CAT sparita
 #include "widgets/NbmIniBackup.hpp"   // IC8TEM-Claude (18/12, voce 499): copia dell'ultimo .ini buono
+#include "widgets/NbmPileup.hpp"   // IC8TEM-Claude (18/12, voce 499): misura del pile-up
 #include "OperatingFrequency.hpp"
 #include "OperatingBand.hpp"
 #include "ModeEntry.hpp"
@@ -1606,6 +1607,10 @@ private:
   nbm::inibackup::Watch m_nbmIniWatch;
   void nbmIniBackupSetup ();
   void nbmIniBackupTick ();
+  // IC8TEM-Claude (18/12, voce 499, IC8TEM: «Mostro prima le importanti»): misura del lavoro della finestra nel pile-up
+  nbm::pileup::Meter m_nbmPileup;
+  void nbmPileupPeriodEnd (QString const& mode);
+  void nbmPileupTestSetup ();               // solo --test-mode: NBM_PILEUP_WAV decodificato a ripetizione
   bool nbmOfflineBandBlocksTx ();                 // voce 479: finestra e radio su bande diverse -> niente TX   // voce 479: la banda scelta a radio ferma, appena risponde
   bool m_nbmRecoverDispatch {false};        // dopo un rifiuto: invia la frequenza scelta anche a Monitor spento
   bool m_nbmFailedTxPath {false};           // la frequenza rifiutata era quella di trasmissione (split)

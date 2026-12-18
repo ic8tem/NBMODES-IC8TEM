@@ -280,3 +280,43 @@ void MainWindow::nbmIniBackupTick ()
     }
   lastBad = health;
 }
+
+// IC8TEM-Claude (18/12, voce 499, IC8TEM: «Mostro prima le importanti»): riga «PILE-UP GUI» a fine periodo (passata
+// finale), dai 40 righe in su (o sempre nelle prove). Dice quanto la finestra ha lavorato per le righe del decoder e
+// quanto e' rimasta occupata di fila al massimo (widgets/NbmPileup.hpp)
+void MainWindow::nbmPileupPeriodEnd (QString const& mode)
+{
+  auto const s = m_nbmPileup.periodEnd ();
+  if (s.lines < 40 && !(QStandardPaths::isTestModeEnabled () && s.lines > 0)) return;
+  LOG_INFO ("PILE-UP GUI " << mode.toStdString () << ": " << s.lines << " righe, finestra occupata "
+            << s.totalUs / 1000 << " ms in tutto (" << (s.lines ? s.totalUs / s.lines : 0) << " us per riga, la piu' lenta "
+            << s.maxLineUs / 1000 << " ms); " << s.bursts << " gruppi, il piu' lungo " << s.maxBurstUs / 1000
+            << " ms di fila per " << s.maxBurstLines << " righe");
+}
+
+// solo --test-mode, per la misura: NBM_PILEUP_WAV=<file FT8 da 15 s> decodificato ogni NBM_PILEUP_EVERY s (di serie
+// 25) per NBM_PILEUP_REPEAT volte (di serie 6), come «File > Apri». Mai fuori dalle prove
+void MainWindow::nbmPileupTestSetup ()
+{
+  if (!QStandardPaths::isTestModeEnabled ()) return;
+  QString const wav = qEnvironmentVariable ("NBM_PILEUP_WAV");
+  if (wav.isEmpty () || !QFileInfo::exists (wav)) return;
+  int const every = qBound (10, qEnvironmentVariableIsSet ("NBM_PILEUP_EVERY") ? qEnvironmentVariableIntValue ("NBM_PILEUP_EVERY") : 25, 300);
+  int const repeat = qBound (1, qEnvironmentVariableIsSet ("NBM_PILEUP_REPEAT") ? qEnvironmentVariableIntValue ("NBM_PILEUP_REPEAT") : 6, 100);
+  auto * t = new QTimer {this};
+  auto const left = std::make_shared<int> (repeat);
+  connect (t, &QTimer::timeout, this, [this, t, wav, left] {
+      if (decoderBusy () || !ui->actionOpen->isEnabled () || m_wav_load_coordinator.isLoading ()) return;
+      if (*left <= 0) {t->stop (); LOG_INFO ("PILE-UP prova: finita"); return;}
+      --*left;
+      LOG_INFO ("PILE-UP prova: decodifica di " << wav.toStdString () << " in " << m_mode.toStdString ()
+                << " (ne restano " << *left << ")");
+      monitor (false);
+      m_path = wav;
+      m_diskData = true;
+      on_stopButton_clicked ();
+      read_wav_file (wav);
+    });
+  t->start (every * 1000);
+  LOG_INFO ("PILE-UP prova: " << wav.toStdString () << " ogni " << every << " s, " << repeat << " volte");
+}
