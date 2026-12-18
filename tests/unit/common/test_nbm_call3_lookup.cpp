@@ -14,6 +14,7 @@
 #include "widgets/NbmG7.hpp"
 #include "widgets/NbmLateCallDb.hpp"   // voce 486: regola della fase tardiva di prima (callOfLine)
 #include "widgets/NbmCall3Pending.hpp"  // voce 492: CALL3-in-attesa.txt
+#include "widgets/NbmTestNoNet.hpp"     // voce 492 secondo punto: niente download in prova
 
 #include <QFileInfo>
 #include <QHash>
@@ -364,6 +365,19 @@ private Q_SLOTS:
     QVERIFY2 (text.contains ("YU1ABC,KN04"), text.constData ());   // e il locatore della chiusura c'e'
     QVERIFY (text.contains ("IK0PET,JN61"));
     QVERIFY (!QFile::exists (pending));   // voce 492: scritto, il file a parte non serve piu'
+  }
+
+  // IC8TEM-Claude (18/12, voce 492 secondo punto, IC8TEM: «Sì, niente download in prova»): in --test-mode niente
+  // aggiornamento di CALL3.TXT e niente controllo degli aggiornamenti; resta solo l'elenco finto da file della voce 29
+  void testNoNet ()
+  {
+    using namespace nbm::testnet;
+    QCOMPARE (call3Update (false), Net::Allowed);
+    QCOMPARE (call3Update (true), Net::Blocked);
+    QCOMPARE (programUpdate (false, false), Net::Allowed);
+    QCOMPARE (programUpdate (false, true), Net::Allowed);   // fuori dalle prove la variabile non conta
+    QCOMPARE (programUpdate (true, false), Net::Blocked);
+    QCOMPARE (programUpdate (true, true), Net::FakeList);
   }
 
   // IC8TEM-Claude (18/12, voce 492, IC8TEM: «File a parte»): le regole di CALL3-in-attesa.txt, senza file
