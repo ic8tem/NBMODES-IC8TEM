@@ -20758,6 +20758,94 @@ Om det fortsätter, skapa supportpaketet (menyn Hjälp) och skicka det till IC8T
         <source>QSOs from the reserve file added to the log: %1</source>
         <translation>QSO från reservfilen tillagda i loggen: %1</translation>
     </message>
+    <message>
+        <source>NBMODES was using a lot of memory (%1 MB): older lines of the decode panels and the late decoding cache were cleared. Everything keeps working.</source>
+        <translation>NBMODES använde mycket minne (%1 MB): äldre rader i avkodningspanelerna och cachen för sen avkodning rensades. Allt fortsätter att fungera.</translation>
+    </message>
+    <message>
+        <source>The radio stays in %1 and does not accept %2: transmission stopped. Check the mode on the radio, then press Enable Tx.</source>
+        <translation>Radion blir kvar i %1 och accepterar inte %2: sändningen stoppad. Kontrollera moden på radion och tryck sedan på Aktivera TX.</translation>
+    </message>
+    <message>
+        <source>The radio was in %1: NBMODES put it back in %2.</source>
+        <translation>Radion var i %1: NBMODES ställde tillbaka den i %2.</translation>
+    </message>
+    <message>
+        <source>The radio was in a mode not suited to digital modes: transmission stopped and the radio put back in its digital mode. Press Enable Tx to go on.</source>
+        <translation>Radion var i en mod som inte passar för digitala moder: sändningen stoppad och radion återställd till sin digitala mod. Tryck på Aktivera TX för att fortsätta.</translation>
+    </message>
+    <message>
+        <source>Duplicate: %1 is already in the log on %2 %3 (%4 min ago). The QSO was logged anyway.</source>
+        <translation>Dubblett: %1 finns redan i loggen på %2 %3 (för %4 min sedan). QSO:t loggades ändå.</translation>
+    </message>
+    <message>
+        <source>What's new in NBMODES-IC8TEM %1</source>
+        <translation>Nytt i NBMODES-IC8TEM %1</translation>
+    </message>
+    <message>
+        <source>The 10 news of version %1:</source>
+        <translation>De 10 nyheterna i version %1:</translation>
+    </message>
+    <message>
+        <source>Everything is explained in the manual: ☰ › Help › NBMODES manual.</source>
+        <translation>Allt förklaras i handboken: ☰ › Hjälp › NBMODES-handbok.</translation>
+    </message>
+    <message>
+        <source>Open the manual</source>
+        <translation>Öppna handboken</translation>
+    </message>
+    <message>
+        <source>Decoder file missing</source>
+        <translation>Avkodarfil saknas</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Often the antivirus has moved it to quarantine. Open the antivirus, look in the quarantine (or protection history), restore the file and allow it, for example by adding the NBMODES folder to the exclusions. Otherwise reinstall NBMODES.
+
+Until the file is back, decoding does not start.</source>
+        <translation>NBMODES kan inte starta avkodaren eftersom den här filen saknas eller är blockerad:
+
+%1
+
+Ofta har antivirusprogrammet flyttat den till karantän. Öppna antivirusprogrammet, titta i karantänen (eller skyddshistoriken), återställ filen och tillåt den, till exempel genom att lägga till NBMODES-mappen bland undantagen. Annars installera om NBMODES.
+
+Tills filen är tillbaka startar inte avkodningen.</translation>
+    </message>
+    <message>
+        <source>a DLL needed by %1 (Windows code %2). On Windows 7 the Windows update KB2999226 (Universal C Runtime) may be missing.</source>
+        <translation>en DLL som %1 behöver (Windows-kod %2). På Windows 7 kan Windows-uppdateringen KB2999226 (Universal C Runtime) saknas.</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Försök igen</translation>
+    </message>
+    <message>
+        <source>NBMODES will now close.</source>
+        <translation>NBMODES stängs nu.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared (USB cable unplugged, or radio switched off?). NBMODES checks every 5 s and reconnects by itself as soon as the port is back; transmission stays off until you enable it again.</source>
+        <translation>Radions port %1 har försvunnit (USB-kabeln urkopplad, eller radion avstängd?). NBMODES kontrollerar var 5:e s och ansluter igen av sig själv så snart porten är tillbaka; sändningen förblir avstängd tills du aktiverar den igen.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared.</source>
+        <translation>Radions port %1 har försvunnit.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 is back: reconnecting. Transmission stays off until you enable it again.</source>
+        <translation>Radions port %1 är tillbaka: ansluter igen. Sändningen förblir avstängd tills du aktiverar den igen.</translation>
+    </message>
+    <message>
+        <source>band changed on the radio</source>
+        <translation>band ändrat på radion</translation>
+    </message>
+    <message>
+        <source>The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of the old band cleared. Turn them on again on the new band.</source>
+        <translation>Radion gick från %1 till %2: sändning, Multi Answer och Hunt stoppade, anropen från det gamla bandet rensade. Slå på dem igen på det nya bandet.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -27565,6 +27653,20 @@ To use another radio at the same time, give this instance a name (e.g. IC9700). 
 
 För att använda en annan radio samtidigt, ge den här instansen ett namn (t.ex. IC9700). Den startar med en kopia av dina inställningar, utan radion: välj dess radio i Inställningar › Radio. Nästa gång kan du starta den direkt med  -r &lt;namn&gt;.</translation>
     </message>
+    <message>
+        <source>The settings file was damaged (probably the PC was switched off while it was being saved).</source>
+        <translation>Inställningsfilen var skadad (troligen stängdes datorn av medan den sparades).</translation>
+    </message>
+    <message>
+        <source>NBMODES has put back the last good copy of your settings by itself. Check the radio and audio settings; changes made after that copy may be missing.
+
+The damaged file is kept as:
+%1</source>
+        <translation>NBMODES har själv lagt tillbaka den senaste goda kopian av dina inställningar. Kontrollera radio- och ljudinställningarna; ändringar som gjorts efter den kopian kan saknas.
+
+Den skadade filen har sparats som:
+%1</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>
@@ -29935,6 +30037,57 @@ Visas i rött när det inte är ett giltigt datum: då filtreras ingenting</tran
         <location filename="../widgets/NbmManualWindow.cpp" line="136"/>
         <source>The PDF manual could not be opened: %1</source>
         <translation>PDF-handboken kunde inte öppnas: %1</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>Handbok</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce</source>
+        <translation>Wait and Pounce</translation>
+    </message>
+    <message>
+        <source>Search the manual (Ctrl+F)…</source>
+        <translation>Sök i handboken (Ctrl+F)…</translation>
+    </message>
+    <message>
+        <source>Type one or more words, in any order. The results open under this line: Enter opens the first, the arrow keys choose, Esc closes. It also finds the menu entries (☰ › …).</source>
+        <translation>Skriv ett eller flera ord, i valfri ordning. Resultaten öppnas under den här raden: Enter öppnar det första, piltangenterna väljer, Esc stänger. Den hittar också menyvalen (☰ › …).</translation>
+    </message>
+    <message>
+        <source>Previous place in this page where the words you searched appear</source>
+        <translation>Föregående ställe på sidan där de sökta orden förekommer</translation>
+    </message>
+    <message>
+        <source>Next place in this page where the words you searched appear</source>
+        <translation>Nästa ställe på sidan där de sökta orden förekommer</translation>
+    </message>
+    <message>
+        <source>Menu</source>
+        <translation>Meny</translation>
+    </message>
+    <message>
+        <source>Nothing found for “%1”. Try fewer or different words.</source>
+        <translation>Inget hittades för ”%1”. Prova med färre eller andra ord.</translation>
+    </message>
+    <message>
+        <source>No results · %1 ms</source>
+        <translation>Inga resultat · %1 ms</translation>
+    </message>
+    <message>
+        <source>Preparing the search index…</source>
+        <translation>Förbereder sökindexet…</translation>
+    </message>
+    <message>
+        <source>Where it is: ☰ › %1</source>
+        <translation>Var den finns: ☰ › %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n result(s) for “%1” · Enter opens, arrows choose, Esc closes · %2 ms</source>
+        <translation>
+            <numerusform>%n resultat för ”%1” · Enter öppnar, piltangenter väljer, Esc stänger · %2 ms</numerusform>
+            <numerusform>%n resultat för ”%1” · Enter öppnar, piltangenter väljer, Esc stänger · %2 ms</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -35679,8 +35832,8 @@ Mitt suffix = %O   Hans suffix = %H   Skiljesiffra + mitt suffix = %SO   Skiljes
         <translation>Hur ALL.TXT, filen med alla avkodningar, sparas: en fil, en per år eller en per månad.</translation>
     </message>
     <message>
-        <source>A single ALL.TXT for everything: easy to search, but it keeps growing.</source>
-        <translation>En enda ALL.TXT för allt: lätt att söka i, men den växer hela tiden.</translation>
+        <source>A single ALL.TXT: at the start of every month (UTC) the old one becomes ALL-yyyy-mm.TXT and a new one starts. Nothing is deleted.</source>
+        <translation>En enda ALL.TXT: i början av varje månad (UTC) blir den gamla ALL-åååå-mm.TXT och en ny börjar. Inget raderas.</translation>
     </message>
     <message>
         <source>A new file starts every year.</source>
@@ -37185,6 +37338,49 @@ Mitt suffix = %O   Hans suffix = %H   Skiljesiffra + mitt suffix = %SO   Skiljes
     <message>
         <source>The start screen, switched off with &quot;Do not show this again&quot;, appears again at the next start.</source>
         <translation>Startskärmen, avstängd med ”Visa inte detta igen”, visas igen vid nästa start.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmNews</name>
+    <message>
+        <source>Simpler window: a single ☰ menu, profile and Mode/Band drop-downs in the blue bar, JTDX view in columns.</source>
+        <translation>Enklare fönster: en enda ☰-meny, profil och Mod/Band-rullgardiner i den blå raden, JTDX-vy i kolumner.</translation>
+    </message>
+    <message>
+        <source>0-3000 Hz spectrum by default on new installations, but decoding always reaches at least 4000 Hz, also with the MSHV decoders.</source>
+        <translation>Spektrum 0-3000 Hz som standard vid nya installationer, men avkodningen når alltid minst 4000 Hz, även med MSHV-avkodarna.</translation>
+    </message>
+    <message>
+        <source>TX on the same frequency as the DX: now allowed (box on for everybody, can be turned off in Settings). With W&amp;P+ Hunt and Multi Answer the stop stays.</source>
+        <translation>TX på samma frekvens som DX:en: nu tillåtet (rutan på för alla, kan stängas av i Inställningar). Med W&amp;P+ Hunt och Multi Answer finns stoppet kvar.</translation>
+    </message>
+    <message>
+        <source>No more freezes with the radio: stuck CAT detected with a warning after 45 s, TCI (ExpertSDR, SunSDR) reconnecting by itself, program closing without waits.</source>
+        <translation>Inga fler hängningar med radion: hängande CAT upptäcks med en varning efter 45 s, TCI (ExpertSDR, SunSDR) återansluter av sig själv, programmet stängs utan väntan.</translation>
+    </message>
+    <message>
+        <source>If NBMODES does not respond for 60 s a warning appears with the support zip ready. The program never closes by itself.</source>
+        <translation>Om NBMODES inte svarar på 60 s visas en varning med supportzippen färdig. Programmet stängs aldrig av sig själv.</translation>
+    </message>
+    <message>
+        <source>A second NBMODES on the same radio starts in listen-only mode: no conflicts and no transmission.</source>
+        <translation>En andra NBMODES på samma radio startar i lyssningsläge: inga konflikter och ingen sändning.</translation>
+    </message>
+    <message>
+        <source>Less RAM: about 80 MB less, panel history at 2000 lines on 4 GB PCs and in the 32-bit version, GPU waterfall moved to the CPU if the driver leaks memory.</source>
+        <translation>Mindre RAM: ungefär 80 MB mindre, panelhistorik på 2000 rader på datorer med 4 GB och i 32-bitarsversionen, GPU-vattenfallet flyttas till CPU:n om drivrutinen läcker minne.</translation>
+    </message>
+    <message>
+        <source>Fast CALL3: the callsign list loads in under half a second instead of 7 and is saved every hour. Late &quot;(L)&quot; decodes from two open NBMODES no longer mix.</source>
+        <translation>Snabb CALL3: anropslistan läses in på under en halv sekund i stället för 7 och sparas varje timme. Sena ”(L)”-avkodningar från två öppna NBMODES blandas inte längre.</translation>
+    </message>
+    <message>
+        <source>Better JTDX import: light and dark colours, Wanted lists, sound alerts and filters.</source>
+        <translation>Bättre JTDX-import: ljusa och mörka färger, Wanted-listor, ljudlarm och filter.</translation>
+    </message>
+    <message>
+        <source>Updated manual in Italian, English and 19 more languages.</source>
+        <translation>Uppdaterad handbok på italienska, engelska och 19 andra språk.</translation>
     </message>
 </context>
 </TS>

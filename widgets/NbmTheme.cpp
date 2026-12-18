@@ -115,6 +115,9 @@ QMenuBar::item:selected { background: @barbtn@; }
 QLabel[nbmSectionHead="true"] { background-color: @head@; color: @fore2@; font-weight: 600; padding: 6px 12px; }
 QFrame#nbmCard { background-color: @card@; border: 1px solid @border@; border-radius: 8px; }
 QFrame#nbmCard QLabel { background: transparent; }
+/* IC8TEM-Claude (18/12, voce 498): tendina dei risultati della ricerca nel manuale (NbmManualWindow.cpp) */
+QFrame#nbmManualResults { background-color: @panel@; border: 1px solid @border@; }
+QFrame#nbmManualResults QLabel { background: transparent; color: @muted@; }
 QLabel#nbmCardTitle { font-weight: 600; color: @fore@; }
 /* IC8TEM-Claude (6/12): Display meteor scatter, finestra QWidget a se' con il fondo e i controlli del tema */
 QWidget#nbmPingDisplay { background-color: @back@; color: @fore@; }

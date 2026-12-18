@@ -20767,6 +20767,94 @@ Bu tekrar ederse destek paketini oluşturun (Yardım menüsü) ve aynı klasörd
         <source>QSOs from the reserve file added to the log: %1</source>
         <translation>Yedek dosyadaki QSO'lar loga eklendi: %1</translation>
     </message>
+    <message>
+        <source>NBMODES was using a lot of memory (%1 MB): older lines of the decode panels and the late decoding cache were cleared. Everything keeps working.</source>
+        <translation>NBMODES çok fazla bellek kullanıyordu (%1 MB): çözme panellerinin eski satırları ve geç çözme önbelleği temizlendi. Her şey çalışmaya devam ediyor.</translation>
+    </message>
+    <message>
+        <source>The radio stays in %1 and does not accept %2: transmission stopped. Check the mode on the radio, then press Enable Tx.</source>
+        <translation>Telsiz %1 modunda kalıyor ve %2 modunu kabul etmiyor: yayın durduruldu. Telsizdeki modu kontrol edin, ardından TX Etkinleştir'e basın.</translation>
+    </message>
+    <message>
+        <source>The radio was in %1: NBMODES put it back in %2.</source>
+        <translation>Telsiz %1 modundaydı: NBMODES onu tekrar %2 moduna aldı.</translation>
+    </message>
+    <message>
+        <source>The radio was in a mode not suited to digital modes: transmission stopped and the radio put back in its digital mode. Press Enable Tx to go on.</source>
+        <translation>Telsiz dijital modlara uygun olmayan bir moddaydı: yayın durduruldu ve telsiz dijital moduna geri alındı. Devam etmek için TX Etkinleştir'e basın.</translation>
+    </message>
+    <message>
+        <source>Duplicate: %1 is already in the log on %2 %3 (%4 min ago). The QSO was logged anyway.</source>
+        <translation>Yinelenen: %1 günlükte zaten var, %2 %3 (%4 dk önce). QSO yine de kaydedildi.</translation>
+    </message>
+    <message>
+        <source>What's new in NBMODES-IC8TEM %1</source>
+        <translation>NBMODES-IC8TEM %1 sürümündeki yenilikler</translation>
+    </message>
+    <message>
+        <source>The 10 news of version %1:</source>
+        <translation>%1 sürümünün 10 yeniliği:</translation>
+    </message>
+    <message>
+        <source>Everything is explained in the manual: ☰ › Help › NBMODES manual.</source>
+        <translation>Her şey kılavuzda açıklanmıştır: ☰ › Yardım › NBMODES kılavuzu.</translation>
+    </message>
+    <message>
+        <source>Open the manual</source>
+        <translation>Kılavuzu aç</translation>
+    </message>
+    <message>
+        <source>Decoder file missing</source>
+        <translation>Çözücü dosyası eksik</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Often the antivirus has moved it to quarantine. Open the antivirus, look in the quarantine (or protection history), restore the file and allow it, for example by adding the NBMODES folder to the exclusions. Otherwise reinstall NBMODES.
+
+Until the file is back, decoding does not start.</source>
+        <translation>NBMODES çözücüyü başlatamıyor çünkü bu dosya eksik veya engellenmiş:
+
+%1
+
+Çoğu zaman virüsten koruma programı onu karantinaya almıştır. Virüsten koruma programını açın, karantinaya (veya koruma geçmişine) bakın, dosyayı geri yükleyin ve izin verin; örneğin NBMODES klasörünü istisnalara ekleyin. Aksi halde NBMODES'u yeniden yükleyin.
+
+Dosya geri gelene kadar çözme başlamaz.</translation>
+    </message>
+    <message>
+        <source>a DLL needed by %1 (Windows code %2). On Windows 7 the Windows update KB2999226 (Universal C Runtime) may be missing.</source>
+        <translation>%1 için gereken bir DLL (Windows kodu %2). Windows 7'de KB2999226 Windows güncellemesi (Universal C Runtime) eksik olabilir.</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Yeniden dene</translation>
+    </message>
+    <message>
+        <source>NBMODES will now close.</source>
+        <translation>NBMODES şimdi kapanacak.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared (USB cable unplugged, or radio switched off?). NBMODES checks every 5 s and reconnects by itself as soon as the port is back; transmission stays off until you enable it again.</source>
+        <translation>Telsizin %1 bağlantı noktası kayboldu (USB kablosu çıkarıldı mı, yoksa telsiz kapatıldı mı?). NBMODES her 5 s&apos;de bir kontrol eder ve bağlantı noktası geri gelir gelmez kendiliğinden yeniden bağlanır; yayın siz yeniden etkinleştirene kadar kapalı kalır.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared.</source>
+        <translation>Telsizin %1 bağlantı noktası kayboldu.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 is back: reconnecting. Transmission stays off until you enable it again.</source>
+        <translation>Telsizin %1 bağlantı noktası geri geldi: yeniden bağlanılıyor. Yayın siz yeniden etkinleştirene kadar kapalı kalır.</translation>
+    </message>
+    <message>
+        <source>band changed on the radio</source>
+        <translation>telsizde bant değişti</translation>
+    </message>
+    <message>
+        <source>The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of the old band cleared. Turn them on again on the new band.</source>
+        <translation>Telsiz %1 bandından %2 bandına geçti: yayın, Multi Answer ve Hunt durduruldu, eski bandın çağrıları temizlendi. Bunları yeni bantta yeniden açın.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -27585,6 +27673,20 @@ To use another radio at the same time, give this instance a name (e.g. IC9700). 
 
 Aynı anda başka bir telsiz kullanmak için bu örneğe bir ad verin (ör. IC9700). Ayarlarınızın bir kopyasıyla, telsiz olmadan başlar: telsizini Ayarlar › Telsiz içinde seçin. Bir dahaki sefere onu doğrudan  -r &lt;name&gt; ile başlatabilirsiniz.</translation>
     </message>
+    <message>
+        <source>The settings file was damaged (probably the PC was switched off while it was being saved).</source>
+        <translation>Ayar dosyası bozulmuştu (muhtemelen kaydedilirken bilgisayar kapatıldı).</translation>
+    </message>
+    <message>
+        <source>NBMODES has put back the last good copy of your settings by itself. Check the radio and audio settings; changes made after that copy may be missing.
+
+The damaged file is kept as:
+%1</source>
+        <translation>NBMODES ayarlarınızın son sağlam kopyasını kendiliğinden geri koydu. Telsiz ve ses ayarlarını kontrol edin; o kopyadan sonra yapılan değişiklikler eksik olabilir.
+
+Bozuk dosya şu adla saklandı:
+%1</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>
@@ -29955,6 +30057,56 @@ Geçerli bir tarih değilse kırmızı gösterilir: bu durumda hiçbir şey filt
         <location filename="../widgets/NbmManualWindow.cpp" line="136"/>
         <source>The PDF manual could not be opened: %1</source>
         <translation>PDF kılavuzu açılamadı: %1</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>Kılavuz</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce</source>
+        <translation>Wait and Pounce</translation>
+    </message>
+    <message>
+        <source>Search the manual (Ctrl+F)…</source>
+        <translation>Kılavuzda ara (Ctrl+F)…</translation>
+    </message>
+    <message>
+        <source>Type one or more words, in any order. The results open under this line: Enter opens the first, the arrow keys choose, Esc closes. It also finds the menu entries (☰ › …).</source>
+        <translation>Bir veya daha fazla sözcük yazın, sırası önemli değil. Sonuçlar bu satırın altında açılır: Enter ilkini açar, ok tuşları seçer, Esc kapatır. Menü girişlerini de (☰ › …) bulur.</translation>
+    </message>
+    <message>
+        <source>Previous place in this page where the words you searched appear</source>
+        <translation>Aranan sözcüklerin bu sayfada göründüğü önceki yer</translation>
+    </message>
+    <message>
+        <source>Next place in this page where the words you searched appear</source>
+        <translation>Aranan sözcüklerin bu sayfada göründüğü sonraki yer</translation>
+    </message>
+    <message>
+        <source>Menu</source>
+        <translation>Menü</translation>
+    </message>
+    <message>
+        <source>Nothing found for “%1”. Try fewer or different words.</source>
+        <translation>“%1” için hiçbir şey bulunamadı. Daha az veya farklı sözcüklerle deneyin.</translation>
+    </message>
+    <message>
+        <source>No results · %1 ms</source>
+        <translation>Sonuç yok · %1 ms</translation>
+    </message>
+    <message>
+        <source>Preparing the search index…</source>
+        <translation>Arama dizini hazırlanıyor…</translation>
+    </message>
+    <message>
+        <source>Where it is: ☰ › %1</source>
+        <translation>Nerede: ☰ › %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n result(s) for “%1” · Enter opens, arrows choose, Esc closes · %2 ms</source>
+        <translation>
+            <numerusform>“%1” için %n sonuç · Enter açar, ok tuşları seçer, Esc kapatır · %2 ms</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -35696,8 +35848,8 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
         <translation>Tüm çözümlerin bulunduğu ALL.TXT dosyasının nasıl tutulacağı: tek dosya, yılda bir veya ayda bir.</translation>
     </message>
     <message>
-        <source>A single ALL.TXT for everything: easy to search, but it keeps growing.</source>
-        <translation>Her şey için tek ALL.TXT: araması kolay, ama sürekli büyür.</translation>
+        <source>A single ALL.TXT: at the start of every month (UTC) the old one becomes ALL-yyyy-mm.TXT and a new one starts. Nothing is deleted.</source>
+        <translation>Tek bir ALL.TXT: her ayın başında (UTC) eski dosya ALL-yyyy-aa.TXT olur ve yenisi başlar. Hiçbir şey silinmez.</translation>
     </message>
     <message>
         <source>A new file starts every year.</source>
@@ -37202,6 +37354,49 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
     <message>
         <source>The start screen, switched off with &quot;Do not show this again&quot;, appears again at the next start.</source>
         <translation>“Bunu bir daha gösterme” ile kapatılan açılış ekranı bir sonraki başlatmada yeniden görünür.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmNews</name>
+    <message>
+        <source>Simpler window: a single ☰ menu, profile and Mode/Band drop-downs in the blue bar, JTDX view in columns.</source>
+        <translation>Daha basit pencere: tek bir ☰ menüsü, mavi çubukta profil ve Mod/Bant açılır listeleri, sütunlu JTDX görünümü.</translation>
+    </message>
+    <message>
+        <source>0-3000 Hz spectrum by default on new installations, but decoding always reaches at least 4000 Hz, also with the MSHV decoders.</source>
+        <translation>Yeni kurulumlarda varsayılan olarak 0-3000 Hz spektrum, ancak çözme MSHV çözücüleriyle de her zaman en az 4000 Hz'e ulaşır.</translation>
+    </message>
+    <message>
+        <source>TX on the same frequency as the DX: now allowed (box on for everybody, can be turned off in Settings). With W&amp;P+ Hunt and Multi Answer the stop stays.</source>
+        <translation>DX ile aynı frekansta TX: artık izinli (kutu herkes için açık, Ayarlar'dan kapatılabilir). W&amp;P+ Hunt ve Multi Answer ile durdurma sürer.</translation>
+    </message>
+    <message>
+        <source>No more freezes with the radio: stuck CAT detected with a warning after 45 s, TCI (ExpertSDR, SunSDR) reconnecting by itself, program closing without waits.</source>
+        <translation>Telsizle artık donma yok: takılan CAT 45 s sonra uyarıyla algılanır, TCI (ExpertSDR, SunSDR) kendiliğinden yeniden bağlanır, program beklemeden kapanır.</translation>
+    </message>
+    <message>
+        <source>If NBMODES does not respond for 60 s a warning appears with the support zip ready. The program never closes by itself.</source>
+        <translation>NBMODES 60 s yanıt vermezse hazır destek zip'iyle birlikte bir uyarı çıkar. Program kendiliğinden asla kapanmaz.</translation>
+    </message>
+    <message>
+        <source>A second NBMODES on the same radio starts in listen-only mode: no conflicts and no transmission.</source>
+        <translation>Aynı telsizdeki ikinci bir NBMODES yalnızca dinleme modunda başlar: çakışma yok, yayın yok.</translation>
+    </message>
+    <message>
+        <source>Less RAM: about 80 MB less, panel history at 2000 lines on 4 GB PCs and in the 32-bit version, GPU waterfall moved to the CPU if the driver leaks memory.</source>
+        <translation>Daha az RAM: yaklaşık 80 MB daha az, 4 GB'lık bilgisayarlarda ve 32 bit sürümde panel geçmişi 2000 satır, sürücü bellek sızdırırsa GPU şelalesi CPU'ya alınır.</translation>
+    </message>
+    <message>
+        <source>Fast CALL3: the callsign list loads in under half a second instead of 7 and is saved every hour. Late &quot;(L)&quot; decodes from two open NBMODES no longer mix.</source>
+        <translation>Hızlı CALL3: çağrı işareti listesi 7 yerine yarım saniyeden kısa sürede yüklenir ve her saat kaydedilir. Açık iki NBMODES'un geç “(L)” çözmeleri artık karışmaz.</translation>
+    </message>
+    <message>
+        <source>Better JTDX import: light and dark colours, Wanted lists, sound alerts and filters.</source>
+        <translation>Daha iyi JTDX içe aktarma: açık ve koyu renkler, Wanted listeleri, sesli uyarılar ve filtreler.</translation>
+    </message>
+    <message>
+        <source>Updated manual in Italian, English and 19 more languages.</source>
+        <translation>İtalyanca, İngilizce ve 19 dilde daha güncellenmiş kılavuz.</translation>
     </message>
 </context>
 </TS>

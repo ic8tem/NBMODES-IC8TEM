@@ -20772,6 +20772,94 @@ Kui see kordub, looge tugipakett (menüü Abi) ja saatke see IC8TEM-ile koos sam
         <source>QSOs from the reserve file added to the log: %1</source>
         <translation>Varufailist logisse lisatud QSO-d: %1</translation>
     </message>
+    <message>
+        <source>NBMODES was using a lot of memory (%1 MB): older lines of the decode panels and the late decoding cache were cleared. Everything keeps working.</source>
+        <translation>NBMODES kasutas palju mälu (%1 MB): dekodeerimispaneelide vanemad read ja hilise dekodeerimise vahemälu tühjendati. Kõik töötab edasi.</translation>
+    </message>
+    <message>
+        <source>The radio stays in %1 and does not accept %2: transmission stopped. Check the mode on the radio, then press Enable Tx.</source>
+        <translation>Raadio jääb tööliiki %1 ega aktsepteeri tööliiki %2: saade peatatud. Kontrollige raadio tööliiki ja vajutage siis Luba TX.</translation>
+    </message>
+    <message>
+        <source>The radio was in %1: NBMODES put it back in %2.</source>
+        <translation>Raadio oli tööliigis %1: NBMODES seadis selle tagasi tööliiki %2.</translation>
+    </message>
+    <message>
+        <source>The radio was in a mode not suited to digital modes: transmission stopped and the radio put back in its digital mode. Press Enable Tx to go on.</source>
+        <translation>Raadio oli digitaalsetele tööliikidele sobimatus tööliigis: saade peatatud ja raadio seati tagasi oma digitaalsesse tööliiki. Jätkamiseks vajutage Luba TX.</translation>
+    </message>
+    <message>
+        <source>Duplicate: %1 is already in the log on %2 %3 (%4 min ago). The QSO was logged anyway.</source>
+        <translation>Duplikaat: %1 on juba logis (%2 %3, %4 min tagasi). QSO logiti sellest hoolimata.</translation>
+    </message>
+    <message>
+        <source>What's new in NBMODES-IC8TEM %1</source>
+        <translation>NBMODES-IC8TEM %1 uuendused</translation>
+    </message>
+    <message>
+        <source>The 10 news of version %1:</source>
+        <translation>Versiooni %1 10 uuendust:</translation>
+    </message>
+    <message>
+        <source>Everything is explained in the manual: ☰ › Help › NBMODES manual.</source>
+        <translation>Kõik on käsiraamatus selgitatud: ☰ › Abi › NBMODES-i juhend.</translation>
+    </message>
+    <message>
+        <source>Open the manual</source>
+        <translation>Ava käsiraamat</translation>
+    </message>
+    <message>
+        <source>Decoder file missing</source>
+        <translation>Dekoodri fail puudub</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Often the antivirus has moved it to quarantine. Open the antivirus, look in the quarantine (or protection history), restore the file and allow it, for example by adding the NBMODES folder to the exclusions. Otherwise reinstall NBMODES.
+
+Until the file is back, decoding does not start.</source>
+        <translation>NBMODES ei saa dekooderit käivitada, sest see fail puudub või on blokeeritud:
+
+%1
+
+Sageli on viirusetõrje selle karantiini viinud. Avage viirusetõrje, vaadake karantiini (või kaitseajalugu), taastage fail ja lubage see, näiteks lisades NBMODES-i kausta erandite hulka. Muidu paigaldage NBMODES uuesti.
+
+Kuni fail pole tagasi, dekodeerimine ei käivitu.</translation>
+    </message>
+    <message>
+        <source>a DLL needed by %1 (Windows code %2). On Windows 7 the Windows update KB2999226 (Universal C Runtime) may be missing.</source>
+        <translation>DLL, mida %1 vajab (Windowsi kood %2). Windows 7-s võib puududa Windowsi uuendus KB2999226 (Universal C Runtime).</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Proovi uuesti</translation>
+    </message>
+    <message>
+        <source>NBMODES will now close.</source>
+        <translation>NBMODES sulgub nüüd.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared (USB cable unplugged, or radio switched off?). NBMODES checks every 5 s and reconnects by itself as soon as the port is back; transmission stays off until you enable it again.</source>
+        <translation>Raadio port %1 on kadunud (USB-kaabel lahti ühendatud või raadio välja lülitatud?). NBMODES kontrollib iga 5 s järel ja ühendub ise uuesti, niipea kui port on tagasi; saade jääb välja lülitatuks, kuni te selle uuesti sisse lülitate.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared.</source>
+        <translation>Raadio port %1 on kadunud.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 is back: reconnecting. Transmission stays off until you enable it again.</source>
+        <translation>Raadio port %1 on tagasi: ühendun uuesti. Saade jääb välja lülitatuks, kuni te selle uuesti sisse lülitate.</translation>
+    </message>
+    <message>
+        <source>band changed on the radio</source>
+        <translation>sagedusala muudeti raadios</translation>
+    </message>
+    <message>
+        <source>The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of the old band cleared. Turn them on again on the new band.</source>
+        <translation>Raadio läks sagedusalalt %1 alale %2: saade, Multi Answer ja Hunt peatati, vana ala kutsed kustutati. Lülitage need uuel alal uuesti sisse.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -27615,6 +27703,20 @@ To use another radio at the same time, give this instance a name (e.g. IC9700). 
 
 Teise raadio samaaegseks kasutamiseks anna sellele eksemplarile nimi (nt IC9700). See käivitub sinu seadete koopiaga, ilma raadiota: vali selle raadio menüüs Seaded › Raadio. Järgmisel korral saad selle otse käivitada käsuga  -r &lt;nimi&gt;.</translation>
     </message>
+    <message>
+        <source>The settings file was damaged (probably the PC was switched off while it was being saved).</source>
+        <translation>Seadete fail oli kahjustatud (tõenäoliselt lülitati arvuti salvestamise ajal välja).</translation>
+    </message>
+    <message>
+        <source>NBMODES has put back the last good copy of your settings by itself. Check the radio and audio settings; changes made after that copy may be missing.
+
+The damaged file is kept as:
+%1</source>
+        <translation>NBMODES taastas ise teie seadete viimase hea koopia. Kontrollige raadio ja heli seadeid; pärast seda koopiat tehtud muudatused võivad puududa.
+
+Kahjustatud fail on säilitatud nimega:
+%1</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>
@@ -29985,6 +30087,57 @@ Punane, kui see pole kehtiv kuupäev: siis ei filtreerita midagi</translation>
         <location filename="../widgets/NbmManualWindow.cpp" line="136"/>
         <source>The PDF manual could not be opened: %1</source>
         <translation>PDF-juhendit ei õnnestunud avada: %1</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>Juhend</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce</source>
+        <translation>Wait and Pounce</translation>
+    </message>
+    <message>
+        <source>Search the manual (Ctrl+F)…</source>
+        <translation>Otsi juhendist (Ctrl+F)…</translation>
+    </message>
+    <message>
+        <source>Type one or more words, in any order. The results open under this line: Enter opens the first, the arrow keys choose, Esc closes. It also finds the menu entries (☰ › …).</source>
+        <translation>Sisesta üks või mitu sõna, suvalises järjekorras. Tulemused avanevad selle rea all: Enter avab esimese, nooleklahvid valivad, Esc sulgeb. Leiab ka menüükirjed (☰ › …).</translation>
+    </message>
+    <message>
+        <source>Previous place in this page where the words you searched appear</source>
+        <translation>Eelmine koht sellel lehel, kus otsitud sõnad esinevad</translation>
+    </message>
+    <message>
+        <source>Next place in this page where the words you searched appear</source>
+        <translation>Järgmine koht sellel lehel, kus otsitud sõnad esinevad</translation>
+    </message>
+    <message>
+        <source>Menu</source>
+        <translation>Menüü</translation>
+    </message>
+    <message>
+        <source>Nothing found for “%1”. Try fewer or different words.</source>
+        <translation>„%1“ kohta ei leitud midagi. Proovi vähemate või teiste sõnadega.</translation>
+    </message>
+    <message>
+        <source>No results · %1 ms</source>
+        <translation>Tulemusi pole · %1 ms</translation>
+    </message>
+    <message>
+        <source>Preparing the search index…</source>
+        <translation>Otsinguindeksi ettevalmistamine…</translation>
+    </message>
+    <message>
+        <source>Where it is: ☰ › %1</source>
+        <translation>Kus see asub: ☰ › %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n result(s) for “%1” · Enter opens, arrows choose, Esc closes · %2 ms</source>
+        <translation>
+            <numerusform>%n tulemus: „%1“ · Enter avab, nooleklahvid valivad, Esc sulgeb · %2 ms</numerusform>
+            <numerusform>%n tulemust: „%1“ · Enter avab, nooleklahvid valivad, Esc sulgeb · %2 ms</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -35729,8 +35882,8 @@ Minu sufiks = %O   Tema sufiks = %H   Eraldav number + minu sufiks = %SO   Erald
         <translation>Kuidas hoida faili ALL.TXT, kõigi dekodeeringutega faili: üks fail, üks aastas või üks kuus.</translation>
     </message>
     <message>
-        <source>A single ALL.TXT for everything: easy to search, but it keeps growing.</source>
-        <translation>Üks ALL.TXT kõige jaoks: lihtne otsida, kuid kasvab pidevalt.</translation>
+        <source>A single ALL.TXT: at the start of every month (UTC) the old one becomes ALL-yyyy-mm.TXT and a new one starts. Nothing is deleted.</source>
+        <translation>Üks ALL.TXT: iga kuu alguses (UTC) muutub vana failiks ALL-aaaa-kk.TXT ja algab uus. Midagi ei kustutata.</translation>
     </message>
     <message>
         <source>A new file starts every year.</source>
@@ -37235,6 +37388,49 @@ Minu sufiks = %O   Tema sufiks = %H   Eraldav number + minu sufiks = %SO   Erald
     <message>
         <source>The start screen, switched off with &quot;Do not show this again&quot;, appears again at the next start.</source>
         <translation>Valikuga „Ära näita seda enam” välja lülitatud avakuva ilmub järgmisel käivitamisel uuesti.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmNews</name>
+    <message>
+        <source>Simpler window: a single ☰ menu, profile and Mode/Band drop-downs in the blue bar, JTDX view in columns.</source>
+        <translation>Lihtsam aken: üks ☰ menüü, profiil ning Tööliik/Sagedusala rippmenüüd sinises ribas, JTDX vaade veergudes.</translation>
+    </message>
+    <message>
+        <source>0-3000 Hz spectrum by default on new installations, but decoding always reaches at least 4000 Hz, also with the MSHV decoders.</source>
+        <translation>Spekter 0-3000 Hz uutes paigaldustes vaikimisi, kuid dekodeerimine ulatub alati vähemalt 4000 Hz-ni, ka MSHV dekoodritega.</translation>
+    </message>
+    <message>
+        <source>TX on the same frequency as the DX: now allowed (box on for everybody, can be turned off in Settings). With W&amp;P+ Hunt and Multi Answer the stop stays.</source>
+        <translation>TX samal sagedusel DX-iga: nüüd lubatud (ruut kõigile sisse lülitatud, Seadetes välja lülitatav). W&amp;P+ Hunt ja Multi Answer korral peatamine jääb.</translation>
+    </message>
+    <message>
+        <source>No more freezes with the radio: stuck CAT detected with a warning after 45 s, TCI (ExpertSDR, SunSDR) reconnecting by itself, program closing without waits.</source>
+        <translation>Enam pole raadioga külmumisi: kinni jäänud CAT tuvastatakse hoiatusega 45 s pärast, TCI (ExpertSDR, SunSDR) ühendub ise uuesti, programm sulgub ootamata.</translation>
+    </message>
+    <message>
+        <source>If NBMODES does not respond for 60 s a warning appears with the support zip ready. The program never closes by itself.</source>
+        <translation>Kui NBMODES ei vasta 60 s, ilmub hoiatus valmis tugi-ZIP-iga. Programm ei sulgu kunagi ise.</translation>
+    </message>
+    <message>
+        <source>A second NBMODES on the same radio starts in listen-only mode: no conflicts and no transmission.</source>
+        <translation>Teine NBMODES samal raadiol käivitub ainult kuulamisrežiimis: ei mingeid konflikte ega saadet.</translation>
+    </message>
+    <message>
+        <source>Less RAM: about 80 MB less, panel history at 2000 lines on 4 GB PCs and in the 32-bit version, GPU waterfall moved to the CPU if the driver leaks memory.</source>
+        <translation>Vähem RAM-i: umbes 80 MB vähem, paneelide ajalugu 2000 rida 4 GB arvutites ja 32-bitises versioonis, GPU koskjas viiakse CPU-le, kui draiver lekitab mälu.</translation>
+    </message>
+    <message>
+        <source>Fast CALL3: the callsign list loads in under half a second instead of 7 and is saved every hour. Late &quot;(L)&quot; decodes from two open NBMODES no longer mix.</source>
+        <translation>Kiire CALL3: kutsungite loend laaditakse alla poole sekundiga 7 asemel ja salvestatakse iga tunni järel. Kahe avatud NBMODES-i hilised „(L)“ dekodeeringud enam ei segune.</translation>
+    </message>
+    <message>
+        <source>Better JTDX import: light and dark colours, Wanted lists, sound alerts and filters.</source>
+        <translation>Parem JTDX-i import: heledad ja tumedad värvid, Wanted-loendid, helihoiatused ja filtrid.</translation>
+    </message>
+    <message>
+        <source>Updated manual in Italian, English and 19 more languages.</source>
+        <translation>Uuendatud käsiraamat itaalia, inglise ja veel 19 keeles.</translation>
     </message>
 </context>
 </TS>

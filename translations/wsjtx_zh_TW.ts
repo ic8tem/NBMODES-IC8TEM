@@ -21405,6 +21405,94 @@ If it keeps happening, create the support package (Help menu) and send it to IC8
         <source>QSOs from the reserve file added to the log: %1</source>
         <translation>備用檔案中的 QSO 已加入記錄：%1</translation>
     </message>
+    <message>
+        <source>NBMODES was using a lot of memory (%1 MB): older lines of the decode panels and the late decoding cache were cleared. Everything keeps working.</source>
+        <translation>NBMODES 佔用了大量記憶體（%1 MB）：已清除解碼面板中較早的行和延遲解碼快取。一切繼續正常運作。</translation>
+    </message>
+    <message>
+        <source>The radio stays in %1 and does not accept %2: transmission stopped. Check the mode on the radio, then press Enable Tx.</source>
+        <translation>電台仍停在 %1，不接受 %2：發送已停止。請檢查電台上的模式，然後按「啟用發送」。</translation>
+    </message>
+    <message>
+        <source>The radio was in %1: NBMODES put it back in %2.</source>
+        <translation>電台原本處於 %1：NBMODES 已將其切回 %2。</translation>
+    </message>
+    <message>
+        <source>The radio was in a mode not suited to digital modes: transmission stopped and the radio put back in its digital mode. Press Enable Tx to go on.</source>
+        <translation>電台處於不適合數位模式的模式：發送已停止，並已將電台切回其數位模式。按「啟用發送」繼續。</translation>
+    </message>
+    <message>
+        <source>Duplicate: %1 is already in the log on %2 %3 (%4 min ago). The QSO was logged anyway.</source>
+        <translation>重複：%1 已在記錄中，%2 %3（%4 分鐘前）。該 QSO 仍已記錄。</translation>
+    </message>
+    <message>
+        <source>What's new in NBMODES-IC8TEM %1</source>
+        <translation>NBMODES-IC8TEM %1 新功能</translation>
+    </message>
+    <message>
+        <source>The 10 news of version %1:</source>
+        <translation>版本 %1 的 10 項新功能：</translation>
+    </message>
+    <message>
+        <source>Everything is explained in the manual: ☰ › Help › NBMODES manual.</source>
+        <translation>一切都在手冊中說明：☰ › 說明 › NBMODES 手冊。</translation>
+    </message>
+    <message>
+        <source>Open the manual</source>
+        <translation>開啟手冊</translation>
+    </message>
+    <message>
+        <source>Decoder file missing</source>
+        <translation>缺少解碼器檔案</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Often the antivirus has moved it to quarantine. Open the antivirus, look in the quarantine (or protection history), restore the file and allow it, for example by adding the NBMODES folder to the exclusions. Otherwise reinstall NBMODES.
+
+Until the file is back, decoding does not start.</source>
+        <translation>NBMODES 無法啟動解碼器，因為此檔案遺失或被封鎖：
+
+%1
+
+通常是防毒軟體把它移到了隔離區。請開啟防毒軟體，查看隔離區（或防護記錄），還原該檔案並允許它，例如把 NBMODES 資料夾加入排除項目。否則請重新安裝 NBMODES。
+
+在檔案恢復之前，解碼不會開始。</translation>
+    </message>
+    <message>
+        <source>a DLL needed by %1 (Windows code %2). On Windows 7 the Windows update KB2999226 (Universal C Runtime) may be missing.</source>
+        <translation>%1 所需的 DLL（Windows 代碼 %2）。在 Windows 7 上可能缺少 Windows 更新 KB2999226（Universal C Runtime）。</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>重試</translation>
+    </message>
+    <message>
+        <source>NBMODES will now close.</source>
+        <translation>NBMODES 現在將關閉。</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared (USB cable unplugged, or radio switched off?). NBMODES checks every 5 s and reconnects by itself as soon as the port is back; transmission stays off until you enable it again.</source>
+        <translation>電台的連接埠 %1 消失了（USB 線被拔出，或電台已關閉？）。NBMODES 每 5 s 檢查一次，連接埠一恢復就會自動重新連線；在您重新啟用之前，發送保持關閉。</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared.</source>
+        <translation>電台的連接埠 %1 消失了。</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 is back: reconnecting. Transmission stays off until you enable it again.</source>
+        <translation>電台的連接埠 %1 恢復了：正在重新連線。在您重新啟用之前，發送保持關閉。</translation>
+    </message>
+    <message>
+        <source>band changed on the radio</source>
+        <translation>電台上的波段已變更</translation>
+    </message>
+    <message>
+        <source>The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of the old band cleared. Turn them on again on the new band.</source>
+        <translation>電台已從 %1 切換到 %2：發送、Multi Answer 和 Hunt 已停止，舊波段的呼叫已清除。請在新波段上重新開啟。</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -28336,6 +28424,20 @@ To use another radio at the same time, give this instance a name (e.g. IC9700). 
 
 若要同時使用另一台電台,請為此執行個體命名(例如 IC9700)。它會以您設定的副本啟動,但不含電台:請在設定 › 電台中選擇它的電台。下次可直接用  -r &lt;name&gt; 啟動。</translation>
     </message>
+    <message>
+        <source>The settings file was damaged (probably the PC was switched off while it was being saved).</source>
+        <translation>設定檔已損壞（可能是儲存時電腦被關閉）。</translation>
+    </message>
+    <message>
+        <source>NBMODES has put back the last good copy of your settings by itself. Check the radio and audio settings; changes made after that copy may be missing.
+
+The damaged file is kept as:
+%1</source>
+        <translation>NBMODES 已自動還原您設定的最後一個完好副本。請檢查電台和音訊設定；該副本之後所做的變更可能遺失。
+
+損壞的檔案保存為：
+%1</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>
@@ -30706,6 +30808,56 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmManualWindow.cpp" line="136"/>
         <source>The PDF manual could not be opened: %1</source>
         <translation>無法開啟 PDF 手冊:%1</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>手冊</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce</source>
+        <translation>Wait and Pounce</translation>
+    </message>
+    <message>
+        <source>Search the manual (Ctrl+F)…</source>
+        <translation>在手冊中尋找 (Ctrl+F)…</translation>
+    </message>
+    <message>
+        <source>Type one or more words, in any order. The results open under this line: Enter opens the first, the arrow keys choose, Esc closes. It also finds the menu entries (☰ › …).</source>
+        <translation>輸入一個或多個詞，順序不限。結果會在此行下方展開：Enter 開啟第一項，方向鍵選擇，Esc 關閉。也能搜尋選單項目 (☰ › …)。</translation>
+    </message>
+    <message>
+        <source>Previous place in this page where the words you searched appear</source>
+        <translation>本頁中出現所搜尋詞語的上一個位置</translation>
+    </message>
+    <message>
+        <source>Next place in this page where the words you searched appear</source>
+        <translation>本頁中出現所搜尋詞語的下一個位置</translation>
+    </message>
+    <message>
+        <source>Menu</source>
+        <translation>選單</translation>
+    </message>
+    <message>
+        <source>Nothing found for “%1”. Try fewer or different words.</source>
+        <translation>找不到「%1」。請嘗試減少詞語或改用其他詞語。</translation>
+    </message>
+    <message>
+        <source>No results · %1 ms</source>
+        <translation>沒有結果 · %1 ms</translation>
+    </message>
+    <message>
+        <source>Preparing the search index…</source>
+        <translation>正在準備搜尋索引…</translation>
+    </message>
+    <message>
+        <source>Where it is: ☰ › %1</source>
+        <translation>位置：☰ › %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n result(s) for “%1” · Enter opens, arrows choose, Esc closes · %2 ms</source>
+        <translation>
+            <numerusform>「%1」共 %n 個結果 · Enter 開啟，方向鍵選擇，Esc 關閉 · %2 ms</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -36446,8 +36598,8 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>如何保存記錄所有解碼的 ALL.TXT:一個檔案、每年一個或每月一個。</translation>
     </message>
     <message>
-        <source>A single ALL.TXT for everything: easy to search, but it keeps growing.</source>
-        <translation>所有內容一個 ALL.TXT:容易搜尋,但會一直變大。</translation>
+        <source>A single ALL.TXT: at the start of every month (UTC) the old one becomes ALL-yyyy-mm.TXT and a new one starts. Nothing is deleted.</source>
+        <translation>只使用一個 ALL.TXT：每月初（UTC）舊檔案會變成 ALL-yyyy-mm.TXT，並開始一個新檔案。不會刪除任何內容。</translation>
     </message>
     <message>
         <source>A new file starts every year.</source>
@@ -37952,6 +38104,49 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>The start screen, switched off with &quot;Do not show this again&quot;, appears again at the next start.</source>
         <translation>以「不再顯示」關閉的啟動畫面將在下次啟動時重新出現。</translation>
+    </message>
+</context>
+<context>
+    <name>NbmNews</name>
+    <message>
+        <source>Simpler window: a single ☰ menu, profile and Mode/Band drop-downs in the blue bar, JTDX view in columns.</source>
+        <translation>更簡潔的視窗：只有一個 ☰ 選單，藍色列中有設定檔和模式/波段下拉清單，JTDX 檢視為分欄。</translation>
+    </message>
+    <message>
+        <source>0-3000 Hz spectrum by default on new installations, but decoding always reaches at least 4000 Hz, also with the MSHV decoders.</source>
+        <translation>新安裝預設頻譜為 0-3000 Hz，但解碼始終至少達到 4000 Hz，使用 MSHV 解碼器時也是如此。</translation>
+    </message>
+    <message>
+        <source>TX on the same frequency as the DX: now allowed (box on for everybody, can be turned off in Settings). With W&amp;P+ Hunt and Multi Answer the stop stays.</source>
+        <translation>與 DX 同頻發送：現已允許（核取方塊對所有人預設開啟，可在設定中關閉）。使用 W&amp;P+ Hunt 和 Multi Answer 時仍會停止。</translation>
+    </message>
+    <message>
+        <source>No more freezes with the radio: stuck CAT detected with a warning after 45 s, TCI (ExpertSDR, SunSDR) reconnecting by itself, program closing without waits.</source>
+        <translation>電台不再當機：CAT 卡住時 45 s 後會發出警告，TCI（ExpertSDR、SunSDR）會自動重新連線，程式關閉時無需等待。</translation>
+    </message>
+    <message>
+        <source>If NBMODES does not respond for 60 s a warning appears with the support zip ready. The program never closes by itself.</source>
+        <translation>如果 NBMODES 60 s 沒有回應，會出現警告，並備好支援用 ZIP。程式絕不會自行關閉。</translation>
+    </message>
+    <message>
+        <source>A second NBMODES on the same radio starts in listen-only mode: no conflicts and no transmission.</source>
+        <translation>同一電台上的第二個 NBMODES 以僅監聽模式啟動：沒有衝突，也不會發送。</translation>
+    </message>
+    <message>
+        <source>Less RAM: about 80 MB less, panel history at 2000 lines on 4 GB PCs and in the 32-bit version, GPU waterfall moved to the CPU if the driver leaks memory.</source>
+        <translation>更少記憶體：約減少 80 MB，4 GB 電腦和 32 位元版本中面板歷史為 2000 行，驅動程式洩漏記憶體時 GPU 瀑布圖切換到 CPU。</translation>
+    </message>
+    <message>
+        <source>Fast CALL3: the callsign list loads in under half a second instead of 7 and is saved every hour. Late &quot;(L)&quot; decodes from two open NBMODES no longer mix.</source>
+        <translation>快速 CALL3：呼號清單載入時間不到半秒，而不是 7 秒，並且每小時儲存一次。兩個已開啟的 NBMODES 的延遲「(L)」解碼不再混在一起。</translation>
+    </message>
+    <message>
+        <source>Better JTDX import: light and dark colours, Wanted lists, sound alerts and filters.</source>
+        <translation>更好的 JTDX 匯入：淺色和深色、Wanted 清單、聲音警報和過濾器。</translation>
+    </message>
+    <message>
+        <source>Updated manual in Italian, English and 19 more languages.</source>
+        <translation>手冊已更新，提供義大利語、英語和另外 19 種語言。</translation>
     </message>
 </context>
 </TS>

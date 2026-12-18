@@ -59,6 +59,8 @@
 #include "NbmHunt.hpp"
 #include "NbmUpdater.hpp"
 #include "MultiSettings.hpp"   // IC8TEM-Claude (6/12): m_multi_settings per la lingua del manuale
+#include "NbmSplashRule.hpp"   // IC8TEM-Claude (18/12, voce 491): Aiuto › rivedere la schermata d'avvio
+#include "NbmNewsRule.hpp"     // IC8TEM-Claude (18/12, voce 491 punto 6): novità della versione, una volta sola
 #include "NbmInstance.hpp"
 #include "NbmMskDecoders.hpp"   // IC8TEM-Claude (6/12, voce 9c)   // IC8TEM-Claude (6/12, vista compatta): nome e colore dell'istanza
 #include "NbmLiveTropo.hpp"
@@ -4702,6 +4704,24 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         nbm::support::showAndCreate (this, in, qEnvironmentVariable ("NBM_SUPPORT_BUNDLE_DIR"));
       });
     ui->menuHelp->addAction (bundle);
+    // IC8TEM-Claude (18/12, voce 491, IC8TEM: i pezzi «per dopo la 1.11.0» si fanno ora; nota della voce 489): dopo
+    // «Non mostrare più» la schermata d'avvio tornava solo con la versione nuova successiva. Questa voce toglie
+    // NbmSplashOffForVersion (e la vecchia Splash_v1.7) dal gruppo comune: la schermata ricompare al prossimo avvio
+    // (regole in NbmSplashRule.hpp, prova test_nbm_splash_checkbox)
+    auto * splashAgain = new QAction {tr ("Show the start screen again"), this};
+    splashAgain->setObjectName (QStringLiteral ("nbmActSplashAgain"));
+    connect (splashAgain, &QAction::triggered, this, [this] {
+        auto const legacy = m_multi_settings->common_value (nbm::splash::legacyKey (), QVariant {});
+        bool const wasOff = nbm::splash::isOffNow (
+            m_multi_settings->common_value (nbm::splash::offForVersionKey ()).toString (),
+            legacy.isValid (), legacy.toBool (), QCoreApplication::applicationVersion ());
+        for (auto const& key : nbm::splash::keysToShowAgain ()) m_multi_settings->remove_common_value (key);
+        LOG_INFO ("Schermata d'avvio: riaccesa dal menu Aiuto (era " << (wasOff ? "spenta" : "gia' accesa") << ")");
+        MessageBox::information_message (this, wasOff
+                                         ? tr ("The start screen will appear again at the next start of the program.")
+                                         : tr ("The start screen is already on: it appears at every start of the program."));
+      });
+    ui->menuHelp->addAction (splashAgain);
     // prova a vista (solo NBM_TEST_GUI): NBM_SUPPORT_GRAB=<png> fotografa la finestra e crea lo zip in NBM_SUPPORT_BUNDLE_DIR
     if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_SUPPORT_GRAB"))
       QTimer::singleShot (6000, bundle, &QAction::trigger);
@@ -5618,9 +5638,49 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         qunsetenv ("NBM_FORCE_SETUP");
         LOG_INFO ("--force-setup: finestra del primo avvio riaperta");
       }
-    if (nbmForceSetup || (!m_settings->value ("NBM/FirstRunDone", false).toBool ()
-        && !(QStandardPaths::isTestModeEnabled () && !qEnvironmentVariableIsSet ("NBM_TEST_GUI"))))
+    bool const testModeWithoutGui = QStandardPaths::isTestModeEnabled () && !qEnvironmentVariableIsSet ("NBM_TEST_GUI");
+    bool const firstRunNow = nbmForceSetup || (!m_settings->value ("NBM/FirstRunDone", false).toBool ()
+                                               && !testModeWithoutGui);
+    if (firstRunNow)
       QTimer::singleShot (2500, this, &MainWindow::nbmFirstRun);
+    // IC8TEM-Claude (18/12, voce 491 punto 6, IC8TEM: «Sì, una volta»): al primo avvio di una versione nuova le novità
+    // e il pulsante del manuale, una volta sola (NbmNewsSeenForVersion in [MultiSettings]). Leggera: una QMessageBox
+    // non modale, testo semplice. Mai con --force-setup, in --test-mode senza NBM_TEST_GUI e nello stesso avvio
+    // della finestra del primo avvio (resta per l'avvio dopo). Regole e testi in NbmNewsRule.hpp
+    auto const newsVersion = QCoreApplication::applicationVersion ();
+    if (nbm::news::shouldShow (m_multi_settings->common_value (nbm::news::seenForVersionKey ()).toString (), newsVersion,
+                               {testModeWithoutGui, nbmForceSetup, firstRunNow}))
+      QTimer::singleShot (4000, this, [this, newsVersion] {
+          if (m_closing) return;
+          m_multi_settings->set_common_value (nbm::news::seenForVersionKey (), newsVersion);
+          LOG_INFO ("Novità della versione " << newsVersion.toStdString () << ": finestrella mostrata (una volta sola)");
+          // revisione avversaria: tutto nel testo principale, in testo semplice (l'informativeText resta AutoText e
+          // una traduzione con «<» lo farebbe leggere come HTML, senza a capo)
+          auto * box = new QMessageBox {QMessageBox::Information, tr ("What's new in NBMODES-IC8TEM %1").arg (nbm::news::newsVersion ()),
+                                        tr ("The 10 news of version %1:").arg (nbm::news::newsVersion ()) + QStringLiteral ("\n\n")
+                                        + nbm::news::text () + QStringLiteral ("\n\n")
+                                        + tr ("Everything is explained in the manual: ☰ › Help › NBMODES manual."),
+                                        QMessageBox::Close, this};
+          box->setAttribute (Qt::WA_DeleteOnClose);
+          box->setWindowModality (Qt::NonModal);
+          box->setTextFormat (Qt::PlainText);
+          auto * manual = box->addButton (tr ("Open the manual"), QMessageBox::ActionRole);
+          connect (manual, &QPushButton::clicked, this, [this] {
+              if (auto * act = findChild<QAction *> (QStringLiteral ("nbmActManual"))) act->trigger ();
+            });
+          // revisione avversaria: la schermata d'avvio (sempre in primo piano, si chiude dopo 20 s e torna proprio alla
+          // versione nuova, voce 489) copriva le novita' e si prendeva l'Esc
+          if (m_splash && m_splash->isVisible ()) m_splash->hide ();
+          box->show ();
+          // prova a vista (solo NBM_TEST_GUI): NBM_NEWS_GRAB=<png> fotografa la finestrella e la chiude
+          auto const grab = qEnvironmentVariable ("NBM_NEWS_GRAB");
+          if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && !grab.isEmpty ())
+            QTimer::singleShot (1500, box, [box, grab] {
+                bool const ok = box->grab ().save (grab);
+                LOG_INFO ("Novità: foto di prova " << (ok ? "salvata in " : "NON salvata in ") << grab.toStdString ());
+                box->close ();
+              });
+        });
   }
 
   // test di collaudo automatici: al primo avvio di ogni versione installata e dal menu Aiuto
@@ -18226,7 +18286,8 @@ void MainWindow::nbmSecondChannel (QVector<short> const& x, qint64 utcMs)
 void MainWindow::nbmEnsurePing2 (QString const& mode)
 {
   if (m_nbmPing2) return;
-  m_nbmPing2 = new nbm::PingDisplay {this};
+  // IC8TEM-Claude (18/12, voce 491): il secondo display salva le sue scelte in NBM/PingDisplay2 (copia del primo al primo avvio)
+  m_nbmPing2 = new nbm::PingDisplay {this, nbm::PingDisplay::Channel::Second};
   m_nbmPing2->setMode ("MSK144");
   m_nbmPing2->myCall = [this] {return m_config.my_callsign ();};   // voce 442
   m_nbmPing2->setWindowTitle (tr ("MS display, second channel: %1 MHz %2")

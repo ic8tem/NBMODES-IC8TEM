@@ -1095,23 +1095,59 @@ settings.</p>
 <h2 id="the-manual-inside-the-program"><a name="the-manual-inside-the-program"></a><span
 class="header-section-number">1.5</span> The manual inside the
 program</h2>
-<p>This manual also opens inside NBMODES, without internet.</p>
+<p>This manual also opens inside NBMODES, without internet, in a window
+that <strong>does not block the program</strong>: you can keep it open
+next to the main window and carry on using NBMODES (change band, watch
+the decodes…) while you read.</p>
 <ol style="list-style-type: decimal">
-<li>Choose <strong>Help › NBMODES manual…</strong>.</li>
-<li>The <strong>NBMODES manual</strong> window opens. At the top there
-are the <strong>Back</strong> and <strong>Contents</strong> buttons, the
-<strong>Find in the manual…</strong> box, the <strong>▲</strong> and
-<strong>▼</strong> arrows and the <strong>Open PDF</strong> button.</li>
-<li>To search for a word press <strong>Ctrl+F</strong>, type the word
-(for example «Back to CQ») and press Enter; ▼ goes to the next one, ▲ to
-the previous one. If the word is not there, «Not found» appears
-below.</li>
+<li>Choose <strong>☰ › Help › NBMODES manual…</strong>. The WSJT-X
+entries of the Help menu stay where they are.</li>
+<li>The <strong>NBMODES manual</strong> window opens, with the cursor
+already in the search line. At the top there are: <strong>Back</strong>,
+the <strong>Search the manual (Ctrl+F)…</strong> line, the
+<strong>▲</strong> and <strong>▼</strong> arrows and <strong>Open
+PDF</strong>. Below, the document pills (<strong>Manual</strong> and
+<strong>Wait and Pounce</strong>), the contents on the left and the text
+on the right.</li>
+<li><strong>Searching.</strong> Type one or more words, in any order
+(for example «clock correction»). While you type, the list of results
+opens under the line: for each one, in grey where it is (document ›
+chapter), the title of the section and a piece of text with the words
+you searched in bold.
+<ul>
+<li><strong>Enter</strong> opens the first result; the <strong>up and
+down arrows</strong> choose; <strong>Esc</strong> closes the list (a
+second Esc closes the window). A click on a result opens it too.</li>
+<li>The text opens at the right section and the words you searched stay
+<strong>highlighted in yellow</strong>.</li>
+<li>Capital letters and accents do not matter; «trap» and «traps» find
+each other; the beginning of a word of at least 4 letters is enough. The
+sections that have <strong>all</strong> the words come first, and words
+in the title count more.</li>
+<li>Common synonyms: «SWR» also finds «ROS», «waterfall» also «cascata»,
+«callsign» also «nominativo», and so on.</li>
+<li>If you find nothing, try fewer words or a different word: the window
+says «Nothing found».</li>
+</ul></li>
+<li><strong>Menu entries.</strong> At the top of the results you also
+see the menu entries that contain the words, with their path (for
+example «☰ › View › …»). A click does <strong>not run</strong> the
+entry: under the text you read «Where it is: ☰ › …», so you know where
+to find it.</li>
+<li><strong>▲ and ▼</strong> look for the words typed in the line inside
+the open page, one occurrence at a time.</li>
 <li>The links in the contents take you to the chapter;
-<strong>Back</strong> returns to where you were.</li>
+<strong>Back</strong> returns to where you were. A click on the text
+closes the list of results.</li>
 <li><strong>Open PDF</strong> opens the same manual in your PDF reader,
 to print it.</li>
-<li><strong>Esc</strong> closes the window.</li>
+<li><strong>Esc</strong> closes the list of results and, when there is
+none, the window.</li>
 </ol>
+<p>The search runs on your computer, without a network: the index is
+prepared in the first moment after opening, without stopping the window,
+and if you type right away «Preparing the search index…» appears for a
+moment.</p>
 <p>The manual exists in 21 languages. If your language has no manual,
 the English one opens.</p>
 <blockquote>
@@ -9713,7 +9749,7 @@ such as the Settings or the import of an ADIF):</p>
 <ol style="list-style-type: decimal">
 <li>it prepares the support package by itself and saves it on the
 <strong>Desktop</strong> (or in Documents) with a name such as
-<code>NBMODES-assistenza-YYYYMMDD-hhmmssZ.zip</code>;</li>
+<code>NBMODES-support-YYYYMMDD-hhmmssZ.zip</code>;</li>
 <li>it opens a Windows window <strong>«NBMODES is not
 responding»</strong>: «NBMODES has not responded for … s.» and where it
 put the package, to send to IC8TEM «with a few words on what you were
@@ -10944,8 +10980,8 @@ class="header-section-number">27.4</span> Windows, views and files</h2>
 </tbody>
 </table>
 <p>In the manual window (<strong>Help › NBMODES manual…</strong>):
-<strong>Ctrl+F</strong> goes to the search box, <strong>Esc</strong>
-closes it.</p>
+<strong>Ctrl+F</strong> goes to the search line, <strong>Esc</strong>
+closes the list of results and then the window.</p>
 <h2 id="mouse"><a name="mouse"></a><span class="header-section-number">27.5</span>
 Mouse</h2>
 <p>The most used commands (the full list is in <strong>Help › Special

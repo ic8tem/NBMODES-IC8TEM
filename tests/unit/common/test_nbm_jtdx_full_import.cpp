@@ -115,6 +115,36 @@ private Q_SLOTS:
     QVERIFY (res.skipped.isEmpty ());
   }
 
+  // IC8TEM-Claude (18/12, voce 491): accensione e spegnimento della radio via CAT (voce 413), stesse chiavi di JTDX
+  void rigPowerImported ()
+  {
+    QSet<QString> wanted;
+    for (auto const& k : jtdxFull::sourceKeys ()) wanted.insert (k);
+    QVERIFY (wanted.contains ("Configuration/RigPower"));
+    QVERIFY (wanted.contains ("Configuration/RigPower_off"));
+    // dal file vero: le righe passano il filtro e arrivano alle stesse chiavi di NBMODES
+    auto const out = dir_.filePath ("JTDX-power.ini.full.ini");
+    QStringList all;
+    QVERIFY (importPending::filterRaw (writeIni ("[Configuration]\nRigPower=true\nRigPower_off=true\nMyCall=N0CALL\n"),
+                                       wanted, out, &all));
+    QVariantMap vals;
+    {
+      QSettings s {out, QSettings::IniFormat};
+      for (auto const& k : s.allKeys ()) vals[k] = s.value (k);
+    }
+    auto res = jtdxFull::convert (vals, all, {});
+    QCOMPARE (target (res, "Configuration/RigPower").toBool (), true);
+    QCOMPARE (target (res, "Configuration/RigPower_off").toBool (), true);
+    QVERIFY (!res.unavailable.contains ("Configuration/RigPower"));
+    QVERIFY (!res.unavailable.contains ("Configuration/RigPower_off"));
+    // spente in JTDX: si spengono anche in NBMODES
+    QVariantMap const off {{"Configuration/RigPower", "false"}, {"Configuration/RigPower_off", "false"}};
+    res = jtdxFull::convert (off, off.keys (), {});
+    QCOMPARE (target (res, "Configuration/RigPower").toBool (), false);
+    QCOMPARE (target (res, "Configuration/RigPower_off").toBool (), false);
+    QVERIFY (res.skipped.isEmpty ());
+  }
+
   void conversions ()
   {
     auto const r = readSample ();

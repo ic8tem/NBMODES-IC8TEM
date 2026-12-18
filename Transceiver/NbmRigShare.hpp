@@ -159,6 +159,35 @@ namespace nbm
         }
       return Session::Lock::Error;
     }
+
+    // IC8TEM-Claude (18/12, voce 491, IC8TEM: i pezzi «per dopo la 1.11.0» si fanno ora; restavano dalla 485):
+    //  - Test CAT nella copia in solo ascolto: la radio aperta e' la «None», che risponde sempre, e il pulsante
+    //    diventava verde. Ora dice «Radio gia' in uso» e resta rosso (testCatGreen);
+    //  - Test CAT su un'altra porta libera con le Impostazioni aperte: prima riaccendeva subito Abilita TX, Tune e CQ,
+    //    anche se poi si annullava. Ora la finestra principale resta in solo ascolto, con il ritorno «in sospeso»,
+    //    fino all'OK (afterOpen, okReleasesListenOnly).
+    // Stato visto dalla finestra principale (rig_listen_only) dopo un'apertura della radio.
+    struct Shown
+    {
+      bool listenOnly;   // TX, Tune e CQ fermi
+      bool pendingOff;   // la radio aperta adesso e' libera, ma il solo ascolto si toglie solo con OK
+    };
+    //  shownListenOnly: stato visto finora; openedListenOnly: la radio aperta adesso e' la «None» del solo ascolto;
+    //  settingsOpen: le Impostazioni sono aperte (Test CAT, oppure OK/Annulla non ancora finiti)
+    inline Shown afterOpen (bool shownListenOnly, bool openedListenOnly, bool settingsOpen)
+    {
+      if (openedListenOnly) return {true, false};
+      if (shownListenOnly && settingsOpen) return {true, true};
+      return {false, false};
+    }
+    // OK nelle Impostazioni con il ritorno in sospeso: la TX torna solo se la radio confermata e' nostra (Keep) o non ha
+    // porte da bloccare (Free); se e' ancora quella negata (ListenOnly) o non e' stata aperta (TryLock) si resta fermi
+    inline bool okReleasesListenOnly (bool pendingOff, Session::Step committed)
+    {
+      return pendingOff && (committed == Session::Step::Keep || committed == Session::Step::Free);
+    }
+    // il pulsante Test CAT diventa verde solo se risponde una radio vera, non la «None» del solo ascolto
+    inline bool testCatGreen (bool online, bool openedListenOnly) {return online && !openedListenOnly;}
   }
 }
 

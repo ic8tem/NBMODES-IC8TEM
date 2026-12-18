@@ -21935,6 +21935,94 @@ Hvis det bliver ved, så opret supportpakken (menuen Hjælp) og send den til IC8
         <source>QSOs from the reserve file added to the log: %1</source>
         <translation>QSO'er fra reservefilen føjet til loggen: %1</translation>
     </message>
+    <message>
+        <source>NBMODES was using a lot of memory (%1 MB): older lines of the decode panels and the late decoding cache were cleared. Everything keeps working.</source>
+        <translation>NBMODES brugte meget hukommelse (%1 MB): ældre linjer i afkodningspanelerne og cachen til sen afkodning blev ryddet. Alt fortsætter med at virke.</translation>
+    </message>
+    <message>
+        <source>The radio stays in %1 and does not accept %2: transmission stopped. Check the mode on the radio, then press Enable Tx.</source>
+        <translation>Radioen forbliver i %1 og accepterer ikke %2: udsendelsen er stoppet. Kontroller tilstanden på radioen, og tryk derefter på Aktiver TX.</translation>
+    </message>
+    <message>
+        <source>The radio was in %1: NBMODES put it back in %2.</source>
+        <translation>Radioen var i %1: NBMODES satte den tilbage til %2.</translation>
+    </message>
+    <message>
+        <source>The radio was in a mode not suited to digital modes: transmission stopped and the radio put back in its digital mode. Press Enable Tx to go on.</source>
+        <translation>Radioen var i en tilstand, der ikke egner sig til digitale modes: udsendelsen er stoppet, og radioen er sat tilbage til sin digitale tilstand. Tryk på Aktiver TX for at fortsætte.</translation>
+    </message>
+    <message>
+        <source>Duplicate: %1 is already in the log on %2 %3 (%4 min ago). The QSO was logged anyway.</source>
+        <translation>Dublet: %1 er allerede i loggen på %2 %3 (for %4 min. siden). QSO'en blev alligevel logget.</translation>
+    </message>
+    <message>
+        <source>What's new in NBMODES-IC8TEM %1</source>
+        <translation>Nyt i NBMODES-IC8TEM %1</translation>
+    </message>
+    <message>
+        <source>The 10 news of version %1:</source>
+        <translation>De 10 nyheder i version %1:</translation>
+    </message>
+    <message>
+        <source>Everything is explained in the manual: ☰ › Help › NBMODES manual.</source>
+        <translation>Alt er forklaret i manualen: ☰ › Hjælp › NBMODES-manual.</translation>
+    </message>
+    <message>
+        <source>Open the manual</source>
+        <translation>Åbn manualen</translation>
+    </message>
+    <message>
+        <source>Decoder file missing</source>
+        <translation>Dekoderfil mangler</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Often the antivirus has moved it to quarantine. Open the antivirus, look in the quarantine (or protection history), restore the file and allow it, for example by adding the NBMODES folder to the exclusions. Otherwise reinstall NBMODES.
+
+Until the file is back, decoding does not start.</source>
+        <translation>NBMODES kan ikke starte dekoderen, fordi denne fil mangler eller er blokeret:
+
+%1
+
+Ofte har antivirusprogrammet flyttet den til karantæne. Åbn antivirusprogrammet, kig i karantænen (eller beskyttelseshistorikken), gendan filen og tillad den, for eksempel ved at tilføje NBMODES-mappen til undtagelserne. Ellers geninstaller NBMODES.
+
+Indtil filen er tilbage, starter afkodningen ikke.</translation>
+    </message>
+    <message>
+        <source>a DLL needed by %1 (Windows code %2). On Windows 7 the Windows update KB2999226 (Universal C Runtime) may be missing.</source>
+        <translation>en DLL, som %1 har brug for (Windows-kode %2). På Windows 7 kan Windows-opdateringen KB2999226 (Universal C Runtime) mangle.</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Prøv igen</translation>
+    </message>
+    <message>
+        <source>NBMODES will now close.</source>
+        <translation>NBMODES lukker nu.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared (USB cable unplugged, or radio switched off?). NBMODES checks every 5 s and reconnects by itself as soon as the port is back; transmission stays off until you enable it again.</source>
+        <translation>Radioens port %1 er forsvundet (USB-kabel taget ud, eller radioen slukket?). NBMODES tjekker hvert 5. s og genopretter forbindelsen af sig selv, så snart porten er tilbage; udsendelsen forbliver slået fra, indtil du aktiverer den igen.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared.</source>
+        <translation>Radioens port %1 er forsvundet.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 is back: reconnecting. Transmission stays off until you enable it again.</source>
+        <translation>Radioens port %1 er tilbage: genopretter forbindelsen. Udsendelsen forbliver slået fra, indtil du aktiverer den igen.</translation>
+    </message>
+    <message>
+        <source>band changed on the radio</source>
+        <translation>bånd ændret på radioen</translation>
+    </message>
+    <message>
+        <source>The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of the old band cleared. Turn them on again on the new band.</source>
+        <translation>Radioen skiftede fra %1 til %2: udsendelse, Multi Answer og Hunt stoppet, kaldene fra det gamle bånd ryddet. Slå dem til igen på det nye bånd.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -28882,6 +28970,20 @@ To use another radio at the same time, give this instance a name (e.g. IC9700). 
 
 For at bruge en anden radio samtidig skal du give denne instans et navn (f.eks. IC9700). Den starter med en kopi af dine indstillinger, uden radio: vælg dens radio i Indstillinger › Radio. Næste gang kan du starte den direkte med  -r &lt;name&gt;.</translation>
     </message>
+    <message>
+        <source>The settings file was damaged (probably the PC was switched off while it was being saved).</source>
+        <translation>Indstillingsfilen var beskadiget (sandsynligvis blev pc&apos;en slukket, mens den blev gemt).</translation>
+    </message>
+    <message>
+        <source>NBMODES has put back the last good copy of your settings by itself. Check the radio and audio settings; changes made after that copy may be missing.
+
+The damaged file is kept as:
+%1</source>
+        <translation>NBMODES har selv sat den sidste gode kopi af dine indstillinger tilbage. Kontroller radio- og lydindstillingerne; ændringer foretaget efter den kopi kan mangle.
+
+Den beskadigede fil er gemt som:
+%1</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>
@@ -31252,6 +31354,57 @@ Vises med rødt, når det ikke er en gyldig dato: så filtreres intet</translati
         <location filename="../widgets/NbmManualWindow.cpp" line="136"/>
         <source>The PDF manual could not be opened: %1</source>
         <translation>PDF-manualen kunne ikke åbnes: %1</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>Manual</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce</source>
+        <translation>Wait and Pounce</translation>
+    </message>
+    <message>
+        <source>Search the manual (Ctrl+F)…</source>
+        <translation>Søg i manualen (Ctrl+F)…</translation>
+    </message>
+    <message>
+        <source>Type one or more words, in any order. The results open under this line: Enter opens the first, the arrow keys choose, Esc closes. It also finds the menu entries (☰ › …).</source>
+        <translation>Skriv ét eller flere ord i vilkårlig rækkefølge. Resultaterne åbner sig under denne linje: Enter åbner det første, piletasterne vælger, Esc lukker. Den finder også menupunkterne (☰ › …).</translation>
+    </message>
+    <message>
+        <source>Previous place in this page where the words you searched appear</source>
+        <translation>Forrige sted på denne side, hvor de søgte ord optræder</translation>
+    </message>
+    <message>
+        <source>Next place in this page where the words you searched appear</source>
+        <translation>Næste sted på denne side, hvor de søgte ord optræder</translation>
+    </message>
+    <message>
+        <source>Menu</source>
+        <translation>Menu</translation>
+    </message>
+    <message>
+        <source>Nothing found for “%1”. Try fewer or different words.</source>
+        <translation>Intet fundet for “%1”. Prøv med færre eller andre ord.</translation>
+    </message>
+    <message>
+        <source>No results · %1 ms</source>
+        <translation>Ingen resultater · %1 ms</translation>
+    </message>
+    <message>
+        <source>Preparing the search index…</source>
+        <translation>Forbereder søgeindekset…</translation>
+    </message>
+    <message>
+        <source>Where it is: ☰ › %1</source>
+        <translation>Hvor den findes: ☰ › %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n result(s) for “%1” · Enter opens, arrows choose, Esc closes · %2 ms</source>
+        <translation>
+            <numerusform>%n resultat for “%1” · Enter åbner, piletaster vælger, Esc lukker · %2 ms</numerusform>
+            <numerusform>%n resultater for “%1” · Enter åbner, piletaster vælger, Esc lukker · %2 ms</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -36995,8 +37148,8 @@ Mit suffiks = %O   Hans suffiks = %H   Adskillende tal + mit suffiks = %SO   Ads
         <translation>Hvordan ALL.TXT, filen med alle dekodninger, føres: én fil, én pr. år eller én pr. måned.</translation>
     </message>
     <message>
-        <source>A single ALL.TXT for everything: easy to search, but it keeps growing.</source>
-        <translation>Én enkelt ALL.TXT til alt: let at søge i, men den vokser hele tiden.</translation>
+        <source>A single ALL.TXT: at the start of every month (UTC) the old one becomes ALL-yyyy-mm.TXT and a new one starts. Nothing is deleted.</source>
+        <translation>Én enkelt ALL.TXT: i begyndelsen af hver måned (UTC) bliver den gamle til ALL-åååå-mm.TXT, og en ny begynder. Intet slettes.</translation>
     </message>
     <message>
         <source>A new file starts every year.</source>
@@ -38501,6 +38654,49 @@ Mit suffiks = %O   Hans suffiks = %H   Adskillende tal + mit suffiks = %SO   Ads
     <message>
         <source>The start screen, switched off with &quot;Do not show this again&quot;, appears again at the next start.</source>
         <translation>Startskærmen, der er slået fra med »Vis ikke dette igen«, vises igen ved næste start.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmNews</name>
+    <message>
+        <source>Simpler window: a single ☰ menu, profile and Mode/Band drop-downs in the blue bar, JTDX view in columns.</source>
+        <translation>Enklere vindue: ét enkelt ☰-menu, profil og Mode/Bånd-rullelister i den blå bjælke, JTDX-visning i kolonner.</translation>
+    </message>
+    <message>
+        <source>0-3000 Hz spectrum by default on new installations, but decoding always reaches at least 4000 Hz, also with the MSHV decoders.</source>
+        <translation>Spektrum 0-3000 Hz som standard ved nye installationer, men afkodningen når altid mindst 4000 Hz, også med MSHV-dekoderne.</translation>
+    </message>
+    <message>
+        <source>TX on the same frequency as the DX: now allowed (box on for everybody, can be turned off in Settings). With W&amp;P+ Hunt and Multi Answer the stop stays.</source>
+        <translation>TX på samme frekvens som DX'en: nu tilladt (feltet er slået til for alle og kan slås fra i Indstillinger). Med W&amp;P+ Hunt og Multi Answer bevares stoppet.</translation>
+    </message>
+    <message>
+        <source>No more freezes with the radio: stuck CAT detected with a warning after 45 s, TCI (ExpertSDR, SunSDR) reconnecting by itself, program closing without waits.</source>
+        <translation>Ikke flere hængere med radioen: hængende CAT opdages med en advarsel efter 45 s, TCI (ExpertSDR, SunSDR) genopretter forbindelsen af sig selv, programmet lukker uden ventetid.</translation>
+    </message>
+    <message>
+        <source>If NBMODES does not respond for 60 s a warning appears with the support zip ready. The program never closes by itself.</source>
+        <translation>Hvis NBMODES ikke svarer i 60 s, vises en advarsel med supportzip'en klar. Programmet lukker aldrig af sig selv.</translation>
+    </message>
+    <message>
+        <source>A second NBMODES on the same radio starts in listen-only mode: no conflicts and no transmission.</source>
+        <translation>En anden NBMODES på samme radio starter kun i lyttetilstand: ingen konflikter og ingen udsendelse.</translation>
+    </message>
+    <message>
+        <source>Less RAM: about 80 MB less, panel history at 2000 lines on 4 GB PCs and in the 32-bit version, GPU waterfall moved to the CPU if the driver leaks memory.</source>
+        <translation>Mindre RAM: omkring 80 MB mindre, panelhistorik på 2000 linjer på pc'er med 4 GB og i 32-bit-versionen, GPU-vandfaldet flyttes til CPU'en, hvis driveren lækker hukommelse.</translation>
+    </message>
+    <message>
+        <source>Fast CALL3: the callsign list loads in under half a second instead of 7 and is saved every hour. Late &quot;(L)&quot; decodes from two open NBMODES no longer mix.</source>
+        <translation>Hurtig CALL3: kaldesignallisten indlæses på under et halvt sekund i stedet for 7 og gemmes hver time. Sene »(L)«-afkodninger fra to åbne NBMODES blandes ikke længere.</translation>
+    </message>
+    <message>
+        <source>Better JTDX import: light and dark colours, Wanted lists, sound alerts and filters.</source>
+        <translation>Bedre JTDX-import: lyse og mørke farver, Wanted-lister, lydalarmer og filtre.</translation>
+    </message>
+    <message>
+        <source>Updated manual in Italian, English and 19 more languages.</source>
+        <translation>Opdateret manual på italiensk, engelsk og 19 andre sprog.</translation>
     </message>
 </context>
 </TS>

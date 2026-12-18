@@ -1114,23 +1114,60 @@ impostazioni di serie.</p>
 <h2 id="il-manuale-dentro-il-programma"><a name="il-manuale-dentro-il-programma"></a><span
 class="header-section-number">1.5</span> Il manuale dentro il
 programma</h2>
-<p>Questo manuale si apre anche dentro NBMODES, senza internet.</p>
+<p>Questo manuale si apre anche dentro NBMODES, senza internet, in una
+finestra che <strong>non blocca il programma</strong>: puoi tenerla
+aperta accanto alla finestra principale e continuare a usare NBMODES
+(cambiare banda, guardare le decodifiche…) mentre leggi.</p>
 <ol style="list-style-type: decimal">
-<li>Scegli <strong>Aiuto › Manuale NBMODES…</strong>.</li>
-<li>Si apre la finestra <strong>Manuale NBMODES</strong>. In alto ci
-sono i pulsanti <strong>Indietro</strong>, <strong>Indice</strong>, la
-casella <strong>Cerca nel manuale…</strong>, le frecce
-<strong>▲</strong> e <strong>▼</strong> e il pulsante <strong>Apri il
-PDF</strong>.</li>
-<li>Per cercare una parola premi <strong>Ctrl+F</strong>, scrivi la
-parola (per esempio «Rientro») e premi Invio; ▼ va alla prossima, ▲ alla
-precedente. Se la parola non c’è, sotto compare «Non trovato».</li>
+<li>Scegli <strong>☰ › Aiuto › Manuale NBMODES…</strong>. Le voci di
+WSJT-X del menu Aiuto restano dove sono.</li>
+<li>Si apre la finestra <strong>Manuale NBMODES</strong>, con il cursore
+già nella riga di ricerca. In alto ci sono: <strong>Indietro</strong>,
+la riga <strong>Cerca nel manuale (Ctrl+F)…</strong>, le frecce
+<strong>▲</strong> e <strong>▼</strong> e <strong>Apri il PDF</strong>.
+Sotto, le pillole dei documenti (<strong>Manuale</strong> e <strong>Wait
+and Pounce</strong>), l’indice a sinistra e il testo a destra.</li>
+<li><strong>Cercare.</strong> Scrivi una o più parole, in qualsiasi
+ordine (per esempio «correzione orologio»). Mentre scrivi, sotto la riga
+si apre l’elenco dei risultati: per ognuno, in grigio dove si trova
+(documento › capitolo), il titolo della sezione e un pezzo di testo con
+le parole cercate in grassetto.
+<ul>
+<li><strong>Invio</strong> apre il primo risultato; le <strong>frecce su
+e giù</strong> scelgono; <strong>Esc</strong> chiude l’elenco (un
+secondo Esc chiude la finestra). Anche un clic su un risultato lo
+apre.</li>
+<li>Il testo si apre alla sezione giusta e le parole cercate restano
+<strong>evidenziate in giallo</strong>.</li>
+<li>Le maiuscole e gli accenti non contano; «trappola» e «trappole» si
+trovano a vicenda; basta l’inizio di una parola di almeno 4 lettere. Le
+sezioni che hanno <strong>tutte</strong> le parole stanno sopra, e
+contano di più le parole nel titolo.</li>
+<li>Sinonimi comuni: «ROS» trova anche «SWR», «cascata» anche
+«waterfall», «nominativo» anche «callsign», e così via. Chi usa NBMODES
+in un’altra lingua può cercare anche con le parole inglesi
+dell’interfaccia.</li>
+<li>Se non trovi niente, prova con meno parole o con una parola diversa:
+la finestra dice «Nessun risultato».</li>
+</ul></li>
+<li><strong>Voci di menu.</strong> In cima ai risultati compaiono anche
+le voci di menu che contengono le parole cercate, con il loro percorso
+(per esempio «☰ › Vista › …»). Il clic <strong>non esegue</strong> la
+voce: sotto il testo compare «Dove si trova: ☰ › …», così sai dove
+andarla a prendere.</li>
+<li><strong>▲ e ▼</strong> cercano le parole scritte nella riga dentro
+la pagina aperta, una occorrenza alla volta.</li>
 <li>I collegamenti dell’indice portano al capitolo;
-<strong>Indietro</strong> torna dove eri.</li>
+<strong>Indietro</strong> torna dove eri. Un clic sul testo chiude
+l’elenco dei risultati.</li>
 <li><strong>Apri il PDF</strong> apre lo stesso manuale nel tuo lettore
 PDF, per stamparlo.</li>
-<li><strong>Esc</strong> chiude la finestra.</li>
+<li><strong>Esc</strong> chiude l’elenco dei risultati e, se non c’è, la
+finestra.</li>
 </ol>
+<p>La ricerca avviene sul tuo computer, senza rete: l’indice si prepara
+nel primo istante dopo l’apertura, senza fermare la finestra, e se
+scrivi subito compare «Preparo l’indice di ricerca…» per un attimo.</p>
 <p>Il manuale c’è in 21 lingue. Se la tua lingua non ha il manuale, si
 apre quello inglese.</p>
 <blockquote>
@@ -9791,7 +9828,7 @@ operazioni lunghe come le Impostazioni o l’import di un ADIF):</p>
 <ol style="list-style-type: decimal">
 <li>prepara da solo il pacchetto per l’assistenza e lo salva sul
 <strong>Desktop</strong> (o in Documenti) con un nome come
-<code>NBMODES-assistenza-AAAAMMGG-hhmmssZ.zip</code>;</li>
+<code>NBMODES-support-AAAAMMGG-hhmmssZ.zip</code>;</li>
 <li>apre una finestra di Windows <strong>«NBMODES non
 risponde»</strong>: «NBMODES non risponde da … s.» e dove ha messo il
 pacchetto, da mandare a IC8TEM «con due parole su cosa stavi facendo».
@@ -11035,8 +11072,9 @@ class="header-section-number">27.4</span> Finestre, viste e file</h2>
 </tbody>
 </table>
 <p>Nella finestra del manuale (<strong>Aiuto › Manuale
-NBMODES…</strong>): <strong>Ctrl+F</strong> va alla casella di ricerca,
-<strong>Esc</strong> chiude.</p>
+NBMODES…</strong>): <strong>Ctrl+F</strong> va alla riga di ricerca,
+<strong>Esc</strong> chiude l’elenco dei risultati e poi la
+finestra.</p>
 <h2 id="mouse"><a name="mouse"></a><span class="header-section-number">27.5</span>
 Mouse</h2>
 <p>I comandi più usati (l’elenco completo è in <strong>Aiuto › Comandi

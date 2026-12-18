@@ -20967,6 +20967,94 @@ Ha továbbra is előfordul, készítse el a támogatási csomagot (Súgó menü)
         <source>QSOs from the reserve file added to the log: %1</source>
         <translation>A tartalékfájlból a naplóhoz adott QSO-k: %1</translation>
     </message>
+    <message>
+        <source>NBMODES was using a lot of memory (%1 MB): older lines of the decode panels and the late decoding cache were cleared. Everything keeps working.</source>
+        <translation>Az NBMODES sok memóriát használt (%1 MB): a dekódoló panelek régebbi sorait és a késői dekódolás gyorsítótárát kiürítettük. Minden tovább működik.</translation>
+    </message>
+    <message>
+        <source>The radio stays in %1 and does not accept %2: transmission stopped. Check the mode on the radio, then press Enable Tx.</source>
+        <translation>A rádió %1 üzemmódban marad, és nem fogadja el a(z) %2 üzemmódot: az adás leállt. Ellenőrizze az üzemmódot a rádión, majd nyomja meg a TX engedélyezése gombot.</translation>
+    </message>
+    <message>
+        <source>The radio was in %1: NBMODES put it back in %2.</source>
+        <translation>A rádió %1 üzemmódban volt: az NBMODES visszaállította %2 üzemmódra.</translation>
+    </message>
+    <message>
+        <source>The radio was in a mode not suited to digital modes: transmission stopped and the radio put back in its digital mode. Press Enable Tx to go on.</source>
+        <translation>A rádió digitális módokra alkalmatlan üzemmódban volt: az adás leállt, és a rádiót visszaállítottuk digitális üzemmódjába. A folytatáshoz nyomja meg a TX engedélyezése gombot.</translation>
+    </message>
+    <message>
+        <source>Duplicate: %1 is already in the log on %2 %3 (%4 min ago). The QSO was logged anyway.</source>
+        <translation>Duplikátum: %1 már szerepel a naplóban (%2 %3, %4 perccel ezelőtt). A QSO-t ennek ellenére naplóztuk.</translation>
+    </message>
+    <message>
+        <source>What's new in NBMODES-IC8TEM %1</source>
+        <translation>Újdonságok az NBMODES-IC8TEM %1 verzióban</translation>
+    </message>
+    <message>
+        <source>The 10 news of version %1:</source>
+        <translation>A(z) %1 verzió 10 újdonsága:</translation>
+    </message>
+    <message>
+        <source>Everything is explained in the manual: ☰ › Help › NBMODES manual.</source>
+        <translation>Minden el van magyarázva a kézikönyvben: ☰ › Súgó › NBMODES kézikönyv.</translation>
+    </message>
+    <message>
+        <source>Open the manual</source>
+        <translation>Kézikönyv megnyitása</translation>
+    </message>
+    <message>
+        <source>Decoder file missing</source>
+        <translation>Hiányzik egy dekóderfájl</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Often the antivirus has moved it to quarantine. Open the antivirus, look in the quarantine (or protection history), restore the file and allow it, for example by adding the NBMODES folder to the exclusions. Otherwise reinstall NBMODES.
+
+Until the file is back, decoding does not start.</source>
+        <translation>Az NBMODES nem tudja elindítani a dekódert, mert ez a fájl hiányzik vagy le van tiltva:
+
+%1
+
+Gyakran a vírusirtó helyezte karanténba. Nyissa meg a vírusirtót, nézze meg a karantént (vagy a védelmi előzményeket), állítsa vissza a fájlt és engedélyezze, például az NBMODES mappa kivételekhez adásával. Ellenkező esetben telepítse újra az NBMODES-t.
+
+Amíg a fájl vissza nem kerül, a dekódolás nem indul el.</translation>
+    </message>
+    <message>
+        <source>a DLL needed by %1 (Windows code %2). On Windows 7 the Windows update KB2999226 (Universal C Runtime) may be missing.</source>
+        <translation>egy DLL, amelyre a(z) %1 programnak szüksége van (Windows-kód: %2). Windows 7 alatt hiányozhat a KB2999226 Windows-frissítés (Universal C Runtime).</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Újra</translation>
+    </message>
+    <message>
+        <source>NBMODES will now close.</source>
+        <translation>Az NBMODES most bezárul.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared (USB cable unplugged, or radio switched off?). NBMODES checks every 5 s and reconnects by itself as soon as the port is back; transmission stays off until you enable it again.</source>
+        <translation>A rádió %1 portja eltűnt (kihúzták az USB-kábelt, vagy kikapcsolták a rádiót?). Az NBMODES 5 s-onként ellenőriz, és magától újracsatlakozik, amint a port visszatér; az adás kikapcsolva marad, amíg újra be nem kapcsolja.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared.</source>
+        <translation>A rádió %1 portja eltűnt.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 is back: reconnecting. Transmission stays off until you enable it again.</source>
+        <translation>A rádió %1 portja visszatért: újracsatlakozás. Az adás kikapcsolva marad, amíg újra be nem kapcsolja.</translation>
+    </message>
+    <message>
+        <source>band changed on the radio</source>
+        <translation>a sáv megváltozott a rádión</translation>
+    </message>
+    <message>
+        <source>The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of the old band cleared. Turn them on again on the new band.</source>
+        <translation>A rádió %1 sávról %2 sávra váltott: az adás, a Multi Answer és a Hunt leállt, a régi sáv hívásai törölve. Kapcsolja be őket újra az új sávon.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -27753,6 +27841,20 @@ To use another radio at the same time, give this instance a name (e.g. IC9700). 
 
 Ha egyszerre egy másik rádiót is használni akar, adjon nevet ennek a példánynak (pl. IC9700). A beállításai másolatával indul, rádió nélkül: válassza ki a rádióját a Beállítások › Rádió lapon. Legközelebb közvetlenül is indíthatja ezzel:  -r &lt;név&gt;.</translation>
     </message>
+    <message>
+        <source>The settings file was damaged (probably the PC was switched off while it was being saved).</source>
+        <translation>A beállítófájl megsérült (valószínűleg mentés közben kikapcsolták a számítógépet).</translation>
+    </message>
+    <message>
+        <source>NBMODES has put back the last good copy of your settings by itself. Check the radio and audio settings; changes made after that copy may be missing.
+
+The damaged file is kept as:
+%1</source>
+        <translation>Az NBMODES magától visszaállította a beállítások utolsó jó másolatát. Ellenőrizze a rádió- és hangbeállításokat; az ezen másolat utáni módosítások hiányozhatnak.
+
+A sérült fájl ezen a néven maradt meg:
+%1</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>
@@ -30123,6 +30225,56 @@ Pirossal jelenik meg, ha nem érvényes dátum: ekkor nincs szűrés</translatio
         <location filename="../widgets/NbmManualWindow.cpp" line="136"/>
         <source>The PDF manual could not be opened: %1</source>
         <translation>A PDF kézikönyv nem nyitható meg: %1</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>Kézikönyv</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce</source>
+        <translation>Wait and Pounce</translation>
+    </message>
+    <message>
+        <source>Search the manual (Ctrl+F)…</source>
+        <translation>Keresés a kézikönyvben (Ctrl+F)…</translation>
+    </message>
+    <message>
+        <source>Type one or more words, in any order. The results open under this line: Enter opens the first, the arrow keys choose, Esc closes. It also finds the menu entries (☰ › …).</source>
+        <translation>Írjon be egy vagy több szót, tetszőleges sorrendben. Az eredmények e sor alatt nyílnak meg: az Enter az elsőt nyitja meg, a nyilak választanak, az Esc bezár. A menüpontokat (☰ › …) is megtalálja.</translation>
+    </message>
+    <message>
+        <source>Previous place in this page where the words you searched appear</source>
+        <translation>A keresett szavak előző előfordulási helye ezen az oldalon</translation>
+    </message>
+    <message>
+        <source>Next place in this page where the words you searched appear</source>
+        <translation>A keresett szavak következő előfordulási helye ezen az oldalon</translation>
+    </message>
+    <message>
+        <source>Menu</source>
+        <translation>Menü</translation>
+    </message>
+    <message>
+        <source>Nothing found for “%1”. Try fewer or different words.</source>
+        <translation>Nincs találat erre: „%1”. Próbáljon kevesebb vagy más szavakat.</translation>
+    </message>
+    <message>
+        <source>No results · %1 ms</source>
+        <translation>Nincs találat · %1 ms</translation>
+    </message>
+    <message>
+        <source>Preparing the search index…</source>
+        <translation>A keresési index előkészítése…</translation>
+    </message>
+    <message>
+        <source>Where it is: ☰ › %1</source>
+        <translation>Hol található: ☰ › %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n result(s) for “%1” · Enter opens, arrows choose, Esc closes · %2 ms</source>
+        <translation>
+            <numerusform>%n találat erre: „%1” · Enter megnyit, nyilak választanak, Esc bezár · %2 ms</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -35863,8 +36015,8 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
         <translation>Hogyan tárolja az ALL.TXT-t, az összes dekódolást tartalmazó fájlt: egy fájl, évenként egy vagy havonta egy.</translation>
     </message>
     <message>
-        <source>A single ALL.TXT for everything: easy to search, but it keeps growing.</source>
-        <translation>Egyetlen ALL.TXT mindenhez: könnyű benne keresni, de folyamatosan nő.</translation>
+        <source>A single ALL.TXT: at the start of every month (UTC) the old one becomes ALL-yyyy-mm.TXT and a new one starts. Nothing is deleted.</source>
+        <translation>Egyetlen ALL.TXT: minden hónap elején (UTC) a régi ALL-éééé-hh.TXT néven archiválódik, és újat kezd. Semmi sem törlődik.</translation>
     </message>
     <message>
         <source>A new file starts every year.</source>
@@ -37369,6 +37521,49 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
     <message>
         <source>The start screen, switched off with &quot;Do not show this again&quot;, appears again at the next start.</source>
         <translation>A „Ne mutassa többé” jelölővel kikapcsolt kezdőképernyő a következő indításkor ismét megjelenik.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmNews</name>
+    <message>
+        <source>Simpler window: a single ☰ menu, profile and Mode/Band drop-downs in the blue bar, JTDX view in columns.</source>
+        <translation>Egyszerűbb ablak: egyetlen ☰ menü, profil és Üzemmód/Sáv legördülő listák a kék sávban, JTDX nézet oszlopokban.</translation>
+    </message>
+    <message>
+        <source>0-3000 Hz spectrum by default on new installations, but decoding always reaches at least 4000 Hz, also with the MSHV decoders.</source>
+        <translation>0-3000 Hz-es spektrum alapértelmezetten az új telepítéseken, de a dekódolás mindig legalább 4000 Hz-ig ér, az MSHV dekóderekkel is.</translation>
+    </message>
+    <message>
+        <source>TX on the same frequency as the DX: now allowed (box on for everybody, can be turned off in Settings). With W&amp;P+ Hunt and Multi Answer the stop stays.</source>
+        <translation>TX a DX-szel azonos frekvencián: mostantól engedélyezett (a jelölőnégyzet mindenkinek be van kapcsolva, a Beállításokban kikapcsolható). W&amp;P+ Hunt és Multi Answer mellett a leállítás megmarad.</translation>
+    </message>
+    <message>
+        <source>No more freezes with the radio: stuck CAT detected with a warning after 45 s, TCI (ExpertSDR, SunSDR) reconnecting by itself, program closing without waits.</source>
+        <translation>Nincs több lefagyás a rádióval: az elakadt CAT-ot 45 s után figyelmeztetéssel észleli, a TCI (ExpertSDR, SunSDR) magától újracsatlakozik, a program várakozás nélkül zár be.</translation>
+    </message>
+    <message>
+        <source>If NBMODES does not respond for 60 s a warning appears with the support zip ready. The program never closes by itself.</source>
+        <translation>Ha az NBMODES 60 s-ig nem válaszol, figyelmeztetés jelenik meg a kész támogatási zippel. A program soha nem zárul be magától.</translation>
+    </message>
+    <message>
+        <source>A second NBMODES on the same radio starts in listen-only mode: no conflicts and no transmission.</source>
+        <translation>Egy második NBMODES ugyanazon a rádión csak figyelő módban indul: nincs ütközés és nincs adás.</translation>
+    </message>
+    <message>
+        <source>Less RAM: about 80 MB less, panel history at 2000 lines on 4 GB PCs and in the 32-bit version, GPU waterfall moved to the CPU if the driver leaks memory.</source>
+        <translation>Kevesebb RAM: körülbelül 80 MB-tal kevesebb, a panelek előzménye 2000 sor a 4 GB-os számítógépeken és a 32 bites verzióban, a GPU-s vízesés a CPU-ra kerül, ha az illesztőprogram memóriát szivárogtat.</translation>
+    </message>
+    <message>
+        <source>Fast CALL3: the callsign list loads in under half a second instead of 7 and is saved every hour. Late &quot;(L)&quot; decodes from two open NBMODES no longer mix.</source>
+        <translation>Gyors CALL3: a hívójellista fél másodpercnél rövidebb idő alatt töltődik be 7 helyett, és óránként mentődik. A két megnyitott NBMODES késői „(L)” dekódolásai már nem keverednek.</translation>
+    </message>
+    <message>
+        <source>Better JTDX import: light and dark colours, Wanted lists, sound alerts and filters.</source>
+        <translation>Jobb JTDX-importálás: világos és sötét színek, Wanted listák, hangjelzések és szűrők.</translation>
+    </message>
+    <message>
+        <source>Updated manual in Italian, English and 19 more languages.</source>
+        <translation>Frissített kézikönyv olaszul, angolul és további 19 nyelven.</translation>
     </message>
 </context>
 </TS>
