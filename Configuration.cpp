@@ -304,6 +304,7 @@
 #include "widgets/NbmBandVisibility.hpp"   // IC8TEM-Claude (9/12, voce 18)
 #include "NbmAddressCheck.hpp"           // IC8TEM-Claude (9/12, voce 105)
 #include "widgets/NbmAudioDeviceCombo.hpp"   // IC8TEM-Claude (16/12, voce 449, IW1ACL): tendine delle schede audio
+#include "widgets/NbmTestNoNet.hpp"   // voce 492 terzo punto: niente download in prova
 #include "ui_Configuration.h"
 #include "moc_Configuration.cpp"
 
@@ -1932,9 +1933,10 @@ bool Configuration::highlight_blue () const {return m_->highlight_blue_;}
 bool Configuration::bSpecialOp () const {return m_->bSpecialOp_;}
 bool Configuration::alternate_erase_button () const {return m_->alternate_erase_button_;}
 bool Configuration::show_country_names () const {return m_->show_country_names_;}
-bool Configuration::highlight_DXcall () const {return m_->highlight_DXcall_;}
+// IC8TEM-Claude (18/12, voce 502, IC8TEM: «le sottolineature rosse e blu su ww5tt sono originate da te, togliamole in ogni vista gui», foto di IU1DOF): «Evidenzia il nominativo DX» (rosso) e «Evidenzia il locatore DX» (blu) di WSJT-X Improved erano accesi di serie e coprivano i colori di riga di NBMODES. Spenti in ogni vista; le caselle non si vedono piu'. L'avviso sonoro del DX (alert_DXcall) resta.
+bool Configuration::highlight_DXcall () const {return false;}
 bool Configuration::clear_DXcall () const {return m_->clear_DXcall_;}
-bool Configuration::highlight_DXgrid () const {return m_->highlight_DXgrid_;}
+bool Configuration::highlight_DXgrid () const {return false;}   // voce 502, vedi sopra
 bool Configuration::clear_DXgrid () const {return m_->clear_DXgrid_;}
 // IC8TEM-Claude (4/12, da JTDX): DX Call e DX Grid vuoti all'uscita
 bool Configuration::clear_dx_on_exit () const {return m_->clear_dx_on_exit_;}
@@ -5191,6 +5193,8 @@ void Configuration::impl::initialize_models ()
   ui_->cbHighlightDXcall->setChecked(highlight_DXcall_);
   ui_->cbClearDXcall->setChecked(clear_DXcall_);
   ui_->cbHighlightDXgrid->setChecked(highlight_DXgrid_);
+  ui_->cbHighlightDXcall->hide ();   // voce 502: evidenza rossa/blu del DX tolta in ogni vista
+  ui_->cbHighlightDXgrid->hide ();
   ui_->cbClearDXgrid->setChecked(clear_DXgrid_);
   ui_->cbClearDxOnExit->setChecked (clear_dx_on_exit_);   // IC8TEM-Claude (4/12, da JTDX)
   if (tci_agc_check_box_) tci_agc_check_box_->setChecked (tci_auto_agc_);   // voce 91
@@ -7881,8 +7885,18 @@ void Configuration::impl::on_history_sources_push_button_clicked (bool /*clicked
     }
 }
 
+// IC8TEM-Claude (18/12, voce 492 terzo punto, IC8TEM: «niente download in prova»): in --test-mode i pulsanti di
+// scaricamento (cty.dat, CALL3, CALL3 EME, libhamlib) non toccano internet ne' i file: solo una riga nel registro
+static bool nbm_test_no_download (char const* what)
+{
+  if (nbm::testnet::fileDownload (QStandardPaths::isTestModeEnabled ()) != nbm::testnet::Net::Blocked) return false;
+  LOG_INFO (what << ": --test-mode, niente scaricamento (prove senza internet)");
+  return true;
+}
+
 void Configuration::impl::on_CTY_download_button_clicked (bool /*clicked*/)
 {
+  if (nbm_test_no_download ("cty.dat")) return;
   ui_->CTY_download_button->setEnabled (false); // disable button until download is complete
   QDir dataPath {QStandardPaths::writableLocation (QStandardPaths::DataLocation)};
   cty_download_.configure(network_manager_,
@@ -7917,6 +7931,7 @@ void Configuration::impl::after_CTY_downloaded ()
 
 void Configuration::impl::on_CALL3_download_button_clicked (bool /*clicked*/)
 {
+  if (nbm_test_no_download ("CALL3.TXT (WSJT-X Improved)")) return;   // prima di spostare CALL3.TXT in CALL3_backup
   ui_->CALL3_download_button->setEnabled (false); // disable button until download is complete
   QDir dataPath {QStandardPaths::writableLocation (QStandardPaths::DataLocation)};
   QFile g {dataPath.absolutePath() + "/" + "CALL3_backup.TXT"};
@@ -7936,6 +7951,7 @@ void Configuration::impl::on_CALL3_download_button_clicked (bool /*clicked*/)
 
 void Configuration::impl::on_CALL3_EME_download_button_clicked (bool /*clicked*/)
 {
+  if (nbm_test_no_download ("CALL3_EME.TXT (WSJT-X Improved)")) return;
   ui_->CALL3_EME_download_button->setEnabled (false); // disable button until download is complete
   QDir dataPath {QStandardPaths::writableLocation (QStandardPaths::DataLocation)};
   QFile g {dataPath.absolutePath() + "/" + "CALL3_backup.TXT"};
@@ -8024,6 +8040,7 @@ void Configuration::impl::on_decoded_text_font_push_button_clicked ()
 void Configuration::impl::on_hamlib_download_button_clicked (bool /*clicked*/)
 {
 #ifdef WIN32
+  if (nbm_test_no_download ("libhamlib-4.dll")) return;   // revisione: fuori da Windows resta l'avviso di prima
   extern char* hamlib_version2;
   QString hamlib = QString(QLatin1String(hamlib_version2));
   SettingsGroup g {settings_, "Configuration"};
@@ -10703,6 +10720,21 @@ bool Configuration::impl::rig_share_apply (TransceiverFactory::ParameterPack& da
 bool Configuration::cat_thread_stuck () const
 {
   return m_->cat_watch_.stuck ();
+}
+
+// IC8TEM-Claude (18/12, voce 499): vedi Configuration.hpp e widgets/NbmCatPortWatch.hpp
+QString Configuration::cat_serial_port () const
+{
+  if (m_->rig_listen_only_ || m_->is_tci_) return {};   // voce 485: la copia in solo ascolto non si riconnette mai
+  if (TransceiverFactory::Capabilities::serial != m_->transceiver_factory_.CAT_port_type (m_->rig_params_.rig_name))
+    return {};
+  return m_->rig_params_.serial_port;
+}
+
+void Configuration::cat_port_lost (QString const& reason)
+{
+  if (!m_->rig_active_) return;
+  m_->handle_transceiver_failure (reason);
 }
 
 void Configuration::impl::handle_transceiver_failure (QString const& reason)

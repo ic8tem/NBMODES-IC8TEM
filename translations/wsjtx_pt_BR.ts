@@ -20862,6 +20862,18 @@ Enquanto o arquivo não voltar, a decodificação não inicia.</translation>
         <source>The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of the old band cleared. Turn them on again on the new band.</source>
         <translation>O rádio passou de %1 para %2: transmissão, Multi Answer e Hunt interrompidos, chamadas da banda anterior apagadas. Ative-os de novo na banda nova.</translation>
     </message>
+    <message>
+        <source>Decoder missing: decoding stopped. Click here for what to do</source>
+        <translation>Falta o decodificador: decodificação parada. Clique aqui para saber o que fazer</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked, often by the antivirus. Click to see which file and how to restore it.</source>
+        <translation>Falta um arquivo do decodificador ou ele está bloqueado, muitas vezes pelo antivírus. Clique para ver qual é o arquivo e como restaurá-lo.</translation>
+    </message>
+    <message>
+        <source>Decoding is stopped until the file is back. The message window explains which file is missing and what to do.</source>
+        <translation>A decodificação está parada até o arquivo voltar. A janela da mensagem explica qual arquivo falta e o que fazer.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

@@ -52,6 +52,20 @@ private Q_SLOTS:
     QVERIFY (checkGap (3600000, 10000));   // un'ora di standby fra due controlli
   }
 
+  // IC8TEM-Claude (18/12, voce 495, generale): la voce 476 sposta l'ora di Windows. I tempi del controllo vengono dal
+  // tempo dall'avvio del PC (nbm::power::uptimeMs): l'audio che arriva ogni 1 s resta «audio che arriva» anche se nel
+  // frattempo l'ora salta avanti di 30 s. Con l'ora di Windows (com'era) lo stesso giro dava audio fermo e TX spenta.
+  void clockJumpIsNotLostAudio ()
+  {
+    qint64 const uptimeAudio = 100000;           // ultimo blocco audio, tempo dall'avvio
+    qint64 const uptimeCheck = 101000;           // controllo 1 s dopo
+    qint64 const wallAudio = 1700000000000;      // gli stessi due momenti con l'ora di Windows...
+    qint64 const wallCheck = wallAudio + 1000 + 30000;   // ...corretta in avanti di 30 s nel mezzo
+    QVERIFY (decide (wallCheck, wallAudio, true, false).stalled);       // quello che succedeva prima
+    QVERIFY (!decide (uptimeCheck, uptimeAudio, true, false).stalled);  // ora
+    QVERIFY (!checkGap (uptimeCheck, uptimeCheck - 2000));              // e non e' nemmeno un buco da standby
+  }
+
   void sameCardFoundByName ()
   {
     QStringList const now {QStringLiteral ("Microfono (Realtek)"), QStringLiteral ("Microfono (USB Audio CODEC)")};

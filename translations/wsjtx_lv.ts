@@ -20734,6 +20734,18 @@ Kamēr fails nav atpakaļ, dekodēšana nesākas.</translation>
         <source>The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of the old band cleared. Turn them on again on the new band.</source>
         <translation>Radio pārgāja no %1 uz %2: raidīšana, Multi Answer un Hunt apturēti, vecās joslas zvani notīrīti. Ieslēdziet tos atkal jaunajā joslā.</translation>
     </message>
+    <message>
+        <source>Decoder missing: decoding stopped. Click here for what to do</source>
+        <translation>Trūkst dekodētāja: dekodēšana apturēta. Noklikšķiniet šeit, lai uzzinātu, kas jādara</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked, often by the antivirus. Click to see which file and how to restore it.</source>
+        <translation>Dekodētāja fails trūkst vai ir bloķēts, bieži vien pretvīrusu dēļ. Noklikšķiniet, lai redzētu, kurš fails tas ir un kā to atjaunot.</translation>
+    </message>
+    <message>
+        <source>Decoding is stopped until the file is back. The message window explains which file is missing and what to do.</source>
+        <translation>Dekodēšana ir apturēta, līdz fails atgriežas. Ziņojuma logā paskaidrots, kurš fails trūkst un kas jādara.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

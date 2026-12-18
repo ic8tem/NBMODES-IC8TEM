@@ -91,6 +91,9 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "widgets/NbmDiversity.hpp"   // IC8TEM-Claude (16/12, voce 450): doppio ascolto misurabile
 #include "widgets/NbmTxGap.hpp"     // IC8TEM-Claude (10/12, voce 181): TX nel buco libero
 #include "widgets/NbmTxOnDxFreq.hpp"   // IC8TEM-Claude (17/12, voce 482): TX sulla stessa frequenza del DX
+#include "widgets/NbmCatPortWatch.hpp"   // IC8TEM-Claude (18/12, voce 499): porta COM del CAT sparita
+#include "widgets/NbmIniBackup.hpp"   // IC8TEM-Claude (18/12, voce 499): copia dell'ultimo .ini buono
+#include "widgets/NbmPileup.hpp"   // IC8TEM-Claude (18/12, voce 499): misura del pile-up
 #include "OperatingFrequency.hpp"
 #include "OperatingBand.hpp"
 #include "ModeEntry.hpp"
@@ -134,6 +137,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "widgets/NbmReconnect.hpp"
 #include "widgets/NbmAudioStall.hpp"   // IC8TEM-Claude (18/12, voce 495): audio fermo
 #include "widgets/NbmResume.hpp"       // IC8TEM-Claude (18/12, voce 495): ripresa dopo standby
+#include "widgets/NbmPowerEvents.hpp"  // voce 495: nbm::power::uptimeMs, tempo che l'ora di Windows (voce 476) non sposta
 #include "widgets/NbmUdpPorts.hpp"     // IC8TEM-Claude (18/12, voce 495): porte UDP di piu' NBMODES
 #include "DecodeOperatingContext.hpp"
 #include "DecodeOutputPlan.hpp"
@@ -1471,6 +1475,7 @@ private:
     bool qso {false};  // 6/12: mi ha mandato R+rapporto o RRR (QSO a meta'): passa davanti nella coda
     int path {0};      // 10/12 (voce 200): tratta aperta 0-100 (nbm::ma::pathScore), solo spareggio; 0 = spento
     int trendAdj {0};  // IC8TEM-Claude (10/12, voce 182): bonus/malus dell'andamento dell'SNR (nbm::ma::SnrTrend)
+    bool answered {false};  // 18/12 (voce 499): rimesso in coda dalla tacca dopo avermi gia' risposto
   };
   // IC8TEM-Claude (9/12, voce 7): Hound automatico con la coda del Fox (mainwindow_houndauto.cpp)
   void nbmHoundAutoSetup ();
@@ -1592,6 +1597,30 @@ private:
   void nbmListenOnlyApplyLock ();           // voce 485: Abilita TX, Tune e CQ grigi col motivo
   bool m_nbmListenOnlyLocked {false};
   QList<QPair<bool, QString>> m_nbmListenOnlySaved;
+  // IC8TEM-Claude (18/12, voce 499, IC8TEM: «Riconnette da solo»): porta COM del CAT sparita (cavo USB staccato):
+  // niente tentativi d'apertura finche' manca, controllo ogni 5 s, CAT riaperto appena torna (mainwindow_v499.cpp)
+  nbm::catport::Watch m_nbmCatPort;
+  QTimer m_nbmCatPortPoll;                  // ogni 5 s, solo mentre la porta manca
+  QTimer m_nbmCatPortSettle;                // messaggio di Windows dei dispositivi cambiati: un controllo solo
+  void nbmCatPortSetup ();
+  bool nbmCatPortCheck (char const * why, bool failing = false);   // vero se la porta manca
+  bool nbmCatPortPresent (QString const& port) const;
+  // IC8TEM-Claude (18/12, voce 499, IC8TEM: «Ferma MA e Caccia»): banda cambiata dalla manopola della radio con MA o
+  // Caccia accese (regola in nbm::ma::BandKnobGuard)
+  nbm::ma::BandKnobGuard m_nbmBandKnob;
+  QTimer m_nbmBandKnobTimer;                // conferma della banda nuova dopo kConfirmMs
+  qint64 m_nbmBandKnobAskedMs {0};          // ora dell'ultimo cambio di RX mandato davvero alla radio da NBMODES
+  void nbmBandKnobObserve (bool nbmodesRequest);
+  void nbmBandKnobConfirm ();
+  void nbmBandKnobStop (QString const& from, QString const& to);
+  // IC8TEM-Claude (18/12, voce 499, IC8TEM: «Copia di sicurezza»): copia dell'ultimo .ini buono (nbm::inibackup)
+  nbm::inibackup::Watch m_nbmIniWatch;
+  void nbmIniBackupSetup ();
+  void nbmIniBackupTick ();
+  // IC8TEM-Claude (18/12, voce 499, IC8TEM: «Mostro prima le importanti»): misura del lavoro della finestra nel pile-up
+  nbm::pileup::Meter m_nbmPileup;
+  void nbmPileupPeriodEnd (QString const& mode);
+  void nbmPileupTestSetup ();               // solo --test-mode: NBM_PILEUP_WAV decodificato a ripetizione
   bool nbmOfflineBandBlocksTx ();                 // voce 479: finestra e radio su bande diverse -> niente TX   // voce 479: la banda scelta a radio ferma, appena risponde
   bool m_nbmRecoverDispatch {false};        // dopo un rifiuto: invia la frequenza scelta anche a Monitor spento
   bool m_nbmFailedTxPath {false};           // la frequenza rifiutata era quella di trasmissione (split)
@@ -1652,6 +1681,8 @@ private:
   QString m_nbmMaPeriod;
   QString m_nbmMaTarget;
   int m_nbmMaTries {0};
+  QString m_nbmMaTargetSince;          // 18/12 (voce 499): periodo in cui il bersaglio seriale e' stato preso
+  bool m_nbmMaTargetAnswered {false};  // 18/12 (voce 499): il bersaglio seriale mi ha risposto (se no lo lascio dopo 3)
   QString m_nbmMaTriedPeriod;
   QString m_nbmMaTxTo;                       // IC8TEM-Claude (4/12, log IK0NHT): bersaglio dell'ultima TX partita, prova non ancora contata
   qint64 m_nbmMaTxFirstMs {0};               // prima TX verso m_nbmMaTxTo non ancora contata
@@ -1696,6 +1727,8 @@ private:
     QString rr73At;    // 4/12: periodo in cui e' stato messo l'RR73 (le passate successive lo rimettono nell'onda)
     bool rFirst {false};   // 4/12: mi ha chiamato col rapporto (senza locatore): rispondo R+rapporto
     bool tx1 {false};      // 6/12 (IC8TEM): cliccato dall'operatore, mando il Tx1 (nominativo e locatore) finche' risponde
+    QString since;         // 18/12 (voce 499): periodo in cui l'ho preso dalla coda
+    bool answered {false}; // 18/12 (voce 499): mi ha risposto almeno una volta (se no lo lascio dopo 3 prove)
   };
   QList<NbmMaSlot> m_nbmMaSlots;
   bool m_nbmMaCqAfterQso {false};   // 4/12 collaudo passo 4: QSO seriale chiuso dalla MA, a coda vuota si torna in CQ con la TX
@@ -2518,6 +2551,9 @@ private:
   void nbmReinitWizard ();   // #18 riconfigurazione guidata a step         // 0 QLog, 1 Log4OM, 2 ADIF   // test di collaudo automatici (log verboso)
   void nbmSyncGridColors (); // colori «quadrato/DXCC nuovo» della finestra Locatori dai colori decodifiche
   qint64 m_nbmLastRxAudioMs {0};              // ultimo blocco audio ricevuto (controllo "nessun audio")
+  // IC8TEM-Claude (18/12, voce 495, generale): lo stesso, in ms dall'avvio del PC (nbm::power::uptimeMs): l'ora di
+  // Windows la sposta la voce 476 e un salto avanti di 5 s sembrava audio fermo. Lo usa il controllo «nessun audio»
+  qint64 m_nbmLastRxAudioMono {0};
   // IC8TEM-Claude (9/12, voce 31): riconnessione automatica ogni 5 s, senza finestre, del CAT e della scheda audio
   nbm::Reconnect m_nbmCatReconnect;
   nbm::Reconnect m_nbmAudioReconnect;
@@ -2535,7 +2571,6 @@ private:
   void nbmPcResumed (char const * how);       // risveglio: «Abilita TX» spento, radio e audio riaperti
   void nbmReopenAfterResume ();
   nbm::resume::Detector m_nbmResume;
-  QElapsedTimer m_nbmResumeClock;
   qint64 m_nbmSuspendNoticeMs {0};            // avviso di standby gia' gestito (arriva a ogni finestra)
   // IC8TEM-Claude (18/12, voce 495, IC8TEM: «popup con richiesta nuove porte o ricerca altre»): porte UDP gia' usate da
   // un altro NBMODES aperto sullo stesso PC
@@ -3328,6 +3363,9 @@ private:
   bool nbmDecoderMissingPopup (QString const& file, bool retry);
   bool nbmProcessFileMissing (QString const& program);
   QStringList m_nbmMissingShown;
+  void nbmDecoderMissingBar (QString const& file);
+  QString m_nbmMissingFile;          // file del decoder che manca (vuoto: niente)
+  QLabel * m_nbmMissingLabel {nullptr};
   bool m_nbmDecExitPending {false};
   int m_nbmDecStartRetries {0};
   nbm::decrestart::State m_nbmDecExit;

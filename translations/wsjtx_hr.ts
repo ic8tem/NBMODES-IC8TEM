@@ -20862,6 +20862,18 @@ Dok se datoteka ne vrati, dekodiranje se ne pokreće.</translation>
         <source>The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of the old band cleared. Turn them on again on the new band.</source>
         <translation>Radio je prešao s %1 na %2: odašiljanje, Multi Answer i Hunt zaustavljeni, pozivi starog opsega obrisani. Ponovno ih uključite na novom opsegu.</translation>
     </message>
+    <message>
+        <source>Decoder missing: decoding stopped. Click here for what to do</source>
+        <translation>Dekoder nedostaje: dekodiranje je zaustavljeno. Kliknite ovdje da vidite što učiniti</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked, often by the antivirus. Click to see which file and how to restore it.</source>
+        <translation>Datoteka dekodera nedostaje ili je blokirana, često zbog antivirusa. Kliknite da vidite koja je to datoteka i kako je vratiti.</translation>
+    </message>
+    <message>
+        <source>Decoding is stopped until the file is back. The message window explains which file is missing and what to do.</source>
+        <translation>Dekodiranje je zaustavljeno dok se datoteka ne vrati. Prozor s porukom objašnjava koja datoteka nedostaje i što učiniti.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

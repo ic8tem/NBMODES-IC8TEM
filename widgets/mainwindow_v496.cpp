@@ -31,6 +31,7 @@
 #include <QPushButton>
 #include <QSplashScreen>
 #include <QStandardPaths>
+#include <QStatusBar>
 #include <QTimer>
 #include <QtConcurrent/QtConcurrentRun>
 
@@ -370,8 +371,14 @@ bool MainWindow::nbmDecoderFileMissing (DecoderBackend::Failure const& failure)
     }
   LOG_WARN ("DECODER: non parte, " << why.toStdString () << " (" << program.toStdString ()
             << "). Antivirus? Popup all'operatore, decodifica ferma finche' il file non torna");
-  // il popup fuori dal segnale del processo (a volte arriva dentro QProcess::start, nel costruttore)
-  QTimer::singleShot (0, this, [this, file] {nbmDecoderMissingPopup (file, true);});
+  m_nbmMissingFile = file;   // da subito: niente «Decoder is starting» nella barra
+  // scritta, riquadro e popup fuori dal segnale del processo (a volte arriva dentro QProcess::start, nel costruttore,
+  // prima che la vista NBMODES e il suo riquadro degli errori esistano)
+  QTimer::singleShot (0, this, [this, file] {
+      if (m_nbmMissingFile != file) return;   // decoder gia' tornato
+      nbmDecoderMissingBar (file);
+      nbmDecoderMissingPopup (file, true);
+    });
   return true;
 }
 
@@ -415,6 +422,48 @@ bool MainWindow::nbmProcessFileMissing (QString const& program)
   return true;
 }
 
+// IC8TEM-Claude (18/12, voce 496 pezzo 4, sessione generale: «correggi nella 496 il messaggio sbagliato»): con il
+// decoder fermo perche' manca un file la barra di stato ripeteva a ogni periodo «Decoder is starting; decode request
+// skipped.». Ora una scritta fissa in rosso nella barra, una volta sola, che rimanda al popup (un clic lo riapre),
+// e la stessa cosa nel riquadro rosso degli errori della finestra principale (nbmShowError: nella vista NBMODES la
+// barra di stato e' nascosta). File vuoto: decoder di nuovo pronto, scritta e riquadro spariscono
+void MainWindow::nbmDecoderMissingBar (QString const& file)
+{
+  bool const was = m_nbmMissingLabel && m_nbmMissingLabel->isVisible ();
+  m_nbmMissingFile = file;
+  if (file.isEmpty ())
+    {
+      if (m_nbmMissingLabel) m_nbmMissingLabel->hide ();
+      // il riquadro degli errori (widgets/mainwindow_nbmlayout.cpp, nbmErrorBanner) si chiude solo se dice ancora questo
+      auto * const banner = findChild<QLabel *> (QStringLiteral ("nbmErrorBanner"));
+      if (banner && banner->isVisible ()
+          && banner->text ().contains (QStringLiteral ("<b>%1</b>").arg (tr ("Decoder file missing").toHtmlEscaped ())))
+        banner->hide ();
+      return;
+    }
+  if (!was)
+    nbmShowError (tr ("Decoder file missing"),
+                  tr ("Decoding is stopped until the file is back. The message window explains which file is missing "
+                      "and what to do."));
+  if (!m_nbmMissingLabel)
+    {
+      m_nbmMissingLabel = new QLabel {this};
+      m_nbmMissingLabel->setObjectName (QStringLiteral ("nbmDecoderMissingLabel"));
+      m_nbmMissingLabel->setStyleSheet (QStringLiteral ("QLabel{background-color: #ff6666; color: #000000; padding: 0 6px;}"));
+      m_nbmMissingLabel->setTextFormat (Qt::RichText);
+      m_nbmMissingLabel->setText (QStringLiteral ("<a href=\"#\" style=\"color:#000000;\">")
+                                  + tr ("Decoder missing: decoding stopped. Click here for what to do").toHtmlEscaped ()
+                                  + QStringLiteral ("</a>"));
+      m_nbmMissingLabel->setToolTip (tr ("A decoder file is missing or blocked, often by the antivirus. "
+                                         "Click to see which file and how to restore it."));
+      connect (m_nbmMissingLabel, &QLabel::linkActivated, this, [this] {
+          if (!m_nbmMissingFile.isEmpty ()) nbmDecoderMissingPopup (m_nbmMissingFile, true);
+        });
+      statusBar ()->addPermanentWidget (m_nbmMissingLabel);
+    }
+  m_nbmMissingLabel->show ();
+}
+
 // ---------------------------------------------------------------------------------------------------------------------
 // all'avvio (fine del costruttore)
 void MainWindow::nbmV496Setup ()
@@ -424,6 +473,11 @@ void MainWindow::nbmV496Setup ()
       if (m_nbmDecExitPending) LOG_INFO ("DECODER: ripartito dopo l'uscita da solo");
       m_nbmDecExitPending = false;
       m_nbmDecStartRetries = 0;
+      if (!m_nbmMissingFile.isEmpty ())
+        {
+          LOG_INFO ("DECODER: il file che mancava e' tornato, decoder pronto");
+          nbmDecoderMissingBar ({});
+        }
     });
   // QSO rimasti in riserva dalla sessione prima (log bloccato fino alla chiusura, o crash): si aggiungono al log 15 s
   // dopo l'avvio, fuori dal momento piu' carico, e poi ogni minuto finche' il file c'e'

@@ -17,7 +17,7 @@ void MainWindow::showSoundInError(const QString& errorMsg)
   LOG_WARN ("Scheda audio: errore in ingresso \"" << errorMsg.toStdString () << "\": riavvio automatico ogni 5 s");
   nbmShowError (tr ("Error in Sound Input"),
                 errorMsg + QStringLiteral ("\n") + tr ("NBMODES restarts the sound card by itself every 5 s."));
-  m_nbmAudioReconnect.failed (QDateTime::currentMSecsSinceEpoch ());
+  m_nbmAudioReconnect.failed (nbm::power::uptimeMs ());   // voce 495: stesso tempo di nbmReconnectTick
 }
 
 void MainWindow::showSoundOutError(TxEvidence::TxOutputError const& error)

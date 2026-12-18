@@ -86,6 +86,34 @@ private slots:
     QCOMPARE (n.level (), 1);
   }
 
+  // IC8TEM-Claude (18/12, voce 490): spare = gradini gia' presi dalla banda (prima la banda, poi cicli e sensibilita')
+  void spareTakesOneStep ()
+  {
+    nbm::DecodeLoadGovernor g;
+    QVERIFY (!g.observe (4500, 4000, 7, nbm::kThinSteps, 1));   // in ritardo: il gradino lo ha preso la banda
+    QCOMPARE (g.level (), 0);
+    QVERIFY (g.observe (4500, 4000, 7, nbm::kThinSteps));
+    QCOMPARE (g.level (), 1);
+    nbm::DecodeLoadGovernor f;
+    QVERIFY (!f.observe (7100, 4000, 7, nbm::kThinSteps, 1));    // molto oltre: «Prima i 3000 Hz», niente
+    QCOMPARE (f.level (), 0);
+    QVERIFY (f.observe (5400, 4000, 7, nbm::kThinSteps));        // la prima a 3000 Hz: non conta quella a 4000
+    QCOMPARE (f.level (), 1);
+    QVERIFY (f.observe (5400, 4000, 7, nbm::kThinSteps));        // seconda oltre il 125%: salto ai candidati come prima
+    QCOMPARE (f.level (), nbm::kThinSteps);
+    nbm::DecodeLoadGovernor b;                                   // conto delle buone azzerato anche dalla banda
+    b.observe (4500, 4000, 7);
+    for (int i = 0; i < 5; ++i) b.observe (1000, 4000, 7);
+    QVERIFY (!b.observe (4500, 4000, 7, 0, 1));
+    for (int i = 0; i < 5; ++i) b.observe (1000, 4000, 7);
+    QCOMPARE (b.level (), 1);
+    QVERIFY (b.observe (1000, 4000, 7));
+    QCOMPARE (b.level (), 0);
+    nbm::DecodeLoadGovernor q;
+    QVERIFY (!q.observe (1000, 4000, 7, nbm::kThinSteps, 1));    // in tempo: spare non cambia niente
+    QCOMPARE (q.level (), 0);
+  }
+
   void slowPcClimbsAndHolds ()
   {
     // mediane misurate sul PC lento simulato (1 core, 30 WAV FT8 affollati del 1/12), livelli 0..7

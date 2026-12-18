@@ -6,6 +6,10 @@
 #include <QNetworkReply>
 #include <QDir>
 #include <QByteArray>
+#include <QStandardPaths>
+
+#include "Logger.hpp"
+#include "widgets/NbmTestNoNet.hpp"   // voce 492 terzo punto: niente download in prova
 
 #include "moc_RemoteFile.cpp"
 
@@ -120,6 +124,16 @@ bool RemoteFile::sync (QUrl const& url, bool local, bool force)
 
 void RemoteFile::download (QUrl url)
 {
+  // IC8TEM-Claude (18/12, voce 492 terzo punto, IC8TEM: «niente download in prova»): in --test-mode Aiuto ->
+  // «Scarica campioni» non va in rete ne' per l'elenco ne' per i file: come uno scaricamento non riuscito (stessa
+  // via del caso «SSL mancante» qui sotto), con una riga nel registro e nessun messaggio a video
+  if (nbm::testnet::fileDownload (QStandardPaths::isTestModeEnabled ()) == nbm::testnet::Net::Blocked)
+    {
+      LOG_INFO ("Scarica campioni: --test-mode, niente scaricamento di " << url.toDisplayString ().toStdString () << " (prove senza internet)");
+      is_valid_ = false;
+      if (listener_) listener_->download_finished (false);
+      return;
+    }
 #if QT_VERSION < QT_VERSION_CHECK(5, 15, 0)
   if (QNetworkAccessManager::Accessible != network_manager_->networkAccessible ()) {
     // try and recover network access for QNAM

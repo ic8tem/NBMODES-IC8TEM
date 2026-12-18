@@ -21493,6 +21493,18 @@ Until the file is back, decoding does not start.</source>
         <source>The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of the old band cleared. Turn them on again on the new band.</source>
         <translation>電台已從 %1 切換到 %2：發送、Multi Answer 和 Hunt 已停止，舊波段的呼叫已清除。請在新波段上重新開啟。</translation>
     </message>
+    <message>
+        <source>Decoder missing: decoding stopped. Click here for what to do</source>
+        <translation>缺少解碼器：解碼已停止。點擊此處查看處理方式</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked, often by the antivirus. Click to see which file and how to restore it.</source>
+        <translation>解碼器檔案遺失或被封鎖，通常是防毒軟體所致。點擊可查看是哪個檔案以及如何還原。</translation>
+    </message>
+    <message>
+        <source>Decoding is stopped until the file is back. The message window explains which file is missing and what to do.</source>
+        <translation>在檔案恢復之前，解碼將保持停止。訊息視窗會說明缺少哪個檔案以及該怎麼做。</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

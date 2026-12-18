@@ -21055,6 +21055,18 @@ Amíg a fájl vissza nem kerül, a dekódolás nem indul el.</translation>
         <source>The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of the old band cleared. Turn them on again on the new band.</source>
         <translation>A rádió %1 sávról %2 sávra váltott: az adás, a Multi Answer és a Hunt leállt, a régi sáv hívásai törölve. Kapcsolja be őket újra az új sávon.</translation>
     </message>
+    <message>
+        <source>Decoder missing: decoding stopped. Click here for what to do</source>
+        <translation>Hiányzik a dekóder: a dekódolás leállt. Kattintson ide, hogy megtudja, mit tegyen</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked, often by the antivirus. Click to see which file and how to restore it.</source>
+        <translation>Egy dekóderfájl hiányzik vagy le van tiltva, gyakran a vírusirtó miatt. Kattintson, hogy lássa, melyik fájl az, és hogyan állíthatja vissza.</translation>
+    </message>
+    <message>
+        <source>Decoding is stopped until the file is back. The message window explains which file is missing and what to do.</source>
+        <translation>A dekódolás addig áll, amíg a fájl vissza nem kerül. Az üzenetablak elmagyarázza, melyik fájl hiányzik, és mit kell tenni.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
