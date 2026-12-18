@@ -2099,6 +2099,22 @@ MainWindow::MainWindow(QDir const& temp_directory,
              cancelBestSPForCQSelection ();
            });
   m_audioThread.start (m_audioThreadPriority);
+  {
+    // IC8TEM-Claude (18/12, voce 494, IC8TEM: «Ferma la TX dopo 15 s»): il cane da guardia ferma l'audio di TX con la
+    // finestra ferma. Modulatore e flusso JTTY vivono nel thread dell'audio, vivo anche quando la finestra e' ferma:
+    // la funzione (chiamata dal thread di guardia) accoda solo due lavori a quel thread, che li esegue lui. I puntatori
+    // restano validi: il distruttore toglie la funzione (con il mutex del cane da guardia) prima di fermare il thread
+    // dell'audio, che e' quello che cancella gli oggetti
+    auto * const modulator = m_modulator;
+    auto * const jtty = m_jttyTxStream;
+    nbm::guiwatch::setAudioStop ([modulator, jtty] (std::function<void ()> done) {
+        QMetaObject::invokeMethod (jtty, [jtty] {if (jtty->isActive ()) jtty->stop ();}, Qt::QueuedConnection);
+        QMetaObject::invokeMethod (modulator, [modulator, done] {
+            if (modulator->isActive () || modulator->isTuning ()) modulator->tune (false);   // tune (false) = stop rapido
+            done ();
+          }, Qt::QueuedConnection);
+      });
+  }
 
   {
     //delete any .quit file that might have been left lying around
@@ -2922,6 +2938,7 @@ MainWindow::~MainWindow()
     auto fname {QDir::toNativeSeparators(m_config.writeable_data_dir ().absoluteFilePath ("wsjtx_wisdom.dat"))};
     fftwf_export_wisdom_to_filename (fname.toLocal8Bit ());
   }
+  nbm::guiwatch::setAudioStop ({});   // voce 494: prima che il thread dell'audio cancelli il modulatore
   {
     PerformanceTrace::Phase audio_shutdown {"audio_thread.shutdown"};
     m_audioThread.quit ();
@@ -10214,8 +10231,37 @@ static void nbmSetStyleSheet (QWidget & w, QString const& css)
   if (w.styleSheet () != css) w.setStyleSheet (css);
 }
 
+// IC8TEM-Claude (18/12, voce 494, IC8TEM: «Ferma la TX dopo 15 s»): mentre la finestra era ferma il cane da guardia
+// ha tolto audio e PTT (NbmGuiWatch.cpp). La finestra, appena riparte, non deve riprendere la TX da sola: Halt come
+// dal pulsante (Abilita TX spento, Tune spento, TX ferma, Caccia e MA non la riaccendono), stato della radio riportato
+// in ricezione, una riga nel registro e il riquadro rosso. Chiamata in testa a guiUpdate (ogni 100 ms) e in startTx2
+// prima dell'avvio dell'audio, cosi' un avvio rimasto in coda durante il blocco non passa
+bool MainWindow::nbmGuiWatchTxHeld ()
+{
+  if (!nbm::guiwatch::txHeld ()) return false;
+  static bool halting = false;   // solo thread della finestra
+  if (halting) return true;
+  // revisione avversaria: tolto anche se qualcosa qui lanciasse, se no guiUpdate tornerebbe subito per sempre
+  struct Halting {Halting () {halting = true;} ~Halting () {halting = false;}};
+  {
+    Halting const scope;
+    LOG_WARN ("Cane da guardia (voce 494): la finestra riparte dopo un blocco durante la TX; TX gia' fermata (PTT e"
+              " audio tolti), ora «Abilita TX» spento e Halt: la TX non riparte da sola");
+    requestTxStop (TxEvidence::TxStopReason::Error);
+    if (m_auto) auto_tx_mode (false);
+    m_config.transceiver_ptt (false);   // con txHeld ancora vero: alla radio PTT, Tune e audio TCI spenti
+    nbm::guiwatch::setTxRequested (false);   // anche senza radio aperta (transceiver_ptt allora non arriva)
+    nbm::guiwatch::takeTxHeld ();
+  }
+  nbmShowError (tr ("Transmission stopped"),
+                tr ("NBMODES did not respond for more than 15 s during the transmission: PTT and audio were released"
+                    " and Enable TX was switched off. Check the radio, then enable TX again by hand."));
+  return true;
+}
+
 void MainWindow::guiUpdate()
 {
+  if (nbmGuiWatchTxHeld ()) return;   // voce 494
   if (jttyDrainInProgress()) return;
   nbmTxLockTick ();   // IC8TEM-Claude (10/12, voce 212): battito del blocco TX fra istanze (niente se spento)
   static char message[38];
@@ -11544,6 +11590,8 @@ bool MainWindow::startTx2()
     }
   // IC8TEM-Claude (17/12, voce 485): anche l'avvio diretto (JTTY, PTT a VOX) con la radio di un altro NBMODES
   if (nbmListenOnlyBlocksTx ()) return false;
+  // IC8TEM-Claude (18/12, voce 494): anche un avvio dell'audio rimasto in coda durante un blocco della finestra in TX
+  if (nbmGuiWatchTxHeld ()) return false;
   // IC8TEM-Claude (5/12, B2): avvio diretto senza guiUpdate (JTTY da MMTTY/N1MM, PTT a VOX):
   // anche qui niente TX con la coppia crossband se la radio non e' sul dial TX calcolato
   if (g_iptt == 0 && m_nbmXbandOn && !nbmCrossbandTxOk (true)) return false;

@@ -1102,6 +1102,7 @@ private:
                                  unsigned sequence_number) const;
   Q_SIGNAL void stop_transceiver () const;
   Q_SIGNAL void power_off_transceiver () const;   // voce 413: solo alla chiusura di NBMODES, prima di stop
+  Q_SIGNAL void release_ptt_transceiver () const;  // voce 494: dal cane da guardia, finestra ferma in TX
   Q_SIGNAL void enqueue_jtty_pcm (QByteArray const&, TxAudioQueueEpoch, qint64) const;
   Q_SIGNAL void clear_jtty_pcm (TxAudioQueueEpoch) const;
   Q_SIGNAL void receive_discontinuity (JttyReceiveReason) const;
@@ -4814,6 +4815,13 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
         Q_EMIT stop_transceiver ();
         QMetaObject::invokeMethod (cat_ping_marker_, [done] {done ();}, Qt::QueuedConnection);
       });
+    // IC8TEM-Claude (18/12, voce 494, IC8TEM: «Ferma la TX dopo 15 s»): stessa strada per togliere solo PTT e Tune
+    // (Transceiver::release_ptt) con la radio che resta collegata. Senza radio aperta il segnale non e' collegato e
+    // non succede nulla; il marcatore conferma comunque che il thread della radio e' vivo
+    nbm::guiwatch::setRigRelease ([this] (std::function<void ()> done) {
+        Q_EMIT release_ptt_transceiver ();
+        QMetaObject::invokeMethod (cat_ping_marker_, [done] {done ();}, Qt::QueuedConnection);
+      });
   }
 
   ui_->eqsluser_edit->setText (eqsl_username_);
@@ -4825,6 +4833,7 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
 Configuration::impl::~impl ()
 {
   nbm::guiwatch::setRigStop ({});   // IC8TEM-Claude (17/12, voce 487): il cane da guardia non tocca piu' questa radio
+  nbm::guiwatch::setRigRelease ({});   // voce 494
   {
     PerformanceTrace::Phase transceiver_thread {"transceiver_thread.shutdown"};
     transceiver_thread_->quit ();
@@ -9893,6 +9902,9 @@ bool Configuration::impl::open_rig (bool force)
           rig_connections_ << connect (this, &Configuration::impl::start_transceiver, rig.get (), &Transceiver::start);
           rig_connections_ << connect (this, &Configuration::impl::stop_transceiver, rig.get (), &Transceiver::stop);
           rig_connections_ << connect (this, &Configuration::impl::power_off_transceiver, rig.get (), &Transceiver::power_off);
+          // voce 494: emesso dal thread del cane da guardia, arriva in coda al thread della radio
+          rig_connections_ << connect (this, &Configuration::impl::release_ptt_transceiver, rig.get (), &Transceiver::release_ptt,
+                                       Qt::QueuedConnection);
 
           auto p = rig.release ();	// take ownership
 
@@ -9982,6 +9994,18 @@ void Configuration::impl::notify_mode_control (RadioModePolicy::State previous)
 
 void Configuration::impl::send_transceiver (MODE mode)
 {
+  // IC8TEM-Claude (18/12, voce 494, IC8TEM: «Ferma la TX dopo 15 s»): il cane da guardia ha tolto PTT, Tune e audio
+  // TCI nel thread della radio mentre la finestra era ferma. Lo stato qui dice ancora «in TX»: mandarlo cosi' (per
+  // un cambio di frequenza o di volume, appena la finestra riparte) rimetterebbe in trasmissione la radio. Finche' la
+  // finestra non ha spento la TX (MainWindow::nbmGuiWatchTxHeld) si manda sempre in ricezione
+  if (nbm::guiwatch::txHeld () && (cached_rig_state_.ptt () || cached_rig_state_.tune () || cached_rig_state_.tx_audio ()))
+    {
+      cached_rig_state_.ptt (false);
+      cached_rig_state_.tune (false);
+      cached_rig_state_.tx_audio (false);
+      nbm::guiwatch::setTxRequested (false);
+      LOG_WARN ("Cane da guardia (voce 494): TX fermata a finestra ferma, alla radio si manda PTT spento");
+    }
   auto command = cached_rig_state_;
   command.mode (mode);
   // 12/12 (IZ8DSX, IC-9700): con Split operation «None» mai una frequenza TX verso la radio (accenderebbe lo split)
@@ -10199,6 +10223,13 @@ void Configuration::impl::transceiver_mode (MODE m)
 
 void Configuration::impl::transceiver_ptt (bool on)
 {
+  // IC8TEM-Claude (18/12, voce 494): TX fermata dal cane da guardia e non ancora spenta dalla finestra: niente PTT
+  // (per esempio un ptt1Timer o un guiUpdate rimasti in coda durante il blocco)
+  if (on && nbm::guiwatch::txHeld ())
+    {
+      LOG_WARN ("Cane da guardia (voce 494): PTT rifiutato, la TX e' stata fermata a finestra ferma");
+      return;
+    }
   if (on && !self_->radio_mode_ready ()) return;
   cached_rig_state_.online (true); // we want the rig online
   cached_rig_state_.ptt (on);
@@ -10226,6 +10257,11 @@ void Configuration::impl::transceiver_audio (bool on)
 
 void Configuration::impl::transceiver_tune (bool on)
 {
+  if (on && nbm::guiwatch::txHeld ())   // voce 494: come transceiver_ptt
+    {
+      LOG_WARN ("Cane da guardia (voce 494): Tune rifiutato, la TX e' stata fermata a finestra ferma");
+      return;
+    }
   if (on && !self_->radio_mode_ready ()) return;
   cached_rig_state_.online (true); // we want the rig online
   //cached_rig_state_.ptt (on);
@@ -10313,6 +10349,11 @@ void Configuration::impl::transceiver_volume (double volume)
 
 void Configuration::impl::transceiver_modulator_start (TxEvidence::TxRequest const& request)
 {
+  if (nbm::guiwatch::txHeld ())   // voce 494: niente audio TCI dopo un arresto del cane da guardia
+    {
+      LOG_WARN ("Cane da guardia (voce 494): audio TCI rifiutato, la TX e' stata fermata a finestra ferma");
+      return;
+    }
   cached_rig_state_.online (true); // we want the rig online
   if (!cached_rig_state_.tx_audio())
   {
