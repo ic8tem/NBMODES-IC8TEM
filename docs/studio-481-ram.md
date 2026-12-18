@@ -154,6 +154,39 @@ Banco nel programma vero (`--test-mode`, registrazioni d'esempio sul CABLE, 4-8 
 
 Decoder uguale. Nessun crash.
 
+## Secondo giro CPU/GPU/RAM (18/12 notte): 1.10.0 contro rel1100 completa
+
+Confronto:
+- 1.10.0: copia di `wsjtx-build-1100`;
+- rel1100: 86ba3c4d8 con A14 e A9, ramo `claude/v481-a14-a9`.
+
+Condizioni della prova:
+- 2 core (affinità, `OMP_NUM_THREADS=2`), come la voce 462;
+- `--test-mode`, registrazioni d'esempio sul CABLE, 60 s di riscaldamento e 300 s di misura (FT8 10 minuti: 600 s);
+- fase tardiva spenta in tutte e due le versioni: la 1.10.0 non ha la correzione della 484 e il suo WAV tardivo finirebbe nel NBMODES in aria. Verificato: nessuna riga (L) e nessun file nuovo nella cartella comune.
+
+Valori della GUI (nbmodes.exe): CPU in % di un core, memoria in MB.
+
+| Caso | CPU GUI | CPU decoder | in uso GUI | impegnata GUI | fine decodifica dopo il periodo | righe |
+|---|---|---|---|---|---|---|
+| FT8 a riposo, senza audio | 1,2 → 1,0 | 0,1 → 0,1 | 122 → 122 | 211 → 131 | — | 0 → 0 |
+| FT8 vista normale (2 corse alternate, PC più calmo) | 2,0 / 1,8 → 2,0 / 1,7 | 17,7 / 14,9 → 17,3 / 15,0 | 122-125 → 126 | 211-212 → 133 | 3,0 / 2,1 → 2,5 / 1,9 s | 509 / 503 → 502 / 503 |
+| FT8 vista compatta | 2,1 → 1,5 | 18,1 → 27,1 (PC al 100%) | 170 → 127 | 212 → 134 | 5,6 → 4,9 s | 479 → 522 |
+| FT8 10 minuti | 2,5 → 2,4 | 13,5 → 16,0 | 168 → 125 | 213 → 135 | 4,9 → 2,9 s | 958 → 1007 |
+| FT8 cascata su GPU | 2,4 → 2,8 | 31,1 → 15,0 | 177 → 179 | 239 → 161 | 4,1 → 2,2 s | 528 → 509 |
+| FT4 | 2,4 → 2,2 | 2,3 → 2,1 | 123 → 125 | 211 → 133 | 5,8 → 5,5 s | 280 → 269 |
+| Q65-30A | 1,1 → 1,0 | 5,1 → 7,0 | 122 → 124 | 210 → 132 | 4,9 → 2,2 s | 0 → 0 |
+| MSK144, ping densi (corse del profilo) | 132,6 → 140,7 | 0,1 → 0,1 | 135 → 138 | 235 → 151 | — | 25 → 28 |
+| FT8 con la fase tardiva accesa (solo la nuova) | — → 7,9 (picco 94) | — → 17,7 | — → 165 | — → 257 | — → 2,6 s | — → 510 |
+
+Risultato:
+- **Nessun peggioramento di CPU.** Le differenze del decoder FT8 nel primo giro (compatta +50%, GPU −50%) erano rumore: il PC era al 98-100% per le compilazioni delle altre sessioni. Le due corse alternate con il PC più calmo danno valori uguali.
+- **MSK144:** nel primo giro la nuova era al 160% contro il 53% della 1.10.0. Rifatte le due corse con il profilo delle pile (campiona2, 150 s), le due versioni hanno lo stesso profilo funzione per funzione: `MainWindow::nbmPingPick` → `nbm_msk144_pick_` → `msk144sync_` / `msk144_freq_search_` (60%), `tweak1_` (20%), cioè la decodifica dei ping del display MS. Questa c'era già nella 1.10.0 (voce 462, punto 1; la 473 non l'ha cambiata). Il 53% era una corsa in cui la 1.10.0 aveva preso solo 3 ping. Costo alto, ma non nuovo. Resta una proposta per i PC a 2 core, perché cambia le decodifiche: decodifica automatica del ping con meno profondità o senza ricerca di frequenza larga.
+- **Memoria impegnata della GUI:** da −78 a −80 MB in ogni caso (A9). Memoria in uso uguale o più bassa (FT8 compatta e FT8 10 minuti −43 MB).
+- **Fine della decodifica dopo il periodo:** prima in quasi tutti i casi.
+- **Fase tardiva accesa:** +122 MB di impegnata e +40 MB in uso per il motore MSHV, CPU della GUI al 7,9% di media con picchi al 94% di un core alla fine del periodo. Senza confronto con la 1.10.0, per il motivo detto sopra.
+
 ## Proposte (decide IC8TEM)
 
 - CALL3: un solo vettore di hash per l'indice e la fase tardiva, 5-10 MB.
+- MSK144 sui PC a 2 core: decodifica automatica del ping del display MS più leggera (meno profondità, ricerca di frequenza stretta); oggi 130-140% di un core con i ping densi, come nella 1.10.0. Cambia le decodifiche.
