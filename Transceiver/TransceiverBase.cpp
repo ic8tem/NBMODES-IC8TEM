@@ -1,11 +1,14 @@
 #include "TransceiverBase.hpp"
 
 #include <exception>
+#include <utility>
 
 #include <QString>
 #include <QTimer>
 #include <QThread>
 #include <QDebug>
+
+#include "widgets/NbmGuiWatch.hpp"   // IC8TEM-Claude (18/12, voce 494): TX fermata dal cane da guardia
 
 #include "moc_TransceiverBase.cpp"
 
@@ -43,9 +46,39 @@ void TransceiverBase::start (unsigned sequence_number) noexcept
     }
 }
 
-void TransceiverBase::set (TransceiverState const& s,
+void TransceiverBase::set (TransceiverState const& requested_state,
                            unsigned sequence_number) noexcept
 {
+  // IC8TEM-Claude (18/12, voce 494): un release_ptt arrivato mentre set e' a meta' (ciclo di eventi annidato del TCI)
+  // si fa qui, all'uscita del set piu' esterno: dopo un eventuale PTT messo da questo stesso set, mai prima
+  struct SetScope
+  {
+    explicit SetScope (TransceiverBase * self) : self_ {self}, was_ {std::exchange (self->in_set_, true)} {}
+    ~SetScope ()
+    {
+      self_->in_set_ = was_;
+      if (!was_ && std::exchange (self_->release_after_set_, false)) self_->release_ptt ();
+    }
+    TransceiverBase * self_;
+    bool was_;
+  } const set_scope {this};
+  // IC8TEM-Claude (18/12, voce 494, revisione avversaria): finche' la TX e' fermata dal cane da guardia (txHeld, lo
+  // toglie la finestra quando riparte) questa radio non va in TX per nessun set: PTT, Tune e audio TCI chiesti
+  // diventano spenti. Copre il set che arriva dopo un release_ptt gia' fatto: per esempio TxInhibitTransceiver, che fa
+  // due set di fila (prima la ricezione, poi lo stato con il PTT), con il release eseguito fra i due nel ciclo di eventi
+  // annidato di OmniRig o del TCI; e ogni set con il PTT rimasto in coda o consegnato in un ciclo annidato
+  TransceiverState held_state;
+  bool const held = nbm::guiwatch::txHeld ()
+    && (requested_state.ptt () || requested_state.tune () || requested_state.tx_audio ());
+  if (held)
+    {
+      held_state = requested_state;
+      held_state.ptt (false);
+      held_state.tune (false);
+      held_state.tx_audio (false);
+      CAT_TRACE ("#: " << sequence_number << " TX fermata dal cane da guardia: PTT, Tune e audio restano spenti");
+    }
+  TransceiverState const& s = held ? held_state : requested_state;
   CAT_TRACE ("#: " << s);
 
   try {
@@ -386,6 +419,58 @@ void TransceiverBase::stop () noexcept
     {
       Q_EMIT finished ();
     }
+}
+
+// IC8TEM-Claude (18/12, voce 494, IC8TEM: «Ferma la TX dopo 15 s»): la finestra e' ferma in TX; il cane da guardia
+// lo chiede in coda a questo thread. Come la prima parte di shutdown (PTT giu' comunque, anche se risulta gia' su), ma
+// la radio resta collegata: niente do_stop, niente split tolto, niente frequenze. requested_ diventa «in ricezione»:
+// la configurazione, quando la finestra riparte, manda anch'essa PTT e Tune spenti, quindi il prossimo set non rimette
+// in TX. Un errore della porta fa come in set: radio fuori linea (e poi stop, che riprova il PTT giu')
+void TransceiverBase::release_ptt () noexcept
+{
+  if (in_set_)
+    {
+      release_after_set_ = true;
+      return;
+    }
+  CAT_TRACE ("release_ptt");
+  // esito vero per il cane da guardia (revisione avversaria): 1 solo dopo il PTT giu' senza errori; radio non in linea
+  // = niente da togliere (la chiusura ha gia' messo il PTT giu')
+  auto& result = nbm::guiwatch::board ().rigReleaseResult;
+  if (!requested_.online ()) {result.store (1); return;}
+  QString message;
+  try
+    {
+      may_update u {this};
+      if (requested_.tx_audio ())
+        {
+          do_modulator_stop (true);
+          requested_.quick (true);
+          requested_.tx_audio (false);
+        }
+      if (requested_.tune ())
+        {
+          do_tune (false);
+          requested_.tune (false);
+        }
+      do_ptt (false);
+      do_post_ptt (false);
+      // revisione avversaria: lo stato vero, come in set, non «spento» per forza: col TCI do_ptt (false) torna senza
+      // mandare nulla se l'SDR non e' pronto; cosi' il prossimo set della finestra con il PTT spento lo riprova
+      requested_.ptt (actual_.ptt ());
+    }
+  catch (std::exception const& e)
+    {
+      CAT_TRACE ("release_ptt what: " << e.what ());
+      message = e.what ();
+    }
+  catch (...)
+    {
+      message = unexpected;
+    }
+  // -2: nessun errore ma la radio dice ancora PTT acceso (TCI con l'SDR non pronto, comando ignorato)
+  result.store (!message.isEmpty () ? -1 : actual_.ptt () ? -2 : 1);
+  if (!message.isEmpty ()) offline (message);
 }
 
 void TransceiverBase::apply_frequency (TransceiverState const& s, RigFrequency::Path path, bool force)

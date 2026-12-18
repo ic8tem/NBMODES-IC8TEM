@@ -326,6 +326,10 @@ namespace nbm
         {"Configuration/DataMode", "Configuration/DataMode", Conv::Same, Radio},
         {"Configuration/TCIAudio", "Configuration/TCIAudio", Conv::TciAudio, Radio},   // voce 428
         {"Configuration/CheckSWR", "Configuration/CheckSWR", Conv::Same, Radio},
+        // IC8TEM-Claude (18/12, voce 491, IC8TEM: i pezzi «per dopo la 1.11.0» si fanno ora): accensione all'avvio e
+        // spegnimento alla chiusura via CAT (voce 413), stesse chiavi di JTDX in [Configuration]
+        {"Configuration/RigPower", "Configuration/RigPower", Conv::Same, Radio},
+        {"Configuration/RigPower_off", "Configuration/RigPower_off", Conv::Same, Radio},
         {"Configuration/JTDX_contest/CheckSWR", "Configuration/CheckSWR", Conv::Same, Radio},           // contest 3.0
         {"Configuration/CalibrationIntercept", "Configuration/CalibrationIntercept", Conv::Same, Radio},
         {"Configuration/CalibrationSlopePPM", "Configuration/CalibrationSlopePPM", Conv::Same, Radio},

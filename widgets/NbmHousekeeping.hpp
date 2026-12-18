@@ -9,8 +9,18 @@
 //    cartella comune di prima, ora ogni istanza ha la sua) e la cartella se resta vuota. Solo file normali direttamente
 //    in quella cartella: niente rimozioni ricorsive, niente collegamenti, niente giunzioni (lezione della voce 454).
 //    Solo WAV fermi da almeno 10 minuti: una versione vecchia ancora aperta (per esempio in aria) puo' usarla.
+//  - IC8TEM-Claude (18/12, voce 494, IC8TEM: «al massimo 200 MB», oltre ai 30 giorni): a ogni avvio, se i registri
+//    verbosi (il file in uso piu' le copie di verbose-archive e verbose-logs) superano 200 MB in tutto, si tolgono le
+//    copie piu' vecchie finche' si torna sotto. Il file in uso conta nel totale ma non si tocca mai. Ogni avvio e non
+//    una volta al giorno: costa solo l'elenco di due cartelle, e un giorno con il CAT in dettaglio puo' scrivere molto.
+//  - IC8TEM-Claude (18/12, voce 494 punto 3): disco con meno di 500 MB liberi, WAV salvati oltre 24 ore tolti dal piu'
+//    vecchio finche' si torna alla soglia (freeDiskFromWavs; la finestra lo controlla ogni minuto, in sottofondo).
 #ifndef NBM_HOUSEKEEPING_HPP
 #define NBM_HOUSEKEEPING_HPP
+
+#include <algorithm>
+#include <functional>
+#include <numeric>
 
 #include <QDate>
 #include <QDateTime>
@@ -19,6 +29,7 @@
 #include <QFileInfo>
 #include <QSettings>
 #include <QString>
+#include <QVector>
 
 namespace nbm
 {
@@ -81,25 +92,195 @@ namespace nbm
     }
 
     // ---- registri verbosi vecchi ----
+    // le copie del registro verboso (mai il file in uso, nemmeno con il suo nome in un'altra cartella)
+    inline void forEachVerboseCopy (QDir const& appData, std::function<void (QFileInfo const&, bool fromName)> const& f)
+    {
+      struct Folder {char const * name; char const * pattern; bool fromName;};
+      for (auto const& d : {Folder {"verbose-archive", "NBMODES-verbose-*.log", true},
+                            Folder {"verbose-logs", "NBMODES-verbose*.log", false}})
+        {
+          QFileInfo const dirInfo {appData.absoluteFilePath (QString::fromLatin1 (d.name))};
+          if (!plainDir (dirInfo)) continue;
+          QDir const dir {dirInfo.absoluteFilePath ()};
+          for (auto const& fi : dir.entryInfoList ({QString::fromLatin1 (d.pattern)}, QDir::Files | QDir::NoSymLinks | QDir::Hidden))
+            {
+              if (!plainFile (fi) || fi.fileName ().compare (QStringLiteral ("NBMODES-verbose.log"), Qt::CaseInsensitive) == 0)
+                continue;   // il file in uso sta nella cartella dei dati, ma per sicurezza mai lui
+              f (fi, d.fromName);
+            }
+        }
+    }
+
     inline Removed pruneVerboseCopies (QDir const& appData, int days, QDate const& today)
     {
       Removed r;
       if (days <= 0) return r;
-      struct Folder {char const * name; char const * pattern; bool fromName;};
-      for (auto const& f : {Folder {"verbose-archive", "NBMODES-verbose-*.log", true},
-                            Folder {"verbose-logs", "NBMODES-verbose*.log", false}})
+      forEachVerboseCopy (appData, [&] (QFileInfo const& fi, bool fromName) {
+          if (expired (copyDay (fi.fileName (), fi.lastModified (), fromName), today, days)) removeIf (fi, r);
+        });
+      return r;
+    }
+
+    // ---- registri verbosi oltre i 200 MB (voce 494) ----
+    static constexpr qint64 kVerboseCapBytes = qint64 {200} * 1024 * 1024;
+
+    struct LogCopy
+    {
+      QString path;
+      QDate day;            // dal nome (verbose-archive) o dall'ultima modifica; non valido = dall'ultima modifica
+      QDateTime modified;
+      qint64 size {0};
+    };
+
+    // funzione pura: quali copie togliere (indici in copies, dalla piu' vecchia) perche' il totale, file in uso
+    // compreso, torni entro capBytes. Piu' vecchia = giorno prima, poi ultima modifica prima, poi nome (ordine fisso).
+    // La copia piu' recente resta sempre (revisione avversaria: con «Tieni nel file attuale» a 7 giorni e il CAT in
+    // dettaglio il file in uso da solo puo' passare i 200 MB, e senza questa regola sparirebbe a ogni avvio anche ieri,
+    // la copia che serve per capire un problema). capBytes <= 0: nessun limite
+    inline QVector<int> overCap (QVector<LogCopy> const& copies, qint64 inUseBytes, qint64 capBytes)
+    {
+      QVector<int> victims;
+      if (capBytes <= 0) return victims;
+      qint64 total = qMax<qint64> (0, inUseBytes);
+      for (auto const& c : copies) total += qMax<qint64> (0, c.size);
+      if (total <= capBytes) return victims;
+      QVector<int> order (copies.size ());
+      std::iota (order.begin (), order.end (), 0);
+      auto const day = [&copies] (int i) {
+        auto const& c = copies[i];
+        return c.day.isValid () ? c.day : c.modified.date ();
+      };
+      std::sort (order.begin (), order.end (), [&] (int a, int b) {
+          auto const da = day (a), db = day (b);
+          // nessuna data (nemmeno l'ultima modifica): prima di tutte
+          if (da != db) return !da.isValid () || (db.isValid () && da < db);
+          if (copies[a].modified != copies[b].modified) return copies[a].modified < copies[b].modified;
+          return copies[a].path < copies[b].path;
+        });
+      if (!order.isEmpty ()) order.removeLast ();   // la piu' recente resta
+      for (int i : order)
         {
-          QFileInfo const dirInfo {appData.absoluteFilePath (QString::fromLatin1 (f.name))};
-          if (!plainDir (dirInfo)) continue;
-          QDir const dir {dirInfo.absoluteFilePath ()};
-          for (auto const& fi : dir.entryInfoList ({QString::fromLatin1 (f.pattern)}, QDir::Files | QDir::NoSymLinks | QDir::Hidden))
-            {
-              if (!plainFile (fi) || fi.fileName ().compare (QStringLiteral ("NBMODES-verbose.log"), Qt::CaseInsensitive) == 0)
-                continue;   // il file in uso sta nella cartella dei dati, ma per sicurezza mai lui
-              if (expired (copyDay (fi.fileName (), fi.lastModified (), f.fromName), today, days)) removeIf (fi, r);
-            }
+          if (total <= capBytes) break;
+          victims << i;
+          total -= qMax<qint64> (0, copies[i].size);
+        }
+      return victims;
+    }
+
+    inline Removed capVerboseCopies (QDir const& appData, qint64 capBytes, qint64 * totalBefore = nullptr,
+                                     qint64 * totalAfter = nullptr)
+    {
+      Removed r;
+      QVector<LogCopy> copies;
+      QVector<QFileInfo> infos;
+      forEachVerboseCopy (appData, [&] (QFileInfo const& fi, bool fromName) {
+          copies << LogCopy {fi.absoluteFilePath (), copyDay (fi.fileName (), fi.lastModified (), fromName),
+                             fi.lastModified (), fi.size ()};
+          infos << fi;
+        });
+      QFileInfo const inUse {appData.absoluteFilePath (QStringLiteral ("NBMODES-verbose.log"))};
+      qint64 const inUseBytes = plainFile (inUse) ? inUse.size () : 0;
+      if (totalBefore)
+        {
+          *totalBefore = inUseBytes;
+          for (auto const& c : copies) *totalBefore += c.size;
+        }
+      for (int i : overCap (copies, inUseBytes, capBytes)) removeIf (infos[i], r);
+      if (totalAfter)
+        {
+          *totalAfter = inUseBytes - r.bytes;
+          for (auto const& c : copies) *totalAfter += c.size;
         }
       return r;
+    }
+
+    // ---- disco quasi pieno: WAV salvati vecchi (voce 494, punto 3) ----
+    // IC8TEM-Claude (18/12, voce 494, IC8TEM: con meno di 500 MB liberi «cancella i wav più vecchi e mantiene quelli a 1
+    // giorno»): sotto i 500 MB liberi sul disco della cartella «save» si tolgono i WAV salvati piu' vecchi di 24 ore,
+    // dal piu' vecchio, solo finche' lo spazio libero torna alla soglia. I WAV dell'ultimo giorno restano sempre, il file
+    // in scrittura mai (e' comunque recente), niente fuori da «save» (niente sottocartelle: solo i WAV con i nomi di NBMODES li' dentro)
+    static constexpr qint64 kMinFreeBytes = qint64 {500} * 1024 * 1024;
+    static constexpr qint64 kKeepWavSecs = 24 * 3600;
+
+    struct WavFile
+    {
+      QString path;
+      QDateTime modified;
+      qint64 size {0};
+    };
+
+    // funzione pura: quali WAV togliere (indici in files, dal piu' vecchio). freeBytes < 0 (spazio non letto) o
+    // minFree <= 0: niente. Solo WAV con l'ultima modifica oltre keepSecs prima di now, mai inUse
+    inline QVector<int> lowDiskWavVictims (QVector<WavFile> const& files, qint64 freeBytes, qint64 minFree,
+                                           QDateTime const& now, QString const& inUse = {},
+                                           qint64 keepSecs = kKeepWavSecs)
+    {
+      QVector<int> victims;
+      if (freeBytes < 0 || minFree <= 0 || freeBytes >= minFree || !now.isValid ()) return victims;
+      QVector<int> order;
+      for (int i = 0; i < files.size (); ++i)
+        {
+          auto const& f = files[i];
+          if (!f.modified.isValid () || f.modified.secsTo (now) <= keepSecs) continue;
+          if (!inUse.isEmpty () && QFileInfo {f.path}.absoluteFilePath ().compare (QFileInfo {inUse}.absoluteFilePath (), Qt::CaseInsensitive) == 0)
+            continue;
+          order << i;
+        }
+      std::sort (order.begin (), order.end (), [&files] (int a, int b) {
+          if (files[a].modified != files[b].modified) return files[a].modified < files[b].modified;
+          return files[a].path < files[b].path;
+        });
+      qint64 freed = 0;
+      for (int i : order)
+        {
+          if (freeBytes + freed >= minFree) break;
+          victims << i;
+          freed += qMax<qint64> (0, files[i].size);
+        }
+      return victims;
+    }
+
+    struct LowDisk
+    {
+      bool low {false};        // sotto la soglia prima della pulizia
+      qint64 freeBefore {-1};
+      Removed removed;
+      int recentKept {0};      // WAV dell'ultimo giorno lasciati
+    };
+
+    // solo i nomi che scrive NBMODES nella cartella «save»: yyMMdd_hhmm[ss][...].wav (periodi, spezzoni dei ping, _S della
+    // seconda scheda, WAV del QSO). La cartella la sceglie l'operatore: se ci tiene anche WAV suoi, quelli restano
+    inline bool savedWavName (QString const& name)
+    {
+      if (name.size () < 15 || !name.endsWith (QStringLiteral (".wav"), Qt::CaseInsensitive) || name[6] != QLatin1Char ('_'))
+        return false;
+      for (int i : {0, 1, 2, 3, 4, 5, 7, 8, 9, 10}) if (!name[i].isDigit ()) return false;
+      return true;
+    }
+
+    // nel thread di sottofondo: freeBytes letto da chi chiama (QStorageInfo), cosi' le prove lo danno finto
+    inline LowDisk freeDiskFromWavs (QString const& saveDir, qint64 freeBytes, QDateTime const& now,
+                                     QString const& inUse = {}, qint64 minFree = kMinFreeBytes)
+    {
+      LowDisk d;
+      d.freeBefore = freeBytes;
+      d.low = freeBytes >= 0 && minFree > 0 && freeBytes < minFree;
+      if (!d.low) return d;
+      QFileInfo const dirInfo {saveDir};
+      if (!plainDir (dirInfo)) return d;
+      QDir const dir {dirInfo.absoluteFilePath ()};
+      QVector<WavFile> files;
+      QVector<QFileInfo> infos;
+      for (auto const& fi : dir.entryInfoList ({QStringLiteral ("*.wav")}, QDir::Files | QDir::NoSymLinks | QDir::Hidden))
+        {
+          if (!plainFile (fi)) continue;
+          if (!savedWavName (fi.fileName ())) continue;   // revisione: mai WAV con altri nomi
+          files << WavFile {fi.absoluteFilePath (), fi.lastModified (), fi.size ()};
+          infos << fi;
+          if (fi.lastModified ().secsTo (now) <= kKeepWavSecs) ++d.recentKept;
+        }
+      for (int i : lowDiskWavVictims (files, freeBytes, minFree, now, inUse)) removeIf (infos[i], d.removed);
+      return d;
     }
 
     // ---- avanzo della voce 484 ----
@@ -141,6 +322,19 @@ namespace nbm
                        .arg (days).arg (r.files).arg (megabytes (r.bytes))
                        .arg (r.failed ? QStringLiteral (", %1 non tolti").arg (r.failed) : QString {});
         }
+      {
+        // voce 494: dopo i 30 giorni, il tetto dei 200 MB (a ogni avvio)
+        qint64 total = 0, after = 0;
+        auto const r = capVerboseCopies (appData, kVerboseCapBytes, &total, &after);
+        if (r.files || r.failed)
+          lines << QStringLiteral ("Registri verbosi oltre %1 MB in tutto (erano %2 MB, file in uso compreso): %3 copie"
+                                   " piu' vecchie tolte, %4 MB%5%6")
+                     .arg (kVerboseCapBytes / (1024 * 1024)).arg (megabytes (total)).arg (r.files).arg (megabytes (r.bytes))
+                     .arg (r.failed ? QStringLiteral (", %1 non tolte").arg (r.failed) : QString {})
+                     .arg (after > kVerboseCapBytes
+                           ? QStringLiteral ("; ancora %1 MB: il file in uso e la copia piu' recente restano sempre").arg (megabytes (after))
+                           : QString {});
+      }
       if (!s.value (QStringLiteral ("old_late_folder_cleaned"), false).toBool ())
         {
           bool const existed = QFileInfo::exists (oldLateFolder);

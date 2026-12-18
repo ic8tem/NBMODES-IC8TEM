@@ -21,6 +21,7 @@
 #include <QRegExp>
 #include <QRegularExpression>
 #include <QList>
+#include <QSharedPointer>
 #include <QAudioDeviceInfo>
 #include <QStringList>
 #include <QScopedPointer>
@@ -63,6 +64,7 @@ namespace DecoderIpc {class Session;}
 namespace nbm {class CallInfo; class GridWindow; class JtdxCompanion; class MshvCompanion; class HuntDialog; class Updater; class LiveTropoData;}
 namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "NbmDecodeLoad.hpp"
+#include "NbmDecodeBand.hpp"   // voce 490: banda a 3000 Hz quando il PC non ce la fa
 
 #include "DecodedGridHistory.hpp"
 #include "MultiGeometryWidget.hpp"
@@ -130,6 +132,9 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "widgets/NbmBandSchedule.hpp"
 #include "widgets/NbmRxHop.hpp"
 #include "widgets/NbmReconnect.hpp"
+#include "widgets/NbmAudioStall.hpp"   // IC8TEM-Claude (18/12, voce 495): audio fermo
+#include "widgets/NbmResume.hpp"       // IC8TEM-Claude (18/12, voce 495): ripresa dopo standby
+#include "widgets/NbmUdpPorts.hpp"     // IC8TEM-Claude (18/12, voce 495): porte UDP di piu' NBMODES
 #include "DecodeOperatingContext.hpp"
 #include "DecodeOutputPlan.hpp"
 #include "BestSPController.hpp"
@@ -186,6 +191,7 @@ class QButtonGroup;
 class QProcessEnvironment;
 class QPaintEvent;
 class QSharedMemory;
+class QLockFile;   // IC8TEM-Claude (18/12, voce 495): porte UDP
 class JttyReceiveLine;
 class QSplashScreen;
 class QSettings;
@@ -251,6 +257,7 @@ class MMTTYIF;
 #include "NbmAlcGuard.hpp"   // voce 405
 #include "NbmGpuLeakGuard.hpp"   // voce 481
 #include "Transceiver/NbmTciLink.hpp"   // voce 485: nbm::TciLinkStatus
+#include "widgets/NbmDecoderRestart.hpp"   // voce 496: decoder che si chiude da solo
 
 class MainWindow
   : public MultiGeometryWidget<3, QMainWindow>
@@ -1857,6 +1864,11 @@ private:
   void nbmDailyUpdates ();
   QAction * m_nbmAdaptLoad {nullptr};      // NBMODES-IC8TEM: adatta il decoder alla potenza del PC
   nbm::DecodeLoadGovernor m_nbmLoad;
+  // IC8TEM-Claude (18/12, voce 490, IC8TEM: «Ridurre solo se non ce la fa»): decodifica fino a 3000 Hz invece di 4000
+  // sui PC dove il decoder non finisce in tempo (widgets/NbmDecodeBand.hpp)
+  nbm::decodeband::BandGuard m_nbmBandGuard;
+  int nbmDecodeHighHz () const;   // limite alto della decodifica: almeno 4000 Hz, 3000 se ridotto
+  void nbmBandGuardReset (char const * why);
   bool nbmAdaptActive () const;
   bool nbmUsesFt8Mtd () const;
   void nbmObserveDecodeTime (QString const& mode, qint64 elapsedMs, double trPeriod);
@@ -1879,6 +1891,9 @@ private:
   void nbmEnsurePingDisplay ();   // crea il display MS senza aprirlo (voce 67)
   void nbmSyncLowerPanel ();
   void nbmShowError (QString const& title, QString const& text);   // riquadro rosso degli errori
+  // voce 494: la TX e' stata fermata dal cane da guardia a finestra ferma; vero = non trasmettere (Halt gia' fatto)
+  bool nbmGuiWatchTxHeld ();
+  bool m_nbmLowDiskNoted {false};   // voce 494 punto 3: «disco quasi pieno, niente da togliere» gia' detto
   void nbmArrangeMenus ();
   void nbmBuildMainMenu ();     // IC8TEM-Claude (16/12, voce 400): un solo menu ☰ in tutte le viste
   void nbmMenuTree ();          // IC8TEM-Claude (5/12, menu ad albero): menu corti con sottomenu per argomento
@@ -2510,6 +2525,26 @@ private:
   void nbmReconnectTick ();                   // chiamata dal controllo del riquadro Stato (ogni 500 ms)
   void nbmCatReconnectStart (QString const& reason);
   void nbmCatReconnectDone ();
+  // IC8TEM-Claude (18/12, voce 495, IC8TEM: «Avviso dopo 5 s e riprova»): audio fermo da 5 s -> TX fermata e «Abilita TX»
+  // spento; restituisce la frase per il riquadro (vuota se la TX era gia' spenta)
+  QString nbmAudioStalled (qint64 silentMs);
+  qint64 m_nbmAudioCheckMs {0};               // ultimo controllo «nessun audio» (buco dello standby: non conta)
+  // IC8TEM-Claude (18/12, voce 495, IC8TEM: «Spegne Abilita TX e riconnette»): standby o ibernazione del PC
+  void nbmAnomalySetup ();                    // dal costruttore: avvisi di standby, timer del risveglio, porte UDP
+  void nbmPcSuspending ();                    // Windows avvisa che il PC va in standby: TX ferma
+  void nbmPcResumed (char const * how);       // risveglio: «Abilita TX» spento, radio e audio riaperti
+  void nbmReopenAfterResume ();
+  nbm::resume::Detector m_nbmResume;
+  QElapsedTimer m_nbmResumeClock;
+  qint64 m_nbmSuspendNoticeMs {0};            // avviso di standby gia' gestito (arriva a ogni finestra)
+  // IC8TEM-Claude (18/12, voce 495, IC8TEM: «popup con richiesta nuove porte o ricerca altre»): porte UDP gia' usate da
+  // un altro NBMODES aperto sullo stesso PC
+  QList<nbm::udpports::Use> nbmUdpPortsMine () const;
+  void nbmUdpPortsRegister ();                // scrive le porte di questa copia nel file comune
+  QList<nbm::udpports::Use> nbmUdpPortsOthers (QStringList * names) const;   // quelle delle altre copie aperte
+  void nbmUdpPortsCheck ();                   // all'avvio: popup se una porta e' gia' usata
+  QSharedPointer<QLockFile> m_nbmUdpPortsLock;   // tenuto finche' la copia e' aperta
+  QString m_nbmUdpPortsKey;
   // IC8TEM-Claude (16/12, voce 448, IC8TEM: «ricorda sempre l'ultima qrg usata quando ti chiudi», IU1MJS): senza
   // CAT si riparte dall'ultima QRG usata (widgets/mainwindow_v448.cpp, regola in NbmQrgNoCat.hpp)
   bool m_nbmQrgNoCatStarted {false};          // la radio e' andata online in questa sessione
@@ -3282,6 +3317,27 @@ private:
   void logDecoderAbnormalClear(QString const& reason);
   void finishDecoderDiagnostic();
   void clearHungDecoderStatus(QString const& reason);
+  void nbmV496Setup ();   // IC8TEM-Claude (18/12, voce 496): collegamenti all'avvio (widgets/mainwindow_v496.cpp)
+  // IC8TEM-Claude (18/12, voce 496, IC8TEM: «Riavvio da solo»): decoder uscito da solo (widgets/mainwindow_v496.cpp)
+  void nbmDecoderExited (DecoderBackend::Failure const& failure);
+  void nbmDecoderExitRestart (int tries);
+  void nbmDecoderExitWav ();
+  bool nbmDecoderReplacementFailed (DecoderBackend::Failure const& failure);
+  // IC8TEM-Claude (18/12, voce 496 pezzo 4, IC8TEM: «Spiego cosa fare»): decoder che manca (antivirus)
+  bool nbmDecoderFileMissing (DecoderBackend::Failure const& failure);
+  bool nbmDecoderMissingPopup (QString const& file, bool retry);
+  bool nbmProcessFileMissing (QString const& program);
+  QStringList m_nbmMissingShown;
+  bool m_nbmDecExitPending {false};
+  int m_nbmDecStartRetries {0};
+  nbm::decrestart::State m_nbmDecExit;
+  QElapsedTimer m_nbmDecExitClock;
+  // IC8TEM-Claude (18/12, voce 496, IC8TEM: «File di riserva e riprova»): log ADIF bloccato (logbook/NbmAdifReserve.hpp)
+  int nbmAdifLog (QString const& call, QString const& grid, QString const& band, QString const& mode,
+                  QByteArray const& adif);
+  bool nbmAdifReserveFlush (QString const& why);
+  void nbmAdifReserveTimer ();
+  QTimer * m_nbmAdifReserveTimer {nullptr};
   bool is77BitMode () const;
   void cease_auto_Tx_after_QSO ();
   Q_SLOT void ARRL_Digi_Display();

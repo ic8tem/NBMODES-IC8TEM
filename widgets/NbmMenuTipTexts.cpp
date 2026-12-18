@@ -325,6 +325,7 @@ namespace nbm
         {"nbmActUpdates", QT_TRANSLATE_NOOP ("NbmMenuTips", "Checks for a new version and lets you choose when to install it. Needs the Internet."), nullptr, false, false},
         {"nbmActReport", QT_TRANSLATE_NOOP ("NbmMenuTips", "Writes to IC8TEM a fault or an idea."), nullptr, false, false},
         {"nbmActSupportBundle", QT_TRANSLATE_NOOP ("NbmMenuTips", "Collects logs and settings in one file to send for help, without passwords."), nullptr, false, false},
+        {"nbmActSplashAgain", QT_TRANSLATE_NOOP ("NbmMenuTips", "The start screen, switched off with \"Do not show this again\", appears again at the next start."), nullptr, false, false},
         {"actionCopyright_Notice", QT_TRANSLATE_NOOP ("NbmMenuTips", "Authors and licence of the program."), nullptr, false, false},
         {"actionTrademark_Policy", QT_TRANSLATE_NOOP ("NbmMenuTips", "Rules for using the WSJT-X name."), nullptr, false, false},
         {"actionAbout", QT_TRANSLATE_NOOP ("NbmMenuTips", "Version, authors and thanks."), nullptr, false, false},

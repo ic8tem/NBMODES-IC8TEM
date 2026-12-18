@@ -21809,6 +21809,94 @@ If it keeps happening, create the support package (Help menu) and send it to IC8
         <source>QSOs from the reserve file added to the log: %1</source>
         <translation>予備ファイルの QSO をログに追加しました：%1</translation>
     </message>
+    <message>
+        <source>NBMODES was using a lot of memory (%1 MB): older lines of the decode panels and the late decoding cache were cleared. Everything keeps working.</source>
+        <translation>NBMODES が多くのメモリを使っていました（%1 MB）：デコード欄の古い行と遅延デコードのキャッシュを消去しました。すべて動作を続けます。</translation>
+    </message>
+    <message>
+        <source>The radio stays in %1 and does not accept %2: transmission stopped. Check the mode on the radio, then press Enable Tx.</source>
+        <translation>無線機は %1 のままで、%2 を受け付けません：送信を停止しました。無線機のモードを確認してから、「送信許可」を押してください。</translation>
+    </message>
+    <message>
+        <source>The radio was in %1: NBMODES put it back in %2.</source>
+        <translation>無線機は %1 でした：NBMODES が %2 に戻しました。</translation>
+    </message>
+    <message>
+        <source>The radio was in a mode not suited to digital modes: transmission stopped and the radio put back in its digital mode. Press Enable Tx to go on.</source>
+        <translation>無線機がデジタルモードに適さないモードでした：送信を停止し、無線機をデジタルモードに戻しました。続けるには「送信許可」を押してください。</translation>
+    </message>
+    <message>
+        <source>Duplicate: %1 is already in the log on %2 %3 (%4 min ago). The QSO was logged anyway.</source>
+        <translation>重複：%1 はすでにログにあります（%2 %3、%4 分前）。QSO はそのまま記録しました。</translation>
+    </message>
+    <message>
+        <source>What's new in NBMODES-IC8TEM %1</source>
+        <translation>NBMODES-IC8TEM %1 の新機能</translation>
+    </message>
+    <message>
+        <source>The 10 news of version %1:</source>
+        <translation>バージョン %1 の 10 の新機能：</translation>
+    </message>
+    <message>
+        <source>Everything is explained in the manual: ☰ › Help › NBMODES manual.</source>
+        <translation>すべてマニュアルで説明されています：☰ › ヘルプ › NBMODES マニュアル。</translation>
+    </message>
+    <message>
+        <source>Open the manual</source>
+        <translation>マニュアルを開く</translation>
+    </message>
+    <message>
+        <source>Decoder file missing</source>
+        <translation>デコーダのファイルがありません</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Often the antivirus has moved it to quarantine. Open the antivirus, look in the quarantine (or protection history), restore the file and allow it, for example by adding the NBMODES folder to the exclusions. Otherwise reinstall NBMODES.
+
+Until the file is back, decoding does not start.</source>
+        <translation>NBMODES はデコーダを起動できません。次のファイルが見つからないか、ブロックされています：
+
+%1
+
+ウイルス対策ソフトが隔離している場合がよくあります。ウイルス対策ソフトを開き、隔離（または保護履歴）を確認して、ファイルを復元して許可してください。たとえば NBMODES のフォルダを除外に追加します。それでもだめな場合は NBMODES を再インストールしてください。
+
+ファイルが戻るまで、デコードは開始されません。</translation>
+    </message>
+    <message>
+        <source>a DLL needed by %1 (Windows code %2). On Windows 7 the Windows update KB2999226 (Universal C Runtime) may be missing.</source>
+        <translation>%1 に必要な DLL（Windows コード %2）。Windows 7 では Windows 更新プログラム KB2999226（Universal C Runtime）が不足している可能性があります。</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>再試行</translation>
+    </message>
+    <message>
+        <source>NBMODES will now close.</source>
+        <translation>NBMODES はこれから終了します。</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared (USB cable unplugged, or radio switched off?). NBMODES checks every 5 s and reconnects by itself as soon as the port is back; transmission stays off until you enable it again.</source>
+        <translation>無線機のポート %1 が消えました（USB ケーブルが外れたか、無線機の電源が切れていませんか？）。NBMODES は 5 s ごとに確認し、ポートが戻ったらすぐに自動で再接続します。送信は、もう一度有効にするまでオフのままです。</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared.</source>
+        <translation>無線機のポート %1 が消えました。</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 is back: reconnecting. Transmission stays off until you enable it again.</source>
+        <translation>無線機のポート %1 が戻りました：再接続しています。送信は、もう一度有効にするまでオフのままです。</translation>
+    </message>
+    <message>
+        <source>band changed on the radio</source>
+        <translation>無線機でバンドが変更されました</translation>
+    </message>
+    <message>
+        <source>The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of the old band cleared. Turn them on again on the new band.</source>
+        <translation>無線機が %1 から %2 に移りました：送信、Multi Answer、Hunt を停止し、古いバンドのコールを消去しました。新しいバンドでもう一度オンにしてください。</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -28752,6 +28840,20 @@ To use another radio at the same time, give this instance a name (e.g. IC9700). 
 
 同時に別の無線機を使うには、このインスタンスに名前を付けてください(例 IC9700)。設定のコピーで、無線機なしで起動します: 設定 › 無線機 でその無線機を選んでください。次回からは  -r &lt;name&gt; で直接起動できます。</translation>
     </message>
+    <message>
+        <source>The settings file was damaged (probably the PC was switched off while it was being saved).</source>
+        <translation>設定ファイルが壊れていました（保存中に PC の電源が切れた可能性があります）。</translation>
+    </message>
+    <message>
+        <source>NBMODES has put back the last good copy of your settings by itself. Check the radio and audio settings; changes made after that copy may be missing.
+
+The damaged file is kept as:
+%1</source>
+        <translation>NBMODES は設定の最後の正常なコピーを自動で戻しました。無線機とオーディオの設定を確認してください。そのコピー以降の変更は失われている可能性があります。
+
+壊れたファイルは次の名前で保管されています：
+%1</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>
@@ -31122,6 +31224,56 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmManualWindow.cpp" line="136"/>
         <source>The PDF manual could not be opened: %1</source>
         <translation>PDF マニュアルを開けませんでした: %1</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>マニュアル</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce</source>
+        <translation>Wait and Pounce</translation>
+    </message>
+    <message>
+        <source>Search the manual (Ctrl+F)…</source>
+        <translation>マニュアル内を検索 (Ctrl+F)…</translation>
+    </message>
+    <message>
+        <source>Type one or more words, in any order. The results open under this line: Enter opens the first, the arrow keys choose, Esc closes. It also finds the menu entries (☰ › …).</source>
+        <translation>1 つ以上の単語を、順序を問わず入力してください。結果はこの行の下に開きます。Enter で先頭を開き、矢印キーで選択し、Esc で閉じます。メニュー項目 (☰ › …) も検索されます。</translation>
+    </message>
+    <message>
+        <source>Previous place in this page where the words you searched appear</source>
+        <translation>このページで検索した語が現れる前の位置</translation>
+    </message>
+    <message>
+        <source>Next place in this page where the words you searched appear</source>
+        <translation>このページで検索した語が現れる次の位置</translation>
+    </message>
+    <message>
+        <source>Menu</source>
+        <translation>メニュー</translation>
+    </message>
+    <message>
+        <source>Nothing found for “%1”. Try fewer or different words.</source>
+        <translation>「%1」は見つかりませんでした。単語を減らすか、別の単語でお試しください。</translation>
+    </message>
+    <message>
+        <source>No results · %1 ms</source>
+        <translation>結果なし · %1 ms</translation>
+    </message>
+    <message>
+        <source>Preparing the search index…</source>
+        <translation>検索インデックスを準備しています…</translation>
+    </message>
+    <message>
+        <source>Where it is: ☰ › %1</source>
+        <translation>場所: ☰ › %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n result(s) for “%1” · Enter opens, arrows choose, Esc closes · %2 ms</source>
+        <translation>
+            <numerusform>「%1」の結果 %n 件 · Enter で開く、矢印キーで選択、Esc で閉じる · %2 ms</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -36862,8 +37014,8 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>全デコードを記録する ALL.TXT の保存方法: 1ファイル、年ごと、月ごと。</translation>
     </message>
     <message>
-        <source>A single ALL.TXT for everything: easy to search, but it keeps growing.</source>
-        <translation>すべてを1つの ALL.TXT に: 検索しやすいですが、大きくなり続けます。</translation>
+        <source>A single ALL.TXT: at the start of every month (UTC) the old one becomes ALL-yyyy-mm.TXT and a new one starts. Nothing is deleted.</source>
+        <translation>ALL.TXT は 1 つだけ：毎月の初め（UTC）に古いファイルは ALL-yyyy-mm.TXT になり、新しいファイルが始まります。何も削除されません。</translation>
     </message>
     <message>
         <source>A new file starts every year.</source>
@@ -38368,6 +38520,49 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>The start screen, switched off with &quot;Do not show this again&quot;, appears again at the next start.</source>
         <translation>「今後表示しない」でオフにした起動画面が、次回の起動時に再び表示されます。</translation>
+    </message>
+</context>
+<context>
+    <name>NbmNews</name>
+    <message>
+        <source>Simpler window: a single ☰ menu, profile and Mode/Band drop-downs in the blue bar, JTDX view in columns.</source>
+        <translation>よりシンプルなウィンドウ：☰ メニュー 1 つ、青いバーにプロファイルとモード/バンドのドロップダウン、JTDX ビューは列表示。</translation>
+    </message>
+    <message>
+        <source>0-3000 Hz spectrum by default on new installations, but decoding always reaches at least 4000 Hz, also with the MSHV decoders.</source>
+        <translation>新規インストールではスペクトルは既定で 0-3000 Hz ですが、デコードは MSHV デコーダでも常に少なくとも 4000 Hz まで届きます。</translation>
+    </message>
+    <message>
+        <source>TX on the same frequency as the DX: now allowed (box on for everybody, can be turned off in Settings). With W&amp;P+ Hunt and Multi Answer the stop stays.</source>
+        <translation>DX と同じ周波数での送信：許可されるようになりました（チェックは全員オン、設定でオフにできます）。W&amp;P+ Hunt と Multi Answer では停止は維持されます。</translation>
+    </message>
+    <message>
+        <source>No more freezes with the radio: stuck CAT detected with a warning after 45 s, TCI (ExpertSDR, SunSDR) reconnecting by itself, program closing without waits.</source>
+        <translation>無線機でのフリーズはなくなりました：固まった CAT は 45 s 後に警告で検出、TCI（ExpertSDR、SunSDR）は自動で再接続、プログラムは待たずに終了します。</translation>
+    </message>
+    <message>
+        <source>If NBMODES does not respond for 60 s a warning appears with the support zip ready. The program never closes by itself.</source>
+        <translation>NBMODES が 60 s 応答しないと、サポート用 ZIP を用意した警告が表示されます。プログラムが勝手に終了することはありません。</translation>
+    </message>
+    <message>
+        <source>A second NBMODES on the same radio starts in listen-only mode: no conflicts and no transmission.</source>
+        <translation>同じ無線機で 2 つ目の NBMODES は受信専用モードで起動します：競合も送信もありません。</translation>
+    </message>
+    <message>
+        <source>Less RAM: about 80 MB less, panel history at 2000 lines on 4 GB PCs and in the 32-bit version, GPU waterfall moved to the CPU if the driver leaks memory.</source>
+        <translation>RAM を削減：約 80 MB 減、4 GB の PC と 32 ビット版ではパネル履歴を 2000 行に、ドライバがメモリリークする場合は GPU ウォーターフォールを CPU に切り替えます。</translation>
+    </message>
+    <message>
+        <source>Fast CALL3: the callsign list loads in under half a second instead of 7 and is saved every hour. Late &quot;(L)&quot; decodes from two open NBMODES no longer mix.</source>
+        <translation>高速 CALL3：コールサイン一覧は 7 秒ではなく 0.5 秒未満で読み込まれ、1 時間ごとに保存されます。開いている 2 つの NBMODES の遅延「(L)」デコードは混ざらなくなりました。</translation>
+    </message>
+    <message>
+        <source>Better JTDX import: light and dark colours, Wanted lists, sound alerts and filters.</source>
+        <translation>JTDX インポートの改善：明るい色と暗い色、Wanted リスト、サウンドアラート、フィルタ。</translation>
+    </message>
+    <message>
+        <source>Updated manual in Italian, English and 19 more languages.</source>
+        <translation>マニュアルを更新：イタリア語、英語、さらに 19 言語。</translation>
     </message>
 </context>
 </TS>

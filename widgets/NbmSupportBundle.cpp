@@ -440,7 +440,7 @@ namespace nbm
 
     QString fileName (QDateTime const& utc)
     {
-      return QStringLiteral ("NBMODES-assistenza-%1Z.zip").arg (utc.toUTC ().toString (QStringLiteral ("yyyyMMdd-HHmmss")));
+      return QStringLiteral ("NBMODES-support-%1Z.zip").arg (utc.toUTC ().toString (QStringLiteral ("yyyyMMdd-HHmmss")));
     }
 
     QString defaultFolder ()

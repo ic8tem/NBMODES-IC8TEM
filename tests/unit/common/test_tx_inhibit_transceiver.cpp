@@ -7,6 +7,7 @@
 #include "Transceiver/TransceiverBase.hpp"
 #include "Transceiver/TransceiverFactory.hpp"
 #include "Transceiver/TxInhibitTransceiver.hpp"
+#include "widgets/NbmGuiWatch.hpp"
 
 class FakeInhibitTransceiver final
   : public Transceiver
@@ -208,6 +209,78 @@ private:
     transceiver.tx_inhibit_command (QStringLiteral ("W1AW"), 0, QStringLiteral ("W1AW"));
     QTRY_COMPARE (recorder->operations.mid (recorder->operations.size () - 2),
                   QStringList ({QStringLiteral ("tune:1"), QStringLiteral ("ptt:1")}));
+  }
+
+  // IC8TEM-Claude (18/12, voce 494, IC8TEM: «Ferma la TX dopo 15 s»): il cane da guardia toglie PTT e Tune dal thread
+  // della radio con la finestra ferma. Ne' la fine di un blocco della TX (timer di questo thread) ne' un set uguale
+  // rimettono in trasmissione; una TX nuova della finestra invece passa
+  Q_SLOT void watchdogReleaseDoesNotRekey ()
+  {
+    Transceiver::logger_type logger;
+    auto * recorder = new RecordingTransceiverBase {&logger};
+    TxInhibitTransceiver transceiver {
+      &logger, std::unique_ptr<Transceiver> {recorder}};
+    transceiver.start (40);
+    Transceiver::TransceiverState requested;
+    requested.online (true);
+    requested.ptt (true);
+    requested.tune (true);
+    transceiver.set (requested, 41);
+    QCOMPARE (recorder->operations.mid (recorder->operations.size () - 2),
+              QStringList ({QStringLiteral ("tune:1"), QStringLiteral ("ptt:1")}));
+
+    nbm::guiwatch::board ().rigReleaseResult.store (0);
+    transceiver.release_ptt ();
+    QCOMPARE (recorder->operations.mid (recorder->operations.size () - 2),
+              QStringList ({QStringLiteral ("tune:0"), QStringLiteral ("ptt:0")}));
+    QVERIFY (!recorder->state ().ptt ());
+    QCOMPARE (nbm::guiwatch::board ().rigReleaseResult.load (), 1);   // esito vero per il cane da guardia
+    auto const after_release = recorder->operations.size ();
+
+    // un blocco della TX che arriva e finisce mentre la finestra e' ancora ferma: niente PTT
+    transceiver.tx_inhibit_command (QStringLiteral ("W1AW"), 600, QStringLiteral ("W1AW"));
+    transceiver.tx_inhibit_command (QStringLiteral ("W1AW"), 0, QStringLiteral ("W1AW"));
+    QTest::qWait (50);
+    QVERIFY2 (!recorder->operations.mid (after_release).contains (QStringLiteral ("ptt:1")),
+              qPrintable (recorder->operations.join (' ')));
+
+    // la finestra riparte e manda lo stato in ricezione (Configuration::send_transceiver con txHeld): niente
+    requested.ptt (false);
+    requested.tune (false);
+    transceiver.set (requested, 42);
+    QVERIFY (!recorder->operations.mid (after_release).contains (QStringLiteral ("ptt:1")));
+
+    // revisione avversaria: finche' la TX e' fermata (txHeld) nessun set rimette il PTT, nemmeno uno rimasto in coda
+    // o il secondo set di TxInhibit dopo un release fatto nel ciclo annidato
+    nbm::guiwatch::board ().txHeld.store (true);
+    requested.ptt (true);
+    requested.tune (true);
+    transceiver.set (requested, 43);
+    QVERIFY2 (!recorder->operations.mid (after_release).contains (QStringLiteral ("ptt:1"))
+              && !recorder->operations.mid (after_release).contains (QStringLiteral ("tune:1")),
+              qPrintable (recorder->operations.join (' ')));
+    QVERIFY (!recorder->state ().ptt ());
+    nbm::guiwatch::board ().txHeld.store (false);
+    requested.ptt (false);
+    requested.tune (false);
+    transceiver.set (requested, 44);   // la finestra riparte: stato in ricezione, poi takeTxHeld
+    // niente PTT e nemmeno un Tune di un istante (lo stato «unkey» di TxInhibit partiva dall'ultimo stato ricordato)
+    QVERIFY2 (!recorder->operations.mid (after_release).contains (QStringLiteral ("ptt:1"))
+              && !recorder->operations.mid (after_release).contains (QStringLiteral ("tune:1")),
+              qPrintable (recorder->operations.join (' ')));
+
+    // una TX nuova, chiesta dall'operatore: il PTT torna su
+    requested.ptt (true);
+    transceiver.set (requested, 46);
+    QCOMPARE (recorder->operations.last (), QStringLiteral ("ptt:1"));
+
+    // radio non in linea: release_ptt non fa nulla (niente comandi a una porta chiusa)
+    transceiver.stop ();
+    auto const after_stop = recorder->operations.size ();
+    nbm::guiwatch::board ().rigReleaseResult.store (0);
+    recorder->release_ptt ();
+    QCOMPARE (recorder->operations.size (), after_stop);
+    QCOMPARE (nbm::guiwatch::board ().rigReleaseResult.load (), 1);   // niente da togliere: la chiusura l'ha gia' fatto
   }
 
   Q_SLOT void holdBeforeFirstRequestDoesNotForwardAnOfflineState ()

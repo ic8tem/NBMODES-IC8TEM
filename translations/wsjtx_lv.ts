@@ -20646,6 +20646,94 @@ Ja tas turpinās, izveidojiet atbalsta pakotni (izvēlne Palīdzība) un nosūti
         <source>QSOs from the reserve file added to the log: %1</source>
         <translation>QSO no rezerves faila pievienoti žurnālam: %1</translation>
     </message>
+    <message>
+        <source>NBMODES was using a lot of memory (%1 MB): older lines of the decode panels and the late decoding cache were cleared. Everything keeps working.</source>
+        <translation>NBMODES izmantoja daudz atmiņas (%1 MB): dekodēšanas paneļu vecākās rindas un vēlīnās dekodēšanas kešatmiņa tika iztīrītas. Viss turpina darboties.</translation>
+    </message>
+    <message>
+        <source>The radio stays in %1 and does not accept %2: transmission stopped. Check the mode on the radio, then press Enable Tx.</source>
+        <translation>Radio paliek režīmā %1 un nepieņem %2: raidīšana apturēta. Pārbaudiet radio režīmu un pēc tam nospiediet Iespējot TX.</translation>
+    </message>
+    <message>
+        <source>The radio was in %1: NBMODES put it back in %2.</source>
+        <translation>Radio bija režīmā %1: NBMODES to atgrieza režīmā %2.</translation>
+    </message>
+    <message>
+        <source>The radio was in a mode not suited to digital modes: transmission stopped and the radio put back in its digital mode. Press Enable Tx to go on.</source>
+        <translation>Radio bija digitālajiem režīmiem nepiemērotā režīmā: raidīšana apturēta un radio atgriezts savā digitālajā režīmā. Lai turpinātu, nospiediet Iespējot TX.</translation>
+    </message>
+    <message>
+        <source>Duplicate: %1 is already in the log on %2 %3 (%4 min ago). The QSO was logged anyway.</source>
+        <translation>Dublikāts: %1 jau ir žurnālā %2 %3 (pirms %4 min). QSO tomēr tika ierakstīts.</translation>
+    </message>
+    <message>
+        <source>What's new in NBMODES-IC8TEM %1</source>
+        <translation>Jaunumi NBMODES-IC8TEM %1</translation>
+    </message>
+    <message>
+        <source>The 10 news of version %1:</source>
+        <translation>Versijas %1 10 jaunumi:</translation>
+    </message>
+    <message>
+        <source>Everything is explained in the manual: ☰ › Help › NBMODES manual.</source>
+        <translation>Viss ir izskaidrots rokasgrāmatā: ☰ › Palīdzība › NBMODES rokasgrāmata.</translation>
+    </message>
+    <message>
+        <source>Open the manual</source>
+        <translation>Atvērt rokasgrāmatu</translation>
+    </message>
+    <message>
+        <source>Decoder file missing</source>
+        <translation>Trūkst dekodētāja faila</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Often the antivirus has moved it to quarantine. Open the antivirus, look in the quarantine (or protection history), restore the file and allow it, for example by adding the NBMODES folder to the exclusions. Otherwise reinstall NBMODES.
+
+Until the file is back, decoding does not start.</source>
+        <translation>NBMODES nevar palaist dekodētāju, jo šī faila trūkst vai tas ir bloķēts:
+
+%1
+
+Bieži vien antivīruss to ir pārvietojis uz karantīnu. Atveriet antivīrusu, apskatiet karantīnu (vai aizsardzības vēsturi), atjaunojiet failu un atļaujiet to, piemēram, pievienojot NBMODES mapi izņēmumiem. Pretējā gadījumā pārinstalējiet NBMODES.
+
+Kamēr fails nav atpakaļ, dekodēšana nesākas.</translation>
+    </message>
+    <message>
+        <source>a DLL needed by %1 (Windows code %2). On Windows 7 the Windows update KB2999226 (Universal C Runtime) may be missing.</source>
+        <translation>DLL, kas vajadzīga %1 (Windows kods %2). Windows 7 var trūkt Windows atjauninājuma KB2999226 (Universal C Runtime).</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Mēģināt vēlreiz</translation>
+    </message>
+    <message>
+        <source>NBMODES will now close.</source>
+        <translation>NBMODES tagad aizvērsies.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared (USB cable unplugged, or radio switched off?). NBMODES checks every 5 s and reconnects by itself as soon as the port is back; transmission stays off until you enable it again.</source>
+        <translation>Radio ports %1 ir pazudis (USB kabelis atvienots vai radio izslēgts?). NBMODES pārbauda ik pēc 5 s un pats atkal izveido savienojumu, tiklīdz ports ir atpakaļ; raidīšana paliek izslēgta, līdz to atkal iespējojat.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared.</source>
+        <translation>Radio ports %1 ir pazudis.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 is back: reconnecting. Transmission stays off until you enable it again.</source>
+        <translation>Radio ports %1 ir atpakaļ: atjaunoju savienojumu. Raidīšana paliek izslēgta, līdz to atkal iespējojat.</translation>
+    </message>
+    <message>
+        <source>band changed on the radio</source>
+        <translation>josla mainīta radio</translation>
+    </message>
+    <message>
+        <source>The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of the old band cleared. Turn them on again on the new band.</source>
+        <translation>Radio pārgāja no %1 uz %2: raidīšana, Multi Answer un Hunt apturēti, vecās joslas zvani notīrīti. Ieslēdziet tos atkal jaunajā joslā.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -27302,6 +27390,20 @@ To use another radio at the same time, give this instance a name (e.g. IC9700). 
 
 Lai vienlaikus izmantotu citu radio, piešķiriet šai instancei nosaukumu (piem. IC9700). Tā startē ar jūsu iestatījumu kopiju, bez radio: izvēlieties tās radio Iestatījumi › Radio. Nākamreiz varat to startēt tieši ar  -r &lt;nosaukums&gt;.</translation>
     </message>
+    <message>
+        <source>The settings file was damaged (probably the PC was switched off while it was being saved).</source>
+        <translation>Iestatījumu fails bija bojāts (iespējams, dators tika izslēgts tā saglabāšanas laikā).</translation>
+    </message>
+    <message>
+        <source>NBMODES has put back the last good copy of your settings by itself. Check the radio and audio settings; changes made after that copy may be missing.
+
+The damaged file is kept as:
+%1</source>
+        <translation>NBMODES pats atjaunoja pēdējo labo jūsu iestatījumu kopiju. Pārbaudiet radio un audio iestatījumus; pēc šīs kopijas veiktās izmaiņas var trūkt.
+
+Bojātais fails ir saglabāts kā:
+%1</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>
@@ -29672,6 +29774,58 @@ Sarkanā krāsā, ja datums nav derīgs: tad nekas netiek filtrēts</translation
         <location filename="../widgets/NbmManualWindow.cpp" line="136"/>
         <source>The PDF manual could not be opened: %1</source>
         <translation>PDF rokasgrāmatu neizdevās atvērt: %1</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>Rokasgrāmata</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce</source>
+        <translation>Wait and Pounce</translation>
+    </message>
+    <message>
+        <source>Search the manual (Ctrl+F)…</source>
+        <translation>Meklēt rokasgrāmatā (Ctrl+F)…</translation>
+    </message>
+    <message>
+        <source>Type one or more words, in any order. The results open under this line: Enter opens the first, the arrow keys choose, Esc closes. It also finds the menu entries (☰ › …).</source>
+        <translation>Ierakstiet vienu vai vairākus vārdus jebkurā secībā. Rezultāti atveras zem šīs rindas: Enter atver pirmo, bultiņas izvēlas, Esc aizver. Tā atrod arī izvēlnes ierakstus (☰ › …).</translation>
+    </message>
+    <message>
+        <source>Previous place in this page where the words you searched appear</source>
+        <translation>Iepriekšējā vieta šajā lapā, kur parādās meklētie vārdi</translation>
+    </message>
+    <message>
+        <source>Next place in this page where the words you searched appear</source>
+        <translation>Nākamā vieta šajā lapā, kur parādās meklētie vārdi</translation>
+    </message>
+    <message>
+        <source>Menu</source>
+        <translation>Izvēlne</translation>
+    </message>
+    <message>
+        <source>Nothing found for “%1”. Try fewer or different words.</source>
+        <translation>Nekas nav atrasts pēc „%1“. Mēģiniet ar mazāk vārdiem vai ar citiem vārdiem.</translation>
+    </message>
+    <message>
+        <source>No results · %1 ms</source>
+        <translation>Nav rezultātu · %1 ms</translation>
+    </message>
+    <message>
+        <source>Preparing the search index…</source>
+        <translation>Tiek sagatavots meklēšanas indekss…</translation>
+    </message>
+    <message>
+        <source>Where it is: ☰ › %1</source>
+        <translation>Kur tas atrodas: ☰ › %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n result(s) for “%1” · Enter opens, arrows choose, Esc closes · %2 ms</source>
+        <translation>
+            <numerusform>%n rezultāts par „%1“ · Enter atver, bultiņas izvēlas, Esc aizver · %2 ms</numerusform>
+            <numerusform>%n rezultāti par „%1“ · Enter atver, bultiņas izvēlas, Esc aizver · %2 ms</numerusform>
+            <numerusform>%n rezultātu par „%1“ · Enter atver, bultiņas izvēlas, Esc aizver · %2 ms</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -35419,8 +35573,8 @@ Mans sufikss = %O   Viņa sufikss = %H   Atdalošais cipars + mans sufikss = %SO
         <translation>Kā glabāt ALL.TXT, failu ar visiem dekodējumiem: viens fails, viens gadā vai viens mēnesī.</translation>
     </message>
     <message>
-        <source>A single ALL.TXT for everything: easy to search, but it keeps growing.</source>
-        <translation>Viens ALL.TXT visam: viegli meklēt, bet tas nemitīgi aug.</translation>
+        <source>A single ALL.TXT: at the start of every month (UTC) the old one becomes ALL-yyyy-mm.TXT and a new one starts. Nothing is deleted.</source>
+        <translation>Viens ALL.TXT: katra mēneša sākumā (UTC) vecais kļūst par ALL-gggg-mm.TXT un sākas jauns. Nekas netiek dzēsts.</translation>
     </message>
     <message>
         <source>A new file starts every year.</source>
@@ -36925,6 +37079,49 @@ Mans sufikss = %O   Viņa sufikss = %H   Atdalošais cipars + mans sufikss = %SO
     <message>
         <source>The start screen, switched off with &quot;Do not show this again&quot;, appears again at the next start.</source>
         <translation>Sākuma ekrāns, kas izslēgts ar “Vairs nerādīt”, atkal parādās nākamajā palaišanas reizē.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmNews</name>
+    <message>
+        <source>Simpler window: a single ☰ menu, profile and Mode/Band drop-downs in the blue bar, JTDX view in columns.</source>
+        <translation>Vienkāršāks logs: viena ☰ izvēlne, profils un Režīms/Josla nolaižamie saraksti zilajā joslā, JTDX skats kolonnās.</translation>
+    </message>
+    <message>
+        <source>0-3000 Hz spectrum by default on new installations, but decoding always reaches at least 4000 Hz, also with the MSHV decoders.</source>
+        <translation>Spektrs 0-3000 Hz pēc noklusējuma jaunās instalācijās, bet dekodēšana vienmēr sasniedz vismaz 4000 Hz, arī ar MSHV dekodētājiem.</translation>
+    </message>
+    <message>
+        <source>TX on the same frequency as the DX: now allowed (box on for everybody, can be turned off in Settings). With W&amp;P+ Hunt and Multi Answer the stop stays.</source>
+        <translation>TX tajā pašā frekvencē, kurā DX: tagad atļauts (rūtiņa visiem ieslēgta, Iestatījumos izslēdzama). Ar W&amp;P+ Hunt un Multi Answer apturēšana paliek.</translation>
+    </message>
+    <message>
+        <source>No more freezes with the radio: stuck CAT detected with a warning after 45 s, TCI (ExpertSDR, SunSDR) reconnecting by itself, program closing without waits.</source>
+        <translation>Vairs nav iesalšanas ar radio: iestrēdzis CAT tiek atklāts ar brīdinājumu pēc 45 s, TCI (ExpertSDR, SunSDR) pats atkal izveido savienojumu, programma aizveras bez gaidīšanas.</translation>
+    </message>
+    <message>
+        <source>If NBMODES does not respond for 60 s a warning appears with the support zip ready. The program never closes by itself.</source>
+        <translation>Ja NBMODES neatbild 60 s, parādās brīdinājums ar gatavu atbalsta ZIP. Programma nekad neaizveras pati.</translation>
+    </message>
+    <message>
+        <source>A second NBMODES on the same radio starts in listen-only mode: no conflicts and no transmission.</source>
+        <translation>Otrs NBMODES uz tā paša radio startē tikai klausīšanās režīmā: nav konfliktu un nav raidīšanas.</translation>
+    </message>
+    <message>
+        <source>Less RAM: about 80 MB less, panel history at 2000 lines on 4 GB PCs and in the 32-bit version, GPU waterfall moved to the CPU if the driver leaks memory.</source>
+        <translation>Mazāk RAM: apmēram par 80 MB mazāk, paneļu vēsture 2000 rindu datoros ar 4 GB un 32 bitu versijā, GPU ūdenskritums tiek pārnests uz CPU, ja draiveris zaudē atmiņu.</translation>
+    </message>
+    <message>
+        <source>Fast CALL3: the callsign list loads in under half a second instead of 7 and is saved every hour. Late &quot;(L)&quot; decodes from two open NBMODES no longer mix.</source>
+        <translation>Ātrs CALL3: zvanu zīmju saraksts ielādējas mazāk nekā pusotrā sekundē, nevis 7, un tiek saglabāts katru stundu. Divu atvērtu NBMODES vēlīnās “(L)” dekodēšanas vairs nesajaucas.</translation>
+    </message>
+    <message>
+        <source>Better JTDX import: light and dark colours, Wanted lists, sound alerts and filters.</source>
+        <translation>Labāks JTDX imports: gaišās un tumšās krāsas, Wanted saraksti, skaņas brīdinājumi un filtri.</translation>
+    </message>
+    <message>
+        <source>Updated manual in Italian, English and 19 more languages.</source>
+        <translation>Atjaunināta rokasgrāmata itāliešu, angļu un vēl 19 valodās.</translation>
     </message>
 </context>
 </TS>

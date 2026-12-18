@@ -306,6 +306,10 @@ public:
   // chiusura normale di NBMODES, subito prima di stop (mai per un riavvio del CAT o un errore). Ogni motore
   // controlla da se' di essere collegato e fuori dalla TX; di serie non fa nulla (motore senza comando).
   Q_SLOT virtual void power_off () {}
+  // IC8TEM-Claude (18/12, voce 494, IC8TEM: «Ferma la TX dopo 15 s»): la finestra e' ferma durante la TX e il cane da
+  // guardia (altro thread) chiede, in coda a questo thread, di tornare in ricezione: PTT, Tune e audio TCI tolti, la
+  // radio resta collegata (non e' stop). I motori derivati da TransceiverBase lo fanno; di serie non fa nulla
+  Q_SLOT virtual void release_ptt () noexcept {}
 
   // rig audio data transfer  w3sz tci
   Q_SIGNAL void tci_mod_active (bool);

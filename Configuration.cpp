@@ -1102,6 +1102,7 @@ private:
                                  unsigned sequence_number) const;
   Q_SIGNAL void stop_transceiver () const;
   Q_SIGNAL void power_off_transceiver () const;   // voce 413: solo alla chiusura di NBMODES, prima di stop
+  Q_SIGNAL void release_ptt_transceiver () const;  // voce 494: dal cane da guardia, finestra ferma in TX
   Q_SIGNAL void enqueue_jtty_pcm (QByteArray const&, TxAudioQueueEpoch, qint64) const;
   Q_SIGNAL void clear_jtty_pcm (TxAudioQueueEpoch) const;
   Q_SIGNAL void receive_discontinuity (JttyReceiveReason) const;
@@ -1127,6 +1128,12 @@ private:
   nbm::rigshare::Session rig_share_;
   std::unique_ptr<QLockFile> rig_share_lock_;
   bool rig_listen_only_ {false};
+  // IC8TEM-Claude (18/12, voce 491): la radio aperta adesso e' la «None» del solo ascolto (Test CAT non verde); un Test
+  // CAT su una radio libera con le Impostazioni aperte lascia il solo ascolto «in sospeso» fino all'OK
+  bool rig_opened_listen_only_ {false};
+  bool rig_listen_off_pending_ {false};
+  QString rig_share_key (TransceiverFactory::ParameterPack const& data) const;
+  void rig_share_settle_pending (TransceiverFactory::ParameterPack const& committed, char const * how);
   bool rig_share_apply (TransceiverFactory::ParameterPack& data);
   void rig_share_release (char const * why);
   TransceiverFactory transceiver_factory_;
@@ -1783,6 +1790,25 @@ QString Configuration::opCall() const {return m_->opCall_;}
 void Configuration::opCall (QString const& call) {m_->opCall_ = call;}
 QString Configuration::udp_server_name () const {return m_->udp_server_name_;}
 auto Configuration::udp_server_port () const -> port_type {return m_->udp_server_port_;}
+// IC8TEM-Claude (18/12, voce 495, IC8TEM: «popup con richiesta nuove porte o ricerca altre»): la porta scelta nel popup
+// all'avvio vale subito e si salva nel gruppo Configuration, dove la legge read_settings (come set_watchdog)
+void Configuration::set_udp_server_port (port_type port)
+{
+  if (!port || port == m_->udp_server_port_) return;
+  m_->udp_server_port_ = port;
+  m_->ui_->udp_server_port_spin_box->setValue (port);
+  SettingsGroup g {m_->settings_, "Configuration"};
+  m_->settings_->setValue ("UDPServerPort", port);
+  Q_EMIT udp_server_port_changed (port);
+}
+void Configuration::set_n1mm_server_port (port_type port)
+{
+  if (!port || port == m_->n1mm_server_port_) return;
+  m_->n1mm_server_port_ = port;
+  m_->ui_->n1mm_server_port_spin_box->setValue (port);
+  SettingsGroup g {m_->settings_, "Configuration"};
+  m_->settings_->setValue ("N1MMServerPort", port);
+}
 QStringList Configuration::udp_interface_names () const {return m_->udp_interface_names_;}
 int Configuration::udp_TTL () const {return m_->udp_TTL_;}
 bool Configuration::accept_udp_requests () const {return m_->accept_udp_requests_;}
@@ -4825,6 +4851,13 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
         Q_EMIT stop_transceiver ();
         QMetaObject::invokeMethod (cat_ping_marker_, [done] {done ();}, Qt::QueuedConnection);
       });
+    // IC8TEM-Claude (18/12, voce 494, IC8TEM: «Ferma la TX dopo 15 s»): stessa strada per togliere solo PTT e Tune
+    // (Transceiver::release_ptt) con la radio che resta collegata. Senza radio aperta il segnale non e' collegato e
+    // non succede nulla; il marcatore conferma comunque che il thread della radio e' vivo
+    nbm::guiwatch::setRigRelease ([this] (std::function<void ()> done) {
+        Q_EMIT release_ptt_transceiver ();
+        QMetaObject::invokeMethod (cat_ping_marker_, [done] {done ();}, Qt::QueuedConnection);
+      });
   }
 
   ui_->eqsluser_edit->setText (eqsl_username_);
@@ -4836,6 +4869,7 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
 Configuration::impl::~impl ()
 {
   nbm::guiwatch::setRigStop ({});   // IC8TEM-Claude (17/12, voce 487): il cane da guardia non tocca piu' questa radio
+  nbm::guiwatch::setRigRelease ({});   // voce 494
   {
     PerformanceTrace::Phase transceiver_thread {"transceiver_thread.shutdown"};
     transceiver_thread_->quit ();
@@ -6956,6 +6990,10 @@ void Configuration::impl::accept ()
                                 // the underlying models before we
                                 // access them
 
+  // IC8TEM-Claude (18/12, voce 491): Test CAT su una radio libera dalla copia in solo ascolto: la TX torna adesso, con
+  // l'OK, e solo se la radio confermata e' nostra o senza porta da bloccare (nbm::rigshare::okReleasesListenOnly)
+  rig_share_settle_pending (temp_rig_params, "OK");
+
   sync_transceiver (true);	// force an update
 
   //
@@ -7471,6 +7509,10 @@ void Configuration::impl::reject ()
           rig_share_release ("Impostazioni annullate senza radio");   // voce 485
         }
     }
+  // IC8TEM-Claude (18/12, voce 491): Annulla dopo un Test CAT su una radio libera: il solo ascolto resta. Revisione
+  // avversaria: copia NORMALE, Test CAT su una porta di un altro NBMODES (solo ascolto) e poi Annulla, che riapre la
+  // radio di prima (nostra): la TX deve tornare come prima della 491, non restare ferma per tutta la sessione
+  rig_share_settle_pending (gather_rig_data (), "Annulla");
 
   // qDebug () << "Configure::reject: audio i/p:" << audio_input_device_.deviceName ()
   //           << "chan:" << audio_input_channel_
@@ -8195,12 +8237,20 @@ void Configuration::impl::on_test_CAT_push_button_clicked ()
     }
 
   ui_->test_CAT_push_button->setStyleSheet ({});
-  if (open_rig (true))
-    {
-       // Q_EMIT sync (true);
-    }
+  bool const opened = open_rig (true);   // voce 491: falso anche se la prova non e' partita (ricerca del CAT, blocco TX)
 
   set_rig_invariants ();
+  // IC8TEM-Claude (18/12, voce 491, IC8TEM: i pezzi «per dopo la 1.11.0» si fanno ora): nella copia in solo ascolto la
+  // radio scelta e' di un altro NBMODES e si e' aperta la «None», che risponde sempre: prima il pulsante diventava verde
+  if (opened && rig_opened_listen_only_)
+    {
+      ui_->test_CAT_push_button->setStyleSheet ("QPushButton {background-color: red;}");
+      LOG_INFO ("Test CAT: radio gia' comandata da un altro NBMODES, nessuna prova");
+      MessageBox::warning_message (this, tr ("Radio already in use"),
+                                   tr ("Another NBMODES is controlling this radio: the CAT test is not possible from this "
+                                       "copy, which only receives the audio. To control the radio from here, close the "
+                                       "other NBMODES and restart this one, or choose another radio or port."));
+    }
 }
 
 void Configuration::impl::on_pbTestCloudlog_clicked ()
@@ -9904,6 +9954,9 @@ bool Configuration::impl::open_rig (bool force)
           rig_connections_ << connect (this, &Configuration::impl::start_transceiver, rig.get (), &Transceiver::start);
           rig_connections_ << connect (this, &Configuration::impl::stop_transceiver, rig.get (), &Transceiver::stop);
           rig_connections_ << connect (this, &Configuration::impl::power_off_transceiver, rig.get (), &Transceiver::power_off);
+          // voce 494: emesso dal thread del cane da guardia, arriva in coda al thread della radio
+          rig_connections_ << connect (this, &Configuration::impl::release_ptt_transceiver, rig.get (), &Transceiver::release_ptt,
+                                       Qt::QueuedConnection);
 
           auto p = rig.release ();	// take ownership
 
@@ -9993,6 +10046,18 @@ void Configuration::impl::notify_mode_control (RadioModePolicy::State previous)
 
 void Configuration::impl::send_transceiver (MODE mode)
 {
+  // IC8TEM-Claude (18/12, voce 494, IC8TEM: «Ferma la TX dopo 15 s»): il cane da guardia ha tolto PTT, Tune e audio
+  // TCI nel thread della radio mentre la finestra era ferma. Lo stato qui dice ancora «in TX»: mandarlo cosi' (per
+  // un cambio di frequenza o di volume, appena la finestra riparte) rimetterebbe in trasmissione la radio. Finche' la
+  // finestra non ha spento la TX (MainWindow::nbmGuiWatchTxHeld) si manda sempre in ricezione
+  if (nbm::guiwatch::txHeld () && (cached_rig_state_.ptt () || cached_rig_state_.tune () || cached_rig_state_.tx_audio ()))
+    {
+      cached_rig_state_.ptt (false);
+      cached_rig_state_.tune (false);
+      cached_rig_state_.tx_audio (false);
+      nbm::guiwatch::setTxRequested (false);
+      LOG_WARN ("Cane da guardia (voce 494): TX fermata a finestra ferma, alla radio si manda PTT spento");
+    }
   auto command = cached_rig_state_;
   command.mode (mode);
   // 12/12 (IZ8DSX, IC-9700): con Split operation «None» mai una frequenza TX verso la radio (accenderebbe lo split)
@@ -10215,6 +10280,13 @@ void Configuration::impl::transceiver_mode (MODE m)
 
 void Configuration::impl::transceiver_ptt (bool on)
 {
+  // IC8TEM-Claude (18/12, voce 494): TX fermata dal cane da guardia e non ancora spenta dalla finestra: niente PTT
+  // (per esempio un ptt1Timer o un guiUpdate rimasti in coda durante il blocco)
+  if (on && nbm::guiwatch::txHeld ())
+    {
+      LOG_WARN ("Cane da guardia (voce 494): PTT rifiutato, la TX e' stata fermata a finestra ferma");
+      return;
+    }
   if (on && !self_->radio_mode_ready ()) return;
   cached_rig_state_.online (true); // we want the rig online
   cached_rig_state_.ptt (on);
@@ -10242,6 +10314,11 @@ void Configuration::impl::transceiver_audio (bool on)
 
 void Configuration::impl::transceiver_tune (bool on)
 {
+  if (on && nbm::guiwatch::txHeld ())   // voce 494: come transceiver_ptt
+    {
+      LOG_WARN ("Cane da guardia (voce 494): Tune rifiutato, la TX e' stata fermata a finestra ferma");
+      return;
+    }
   if (on && !self_->radio_mode_ready ()) return;
   cached_rig_state_.online (true); // we want the rig online
   //cached_rig_state_.ptt (on);
@@ -10329,6 +10406,11 @@ void Configuration::impl::transceiver_volume (double volume)
 
 void Configuration::impl::transceiver_modulator_start (TxEvidence::TxRequest const& request)
 {
+  if (nbm::guiwatch::txHeld ())   // voce 494: niente audio TCI dopo un arresto del cane da guardia
+    {
+      LOG_WARN ("Cane da guardia (voce 494): audio TCI rifiutato, la TX e' stata fermata a finestra ferma");
+      return;
+    }
   cached_rig_state_.online (true); // we want the rig online
   if (!cached_rig_state_.tx_audio())
   {
@@ -10410,7 +10492,14 @@ void Configuration::impl::handle_transceiver_update (TransceiverState const& sta
       ui_->test_PTT_push_button->setChecked (
         tx_inhibit_active_ ? cached_rig_state_.ptt () : state.ptt ());
 
-      if (isVisible ())
+      // IC8TEM-Claude (18/12, voce 491): la «None» del solo ascolto risponde sempre: niente verde, il pulsante resta
+      // rosso con «Radio gia' in uso» (on_test_CAT_push_button_clicked) e il Test PTT resta spento
+      if (isVisible () && !nbm::rigshare::testCatGreen (true, rig_opened_listen_only_))
+        {
+          ui_->test_CAT_push_button->setStyleSheet ("QPushButton {background-color: red;}");
+          ui_->test_PTT_push_button->setEnabled (false);
+        }
+      else if (isVisible ())
         {
           ui_->test_CAT_push_button->setStyleSheet ("QPushButton {background-color: green;}");
 
@@ -10508,13 +10597,36 @@ bool Configuration::rig_listen_only () const
 // anche se si ritarda»). Prima di creare la radio: se la sua porta COM (o host:porta#RX del TCI) e' gia' presa da un
 // altro NBMODES vivo, per tutta la sessione si crea la radio «None» con PTT VOX, solo qui: rig_params_ e il .ini non
 // cambiano. La TX la ferma MainWindow (rig_listen_only). Vero se la radio e' in solo ascolto.
+// IC8TEM-Claude (18/12, voce 491): Impostazioni chiuse (OK o Annulla) con il ritorno dal solo ascolto in sospeso: la TX
+// torna se la radio rimasta aperta e' quella confermata e questa e' nostra o senza porta da bloccare
+void Configuration::impl::rig_share_settle_pending (TransceiverFactory::ParameterPack const& committed, char const * how)
+{
+  if (!rig_listen_off_pending_) return;
+  rig_listen_off_pending_ = false;
+  if (nbm::rigshare::okReleasesListenOnly (true, rig_share_.before (rig_share_key (committed)))
+      && !rig_opened_listen_only_ && rig_listen_only_)
+    {
+      LOG_INFO ("Radio: \"" << committed.rig_name.toStdString () << "\" confermata (" << how << "), la TX torna possibile");
+      rig_listen_only_ = false;
+      Q_EMIT self_->rig_listen_only_changed (false, committed.rig_name, QString {}, false);
+    }
+  else
+    LOG_INFO ("Radio: Impostazioni chiuse (" << how << ") con la radio di un altro NBMODES, resta il solo ascolto");
+}
+
+QString Configuration::impl::rig_share_key (TransceiverFactory::ParameterPack const& data) const
+{
+  auto const port_type = transceiver_factory_.CAT_port_type (data.rig_name);
+  return nbm::rigshare::key (data.rig_name, TransceiverFactory::Capabilities::tci == port_type, data.tci_port,
+                             TransceiverFactory::Capabilities::serial == port_type, data.serial_port);
+}
+
 bool Configuration::impl::rig_share_apply (TransceiverFactory::ParameterPack& data)
 {
   using Step = nbm::rigshare::Session::Step;
   auto const port_type = transceiver_factory_.CAT_port_type (data.rig_name);
   bool const tci = TransceiverFactory::Capabilities::tci == port_type;
-  auto const key = nbm::rigshare::key (data.rig_name, tci, data.tci_port,
-                                       TransceiverFactory::Capabilities::serial == port_type, data.serial_port);
+  auto const key = rig_share_key (data);
   QString const where = tci ? data.tci_port : data.serial_port;
   QString const rigName = data.rig_name;
   auto step = rig_share_.before (key);
@@ -10572,10 +10684,18 @@ bool Configuration::impl::rig_share_apply (TransceiverFactory::ParameterPack& da
       data.ptt_port.clear ();                                       // nessuna porta COM per RTS/DTR
       data.force_dtr = data.force_rts = false;
     }
-  if (listen != rig_listen_only_)
+  rig_opened_listen_only_ = listen;
+  // IC8TEM-Claude (18/12, voce 491): con le Impostazioni aperte (Test CAT su un'altra porta) il solo ascolto resta
+  // fino all'OK (accept); Annulla riapre la radio di prima (reject)
+  auto const shown = nbm::rigshare::afterOpen (rig_listen_only_, listen, isVisible ());
+  if (shown.pendingOff && !rig_listen_off_pending_)
+    LOG_INFO ("Radio: \"" << rigName.toStdString () << "\" su " << where.toStdString ()
+              << " libera, ma la TX resta ferma fino all'OK delle Impostazioni");
+  rig_listen_off_pending_ = shown.pendingOff;
+  if (shown.listenOnly != rig_listen_only_)
     {
-      rig_listen_only_ = listen;
-      Q_EMIT self_->rig_listen_only_changed (listen, rigName, where, tci);
+      rig_listen_only_ = shown.listenOnly;
+      Q_EMIT self_->rig_listen_only_changed (shown.listenOnly, rigName, where, tci);
     }
   return listen;
 }
