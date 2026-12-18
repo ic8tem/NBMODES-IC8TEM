@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // IC8TEM-Claude (18/12, voce 496): comportamenti anomali, secondo giro (decisioni di IC8TEM del 18/12 mattina).
 //  1. decoder che si chiude da solo: «Riavvio da solo» (regola in widgets/NbmDecoderRestart.hpp);
-//  2. log ADIF bloccato da un altro programma: «File di riserva e riprova» (logbook/NbmAdifReserve.hpp).
+//  2. log ADIF bloccato da un altro programma: «File di riserva e riprova» (logbook/NbmAdifReserve.hpp);
+//  3. finestra fuori dallo schermo all'avvio: «La riporto sullo schermo» (widgets/NbmScreenFit.hpp).
 // Le decisioni sono funzioni pure con i loro test; qui solo i collegamenti con la finestra.
 #include "mainwindow.h"
 #include "Configuration.hpp"
@@ -11,8 +12,14 @@
 #include "NbmDecoderRestart.hpp"
 #include "NbmLogWindow.hpp"
 #include "logbook/NbmAdifReserve.hpp"
+#include "NbmScreenFit.hpp"
 #include "NbmWideWatch.hpp"
 #include "NbmSupportBundle.hpp"
+#include <QApplication>
+#include <QEvent>
+#include <QGuiApplication>
+#include <QScreen>
+#include <QWidget>
 #include <QDateTime>
 #include <QDir>
 #include <QFileInfo>
@@ -230,6 +237,70 @@ void MainWindow::nbmAdifReserveTimer ()
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
+// 3. Finestra fuori dallo schermo all'avvio
+// IC8TEM-Claude (18/12, voce 496, IC8TEM: «La riporto sullo schermo»): regola in widgets/NbmScreenFit.hpp. Le finestre
+// rimettono la posizione salvata in tanti punti diversi (readSettings, Astro, display MS, Log, cascata, finestre della
+// disposizione in mainwindow_nbmlayout.cpp, ...): invece di toccarli uno per uno, un filtro sull'applicazione guarda
+// ogni finestra quando si mostra e, solo se serve, la riporta sullo schermo principale. Il filtro guarda solo il tipo
+// dell'evento (costo trascurabile anche sui PC vecchi); il conto vero si fa solo quando una finestra si apre.
+namespace
+{
+  class ScreenFitFilter final
+    : public QObject
+  {
+  public:
+    using QObject::QObject;
+
+    bool eventFilter (QObject * o, QEvent * e) override
+    {
+      if (e->type () == QEvent::Show && o->isWidgetType ())
+        {
+          auto * w = static_cast<QWidget *> (o);
+          // revisione: solo la prima volta che ogni finestra si mostra (la posizione salvata); dopo e' l'operatore
+          // che la mette dove vuole, anche a meta' fuori, e il ripristino da icona non la deve spostare
+          if (w->isWindow () && !w->property ("nbm496Fit").toBool ())
+            {
+              w->setProperty ("nbm496Fit", true);
+              // dopo il giro degli eventi: la cornice (barra del titolo) e' nota solo con la finestra gia' creata
+              QPointer<QWidget> guard {w};
+              QTimer::singleShot (0, this, [guard] {if (guard) fitWindow (guard.data ());});
+            }
+        }
+      return false;
+    }
+
+    static void fitWindow (QWidget * w)
+    {
+      if (!w->isVisible () || w->testAttribute (Qt::WA_DontShowOnScreen)) return;
+      auto const type = w->windowType ();
+      if (type != Qt::Window && type != Qt::Dialog && type != Qt::Tool) return;   // niente menu, fumetti, schermata d'avvio
+      if (w->windowState () & (Qt::WindowMaximized | Qt::WindowFullScreen | Qt::WindowMinimized)) return;
+      auto * primary = QGuiApplication::primaryScreen ();
+      if (!primary) return;
+      QVector<QRect> screens;
+      for (auto * s : QGuiApplication::screens ()) screens << s->availableGeometry ();
+      auto const frame = w->frameGeometry ();
+      auto const f = nbm::screenfit::fit (frame, screens, primary->availableGeometry ());
+      if (!f.change) return;
+      if (f.resized)
+        {
+          // resize vuole la parte interna: la cornice e' piu' grande della barra del titolo e dei bordi
+          auto const margins = frame.size () - w->geometry ().size ();
+          w->resize (f.frame.size () - margins);
+        }
+      w->move (f.frame.topLeft ());   // per una finestra di primo livello move () sposta la cornice
+      auto const rect = [] (QRect const& r) {
+          return QStringLiteral ("%1x%2 in %3,%4").arg (r.width ()).arg (r.height ()).arg (r.left ()).arg (r.top ()).toStdString ();
+        };
+      LOG_INFO ("Finestra \"" << (w->objectName ().isEmpty () ? std::string {w->metaObject ()->className ()}
+                                                                 : w->objectName ().toStdString ())
+                << "\" fuori dallo schermo (" << rect (frame) << "): riportata sullo schermo principale ("
+                << rect (f.frame) << (f.resized ? ", rimpicciolita" : "") << ")");
+    }
+  };
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
 // all'avvio (fine del costruttore)
 void MainWindow::nbmV496Setup ()
 {
@@ -250,4 +321,6 @@ void MainWindow::nbmV496Setup ()
           if (!nbmAdifReserveFlush (QStringLiteral ("avvio"))) nbmAdifReserveTimer ();
         });
     }
+  // finestre fuori dallo schermo: filtro per tutta la sessione (vale anche per le finestre aperte dopo)
+  qApp->installEventFilter (new ScreenFitFilter {this});
 }
