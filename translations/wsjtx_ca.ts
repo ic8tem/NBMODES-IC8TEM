@@ -21217,6 +21217,26 @@ Mentre el fitxer no torni, la descodificació no arrenca.</translation>
         <source>NBMODES will now close.</source>
         <translation>NBMODES es tancarà ara.</translation>
     </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared (USB cable unplugged, or radio switched off?). NBMODES checks every 5 s and reconnects by itself as soon as the port is back; transmission stays off until you enable it again.</source>
+        <translation>El port %1 de la ràdio ha desaparegut (cable USB desconnectat o ràdio apagada?). NBMODES comprova cada 5 s i es reconnecta sol tan bon punt el port torna; la transmissió continua apagada fins que la tornis a activar.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared.</source>
+        <translation>El port %1 de la ràdio ha desaparegut.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 is back: reconnecting. Transmission stays off until you enable it again.</source>
+        <translation>El port %1 de la ràdio ha tornat: reconnectant. La transmissió continua apagada fins que la tornis a activar.</translation>
+    </message>
+    <message>
+        <source>band changed on the radio</source>
+        <translation>banda canviada a la ràdio</translation>
+    </message>
+    <message>
+        <source>The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of the old band cleared. Turn them on again on the new band.</source>
+        <translation>La ràdio ha passat de %1 a %2: transmissió, Multi Answer i Hunt aturats, trucades de la banda anterior esborrades. Torna a activar-los a la banda nova.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -28099,6 +28119,20 @@ To use another radio at the same time, give this instance a name (e.g. IC9700). 
         <translation>%1 ja és obert.
 
 Per usar una altra ràdio alhora, dona un nom a aquesta instància (p. ex. IC9700). S'inicia amb una còpia de la teva configuració, sense la ràdio: tria la seva ràdio a Configuració › Ràdio. La propera vegada la pots iniciar directament amb  -r &lt;nom&gt;.</translation>
+    </message>
+    <message>
+        <source>The settings file was damaged (probably the PC was switched off while it was being saved).</source>
+        <translation>El fitxer de configuració estava malmès (probablement el PC es va apagar mentre es desava).</translation>
+    </message>
+    <message>
+        <source>NBMODES has put back the last good copy of your settings by itself. Check the radio and audio settings; changes made after that copy may be missing.
+
+The damaged file is kept as:
+%1</source>
+        <translation>NBMODES ha restaurat sol l&apos;última còpia bona de la teva configuració. Comprova la configuració de la ràdio i de l&apos;àudio; els canvis fets després d&apos;aquesta còpia poden faltar.
+
+El fitxer malmès es conserva com a:
+%1</translation>
     </message>
 </context>
 <context>

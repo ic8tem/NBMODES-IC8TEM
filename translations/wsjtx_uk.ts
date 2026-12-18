@@ -20787,6 +20787,26 @@ Until the file is back, decoding does not start.</source>
         <source>NBMODES will now close.</source>
         <translation>Зараз NBMODES закриється.</translation>
     </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared (USB cable unplugged, or radio switched off?). NBMODES checks every 5 s and reconnects by itself as soon as the port is back; transmission stays off until you enable it again.</source>
+        <translation>Порт %1 трансивера зник (відключено USB-кабель чи вимкнено трансивер?). NBMODES перевіряє кожні 5 с і перепідключається сам, щойно порт повернеться; передача залишається вимкненою, поки ви знову її не ввімкнете.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared.</source>
+        <translation>Порт %1 трансивера зник.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 is back: reconnecting. Transmission stays off until you enable it again.</source>
+        <translation>Порт %1 трансивера повернувся: перепідключаюся. Передача залишається вимкненою, поки ви знову її не ввімкнете.</translation>
+    </message>
+    <message>
+        <source>band changed on the radio</source>
+        <translation>діапазон змінено на трансивері</translation>
+    </message>
+    <message>
+        <source>The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of the old band cleared. Turn them on again on the new band.</source>
+        <translation>Трансивер перейшов з %1 на %2: передачу, Multi Answer і Hunt зупинено, виклики старого діапазону видалено. Увімкніть їх знову на новому діапазоні.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -27551,6 +27571,20 @@ To use another radio at the same time, give this instance a name (e.g. IC9700). 
         <translation>%1 уже відкрито.
 
 Щоб водночас використовувати інший трансивер, дайте цьому екземпляру назву (напр. IC9700). Він запускається з копією ваших налаштувань, без трансивера: виберіть його трансивер у Налаштування › Трансивер. Наступного разу можна запустити його одразу з  -r &lt;name&gt;.</translation>
+    </message>
+    <message>
+        <source>The settings file was damaged (probably the PC was switched off while it was being saved).</source>
+        <translation>Файл налаштувань було пошкоджено (імовірно, ПК вимкнули під час збереження).</translation>
+    </message>
+    <message>
+        <source>NBMODES has put back the last good copy of your settings by itself. Check the radio and audio settings; changes made after that copy may be missing.
+
+The damaged file is kept as:
+%1</source>
+        <translation>NBMODES сам повернув останню добру копію ваших налаштувань. Перевірте налаштування трансивера та звуку; зміни, зроблені після цієї копії, можуть бракувати.
+
+Пошкоджений файл збережено як:
+%1</translation>
     </message>
 </context>
 <context>

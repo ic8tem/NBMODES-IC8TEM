@@ -20714,6 +20714,26 @@ Kamēr fails nav atpakaļ, dekodēšana nesākas.</translation>
         <source>NBMODES will now close.</source>
         <translation>NBMODES tagad aizvērsies.</translation>
     </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared (USB cable unplugged, or radio switched off?). NBMODES checks every 5 s and reconnects by itself as soon as the port is back; transmission stays off until you enable it again.</source>
+        <translation>Radio ports %1 ir pazudis (USB kabelis atvienots vai radio izslēgts?). NBMODES pārbauda ik pēc 5 s un pats atkal izveido savienojumu, tiklīdz ports ir atpakaļ; raidīšana paliek izslēgta, līdz to atkal iespējojat.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared.</source>
+        <translation>Radio ports %1 ir pazudis.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 is back: reconnecting. Transmission stays off until you enable it again.</source>
+        <translation>Radio ports %1 ir atpakaļ: atjaunoju savienojumu. Raidīšana paliek izslēgta, līdz to atkal iespējojat.</translation>
+    </message>
+    <message>
+        <source>band changed on the radio</source>
+        <translation>josla mainīta radio</translation>
+    </message>
+    <message>
+        <source>The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of the old band cleared. Turn them on again on the new band.</source>
+        <translation>Radio pārgāja no %1 uz %2: raidīšana, Multi Answer un Hunt apturēti, vecās joslas zvani notīrīti. Ieslēdziet tos atkal jaunajā joslā.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -27369,6 +27389,20 @@ To use another radio at the same time, give this instance a name (e.g. IC9700). 
         <translation>%1 jau ir atvērts.
 
 Lai vienlaikus izmantotu citu radio, piešķiriet šai instancei nosaukumu (piem. IC9700). Tā startē ar jūsu iestatījumu kopiju, bez radio: izvēlieties tās radio Iestatījumi › Radio. Nākamreiz varat to startēt tieši ar  -r &lt;nosaukums&gt;.</translation>
+    </message>
+    <message>
+        <source>The settings file was damaged (probably the PC was switched off while it was being saved).</source>
+        <translation>Iestatījumu fails bija bojāts (iespējams, dators tika izslēgts tā saglabāšanas laikā).</translation>
+    </message>
+    <message>
+        <source>NBMODES has put back the last good copy of your settings by itself. Check the radio and audio settings; changes made after that copy may be missing.
+
+The damaged file is kept as:
+%1</source>
+        <translation>NBMODES pats atjaunoja pēdējo labo jūsu iestatījumu kopiju. Pārbaudiet radio un audio iestatījumus; pēc šīs kopijas veiktās izmaiņas var trūkt.
+
+Bojātais fails ir saglabāts kā:
+%1</translation>
     </message>
 </context>
 <context>

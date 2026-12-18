@@ -22003,6 +22003,26 @@ Indtil filen er tilbage, starter afkodningen ikke.</translation>
         <source>NBMODES will now close.</source>
         <translation>NBMODES lukker nu.</translation>
     </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared (USB cable unplugged, or radio switched off?). NBMODES checks every 5 s and reconnects by itself as soon as the port is back; transmission stays off until you enable it again.</source>
+        <translation>Radioens port %1 er forsvundet (USB-kabel taget ud, eller radioen slukket?). NBMODES tjekker hvert 5. s og genopretter forbindelsen af sig selv, så snart porten er tilbage; udsendelsen forbliver slået fra, indtil du aktiverer den igen.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared.</source>
+        <translation>Radioens port %1 er forsvundet.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 is back: reconnecting. Transmission stays off until you enable it again.</source>
+        <translation>Radioens port %1 er tilbage: genopretter forbindelsen. Udsendelsen forbliver slået fra, indtil du aktiverer den igen.</translation>
+    </message>
+    <message>
+        <source>band changed on the radio</source>
+        <translation>bånd ændret på radioen</translation>
+    </message>
+    <message>
+        <source>The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of the old band cleared. Turn them on again on the new band.</source>
+        <translation>Radioen skiftede fra %1 til %2: udsendelse, Multi Answer og Hunt stoppet, kaldene fra det gamle bånd ryddet. Slå dem til igen på det nye bånd.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -28949,6 +28969,20 @@ To use another radio at the same time, give this instance a name (e.g. IC9700). 
         <translation>%1 er allerede åben.
 
 For at bruge en anden radio samtidig skal du give denne instans et navn (f.eks. IC9700). Den starter med en kopi af dine indstillinger, uden radio: vælg dens radio i Indstillinger › Radio. Næste gang kan du starte den direkte med  -r &lt;name&gt;.</translation>
+    </message>
+    <message>
+        <source>The settings file was damaged (probably the PC was switched off while it was being saved).</source>
+        <translation>Indstillingsfilen var beskadiget (sandsynligvis blev pc&apos;en slukket, mens den blev gemt).</translation>
+    </message>
+    <message>
+        <source>NBMODES has put back the last good copy of your settings by itself. Check the radio and audio settings; changes made after that copy may be missing.
+
+The damaged file is kept as:
+%1</source>
+        <translation>NBMODES har selv sat den sidste gode kopi af dine indstillinger tilbage. Kontroller radio- og lydindstillingerne; ændringer foretaget efter den kopi kan mangle.
+
+Den beskadigede fil er gemt som:
+%1</translation>
     </message>
 </context>
 <context>

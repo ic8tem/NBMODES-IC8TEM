@@ -21275,6 +21275,26 @@ Solange die Datei fehlt, startet die Dekodierung nicht.</translation>
         <source>NBMODES will now close.</source>
         <translation>NBMODES wird jetzt geschlossen.</translation>
     </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared (USB cable unplugged, or radio switched off?). NBMODES checks every 5 s and reconnects by itself as soon as the port is back; transmission stays off until you enable it again.</source>
+        <translation>Der Port %1 des Funkgeräts ist verschwunden (USB-Kabel abgezogen oder Funkgerät ausgeschaltet?). NBMODES prüft alle 5 s und verbindet sich von selbst neu, sobald der Port wieder da ist; die Sendung bleibt aus, bis Sie sie wieder aktivieren.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared.</source>
+        <translation>Der Port %1 des Funkgeräts ist verschwunden.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 is back: reconnecting. Transmission stays off until you enable it again.</source>
+        <translation>Der Port %1 des Funkgeräts ist wieder da: Verbindung wird neu aufgebaut. Die Sendung bleibt aus, bis Sie sie wieder aktivieren.</translation>
+    </message>
+    <message>
+        <source>band changed on the radio</source>
+        <translation>Band am Funkgerät gewechselt</translation>
+    </message>
+    <message>
+        <source>The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of the old band cleared. Turn them on again on the new band.</source>
+        <translation>Das Funkgerät ist von %1 auf %2 gewechselt: Sendung, Multi Answer und Hunt gestoppt, die Rufe des alten Bandes gelöscht. Schalten Sie sie auf dem neuen Band wieder ein.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -28124,6 +28144,20 @@ To use another radio at the same time, give this instance a name (e.g. IC9700). 
         <translation>%1 ist bereits geöffnet.
 
 Um gleichzeitig ein anderes Funkgerät zu nutzen, dieser Instanz einen Namen geben (z. B. IC9700). Sie startet mit einer Kopie Ihrer Einstellungen, ohne Funkgerät: ihr Funkgerät unter Einstellungen › Funkgerät wählen. Nächstes Mal können Sie sie direkt mit  -r &lt;name&gt; starten.</translation>
+    </message>
+    <message>
+        <source>The settings file was damaged (probably the PC was switched off while it was being saved).</source>
+        <translation>Die Einstellungsdatei war beschädigt (wahrscheinlich wurde der PC beim Speichern ausgeschaltet).</translation>
+    </message>
+    <message>
+        <source>NBMODES has put back the last good copy of your settings by itself. Check the radio and audio settings; changes made after that copy may be missing.
+
+The damaged file is kept as:
+%1</source>
+        <translation>NBMODES hat die letzte gute Kopie Ihrer Einstellungen von selbst wiederhergestellt. Prüfen Sie die Funkgeräte- und Audio-Einstellungen; Änderungen nach dieser Kopie können fehlen.
+
+Die beschädigte Datei wurde aufbewahrt als:
+%1</translation>
     </message>
 </context>
 <context>

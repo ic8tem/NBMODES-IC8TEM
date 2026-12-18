@@ -21877,6 +21877,26 @@ Until the file is back, decoding does not start.</source>
         <source>NBMODES will now close.</source>
         <translation>NBMODES はこれから終了します。</translation>
     </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared (USB cable unplugged, or radio switched off?). NBMODES checks every 5 s and reconnects by itself as soon as the port is back; transmission stays off until you enable it again.</source>
+        <translation>無線機のポート %1 が消えました（USB ケーブルが外れたか、無線機の電源が切れていませんか？）。NBMODES は 5 s ごとに確認し、ポートが戻ったらすぐに自動で再接続します。送信は、もう一度有効にするまでオフのままです。</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared.</source>
+        <translation>無線機のポート %1 が消えました。</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 is back: reconnecting. Transmission stays off until you enable it again.</source>
+        <translation>無線機のポート %1 が戻りました：再接続しています。送信は、もう一度有効にするまでオフのままです。</translation>
+    </message>
+    <message>
+        <source>band changed on the radio</source>
+        <translation>無線機でバンドが変更されました</translation>
+    </message>
+    <message>
+        <source>The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of the old band cleared. Turn them on again on the new band.</source>
+        <translation>無線機が %1 から %2 に移りました：送信、Multi Answer、Hunt を停止し、古いバンドのコールを消去しました。新しいバンドでもう一度オンにしてください。</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -28819,6 +28839,20 @@ To use another radio at the same time, give this instance a name (e.g. IC9700). 
         <translation>%1 はすでに開いています。
 
 同時に別の無線機を使うには、このインスタンスに名前を付けてください(例 IC9700)。設定のコピーで、無線機なしで起動します: 設定 › 無線機 でその無線機を選んでください。次回からは  -r &lt;name&gt; で直接起動できます。</translation>
+    </message>
+    <message>
+        <source>The settings file was damaged (probably the PC was switched off while it was being saved).</source>
+        <translation>設定ファイルが壊れていました（保存中に PC の電源が切れた可能性があります）。</translation>
+    </message>
+    <message>
+        <source>NBMODES has put back the last good copy of your settings by itself. Check the radio and audio settings; changes made after that copy may be missing.
+
+The damaged file is kept as:
+%1</source>
+        <translation>NBMODES は設定の最後の正常なコピーを自動で戻しました。無線機とオーディオの設定を確認してください。そのコピー以降の変更は失われている可能性があります。
+
+壊れたファイルは次の名前で保管されています：
+%1</translation>
     </message>
 </context>
 <context>

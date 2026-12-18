@@ -21035,6 +21035,26 @@ Amíg a fájl vissza nem kerül, a dekódolás nem indul el.</translation>
         <source>NBMODES will now close.</source>
         <translation>Az NBMODES most bezárul.</translation>
     </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared (USB cable unplugged, or radio switched off?). NBMODES checks every 5 s and reconnects by itself as soon as the port is back; transmission stays off until you enable it again.</source>
+        <translation>A rádió %1 portja eltűnt (kihúzták az USB-kábelt, vagy kikapcsolták a rádiót?). Az NBMODES 5 s-onként ellenőriz, és magától újracsatlakozik, amint a port visszatér; az adás kikapcsolva marad, amíg újra be nem kapcsolja.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared.</source>
+        <translation>A rádió %1 portja eltűnt.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 is back: reconnecting. Transmission stays off until you enable it again.</source>
+        <translation>A rádió %1 portja visszatért: újracsatlakozás. Az adás kikapcsolva marad, amíg újra be nem kapcsolja.</translation>
+    </message>
+    <message>
+        <source>band changed on the radio</source>
+        <translation>a sáv megváltozott a rádión</translation>
+    </message>
+    <message>
+        <source>The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of the old band cleared. Turn them on again on the new band.</source>
+        <translation>A rádió %1 sávról %2 sávra váltott: az adás, a Multi Answer és a Hunt leállt, a régi sáv hívásai törölve. Kapcsolja be őket újra az új sávon.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -27820,6 +27840,20 @@ To use another radio at the same time, give this instance a name (e.g. IC9700). 
         <translation>A(z) %1 már meg van nyitva.
 
 Ha egyszerre egy másik rádiót is használni akar, adjon nevet ennek a példánynak (pl. IC9700). A beállításai másolatával indul, rádió nélkül: válassza ki a rádióját a Beállítások › Rádió lapon. Legközelebb közvetlenül is indíthatja ezzel:  -r &lt;név&gt;.</translation>
+    </message>
+    <message>
+        <source>The settings file was damaged (probably the PC was switched off while it was being saved).</source>
+        <translation>A beállítófájl megsérült (valószínűleg mentés közben kikapcsolták a számítógépet).</translation>
+    </message>
+    <message>
+        <source>NBMODES has put back the last good copy of your settings by itself. Check the radio and audio settings; changes made after that copy may be missing.
+
+The damaged file is kept as:
+%1</source>
+        <translation>Az NBMODES magától visszaállította a beállítások utolsó jó másolatát. Ellenőrizze a rádió- és hangbeállításokat; az ezen másolat utáni módosítások hiányozhatnak.
+
+A sérült fájl ezen a néven maradt meg:
+%1</translation>
     </message>
 </context>
 <context>

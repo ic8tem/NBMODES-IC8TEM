@@ -21473,6 +21473,26 @@ Until the file is back, decoding does not start.</source>
         <source>NBMODES will now close.</source>
         <translation>NBMODES 現在將關閉。</translation>
     </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared (USB cable unplugged, or radio switched off?). NBMODES checks every 5 s and reconnects by itself as soon as the port is back; transmission stays off until you enable it again.</source>
+        <translation>電台的連接埠 %1 消失了（USB 線被拔出，或電台已關閉？）。NBMODES 每 5 s 檢查一次，連接埠一恢復就會自動重新連線；在您重新啟用之前，發送保持關閉。</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared.</source>
+        <translation>電台的連接埠 %1 消失了。</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 is back: reconnecting. Transmission stays off until you enable it again.</source>
+        <translation>電台的連接埠 %1 恢復了：正在重新連線。在您重新啟用之前，發送保持關閉。</translation>
+    </message>
+    <message>
+        <source>band changed on the radio</source>
+        <translation>電台上的波段已變更</translation>
+    </message>
+    <message>
+        <source>The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of the old band cleared. Turn them on again on the new band.</source>
+        <translation>電台已從 %1 切換到 %2：發送、Multi Answer 和 Hunt 已停止，舊波段的呼叫已清除。請在新波段上重新開啟。</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -28403,6 +28423,20 @@ To use another radio at the same time, give this instance a name (e.g. IC9700). 
         <translation>%1 已經開啟。
 
 若要同時使用另一台電台,請為此執行個體命名(例如 IC9700)。它會以您設定的副本啟動,但不含電台:請在設定 › 電台中選擇它的電台。下次可直接用  -r &lt;name&gt; 啟動。</translation>
+    </message>
+    <message>
+        <source>The settings file was damaged (probably the PC was switched off while it was being saved).</source>
+        <translation>設定檔已損壞（可能是儲存時電腦被關閉）。</translation>
+    </message>
+    <message>
+        <source>NBMODES has put back the last good copy of your settings by itself. Check the radio and audio settings; changes made after that copy may be missing.
+
+The damaged file is kept as:
+%1</source>
+        <translation>NBMODES 已自動還原您設定的最後一個完好副本。請檢查電台和音訊設定；該副本之後所做的變更可能遺失。
+
+損壞的檔案保存為：
+%1</translation>
     </message>
 </context>
 <context>

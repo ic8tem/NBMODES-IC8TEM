@@ -21370,6 +21370,26 @@ Dopóki plik nie wróci, dekodowanie się nie uruchomi.</translation>
         <source>NBMODES will now close.</source>
         <translation>NBMODES zamknie się teraz.</translation>
     </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared (USB cable unplugged, or radio switched off?). NBMODES checks every 5 s and reconnects by itself as soon as the port is back; transmission stays off until you enable it again.</source>
+        <translation>Port %1 radia zniknął (odłączony kabel USB lub wyłączone radio?). NBMODES sprawdza co 5 s i łączy się ponownie sam, gdy tylko port wróci; nadawanie pozostaje wyłączone, dopóki go ponownie nie włączysz.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared.</source>
+        <translation>Port %1 radia zniknął.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 is back: reconnecting. Transmission stays off until you enable it again.</source>
+        <translation>Port %1 radia wrócił: łączę ponownie. Nadawanie pozostaje wyłączone, dopóki go ponownie nie włączysz.</translation>
+    </message>
+    <message>
+        <source>band changed on the radio</source>
+        <translation>pasmo zmienione na radiu</translation>
+    </message>
+    <message>
+        <source>The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of the old band cleared. Turn them on again on the new band.</source>
+        <translation>Radio przeszło z %1 na %2: nadawanie, Multi Answer i Hunt zatrzymane, wywołania starego pasma usunięte. Włącz je ponownie na nowym paśmie.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -28218,6 +28238,20 @@ To use another radio at the same time, give this instance a name (e.g. IC9700). 
         <translation>%1 jest już otwarty.
 
 Aby jednocześnie używać innego radia, nadaj tej instancji nazwę (np. IC9700). Uruchomi się z kopią Twoich ustawień, bez radia: wybierz jej radio w Ustawienia › Radio. Następnym razem możesz ją uruchomić bezpośrednio z  -r &lt;nazwa&gt;.</translation>
+    </message>
+    <message>
+        <source>The settings file was damaged (probably the PC was switched off while it was being saved).</source>
+        <translation>Plik ustawień był uszkodzony (prawdopodobnie komputer wyłączono podczas zapisu).</translation>
+    </message>
+    <message>
+        <source>NBMODES has put back the last good copy of your settings by itself. Check the radio and audio settings; changes made after that copy may be missing.
+
+The damaged file is kept as:
+%1</source>
+        <translation>NBMODES sam przywrócił ostatnią dobrą kopię Twoich ustawień. Sprawdź ustawienia radia i dźwięku; zmiany wykonane po tej kopii mogą brakować.
+
+Uszkodzony plik zachowano jako:
+%1</translation>
     </message>
 </context>
 <context>

@@ -20840,6 +20840,26 @@ Kuni fail pole tagasi, dekodeerimine ei käivitu.</translation>
         <source>NBMODES will now close.</source>
         <translation>NBMODES sulgub nüüd.</translation>
     </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared (USB cable unplugged, or radio switched off?). NBMODES checks every 5 s and reconnects by itself as soon as the port is back; transmission stays off until you enable it again.</source>
+        <translation>Raadio port %1 on kadunud (USB-kaabel lahti ühendatud või raadio välja lülitatud?). NBMODES kontrollib iga 5 s järel ja ühendub ise uuesti, niipea kui port on tagasi; saade jääb välja lülitatuks, kuni te selle uuesti sisse lülitate.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared.</source>
+        <translation>Raadio port %1 on kadunud.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 is back: reconnecting. Transmission stays off until you enable it again.</source>
+        <translation>Raadio port %1 on tagasi: ühendun uuesti. Saade jääb välja lülitatuks, kuni te selle uuesti sisse lülitate.</translation>
+    </message>
+    <message>
+        <source>band changed on the radio</source>
+        <translation>sagedusala muudeti raadios</translation>
+    </message>
+    <message>
+        <source>The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of the old band cleared. Turn them on again on the new band.</source>
+        <translation>Raadio läks sagedusalalt %1 alale %2: saade, Multi Answer ja Hunt peatati, vana ala kutsed kustutati. Lülitage need uuel alal uuesti sisse.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -27682,6 +27702,20 @@ To use another radio at the same time, give this instance a name (e.g. IC9700). 
         <translation>%1 on juba avatud.
 
 Teise raadio samaaegseks kasutamiseks anna sellele eksemplarile nimi (nt IC9700). See käivitub sinu seadete koopiaga, ilma raadiota: vali selle raadio menüüs Seaded › Raadio. Järgmisel korral saad selle otse käivitada käsuga  -r &lt;nimi&gt;.</translation>
+    </message>
+    <message>
+        <source>The settings file was damaged (probably the PC was switched off while it was being saved).</source>
+        <translation>Seadete fail oli kahjustatud (tõenäoliselt lülitati arvuti salvestamise ajal välja).</translation>
+    </message>
+    <message>
+        <source>NBMODES has put back the last good copy of your settings by itself. Check the radio and audio settings; changes made after that copy may be missing.
+
+The damaged file is kept as:
+%1</source>
+        <translation>NBMODES taastas ise teie seadete viimase hea koopia. Kontrollige raadio ja heli seadeid; pärast seda koopiat tehtud muudatused võivad puududa.
+
+Kahjustatud fail on säilitatud nimega:
+%1</translation>
     </message>
 </context>
 <context>

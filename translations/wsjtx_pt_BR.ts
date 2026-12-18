@@ -20842,6 +20842,26 @@ Enquanto o arquivo não voltar, a decodificação não inicia.</translation>
         <source>NBMODES will now close.</source>
         <translation>O NBMODES vai fechar agora.</translation>
     </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared (USB cable unplugged, or radio switched off?). NBMODES checks every 5 s and reconnects by itself as soon as the port is back; transmission stays off until you enable it again.</source>
+        <translation>A porta %1 do rádio desapareceu (cabo USB desconectado ou rádio desligado?). O NBMODES verifica a cada 5 s e se reconecta sozinho assim que a porta voltar; a transmissão fica desligada até você ativá-la de novo.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared.</source>
+        <translation>A porta %1 do rádio desapareceu.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 is back: reconnecting. Transmission stays off until you enable it again.</source>
+        <translation>A porta %1 do rádio voltou: reconectando. A transmissão fica desligada até você ativá-la de novo.</translation>
+    </message>
+    <message>
+        <source>band changed on the radio</source>
+        <translation>banda alterada no rádio</translation>
+    </message>
+    <message>
+        <source>The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of the old band cleared. Turn them on again on the new band.</source>
+        <translation>O rádio passou de %1 para %2: transmissão, Multi Answer e Hunt interrompidos, chamadas da banda anterior apagadas. Ative-os de novo na banda nova.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -27700,6 +27720,20 @@ To use another radio at the same time, give this instance a name (e.g. IC9700). 
         <translation>%1 já está aberto.
 
 Para usar outro rádio ao mesmo tempo, dê um nome a esta instância (p. ex. IC9700). Ela inicia com uma cópia das suas configurações, sem o rádio: escolha o rádio dela em Configurações › Rádio. Da próxima vez você pode iniciá-la diretamente com  -r &lt;nome&gt;.</translation>
+    </message>
+    <message>
+        <source>The settings file was damaged (probably the PC was switched off while it was being saved).</source>
+        <translation>O arquivo de configurações estava danificado (provavelmente o PC foi desligado enquanto era salvo).</translation>
+    </message>
+    <message>
+        <source>NBMODES has put back the last good copy of your settings by itself. Check the radio and audio settings; changes made after that copy may be missing.
+
+The damaged file is kept as:
+%1</source>
+        <translation>O NBMODES restaurou sozinho a última cópia boa das suas configurações. Verifique as configurações do rádio e do áudio; as alterações feitas depois dessa cópia podem estar faltando.
+
+O arquivo danificado foi mantido como:
+%1</translation>
     </message>
 </context>
 <context>

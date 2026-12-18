@@ -20842,6 +20842,26 @@ Dok se datoteka ne vrati, dekodiranje se ne pokreće.</translation>
         <source>NBMODES will now close.</source>
         <translation>NBMODES će se sada zatvoriti.</translation>
     </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared (USB cable unplugged, or radio switched off?). NBMODES checks every 5 s and reconnects by itself as soon as the port is back; transmission stays off until you enable it again.</source>
+        <translation>Port %1 radija je nestao (USB kabel iskopčan ili radio isključen?). NBMODES provjerava svakih 5 s i sam se ponovno spaja čim se port vrati; odašiljanje ostaje isključeno dok ga ponovno ne uključite.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared.</source>
+        <translation>Port %1 radija je nestao.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 is back: reconnecting. Transmission stays off until you enable it again.</source>
+        <translation>Port %1 radija se vratio: ponovno spajanje. Odašiljanje ostaje isključeno dok ga ponovno ne uključite.</translation>
+    </message>
+    <message>
+        <source>band changed on the radio</source>
+        <translation>opseg promijenjen na radiju</translation>
+    </message>
+    <message>
+        <source>The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of the old band cleared. Turn them on again on the new band.</source>
+        <translation>Radio je prešao s %1 na %2: odašiljanje, Multi Answer i Hunt zaustavljeni, pozivi starog opsega obrisani. Ponovno ih uključite na novom opsegu.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -27672,6 +27692,20 @@ To use another radio at the same time, give this instance a name (e.g. IC9700). 
         <translation>%1 je već otvoren.
 
 Da biste istodobno koristili drugi radio, dajte ovoj instanci naziv (npr. IC9700). Pokreće se s kopijom vaših postavki, bez radija: odaberite njezin radio u Postavke › Radio. Sljedeći put možete je pokrenuti izravno s  -r &lt;naziv&gt;.</translation>
+    </message>
+    <message>
+        <source>The settings file was damaged (probably the PC was switched off while it was being saved).</source>
+        <translation>Datoteka postavki bila je oštećena (vjerojatno je računalo isključeno dok se spremala).</translation>
+    </message>
+    <message>
+        <source>NBMODES has put back the last good copy of your settings by itself. Check the radio and audio settings; changes made after that copy may be missing.
+
+The damaged file is kept as:
+%1</source>
+        <translation>NBMODES je sam vratio posljednju dobru kopiju vaših postavki. Provjerite postavke radija i zvuka; promjene napravljene nakon te kopije mogu nedostajati.
+
+Oštećena datoteka sačuvana je kao:
+%1</translation>
     </message>
 </context>
 <context>

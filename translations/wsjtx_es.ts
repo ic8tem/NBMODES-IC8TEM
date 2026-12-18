@@ -22011,6 +22011,26 @@ Mientras el archivo no vuelva, la decodificación no arranca.</translation>
         <source>NBMODES will now close.</source>
         <translation>NBMODES se cerrará ahora.</translation>
     </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared (USB cable unplugged, or radio switched off?). NBMODES checks every 5 s and reconnects by itself as soon as the port is back; transmission stays off until you enable it again.</source>
+        <translation>El puerto %1 de la radio ha desaparecido (¿cable USB desconectado o radio apagada?). NBMODES comprueba cada 5 s y se reconecta solo en cuanto el puerto vuelve; la transmisión sigue apagada hasta que la actives de nuevo.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared.</source>
+        <translation>El puerto %1 de la radio ha desaparecido.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 is back: reconnecting. Transmission stays off until you enable it again.</source>
+        <translation>El puerto %1 de la radio ha vuelto: reconectando. La transmisión sigue apagada hasta que la actives de nuevo.</translation>
+    </message>
+    <message>
+        <source>band changed on the radio</source>
+        <translation>banda cambiada en la radio</translation>
+    </message>
+    <message>
+        <source>The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of the old band cleared. Turn them on again on the new band.</source>
+        <translation>La radio pasó de %1 a %2: transmisión, Multi Answer y Hunt detenidos, llamadas de la banda anterior borradas. Vuelve a activarlos en la banda nueva.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -29005,6 +29025,20 @@ To use another radio at the same time, give this instance a name (e.g. IC9700). 
         <translation>%1 ya está abierto.
 
 Para usar otra radio a la vez, da un nombre a esta instancia (p. ej. IC9700). Arranca con una copia de tus ajustes, sin la radio: elige su radio en Ajustes › Radio. La próxima vez puedes arrancarla directamente con  -r &lt;name&gt;.</translation>
+    </message>
+    <message>
+        <source>The settings file was damaged (probably the PC was switched off while it was being saved).</source>
+        <translation>El archivo de ajustes estaba dañado (probablemente el PC se apagó mientras se guardaba).</translation>
+    </message>
+    <message>
+        <source>NBMODES has put back the last good copy of your settings by itself. Check the radio and audio settings; changes made after that copy may be missing.
+
+The damaged file is kept as:
+%1</source>
+        <translation>NBMODES ha restaurado solo la última copia buena de tus ajustes. Comprueba los ajustes de la radio y del audio; los cambios hechos después de esa copia pueden faltar.
+
+El archivo dañado se conserva como:
+%1</translation>
     </message>
 </context>
 <context>

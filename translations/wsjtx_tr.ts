@@ -20835,6 +20835,26 @@ Dosya geri gelene kadar çözme başlamaz.</translation>
         <source>NBMODES will now close.</source>
         <translation>NBMODES şimdi kapanacak.</translation>
     </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared (USB cable unplugged, or radio switched off?). NBMODES checks every 5 s and reconnects by itself as soon as the port is back; transmission stays off until you enable it again.</source>
+        <translation>Telsizin %1 bağlantı noktası kayboldu (USB kablosu çıkarıldı mı, yoksa telsiz kapatıldı mı?). NBMODES her 5 s&apos;de bir kontrol eder ve bağlantı noktası geri gelir gelmez kendiliğinden yeniden bağlanır; yayın siz yeniden etkinleştirene kadar kapalı kalır.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared.</source>
+        <translation>Telsizin %1 bağlantı noktası kayboldu.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 is back: reconnecting. Transmission stays off until you enable it again.</source>
+        <translation>Telsizin %1 bağlantı noktası geri geldi: yeniden bağlanılıyor. Yayın siz yeniden etkinleştirene kadar kapalı kalır.</translation>
+    </message>
+    <message>
+        <source>band changed on the radio</source>
+        <translation>telsizde bant değişti</translation>
+    </message>
+    <message>
+        <source>The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of the old band cleared. Turn them on again on the new band.</source>
+        <translation>Telsiz %1 bandından %2 bandına geçti: yayın, Multi Answer ve Hunt durduruldu, eski bandın çağrıları temizlendi. Bunları yeni bantta yeniden açın.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -27652,6 +27672,20 @@ To use another radio at the same time, give this instance a name (e.g. IC9700). 
         <translation>%1 zaten açık.
 
 Aynı anda başka bir telsiz kullanmak için bu örneğe bir ad verin (ör. IC9700). Ayarlarınızın bir kopyasıyla, telsiz olmadan başlar: telsizini Ayarlar › Telsiz içinde seçin. Bir dahaki sefere onu doğrudan  -r &lt;name&gt; ile başlatabilirsiniz.</translation>
+    </message>
+    <message>
+        <source>The settings file was damaged (probably the PC was switched off while it was being saved).</source>
+        <translation>Ayar dosyası bozulmuştu (muhtemelen kaydedilirken bilgisayar kapatıldı).</translation>
+    </message>
+    <message>
+        <source>NBMODES has put back the last good copy of your settings by itself. Check the radio and audio settings; changes made after that copy may be missing.
+
+The damaged file is kept as:
+%1</source>
+        <translation>NBMODES ayarlarınızın son sağlam kopyasını kendiliğinden geri koydu. Telsiz ve ses ayarlarını kontrol edin; o kopyadan sonra yapılan değişiklikler eksik olabilir.
+
+Bozuk dosya şu adla saklandı:
+%1</translation>
     </message>
 </context>
 <context>

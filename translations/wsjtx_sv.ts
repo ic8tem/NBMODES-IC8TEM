@@ -20826,6 +20826,26 @@ Tills filen är tillbaka startar inte avkodningen.</translation>
         <source>NBMODES will now close.</source>
         <translation>NBMODES stängs nu.</translation>
     </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared (USB cable unplugged, or radio switched off?). NBMODES checks every 5 s and reconnects by itself as soon as the port is back; transmission stays off until you enable it again.</source>
+        <translation>Radions port %1 har försvunnit (USB-kabeln urkopplad, eller radion avstängd?). NBMODES kontrollerar var 5:e s och ansluter igen av sig själv så snart porten är tillbaka; sändningen förblir avstängd tills du aktiverar den igen.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared.</source>
+        <translation>Radions port %1 har försvunnit.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 is back: reconnecting. Transmission stays off until you enable it again.</source>
+        <translation>Radions port %1 är tillbaka: ansluter igen. Sändningen förblir avstängd tills du aktiverar den igen.</translation>
+    </message>
+    <message>
+        <source>band changed on the radio</source>
+        <translation>band ändrat på radion</translation>
+    </message>
+    <message>
+        <source>The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of the old band cleared. Turn them on again on the new band.</source>
+        <translation>Radion gick från %1 till %2: sändning, Multi Answer och Hunt stoppade, anropen från det gamla bandet rensade. Slå på dem igen på det nya bandet.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -27632,6 +27652,20 @@ To use another radio at the same time, give this instance a name (e.g. IC9700). 
         <translation>%1 är redan öppet.
 
 För att använda en annan radio samtidigt, ge den här instansen ett namn (t.ex. IC9700). Den startar med en kopia av dina inställningar, utan radion: välj dess radio i Inställningar › Radio. Nästa gång kan du starta den direkt med  -r &lt;namn&gt;.</translation>
+    </message>
+    <message>
+        <source>The settings file was damaged (probably the PC was switched off while it was being saved).</source>
+        <translation>Inställningsfilen var skadad (troligen stängdes datorn av medan den sparades).</translation>
+    </message>
+    <message>
+        <source>NBMODES has put back the last good copy of your settings by itself. Check the radio and audio settings; changes made after that copy may be missing.
+
+The damaged file is kept as:
+%1</source>
+        <translation>NBMODES har själv lagt tillbaka den senaste goda kopian av dina inställningar. Kontrollera radio- och ljudinställningarna; ändringar som gjorts efter den kopian kan saknas.
+
+Den skadade filen har sparats som:
+%1</translation>
     </message>
 </context>
 <context>
