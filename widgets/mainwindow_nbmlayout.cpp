@@ -6616,7 +6616,7 @@ void MainWindow::nbmRefreshMockup ()
       QString tip;
       if (m_nbmCatReconnect.retrying ())
         {
-          qint64 const now = QDateTime::currentMSecsSinceEpoch ();
+          qint64 const now = nbm::power::uptimeMs ();
           int const next = m_nbmCatReconnect.secondsToNext (now);
           text = QString {"%1 <span style='color:#d93025'>●</span> %2"}.arg (rig.toHtmlEscaped (),
             (next ? tr ("reconnecting: attempt %1, next in %2 s").arg (m_nbmCatReconnect.attempts ()).arg (next)
@@ -6699,8 +6699,10 @@ void MainWindow::nbmRefreshMockup ()
   // controllo "nessun audio": in ricezione da piu' di 5 s senza blocchi audio -> riquadro rosso e log
   // IC8TEM-Claude (18/12, voce 495, IC8TEM: «Avviso dopo 5 s e riprova»): prima 10 s; ora 5 s, e la TX si ferma
   // (nbmAudioStalled). Decisione in nbm::audiostall::decide (test_nbm_audio_stall).
+  // Voce 495, generale: tutti i tempi in ms dall'avvio del PC (nbm::power::uptimeMs), non l'ora di Windows: la voce 476
+  // la corregge da sola (NTP o DT medio) e un salto avanti di 5 s fermava la TX per «audio fermo».
   {
-    qint64 const now = QDateTime::currentMSecsSinceEpoch ();
+    qint64 const now = nbm::power::uptimeMs ();
     if (!m_monitoring || m_diskData || m_transmitting) {mk.monitorSince = 0; return;}
     // IC8TEM-Claude (9/12, voce 98): solo per le foto di prova (NBM_TEST_GUI), NBM_GRAB_AUDIO_OK=1 niente riquadro
     // «nessun audio» (l'operatore che ha l'audio non lo vede: senza, la finestra di prova ha 50-130 px in meno)
@@ -6710,7 +6712,7 @@ void MainWindow::nbmRefreshMockup ()
     // audio perso (riquadro «da N s» con N = durata dello standby e scheda riavviata mentre l'USB riparte)
     if (nbm::audiostall::checkGap (now, m_nbmAudioCheckMs)) mk.monitorSince = now;
     m_nbmAudioCheckMs = now;
-    qint64 const last = qMax (m_nbmLastRxAudioMs, mk.monitorSince);
+    qint64 const last = qMax (m_nbmLastRxAudioMono, mk.monitorSince);
     auto * sdrIn = qobject_cast<nbm::SdrAudioInput *> (m_soundInput);
     // IC8TEM-Claude (12/12, IC8TEM: «iw2dni è utente sunsdr, ed usa protocollo tci: se attiva la sorgente sdr in ricezione, come fa ad accorgersi che sta realmente ricevendo la seconda fonte?»): la sorgente si
     // decide da quella che gira davvero. Con l'audio TCI la sorgente SDR non parte, e col doppio ascolto (SameFreq)
@@ -6759,7 +6761,7 @@ void MainWindow::nbmRefreshMockup ()
 // Mai durante la trasmissione. La logica dei tempi e' in nbm::Reconnect (prova test_nbm_reconnect).
 void MainWindow::nbmCatReconnectStart (QString const& reason)
 {
-  qint64 const now = QDateTime::currentMSecsSinceEpoch ();
+  qint64 const now = nbm::power::uptimeMs ();
   m_nbmCatLastError = reason.simplified ();
   if (m_nbmCatReconnect.retrying ())
     {
@@ -6800,7 +6802,7 @@ void MainWindow::nbmCatReconnectStart (QString const& reason)
 
 void MainWindow::nbmCatReconnectDone ()
 {
-  qint64 const now = QDateTime::currentMSecsSinceEpoch ();
+  qint64 const now = nbm::power::uptimeMs ();
   int const n = m_nbmCatReconnect.attempts ();
   if (!m_nbmCatReconnect.restored (now)) return;
   m_first_error = true;       // il prossimo guasto ha di nuovo il suo tentativo immediato
@@ -6812,7 +6814,7 @@ void MainWindow::nbmCatReconnectDone ()
 
 void MainWindow::nbmReconnectTick ()
 {
-  qint64 const now = QDateTime::currentMSecsSinceEpoch ();
+  qint64 const now = nbm::power::uptimeMs ();
   bool const txNow = m_transmitting || g_iptt == 1 || m_tune;
 
   // CAT: niente radio scelta -> niente da riconnettere; con le Impostazioni aperte si aspetta (le riapplica lei)
@@ -6842,7 +6844,7 @@ void MainWindow::nbmReconnectTick ()
       auto * sdrIn = qobject_cast<nbm::SdrAudioInput *> (m_soundInput);
       bool const sdr = sdrIn && m_settings->value ("NBM/Sdr/Enabled", false).toBool ();   // regola del riavvio (sopra)
       bool const soundcard = !sdr && !m_tci_audio && !m_config.audio_input_device ().isNull ();
-      if (m_nbmAudioReconnect.dataAfterAttempt (m_nbmLastRxAudioMs))
+      if (m_nbmAudioReconnect.dataAfterAttempt (m_nbmLastRxAudioMono))
         {
           int const n = m_nbmAudioReconnect.attempts ();
           m_nbmAudioReconnect.restored (now);
