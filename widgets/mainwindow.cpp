@@ -6684,10 +6684,22 @@ void MainWindow::closeEvent(QCloseEvent * e)
   // chiusura 3,4-5,1 s nel registro di IC8TEM del 17/12 (06:44:35.98 -> 06:44:41.09)
   // IC8TEM-Claude (18/12, voce 486, revisione): anche con un salvataggio orario in corso (flushAtClose lo aspetta nel
   // suo thread): col salvataggio ogni ora saltare la chiusura perdeva fino a un'ora di locatori imparati
-  if (m_nbmG7 && !(m_nbmCall3 && m_nbmCall3->busy ()))
+  // IC8TEM-Claude (18/12, voce 486, sessione generale: «se alla chiusura è in corso lo scaricamento quotidiano di CALL3,
+  // flushAtClose non deve saltare»): gli scaricamenti si fermano (CALL3.TXT non e' ancora toccato); se la riscrittura e'
+  // gia' partita, il thread di chiusura la aspetta (entro i 30 s di main.cpp, voce 487) e scrive il suo lotto subito dopo
+  if (m_nbmG7)
     {
       PerformanceTrace::Phase g7_flush {"g7.flush_at_close"};
-      m_nbmG7->flushAtClose ();
+      QFuture<void> update;
+      if (m_nbmCall3 && m_nbmCall3->busy ())
+        {
+          m_nbmCall3->stopDownloads ();
+          update = m_nbmCall3->writeFuture ();
+          LOG_INFO ("CALL3.TXT: aggiornamento quotidiano in corso alla chiusura, "
+                    << (update.isRunning () ? "si aspetta la riscrittura e poi si scrivono i locatori imparati"
+                                            : "scaricamenti fermati, si scrivono i locatori imparati"));
+        }
+      m_nbmG7->flushAtClose (update);
     }
   nbm::knownGridLookup () = {};   // la finestra si chiude: niente piu' ricerche dei locatori
   if(m_astroWidget) m_astroWidget.reset ();

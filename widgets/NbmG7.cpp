@@ -1299,7 +1299,7 @@ namespace nbm
   // Qui la scrittura va nel thread di sottofondo: la finestra si chiude subito e il processo aspetta la fine della
   // scrittura in ~QCoreApplication (che attende il pool globale dei thread). Il file si scrive con QSaveFile: se il
   // processo venisse ucciso a meta', CALL3.TXT resta quello di prima. Il lambda non tocca this (apply_learned e' libera).
-  void G7Locator::flushAtClose ()
+  void G7Locator::flushAtClose (QFuture<void> update)
   {
     if (neuron_.dirty) neuron_.save (neuronFile ());   // piccolo: resta qui
     writeLearnedFile ();   // parte 3: CALL3-imparati.txt, anche lui in sottofondo
@@ -1314,10 +1314,17 @@ namespace nbm
     if (batch.isEmpty ()) return;
     auto const path = path_;
     learned_.clear ();
-    auto previous = writing_ ? flushFuture_ : QFuture<void> {};
-    closeWrite () = QtConcurrent::run ([path, batch, previous] () mutable {
-        previous.waitForFinished ();
-        apply_learned (path, batch, nullptr);
+    // voce 486 (sessione generale): anche l'aggiornamento quotidiano in corso ('update'); il limite resta quello della
+    // 487 (main.cpp aspetta closeWrite al massimo 30 s)
+    closeWrite () = writeAfter (path, batch, {writing_ ? flushFuture_ : QFuture<void> {}, update});
+  }
+
+  QFuture<void> G7Locator::writeAfter (QString const& path, QHash<QString, QString> const& learned,
+                                       QList<QFuture<void>> const& waitFor)
+  {
+    return QtConcurrent::run ([path, learned, waits = waitFor] () mutable {
+        for (auto& f : waits) f.waitForFinished ();   // un QFuture vuoto risulta gia' finito
+        apply_learned (path, learned, nullptr);
       });
   }
 
