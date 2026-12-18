@@ -36,6 +36,17 @@ IC8TEM: «quando hai finito questa unione, devi rileggere tutto quello che ti ho
 - **Documento tecnico sulla decodifica** (14/12): «apri nuova sessione per discussione di un documento tecnico che spieghi come sia effettuata la decodifica nei vari modi (ft8 ft4 q65 msk144 fsk441 etc)»: sessione `doc-decodifica-modi` aperta, nessun commit ancora. Decisione: «JTTY COME FST4 E QRA64 NON MI INTERESSANO DA AGGIUNGERE AL PROGRAMMA, COSì COME JS8CALL».
 - **439**: i rami del cloud toccano solo FT8, nessun file FT4.
 
+## Voce 486 (18/12): indice binario di CALL3 accanto al .txt — DA FARE solo se un tester ha poca RAM
+
+IC8TEM, 18/12, sulla domanda dello studio `docs/studio-486-sqlite.md`: «Solo se un tester ha poca RAM».
+- Cosa: l'indice di CALL3 (16 byte a voce, 19 MB) salvato in `CALL3.idx` accanto a CALL3.TXT e letto mappato in memoria
+  (`QFile::map`); si rifà da solo quando il .txt cambia (timbro di dimensione e ora, come `Call3Index::stampSize`).
+- Guadagno misurato (banco `tools/bench486`, modo `mmap`): circa 19 MB in meno di memoria impegnata; in uso 10-19 MB in
+  meno all'avvio, che risalgono un po' con le ricerche (pagine del file che Windows riprende se servono). CPU: quasi
+  niente dopo la lettura veloce della 486 (0,4 s una volta all'avvio).
+- Costo: 4-6 ore; a ogni salvataggio dei locatori (ora ogni ora) va riscritto anche il .idx (19 MB).
+- Quando: solo se un tester con poca RAM lo chiede o se il registro mostra la RAM al limite con il CALL3 grande.
+
 ## Voce 489 (17/12, IC8TEM): casella «Non mostrare più» della schermata d'avvio — FATTA il 17/12, resta il menu Aiuto
 IC8TEM: «c'è un problema con la schermata di avvio prima della gui principale: non funziona il tickbox di eliminazione dal prossimo avvio».
 - Fatto (commit 3f861ba0d, unito in rel1100 con 86ba3c4d8): la schermata si nasconde quando una finestra modale la blocca (prima restava in primo piano, disabilitata, con la casella sorda); casella tradotta; «una volta a ogni versione» con `NbmSplashOffForVersion` in [MultiSettings] (il vecchio `Splash_v1.7=false` diventa 1.10.0). Prova `test_nbm_splash_checkbox`.

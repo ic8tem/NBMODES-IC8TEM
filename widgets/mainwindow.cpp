@@ -2519,12 +2519,19 @@ MainWindow::MainWindow(QDir const& temp_directory,
       m_nbmG7 = new nbm::G7Locator {&m_network_manager, data.absoluteFilePath ("CALL3.TXT"), this};
       m_nbmG7->canWrite = [this] { return !(m_nbmCall3 && m_nbmCall3->busy ()); };
       // IC8TEM-Claude (18/12, voce 487, IC8TEM: «Riga nella barra di stato»): mentre l'indice di CALL3 si rilegge da
-      // capo (oltre 1 s) la barra di stato lo dice; si toglie solo se c'e' ancora quella riga
-      connect (m_nbmG7, &nbm::G7Locator::indexBuilding, this, [this] (bool busy) {
-          auto const text = tr ("Preparing the callsign list…");
-          if (busy) statusBar ()->showMessage (text);
-          else if (statusBar ()->currentMessage () == text) statusBar ()->clearMessage ();
+      // capo la barra di stato lo dice, solo se dopo 1 s non ha finito (con la lettura veloce della 486 ~0,4 s: di
+      // solito solo sui PC lenti); si toglie solo se c'e' ancora quella riga. Segnale dal thread della finestra (486)
+      auto * nbm_call3_busy = new QTimer {this};
+      nbm_call3_busy->setSingleShot (true);
+      connect (nbm_call3_busy, &QTimer::timeout, this, [this] {
+          if (m_nbmG7 && m_nbmG7->indexBuildingNow ()) statusBar ()->showMessage (tr ("Preparing the callsign list…"));
         });
+      connect (m_nbmG7, &nbm::G7Locator::indexBuilding, this, [this, nbm_call3_busy] (bool busy) {
+          if (busy) {nbm_call3_busy->start (1000); return;}
+          nbm_call3_busy->stop ();
+          if (statusBar ()->currentMessage () == tr ("Preparing the callsign list…")) statusBar ()->clearMessage ();
+        });
+      if (m_nbmG7->indexBuildingNow ()) nbm_call3_busy->start (1000);   // la prima rilettura parte nel costruttore
       // 1/12: il locatore di chi non lo scrive nella riga viene dalla memoria (in aria, poi CALL3.TXT): i colori restano
       nbm::knownGridLookup () = [this] (QString const& call) {
           auto g = m_decodedGridHistory.lookup (call);
@@ -6675,7 +6682,9 @@ void MainWindow::closeEvent(QCloseEvent * e)
   // NBMODES-IC8TEM: i locatori trovati su G7VRD entrano in CALL3.TXT anche alla chiusura
   // IC8TEM-Claude (17/12, voce 487): in sottofondo (flushAtClose): la riscrittura di CALL3.TXT teneva ferma la
   // chiusura 3,4-5,1 s nel registro di IC8TEM del 17/12 (06:44:35.98 -> 06:44:41.09)
-  if (m_nbmG7 && !m_nbmG7->writing () && !(m_nbmCall3 && m_nbmCall3->busy ()))
+  // IC8TEM-Claude (18/12, voce 486, revisione): anche con un salvataggio orario in corso (flushAtClose lo aspetta nel
+  // suo thread): col salvataggio ogni ora saltare la chiusura perdeva fino a un'ora di locatori imparati
+  if (m_nbmG7 && !(m_nbmCall3 && m_nbmCall3->busy ()))
     {
       PerformanceTrace::Phase g7_flush {"g7.flush_at_close"};
       m_nbmG7->flushAtClose ();
