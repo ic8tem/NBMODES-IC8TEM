@@ -81,8 +81,10 @@ loglar</a></li>
 id="toc-daha-guvenli-guncellemeler-ve-kaydedilen-dosyalar"><span
 class="toc-section-number">2.15</span> Daha güvenli güncellemeler ve
 kaydedilen dosyalar</a></li>
+<li><a href="#in-son-eklemleri" id="toc-in-son-eklemleri"><span
+class="toc-section-number">2.16</span> 1.11.0’ın son eklemleri</a></li>
 <li><a href="#tesekkur" id="toc-tesekkur"><span
-class="toc-section-number">2.16</span> Teşekkür</a></li>
+class="toc-section-number">2.17</span> Teşekkür</a></li>
 </ul></li>
 <li><a href="#surumundeki-yenilikler-1"
 id="toc-surumundeki-yenilikler-1"><span
@@ -678,7 +680,115 @@ again</strong> (bunu bir daha gösterme) işaretlediyseniz her yeni
 sürümde bir kez yeniden görünür; kutu artık tıklamayı her zaman
 alır.</li>
 </ul>
-<h2 id="tesekkur"><a name="tesekkur"></a><span class="header-section-number">2.16</span>
+<h2 id="in-son-eklemleri"><a name="in-son-eklemleri"></a><span
+class="header-section-number">2.16</span> 1.11.0’ın son eklemleri</h2>
+<ul>
+<li><strong>Yetişemeyen PC’lerde</strong> (madde 490): ilk kod çözme
+4000 yerine 3000 Hz’e kadar çıkar, sonra döngüler ve duyarlılık
+azaltılır; PC’nin yeniden boş payı olunca program kendiliğinden 4000
+Hz’e döner. <strong>Kod çözme</strong> bölümündeki «Yavaş PC’ler: aday
+listesini seyreltme» kısmına bakın.</li>
+<li><strong>JTDX görünümü</strong> (madde 500): <strong>Arama</strong>
+ve <strong>Ekle</strong> düğmelerinin altında DX’in azimutunu ve
+uzaklığını görürsünüz (<strong>Az</strong> ve <strong>km</strong>; MS
+modlarında ayrıca <strong>HOT</strong> ve <strong>El</strong>),
+JTDX’teki gibi. Tx1–Tx6 düğmeleri dar bir pencerede de okunur, ayrı
+<strong>Durum ve kod çözme</strong> penceresi ana pencerenin yanında
+açılır.</li>
+<li><strong>Kompakt görünüm: «Beni kim alıyor»</strong> (madde 503):
+Multi Answer kapalıyken kartında <strong>Beni kim alıyor</strong>
+bulunur; PSK Reporter’a göre sizi alan son istasyonlar (çağrı işareti,
+dB, uzaklık, kaç dakika önce). «en yeni/en uzak» sıralamayı değiştirir,
+⧉ tam listeyi açar; tam liste <strong>Pencereler › Beni alan istasyonlar
+(PSK Reporter)</strong> içinde de vardır.</li>
+<li><strong>Kırmızı/mavi vurgu yok</strong> (madde 502): WSJT-X
+Improved’dan kalan kırmızı (DX çağrı işareti) ve mavi (DX lokatörü)
+vurgular her görünümde kaldırıldı; Ayarlar’daki iki kutu da gitti.</li>
+<li><strong>Multi Answer</strong> (madde 499): kuyruktan alınan ve hiç
+yanıt vermeyen bir istasyon 3 çağrıdan sonra bırakılır; daha önce yanıt
+vermiş olan «Bir slotu bırakmadan önceki deneme sayısı» ayarına uyar.
+Yeniden çağırırsa kuyruğa geri döner. Bant telsizin düğmesiyle
+değiştirilirse Multi Answer ve Av W&amp;P+ durur.</li>
+<li><strong>FT-847</strong> (madde 504): <strong>PWR ve SWR’yi oku ve
+göster</strong> kutusunu işaretleyin (Ayarlar › Telsiz) ve telsizin
+METER tuşunu PO’ya getirin: yayında NBMODES gücü JTDX gibi gösterir
+(yaklaşık watt). FT-847’nin gücü CAT ile ayarlanamaz:
+<strong>Güç</strong> kaydırıcısının yerinde «Güç: telsizden» yazısı
+vardır.</li>
+<li><strong>CAT portu</strong> (madde 499): CAT COM portu kaybolursa
+geri geldiğinde program kendiliğinden yeniden bağlanır (TX kapalı
+kalır). Yanlış telsiz modunu NBMODES kendisi düzeltir (madde 497).
+Yalnızca dinleme kopyasında <strong>CAT Testi</strong> kırmızı kalır
+(«Telsiz zaten kullanımda») (madde 491).</li>
+<li><strong>Yardım ve ilk başlatma</strong> (madde 491): <strong>Yardım
+› Açılış ekranını yeniden göster</strong>; yeni bir sürümün ilk
+başlatmasında haberleri ve <strong>Kılavuzu aç</strong> düğmesini içeren
+küçük bir pencere yalnızca bir kez görünür; ikinci MS ekranının kendi
+ayarları vardır; JTDX’ten aktarım telsizin açılıp kapanmasını da
+(RigPower) getirir; destek zip dosyasının adı
+<code>NBMODES-support-…zip</code>’tir.</li>
+<li><strong>Yayın sırasında takılma</strong> (madde 494): NBMODES yayın
+sırasında 15 saniyeden uzun takılı kalırsa PTT’yi ve sesi kendiliğinden
+bırakır ve <strong>TX Etkinleştir</strong>’i kapatır: siz yeniden açana
+kadar yayın yeniden başlamaz.</li>
+<li><strong>Disk</strong> (madde 494): ayrıntılı loglar toplamda 200
+MB’ı geçmez; diskte 500 MB’tan az yer kalırsa NBMODES bir günden eski
+kaydedilmiş WAV dosyalarını siler (son güne ait olanları asla).</li>
+<li><strong>Ses ve bekleme modu</strong> (madde 495): ses durursa 5 sn
+sonra bir uyarı ve yeni bir deneme; bekleme modundan sonra program
+<strong>TX Etkinleştir</strong>’i kapatır, telsizi ve sesi yeniden
+bağlar (saat düzeltmesi bekleme modu sayılmaz); UDP portu zaten doluysa
+bir pencere yeni portlar önerir veya başkalarını arar.</li>
+<li><strong>Kendini onarma</strong> (madde 496): kapanan bir kod çözücü
+kendiliğinden yeniden başlar; kilitli bir ADIF logu: yedek dosya ve yeni
+deneme; ekran dışında kalan pencereler ekrana geri gelir. Antivirüs kod
+çözücüyü veya DLL’lerinden birini karantinaya alırsa NBMODES kapanmaz:
+bir uyarı hangi dosyanın eksik olduğunu ve nasıl geri getirileceğini
+(veya yeniden kurulacağını) söyler, <strong>Yeniden dene</strong>
+düğmesiyle; dosya yokken sabit kırmızı bir yazı hatırlatır ve ona
+tıklamak uyarıyı yeniden açar.</li>
+<li><strong>Bellek, ALL.TXT, çiftler, .ini</strong> (madde 497 ve 499):
+az belleği olan 32 bit sürüm biraz bellek boşaltır ve bir kez uyarır;
+ALL.TXT ayda bir dosyadır; çift bir QSO uyarıyla birlikte yine de
+loglanır; bozulmuş bir ayar .ini dosyası yedek kopyayla kendiliğinden
+değiştirilir.</li>
+<li><strong>Testler (<code>--test-mode</code>)</strong> (madde 492):
+NBMODES internetten hiçbir şey indirmez (CALL3, LoTW, cty.dat, Hamlib,
+örnekler, DXpedition takvimi). Öğrenilen lokatörler
+<code>CALL3-in-attesa.txt</code> dosyasına ve kapanışta CALL3.TXT’ye
+gider; sonunda yinelenen blokları olan bir CALL3.TXT kayıp vermeden
+kendiliğinden temizlenir; elle girilen, sabit ve cluster girişleri artık
+spotlarla değişmez.</li>
+</ul>
+<h3 id="jtalerti-nbmodes-ic8tem-ile-kullanma"><a name="jtalerti-nbmodes-ic8tem-ile-kullanma"></a><span
+class="header-section-number">2.16.1</span> JTAlert’i NBMODES-IC8TEM ile
+kullanma</h3>
+<p>JTAlert NBMODES-IC8TEM’i henüz adıyla tanımaz: başlarken WSJT-X’i
+(<code>wsjtx.exe</code>) arar ve UDP portunu onun ayarlarından alır. Bu
+yüzden NBMODES’tan önce WSJT-X’i bir kez başlatın.</p>
+<ol style="list-style-type: decimal">
+<li>WSJT-X’te Settings › Reporting içinde «UDP Server» adresini ve
+portunu not edin (genellikle <code>127.0.0.1</code> ve
+<code>2237</code>); «Accept UDP requests» açık kalsın.</li>
+<li>NBMODES’ta aynı sekmede: <strong>aynı adres ve aynı port</strong>,
+«Accept UDP requests» açık ve «Identify as WSJT-X over UDP» açık.
+NBMODES’u kapatın.</li>
+<li>WSJT-X’i, sonra JTAlert’i başlatın; JTAlert bağlanana kadar
+bekleyin.</li>
+<li>WSJT-X’i kapatın; <strong>JTAlert çalışmaya devam
+etsin</strong>.</li>
+<li>NBMODES’u açın: birkaç saniye sonra JTAlert çözümleri, uyarıları ve
+loglanan QSO’ları alır ve JTAlert’te bir çağrı işaretine çift tıklamak
+NBMODES’ta ona yanıt verir.</li>
+</ol>
+<p>WSJT-X ile NBMODES’u asla aynı UDP portunda veya aynı telsizle
+birlikte çalıştırmayın. Port ikisinde de aynı olmalıdır ve JTAlert onu
+yalnızca başlarken okur: değiştirirseniz her şeyi kapatıp yeniden
+başlatın. JTAlert’i yeniden başlatırsanız 3-5. adımları tekrarlayın.
+«Identify as WSJT-X over UDP» açık kalsın. <code>--rig-name</code> ile
+her ikisi için de aynı adı kullanın. JTAlert 2.100 ve sonrası Windows 7
+veya 8’de çalışmaz.</p>
+<h2 id="tesekkur"><a name="tesekkur"></a><span class="header-section-number">2.17</span>
 Teşekkür</h2>
 <p><strong>NB2</strong> (NR0V, LZ2HV, DL2FW) ve <strong>ZAP</strong>
 (K1JT ve WSJT Development Group) filtrelerinin fikir sahiplerine, QO-100

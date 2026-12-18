@@ -147,6 +147,35 @@ As macros Tx1–Tx7 como no MSHV, também para MSK144, FT8, FT4, Q65 e JT65, fic
 - **Verificação de atualizações no máximo uma vez por dia**: o NBMODES não consulta o GitHub a cada inicialização; **Verificar agora** sempre verifica na hora.
 - **Tela inicial**: se você marcou **Do not show this again** (não mostrar de novo), ela volta a aparecer uma vez a cada versão nova; agora a caixa sempre aceita o clique.
 
+## Últimas novidades da 1.11.0
+
+- **Em PCs que não dão conta** (ponto 490): a primeira decodificação vai até 3000 Hz em vez de 4000, depois os ciclos e a sensibilidade são reduzidos; ela volta sozinha a 4000 Hz quando o PC volta a ter folga. Veja «PC lentos: redução de candidatos» no capítulo **Decodificação**.
+- **Visão JTDX** (ponto 500): abaixo de **Pesquisar** e **Adicionar** você lê o azimute e a distância do DX (**Az** e **km**; nos modos MS também **HOT** e **El**), como no JTDX. Os botões Tx1–Tx6 podem ser lidos com a janela estreita, e a janela separada **Estado e decodificação** abre ao lado da principal.
+- **Visão compacta: «Quem me recebe»** (ponto 503): com o Multi Answer desligado, o cartão dela mostra **Quem me recebe**, as últimas estações que receberam você segundo o PSK Reporter (indicativo, dB, distância, minutos atrás); «recentes/distantes» muda a ordem e ⧉ abre a lista completa, que também está em **Janelas › Estações que me recebem (PSK Reporter)**.
+- **Sem destaques vermelho e azul** (ponto 502): os destaques vermelho (indicativo do DX) e azul (locator do DX) herdados do WSJT-X Improved foram retirados em todas as visões; as duas caixas não estão mais nas Configurações.
+- **Multi Answer** (ponto 499): uma estação tirada da fila que nunca responde é deixada depois de 3 chamadas; a que já respondeu segue «Tentativas por slot antes de liberá-lo». Se ela chamar de novo, volta para a fila. Se você mudar de banda com o botão do rádio, o Multi Answer e a Caça W&P+ param.
+- **FT-847** (ponto 504): marque **Ler e mostrar PWR e ROE** (Configurações › Rádio) e coloque a tecla METER do rádio em PO: em TX o NBMODES mostra a potência como o JTDX (watts indicativos). A potência do FT-847 não pode ser ajustada por CAT: no lugar do controle deslizante **Potência** há o texto «Potência: no rádio».
+- **Porta CAT** (ponto 499): se a porta COM do CAT sumir, ele se reconecta sozinho quando ela voltar (a TX fica desligada). O NBMODES corrige um modo do rádio errado (ponto 497). **Testar CAT** em uma cópia só de escuta fica vermelho («Rádio já em uso») (ponto 491).
+- **Ajuda e primeira inicialização** (ponto 491): **Ajuda › Mostrar novamente a tela inicial**; na primeira inicialização de uma versão nova aparece uma janela pequena com as novidades e **Abrir o manual**, uma única vez; a segunda tela MS tem as próprias configurações; a importação do JTDX traz também o ligar e desligar do rádio (RigPower); o zip de suporte se chama `NBMODES-support-…zip`.
+- **Travado ao transmitir** (ponto 494): se o NBMODES ficar travado por mais de 15 segundos enquanto transmite, ele solta sozinho o PTT e o áudio e desliga o **Iniciar Tx**: a transmissão não recomeça até você ligá-lo de novo.
+- **Disco** (ponto 494): os logs detalhados não passam de 200 MB no total; com menos de 500 MB livres no disco, o NBMODES apaga os WAV salvos com mais de um dia (nunca os do último dia).
+- **Áudio e suspensão** (ponto 495): áudio parado: aviso aos 5 s e nova tentativa; depois de uma suspensão ele desliga o Iniciar Tx e reconecta rádio e áudio (uma correção do relógio não é uma suspensão); porta UDP já ocupada: uma janela propõe portas novas ou procura outras.
+- **Autorreparo** (ponto 496): um decodificador que se fecha reinicia sozinho; um log ADIF travado: arquivo reserva e nova tentativa; janelas fora da tela voltam para a tela. Se o antivírus puser em quarentena o decodificador ou uma das suas DLL, o NBMODES não fecha: um aviso diz que arquivo falta e como recuperá-lo (ou reinstalar), com **Tentar novamente**; enquanto falta, um texto vermelho fixo lembra você e um clique nele abre o aviso de novo.
+- **Memória, ALL.TXT, duplicados, .ini** (pontos 497 e 499): a versão de 32 bits com pouca memória libera um pouco e avisa uma única vez; o ALL.TXT é um arquivo por mês; um QSO duplicado é registrado mesmo assim com um aviso; um .ini de configurações danificado é substituído sozinho pela cópia de segurança.
+- **Testes (`--test-mode`)** (ponto 492): o NBMODES não baixa nada da internet (CALL3, LoTW, cty.dat, Hamlib, amostras, calendário das DXpedições). Os locators aprendidos vão para `CALL3-in-attesa.txt` e para o CALL3.TXT ao fechar; um CALL3.TXT com blocos duplicados no fim se limpa sozinho sem perder entradas; as entradas manuais, fixas e do cluster não mudam mais com os spots.
+
+### Usando o JTAlert com o NBMODES-IC8TEM
+
+O JTAlert ainda não conhece o NBMODES-IC8TEM pelo nome: ao iniciar, ele procura o WSJT-X (`wsjtx.exe`) e pega a porta UDP das configurações dele. Por isso é preciso iniciar o WSJT-X uma vez, antes do NBMODES.
+
+1. No WSJT-X, Configurações › Reportagem, anote o endereço e a porta do «Servidor UDP» (normalmente `127.0.0.1` e `2237`); deixe ligado «Aceitar pedidos UDP».
+2. No NBMODES, na mesma aba: **o mesmo endereço e a mesma porta**, «Aceitar pedidos UDP» ligado e «Identificar-se como WSJT-X via UDP» ligado. Feche o NBMODES.
+3. Inicie o WSJT-X e depois o JTAlert; espere até ele se conectar.
+4. Feche o WSJT-X; **deixe o JTAlert aberto**.
+5. Abra o NBMODES: depois de alguns segundos o JTAlert recebe as decodificações, os alertas e os QSO registrados, e com um duplo clique em um indicativo no JTAlert você responde a ele no NBMODES.
+
+Nunca use o WSJT-X e o NBMODES ao mesmo tempo na mesma porta UDP nem com o mesmo rádio. A porta precisa ser a mesma nos dois e o JTAlert só a lê ao iniciar: se você mudá-la, feche tudo e comece de novo. Se reiniciar o JTAlert, repita os passos 3-5. Deixe ligado «Identificar-se como WSJT-X via UDP». Com `--rig-name`, use o mesmo nome nos dois. O JTAlert 2.100 e posteriores não funcionam no Windows 7 nem no 8.
+
 ## Agradecimentos desta versão
 
 Agradecemos aos autores das ideias dos filtros **NB2** (NR0V, LZ2HV, DL2FW) e **ZAP** (K1JT e o WSJT Development Group), a PA1HD pelas ideias para o QO-100 e aos testers que experimentaram esta versão: IK0LYL, IZ1DNQ, IU1MJS, IW1ACL, IV3DXW, IK3BNO, IZ0BTV, IK5AEQ, IK3JLT, IC8FAX, IZ7AUH, IT9RWB, IW1DQS, IZ0JNY e aos demais. Os testers também estão no capítulo **Agradecimentos**.

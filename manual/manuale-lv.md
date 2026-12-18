@@ -147,6 +147,35 @@ Tx1–Tx7 makro kā MSHV, arī MSK144, FT8, FT4, Q65 un JT65, ir iestatījumu ci
 - **Atjauninājumu pārbaude ne biežāk kā reizi dienā**: NBMODES nejautā GitHub katrā palaišanā; **Pārbaudīt tagad** vienmēr pārbauda uzreiz.
 - **Sākuma ekrāns**: ja atzīmēji **Do not show this again** (vairs nerādīt), tas parādās vēlreiz vienu reizi ar katru jaunu versiju; lodziņš tagad vienmēr pieņem klikšķi.
 
+## Pēdējie papildinājumi versijā 1.11.0
+
+- **Datoros, kas netiek galā** (490. punkts): pirmā dekodēšana iet līdz 3000 Hz, nevis 4000, pēc tam tiek samazināti cikli un jutība; kad datoram atkal ir rezerve, tā pati atgriežas pie 4000 Hz. Skat. nodaļas **Dekodēšana** sadaļu «Lēni datori».
+- **JTDX skats** (500. punkts): pie pogām **Meklēt** un **Pievienot** tu vari nolasīt DX azimutu un attālumu (**Az** un **km**; MS režīmos arī **HOT** un **El**), kā JTDX. Pogas Tx1–Tx6 var nolasīt arī ar šauru logu, un atsevišķais logs **Statuss un dekodēšana** atveras blakus galvenajam.
+- **Kompaktais skats: «Kas mani uztver»** (503. punkts): ar izslēgtu Multi Answer tā kartīte rāda **Kas mani uztver**, pēdējās stacijas, kas tevi uztvēra pēc PSK Reporter (izsaukuma signāls, dB, attālums, pirms cik minūtēm); «recent/far» (nesenās/tālākās) maina secību, bet ⧉ atver pilnu sarakstu, kas ir arī izvēlnē **Logi › Stacijas, kas mani uztver (PSK Reporter)**.
+- **Nav sarkanā un zilā izcēluma** (502. punkts): sarkanais (DX izsaukuma signāls) un zilais (DX lokators) izcēlums, kas mantots no WSJT-X Improved, ir noņemts visos skatos; abi lodziņi no Iestatījumiem ir pazuduši.
+- **Multi Answer** (499. punkts): no rindas paņemta stacija, kas nekad neatbild, tiek atstāta pēc 3 izsaukumiem; tā, kas jau ir atbildējusi, seko iestatījumam «Mēģinājumi slotā pirms tā atstāšanas». Ja tā sauc atkal, tā atgriežas rindā. Ja joslu nomaina ar iekārtas pogu, Multi Answer un Medības W&P+ apstājas.
+- **FT-847** (504. punkts): atzīmē **Nolasīt un rādīt PWR un SWR** (Iestatījumi › Iekārta) un iestatī iekārtas METER taustiņu uz PO: raidīšanā NBMODES rāda jaudu kā JTDX (orientējoši vati). FT-847 jaudu nevar iestatīt caur CAT: **Jauda** slīdņa vietā ir teksts «Jauda: radio».
+- **CAT ports** (499. punkts): ja CAT COM ports pazūd, programma pati savienojas no jauna, kad tas atgriežas (TX paliek izslēgts). Nepareizu iekārtas režīmu NBMODES izlabo pats (497. punkts). **Pārbaudīt CAT** kopijā, kas tikai klausās, paliek sarkans («Radio jau tiek izmantots») (491. punkts).
+- **Palīdzība un pirmā palaišana** (491. punkts): **Palīdzība › Rādīt sākuma ekrānu vēlreiz**; jaunas versijas pirmajā palaišanā parādās neliels logs ar jaunumiem un **Atvērt rokasgrāmatu**, tikai vienu reizi; otrajam MS displejam ir savi iestatījumi; JTDX imports atnes arī iekārtas ieslēgšanu un izslēgšanu (RigPower); atbalsta zip failam ir nosaukums `NBMODES-support-…zip`.
+- **Iestrēgšana raidīšanas laikā** (494. punkts): ja NBMODES raidīšanas laikā iestrēgst ilgāk par 15 sekundēm, tas pats atlaiž PTT un audio un izslēdz Iespējot Tx: raidīšana neatsākas, kamēr tu to atkal neieslēdz.
+- **Disks** (494. punkts): detalizētie žurnāli kopā nepārsniedz 200 MB; ja diskā ir mazāk par 500 MB brīvas vietas, NBMODES izdzēš saglabātos WAV failus, kas vecāki par vienu dienu (nekad pēdējās dienas failus).
+- **Audio un gaidstāve** (495. punkts): apstājies audio: brīdinājums pēc 5 s un jauns mēģinājums; pēc gaidstāves izslēdz Iespējot Tx un no jauna savieno iekārtu un audio (pulksteņa labojums nav gaidstāve); UDP ports jau aizņemts: logs piedāvā jaunus portus vai meklē citus.
+- **Pašlabošanās** (496. punkts): dekoderis, kas aizveras, pats startē no jauna; bloķēts ADIF žurnāls: rezerves fails un jauns mēģinājums; logi ārpus ekrāna atgriežas ekrānā. Ja antivīruss ievieto karantīnā dekoderi vai kādu no tā DLL, NBMODES neaizveras: brīdinājums pasaka, kāds fails trūkst un kā to atjaunot (vai pārinstalēt), ar **Mēģināt vēlreiz**; kamēr fails trūkst, to atgādina nemainīgs sarkans teksts, un klikšķis uz tā atkal atver brīdinājumu.
+- **Atmiņa, ALL.TXT, dublikāti, .ini** (497. un 499. punkts): 32 bitu versija ar maz atmiņas atbrīvo daļu un brīdina vienreiz; ALL.TXT ir viens fails mēnesī; dublikāta QSO tomēr tiek ierakstīts, ar brīdinājumu; bojāts iestatījumu .ini tiek pats nomainīts ar rezerves kopiju.
+- **Testi (`--test-mode`)** (492. punkts): NBMODES neko nelejupielādē no interneta (CALL3, LoTW, cty.dat, Hamlib, paraugi, DX ekspedīciju kalendārs). Iemācītie lokatori iet uz `CALL3-in-attesa.txt` un aizverot uz CALL3.TXT; CALL3.TXT ar dubultiem blokiem beigās pats sevi iztīra, nezaudējot ierakstus; manuālie, fiksētie un cluster ieraksti vairs nemainās līdz ar spotiem.
+
+### JTAlert lietošana ar NBMODES-IC8TEM
+
+JTAlert vēl nepazīst NBMODES-IC8TEM pēc nosaukuma: startējot tas meklē WSJT-X (`wsjtx.exe`) un UDP portu ņem no tā iestatījumiem. Tāpēc vienreiz palaid WSJT-X pirms NBMODES.
+
+1. WSJT-X programmā, Settings › Reporting, pieraksti «UDP Server» adresi un portu (parasti `127.0.0.1` un `2237`); atstāj «Accept UDP requests» ieslēgtu.
+2. NBMODES tajā pašā cilnē (Iestatījumi › Ziņošana): **tā pati adrese un tas pats ports**, «Pieņemt UDP pieprasījumus» ieslēgts un «Identificēties kā WSJT-X caur UDP» ieslēgts. Aizver NBMODES.
+3. Palaid WSJT-X, tad JTAlert; pagaidi, kamēr tas pieslēdzas.
+4. Aizver WSJT-X; **JTAlert atstāj darbojamies**.
+5. Atver NBMODES: pēc dažām sekundēm JTAlert saņem dekodēšanas, brīdinājumus un ierakstītos QSO, un dubultklikšķis uz izsaukuma signāla JTAlert logā atbild tam NBMODES.
+
+Nekad nedarbini WSJT-X un NBMODES vienlaikus ar vienu un to pašu UDP portu vai vienu un to pašu iekārtu. Portam jābūt vienādam abās programmās, un JTAlert to nolasa tikai startējot: ja to maini, aizver visu un sāc no jauna. Ja pārstartē JTAlert, atkārto 3.–5. soli. Atstāj «Identificēties kā WSJT-X caur UDP» ieslēgtu. Ar `--rig-name` abiem lieto vienu un to pašu nosaukumu. JTAlert 2.100 un jaunāki nedarbojas operētājsistēmās Windows 7 un 8.
+
 ## Paldies
 
 Paldies **NB2** filtru (NR0V, LZ2HV, DL2FW) un **ZAP** (K1JT un WSJT Development Group) ideju autoriem, PA1HD par QO-100 idejām un testētājiem, kas izmēģināja šo versiju: IK0LYL, IZ1DNQ, IU1MJS, IW1ACL, IV3DXW, IK3BNO, IZ0BTV, IK5AEQ, IK3JLT, IC8FAX, IZ7AUH, IT9RWB, IW1DQS, IZ0JNY un citiem. Testētāji ir minēti arī nodaļā **Pateicības**.

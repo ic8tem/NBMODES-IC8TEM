@@ -147,6 +147,35 @@ Makrona Tx1–Tx7 som i MSHV, även för MSK144, FT8, FT4, Q65 och JT65, finns p
 - **Kontroll av uppdateringar högst en gång om dagen**: NBMODES frågar inte GitHub vid varje start; **Kontrollera nu** kontrollerar alltid direkt.
 - **Startskärm**: om du har kryssat i **Do not show this again** (visa inte detta igen) visas den igen en gång med varje ny version; nu tar rutan alltid emot klicket.
 
+## Senaste tilläggen i 1.11.0
+
+- **På datorer som inte hänger med** (punkt 490): Den första avkodningen går upp till 3000 Hz i stället för 4000, sedan minskas antalet pass och känsligheten; när datorn har utrymme igen går den av sig själv tillbaka till 4000 Hz. Se avsnittet **Långsamma datorer: färre kandidater**.
+- **JTDX-vy** (punkt 500): Under **Slå upp** och **Lägg till** läser du DX-stationens azimut och avstånd (**Az** och **km**; i MS-sätten även **HOT** och **El**), som i JTDX. Knapparna Tx1–Tx6 går att läsa med ett smalt fönster, och det avskilda fönstret **Status och avkodning** öppnas bredvid huvudfönstret.
+- **Kompakt vy: «Vem tar emot mig»** (punkt 503): Med Multi Answer avstängt visar kortet **Vem tar emot mig** de senaste stationerna som har tagit emot dig enligt PSK Reporter (signal, dB, avstånd, minuter sedan); «senaste/längst bort» ändrar ordningen och ⧉ öppnar hela listan, som också finns under **Fönster › Stationer som tar emot mig (PSK Reporter)**.
+- **Inga röda och blå markeringar** (punkt 502): De röda (DX-stationens signal) och blå (DX-stationens lokator) markeringarna som kom från WSJT-X Improved är borttagna i alla vyer; de två rutorna är borta från Inställningar.
+- **Multi Answer** (punkt 499): En station från kön som aldrig svarar lämnas efter 3 anrop; en som redan har svarat följer inställningen «Försök per slot innan den lämnas». Om den anropar igen hamnar den tillbaka i kön. Om du byter band med radions ratt stannar Multi Answer och Jakt W&P+.
+- **FT-847** (punkt 504): Kryssa i **Läs och visa PWR och SWR** (Inställningar › Radio) och ställ radions METER-knapp på PO: Vid TX visar NBMODES effekten som JTDX (ungefärliga watt). Effekten på FT-847 går inte att ställa in via CAT: I stället för reglaget **Effekt** finns texten «Effekt: på radion».
+- **CAT-port** (punkt 499): Om COM-porten för CAT försvinner återansluter NBMODES av sig själv när den kommer tillbaka (TX förblir avstängt). Ett fel läge på radion rättas av NBMODES (punkt 497). **Testa CAT** i en kopia som bara lyssnar förblir röd («Radion används redan») (punkt 491).
+- **Hjälp och första start** (punkt 491): **Hjälp › Visa startskärmen igen**; vid första starten av en ny version visas, bara en gång, ett litet fönster med nyheterna och knappen **Öppna handboken**; den andra MS-displayen har egna inställningar; JTDX-importen tar också med på- och avslagning av radion (RigPower); support-zip-filen heter `NBMODES-support-…zip`.
+- **Fast under sändning** (punkt 494): Om NBMODES fastnar i mer än 15 sekunder under sändning släpper det själv PTT och ljud och stänger av **Aktivera Tx**: Sändningen startar inte igen förrän du slår på den på nytt.
+- **Disk** (punkt 494): De detaljerade loggarna överstiger inte 200 MB totalt; med mindre än 500 MB ledigt på disken tar NBMODES bort de sparade WAV-filer som är äldre än en dag (aldrig de från den senaste dagen).
+- **Ljud och viloläge** (punkt 495): Om ljudet står still kommer en varning efter 5 sekunder och ett nytt försök; efter viloläge stänger NBMODES av **Aktivera Tx** och återansluter radio och ljud (en klockrättning är inte viloläge); om UDP-porten redan är upptagen erbjuder ett fönster nya portar eller letar efter andra.
+- **Självreparation** (punkt 496): En avkodare som stängs startar om av sig själv; en låst ADIF-logg: reservfil och nytt försök; fönster utanför skärmen kommer tillbaka till skärmen. Om antivirusprogrammet sätter avkodaren eller någon av dess DLL:er i karantän stängs inte NBMODES: En varning säger vilken fil som saknas och hur du återställer den (eller installerar om), med knappen **Försök igen**; så länge den saknas påminner en fast röd text om det, och ett klick på den öppnar varningen igen.
+- **Minne, ALL.TXT, dubbletter, .ini** (punkt 497 och 499): 32-bitarsversionen med lite minne frigör en del och varnar en gång; ALL.TXT är en fil per månad; ett dubbelt QSO loggas ändå med en varning; en skadad .ini med inställningar ersätts av sig själv med säkerhetskopian.
+- **Tester (`--test-mode`)** (punkt 492): NBMODES laddar inte ner något från internet (CALL3, LoTW, cty.dat, Hamlib, exempel, DXpedition-kalender). Inlärda lokatorer hamnar i `CALL3-in-attesa.txt` och i CALL3.TXT vid stängning; en CALL3.TXT med dubbla block på slutet städar upp sig själv utan att förlora poster; manuella, fasta och klusterposter ändras inte längre med spotarna.
+
+### Så använder du JTAlert med NBMODES-IC8TEM
+
+JTAlert känner ännu inte till NBMODES-IC8TEM vid namn: Vid start letar det efter WSJT-X (`wsjtx.exe`) och tar UDP-porten från dess inställningar. Starta därför WSJT-X en gång, före NBMODES.
+
+1. Notera i WSJT-X under Inställningar › Reporting adressen och porten för «UDP Server» (oftast `127.0.0.1` och `2237`); låt «Accept UDP requests» vara på.
+2. Skriv i NBMODES, på samma flik, **samma adress och samma port**, med «Accept UDP requests» och «Identify as WSJT-X over UDP» på. Stäng NBMODES.
+3. Starta WSJT-X och sedan JTAlert; vänta tills det har kopplat upp sig.
+4. Stäng WSJT-X; **låt JTAlert vara igång**.
+5. Öppna NBMODES: Efter några sekunder får JTAlert avkodningar, larm och loggade QSO, och ett dubbelklick på en signal i JTAlert besvarar den i NBMODES.
+
+Kör aldrig WSJT-X och NBMODES samtidigt på samma UDP-port eller samma radio. Porten måste vara densamma i båda, och JTAlert läser den bara vid start: Om du ändrar den, stäng allt och starta om. Om du startar om JTAlert, upprepa steg 3–5. Låt «Identify as WSJT-X over UDP» vara på. Med `--rig-name` använder du samma namn för båda. JTAlert 2.100 och senare går inte på Windows 7 eller 8.
+
 ## Tack för den här versionen
 
 Tack till upphovsmännen till idéerna bakom filtren **NB2** (NR0V, LZ2HV, DL2FW) och **ZAP** (K1JT och WSJT Development Group), till PA1HD för idéerna till QO-100 och till testarna som har provat den här versionen: IK0LYL, IZ1DNQ, IU1MJS, IW1ACL, IV3DXW, IK3BNO, IZ0BTV, IK5AEQ, IK3JLT, IC8FAX, IZ7AUH, IT9RWB, IW1DQS, IZ0JNY och de andra. Testarna finns också i kapitlet **Tack**.

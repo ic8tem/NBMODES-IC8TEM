@@ -80,8 +80,12 @@ logid</a></li>
 id="toc-turvalisemad-uuendused-ja-salvestatud-failid"><span
 class="toc-section-number">2.15</span> Turvalisemad uuendused ja
 salvestatud failid</a></li>
+<li><a href="#viimased-taiendused-versioonis-1.11.0"
+id="toc-viimased-taiendused-versioonis-1.11.0"><span
+class="toc-section-number">2.16</span> Viimased täiendused versioonis
+1.11.0</a></li>
 <li><a href="#tanud" id="toc-tanud"><span
-class="toc-section-number">2.16</span> Tänud</a></li>
+class="toc-section-number">2.17</span> Tänud</a></li>
 </ul></li>
 <li><a href="#mis-on-uut-versioonis-1.5.0"
 id="toc-mis-on-uut-versioonis-1.5.0"><span
@@ -665,7 +669,113 @@ kohe</strong> kontrollib alati kohe.</li>
 again</strong> (ära näita seda enam), ilmub see iga uue versiooniga üks
 kord uuesti; kast võtab nüüd klõpsu alati vastu.</li>
 </ul>
-<h2 id="tanud"><a name="tanud"></a><span class="header-section-number">2.16</span>
+<h2 id="viimased-taiendused-versioonis-1.11.0"><a name="viimased-taiendused-versioonis-1.11.0"></a><span
+class="header-section-number">2.16</span> Viimased täiendused versioonis
+1.11.0</h2>
+<ul>
+<li><strong>Arvutitel, mis ei jõua</strong> (punkt 490): esimene
+dekodeerimine ulatub 4000 asemel 3000 Hz-ni, seejärel vähendatakse
+tsükleid ja tundlikkust; kui arvutil on taas varu, läheb see ise tagasi
+4000 Hz-le. Vt peatüki <strong>Dekodeerimine</strong> jaotist «Aeglased
+arvutid».</li>
+<li><strong>JTDX-vaade</strong> (punkt 500): nuppude
+<strong>Otsi</strong> ja <strong>Lisa</strong> juures loed DX-i asimuuti
+ja kaugust (<strong>Az</strong> ja <strong>km</strong>; MS-režiimides ka
+<strong>HOT</strong> ja <strong>El</strong>), nagu JTDX-is. Nuppe
+Tx1–Tx6 saab lugeda ka kitsa aknaga ning eraldi aken <strong>Olek ja
+dekodeerimine</strong> avaneb põhiakna kõrvale.</li>
+<li><strong>Kompaktne vaade: «Kes mind kuuleb»</strong> (punkt 503): kui
+Multi Answer on väljas, näitab selle kaart <strong>Kes mind
+kuuleb</strong>: viimased jaamad, mis sind PSK Reporteri järgi vastu
+võtsid (kutsung, dB, kaugus, mitu minutit tagasi); «recent/far»
+(hiljutised/kaugemad) muudab järjestust ja ⧉ avab täieliku loendi, mis
+on ka menüüs <strong>Aknad › Jaamad, mis mind kuulevad (PSK
+Reporter)</strong>.</li>
+<li><strong>Punast ja sinist esiletõstmist enam pole</strong> (punkt
+502): punane (DX-i kutsung) ja sinine (DX-i lokaator) esiletõstmine, mis
+oli päritud WSJT-X Improvedist, on kõigist vaadetest eemaldatud; need
+kaks kasti on Seadetest kadunud.</li>
+<li><strong>Multi Answer</strong> (punkt 499): järjekorrast võetud jaam,
+mis kunagi ei vasta, jäetakse 3 kutse järel; see, kes on juba vastanud,
+järgib seadet «Katseid pesa kohta enne sellest loobumist». Kui ta kutsub
+uuesti, läheb ta tagasi järjekorda. Kui sagedusala vahetada raadio
+nupuga, Multi Answer ja Jaht W&amp;P+ peatuvad.</li>
+<li><strong>FT-847</strong> (punkt 504): märgi <strong>Loe ja näita PWR
+ja SWR</strong> (Seaded › Raadio) ja pane raadio METER-klahv asendisse
+PO: TX-is näitab NBMODES võimsust nagu JTDX (ligikaudsed vatid). FT-847
+võimsust ei saa CAT-iga seada: liuguri <strong>Võimsus</strong> asemel
+on tekst «Võimsus: raadiol».</li>
+<li><strong>CAT-port</strong> (punkt 499): kui CAT-i COM-port kaob,
+ühendub programm ise uuesti, kui see tagasi tuleb (TX jääb välja).
+Raadio vale režiimi parandab NBMODES ise (punkt 497). <strong>Testi
+CAT-i</strong> ainult kuulamise koopias jääb punaseks («Raadio on juba
+kasutusel») (punkt 491).</li>
+<li><strong>Abi ja esimene käivitamine</strong> (punkt 491): <strong>Abi
+› Näita avakuva uuesti</strong>; uue versiooni esimesel käivitamisel
+ilmub väike aken uudistega ja nupuga <strong>Ava käsiraamat</strong>,
+ainult üks kord; teisel MS-ekraanil on oma seaded; JTDX-i import toob
+kaasa ka raadio sisse- ja väljalülitamise (RigPower); tugi-zip-faili
+nimi on <code>NBMODES-support-…zip</code>.</li>
+<li><strong>Kinni jäämine saatmise ajal</strong> (punkt 494): kui
+NBMODES jääb saatmise ajal kauemaks kui 15 sekundiks kinni, vabastab ta
+ise PTT ja heli ning lülitab Luba Tx välja: saatmine ei alga uuesti
+enne, kui lülitad selle jälle sisse.</li>
+<li><strong>Ketas</strong> (punkt 494): üksikasjalikud logid ei ületa
+kokku 200 MB; kui kettal on vähem kui 500 MB vaba ruumi, kustutab
+NBMODES salvestatud WAV-failid, mis on vanemad kui üks päev (viimase
+päeva omi mitte kunagi).</li>
+<li><strong>Heli ja ooterežiim</strong> (punkt 495): peatunud heli:
+hoiatus 5 s pärast ja uus katse; pärast ooterežiimi lülitab Luba Tx
+välja ning ühendab raadio ja heli uuesti (kella parandus ei ole
+ooterežiim); UDP-port on juba hõivatud: aken pakub uusi porte või otsib
+teisi.</li>
+<li><strong>Isetaaste</strong> (punkt 496): dekooder, mis sulgub,
+käivitub ise uuesti; lukus ADIF-logi: varufail ja uus katse; ekraanilt
+väljas olevad aknad tulevad ekraanile tagasi. Kui viirusetõrje paneb
+dekooderi või ühe selle DLL-i karantiini, NBMODES ei sulgu: hoiatus
+ütleb, milline fail puudub ja kuidas seda taastada (või uuesti
+paigaldada), nupuga <strong>Proovi uuesti</strong>; kuni fail puudub,
+tuletab seda meelde püsiv punane tekst ja sellele klõpsamine avab
+hoiatuse uuesti.</li>
+<li><strong>Mälu, ALL.TXT, duplikaadid, .ini</strong> (punktid 497 ja
+499): vähese mäluga 32-bitine versioon vabastab osa mälust ja hoiatab
+ühe korra; ALL.TXT on üks fail kuus; duplikaat-QSO logitakse siiski,
+hoiatusega; rikutud seadete .ini asendatakse ise varukoopiaga.</li>
+<li><strong>Testid (<code>--test-mode</code>)</strong> (punkt 492):
+NBMODES ei laadi internetist midagi alla (CALL3, LoTW, cty.dat, Hamlib,
+näidised, DX-ekspeditsioonide kalender). Õpitud lokaatorid lähevad faili
+<code>CALL3-in-attesa.txt</code> ja sulgemisel faili CALL3.TXT;
+CALL3.TXT, mille lõpus on topeltblokid, puhastab end ise ilma kirjeid
+kaotamata; käsitsi, fikseeritud ja klastri kirjed ei muutu enam
+spotidega.</li>
+</ul>
+<h3 id="jtalerti-kasutamine-koos-nbmodes-ic8tem-iga"><a name="jtalerti-kasutamine-koos-nbmodes-ic8tem-iga"></a><span
+class="header-section-number">2.16.1</span> JTAlerti kasutamine koos
+NBMODES-IC8TEM-iga</h3>
+<p>JTAlert ei tunne NBMODES-IC8TEM-i veel nime järgi: käivitamisel otsib
+see WSJT-X-i (<code>wsjtx.exe</code>) ja võtab UDP-pordi selle
+seadetest. Seepärast käivita kord WSJT-X, enne NBMODES-i.</p>
+<ol style="list-style-type: decimal">
+<li>WSJT-X-is, Settings › Reporting, märgi üles «UDP Server» aadress ja
+port (tavaliselt <code>127.0.0.1</code> ja <code>2237</code>); jäta
+«Accept UDP requests» sisse.</li>
+<li>NBMODES-is samal kaardil (Seaded › Raporteerimine): <strong>sama
+aadress ja sama port</strong>, «Nõustu UDP taotlustega» sees ja «Esitle
+end UDP kaudu WSJT-X-ina» sees. Sulge NBMODES.</li>
+<li>Käivita WSJT-X, siis JTAlert; oota, kuni see ühendub.</li>
+<li>Sulge WSJT-X; <strong>JTAlert jäta tööle</strong>.</li>
+<li>Ava NBMODES: mõne sekundi pärast saab JTAlert dekodeeringud,
+hoiatused ja logitud QSO-d ning topeltklõps kutsungil JTAlertis vastab
+sellele NBMODES-is.</li>
+</ol>
+<p>Ära kunagi käivita WSJT-X-i ja NBMODES-i koos samal UDP-pordil ega
+samal raadiol. Port peab olema mõlemas sama ja JTAlert loeb seda ainult
+käivitamisel: kui sa seda muudad, sulge kõik ja käivita uuesti. Kui
+käivitad JTAlerti uuesti, korda samme 3-5. Hoia «Esitle end UDP kaudu
+WSJT-X-ina» sisse lülitatuna. Võtmega <code>--rig-name</code> kasuta
+mõlemal sama nime. JTAlert 2.100 ja uuemad ei tööta Windows 7-l ega
+8-l.</p>
+<h2 id="tanud"><a name="tanud"></a><span class="header-section-number">2.17</span>
 Tänud</h2>
 <p>Täname <strong>NB2</strong> filtrite (NR0V, LZ2HV, DL2FW) ja
 <strong>ZAP</strong>-i (K1JT ja WSJT Development Group) ideede autoreid,

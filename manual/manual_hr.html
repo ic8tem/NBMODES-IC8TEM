@@ -79,9 +79,12 @@ dnevnici</a></li>
 id="toc-sigurnija-azuriranja-i-spremljene-datoteke"><span
 class="toc-section-number">2.15</span> Sigurnija ažuriranja i spremljene
 datoteke</a></li>
+<li><a href="#zadnje-dopune-u-1.11.0"
+id="toc-zadnje-dopune-u-1.11.0"><span
+class="toc-section-number">2.16</span> Zadnje dopune u 1.11.0</a></li>
 <li><a href="#zahvale-za-ovu-inacicu"
 id="toc-zahvale-za-ovu-inacicu"><span
-class="toc-section-number">2.16</span> Zahvale za ovu inačicu</a></li>
+class="toc-section-number">2.17</span> Zahvale za ovu inačicu</a></li>
 </ul></li>
 <li><a href="#sto-je-novo-u-1.5.0" id="toc-sto-je-novo-u-1.5.0"><span
 class="toc-section-number">3</span> Što je novo u 1.5.0</a></li>
@@ -669,8 +672,113 @@ uvijek odmah provjerava.</li>
 show this again</strong> (ne prikazuj ponovno), on se ponovno pojavi
 jednom sa svakom novom inačicom; sada okvir uvijek prihvaća klik.</li>
 </ul>
+<h2 id="zadnje-dopune-u-1.11.0"><a name="zadnje-dopune-u-1.11.0"></a><span
+class="header-section-number">2.16</span> Zadnje dopune u 1.11.0</h2>
+<ul>
+<li><strong>Na računalima koja ne stižu</strong> (stavka 490): prvo
+dekodiranje ide do 3000 Hz umjesto do 4000, zatim se smanjuju ciklusi i
+osjetljivost; kad računalo opet ima mjesta, samo se vraća na 4000 Hz.
+Pogledajte odjeljak <strong>Spora računala</strong> u poglavlju
+<strong>Dekodiranje</strong>.</li>
+<li><strong>JTDX prikaz</strong> (stavka 500): uz
+<strong>Potraži</strong> i <strong>Dodaj</strong> čitate azimut i
+udaljenost DX-a (<strong>Az</strong> i <strong>km</strong>; u MS vrstama
+rada i <strong>HOT</strong> i <strong>El</strong>), kao u JTDX-u. Tipke
+Tx1–Tx6 mogu se čitati i s uskim prozorom, a odvojeni prozor
+<strong>Stanje i dekodiranje</strong> otvara se uz glavni.</li>
+<li><strong>Kompaktni prikaz: «Tko me prima»</strong> (stavka 503): s
+isključenim Multi Answerom njegova kartica pokazuje <strong>Tko me
+prima</strong>, zadnje postaje koje su vas primile prema PSK Reporteru
+(pozivni znak, dB, udaljenost, prije koliko minuta); «recent/far»
+(nedavno/daleko) mijenja redoslijed, a ⧉ otvara cijeli popis, koji je i
+u <strong>Prozori › Postaje koje me primaju (PSK
+Reporter)</strong>.</li>
+<li><strong>Bez crvenih i plavih isticanja</strong> (stavka 502): crvena
+(pozivni znak DX-a) i plava (lokator DX-a) isticanja naslijeđena iz
+WSJT-X Improved uklonjena su u svim prikazima; dva okvira nestala su iz
+Postavki.</li>
+<li><strong>Multi Answer</strong> (stavka 499): postaja uzeta iz reda
+koja nikad ne odgovori napušta se nakon 3 poziva; ona koja je već
+odgovorila slijedi «Pokušaja po slotu prije napuštanja». Ako ponovno
+zove, vraća se u red. Ako opseg promijenite okretnim gumbom na uređaju,
+Multi Answer i Lov W&amp;P+ se zaustavljaju.</li>
+<li><strong>FT-847</strong> (stavka 504): označite <strong>Očitaj i
+prikaži PWR i SWR</strong> (Postavke › Radio) i na uređaju postavite
+tipku METER na PO: u TX-u NBMODES prikazuje snagu kao JTDX (okvirni
+vati). Snaga FT-847 ne može se podesiti preko CAT-a: umjesto klizača
+<strong>Snaga</strong> stoji tekst «Snaga: na radiju».</li>
+<li><strong>CAT priključak</strong> (stavka 499): ako COM priključak za
+CAT nestane, ponovno se spaja sam kad se vrati (TX ostaje isključen).
+Pogrešnu vrstu rada na uređaju NBMODES sam ispravlja (stavka 497).
+<strong>Isprobaj CAT</strong> u kopiji samo za slušanje ostaje crven
+(«Radio je već u upotrebi») (stavka 491).</li>
+<li><strong>Pomoć i prvo pokretanje</strong> (stavka 491): <strong>Pomoć
+› Ponovno prikaži početni zaslon</strong>; pri prvom pokretanju nove
+inačice pojavi se mali prozor s novostima i <strong>Otvori
+priručnik</strong>, samo jednom; drugi MS prikaz ima vlastite postavke;
+JTDX uvoz donosi i uključivanje/isključivanje uređaja (RigPower); zip za
+podršku zove se <code>NBMODES-support-…zip</code>.</li>
+<li><strong>Zaglavljen tijekom odašiljanja</strong> (stavka 494): ako
+NBMODES ostane zaglavljen dulje od 15 sekundi dok odašilje, sam otpušta
+PTT i zvuk i isključuje Omogući TX: odašiljanje se ne pokreće ponovno
+dok ga opet ne uključite.</li>
+<li><strong>Disk</strong> (stavka 494): detaljni dnevnici ukupno ne
+prelaze 200 MB; s manje od 500 MB slobodnog mjesta na disku NBMODES
+briše spremljene WAV datoteke starije od jednog dana (nikad one iz
+zadnjeg dana).</li>
+<li><strong>Zvuk i stanje mirovanja</strong> (stavka 495): zaustavljen
+zvuk: upozorenje nakon 5 s i novi pokušaj; nakon stanja mirovanja
+isključuje Omogući TX i ponovno spaja uređaj i zvuk (ispravak sata nije
+stanje mirovanja); UDP priključak već zauzet: prozor nudi nove
+priključke ili traži druge.</li>
+<li><strong>Samopopravak</strong> (stavka 496): dekoder koji se zatvori
+sam se ponovno pokreće; zaključani ADIF dnevnik: pričuvna datoteka i
+novi pokušaj; prozori izvan zaslona vraćaju se na zaslon. Ako antivirus
+stavi dekoder ili neku njegovu DLL datoteku u karantenu, NBMODES se ne
+zatvara: upozorenje kaže koja datoteka nedostaje i kako je vratiti (ili
+ponovno instalirati), uz <strong>Pokušaj ponovno</strong>; dok datoteka
+nedostaje, stalni crveni tekst podsjeća na to, a klik na njega ponovno
+otvara upozorenje.</li>
+<li><strong>Memorija, ALL.TXT, duplikati, .ini</strong> (stavke 497 i
+499): 32-bitna inačica s malo memorije oslobađa dio memorije i jednom
+upozorava; ALL.TXT je jedna datoteka po mjesecu; dvostruki QSO ipak se
+upisuje, uz upozorenje; oštećeni .ini s postavkama sam se zamjenjuje
+sigurnosnom kopijom.</li>
+<li><strong>Ispitivanja (<code>--test-mode</code>)</strong> (stavka
+492): NBMODES ne preuzima ništa s interneta (CALL3, LoTW, cty.dat,
+Hamlib, uzorke, kalendar DXpedicija). Naučeni lokatori idu u
+<code>CALL3-in-attesa.txt</code> i pri zatvaranju u CALL3.TXT; CALL3.TXT
+s dvostrukim blokovima na kraju sam se očisti bez gubitka unosa; ručni,
+fiksni i cluster unosi više se ne mijenjaju sa spotovima.</li>
+</ul>
+<h3 id="koristenje-jtalerta-s-nbmodes-ic8tem"><a name="koristenje-jtalerta-s-nbmodes-ic8tem"></a><span
+class="header-section-number">2.16.1</span> Korištenje JTAlerta s
+NBMODES-IC8TEM</h3>
+<p>JTAlert još ne poznaje NBMODES-IC8TEM po imenu: pri pokretanju traži
+WSJT-X (<code>wsjtx.exe</code>) i iz njegovih postavki uzima UDP
+priključak. Zato jednom pokrenite WSJT-X, prije NBMODES-a.</p>
+<ol style="list-style-type: decimal">
+<li>U WSJT-X-u, Postavke › Izvještavanje, zapišite adresu i priključak
+«UDP Server» (obično <code>127.0.0.1</code> i <code>2237</code>);
+ostavite uključeno «Accept UDP requests» (prihvati UDP zahtjeve).</li>
+<li>U NBMODES-u, ista kartica: <strong>ista adresa i isti
+priključak</strong>, «Prihvatite UDP zahtjeve» uključeno i «Predstavi se
+kao WSJT-X preko UDP-a» uključeno. Zatvorite NBMODES.</li>
+<li>Pokrenite WSJT-X, zatim JTAlert; pričekajte da se spoji.</li>
+<li>Zatvorite WSJT-X; <strong>JTAlert ostavite da radi</strong>.</li>
+<li>Otvorite NBMODES: nakon nekoliko sekundi JTAlert prima dekodiranja,
+upozorenja i upisane QSO-e, a dvostruki klik na pozivni znak u JTAlertu
+odgovara mu u NBMODES-u.</li>
+</ol>
+<p>Nikad ne pokrećite WSJT-X i NBMODES zajedno na istom UDP priključku
+ili istom uređaju. Priključak mora biti isti u oba programa, a JTAlert
+ga čita samo pri pokretanju: ako ga promijenite, zatvorite sve i
+pokrenite iznova. Ako ponovno pokrenete JTAlert, ponovite korake 3-5.
+«Predstavi se kao WSJT-X preko UDP-a» neka ostane uključeno. S
+<code>--rig-name</code> upotrijebite isto ime u oba programa. JTAlert
+2.100 i noviji ne rade na Windowsima 7 i 8.</p>
 <h2 id="zahvale-za-ovu-inacicu"><a name="zahvale-za-ovu-inacicu"></a><span
-class="header-section-number">2.16</span> Zahvale za ovu inačicu</h2>
+class="header-section-number">2.17</span> Zahvale za ovu inačicu</h2>
 <p>Hvala autorima ideja za filtre <strong>NB2</strong> (NR0V, LZ2HV,
 DL2FW) i <strong>ZAP</strong> (K1JT i WSJT Development Group), PA1HD-u
 za ideje za QO-100 te testerima koji su isprobali ovu inačicu: IK0LYL,

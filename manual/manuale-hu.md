@@ -147,6 +147,35 @@ A Tx1–Tx7 makrók az MSHV mintájára, MSK144-hez, FT8-hoz, FT4-hez, Q65-höz 
 - **Frissítés-ellenőrzés legfeljebb naponta egyszer**: az NBMODES nem kérdezi a GitHubot minden indításkor; az **Ellenőrzés most** mindig azonnal ellenőriz.
 - **Kezdőképernyő**: ha bejelölted a **Do not show this again** (ne mutassa többé) négyzetet, minden új verzióval egyszer újra megjelenik; a négyzet most mindig fogadja a kattintást.
 
+## Az 1.11.0 utolsó kiegészítései
+
+- **Azokon a PC-ken, amelyek nem bírják** (490. tétel): az első dekódolás 4000 helyett 3000 Hz-ig megy, aztán a ciklusokat és az érzékenységet csökkenti; ha a PC-nek újra van tartaléka, magától visszatér 4000 Hz-re. Lásd a **Dekódolás** fejezet «Lassú PC-k» részét.
+- **JTDX nézet** (500. tétel): a **Keresés** és a **Hozzáad** gomb mellett kiolvasod a DX azimutját és távolságát (**Az** és **km**; az MS üzemmódokban a **HOT** és az **El** is), mint a JTDX-ben. A Tx1–Tx6 gombok keskeny ablakban is olvashatók, a különálló **Állapot és dekódolás** ablak pedig a főablak mellett nyílik meg.
+- **Kompakt nézet: «Ki vesz engem»** (503. tétel): kikapcsolt Multi Answer mellett a kártyája a **Ki vesz engem** feliratot mutatja: a PSK Reporter szerint a legutóbbi állomások, amelyek vettek téged (hívójel, dB, távolság, hány perce); a «recent/far» (friss/távoli) a sorrendet váltja, a ⧉ megnyitja a teljes listát, amely az **Ablakok › Engem vevő állomások (PSK Reporter)** alatt is megvan.
+- **Nincs több piros és kék kiemelés** (502. tétel): a WSJT-X Improvedből örökölt piros (a DX hívójele) és kék (a DX lokátora) kiemelés minden nézetből eltűnt; a két jelölőnégyzet is kikerült a Beállításokból.
+- **Multi Answer** (499. tétel): a várólistáról kivett állomást, amely sosem válaszol, 3 hívás után elhagyja; amelyik már válaszolt, arra a «Próbálkozások slotonként, mielőtt elhagyja» érvényes. Ha újra hív, visszakerül a várólistára. Ha a sávot a rádió tekerőgombjával váltod, a Multi Answer és a Vadászat W&P+ leáll.
+- **FT-847** (504. tétel): jelöld be a **PWR és SWR kiolvasása és megjelenítése** jelölőnégyzetet (Beállítások › Rádió), a rádión pedig állítsd a METER gombot PO-ra: adáskor az NBMODES a teljesítményt úgy mutatja, mint a JTDX (tájékoztató wattok). Az FT-847 teljesítménye CAT-on nem állítható: a **Teljesítmény** csúszka helyett a «Teljesítmény: a rádión» szöveg áll.
+- **CAT port** (499. tétel): ha a CAT COM portja eltűnik, magától újracsatlakozik, amint visszatér (az adás kikapcsolva marad). A rádió hibás üzemmódját az NBMODES kijavítja (497. tétel). A **CAT ellenőrzése** a csak hallgató másolatban piros marad («A rádió már használatban van») (491. tétel).
+- **Súgó és első indítás** (491. tétel): **Súgó › Kezdőképernyő ismételt megjelenítése**; egy új verzió első indításakor megjelenik egy kis ablak az újdonságokkal és a **Kézikönyv megnyitása** gombbal, csak egyszer; a második MS kijelzőnek saját beállításai vannak; a JTDX-importálás a rádió be- és kikapcsolását (RigPower) is átveszi; a támogatási zip neve `NBMODES-support-…zip`.
+- **Elakadás adás közben** (494. tétel): ha az NBMODES adás közben 15 másodpercnél tovább elakad, magától elengedi a PTT-t és a hangot, és kikapcsolja a TX engedélyezése jelölőnégyzetet: az adás addig nem indul újra, amíg újra be nem kapcsolod.
+- **Lemez** (494. tétel): a részletes naplók együtt sem haladják meg a 200 MB-ot; ha 500 MB-nál kevesebb a szabad hely a lemezen, az NBMODES törli az egy napnál régebbi mentett WAV fájlokat (az utolsó nap fájljait soha).
+- **Hang és készenlét** (495. tétel): leállt hang: figyelmeztetés 5 s után és új próbálkozás; készenlét után kikapcsolja a TX engedélyezését, és újracsatlakoztatja a rádiót és a hangot (az óra javítása nem készenlét); már foglalt UDP port: egy ablak új portokat ajánl, vagy másokat keres.
+- **Önjavítás** (496. tétel): a bezáródó dekódoló magától újraindul; zárolt ADIF napló: tartalékfájl és új próbálkozás; a képernyőn kívülre került ablakok visszajönnek a képernyőre. Ha a víruskereső karanténba teszi a dekódolót vagy valamelyik DLL-jét, az NBMODES nem záródik be: a figyelmeztetés megmondja, melyik fájl hiányzik és hogyan állítható vissza (vagy telepítsd újra), az **Újra** gombbal; amíg hiányzik, egy rögzített piros szöveg emlékeztet rá, és a rákattintás újra megnyitja a figyelmeztetést.
+- **Memória, ALL.TXT, duplikátumok, .ini** (497. és 499. tétel): a kevés memóriájú 32 bites változat felszabadít valamennyit, és egyszer figyelmeztet; az ALL.TXT havonta egy fájl; a dupla QSO-t mégis naplózza, figyelmeztetéssel; a sérült beállítás-.ini fájlt a biztonsági másolat magától cseréli ki.
+- **Tesztek (`--test-mode`)** (492. tétel): az NBMODES semmit sem tölt le az internetről (CALL3, LoTW, cty.dat, Hamlib, minták, DXpedíciós naptár). A megtanult lokátorok a `CALL3-in-attesa.txt` fájlba kerülnek, bezáráskor pedig a CALL3.TXT-be; a végén duplikált blokkokat tartalmazó CALL3.TXT bejegyzések elvesztése nélkül magától megtisztul; a kézi, rögzített és cluster-bejegyzések már nem változnak a spotokkal.
+
+### A JTAlert használata az NBMODES-IC8TEM-mel
+
+A JTAlert még nem ismeri név szerint az NBMODES-IC8TEM-et: induláskor a WSJT-X-et (`wsjtx.exe`) keresi, és annak beállításaiból veszi az UDP portot. Ezért egyszer indítsd el a WSJT-X-et, az NBMODES előtt.
+
+1. A WSJT-X-ben, Settings › Reporting, jegyezd fel az «UDP Server» címét és portját (általában `127.0.0.1` és `2237`); az «Accept UDP requests» maradjon bekapcsolva.
+2. Az NBMODES-ben, ugyanezen a lapon (Beállítások › Jelentés): **ugyanaz a cím és ugyanaz a port**, az «UDP kérések elfogadása» bekapcsolva és az «Azonosítás WSJT-X-ként UDP-n» bekapcsolva. Zárd be az NBMODES-et.
+3. Indítsd el a WSJT-X-et, utána a JTAlertet; várd meg, amíg csatlakozik.
+4. Zárd be a WSJT-X-et; **a JTAlert maradjon futva**.
+5. Nyisd meg az NBMODES-et: néhány másodperc múlva a JTAlert megkapja a dekódolásokat, a riasztásokat és a naplózott QSO-kat, a JTAlertben egy hívójelre kattintva pedig az NBMODES-ben válaszolsz neki.
+
+Soha ne futtasd együtt a WSJT-X-et és az NBMODES-et ugyanazon az UDP porton vagy ugyanazzal a rádióval. A portnak mindkét programban ugyanannak kell lennie, a JTAlert pedig csak induláskor olvassa be: ha megváltoztatod, zárj be mindent, és indítsd újra. Ha újraindítod a JTAlertet, ismételd meg a 3-5. lépést. Az «Azonosítás WSJT-X-ként UDP-n» maradjon bekapcsolva. A `--rig-name` használatakor mindkettőnél ugyanazt a nevet add meg. A JTAlert 2.100 és újabb verziói nem futnak Windows 7-en és 8-on.
+
 ## Köszönet
 
 Köszönet az **NB2** szűrők (NR0V, LZ2HV, DL2FW) és a **ZAP** (K1JT és a WSJT Development Group) ötleteinek szerzőinek, PA1HD-nak a QO-100-as ötletekért, valamint a tesztelőknek, akik kipróbálták ezt a verziót: IK0LYL, IZ1DNQ, IU1MJS, IW1ACL, IV3DXW, IK3BNO, IZ0BTV, IK5AEQ, IK3JLT, IC8FAX, IZ7AUH, IT9RWB, IW1DQS, IZ0JNY és a többieknek. A tesztelők a **Köszönetnyilvánítás** fejezetben is szerepelnek.

@@ -81,8 +81,12 @@ registros</a></li>
 id="toc-actualizaciones-y-archivos-guardados-mas-seguros"><span
 class="toc-section-number">2.15</span> Actualizaciones y archivos
 guardados más seguros</a></li>
+<li><a href="#ultimas-novedades-de-la-1.11.0"
+id="toc-ultimas-novedades-de-la-1.11.0"><span
+class="toc-section-number">2.16</span> Últimas novedades de la
+1.11.0</a></li>
 <li><a href="#gracias" id="toc-gracias"><span
-class="toc-section-number">2.16</span> Gracias</a></li>
+class="toc-section-number">2.17</span> Gracias</a></li>
 </ul></li>
 <li><a href="#novedades-de-la-1.5.0"
 id="toc-novedades-de-la-1.5.0"><span class="toc-section-number">3</span>
@@ -701,7 +705,115 @@ día</strong>: NBMODES no consulta GitHub en cada arranque;
 this again</strong> (no volver a mostrar), vuelve a aparecer una vez con
 cada versión nueva; ahora la casilla siempre recibe el clic.</li>
 </ul>
-<h2 id="gracias"><a name="gracias"></a><span class="header-section-number">2.16</span>
+<h2 id="ultimas-novedades-de-la-1.11.0"><a name="ultimas-novedades-de-la-1.11.0"></a><span
+class="header-section-number">2.16</span> Últimas novedades de la
+1.11.0</h2>
+<ul>
+<li><strong>En PC que no dan abasto</strong> (punto 490): la primera
+decodificación llega hasta 3000 Hz en lugar de 4000, luego se reducen
+los ciclos y la sensibilidad; vuelve sola a 4000 Hz cuando el PC tiene
+de nuevo margen. Véase «PC lentos: reducción de candidatos» en el
+capítulo <strong>Decodificación</strong>.</li>
+<li><strong>Vista JTDX</strong> (punto 500): bajo
+<strong>Buscar</strong> y <strong>Agregar</strong> se leen el acimut y
+la distancia del DX (<strong>Az</strong> y <strong>km</strong>; en los
+modos MS también <strong>HOT</strong> y <strong>El</strong>), como en
+JTDX. Los botones Tx1–Tx6 se pueden leer con la ventana estrecha, y la
+ventana separada <strong>Estado y decodificación</strong> se abre junto
+a la principal.</li>
+<li><strong>Vista compacta: «Quién me recibe»</strong> (punto 503): con
+Multi Answer apagado, su tarjeta muestra <strong>Quién me
+recibe</strong>, las últimas estaciones que le han recibido según PSK
+Reporter (indicativo, dB, distancia, minutos atrás); «recientes/lejanas»
+cambia el orden y ⧉ abre la lista completa, que también está en
+<strong>Ventanas › Estaciones que me reciben (PSK
+Reporter)</strong>.</li>
+<li><strong>Sin resaltados rojo y azul</strong> (punto 502): los
+resaltados rojo (indicativo del DX) y azul (locator del DX) heredados de
+WSJT-X Improved se han quitado en todas las vistas; las dos casillas ya
+no están en los Ajustes.</li>
+<li><strong>Multi Answer</strong> (punto 499): una estación sacada de la
+cola que nunca responde se deja después de 3 llamadas; la que ya ha
+respondido sigue «Intentos por slot antes de dejarlo». Si vuelve a
+llamar, regresa a la cola. Si cambia de banda con el mando de la radio,
+Multi Answer y la Caza W&amp;P+ se detienen.</li>
+<li><strong>FT-847</strong> (punto 504): marque <strong>Leer y mostrar
+PWR y SWR</strong> (Ajustes › Radio) y ponga la tecla METER de la radio
+en PO: en TX NBMODES muestra la potencia como JTDX (vatios indicativos).
+La potencia del FT-847 no se puede ajustar por CAT: en lugar del control
+deslizante <strong>Potencia</strong> hay el texto «Potencia: en la
+radio».</li>
+<li><strong>Puerto CAT</strong> (punto 499): si el puerto COM del CAT
+desaparece, se reconecta solo cuando vuelve (la TX queda apagada).
+NBMODES corrige un modo de radio equivocado (punto 497). <strong>Probar
+CAT</strong> en una copia de solo escucha queda en rojo («Radio ya en
+uso») (punto 491).</li>
+<li><strong>Ayuda y primer arranque</strong> (punto 491): <strong>Ayuda
+› Mostrar de nuevo la pantalla de inicio</strong>; en el primer arranque
+de una versión nueva aparece una ventana pequeña con las novedades y
+<strong>Abrir el manual</strong>, una sola vez; la segunda pantalla MS
+tiene sus propios ajustes; la importación de JTDX trae también el
+encendido y apagado de la radio (RigPower); el zip de soporte se llama
+<code>NBMODES-support-…zip</code>.</li>
+<li><strong>Atascado al transmitir</strong> (punto 494): si NBMODES se
+queda atascado más de 15 segundos mientras transmite, suelta solo el PTT
+y el audio y apaga <strong>Activar TX</strong>: la transmisión no vuelve
+a empezar hasta que lo active de nuevo.</li>
+<li><strong>Disco</strong> (punto 494): los registros detallados no
+superan 200 MB en total; con menos de 500 MB libres en el disco, NBMODES
+borra los WAV guardados con más de un día (nunca los del último
+día).</li>
+<li><strong>Audio y suspensión</strong> (punto 495): audio detenido:
+aviso a los 5 s y nuevo intento; tras una suspensión apaga Activar TX y
+reconecta radio y audio (una corrección del reloj no es una suspensión);
+puerto UDP ya ocupado: una ventana propone puertos nuevos o busca
+otros.</li>
+<li><strong>Autorreparación</strong> (punto 496): un decodificador que
+se cierra se reinicia solo; un log ADIF bloqueado: archivo de reserva y
+nuevo intento; las ventanas fuera de la pantalla vuelven a ella. Si el
+antivirus pone en cuarentena el decodificador o una de sus DLL, NBMODES
+no se cierra: un aviso dice qué archivo falta y cómo recuperarlo (o
+reinstalar), con <strong>Reintentar</strong>; mientras falta, un texto
+rojo fijo se lo recuerda y un clic en él vuelve a abrir el aviso.</li>
+<li><strong>Memoria, ALL.TXT, duplicados, .ini</strong> (puntos 497 y
+499): la versión de 32 bits con poca memoria libera algo y avisa una
+sola vez; ALL.TXT es un archivo por mes; un QSO duplicado se registra
+igualmente con un aviso; un .ini de ajustes dañado se sustituye solo por
+la copia de seguridad.</li>
+<li><strong>Pruebas (<code>--test-mode</code>)</strong> (punto 492):
+NBMODES no descarga nada de internet (CALL3, LoTW, cty.dat, Hamlib,
+muestras, calendario de DXpeditions). Los locators aprendidos van a
+<code>CALL3-in-attesa.txt</code> y a CALL3.TXT al cerrar; un CALL3.TXT
+con bloques duplicados al final se limpia solo sin perder entradas; las
+entradas manuales, fijas y del cluster ya no cambian con los spots.</li>
+</ul>
+<h3 id="usar-jtalert-con-nbmodes-ic8tem"><a name="usar-jtalert-con-nbmodes-ic8tem"></a><span
+class="header-section-number">2.16.1</span> Usar JTAlert con
+NBMODES-IC8TEM</h3>
+<p>JTAlert todavía no conoce NBMODES-IC8TEM por su nombre: al arrancar
+busca WSJT-X (<code>wsjtx.exe</code>) y toma el puerto UDP de sus
+ajustes. Por eso hay que arrancar WSJT-X una vez, antes que NBMODES.</p>
+<ol style="list-style-type: decimal">
+<li>En WSJT-X, Ajustes › Reportes, anote la dirección y el puerto de
+«Servidor UDP» (normalmente <code>127.0.0.1</code> y <code>2237</code>);
+deje activado «Aceptar solicitudes UDP».</li>
+<li>En NBMODES, en la misma pestaña: <strong>la misma dirección y el
+mismo puerto</strong>, «Aceptar solicitudes UDP» activado e
+«Identificarse como WSJT-X por UDP» activado. Cierre NBMODES.</li>
+<li>Arranque WSJT-X y después JTAlert; espere a que se conecte.</li>
+<li>Cierre WSJT-X; <strong>deje JTAlert en marcha</strong>.</li>
+<li>Abra NBMODES: pasados unos segundos JTAlert recibe las
+decodificaciones, los avisos y los QSO registrados, y con un doble clic
+en un indicativo en JTAlert se le responde en NBMODES.</li>
+</ol>
+<p>Nunca use WSJT-X y NBMODES a la vez en el mismo puerto UDP ni con la
+misma radio. El puerto debe ser el mismo en los dos y JTAlert solo lo
+lee al arrancar: si lo cambia, cierre todo y empiece de nuevo. Si
+reinicia JTAlert, repita los pasos 3-5. Mantenga activado «Identificarse
+como WSJT-X por UDP». Con <code>--rig-name</code>, use el mismo nombre
+en los dos. JTAlert 2.100 y posteriores no funcionan en Windows 7 ni
+8.</p>
+<h2 id="gracias"><a name="gracias"></a><span class="header-section-number">2.17</span>
 Gracias</h2>
 <p>Gracias a los autores de las ideas de los filtros
 <strong>NB2</strong> (NR0V, LZ2HV, DL2FW) y <strong>ZAP</strong> (K1JT y

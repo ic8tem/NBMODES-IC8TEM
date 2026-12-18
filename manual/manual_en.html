@@ -95,19 +95,23 @@ class="toc-section-number">2.11</span> Rotator and the «Station»
 window</a></li>
 <li><a href="#macros-like-mshv" id="toc-macros-like-mshv"><span
 class="toc-section-number">2.12</span> Macros like MSHV</a></li>
+<li><a href="#multi-answer-who-never-answers"
+id="toc-multi-answer-who-never-answers"><span
+class="toc-section-number">2.13</span> Multi Answer: who never
+answers</a></li>
 <li><a href="#memory-on-pcs-with-little-ram"
 id="toc-memory-on-pcs-with-little-ram"><span
-class="toc-section-number">2.13</span> Memory on PCs with little
+class="toc-section-number">2.14</span> Memory on PCs with little
 RAM</a></li>
 <li><a href="#closing-hangs-and-logs"
 id="toc-closing-hangs-and-logs"><span
-class="toc-section-number">2.14</span> Closing, hangs and logs</a></li>
+class="toc-section-number">2.15</span> Closing, hangs and logs</a></li>
 <li><a href="#safer-updates-and-saved-files"
 id="toc-safer-updates-and-saved-files"><span
-class="toc-section-number">2.15</span> Safer updates and saved
+class="toc-section-number">2.16</span> Safer updates and saved
 files</a></li>
 <li><a href="#thanks" id="toc-thanks"><span
-class="toc-section-number">2.16</span> Thanks</a></li>
+class="toc-section-number">2.17</span> Thanks</a></li>
 </ul></li>
 <li><a href="#what-is-new-in-1.10.0"
 id="toc-what-is-new-in-1.10.0"><span class="toc-section-number">3</span>
@@ -643,25 +647,29 @@ class="toc-section-number">25.3</span> Create support package</a></li>
 id="toc-when-nbmodes-is-not-responding"><span
 class="toc-section-number">25.4</span> When NBMODES is not
 responding</a></li>
+<li><a href="#what-nbmodes-does-by-itself-when-something-stops"
+id="toc-what-nbmodes-does-by-itself-when-something-stops"><span
+class="toc-section-number">25.5</span> What NBMODES does by itself when
+something stops</a></li>
 <li><a href="#resources-ram-and-cpu"
 id="toc-resources-ram-and-cpu"><span
-class="toc-section-number">25.5</span> Resources (RAM and CPU)</a></li>
+class="toc-section-number">25.6</span> Resources (RAM and CPU)</a></li>
 <li><a href="#automatic-updates" id="toc-automatic-updates"><span
-class="toc-section-number">25.6</span> Automatic updates</a></li>
+class="toc-section-number">25.7</span> Automatic updates</a></li>
 <li><a href="#saved-files-and-folder-cleaning"
 id="toc-saved-files-and-folder-cleaning"><span
-class="toc-section-number">25.7</span> Saved files and folder
+class="toc-section-number">25.8</span> Saved files and folder
 cleaning</a></li>
 <li><a href="#acceptance-tests-and-station-check"
 id="toc-acceptance-tests-and-station-check"><span
-class="toc-section-number">25.8</span> Acceptance tests and station
+class="toc-section-number">25.9</span> Acceptance tests and station
 check</a></li>
 <li><a href="#ft8-decoder-benchmark"
 id="toc-ft8-decoder-benchmark"><span
-class="toc-section-number">25.9</span> FT8 decoder benchmark</a></li>
+class="toc-section-number">25.10</span> FT8 decoder benchmark</a></li>
 <li><a href="#jtdx-and-mshv-in-parallel"
 id="toc-jtdx-and-mshv-in-parallel"><span
-class="toc-section-number">25.10</span> JTDX and MSHV in
+class="toc-section-number">25.11</span> JTDX and MSHV in
 parallel</a></li>
 </ul></li>
 <li><a href="#common-problems" id="toc-common-problems"><span
@@ -1326,6 +1334,23 @@ spectrum.</li>
 TX, AGC and Power change with the wheel only after a click on the
 slider, so you do not change them by mistake when the mouse passes over
 them.</li>
+<li><strong>JTDX view: azimuth and distance of the DX</strong> (item
+500): under <strong>Lookup</strong> and <strong>Add</strong> you read
+the azimuth and distance of the DX (<strong>Az</strong> and
+<strong>km</strong>; in the MS modes also <strong>HOT</strong> and
+<strong>El</strong>), as in JTDX. The <strong>Tx1–Tx6</strong> buttons
+can be read even with a narrow window, and the detached <strong>Status
+and decoding</strong> window opens next to the main one.</li>
+<li><strong>Compact view: «Who receives me»</strong> (item 503): with
+Multi Answer off, its card shows <strong>Who receives me</strong>, the
+latest stations that received you according to PSK Reporter (callsign,
+dB, distance, minutes ago); «recent/far» changes the order and
+<strong>⧉</strong> opens the full list, which is also in <strong>Windows
+› Stations receiving me (PSK Reporter)</strong>.</li>
+<li><strong>Second MS display with its own settings</strong> (item 491):
+the MS display of the second SDR channel remembers its own choices
+(tone, contrast, speed, palette…) without changing those of the first
+one any more.</li>
 </ul>
 <p>Full description in the <strong>The main window</strong> chapter.</p>
 <h2 id="fox-hound-superfox-and-superhound-in-every-view"><a name="fox-hound-superfox-and-superhound-in-every-view"></a><span
@@ -1361,6 +1386,12 @@ background and black text in every view and window.</li>
 the short country name also works in the DXCC filters («Germany»).</li>
 <li>«Only CQ/73» also filters in the SWL view and on the confirmed AP
 lines (item 460).</li>
+<li><strong>No red background on the DX and blue on its locator</strong>
+(item 502): the <strong>red</strong> (DX callsign) and
+<strong>blue</strong> (DX locator) highlights inherited from WSJT-X
+Improved are removed in every view; the two boxes are no longer in the
+Settings. The DX sound alert and the highlights sent over UDP by JTAlert
+and GridTracker stay.</li>
 </ul>
 <p>Full description in the <strong>Colors, notifications and
 filters</strong> chapter.</p>
@@ -1374,9 +1405,11 @@ locator up to 8 characters; with TCI audio it also turns on TX audio via
 TCI (items 465 and 428). It also takes the Wanted countries (WAE
 entities included), the JTDX filters that hide callsigns or countries
 (if they were on in JTDX), <strong>Hide partially transmitted
-messages</strong> and the number of FT8 passes. Passwords and tokens are
-never taken. See «Importing the settings from WSJT-X, JTDX or MSHV» in
-the <strong>Installation and first start</strong> chapter.</p>
+messages</strong> and the number of FT8 passes. It also brings the
+switch-on at start and the switch-off at closing of the radio
+(<strong>RigPower</strong>, item 491). Passwords and tokens are never
+taken. See «Importing the settings from WSJT-X, JTDX or MSHV» in the
+<strong>Installation and first start</strong> chapter.</p>
 <h2 id="decoding"><a name="decoding"></a><span class="header-section-number">2.7</span>
 Decoding</h2>
 <ul>
@@ -1394,6 +1427,11 @@ after OM6KDD were not found (item 419).</li>
 <li><strong>Decoding at least up to 4000 Hz</strong> (items 483 and
 461): also the late phase and the second SDR channel, which before
 stopped at 3200 Hz.</li>
+<li><strong>On PCs that cannot cope</strong> (item 490): first decoding
+goes up to <strong>3000 Hz instead of 4000</strong>, then cycles and
+sensitivity are reduced. When the PC has room again it goes back to 4000
+Hz by itself. See «Slow PCs: the decoder adapts by itself» in the
+<strong>Decoding</strong> chapter.</li>
 <li><strong>«Tx CQ» grey right away</strong> when the callsign becomes
 compound, also when the Settings close and when the sub-profile changes;
 the CQ frequency can be typed only with «Tx CQ» on (item 460).</li>
@@ -1456,6 +1494,22 @@ clock is ahead or behind, NBMODES measures it with the NTP server (or,
 if no server answers, with the average DT of the decodes) and corrects
 up to 3 seconds for receiving and transmitting, without touching the
 Windows clock. See «Automatic clock correction».</li>
+<li><strong>FT-847: power in transmission</strong> (item 504): tick
+<strong>Read and display PWR and SWR</strong> (<em>Settings ›
+Radio</em>) and set the METER key of the radio to PO: in TX NBMODES
+shows the power as JTDX does (indicative watts). The FT-847 power cannot
+be set via CAT: in place of the <strong>Power</strong> slider there is
+the text «Power: set on the radio».</li>
+<li><strong>CAT COM port gone</strong> (item 499): if the radio’s port
+disappears (cable pulled out) and then comes back, NBMODES reconnects by
+itself; TX stays off until you turn it on again.</li>
+<li><strong>Band changed with the radio’s knob</strong> (item 499): with
+Multi Answer or Hunt W&amp;P+ on, both stop.</li>
+<li><strong>Wrong radio mode</strong> (item 497): if the radio is on a
+wrong mode, NBMODES puts it right by itself.</li>
+<li><strong>Test CAT in a listen-only copy</strong> (item 491): it stays
+red and the message says «Radio already in use», because the test cannot
+be done from that copy.</li>
 </ul>
 <h2 id="log"><a name="log"></a><span class="header-section-number">2.9</span> Log</h2>
 <ul>
@@ -1466,6 +1520,11 @@ Frequency</strong> field in the Log QSO window: ideas by PA1HD for
 QO-100 (item 443).</li>
 <li>The log window is updated after every QSO and the Log QSO button no
 longer stays silent (item 405).</li>
+<li><strong>Duplicate QSO</strong> (item 497): a QSO that is already in
+the log is logged anyway, with a warning.</li>
+<li><strong>ADIF log locked</strong> (item 496): if the log file is
+locked and cannot be written, NBMODES writes to a spare file and tries
+again later.</li>
 </ul>
 <h2 id="sdr-wide-listening-cluster-and-aircraft"><a name="sdr-wide-listening-cluster-and-aircraft"></a><span
 class="header-section-number">2.10</span> SDR, wide listening, cluster
@@ -1509,8 +1568,16 @@ JT65, are in the <strong>Tx Macros</strong> tab of the Settings;
 <strong>☰ › Tools › MS macros (as MSHV)…</strong> opens that tab. The
 default macros give the same messages as before (item 427). See «Macros
 as in MSHV» in the <strong>Meteor scatter</strong> chapter.</p>
+<h2 id="multi-answer-who-never-answers"><a name="multi-answer-who-never-answers"></a><span
+class="header-section-number">2.13</span> Multi Answer: who never
+answers</h2>
+<p><strong>A station taken from the queue that never answers is left
+after 3 calls</strong> (item 499); one that has already answered follows
+«Tries per slot before leaving it». If it calls again, it goes back into
+the queue. See «Commands on the queue and on the slots» in the
+<strong>Multi Answer</strong> chapter.</p>
 <h2 id="memory-on-pcs-with-little-ram"><a name="memory-on-pcs-with-little-ram"></a><span
-class="header-section-number">2.13</span> Memory on PCs with little
+class="header-section-number">2.14</span> Memory on PCs with little
 RAM</h2>
 <ul>
 <li><strong>Waterfall and graphics card</strong> (item 481): with some
@@ -1530,7 +1597,7 @@ in memory, and the file is saved at most once an hour and on
 closing.</li>
 </ul>
 <h2 id="closing-hangs-and-logs"><a name="closing-hangs-and-logs"></a><span
-class="header-section-number">2.14</span> Closing, hangs and logs</h2>
+class="header-section-number">2.15</span> Closing, hangs and logs</h2>
 <ul>
 <li><strong>No more hang on closing</strong> (items 479 and 487): the
 radio is waited for at most 10 seconds and CALL3.TXT is written in the
@@ -1544,10 +1611,35 @@ choose <strong>Wait</strong> or <strong>Close</strong>.</li>
 line appears in the status bar while NBMODES reads the callsign list
 again, so it does not look frozen.</li>
 <li><strong>Verbose logs</strong> (item 487): the last 30 days are kept,
-then they are deleted by themselves.</li>
+then they are deleted by themselves. Since item 494 they do not exceed
+<strong>200 MB in all</strong>.</li>
+<li><strong>Stuck transmission</strong> (item 494): if NBMODES stays
+stuck for more than 15 seconds while transmitting, it releases PTT and
+audio by itself and turns <strong>Enable TX</strong> off: transmission
+does not start again until you turn it on again.</li>
+<li><strong>Stopped audio and standby</strong> (item 495): if the audio
+stops, a warning after 5 s and a new attempt; after the PC’s standby
+<strong>Enable TX</strong> is turned off and radio and audio are
+reconnected. If the UDP port is already taken, a window offers new ports
+or looks for others.</li>
+<li><strong>Decoder, log, windows and antivirus</strong> (item 496): a
+decoder that closes restarts by itself; windows that are off screen come
+back onto the screen; if the antivirus quarantines the decoder or one of
+its DLLs, NBMODES does not close: a warning says which file is missing
+and how to restore it, and there is <strong>Retry</strong>.</li>
+<li><strong>32-bit memory and ALL.TXT</strong> (item 497): with little
+memory the 32-bit version frees some and warns once; ALL.TXT becomes one
+file per month.</li>
+<li><strong>Safety copy of the .ini</strong> (item 499): if the settings
+file is damaged, NBMODES puts the safety copy back by itself.</li>
+<li><strong>Tests with <code>--test-mode</code></strong> (item 492):
+they download nothing from the internet; the learned locators go to
+<code>CALL3-in-attesa.txt</code>.</li>
 </ul>
+<p>The details are in «What NBMODES does by itself when something stops»
+in the <strong>Checking tools</strong> chapter.</p>
 <h2 id="safer-updates-and-saved-files"><a name="safer-updates-and-saved-files"></a><span
-class="header-section-number">2.15</span> Safer updates and saved
+class="header-section-number">2.16</span> Safer updates and saved
 files</h2>
 <ul>
 <li><strong>Updates with confirmation</strong> (item 454): only official
@@ -1565,8 +1657,18 @@ checks right away.</li>
 <li><strong>Start screen</strong> (item 489): if you ticked <strong>Do
 not show this again</strong>, it shows up again once with every new
 version; now the box always takes the click.</li>
+<li><strong>Help › Show the start screen again</strong> (item 491): the
+screen comes back at the next start.</li>
+<li><strong>News at first start</strong> (item 491): at the first start
+of a new version a small window with the news appears, with the
+<strong>Open the manual</strong> button. It is shown only once.</li>
+<li><strong>Support zip</strong> (item 491): it is always called
+<code>NBMODES-support-…zip</code>.</li>
+<li><strong>Saved files</strong> (item 494): with less than 500 MB free
+on the disk NBMODES deletes the saved WAV files older than one day
+(never those of the last day).</li>
 </ul>
-<h2 id="thanks"><a name="thanks"></a><span class="header-section-number">2.16</span>
+<h2 id="thanks"><a name="thanks"></a><span class="header-section-number">2.17</span>
 Thanks</h2>
 <p>The credits include the authors of the ideas of the
 <strong>NB2</strong> filters (NR0V, LZ2HV, DL2FW) and
@@ -2449,7 +2551,15 @@ window at first start</h2>
 you tick <strong>Do not show this again</strong> you no longer see it,
 but since 1.11.0 it shows up again <strong>once with every new
 version</strong>. Now the box always takes the click: the start screen
-hides by itself when a window that asks for an answer opens.</p>
+hides by itself when a window that asks for an answer opens. To see it
+again whenever you want: <strong>☰ › Help › Show the start screen
+again</strong> (it appears at the next start).</p>
+<p><strong>The news, only once.</strong> At the first start of a new
+version a small window with the news also appears, with the <strong>Open
+the manual</strong> button. It does not appear again until another
+version comes out, it never appears together with the welcome window of
+the first start (in that case it waits for the next start) and never
+with <code>--force-setup</code>.</p>
 <p>At first start (when there is no saved position yet) the main window
 opens <strong>maximized</strong> to the full screen. After that it opens
 again as it was when closed.</p>
@@ -3413,6 +3523,17 @@ Pile-up. The Status and Receive options cards, the legend and the pills
 disappear (to see the cards use the separate window); Queues and lists
 comes back only for Fox and for the Q65 Pile-up. In WSPR the card column
 stays.</p>
+<p><strong>«Who receives me» (since 1.11.0, item 503).</strong> In FT8
+and FT4, with Multi Answer <strong>off</strong>, its card shows
+<strong>Who receives me</strong>: the latest stations that received you
+according to PSK Reporter, with callsign, dB, distance (or country) and
+minutes ago; the rows are 3 below 820 pixels of height, 5 from 820 and 6
+from 1000. The <strong>recent/far</strong> link changes the order and
+<strong>⧉</strong> opens the full list in a separate window, which is
+also in <strong>Windows › Stations receiving me (PSK Reporter)</strong>.
+It makes no new requests: it uses those NBMODES already makes every 10
+minutes. With Multi Answer on, its card comes back. In test mode
+(<code>--test-mode</code>) it does not read PSK Reporter.</p>
 <p>The first time, the <strong>Spectrum</strong> places itself under the
 window, the same width; after that it stays where you move it.</p>
 <p><strong>When the strip does not fit.</strong> If the window is
@@ -3510,7 +3631,18 @@ switch between FT8 and FT4;</li>
 (see «Automatic Hound and SuperFox») and the Fox card is shown whole
 even at 1024×768;</li>
 <li>the commands that are on but that this view does not show are listed
-in the status bar («⚠ Active, not shown here: …»).</li>
+in the status bar («⚠ Active, not shown here: …»);</li>
+<li><strong>azimuth and distance of the DX</strong> (since 1.11.0, item
+500): under <strong>Lookup</strong> and <strong>Add</strong>, on the
+left under DX Call and locator, you read <strong>Az</strong> and
+<strong>km</strong>, and in the MS modes also <strong>HOT</strong> and
+<strong>El</strong>, as in JTDX. Leaving the JTDX view they go back to
+their place;</li>
+<li>the <strong>Tx1–Tx6</strong> buttons can be read even with a narrow
+window (the narrowest one still fits «IK0ABC IC8TEM»);</li>
+<li>the detached <strong>Status and decoding</strong> window opens next
+to the main one, on the side with more room, and remembers its
+position.</li>
 </ul>
 <h3 id="bands-and-modes-on-the-right-column"><a name="bands-and-modes-on-the-right-column"></a><span
 class="header-section-number">11.2.5</span> Bands and modes on the right
@@ -4267,6 +4399,13 @@ class="header-section-number">12.2.6</span> Rig Data: power and SWR</h3>
 <li><strong>Read and display PWR and SWR</strong>: with Hamlib radios
 that allow it, NBMODES reads power and SWR during transmission and shows
 them.</li>
+<li><strong>Yaesu FT-847</strong> (since 1.11.0, item 504): tick this
+box and set the <strong>METER</strong> key of the radio to
+<strong>PO</strong>: in transmission NBMODES shows the power as JTDX
+does (indicative watts, from the radio’s meter). The FT-847 power
+<strong>cannot be set via CAT</strong>: in place of the
+<strong>Power</strong> slider there is the text «Power: set on the
+radio».</li>
 <li><strong>Halt Tx when SWR stays above</strong> [threshold]
 <strong>for</strong> [seconds]: off by default. It needs the box above
 (Hamlib) or a TCI radio. If during transmission the SWR stays above the
@@ -4484,6 +4623,9 @@ restart this one.»</p>
 <ul>
 <li>Enable Tx, Tune and CQ are grey; the TX row says «Listen only: the
 radio is controlled by another NBMODES, no transmission.».</li>
+<li><strong>Test CAT</strong> (<em>Settings › Radio</em>) in this copy
+stays <strong>red</strong> and Test PTT stays off: the «Radio already in
+use» message says that the test cannot be done from this copy.</li>
 <li>With audio via TCI the second copy does not even receive the
 audio.</li>
 <li>It applies to the same COM port or the same TCI (same address, port
@@ -4803,6 +4945,50 @@ it sends neither decodes nor status.</li>
 <p>To send the same messages to several programs at once without
 multicast, use <strong>Extra UDP destinations</strong> in the
 <strong>Extras</strong> tab.</p>
+<h3 id="using-jtalert-with-nbmodes-ic8tem"><a name="using-jtalert-with-nbmodes-ic8tem"></a><span
+class="header-section-number">12.5.1</span> Using JTAlert with
+NBMODES-IC8TEM</h3>
+<p>JTAlert does not know NBMODES-IC8TEM by name yet. At start-up it
+looks for the WSJT-X program (<code>wsjtx.exe</code>) and reads the UDP
+port from its settings. Once it is attached, the UDP messages are all it
+needs. So you only need to start WSJT-X once, before NBMODES. Procedure
+tested by IC8TEM with JTAlert 2.100 or later.</p>
+<ol style="list-style-type: decimal">
+<li>In WSJT-X, <strong>Settings › Reporting</strong>, note the «UDP
+Server» address and port (usually <code>127.0.0.1</code> and
+<code>2237</code>). Leave «Accept UDP requests» on.</li>
+<li>In NBMODES, same tab, set <strong>the same address and
+port</strong>, turn on «Accept UDP requests» and turn on «Identify as
+WSJT-X over UDP». Close NBMODES.</li>
+<li>Start WSJT-X. Start JTAlert and wait until it attaches (WSJT-X band
+and mode appear at the top).</li>
+<li>Close WSJT-X. <strong>Leave JTAlert running.</strong></li>
+<li>Open NBMODES. After a few seconds JTAlert receives the decodes,
+alerts and logged QSOs. Double-clicking a callsign in JTAlert answers it
+in NBMODES.</li>
+</ol>
+<p>Notes:</p>
+<ul>
+<li><strong>Never run WSJT-X and NBMODES at the same time</strong> on
+the same UDP port or the same radio (CAT and audio).</li>
+<li>The port must be the same in both programs. JTAlert reads it only at
+start-up: if you change it, close everything and start again.</li>
+<li>If you restart JTAlert, repeat steps 3, 4 and 5.</li>
+<li>«Identify as WSJT-X over UDP»: keep it on. NBMODES then uses the
+same UDP name as WSJT-X («WSJT-X»), so JTAlert does not see a different
+program from the one it attached to. Change it only while JTAlert is
+closed: when it changes, NBMODES sends «closed» under the old name.</li>
+<li>If you use <code>--rig-name</code>, start WSJT-X and NBMODES with
+<strong>the same</strong> <code>--rig-name</code>. The UDP name becomes
+«WSJT-X - <name>» in both.</li>
+<li>For JTAlert, GridTracker and a logger together, use multicast, set
+the same way in both programs, or the NBMODES «extra UDP» list.</li>
+<li>Modes that JTAlert does not know (for example some NBMODES meteor
+scatter modes) may show as an unknown mode.</li>
+<li>JTAlert 2.100 and later do not run on Windows 7 or 8 (they need .NET
+10). On Windows 7 use an earlier JTAlert with the same procedure (not
+tested by us yet).</li>
+</ul>
 <h2 id="log-and-lotw"><a name="log-and-lotw"></a><span class="header-section-number">12.6</span>
 Log and LoTW</h2>
 <p>The <strong>Log and LoTW</strong> tab tells NBMODES where your QSOs
@@ -5172,6 +5358,15 @@ Leave it on.</li>
 (CL Auto = automatic, or a fixed percentage).</p>
 <h3 id="how-it-works-1"><a name="how-it-works-1"></a><span
 class="header-section-number">13.4.3</span> How it works</h3>
+<p><strong>The first step is the band</strong> (since 1.11.0, item 490).
+On PCs that cannot cope, first decoding goes up to <strong>3000 Hz
+instead of 4000</strong>; only if at 3000 Hz the decoder is still late
+do the steps below follow (cycles and sensitivity and, in multithreaded
+FT8, the candidates). When the PC has room again for a while, decoding
+goes back to 4000 Hz by itself. No window: in the detailed log the line
+«DECODIFICA: banda ridotta, limite alto 3000 Hz invece di 4000 Hz» says
+when it happens. It does not apply to the Hound (stays at 1000 Hz), to
+Q65 in EME and if you chose a spectrum wider than 4000 Hz.</p>
 <p>With the multithreaded FT8 decoder the regulator goes down in
 steps:</p>
 <ol style="list-style-type: decimal">
@@ -5578,6 +5773,13 @@ Appearance › Worked before › Colour every line (CQ, reports, RRR,
 73)</strong>: it is the same choice as <strong>Highlight other standard
 messages</strong> in <strong>Settings › Notifications</strong>.</li>
 </ul>
+<p><strong>No red on the DX and no blue on the locator</strong> (since
+1.11.0, item 502). The <strong>red</strong> (on the DX callsign) and
+<strong>blue</strong> (on its locator) highlights that NBMODES inherited
+from WSJT-X Improved are gone, in every view: the two boxes have
+disappeared from the Settings, so no colour covers those of NBMODES. The
+DX sound alert and the highlights that JTAlert or GridTracker send over
+UDP stay.</p>
 <p>Other marks you may find on the line:</p>
 <table>
 <colgroup>
@@ -6784,6 +6986,11 @@ again)</strong>, <strong>Back to the queue</strong></td>
 <p>With one slot, «Answer now» answers that station at once. With
 several slots the station goes <strong>to the top of the queue</strong>
 and takes the first free slot.</p>
+<p><strong>Who never answers</strong> (since 1.11.0). A station taken
+from the queue that never answers is left after <strong>3
+calls</strong>; one that has already answered follows <strong>Tries per
+slot before leaving it</strong>. If it calls again, it goes back into
+the queue.</p>
 <p>With Multi Answer the double-click also queues stations you have
 already worked: the «Skip who is already worked» rule applies only to
 stations that call you by themselves.</p>
@@ -6989,6 +7196,11 @@ station: this counts as presence at the radio and resets the
 watchdog.</p>
 <p>If you change band or frequency (more than 10 kHz) after a QSO, TX
 does not restart by itself with CQ on the new frequency.</p>
+<p>If you change the band with the <strong>radio’s knob</strong> (the
+radio stays more than a second and a half on another band), Multi Answer
+and Hunt W&amp;P+ stop by themselves and the queues of the old band are
+emptied; the status bar says so. A different frequency in the same band
+stops nothing.</p>
 <p>If you change <strong>sub-profile</strong> (callsign), queue and
 slots are cleared: this way you do not answer with the new callsign
 stations that were calling the old one.</p>
@@ -7501,6 +7713,11 @@ and at the bottom the session statistics;</li>
 arrangement › MSHV view): the display is part of the window, with more
 controls (see the table below). Here the statistics are not shown.</li>
 </ul>
+<p>The <strong>second MS display</strong> (the one of the second SDR
+channel) has <strong>its own settings</strong> (tone, contrast,
+white-line level, speed, start, width, 2D/1D, D1/D2, palette, Rx row,
+Real time, «Also MSK144»): the first time it copies those of the first
+one, then its choices no longer change the first one (since 1.11.0).</p>
 <p>Above each panel there is the reminder: <strong>left click: narrow
 window</strong>, <strong>right click: double window</strong>. Red lines
 mark the decodes.</p>
@@ -9669,7 +9886,9 @@ day (<code>NBMODES-verbose-YYYY-MM-DD.log</code>). The choices take
 effect <strong>from the next start</strong>. Since 1.11.0 the archive
 files older than <strong>Keep in the archive</strong> are really
 deleted, at start and at most once a day; the current file
-<code>NBMODES-verbose.log</code> is never deleted.</p>
+<code>NBMODES-verbose.log</code> is never deleted. Since 1.11.0 the
+verbose logs (current file and archive together) <strong>do not exceed
+200 MB in all</strong>.</p>
 <blockquote>
 <p><strong>Old PCs.</strong> Leave «Radio CAT in detail» off: it writes
 every question to the radio and the file grows quickly. Switch it on
@@ -9724,7 +9943,8 @@ class="header-section-number">25.3</span> Create support package</h2>
 with the detailed log, the settings <strong>without passwords, API keys,
 tokens and e-mail addresses</strong>, the log options and a description
 of the PC (version, Windows, RAM, CPU, screens, sound cards, radio and
-ports).</p>
+ports). Since 1.11.0 the file is always called
+<code>NBMODES-support-YYYYMMDD-hhmmssZ.zip</code>.</p>
 <ol style="list-style-type: decimal">
 <li>The <strong>«Support package»</strong> window lists what will go
 into the zip.</li>
@@ -9762,18 +9982,92 @@ NBMODES recovers the window goes away by itself) or
 <p>NBMODES never closes by itself. If the package cannot be prepared,
 the window says so: create it from <strong>☰ › Help › Create support
 package…</strong> when NBMODES works again.</p>
+<h2 id="what-nbmodes-does-by-itself-when-something-stops"><a name="what-nbmodes-does-by-itself-when-something-stops"></a><span
+class="header-section-number">25.5</span> What NBMODES does by itself
+when something stops</h2>
+<p>Since 1.11.0 NBMODES notices many faults and puts them right by
+itself, without windows that block. Below is the list, with the item
+numbers in brackets.</p>
+<h3 id="transmission-and-audio"><a name="transmission-and-audio"></a><span
+class="header-section-number">25.5.1</span> Transmission and audio</h3>
+<ul>
+<li><strong>Program stuck while transmitting</strong> (item 494). If
+NBMODES stays stuck for more than <strong>15 seconds</strong> while
+transmitting, it releases PTT and audio by itself and turns
+<strong>Enable TX</strong> off: transmission does not start again until
+you turn it on again.</li>
+<li><strong>Stopped audio</strong> (item 495). If the audio stops, a
+warning appears after 5 seconds and NBMODES tries to open it again.</li>
+<li><strong>After standby</strong> (item 495). When the PC wakes up from
+standby NBMODES turns <strong>Enable TX</strong> off and reconnects
+radio and audio. A correction of the PC clock is not a standby and does
+none of this.</li>
+<li><strong>UDP port already taken</strong> (item 495). If another
+program holds the UDP port, a window offers new ports or looks for other
+free ones.</li>
+<li><strong>CAT COM port gone</strong> (item 499). If the radio’s port
+disappears (for example the USB cable pulled out), NBMODES closes the
+CAT and stops TX; when the port comes back it reconnects by itself. TX
+stays off until you turn it on again.</li>
+<li><strong>Band changed with the knob</strong> (item 499). If the radio
+stays on another band, Multi Answer and Hunt W&amp;P+ stop.</li>
+</ul>
+<h3 id="decoder-files-and-windows"><a name="decoder-files-and-windows"></a><span
+class="header-section-number">25.5.2</span> Decoder, files and
+windows</h3>
+<ul>
+<li><strong>The decoder closes</strong> (item 496): it restarts by
+itself.</li>
+<li><strong>ADIF log locked</strong> (item 496): NBMODES writes to a
+spare file and tries again.</li>
+<li><strong>Windows off screen</strong> (item 496): they come back onto
+the screen.</li>
+<li><strong>Antivirus</strong> (item 496). If the antivirus quarantines
+the decoder or one of its DLLs, NBMODES does not close: a warning says
+which file is missing, how to restore it (or reinstall) and there is
+<strong>Retry</strong>. While the file is missing, a fixed red text
+reminds you and clicking it opens the warning again.</li>
+<li><strong>Safety copy of the .ini</strong> (item 499): NBMODES keeps a
+copy of the last healthy settings file (<code>.ini.lastgood</code>). If
+at start the file is empty, cut or damaged, it puts the copy back, keeps
+the damaged one with a name ending in
+<code>.rovinato-&lt;date&gt;</code> and warns you.</li>
+</ul>
+<h3 id="memory-radio-and-log"><a name="memory-radio-and-log"></a><span
+class="header-section-number">25.5.3</span> Memory, radio and log</h3>
+<ul>
+<li><strong>32-bit version with little memory</strong> (item 497): it
+frees memory and warns only once.</li>
+<li><strong>Wrong radio mode</strong> (item 497): NBMODES puts it right
+by itself.</li>
+<li><strong>ALL.TXT</strong> (item 497): one file per month.</li>
+<li><strong>Duplicate QSO</strong> (item 497): it is logged anyway, with
+a warning.</li>
+<li><strong>Disk almost full</strong> (item 494): with less than 500 MB
+free NBMODES deletes the saved WAV files older than one day (never those
+of the last day); the verbose logs do not exceed 200 MB in all.</li>
+</ul>
+<h3 id="tests-with-test-mode"><a name="tests-with-test-mode"></a><span
+class="header-section-number">25.5.4</span> Tests with –test-mode</h3>
+<p>In tests (<code>--test-mode</code>) NBMODES <strong>downloads nothing
+from the internet</strong>: not CALL3, LoTW, cty.dat, Hamlib, the
+samples or the DXpedition calendar. The learned locators go to
+<code>CALL3-in-attesa.txt</code> and to <code>CALL3.TXT</code> at
+closing. A <code>CALL3.TXT</code> with duplicate blocks at the end
+cleans itself up without losing entries; the manual, fixed and cluster
+entries no longer change with the spots.</p>
 <h2 id="resources-ram-and-cpu"><a name="resources-ram-and-cpu"></a><span
-class="header-section-number">25.5</span> Resources (RAM and CPU)</h2>
+class="header-section-number">25.6</span> Resources (RAM and CPU)</h2>
 <h3 id="what-it-is-for-20"><a name="what-it-is-for-20"></a><span
-class="header-section-number">25.5.1</span> What it is for</h3>
+class="header-section-number">25.6.1</span> What it is for</h3>
 <p>It shows how much RAM and how much CPU NBMODES uses, process by
 process. It is useful above all on old PCs.</p>
 <h3 id="where-it-is-14"><a name="where-it-is-14"></a><span
-class="header-section-number">25.5.2</span> Where it is</h3>
+class="header-section-number">25.6.2</span> Where it is</h3>
 <p><strong>Help › Resources (RAM and CPU)…</strong>. The table is
 updated every 2 seconds.</p>
 <h3 id="what-you-see-3"><a name="what-you-see-3"></a><span
-class="header-section-number">25.5.3</span> What you see</h3>
+class="header-section-number">25.6.3</span> What you see</h3>
 <table>
 <thead>
 <tr>
@@ -9820,12 +10114,12 @@ compare before and after a change.</p>
 listening and see «CPU % of PC» steadily above 30 % in red: go back to
 one source only.</p>
 <h2 id="automatic-updates"><a name="automatic-updates"></a><span
-class="header-section-number">25.6</span> Automatic updates</h2>
+class="header-section-number">25.7</span> Automatic updates</h2>
 <h3 id="where-it-is-15"><a name="where-it-is-15"></a><span
-class="header-section-number">25.6.1</span> Where it is</h3>
+class="header-section-number">25.7.1</span> Where it is</h3>
 <p><strong>☰ › Help › Automatic updates…</strong> (Windows only).</p>
 <h3 id="how-it-works-6"><a name="how-it-works-6"></a><span
-class="header-section-number">25.6.2</span> How it works</h3>
+class="header-section-number">25.7.2</span> How it works</h3>
 <ul>
 <li>NBMODES checks GitHub about 90 seconds after start-up, <strong>at
 most once a day</strong>: if the last successful check was less than 20
@@ -9876,7 +10170,7 @@ nothing and does not start a second copy. It tries again the next
 time.</li>
 </ul></li>
 </ul>
-<h3 id="the-options-1"><a name="the-options-1"></a><span class="header-section-number">25.6.3</span>
+<h3 id="the-options-1"><a name="the-options-1"></a><span class="header-section-number">25.7.3</span>
 The options</h3>
 <ul>
 <li><strong>Check, download and verify by itself, then ask before
@@ -9907,7 +10201,7 @@ longer start.</p>
 on, the update waits: it never interrupts a transmission.</p>
 </blockquote>
 <h2 id="saved-files-and-folder-cleaning"><a name="saved-files-and-folder-cleaning"></a><span
-class="header-section-number">25.7</span> Saved files and folder
+class="header-section-number">25.8</span> Saved files and folder
 cleaning</h2>
 <p>NBMODES can save the audio of the periods (<strong>☰ › File ›
 Save</strong>) and, so as not to fill the disk, delete the old files.
@@ -9937,10 +10231,10 @@ of the saved files. They are safe now, but a separate folder is easier
 to find.</p>
 </blockquote>
 <h2 id="acceptance-tests-and-station-check"><a name="acceptance-tests-and-station-check"></a><span
-class="header-section-number">25.8</span> Acceptance tests and station
+class="header-section-number">25.9</span> Acceptance tests and station
 check</h2>
 <h3 id="acceptance-tests"><a name="acceptance-tests"></a><span
-class="header-section-number">25.8.1</span> Acceptance tests</h3>
+class="header-section-number">25.9.1</span> Acceptance tests</h3>
 <p><strong>Tools › Tests and comparisons › Acceptance tests</strong>
 checks writable folders, CALL3.TXT, decoders, sound cards (48 kHz 16
 bit), the chosen radio and the network (LoTW, PSK Reporter, country
@@ -9948,7 +10242,7 @@ list). It also starts by itself at the first start of every new version.
 The result says «Acceptance tests: N OK, N warnings»; the details are in
 the log (<code>COLLAUDO</code> lines). It changes nothing: it only reads
 and tests.</p>
-<h3 id="station-check"><a name="station-check"></a><span class="header-section-number">25.8.2</span>
+<h3 id="station-check"><a name="station-check"></a><span class="header-section-number">25.9.2</span>
 Station check</h3>
 <p><strong>Help › Station check…</strong> (also
 <code>nbmodes --check</code>) only reads, without changing settings,
@@ -9974,7 +10268,7 @@ freeze the window for a few seconds): when TX is over press
 <strong>Shack-Doctor</strong> by KF0OZX; the code is written from
 scratch.</p>
 <h3 id="guided-test-of-the-ic-7300-hf"><a name="guided-test-of-the-ic-7300-hf"></a><span
-class="header-section-number">25.8.3</span> Guided test of the IC-7300
+class="header-section-number">25.9.3</span> Guided test of the IC-7300
 (HF)</h3>
 <p><strong>Tools › Guided test of the IC-7300 (HF)…</strong> (at the
 bottom of the menu) is an <strong>on-the-air</strong> test, step by
@@ -10001,25 +10295,25 @@ report</strong> saves it whenever you want.</li>
 test with IC-7300 and microHAM: it installs next to the normal one. The
 normal version does not have it.</p>
 <h3 id="complete-automatic-test"><a name="complete-automatic-test"></a><span
-class="header-section-number">25.8.4</span> Complete automatic test</h3>
+class="header-section-number">25.9.4</span> Complete automatic test</h3>
 <p><strong>Tools › Tests and comparisons › Complete automatic
 test…</strong> runs by itself for a few minutes, <strong>without a radio
 and without ever transmitting</strong> (Enable Tx is switched off):
 decoders (also against JTDX), LIVETROPOVHF data, updates, windows with
 screenshots. At the end it prepares a report and a zip.</p>
 <h2 id="ft8-decoder-benchmark"><a name="ft8-decoder-benchmark"></a><span
-class="header-section-number">25.9</span> FT8 decoder benchmark</h2>
+class="header-section-number">25.10</span> FT8 decoder benchmark</h2>
 <h3 id="what-it-is-for-21"><a name="what-it-is-for-21"></a><span
-class="header-section-number">25.9.1</span> What it is for</h3>
+class="header-section-number">25.10.1</span> What it is for</h3>
 <p>It shows, for each FT8 period, <strong>which decoder</strong> found
 each line. It helps you understand how well each engine performs at your
 station.</p>
 <h3 id="where-it-is-16"><a name="where-it-is-16"></a><span
-class="header-section-number">25.9.2</span> Where it is</h3>
+class="header-section-number">25.10.2</span> Where it is</h3>
 <p><strong>Tools › Tests and comparisons › FT8 decoder
 benchmark…</strong></p>
 <h3 id="what-you-see-4"><a name="what-you-see-4"></a><span
-class="header-section-number">25.9.3</span> What you see</h3>
+class="header-section-number">25.10.3</span> What you see</h3>
 <table>
 <colgroup>
 <col width="50%" />
@@ -10085,19 +10379,19 @@ counted here: they have their own <code>FASE TARDIVA</code> lines.</p>
 the AP decode filter (see «A-priori (AP) decodes and the a-priori
 filter»).</p>
 <h2 id="jtdx-and-mshv-in-parallel"><a name="jtdx-and-mshv-in-parallel"></a><span
-class="header-section-number">25.10</span> JTDX and MSHV in
+class="header-section-number">25.11</span> JTDX and MSHV in
 parallel</h2>
 <h3 id="what-it-is-for-22"><a name="what-it-is-for-22"></a><span
-class="header-section-number">25.10.1</span> What it is for</h3>
+class="header-section-number">25.11.1</span> What it is for</h3>
 <p>To compare NBMODES with JTDX or MSHV <strong>on the same
 signal</strong>, period by period, without touching their settings.</p>
 <h3 id="where-it-is-17"><a name="where-it-is-17"></a><span
-class="header-section-number">25.10.2</span> Where it is</h3>
+class="header-section-number">25.11.2</span> Where it is</h3>
 <p><strong>Tools › Tests and comparisons › JTDX in parallel
 (comparison)</strong> and <strong>MSHV in parallel
 (comparison)</strong>. They are items with a tick.</p>
 <h3 id="how-it-works-7"><a name="how-it-works-7"></a><span
-class="header-section-number">25.10.3</span> How it works</h3>
+class="header-section-number">25.11.3</span> How it works</h3>
 <ul>
 <li><strong>JTDX</strong>: NBMODES starts JTDX with an instance name of
 its own and a <strong>copy</strong> of the configuration, with CAT off,

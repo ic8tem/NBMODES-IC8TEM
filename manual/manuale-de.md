@@ -147,6 +147,35 @@ Die Makros Tx1–Tx7 wie bei MSHV, auch für MSK144, FT8, FT4, Q65 und JT65, ste
 - **Update-Prüfung höchstens einmal am Tag**: NBMODES fragt GitHub nicht bei jedem Start; **Jetzt prüfen** prüft immer sofort.
 - **Startbildschirm**: Hast du **Do not show this again** (Nicht mehr anzeigen) angehakt, erscheint er mit jeder neuen Version noch einmal; jetzt nimmt das Kästchen den Klick immer an.
 
+## Letzte Ergänzungen der 1.11.0
+
+- **Auf PCs, die nicht mithalten** (Eintrag 490): Die erste Dekodierung geht bis 3000 Hz statt bis 4000, danach werden Durchläufe und Empfindlichkeit verringert; sobald der PC wieder Luft hat, geht sie von selbst auf 4000 Hz zurück. Siehe den Abschnitt **Langsame PCs: Ausdünnen der Kandidaten**.
+- **JTDX-Ansicht** (Eintrag 500): Unter **Nachschlagen** und **Hinzufügen** liest du Azimut und Entfernung des DX (**Az** und **km**; in den MS-Modi auch **HOT** und **El**), wie in JTDX. Die Tasten Tx1–Tx6 lassen sich auch mit einem schmalen Fenster lesen, und das abgetrennte Fenster **Status and decoding** (Status und Dekodierung) öffnet sich neben dem Hauptfenster.
+- **Kompaktansicht: «Wer empfängt mich»** (Eintrag 503): Bei ausgeschaltetem Multi Answer zeigt die Karte **Wer empfängt mich**, die letzten Stationen, die dich laut PSK Reporter empfangen haben (Rufzeichen, dB, Entfernung, vor wie vielen Minuten); «neueste/weiteste» ändert die Reihenfolge, und ⧉ öffnet die vollständige Liste, die es auch unter **Fenster › Stationen, die mich empfangen (PSK Reporter)** gibt.
+- **Keine roten und blauen Hervorhebungen mehr** (Eintrag 502): Die roten (Rufzeichen des DX) und blauen (Locator des DX) Hervorhebungen, die von WSJT-X Improved stammten, sind in jeder Ansicht entfernt; die beiden Kästchen sind aus den Einstellungen verschwunden.
+- **Multi Answer** (Eintrag 499): Eine Station aus der Warteschlange, die nie antwortet, wird nach 3 Rufen verlassen; eine, die schon geantwortet hat, folgt der Einstellung «Versuche pro Slot, bevor er verlassen wird». Ruft sie wieder, kommt sie zurück in die Warteschlange. Wechselst du das Band am Knopf des Funkgeräts, halten Multi Answer und Jagd W&P+ an.
+- **FT-847** (Eintrag 504): Hake **PWR und SWR lesen und anzeigen** an (Einstellungen › Funkgerät) und stelle die METER-Taste des Funkgeräts auf PO: Im TX zeigt NBMODES die Leistung wie JTDX (Watt als Richtwert). Die Leistung des FT-847 lässt sich nicht über CAT einstellen: Statt des Schiebereglers **Leistung** steht dort der Text «Leistung: am Gerät».
+- **CAT-Port** (Eintrag 499): Verschwindet der COM-Port für CAT, verbindet sich NBMODES von selbst neu, sobald er zurückkommt (TX bleibt aus). Ein falscher Modus des Funkgeräts wird von NBMODES korrigiert (Eintrag 497). **CAT testen** in einer Kopie nur zum Hören bleibt rot («Funkgerät bereits belegt») (Eintrag 491).
+- **Hilfe und erster Start** (Eintrag 491): **Hilfe › Startbildschirm wieder anzeigen**; beim ersten Start einer neuen Version erscheint, nur einmal, ein kleines Fenster mit den Neuigkeiten und der Taste **Handbuch öffnen**; die zweite MS-Anzeige hat eigene Einstellungen; der JTDX-Import übernimmt auch das Ein- und Ausschalten des Funkgeräts (RigPower); die Support-Zip-Datei heißt `NBMODES-support-…zip`.
+- **Beim Senden hängen geblieben** (Eintrag 494): Bleibt NBMODES beim Senden länger als 15 Sekunden hängen, gibt es PTT und Audio von selbst frei und schaltet **Tx aktivieren** aus: Das Senden beginnt erst wieder, wenn du es wieder einschaltest.
+- **Festplatte** (Eintrag 494): Die ausführlichen Protokolle überschreiten zusammen nicht 200 MB; bei weniger als 500 MB freiem Platz auf der Festplatte löscht NBMODES die gespeicherten WAV-Dateien, die älter als einen Tag sind (nie die des letzten Tages).
+- **Audio und Standby** (Eintrag 495): Bleibt das Audio stehen, kommt nach 5 Sekunden eine Warnung und ein neuer Versuch; nach dem Standby schaltet NBMODES **Tx aktivieren** aus und verbindet Funkgerät und Audio neu (eine Korrektur der Uhr ist kein Standby); ist der UDP-Port schon belegt, bietet ein Fenster neue Ports an oder sucht andere.
+- **Selbstreparatur** (Eintrag 496): Ein Decoder, der sich schließt, startet von selbst neu; ein gesperrtes ADIF-Log: Ersatzdatei und neuer Versuch; Fenster außerhalb des Bildschirms kommen auf den Bildschirm zurück. Stellt das Antivirenprogramm den Decoder oder eine seiner DLLs unter Quarantäne, schließt sich NBMODES nicht: Eine Warnung sagt, welche Datei fehlt und wie du sie wiederherstellst (oder neu installierst), mit der Taste **Erneut versuchen**; solange sie fehlt, erinnert ein fester roter Text daran, und ein Klick darauf öffnet die Warnung wieder.
+- **Speicher, ALL.TXT, Duplikate, .ini** (Einträge 497 und 499): Die 32-Bit-Version mit wenig Speicher gibt etwas frei und warnt einmal; ALL.TXT ist eine Datei pro Monat; ein doppeltes QSO wird trotzdem geloggt, mit einer Warnung; eine beschädigte .ini mit den Einstellungen wird von selbst durch die Sicherungskopie ersetzt.
+- **Tests (`--test-mode`)** (Eintrag 492): NBMODES lädt nichts aus dem Internet (CALL3, LoTW, cty.dat, Hamlib, Beispiele, DXpedition-Kalender). Gelernte Locatoren gehen in `CALL3-in-attesa.txt` und beim Schließen in CALL3.TXT; eine CALL3.TXT mit doppelten Blöcken am Ende räumt sich selbst auf, ohne Einträge zu verlieren; manuelle, feste und Cluster-Einträge ändern sich nicht mehr mit den Spots.
+
+### JTAlert mit NBMODES-IC8TEM benutzen
+
+JTAlert kennt NBMODES-IC8TEM noch nicht beim Namen: Beim Start sucht es WSJT-X (`wsjtx.exe`) und übernimmt den UDP-Port aus dessen Einstellungen. Starte also WSJT-X einmal, vor NBMODES.
+
+1. Notiere in WSJT-X unter Einstellungen › Berichte (Reporting) die Adresse und den Port des «UDP Server» (meist `127.0.0.1` und `2237`); lass «Accept UDP requests» eingeschaltet.
+2. Trage in NBMODES, im selben Reiter, **dieselbe Adresse und denselben Port** ein, mit «Accept UDP requests» und «Identify as WSJT-X over UDP» eingeschaltet. Schließe NBMODES.
+3. Starte WSJT-X und dann JTAlert; warte, bis es sich verbunden hat.
+4. Schließe WSJT-X; **lass JTAlert laufen**.
+5. Öffne NBMODES: Nach wenigen Sekunden erhält JTAlert Dekodierungen, Alarme und geloggte QSOs, und ein Doppelklick auf ein Rufzeichen in JTAlert beantwortet es in NBMODES.
+
+Lass WSJT-X und NBMODES nie zusammen auf demselben UDP-Port oder demselben Funkgerät laufen. Der Port muss in beiden gleich sein, und JTAlert liest ihn nur beim Start: Änderst du ihn, schließe alles und starte neu. Startest du JTAlert neu, wiederhole die Schritte 3–5. Lass «Identify as WSJT-X over UDP» eingeschaltet. Mit `--rig-name` benutze für beide denselben Namen. JTAlert 2.100 und neuer läuft nicht unter Windows 7 oder 8.
+
 ## Dank
 
 Dank an die Urheber der Ideen für die Filter **NB2** (NR0V, LZ2HV, DL2FW) und **ZAP** (K1JT und die WSJT Development Group), an PA1HD für die QO-100-Ideen und an die Tester dieser Version: IK0LYL, IZ1DNQ, IU1MJS, IW1ACL, IV3DXW, IK3BNO, IZ0BTV, IK5AEQ, IK3JLT, IC8FAX, IZ7AUH, IT9RWB, IW1DQS, IZ0JNY und die anderen. Die Tester stehen auch im Kapitel **Danksagung**.

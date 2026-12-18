@@ -147,6 +147,35 @@ Tx1–Tx7 makrod nagu MSHV-s, ka MSK144, FT8, FT4, Q65 ja JT65 jaoks, on seadete
 - **Uuenduste kontroll kõige rohkem kord päevas**: NBMODES ei küsi GitHubilt igal käivitamisel; **Kontrolli kohe** kontrollib alati kohe.
 - **Avakuva**: kui märkisid **Do not show this again** (ära näita seda enam), ilmub see iga uue versiooniga üks kord uuesti; kast võtab nüüd klõpsu alati vastu.
 
+## Viimased täiendused versioonis 1.11.0
+
+- **Arvutitel, mis ei jõua** (punkt 490): esimene dekodeerimine ulatub 4000 asemel 3000 Hz-ni, seejärel vähendatakse tsükleid ja tundlikkust; kui arvutil on taas varu, läheb see ise tagasi 4000 Hz-le. Vt peatüki **Dekodeerimine** jaotist «Aeglased arvutid».
+- **JTDX-vaade** (punkt 500): nuppude **Otsi** ja **Lisa** juures loed DX-i asimuuti ja kaugust (**Az** ja **km**; MS-režiimides ka **HOT** ja **El**), nagu JTDX-is. Nuppe Tx1–Tx6 saab lugeda ka kitsa aknaga ning eraldi aken **Olek ja dekodeerimine** avaneb põhiakna kõrvale.
+- **Kompaktne vaade: «Kes mind kuuleb»** (punkt 503): kui Multi Answer on väljas, näitab selle kaart **Kes mind kuuleb**: viimased jaamad, mis sind PSK Reporteri järgi vastu võtsid (kutsung, dB, kaugus, mitu minutit tagasi); «recent/far» (hiljutised/kaugemad) muudab järjestust ja ⧉ avab täieliku loendi, mis on ka menüüs **Aknad › Jaamad, mis mind kuulevad (PSK Reporter)**.
+- **Punast ja sinist esiletõstmist enam pole** (punkt 502): punane (DX-i kutsung) ja sinine (DX-i lokaator) esiletõstmine, mis oli päritud WSJT-X Improvedist, on kõigist vaadetest eemaldatud; need kaks kasti on Seadetest kadunud.
+- **Multi Answer** (punkt 499): järjekorrast võetud jaam, mis kunagi ei vasta, jäetakse 3 kutse järel; see, kes on juba vastanud, järgib seadet «Katseid pesa kohta enne sellest loobumist». Kui ta kutsub uuesti, läheb ta tagasi järjekorda. Kui sagedusala vahetada raadio nupuga, Multi Answer ja Jaht W&P+ peatuvad.
+- **FT-847** (punkt 504): märgi **Loe ja näita PWR ja SWR** (Seaded › Raadio) ja pane raadio METER-klahv asendisse PO: TX-is näitab NBMODES võimsust nagu JTDX (ligikaudsed vatid). FT-847 võimsust ei saa CAT-iga seada: liuguri **Võimsus** asemel on tekst «Võimsus: raadiol».
+- **CAT-port** (punkt 499): kui CAT-i COM-port kaob, ühendub programm ise uuesti, kui see tagasi tuleb (TX jääb välja). Raadio vale režiimi parandab NBMODES ise (punkt 497). **Testi CAT-i** ainult kuulamise koopias jääb punaseks («Raadio on juba kasutusel») (punkt 491).
+- **Abi ja esimene käivitamine** (punkt 491): **Abi › Näita avakuva uuesti**; uue versiooni esimesel käivitamisel ilmub väike aken uudistega ja nupuga **Ava käsiraamat**, ainult üks kord; teisel MS-ekraanil on oma seaded; JTDX-i import toob kaasa ka raadio sisse- ja väljalülitamise (RigPower); tugi-zip-faili nimi on `NBMODES-support-…zip`.
+- **Kinni jäämine saatmise ajal** (punkt 494): kui NBMODES jääb saatmise ajal kauemaks kui 15 sekundiks kinni, vabastab ta ise PTT ja heli ning lülitab Luba Tx välja: saatmine ei alga uuesti enne, kui lülitad selle jälle sisse.
+- **Ketas** (punkt 494): üksikasjalikud logid ei ületa kokku 200 MB; kui kettal on vähem kui 500 MB vaba ruumi, kustutab NBMODES salvestatud WAV-failid, mis on vanemad kui üks päev (viimase päeva omi mitte kunagi).
+- **Heli ja ooterežiim** (punkt 495): peatunud heli: hoiatus 5 s pärast ja uus katse; pärast ooterežiimi lülitab Luba Tx välja ning ühendab raadio ja heli uuesti (kella parandus ei ole ooterežiim); UDP-port on juba hõivatud: aken pakub uusi porte või otsib teisi.
+- **Isetaaste** (punkt 496): dekooder, mis sulgub, käivitub ise uuesti; lukus ADIF-logi: varufail ja uus katse; ekraanilt väljas olevad aknad tulevad ekraanile tagasi. Kui viirusetõrje paneb dekooderi või ühe selle DLL-i karantiini, NBMODES ei sulgu: hoiatus ütleb, milline fail puudub ja kuidas seda taastada (või uuesti paigaldada), nupuga **Proovi uuesti**; kuni fail puudub, tuletab seda meelde püsiv punane tekst ja sellele klõpsamine avab hoiatuse uuesti.
+- **Mälu, ALL.TXT, duplikaadid, .ini** (punktid 497 ja 499): vähese mäluga 32-bitine versioon vabastab osa mälust ja hoiatab ühe korra; ALL.TXT on üks fail kuus; duplikaat-QSO logitakse siiski, hoiatusega; rikutud seadete .ini asendatakse ise varukoopiaga.
+- **Testid (`--test-mode`)** (punkt 492): NBMODES ei laadi internetist midagi alla (CALL3, LoTW, cty.dat, Hamlib, näidised, DX-ekspeditsioonide kalender). Õpitud lokaatorid lähevad faili `CALL3-in-attesa.txt` ja sulgemisel faili CALL3.TXT; CALL3.TXT, mille lõpus on topeltblokid, puhastab end ise ilma kirjeid kaotamata; käsitsi, fikseeritud ja klastri kirjed ei muutu enam spotidega.
+
+### JTAlerti kasutamine koos NBMODES-IC8TEM-iga
+
+JTAlert ei tunne NBMODES-IC8TEM-i veel nime järgi: käivitamisel otsib see WSJT-X-i (`wsjtx.exe`) ja võtab UDP-pordi selle seadetest. Seepärast käivita kord WSJT-X, enne NBMODES-i.
+
+1. WSJT-X-is, Settings › Reporting, märgi üles «UDP Server» aadress ja port (tavaliselt `127.0.0.1` ja `2237`); jäta «Accept UDP requests» sisse.
+2. NBMODES-is samal kaardil (Seaded › Raporteerimine): **sama aadress ja sama port**, «Nõustu UDP taotlustega» sees ja «Esitle end UDP kaudu WSJT-X-ina» sees. Sulge NBMODES.
+3. Käivita WSJT-X, siis JTAlert; oota, kuni see ühendub.
+4. Sulge WSJT-X; **JTAlert jäta tööle**.
+5. Ava NBMODES: mõne sekundi pärast saab JTAlert dekodeeringud, hoiatused ja logitud QSO-d ning topeltklõps kutsungil JTAlertis vastab sellele NBMODES-is.
+
+Ära kunagi käivita WSJT-X-i ja NBMODES-i koos samal UDP-pordil ega samal raadiol. Port peab olema mõlemas sama ja JTAlert loeb seda ainult käivitamisel: kui sa seda muudad, sulge kõik ja käivita uuesti. Kui käivitad JTAlerti uuesti, korda samme 3-5. Hoia «Esitle end UDP kaudu WSJT-X-ina» sisse lülitatuna. Võtmega `--rig-name` kasuta mõlemal sama nime. JTAlert 2.100 ja uuemad ei tööta Windows 7-l ega 8-l.
+
 ## Tänud
 
 Täname **NB2** filtrite (NR0V, LZ2HV, DL2FW) ja **ZAP**-i (K1JT ja WSJT Development Group) ideede autoreid, PA1HD-d QO-100 ideede eest ning testijaid, kes seda versiooni proovisid: IK0LYL, IZ1DNQ, IU1MJS, IW1ACL, IV3DXW, IK3BNO, IZ0BTV, IK5AEQ, IK3JLT, IC8FAX, IZ7AUH, IT9RWB, IW1DQS, IZ0JNY ja teisi. Testijad on ka peatükis **Tänusõnad**.
