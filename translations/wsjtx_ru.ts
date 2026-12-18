@@ -20962,6 +20962,30 @@ Two copies on the same port mix their data in the program that receives them. NB
         <source>New port for: %1</source>
         <translation>Новый порт для: %1</translation>
     </message>
+    <message>
+        <source>Decoder restarted</source>
+        <translation>Декодер перезапущен</translation>
+    </message>
+    <message>
+        <source>The decoder closed by itself %1 times in the last 10 minutes. NBMODES restarted it each time and decoding goes on.
+
+If it keeps happening, create the support package (Help menu) and send it to IC8TEM together with the WAV files &quot;NBMODES-decoder-...wav&quot; saved in the same folder.</source>
+        <translation>Декодер закрылся сам %1 раз за последние 10 минут. NBMODES каждый раз перезапускал его, и декодирование продолжается.
+
+Если это повторяется, создайте пакет поддержки (меню Справка) и отправьте его IC8TEM вместе с WAV-файлами «NBMODES-decoder-...wav», сохранёнными в той же папке.</translation>
+    </message>
+    <message>
+        <source>Decoder closed by itself: restarted</source>
+        <translation>Декодер закрылся сам: перезапущен</translation>
+    </message>
+    <message>
+        <source>Log file locked: QSO with %1 kept in the reserve file, it goes into the log as soon as the file is free</source>
+        <translation>Файл журнала заблокирован: QSO с %1 сохранено в резервном файле, оно попадёт в журнал, как только файл освободится</translation>
+    </message>
+    <message>
+        <source>QSOs from the reserve file added to the log: %1</source>
+        <translation>QSO из резервного файла добавлены в журнал: %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

@@ -20743,6 +20743,30 @@ Aynı bağlantı noktasındaki iki kopya, verileri alan programda verilerini kar
         <source>New port for: %1</source>
         <translation>Yeni bağlantı noktası: %1</translation>
     </message>
+    <message>
+        <source>Decoder restarted</source>
+        <translation>Çözücü yeniden başlatıldı</translation>
+    </message>
+    <message>
+        <source>The decoder closed by itself %1 times in the last 10 minutes. NBMODES restarted it each time and decoding goes on.
+
+If it keeps happening, create the support package (Help menu) and send it to IC8TEM together with the WAV files &quot;NBMODES-decoder-...wav&quot; saved in the same folder.</source>
+        <translation>Çözücü son 10 dakikada kendiliğinden %1 kez kapandı. NBMODES onu her seferinde yeniden başlattı ve çözme devam ediyor.
+
+Bu tekrar ederse destek paketini oluşturun (Yardım menüsü) ve aynı klasörde kaydedilen “NBMODES-decoder-...wav” WAV dosyalarıyla birlikte IC8TEM'e gönderin.</translation>
+    </message>
+    <message>
+        <source>Decoder closed by itself: restarted</source>
+        <translation>Çözücü kendiliğinden kapandı: yeniden başlatıldı</translation>
+    </message>
+    <message>
+        <source>Log file locked: QSO with %1 kept in the reserve file, it goes into the log as soon as the file is free</source>
+        <translation>Log dosyası kilitli: %1 ile QSO yedek dosyada tutuldu, dosya boşalır boşalmaz loga girecek</translation>
+    </message>
+    <message>
+        <source>QSOs from the reserve file added to the log: %1</source>
+        <translation>Yedek dosyadaki QSO'lar loga eklendi: %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

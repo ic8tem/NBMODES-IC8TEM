@@ -21381,6 +21381,30 @@ Two copies on the same port mix their data in the program that receives them. NB
         <source>New port for: %1</source>
         <translation>新連接埠：%1</translation>
     </message>
+    <message>
+        <source>Decoder restarted</source>
+        <translation>解碼器已重新啟動</translation>
+    </message>
+    <message>
+        <source>The decoder closed by itself %1 times in the last 10 minutes. NBMODES restarted it each time and decoding goes on.
+
+If it keeps happening, create the support package (Help menu) and send it to IC8TEM together with the WAV files &quot;NBMODES-decoder-...wav&quot; saved in the same folder.</source>
+        <translation>解碼器在最近 10 分鐘內自行關閉了 %1 次。NBMODES 每次都重新啟動了它，解碼仍在繼續。
+
+如果問題持續發生，請建立支援套件（說明選單），並將它與儲存在同一資料夾中的 WAV 檔案「NBMODES-decoder-...wav」一起傳送給 IC8TEM。</translation>
+    </message>
+    <message>
+        <source>Decoder closed by itself: restarted</source>
+        <translation>解碼器自行關閉：已重新啟動</translation>
+    </message>
+    <message>
+        <source>Log file locked: QSO with %1 kept in the reserve file, it goes into the log as soon as the file is free</source>
+        <translation>記錄檔已鎖定：與 %1 的 QSO 保存在備用檔案中，檔案空閒後立即寫入記錄</translation>
+    </message>
+    <message>
+        <source>QSOs from the reserve file added to the log: %1</source>
+        <translation>備用檔案中的 QSO 已加入記錄：%1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
