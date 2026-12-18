@@ -6576,6 +6576,10 @@ void MainWindow::nbmRefreshMockup ()
       if (nbm::rxhop::txBlocked (m_nbmRxHopOn))
         text = QStringLiteral ("<span style='color:#d93025'>●</span> ")
           + tr ("blocked: band rotation listening (RX only)").toHtmlEscaped ();
+      // IC8TEM-Claude (17/12, voce 485): radio comandata da un altro NBMODES, questa copia e' in solo ascolto
+      else if (m_config.rig_listen_only ())
+        text = QStringLiteral ("<span style='color:#d93025'>●</span> ")
+          + tr ("blocked: the radio is controlled by another NBMODES (listen only)").toHtmlEscaped ();
       if (mk.statusTx->text () != text) mk.statusTx->setText (text);
     }
   if (mk.statusNet)
@@ -6626,6 +6630,11 @@ void MainWindow::nbmRefreshMockup ()
                     : tr ("The radio has not answered the power/SWR readings for %1 times in a row. Check the CAT cable and the CAT "
                           "settings of the radio.").arg (nbm::cat::kMeterFailWarn));
     }
+
+  // IC8TEM-Claude (17/12, voce 485): collegamento TCI tornato -> via il riquadro rosso «Collegamento TCI perso»
+  if (!m_nbmTciLink.isDown () && mk.errorBanner && mk.errorBanner->isVisible ()
+      && mk.errorBanner->text ().contains (tr ("TCI connection lost")))
+    mk.errorBanner->hide ();
 
   // controllo "nessun audio": in ricezione da piu' di 10 s senza blocchi audio -> riquadro rosso e log
   {
@@ -19322,6 +19331,7 @@ void MainWindow::nbmHuntComplete ()
 {
   if (!m_nbmHuntOn) return;
   if (nbm::rxhop::txBlocked (m_nbmRxHopOn)) return;   // voce 202: solo ascolto, la Caccia non sceglie e non chiama
+  if (m_config.rig_listen_only ()) return;            // voce 485: radio di un altro NBMODES, la Caccia non chiama
   auto const now = QDateTime::currentMSecsSinceEpoch ();
   // IC8TEM-Claude (4/12, log IK0NHT): nel log di 3 sessioni la Caccia non ha mai scritto il motivo per cui non agiva.
   // Ogni uscita anticipata ora lascia una riga, al massimo una ogni 5 minuti per motivo (e per nominativo).
@@ -19728,11 +19738,11 @@ void MainWindow::nbmUpdaterDialog ()
 #ifdef NBM_SVILUPPO
   // revisione 17/12: la build di sviluppo guarda le release -dev (canale «sviluppo»), non quelle ufficiali
   auto * help = new QLabel {tr ("Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), "
-                                "at start-up and once a day, without any token. The package is checked with its SHA-256 "
+                                "at start-up, at most once a day, without any token. The package is checked with its SHA-256 "
                                 "fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when "
                                 "the station is idle."), &dlg};
 #else
-  auto * help = new QLabel {tr ("NBMODES looks only at the official releases on GitHub, at start-up and once a day, "
+  auto * help = new QLabel {tr ("NBMODES looks only at the official releases on GitHub, at start-up, at most once a day, "
                                 "without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks "
                                 "«Install now?» (never while transmitting) and restarts when the station is idle."), &dlg};
 #endif
