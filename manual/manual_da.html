@@ -20,195 +20,263 @@ div.indice { background-color: #f6f8fb; }
 <body>
 <a name="inizio"></a>
 <p class="titolo">NBMODES-IC8TEM — Brugervejledning</p>
-<p class="sottotitolo">Version 1.5.0 · december 2026</p>
+<p class="sottotitolo">Version 1.11.0 · december 2026</p>
 <div class="indice">
 <ul>
 <li><a href="#hvad-nbmodes-er" id="toc-hvad-nbmodes-er"><span
 class="toc-section-number">1</span> Hvad NBMODES er</a></li>
+<li><a href="#nyt-i-1.11.0" id="toc-nyt-i-1.11.0"><span
+class="toc-section-number">2</span> Nyt i 1.11.0</a>
+<ul>
+<li><a href="#sadan-gar-du-over-til-1.11.0-ls-dette-frst"
+id="toc-sadan-gar-du-over-til-1.11.0-ls-dette-frst"><span
+class="toc-section-number">2.1</span> Sådan går du over til 1.11.0 (læs
+dette først)</a></li>
+<li><a href="#en--menu-og-vrktjstip-i-menuerne"
+id="toc-en--menu-og-vrktjstip-i-menuerne"><span
+class="toc-section-number">2.2</span> Én ☰-menu og værktøjstip i
+menuerne</a></li>
+<li><a href="#visningerne-de-samme-kommandoer-overalt"
+id="toc-visningerne-de-samme-kommandoer-overalt"><span
+class="toc-section-number">2.3</span> Visningerne: de samme kommandoer
+overalt</a></li>
+<li><a href="#fox-hound-superfox-og-superhound-i-alle-visninger"
+id="toc-fox-hound-superfox-og-superhound-i-alle-visninger"><span
+class="toc-section-number">2.4</span> Fox, Hound, SuperFox og SuperHound
+i alle visninger</a></li>
+<li><a href="#filtre-bypass-fremhvning-og-rde-linjer"
+id="toc-filtre-bypass-fremhvning-og-rde-linjer"><span
+class="toc-section-number">2.5</span> Filtre, Bypass, fremhævning og
+røde linjer</a></li>
+<li><a href="#mere-komplet-import-fra-jtdx"
+id="toc-mere-komplet-import-fra-jtdx"><span
+class="toc-section-number">2.6</span> Mere komplet import fra
+JTDX</a></li>
+<li><a href="#dekodning" id="toc-dekodning"><span
+class="toc-section-number">2.7</span> Dekodning</a></li>
+<li><a href="#radio-og-cat" id="toc-radio-og-cat"><span
+class="toc-section-number">2.8</span> Radio og CAT</a></li>
+<li><a href="#log" id="toc-log"><span
+class="toc-section-number">2.9</span> Log</a></li>
+<li><a href="#sdr-bredbandslytning-cluster-og-fly"
+id="toc-sdr-bredbandslytning-cluster-og-fly"><span
+class="toc-section-number">2.10</span> SDR, bredbåndslytning, cluster og
+fly</a></li>
+<li><a href="#rotoren-og-vinduet-station"
+id="toc-rotoren-og-vinduet-station"><span
+class="toc-section-number">2.11</span> Rotoren og vinduet
+«Station»</a></li>
+<li><a href="#makroer-som-i-mshv" id="toc-makroer-som-i-mshv"><span
+class="toc-section-number">2.12</span> Makroer som i MSHV</a></li>
+<li><a href="#hukommelse-pa-pcer-med-lidt-ram"
+id="toc-hukommelse-pa-pcer-med-lidt-ram"><span
+class="toc-section-number">2.13</span> Hukommelse på pc’er med lidt
+RAM</a></li>
+<li><a href="#lukning-hng-og-logge" id="toc-lukning-hng-og-logge"><span
+class="toc-section-number">2.14</span> Lukning, hæng og logge</a></li>
+<li><a href="#sikrere-opdateringer-og-gemte-filer"
+id="toc-sikrere-opdateringer-og-gemte-filer"><span
+class="toc-section-number">2.15</span> Sikrere opdateringer og gemte
+filer</a></li>
+<li><a href="#tak-for-denne-version"
+id="toc-tak-for-denne-version"><span
+class="toc-section-number">2.16</span> Tak for denne version</a></li>
+</ul></li>
 <li><a href="#nyt-i-1.5.0" id="toc-nyt-i-1.5.0"><span
-class="toc-section-number">2</span> Nyt i 1.5.0</a></li>
+class="toc-section-number">3</span> Nyt i 1.5.0</a></li>
 <li><a href="#nyt-i-1.4.1-og-1.4.2" id="toc-nyt-i-1.4.1-og-1.4.2"><span
-class="toc-section-number">3</span> Nyt i 1.4.1 og 1.4.2</a></li>
+class="toc-section-number">4</span> Nyt i 1.4.1 og 1.4.2</a></li>
 <li><a href="#installation-og-frste-start"
 id="toc-installation-og-frste-start"><span
-class="toc-section-number">4</span> Installation og første start</a>
+class="toc-section-number">5</span> Installation og første start</a>
 <ul>
 <li><a href="#installation" id="toc-installation"><span
-class="toc-section-number">4.1</span> Installation</a></li>
+class="toc-section-number">5.1</span> Installation</a></li>
+<li><a href="#startskrmen-og-hovedvinduet-ved-frste-start"
+id="toc-startskrmen-og-hovedvinduet-ved-frste-start"><span
+class="toc-section-number">5.2</span> Startskærmen og hovedvinduet ved
+første start</a></li>
 <li><a href="#guidet-frste-start" id="toc-guidet-frste-start"><span
-class="toc-section-number">4.2</span> Guidet første start</a></li>
+class="toc-section-number">5.3</span> Guidet første start</a></li>
 <li><a href="#stationsprofiler" id="toc-stationsprofiler"><span
-class="toc-section-number">4.3</span> Stationsprofiler</a></li>
+class="toc-section-number">5.4</span> Stationsprofiler</a></li>
 </ul></li>
 <li><a href="#hovedvinduet" id="toc-hovedvinduet"><span
-class="toc-section-number">5</span> Hovedvinduet</a>
+class="toc-section-number">6</span> Hovedvinduet</a>
 <ul>
 <li><a href="#vinduets-dele" id="toc-vinduets-dele"><span
-class="toc-section-number">5.1</span> Vinduets dele</a></li>
+class="toc-section-number">6.1</span> Vinduets dele</a></li>
 <li><a href="#automatisk-layout-og-sma-skrme"
 id="toc-automatisk-layout-og-sma-skrme"><span
-class="toc-section-number">5.2</span> Automatisk layout og små
+class="toc-section-number">6.2</span> Automatisk layout og små
 skærme</a></li>
 <li><a href="#statuskortet" id="toc-statuskortet"><span
-class="toc-section-number">5.3</span> Statuskortet</a></li>
+class="toc-section-number">6.3</span> Statuskortet</a></li>
 <li><a href="#ur-og-periode" id="toc-ur-og-periode"><span
-class="toc-section-number">5.4</span> Ur og periode</a></li>
+class="toc-section-number">6.4</span> Ur og periode</a></li>
 <li><a href="#frekvens-klik-og-hjul"
 id="toc-frekvens-klik-og-hjul"><span
-class="toc-section-number">5.5</span> Frekvens: klik og hjul</a></li>
+class="toc-section-number">6.5</span> Frekvens: klik og hjul</a></li>
 </ul></li>
 <li><a href="#indstillinger" id="toc-indstillinger"><span
-class="toc-section-number">6</span> Indstillinger</a>
+class="toc-section-number">7</span> Indstillinger</a>
 <ul>
 <li><a href="#radio-cat" id="toc-radio-cat"><span
-class="toc-section-number">6.1</span> Radio (CAT)</a></li>
+class="toc-section-number">7.1</span> Radio (CAT)</a></li>
 <li><a href="#lyd" id="toc-lyd"><span
-class="toc-section-number">6.2</span> Lyd</a></li>
+class="toc-section-number">7.2</span> Lyd</a></li>
 <li><a href="#generel-automatisk-sekvens"
 id="toc-generel-automatisk-sekvens"><span
-class="toc-section-number">6.3</span> Generel: automatisk
+class="toc-section-number">7.3</span> Generel: automatisk
 sekvens</a></li>
 <li><a href="#log-og-lotw" id="toc-log-og-lotw"><span
-class="toc-section-number">6.4</span> Log og LoTW</a></li>
+class="toc-section-number">7.4</span> Log og LoTW</a></li>
 </ul></li>
-<li><a href="#dekodning" id="toc-dekodning"><span
-class="toc-section-number">7</span> Dekodning</a>
+<li><a href="#dekodning-1" id="toc-dekodning-1"><span
+class="toc-section-number">8</span> Dekodning</a>
 <ul>
 <li><a href="#ft8-og-ft4-i-tre-trin"
 id="toc-ft8-og-ft4-i-tre-trin"><span
-class="toc-section-number">7.1</span> FT8 og FT4 i tre trin</a></li>
+class="toc-section-number">8.1</span> FT8 og FT4 i tre trin</a></li>
 <li><a href="#langsomme-pcer-frre-kandidater"
 id="toc-langsomme-pcer-frre-kandidater"><span
-class="toc-section-number">7.2</span> Langsomme pc’er: færre
+class="toc-section-number">8.2</span> Langsomme pc’er: færre
 kandidater</a></li>
 <li><a href="#drift-fra-144-mhz" id="toc-drift-fra-144-mhz"><span
-class="toc-section-number">7.3</span> Drift (fra 144 MHz)</a></li>
+class="toc-section-number">8.3</span> Drift (fra 144 MHz)</a></li>
 <li><a href="#a-priori-dekodninger-ap-og-a-priori-filteret"
 id="toc-a-priori-dekodninger-ap-og-a-priori-filteret"><span
-class="toc-section-number">7.4</span> A priori-dekodninger (AP) og a
+class="toc-section-number">8.4</span> A priori-dekodninger (AP) og a
 priori-filteret</a></li>
 <li><a href="#stj-og-forstyrrelser" id="toc-stj-og-forstyrrelser"><span
-class="toc-section-number">7.5</span> Støj og forstyrrelser</a></li>
+class="toc-section-number">8.5</span> Støj og forstyrrelser</a></li>
 </ul></li>
 <li><a href="#farver-meddelelser-og-filtre"
 id="toc-farver-meddelelser-og-filtre"><span
-class="toc-section-number">8</span> Farver, meddelelser og filtre</a>
+class="toc-section-number">9</span> Farver, meddelelser og filtre</a>
 <ul>
 <li><a href="#linjernes-farver" id="toc-linjernes-farver"><span
-class="toc-section-number">8.1</span> Linjernes farver</a></li>
+class="toc-section-number">9.1</span> Linjernes farver</a></li>
 <li><a href="#krt-pr.-bandgruppe" id="toc-krt-pr.-bandgruppe"><span
-class="toc-section-number">8.2</span> Kørt pr. båndgruppe</a></li>
+class="toc-section-number">9.2</span> Kørt pr. båndgruppe</a></li>
 <li><a href="#meddelelser" id="toc-meddelelser"><span
-class="toc-section-number">8.3</span> Meddelelser</a></li>
+class="toc-section-number">9.3</span> Meddelelser</a></li>
 <li><a href="#filtre" id="toc-filtre"><span
-class="toc-section-number">8.4</span> Filtre</a></li>
+class="toc-section-number">9.4</span> Filtre</a></li>
 </ul></li>
 <li><a href="#kre-en-qso" id="toc-kre-en-qso"><span
-class="toc-section-number">9</span> Køre en QSO</a>
+class="toc-section-number">10</span> Køre en QSO</a>
 <ul>
 <li><a href="#dobbeltklik-og-frste-besked"
 id="toc-dobbeltklik-og-frste-besked"><span
-class="toc-section-number">9.1</span> Dobbeltklik og første
+class="toc-section-number">10.1</span> Dobbeltklik og første
 besked</a></li>
 <li><a href="#automatisk-sekvens" id="toc-automatisk-sekvens"><span
-class="toc-section-number">9.2</span> Automatisk sekvens</a></li>
+class="toc-section-number">10.2</span> Automatisk sekvens</a></li>
 <li><a href="#nskede-og-dxpeditioner"
 id="toc-nskede-og-dxpeditioner"><span
-class="toc-section-number">9.3</span> Ønskede og DXpeditioner</a></li>
+class="toc-section-number">10.3</span> Ønskede og DXpeditioner</a></li>
 </ul></li>
 <li><a href="#multi-answer" id="toc-multi-answer"><span
-class="toc-section-number">10</span> Multi Answer</a>
+class="toc-section-number">11</span> Multi Answer</a>
 <ul>
 <li><a href="#ken" id="toc-ken"><span
-class="toc-section-number">10.1</span> Køen</a></li>
+class="toc-section-number">11.1</span> Køen</a></li>
 <li><a href="#parallelle-slots-og-sammensatte-beskeder"
 id="toc-parallelle-slots-og-sammensatte-beskeder"><span
-class="toc-section-number">10.2</span> Parallelle slots og sammensatte
+class="toc-section-number">11.2</span> Parallelle slots og sammensatte
 beskeder</a></li>
 <li><a href="#grnser-og-oplasning" id="toc-grnser-og-oplasning"><span
-class="toc-section-number">10.3</span> Grænser og oplåsning</a></li>
+class="toc-section-number">11.3</span> Grænser og oplåsning</a></li>
 <li><a href="#sen-fase-og-multi-answer"
 id="toc-sen-fase-og-multi-answer"><span
-class="toc-section-number">10.4</span> Sen fase og Multi Answer</a></li>
+class="toc-section-number">11.4</span> Sen fase og Multi Answer</a></li>
 </ul></li>
 <li><a href="#jagt-wp" id="toc-jagt-wp"><span
-class="toc-section-number">11</span> Jagt WP+</a></li>
+class="toc-section-number">12</span> Jagt W&amp;P+</a></li>
 <li><a href="#ft8-activity-om-onsdagen"
 id="toc-ft8-activity-om-onsdagen"><span
-class="toc-section-number">12</span> FT8 Activity om onsdagen</a></li>
+class="toc-section-number">13</span> FT8 Activity om onsdagen</a></li>
 <li><a href="#meteorscatter" id="toc-meteorscatter"><span
-class="toc-section-number">13</span> Meteorscatter</a>
+class="toc-section-number">14</span> Meteorscatter</a>
 <ul>
 <li><a href="#msk144" id="toc-msk144"><span
-class="toc-section-number">13.1</span> MSK144</a></li>
+class="toc-section-number">14.1</span> MSK144</a></li>
 <li><a href="#ms-visningen" id="toc-ms-visningen"><span
-class="toc-section-number">13.2</span> MS-visningen</a></li>
+class="toc-section-number">14.2</span> MS-visningen</a></li>
 <li><a href="#fsk441-jtms-iscat-jt6m-fsk315-og-mskms"
 id="toc-fsk441-jtms-iscat-jt6m-fsk315-og-mskms"><span
-class="toc-section-number">13.3</span> FSK441, JTMS, ISCAT, JT6M, FSK315
+class="toc-section-number">14.3</span> FSK441, JTMS, ISCAT, JT6M, FSK315
 og MSKMS</a></li>
 <li><a href="#hot-spots" id="toc-hot-spots"><span
-class="toc-section-number">13.4</span> Hot spots</a></li>
+class="toc-section-number">14.4</span> Hot spots</a></li>
+<li><a href="#makroer-som-i-mshv-1" id="toc-makroer-som-i-mshv-1"><span
+class="toc-section-number">14.5</span> Makroer som i MSHV</a></li>
 </ul></li>
 <li><a href="#eme" id="toc-eme"><span
-class="toc-section-number">14</span> EME</a></li>
+class="toc-section-number">15</span> EME</a></li>
 <li><a href="#vhf-tropo-fly-chat-og-rotor"
 id="toc-vhf-tropo-fly-chat-og-rotor"><span
-class="toc-section-number">15</span> VHF: tropo, fly, chat og rotor</a>
+class="toc-section-number">16</span> VHF: tropo, fly, chat og rotor</a>
 <ul>
 <li><a href="#aircraft-scatter" id="toc-aircraft-scatter"><span
-class="toc-section-number">15.1</span> Aircraft scatter</a></li>
+class="toc-section-number">16.1</span> Aircraft scatter</a></li>
 <li><a href="#kst-chat" id="toc-kst-chat"><span
-class="toc-section-number">15.2</span> KST-chat</a></li>
+class="toc-section-number">16.2</span> KST-chat</a></li>
 <li><a href="#dx-cluster" id="toc-dx-cluster"><span
-class="toc-section-number">15.3</span> DX cluster</a></li>
+class="toc-section-number">16.3</span> DX cluster</a></li>
 <li><a href="#hvem-hrer-mig-og-tropoes-varsel"
 id="toc-hvem-hrer-mig-og-tropoes-varsel"><span
-class="toc-section-number">15.4</span> Hvem hører mig og
+class="toc-section-number">16.4</span> Hvem hører mig og
 tropo/Es-varsel</a></li>
 <li><a href="#rotor" id="toc-rotor"><span
-class="toc-section-number">15.5</span> Rotor</a></li>
+class="toc-section-number">16.5</span> Rotor</a></li>
 </ul></li>
 <li><a href="#satellitter-og-crossband"
 id="toc-satellitter-og-crossband"><span
-class="toc-section-number">16</span> Satellitter og crossband</a></li>
+class="toc-section-number">17</span> Satellitter og crossband</a></li>
 <li><a href="#sdr-og-bredbandslytning"
 id="toc-sdr-og-bredbandslytning"><span
-class="toc-section-number">17</span> SDR og bredbåndslytning</a>
+class="toc-section-number">18</span> SDR og bredbåndslytning</a>
 <ul>
 <li><a href="#sdr-kilder" id="toc-sdr-kilder"><span
-class="toc-section-number">17.1</span> SDR-kilder</a></li>
+class="toc-section-number">18.1</span> SDR-kilder</a></li>
 <li><a href="#hf-bredbandslytning" id="toc-hf-bredbandslytning"><span
-class="toc-section-number">17.2</span> HF-bredbåndslytning</a></li>
+class="toc-section-number">18.2</span> HF-bredbåndslytning</a></li>
 </ul></li>
 <li><a href="#log-og-netvrkstjenester"
 id="toc-log-og-netvrkstjenester"><span
-class="toc-section-number">18</span> Log og netværkstjenester</a></li>
+class="toc-section-number">19</span> Log og netværkstjenester</a></li>
 <li><a href="#kontrolvrktjer" id="toc-kontrolvrktjer"><span
-class="toc-section-number">19</span> Kontrolværktøjer</a>
+class="toc-section-number">20</span> Kontrolværktøjer</a>
 <ul>
 <li><a href="#detaljeret-log" id="toc-detaljeret-log"><span
-class="toc-section-number">19.1</span> Detaljeret log</a></li>
+class="toc-section-number">20.1</span> Detaljeret log</a></li>
 <li><a href="#rapporter-et-problem" id="toc-rapporter-et-problem"><span
-class="toc-section-number">19.2</span> Rapporter et problem</a></li>
+class="toc-section-number">20.2</span> Rapporter et problem</a></li>
+<li><a href="#nar-nbmodes-ikke-svarer"
+id="toc-nar-nbmodes-ikke-svarer"><span
+class="toc-section-number">20.3</span> Når NBMODES ikke svarer</a></li>
 <li><a href="#ressourcer" id="toc-ressourcer"><span
-class="toc-section-number">19.3</span> Ressourcer</a></li>
+class="toc-section-number">20.4</span> Ressourcer</a></li>
 <li><a href="#automatiske-opdateringer"
 id="toc-automatiske-opdateringer"><span
-class="toc-section-number">19.4</span> Automatiske opdateringer</a></li>
+class="toc-section-number">20.5</span> Automatiske opdateringer</a></li>
+<li><a href="#gemte-filer" id="toc-gemte-filer"><span
+class="toc-section-number">20.6</span> Gemte filer</a></li>
 <li><a href="#ft8-dekoder-benchmark"
 id="toc-ft8-dekoder-benchmark"><span
-class="toc-section-number">19.5</span> FT8-dekoder-benchmark</a></li>
+class="toc-section-number">20.7</span> FT8-dekoder-benchmark</a></li>
 <li><a href="#jtdx-parallelt" id="toc-jtdx-parallelt"><span
-class="toc-section-number">19.6</span> JTDX parallelt</a></li>
+class="toc-section-number">20.8</span> JTDX parallelt</a></li>
 </ul></li>
 <li><a href="#almindelige-problemer"
 id="toc-almindelige-problemer"><span
-class="toc-section-number">20</span> Almindelige problemer</a></li>
+class="toc-section-number">21</span> Almindelige problemer</a></li>
 <li><a href="#nyttige-genveje" id="toc-nyttige-genveje"><span
-class="toc-section-number">21</span> Nyttige genveje</a></li>
+class="toc-section-number">22</span> Nyttige genveje</a></li>
 <li><a href="#tak" id="toc-tak"><span
-class="toc-section-number">22</span> Tak</a></li>
+class="toc-section-number">23</span> Tak</a></li>
 </ul>
 </div>
 <h1 id="hvad-nbmodes-er"><a name="hvad-nbmodes-er"></a><span class="header-section-number">1</span>
@@ -229,17 +297,17 @@ layouts til små skærme;</li>
 <li>den <strong>sene fase</strong> i FT8/FT4, som læser hver periode
 igen med andre dekodere og redder de svageste signaler;</li>
 <li><strong>Multi Answer</strong> fra MSHV (flere QSO’er på én gang,
-sammensatte beskeder) og <strong>Jagt WP+</strong>;</li>
+sammensatte beskeder) og <strong>Jagt W&amp;P+</strong>;</li>
 <li>meteorscatter-modes fra MSHV (FSK441, JTMS, ISCAT, JT6M) og en
 <strong>MS-visning</strong> til pings;</li>
 <li>KST-chat, DX cluster, aircraft scatter, EME-vindue, rotor, varsler
 om tropo/Es-åbninger;</li>
-<li>SDR-kilder (SDRplay, TCI I/Q, ExtIO, rtl_tcp, SDRangel) og
-<strong>bredbåndslytning</strong> på HF;</li>
+<li>SDR-kilder (SDRplay, TCI I/Q, ExtIO, rtl_tcp, SDRangel, KiwiSDR,
+SpyServer) og <strong>bredbåndslytning</strong> på HF;</li>
 <li><strong>a priori-filteret</strong>, som holder tvivlsomme
 AP-dekodninger tilbage, til de er bekræftet;</li>
-<li>tavse opdateringer, en detaljeret log og en knap til at rapportere
-problemer.</li>
+<li>automatiske opdateringer med bekræftelse, en detaljeret log og en
+knap til at rapportere problemer.</li>
 </ul>
 <p>Vejledningen åbnes også inde i programmet: <strong>Hjælp ›
 NBMODES-manual…</strong> viser et vindue med klikbar
@@ -248,9 +316,362 @@ PDF</strong> til udskrift.</p>
 <blockquote>
 <p><strong>Om navnene.</strong> I vejledningen er kommandoerne skrevet,
 som de vises på dansk: <em>Menu › Undermenu › Punkt</em>. På et andet
-sprog ændres navnene, men placeringen er den samme.</p>
+sprog ændres navnene, men placeringen er den samme. Fra 1.11.0 er der én
+enkelt menu, <strong>☰</strong>, i alle visninger (også
+<strong>Ctrl+Shift+M</strong>): <em>Fil › …</em> betyder <em>☰ › Fil ›
+…</em>.</p>
 </blockquote>
-<h1 id="nyt-i-1.5.0"><a name="nyt-i-1.5.0"></a><span class="header-section-number">2</span> Nyt i
+<h1 id="nyt-i-1.11.0"><a name="nyt-i-1.11.0"></a><span class="header-section-number">2</span> Nyt i
+1.11.0</h1>
+<p>1.11.0 rydder op i brugerfladen (én ☰-menu i alle visninger, de
+samme kommandoer i alle visninger, værktøjstip i menuerne), henter
+fremhævningen fra JTDX og en langt mere komplet import af
+indstillingerne, gør de automatiske opdateringer og oprydningen i de
+gemte filer sikre og tilføjer rotoren på hot spots, KiwiSDR og SpyServer
+samt tekstvinduer til clusteret og flyene. Så længe en ny funktion er
+slået fra, er dekodninger, filer og skærm som før.</p>
+<h2 id="sadan-gar-du-over-til-1.11.0-ls-dette-frst"><a name="sadan-gar-du-over-til-1.11.0-ls-dette-frst"></a><span
+class="header-section-number">2.1</span> Sådan går du over til 1.11.0
+(læs dette først)</h2>
+<ul>
+<li><strong>Har du 1.9.0 eller 1.10.0, skal du installere 1.11.0 én gang
+i hånden.</strong> De versioner kan ikke se den nye opdateringspakke
+(<code>.nbmpkg2</code>). Hent installationsprogrammet på
+NBMODES-IC8TEM’s udgivelsesside på GitHub: <strong>x64</strong>
+(<code>NBMODES-IC8TEM-1.11.0-windows-x64-setup.exe</code>) til 64-bit
+Windows, <strong>x86</strong>
+(<code>NBMODES-IC8TEM-1.11.0-windows-x86-setup.exe</code>) til 32-bit
+Windows, altså samme type, som du havde. Installer det oven på den gamle
+version: indstillinger og log bliver.</li>
+<li><strong>Derefter kommer opdateringerne automatisk, med
+bekræftelse</strong>: NBMODES henter og kontrollerer selv den nye
+version, spørger så <strong>Install now?</strong> (Installer nu?) og
+installerer kun, når stationen er i ro (se «Automatiske opdateringer» i
+kapitlet <strong>Kontrolværktøjer</strong>).</li>
+<li>Det nye pakkenavn beskytter dem, der bruger 32-bit-versionen: før
+risikerede de at få 64-bit-pakken, og så startede NBMODES ikke
+længere.</li>
+</ul>
+<h2 id="en--menu-og-vrktjstip-i-menuerne"><a name="en--menu-og-vrktjstip-i-menuerne"></a><span
+class="header-section-number">2.2</span> Én ☰-menu og værktøjstip i
+menuerne</h2>
+<ul>
+<li><strong>Én menu i alle visninger.</strong> I normal visning og
+JTDX-visning har den blå bjælke øverst kun <strong>☰ Menu</strong>
+(ordene Fil, Vis, Dekod… står der ikke længere); i kompakt visning og
+MSHV-visning er der den sædvanlige knap <strong>☰</strong>.
+<strong>Ctrl+Shift+M</strong> åbner den i alle visninger. Øverst står
+<strong>Automation</strong> (automatisering) med Multi Answer, Jagt
+W&amp;P+, Wait and Pounce, Svar på CQ, DXpedition Fox/Hound, Locatorer
+og DXCC; nedenunder som før Fil, Vis, Dekod, Tilbehør, Værktøjer,
+Profiler og Hjælp. Punkterne i Automation findes stadig også i Tilbehør.
+I denne vejledning betyder «Fil › …» «☰ › Fil › …». Tastaturgenvejene
+er de samme.</li>
+<li><strong>Menu tooltips</strong> (værktøjstip i menuerne): holder du
+musen stille over et menupunkt, ser du, hvad det gør, om det får dig til
+at sende, og hvorfor det er gråt. Du slår dem fra med <strong>☰ › Vis ›
+Menu tooltips</strong> (slået til som standard).</li>
+<li>I vinduer med faner bliver fanernes navne ikke længere skåret
+af.</li>
+</ul>
+<h2 id="visningerne-de-samme-kommandoer-overalt"><a name="visningerne-de-samme-kommandoer-overalt"></a><span
+class="header-section-number">2.3</span> Visningerne: de samme
+kommandoer overalt</h2>
+<ul>
+<li><strong>En kommando er den samme i alle visninger</strong>:
+<strong>Auto Sekv</strong>, <strong>Kun CQ</strong>, <strong>F
+Tol</strong>, <strong>Tx CQ</strong> og <strong>Hold Tx Frekv</strong>
+(i JTDX-visning hedder den <strong>Tx/Rx Split</strong>) virker ens i
+alle visninger, og kopierne er grå, når den rigtige kommando er grå.
+Viser en visning ikke en kommando, der er slået til, siger den det:
+<strong>⚠ Active, not shown here: …</strong> (aktiv, vises ikke her:
+…).</li>
+<li><strong>Profil, Mode og Bånd i den blå bjælke</strong>:
+<strong>profilvælgeren</strong> med profilens navn (med «+» til at
+oprette en ny profil) står i den blå bjælke øverst, lige efter titlen og
+før ☰ Menu. Er den blå bjælke for smal (vinduer under cirka 900 pixel),
+giver profilvælgeren plads til en knap med profilens navn nederst i
+vinduet; i kompakt visning og MSHV-visning står knappen i den nederste
+strimmel. Rækkerne Mode og Bånd kan skjules med <strong>Vis › Show the
+Mode and Band rows</strong> (vis rækkerne Mode og Bånd) eller med
+<strong>Indstillinger › Diverse › Mode and Band rows:</strong> (rækkerne
+Mode og Bånd), med værdierne <strong>Automatisk</strong>, <strong>Always
+shown</strong> (altid vist) og <strong>Always hidden</strong> (altid
+skjult). Med <strong>Automatisk</strong> (standard) skjules de, når
+vinduet er smallere end 1100 pixel; når de er skjult, vises
+rullelisterne <strong>Mode</strong> og <strong>Bånd</strong> i den blå
+bjælke, med de samme modes og bånd som knapperne.</li>
+<li><strong>Normal visning i små vinduer</strong>: under cirka 1440×900
+foldes Status-kolonnen sammen til en knap <strong>Status</strong>; under
+1100 pixel bliver dekodningsvinduerne bredere.</li>
+<li><strong>Kompakt visning</strong>: med Multi Answer slået fra er der
+feltet <strong>Commands</strong> (kommandoer) med kortets kommandoer, og
+under knapperne altid <strong>Vol RX</strong>, <strong>Vol TX</strong>
+og <strong>Hold Tx Frekv</strong>.</li>
+<li><strong>JTDX-visning</strong>: skillelinjen mellem dekodningerne og
+den højre del kan flyttes og bliver gemt; Fox-kortet vises helt ved
+1024×768.</li>
+<li><strong>JTDX-visning med tre kolonner</strong>: på 15”-skærme
+(1366×768, 1280×720) står Båndaktivitet, Rx frekvens og kommandoerne
+side om side. <strong>JTDX view, two columns</strong> (JTDX-visning, to
+kolonner) er det andet valg i <strong>☰ › Vis › Hovedvinduets
+layout</strong>: dekodningerne side om side i fuld bredde og
+kommandoerne i en strimmel nedenunder. Op til 1366 pixel er Multi
+Answer-kortet mere kompakt.</li>
+<li><strong>Maksimeret vindue ved første start</strong>: første gang
+åbner hovedvinduet maksimeret; derefter åbner det igen, som det var, da
+det blev lukket.</li>
+<li><strong>MSHV-visning</strong>: når pladsen er knap, giver spektret
+sig først, så dekodninger og kommandoer forbliver hele; ved skift til
+MSK144 hopper kommandoerne ikke længere ud af deres plads.</li>
+<li><strong>Smallere spektrum</strong>: på 4:3-skærme går vandfaldet ned
+til 0–3000 Hz på 1024 pixel, overskriften ombrydes, og der er feltet
+<strong>Scale</strong> (skala) som i JTDX.</li>
+<li><strong>Lydspektrum fra 0 til 3000 Hz</strong> som standard: første
+gang spektret åbnes, viser det 0–3000 Hz, og <strong>Start</strong> er
+altid synlig i overskriften. <strong>Dekodningen</strong> når dog altid
+mindst op til 4000 Hz: signaler over 3000 Hz dekodes, selv om du ikke
+ser dem i spektret.</li>
+<li><strong>MS-visning i et separat vindue</strong>, en tredjedel
+mindre, med samme tekststørrelse.</li>
+<li><strong>Hjulet først efter et klik</strong>: Vol RX, Vol TX, AGC og
+niveau ændres kun med musehjulet efter et klik på skyderen, så du ikke
+ændrer dem ved en fejl, når musen kører hen over dem.</li>
+</ul>
+<p>Se kapitlet <strong>Hovedvinduet</strong>.</p>
+<h2 id="fox-hound-superfox-og-superhound-i-alle-visninger"><a name="fox-hound-superfox-og-superhound-i-alle-visninger"></a><span
+class="header-section-number">2.4</span> Fox, Hound, SuperFox og
+SuperHound i alle visninger</h2>
+<p>Undermenuen <strong>DXpedition (Fox/Hound)</strong> i <strong>☰ ›
+Automation</strong> og i <strong>☰ › Dekod › Mode</strong> har ét
+markeret valg (Fra, Hound, SuperHound, Fox, SuperFox) plus «Automatisk
+Hound, når en Fox høres» og «Genkend SuperFox i normal FT8»; en rød knap
+viser tilstanden. Med Fox eller SuperFox slås Multi Answer fra og kommer
+tilbage med normal FT8. Når du forlader FT8, slår Fox og Hound sig selv
+fra, sammen med Aktiver Tx.</p>
+<h2 id="filtre-bypass-fremhvning-og-rde-linjer"><a name="filtre-bypass-fremhvning-og-rde-linjer"></a><span
+class="header-section-number">2.5</span> Filtre, Bypass, fremhævning og
+røde linjer</h2>
+<ul>
+<li><strong>Knappen Bypass</strong> i overskriften på Båndaktivitet, i
+alle visninger: den viser alt et øjeblik; den er aldrig slået til
+samtidig med Filtre og CQ/73.</li>
+<li><strong>Den samme lytteblok i alle visninger</strong>: Dybde, NB2,
+ZAP, AGCc, Filtre, Bypass, CQ/73 og <strong>More…</strong> (mere…), og
+menuen <strong>☰ › Dekod</strong> er ordnet i de samme grupper
+(<strong>Signal cleaning</strong> (signalrensning), <strong>Lines to
+show</strong> (linjer, der vises), Meteor scatter). Ingen indstilling er
+fjernet.</li>
+<li><strong>Highlight callsigns, grids and countries</strong> (fremhæv
+kaldesignaler, locatorer og lande) som i JTDX: de linjer, du leder
+efter, med kursive versaler i den farve, du vælger, uden at noget
+skjules. I JTDX-visning fremhæver de tre rækker «kaldesignaler /
+locatorer / lande» nu i stedet for at skjule.</li>
+<li><strong>Den, der kalder dig, er altid rød</strong>: rød baggrund og
+sort tekst i alle visninger og vinduer.</li>
+<li><strong>Filterfelter uden længdegrænse</strong>, og det korte
+landenavn virker også i DXCC-filtrene («Germany»).</li>
+<li>«Kun CQ/73» filtrerer også i SWL-visningen og på de bekræftede
+AP-linjer.</li>
+</ul>
+<p>Se kapitlet <strong>Farver, meddelelser og filtre</strong>.</p>
+<h2 id="mere-komplet-import-fra-jtdx"><a name="mere-komplet-import-fra-jtdx"></a><span
+class="header-section-number">2.6</span> Mere komplet import fra
+JTDX</h2>
+<p><strong>☰ › Fil › Importer indstillinger fra WSJT-X / JTDX /
+MSHV…</strong> henter nu fra JTDX begge farvesæt (lyst og mørkt),
+beskedfiltrene, Ønskede-listerne, alarmerne og locatoren på op til 8
+tegn; med TCI-lyd slår den også TX-lyd via TCI til. Den henter også de
+ønskede lande (også WAE-enhederne), JTDX-filtrene, der skjuler
+kaldesignaler eller lande (hvis de var slået til i JTDX), <strong>Hide
+partially transmitted messages</strong> (skjul delvist sendte beskeder)
+og antallet af FT8-gennemløb. Adgangskoder og tokens tages aldrig med.
+Se kapitlet <strong>Installation og første start</strong>.</p>
+<h2 id="dekodning"><a name="dekodning"></a><span class="header-section-number">2.7</span>
+Dekodning</h2>
+<ul>
+<li><strong>Sammensatte kaldesignaler</strong>: en ekstra hukommelse i
+den flertrådede FT8-dekoder, slået til som standard, finder flere linjer
+med sammensatte kaldesignaler eller «&lt; &gt;».</li>
+<li><strong>JTDX rc9-frontend</strong> og <strong>WSJT-X b8 i
+tillæg</strong>: to eksperimentelle indstillinger i FT8-dekoderen, slået
+fra som standard.</li>
+<li><strong>MSK144</strong>: et ping dekodes kun én gang, ingen dobbelte
+linjer.</li>
+<li><strong>Opslag af locator</strong> (knappen <strong>Slå op</strong>,
+Ctrl+L, dobbeltklik) også ud over én million linjer i CALL3.TXT: før
+blev kaldesignalerne efter OM6KDD ikke fundet.</li>
+<li><strong>Dekodning mindst op til 4000 Hz</strong>: også den sene fase
+og den anden SDR-kanal, som før stoppede ved 3200 Hz.</li>
+<li><strong>Tx CQ gråt med det samme</strong>, når kaldesignalet bliver
+sammensat, også når Indstillinger lukkes, og når underprofilen skifter;
+CQ-frekvensen kan kun skrives ind med <strong>Tx CQ</strong> slået
+til.</li>
+<li><strong>To NBMODES åbne</strong>: den sene fases dekodninger blandes
+ikke længere mellem de to kopier.</li>
+</ul>
+<h2 id="radio-og-cat"><a name="radio-og-cat"></a><span class="header-section-number">2.8</span>
+Radio og CAT</h2>
+<ul>
+<li><strong>TX på samme frekvens som DX’en</strong>: det nye felt
+<strong>Allow TX on the same frequency as the DX</strong> (tillad TX på
+samme frekvens som DX’en) i boksen <strong>Opførsel</strong> under
+<em>Indstillinger › Generel</em> er <strong>slået til som
+standard</strong>, også for dem, der opdaterer. I FT8 og FT4 er WSJT-X’
+anti-QRM-stop væk: kalder du DX’en på dens egen frekvens, og den svarer
+en anden, fortsætter udsendelsen. Stoppet bliver i Fox/Hound, i
+contests, med Jagt W&amp;P+ og med Multi Answer. Vil du have WSJT-X’ og
+JTDX’ opførsel, så fjern fluebenet. Ønsket af IK0NHT.</li>
+<li><strong>Tænd og sluk radioen</strong> fra programmet, som i JTDX:
+<strong>☰ › Værktøjer › Radio power</strong> (radio tænd/sluk) og to
+felter i <strong>Indstillinger › Radio</strong>.</li>
+<li><strong>Split «Fake It»</strong>: en VFO B, der er tilbage fra en
+anden brug, bliver ikke længere til sendefrekvensen; sendefrekvensen
+kontrolleres før PTT.</li>
+<li><strong>Uden CAT</strong> starter programmet igen fra den senest
+brugte frekvens.</li>
+<li><strong>ALC</strong>: grænsen for Vol TX står fast og falder ikke
+længere med radioer, der kun sender ALC som 0 eller 100 %.</li>
+<li><strong>Dobbeltklik på et spot med Aktiver Tx slået til</strong>:
+båndet skifter, og Aktiver Tx slås fra, så den gamle besked ikke går ud
+på det nye bånd.</li>
+<li>På Linux er rullelisten med lydkort en almindelig liste med
+rullebjælke.</li>
+<li><strong>Radioer på TCI</strong>: holder SDR-programmet (ExpertSDR,
+Thetis…) op med at svare, mens forbindelsen stadig er åben, eller kommer
+RX-lyden ikke længere frem, opdager NBMODES det, siger det i
+statuslinjen og genforbinder selv hvert 5. sekund; den sender ikke, før
+forbindelsen er tilbage.</li>
+<li><strong>Et andet NBMODES på samme radio</strong>: styrer et andet
+NBMODES allerede den samme radio (samme COM-port eller samme TCI),
+starter den anden kopi <strong>uden CAT, kun lytning</strong>: den
+modtager lyden, styrer ikke radioen og sender ikke. Indstillingerne
+ændres ikke.</li>
+<li><strong>CAT hænger i driveren</strong>: svarer radioen ikke i 45
+sekunder, fortæller en advarsel, hvad du skal gøre (tag USB-kablet ud i
+nogle sekunder); NBMODES genforbinder selv. Linket
+<strong>Detaljer</strong> i den røde boks viser de sidste
+Hamlib-beskeder, og Hamlib-fejlen skrives i én sætning.</li>
+<li><strong>Kopi, der hænger ved start</strong>: er en kopi af NBMODES
+blevet hængende under lukningen, kan du ved start lukke den og starte
+normalt.</li>
+<li><strong>Uret rettes af sig selv</strong>: går pc’ens ur for hurtigt
+eller for langsomt, måler NBMODES det med NTP-serveren (eller, hvis
+ingen server svarer, med dekodningernes gennemsnitlige DT) og retter op
+til 3 sekunder for modtagelse og udsendelse, uden at røre Windows-uret.
+Se «Ur og periode» i kapitlet <strong>Hovedvinduet</strong>.</li>
+</ul>
+<h2 id="log"><a name="log"></a><span class="header-section-number">2.9</span> Log</h2>
+<ul>
+<li>Efter hver logget QSO skriver statuslinjen «QSO with … logged (bånd
+mode)» (QSO med … logget).</li>
+<li>RX-frekvensen i loggen beregnes med RX-lyden, og der er feltet
+<strong>TX Frequency</strong> (TX-frekvens) i vinduet <strong>Log
+QSO</strong>: idéer fra PA1HD til QO-100.</li>
+<li>Logvinduet opdateres efter hver QSO.</li>
+</ul>
+<h2 id="sdr-bredbandslytning-cluster-og-fly"><a name="sdr-bredbandslytning-cluster-og-fly"></a><span
+class="header-section-number">2.10</span> SDR, bredbåndslytning, cluster
+og fly</h2>
+<ul>
+<li><strong>KiwiSDR</strong> (I/Q og lyd) og <strong>SpyServer</strong>:
+netværksmodtagere, kun modtagelse.</li>
+<li>Fanen <strong>DX alerts</strong> (DX-varsler) i HF-bredbåndslytning:
+én række for hver DX, der skal kaldes, med de bånd og modes, hvor den
+høres.</li>
+<li><strong>Dobbelt lytning SDR + radio</strong> med korrekte tællere og
+en bremse for fjerne modtagere.</li>
+<li><strong>ExtIO med samme arkitektur som programmet</strong>: 64-bit
+NBMODES (x64) indlæser 64-bit ExtIO-DLL’er, 32-bit NBMODES (x86)
+indlæser 32-bit ExtIO-DLL’er (næsten alle dem, der er lavet til HDSDR).
+En DLL med forkert arkitektur giver en klar besked: installer den
+NBMODES, der har samme arkitektur som DLL’en.</li>
+<li>Vinduet <strong>Telnet cluster</strong> (Telnet-cluster) med
+serverens tekst og vinduet <strong>Aircraft data</strong> (flydata) med
+hver udveksling med airplanes.live, VHF e Superiori og OpenSky.</li>
+<li>Anden kanal og brede kanaler i en separat tråd: cirka en fjerdedel
+mindre CPU med fire kanaler eller flere.</li>
+</ul>
+<h2 id="rotoren-og-vinduet-station"><a name="rotoren-og-vinduet-station"></a><span
+class="header-section-number">2.11</span> Rotoren og vinduet
+«Station»</h2>
+<ul>
+<li><strong>☰ › Værktøjer › Station (rotator, power, SWR)…</strong>
+(station: rotor, effekt, SWR): rotor (knapperne Turn, Stop, To DX, Long
+path) og radioens effektmåler i ét vindue.</li>
+<li><strong>Rotor på hot spots A/B</strong> i meteorscatter-modes, med
+den side, der blev valgt ved skeddets start.</li>
+</ul>
+<h2 id="makroer-som-i-mshv"><a name="makroer-som-i-mshv"></a><span
+class="header-section-number">2.12</span> Makroer som i MSHV</h2>
+<p>Makroerne Tx1–Tx7 som i MSHV, også til MSK144, FT8, FT4, Q65 og JT65,
+findes på fanen <strong>Tx-makroer</strong> i Indstillinger; <strong>☰
+› Værktøjer › MS macros (as MSHV)…</strong> (MS-makroer som i MSHV)
+åbner den fane. Standardmakroerne giver de samme beskeder som før.</p>
+<h2 id="hukommelse-pa-pcer-med-lidt-ram"><a name="hukommelse-pa-pcer-med-lidt-ram"></a><span
+class="header-section-number">2.13</span> Hukommelse på pc’er med lidt
+RAM</h2>
+<ul>
+<li><strong>Vandfald og grafikkort</strong>: med nogle grafikkort blev
+vandfaldet, som GPU’en tegner, ved med at tage hukommelse. Nu opdager
+NBMODES det, flytter tegningen over på processoren og siger det i
+statuslinjen. Med <strong>☰ › Vis › Udseende › Tegning af vandfald og
+spektrum › Automatisk (GPU hvis egnet)</strong> prøver den GPU’en igen
+efter 7 dage; med <strong>Altid med GPU’en</strong> bliver den på
+GPU’en.</li>
+<li><strong>Panelernes historik</strong>: på pc’er med 4 GB RAM eller
+mindre beholder dekodningspanelerne de sidste 2000 linjer (i
+32-bit-versionen altid), så hukommelsen ikke vokser i lange
+sessioner.</li>
+<li><strong>Hurtigere CALL3.TXT</strong>: den læses på en brøkdel af et
+sekund, den sene fase holder ikke en ekstra kopi af den i hukommelsen,
+og filen gemmes højst én gang i timen og ved lukning.</li>
+</ul>
+<h2 id="lukning-hng-og-logge"><a name="lukning-hng-og-logge"></a><span
+class="header-section-number">2.14</span> Lukning, hæng og logge</h2>
+<ul>
+<li><strong>Ingen hæng mere ved lukning</strong>: der ventes højst 10
+sekunder på radioen, og CALL3.TXT skrives i baggrunden; NBMODES lukker,
+selv om radioen eller en forbindelse ikke svarer.</li>
+<li><strong>Advarsel ved hæng</strong>: står NBMODES frosset i 60
+sekunder, siger et vindue «NBMODES is not responding» (NBMODES svarer
+ikke) det og lægger en zip-fil til support på skrivebordet, som du
+sender til IC8TEM. Du kan vælge <strong>Wait</strong> (vent) eller
+<strong>Luk</strong>.</li>
+<li><strong>«Preparing the callsign list…»</strong> (forbereder listen
+over kaldesignaler…): denne linje vises i statuslinjen, mens NBMODES
+læser listen over kaldesignaler igen, så det ikke ser ud, som om
+programmet er frosset.</li>
+<li><strong>Detaljerede logge</strong>: de sidste 30 dage gemmes,
+derefter slettes de af sig selv.</li>
+</ul>
+<h2 id="sikrere-opdateringer-og-gemte-filer"><a name="sikrere-opdateringer-og-gemte-filer"></a><span
+class="header-section-number">2.15</span> Sikrere opdateringer og gemte
+filer</h2>
+<ul>
+<li><strong>Opdateringer med bekræftelse</strong>: kun officielle
+versioner, intet token at oprette, aldrig under udsendelse, én enkelt
+hentet kopi, en sikkerhedskopi før installationen og tilbagevenden til
+den forrige version, hvis noget går galt.</li>
+<li><strong>Oprydning i gemte filer</strong>: «Fjern gemte filer efter
+30 dage» og «Behold gemte WAV-filer» sletter kun filerne med de navne,
+programmet giver dem; før slettede den første alt gammelt i mappen.</li>
+<li><strong>Søgning efter opdateringer højst én gang om dagen</strong>:
+NBMODES spørger ikke GitHub ved hver start; <strong>Tjek nu</strong>
+tjekker altid med det samme.</li>
+<li><strong>Startskærm</strong>: har du sat flueben i <strong>Do not
+show this again</strong> (vis ikke dette igen), vises den igen én gang
+ved hver ny version; nu tager feltet altid imod klikket.</li>
+</ul>
+<h2 id="tak-for-denne-version"><a name="tak-for-denne-version"></a><span
+class="header-section-number">2.16</span> Tak for denne version</h2>
+<p>Tak til ophavsmændene til idéerne bag filtrene <strong>NB2</strong>
+(NR0V, LZ2HV, DL2FW) og <strong>ZAP</strong> (K1JT og WSJT Development
+Group), til PA1HD for idéerne til QO-100 og til testerne, der har prøvet
+denne version: IK0LYL, IZ1DNQ, IU1MJS, IW1ACL, IV3DXW, IK3BNO, IZ0BTV,
+IK5AEQ, IK3JLT, IC8FAX, IZ7AUH, IT9RWB, IW1DQS, IZ0JNY og de andre.
+Testerne står også i kapitlet <strong>Tak</strong>.</p>
+<h1 id="nyt-i-1.5.0"><a name="nyt-i-1.5.0"></a><span class="header-section-number">3</span> Nyt i
 1.5.0</h1>
 <ul>
 <li><strong>MSHV-visning</strong> (<em>Vis › Hovedvinduets layout ›
@@ -300,7 +721,7 @@ LDPC(128,90) og LDPC(174,91) i
 <li><strong>Linux</strong>: kun x86_64-pakken er tilbage.</li>
 </ul>
 <h1 id="nyt-i-1.4.1-og-1.4.2"><a name="nyt-i-1.4.1-og-1.4.2"></a><span
-class="header-section-number">3</span> Nyt i 1.4.1 og 1.4.2</h1>
+class="header-section-number">4</span> Nyt i 1.4.1 og 1.4.2</h1>
 <ul>
 <li><strong>Dekodninger i JTDX-stil</strong>: positiv og negativ DT står
 i den samme kolonne; tegnet med LoTW-prikken kommer lige efter periodens
@@ -340,13 +761,16 @@ Arch/Manjaro/EndeavourOS (x86_64), installationsprogram
 (<code>./nbmodes.sh</code>).</li>
 </ul>
 <h1 id="installation-og-frste-start"><a name="installation-og-frste-start"></a><span
-class="header-section-number">4</span> Installation og første start</h1>
-<h2 id="installation"><a name="installation"></a><span class="header-section-number">4.1</span>
+class="header-section-number">5</span> Installation og første start</h1>
+<h2 id="installation"><a name="installation"></a><span class="header-section-number">5.1</span>
 Installation</h2>
 <ol style="list-style-type: decimal">
-<li>Kør installationsprogrammet <code>NBMODES-IC8TEM-…-win64.exe</code>
-og følg trinene. NBMODES installeres ved siden af WSJT-X og JTDX uden at
-røre dem: mapper, indstillinger og logge holdes adskilt.</li>
+<li>Kør installationsprogrammet
+<code>NBMODES-IC8TEM-1.11.0-windows-x64-setup.exe</code> (64-bit
+Windows) eller <code>…-windows-x86-setup.exe</code> (32-bit Windows) og
+følg trinene. NBMODES installeres ved siden af WSJT-X og JTDX uden at
+røre dem: mapper, indstillinger og logge holdes adskilt. Har du 1.9.0
+eller 1.10.0, så læs «Sådan går du over til 1.11.0».</li>
 <li>Installationsprogrammet indeholder ikke SDRplay-API’et eller Icoms
 DLL til ExtIO: har du brug for dem, så hent dem på producenternes
 websteder.</li>
@@ -355,15 +779,31 @@ godkendelsestest</strong>: den kontrollerer lyd, CAT, dekoderen på
 test-WAV-filer, mapper og netværk og skriver resultatet i den
 detaljerede log (linjer <code>COLLAUDO</code>). Den sender aldrig.</li>
 </ol>
+<h2 id="startskrmen-og-hovedvinduet-ved-frste-start"><a name="startskrmen-og-hovedvinduet-ved-frste-start"></a><span
+class="header-section-number">5.2</span> Startskærmen og hovedvinduet
+ved første start</h2>
+<p>Mens NBMODES starter, vises <strong>startskærmen</strong>. Sætter du
+flueben i <strong>Do not show this again</strong> (vis ikke dette igen),
+ser du den ikke mere, men fra 1.11.0 vises den igen <strong>én gang ved
+hver ny version</strong>. Ved første start åbner hovedvinduet
+<strong>maksimeret</strong>; derefter åbner det igen, som det var, da
+det blev lukket.</p>
 <h2 id="guidet-frste-start"><a name="guidet-frste-start"></a><span
-class="header-section-number">4.2</span> Guidet første start</h2>
+class="header-section-number">5.3</span> Guidet første start</h2>
 <p>Ved første start foreslår et vindue trin for trin at:</p>
 <ul>
 <li><strong>importere indstillingerne</strong> fra WSJT-X, JTDX eller
 MSHV (<strong>Fil › Importer indstillinger fra WSJT-X / JTDX /
 MSHV…</strong>). De andre programmers filer bliver kun læst: du ser en
-forhåndsvisning, og indstillingerne træder i kraft, når du trykker
-OK;</li>
+forhåndsvisning, og indstillingerne træder i kraft, når du trykker OK.
+Fra JTDX kommer også farverne (lyse og mørke), beskedfiltrene,
+Ønskede-listerne, alarmerne og locatoren på op til 8 tegn, de ønskede
+lande (også WAE-enhederne, som IT9 Sicilien), JTDX-filtrene, der skjuler
+kaldesignaler eller lande (kun hvis de var slået til i JTDX:
+kaldesignalerne kommer på ignorerlisten, landene i DXCC-filtrene),
+<strong>Hide partially transmitted messages</strong> (skjul delvist
+sendte beskeder) og antallet af FT8-gennemløb; adgangskoder og tokens
+tages aldrig med;</li>
 <li><strong>importere loggen</strong> fra QLog, Log4OM, CQRLOG eller fra
 en ADIF-fil (<strong>Fil › Log › Importer QSO’er</strong>). Den
 oprindelige log røres aldrig;</li>
@@ -372,15 +812,28 @@ Mangler lydkortet, siger en advarsel det med det samme.</li>
 </ul>
 <p>For at gøre det hele om fra begyndelsen bruger du <strong>Fil ›
 Guidet omkonfiguration…</strong>, som går de samme trin igennem.</p>
-<h2 id="stationsprofiler"><a name="stationsprofiler"></a><span class="header-section-number">4.3</span>
+<h2 id="stationsprofiler"><a name="stationsprofiler"></a><span class="header-section-number">5.4</span>
 Stationsprofiler</h2>
 <p>Bruger du flere radioer eller stationer, er hver WSJT-X-konfiguration
-en <strong>profil</strong>. Menuen <strong>Profiler</strong> i
-menulinjen viser dem: den aktive er markeret, de andre aktiveres med et
-klik (radio, lyd og alle profilens indstillinger skiftes samtidig).</p>
-<h1 id="hovedvinduet"><a name="hovedvinduet"></a><span class="header-section-number">5</span>
+en <strong>profil</strong>. Menuen <strong>☰ › Profiler</strong> viser
+dem: den aktive er markeret, de andre aktiveres med et klik (radio, lyd
+og alle profilens indstillinger skiftes samtidig).</p>
+<p><strong>Underprofiler pr. kaldesignal</strong> er noget andet: de
+ændrer kun kaldesignal og locator (for eksempel IC8TEM hjemme og
+IC8TEM/P portabel), og dekodningerne bliver. I normal visning og
+JTDX-visning vælger du dem med <strong>profilvælgeren</strong> i den blå
+bjælke øverst, lige efter titlen: dens menu viser profilerne (den aktive
+er markeret) med <strong>New profile…</strong> (ny profil…),
+<strong>Edit this profile…</strong> (rediger denne profil…) og
+<strong>Delete this profile…</strong> (slet denne profil…), og
+<strong>«+»</strong> ved siden af opretter en ny. Er den blå bjælke for
+smal (vindue under cirka 900 pixel), giver profilvælgeren plads til en
+knap med profilens navn nederst i vinduet; i kompakt visning og
+MSHV-visning står knappen i den nederste strimmel. Skiftet afvises, mens
+du sender eller har en halvt færdig QSO.</p>
+<h1 id="hovedvinduet"><a name="hovedvinduet"></a><span class="header-section-number">6</span>
 Hovedvinduet</h1>
-<h2 id="vinduets-dele"><a name="vinduets-dele"></a><span class="header-section-number">5.1</span>
+<h2 id="vinduets-dele"><a name="vinduets-dele"></a><span class="header-section-number">6.1</span>
 Vinduets dele</h2>
 <ul>
 <li><strong>Båndaktivitet</strong> (til venstre): alle dekodninger i
@@ -398,10 +851,19 @@ tilbage til automatisk bredde.</li>
 <li><strong>Knapper for modes og bånd</strong>: øverst eller til højre i
 en kolonne (<strong>Vis › Bånd og modes til højre</strong>). Med
 <strong>Vis › Knapper for modes og bånd…</strong> vælger du, hvilke
-knapper der vises.</li>
+knapper der vises. Er der ikke plads til rækkerne, eller er <strong>Vis
+› Show the Mode and Band rows</strong> (vis rækkerne Mode og Bånd) slået
+fra, bliver <strong>Mode</strong> og <strong>Bånd</strong> til
+rullelister i den blå bjælke øverst (<em>Indstillinger › Diverse › Mode
+and Band rows:</em> Automatisk / Always shown / Always hidden;
+Automatisk skjuler rækkerne, når vinduet er smallere end 1100
+pixel).</li>
+<li><strong>Spektrum</strong>: som standard viser det 0–3000 Hz;
+dekodningen når stadig mindst op til 4000 Hz (også den sene fase og den
+anden SDR-kanal; den nedre grænse følger <strong>Start</strong>).</li>
 </ul>
 <h2 id="automatisk-layout-og-sma-skrme"><a name="automatisk-layout-og-sma-skrme"></a><span
-class="header-section-number">5.2</span> Automatisk layout og små
+class="header-section-number">6.2</span> Automatisk layout og små
 skærme</h2>
 <p><strong>Vis › Hovedvinduets layout</strong> har tre valg:</p>
 <ul>
@@ -411,19 +873,31 @@ bredde og højde;</li>
 i fuld højde, kommandoer til højre;</li>
 <li><strong>Klassisk</strong>: WSJT-X’ layout.</li>
 </ul>
+<p>I samme menu, afsnittet «Vis», vælger du visningen: <strong>Normal
+visning</strong>, <strong>Kompakt visning</strong>,
+<strong>MSHV-visning</strong> eller <strong>JTDX-visning</strong>. Fra
+1.11.0 er kommandoerne de samme i alle visninger; en kommando, der er
+slået til, men ikke vises i visningen, står som <strong>⚠ Active, not
+shown here: …</strong> (aktiv, vises ikke her: …).</p>
+<p><strong>JTDX-visning</strong> bruger <strong>tre kolonner</strong>
+(Båndaktivitet, Rx frekvens og kommandoer side om side), når vinduet
+tillader det, for eksempel på 15”-skærme med 1366×768 eller 1280×720.
+<strong>JTDX view, two columns</strong> (JTDX-visning, to kolonner)
+sætter dekodningerne side om side i fuld bredde og kommandoerne i en
+strimmel nedenunder.</p>
 <p>Hvis det valgte layout ikke kan være i vinduet, bruger NBMODES det
 nærmeste, der kan, og skriver det i loggen (linjen «Disposizione
 finestra»).</p>
 <h3 id="kompakt-visning-to-nbmodes-side-om-side"><a name="kompakt-visning-to-nbmodes-side-om-side"></a><span
-class="header-section-number">5.2.1</span> Kompakt visning (to NBMODES
+class="header-section-number">6.2.1</span> Kompakt visning (to NBMODES
 side om side)</h3>
 <p><strong>Vis › Kompakt visning</strong> (Ctrl+Shift+P) er til at have
 to NBMODES ved siden af hinanden på en 1920×1080-skærm, for eksempel én
 pr. radio. I stedet for menulinjen og knapperne er der en enkelt
 linje:</p>
 <ul>
-<li><strong>☰</strong> åbner alle menuerne (også med
-Ctrl+Shift+M);</li>
+<li><strong>☰</strong> åbner menuen, den samme som i alle visninger
+(også med Ctrl+Shift+M), med <strong>Automation</strong> øverst;</li>
 <li><strong>instansens navn</strong> (det, der blev givet med
 <code>-r</code>, for eksempel <code>nbmodes.exe -r "IC-9700"</code>) i
 sin farve; farven er også linjens øverste kant og ændres med <strong>Vis
@@ -433,34 +907,56 @@ derefter frekvens, UTC-tid, TX-periode, lydniveau og CAT-status.</li>
 </ul>
 <p>Båndaktiviteten fylder hele højden til venstre; til højre er der Rx
 frekvens, kommandokortet og under det <strong>Multi Answer</strong>
-(slået fra: et lille kort med <strong>Slå til</strong>). Kortene Status,
-Køer og lister og Dekod, signaturforklaringen og knapperne forsvinder. I
-WSPR bliver kortkolonnen. Tryk Ctrl+Shift+P igen for at vende tilbage
-til det fulde vindue.</p>
+(slået fra: et lille kort med <strong>Slå til</strong>); med Multi
+Answer slået fra er der feltet <strong>Commands</strong> (kommandoer)
+med kortets kommandoer, og under knapperne altid <strong>Vol
+RX</strong>, <strong>Vol TX</strong> og <strong>Hold Tx Frekv</strong>.
+Kortene Status, Køer og lister og Dekod, signaturforklaringen og
+knapperne forsvinder. I WSPR bliver kortkolonnen. Tryk Ctrl+Shift+P igen
+for at vende tilbage til det fulde vindue.</p>
 <p>På skærme mindre end 1600×900 har <strong>Indstillinger › Generel ›
 Skærm</strong> punktet <strong>Lille skærm</strong>: smallere knapper og
 felter og skrifttypen MS Shell Dlg 2 i 8 punkter. Med
 <strong>Automatisk</strong> bestemmer programmet ved start.</p>
-<h2 id="statuskortet"><a name="statuskortet"></a><span class="header-section-number">5.3</span>
+<h2 id="statuskortet"><a name="statuskortet"></a><span class="header-section-number">6.3</span>
 Statuskortet</h2>
 <p>Kortet <strong>Status</strong> viser i et gitter: radio og CAT, TX,
 effekt og SWR, igangværende aktivitet, seneste udsendelse, Doppler,
 netværk, lyd, forbrug af RAM og CPU. Hvis radioen ikke svarer, hvis
 lyden mangler i mere end 10 sekunder, eller hvis CAT mister svar, vises
 advarslen her og ikke i et pop op-vindue.</p>
-<h2 id="ur-og-periode"><a name="ur-og-periode"></a><span class="header-section-number">5.4</span> Ur
+<h2 id="ur-og-periode"><a name="ur-og-periode"></a><span class="header-section-number">6.4</span> Ur
 og periode</h2>
 <ul>
-<li>Det store <strong>UTC-ur</strong> viser også afvigelsen fra
-NTP-serveren (som standard <code>pool.ntp.org</code>, ændres med højre
-knap). Over ±0,5 s bliver det rødt.</li>
+<li>Det store <strong>UTC-ur</strong> viser pc’ens tid. Afvigelsen fra
+NTP-serveren («NTP +0.03 s», som standard <code>pool.ntp.org</code>,
+ændres med højre knap) står i strimlen nederst til højre og bliver rød
+over ±0,5 s.</li>
+<li><strong>Automatisk korrektion af uret</strong> (fra 1.11.0): NBMODES
+måler uret med NTP-serveren (eller, hvis ingen server har svaret i mere
+end 30 minutter, med den gennemsnitlige DT for FT8/FT4-dekodningerne) og
+<strong>retter det af sig selv</strong> op til ±3 s, ét trin pr.
+periode, aldrig mens du sender eller tuner. Den forskyder kun sine egne
+perioder (modtagelse, udsendelse, dekodningernes UTC-tid); Windows-uret
+røres ikke. Korrektionen gemmes ikke. Et lille vindue øverst til højre i
+hovedvinduet advarer uden at blokere noget, for eksempel «⚠ Uret er 0.72
+s foran (NTP)», med knapperne <strong>Correct … s</strong> (korriger) og
+<strong>Remove correction</strong> (fjern korrektion) og feltet
+<strong>Korriger automatisk</strong>. Afviger uret mere end 3 s, beder
+den dig rette Windows-tiden (<em>Indstillinger › Dato og klokkeslæt ›
+Synkroniser nu</em>).</li>
+<li><strong>Højreklik på NTP-afvigelsen</strong> i den nederste
+strimmel: <strong>Korriger automatisk</strong> (slået til som standard;
+er det slået fra, advarer NBMODES kun), <strong>Remove correction (…
+s)</strong> (fjern korrektion) og <strong>NTP-server…</strong> for at
+vælge en anden server.</li>
 <li><strong>Periodebjælken</strong> er grøn i din periode, grå under
 modtagelse og rød under udsendelse.</li>
 <li>Feltet <strong>TX 15/45</strong> (eller 00/30) fortæller, i hvilken
 halvdel af minuttet du sender.</li>
 </ul>
 <h2 id="frekvens-klik-og-hjul"><a name="frekvens-klik-og-hjul"></a><span
-class="header-section-number">5.5</span> Frekvens: klik og hjul</h2>
+class="header-section-number">6.5</span> Frekvens: klik og hjul</h2>
 <p>På frekvensen (QRG) kan du:</p>
 <ul>
 <li><strong>venstreklikke på et ciffer</strong> for at sænke det og
@@ -469,7 +965,7 @@ class="header-section-number">5.5</span> Frekvens: klik og hjul</h2>
 ændres det ciffer, ellers flyttes ±1 kHz. Frekvensen sendes til radioen
 150 ms efter sidste trin. Under udsendelse gør hjulet ingenting.</li>
 </ul>
-<h1 id="indstillinger"><a name="indstillinger"></a><span class="header-section-number">6</span>
+<h1 id="indstillinger"><a name="indstillinger"></a><span class="header-section-number">7</span>
 Indstillinger</h1>
 <p>Åbn dem med <strong>Fil › Indstillinger…</strong> eller
 <strong>F2</strong>. Åbner du dem under modtagelse, venter åbningen til
@@ -480,7 +976,7 @@ vinduet inden for skærmen, og hver side kan rulles.</p>
 skifter værdi med hjulet <strong>først efter et klik i feltet</strong>.
 Uden klik ruller hjulet siden: intet ændres ved en fejl.</p>
 </blockquote>
-<h2 id="radio-cat"><a name="radio-cat"></a><span class="header-section-number">6.1</span> Radio
+<h2 id="radio-cat"><a name="radio-cat"></a><span class="header-section-number">7.1</span> Radio
 (CAT)</h2>
 <ul>
 <li>Vælg radio, port og hastighed som i WSJT-X. Til SDR-radioer findes
@@ -501,9 +997,33 @@ kan stadig ændres.</li>
 Hamlib prøver tre gange, før styringen lukkes. Råd: <em>CI-V
 Transceive</em> slået fra og intet andet program på den samme
 CI-V-port.</li>
+<li><strong>Radio power</strong> (radio tænd/sluk): <strong>☰ ›
+Værktøjer › Radio power</strong> tænder og slukker radioen, som i JTDX
+(to felter i <em>Indstillinger › Radio</em>).</li>
+<li>Med split <strong>Fake It</strong> bliver en VFO B, der er tilbage
+fra en anden brug, ikke længere taget som sendefrekvens.</li>
+<li><strong>Radioen svarer ikke</strong> (fra 1.11.0): den røde boks
+«Fejl i radiostyring» har linkene <strong>Indstillinger</strong>,
+<strong>Find CAT-indstillinger…</strong> og <strong>Detaljer</strong>
+(de sidste Hamlib-beskeder). Har radioen ikke svaret i 45 sekunder
+(forbindelsen hænger i driveren til dens port), beder en advarsel dig
+tage radioens USB-kabel ud i nogle sekunder (eller slukke og tænde
+radioen); NBMODES genforbinder selv hvert 5. sekund, efter det første
+minut hvert 30. sekund, og udsendelsen forbliver slået fra, indtil du
+slår den til igen.</li>
+<li><strong>TCI</strong> (fra 1.11.0): holder SDR-programmet op med at
+svare, mens forbindelsen stadig er åben, beder NBMODES om RX-lyden igen
+efter 10 sekunder og lukker efter 20 sekunder uden livstegn forbindelsen
+og genforbinder selv hvert 5. sekund, aldrig mens du sender. Boksen «TCI
+connection lost» (TCI-forbindelse mistet) siger det; intet sendes, før
+forbindelsen er tilbage.</li>
+<li><strong>Lukning og kopi, der hænger</strong>: ved lukning venter
+NBMODES højst 10 sekunder på radioen. Hænger en tidligere kopi stadig
+ved næste start, lukker knappen <strong>Close the stuck copy and start
+normally</strong> (luk kopien, der hænger, og start normalt) den.</li>
 </ul>
 <h3 id="flere-programmer-pa-den-samme-radio"><a name="flere-programmer-pa-den-samme-radio"></a><span
-class="header-section-number">6.1.1</span> Flere programmer på den samme
+class="header-section-number">7.1.1</span> Flere programmer på den samme
 radio</h3>
 <p>NBMODES tilbyder en <strong>rigctld-server</strong> (127.0.0.1:4532)
 og en <strong>TCI-server</strong> (ws://127.0.0.1:41001) til andre
@@ -511,13 +1031,25 @@ programmer: <strong>Værktøjer › Servere til andre programmer</strong>.
 Det er bedre end en portdeler: ser NBMODES svar beregnet til et andet
 program på sin CAT-port, fortæller den det i statuskortet («CAT:
 manglende svar»).</p>
-<h2 id="lyd"><a name="lyd"></a><span class="header-section-number">6.2</span> Lyd</h2>
+<p><strong>To NBMODES på samme radio: kun lytning</strong> (fra 1.11.0).
+Åbner du et andet NBMODES med den samme radio (samme COM-port, eller
+samme TCI-adresse, port og modtager), vises boksen «Radio already in
+use» (radioen er allerede i brug), og den anden kopi starter
+<strong>uden CAT, kun lytning</strong>: den modtager lyden (med TCI-lyd
+ikke engang det), styrer ikke radioen og sender ikke; Aktiver Tx, Tune
+og CQ er grå. Dine indstillinger ændres ikke: vil du styre radioen
+derfra, så luk det andet NBMODES og genstart dette. Det gælder ikke
+rigctld, Omni-Rig, DX Lab, HRD og FLRig, som allerede deler radioen; RX1
+og RX2 på samme TCI-radio blokerer ikke hinanden.</p>
+<h2 id="lyd"><a name="lyd"></a><span class="header-section-number">7.2</span> Lyd</h2>
 <p>Som i WSJT-X. Derudover har statuskortet en indikator for
 indgangsniveauet og advarer, når lyden mangler. Lydstyrkerne <strong>Vol
 RX</strong> og <strong>Vol TX</strong> er i rækken med de store knapper;
-dB-værdien kan skrives i hånden.</p>
+dB-værdien kan skrives i hånden. <strong>Vol RX</strong>, <strong>Vol
+TX</strong>, AGC og niveau ændres kun med musehjulet efter et klik på
+skyderen.</p>
 <h2 id="generel-automatisk-sekvens"><a name="generel-automatisk-sekvens"></a><span
-class="header-section-number">6.3</span> Generel: automatisk
+class="header-section-number">7.3</span> Generel: automatisk
 sekvens</h2>
 <ul>
 <li><strong>TX-vagthund</strong>: minutters udsendelse uden indgreb,
@@ -530,6 +1062,12 @@ den automatiske sekvens giver op (4 som standard, 0 = aldrig). Med
 Tx slås fra, DX-kaldesignalet bliver); med <em>derefter CQ</em> slået
 til ryddes DX’en, og programmet går tilbage til CQ. Gælder med <em>Auto
 Sekv</em> slået til, ikke med Multi Answer, Fox/Hound og contests.</li>
+<li><strong>Allow TX on the same frequency as the DX</strong> (tillad TX
+på samme frekvens som DX’en; boksen <strong>Opførsel</strong>, slået til
+som standard): i FT8/FT4, hvis du kalder DX’en på dens frekvens, og den
+svarer en anden, fortsætter udsendelsen. Slået fra: udsendelsen stopper,
+som i WSJT-X og JTDX. Fox/Hound, contests, Jagt W&amp;P+ og Multi Answer
+beholder stoppet.</li>
 <li><strong>MS: opgiv efter</strong>: i tilfældige QSO’er via
 meteorscatter (MSK144, FSK441, JTMS, ISCAT, JT6M), med Auto slået til,
 efter hvor mange minutter uden et ping fra stationen, du kalder,
@@ -538,16 +1076,16 @@ programmet går tilbage til CQ (10 som standard, 0 = aldrig).</li>
 det aktuelle kaldesignal» og «Filtrer loggen fra dato/tid». De sørger
 for, at kun de rigtige QSO’er tæller som «allerede kørt».</li>
 </ul>
-<h2 id="log-og-lotw"><a name="log-og-lotw"></a><span class="header-section-number">6.4</span> Log
+<h2 id="log-og-lotw"><a name="log-og-lotw"></a><span class="header-section-number">7.4</span> Log
 og LoTW</h2>
 <p>LoTW-brugere: et kaldesignal tæller som LoTW-bruger, hvis det har
 uploadet for mindre end N dage siden <strong>eller</strong> efter en
 valgt dato. LoTW-mærket i slutningen af linjen slås til i <strong>Vis ›
 Udseende</strong>.</p>
-<h1 id="dekodning"><a name="dekodning"></a><span class="header-section-number">7</span>
+<h1 id="dekodning-1"><a name="dekodning-1"></a><span class="header-section-number">8</span>
 Dekodning</h1>
 <h2 id="ft8-og-ft4-i-tre-trin"><a name="ft8-og-ft4-i-tre-trin"></a><span
-class="header-section-number">7.1</span> FT8 og FT4 i tre trin</h2>
+class="header-section-number">8.1</span> FT8 og FT4 i tre trin</h2>
 <p>NBMODES dekoder hver FT8-periode på tre tidspunkter:</p>
 <ol style="list-style-type: decimal">
 <li><strong>tidlige dekodninger</strong> ved cirka 11,8 og 13,5 s, for
@@ -575,7 +1113,7 @@ s i FT4), svarer Multi Answer med det samme i denne periode.</p>
 fortsætter med beta8 og MSHV.</p>
 </blockquote>
 <h2 id="langsomme-pcer-frre-kandidater"><a name="langsomme-pcer-frre-kandidater"></a><span
-class="header-section-number">7.2</span> Langsomme pc’er: færre
+class="header-section-number">8.2</span> Langsomme pc’er: færre
 kandidater</h2>
 <p>Kan dekodningen ikke følge med, letter NBMODES den i trin
 (<strong>Dekod › PC’ens ydeevne</strong>):</p>
@@ -590,14 +1128,14 @@ den det hele selv; du kan også låse den eller slå den fra. Linjerne
 <code>NBM decode load level</code> i loggen viser, hvilket trin du er
 på.</p>
 <h2 id="drift-fra-144-mhz"><a name="drift-fra-144-mhz"></a><span
-class="header-section-number">7.3</span> Drift (fra 144 MHz)</h2>
+class="header-section-number">8.3</span> Drift (fra 144 MHz)</h2>
 <p>På VHF og højere bånd, når DX’en (eller et signal nær din
 RX-frekvens) ikke bliver dekodet, søger NBMODES efter en <strong>lineær
 drift</strong> på op til ±5 Hz/s (kan indstilles fra ±2 til ±6 på fanen
 Dekod), retter den og prøver igen. Linjer, der reddes på denne måde,
 ender med <strong>d</strong>. MadModem-metoden af IZ6NNH.</p>
 <h2 id="a-priori-dekodninger-ap-og-a-priori-filteret"><a name="a-priori-dekodninger-ap-og-a-priori-filteret"></a><span
-class="header-section-number">7.4</span> A priori-dekodninger (AP) og a
+class="header-section-number">8.4</span> A priori-dekodninger (AP) og a
 priori-filteret</h2>
 <p>A priori-dekodninger (mærket a1…a9, q1…q3) er de svageste, men også
 de mest udsatte for fejl. <strong>A priori-filteret</strong>
@@ -618,7 +1156,7 @@ tilbageholdte linjer i hånden (mærket <strong>[MAN]</strong>, sendes
 aldrig til den automatiske sekvens) eller stole på en afsender i
 sessionen.</p>
 <h2 id="stj-og-forstyrrelser"><a name="stj-og-forstyrrelser"></a><span
-class="header-section-number">7.5</span> Støj og forstyrrelser</h2>
+class="header-section-number">8.5</span> Støj og forstyrrelser</h2>
 <ul>
 <li><strong>NB2</strong> (FT8, «med og uden»): et gennemløb med
 støjbegrænseren og et uden.</li>
@@ -626,9 +1164,9 @@ støjbegrænseren og et uden.</li>
 CAT, findes en RX-dæmpning i software, der kan indstilles pr. bånd.</li>
 </ul>
 <h1 id="farver-meddelelser-og-filtre"><a name="farver-meddelelser-og-filtre"></a><span
-class="header-section-number">8</span> Farver, meddelelser og
+class="header-section-number">9</span> Farver, meddelelser og
 filtre</h1>
-<h2 id="linjernes-farver"><a name="linjernes-farver"></a><span class="header-section-number">8.1</span>
+<h2 id="linjernes-farver"><a name="linjernes-farver"></a><span class="header-section-number">9.1</span>
 Linjernes farver</h2>
 <p>Farverne følger JTDX: <strong>farven gælder altid hele
 linjen</strong>.</p>
@@ -645,7 +1183,7 @@ dig), for at undgå en «harlekin»-effekt.</li>
 <p>Prioriteten og farverne ændres i <strong>Indstillinger ›
 Farver</strong>, for alle bånd eller pr. gruppe (HF, VHF, UHF, Up).</p>
 <h3 id="mrkt-tema-gra-linjer-og-fede-linjer"><a name="mrkt-tema-gra-linjer-og-fede-linjer"></a><span
-class="header-section-number">8.1.1</span> Mørkt tema: grå linjer og
+class="header-section-number">9.1.1</span> Mørkt tema: grå linjer og
 fede linjer</h3>
 <p>I de mørke temaer er almindelig tekst næsten hvid, så gråt og fed
 skrift springer mere i øjnene end i det lyse tema. Det er ikke fejl: de
@@ -676,18 +1214,18 @@ nye.</li>
 <p>CQ- og 73-linjer har tekstfarven «CQ» (næsten hvid i det mørke tema,
 sort i det lyse) og baggrunden for det nye, hvis der er noget.</p>
 <h2 id="krt-pr.-bandgruppe"><a name="krt-pr.-bandgruppe"></a><span
-class="header-section-number">8.2</span> Kørt pr. båndgruppe</h2>
+class="header-section-number">9.2</span> Kørt pr. båndgruppe</h2>
 <p>I kortet Filtre, <strong>«Kørt = hele båndgruppen»</strong>: et
 kaldesignal kørt på ét bånd i gruppen (HF 1,8–28 MHz, eller fra 50 MHz
 og op) tæller som kørt på dem alle. Fra 50 MHz og op er et nyt DXCC
 eller locatorfelt på båndet stadig tilbage at køre.</p>
-<h2 id="meddelelser"><a name="meddelelser"></a><span class="header-section-number">8.3</span>
+<h2 id="meddelelser"><a name="meddelelser"></a><span class="header-section-number">9.3</span>
 Meddelelser</h2>
 <p><strong>Indstillinger › Meddelelser</strong> har JTDX’ fire punkter:
 andre standardbeskeder, RR73/73, omvendt tekst og baggrund, og
 <strong>mærkerne</strong> (rød/blå, skjul AP-tegnet).
 <strong>Lydalarmer</strong> er slået fra med vilje.</p>
-<h2 id="filtre"><a name="filtre"></a><span class="header-section-number">8.4</span>
+<h2 id="filtre"><a name="filtre"></a><span class="header-section-number">9.4</span>
 Filtre</h2>
 <ul>
 <li><strong>Værktøjer › Filtre: DXCC, locatorer, kontinenter…</strong>:
@@ -701,11 +1239,23 @@ contest- og telemetribeskeder.</li>
 ikke bruger LoTW</strong>.</li>
 <li><strong>UDP-filtre</strong>: kun CQ og beskeder til dig går til
 JTAlert, GridTracker og lignende, aldrig usikre dekodninger.</li>
+<li><strong>Bypass</strong> (overskriften på Båndaktivitet): viser alt
+et øjeblik; aldrig slået til samtidig med Filtre og CQ/73.</li>
+<li><strong>Highlight callsigns, grids and countries</strong> (fremhæv
+kaldesignaler, locatorer og lande) som i JTDX: de linjer, du leder
+efter, med kursive versaler i din farve, uden at noget skjules.</li>
+<li>Den, der kalder dig, er altid <strong>rød</strong> (rød baggrund,
+sort tekst) i alle visninger.</li>
+<li><strong>☰ › Dekod › Lines to show › Hide partially transmitted
+messages</strong> (linjer, der vises › skjul delvist sendte beskeder;
+fra 1.11.0, som i JTDX): skifter du besked inden for 2 sekunder efter
+udsendelsens start, erstattes linjen med den halvt sendte besked af den
+nye.</li>
 </ul>
-<h1 id="kre-en-qso"><a name="kre-en-qso"></a><span class="header-section-number">9</span> Køre en
-QSO</h1>
+<h1 id="kre-en-qso"><a name="kre-en-qso"></a><span class="header-section-number">10</span> Køre
+en QSO</h1>
 <h2 id="dobbeltklik-og-frste-besked"><a name="dobbeltklik-og-frste-besked"></a><span
-class="header-section-number">9.1</span> Dobbeltklik og første
+class="header-section-number">10.1</span> Dobbeltklik og første
 besked</h2>
 <p>Et <strong>dobbeltklik</strong> på en dekodning forbereder QSO’en. Du
 kan vælge at begynde med <strong>Tx1</strong> (kaldesignaler og locator)
@@ -716,7 +1266,7 @@ eller direkte med <strong>rapporten</strong> (Tx2). Med et
 Fox/Hound bestemmer dobbeltklikket; med Multi Answer slået til sætter
 dobbeltklikket stationen i kø.</p>
 <h2 id="automatisk-sekvens"><a name="automatisk-sekvens"></a><span
-class="header-section-number">9.2</span> Automatisk sekvens</h2>
+class="header-section-number">10.2</span> Automatisk sekvens</h2>
 <ul>
 <li>Den virker som i WSJT-X plus JTDX-reglen: svarer stationen, du
 kalder, ikke, men svarer en station, du har kaldt inden for de seneste 2
@@ -728,21 +1278,31 @@ s fra periodens start, i FT4 inden for 1,8 s. Senere kunne den afkortede
 besked ikke længere dekodes.</li>
 <li>QSO’en logges som i WSJT-X. Med Multi Answer logges det samme
 kaldesignal ikke to gange inden for 10 minutter.</li>
+<li><strong>Tx CQ</strong>: CQ-frekvensen ved siden af kan kun skrives
+ind med <strong>Tx CQ</strong> slået til. Med et sammensat kaldesignal
+uden for den korte liste er <strong>Tx CQ</strong> gråt; fra 1.11.0
+bliver det gråt med det samme, også når du lukker Indstillinger eller
+skifter underprofil.</li>
 </ul>
 <h2 id="nskede-og-dxpeditioner"><a name="nskede-og-dxpeditioner"></a><span
-class="header-section-number">9.3</span> Ønskede og DXpeditioner</h2>
-<p><strong>Tilbehør › FT8/FT4 › Lister over Ønskede (WP) og
+class="header-section-number">10.3</span> Ønskede og DXpeditioner</h2>
+<p><strong>Tilbehør › FT8/FT4 › Lister over Ønskede (W&amp;P) og
 DXpeditioner…</strong>: kaldesignaler, præfikser (med <code>*</code>),
 DXCC-entiteter og locatorer. Linjer, der passer, får deres farve. Når du
 logger en QSO med en ønsket station, fjernes den selv fra listen.</p>
-<h1 id="multi-answer"><a name="multi-answer"></a><span class="header-section-number">10</span>
+<p>Fox, Hound, SuperFox og SuperHound vælges i <strong>☰ › Automation ›
+DXpedition (Fox/Hound)</strong> (også i <em>Dekod › Mode</em>); en rød
+knap viser tilstanden. Når du forlader FT8, slår Fox og Hound sig fra
+sammen med Aktiver Tx.</p>
+<h1 id="multi-answer"><a name="multi-answer"></a><span class="header-section-number">11</span>
 Multi Answer</h1>
 <p><strong>Multi Answer</strong> (fra LZ2HV’s MSHV) svarer flere
 stationer: én efter én, eller samtidig i <strong>parallelle
 slots</strong> som WSJT-X’ Fox. Slå det til med <strong>Tilbehør ›
-FT8/FT4 › Multi Answer</strong>; indstillingerne findes i
-<strong>Indstillinger for Multi Answer…</strong>.</p>
-<h2 id="ken"><a name="ken"></a><span class="header-section-number">10.1</span> Køen</h2>
+FT8/FT4 › Multi Answer</strong> eller <strong>☰ › Automation › Multi
+Answer</strong>; indstillingerne findes i <strong>Indstillinger for
+Multi Answer…</strong>.</p>
+<h2 id="ken"><a name="ken"></a><span class="header-section-number">11.1</span> Køen</h2>
 <p>Stationer, der kalder dig, kommer i en kø, ordnet sådan:</p>
 <ol style="list-style-type: decimal">
 <li>stationer med <strong>«Svar nu»</strong> (højreklik på en
@@ -756,7 +1316,7 @@ den stærkeste eller ankomstrækkefølge.</li>
 den i kø; Ctrl+klik = fjern den. Klikker du på en station, der ikke
 kaldte dig, starter QSO’en fra Tx1.</p>
 <h2 id="parallelle-slots-og-sammensatte-beskeder"><a name="parallelle-slots-og-sammensatte-beskeder"></a><span
-class="header-section-number">10.2</span> Parallelle slots og
+class="header-section-number">11.2</span> Parallelle slots og
 sammensatte beskeder</h2>
 <ul>
 <li>Med flere slots lægges signalerne sammen med 60 Hz afstand, som Fox.
@@ -770,14 +1330,14 @@ standard-kaldesignaler.</li>
 <li>Mærker for slots og kø ses på spektret.</li>
 </ul>
 <h2 id="grnser-og-oplasning"><a name="grnser-og-oplasning"></a><span
-class="header-section-number">10.3</span> Grænser og oplåsning</h2>
+class="header-section-number">11.3</span> Grænser og oplåsning</h2>
 <p>Uden oplåsning er flere slots kun tilladt på HF mere end 4 kHz fra
 standardfrekvenserne. På VHF (≥ 50 MHz), nær standardfrekvenserne og med
 FT8 Activity er der <strong>1 slot</strong>. Feltet <strong>Lås
 op</strong> (som i MSHV-IC8TEM) fjerner disse grænser: brug det med
 omtanke.</p>
 <h2 id="sen-fase-og-multi-answer"><a name="sen-fase-og-multi-answer"></a><span
-class="header-section-number">10.4</span> Sen fase og Multi Answer</h2>
+class="header-section-number">11.4</span> Sen fase og Multi Answer</h2>
 <ul>
 <li>Et kald, som den sene fase finder inden for 3 s, med tom kø,
 besvares med det samme i den samme periode.</li>
@@ -786,12 +1346,12 @@ køen</strong> til den næste periode.</li>
 <li>Multi Answer stopper kun med Afbryd Tx, vagthunden eller en fejl.
 Hvert valg står i loggen (linjer <code>MULTI ANSWER</code>).</li>
 </ul>
-<h1 id="jagt-wp"><a name="jagt-wp"></a><span class="header-section-number">11</span> Jagt
-WP+</h1>
-<p><strong>Jagt WP+</strong> (fra WSJT-Z-afledningerne) leder efter
+<h1 id="jagt-wp"><a name="jagt-wp"></a><span class="header-section-number">12</span> Jagt
+W&amp;P+</h1>
+<p><strong>Jagt W&amp;P+</strong> (fra WSJT-Z-afledningerne) leder efter
 interessante stationer og kalder dem selv. Slå den til med knappen
-<strong>Jagt WP+</strong> i QSO-kortet; knappen ⚙ åbner
-indstillingerne.</p>
+<strong>Jagt W&amp;P+</strong> i QSO-kortet (også i <strong>☰ ›
+Automation</strong>); knappen ⚙ åbner indstillingerne.</p>
 <ul>
 <li><strong>Prioritetskø</strong>: Ctrl+dobbeltklik på en linje (▶ n i
 slutningen af linjen).</li>
@@ -808,7 +1368,7 @@ uden TX, hurtig RR73, stop ved inaktivitet.</li>
 den ene til slår den anden fra. FT8 Activity slår også Jagten fra. Hvert
 valg står i loggen (linjer <code>CACCIA</code>).</p>
 <h1 id="ft8-activity-om-onsdagen"><a name="ft8-activity-om-onsdagen"></a><span
-class="header-section-number">12</span> FT8 Activity om onsdagen</h1>
+class="header-section-number">13</span> FT8 Activity om onsdagen</h1>
 <p>Til aftenen på <strong>ft8activity.it</strong>: <strong>Tilbehør ›
 FT8/FT4 › Wednesday FT8 Activity</strong>.</p>
 <ul>
@@ -839,9 +1399,9 @@ DM4X-cluster. En lavere kilde kan kun forfine locatoren på 6 tegn inden
 for det samme locatorfelt. Sammenligningen står i den detaljerede log
 (linjer «FT8 Activity, locatore»).</li>
 </ul>
-<h1 id="meteorscatter"><a name="meteorscatter"></a><span class="header-section-number">13</span>
+<h1 id="meteorscatter"><a name="meteorscatter"></a><span class="header-section-number">14</span>
 Meteorscatter</h1>
-<h2 id="msk144"><a name="msk144"></a><span class="header-section-number">13.1</span>
+<h2 id="msk144"><a name="msk144"></a><span class="header-section-number">14.1</span>
 MSK144</h2>
 <ul>
 <li><strong>T/R-periode pr. bånd</strong>: 30 s på 2 m, 15 s på 6 og 4 m
@@ -865,7 +1425,7 @@ impulser uden at røre pings.</li>
 <li>I MS-modes <strong>skal AGC være slået fra</strong>: NBMODES spørger
 i et vindue og slår den fra via CAT, når det kan.</li>
 </ul>
-<h2 id="ms-visningen"><a name="ms-visningen"></a><span class="header-section-number">13.2</span>
+<h2 id="ms-visningen"><a name="ms-visningen"></a><span class="header-section-number">14.2</span>
 MS-visningen</h2>
 <p>I meteorscatter-modes åbnes <strong>MS-visningen</strong> (i stedet
 for WSJT-X’ Hurtig graf):</p>
@@ -886,18 +1446,26 @@ dybde;</li>
 genkender meteorer, fly, gnister og bærebølger og vælger selv de zoner,
 der skal dekodes igen, med en brøkdel af CPU’en.</li>
 </ul>
+<p>Fra 1.11.0 er vinduet med MS-visningen en tredjedel mindre, med samme
+tekststørrelse.</p>
 <h2 id="fsk441-jtms-iscat-jt6m-fsk315-og-mskms"><a name="fsk441-jtms-iscat-jt6m-fsk315-og-mskms"></a><span
-class="header-section-number">13.3</span> FSK441, JTMS, ISCAT, JT6M,
+class="header-section-number">14.3</span> FSK441, JTMS, ISCAT, JT6M,
 FSK315 og MSKMS</h2>
 <p>Disse modes bruger <strong>MSHV’s dekodere og generatorer</strong>
 inde i NBMODES, ved modtagelse og udsendelse. Moden vælges i
 MS-visningen. Linjerne går til Båndaktivitet og ALL.TXT med modens navn.
 MSHV-dekoderen viser allerede alle pings.</p>
-<h2 id="hot-spots"><a name="hot-spots"></a><span class="header-section-number">13.4</span> Hot
+<h2 id="hot-spots"><a name="hot-spots"></a><span class="header-section-number">14.4</span> Hot
 spots</h2>
 <p>På MS-modes’ linjer vises <strong>vinklerne for hot spots</strong> A
 og B (direkte azimut ± δ, AMS-tabel), som i MSHV.</p>
-<h1 id="eme"><a name="eme"></a><span class="header-section-number">14</span> EME</h1>
+<h2 id="makroer-som-i-mshv-1"><a name="makroer-som-i-mshv-1"></a><span
+class="header-section-number">14.5</span> Makroer som i MSHV</h2>
+<p>Makroerne Tx1–Tx7 som i MSHV (også til MSK144, FT8, FT4, Q65 og JT65)
+findes på fanen <strong>Tx-makroer</strong> i Indstillinger; <strong>☰
+› Værktøjer › MS macros (as MSHV)…</strong> (MS-makroer som i MSHV)
+åbner den. Standardmakroerne giver de samme beskeder som før.</p>
+<h1 id="eme"><a name="eme"></a><span class="header-section-number">15</span> EME</h1>
 <ul>
 <li><strong>Q65 Pile-up</strong> (<em>Dekod › Q65 Pile-up (EME
 DXpedition)</em>): liste over kaldere i Q65-kortet, klik = kald, # = har
@@ -913,18 +1481,20 @@ browser (Edge). Har Edge eller WebView2 problemer, så brug
 pr. bånd, som bruges i beregningen af Dgrd.</li>
 </ul>
 <h1 id="vhf-tropo-fly-chat-og-rotor"><a name="vhf-tropo-fly-chat-og-rotor"></a><span
-class="header-section-number">15</span> VHF: tropo, fly, chat og
+class="header-section-number">16</span> VHF: tropo, fly, chat og
 rotor</h1>
 <h2 id="aircraft-scatter"><a name="aircraft-scatter"></a><span
-class="header-section-number">15.1</span> Aircraft scatter</h2>
+class="header-section-number">16.1</span> Aircraft scatter</h2>
 <p><strong>Tilbehør › Aircraft scatter</strong>: fra 144 MHz og op, med
 DX’ens locator, læser NBMODES flyenes positioner (airplanes.live,
 OpenSky som reserve) og advarer dig, når et fly krydser det fælles
 volumen. Vinduet viser fly, højde (FL og meter), vinduets start og
 varighed og Doppleren. Indstillingerne udelukker fly under din horisont
 og dem med for høj ankomstvinkel; du kan sende vinduerne til DX’en via
-KST.</p>
-<h2 id="kst-chat"><a name="kst-chat"></a><span class="header-section-number">15.2</span>
+KST. Vinduet <strong>☰ › Værktøjer › Aircraft data (exchange with the
+services)…</strong> (flydata, udveksling med tjenesterne) viser hver
+udveksling med airplanes.live, VHF e Superiori og OpenSky.</p>
+<h2 id="kst-chat"><a name="kst-chat"></a><span class="header-section-number">16.2</span>
 KST-chat</h2>
 <p><strong>Tilbehør › Chat &amp; Cluster › KST-chat…</strong>:
 ON4KST-klient i tre ruder (beskeder, stationer, indtastning), med
@@ -932,12 +1502,14 @@ afstand og azimut til hver station, en flyprik (lilla = nu, rød = inden
 for 3 minutter) og en grøn firkant, hvis stationen er bekræftet på PSK
 Reporter. Adgangskoden ligger kun i Windows’ nøglering. På 160/80 m
 bruges rummet Low Band.</p>
-<h2 id="dx-cluster"><a name="dx-cluster"></a><span class="header-section-number">15.3</span> DX
+<h2 id="dx-cluster"><a name="dx-cluster"></a><span class="header-section-number">16.3</span> DX
 cluster</h2>
 <p><strong>Tilbehør › Chat &amp; Cluster › DX cluster…</strong>: vindue
 med bånd- og modefiltre; klik = QSY og DX-kaldesignal, dobbeltklik =
 kald. Fra højreklikket på en dekodning kan du sende et spot til
-clusteret eller til DXSummit (altid med bekræftelse).</p>
+clusteret eller til DXSummit (altid med bekræftelse). Vinduet
+<strong>Telnet cluster</strong> (Telnet-cluster) viser serverens
+tekst.</p>
 <p><strong>DM4X-cluster</strong> (dm4x.ddns.net:8500, spots fra PSK
 Reporter): det tilslutter sig selv, når PSK Reporter-understregningen er
 slået til, med dit kaldesignal og «-7». Den, der spotter dig,
@@ -945,7 +1517,7 @@ understreges straks med gult i 30 minutter; locatoren på 6 tegn, som
 spotteren angiver, retter CALL3.TXT. Der ventes op til 60 s på
 forbindelsen, nye forsøg fra 60 s og op.</p>
 <h2 id="hvem-hrer-mig-og-tropoes-varsel"><a name="hvem-hrer-mig-og-tropoes-varsel"></a><span
-class="header-section-number">15.4</span> Hvem hører mig og
+class="header-section-number">16.4</span> Hvem hører mig og
 tropo/Es-varsel</h2>
 <ul>
 <li><strong>Tilbehør › Vinduer › Hvem hører mig (PSK
@@ -956,14 +1528,18 @@ over 800 km på 2 m eller over 1500 km på 6 m, advarer NBMODES dig med
 retning og stationer. Det bruger kun dine dekodninger, intet
 netværk.</li>
 </ul>
-<h2 id="rotor"><a name="rotor"></a><span class="header-section-number">15.5</span>
+<h2 id="rotor"><a name="rotor"></a><span class="header-section-number">16.5</span>
 Rotor</h2>
 <p><strong>Værktøjer › Rotor (rotctld)…</strong>: med Hamlibs
 rotctld-server drejer et dobbeltklik på en dekodning antennen mod DX’en;
 en advarsel fortæller, når DX’en er uden for loben. Til aircraft scatter
 findes også PstRotator via UDP (port 12040).</p>
+<p><strong>☰ › Værktøjer › Station (rotator, power, SWR)…</strong>
+(station: rotor, effekt, SWR) samler rotoren (knapperne Turn, Stop, To
+DX, Long path) og radioens effektmåler i ét vindue. I
+meteorscatter-modes kan rotoren pege mod hot spots A/B.</p>
 <h1 id="satellitter-og-crossband"><a name="satellitter-og-crossband"></a><span
-class="header-section-number">16</span> Satellitter og crossband</h1>
+class="header-section-number">17</span> Satellitter og crossband</h1>
 <p><strong>Værktøjer › Crossband RX/TX (satellitter, split)…</strong> er
 til at modtage og sende på forskellige bånd:</p>
 <ul>
@@ -991,8 +1567,8 @@ FREQ_RX/BAND_RX, PROP_MODE SAT og SAT_NAME.</li>
 <p><strong>RX-korrektionen</strong> udligner driften i QO-100-LNB’en:
 juster den, til fyret ligger, hvor det skal.</p>
 <h1 id="sdr-og-bredbandslytning"><a name="sdr-og-bredbandslytning"></a><span
-class="header-section-number">17</span> SDR og bredbåndslytning</h1>
-<h2 id="sdr-kilder"><a name="sdr-kilder"></a><span class="header-section-number">17.1</span>
+class="header-section-number">18</span> SDR og bredbåndslytning</h1>
+<h2 id="sdr-kilder"><a name="sdr-kilder"></a><span class="header-section-number">18.1</span>
 SDR-kilder</h2>
 <p><strong>Fil › SDR-modtagekilde…</strong> tilslutter en SDR i stedet
 for (eller ved siden af) radioens lyd:</p>
@@ -1001,22 +1577,27 @@ for (eller ved siden af) radioens lyd:</p>
 installeret separat;</li>
 <li><strong>TCI I/Q</strong> (ExpertSDR, SunSDR);</li>
 <li><strong>ExtIO</strong> til HDSDR, inklusive IC-7610’s I/Q-udgang med
-Icoms DLL;</li>
+Icoms DLL; DLL’en skal have samme arkitektur som NBMODES (64-bit DLL med
+x64-versionen, 32-bit med x86-versionen);</li>
 <li><strong>RTL-SDR via netværk (rtl_tcp)</strong>: adresse og
 indstillinger i feltet «Fil eller DLL», for eksempel
 <code>192.168.1.20:1234 gain=30 ppm=-2</code>; tomt =
 127.0.0.1:1234;</li>
+<li><strong>KiwiSDR</strong> (I/Q eller lyd) via netværket, kun
+modtagelse;</li>
+<li><strong>SpyServer</strong> (Airspy, HF+, RTL-SDR) via netværket, kun
+modtagelse;</li>
 <li><strong>SDRangel</strong> via REST-API’et.</li>
 </ul>
 <p>SDR’er, som NBMODES ikke styrer direkte, styres med SDRangel.</p>
 <h3 id="dobbelt-lytning"><a name="dobbelt-lytning"></a><span
-class="header-section-number">17.1.1</span> Dobbelt lytning</h3>
+class="header-section-number">18.1.1</span> Dobbelt lytning</h3>
 <p>Fra den samme I/Q-strøm kan NBMODES lytte på <strong>to frekvenser
 samtidig</strong> (for eksempel MSK144 på 144,360 og FSK441 på 144,370),
 med to dekodere og to MS-visninger. Der er stadig kun én udsendelse, fra
 radioen.</p>
 <h2 id="hf-bredbandslytning"><a name="hf-bredbandslytning"></a><span
-class="header-section-number">17.2</span> HF-bredbåndslytning</h2>
+class="header-section-number">18.2</span> HF-bredbåndslytning</h2>
 <p><strong>Værktøjer › HF-bredbåndslytning (SDR)…</strong> dekoder mange
 kanaler samtidig for at finde, hvor DXpeditionerne kører:</p>
 <ul>
@@ -1029,6 +1610,8 @@ FT8+FT4+FT2);</li>
 <li>fanen <strong>Hørte DX</strong> fremhæver nye DXCC’er; spots til
 clusteret eller DXSummit kræver altid bekræftelse; PSK Reporter er
 valgfrit og slået fra;</li>
+<li>fanen <strong>DX alerts</strong> (DX-varsler) har én række for hver
+DX, der skal kaldes, med de bånd og modes, hvor den høres;</li>
 <li>et lille neuralt netværk kigger på hver kanals spektrum og giver
 forrang til dem med signal.</li>
 </ul>
@@ -1037,7 +1620,7 @@ GB): højst omkring <strong>8 kanaler FT8 eller FT4, eller 4 FT2, eller 4
 FT8+FT4</strong>. På en ny pc: op til 20 kanaler FT8 eller FT4. Kan
 pc’en ikke følge med, siger statuslinjen «N perioder sprunget over».</p>
 <h1 id="log-og-netvrkstjenester"><a name="log-og-netvrkstjenester"></a><span
-class="header-section-number">18</span> Log og netværkstjenester</h1>
+class="header-section-number">19</span> Log og netværkstjenester</h1>
 <ul>
 <li><strong>ADIF-log</strong>: som i WSJT-X. «Allerede kørt» læses
 direkte fra ADIF-loggen.</li>
@@ -1057,15 +1640,18 @@ med programmet, indeholder allerede de faste locatorer fra IC8TEM’s
 logge (blokken <code>// [NBMODES-FISSI]</code>), vhf.csv og JTDX’ call3;
 ved første start af en ny version omskrives din CALL3.TXT én gang (den
 forrige bliver i CALL3.bak). Dine manuelle indtastninger har stadig
-forrang frem for alt andet.</li>
+forrang frem for alt andet. Fra 1.11.0 læses CALL3.TXT på en brøkdel af
+et sekund; de lærte locatorer skrives højst én gang i timen og ved
+lukning, og mens listen læses igen, viser statuslinjen «Preparing the
+callsign list…» (forbereder listen over kaldesignaler…).</li>
 <li><strong>Ændrede locatorer</strong>: når en station sender en anden
 locator end CALL3 i mindst 3 perioder i 2 forskellige minutter,
 opdaterer NBMODES den. Et lille netværk lærer af virkelige udfald og kan
 kun blive strengere.</li>
 </ul>
-<h1 id="kontrolvrktjer"><a name="kontrolvrktjer"></a><span class="header-section-number">19</span>
+<h1 id="kontrolvrktjer"><a name="kontrolvrktjer"></a><span class="header-section-number">20</span>
 Kontrolværktøjer</h1>
-<h2 id="detaljeret-log"><a name="detaljeret-log"></a><span class="header-section-number">19.1</span>
+<h2 id="detaljeret-log"><a name="detaljeret-log"></a><span class="header-section-number">20.1</span>
 Detaljeret log</h2>
 <p>Hver testversion skriver den detaljerede log
 <code>NBMODES-verbose.log</code> i datamappen
@@ -1074,27 +1660,62 @@ Detaljeret log</h2>
 hvert valg i den automatiske sekvens, Multi Answer, Jagten og den sene
 fase, hver ændret indstilling (før → efter) og målinger af ressourcer.
 Det er det første, du skal sende, når noget går galt.</p>
+<p>Gamle linjer flyttes til mappen <code>verbose-archive</code>, én fil
+pr. dag; fra 1.11.0 slettes filerne, der er ældre end <strong>Behold i
+arkivet</strong> (30 dage som standard), af sig selv. Den aktuelle fil
+slettes aldrig.</p>
 <h2 id="rapporter-et-problem"><a name="rapporter-et-problem"></a><span
-class="header-section-number">19.2</span> Rapporter et problem</h2>
+class="header-section-number">20.2</span> Rapporter et problem</h2>
 <p><strong>Hjælp › Rapporter et problem…</strong> forbereder en zip med
 den detaljerede log, ALL.TXT og skærmbilleder, der skal sendes til
 IC8TEM.</p>
-<h2 id="ressourcer"><a name="ressourcer"></a><span class="header-section-number">19.3</span>
+<h2 id="nar-nbmodes-ikke-svarer"><a name="nar-nbmodes-ikke-svarer"></a><span
+class="header-section-number">20.3</span> Når NBMODES ikke svarer</h2>
+<p>Fra 1.11.0 holder NBMODES øje med sit eget vindue. Står NBMODES
+frosset i <strong>60 sekunder</strong> (længere lige efter start, med et
+dialogvindue åbent eller under lange operationer), forbereder programmet
+selv supportpakken og gemmer den på <strong>skrivebordet</strong> (eller
+i Dokumenter) og åbner så vinduet <strong>«NBMODES is not
+responding»</strong> (NBMODES svarer ikke), som fortæller, hvor pakken
+ligger; send den til IC8TEM med et par ord om, hvad du var i gang med.
+Vælg <strong>Wait</strong> (vent; kommer NBMODES sig, forsvinder vinduet
+af sig selv) eller <strong>Luk</strong> (NBMODES lukker med det samme).
+NBMODES lukker aldrig af sig selv.</p>
+<h2 id="ressourcer"><a name="ressourcer"></a><span class="header-section-number">20.4</span>
 Ressourcer</h2>
 <p><strong>Hjælp › Ressourcer (RAM og CPU)…</strong> viser hver proces’
 RAM og CPU i procent af pc’en. Over 30 % (gennemsnit over 60 s) udløses
 en advarsel. De samme målinger står i loggen (linjer
 <code>RISORSE</code>) hvert 5. minut.</p>
 <h2 id="automatiske-opdateringer"><a name="automatiske-opdateringer"></a><span
-class="header-section-number">19.4</span> Automatiske opdateringer</h2>
+class="header-section-number">20.5</span> Automatiske opdateringer</h2>
 <p><strong>Hjælp › Automatiske opdateringer…</strong>: NBMODES tjekker
-GitHub hvert 30. minut (efter en netværksfejl prøver den igen efter en
-time) og henter den nye version i det stille. Den installeres kun, når
-stationen er i ro: ingen udsendelse, Aktiver Tx slået fra og intet
-vindue åbent i mindst 2 minutter. Derefter genstarter NBMODES med den
-samme radio.</p>
+GitHub cirka 90 sekunder efter start, <strong>højst én gang om
+dagen</strong> (er det sidste tjek mindre end 20 timer gammelt, tjekker
+den ikke; <strong>Tjek nu</strong> virker altid), og ser kun på de
+officielle versioner. Den henter selv den nye version, kontrollerer den
+(SHA-256) og spørger <strong>Install now?</strong> (Installer nu?). Med
+<strong>Install now</strong> (installer nu) installerer den, så snart
+stationen har været i ro i mindst 2 minutter (ingen udsendelse, Aktiver
+Tx og Tune slået fra, intet dialogvindue åbent), og genstarter så med
+den samme radio; med <strong>Senere</strong> spørger den igen ved næste
+start. Før installationen gemmer den en sikkerhedskopi og går tilbage
+til den forrige version, hvis noget går galt. Sikkerhedskopien (mappen
+<code>.nbm-old</code>) slettes ved den nye versions første vellykkede
+start; starter den nye version ikke, så geninstaller den forrige fra
+udgivelsessiden. Den afbryder aldrig en udsendelse. Der kræves intet
+GitHub-token. Fra 1.9.0 eller 1.10.0 skal du installere 1.11.0 én gang i
+hånden (se «Sådan går du over til 1.11.0»). Indstillingen hedder
+<strong>Check, download and verify by itself, then ask before
+installing</strong> (tjek, hent og kontroller selv, og spørg så før
+installation; slået til som standard).</p>
+<h2 id="gemte-filer"><a name="gemte-filer"></a><span class="header-section-number">20.6</span>
+Gemte filer</h2>
+<p>«Fjern gemte filer efter 30 dage» og «Behold gemte WAV-filer» sletter
+kun filerne med de navne, programmet giver dem, aldrig andre filer i
+mappen.</p>
 <h2 id="ft8-dekoder-benchmark"><a name="ft8-dekoder-benchmark"></a><span
-class="header-section-number">19.5</span> FT8-dekoder-benchmark</h2>
+class="header-section-number">20.7</span> FT8-dekoder-benchmark</h2>
 <p><strong>Vis › FT8-dekoder-benchmark…</strong> viser for hver
 FT8-periode, hvor hver dekodning kom fra:</p>
 <table>
@@ -1154,14 +1775,14 @@ i vinduet. De samme data går til filen
 åbnes med Excel eller LibreOffice) og til den detaljerede log (linjer
 <code>BENCHMARK DECODER</code>). Dekodninger fra den sene fase tælles
 ikke her: de har deres egne linjer <code>FASE TARDIVA</code>.</p>
-<h2 id="jtdx-parallelt"><a name="jtdx-parallelt"></a><span class="header-section-number">19.6</span>
+<h2 id="jtdx-parallelt"><a name="jtdx-parallelt"></a><span class="header-section-number">20.8</span>
 JTDX parallelt</h2>
 <p><strong>Værktøjer › Test og sammenligninger › JTDX parallelt
 (sammenligning)</strong>: åbner JTDX uden CAT og PTT på den samme lyd og
 sammenligner dekodningerne periode for periode. Når det lukkes, er alt
 som før.</p>
 <h1 id="almindelige-problemer"><a name="almindelige-problemer"></a><span
-class="header-section-number">20</span> Almindelige problemer</h1>
+class="header-section-number">21</span> Almindelige problemer</h1>
 <table>
 <colgroup>
 <col width="50%" />
@@ -1207,15 +1828,32 @@ benchmark</td>
 <tr>
 <td>Vinduet kan ikke være på skærmen</td>
 <td><em>Vis › Hovedvinduets layout › Automatisk</em> og, under 1600×900,
-<em>Lille skærm</em></td>
+<em>Lille skærm</em>; eller kompakt visning eller JTDX-visning</td>
+</tr>
+<tr>
+<td>Opdateringerne kommer ikke (1.9.0 eller 1.10.0)</td>
+<td>Installer 1.11.0 én gang i hånden med x64- eller
+x86-installationsprogrammet fra GitHub</td>
+</tr>
+<tr>
+<td>Et andet NBMODES kan ikke sende («kun lytning»)</td>
+<td>Et andet NBMODES styrer den samme radio: luk det og genstart
+dette</td>
+</tr>
+<tr>
+<td>Radioen svarer ikke, rød boks efter 45 s</td>
+<td>Tag radioens USB-kabel ud i nogle sekunder (eller sluk og tænd
+radioen): NBMODES genforbinder selv</td>
 </tr>
 <tr>
 <td>Programmet lukker eller hænger</td>
-<td><em>Hjælp › Rapporter et problem…</em> og send zip-filen</td>
+<td>Fryser det i 60 s, lægger vinduet «NBMODES is not responding» en zip
+på skrivebordet: send den til IC8TEM. Ellers <em>Hjælp › Rapporter et
+problem…</em> og send zip-filen</td>
 </tr>
 </tbody>
 </table>
-<h1 id="nyttige-genveje"><a name="nyttige-genveje"></a><span class="header-section-number">21</span>
+<h1 id="nyttige-genveje"><a name="nyttige-genveje"></a><span class="header-section-number">22</span>
 Nyttige genveje</h1>
 <table>
 <thead>
@@ -1238,6 +1876,10 @@ Nyttige genveje</h1>
 <td>Tastaturgenveje</td>
 </tr>
 <tr>
+<td>Ctrl+Shift+M</td>
+<td>Menuen ☰ (alle visninger)</td>
+</tr>
+<tr>
 <td>Esc</td>
 <td>Afbryd TX</td>
 </tr>
@@ -1253,7 +1895,7 @@ Nyttige genveje</h1>
 </table>
 <p>Den fulde liste findes i <strong>Hjælp › Tastaturgenveje</strong> og
 <strong>Hjælp › Specielle musekommandoer</strong>.</p>
-<h1 id="tak"><a name="tak"></a><span class="header-section-number">22</span> Tak</h1>
+<h1 id="tak"><a name="tak"></a><span class="header-section-number">23</span> Tak</h1>
 <p>NBMODES-IC8TEM er fri software (GPL-3.0) af <strong>IC8TEM</strong>,
 baseret på:</p>
 <ul>
@@ -1269,9 +1911,17 @@ FT8/FT4-dekodere);</li>
 </ul>
 <p>En særlig tak til <strong>betatesterne</strong>:</p>
 <ul>
-<li><strong>Pierluigi, IK0NHT</strong></li>
+<li><strong>Pierluigi, IK0NHT (ex IU0DHV)</strong></li>
+<li><strong>Giuseppe, IK7FPV</strong></li>
+<li><strong>Johan, IW2DNI</strong></li>
 <li><strong>Fabio, IZ7NLJ</strong></li>
-<li><strong>Davide, IU2SLB</strong></li>
+<li>Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamara, IU1TKT ·
+Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · Luigi, IZ8DSX ·
+Simona, IU5HIU · Giacobbe, IC8FAX · Claudio, IU8RYQ · Mario, IU1DOF ·
+Mauro, IK0CHU · Ermanno, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV ·
+Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS
+· Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL ·
+Gianni, IU8MHG</li>
 </ul>
 <p>og til alle de radioamatører, der prøver testversionerne og sender
 deres logge.</p>

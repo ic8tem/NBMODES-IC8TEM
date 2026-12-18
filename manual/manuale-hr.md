@@ -45,10 +45,12 @@ Inačica 1.11.0 uvodi red u sučelje (jedan izbornik ☰ u svim prikazima, iste 
 ## Prikazi: iste naredbe posvuda
 
 - **Naredba je jedna te ista u svim prikazima**: Auto Seq, Samo CQ, F Tol, «Tx CQ» i Zadrži Tx frek. (u JTDX prikazu zove se **Tx/Rx Split**) rade jednako u svim prikazima, a kopije su sive kad je prava naredba siva. Ako prikaz ne pokazuje naredbu koja je uključena, to i javlja: «⚠ Active, not shown here: …» (aktivno, ovdje nije prikazano).
-- **Profil, vrsta rada i opseg u plavoj traci**: gumb s nazivom profila (s «+» za izradu novog profila) nalazi se u plavoj traci na vrhu, odmah iza naslova, a prije ☰ Izbornik. Redovi tipki Vrsta rada i Opseg mogu se sakriti s **Pogled › Show the Mode and Band rows** (prikaži redove Vrsta rada i Opseg) ili s **Postavke › Razno › Mode and Band rows:** (redovi Vrsta rada i Opseg: Automatski / Always shown, uvijek prikazani / Always hidden, uvijek skriveni). S **Automatski** (zadano) skriveni su kad je prozor uži od 1100 piksela; kad su skriveni, u plavoj traci pojavljuju se padajući popisi **Vrsta rada** i **Opseg**, s istim vrstama rada i opsezima kao na tipkama.
+- **Profil, vrsta rada i opseg u plavoj traci**: **birač profila** (gumb s nazivom profila, s «+» za izradu novog profila) nalazi se u plavoj traci na vrhu, odmah iza naslova, a prije ☰ Izbornik. Ako je plava traka preuska (prozori uži od otprilike 900 piksela), birač profila ustupa mjesto gumbu s nazivom profila na dnu; u kompaktnom i MSHV prikazu gumb je u donjoj traci. Redovi tipki Vrsta rada i Opseg mogu se sakriti s **Pogled › Show the Mode and Band rows** (prikaži redove Vrsta rada i Opseg) ili s **Postavke › Razno › Mode and Band rows:** (redovi Vrsta rada i Opseg: Automatski / Always shown, uvijek prikazani / Always hidden, uvijek skriveni). S **Automatski** (zadano) skriveni su kad je prozor uži od 1100 piksela; kad su skriveni, u plavoj traci pojavljuju se padajući popisi **Vrsta rada** i **Opseg**, s istim vrstama rada i opsezima kao na tipkama.
 - **Normalni prikaz u malim prozorima**: ispod otprilike 1440×900 stupac Stanje sklapa se u gumb **Stanje**; ispod 1100 piksela prozori dekodiranja postaju širi.
 - **Kompaktni prikaz**: s isključenim Multi Answerom postoji okvir **Commands** (naredbe) s naredbama kartice, a ispod gumba uvijek su **Vol RX**, **Vol TX** i **Zadrži Tx frek.**
 - **JTDX prikaz**: razdjelnik između dekodiranja i desnog dijela može se pomicati i njegov se položaj sprema; kartica Fox vidi se cijela na 1024×768.
+- **JTDX prikaz u tri stupca**: na zaslonima od 15" (1366×768, 1280×720) Aktivnost na opsegu, RX frekvencija i naredbe stoje jedna uz drugu. **JTDX view, two columns** (JTDX prikaz, dva stupca) drugi je izbor u **☰ › Pogled › Raspored glavnog prozora**: dekodiranja jedno uz drugo u punoj širini, a naredbe u traci ispod. Do 1366 piksela kartica Multi Answera je kompaktnija.
+- **Uvećan prozor pri prvom pokretanju**: prvi put se glavni prozor otvara uvećan (maksimiziran); poslije se otvara onako kako je bio kad ste ga zatvorili.
 - **MSHV prikaz**: kad nema dovoljno mjesta, prvi popušta spektar, pa dekodiranja i naredbe ostaju cijeli; pri prelasku na MSK144 naredbe više ne iskaču sa svog mjesta.
 - **Uži spektar**: na monitorima 4:3 vodopad se sužava do 0-3000 Hz u 1024 piksela, zaglavlje se prelama u dva reda i postoji okvir **Scale** (ljestvica), kao u JTDX-u.
 - **Zvučni spektar od 0 do 3000 Hz** kao zadano: pri prvom otvaranju spektar prikazuje 0-3000 Hz, a **Početak** je uvijek vidljiv u zaglavlju. **Dekodiranje** ipak uvijek seže najmanje do 4000 Hz: signali iznad 3000 Hz dekodiraju se i ako ih ne vidite na spektru.
@@ -74,7 +76,7 @@ Pogledajte poglavlje **Boje, obavijesti i filtri**.
 
 ## Potpuniji uvoz iz JTDX-a
 
-**☰ › Datoteka › Uvezi postavke iz WSJT-X / JTDX / MSHV…** sada iz JTDX-a preuzima oba skupa boja (svijetli i tamni), filtre poruka, popise traženih, upozorenja i lokator do 8 znakova; sa zvukom preko TCI-ja uključuje i TX zvuk preko TCI-ja. Lozinke i tokeni nikad se ne preuzimaju. Pogledajte poglavlje **Instalacija i prvo pokretanje**.
+**☰ › Datoteka › Uvezi postavke iz WSJT-X / JTDX / MSHV…** sada iz JTDX-a preuzima oba skupa boja (svijetli i tamni), filtre poruka, popise traženih, upozorenja i lokator do 8 znakova; sa zvukom preko TCI-ja uključuje i TX zvuk preko TCI-ja. Preuzima i tražene države (uključujući WAE entitete), JTDX filtre koji skrivaju pozivne znakove ili države (ako su bili uključeni u JTDX-u), **Hide partially transmitted messages** (sakrij djelomično poslane poruke) i broj FT8 prolaza. Lozinke i tokeni nikad se ne preuzimaju. Pogledajte poglavlje **Instalacija i prvo pokretanje**.
 
 ## Dekodiranje
 
@@ -82,6 +84,8 @@ Pogledajte poglavlje **Boje, obavijesti i filtri**.
 - **JTDX rc9 front end** i **WSJT-X b8 kao dodatak**: dvije eksperimentalne opcije FT8 dekodera, zadano isključene.
 - **MSK144**: ping se dekodira samo jednom, bez dvostrukih redova.
 - **Traženje lokatora** (gumb Potraži, Ctrl+L, dvostruki klik) i nakon milijun redova CALL3.TXT-a: prije se pozivni znakovi iza OM6KDD nisu pronalazili.
+- **Dekodiranje najmanje do 4000 Hz**: i kasna faza i drugi SDR kanal, koji su prije stajali na 3200 Hz.
+- **Tx CQ odmah siv** kad pozivni znak postane složen, i pri zatvaranju Postavki i pri promjeni podprofila; CQ frekvencija može se upisati samo s uključenim **Tx CQ**.
 - **Dva otvorena NBMODES-a**: dekodiranja kasne faze više se ne miješaju između dviju kopija.
 
 ## Uređaj i CAT
@@ -93,6 +97,11 @@ Pogledajte poglavlje **Boje, obavijesti i filtri**.
 - **ALC**: ograničenje Vol TX ostaje fiksno i više ne pada s uređajima koji ALC šalju samo kao 0 ili 100%.
 - **Dvostruki klik na spot s uključenim Omogući TX**: opseg se mijenja, a Omogući TX se isključuje, da stara poruka ne ode u eter na novom opsegu.
 - Na Linuxu je padajući popis zvučnih kartica običan popis s klizačem.
+- **Uređaji na TCI-ju**: ako SDR program (ExpertSDR, Thetis…) prestane odgovarati dok je veza još otvorena, ili ako RX zvuk više ne stiže, NBMODES to primijeti, javi u traci stanja i sam se ponovno spaja svakih 5 sekundi; ne odašilje dok se veza ne vrati.
+- **Drugi NBMODES na istom uređaju**: ako drugi NBMODES već upravlja istim uređajem (isti COM priključak ili isti TCI), druga kopija pokreće se **bez CAT-a, samo za slušanje**: prima zvuk, ne upravlja uređajem i ne odašilje. Postavke se ne mijenjaju.
+- **CAT zaglavljen u upravljačkom programu**: ako uređaj ne odgovara 45 sekundi, upozorenje vam kaže što učiniti (izvući USB kabel na nekoliko sekundi); NBMODES se sam ponovno spaja. Poveznica **Detalji** u crvenom okviru prikazuje zadnje Hamlibove poruke, a Hamlibova greška ispisuje se u jednoj rečenici.
+- **Zaglavljena kopija pri pokretanju**: ako je neka kopija NBMODES-a zaglavila pri zatvaranju, pri pokretanju je možete zatvoriti i normalno pokrenuti program.
+- **Sat se sam ispravlja**: ako sat računala žuri ili kasni, NBMODES ga mjeri prema NTP poslužitelju (ili, ako nijedan poslužitelj ne odgovara, prema prosječnom DT-u dekodiranja) i ispravlja do 3 sekunde za prijam i odašiljanje, bez diranja Windowsova sata. Pogledajte «Sat i razdoblje» u poglavlju **Glavni prozor**.
 
 ## Dnevnik
 
@@ -120,13 +129,23 @@ Makroi Tx1–Tx7 kao u MSHV-u, i za MSK144, FT8, FT4, Q65 i JT65, nalaze se na k
 
 ## Memorija na računalima s malo RAM-a
 
-- **Vodopad i grafička kartica**: s nekim grafičkim karticama vodopad koji crta GPU neprestano je zauzimao memoriju. Sada NBMODES to primijeti, prebaci crtanje na procesor i javi to u traci stanja. S **☰ › Pogled › Iscrtavanje vodopada i spektra › Automatski (GPU ako je prikladan)** nakon 7 dana ponovno pokušava s GPU-om; s **Uvijek s GPU-om** ostaje na GPU-u.
-- **Povijest okna**: na računalima s 4 GB RAM-a ili manje okna dekodiranja čuvaju zadnjih 2000 redova, da memorija ne raste u dugim sesijama.
+- **Vodopad i grafička kartica**: s nekim grafičkim karticama vodopad koji crta GPU neprestano je zauzimao memoriju. Sada NBMODES to primijeti, prebaci crtanje na procesor i javi to u traci stanja. S **☰ › Pogled › Izgled › Iscrtavanje vodopada i spektra › Automatski (GPU ako je prikladan)** nakon 7 dana ponovno pokušava s GPU-om; s **Uvijek s GPU-om** ostaje na GPU-u.
+- **Povijest okna**: na računalima s 4 GB RAM-a ili manje okna dekodiranja čuvaju zadnjih 2000 redova (u 32-bitnoj inačici uvijek), da memorija ne raste u dugim sesijama.
+- **Brži CALL3.TXT**: čita se u djeliću sekunde, kasna faza ne drži njegovu drugu kopiju u memoriji, a datoteka se sprema najviše jednom na sat i pri zatvaranju.
+
+## Zatvaranje, zamrzavanja i dnevnici
+
+- **Nema više zamrzavanja pri zatvaranju**: na uređaj se čeka najviše 10 sekundi, a CALL3.TXT se zapisuje u pozadini; NBMODES se zatvara i ako uređaj ili neka veza ne odgovara.
+- **Upozorenje o zamrzavanju**: ako se NBMODES zamrzne na 60 sekundi, prozor «NBMODES is not responding» (NBMODES ne odgovara) to javlja i na Radnoj površini priprema zip datoteku za podršku koju šaljete IC8TEM-u. Možete odabrati **Wait** (čekaj) ili **Zatvori**.
+- **«Preparing the callsign list…»** (pripremam popis pozivnih znakova…): ovaj se red pojavljuje u traci stanja dok NBMODES ponovno čita popis pozivnih znakova, da ne izgleda zamrznuto.
+- **Detaljni dnevnici**: čuva se zadnjih 30 dana, zatim se sami brišu.
 
 ## Sigurnija ažuriranja i spremljene datoteke
 
 - **Ažuriranja uz potvrdu**: samo službene inačice, nikakav token za izradu, nikad tijekom odašiljanja, samo jedna preuzeta kopija, sigurnosna kopija prije instalacije i povratak na prethodnu inačicu ako nešto pođe po zlu.
 - **Čišćenje spremljenih datoteka**: «Ukloni spremljene datoteke nakon 30 dana» i «Čuvaj spremljene WAV datoteke» brišu samo datoteke s nazivima koje im daje program; prije je prva opcija brisala sve staro u mapi.
+- **Provjera ažuriranja najviše jednom dnevno**: NBMODES ne pita GitHub pri svakom pokretanju; **Provjeri sada** uvijek odmah provjerava.
+- **Početni zaslon**: ako ste označili **Do not show this again** (ne prikazuj ponovno), on se ponovno pojavi jednom sa svakom novom inačicom; sada okvir uvijek prihvaća klik.
 
 ## Zahvale za ovu inačicu
 
@@ -168,11 +187,15 @@ Hvala autorima ideja za filtre **NB2** (NR0V, LZ2HV, DL2FW) i **ZAP** (K1JT i WS
 2. Instalacijski program ne sadrži SDRplay API ni Icomov DLL za ExtIO: ako vam trebaju, preuzmite ih s web-stranica proizvođača.
 3. Pri prvom pokretanju radi **automatski prijemni test**: provjerava zvuk, CAT, dekoder na testnim WAV datotekama, mape i mrežu te rezultat zapisuje u detaljan dnevnik (redovi `COLLAUDO`). Nikad ne odašilje.
 
+## Početni zaslon i glavni prozor pri prvom pokretanju
+
+Dok se NBMODES pokreće, pojavljuje se **početni zaslon**. Ako označite **Do not show this again** (ne prikazuj ponovno), više ga ne vidite, ali od inačice 1.11.0 ponovno se pojavi **jednom sa svakom novom inačicom**. Pri prvom pokretanju glavni prozor otvara se **uvećan** (maksimiziran); poslije se otvara onako kako je bio kad ste ga zatvorili.
+
 ## Vođeno prvo pokretanje
 
 Pri prvom pokretanju prozor korak po korak nudi:
 
-- **uvoz postavki** iz WSJT-X-a, JTDX-a ili MSHV-a (**Datoteka › Uvezi postavke iz WSJT-X / JTDX / MSHV…**). Datoteke drugih programa samo se čitaju: vidite pregled, a postavke stupaju na snagu kad pritisnete OK. Iz JTDX-a preuzima i boje (svijetle i tamne), filtre poruka, popise traženih, upozorenja i lokator do 8 znakova; lozinke i tokeni nikad se ne preuzimaju;
+- **uvoz postavki** iz WSJT-X-a, JTDX-a ili MSHV-a (**Datoteka › Uvezi postavke iz WSJT-X / JTDX / MSHV…**). Datoteke drugih programa samo se čitaju: vidite pregled, a postavke stupaju na snagu kad pritisnete OK. Iz JTDX-a preuzima i boje (svijetle i tamne), filtre poruka, popise traženih, upozorenja i lokator do 8 znakova, tražene države (i WAE entitete, kao IT9 Sicilija), JTDX filtre koji skrivaju pozivne znakove ili države (samo ako su bili uključeni u JTDX-u: pozivni znakovi idu u Ignore List, države u DXCC filtre), **Hide partially transmitted messages** (sakrij djelomično poslane poruke) i broj FT8 prolaza; lozinke i tokeni nikad se ne preuzimaju;
 - **uvoz dnevnika** iz QLog-a, Log4OM-a, CQRLOG-a ili iz ADIF datoteke (**Datoteka › Dnevnik › Uvezi QSO-ove**). Izvorni dnevnik se nikad ne dira;
 - provjeru **pozivnog znaka, lokatora i zvučne kartice**. Ako zvučna kartica nedostaje, upozorenje to odmah kaže.
 
@@ -180,7 +203,9 @@ Da biste sve ponovili od početka, upotrijebite **Datoteka › Vođena ponovna k
 
 ## Profili stanice
 
-Ako koristite više uređaja ili stanica, svaka konfiguracija WSJT-X-a je **profil**. Izbornik **☰ › Profili** ih navodi: aktivni je označen, ostali se aktiviraju jednim klikom (uređaj, zvuk i sve postavke profila mijenjaju se zajedno). U normalnom i JTDX prikazu gumb s nazivom profila (s «+» za novi profil) nalazi se u plavoj traci na vrhu.
+Ako koristite više uređaja ili stanica, svaka konfiguracija WSJT-X-a je **profil**. Izbornik **☰ › Profili** ih navodi: aktivni je označen, ostali se aktiviraju jednim klikom (uređaj, zvuk i sve postavke profila mijenjaju se zajedno).
+
+**Podprofili po pozivnom znaku** su nešto drugo: mijenjaju samo pozivni znak i lokator (na primjer IC8TEM kod kuće i IC8TEM/P na terenu), a dekodiranja ostaju. U normalnom i JTDX prikazu birate ih u **biraču profila** u plavoj traci na vrhu, odmah iza naslova: njegov izbornik navodi profile (kvačica je na aktivnom) uz **New profile…** (novi profil), **Edit this profile…** (uredi ovaj profil) i **Delete this profile…** (izbriši ovaj profil), a **«+»** pokraj njega stvara novi. Ako je plava traka preuska (prozor uži od otprilike 900 piksela), birač profila ustupa mjesto gumbu s nazivom profila na dnu; u kompaktnom i MSHV prikazu gumb je u donjoj traci. Promjena se odbija dok odašiljate ili imate QSO na pola.
 
 # Glavni prozor
 
@@ -191,7 +216,7 @@ Ako koristite više uređaja ili stanica, svaka konfiguracija WSJT-X-a je **prof
 - **Kartica naredbi**: poruke Tx1–Tx6, frekvencija, sat, veliki gumbi (Omogući TX, Zaustavi TX, Monitor, Ugađanje), glasnoća RX i TX.
 - **Desni stupac**: sklopive kartice **Stanje**, **Redovi čekanja i popisi**, **Dekodiranje**, FT8 Activity i Filtri. Povucite traku na rubu da ga proširite ili suzite; dvostruki klik vraća automatsku širinu.
 - **Tipke vrsta rada i opsega**: gore ili desno u stupcu (**Pogled › Opsezi i načini desno**). U **Pogled › Tipke vrsta rada i opsega…** birate koje tipke prikazati. Ako redovi tipki ne stanu, ili s isključenim **Pogled › Show the Mode and Band rows** (prikaži redove Vrsta rada i Opseg), **Vrsta rada** i **Opseg** postaju padajući popisi u plavoj traci na vrhu (*Postavke › Razno › Mode and Band rows:*, redovi Vrsta rada i Opseg: Automatski / Always shown, uvijek prikazani / Always hidden, uvijek skriveni; Automatski skriva redove kad je prozor uži od 1100 piksela).
-- **Spektar**: zadano prikazuje 0-3000 Hz; dekodiranje i dalje seže najmanje do 4000 Hz.
+- **Spektar**: zadano prikazuje 0-3000 Hz; dekodiranje i dalje seže najmanje do 4000 Hz (i kasna faza i drugi SDR kanal; donja granica slijedi **Početak**).
 
 ## Automatski raspored i mali zasloni
 
@@ -202,6 +227,8 @@ Ako koristite više uređaja ili stanica, svaka konfiguracija WSJT-X-a je **prof
 - **Klasični**: raspored WSJT-X-a.
 
 U istom izborniku, u dijelu s prikazima, birate prikaz: **Normalni prikaz**, **Kompaktni prikaz**, **MSHV prikaz** ili **JTDX prikaz**. Od inačice 1.11.0 naredbe su iste u svim prikazima; naredba koja je uključena, a prikaz je ne pokazuje, navodi se u «⚠ Active, not shown here: …» (aktivno, ovdje nije prikazano).
+
+**JTDX prikaz** koristi **tri stupca** (Aktivnost na opsegu, RX frekvencija i naredbe jedno uz drugo) kad prozor to dopušta, na primjer na zaslonima od 15" s 1366×768 ili 1280×720. **JTDX view, two columns** (JTDX prikaz, dva stupca) stavlja dekodiranja jedno uz drugo u punoj širini, a naredbe u traku ispod.
 
 Ako odabrani raspored ne stane u prozor, NBMODES koristi najbliži koji stane i zapisuje to u dnevnik (red «Disposizione finestra»).
 
@@ -224,7 +251,8 @@ Kartica **Stanje** u mreži prikazuje: uređaj i CAT, TX, snagu i SWR, trenutnu 
 ## Sat i razdoblje
 
 - Veliki **UTC sat** prikazuje vrijeme računala. Odstupanje od NTP poslužitelja («NTP +0.03 s», zadano `pool.ntp.org`, mijenja se desnim gumbom) nalazi se u traci dolje desno i postaje crveno iznad ±0,5 s.
-- **Upozorenje sata**: u zaglavlju Aktivnosti na opsegu pojavljuje se upozorenje, na primjer «⚠ Sat žuri 0.72 s (NTP)», s gumbom **Correct** (ispravi): NBMODES pomiče vlastita razdoblja do ±3 s, bez diranja Windowsova sata; **Ukloni** vraća na sat računala; desnim klikom birate **Ispravi automatski**. Ispravak se ne sprema.
+- **Automatski ispravak sata** (od inačice 1.11.0): NBMODES mjeri sat prema NTP poslužitelju (ili, ako nijedan poslužitelj ne odgovara dulje od 30 minuta, prema prosječnom DT-u FT8/FT4 dekodiranja) i **sam ga ispravlja** do ±3 s, jedan korak po razdoblju, nikad dok odašiljate ili ugađate. Pomiče samo vlastita razdoblja (prijam, odašiljanje, UTC vrijeme dekodiranja); Windowsov sat se ne dira. Ispravak se ne sprema. Mali prozor gore desno u glavnom prozoru upozorava ne blokirajući ništa, na primjer «⚠ Sat žuri 0.72 s (NTP)», s gumbima **Correct … s** (ispravi … s) i **Remove correction** (ukloni ispravak) te okvirom **Ispravi automatski**. Ako sat odstupa više od 3 s, kaže vam da namjestite vrijeme u Windowsu (*Postavke › Datum i vrijeme › Sinkroniziraj sada*).
+- **Desni klik na NTP odstupanje** u donjoj traci: **Ispravi automatski** (zadano uključeno; kad je isključeno, NBMODES samo upozorava), **Remove correction (… s)** (ukloni ispravak) i **NTP poslužitelj...** za izbor drugog poslužitelja.
 - **Traka razdoblja** je zelena u vašem razdoblju, siva tijekom prijama i crvena tijekom odašiljanja.
 - Okvir **TX 15/45** (ili 00/30) govori u kojoj polovini minute odašiljate.
 
@@ -251,10 +279,15 @@ Otvaraju se s **Datoteka › Postavke...** ili **F2**. Ako ih otvorite tijekom p
 - **Pomaci transvertera**: u **Postavke › Frekvencije**, za svaki opseg, s odvojenim RX i TX pomacima (stupac *Offset TX*; prazno = kao RX).
 - Ako **uređaj odbije opseg** (na primjer 144 MHz na uređaju samo za HF), odmah se pojavljuje upozorenje, a frekvencija ostaje promjenjiva.
 - **Pojedinačne CI-V greške** (IC-7300 i slični): Hamlib pokušava tri puta prije nego zatvori upravljanje. Savjet: *CI-V Transceive* isključen i nijedan drugi program na istom CI-V priključku.
+- **Uređaj ne odgovara** (od inačice 1.11.0): crveni okvir «Greška upravljanja uređajem» ima poveznice **Postavke**, **Pronađi CAT postavke…** i **Detalji** (zadnje Hamlibove poruke). Ako uređaj ne odgovara 45 sekundi (veza je zaglavila unutar upravljačkog programa njegova priključka), upozorenje vam kaže da na nekoliko sekundi izvučete USB kabel uređaja (ili da uređaj isključite i ponovno uključite); NBMODES se sam ponovno spaja svakih 5 s, nakon prve minute svakih 30 s, a odašiljanje ostaje isključeno dok ga ponovno ne uključite.
+- **TCI** (od inačice 1.11.0): ako SDR program prestane odgovarati dok je veza još otvorena, NBMODES nakon 10 sekundi ponovno traži RX zvuk, a nakon 20 sekundi bez znakova života zatvara vezu i sam se ponovno spaja svakih 5 sekundi, nikad dok odašiljate. Okvir «TCI connection lost» (TCI veza izgubljena) to javlja; ništa se ne odašilje dok se veza ne vrati.
+- **Zatvaranje i zaglavljena kopija**: pri zatvaranju NBMODES na uređaj čeka najviše 10 sekundi. Ako je pri sljedećem pokretanju prethodna kopija još zaglavljena, gumb **Close the stuck copy and start normally** (zatvori zaglavljenu kopiju i pokreni normalno) je zatvara.
 
 ### Više programa na istom uređaju
 
 NBMODES nudi **rigctld poslužitelj** (127.0.0.1:4532) i **TCI poslužitelj** (ws://127.0.0.1:41001) za druge programe: **Alati › Poslužitelji za druge programe**. To je bolje od razdjelnika priključka: ako NBMODES na svom CAT priključku vidi odgovore namijenjene drugom programu, javlja to u kartici Stanje («CAT: missing replies»).
+
+**Dva NBMODES-a na istom uređaju: samo slušanje** (od inačice 1.11.0). Ako otvorite drugi NBMODES s istim uređajem (isti COM priključak, ili ista TCI adresa, priključak i prijamnik), pojavljuje se okvir «Radio already in use» (uređaj je već u uporabi), a druga kopija pokreće se **bez CAT-a, samo za slušanje**: prima zvuk (sa zvukom preko TCI-ja ni to), ne upravlja uređajem i ne odašilje; Omogući TX, Ugađanje i CQ su sivi. Vaše postavke se ne mijenjaju: da biste odande upravljali uređajem, zatvorite drugi NBMODES i ponovno pokrenite ovaj. Ne vrijedi za rigctld, Omni-Rig, DX Lab, HRD i FLRig, koji već dijele uređaj; RX1 i RX2 istog TCI uređaja ne blokiraju jedan drugoga.
 
 ## Zvuk
 
@@ -361,6 +394,7 @@ U kartici Filtri, **«Odrađeno = cijela skupina opsega»**: pozivni znak odrađ
 - **Bypass** (zaglavlje Aktivnosti na opsegu): na trenutak prikazuje sve; nikad nije uključen zajedno s **Filteri** i CQ/73.
 - **Highlight callsigns, grids and countries** (istakni pozivne znakove, lokatore i države), kao u JTDX-u: redovi koje tražite ispisuju se velikim kosim slovima u vašoj boji, a ništa se ne skriva.
 - Tko vas zove, uvijek je **crven** (crvena pozadina, crni tekst) u svim prikazima.
+- **☰ › Dekodiranje › Lines to show › Hide partially transmitted messages** (redovi za prikaz › sakrij djelomično poslane poruke; od inačice 1.11.0, kao u JTDX-u): ako promijenite poruku unutar 2 sekunde od početka odašiljanja, red napola poslane poruke zamjenjuje se novim.
 
 # Održavanje QSO-a
 
@@ -375,6 +409,7 @@ Sa složenim ili nestandardnim pozivnim znakovima Tx1 je obavezan. U Fox/Houndu 
 - Radi kao u WSJT-X-u, uz pravilo JTDX-a: ako stanica koju zovete ne odgovara, a odgovara stanica koju ste zvali u zadnje 2 minute, automatski slijed **prelazi na nju** (redovi `W2` u dnevniku). Ne vrijedi za Multi Answer s utorima.
 - TX ne kreće ako je prekasno: u FT8 unutar 4,5 s od početka razdoblja, u FT4 unutar 1,8 s. Nakon toga skraćena poruka se više ne bi mogla dekodirati.
 - QSO se upisuje kao u WSJT-X-u. S Multi Answerom isti pozivni znak se ne upisuje dvaput unutar 10 minuta.
+- **Tx CQ**: CQ frekvencija pokraj njega može se upisati samo s uključenim **Tx CQ**. Sa složenim pozivnim znakom izvan kratkog popisa **Tx CQ** je siv; od inačice 1.11.0 odmah postaje siv, i kad zatvorite Postavke ili promijenite podprofil.
 
 ## Traženi i DXpedicije
 
@@ -561,7 +596,7 @@ Iz istog I/Q toka NBMODES može slušati **dvije frekvencije zajedno** (na primj
 - **QRZ Logbook i Club Log**: *Datoteka › Dnevnik › Slanje loga (QRZ, Club Log)*. Na kraju QSO-a se šalje; vjerodajnice ostaju u spremištu ključeva; ako slanje ne uspije, ostaje u redu.
 - **Opcije iz JTDX-a** (zadano isključene): udaljenost u komentaru QSO-a, dvostruki klik koji kopira pozivni znak, prazni DX Call i Grid pri izlasku.
 - **Raspored FT8 opsega**: 24-satna UTC tablica s opsegom za svaki sat; promjena se nikad ne događa tijekom TX-a ili QSO-a.
-- **CALL3.TXT i LoTW**: *Datoteka › Popisi i baze podataka* ažurira CALL3.TXT i popis LoTW-a, i svaki dan, te popunjava lokatore koji nedostaju iz G7VRD-a. CALL3.TXT instaliran s programom već sadrži fiksne lokatore iz IC8TEM-ovih dnevnika (blok `// [NBMODES-FISSI]`), vhf.csv i JTDX call3; pri prvom pokretanju nove inačice vaš se CALL3.TXT jednom prepisuje (prethodni ostaje u CALL3.bak). Vaši ručni unosi ostaju iznad svega.
+- **CALL3.TXT i LoTW**: *Datoteka › Popisi i baze podataka* ažurira CALL3.TXT i popis LoTW-a, i svaki dan, te popunjava lokatore koji nedostaju iz G7VRD-a. CALL3.TXT instaliran s programom već sadrži fiksne lokatore iz IC8TEM-ovih dnevnika (blok `// [NBMODES-FISSI]`), vhf.csv i JTDX call3; pri prvom pokretanju nove inačice vaš se CALL3.TXT jednom prepisuje (prethodni ostaje u CALL3.bak). Vaši ručni unosi ostaju iznad svega. Od inačice 1.11.0 CALL3.TXT se čita u djeliću sekunde; naučeni lokatori zapisuju se najviše jednom na sat i pri zatvaranju, a dok se popis ponovno čita, traka stanja prikazuje «Preparing the callsign list…» (pripremam popis pozivnih znakova…).
 - **Promijenjeni lokatori**: kad stanica šalje lokator različit od CALL3 barem 3 razdoblja u 2 različite minute, NBMODES ga ažurira. Mala mreža uči iz stvarnih ishoda i može postati samo stroža.
 
 # Alati za provjeru
@@ -570,9 +605,15 @@ Iz istog I/Q toka NBMODES može slušati **dvije frekvencije zajedno** (na primj
 
 Svaka testna inačica zapisuje detaljan dnevnik `NBMODES-verbose.log` u mapu podataka (`%LOCALAPPDATA%\NBMODES-IC8TEM`), s vremenima u **UTC-u**. Sadrži osobine računala, svako dekodiranje, svaki izbor automatskog slijeda, Multi Answera, Lova i kasne faze, svaku promijenjenu opciju (prije → poslije) i mjerenja resursa. To je prvo što treba poslati kad nešto pođe po zlu.
 
+Stari redovi idu u mapu `verbose-archive`, jedna datoteka po danu; od inačice 1.11.0 datoteke starije od **Zadrži u arhivi** (zadano 30 dana) same se brišu. Trenutna datoteka se nikad ne briše.
+
 ## Prijavi problem
 
 **Pomoć › Prijavi problem…** priprema zip s detaljnim dnevnikom, ALL.TXT-om i snimkama zaslona, za slanje IC8TEM-u.
+
+## Kad NBMODES ne odgovara
+
+Od inačice 1.11.0 NBMODES nadzire vlastiti prozor. Ako ostane zamrznut **60 sekundi** (dulje odmah nakon pokretanja, s otvorenim dijaloškim prozorom ili tijekom dugih radnji), sam priprema paket za podršku i sprema ga na **Radnu površinu** (ili u Dokumente), a zatim otvara prozor **«NBMODES is not responding»** (NBMODES ne odgovara) s mjestom gdje je spremio paket, koji šaljete IC8TEM-u uz nekoliko riječi o tome što ste radili. Odaberite **Wait** (čekaj; ako se NBMODES oporavi, prozor sam nestaje) ili **Zatvori** (NBMODES se odmah zatvara). NBMODES se nikad ne zatvara sam.
 
 ## Resursi
 
@@ -580,7 +621,7 @@ Svaka testna inačica zapisuje detaljan dnevnik `NBMODES-verbose.log` u mapu pod
 
 ## Automatska ažuriranja
 
-**Pomoć › Automatska ažuriranja…**: NBMODES provjerava GitHub oko 90 sekundi nakon pokretanja, a zatim jednom dnevno, i gleda samo službene inačice. Sam preuzima novu inačicu, provjerava je (SHA-256) i pita **«Install now?»** (instalirati sada?). S **Install now** instalira čim je stanica neaktivna (bez TX-a, Omogući TX i Ugađanje isključeni, nijedan dijaloški prozor otvoren) barem 2 minute, a zatim se ponovno pokreće s istim uređajem; s **Kasnije** ponovno pita pri sljedećem pokretanju. Prije instalacije sprema sigurnosnu kopiju i vraća se na prethodnu inačicu ako nešto pođe po zlu. Nikad ne prekida odašiljanje. GitHub token nije potreban. S inačice 1.9.0 ili 1.10.0 jednom ručno instalirajte 1.11.0 (vidi «Kako prijeći na 1.11.0»).
+**Pomoć › Automatska ažuriranja…**: NBMODES provjerava GitHub oko 90 sekundi nakon pokretanja, **najviše jednom dnevno** (ako je zadnja provjera bila prije manje od 20 sati, ne provjerava; **Provjeri sada** uvijek radi), i gleda samo službene inačice. Sam preuzima novu inačicu, provjerava je (SHA-256) i pita **«Install now?»** (instalirati sada?). S **Install now** instalira čim je stanica neaktivna (bez TX-a, Omogući TX i Ugađanje isključeni, nijedan dijaloški prozor otvoren) barem 2 minute, a zatim se ponovno pokreće s istim uređajem; s **Kasnije** ponovno pita pri sljedećem pokretanju. Prije instalacije sprema sigurnosnu kopiju i vraća se na prethodnu inačicu ako nešto pođe po zlu. Sigurnosna kopija (mapa `.nbm-old`) briše se pri prvom uspješnom pokretanju nove inačice; ako se nova inačica ne pokrene, ponovno instalirajte prethodnu sa stranice izdanja (releases). Nikad ne prekida odašiljanje. GitHub token nije potreban. S inačice 1.9.0 ili 1.10.0 jednom ručno instalirajte 1.11.0 (vidi «Kako prijeći na 1.11.0»). Opcija se zove **Check, download and verify by itself, then ask before installing** (sam provjeri, preuzmi i potvrdi, zatim pitaj prije instalacije) i zadano je uključena.
 
 ## Spremljene datoteke
 
@@ -620,7 +661,9 @@ Prolazi beta8 postoje samo s jednodretvenim dekoderom; SD, superldpc, BP+OSD i F
 | AP redovi se pojavljuju kasno | To je a priori filtar: pričekajte potvrdu ili snizite prag u testu |
 | Prozor ne stane na zaslon | *Pogled › Raspored glavnog prozora › Automatski* i, ispod 1600×900, *Mali zaslon*; ili kompaktni ili JTDX prikaz |
 | Ažuriranja ne stižu (1.9.0 ili 1.10.0) | Jednom ručno instalirajte 1.11.0 instalacijskim programom x64 ili x86 s GitHuba |
-| Program se zatvara ili zamrzava | *Pomoć › Prijavi problem…* i pošaljite zip |
+| Drugi NBMODES ne može odašiljati («samo slušanje») | Drugi NBMODES upravlja istim uređajem: zatvorite ga i ponovno pokrenite ovaj |
+| Uređaj ne odgovara, crveni okvir nakon 45 s | Izvucite USB kabel uređaja na nekoliko sekundi (ili isključite i ponovno uključite uređaj): NBMODES se sam ponovno spaja |
+| Program se zatvara ili zamrzava | Ako se zamrzne na 60 s, prozor «NBMODES is not responding» priprema zip na Radnoj površini: pošaljite ga IC8TEM-u. Inače *Pomoć › Prijavi problem…* i pošaljite zip |
 
 # Korisni prečaci
 

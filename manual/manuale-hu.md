@@ -45,10 +45,12 @@ Az 1.11.0 rendet tesz a kezelőfelületen (egyetlen ☰ menü minden nézetben, 
 ## A nézetek: mindenhol ugyanazok a parancsok
 
 - **Egy parancs minden nézetben ugyanaz**: az Auto-Vál., a Csak CQ, az F Tol, a «Tx CQ» és a Tx frekv.marad (a JTDX nézetben a neve **Tx/Rx Split**) minden nézetben ugyanúgy működik, és a másolatok szürkék, ha a valódi parancs szürke. Ha egy nézet nem mutat egy bekapcsolt parancsot, ezt kiírja: «**⚠ Active, not shown here: …**» (aktív, de itt nem látható).
-- **Profil, Üzemmód és Sáv a kék sávban**: a profil nevét mutató gomb («+» jellel új profilhoz) a felső kék sávban van, közvetlenül a cím után és a ☰ Menü előtt. Az Üzemmód és Sáv sorok elrejthetők a **Nézet › Show the Mode and Band rows** (az Üzemmód és Sáv sorok megjelenítése) menüponttal vagy a **Beállítások › Egyebek › Mode and Band rows:** (Üzemmód és Sáv sorok) beállítással (Automatikus / **Always shown** (mindig látható) / **Always hidden** (mindig rejtett)). **Automatikus** esetén (alapértelmezés) el vannak rejtve, ha az ablak 1100 pixelnél keskenyebb; ilyenkor a kék sávban megjelennek az **Üzemmód** és **Sáv** legördülő listák, ugyanazokkal az üzemmódokkal és sávokkal, mint a gombok.
+- **Profil, Üzemmód és Sáv a kék sávban**: a **profilválasztó** (a profil neve, «+» jellel új profilhoz) a felső kék sávban van, közvetlenül a cím után és a ☰ Menü előtt. Ha a kék sáv túl keskeny (kb. 900 pixelnél keskenyebb ablak), a profilválasztó helyett alul egy gomb jelenik meg a profil nevével; a kompakt és az MSHV nézetben ez a gomb az alsó sávban van. Az Üzemmód és Sáv sorok elrejthetők a **Nézet › Show the Mode and Band rows** (az Üzemmód és Sáv sorok megjelenítése) menüponttal vagy a **Beállítások › Egyebek › Mode and Band rows:** (Üzemmód és Sáv sorok) beállítással (Automatikus / **Always shown** (mindig látható) / **Always hidden** (mindig rejtett)). **Automatikus** esetén (alapértelmezés) el vannak rejtve, ha az ablak 1100 pixelnél keskenyebb; ilyenkor a kék sávban megjelennek az **Üzemmód** és **Sáv** legördülő listák, ugyanazokkal az üzemmódokkal és sávokkal, mint a gombok.
 - **Normál nézet kis ablakban**: kb. 1440×900 alatt az Állapot oszlop egy **Állapot** gombbá csukódik össze; 1100 pixel alatt a dekódolási ablakok szélesebbek lesznek.
 - **Kompakt nézet**: kikapcsolt Multi Answer mellett ott van a **Commands** (Parancsok) doboz a kártya parancsaival, a gombok alatt pedig mindig a **Vol RX**, a **Vol TX** és a **Tx frekv.marad**.
 - **JTDX nézet**: a dekódolások és a jobb oldali rész közötti elválasztó mozgatható, és a helyzete megmarad; a Fox kártya 1024×768-on is teljes egészében látszik.
+- **JTDX nézet három oszloppal**: 15 hüvelykes képernyőkön (1366×768, 1280×720) a Sávaktivitás, az RX frekvencia és a parancsok egymás mellett vannak. A **JTDX view, two columns** (JTDX nézet, két oszlop) a második lehetőség a **☰ › Nézet › A főablak elrendezése** alatt: a dekódolások teljes szélességben egymás mellett, a parancsok alattuk egy sávban. 1366 pixelig a Multi Answer kártya tömörebb.
+- **Teljes méretű ablak az első indításkor**: első alkalommal a főablak teljes képernyőre nagyítva nyílik meg; utána úgy nyílik meg, ahogy bezártad.
 - **MSHV nézet**: ha kevés a hely, először a spektrum enged, így a dekódolások és a parancsok teljesek maradnak; MSK144-re váltva a parancsok már nem ugranak el a helyükről.
 - **Keskenyebb spektrum**: 4:3-as monitorokon a vízesés 1024 pixelen 0–3000 Hz-ig szűkülhet, a fejléc több sorba tördelődik, és van **Scale** (Skála) mező, mint a JTDX-ben.
 - **Hangspektrum 0-tól 3000 Hz-ig** alapértelmezésben: első megnyitáskor a spektrum 0–3000 Hz-et mutat, és a **Kezdő** mező mindig látható marad a fejlécben. A **dekódolás** viszont mindig legalább 4000 Hz-ig ér: a 3000 Hz feletti jeleket akkor is dekódolja, ha a spektrumon nem látod őket.
@@ -74,7 +76,7 @@ Lásd a **Színek, értesítések és szűrők** fejezetet.
 
 ## Teljesebb importálás a JTDX-ből
 
-A **☰ › Fájl › Beállítások importálása WSJT-X / JTDX / MSHV programból…** most a JTDX-ből átveszi a két színkészletet (világos és sötét), az üzenetszűrőket, a keresettek listáit, a riasztásokat és a legfeljebb 8 karakteres lokátort; TCI hang esetén a TCI-n keresztüli TX hangot is bekapcsolja. Jelszavakat és tokeneket soha nem vesz át. Lásd a **Telepítés és első indítás** fejezetet.
+A **☰ › Fájl › Beállítások importálása WSJT-X / JTDX / MSHV programból…** most a JTDX-ből átveszi a két színkészletet (világos és sötét), az üzenetszűrőket, a keresettek listáit, a riasztásokat és a legfeljebb 8 karakteres lokátort; TCI hang esetén a TCI-n keresztüli TX hangot is bekapcsolja. Átveszi a keresett országokat is (a WAE entitásokkal együtt), a JTDX szűrőit, amelyek hívójeleket vagy országokat rejtenek el (ha a JTDX-ben be voltak kapcsolva), a **Hide partially transmitted messages** (részben elküldött üzenetek elrejtése) beállítást és az FT8 menetek számát. Jelszavakat és tokeneket soha nem vesz át. Lásd a **Telepítés és első indítás** fejezetet.
 
 ## Dekódolás
 
@@ -82,6 +84,8 @@ A **☰ › Fájl › Beállítások importálása WSJT-X / JTDX / MSHV programb
 - **JTDX rc9 front end** és **WSJT-X b8 in addition**: az FT8 dekóder két kísérleti beállítása, alapból kikapcsolva.
 - **MSK144**: egy pinget csak egyszer dekódol, nincsenek dupla sorok.
 - **Lokátorkeresés** (Keresés gomb, Ctrl+L, dupla kattintás) a CALL3.TXT egymillió során túl is: korábban az OM6KDD utáni hívójeleket nem találta meg.
+- **Dekódolás legalább 4000 Hz-ig**: a késői fázis és a második SDR csatorna is, amely korábban 3200 Hz-nél megállt.
+- **A Tx CQ azonnal szürke**, amikor a hívójel összetetté válik, a Beállítások bezárásakor és alprofil-váltáskor is; a CQ frekvencia csak bekapcsolt **Tx CQ** mellett írható be.
 - **Két nyitott NBMODES**: a késői fázis dekódolásai már nem keverednek a két példány között.
 
 ## Rádió és CAT
@@ -93,6 +97,11 @@ A **☰ › Fájl › Beállítások importálása WSJT-X / JTDX / MSHV programb
 - **ALC**: a Vol TX korlátja rögzített marad, és már nem csökken azoknál a rádióknál, amelyek az ALC-t csak 0 vagy 100%-ként küldik.
 - **Dupla kattintás egy spotra bekapcsolt TX engedélyezése mellett**: a sáv megváltozik, és a TX engedélyezése kikapcsol, így a régi üzenet nem megy ki az új sávon.
 - Linuxon a hangkártya legördülő listája normál lista görgetősávval.
+- **TCI-s rádiók**: ha az SDR program (ExpertSDR, Thetis…) nyitott kapcsolat mellett nem válaszol többé, vagy nem érkezik RX hang, az NBMODES ezt észreveszi, kiírja az állapotsorba, és 5 másodpercenként magától újracsatlakozik; amíg a kapcsolat vissza nem áll, nem ad.
+- **Második NBMODES ugyanazon a rádión**: ha egy másik NBMODES már vezérli ugyanazt a rádiót (ugyanaz a COM port vagy ugyanaz a TCI), a második példány **CAT nélkül, csak vételre** indul: veszi a hangot, nem vezérli a rádiót, és nem ad. A beállítások nem változnak.
+- **A meghajtóban elakadt CAT**: ha a rádió 45 másodpercig nem válaszol, egy figyelmeztetés elmondja, mit tegyél (húzd ki néhány másodpercre az USB-kábelt); az NBMODES magától újracsatlakozik. A piros mezőben a **Részletek** hivatkozás mutatja az utolsó Hamlib üzeneteket, a Hamlib hibáját pedig egyetlen mondatban írja ki.
+- **Indításkor elakadt példány**: ha az NBMODES egy példánya bezáráskor elakadt, indításkor bezárhatod, és normálisan indíthatsz.
+- **Magától javított óra**: ha a PC órája siet vagy késik, az NBMODES az NTP kiszolgálóval (vagy ha egyik kiszolgáló sem válaszol, a dekódolások átlagos DT-jével) méri, és vételhez és adáshoz legfeljebb 3 másodpercet javít, a Windows órájához nem nyúlva. Lásd az «Óra és periódus» részt **A főablak** fejezetben.
 
 ## Napló
 
@@ -120,13 +129,23 @@ A Tx1–Tx7 makrók az MSHV mintájára, MSK144-hez, FT8-hoz, FT4-hez, Q65-höz 
 
 ## Memória kevés RAM-mal
 
-- **Vízesés és grafikus kártya**: egyes grafikus kártyákkal a GPU által rajzolt vízesés egyre több memóriát foglalt. Most az NBMODES ezt észreveszi, a rajzolást a processzorra helyezi át, és ezt az állapotsorban jelzi. A **☰ › Nézet › Vízesés és spektrum rajzolása › Automatikus (GPU, ha alkalmas)** beállítással 7 nap múlva újra megpróbálja a GPU-t; a **Mindig a GPU-val** beállítással a GPU-n marad.
-- **A panelek előzményei**: 4 GB vagy kevesebb RAM-mal rendelkező PC-ken a dekódolási panelek az utolsó 2000 sort őrzik meg, így hosszú munkamenetekben sem nő a memória.
+- **Vízesés és grafikus kártya**: egyes grafikus kártyákkal a GPU által rajzolt vízesés egyre több memóriát foglalt. Most az NBMODES ezt észreveszi, a rajzolást a processzorra helyezi át, és ezt az állapotsorban jelzi. A **☰ › Nézet › Megjelenés › Vízesés és spektrum rajzolása › Automatikus (GPU, ha alkalmas)** beállítással 7 nap múlva újra megpróbálja a GPU-t; a **Mindig a GPU-val** beállítással a GPU-n marad.
+- **A panelek előzményei**: 4 GB vagy kevesebb RAM-mal rendelkező PC-ken a dekódolási panelek az utolsó 2000 sort őrzik meg (a 32 bites verzióban mindig), így hosszú munkamenetekben sem nő a memória.
+- **Gyorsabb CALL3.TXT**: a másodperc töredéke alatt beolvassa, a késői fázis nem tart belőle második példányt a memóriában, és a fájlt legfeljebb óránként egyszer és bezáráskor menti.
+
+## Bezárás, lefagyások és naplók
+
+- **Nincs több lefagyás bezáráskor**: a rádióra legfeljebb 10 másodpercig vár, a CALL3.TXT-t a háttérben írja; az NBMODES akkor is bezáródik, ha a rádió vagy egy kapcsolat nem válaszol.
+- **Figyelmeztetés lefagyáskor**: ha az NBMODES 60 másodpercig lefagyva marad, egy «NBMODES is not responding» (az NBMODES nem válaszol) ablak jelzi ezt, és az Asztalon elkészít egy támogatási zip fájlt, amelyet elküldhetsz IC8TEM-nek. Választhatsz: **Wait** (Várakozás) vagy **Bezárás**.
+- **«Preparing the callsign list…»** (a hívójellista előkészítése…): ez a sor jelenik meg az állapotsorban, amíg az NBMODES újra beolvassa a hívójellistát, így nem tűnik lefagyottnak.
+- **Részletes naplók**: az utolsó 30 nap marad meg, a régebbiek maguktól törlődnek.
 
 ## Biztonságosabb frissítések és mentett fájlok
 
 - **Frissítések megerősítéssel**: csak hivatalos verziók, nem kell tokent létrehozni, adás közben soha, egyetlen letöltött példány, biztonsági másolat telepítés előtt, és visszatérés az előző verzióra, ha valami rosszul sül el.
 - **A mentett fájlok takarítása**: a «Mentett fájlok törlése 30 nap után» és a «Mentett WAV fájlok megtartása» csak azokat a fájlokat törli, amelyeknek a nevét a program adta; korábban az első a mappában minden régi fájlt törölt.
+- **Frissítés-ellenőrzés legfeljebb naponta egyszer**: az NBMODES nem kérdezi a GitHubot minden indításkor; az **Ellenőrzés most** mindig azonnal ellenőriz.
+- **Kezdőképernyő**: ha bejelölted a **Do not show this again** (ne mutassa többé) négyzetet, minden új verzióval egyszer újra megjelenik; a négyzet most mindig fogadja a kattintást.
 
 ## Köszönet
 
@@ -168,11 +187,15 @@ Köszönet az **NB2** szűrők (NR0V, LZ2HV, DL2FW) és a **ZAP** (K1JT és a WS
 2. A telepítő nem tartalmazza az SDRplay API-t és az ExtIO-hoz szükséges Icom DLL-t: ha kellenek, töltsd le őket a gyártók oldaláról.
 3. Az első indításkor lefut az **automatikus átvételi teszt**: ellenőrzi a hangot, a CAT-ot, a dekódert teszt WAV fájlokon, a mappákat és a hálózatot, és az eredményt a részletes naplóba írja (`COLLAUDO` sorok). Soha nem ad.
 
+## A kezdőképernyő és a főablak az első indításkor
+
+Amíg az NBMODES indul, megjelenik a **kezdőképernyő**. Ha bejelölöd a **Do not show this again** (ne mutassa többé) négyzetet, többé nem látod, de az 1.11.0 óta **minden új verzióval egyszer** újra megjelenik. Az első indításkor a főablak **teljes képernyőre nagyítva** nyílik meg; utána úgy nyílik meg, ahogy bezártad.
+
 ## Vezetett első indítás
 
 Az első indításkor egy ablak lépésről lépésre felajánlja:
 
-- a **beállítások importálását** a WSJT-X-ből, JTDX-ből vagy MSHV-ből (**Fájl › Beállítások importálása WSJT-X / JTDX / MSHV programból…**). A többi program fájljait csak olvassa: előnézetet látsz, és a beállítások az OK megnyomásakor lépnek életbe. A JTDX-ből a színeket (világos és sötét), az üzenetszűrőket, a keresettek listáit, a riasztásokat és a legfeljebb 8 karakteres lokátort is átveszi; jelszavakat és tokeneket soha nem vesz át;
+- a **beállítások importálását** a WSJT-X-ből, JTDX-ből vagy MSHV-ből (**Fájl › Beállítások importálása WSJT-X / JTDX / MSHV programból…**). A többi program fájljait csak olvassa: előnézetet látsz, és a beállítások az OK megnyomásakor lépnek életbe. A JTDX-ből a színeket (világos és sötét), az üzenetszűrőket, a keresettek listáit, a riasztásokat és a legfeljebb 8 karakteres lokátort is átveszi, valamint a keresett országokat (a WAE entitásokat is, például IT9 Szicília), a JTDX szűrőit, amelyek hívójeleket vagy országokat rejtenek el (csak ha a JTDX-ben be voltak kapcsolva: a hívójelek az Ignore Listbe, az országok a DXCC szűrőkbe kerülnek), a **Hide partially transmitted messages** (részben elküldött üzenetek elrejtése) beállítást és az FT8 menetek számát; jelszavakat és tokeneket soha nem vesz át;
 - a **napló importálását** QLog, Log4OM, CQRLOG programból vagy ADIF fájlból (**Fájl › Napló › QSO-k importálása**). Az eredeti naplóhoz soha nem nyúl;
 - a **hívójel, a lokátor és a hangkártya** ellenőrzését. Ha hiányzik a hangkártya, egy figyelmeztetés azonnal jelzi.
 
@@ -180,7 +203,9 @@ Ha mindent elölről akarsz kezdeni, használd a **Fájl › Vezetett újrakonfi
 
 ## Állomásprofilok
 
-Ha több rádiót vagy állomást használsz, minden WSJT-X konfiguráció egy **profil**. A **☰ › Profilok** menü felsorolja őket: az aktív be van jelölve, a többit egy kattintással lehet aktiválni (a rádió, a hang és a profil összes beállítása együtt változik). A normál és a JTDX nézetben a profil nevét mutató gomb («+» jellel új profilhoz) a felső kék sávban van.
+Ha több rádiót vagy állomást használsz, minden WSJT-X konfiguráció egy **profil**. A **☰ › Profilok** menü felsorolja őket: az aktív be van jelölve, a többit egy kattintással lehet aktiválni (a rádió, a hang és a profil összes beállítása együtt változik).
+
+Az **alprofilok hívójelenként** mást jelentenek: csak a hívójelet és a lokátort változtatják (például IC8TEM otthon és IC8TEM/P hordozható állomásként), a dekódolások megmaradnak. A normál és a JTDX nézetben a felső kék sáv **profilválasztójából** választod ki őket, közvetlenül a cím után: a menüje felsorolja a profilokat (az aktív be van jelölve), a **New profile…** (új profil), **Edit this profile…** (a profil szerkesztése) és **Delete this profile…** (a profil törlése) menüpontokkal, a mellette lévő **«+»** pedig újat hoz létre. Ha a kék sáv túl keskeny (kb. 900 pixelnél keskenyebb ablak), a profilválasztó helyett alul egy gomb jelenik meg a profil nevével; a kompakt és az MSHV nézetben ez a gomb az alsó sávban van. Adás közben vagy félbehagyott QSO alatt a váltást elutasítja.
 
 # A főablak
 
@@ -191,7 +216,7 @@ Ha több rádiót vagy állomást használsz, minden WSJT-X konfiguráció egy *
 - **Parancskártya**: Tx1–Tx6 üzenetek, frekvencia, óra, nagy gombok (TX engedélyezése, TX leállítása, Monitor, Hangolás), RX és TX hangerő.
 - **Jobb oldali oszlop**: az összecsukható **Állapot**, **Várólisták és listák**, **Dekódolás**, FT8 Activity és Szűrők kártyák. A szélén lévő csíkot húzva szélesítheted vagy keskenyítheted; dupla kattintás visszaállítja az automatikus szélességet.
 - **Üzemmód- és sávgombok**: felül vagy jobb oldalt egy oszlopban (**Nézet › Sávok és módok jobb oldalon**). A **Nézet › Üzemmód- és sávgombok…** menüpontban választod ki, mely gombok látszanak. Ha a sorok nem férnek el, vagy kikapcsolt **Nézet › Show the Mode and Band rows** (az Üzemmód és Sáv sorok megjelenítése) mellett, az **Üzemmód** és a **Sáv** legördülő listává válik a felső kék sávban (*Beállítások › Egyebek › Mode and Band rows:* Automatikus / Always shown / Always hidden; az Automatikus 1100 pixelnél keskenyebb ablakban elrejti a sorokat).
-- **Spektrum**: alapból 0–3000 Hz-et mutat; a dekódolás ettől még legalább 4000 Hz-ig ér.
+- **Spektrum**: alapból 0–3000 Hz-et mutat; a dekódolás ettől még legalább 4000 Hz-ig ér (a késői fázis és a második SDR csatorna is; az alsó határ a **Kezdő** értéket követi).
 
 ## Automatikus elrendezés és kis képernyők
 
@@ -202,6 +227,8 @@ A **Nézet › A főablak elrendezése** három lehetőséget kínál:
 - **Klasszikus**: a WSJT-X elrendezése.
 
 Ugyanebben a menüben, a «Nézet» részben választod ki a nézetet: **Normál nézet**, **Kompakt nézet**, **MSHV nézet** vagy **JTDX nézet**. Az 1.11.0 óta a parancsok minden nézetben ugyanazok; egy bekapcsolt, de a nézetben nem látható parancsot a «**⚠ Active, not shown here: …**» (aktív, de itt nem látható) felirat jelez.
+
+A **JTDX nézet** **három oszlopot** használ (Sávaktivitás, RX frekvencia és parancsok egymás mellett), ha az ablak engedi, például 15 hüvelykes képernyőkön 1366×768-on vagy 1280×720-on. A **JTDX view, two columns** (JTDX nézet, két oszlop) a dekódolásokat teljes szélességben egymás mellé teszi, a parancsokat pedig alattuk egy sávba.
 
 Ha a választott elrendezés nem fér el az ablakban, az NBMODES a legközelebbi elférőt használja, és ezt a naplóba írja («Disposizione finestra» sor).
 
@@ -224,7 +251,8 @@ Az **Állapot** kártya rácsban mutatja: rádió és CAT, TX, teljesítmény é
 ## Óra és periódus
 
 - A nagy **UTC óra** a PC idejét mutatja. Az NTP kiszolgálótól való eltérés («NTP +0.03 s», alapértelmezés `pool.ntp.org`, jobb gombbal módosítható) a jobb alsó sávban látható, és ±0,5 s felett pirosra vált.
-- **Óra figyelmeztetés**: a Sávaktivitás fejlécében figyelmeztetés jelenik meg, például «⚠ Clock ahead 0.72 s (NTP)», a **Correct** (Javítás) gombbal: az NBMODES legfeljebb ±3 s-mal eltolja a saját periódusait, a Windows órájához nem nyúl; az **Eltávolítás** visszatér a PC órájához; jobb kattintással az **Automatikus javítás** választható. A javítás nem kerül mentésre.
+- **Automatikus órajavítás** (az 1.11.0 óta): az NBMODES az NTP kiszolgálóval méri az órát (vagy, ha 30 percnél hosszabb ideje egyik kiszolgáló sem válaszolt, az FT8/FT4 dekódolások átlagos DT-jével), és **magától javítja** legfeljebb ±3 s-ig, periódusonként egy lépéssel, adás vagy hangolás közben soha. Csak a saját periódusait tolja el (vétel, adás, a dekódolások UTC ideje); a Windows órájához nem nyúl. A javítás nem kerül mentésre. A főablak jobb felső részén egy kis ablak figyelmeztet, anélkül hogy bármit blokkolna, például «⚠ Clock ahead 0.72 s (NTP)», a **Correct … s** (Javítás … s) és a **Remove correction** (javítás eltávolítása) gombokkal és az **Automatikus javítás** jelölőnégyzettel. Ha az óra 3 s-nál többel tér el, azt kéri, hogy állítsd be a Windows idejét (*Beállítások › Dátum és idő › Szinkronizálás most*).
+- **Jobb kattintás az NTP eltérésre** az alsó sávban: **Automatikus javítás** (alapból bekapcsolva; kikapcsolva az NBMODES csak figyelmeztet), **Remove correction (… s)** (javítás eltávolítása) és **NTP szerver...** más kiszolgáló választásához.
 - A **periódussáv** a saját periódusodban zöld, vétel közben szürke, adás közben piros.
 - A **TX 15/45** (vagy 00/30) mező megmondja, a perc melyik felében adsz.
 
@@ -251,10 +279,15 @@ A **Fájl › Beállítások...** menüponttal vagy az **F2** billentyűvel nyí
 - **Egyedi CI-V hibák** (IC-7300 és hasonlók): a Hamlib háromszor próbálkozik, mielőtt bezárja a vezérlést. Tanács: *CI-V Transceive* kikapcsolva, és ugyanazon a CI-V porton ne legyen más program.
 - **Radio power** (a rádió tápellátása): a **☰ › Eszközök › Radio power** be- és kikapcsolja a rádiót, mint a JTDX-ben (két jelölőnégyzet a *Beállítások › Rádió* alatt).
 - **«Szimulál»** split mellett egy más használatból ott maradt VFO B már nem számít adási frekvenciának.
+- **A rádió nem válaszol** (az 1.11.0 óta): a «Rig vezérlési hiba» piros mezőben a **Beállítások**, a **CAT beállítások keresése…** és a **Részletek** (az utolsó Hamlib üzenetek) hivatkozás van. Ha a rádió 45 másodperce nem válaszol (a kapcsolat elakadt a port meghajtójában), egy figyelmeztetés azt kéri, hogy húzd ki néhány másodpercre a rádió USB-kábelét (vagy kapcsold ki és be a rádiót); az NBMODES 5 másodpercenként, az első perc után 30 másodpercenként magától újracsatlakozik, és az adás kikapcsolva marad, amíg újra be nem kapcsolod.
+- **TCI** (az 1.11.0 óta): ha az SDR program nyitott kapcsolat mellett nem válaszol többé, az NBMODES 10 másodperc után újra kéri az RX hangot, 20 másodperc életjel nélkül pedig bezárja a kapcsolatot, és 5 másodpercenként magától újracsatlakozik, adás közben soha. A «TCI connection lost» (a TCI kapcsolat megszakadt) mező ezt jelzi; amíg a kapcsolat vissza nem áll, semmit sem ad.
+- **Bezárás és elakadt példány**: bezáráskor az NBMODES legfeljebb 10 másodpercig vár a rádióra. Ha a következő indításkor egy korábbi példány még elakadva fut, a **Close the stuck copy and start normally** (az elakadt példány bezárása és normál indítás) gomb bezárja.
 
 ### Több program ugyanazon a rádión
 
 Az NBMODES **rigctld kiszolgálót** (127.0.0.1:4532) és **TCI kiszolgálót** (ws://127.0.0.1:41001) kínál más programoknak: **Eszközök › Kiszolgálók más programoknak**. Ez jobb, mint egy portelosztó: ha az NBMODES a saját CAT portján másik programnak szóló válaszokat lát, ezt az Állapot kártyán jelzi («CAT: missing replies»).
+
+**Két NBMODES ugyanazon a rádión: csak vétel** (az 1.11.0 óta). Ha egy második NBMODES-t nyitsz meg ugyanazzal a rádióval (ugyanaz a COM port, vagy ugyanaz a TCI cím, port és vevő), megjelenik a «Radio already in use» (a rádió már használatban van) ablak, és a második példány **CAT nélkül, csak vételre** indul: veszi a hangot (TCI hanggal még azt sem), nem vezérli a rádiót, és nem ad; a TX engedélyezése, a Hangolás és a CQ szürke. A beállításaid nem változnak: ha onnan akarod vezérelni a rádiót, zárd be a másik NBMODES-t, és indítsd újra ezt. Nem vonatkozik a rigctld, az Omni-Rig, a DX Lab, a HRD és az FLRig esetére, amelyek már megosztják a rádiót; ugyanannak a TCI rádiónak az RX1 és RX2 vevője nem akadályozza egymást.
 
 ## Hang
 
@@ -361,6 +394,7 @@ A **Beállítások › Értesítések** alatt a JTDX négy menüpontja találhat
 - **Bypass** (a Sávaktivitás fejlécében): egy pillanatra mindent megmutat; soha nincs bekapcsolva együtt a Szűrőkkel és a CQ/73-mal.
 - **Highlight callsigns, grids and countries** (hívójelek, lokátorok és országok kiemelése), mint a JTDX-ben: a keresett sorok dőlt nagybetűkkel, a saját színedben jelennek meg, és semmi sem rejtődik el.
 - Aki téged hív, mindig **piros** (piros háttér, fekete szöveg) minden nézetben.
+- **☰ › Dekódolás › Lines to show › Hide partially transmitted messages** (megjelenítendő sorok › részben elküldött üzenetek elrejtése; az 1.11.0 óta, mint a JTDX-ben): ha az adás kezdetétől számított 2 másodpercen belül üzenetet váltasz, a félig elküldött üzenet sorát az új sor váltja fel.
 
 # QSO lebonyolítása
 
@@ -375,6 +409,7 @@ Egy dekódolásra **dupla kattintás** előkészíti a QSO-t. Választhatsz, hog
 - Úgy működik, mint a WSJT-X-ben, plusz a JTDX szabálya: ha a hívott állomás nem válaszol, de válaszol egy állomás, amelyet az utolsó 2 percben hívtál, az automatikus sorrend **őt követi** (`W2` sorok a naplóban). Időrésekkel működő Multi Answer esetén nem érvényes.
 - A TX nem indul, ha túl késő: FT8-ban a periódus kezdetétől 4,5 s-on belül, FT4-ben 1,8 s-on belül. Utána a csonka üzenetet már nem lehetne dekódolni.
 - A QSO naplózása úgy történik, mint a WSJT-X-ben. Multi Answerrel ugyanazt a hívójelet 10 percen belül nem naplózza kétszer.
+- **Tx CQ**: a mellette lévő CQ frekvencia csak bekapcsolt **Tx CQ** mellett írható be. A rövid listán kívüli összetett hívójellel a **Tx CQ** szürke; az 1.11.0 óta azonnal szürkévé válik, a Beállítások bezárásakor és alprofil-váltáskor is.
 
 ## Keresettek és DXpedíciók
 
@@ -557,7 +592,7 @@ Az **Eszközök › HF szélessávú vétel (SDR)…** sok csatornát dekódol e
 - **QRZ Logbook és Club Log**: *Fájl › Napló › Napló feltöltése (QRZ, Club Log)*. A QSO végén feltölti; a hitelesítő adatok a kulcstartóban maradnak; ha egy feltöltés sikertelen, várólistán marad.
 - **Beállítások a JTDX-ből** (alapértelmezésben kikapcsolva): távolság a QSO megjegyzésben, a hívójelet másoló dupla kattintás, üres DX Call és Grid kilépéskor.
 - **FT8 sávbeosztás**: 24 órás UTC táblázat minden órára egy sávval; a váltás soha nem történik TX vagy QSO közben.
-- **CALL3.TXT és LoTW**: a *Fájl › Listák és adatbázisok* frissíti a CALL3.TXT-t és a LoTW listát, naponta is, és kitölti a hiányzó lokátorokat a G7VRD-ből. A programmal telepített CALL3.TXT már tartalmazza az IC8TEM naplóiból származó rögzített lokátorokat (`// [NBMODES-FISSI]` blokk), a vhf.csv-t és a JTDX call3-at; egy új verzió első indításakor a CALL3.TXT-d egyszer újraíródik (az előző a CALL3.bak fájlban marad). A kézi bejegyzéseid mindennél előrébb maradnak.
+- **CALL3.TXT és LoTW**: a *Fájl › Listák és adatbázisok* frissíti a CALL3.TXT-t és a LoTW listát, naponta is, és kitölti a hiányzó lokátorokat a G7VRD-ből. A programmal telepített CALL3.TXT már tartalmazza az IC8TEM naplóiból származó rögzített lokátorokat (`// [NBMODES-FISSI]` blokk), a vhf.csv-t és a JTDX call3-at; egy új verzió első indításakor a CALL3.TXT-d egyszer újraíródik (az előző a CALL3.bak fájlban marad). A kézi bejegyzéseid mindennél előrébb maradnak. Az 1.11.0 óta a CALL3.TXT-t a másodperc töredéke alatt beolvassa; a megtanult lokátorokat legfeljebb óránként egyszer és bezáráskor írja ki, és amíg a listát újra beolvassa, az állapotsorban a «Preparing the callsign list…» (a hívójellista előkészítése…) felirat látható.
 - **Megváltozott lokátorok**: ha egy állomás legalább 3 periódusban, 2 különböző percben a CALL3-tól eltérő lokátort ad, az NBMODES frissíti. Egy kis hálózat a valós eredményekből tanul, és csak szigorúbbá válhat.
 
 # Ellenőrző eszközök
@@ -566,9 +601,15 @@ Az **Eszközök › HF szélessávú vétel (SDR)…** sok csatornát dekódol e
 
 Minden tesztverzió a `NBMODES-verbose.log` részletes naplót írja az adatmappába (`%LOCALAPPDATA%\NBMODES-IC8TEM`), **UTC** időkkel. Tartalmazza a PC jellemzőit, minden dekódolást, minden automatikus sorrend, Multi Answer, Vadászat és késői fázis döntést, minden megváltoztatott beállítást (előtte → utána) és az erőforrás-méréseket. Ezt kell először elküldeni, ha valami rosszul megy.
 
+A régi sorok a `verbose-archive` mappába kerülnek, naponta egy fájlba; az 1.11.0 óta a **Megtartás az archívumban** értéknél (alapból 30 nap) régebbi fájlok maguktól törlődnek. Az aktuális fájl soha nem törlődik.
+
 ## Probléma bejelentése
 
 A **Súgó › Probléma bejelentése…** elkészít egy zipet a részletes naplóval, az ALL.TXT-vel és képernyőképekkel, hogy elküldd IC8TEM-nek.
+
+## Ha az NBMODES nem válaszol
+
+Az 1.11.0 óta az NBMODES figyeli a saját ablakát. Ha **60 másodpercig** lefagyva marad (közvetlenül indítás után, nyitott párbeszédablakkal vagy hosszú műveletek közben tovább vár), magától elkészíti a támogatási csomagot, és az **Asztalra** (vagy a Dokumentumok mappába) menti, majd megnyitja az **«NBMODES is not responding»** (az NBMODES nem válaszol) ablakot, amely megmutatja, hová tette a csomagot: küldd el IC8TEM-nek néhány szóval arról, mit csináltál. Válaszd a **Wait** (Várakozás) gombot (ha az NBMODES magához tér, az ablak magától eltűnik) vagy a **Bezárás** gombot (az NBMODES azonnal bezáródik). Az NBMODES soha nem záródik be magától.
 
 ## Erőforrások
 
@@ -576,7 +617,7 @@ A **Súgó › Erőforrások (RAM és CPU)…** minden folyamat RAM- és CPU-has
 
 ## Automatikus frissítések
 
-**Súgó › Automatikus frissítések…**: az NBMODES kb. 90 másodperccel az indítás után, majd naponta egyszer ellenőrzi a GitHubot, és csak a hivatalos verziókat nézi. Az új verziót magától letölti, ellenőrzi (SHA-256), és megkérdezi: «**Install now?**» (Telepítsem most?). Az **Install now** (Telepítés most) választásával akkor telepít, amikor az állomás legalább 2 percig tétlen (nincs TX, a TX engedélyezése és a hangolás ki van kapcsolva, nincs nyitott párbeszédablak), majd ugyanazzal a rádióval újraindul; a **Később** választásával a következő indításkor újra megkérdezi. Telepítés előtt biztonsági másolatot készít, és ha valami rosszul sül el, visszatér az előző verzióra. Adást soha nem szakít meg. GitHub token nem kell. Az 1.9.0-s vagy 1.10.0-s verzióról az 1.11.0-t egyszer kézzel kell telepíteni (lásd a «Hogyan válts az 1.11.0-ra» részt).
+**Súgó › Automatikus frissítések…**: az NBMODES kb. 90 másodperccel az indítás után ellenőrzi a GitHubot, **legfeljebb naponta egyszer** (ha az utolsó ellenőrzés 20 óránál rövidebb ideje volt, nem ellenőriz; az **Ellenőrzés most** mindig működik), és csak a hivatalos verziókat nézi. Az új verziót magától letölti, ellenőrzi (SHA-256), és megkérdezi: «**Install now?**» (Telepítsem most?). Az **Install now** (Telepítés most) választásával akkor telepít, amikor az állomás legalább 2 percig tétlen (nincs TX, a TX engedélyezése és a hangolás ki van kapcsolva, nincs nyitott párbeszédablak), majd ugyanazzal a rádióval újraindul; a **Később** választásával a következő indításkor újra megkérdezi. Telepítés előtt biztonsági másolatot készít, és ha valami rosszul sül el, visszatér az előző verzióra. A biztonsági másolat (`.nbm-old` mappa) az új verzió első sikeres indításakor törlődik; ha az új verzió nem indul el, telepítsd újra az előzőt a kiadási oldalról. Adást soha nem szakít meg. GitHub token nem kell. Az 1.9.0-s vagy 1.10.0-s verzióról az 1.11.0-t egyszer kézzel kell telepíteni (lásd a «Hogyan válts az 1.11.0-ra» részt). A beállítás neve **Check, download and verify by itself, then ask before installing** (magától ellenőriz, letölt és hitelesít, majd telepítés előtt kérdez; alapból bekapcsolva).
 
 ## Mentett fájlok
 
@@ -615,7 +656,9 @@ A beta8 menetek csak az egyszálú dekóderrel léteznek; az SD, a superldpc, a 
 | A rádió elutasította a sávot | A rádión nincs ilyen sáv: válassz más frekvenciát vagy transzvertert |
 | Az AP sorok későn jelennek meg | Ez az a priori szűrő: várd meg a megerősítést, vagy csökkentsd a küszöböt a tesztben |
 | Az ablak nem fér el a képernyőn | *Nézet › A főablak elrendezése › Automatikus* és 1600×900 alatt *Kis képernyő*; vagy a kompakt vagy a JTDX nézet |
-| A program bezáródik vagy lefagy | *Súgó › Probléma bejelentése…* és küldd el a zipet |
+| Egy második NBMODES nem tud adni («csak vétel») | Egy másik NBMODES vezérli ugyanazt a rádiót: zárd be, és indítsd újra ezt |
+| A rádió nem válaszol, piros mező 45 s után | Húzd ki néhány másodpercre a rádió USB-kábelét (vagy kapcsold ki és be a rádiót): az NBMODES magától újracsatlakozik |
+| A program bezáródik vagy lefagy | Ha 60 s-ig lefagy, az «NBMODES is not responding» (az NBMODES nem válaszol) ablak egy zipet készít az Asztalon: küldd el IC8TEM-nek. Egyébként *Súgó › Probléma bejelentése…* és küldd el a zipet |
 | Nem érkeznek frissítések (1.9.0 vagy 1.10.0) | Telepítsd az 1.11.0-t egyszer kézzel a GitHubról letöltött x64 vagy x86 telepítővel |
 
 # Hasznos gyorsbillentyűk

@@ -45,10 +45,12 @@ Bu kılavuz program içinde de açılır: **Yardım › NBMODES kılavuzu…** t
 ## Görünümler: her yerde aynı komutlar
 
 - **Bir komut her görünümde aynıdır**: Oto Sıra, Yalnızca CQ, F Tol, «Tx CQ» ve TX Frek. Sabit (JTDX görünümünde adı **Tx/Rx Split**) her görünümde aynı şekilde çalışır; asıl komut gri olduğunda kopyaları da gridir. Bir görünüm açık olan bir komutu göstermiyorsa bunu söyler: «⚠ Active, not shown here: …» («açık, burada gösterilmiyor: …»).
-- **Mavi çubukta profil, mod ve bant**: profil adının yazılı olduğu düğme («+» ile yeni profil oluşturulur) üstteki mavi çubukta, başlığın hemen ardından ve ☰ Menü'den öncedir. Mod ve bant satırları **Görünüm › Show the Mode and Band rows** (mod ve bant satırlarını göster) ile veya **Ayarlar › Çeşitli › Mode and Band rows:** (mod ve bant satırları: Otomatik / **Always shown** — her zaman gösterilir / **Always hidden** — her zaman gizlenir) ile gizlenebilir. **Otomatik** (varsayılan) ile pencere 1100 pikselden darsa gizlenirler; gizlendiklerinde mavi çubukta, düğmelerdekiyle aynı mod ve bantları içeren **Mod** ve **Bant** açılır listeleri görünür.
+- **Mavi çubukta profil, mod ve bant**: profil adının yazılı olduğu **profil seçici** (yanındaki «+» ile yeni profil oluşturulur) üstteki mavi çubukta, başlığın hemen ardından ve ☰ Menü'den öncedir. Mavi çubuk çok darsa (yaklaşık 900 pikselden dar pencereler) profil seçicinin yerini altta profil adını taşıyan bir düğme alır; kompakt ve MSHV görünümlerinde bu düğme alt şerittedir. Mod ve bant satırları **Görünüm › Show the Mode and Band rows** (mod ve bant satırlarını göster) ile veya **Ayarlar › Çeşitli › Mode and Band rows:** (mod ve bant satırları: Otomatik / **Always shown** — her zaman gösterilir / **Always hidden** — her zaman gizlenir) ile gizlenebilir. **Otomatik** (varsayılan) ile pencere 1100 pikselden darsa gizlenirler; gizlendiklerinde mavi çubukta, düğmelerdekiyle aynı mod ve bantları içeren **Mod** ve **Bant** açılır listeleri görünür.
 - **Küçük pencerelerde normal görünüm**: yaklaşık 1440×900'ün altında Durum sütunu bir **Durum** düğmesine katlanır; 1100 pikselin altında çözüm pencereleri genişler.
 - **Kompakt görünüm**: Multi Answer kapalıyken kartın komutlarını içeren **Commands** (komutlar) kutusu vardır ve düğmelerin altında her zaman **Vol RX**, **Vol TX** ve **TX Frek. Sabit** bulunur.
 - **JTDX görünümü**: çözümlerle sağ bölüm arasındaki ayırıcı taşınabilir ve konumu kaydedilir; Fox kartı 1024×768'de tamamen görünür.
+- **Üç sütunlu JTDX görünümü**: 15" ekranlarda (1366×768, 1280×720) Bant Aktivitesi, RX Frekansı ve komutlar yan yana durur. **JTDX view, two columns** (JTDX görünümü, iki sütun) **☰ › Görünüm › Ana pencere düzeni** içindeki ikinci seçenektir: çözümler tam genişlikte yan yana, komutlar altta bir şeritte. 1366 piksele kadar Multi Answer kartı daha kompakttır.
+- **İlk başlatmada ekranı kaplayan pencere**: ilk seferde ana pencere ekranı kaplayarak açılır; sonra kapatıldığı hâliyle yeniden açılır.
 - **MSHV görünümü**: yer azaldığında önce spektrum küçülür, böylece çözümler ve komutlar tam kalır; MSK144'e geçerken komutlar artık yerinden kaymıyor.
 - **Daha dar spektrum**: 4:3 monitörlerde şelale 1024 pikselde 0-3000 Hz'e kadar daralır, başlık alt satıra geçer ve JTDX'teki gibi **Scale** (ölçek) kutusu vardır.
 - Varsayılan olarak **0-3000 Hz ses spektrumu**: ilk açılışta spektrum 0-3000 Hz gösterir ve **Başlangıç** başlıkta her zaman görünür kalır. **Kod çözme** ise her zaman en az 4000 Hz'e kadar uzanır: 3000 Hz'in üzerindeki sinyaller spektrumda görünmeseler de çözülür.
@@ -74,7 +76,7 @@ Bu kılavuz program içinde de açılır: **Yardım › NBMODES kılavuzu…** t
 
 ## JTDX'ten daha eksiksiz aktarım
 
-**☰ › Dosya › Ayarları WSJT-X / JTDX / MSHV'den içe aktar…** artık JTDX'ten iki renk takımını (açık ve koyu), mesaj filtrelerini, Aranan listelerini, uyarıları ve 8 karaktere kadar lokatörü getirir; TCI sesle TCI üzerinden TX sesini de açar. Parolalar ve token'lar asla alınmaz. **Kurulum ve ilk başlatma** bölümüne bakın.
+**☰ › Dosya › Ayarları WSJT-X / JTDX / MSHV'den içe aktar…** artık JTDX'ten iki renk takımını (açık ve koyu), mesaj filtrelerini, Aranan listelerini, uyarıları ve 8 karaktere kadar lokatörü getirir; TCI sesle TCI üzerinden TX sesini de açar. Aranan ülkeleri (WAE varlıkları dahil), çağrı işaretlerini veya ülkeleri gizleyen JTDX filtrelerini (JTDX'te açıksa), **Hide partially transmitted messages** (kısmen gönderilmiş mesajları gizle) ayarını ve FT8 geçiş sayısını da alır. Parolalar ve token'lar asla alınmaz. **Kurulum ve ilk başlatma** bölümüne bakın.
 
 ## Kod çözme
 
@@ -82,6 +84,8 @@ Bu kılavuz program içinde de açılır: **Yardım › NBMODES kılavuzu…** t
 - **JTDX rc9 ön ucu** ve **ek olarak WSJT-X b8**: FT8 kod çözücüsünün iki deneysel seçeneği, varsayılan olarak kapalı.
 - **MSK144**: bir ping yalnızca bir kez çözülür, çift satır olmaz.
 - **Lokatör arama** (Arama düğmesi, Ctrl+L, çift tıklama) CALL3.TXT'nin bir milyonuncu satırından sonra da çalışır: eskiden OM6KDD'den sonraki çağrı işaretleri bulunamıyordu.
+- **En az 4000 Hz'e kadar kod çözme**: eskiden 3200 Hz'de duran geç aşama ve ikinci SDR kanalı da artık bu sınıra kadar çözer.
+- **Tx CQ hemen gri olur**: çağrı işareti birleşik hâle gelince, Ayarlar kapanınca ve alt profil değişince de; CQ frekansı yalnızca **Tx CQ** açıkken yazılabilir.
 - **Açık iki NBMODES**: geç aşama çözümleri artık iki kopya arasında karışmıyor.
 
 ## Telsiz ve CAT
@@ -93,6 +97,11 @@ Bu kılavuz program içinde de açılır: **Yardım › NBMODES kılavuzu…** t
 - **ALC**: Vol TX sınırı sabit kalır ve ALC'yi yalnızca 0 veya %100 olarak gönderen telsizlerde artık düşmez.
 - **TX Etkinleştir açıkken bir spota çift tıklama**: bant değişir ve TX Etkinleştir kapanır, böylece eski mesaj yeni bantta yayına çıkmaz.
 - Linux'ta ses kartı açılır listesi kaydırma çubuklu normal bir listedir.
+- **TCI'daki telsizler**: SDR programı (ExpertSDR, Thetis…) bağlantı açıkken yanıt vermeyi keserse veya RX sesi artık gelmezse NBMODES bunu fark eder, durum çubuğunda bildirir ve her 5 saniyede bir kendiliğinden yeniden bağlanır; bağlantı geri gelene kadar yayın yapmaz.
+- **Aynı telsizde ikinci bir NBMODES**: başka bir NBMODES aynı telsizi zaten kontrol ediyorsa (aynı COM portu veya aynı TCI), ikinci kopya **CAT olmadan, yalnızca dinleme** modunda başlar: sesi alır, telsizi kontrol etmez ve yayın yapmaz. Ayarlar değişmez.
+- **Sürücüde takılan CAT**: telsiz 45 saniye yanıt vermezse bir uyarı ne yapılacağını söyler (USB kablosunu birkaç saniye çıkarın); NBMODES kendiliğinden yeniden bağlanır. Kırmızı kutudaki **Ayrıntılar** bağlantısı son Hamlib mesajlarını gösterir ve Hamlib hatası tek bir cümleyle yazılır.
+- **Takılı kalan kopya**: bir NBMODES kopyası kapanırken takılı kaldıysa, başlangıçta onu kapatıp normal şekilde başlatabilirsiniz.
+- **Kendiliğinden düzeltilen saat**: PC saati ileri veya geriyse NBMODES sapmayı NTP sunucusuyla (hiçbir sunucu yanıt vermezse çözümlerin ortalama DT'siyle) ölçer ve Windows saatine dokunmadan alış ve yayın için 3 saniyeye kadar düzeltir. **Ana pencere** bölümündeki «Saat ve periyot» kısmına bakın.
 
 ## Log
 
@@ -120,13 +129,23 @@ MSHV'deki gibi Tx1–Tx7 makroları, MSK144, FT8, FT4, Q65 ve JT65 için de, Aya
 
 ## Az RAM'li PC'lerde bellek
 
-- **Şelale ve ekran kartı**: bazı ekran kartlarında GPU'nun çizdiği şelale sürekli bellek alıyordu. Artık NBMODES bunu fark eder, çizimi işlemciye taşır ve durum çubuğunda bildirir. **☰ › Görünüm › Şelale ve spektrum çizimi › Otomatik (uygunsa GPU)** ile 7 gün sonra GPU'yu yeniden dener; **Her zaman GPU ile** seçeneğiyle GPU'da kalır.
-- **Panel geçmişi**: 4 GB veya daha az RAM'li PC'lerde çözüm panelleri son 2000 satırı tutar, böylece uzun oturumlarda bellek büyümez.
+- **Şelale ve ekran kartı**: bazı ekran kartlarında GPU'nun çizdiği şelale sürekli bellek alıyordu. Artık NBMODES bunu fark eder, çizimi işlemciye taşır ve durum çubuğunda bildirir. **☰ › Görünüm › Görünüm › Şelale ve spektrum çizimi › Otomatik (uygunsa GPU)** ile 7 gün sonra GPU'yu yeniden dener; **Her zaman GPU ile** seçeneğiyle GPU'da kalır.
+- **Panel geçmişi**: 4 GB veya daha az RAM'li PC'lerde çözüm panelleri son 2000 satırı tutar (32 bit sürümde her zaman), böylece uzun oturumlarda bellek büyümez.
+- **Daha hızlı CALL3.TXT**: saniyenin bir kesrinde okunur, geç aşama bellekte ikinci bir kopyasını tutmaz ve dosya en fazla saatte bir ve kapanışta kaydedilir.
+
+## Kapanış, donmalar ve loglar
+
+- **Kapanışta artık donma yok**: telsiz en fazla 10 saniye beklenir ve CALL3.TXT arka planda yazılır; telsiz veya bir bağlantı yanıt vermese bile NBMODES kapanır.
+- **Donma uyarısı**: NBMODES 60 saniye donmuş kalırsa «NBMODES is not responding» («NBMODES yanıt vermiyor») penceresi bunu söyler ve Masaüstü'nde IC8TEM'e gönderilecek bir destek zip dosyası hazırlar. **Wait** (bekle) veya **Kapat** seçebilirsiniz.
+- **«Preparing the callsign list…»** («çağrı işareti listesi hazırlanıyor…»): NBMODES çağrı işareti listesini yeniden okurken bu satır durum çubuğunda görünür, böylece program donmuş gibi görünmez.
+- **Ayrıntılı loglar**: son 30 gün saklanır, sonra kendiliğinden silinir.
 
 ## Daha güvenli güncellemeler ve kaydedilen dosyalar
 
 - **Onaylı güncellemeler**: yalnızca resmî sürümler, oluşturulacak token yok, asla yayın sırasında değil, indirilen tek bir kopya, kurulumdan önce yedek kopya ve bir şey ters giderse önceki sürüme dönüş.
 - **Kaydedilen dosyaların temizliği**: «Kaydedilen dosyaları 30 gün sonra kaldır» ve «Kaydedilen WAV dosyalarını sakla» yalnızca programın verdiği adları taşıyan dosyaları siler; eskiden birincisi klasördeki tüm eski dosyaları siliyordu.
+- **Güncelleme kontrolü en fazla günde bir kez**: NBMODES her başlatmada GitHub'a sormaz; **Şimdi denetle** her zaman hemen kontrol eder.
+- **Açılış ekranı**: **Do not show this again** (bunu bir daha gösterme) işaretlediyseniz her yeni sürümde bir kez yeniden görünür; kutu artık tıklamayı her zaman alır.
 
 ## Teşekkür
 
@@ -168,11 +187,15 @@ MSHV'deki gibi Tx1–Tx7 makroları, MSK144, FT8, FT4, Q65 ve JT65 için de, Aya
 2. Kurulum programı SDRplay API'sini ve ExtIO için Icom DLL'ini içermez: gerekiyorsa üreticilerin sitelerinden indirin.
 3. İlk başlatmada **otomatik kabul testi** çalışır: sesi, CAT'i, test WAV dosyalarında kod çözücüyü, klasörleri ve ağı kontrol eder ve sonucu ayrıntılı loga yazar (`COLLAUDO` satırları). Asla yayın yapmaz.
 
+## İlk başlatmada açılış ekranı ve ana pencere
+
+NBMODES başlarken **açılış ekranı** görünür. **Do not show this again** (bunu bir daha gösterme) kutusunu işaretlerseniz artık görmezsiniz, ancak 1.11.0'dan itibaren **her yeni sürümde bir kez** yeniden görünür. İlk başlatmada ana pencere **ekranı kaplayarak** açılır; sonra kapatıldığı hâliyle yeniden açılır.
+
 ## Yönlendirmeli ilk başlatma
 
 İlk başlatmada bir pencere adım adım şunları önerir:
 
-- WSJT-X, JTDX veya MSHV'den **ayarları içe aktarma** (**Dosya › Ayarları WSJT-X / JTDX / MSHV'den içe aktar…**). Diğer programların dosyaları yalnızca okunur: bir önizleme görürsünüz ve ayarlar Tamam'a bastığınızda geçerli olur. JTDX'ten renkler (açık ve koyu), mesaj filtreleri, Aranan listeleri, uyarılar ve 8 karaktere kadar lokatör de gelir; parolalar ve token'lar asla alınmaz;
+- WSJT-X, JTDX veya MSHV'den **ayarları içe aktarma** (**Dosya › Ayarları WSJT-X / JTDX / MSHV'den içe aktar…**). Diğer programların dosyaları yalnızca okunur: bir önizleme görürsünüz ve ayarlar Tamam'a bastığınızda geçerli olur. JTDX'ten renkler (açık ve koyu), mesaj filtreleri, Aranan listeleri, uyarılar ve 8 karaktere kadar lokatör, Aranan ülkeler (IT9 Sicilya gibi WAE varlıkları da), çağrı işaretlerini veya ülkeleri gizleyen JTDX filtreleri (yalnızca JTDX'te açıksa: çağrı işaretleri **Ignore List** (yok sayılanlar listesi) içine, ülkeler DXCC filtrelerine gider), **Hide partially transmitted messages** (kısmen gönderilmiş mesajları gizle) ve FT8 geçiş sayısı da gelir; parolalar ve token'lar asla alınmaz;
 - QLog, Log4OM, CQRLOG'dan veya bir ADIF dosyasından **logu içe aktarma** (**Dosya › Log › QSO'ları içe aktar**). Orijinal loga asla dokunulmaz;
 - **çağrı işareti, lokatör ve ses kartını** kontrol etme. Ses kartı yoksa hemen bir uyarı bunu söyler.
 
@@ -180,7 +203,9 @@ Her şeyi baştan yapmak için aynı adımlardan geçen **Dosya › Yönlendirme
 
 ## İstasyon profilleri
 
-Birden fazla telsiz veya istasyon kullanıyorsanız her WSJT-X yapılandırması bir **profildir**. **☰ › Profiller** menüsü bunları listeler: etkin olan işaretlidir, diğerleri tek tıklamayla etkinleştirilir (telsiz, ses ve profilin tüm ayarları birlikte değişir). Normal ve JTDX görünümlerinde profil adının yazılı olduğu düğme («+» ile yeni profil) üstteki mavi çubuktadır.
+Birden fazla telsiz veya istasyon kullanıyorsanız her WSJT-X yapılandırması bir **profildir**. **☰ › Profiller** menüsü bunları listeler: etkin olan işaretlidir, diğerleri tek tıklamayla etkinleştirilir (telsiz, ses ve profilin tüm ayarları birlikte değişir).
+
+**Çağrı işaretine göre alt profiller** başka bir şeydir: yalnızca çağrı işaretini ve lokatörü değiştirirler (örneğin evde IC8TEM, portatifte IC8TEM/P) ve çözümler yerinde kalır. Normal ve JTDX görünümlerinde bunları üstteki mavi çubukta, başlığın hemen ardındaki **profil seçici** ile seçersiniz: menüsü profilleri listeler (etkin olanın yanında işaret vardır) ve **New profile…** (yeni profil), **Edit this profile…** (bu profili düzenle) ve **Delete this profile…** (bu profili sil) öğelerini içerir; yanındaki **«+»** yeni bir profil oluşturur. Mavi çubuk çok darsa (yaklaşık 900 pikselden dar pencere) profil seçicinin yerini altta profil adını taşıyan bir düğme alır; kompakt ve MSHV görünümlerinde bu düğme alt şerittedir. Yayın yaparken veya yarım kalmış bir QSO varken geçiş reddedilir.
 
 # Ana pencere
 
@@ -191,7 +216,7 @@ Birden fazla telsiz veya istasyon kullanıyorsanız her WSJT-X yapılandırması
 - **Komut kartı**: Tx1–Tx6 mesajları, frekans, saat, büyük düğmeler (TX Etkinleştir, TX'i Durdur, Monitör, Tune), RX ve TX ses seviyeleri.
 - **Sağ sütun**: katlanabilir **Durum**, **Kuyruklar ve listeler**, **Kod Çöz**, FT8 Activity ve Filtreler kartları. Genişletmek veya daraltmak için kenardaki şeridi sürükleyin; çift tıklama otomatik genişliğe döndürür.
 - **Mod ve bant düğmeleri**: üstte veya sağda bir sütunda (**Görünüm › Bantlar ve modlar sağda**). **Görünüm › Mod ve bant düğmeleri…** ile hangi düğmelerin gösterileceğini seçersiniz. Satırlar sığmazsa veya **Görünüm › Show the Mode and Band rows** (mod ve bant satırlarını göster) kapalıysa **Mod** ve **Bant** üstteki mavi çubukta açılır listelere dönüşür (*Ayarlar › Çeşitli › Mode and Band rows:* Otomatik / Always shown / Always hidden; Otomatik, pencere genişliği 1100 pikselin altındayken satırları gizler).
-- **Spektrum**: varsayılan olarak 0-3000 Hz gösterir; kod çözme yine de en az 4000 Hz'e kadar uzanır.
+- **Spektrum**: varsayılan olarak 0-3000 Hz gösterir; kod çözme yine de en az 4000 Hz'e kadar uzanır (geç aşama ve ikinci SDR kanalı da; alt sınır **Başlangıç** değerini izler).
 
 ## Otomatik düzen ve küçük ekranlar
 
@@ -202,6 +227,8 @@ Birden fazla telsiz veya istasyon kullanıyorsanız her WSJT-X yapılandırması
 - **Klasik**: WSJT-X düzeni.
 
 Aynı menünün «Görünüm» bölümünde görünümü seçersiniz: **Normal görünüm**, **Kompakt görünüm**, **MSHV görünümü** veya **JTDX görünümü**. 1.11.0'dan itibaren komutlar her görünümde aynıdır; açık olup görünümde gösterilmeyen bir komut «⚠ Active, not shown here: …» («açık, burada gösterilmiyor») olarak listelenir.
+
+**JTDX görünümü**, pencere izin verdiğinde **üç sütun** kullanır (Bant Aktivitesi, RX Frekansı ve komutlar yan yana), örneğin 1366×768 veya 1280×720 çözünürlüklü 15" ekranlarda. **JTDX view, two columns** (JTDX görünümü, iki sütun) çözümleri tam genişlikte yan yana, komutları ise altta bir şeride koyar.
 
 Seçilen düzen pencereye sığmazsa NBMODES sığan en yakın düzeni kullanır ve bunu loga yazar («Disposizione finestra» satırı).
 
@@ -224,7 +251,8 @@ Bant Aktivitesi solda tam yüksekliği alır; sağda RX Frekansı, komut kartı 
 ## Saat ve periyot
 
 - Büyük **UTC saati** PC saatini gösterir. NTP sunucusundan sapma («NTP +0.03 s», varsayılan `pool.ntp.org`, sağ tuşla değiştirilir) sağ alttaki şerittedir ve ±0,5 s'nin ötesinde kırmızı olur.
-- **Saat uyarısı**: Bant Aktivitesi başlığında, örneğin «⚠ Saat 0.72 s ileri (NTP)» gibi bir uyarı, **Correct** (düzelt) düğmesiyle birlikte görünür: NBMODES Windows saatine dokunmadan kendi periyotlarını ±3 s'ye kadar kaydırır; **Kaldır** PC saatine geri döner; sağ tıklamayla **Otomatik düzelt** seçilir. Düzeltme kaydedilmez.
+- **Otomatik saat düzeltmesi** (1.11.0'dan itibaren): NBMODES saati NTP sunucusuyla (veya 30 dakikadan uzun süredir hiçbir sunucu yanıt vermediyse FT8/FT4 çözümlerinin ortalama DT'siyle) ölçer ve ±3 s'ye kadar **kendiliğinden düzeltir**; her periyotta bir adım, yayın veya Tune sırasında asla. Yalnızca kendi periyotlarını kaydırır (alış, yayın, çözümlerin UTC zamanı); Windows saatine dokunulmaz. Düzeltme kaydedilmez. Ana pencerenin sağ üstündeki küçük bir pencere hiçbir şeyi engellemeden uyarır, örneğin «⚠ Saat 0.72 s ileri (NTP)»; **Correct … s** (… s düzelt) ve **Remove correction** (düzeltmeyi kaldır) düğmeleri ile **Otomatik düzelt** kutusu vardır. Saat 3 s'den fazla kaymışsa Windows saatini düzeltmenizi söyler (*Ayarlar › Saat ve dil › Tarih ve saat › Şimdi eşitle*).
+- Alt şeritteki **NTP sapmasına sağ tıklama**: **Otomatik düzelt** (varsayılan olarak açık; kapalıyken NBMODES yalnızca uyarır), **Remove correction (… s)** (düzeltmeyi kaldır) ve başka bir sunucu seçmek için **NTP sunucusu...**.
 - **Periyot çubuğu** sizin periyodunuzda yeşil, alışta gri ve yayında kırmızıdır.
 - **TX 15/45** (veya 00/30) kutusu dakikanın hangi yarısında yayın yaptığınızı söyler.
 
@@ -251,10 +279,15 @@ Frekansta (QRG) şunları yapabilirsiniz:
 - **Tek tük CI-V hataları** (IC-7300 ve benzerleri): Hamlib kontrolü kapatmadan önce üç kez dener. Öneri: *CI-V Transceive* kapalı ve aynı CI-V portunda başka program yok.
 - **Telsiz gücü**: **☰ › Araçlar › Radio power** (telsiz gücü) telsizi JTDX'teki gibi açıp kapatır (*Ayarlar › Telsiz* içinde iki kutu).
 - **Taklit** (Fake It) split ile başka bir kullanımdan kalan VFO B artık gönderme frekansı olarak alınmaz.
+- **Yanıt vermeyen telsiz** (1.11.0'dan itibaren): kırmızı «Telsiz Kontrol Hatası» kutusunda **Ayarlar**, **CAT ayarlarını bul…** ve **Ayrıntılar** (son Hamlib mesajları) bağlantıları vardır. Telsiz 45 saniyedir yanıt vermiyorsa (bağlantı, portunun sürücüsünde takılmıştır) bir uyarı telsizin USB kablosunu birkaç saniye çıkarmanızı (veya telsizi kapatıp açmanızı) söyler; NBMODES her 5 s'de bir, ilk dakikadan sonra her 30 s'de bir kendiliğinden yeniden bağlanır ve siz yeniden etkinleştirene kadar yayın kapalı kalır.
+- **TCI** (1.11.0'dan itibaren): SDR programı bağlantı açıkken yanıt vermeyi keserse NBMODES 10 saniye sonra RX sesini yeniden ister ve 20 saniye boyunca hiçbir yaşam belirtisi yoksa bağlantıyı kapatıp her 5 saniyede bir kendiliğinden yeniden bağlanır; yayın sırasında asla. «TCI connection lost» («TCI bağlantısı koptu») kutusu bunu bildirir; bağlantı geri gelene kadar hiçbir şey gönderilmez.
+- **Kapanış ve takılı kopya**: kapanırken NBMODES telsizi en fazla 10 saniye bekler. Bir sonraki başlatmada önceki bir kopya hâlâ takılıysa **Close the stuck copy and start normally** (takılı kopyayı kapat ve normal başlat) düğmesi onu kapatır.
 
 ### Aynı telsizde birden fazla program
 
 NBMODES diğer programlar için bir **rigctld sunucusu** (127.0.0.1:4532) ve bir **TCI sunucusu** (ws://127.0.0.1:41001) sunar: **Araçlar › Diğer programlar için sunucular**. Bu bir port bölücüden daha iyidir: NBMODES kendi CAT portunda başka bir programa ait yanıtlar görürse bunu Durum kartında söyler («CAT: missing replies»).
+
+**Aynı telsizde iki NBMODES: yalnızca dinleme** (1.11.0'dan itibaren). Aynı telsizle ikinci bir NBMODES açarsanız (aynı COM portu veya aynı TCI adresi, portu ve alıcısı), «Radio already in use» («telsiz zaten kullanımda») kutusu görünür ve ikinci kopya **CAT olmadan, yalnızca dinleme** modunda başlar: sesi alır (TCI sesle onu bile almaz), telsizi kontrol etmez ve yayın yapmaz; TX Etkinleştir, Tune ve CQ gridir. Ayarlarınız değişmez: telsizi buradan kontrol etmek için diğer NBMODES'u kapatın ve bunu yeniden başlatın. Telsizi zaten paylaşan rigctld, Omni-Rig, DX Lab, HRD ve FLRig için geçerli değildir; aynı TCI telsizinin RX1 ve RX2'si birbirini engellemez.
 
 ## Ses
 
@@ -361,6 +394,7 @@ Filtreler kartında **«Çalışılan = tüm bant grubu»**: grubun bir bandınd
 - **Bypass** (Bant Aktivitesi başlığı): bir anlığına her şeyi gösterir; Filtreler ve CQ/73 ile asla aynı anda açık olmaz.
 - JTDX'teki gibi **Highlight callsigns, grids and countries** (çağrı işaretlerini, gridleri ve ülkeleri vurgula): aradığınız satırlar sizin renginizde italik büyük harflerle gösterilir, hiçbir şey gizlenmez.
 - Sizi çağıran her görünümde her zaman **kırmızıdır** (kırmızı arka plan, siyah metin).
+- **☰ › Kod Çöz › Lines to show › Hide partially transmitted messages** (gösterilecek satırlar › kısmen gönderilmiş mesajları gizle; 1.11.0'dan itibaren, JTDX'teki gibi): yayının başından itibaren 2 saniye içinde mesajı değiştirirseniz yarım gönderilen mesajın satırının yerini yenisi alır.
 
 # QSO yapmak
 
@@ -375,6 +409,7 @@ Birleşik veya standart dışı çağrı işaretlerinde Tx1 gereklidir. Fox/Houn
 - WSJT-X'teki gibi çalışır, artı JTDX kuralı: çağırdığınız istasyon yanıt vermez ve son 2 dakikada çağırdığınız bir istasyon yanıt verirse oto sıra **onu izler** (logda `W2` satırları). Slotlu Multi Answer'da geçerli değildir.
 - Çok geçse TX başlamaz: FT8'de periyodun başından itibaren 4,5 s içinde, FT4'te 1,8 s içinde. Bunun ötesinde kesilmiş mesaj artık çözülemez.
 - QSO WSJT-X'teki gibi loglanır. Multi Answer ile aynı çağrı işareti 10 dakika içinde iki kez loglanmaz.
+- **Tx CQ**: yanındaki CQ frekansı yalnızca **Tx CQ** açıkken yazılabilir. Kısa listenin dışındaki birleşik bir çağrı işaretiyle **Tx CQ** gridir; 1.11.0'dan itibaren hemen gri olur, Ayarlar'ı kapattığınızda veya alt profili değiştirdiğinizde de.
 
 ## Aranan ve DXpedition
 
@@ -559,7 +594,7 @@ Aynı I/Q akışından NBMODES **iki frekansı birlikte** dinleyebilir (örneği
 - **QRZ Logbook ve Club Log**: *Dosya › Log › Log yükleme (QRZ, Club Log)*. QSO bitince yüklenir; kimlik bilgileri anahtar zincirinde kalır; bir yükleme başarısız olursa kuyrukta kalır.
 - **JTDX'ten seçenekler** (varsayılan olarak kapalı): QSO yorumunda mesafe, çağrı işaretini kopyalayan çift tıklama, çıkışta boş DX Call ve Grid.
 - **FT8 bant programı**: her saat için bantlı 24 saatlik bir UTC tablosu; değişiklik asla TX veya QSO sırasında olmaz.
-- **CALL3.TXT ve LoTW**: *Dosya › Listeler ve veritabanları* CALL3.TXT'yi ve LoTW listesini günlük olarak da günceller ve eksik lokatörleri G7VRD'den doldurur. Programla birlikte kurulan CALL3.TXT, IC8TEM'in loglarından sabit lokatörleri (`// [NBMODES-FISSI]` bloğu), vhf.csv'yi ve JTDX call3'ü zaten içerir; yeni bir sürümün ilk başlatılışında CALL3.TXT dosyanız bir kez yeniden yazılır (öncekisi CALL3.bak içinde kalır). Elle girdiğiniz kayıtlar her şeyin üstünde kalır.
+- **CALL3.TXT ve LoTW**: *Dosya › Listeler ve veritabanları* CALL3.TXT'yi ve LoTW listesini günlük olarak da günceller ve eksik lokatörleri G7VRD'den doldurur. Programla birlikte kurulan CALL3.TXT, IC8TEM'in loglarından sabit lokatörleri (`// [NBMODES-FISSI]` bloğu), vhf.csv'yi ve JTDX call3'ü zaten içerir; yeni bir sürümün ilk başlatılışında CALL3.TXT dosyanız bir kez yeniden yazılır (öncekisi CALL3.bak içinde kalır). Elle girdiğiniz kayıtlar her şeyin üstünde kalır. 1.11.0'dan itibaren CALL3.TXT saniyenin bir kesrinde okunur; öğrenilen lokatörler en fazla saatte bir ve kapanışta yazılır, liste yeniden okunurken durum çubuğu «Preparing the callsign list…» («çağrı işareti listesi hazırlanıyor…») gösterir.
 - **Değişen lokatörler**: bir istasyon en az 3 periyot boyunca 2 farklı dakikada CALL3'ten farklı bir lokatör gönderirse NBMODES onu günceller. Küçük bir ağ gerçek sonuçlardan öğrenir ve yalnızca daha katı olabilir.
 
 # Kontrol araçları
@@ -568,9 +603,15 @@ Aynı I/Q akışından NBMODES **iki frekansı birlikte** dinleyebilir (örneği
 
 Her test sürümü ayrıntılı logu `NBMODES-verbose.log` veri klasörüne (`%LOCALAPPDATA%\NBMODES-IC8TEM`) **UTC** zamanıyla yazar. PC özelliklerini, her çözümü, her oto sıra, Multi Answer, Av ve geç aşama seçimini, değiştirilen her seçeneği (önce → sonra) ve kaynak ölçümlerini içerir. Bir şey ters gittiğinde gönderilecek ilk şeydir.
 
+Eski satırlar her gün için bir dosya olarak `verbose-archive` klasörüne gider; 1.11.0'dan itibaren **Arşivde tut** süresinden (varsayılan 30 gün) eski dosyalar kendiliğinden silinir. Geçerli dosya asla silinmez.
+
 ## Sorun bildir
 
 **Yardım › Sorun bildir…** IC8TEM'e göndermek için ayrıntılı log, ALL.TXT ve ekran görüntüleriyle bir zip hazırlar.
+
+## NBMODES yanıt vermediğinde
+
+1.11.0'dan itibaren NBMODES kendi penceresini izler. Pencere **60 saniye** donmuş kalırsa (başlatmadan hemen sonra, bir iletişim penceresi açıkken veya uzun işlemler sırasında daha uzun), destek paketini kendisi hazırlar ve **Masaüstü**'ne (veya Belgeler'e) kaydeder, ardından paketi nereye koyduğunu gösteren **«NBMODES is not responding»** («NBMODES yanıt vermiyor») penceresini açar; paketi ne yaptığınızı birkaç sözcükle anlatarak IC8TEM'e gönderin. **Wait** (bekle; NBMODES toparlanırsa pencere kendiliğinden kaybolur) veya **Kapat** (NBMODES hemen kapanır) seçin. NBMODES asla kendiliğinden kapanmaz.
 
 ## Kaynaklar
 
@@ -578,7 +619,7 @@ Her test sürümü ayrıntılı logu `NBMODES-verbose.log` veri klasörüne (`%L
 
 ## Otomatik güncellemeler
 
-**Yardım › Otomatik güncellemeler…**: NBMODES GitHub'ı başlatmadan yaklaşık 90 saniye sonra, ardından günde bir kez kontrol eder ve yalnızca resmî sürümlere bakar. Yeni sürümü kendisi indirir, kontrol eder (SHA-256) ve **«Install now?»** («Şimdi kurulsun mu?») diye sorar. **Install now** (şimdi kur) ile istasyon en az 2 dakika boşta kalır kalmaz (TX yok, TX Etkinleştir ve Tune kapalı, açık iletişim penceresi yok) kurar, ardından aynı telsizle yeniden başlar; **Sonra** ile bir sonraki başlatmada yeniden sorar. Kurmadan önce bir yedek kopya alır ve bir şey ters giderse önceki sürüme döner. Bir yayını asla kesmez. GitHub token'ı gerekmez. 1.9.0 veya 1.10.0'dan 1.11.0'ı bir kez elle kurun («1.11.0'a nasıl geçilir» bölümüne bakın).
+**Yardım › Otomatik güncellemeler…**: NBMODES GitHub'ı başlatmadan yaklaşık 90 saniye sonra, **en fazla günde bir kez** kontrol eder (son kontrol 20 saatten daha yeni ise kontrol etmez; **Şimdi denetle** her zaman çalışır) ve yalnızca resmî sürümlere bakar. Yeni sürümü kendisi indirir, kontrol eder (SHA-256) ve **«Install now?»** («Şimdi kurulsun mu?») diye sorar. **Install now** (şimdi kur) ile istasyon en az 2 dakika boşta kalır kalmaz (TX yok, TX Etkinleştir ve Tune kapalı, açık iletişim penceresi yok) kurar, ardından aynı telsizle yeniden başlar; **Sonra** ile bir sonraki başlatmada yeniden sorar. Kurmadan önce bir yedek kopya alır ve bir şey ters giderse önceki sürüme döner. Yedek kopya (`.nbm-old` klasörü) yeni sürümün ilk başarılı başlatılışında silinir; yeni sürüm başlamazsa önceki sürümü sürümler sayfasından yeniden kurun. Bir yayını asla kesmez. GitHub token'ı gerekmez. 1.9.0 veya 1.10.0'dan 1.11.0'ı bir kez elle kurun («1.11.0'a nasıl geçilir» bölümüne bakın). Seçeneğin adı **Check, download and verify by itself, then ask before installing**'dir (kendiliğinden kontrol et, indir ve doğrula, sonra kurmadan önce sor; varsayılan olarak açık).
 
 ## Kaydedilen dosyalar
 
@@ -618,7 +659,9 @@ beta8 geçişleri yalnızca tek iş parçacıklı kod çözücüde vardır; SD, 
 | AP satırları geç görünüyor | A priori filtresidir: onayı bekleyin veya karşılaştırmada eşiği düşürün |
 | Pencere ekrana sığmıyor | *Görünüm › Ana pencere düzeni › Otomatik* ve 1600×900'ün altında *Küçük ekran*; ya da kompakt veya JTDX görünümü |
 | Güncellemeler gelmiyor (1.9.0 veya 1.10.0) | 1.11.0'ı GitHub'daki x64 veya x86 kurulum programıyla bir kez elle kurun |
-| Program kapanıyor veya donuyor | *Yardım › Sorun bildir…* ve zip'i gönderin |
+| İkinci bir NBMODES yayın yapamıyor («yalnızca dinleme») | Başka bir NBMODES aynı telsizi kontrol ediyor: onu kapatın ve bunu yeniden başlatın |
+| Telsiz yanıt vermiyor, 45 s sonra kırmızı kutu | Telsizin USB kablosunu birkaç saniye çıkarın (veya telsizi kapatıp açın): NBMODES kendiliğinden yeniden bağlanır |
+| Program kapanıyor veya donuyor | 60 s donarsa «NBMODES is not responding» («NBMODES yanıt vermiyor») penceresi Masaüstü'nde bir zip hazırlar: onu IC8TEM'e gönderin. Aksi hâlde *Yardım › Sorun bildir…* ve zip'i gönderin |
 
 # Yararlı kısayollar
 

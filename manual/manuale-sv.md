@@ -45,10 +45,12 @@ Handboken öppnas även inne i programmet: **Hjälp › NBMODES-handbok…** vis
 ## Vyerna: samma kommandon överallt
 
 - **Ett kommando är detsamma i alla vyer**: **Auto Seq**, **Endast CQ**, **F Tol**, **Tx CQ** och **Lås Tx-frekv** (i JTDX-vyn heter det **Tx/Rx Split**) fungerar likadant i alla vyer, och kopiorna är grå när det riktiga kommandot är grått. Om en vy inte visar ett kommando som är på säger den det: **⚠ Active, not shown here: …** (aktivt, visas inte här: …).
-- **Profil, Läge och Band i den blå listen**: knappen med profilens namn (med «+» för att skapa en ny profil) finns i den blå listen överst, direkt efter titeln och före ☰ Meny. Raderna Läge och Band kan döljas med **Visa › Show the Mode and Band rows** (visa raderna Läge och Band) eller med **Inställningar › Diverse › Mode and Band rows:** (raderna Läge och Band), med värdena **Automatisk**, **Always shown** (alltid visade) och **Always hidden** (alltid dolda). Med **Automatisk** (standard) döljs de när fönstret är smalare än 1100 pixlar; när de är dolda visas rullgardinslistorna **Läge** och **Band** i den blå listen, med samma trafiksätt och band som knapparna.
+- **Profil, Läge och Band i den blå listen**: **profilväljaren** med profilens namn (med «+» för att skapa en ny profil) finns i den blå listen överst, direkt efter titeln och före ☰ Meny. Om den blå listen är för smal (fönster under ungefär 900 pixlar) ger profilväljaren plats åt en knapp med profilens namn längst ner i fönstret; i kompakt vy och MSHV-vy finns knappen i den nedre remsan. Raderna Läge och Band kan döljas med **Visa › Show the Mode and Band rows** (visa raderna Läge och Band) eller med **Inställningar › Diverse › Mode and Band rows:** (raderna Läge och Band), med värdena **Automatisk**, **Always shown** (alltid visade) och **Always hidden** (alltid dolda). Med **Automatisk** (standard) döljs de när fönstret är smalare än 1100 pixlar; när de är dolda visas rullgardinslistorna **Läge** och **Band** i den blå listen, med samma trafiksätt och band som knapparna.
 - **Normal vy i små fönster**: under ungefär 1440×900 fälls Status-kolumnen ihop till en knapp **Status**; under 1100 pixlar blir avkodningsfönstren bredare.
 - **Kompakt vy**: med Multi Answer avstängt finns rutan **Commands** (kommandon) med kortets kommandon, och under knapparna alltid **Vol RX**, **Vol TX** och **Lås Tx-frekv**.
 - **JTDX-vy**: avdelaren mellan avkodningarna och den högra delen kan flyttas och sparas; Fox-kortet visas helt vid 1024×768.
+- **JTDX-vy med tre kolumner**: på 15"-skärmar (1366×768, 1280×720) står Bandaktivitet, Rx-frekvens och kommandona sida vid sida. **JTDX view, two columns** (JTDX-vy, två kolumner) är det andra valet i **☰ › Visa › Huvudfönstrets layout**: avkodningarna sida vid sida i full bredd och kommandona i en remsa under dem. Upp till 1366 pixlar är Multi Answer-kortet mer kompakt.
+- **Maximerat fönster vid första starten**: första gången öppnas huvudfönstret maximerat; sedan öppnas det igen så som det var när det stängdes.
 - **MSHV-vy**: när utrymmet är knappt ger spektrumet vika först, så att avkodningar och kommandon förblir hela; vid byte till MSK144 hoppar kommandona inte längre ur sin plats.
 - **Smalare spektrum**: på 4:3-skärmar går vattenfallet ner till 0–3000 Hz på 1024 pixlar, rubriken radbryts och rutan **Scale** (skala) finns som i JTDX.
 - **Ljudspektrum från 0 till 3000 Hz** som standard: första gången spektrumet öppnas visar det 0–3000 Hz och **Start** syns alltid i rubriken. **Avkodningen** når dock alltid minst 4000 Hz: signaler över 3000 Hz avkodas även om du inte ser dem i spektrumet.
@@ -74,7 +76,7 @@ Se kapitlet **Färger, aviseringar och filter**.
 
 ## Mer komplett import från JTDX
 
-**☰ › Fil › Importera inställningar från WSJT-X / JTDX / MSHV…** hämtar nu från JTDX båda färguppsättningarna (ljus och mörk), meddelandefiltren, listorna över Eftersökta, larmen och lokatorn med upp till 8 tecken; med TCI-ljud slår den också på TX-ljud via TCI. Lösenord och token tas aldrig med. Se kapitlet **Installation och första start**.
+**☰ › Fil › Importera inställningar från WSJT-X / JTDX / MSHV…** hämtar nu från JTDX båda färguppsättningarna (ljus och mörk), meddelandefiltren, listorna över Eftersökta, larmen och lokatorn med upp till 8 tecken; med TCI-ljud slår den också på TX-ljud via TCI. Den hämtar också de eftersökta länderna (även WAE-enheterna), JTDX-filtren som döljer signaler eller länder (om de var på i JTDX), **Hide partially transmitted messages** (dölj delvis sända meddelanden) och antalet FT8-pass. Lösenord och token tas aldrig med. Se kapitlet **Installation och första start**.
 
 ## Avkodning
 
@@ -82,6 +84,8 @@ Se kapitlet **Färger, aviseringar och filter**.
 - **JTDX rc9-frontend** och **WSJT-X b8 dessutom**: två experimentella alternativ i FT8-avkodaren, av som standard.
 - **MSK144**: en ping avkodas bara en gång, inga dubbla rader.
 - **Uppslag av lokator** (knappen **Slå upp**, Ctrl+L, dubbelklick) även efter en miljon rader i CALL3.TXT: förut hittades inte signalerna efter OM6KDD.
+- **Avkodning minst upp till 4000 Hz**: även den sena fasen och den andra SDR-kanalen, som förut stannade vid 3200 Hz.
+- **Tx CQ grått direkt** när signalen blir sammansatt, även när Inställningar stängs och när underprofilen byts; CQ-frekvensen kan bara skrivas in med **Tx CQ** på.
 - **Två NBMODES öppna**: den sena fasens avkodningar blandas inte längre mellan de två kopiorna.
 
 ## Radio och CAT
@@ -93,6 +97,11 @@ Se kapitlet **Färger, aviseringar och filter**.
 - **ALC**: gränsen för Vol TX står fast och sjunker inte längre med radioapparater som bara skickar ALC som 0 eller 100 %.
 - **Dubbelklick på en spot med Aktivera Tx på**: bandet byts och Aktivera Tx stängs av, så att det gamla meddelandet inte går ut på det nya bandet.
 - På Linux är rullgardinslistan med ljudkort en vanlig lista med rullningslist.
+- **Radioapparater på TCI**: om SDR-programmet (ExpertSDR, Thetis…) slutar svara medan anslutningen fortfarande är öppen, eller om RX-ljudet inte längre kommer fram, märker NBMODES det, säger det i statusraden och återansluter av sig själv var 5:e sekund; den sänder inte förrän anslutningen är tillbaka.
+- **En andra NBMODES på samma radio**: om en annan NBMODES redan styr samma radio (samma COM-port eller samma TCI) startar den andra kopian **utan CAT, bara lyssning**: den tar emot ljudet, styr inte radion och sänder inte. Inställningarna ändras inte.
+- **CAT fast i drivrutinen**: om radion inte svarar på 45 sekunder säger en varning vad du ska göra (dra ur USB-kabeln några sekunder); NBMODES återansluter av sig själv. Länken **Detaljer** i den röda rutan visar de senaste Hamlib-meddelandena, och Hamlib-felet skrivs i en enda mening.
+- **Kopia som hängt sig vid start**: om en kopia av NBMODES har hängt sig vid stängningen kan du stänga den vid start och starta normalt.
+- **Klockan rättas av sig själv**: om datorns klocka går före eller efter mäter NBMODES det med NTP-servern (eller, om ingen server svarar, med avkodningarnas genomsnittliga DT) och rättar upp till 3 sekunder för mottagning och sändning, utan att röra Windows-klockan. Se «Klocka och period» i kapitlet **Huvudfönstret**.
 
 ## Logg
 
@@ -120,13 +129,23 @@ Makrona Tx1–Tx7 som i MSHV, även för MSK144, FT8, FT4, Q65 och JT65, finns p
 
 ## Minne på datorer med lite RAM
 
-- **Vattenfall och grafikkort**: med vissa grafikkort fortsatte vattenfallet som ritas av GPU:n att ta minne. Nu märker NBMODES det, flyttar ritningen till processorn och säger det i statusraden. Med **☰ › Visa › Ritning av vattenfall och spektrum › Automatiskt (GPU om lämplig)** provar den GPU:n igen efter 7 dagar; med **Alltid med GPU:n** stannar den på GPU:n.
-- **Panelernas historik**: på datorer med 4 GB RAM eller mindre behåller avkodningspanelerna de senaste 2000 raderna, så att minnet inte växer under långa sessioner.
+- **Vattenfall och grafikkort**: med vissa grafikkort fortsatte vattenfallet som ritas av GPU:n att ta minne. Nu märker NBMODES det, flyttar ritningen till processorn och säger det i statusraden. Med **☰ › Visa › Utseende › Ritning av vattenfall och spektrum › Automatiskt (GPU om lämplig)** provar den GPU:n igen efter 7 dagar; med **Alltid med GPU:n** stannar den på GPU:n.
+- **Panelernas historik**: på datorer med 4 GB RAM eller mindre behåller avkodningspanelerna de senaste 2000 raderna (i 32-bitarsversionen alltid), så att minnet inte växer under långa sessioner.
+- **Snabbare CALL3.TXT**: den läses på en bråkdel av en sekund, den sena fasen håller ingen extra kopia av den i minnet, och filen sparas högst en gång i timmen och vid stängning.
+
+## Stängning, häng och loggar
+
+- **Inget mer häng vid stängning**: på radion väntas det högst 10 sekunder och CALL3.TXT skrivs i bakgrunden; NBMODES stängs även om radion eller en anslutning inte svarar.
+- **Varning vid häng**: om NBMODES står fryst i 60 sekunder säger ett fönster «NBMODES is not responding» (NBMODES svarar inte) det och förbereder på skrivbordet en zip-fil för support att skicka till IC8TEM. Du kan välja **Wait** (vänta) eller **Stäng**.
+- **«Preparing the callsign list…»** (förbereder signallistan…): den här raden visas i statusraden medan NBMODES läser in signallistan igen, så att det inte ser ut som om programmet har frusit.
+- **Detaljerade loggar**: de senaste 30 dagarna sparas, sedan tas de bort av sig själva.
 
 ## Säkrare uppdateringar och sparade filer
 
 - **Uppdateringar med bekräftelse**: bara officiella versioner, inget token att skapa, aldrig under sändning, en enda nedladdad kopia, en säkerhetskopia före installationen och återgång till föregående version om något går fel.
 - **Rensning av sparade filer**: «Ta bort sparade filer efter 30 dagar» och «Behåll sparade WAV-filer» tar bara bort filerna med de namn som programmet ger dem; förut tog den första bort allt gammalt i mappen.
+- **Kontroll av uppdateringar högst en gång om dagen**: NBMODES frågar inte GitHub vid varje start; **Kontrollera nu** kontrollerar alltid direkt.
+- **Startskärm**: om du har kryssat i **Do not show this again** (visa inte detta igen) visas den igen en gång med varje ny version; nu tar rutan alltid emot klicket.
 
 ## Tack för den här versionen
 
@@ -168,11 +187,15 @@ Tack till upphovsmännen till idéerna bakom filtren **NB2** (NR0V, LZ2HV, DL2FW
 2. Installationsprogrammet innehåller inte SDRplay-API:t eller Icoms DLL för ExtIO: behöver du dem, ladda ner dem från tillverkarnas webbplatser.
 3. Vid första starten körs det **automatiska acceptanstestet**: det kontrollerar ljud, CAT, avkodaren på test-WAV-filer, mappar och nätverk, och skriver resultatet i den detaljerade loggen (rader `COLLAUDO`). Det sänder aldrig.
 
+## Startskärmen och huvudfönstret vid första starten
+
+Medan NBMODES startar visas **startskärmen**. Om du kryssar i **Do not show this again** (visa inte detta igen) ser du den inte längre, men från 1.11.0 visas den igen **en gång med varje ny version**. Vid första starten öppnas huvudfönstret **maximerat**; sedan öppnas det igen så som det var när det stängdes.
+
 ## Guidad första start
 
 Vid första starten föreslår ett fönster, steg för steg, att:
 
-- **importera inställningarna** från WSJT-X, JTDX eller MSHV (**Fil › Importera inställningar från WSJT-X / JTDX / MSHV…**). De andra programmens filer läses bara: du ser en förhandsvisning och inställningarna gäller när du trycker OK. Från JTDX kommer också färgerna (ljusa och mörka), meddelandefiltren, listorna över Eftersökta, larmen och lokatorn med upp till 8 tecken; lösenord och token tas aldrig med;
+- **importera inställningarna** från WSJT-X, JTDX eller MSHV (**Fil › Importera inställningar från WSJT-X / JTDX / MSHV…**). De andra programmens filer läses bara: du ser en förhandsvisning och inställningarna gäller när du trycker OK. Från JTDX kommer också färgerna (ljusa och mörka), meddelandefiltren, listorna över Eftersökta, larmen och lokatorn med upp till 8 tecken, de eftersökta länderna (även WAE-enheterna, som IT9 Sicilien), JTDX-filtren som döljer signaler eller länder (bara om de var på i JTDX: signalerna hamnar i ignoreringslistan, länderna i DXCC-filtren), **Hide partially transmitted messages** (dölj delvis sända meddelanden) och antalet FT8-pass; lösenord och token tas aldrig med;
 - **importera loggen** från QLog, Log4OM, CQRLOG eller från en ADIF-fil (**Fil › Logg › Importera QSO:n**). Originalloggen rörs aldrig;
 - kontrollera **anropssignal, lokator och ljudkort**. Om ljudkortet saknas säger en varning det direkt.
 
@@ -180,7 +203,9 @@ För att göra om allt från början, använd **Fil › Guidad omkonfiguration�
 
 ## Stationsprofiler
 
-Om du använder flera radioapparater eller stationer är varje WSJT-X-konfiguration en **profil**. Menyn **☰ › Profiler** listar dem: den aktiva är markerad, de andra aktiveras med ett klick (radio, ljud och alla profilens inställningar byts samtidigt). I normal vy och JTDX-vy finns knappen med profilens namn (med «+» för en ny profil) i den blå listen överst.
+Om du använder flera radioapparater eller stationer är varje WSJT-X-konfiguration en **profil**. Menyn **☰ › Profiler** listar dem: den aktiva är markerad, de andra aktiveras med ett klick (radio, ljud och alla profilens inställningar byts samtidigt).
+
+**Underprofiler per anropssignal** är något annat: de ändrar bara anropssignal och lokator (till exempel IC8TEM hemma och IC8TEM/P portabel), och avkodningarna finns kvar. I normal vy och JTDX-vy väljer du dem med **profilväljaren** i den blå listen överst, direkt efter titeln: dess meny listar profilerna (den aktiva är markerad) med **New profile…** (ny profil…), **Edit this profile…** (redigera den här profilen…) och **Delete this profile…** (ta bort den här profilen…), och **«+»** bredvid skapar en ny. Om den blå listen är för smal (fönster under ungefär 900 pixlar) ger profilväljaren plats åt en knapp med profilens namn längst ner i fönstret; i kompakt vy och MSHV-vy finns knappen i den nedre remsan. Bytet nekas medan du sänder eller har ett halvfärdigt QSO.
 
 # Huvudfönstret
 
@@ -191,7 +216,7 @@ Om du använder flera radioapparater eller stationer är varje WSJT-X-konfigurat
 - **Kommandokortet**: meddelandena Tx1–Tx6, frekvens, klocka, stora knappar (Aktivera Tx, Stoppa Tx, Övervaka, Justera), volym RX och TX.
 - **Högerkolumnen**: de hopfällbara korten **Status**, **Köer och listor**, **Avkoda**, FT8 Activity och Filter. Dra i remsan vid kanten för att göra den bredare eller smalare; dubbelklicka för att återgå till automatisk bredd.
 - **Knappar för trafiksätt och band**: överst eller till höger i en kolumn (**Visa › Band och lägen till höger**). Med **Visa › Mod- och bandknappar…** väljer du vilka knappar som visas. Om raderna inte får plats, eller om **Visa › Show the Mode and Band rows** (visa raderna Läge och Band) är av, blir **Läge** och **Band** rullgardinslistor i den blå listen överst (*Inställningar › Diverse › Mode and Band rows:* Automatisk / Always shown / Always hidden; Automatisk döljer raderna när fönstret är smalare än 1100 pixlar).
-- **Spektrum**: som standard visar det 0–3000 Hz; avkodningen når ändå minst 4000 Hz.
+- **Spektrum**: som standard visar det 0–3000 Hz; avkodningen når ändå minst 4000 Hz (även den sena fasen och den andra SDR-kanalen; den nedre gränsen följer **Start**).
 
 ## Automatisk layout och små skärmar
 
@@ -202,6 +227,8 @@ Om du använder flera radioapparater eller stationer är varje WSJT-X-konfigurat
 - **Klassisk**: WSJT-X:s layout.
 
 I samma meny, avsnittet «Visa», väljer du vy: **Normal vy**, **Kompakt vy**, **MSHV-vy** eller **JTDX-vy**. Sedan 1.11.0 är kommandona desamma i alla vyer; ett kommando som är på men inte visas i vyn listas som **⚠ Active, not shown here: …** (aktivt, visas inte här: …).
+
+**JTDX-vyn** använder **tre kolumner** (Bandaktivitet, Rx-frekvens och kommandon sida vid sida) när fönstret tillåter det, till exempel på 15"-skärmar med 1366×768 eller 1280×720. **JTDX view, two columns** (JTDX-vy, två kolumner) lägger avkodningarna sida vid sida i full bredd och kommandona i en remsa under dem.
 
 Om den valda layouten inte får plats använder NBMODES den närmaste som får plats och skriver det i loggen (raden «Disposizione finestra»).
 
@@ -224,7 +251,8 @@ Kortet **Status** visar i ett rutnät: radio och CAT, TX, effekt och SVF, pågå
 ## Klocka och period
 
 - Den stora **UTC-klockan** visar datorns tid. Avvikelsen från NTP-servern («NTP +0.03 s», som standard `pool.ntp.org`, ändras med högerknappen) står i remsan längst ner till höger och blir röd över ±0,5 s.
-- **Klockvarning**: i rubriken på Bandaktivitet visas en varning, till exempel «⚠ Klockan går 0.72 s före (NTP)», med knappen **Correct** (korrigera): NBMODES förskjuter sina egna perioder med upp till ±3 s utan att röra Windows-klockan; **Ta bort** går tillbaka till datorns klocka; med högerknappen väljer du **Korrigera automatiskt**. Korrigeringen sparas inte.
+- **Automatisk korrigering av klockan** (sedan 1.11.0): NBMODES mäter klockan med NTP-servern (eller, om ingen server har svarat på mer än 30 minuter, med den genomsnittliga DT:n för FT8/FT4-avkodningarna) och **rättar den av sig själv** upp till ±3 s, ett steg per period, aldrig medan du sänder eller justerar. Den förskjuter bara sina egna perioder (mottagning, sändning, avkodningarnas UTC-tid); Windows-klockan rörs inte. Korrigeringen sparas inte. Ett litet fönster uppe till höger i huvudfönstret varnar utan att blockera något, till exempel «⚠ Klockan går 0.72 s före (NTP)», med knapparna **Correct … s** (korrigera) och **Remove correction** (ta bort korrigeringen) och rutan **Korrigera automatiskt**. Om klockan avviker mer än 3 s säger den att du ska rätta Windows-tiden (*Inställningar › Datum och tid › Synkronisera nu*).
+- **Högerklick på NTP-avvikelsen** i den nedre remsan: **Korrigera automatiskt** (på som standard; när den är av varnar NBMODES bara), **Remove correction (… s)** (ta bort korrigeringen) och **NTP-server...** för att välja en annan server.
 - **Periodstapeln** är grön i din period, grå vid mottagning och röd vid sändning.
 - Rutan **TX 15/45** (eller 00/30) talar om i vilken halva av minuten du sänder.
 
@@ -251,10 +279,15 @@ På frekvensen (QRG) kan du:
 - **Enstaka CI-V-fel** (IC-7300 och liknande): Hamlib försöker tre gånger innan styrningen stängs. Råd: *CI-V Transceive* av och inget annat program på samma CI-V-port.
 - **Radio power** (radio på/av): **☰ › Verktyg › Radio power** slår på och av radion, som i JTDX (två rutor i *Inställningar › Radio*).
 - Med split **Fake It** tas en VFO B som blivit kvar från annan användning inte längre som sändningsfrekvens.
+- **Radion svarar inte** (sedan 1.11.0): den röda rutan «Fel i riggstyrningen» har länkarna **Inställningar**, **Hitta CAT-inställningar…** och **Detaljer** (de senaste Hamlib-meddelandena). Om radion inte har svarat på 45 sekunder (anslutningen har fastnat i drivrutinen för dess port) säger en varning att du ska dra ur radions USB-kabel några sekunder (eller stänga av och slå på radion); NBMODES återansluter av sig själv var 5:e sekund, efter den första minuten var 30:e sekund, och sändningen förblir av tills du slår på den igen.
+- **TCI** (sedan 1.11.0): om SDR-programmet slutar svara medan anslutningen fortfarande är öppen begär NBMODES RX-ljudet igen efter 10 sekunder och stänger efter 20 sekunder utan livstecken anslutningen och återansluter av sig själv var 5:e sekund, aldrig medan du sänder. Rutan «TCI connection lost» (TCI-anslutningen förlorad) säger det; inget sänds förrän anslutningen är tillbaka.
+- **Stängning och kopia som hängt sig**: vid stängning väntar NBMODES högst 10 sekunder på radion. Om en tidigare kopia fortfarande hänger vid nästa start stänger knappen **Close the stuck copy and start normally** (stäng kopian som hängt sig och starta normalt) den.
 
 ### Flera program på samma radio
 
 NBMODES erbjuder en **rigctld-server** (127.0.0.1:4532) och en **TCI-server** (ws://127.0.0.1:41001) åt andra program: **Verktyg › Servrar för andra program**. Det är bättre än en portdelare: om NBMODES ser svar avsedda för ett annat program på sin CAT-port, säger den det i statuskortet («CAT: saknade svar»).
+
+**Två NBMODES på samma radio: bara lyssning** (sedan 1.11.0). Om du öppnar en andra NBMODES med samma radio (samma COM-port, eller samma TCI-adress, port och mottagare) visas rutan «Radio already in use» (radion används redan) och den andra kopian startar **utan CAT, bara lyssning**: den tar emot ljudet (med TCI-ljud inte ens det), styr inte radion och sänder inte; Aktivera Tx, Justera och CQ är grå. Dina inställningar ändras inte: för att styra radion därifrån, stäng den andra NBMODES och starta om den här. Det gäller inte rigctld, Omni-Rig, DX Lab, HRD och FLRig, som redan delar radion; RX1 och RX2 på samma TCI-radio blockerar inte varandra.
 
 ## Ljud
 
@@ -361,6 +394,7 @@ I kortet Filter, **«Körd = hela bandgruppen»**: en signal körd på ett band 
 - **Bypass** (rubriken på Bandaktivitet): visar allt en kort stund; aldrig på samtidigt med Filter och CQ/73.
 - **Highlight callsigns, grids and countries** (markera signaler, rutor och länder) som i JTDX: raderna du letar efter med kursiva versaler i din färg, utan att något döljs.
 - Den som anropar dig är alltid **röd** (röd bakgrund, svart text) i alla vyer.
+- **☰ › Avkoda › Lines to show › Hide partially transmitted messages** (rader som visas › dölj delvis sända meddelanden; sedan 1.11.0, som i JTDX): om du byter meddelande inom 2 sekunder från sändningens början ersätts raden med det halvsända meddelandet av det nya.
 
 # Köra ett QSO
 
@@ -375,6 +409,7 @@ Med sammansatta eller icke-standard signaler krävs Tx1. I Fox/Hound bestämmer 
 - Den fungerar som i WSJT-X, plus JTDX-regeln: om stationen du anropar inte svarar men en station du anropat de senaste 2 minuterna svarar, **följer** den automatiska sekvensen den (rader `W2` i loggen). Gäller inte under Multi Answer med slots.
 - Sändningen startar inte om det är för sent: i FT8 inom 4,5 s från periodens början, i FT4 inom 1,8 s. Senare kunde det avkortade meddelandet inte längre avkodas.
 - QSO:t loggas som i WSJT-X. Med Multi Answer loggas samma signal inte två gånger inom 10 minuter.
+- **Tx CQ**: CQ-frekvensen bredvid kan bara skrivas in med **Tx CQ** på. Med en sammansatt signal utanför den korta listan är **Tx CQ** grått; sedan 1.11.0 blir det grått direkt, även när du stänger Inställningar eller byter underprofil.
 
 ## Eftersökta och DXpeditioner
 
@@ -561,7 +596,7 @@ Från samma I/Q-ström kan NBMODES lyssna på **två frekvenser samtidigt** (til
 - **QRZ Logbook och Club Log**: *Fil › Logg › Logguppladdning (QRZ, Club Log)*. När QSO:t är klart laddas det upp; inloggningsuppgifterna stannar i nyckelringen; misslyckas en uppladdning stannar den i en kö.
 - **Alternativ från JTDX** (av som standard): avstånd i QSO-kommentaren, dubbelklick som kopierar signalen, DX Call och Grid tömda vid avslut.
 - **Bandschema för FT8**: en tabell över 24 timmar UTC med band för varje timme; bytet sker aldrig under sändning eller QSO.
-- **CALL3.TXT och LoTW**: *Fil › Listor och databaser* uppdaterar CALL3.TXT och LoTW-listan, även dagligen, och fyller i saknade lokatorer från G7VRD. Den CALL3.TXT som installeras med programmet innehåller redan de fasta lokatorerna från IC8TEM:s loggar (blocket `// [NBMODES-FISSI]`), vhf.csv och JTDX:s call3; vid första starten av en ny version skrivs din CALL3.TXT om en gång (den föregående finns kvar i CALL3.bak). Dina manuella poster har fortfarande företräde framför allt annat.
+- **CALL3.TXT och LoTW**: *Fil › Listor och databaser* uppdaterar CALL3.TXT och LoTW-listan, även dagligen, och fyller i saknade lokatorer från G7VRD. Den CALL3.TXT som installeras med programmet innehåller redan de fasta lokatorerna från IC8TEM:s loggar (blocket `// [NBMODES-FISSI]`), vhf.csv och JTDX:s call3; vid första starten av en ny version skrivs din CALL3.TXT om en gång (den föregående finns kvar i CALL3.bak). Dina manuella poster har fortfarande företräde framför allt annat. Sedan 1.11.0 läses CALL3.TXT på en bråkdel av en sekund; de inlärda lokatorerna skrivs högst en gång i timmen och vid stängning, och medan listan läses in igen visar statusraden «Preparing the callsign list…» (förbereder signallistan…).
 - **Ändrade lokatorer**: när en station sänder en annan lokator än CALL3 under minst 3 perioder i 2 olika minuter, uppdaterar NBMODES den. Ett litet nätverk lär sig av verkliga utfall och kan bara bli strängare.
 
 # Kontrollverktyg
@@ -570,9 +605,15 @@ Från samma I/Q-ström kan NBMODES lyssna på **två frekvenser samtidigt** (til
 
 Varje testversion skriver den detaljerade loggen `NBMODES-verbose.log` i datamappen (`%LOCALAPPDATA%\NBMODES-IC8TEM`), med tider i **UTC**. Den innehåller datorns egenskaper, varje avkodning, varje val av den automatiska sekvensen, Multi Answer, Jakten och den sena fasen, varje ändrat alternativ (före → efter) och resursmätningar. Det är det första du ska skicka när något går fel.
 
+Gamla rader flyttas till mappen `verbose-archive`, en fil per dag; sedan 1.11.0 tas filerna som är äldre än **Behåll i arkivet** (30 dagar som standard) bort av sig själva. Den aktuella filen tas aldrig bort.
+
 ## Rapportera ett problem
 
 **Hjälp › Rapportera ett problem…** förbereder en zip med den detaljerade loggen, ALL.TXT och skärmbilder, att skicka till IC8TEM.
+
+## När NBMODES inte svarar
+
+Sedan 1.11.0 övervakar NBMODES sitt eget fönster. Om NBMODES står fryst i **60 sekunder** (längre direkt efter start, med ett dialogfönster öppet eller under långa åtgärder) förbereder programmet själv supportpaketet och sparar det på **skrivbordet** (eller i Dokument), och öppnar sedan fönstret **«NBMODES is not responding»** (NBMODES svarar inte), som visar var paketet ligger; skicka det till IC8TEM med några ord om vad du höll på med. Välj **Wait** (vänta; om NBMODES återhämtar sig försvinner fönstret av sig självt) eller **Stäng** (NBMODES stängs direkt). NBMODES stängs aldrig av sig självt.
 
 ## Resurser
 
@@ -580,7 +621,7 @@ Varje testversion skriver den detaljerade loggen `NBMODES-verbose.log` i datamap
 
 ## Automatiska uppdateringar
 
-**Hjälp › Automatiska uppdateringar…**: NBMODES kontrollerar GitHub ungefär 90 sekunder efter start och sedan en gång om dagen, och tittar bara på de officiella versionerna. Den laddar ner den nya versionen själv, kontrollerar den (SHA-256) och frågar **Install now?** (Installera nu?). Med **Install now** (installera nu) installerar den så snart stationen har varit i vila i minst 2 minuter (ingen sändning, Aktivera Tx och Justera av, inget dialogfönster öppet) och startar sedan om med samma radio; med **Senare** frågar den igen vid nästa start. Före installationen sparar den en säkerhetskopia och går tillbaka till föregående version om något går fel. Den avbryter aldrig en sändning. Inget GitHub-token behövs. Från 1.9.0 eller 1.10.0 installerar du 1.11.0 en gång för hand (se «Så går du över till 1.11.0»).
+**Hjälp › Automatiska uppdateringar…**: NBMODES kontrollerar GitHub ungefär 90 sekunder efter start, **högst en gång om dagen** (om den senaste kontrollen gjordes för mindre än 20 timmar sedan kontrollerar den inte; **Kontrollera nu** fungerar alltid), och tittar bara på de officiella versionerna. Den laddar ner den nya versionen själv, kontrollerar den (SHA-256) och frågar **Install now?** (Installera nu?). Med **Install now** (installera nu) installerar den så snart stationen har varit i vila i minst 2 minuter (ingen sändning, Aktivera Tx och Justera av, inget dialogfönster öppet) och startar sedan om med samma radio; med **Senare** frågar den igen vid nästa start. Före installationen sparar den en säkerhetskopia och går tillbaka till föregående version om något går fel. Säkerhetskopian (mappen `.nbm-old`) tas bort vid den nya versionens första lyckade start; om den nya versionen inte startar, installera om den föregående från releasesidan. Den avbryter aldrig en sändning. Inget GitHub-token behövs. Från 1.9.0 eller 1.10.0 installerar du 1.11.0 en gång för hand (se «Så går du över till 1.11.0»). Alternativet heter **Check, download and verify by itself, then ask before installing** (kontrollera, ladda ner och verifiera själv, fråga sedan före installation; på som standard).
 
 ## Sparade filer
 
@@ -620,7 +661,9 @@ Beta8-passen finns bara med den entrådiga avkodaren; SD, superldpc, BP+OSD och 
 | AP-rader som kommer sent | Det är a priori-filtret: vänta på bekräftelse eller sänk tröskeln i benchmark |
 | Fönstret får inte plats på skärmen | *Visa › Huvudfönstrets layout › Automatisk* och, under 1600×900, *Liten skärm*; eller kompakt vy eller JTDX-vy |
 | Uppdateringarna kommer inte (1.9.0 eller 1.10.0) | Installera 1.11.0 en gång för hand med x64- eller x86-installationsprogrammet från GitHub |
-| Programmet stängs eller hänger sig | *Hjälp › Rapportera ett problem…* och skicka zip-filen |
+| En andra NBMODES kan inte sända («bara lyssning») | En annan NBMODES styr samma radio: stäng den och starta om den här |
+| Radion svarar inte, röd ruta efter 45 s | Dra ur radions USB-kabel några sekunder (eller stäng av och slå på radion): NBMODES återansluter av sig själv |
+| Programmet stängs eller hänger sig | Om det fryser i 60 s lägger fönstret «NBMODES is not responding» en zip på skrivbordet: skicka den till IC8TEM. Annars *Hjälp › Rapportera ett problem…* och skicka zip-filen |
 
 # Användbara kortkommandon
 
