@@ -22274,6 +22274,31 @@ Migliore adesso per le meteore sporadiche: lato %9 = HOT %10. Al rotore: %11°.<
         <translation>La radio risponde di nuovo.</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>The radio&apos;s port %1 has disappeared (USB cable unplugged, or radio switched off?). NBMODES checks every 5 s and reconnects by itself as soon as the port is back; transmission stays off until you enable it again.</source>
+        <translation>La porta %1 della radio è sparita (cavo USB staccato o radio spenta?). NBMODES controlla ogni 5 s e si ricollega da solo appena la porta torna; la trasmissione resta spenta finché non la riattivi.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>The radio&apos;s port %1 has disappeared.</source>
+        <translation>La porta %1 della radio è sparita.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>The radio&apos;s port %1 is back: reconnecting. Transmission stays off until you enable it again.</source>
+        <translation>La porta %1 della radio è tornata: mi ricollego. La trasmissione resta spenta finché non la riattivi.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>band changed on the radio</source>
+        <translation>banda cambiata sulla radio</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of the old band cleared. Turn them on again on the new band.</source>
+        <translation>La radio è passata da %1 a %2: trasmissione, Multi Answer e Caccia fermate, chiamate della banda vecchia tolte. Riaccendile sulla banda nuova.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.cpp" line="1"/>
         <source>TCI connection lost</source>
         <translation>Collegamento TCI perso</translation>
@@ -29562,6 +29587,22 @@ To use another radio at the same time, give this instance a name (e.g. IC9700). 
         <translation>%1 è già aperto.
 
 Per usare un&apos;altra radio insieme, dai un nome a questa istanza (es. IC9700). Parte con una copia delle tue impostazioni, senza la radio: scegli la sua radio in Impostazioni › Radio. La prossima volta puoi avviarla direttamente con  -r &lt;nome&gt;.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>The settings file was damaged (probably the PC was switched off while it was being saved).</source>
+        <translation>Il file delle impostazioni era rovinato (probabilmente il PC si è spento mentre lo salvava).</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>NBMODES has put back the last good copy of your settings by itself. Check the radio and audio settings; changes made after that copy may be missing.
+
+The damaged file is kept as:
+%1</source>
+        <translation>NBMODES ha rimesso da solo l&apos;ultima copia buona delle tue impostazioni. Controlla le impostazioni della radio e dell&apos;audio: le modifiche fatte dopo quella copia possono mancare.
+
+Il file rovinato è conservato come:
+%1</translation>
     </message>
 </context>
 <context>

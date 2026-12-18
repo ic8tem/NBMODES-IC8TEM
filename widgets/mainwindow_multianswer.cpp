@@ -170,6 +170,12 @@ void MainWindow::nbmMaCollect (DecodedText const& d, bool stale)
   if (sender == m_hisCall || sender == m_nbmMaTarget)
     {
       if (!stale) m_nbmMaHeardTarget = true;
+      // IC8TEM-Claude (18/12, voce 499, revisione): «mi ha risposto» del bersaglio seriale si decide qui, riga per riga,
+      // anche per la risposta trovata solo dalla fase tardiva (dopo la passata finale nbmMaComplete non gira piu')
+      if (!stale && sender == m_nbmMaTarget
+          && nbm::ma::answeredNow (w.value (2), m_QSOProgress >= ROGER_REPORT ? 1 : 0, m_QSOProgress == REPLYING,
+                                   m_nbmMaPeriod, m_nbmMaTargetSince))
+        m_nbmMaTargetAnswered = true;
       if (nbmMaSlotsEffective () <= 1) return;
     }
   if (m_nbmMaIgnored.contains (Radio::base_callsign (sender))) return;   // tolto dall'operatore (tasto destro)
@@ -405,6 +411,8 @@ void MainWindow::nbmMaAnswerNow (int row, QString const& how)
   auto const e = m_nbmMaQueue.takeAt (row);
   m_nbmMaTarget = e.call;
   m_nbmMaTries = 0;
+  m_nbmMaTargetSince = m_nbmMaPeriod;            // voce 499
+  m_nbmMaTargetAnswered = e.qso || e.answered;
   m_nbmMaTxTo.clear ();
   m_nbmMaCqAfterQso = false;
   LOG_INFO ("MULTI ANSWER rispondo subito a " << e.call.toStdString () << " (" << how.toStdString () << ")");
@@ -530,7 +538,11 @@ bool MainWindow::nbmMaComplete ()
         {
           LOG_INFO ("W2 auto-sequenza: " << m_hisCall.toStdString () << " non risponde, risponde " << best.toStdString ()
                     << " che avevo chiamato prima: lo seguo");
-          if (m_nbmMaOn) {m_nbmMaTarget = best; m_nbmMaTries = 0; m_nbmMaTxTo.clear ();}
+          if (m_nbmMaOn)
+            {
+              m_nbmMaTarget = best; m_nbmMaTries = 0; m_nbmMaTxTo.clear ();
+              m_nbmMaTargetSince = m_nbmMaPeriod; m_nbmMaTargetAnswered = true;   // voce 499: mi ha risposto
+            }
           QScopedValueRollback<bool> selectionContext {m_bDoubleClicked, true};
           processSyntheticMessage (DecodedText {m_nbmMaToMe.value (best)}, DecodedMessageReaction::SelectionOrigin::AutomaticSelection);
           nbmMaRefresh ();
@@ -568,6 +580,8 @@ bool MainWindow::nbmMaComplete ()
         {
           m_nbmMaTarget = dc;
           m_nbmMaTries = 0;
+          m_nbmMaTargetSince = m_nbmMaPeriod;   // voce 499: il DX mi ha gia' risposto (REPORT o oltre)
+          m_nbmMaTargetAnswered = true;
           m_nbmMaTxTo.clear ();
           LOG_INFO ("MULTI ANSWER adotto il QSO in corso (sempre MA): " << dc.toStdString ());
         }
@@ -587,6 +601,8 @@ bool MainWindow::nbmMaComplete ()
   if (workingTarget && m_QSOProgress != CALLING && m_QSOProgress != SIGNOFF)
     {
       if (m_nbmMaHeardTarget) {m_nbmMaTries = 0; return true;}
+      // voce 499 (IC8TEM: «3 solo se non ha mai risposto»): chi non mi ha mai risposto si lascia dopo 3 prove
+      int const maxTries = nbm::ma::triesLimit (m_nbmMa.tries, m_nbmMaTargetAnswered);
       // IC8TEM-Claude (4/12, log IK0NHT): si conta una prova solo se dall'ultimo conteggio e' partita
       // una TX verso il bersaglio (nbmMaTxStarted), al massimo una per periodo decodificato
       qint64 const decodedStart = (now - period / 2) / period * period;   // inizio del periodo appena decodificato
@@ -594,7 +610,7 @@ bool MainWindow::nbmMaComplete ()
       // lascia solo all'ultima passata: la risposta debole arriva spesso solo nella finale (~15,5 s)
       if (m_nbmMaTriedPeriod == m_nbmMaPeriod)
         {
-          if (m_nbmMaTries < m_nbmMa.tries || (m_nbmMaTries == m_nbmMa.tries && !m_nbmDecodeFinalPass)) return true;
+          if (m_nbmMaTries < maxTries || (m_nbmMaTries == maxTries && !m_nbmDecodeFinalPass)) return true;
         }
       else
         {
@@ -603,10 +619,11 @@ bool MainWindow::nbmMaComplete ()
           if (m_nbmMaTxLastMs > m_nbmMaTxFirstMs) m_nbmMaTxFirstMs = m_nbmMaTxLastMs; else m_nbmMaTxTo.clear ();
           // se la finale non arriva (decoder occupato) si lascia al periodo dopo
           ++m_nbmMaTries;
-          if (m_nbmMaTries < m_nbmMa.tries || (m_nbmMaTries == m_nbmMa.tries && !m_nbmDecodeFinalPass)) {nbmMaRefresh (); return true;}
+          if (m_nbmMaTries < maxTries || (m_nbmMaTries == maxTries && !m_nbmDecodeFinalPass)) {nbmMaRefresh (); return true;}
         }
-      LOG_INFO ("MULTI ANSWER " << m_nbmMaTarget.toStdString () << " non risponde dopo " << m_nbmMaTries << " prove: lo lascio"
-                << " (non lo riadotto per 10 minuti)");
+      LOG_INFO ("MULTI ANSWER " << m_nbmMaTarget.toStdString () << " non risponde dopo " << m_nbmMaTries << " prove"
+                << (m_nbmMaTargetAnswered ? "" : " (non mi ha mai risposto)") << ": lo lascio"
+                << " (non lo riadotto per 10 minuti; se mi richiama torna in coda)");
       m_nbmMaLeft.insert (Radio::base_callsign (m_nbmMaTarget), now);   // IC8TEM-Claude (4/12, log IK0NHT)
       gaveUpNow = true;
       m_nbmMaTarget.clear ();
@@ -635,6 +652,8 @@ bool MainWindow::nbmMaComplete ()
       auto const e = m_nbmMaQueue.takeAt (best);
       m_nbmMaTarget = e.call;
       m_nbmMaTries = 0;
+      m_nbmMaTargetSince = m_nbmMaPeriod;            // voce 499
+      m_nbmMaTargetAnswered = e.qso || e.answered;   // a meta' QSO (R+rapporto/RRR): vale l'impostazione
       m_nbmMaTxTo.clear ();
       m_nbmMaCqAfterQso = false;
       LOG_INFO ("MULTI ANSWER rispondo a " << e.call.toStdString () << " (" << e.snr << " dB, " << e.km << " km"
@@ -691,14 +710,14 @@ void MainWindow::nbmMaRefresh ()
       QVector<CPlotter::NbmMark> marks;
       if (m_nbmMaOn && nbm::ma::modeServed (m_mode, SpecOp::Q65_PILEUP == m_specOp))   // voce 196: tacche anche nel Q65 Pile-up
         {
-          auto mark = [this] (int k, QString const& call, int state, int tries, int hz, bool tx1 = false) {
+          auto mark = [this] (int k, QString const& call, int state, int tries, int maxTries, int hz, bool tx1 = false) {
               CPlotter::NbmMark m;
               m.hz = hz;
               QColor const blue {0x1F, 0x6F, 0xD1}, green {0x13, 0x96, 0x50}, orange {0xd9, 0x8a, 0x00}, grey {0x8a, 0x94, 0xa6};
               m.color = state == 2 ? grey : state == 1 ? green : tries > 0 ? orange : blue;
               QString const step = state == 2 ? tr ("wait") : state == 1 ? QStringLiteral ("RR73")
                 : tx1 ? QStringLiteral ("Tx1") : tr ("report");
-              m.text = QStringLiteral ("%1 %2 · %3 · %4/%5").arg (k).arg (call, step).arg (tries + 1).arg (m_nbmMa.tries);
+              m.text = QStringLiteral ("%1 %2 · %3 · %4/%5").arg (k).arg (call, step).arg (tries + 1).arg (maxTries);
               m.key = QStringLiteral ("slot:") + call;
               QString last;
               for (auto const& t : m_nbmMaTxMsgs)
@@ -707,7 +726,7 @@ void MainWindow::nbmMaRefresh ()
               for (auto const& sl : m_nbmMaSlots) if (sl.call == call) grid = sl.grid;
               m.tip = tr ("Slot %1: %2%3\nStep: %4 · try %5 of %6\nLast message sent: %7\nClick: select · right click: close, repeat, back to queue")
                 .arg (k).arg (call).arg (grid.isEmpty () ? QString {} : QStringLiteral ("  ") + grid)
-                .arg (step).arg (tries + 1).arg (m_nbmMa.tries).arg (last.isEmpty () ? QStringLiteral ("—") : last);
+                .arg (step).arg (tries + 1).arg (maxTries).arg (last.isEmpty () ? QStringLiteral ("—") : last);
               return m;
             };
           int const txHz = ui->TxFreqSpinBox->value ();
@@ -725,11 +744,11 @@ void MainWindow::nbmMaRefresh ()
                           || tm.startsWith (Radio::base_callsign (sl.call) + ' '))
                         {hz = t.second + m_operatingFrequency.audioOffset (); break;}
                     }
-                  marks << mark (k, sl.call, sl.state, sl.tries, hz, sl.tx1);
+                  marks << mark (k, sl.call, sl.state, sl.tries, nbm::ma::triesLimit (m_nbmMa.tries, nbm::ma::slotAnswered (sl)), hz, sl.tx1);
                 }
             }
           else if (!m_nbmMaTarget.isEmpty ())
-            marks << mark (1, m_nbmMaTarget, 0, m_nbmMaTries, txHz);
+            marks << mark (1, m_nbmMaTarget, 0, m_nbmMaTries, nbm::ma::triesLimit (m_nbmMa.tries, m_nbmMaTargetAnswered), txHz);
           int n = 0;
           for (auto const& e : m_nbmMaQueue)
             {
@@ -760,13 +779,13 @@ void MainWindow::nbmMaRefresh ()
               rows << tr ("▶ slot %1 %2 %3 · try %4/%5").arg (++k).arg (sl.call, -10)
                         .arg (sl.state == 0 ? (sl.tx1 ? QStringLiteral ("Tx1") : tr ("report"))
                              : sl.state == 1 ? QStringLiteral ("RR73") : tr ("closing"))
-                        .arg (sl.tries + 1).arg (m_nbmMa.tries);
+                        .arg (sl.tries + 1).arg (nbm::ma::triesLimit (m_nbmMa.tries, nbm::ma::slotAnswered (sl)));
               keys << QStringLiteral ("slot:") + sl.call;
             }
         }
       else if (!m_nbmMaTarget.isEmpty ())
         {
-          rows << tr ("▶ %1  slot 1 · try %2/%3").arg (m_nbmMaTarget).arg (m_nbmMaTries + 1).arg (m_nbmMa.tries);
+          rows << tr ("▶ %1  slot 1 · try %2/%3").arg (m_nbmMaTarget).arg (m_nbmMaTries + 1).arg (nbm::ma::triesLimit (m_nbmMa.tries, m_nbmMaTargetAnswered));
           keys << QStringLiteral ("slot:") + m_nbmMaTarget;
         }
       int n = 0;
@@ -892,7 +911,8 @@ bool MainWindow::nbmMaMultiStep ()
           m_nbmMaSlots.removeAt (i);
           break;
         case nbm::ma::SlotStep::NoAnswer:
-          LOG_INFO ("MULTI ANSWER " << sl.call.toStdString () << " non risponde dopo " << sl.tries << " prove: slot libero");
+          LOG_INFO ("MULTI ANSWER " << sl.call.toStdString () << " non risponde dopo " << sl.tries << " prove"
+                    << (nbm::ma::slotAnswered (sl) ? "" : " (non mi ha mai risposto)") << ": slot libero (se mi richiama torna in coda)");
           m_nbmMaSlots.removeAt (i);
           break;
         }
@@ -926,6 +946,8 @@ bool MainWindow::nbmMaMultiStep ()
       auto const e = m_nbmMaQueue.takeAt (best);
       NbmMaSlot sl;
       sl.call = e.call;
+      sl.since = m_nbmMaPeriod;     // voce 499: da qui in poi cio' che mi manda e' una risposta
+      sl.answered = e.answered;     // rimesso in coda dalla tacca dopo avermi gia' risposto
       sl.tx1 = e.tx1;   // 6/12: cliccato dall'operatore (o rimesso dalla tacca mentre era ancora al Tx1): Tx1
       {
         DecodedText const d {e.line};
@@ -980,7 +1002,10 @@ bool MainWindow::nbmMaMultiStep ()
           && Radio::base_callsign (stripBrackets (lastTxW[0])) == Radio::base_callsign (sl.call)
           && lastTxRpt == m_rptSent;
         if (isDx && lastTxToDx && e.sent.isEmpty () && m_QSOProgress >= REPORT && sentRe.match (m_rptSent).hasMatch ())
-          sl.sent = m_rptSent;   // il rapporto gia' mandato nel QSO in corso
+          {
+            sl.sent = m_rptSent;   // il rapporto gia' mandato nel QSO in corso
+            sl.answered = true;    // voce 499 (revisione): QSO avviato a mano, il DX mi ha gia' risposto
+          }
         // IC8TEM-Claude (5/12, prove simulate): stato iniziale in nbm::ma::slotStart (NbmMaLogic.hpp), invariato
         switch (nbm::ma::slotStart (sl, rx, nbmMaRecentlyLogged (sl.call)))
           {
@@ -1242,6 +1267,7 @@ void MainWindow::nbmMaMarkClicked (QString const& key, bool right, QPoint const&
           e.grid = sl.grid;
           e.rFirst = sl.rFirst && sl.state == 0;
           e.tx1 = sl.tx1 && sl.state == 0;   // 6/12: ancora al Tx1, riparte dal Tx1
+          e.answered = nbm::ma::slotAnswered (sl);   // voce 499
           if (got == repeat) {m_nbmMaSlots[idx].tries = 0; LOG_INFO ("MULTI ANSWER slot " << call.toStdString () << ": ripeti (tacca)");}
           else
             {
@@ -1254,6 +1280,7 @@ void MainWindow::nbmMaMarkClicked (QString const& key, bool right, QPoint const&
         }
       else if (singleNow)
         {
+          e.answered = m_nbmMaTargetAnswered;   // voce 499
           if (got == repeat) m_nbmMaTries = 0;
           else
             {

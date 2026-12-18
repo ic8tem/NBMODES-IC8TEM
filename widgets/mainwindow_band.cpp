@@ -104,6 +104,8 @@ void MainWindow::synchronizeOperatingBandState (FrequencyChangeIntent intent)
   OperatingBand::State const state {m_operatingFrequency.snapshot (), displayedDialFrequency (), nominalRxBand (), operatingBand ()};
   auto const plan = m_operatingBandController.transition (state, context, event);
   applyOperatingBandPlan (plan, state, context);
+  // IC8TEM-Claude (18/12, voce 499, IC8TEM: «Ferma MA e Caccia»): banda cambiata dalla manopola con MA o Caccia accese
+  nbmBandKnobObserve (intent != FrequencyChangeIntent::Observation);
 }
 
 void MainWindow::completeBandReportingTransition (quint64 identity)
@@ -288,6 +290,7 @@ bool MainWindow::nbmRecoverWithFrequency (Frequency frequency)
   LOG_INFO ("CAT: frequenza rifiutata in precedenza, si riparte con " << frequency << " Hz scelta dall'operatore");
   if (m_nbmRigBandBox) m_nbmRigBandBox->close ();
   m_nbmRecoverDispatch = true;     // anche a Monitor spento, come un normale cambio di banda
+  m_nbmBandKnobAskedMs = QDateTime::currentMSecsSinceEpoch ();   // voce 499: banda scelta dall'operatore
   m_frequencyRetryRequested = true;
   rigOpen ();
   m_pendingModeRetune.cancel ();

@@ -680,6 +680,11 @@ public:
   // IC8TEM-Claude (17/12, voce 479, tester IK0LYL): il thread della radio non risponde da 45 s (chiamata ferma nel
   // driver della porta): vero finche' non torna a rispondere. Il segnale dice i cambi (nbm::cat::ThreadWatch)
   bool cat_thread_stuck () const;
+  // IC8TEM-Claude (18/12, voce 499, IC8TEM: «Riconnette da solo»): porta seriale del CAT da guardare (vuota se il CAT
+  // non e' seriale, se la radio e' TCI o se questa copia e' in solo ascolto) e chiusura del CAT perche' la porta e'
+  // sparita (stessa strada di un guasto di Hamlib: handle_transceiver_failure)
+  QString cat_serial_port () const;
+  void cat_port_lost (QString const& reason);
   // IC8TEM-Claude (17/12, voce 485): la radio e' comandata da un altro NBMODES, questa copia e' in solo ascolto (niente TX)
   bool rig_listen_only () const;
   Q_SIGNAL void rig_listen_only_changed (bool listenOnly, QString const& rigName, QString const& where, bool tci) const;

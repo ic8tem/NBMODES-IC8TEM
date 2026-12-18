@@ -125,6 +125,7 @@
 #include "widgets/SplashScreen.hpp"
 #include "widgets/NbmSplashRule.hpp"   // IC8TEM-Claude 17/12, voce 489: una volta a ogni versione
 #include "widgets/NbmFontEngine.hpp"   // IC8TEM-Claude 12/12, voce 390 B1
+#include "widgets/NbmIniBackup.hpp"   // IC8TEM-Claude 18/12, voce 499: copia di sicurezza del .ini
 #include "widgets/MessageBox.hpp"       // last to avoid nasty MS macro definitions
 
 extern "C" {
@@ -1348,7 +1349,30 @@ int main(int argc, char *argv[])
             }
         }
 #endif
+      // IC8TEM-Claude (18/12, voce 499, IC8TEM: «Copia di sicurezza»): .ini che c'e' ma non si legge o e' rovinato
+      // (corrente staccata mentre Windows lo scriveva): prima di aprirlo si rimette l'ultima copia buona
+      // (widgets/NbmIniBackup.hpp). Qui il nome dell'istanza e' gia' quello giusto (-r, seconda istanza) e un'altra
+      // copia con lo stesso nome non c'e' (il controllo del blocco e' sopra). L'avviso dopo la lingua, piu' sotto
+      nbm::inibackup::Restore nbm_ini_restore;
+      QString nbm_ini_path;
+      if (settings_file.isEmpty ())
+        {
+          nbm_ini_path = QDir {QStandardPaths::writableLocation (QStandardPaths::ConfigLocation)}
+            .absoluteFilePath (a.applicationName () + ".ini");
+          nbm_ini_restore = nbm::inibackup::checkAtStartup (nbm_ini_path);
+        }
       MultiSettings multi_settings {parser.value (cfg_option), settings_file};
+      if (nbm_ini_restore.found != nbm::inibackup::Health::Good && nbm_ini_restore.found != nbm::inibackup::Health::Missing)
+        {
+          if (nbm_ini_restore.restored)
+            LOG_WARN ("Impostazioni: " << nbm_ini_path.toStdString () << " era " << nbm::inibackup::healthText (nbm_ini_restore.found)
+                      << ": rimessa l'ultima copia buona (" << nbm::inibackup::backupPath (nbm_ini_path).toStdString ()
+                      << "), quello rovinato tenuto come " << nbm_ini_restore.keptAs.toStdString ());
+          else
+            LOG_ERROR ("Impostazioni: " << nbm_ini_path.toStdString () << " era " << nbm::inibackup::healthText (nbm_ini_restore.found)
+                       << " e la copia di sicurezza e' " << nbm::inibackup::healthText (nbm_ini_restore.backup)
+                       << ": niente da rimettere");
+        }
 #ifdef WSJT_ENABLE_LIVE_AUDIO_TEST
       if (best_sp_test || wait_features_test || operating_band_test)
         {
@@ -1482,6 +1506,14 @@ int main(int argc, char *argv[])
           if (!L10nLoader::available_languages ().contains (language)) language.clear ();
         }
       L10nLoader l10n {&a, locale, language};
+      // IC8TEM-Claude (18/12, voce 499): l'avviso del .ini rimesso, nella lingua dell'operatore (prima della schermata
+      // d'avvio). Niente finestre nelle prove automatiche
+      if (nbm_ini_restore.restored && !automated_test && !nbm_autotest)
+        MessageBox::warning_message (nullptr,
+          a.translate ("main", "The settings file was damaged (probably the PC was switched off while it was being saved)."),
+          a.translate ("main", "NBMODES has put back the last good copy of your settings by itself. Check the radio and audio "
+                               "settings; changes made after that copy may be missing.\n\nThe damaged file is kept as:\n%1")
+            .arg (QDir::toNativeSeparators (nbm_ini_restore.keptAs)));
 
       // Create a unique writeable temporary directory in a suitable location
       bool temp_ok {false};
@@ -2125,6 +2157,15 @@ int main(int argc, char *argv[])
           TerminateProcess (GetCurrentProcess (), static_cast<UINT> (result));
 #endif
           std::_Exit (result);
+        }
+
+      // IC8TEM-Claude (18/12, voce 499, IC8TEM: «Copia di sicurezza»): dopo l'ultimo salvataggio della chiusura, se il
+      // .ini e' sano diventa la copia di sicurezza (durante la sessione lo fa MainWindow una volta al minuto)
+      if (settings_file.isEmpty ())
+        {
+          multi_settings.settings ()->sync ();
+          if (QSettings::NoError == multi_settings.settings ()->status ())
+            nbm::inibackup::keep (multi_settings.settings ()->fileName ());
         }
 
       // clean up lazily initialized resources
