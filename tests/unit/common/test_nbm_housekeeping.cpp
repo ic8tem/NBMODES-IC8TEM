@@ -216,7 +216,7 @@ private slots:
     QString const save = root.absoluteFilePath ("save");
     QDateTime const now = QDateTime::currentDateTime ();
     touch (save + "/251210_120000.wav", QByteArray (100, 'w'), now.addDays (-4));
-    touch (save + "/251211_1200_S.wav", QByteArray (100, 'w'), now.addDays (-3));
+    touch (save + "/251211_120000_S.wav", QByteArray (100, 'w'), now.addDays (-3));
     touch (save + "/251218_0800.wav", QByteArray (100, 'w'), now.addSecs (-2 * 3600));
     touch (save + "/nota.txt", "t", now.addDays (-9));                       // non e' un WAV
     touch (save + "/mio_qso.wav", "w", now.addDays (-9));       // nome non di NBMODES: mai
@@ -234,11 +234,11 @@ private slots:
     QCOMPARE (d.removed.bytes, qint64 {100});
     QCOMPARE (d.recentKept, 1);
     QVERIFY (!QFile::exists (save + "/251210_120000.wav"));
-    QVERIFY (QFile::exists (save + "/251211_1200_S.wav"));
+    QVERIFY (QFile::exists (save + "/251211_120000_S.wav"));
     // molto sotto: via tutti i vecchi, l'ultimo giorno resta, il resto non si tocca
     d = hk::freeDiskFromWavs (save, 0, now, {}, 1000);
     QCOMPARE (d.removed.files, 1);
-    QVERIFY (!QFile::exists (save + "/251211_1200_S.wav"));
+    QVERIFY (!QFile::exists (save + "/251211_120000_S.wav"));
     QVERIFY (QFile::exists (save + "/251218_0800.wav"));
     QVERIFY (QFile::exists (save + "/nota.txt"));
     QVERIFY (QFile::exists (save + "/mio_qso.wav"));
