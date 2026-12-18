@@ -126,13 +126,19 @@ namespace nbm
     // 4 periodi in ritardo all'avvio, col salto 3. Due di fila e non una: una sola decodifica lenta (antivirus, primo
     // avvio) porterebbe al 25% un PC che di solito sta nel tempo, e da li' non scenderebbe piu' (al 25% resta sopra
     // il 45% del tempo). 0 = nessun salto (FT4, FT8 a un thread, riduzione dei candidati fissata).
-    bool observe (qint64 elapsedMs, qint64 budgetMs, int maxLevel, int fastFloor = 0)
+    // IC8TEM-Claude (18/12, voce 490, IC8TEM: «Ridurre solo se non ce la fa», prima la banda e poi cicli e
+    // sensibilita'; 18/12 pomeriggio: «Prima i 3000 Hz», il regolatore sale solo se a 3000 Hz il decoder e' ancora in
+    // ritardo): spare > 0 = questa decodifica in ritardo l'ha presa la banda (nbm::decodeband::governorSpare). Era
+    // misurata a 4000 Hz: non alza il livello, nemmeno oltre il 175%, non conta per il salto ai candidati (farOver_) ne'
+    // per il raddoppio; azzera solo il conto delle buone. Giudicano le decodifiche dopo, a 3000 Hz.
+    bool observe (qint64 elapsedMs, qint64 budgetMs, int maxLevel, int fastFloor = 0, int spare = 0)
     {
       if (elapsedMs < 0 || budgetMs <= 0) return false;
       int const old = level_;
       ++sinceUp_;
       if (elapsedMs <= budgetMs) farOver_ = 0;
-      if (elapsedMs > budgetMs)
+      if (elapsedMs > budgetMs && spare > 0) {good_ = 0; farOver_ = 0;}
+      else if (elapsedMs > budgetMs)
         {
           level_ += (elapsedMs > budgetMs * 7 / 4) ? 2 : 1;
           farOver_ = elapsedMs * 4 > budgetMs * 5 ? farOver_ + 1 : 0;
