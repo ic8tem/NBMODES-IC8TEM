@@ -23,9 +23,14 @@
 #endif
 #include "HamlibVfoRoleState.hpp"
 #include "NbmCatHealth.hpp"
+#include "NbmFt847Meter.hpp"     // voce 504: potenza in TX dell'FT-847 dal misuratore PO
+#include "NbmRfPowerLevel.hpp"   // voce 504: scritta al posto del cursore Potenza
 #include "NbmHamlibError.hpp"
 #include "pimpl_impl.hpp"
 #include "moc_HamlibTransceiver.cpp"
+
+// voce 504: il numero del modello in NbmFt847Meter.hpp e' quello della Hamlib in uso
+static_assert (nbm::ft847::kModel == static_cast<unsigned> (RIG_MODEL_FT847), "RIG_MODEL_FT847 cambiato in Hamlib");
 
 #if HAVE_HAMLIB_OLD_CACHING
 #define HAMLIB_CACHE_ALL CACHE_ALL
@@ -483,7 +488,7 @@ HamlibTransceiver::HamlibTransceiver (logger_type * logger,
     }
   if (!m_->is_dummy_)
     {
-      if (params.poll_interval & do__pwr) { do_pwr_ = true; do_swr_ = true;}
+      if (params.poll_interval & do__pwr) { do_pwr_ = true; do_swr_ = true; pwr_requested_ = true;}
       // IC8TEM-Claude (16/12, voce 413, IZ0BTV): «Accendi la radio all'avvio», come JTDX: Hamlib accende
       // da se' in rig_open (con le attese e i byte di risveglio del modello). Configuration mette il bit solo
       // alla prima apertura del CAT. auto_power_off invece mai: rig_close c'e' anche a ogni riavvio del CAT,
@@ -719,6 +724,21 @@ int HamlibTransceiver::do_start ()
   rf_power_ok_ = !m_->is_dummy_ && !m_->ptt_only_
     && rig_has_get_level (m_->rig_.data (), RIG_LEVEL_RFPOWER)
     && rig_has_set_level (m_->rig_.data (), RIG_LEVEL_RFPOWER);
+  // IC8TEM-Claude (18/12, voce 504, IU8MHG: col FT-847 il cursore Potenza spariva senza spiegazione): radio aperta
+  // via CAT che non accetta RIG_LEVEL_RFPOWER = scritta al posto del cursore (Transceiver/NbmRfPowerLevel.hpp)
+  rf_power_fixed_ = !m_->is_dummy_ && !m_->ptt_only_ && !rf_power_ok_;
+  // IC8TEM-Claude (18/12, voce 504, IU8MHG: «POWER: 0mWatts» anche in TX su 144,174 MHz; IC8TEM: in JTDX la
+  // potenza si legge): l'FT-847 non ha wattmetro in Hamlib, ha il misuratore PO/ALC dello stato TX (0xF7), che la
+  // Hamlib ufficiale da' come RIG_LEVEL_ALC. Come JTDX: in TX lo si legge e lo si passa in watt con la tabella
+  // del fork Hamlib di JTDX. Nessun comando in piu' in ricezione; 0xF7 e' solo una domanda, non accende la TX.
+  tx_wanted_ = false;
+  ft847_po_meter_ = !m_->is_dummy_ && !m_->ptt_only_
+    && nbm::ft847::usesPoMeter (static_cast<unsigned> (m_->model_), pwr_requested_, do_pwr_,
+                                rig_has_get_level (m_->rig_.data (), RIG_LEVEL_ALC));
+  if (ft847_po_meter_)
+    CAT_INFO ("voce 504: FT-847, potenza in TX letta dal misuratore PO/ALC (stato TX 0xF7, tasto METER della radio su PO)");
+  else if (nbm::ft847::kModel == static_cast<unsigned> (m_->model_) && !pwr_requested_)
+    CAT_INFO ("voce 504: FT-847, potenza in TX non letta: casella «Leggere e visualizzare PWR e SWR» non spuntata");
 
   // the Net rigctl back end promises all functions work but we must
   // test get_vfo as it determines our strategy for Icom rigs
@@ -944,6 +964,9 @@ int HamlibTransceiver::do_start ()
 void HamlibTransceiver::do_stop ()
 {
   rf_power_ok_ = false;
+  rf_power_fixed_ = false;   // voce 504
+  ft847_po_meter_ = false;   // voce 504
+  tx_wanted_ = false;        // voce 504
   if (m_->is_dummy_ && !m_->ptt_only_)
     {
       rig_get_freq (m_->rig_.data (), RIG_VFO_CURR, &impl::dummy_frequency_);
@@ -1268,7 +1291,8 @@ void HamlibTransceiver::query_rf_power ()
 {
   if (!rf_power_ok_ || !m_->rig_)
     {
-      Q_EMIT rf_power_level (false, 0);
+      // voce 504: radio aperta che non accetta la potenza via CAT -> scritta al posto del cursore
+      Q_EMIT rf_power_level (false, rf_power_fixed_ && m_->rig_ ? nbm::rfpower::kRfPowerFixedOnRig : 0);
       return;
     }
   value_t v;
@@ -1291,7 +1315,7 @@ void HamlibTransceiver::set_rf_power (int percent)
   if (!rf_power_ok_ || !m_->rig_)
     {
       CAT_WARNING ("Potenza RF: la radio non accetta il comando via CAT");
-      Q_EMIT rf_power_level (false, 0);
+      Q_EMIT rf_power_level (false, rf_power_fixed_ && m_->rig_ ? nbm::rfpower::kRfPowerFixedOnRig : 0);   // voce 504
       return;
     }
   percent = std::max (0, std::min (100, percent));
@@ -1435,7 +1459,10 @@ void HamlibTransceiver::do_poll ()
      }
    }
 
-  if (ptt_on_) {
+  // IC8TEM-Claude (18/12, voce 504, IU8MHG): l'FT-847 legge il misuratore PO anche col PTT VOX
+  // (ptt_on_ si accende solo se Hamlib tiene il PTT: CAT, RTS, DTR): basta che NBMODES abbia chiesto la TX. Le altre
+  // radio come prima.
+  if (ptt_on_ || (ft847_po_meter_ && tx_wanted_)) {
     // update PWR and SWR
     value_t strength;
     int rc;
@@ -1484,6 +1511,19 @@ void HamlibTransceiver::do_poll ()
           // l'ultimo valore buono (updateRigMeters ignora lo 0)
           update_power (0);
       }
+    } else if (ft847_po_meter_) {
+      // voce 504: FT-847, misuratore PO/ALC dello stato TX (Hamlib RIG_LEVEL_ALC, 0-1 = tacche 0-31) -> milliwatt
+      // revisione: la lettura PO non conta nelle «risposte CAT mancanti» (meterTried resta com'e'): un rifiuto
+      // di questa lettura nuova non deve far comparire l'avviso generico sul cavo CAT
+      rc = rig_get_level (m_->rig_.data (), RIG_VFO_CURR, RIG_LEVEL_ALC, &strength);
+      if (RIG_OK == rc) {
+          auto const mw = nbm::ft847::poLevelToMilliwatts (strength.f);
+          CAT_TRACE ("voce 504: FT-847 misuratore PO " << strength.f << " -> " << mw << " mW");
+          update_power (mw);
+      } else {
+          CAT_TRACE ("voce 504: FT-847 misuratore PO non letto, rc:" << rc);
+          update_power (0);
+      }
     } else  update_power (0);
     if (meterOk || !meterTried) nbm::cat::meterFailStreak () = 0;
     else ++nbm::cat::meterFailStreak ();
@@ -1498,6 +1538,7 @@ void HamlibTransceiver::do_poll ()
 void HamlibTransceiver::do_ptt (bool on)
 {
     CAT_TRACE ("PTT: " << on << " " << state () << " reversed=" << m_->vfo_roles_.reversed ());
+  tx_wanted_ = on;   // voce 504: TX chiesta da NBMODES, qualunque sia il PTT (lettura PO dell'FT-847)
   if (on)
     {
        if (ptt_port_configured (m_->rig_.data ()))

@@ -18,6 +18,7 @@
 #include <QtTest>
 
 #include "Transceiver/HamlibTransceiver.hpp"
+#include "Transceiver/NbmRfPowerLevel.hpp"   // voce 504
 #include "widgets/itoneAndicw.h"
 
 // The transceiver factory links TCI's references to application-owned DSP data.
@@ -345,7 +346,8 @@ private:
     static_cast<Transceiver *> (fixture.transceiver.get ())->query_rf_power ();
     QCOMPARE (levels.size (), 1);
     QCOMPARE (levels.last ().first, settable);
-    QCOMPARE (levels.last ().second, settable ? 75 : 0);
+    // IC8TEM-Claude (18/12, voce 504): radio aperta senza set RFPOWER = scritta «Potenza: dalla radio» (non 0)
+    QCOMPARE (levels.last ().second, settable ? 75 : nbm::rfpower::kRfPowerFixedOnRig);
     QVERIFY (fixture.rf_power_writes.empty ());
 
     static_cast<Transceiver *> (fixture.transceiver.get ())->set_rf_power (40);

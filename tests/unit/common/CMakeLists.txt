@@ -1805,6 +1805,12 @@ target_include_directories (test_nbm_rig_power PRIVATE ${CMAKE_SOURCE_DIR} ${CMA
 target_link_libraries (test_nbm_rig_power Boost::log Qt5::Test Qt5::Network Qt5::Widgets)
 add_test (NAME test_nbm_rig_power COMMAND test_nbm_rig_power)
 set_tests_properties (test_nbm_rig_power PROPERTIES TIMEOUT 30)
+# IC8TEM-Claude (18/12, voce 504, IU8MHG): FT-847, potenza in TX dal misuratore PO e scritta al posto del cursore Potenza
+add_executable (test_nbm_ft847_meter test_nbm_ft847_meter.cpp)
+target_include_directories (test_nbm_ft847_meter PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_ft847_meter Qt5::Test)
+add_test (NAME test_nbm_ft847_meter COMMAND test_nbm_ft847_meter)
+set_tests_properties (test_nbm_ft847_meter PROPERTIES TIMEOUT 30)
 # IC8TEM-Claude (16/12): righe nominativi / locatori / paesi della vista JTDX da evidenziare (widgets/NbmJtdxHighlight.hpp)
 add_executable (test_nbm_jtdx_highlight test_nbm_jtdx_highlight.cpp)
 target_include_directories (test_nbm_jtdx_highlight PRIVATE ${CMAKE_SOURCE_DIR})
