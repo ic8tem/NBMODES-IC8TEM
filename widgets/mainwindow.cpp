@@ -12,6 +12,7 @@
 #include "NbmCallLists.hpp"
 #include "NbmLazyAlloc.hpp"
 #include "NbmCall3.hpp"
+#include "NbmTestNoNet.hpp"   // voce 492: niente download in prova
 #include "NbmFalseDecode.hpp"
 #include "NbmMsPriori.hpp"   // IC8TEM-Claude (8/12, voce 23)
 #include "NbmFsk441Seq.hpp"   // IC8TEM-Claude (11/12, voce 178): CW ID e QSY FSK441
@@ -21744,6 +21745,14 @@ void MainWindow::nbmEditIgnoreList ()
 
 void MainWindow::nbmUpdateCall3 (bool interactive)
 {
+  // IC8TEM-Claude (18/12, voce 492 secondo punto, IC8TEM: «Sì, niente download in prova»): anche dal menu e dalle
+  // Impostazioni, in --test-mode CALL3.TXT non si scarica
+  if (nbm::testnet::call3Update (QStandardPaths::isTestModeEnabled ()) == nbm::testnet::Net::Blocked)
+    {
+      LOG_INFO ("CALL3.TXT: --test-mode, niente scaricamento dalle fonti (" << (interactive ? "chiesto a mano" : "automatico")
+                << "; prove senza internet)");
+      return;
+    }
   if (!m_nbmCall3)
     {
       QDir data {QStandardPaths::writableLocation (QStandardPaths::DataLocation)};
@@ -21776,7 +21785,13 @@ void MainWindow::nbmUpdateCall3 (bool interactive)
 void MainWindow::nbmDailyUpdates ()
 {
   nbmDxcalAuto ();   // voce 235: elenco DXpedition del giorno (e DXCAL scaricato, se l'opzione e' accesa)
-  if (QStandardPaths::isTestModeEnabled ()) return;          // nelle prove automatiche niente rete
+  // nelle prove automatiche niente rete. IC8TEM-Claude (18/12, voce 492 secondo punto, IC8TEM: «Sì, niente download in
+  // prova»): prima si saltava senza dirlo, ora una riga nel registro
+  if (nbm::testnet::call3Update (QStandardPaths::isTestModeEnabled ()) == nbm::testnet::Net::Blocked)
+    {
+      LOG_INFO ("CALL3.TXT: --test-mode, niente aggiornamento quotidiano dalle fonti (prove senza internet)");
+      return;
+    }
   // IC8TEM-Claude (8/12, IC8TEM: «procedi all'aggiornamento»): CALL3.TXT nuovo installato col programma ->
   // CALL3.TXT si riscrive una volta, anche con l'aggiornamento automatico spento
   bool const newFixed = m_settings->value ("NBM/Call3FixedRev").toString () != nbm::Call3Updater::fixedRevision ();

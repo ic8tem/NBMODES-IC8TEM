@@ -1,4 +1,5 @@
 #include "NbmG7.hpp"
+#include "NbmCall3Pending.hpp"   // voce 492
 #include "Logger.hpp"
 #include "NbmNetLearn.hpp"
 #include "NbmLogTally.hpp"
@@ -20,6 +21,7 @@
 #include <QRegularExpression>
 #include <QSaveFile>
 #include <QSet>
+#include <QStandardPaths>   // voce 492: agganci delle prove (--test-mode)
 #include <QTimer>
 #include <QMutex>        // voce 487: un salvataggio di CALL3-imparati.txt alla volta
 #include <QUrl>
@@ -780,12 +782,41 @@ namespace nbm
         flushIndex_ = nullptr;
         ownSize_ = ownMs_ = -2;
         Q_EMIT indexBuilding (false);   // IC8TEM-Claude (18/12, voce 486, per la riga della 487 nella barra di stato)
+        // voce 492: indice pronto (all'avvio o dopo l'aggiornamento quotidiano): i locatori ripresi possono entrare
+        if (leftovers_) applyLeftovers ();
       });
     connect (tick_, &QTimer::timeout, this, &G7Locator::tick);
     tick_->start (60 * 1000);
     connect (flushTimer_, &QTimer::timeout, this, &G7Locator::flush);
     flushTimer_->start (10 * 60 * 1000);
     call3Saved_.start ();   // IC8TEM-Claude (18/12, voce 486): la prima scrittura di CALL3.TXT dopo un'ora
+    // IC8TEM-Claude (18/12, voce 492, IC8TEM: «File a parte»): locatori che la chiusura di prima non ha fatto in tempo a
+    // scrivere in CALL3.TXT (o una chiusura interrotta). Valgono subito (overlay_) e stanno in learned_ come quelli
+    // imparati in questa sessione: entrano in CALL3.TXT appena l'indice e' pronto (applyLeftovers), in sottofondo, e il
+    // file si cancella dopo la scrittura riuscita. Se non fanno in tempo neanche stavolta, la chiusura li rimette nel file
+    {
+      auto const left = loadPending (path_);
+      for (auto it = left.cbegin (); it != left.cend (); ++it)
+        {
+          learned_.insert (it.key (), it.value ());
+          overlay_.insert (it.key (), it.value ().startsWith ('!') ? it.value ().mid (1) : it.value ());
+        }
+      leftovers_ = !left.isEmpty ();
+      resumed_ = left;
+      if (leftovers_)
+        LOG_INFO ("CALL3: " << left.size () << " locatori dalla chiusura di prima in " << call3pending::fileName ().toStdString ()
+                  << ", entrano in CALL3.TXT in sottofondo appena l'indice e' pronto");
+      else
+        settlePending (path_, {});   // file senza righe valide (spegnimento di colpo): si toglie; se manca, niente
+      // voce 492, solo nelle prove (--test-mode): locatori «imparati» finti, NBM_TEST_CALL3_LEARN=CALL,LOC6;CALL,LOC6
+      // (come dal cluster), per provare chiusura e ripresa senza radio ne' rete
+      if (QStandardPaths::isTestModeEnabled ())
+        for (auto const& p : qEnvironmentVariable ("NBM_TEST_CALL3_LEARN").split (';', Qt::SkipEmptyParts))
+          {
+            auto const f = p.split (',');
+            if (f.size () == 2) clusterCorrection (f[0], f[1]);
+          }
+    }
     reloadIndex ();
     // IC8TEM-Claude (5/12, C15): il neurone riprende pesi, conteggi e casi in attesa dalla sessione prima
     neuron_.load (neuronFile ());
@@ -1202,13 +1233,15 @@ namespace nbm
   void G7Locator::flush ()
   {
     if (neuron_.dirty) neuron_.save (neuronFile ());   // IC8TEM-Claude (5/12, C15): ogni 10 minuti
-    if (learned_.isEmpty () || writing_ || (canWrite && !canWrite ())) return;
+    // voce 492: neanche mentre scrive ancora la chiusura della finestra di prima (cambio di configurazione oltre i 30 s)
+    if (learned_.isEmpty () || writing_ || (canWrite && !canWrite ()) || !closeWrite ().isFinished ()) return;
     // IC8TEM-Claude (18/12, voce 486, IC8TEM: «Ogni ora e alla chiusura»): CALL3.TXT (20 MB) si rilegge e si riscrive
     // tutto a ogni salvataggio: prima ogni 10 minuti (0,4-1 s di disco meccanico e un picco di RAM ogni volta), ora al piu'
     // una volta l'ora; alla chiusura sempre (flushAtClose, voce 487). I locatori in attesa valgono subito lo stesso
     // (overlay_); se il PC si spegne di colpo si perde al piu' un'ora di locatori imparati, che tornano dalle decodifiche
     // (revisione: l'ora riparte solo da un salvataggio riuscito; se non riesce si riprova al giro dopo, 10 minuti)
-    if (!call3SaveDue (!learned_.isEmpty (), call3Saved_.elapsed ())) return;
+    // voce 492: i locatori ripresi da CALL3-in-attesa.txt non aspettano l'ora
+    if (!call3SaveDue (!learned_.isEmpty (), call3Saved_.elapsed (), leftovers_)) return;
     writing_ = true;
     // voce 447 A6: indice e nominativi di questo salvataggio; il file scritto da un salvataggio prima non vale piu'
     ownSize_ = ownMs_ = -2;
@@ -1228,6 +1261,24 @@ namespace nbm
         writing_ = false;
         flushBatch_.clear ();   // voce 486
         if (r.n >= 0) call3Saved_.restart ();   // voce 486 (revisione): l'ora conta dall'ultimo salvataggio riuscito
+        // voce 492: i locatori ripresi all'avvio erano in questo lotto (stavano in learned_ dal costruttore, e un lotto
+        // non riuscito torna tutto in learned_): ora sono in CALL3.TXT e il thread ha gia' tolto il file
+        if (r.n >= 0 && leftovers_)
+          {
+            leftovers_ = false;
+            // revisione avversaria: CALL3.TXT puo' aver gia' avuto di meglio (6 caratteri dall'aggiornamento quotidiano,
+            // voce a mano) e allora apply_learned ha saltato il locatore ripreso: da qui risponde l'indice (corretto sul
+            // posto o riletto), non overlay_ col locatore ripreso, se nel frattempo non e' cambiato
+            for (auto it = resumed_.cbegin (); it != resumed_.cend (); ++it)
+              {
+                auto const o = overlay_.constFind (it.key ());
+                if (o != overlay_.cend () && o.value () == (it.value ().startsWith ('!') ? it.value ().mid (1) : it.value ()))
+                  overlay_.remove (it.key ());
+              }
+            resumed_.clear ();
+            LOG_INFO ("CALL3: locatori della chiusura di prima scritti in CALL3.TXT, " << call3pending::fileName ().toStdString ()
+                      << " tolto");
+          }
         if (r.n < 0) {for (auto it = batch.cbegin (); it != batch.cend (); ++it) learned_.insert (it.key (), it.value ());}
         else if (r.n > 0)
           {
@@ -1273,12 +1324,15 @@ namespace nbm
           LOG_INFO ("T1 CALL3: aggiornamento non riuscito in " << r.t1Ms << " ms (CALL3.TXT non leggibile o non scrivibile), si riprova");
       });
     flushBatch_ = batch;   // voce 486 (revisione): per flushAtClose
-    watcher->setFuture (QtConcurrent::run ([path, batch] {
+    auto const resumed = leftovers_ ? resumed_ : QHash<QString, QString> {};   // voce 492 (revisione)
+    watcher->setFuture (QtConcurrent::run ([path, batch, resumed] {
         FlushResult r;
         QElapsedTimer t;   // IC8TEM-Claude (4/12, T1 misura)
         t.start ();
         r.n = apply_learned (path, batch, &r);
         r.t1Ms = t.elapsed ();
+        // voce 492: scritti: se c'e' CALL3-in-attesa.txt, i suoi nominativi di questo lotto non servono piu'
+        if (r.n >= 0) settlePending (path, batch, resumed);
         return r;
       }));
     flushFuture_ = QFuture<void> {watcher->future ()};
@@ -1314,18 +1368,122 @@ namespace nbm
     if (batch.isEmpty ()) return;
     auto const path = path_;
     learned_.clear ();
+    leftovers_ = false;   // voce 492: se c'erano, sono nel lotto e quindi anche in CALL3-in-attesa.txt
+    // IC8TEM-Claude (18/12, voce 492, IC8TEM: «File a parte»): prima di tutto il lotto va in CALL3-in-attesa.txt, qui e
+    // subito (pochi kB: 4-7 ms misurati in --test-mode sull'i7), non nel thread: sui PC con 2 core il pool dei thread puo' essere
+    // occupato dal salvataggio orario e dall'aggiornamento quotidiano, e il thread di chiusura partirebbe troppo tardi.
+    // Se poi la scrittura in CALL3.TXT non finisce entro i 30 s di main.cpp, i locatori entrano al prossimo avvio
+    {
+      QElapsedTimer t;
+      t.start ();
+      bool const ok = savePending (path, batch);
+      LOG_INFO ("CALL3: " << batch.size () << " locatori da scrivere alla chiusura, "
+                << (ok ? "messi intanto in " : "NON messi in ") << call3pending::fileName ().toStdString ()
+                << " in " << t.elapsed () << " ms");
+    }
     // voce 486 (sessione generale): anche l'aggiornamento quotidiano in corso ('update'); il limite resta quello della
-    // 487 (main.cpp aspetta closeWrite al massimo 30 s)
-    closeWrite () = writeAfter (path, batch, {writing_ ? flushFuture_ : QFuture<void> {}, update});
+    // 487 (main.cpp aspetta closeWrite al massimo 30 s). Voce 492: e la chiusura della finestra di prima, se scrive
+    // ancora (cambio di configurazione), cosi' le due non si incrociano su CALL3.TXT
+    closeWrite () = writeAfter (path, batch, {writing_ ? flushFuture_ : QFuture<void> {}, update, closeWrite ()});
   }
 
   QFuture<void> G7Locator::writeAfter (QString const& path, QHash<QString, QString> const& learned,
                                        QList<QFuture<void>> const& waitFor)
   {
-    return QtConcurrent::run ([path, learned, waits = waitFor] () mutable {
+    // voce 492, solo nelle prove (--test-mode): PC lento simulato, la scrittura di chiusura tarda di tanti ms
+    int const slowMs = QStandardPaths::isTestModeEnabled () ? qEnvironmentVariableIntValue ("NBM_TEST_CALL3_CLOSE_DELAY_MS") : 0;
+    return QtConcurrent::run ([path, learned, waits = waitFor, slowMs] () mutable {
         for (auto& f : waits) f.waitForFinished ();   // un QFuture vuoto risulta gia' finito
-        apply_learned (path, learned, nullptr);
+        if (slowMs > 0) QThread::msleep (static_cast<unsigned long> (slowMs));
+        // voce 492: scritti in CALL3.TXT (anche 0 cambiati: c'erano gia'): via dal file in attesa
+        if (apply_learned (path, learned, nullptr) >= 0) settlePending (path, learned);
       });
+  }
+
+  // IC8TEM-Claude (18/12, voce 492, IC8TEM: «File a parte»): CALL3-in-attesa.txt. Lo toccano il thread della finestra
+  // (avvio e chiusura) e i thread dei salvataggi: uno alla volta, cosi' una scrittura non cancella le righe dell'altra
+  namespace
+  {
+    QMutex& pending_mutex () {static QMutex m; return m;}
+    QString pending_path (QString const& call3Path) {return QFileInfo {call3Path}.absolutePath () + '/' + call3pending::fileName ();}
+    // false = c'e' ma non si legge (antivirus): chi chiama non deve sovrascriverlo ne' cancellarlo alla cieca
+    bool read_pending (QString const& file, QHash<QString, QString> * out)
+    {
+      out->clear ();
+      QFile f {file};
+      if (!f.exists ()) return true;
+      if (!f.open (QIODevice::ReadOnly)) return false;
+      *out = call3pending::parse (f.readAll ());
+      return true;
+    }
+    bool write_pending (QString const& file, QHash<QString, QString> const& entries)
+    {
+      if (entries.isEmpty ()) return !QFile::exists (file) || QFile::remove (file);
+      auto const bytes = call3pending::text (entries);
+      QSaveFile sf {file};
+      return sf.open (QIODevice::WriteOnly) && sf.write (bytes) == bytes.size () && sf.commit ();
+    }
+  }
+
+  bool G7Locator::savePending (QString const& call3Path, QHash<QString, QString> const& batch)
+  {
+    QMutexLocker lock {&pending_mutex ()};
+    auto const file = pending_path (call3Path);
+    QHash<QString, QString> have;
+    read_pending (file, &have);   // se non si legge si scrive almeno il lotto: e' quello che si perderebbe adesso
+    return write_pending (file, call3pending::merge (have, batch));
+  }
+
+  void G7Locator::settlePending (QString const& call3Path, QHash<QString, QString> const& written,
+                                 QHash<QString, QString> const& resumed)
+  {
+    QMutexLocker lock {&pending_mutex ()};
+    auto const file = pending_path (call3Path);
+    if (!QFile::exists (file)) return;   // il caso di sempre: niente da fare
+    QHash<QString, QString> have;
+    if (!read_pending (file, &have)) return;
+    auto const rest = call3pending::remainder (have, written, resumed);
+    if (rest.isEmpty () || rest != have) write_pending (file, rest);   // stesso contenuto: non si riscrive
+  }
+
+  QHash<QString, QString> G7Locator::loadPending (QString const& call3Path)
+  {
+    QMutexLocker lock {&pending_mutex ()};
+    QHash<QString, QString> have;
+    read_pending (pending_path (call3Path), &have);
+    return have;
+  }
+
+  // IC8TEM-Claude (18/12, voce 492): i locatori ripresi all'avvio entrano con un salvataggio normale (flush: stesso
+  // thread, stessa correzione dell'indice sul posto, stesso T1 nel registro) appena call3pending::startStep lo permette;
+  // intanto si riprova quando l'indice e' pronto (anche dopo l'aggiornamento quotidiano) e ogni 15 s
+  void G7Locator::applyLeftovers ()
+  {
+    if (leftoversTimer_) leftoversTimer_->stop ();
+    // con un salvataggio in corso (writing_) i locatori ripresi sono nel suo lotto: si aspetta il suo esito (riuscito:
+    // leftovers_ diventa falso; non riuscito: tornano in learned_ e si riprova)
+    switch (call3pending::startStep (leftovers_, call3Ready () && !loader_.isRunning (), writing_,
+                                     canWrite && !canWrite (), !closeWrite ().isFinished ()))
+      {
+      case call3pending::Step::Nothing:
+        return;
+      case call3pending::Step::Wait:
+        if (!leftoversTimer_)
+          {
+            leftoversTimer_ = new QTimer {this};
+            leftoversTimer_->setSingleShot (true);
+            connect (leftoversTimer_, &QTimer::timeout, this, &G7Locator::applyLeftovers);
+          }
+        leftoversTimer_->start (call3pending::kRetryMs);
+        return;
+      case call3pending::Step::Write:
+        // revisione avversaria: dopo un cambio di configurazione oltre i 30 s la chiusura della finestra di prima puo'
+        // aver scritto lei questi locatori e tolto il file: niente rilettura di 20 MB per 0 cambi, restano in learned_
+        // per il salvataggio orario
+        if (loadPending (path_).isEmpty ()) {leftovers_ = false; resumed_.clear (); return;}
+        flush ();
+        return;
+      }
   }
 
   // IC8TEM-Claude (17/12, voce 487, revisione avversaria): la scrittura di chiusura non deve incrociarsi con un'altra
@@ -1347,7 +1505,8 @@ namespace nbm
     if (f.isFinished ()) return true;
     // IC8TEM-Claude (17/12, voce 487, IC8TEM: «Fino a 30 s»): QSaveFile sostituisce CALL3.TXT solo a scrittura
     // completa; chi chiama decide se uscire (main.cpp) o andare avanti (cambio di configurazione: la scrittura arriva)
-    LOG_WARN ("CALL3.TXT: salvataggio di chiusura non finito dopo " << ms / 1000 << " s");
+    LOG_WARN ("CALL3.TXT: salvataggio di chiusura non finito dopo " << ms / 1000 << " s (voce 492: i locatori restano in "
+              << call3pending::fileName ().toStdString () << " ed entrano al prossimo avvio)");
     return false;
   }
 

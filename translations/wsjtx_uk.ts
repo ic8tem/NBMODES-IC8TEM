@@ -377,6 +377,251 @@
         <source>OK</source>
         <translation>Гаразд</translation>
     </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Narrow-band digital mode program for radio amateurs.</source>
+        <translation>Програма вузькосмугових цифрових режимів для радіоаматорів.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Build: commit %1, branch %2, %3, build %4</source>
+        <translation>Збірка: commit %1, гілка %2, %3, збірка %4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Based on WSJT-X 3.3.0-beta8</source>
+        <translation>На основі WSJT-X 3.3.0-beta8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>version modified by IC8TEM since 26/11/2026.</source>
+        <translation>версія, змінена IC8TEM з 26/11/2026.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>It is not the official WSJT-X: report problems to IC8TEM, not to the WSJT Development Team.</source>
+        <translation>Це не офіційний WSJT-X: повідомляйте про проблеми IC8TEM, а не WSJT Development Team.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>WSJT-X&amp;trade; is a trademark of the WSJT Development Team.</source>
+        <translation>WSJT-X&amp;trade; — торговельна марка WSJT Development Team.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>FT8 and FT4 protocols, with the LDPC(174,91) code, the CRC-14 and the BP+OSD decoder: Steve Franke, K9AN, Bill Somerville, G4WJS, and Joe Taylor, K1JT (QEX, July/August 2020).</source>
+        <translation>Протоколи FT8 і FT4, з кодом LDPC(174,91), CRC-14 і декодером BP+OSD: Steve Franke, K9AN, Bill Somerville, G4WJS, і Joe Taylor, K1JT (QEX, липень/серпень 2020).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>JT65 (2003): Joe Taylor, K1JT (QEX, September/October 2005), Reed-Solomon (63,12) code; Franke-Taylor soft-decision decoder by Steve Franke, K9AN, and K1JT (QEX, May/June 2016), built on the Berlekamp-Massey decoder of Phil Karn, KA9Q.</source>
+        <translation>JT65 (2003): Joe Taylor, K1JT (QEX, вересень/жовтень 2005), код Ріда-Соломона (63,12); декодер з м'якими рішеннями Franke-Taylor від Steve Franke, K9AN, і K1JT (QEX, травень/червень 2016), побудований на декодері Берлекемпа-Мессі від Phil Karn, KA9Q.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>JT4 (2007), WSPR (2008) and JT9 (2012): K1JT; convolutional code K=32, r=1/2 and Fano sequential decoder of Phil Karn, KA9Q; WSPR decoder (wsprd) largely by K9AN.</source>
+        <translation>JT4 (2007), WSPR (2008) і JT9 (2012): K1JT; згортковий код K=32, r=1/2 і послідовний декодер Фано від Phil Karn, KA9Q; декодер WSPR (wsprd) переважно від K9AN.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Q65 (2021, after QRA64 of 2016): K1JT, G4WJS, K9AN and Nico Palermo, IV3NWV; Q-ary repeat-accumulate (QRA) codes and their decoder by IV3NWV.</source>
+        <translation>Q65 (2021, після QRA64 2016 року): K1JT, G4WJS, K9AN і Nico Palermo, IV3NWV; q-арні коди repeat-accumulate (QRA) та їхній декодер від IV3NWV.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>FST4 and FST4W (2020): K9AN, G4WJS and K1JT; LDPC (240,101) and (240,74) codes and BP+OSD decoder by K9AN.</source>
+        <translation>FST4 і FST4W (2020): K9AN, G4WJS і K1JT; коди LDPC (240,101) і (240,74) та декодер BP+OSD від K9AN.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MSK144 (2016): K9AN and K1JT (QEX, September/October 2017); LDPC (128,90) code by K9AN, LDPC (32,16) code of the short messages (MSK40) by K9AN and K1JT, belief-propagation decoder by K9AN.</source>
+        <translation>MSK144 (2016): K9AN і K1JT (QEX, вересень/жовтень 2017); код LDPC (128,90) від K9AN, код LDPC (32,16) коротких повідомлень (MSK40) від K9AN і K1JT, декодер belief propagation від K9AN.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>SuperFox (2024): K1JT and K9AN; Q-ary polar code (127,50) and its decoder by Nico Palermo, IV3NWV.</source>
+        <translation>SuperFox (2024): K1JT і K9AN; q-арний полярний код (127,50) та його декодер від Nico Palermo, IV3NWV.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Echo (measurement of your own lunar echoes): K1JT (QEX, September/October 2016); extended in WSJT-X 2.6 by KA1GT, DL3WDG and K1JT.</source>
+        <translation>Echo (вимірювання власної луни від Місяця): K1JT (QEX, вересень/жовтень 2016); розширено у WSJT-X 2.6 від KA1GT, DL3WDG і K1JT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Meteor scatter: FSK441 (2001), JT6M (2003), JTMS and ISCAT (2010) by K1JT (WSJT), without FEC; FSK315 (2015), FSK441 at 315 baud for 10 m, by ND0B; MSKMS: first version of MSK144 (LDPC (128,80) code of K9AN and K1JT) with meteor-scatter reports in dB, from MSHV. Decoders of these modes rewritten in C++ by Hrisimir Hristov, LZ2HV (MSHV).</source>
+        <translation>Метеорне розсіювання: FSK441 (2001), JT6M (2003), JTMS і ISCAT (2010) від K1JT (WSJT), без FEC; FSK315 (2015), FSK441 на 315 бод для 10 м, від ND0B; MSKMS: перша версія MSK144 (код LDPC (128,80) від K9AN і K1JT) з рапортами метеорного розсіювання в dB, з MSHV. Декодери цих режимів переписано на C++ Hrisimir Hristov, LZ2HV (MSHV).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>PI4 (beacons): Bo Hansen, OZ2M (Next Generation Beacons), sync vector by Klaus, DJ5HG; convolutional code of JT4 with the Fano decoder of KA9Q; decoder rewritten in C++ by LZ2HV (MSHV).</source>
+        <translation>PI4 (маяки): Bo Hansen, OZ2M (Next Generation Beacons), вектор синхронізації від Klaus, DJ5HG; згортковий код JT4 з декодером Фано від KA9Q; декодер переписано на C++ LZ2HV (MSHV).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>FT2 (2026): Martino Merola, IU8LMC (ARI Caserta), with the LDPC(174,91) code of FT8/FT4; decoder rewritten in C++ by LZ2HV (MSHV).</source>
+        <translation>FT2 (2026): Martino Merola, IU8LMC (ARI Caserta), з кодом LDPC(174,91) FT8/FT4; декодер переписано на C++ LZ2HV (MSHV).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Code and ideas from other programs, with their authors and licences</source>
+        <translation>Код та ідеї з інших програм, з їхніми авторами й ліцензіями</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>JTDX &amp;mdash; UA3DJY, ES1JA and the JTDX team, GPLv3: multithreaded FT8 decoder (ft8var), colours, filters and auto-sequencing rules.</source>
+        <translation>JTDX &amp;mdash; UA3DJY, ES1JA і команда JTDX, GPLv3: багатопотоковий декодер FT8 (ft8var), кольори, фільтри й правила автопослідовності.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Interface translations (fr, pt, pt-BR, sv, tr, et, hr, lv and part of the others) by the JTDX 2.2.160-rc9 translators, GPLv3.</source>
+        <translation>Переклади інтерфейсу (fr, pt, pt-BR, sv, tr, et, hr, lv і частина інших) від перекладачів JTDX 2.2.160-rc9, GPLv3.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MSHV &amp;mdash; Hrisimir Hristov, LZ2HV, GPLv3 (folder mshv/): meteor scatter modes JTMS, FSK441, FSK315, ISCAT, JT6M, MS display, noise blanker, FT8/FT4 decoder for the SDR channels, Multi Answer idea and limits.</source>
+        <translation>MSHV &amp;mdash; Hrisimir Hristov, LZ2HV, GPLv3 (тека mshv/): режими метеорного розсіювання JTMS, FSK441, FSK315, ISCAT, JT6M, дисплей MS, шумоподавлювач, декодер FT8/FT4 для каналів SDR, ідея й обмеження Multi Answer.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MSHV-IC8TEM &amp;mdash; IC8TEM, GPLv3.</source>
+        <translation>MSHV-IC8TEM &amp;mdash; IC8TEM, GPLv3.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, and Salvatore Raccampo, 9H1SR, GPLv3: superldpc (extra LDPC pass written by IU8LMC, also in the SSE2 version; separate AVX2 unit, NEON version and fix for CPUs without AVX2 by 9H1SR) and the jt9 program of the late FT8/FT4 phase (commit 94c6f44, run apart in the decodium folder, Qt6, Windows 10 or later).</source>
+        <translation>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, і Salvatore Raccampo, 9H1SR, GPLv3: superldpc (додатковий прохід LDPC, написаний IU8LMC, також у версії SSE2; окремий модуль AVX2, версія NEON і виправлення для CPU без AVX2 від 9H1SR) і програма jt9 пізньої фази FT8/FT4 (commit 94c6f44, запускається окремо в теці decodium, Qt6, Windows 10 або новіша).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Adaptation to NBMODES (AVX2/SSE2 choice, multithreaded decoder hook, AP check, minimal build patch): IC8TEM.</source>
+        <translation>Адаптація до NBMODES (вибір AVX2/SSE2, підключення багатопотокового декодера, перевірка AP, мінімальний патч збірки): IC8TEM.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>LDPC tables checked against ft8_lib by Karlis Goba, YL3JG (MIT).</source>
+        <translation>Таблиці LDPC звірено з ft8_lib від Karlis Goba, YL3JG (MIT).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MadModem &amp;mdash; Lucian-Ioan Papadopol, IZ6NNH, GPLv3: algorithm and DSP routines of the FT8/FT4 drift recovery; thanks to IZ6NNH also for sharing ideas.</source>
+        <translation>MadModem &amp;mdash; Lucian-Ioan Papadopol, IZ6NNH, GPLv3: алгоритм і процедури DSP відновлення дрейфу FT8/FT4; дякуємо IZ6NNH також за обмін ідеями.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>WSJT-Z &amp;mdash; SQ9FVE and contributors, GPLv3: ideas of the W&amp;amp;P+ Hunt (Pounce, priority queue, Auto CQ, Auto Answer, Auto Call Next), rewritten for NBMODES.</source>
+        <translation>WSJT-Z &amp;mdash; SQ9FVE та учасники, GPLv3: ідеї полювання W&amp;amp;P+ (Pounce, черга пріоритетів, Auto CQ, Auto Answer, Auto Call Next), переписані для NBMODES.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Ports by Manoj Kumar R, VU2CPL (mshv-macos-port and jtdx-vu, GPLv3): basic functions and ideas.</source>
+        <translation>Порти від Manoj Kumar R, VU2CPL (mshv-macos-port і jtdx-vu, GPLv3): базові функції та ідеї.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>ic7610ftdi (IC-7610 I/Q) &amp;mdash; Christoph Berg, DF7CB, MIT: protocol.</source>
+        <translation>ic7610ftdi (IC-7610 I/Q) &amp;mdash; Christoph Berg, DF7CB, MIT: протокол.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Icom network protocol as documented by wfview (W6EL, M0VSE and contributors, GPLv3) and kappanhang (HA2NON, MIT); no code copied.</source>
+        <translation>Мережевий протокол Icom за документацією wfview (W6EL, M0VSE та учасники, GPLv3) і kappanhang (HA2NON, MIT); код не скопійовано.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MSK144 noise tools (MSHV-IC8TEM): linear prediction blanker ported from alt_noise_blanking() of the UHSDR firmware by Michael Wild, DL2FW (GPLv3); impulse blanker after NB2 of WDSP (Warren Pratt, NR0V, GPLv2 or later).</source>
+        <translation>Засоби проти шуму MSK144 (MSHV-IC8TEM): бланкер лінійного передбачення, перенесений з alt_noise_blanking() прошивки UHSDR від Michael Wild, DL2FW (GPLv3); імпульсний бланкер за NB2 з WDSP (Warren Pratt, NR0V, GPLv2 або новіша).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Signal filters (Signal row), code written for NBMODES: NB2 follows the NB2 noise blanker of WDSP (Warren Pratt, NR0V, GPLv2 or later), with the &quot;with and without&quot; second pass from MSHV-IC8TEM (IC8TEM, on MSHV by LZ2HV) and the optional linear prediction repair as in the UHSDR blanker (Michael Wild, DL2FW, GPLv3); ZAP follows the ZAP of the old WSJT (Joe Taylor, K1JT, and the WSJT Development Group).</source>
+        <translation>Фільтри сигналу (рядок «Сигнал»), код написано для NBMODES: NB2 повторює шумоподавлювач NB2 з WDSP (Warren Pratt, NR0V, GPLv2 або новіша), з другим проходом «з і без» з MSHV-IC8TEM (IC8TEM, на основі MSHV від LZ2HV) і необов'язковим відновленням лінійним передбаченням, як у бланкері UHSDR (Michael Wild, DL2FW, GPLv3); ZAP повторює ZAP старого WSJT (Joe Taylor, K1JT, і WSJT Development Group).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Ideas from JTSkimmer (Alex Shovkoplyas, VE3NEA, GPLv3) rewritten in C++ without copying code: pause of the SDR decodes during TX, ppm correction, blanker threshold, colours and alerts of the wide band, DX cluster/UDP outputs, I/Q output for QMAP/MAP65.</source>
+        <translation>Ідеї з JTSkimmer (Alex Shovkoplyas, VE3NEA, GPLv3), переписані на C++ без копіювання коду: пауза декодувань SDR під час TX, корекція ppm, поріг бланкера, кольори й сповіщення широкої смуги, виходи DX-кластера/UDP, вихід I/Q для QMAP/MAP65.</translation>
+    </message>
+    <message>
+        <source>Ideas rewritten without copying code: SDR noise blanker in the spirit of Linrad (Leif Asbrink, SM5BSZ); FSK441 weak-ping summing from FSK441-PLUS (GW4WND, MIT); Club Log sending rules from Club Log Universal Listener (IK2JUB, MIT).</source>
+        <translation>Ідеї, переписані без копіювання коду: шумоподавлювач SDR у дусі Linrad (Leif Asbrink, SM5BSZ); підсумовування слабких пінгів FSK441 з FSK441-PLUS (GW4WND, MIT); правила надсилання в Club Log з Club Log Universal Listener (IK2JUB, MIT).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Libraries, data and services</source>
+        <translation>Бібліотеки, дані й сервіси</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Qt &amp;mdash; The Qt Company, LGPLv3; Hamlib &amp;mdash; The Hamlib Group, LGPL 2.1 or later; FFTW &amp;mdash; M. Frigo and S. G. Johnson, GPLv2 or later; Boost &amp;mdash; Boost Software License 1.0; QCustomPlot &amp;mdash; Emanuel Eichhammer, GPLv3; QDarkStyleSheet &amp;mdash; Colin Duquesnoy, MIT (images CC BY 4.0); Inter fonts &amp;mdash; The Inter Project Authors (Rasmus Andersson), SIL Open Font License 1.1; Qt translations (qtbase), LGPLv3.</source>
+        <translation>Qt &amp;mdash; The Qt Company, LGPLv3; Hamlib &amp;mdash; The Hamlib Group, LGPL 2.1 або новіша; FFTW &amp;mdash; M. Frigo і S. G. Johnson, GPLv2 або новіша; Boost &amp;mdash; Boost Software License 1.0; QCustomPlot &amp;mdash; Emanuel Eichhammer, GPLv3; QDarkStyleSheet &amp;mdash; Colin Duquesnoy, MIT (зображення CC BY 4.0); шрифти Inter &amp;mdash; The Inter Project Authors (Rasmus Andersson), SIL Open Font License 1.1; переклади Qt (qtbase), LGPLv3.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>SDR: SDRplay, IC-7610, TCI I/Q and ExtIO (same architecture as the program: 64-bit with the 64-bit version, 32-bit with the 32-bit one) controlled by NBMODES-IC8TEM; the other SDRs through SDRangel (F4EXB, GPLv3), a separate program not included. SDRplay API, FTDI D3XX driver and ExtIO DLLs are not included: they are installed from their makers.</source>
+        <translation>SDR: SDRplay, IC-7610, TCI I/Q та ExtIO (та сама архітектура, що й у програми: 64 біт для 64-бітної версії, 32 біт для 32-бітної) керуються NBMODES-IC8TEM; інші SDR — через SDRangel (F4EXB, GPLv3), окрему програму, що не входить до комплекту. SDRplay API, драйвер FTDI D3XX і DLL ExtIO не входять до комплекту: їх встановлюють від виробників.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Data: cty.dat &amp;mdash; AD1C; CALL3.TXT &amp;mdash; WSJT-X Improved (DG2YCB), W7GJ, JTDX; ALLCALL7.TXT and state_data.bin &amp;mdash; JTDX; grid locators &amp;mdash; G7VRD; LoTW users &amp;mdash; ARRL.</source>
+        <translation>Дані: cty.dat &amp;mdash; AD1C; CALL3.TXT &amp;mdash; WSJT-X Improved (DG2YCB), W7GJ, JTDX; ALLCALL7.TXT і state_data.bin &amp;mdash; JTDX; локатори &amp;mdash; G7VRD; користувачі LoTW &amp;mdash; ARRL.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from airplanes.live and OpenSky.</source>
+        <translation>Онлайн-сервіси (використовуються, не входять до комплекту): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, кластер DM4X та інші DX-кластери, чат ON4KST, LoTW (ARRL), eQSL, дані літаків з airplanes.live і OpenSky.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Work of IC8TEM</source>
+        <translation>Робота IC8TEM</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Everything else is by IC8TEM (code written with the help of Claude, Anthropic): among others Multi Answer with simultaneous slots, late phase, W&amp;amp;P+ Hunt, views and layouts, filters, TCI, themes, SDR reception, FT8 Activity, automatic Hound, call arming. In the source, IC8TEM&apos;s parts are marked NBMODES-IC8TEM or IC8TEM; the file-by-file list is in docs/PROVENIENZA.md.</source>
+        <translation>Усе інше зроблено IC8TEM (код написано за допомогою Claude, Anthropic): серед іншого Multi Answer з одночасними слотами, пізня фаза, полювання W&amp;amp;P+, вигляди й компонування, фільтри, TCI, теми, прийом SDR, FT8 Activity, автоматичний Hound, взведення виклику. У вихідному коді частини IC8TEM позначено NBMODES-IC8TEM або IC8TEM; список по файлах — у docs/PROVENIENZA.md.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Thanks to the beta testers</source>
+        <translation>Дякуємо бета-тестувальникам</translation>
+    </message>
+    <message>
+        <source>Special thanks to:</source>
+        <translation>Особлива подяка:</translation>
+    </message>
+    <message>
+        <source>Testers:</source>
+        <translation>Тестувальники:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Ideas for QO-100 (RX frequency in the log, TX frequency in the Log QSO window):</source>
+        <translation>Ідеї для QO-100 (частота RX у журналі, частота TX у вікні «Записати QSO»):</translation>
+    </message>
+    <message>
+        <source>W&amp;amp;P+ Hunt: ideas also from</source>
+        <translation>Полювання W&amp;amp;P+: ідеї також від</translation>
+    </message>
+    <message>
+        <source>Multi Answer with simultaneous slots: the same idea as</source>
+        <translation>Multi Answer з одночасними слотами: та сама ідея, що й у</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>and to all the radio amateurs who try the test versions and send their logs.</source>
+        <translation>і всім радіоаматорам, які пробують тестові версії й надсилають свої журнали.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>NBMODES-IC8TEM and WSJT-X are distributed under the</source>
+        <translation>NBMODES-IC8TEM і WSJT-X розповсюджуються на умовах</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>GNU General Public License version 3 (GPL)</source>
+        <translation>GNU General Public License версії 3 (GPL)</translation>
+    </message>
 </context>
 <context>
     <name>CPlotter</name>
@@ -941,6 +1186,10 @@
     <message>
         <source>Calls whose last LoTW upload is older than this date are not counted as LoTW users (the days field is ignored)</source>
         <translation>Позивні, чиє останнє завантаження в LoTW старше за цю дату, не вважаються користувачами LoTW (поле днів не враховується)</translation>
+    </message>
+    <message>
+        <source>native CAT</source>
+        <translation>власний CAT</translation>
     </message>
 </context>
 <context>
@@ -2423,6 +2672,178 @@ Reverted Hamlib will be used after restart</source>
         <source>FT8/FT4/FT2 auto-sequence: after this many transmissions of the same message without an answer, stop transmitting, or go back to CQ if &quot;then CQ&quot; is ticked (0 = never; the watchdog still applies). Only with Auto Seq on; not used with Multi Answer and the special activities (Fox/Hound, contests).</source>
         <translation>Автопослідовність FT8/FT4/FT2: після стількох передач того самого повідомлення без відповіді припинити передачу або повернутися до CQ, якщо позначено «потім CQ» (0 = ніколи; watchdog діє однаково). Лише з увімкненим Auto Seq; не з Multi Answer та особливими активностями (Fox/Hound, контести).</translation>
     </message>
+    <message>
+        <source>Switching off the radio at closing is not enabled.</source>
+        <translation>Вимкнення трансивера під час закриття не ввімкнено.</translation>
+    </message>
+    <message>
+        <source>The CAT is not connected.</source>
+        <translation>CAT не під'єднано.</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting or TX is enabled: stop the TX first.</source>
+        <translation>NBMODES передає або передачу дозволено: спочатку зупиніть TX.</translation>
+    </message>
+    <message>
+        <source>NBMODES shares the radio with other programs (Rigctl or TCI server).</source>
+        <translation>NBMODES ділить трансивер з іншими програмами (сервер Rigctl або TCI).</translation>
+    </message>
+    <message>
+        <source>This radio or CAT connection cannot be switched off from NBMODES.</source>
+        <translation>Цей трансивер або CAT-з'єднання не можна вимкнути з NBMODES.</translation>
+    </message>
+    <message>
+        <source>Switch off the radio when NBMODES closes?</source>
+        <translation>Вимикати трансивер під час закриття NBMODES?</translation>
+    </message>
+    <message>
+        <source>When you confirm the exit from NBMODES, it will switch off the radio via CAT.
+
+Never during a transmission, after a CAT error or a crash, or while NBMODES shares the radio (Rigctl or TCI server). Do not use it if other programs reach the radio through a virtual COM port or a network bridge (ser2net). Some radios cannot be switched on again via CAT: check yours before relying on it.</source>
+        <translation>Коли ви підтвердите вихід з NBMODES, програма вимкне трансивер через CAT.
+
+Ніколи під час передачі, після помилки CAT або збою, або коли NBMODES ділить трансивер (сервер Rigctl або TCI). Не використовуйте це, якщо інші програми звертаються до трансивера через віртуальний COM-порт або мережевий міст (ser2net). Деякі трансивери неможливо знову ввімкнути через CAT: перевірте свій, перш ніж на це покладатися.</translation>
+    </message>
+    <message>
+        <source>Modes not yet tested on the air</source>
+        <translation>Режими, ще не випробувані в ефірі</translation>
+    </message>
+    <message>
+        <source>Not yet tested on the air with NBMODES: off by default. Ticked = the mode can be chosen (experimental). Reports to ic8tem@gmail.com are welcome.</source>
+        <translation>Ще не випробувані в ефірі з NBMODES: типово вимкнені. Позначено = режим можна вибрати (експериментально). Звіти на ic8tem@gmail.com вітаються.</translation>
+    </message>
+    <message>
+        <source>Enable Q65 (experimental)</source>
+        <translation>Увімкнути Q65 (експериментально)</translation>
+    </message>
+    <message>
+        <source>Enable JT65 (experimental)</source>
+        <translation>Увімкнути JT65 (експериментально)</translation>
+    </message>
+    <message>
+        <source>Use DAX</source>
+        <translation>Використовувати DAX</translation>
+    </message>
+    <message>
+        <source>Engine: %1</source>
+        <translation>Рушій: %1</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3865"/>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Second FSK441 decoder (N), optional</source>
+        <translation>Другий декодер FSK441 (N), необов'язковий</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Другий декодер FSK441 (N), необов'язковий, типово вимкнений. Працює після MSHV на тому самому аудіо і шукає пінги лише на 4 тонах, із шумом найтихішої секунди періоду; широкосмугові клацання відкидаються. CPU: близько 20 мс на період 30 с на сучасному ПК, у кілька разів більше на старому. Рядки, знайдені лише ним, позначаються (N): вони показуються й записуються в журнал, але не просувають автопослідовність і не вважаються почутим DX.</translation>
+    </message>
+    <message>
+        <source>Halt Tx when SWR stays above</source>
+        <translation>Зупиняти TX, якщо КСХ тримається вище</translation>
+    </message>
+    <message>
+        <source>Needs «Read and display PWR and SWR» (Hamlib) or a TCI radio. During a transmission, if the SWR stays above the threshold for the given seconds, NBMODES stops the TX, shows a warning and writes the reason in the verbose log. Off on bands with a transverter. Off by default.</source>
+        <translation>Потрібно «Зчитувати й показувати PWR і SWR» (Hamlib) або трансивер TCI. Якщо під час передачі КСХ тримається вище порогу задану кількість секунд, NBMODES зупиняє TX, показує попередження й записує причину в докладний журнал. Вимкнено на діапазонах з трансвертером. Типово вимкнено.</translation>
+    </message>
+    <message>
+        <source>SWR threshold (the same value as Tools › TX power and SWR › Stop TX above SWR)</source>
+        <translation>Поріг КСХ (те саме значення, що й Інструменти › Потужність TX і КСХ › Зупиняти TX при КСХ вище)</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> с</translation>
+    </message>
+    <message>
+        <source>2 readings</source>
+        <translation>2 зчитування</translation>
+    </message>
+    <message>
+        <source>How long the SWR must stay above the threshold (0 = two high readings in a row, as before)</source>
+        <translation>Як довго КСХ має триматися вище порогу (0 = два високі зчитування поспіль, як раніше)</translation>
+    </message>
+    <message>
+        <source>for</source>
+        <translation>протягом</translation>
+    </message>
+    <message>
+        <source> ms</source>
+        <translation> мс</translation>
+    </message>
+    <message>
+        <source>SDR default</source>
+        <translation>Типово для SDR</translation>
+    </message>
+    <message>
+        <source>TCI TX audio buffering time sent to the SDR program (tx_stream_audio_buffering). 0 = do not send it, the SDR program keeps its own value. Do not use it to correct the RX delay: the DT of your TX signal would get wrong.</source>
+        <translation>Час буферизації аудіо TX через TCI, що надсилається програмі SDR (tx_stream_audio_buffering). 0 = не надсилати, програма SDR зберігає своє значення. Не використовуйте це для корекції затримки RX: DT вашого сигналу TX стане неправильним.</translation>
+    </message>
+    <message>
+        <source>TX audio buffer:</source>
+        <translation>Буфер аудіо TX:</translation>
+    </message>
+    <message>
+        <source>FT8/FT4/FT2 auto-sequence: stop transmitting (Enable TX off, the DX call stays) when the station you are calling has not been decoded at all, not even towards other stations, for this many receive periods in a row (0 = never). Different from &quot;Repeats without answer&quot;: this one notices a DX that faded out or went QRT.</source>
+        <translation>Автопослідовність FT8/FT4/FT2: припинити передачу («Дозволити передачу» вимикається, позивний DX залишається), коли станцію, яку ви кличете, не декодовано зовсім, навіть у бік інших станцій, стільки періодів прийому поспіль (0 = ніколи). На відміну від "Повторів без відповіді", це помічає DX, що затих або пішов QRT.</translation>
+    </message>
+    <message>
+        <source>Stop TX if the DX is not decoded for:</source>
+        <translation>Зупиняти TX, якщо DX не декодується протягом:</translation>
+    </message>
+    <message>
+        <source>then wait for the DX and call again when decoded</source>
+        <translation>потім чекати на DX і кликати знову, коли його декодовано</translation>
+    </message>
+    <message>
+        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again for up to the Tx watchdog time, then NBMODES waits again, at most 3 times. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
+        <translation>Позначено: коли DX не декодується протягом вказаних вище періодів, TX зупиняється як зазвичай, а потім NBMODES чекає на цей DX (як права кнопка на «Дозволити передачу», помаранчева рамка): щойно його знову декодовано, його кличуть знову протягом часу сторожового таймера TX, потім NBMODES знову чекає, щонайбільше 3 рази. Записане QSO, «Припинити передачу», права кнопка на «Дозволити передачу», виклик іншої станції або CQ завершують очікування. Без позначки (типово): TX просто зупиняється.</translation>
+    </message>
+    <message>
+        <source>Allow TX on the same frequency as the DX</source>
+        <translation>Дозволити TX на тій самій частоті, що й DX</translation>
+    </message>
+    <message>
+        <source>FT8/FT4: when you call the DX on his own frequency and he answers another station, Tx is not stopped (default). Not ticked: Tx stops, as in WSJT-X and JTDX, so as not to cover that QSO. Fox/Hound, contests, Hunt and Multi Answer keep the stop.</source>
+        <translation>FT8/FT4: коли ви кличете DX на його частоті, а він відповідає іншій станції, TX не зупиняється (типово). Без позначки: TX зупиняється, як у WSJT-X і JTDX, щоб не заважати тому QSO. Fox/Hound, контести, Hunt і Multi Answer зберігають зупинку.</translation>
+    </message>
+    <message>
+        <source>Pause while the DX works another station</source>
+        <translation>Пауза, поки DX працює з іншою станцією</translation>
+    </message>
+    <message>
+        <source>While you call the DX (Tx1/Tx2) and he is working another station, NBMODES does not transmit (Enable TX stays on) and resumes by itself when that QSO ends (RR73/73/CQ), or after 4 periods without hearing it.</source>
+        <translation>Поки ви кличете DX (Tx1/Tx2), а він працює з іншою станцією, NBMODES не передає («Дозволити передачу» залишається ввімкненим) і сам відновлює роботу, коли те QSO закінчується (RR73/73/CQ), або після 4 періодів, коли його не чути.</translation>
+    </message>
+    <message>
+        <source>Directed CQ only if for me</source>
+        <translation>Спрямовані CQ лише якщо для мене</translation>
+    </message>
+    <message>
+        <source>Automatic answers to CQ (Wait and Pounce, CQ: First/Max Dist...) skip directed CQs that are not for you: another continent (CQ NA from Europe), CQ DX from your own continent, CQ with a frequency (CQ 145). A double click is always free.</source>
+        <translation>Автоматичні відповіді на CQ (Wait and Pounce, CQ: First/Max Dist...) пропускають спрямовані CQ, що не для вас: інший континент (CQ NA з Європи), CQ DX з вашого континенту, CQ з частотою (CQ 145). Подвійне клацання завжди вільне.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3999"/>
+        <source>Extras</source>
+        <translation>Різне</translation>
+    </message>
+    <message>
+        <source>Audio at 12 kHz</source>
+        <translation>Аудіо на 12 кГц</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ask the SDR program for TCI audio at 12000 Hz instead of 48000 Hz: four times less data and no down-sampling filter, useful on slow PCs. If the SDR program does not accept it, NBMODES keeps working at 48000 Hz. Applies the next time the TCI audio starts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Запитувати в програми SDR аудіо TCI на 12000 Гц замість 48000 Гц: учетверо менше даних і без фільтра пониження частоти дискретизації, корисно на повільних ПК. Якщо програма SDR цього не приймає, NBMODES продовжує працювати на 48000 Гц. Діє під час наступного запуску аудіо TCI.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Radio already in use</source>
+        <translation>Трансивер уже використовується</translation>
+    </message>
+    <message>
+        <source>Another NBMODES is controlling this radio: the CAT test is not possible from this copy, which only receives the audio. To control the radio from here, close the other NBMODES and restart this one, or choose another radio or port.</source>
+        <translation>Цим трансивером керує інший NBMODES: з цієї копії, яка лише приймає звук, перевірка CAT неможлива. Щоб керувати трансивером звідси, закрийте інший NBMODES і перезапустіть цей або виберіть інший трансивер чи порт.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -2925,6 +3346,16 @@ Error: %2 - %3</source>
         <location filename="../widgets/displaytext.cpp" line="205"/>
         <source>Stations calling me, kept in view while the list scrolls: click to show the line, double click to answer</source>
         <translation>Станції, що мене викликають, видно завжди, навіть коли список прокручується: клацання — показати рядок, подвійне клацання — відповісти</translation>
+    </message>
+    <message>
+        <location filename="../widgets/displaytext.cpp" line="645"/>
+        <source>⚠ Doubtful decode: the false-decode check (N2) thinks this line is probably false (signal, time offset, callsign, country or locator do not add up). It is only marked, never removed: check it before answering. If the station is heard again, the check learns it was real.</source>
+        <translation>⚠ Сумнівне декодування: перевірка хибних декодувань (N2) вважає цей рядок, ймовірно, хибним (сигнал, зсув часу, позивний, країна або локатор не сходяться). Його лише позначено, ніколи не видалено: перевірте перед відповіддю. Якщо станцію почують знову, перевірка дізнається, що вона була справжньою.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/displaytext.cpp" line="649"/>
+        <source>⚠ Suspect line: in the meteor scatter text modes (no error check) a line with fewer than two callsigns is often noise. It is only marked, never removed: check it before answering.</source>
+        <translation>⚠ Підозрілий рядок: у текстових режимах метеорного розсіювання (без перевірки помилок) рядок, що має менше двох позивних, часто є шумом. Його лише позначено, ніколи не видалено: перевірте перед відповіддю.</translation>
     </message>
 </context>
 <context>
@@ -4702,6 +5133,11 @@ Error: %2 - %3</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
         <translation>деактивація PTT</translation>
     </message>
+    <message>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1"/>
+        <source>. The radio&apos;s port is held by another program, or by a copy of NBMODES that did not close: unplug the radio&apos;s USB cable for a few seconds (or restart Windows).</source>
+        <translation>. Порт трансивера зайнятий іншою програмою або копією NBMODES, яка не закрилася: від'єднайте USB-кабель трансивера на кілька секунд (або перезапустіть Windows).</translation>
+    </message>
 </context>
 <context>
     <name>IARURegions</name>
@@ -6124,6 +6560,16 @@ Error: %2 - %3</source>
         <location filename="../widgets/logqso.cpp" line="515"/>
         <source>Error: %1</source>
         <translation>Помилка: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/logqso.ui" line="597"/>
+        <source>TX Frequency</source>
+        <translation>Частота TX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/logqso.ui" line="607"/>
+        <source>Frequency where you transmitted (MHz): the FREQ field of the log. For satellites it is the uplink. Read only.</source>
+        <translation>Частота, на якій ви передавали (МГц): поле FREQ журналу. Для супутників це uplink. Лише для читання.</translation>
     </message>
 </context>
 <context>
@@ -16172,7 +16618,7 @@ Split operation is off: transmission refused</source>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="251"/>
         <source>Appearance</source>
-        <translation>Вигляд</translation>
+        <translation>Оформлення</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmmenus.cpp" line="266"/>
@@ -17547,6 +17993,2732 @@ At the end time (or when you close the program) you are asked whether you want t
         <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
         <translation>Інвертувальний транспондер: аплінк треба передавати в LSB (Налаштування › Радіо › Режим на «Немає» і VFO TX на трансивері в LSB/LSB-D), інакше тони FT8 прийдуть перевернутими.</translation>
     </message>
+    <message>
+        <source>Preparing the callsign list…</source>
+        <translation>Підготовка списку позивних…</translation>
+    </message>
+    <message>
+        <source>Telnet cluster…</source>
+        <translation>Telnet-кластер…</translation>
+    </message>
+    <message>
+        <source>Telnet / commands…</source>
+        <translation>Telnet / команди…</translation>
+    </message>
+    <message>
+        <source>Aircraft data (exchange with the services)…</source>
+        <translation>Дані літаків (обмін із сервісами)…</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori source (.feed file)…</source>
+        <translation>Джерело VHF e Superiori (файл .feed)…</translation>
+    </message>
+    <message>
+        <source>Radio power</source>
+        <translation>Живлення трансивера</translation>
+    </message>
+    <message>
+        <source>Switch on the radio</source>
+        <translation>Увімкнути трансивер</translation>
+    </message>
+    <message>
+        <source>Reconnects the CAT and asks the radio to switch on (Hamlib, native Kenwood/Yaesu CAT, TCI). Many radios lose the USB port when switched off: then it cannot work.</source>
+        <translation>Знову під'єднує CAT і просить трансивер увімкнутися (Hamlib, власний CAT Kenwood/Yaesu, TCI). Багато трансиверів втрачають USB-порт, коли вимкнені: тоді це не працює.</translation>
+    </message>
+    <message>
+        <source>Switch off the radio…</source>
+        <translation>Вимкнути трансивер…</translation>
+    </message>
+    <message>
+        <source>Switches off the radio via CAT and closes the CAT. Never during TX or with TX enabled, never while NBMODES shares the radio. Hamlib and native CAT on a serial or USB port.</source>
+        <translation>Вимикає трансивер через CAT і закриває CAT. Ніколи під час TX або з дозволеною передачею, ніколи, коли NBMODES ділить трансивер. Hamlib і власний CAT на послідовному або USB-порту.</translation>
+    </message>
+    <message>
+        <source>This CAT connection cannot switch on the radio from NBMODES.</source>
+        <translation>Це CAT-з'єднання не може ввімкнути трансивер з NBMODES.</translation>
+    </message>
+    <message>
+        <source>Switching on the radio: the CAT reconnects…</source>
+        <translation>Увімкнення трансивера: CAT знову під'єднується…</translation>
+    </message>
+    <message>
+        <source>Switch off the radio now?</source>
+        <translation>Вимкнути трансивер зараз?</translation>
+    </message>
+    <message>
+        <source>The CAT will be closed. To use the radio again: Tools › Radio power › Switch on the radio, or switch it on by hand and press OK in the Settings or the frequency button.</source>
+        <translation>CAT буде закрито. Щоб знову користуватися трансивером: Інструменти › Живлення трансивера › Увімкнути трансивер, або ввімкніть його вручну й натисніть OK у Налаштуваннях чи кнопку частоти.</translation>
+    </message>
+    <message>
+        <source>Switch-off command sent to the radio, CAT closed</source>
+        <translation>Команду вимкнення надіслано трансиверу, CAT закрито</translation>
+    </message>
+    <message>
+        <source>The radio is already connected, transmitting or shared with other programs.</source>
+        <translation>Трансивер уже під'єднано, він передає або використовується іншими програмами.</translation>
+    </message>
+    <message>
+        <source>The CAT could not be reopened</source>
+        <translation>Не вдалося знову відкрити CAT</translation>
+    </message>
+    <message>
+        <source>The radio was not switched off</source>
+        <translation>Трансивер не вимкнено</translation>
+    </message>
+    <message>
+        <source>%1: not yet tested on the air with NBMODES, so it is off for now. Click to read more and enable it anyway (experimental).</source>
+        <translation>%1: ще не випробувано в ефірі з NBMODES, тому поки вимкнено. Клацніть, щоб дізнатися більше й однаково ввімкнути (експериментально).</translation>
+    </message>
+    <message>
+        <source>%1 is not yet tested on the air and is off: you can enable it from the Mode menu or in Settings &gt; General</source>
+        <translation>%1 ще не випробувано в ефірі, і його вимкнено: його можна ввімкнути з меню «Режим» або в Налаштування &gt; Загальні</translation>
+    </message>
+    <message>
+        <source>EME view off: Q65 and JT65 are not yet tested on the air and are off. You can enable them from the Mode menu or in Settings &gt; General.</source>
+        <translation>Вигляд EME вимкнено: Q65 і JT65 ще не випробувано в ефірі, і їх вимкнено. Їх можна ввімкнути з меню «Режим» або в Налаштування &gt; Загальні.</translation>
+    </message>
+    <message>
+        <source>%1 not yet tested on the air</source>
+        <translation>%1 ще не випробувано в ефірі</translation>
+    </message>
+    <message>
+        <source>&lt;p&gt;&lt;b&gt;%1&lt;/b&gt; has not been tested on the air with NBMODES yet, so for now it stays off.&lt;/p&gt;&lt;p&gt;Please be patient: it will be enabled as soon as it has been tested on the air. If you would like to help, try it and send your reports (what works, what does not, the verbose log) to &lt;a href=&quot;mailto:ic8tem@gmail.com&quot;&gt;ic8tem@gmail.com&lt;/a&gt;, and support the project on &lt;a href=&quot;https://ko-fi.com/ic8tem&quot;&gt;Ko-fi&lt;/a&gt;. Thank you!&lt;/p&gt;&lt;p&gt;You can enable it anyway as an experimental mode. It stays enabled; you can switch it off again in Settings &amp;gt; General.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;&lt;b&gt;%1&lt;/b&gt; ще не випробувано в ефірі з NBMODES, тому поки він залишається вимкненим.&lt;/p&gt;&lt;p&gt;Будь ласка, наберіться терпіння: його буде ввімкнено, щойно його випробують в ефірі. Якщо хочете допомогти, спробуйте його й надішліть свої звіти (що працює, що ні, докладний журнал) на &lt;a href="mailto:ic8tem@gmail.com"&gt;ic8tem@gmail.com&lt;/a&gt;, і підтримайте проєкт на &lt;a href="https://ko-fi.com/ic8tem"&gt;Ko-fi&lt;/a&gt;. Дякуємо!&lt;/p&gt;&lt;p&gt;Ви можете однаково ввімкнути його як експериментальний режим. Він залишається ввімкненим; вимкнути його знову можна в Налаштування &amp;gt; Загальні.&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <source>Enable anyway (experimental)</source>
+        <translation>Однаково ввімкнути (експериментально)</translation>
+    </message>
+    <message>
+        <source>%1 is off again (Settings &gt; General): switched to FT8</source>
+        <translation>%1 знову вимкнено (Налаштування &gt; Загальні): перемкнено на FT8</translation>
+    </message>
+    <message>
+        <source>%1 is not yet tested on the air and is off: started in %2. You can enable it from the Mode menu or in Settings &gt; General.</source>
+        <translation>%1 ще не випробувано в ефірі, і його вимкнено: запущено в %2. Його можна ввімкнути з меню «Режим» або в Налаштування &gt; Загальні.</translation>
+    </message>
+    <message>
+        <source>FSK441: QSY to %1 MHz (%2)</source>
+        <translation>FSK441: QSY на %1 МГц (%2)</translation>
+    </message>
+    <message>
+        <source>FSK441 DF ±%1 Hz</source>
+        <translation>FSK441 DF ±%1 Гц</translation>
+    </message>
+    <message>
+        <source>Sked ended after %1 min: Tx disabled</source>
+        <translation>Скед завершено через %1 хв: TX вимкнено</translation>
+    </message>
+    <message>
+        <source>Sked: the Tx period stays %1 until the sked ends (Sked button in the MS display)</source>
+        <translation>Скед: період TX залишається %1 до кінця скеду (кнопка Sked на дисплеї MS)</translation>
+    </message>
+    <message>
+        <source>%1 ms %2</source>
+        <translation>%1 мс %2</translation>
+    </message>
+    <message>
+        <source>long</source>
+        <translation>довгий</translation>
+    </message>
+    <message>
+        <source>short</source>
+        <translation>короткий</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10986"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MS macros (as MSHV)…</source>
+        <translation>Макроси MS (як у MSHV)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Macros</source>
+        <translation>Макроси</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Macros of the MS modes, as in MSHV (JTMS, FSK441, ISCAT, JT6M, MSKMS)</source>
+        <translation>Макроси режимів MS, як у MSHV (JTMS, FSK441, ISCAT, JT6M, MSKMS)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="11990"/>
+        <source>Q65 EME (Decode after EME delay): Tx4 stays RRR, RR73 is not used on EME</source>
+        <translation>Q65 EME (Декодувати після затримки EME): Tx4 залишається RRR, RR73 не використовується в EME</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_modes.cpp" line="792"/>
+        <source>Q65 EME: RRR and Tx until 73 is received are on. &quot;Disable Tx after sending 73&quot; is on: on EME the 73 may need to be sent more than once</source>
+        <translation>Q65 EME: RRR і TX до отримання 73 увімкнено. "Вимикати передачу після 73" увімкнено: в EME 73, можливо, доведеться надіслати не раз</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Back to CQ</source>
+        <translation>Назад до CQ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Back to the CQ frequency</source>
+        <translation>Назад на частоту CQ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>%1 MHz, %2, TX %3 Hz / RX %4 Hz</source>
+        <translation>%1 МГц, %2, TX %3 Гц / RX %4 Гц</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Back to the frequency where you called CQ: %1</source>
+        <translation>Назад на частоту, де ви кликали CQ: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>CQ frequency: %1. Not while transmitting, tuning or with Enable Tx on</source>
+        <translation>Частота CQ: %1. Не під час передачі, налаштування або з увімкненим «Дозволити передачу»</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>CQ frequency: %1. You called CQ on another band: change band first</source>
+        <translation>Частота CQ: %1. Ви кликали CQ на іншому діапазоні: спочатку змініть діапазон</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>CQ frequency: %1. You called CQ in another mode: change mode first</source>
+        <translation>Частота CQ: %1. Ви кликали CQ в іншому режимі: спочатку змініть режим</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Already on the CQ frequency: %1</source>
+        <translation>Уже на частоті CQ: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Back to the frequency where you called CQ. It is remembered when a CQ is transmitted: none yet</source>
+        <translation>Назад на частоту, де ви кликали CQ. Вона запам'ятовується, коли передається CQ: поки жодної</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Back to the CQ frequency %1 MHz</source>
+        <translation>Назад на частоту CQ %1 МГц</translation>
+    </message>
+    <message>
+        <source>Hide partially transmitted messages</source>
+        <translation>Приховувати частково передані повідомлення</translation>
+    </message>
+    <message>
+        <source>Country prefix beside the name</source>
+        <translation>Префікс країни біля назви</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3400"/>
+        <source>Show the Status, Queues and lists and Receive options cards in a window of their own, which you can move anywhere (also in the compact, MSHV and JTDX views)</source>
+        <translation>Показувати картки «Стан», «Черги й списки» і «Параметри прийому» в окремому вікні, яке можна перемістити будь-куди (також у компактному вигляді, MSHV і JTDX)</translation>
+    </message>
+    <message>
+        <source> · F Tol %1 Hz: 100 Hz decodes faster</source>
+        <translation> · F Tol %1 Гц: зі 100 Гц декодування швидше</translation>
+    </message>
+    <message>
+        <source> · Max Drift %1: use 0 unless the signal drifts (aircraft scatter)</source>
+        <translation> · Max Drift %1: використовуйте 0, якщо сигнал не дрейфує (розсіювання на літаках)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp"/>
+        <source>drawn by the CPU: with the GPU the memory kept growing (until the program is closed)</source>
+        <translation>малюється процесором (CPU): з GPU пам'ять постійно зростала (до закриття програми)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp"/>
+        <source>With the GPU the waterfall kept taking memory (%1 MB more): now drawn by the CPU</source>
+        <translation>З GPU водоспад постійно забирав пам'ять (ще %1 МБ): тепер малюється процесором (CPU)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="0"/>
+        <source>No frequency for the %1 band in %2: add one in File › Settings › Frequencies.</source>
+        <translation>Немає частоти для діапазону %1 у %2: додайте її у Файл › Налаштування › Частоти.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>The radio has not confirmed %1 MHz (%2).</source>
+        <translation>Трансивер не підтвердив %1 МГц (%2).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>The radio did not go to %1 MHz (%2): it is still on %3 MHz.</source>
+        <translation>Трансивер не перейшов на %1 МГц (%2): він досі на %3 МГц.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>%1: MAIN and SUB cannot be on the same band. If %2 is on the SUB receiver, swap MAIN/SUB on the radio (or move SUB to another band) and click again.</source>
+        <translation>%1: MAIN і SUB не можуть бути на одному діапазоні. Якщо %2 на приймачі SUB, поміняйте MAIN/SUB на трансивері (або переведіть SUB на інший діапазон) і клацніть знову.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>%1: 23 cm needs the optional 23 cm unit; MAIN and SUB cannot be on the same band either (swap MAIN/SUB on the radio and click again).</source>
+        <translation>%1: для 23 см потрібен додатковий блок 23 см; MAIN і SUB також не можуть бути на одному діапазоні (поміняйте MAIN/SUB на трансивері й клацніть знову).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>Check that the radio has this band and accepts it via CAT.</source>
+        <translation>Перевірте, чи трансивер має цей діапазон і приймає його через CAT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="15413"/>
+        <source>Tx not started: the Tx dial %1 MHz is %2 kHz away from the Rx dial %3 MHz (limit %4 kHz). The Tx frequency has been sent again; check Split Operation (Settings › Radio) and VFO B on the rig</source>
+        <translation>TX не запущено: шкала TX %1 МГц віддалена на %2 кГц від шкали RX %3 МГц (межа %4 кГц). Частоту TX надіслано ще раз; перевірте «Рознесення частот» (Налаштування › Трансивер) і VFO B на трансивері</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="15415"/>
+        <source>Tx not started: the Tx dial %1 MHz is %2 kHz away from the Rx dial %3 MHz (limit %4 kHz). Check Split Operation (Settings › Radio) and VFO B on the rig</source>
+        <translation>TX не запущено: шкала TX %1 МГц віддалена на %2 кГц від шкали RX %3 МГц (межа %4 кГц). Перевірте «Рознесення частот» (Налаштування › Трансивер) і VFO B на трансивері</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="16127"/>
+        <source>Spot %1 not taken: Tune is on</source>
+        <translation>Спот %1 не взято: Tune увімкнено</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="16135"/>
+        <source>Spot %1: Enable Tx turned off before the QSY</source>
+        <translation>Спот %1: «Дозволити передачу» вимкнено перед QSY</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="16147"/>
+        <source>Spot %1: Enable Tx turned off; the message on air ends its period, then QSY</source>
+        <translation>Спот %1: «Дозволити передачу» вимкнено; повідомлення в ефірі завершує свій період, потім QSY</translation>
+    </message>
+    <message>
+        <source>Audio lost: the last %1 s of the period arrived late and were not decoded. Causes: PC too busy, sound card or USB</source>
+        <translation>Аудіо втрачено: останні %1 с періоду надійшли із запізненням і не були декодовані. Причини: ПК надто зайнятий, звукова карта або USB</translation>
+    </message>
+    <message>
+        <source>The radio does not answer: is it switched on? Are the cable and the port right? Is another program (Ham Radio Deluxe, Log4OM, N1MM...) using the radio&apos;s port?</source>
+        <translation>Трансивер не відповідає: чи він увімкнений? Чи правильні кабель і порт? Чи не використовує порт трансивера інша програма (Ham Radio Deluxe, Log4OM, N1MM...)?</translation>
+    </message>
+    <message>
+        <source>After the first minute it tries every 30 s.</source>
+        <translation>Після першої хвилини пробує кожні 30 с.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5418"/>
+        <source>The receive audio comes from the radio&apos;s TCI audio (Settings › Audio, «TCI audio RX»), so «Receive from the SDR» has no effect. To decode the SDR I/Q choose «Enable dual listening», or open Tools › HF wide listening (SDR), or untick «TCI audio RX».</source>
+        <translation>Аудіо прийому надходить з аудіо TCI трансивера (Налаштування › Аудіо, «TCI audio RX»), тому «Приймати з SDR» не діє. Щоб декодувати I/Q з SDR, виберіть «Увімкнути подвійне прослуховування», або відкрийте Інструменти › Широке прослуховування КХ (SDR), або зніміть позначку «TCI audio RX».</translation>
+    </message>
+    <message>
+        <source>Std msgs</source>
+        <translation>Станд. пов.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="306"/>
+        <source>Checking %1…</source>
+        <translation>Перевірка %1…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="404"/>
+        <source>Version %1 downloaded and verified: waiting for your OK</source>
+        <translation>Версію %1 завантажено й перевірено: чекаємо на ваше OK</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="436"/>
+        <source>Version %1 downloaded and verified: turn on automatic updates to install it</source>
+        <translation>Версію %1 завантажено й перевірено: увімкніть автоматичні оновлення, щоб її встановити</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="483"/>
+        <source>Version %1 ready: you will be asked again at the next start</source>
+        <translation>Версія %1 готова: вас запитають знову під час наступного запуску</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="432"/>
+        <source>NBMODES update</source>
+        <translation>Оновлення NBMODES</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="434"/>
+        <source>NBMODES %1 is downloaded and verified (SHA-256).
+
+Install now? NBMODES restarts with the same radio as soon as you are not transmitting and Enable Tx is off for 2 minutes.
+
+Later: you will be asked again at the next start.</source>
+        <translation>NBMODES %1 завантажено й перевірено (SHA-256).
+
+Встановити зараз? NBMODES перезапуститься з тим самим трансивером, щойно ви не передаватимете, а «Дозволити передачу» буде вимкнено 2 хвилини.
+
+Пізніше: вас запитають знову під час наступного запуску.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="441"/>
+        <source>Install now</source>
+        <translation>Встановити зараз</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>address not allowed</source>
+        <translation>адреса не дозволена</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>a web page arrived instead of the package</source>
+        <translation>замість пакета надійшла вебсторінка</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>size different from GitHub</source>
+        <translation>розмір відрізняється від GitHub</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>not enough memory for %1</source>
+        <translation>недостатньо пам'яті для %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>Version %1 not prepared: %2 (retrying later)</source>
+        <translation>Версію %1 не підготовлено: %2 (повторна спроба пізніше)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>Not enough disk space on %1 to update safely: %2 MB free, %3 MB needed</source>
+        <translation>Недостатньо місця на диску %1 для безпечного оновлення: вільно %2 МБ, потрібно %3 МБ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>cannot read %1</source>
+        <translation>неможливо прочитати %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>file too large</source>
+        <translation>файл завеликий</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>too many redirects</source>
+        <translation>забагато перенаправлень</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>incomplete download</source>
+        <translation>неповне завантаження</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>no data for 60 s</source>
+        <translation>немає даних 60 с</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>interrupted</source>
+        <translation>перервано</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>Another NBMODES window is preparing version %1</source>
+        <translation>Інше вікно NBMODES готує версію %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>The prepared files of version %1 are incomplete: downloading them again</source>
+        <translation>Підготовлені файли версії %1 неповні: завантажуємо їх знову</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18947"/>
+        <source>Check, download and verify by itself, then ask before installing</source>
+        <translation>Перевіряти, завантажувати й перевіряти самостійно, потім питати перед встановленням</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18950"/>
+        <source>NBMODES looks only at the official releases on GitHub, at start-up, at most once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>NBMODES дивиться лише на офіційні випуски на GitHub, під час запуску, не частіше разу на день, без жодного токена. Пакет перевіряється за відбитком SHA-256; потім NBMODES питає «Встановити зараз?» (ніколи під час передачі) і перезапускається, коли станція не працює.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="19591"/>
+        <source>Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), at start-up, at most once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>Збірка для розробки: NBMODES дивиться лише на випуски для розробки на GitHub (з позначкою -dev), під час запуску, не частіше разу на день, без жодного токена. Пакет перевіряється за відбитком SHA-256; потім NBMODES питає «Встановити зараз?» (ніколи під час передачі) і перезапускається, коли станція не працює.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SpyServer (Airspy, HF+, RTL-SDR via network, receive only; address in File or DLL, e.g. 192.168.1.20:5555 rate=48000 gain=10, empty = 127.0.0.1:5555)</source>
+        <translation>SpyServer (Airspy, HF+, RTL-SDR через мережу, лише прийом; адреса в полі «Файл або DLL», напр. 192.168.1.20:5555 rate=48000 gain=10, порожньо = 127.0.0.1:5555)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>KiwiSDR I/Q (HF receiver via network, 0-30 MHz, receive only, follows the radio; address in File or DLL, e.g. kiwi.example.org:8073 pwd=secret ritardo=0.8)</source>
+        <translation>KiwiSDR I/Q (КХ-приймач через мережу, 0-30 МГц, лише прийом, слідує за трансивером; адреса в полі «Файл або DLL», напр. kiwi.example.org:8073 pwd=secret ritardo=0.8)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With KiwiSDR the correction is not used: the receiver keeps its clock right with GPS.</source>
+        <translation>З KiwiSDR корекція не використовується: приймач тримає точний час за GPS.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>KiwiSDR audio (USB demodulated by the receiver, lightest on the network, 0-30 MHz, receive only, follows the radio; address in File or DLL, e.g. kiwi.example.org:8073 pwd=secret ritardo=1 comp=0)</source>
+        <translation>KiwiSDR аудіо (USB, демодульований приймачем, найлегше для мережі, 0-30 МГц, лише прийом, слідує за трансивером; адреса в полі «Файл або DLL», напр. kiwi.example.org:8073 pwd=secret ritardo=1 comp=0)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="846"/>
+        <source>Dial frequency — turn the mouse wheel here to change it: over a digit it changes that digit, elsewhere ±1 kHz. Click on the upper half of a digit to raise it by one, on the lower half to lower it (right click raises it). Click beside the digits to type the frequency.</source>
+        <translation>Частота шкали — прокрутіть тут коліщатко миші, щоб змінити її: над цифрою змінюється ця цифра, деінде ±1 кГц. Клацніть верхню половину цифри, щоб збільшити її на один, нижню — щоб зменшити (права кнопка збільшує). Клацніть поруч із цифрами, щоб ввести частоту.</translation>
+    </message>
+    <message>
+        <source>Dial frequency</source>
+        <translation>Частота шкали</translation>
+    </message>
+    <message>
+        <source>Frequency in MHz (e.g. 14.074 or 14,074):</source>
+        <translation>Частота в МГц (напр. 14.074 або 14,074):</translation>
+    </message>
+    <message>
+        <source>Frequency not understood: %1</source>
+        <translation>Частоту не розпізнано: %1</translation>
+    </message>
+    <message>
+        <source>the option «Double-click on call sets Tx enable» is off (Settings › General)</source>
+        <translation>параметр «Подвійний клік на позивному вмикає передачу» вимкнено (Налаштування › Загальні)</translation>
+    </message>
+    <message>
+        <source>not requested for this message</source>
+        <translation>не передбачено для цього повідомлення</translation>
+    </message>
+    <message>
+        <source>Tune is on</source>
+        <translation>«Налаштування тоном» увімкнено</translation>
+    </message>
+    <message>
+        <source>the rig mode is not ready yet</source>
+        <translation>режим трансивера ще не готовий</translation>
+    </message>
+    <message>
+        <source>refused (band limits or rig)</source>
+        <translation>відхилено (межі діапазону або трансивер)</translation>
+    </message>
+    <message>
+        <source>Double click on %1: Enable TX not switched on, %2</source>
+        <translation>Подвійне клацання на %1: «Дозволити передачу» не ввімкнено, %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source>Free split: the uplink %1 MHz is outside the transponder. Move the TX audio frequency or the RX dial.</source>
+        <translation>Вільне рознесення: uplink %1 МГц поза транспондером. Змініть аудіочастоту TX або шкалу RX.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source> · free split</source>
+        <translation> · вільне рознесення</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source>Free split: set Settings › Radio › Rig to “None” with PTT DTR or RTS on the rig&apos;s COM port (or VOX), otherwise transmission is refused (with CAT the program would switch the rig&apos;s split off and transmit on the RX frequency).</source>
+        <translation>Вільне рознесення: встановіть Налаштування › Трансивер › Трансивер на «Немає» з PTT DTR або RTS на COM-порту трансивера (або VOX), інакше передачу буде відхилено (з CAT програма вимкнула б рознесення трансивера й передавала б на частоті RX).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source>Free split: set Settings › Radio › Split operation to “None”, otherwise transmission is refused (the program would still move the TX frequency).</source>
+        <translation>Вільне рознесення: встановіть Налаштування › Трансивер › Рознесення частот на «Немає», інакше передачу буде відхилено (програма однаково змінювала б частоту TX).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source>
+Free split: no TX frequency is sent to the rig, tune it by hand (rig dial = TX dial minus the up-converter oscillator)</source>
+        <translation>
+Вільне рознесення: частота TX не надсилається трансиверу, налаштуйте його вручну (шкала трансивера = шкала TX мінус генератор конвертера)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3352"/>
+        <source>Also FT4 and Q65 (not with Q65 averaging or manual repeat).</source>
+        <translation>Також FT4 і Q65 (не з усередненням Q65 або ручним повтором).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2844"/>
+        <source>Receive options</source>
+        <translation>Параметри прийому</translation>
+    </message>
+    <message>
+        <source> · sensitive engine paused</source>
+        <translation> · чутливий рушій призупинено</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3496"/>
+        <source>Sensitive engine (experimental)</source>
+        <translation>Чутливий рушій (експериментально)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>JTDX rc9 front end (experimental)</source>
+        <translation>Вхідна частина JTDX rc9 (експериментально)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>FT8 multithread · JTDX 2.2.160-rc9 baseline and carrier removal</source>
+        <translation>FT8 багатопотоково · основа JTDX 2.2.160-rc9 і видалення несучої</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>WSJT-X b8 in addition (experimental)</source>
+        <translation>WSJT-X b8 додатково (експериментально)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>FT8 multithread · extra lines when decoding files; on air the late phase already runs b8</source>
+        <translation>FT8 багатопотоково · додаткові рядки під час декодування файлів; в ефірі пізня фаза вже використовує b8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3496"/>
+        <source>FT8 multithread/FT4 · retries what the others missed, lines with «?»</source>
+        <translation>FT8 багатопотоково/FT4 · повторно пробує те, що інші пропустили, рядки з «?»</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
+        <source>Reset what the neural networks have learned…</source>
+        <translation>Скинути те, чого навчилися нейронні мережі…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
+        <source>The networks (N1 meteor pings, N2 doubtful FT8/FT4 decodes, N6 wide listening channels, C15 changed locators, MS a priori) learn from this station while you operate. This deletes what they learned and starts again from the built-in weights</source>
+        <translation>Мережі (N1 метеорні пінги, N2 сумнівні декодування FT8/FT4, N6 канали широкого прослуховування, C15 змінені локатори, MS апріорі) навчаються на цій станції, поки ви працюєте. Це видаляє те, чого вони навчилися, і починає знову з вбудованих ваг</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
+        <source>Neural networks</source>
+        <translation>Нейронні мережі</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
+        <source>Delete what the neural networks have learned at this station and start again from the built-in weights?</source>
+        <translation>Видалити те, чого нейронні мережі навчилися на цій станції, і почати знову з вбудованих ваг?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="16008"/>
+        <source>UDP reply: call selected, TX stays off (stopped for high SWR), press Enable Tx to resume</source>
+        <translation>Відповідь UDP: позивний вибрано, TX залишається вимкненою (зупинено через високий КСХ), натисніть «Дозволити передачу», щоб продовжити</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SDR</source>
+        <translation>SDR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SDR source error</source>
+        <translation>Помилка джерела SDR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Check File › SDR receive source. The sound card is not involved.</source>
+        <translation>Перевірте Файл › Джерело прийому SDR. Звукова карта не задіяна.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SDR I/Q stream, updated every 2 s. Green: samples arriving at the right rate, from the right centre. Yellow: starting, waiting for the centre (dds) from the server, or irregular stream. Red: the SDR is not being received.</source>
+        <translation>Потік I/Q з SDR, оновлюється кожні 2 с. Зелений: відліки надходять з правильною швидкістю й правильним центром. Жовтий: запуск, очікування центру (dds) від сервера або нерівномірний потік. Червоний: SDR не приймається.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>not open: %1</source>
+        <translation>не відкрито: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>receive audio</source>
+        <translation>аудіо прийому</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>dual listening</source>
+        <translation>подвійне прослуховування</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>second channel %1 MHz</source>
+        <translation>другий канал %1 МГц</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>wide listening or I/Q output</source>
+        <translation>широке прослуховування або вихід I/Q</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>%1 kS/s, centre %2 MHz</source>
+        <translation>%1 kS/s, центр %2 МГц</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>(window centre, waiting for the dds from the server)</source>
+        <translation>(центр вікна, очікування dds від сервера)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>not connected, reconnecting by itself</source>
+        <translation>не під'єднано, під'єднується сам</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>connected but no I/Q samples, restarting the stream</source>
+        <translation>під'єднано, але немає відліків I/Q, перезапуск потоку</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>the server sends receiver %1, not the chosen one</source>
+        <translation>сервер надсилає приймач %1, а не вибраний</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>all samples are zero (is the SDR receiver on?)</source>
+        <translation>усі відліки нульові (чи ввімкнено приймач SDR?)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>stopped after several attempts: reopen File › SDR receive source</source>
+        <translation>зупинено після кількох спроб: знову відкрийте Файл › Джерело прийому SDR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>starting…</source>
+        <translation>запуск…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>no I/Q samples are arriving</source>
+        <translation>відліки I/Q не надходять</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>receiving %1 kS/s</source>
+        <translation>прийом %1 kS/s</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>(irregular stream)</source>
+        <translation>(нерівномірний потік)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>transmitting: the stream is not checked</source>
+        <translation>передача: потік не перевіряється</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>dual listening paused: the second channel is decoded only in MSK144, FT8 and FT4</source>
+        <translation>подвійне прослуховування призупинено: другий канал декодується лише в MSK144, FT8 і FT4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>S+R %1 · S only %2</source>
+        <translation>S+R %1 · лише S %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>S+R %1 · S only %2 · R only %3 (%4, from %5 UTC)</source>
+        <translation>S+R %1 · лише S %2 · лише R %3 (%4, з %5 UTC)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked « S») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
+        <translation>Подвійне прослуховування (S = SDR, R = трансивер): рядки, почуті обома (S+R), лише SDR (позначені « S») і лише трансивером, блоками по 15 хвилин (00, 15, 30, 45), підраховуються після завершення періоду. Докладний журнал має один рядок на період і підсумок кожні 15 хвилин.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>S+R %1 · S only %2 · R only %3</source>
+        <translation>S+R %1 · лише S %2 · лише R %3</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>S-R %1 dB</source>
+        <translation>S-R %1 dB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Previous 15 minutes (%1 UTC)</source>
+        <translation>Попередні 15 хвилин (%1 UTC)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Since the program started</source>
+        <translation>Від запуску програми</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Remote receiver: the lines heard only by the SDR do not start automatic answers.</source>
+        <translation>Віддалений приймач: рядки, почуті лише SDR, не запускають автоматичних відповідей.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Mark the radio lines «S+R» (with «S +n dB» when the SDR heard better) and «R»</source>
+        <translation>Позначати рядки трансивера «S+R» (з «S +n dB», коли SDR чув краще) і «R»</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Save the SDR audio of each period next to the radio WAV (…_S.wav)</source>
+        <translation>Зберігати аудіо SDR кожного періоду поруч із WAV трансивера (…_S.wav)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>For comparing the two receivers later. Only with File › Save › Save all, like the radio WAV. About 360 kB every 15 s.</source>
+        <translation>Щоб потім порівняти два приймачі. Лише з Файл › Зберегти › Зберегти все, як і WAV трансивера. Близько 360 кБ кожні 15 с.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>UDP reply refused: the line was heard only by the remote SDR</source>
+        <translation>Відповідь UDP відхилено: рядок почув лише віддалений SDR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>QSO with %1 logged (%2 %3)</source>
+        <translation>QSO з %1 записано (%2 %3)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>sound card input saturated: lower the radio or Windows recording level, not Vol RX</source>
+        <translation>вхід звукової карти перевантажено: зменште рівень запису трансивера або Windows, а не Vol RX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Receive volume: raises or lowers the audio after the sound card. If the sound card input is saturated, lower the radio or Windows recording level: Vol RX cannot undo it</source>
+        <translation>Гучність прийому: підвищує або знижує аудіо після звукової карти. Якщо вхід звукової карти перевантажено, зменште рівень запису трансивера або Windows: Vol RX цього не виправить</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>UDP free text refused: the station was heard only by the remote SDR</source>
+        <translation>Вільний текст UDP відхилено: станцію почув лише віддалений SDR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>UDP DX call refused: the station was heard only by the remote SDR</source>
+        <translation>Позивний DX з UDP відхилено: станцію почув лише віддалений SDR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MS display, second channel</source>
+        <translation>Дисплей MS, другий канал</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Reopens the meteor scatter display of the SDR second channel (File › SDR receive source)</source>
+        <translation>Знову відкриває дисплей метеорного розсіювання другого каналу SDR (Файл › Джерело прийому SDR)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked « S»: there is no second MS display.</source>
+        <translation>З подвійним прослуховуванням на тій самій частоті рядки SDR ідуть в «Активність на діапазоні» з позначкою « S»: другого дисплея MS немає.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>The second channel is off: turn it on in File › SDR receive source.</source>
+        <translation>Другий канал вимкнено: увімкніть його у Файл › Джерело прийому SDR.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Dual listening: the lines heard only by the SDR are marked « S» in Band Activity; the lines heard by both the radio and the SDR (S+R) keep the radio line and are only counted here (since the program started).</source>
+        <translation>Подвійне прослуховування: рядки, почуті лише SDR, позначаються « S» в «Активність на діапазоні»; рядки, почуті і трансивером, і SDR (S+R), зберігають рядок трансивера і лише підраховуються тут (від запуску програми).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>ExtIO DLL, same architecture as the program (64-bit with the 64-bit version, 32-bit with the 32-bit one)</source>
+        <translation>DLL ExtIO, та сама архітектура, що й у програми (64 біт для 64-бітної версії, 32 біт для 32-бітної)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7301"/>
+        <source>Hide the callsigns, grids and countries rows above RX Frequency to give more room to the decodes. The filters keep working; untick to edit them again</source>
+        <translation>Приховати рядки позивних, локаторів і країн над «Частота прийому», щоб дати більше місця декодуванням. Фільтри продовжують працювати; зніміть позначку, щоб знову їх редагувати</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3275"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5311"/>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="262"/>
+        <source>Lists: Q65 Pile-up (Decode menu), Multi Answer (☰ › Automation) · Hound queue when you are Fox</source>
+        <translation>Списки: Q65 Pile-up (меню «Декодування»), Multi Answer (☰ › Автоматизація) · черга Hound, коли ви Fox</translation>
+    </message>
+    <message>
+        <source>Hamlib rotctld (TCP)</source>
+        <translation>Hamlib rotctld (TCP)</translation>
+    </message>
+    <message>
+        <source>Protocol:</source>
+        <translation>Протокол:</translation>
+    </message>
+    <message>
+        <source>Rotator address (host:port), empty to turn the rotator off:</source>
+        <translation>Адреса поворотного пристрою (хост:порт), порожньо — вимкнути поворотний пристрій:</translation>
+    </message>
+    <message>
+        <source>Station (rotator, power, SWR)…</source>
+        <translation>Станція (поворотний пристрій, потужність, КСХ)…</translation>
+    </message>
+    <message>
+        <source>One window for the rotator and the power, SWR and ALC read from the radio.</source>
+        <translation>Одне вікно для поворотного пристрою і потужності, КСХ та ALC, зчитаних із трансивера.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="131"/>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when the credentials change (turn the upload option off and on again to enter them) or at the next start.</source>
+        <translation>Автоматичне вивантаження до %1 зупинено: %2.
+
+QSO залишаються в черзі й надсилаються, коли облікові дані зміняться (вимкніть і знову ввімкніть параметр вивантаження, щоб їх ввести), або під час наступного запуску.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="135"/>
+        <source>Log upload %1 stopped: %2</source>
+        <translation>Вивантаження журналу %1 зупинено: %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="136"/>
+        <source>Log upload</source>
+        <translation>Вивантаження журналу</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4570"/>
+        <source>Text with FreeType (less CPU, after restart)</source>
+        <translation>Текст через FreeType (менше CPU, після перезапуску)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4570"/>
+        <source>On: text drawn with FreeType, much less CPU on old PCs (letters a little lighter and wider). Off: Windows GDI as in the past. Takes effect at the next start of the program</source>
+        <translation>Увімкнено: текст малюється через FreeType, набагато менше навантаження на CPU на старих ПК (літери трохи світліші й ширші). Вимкнено: Windows GDI, як раніше. Діє з наступного запуску програми</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4570"/>
+        <source>The change of the text drawing takes effect at the next start of the program.</source>
+        <translation>Зміна малювання тексту діє з наступного запуску програми.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6247"/>
+        <source>Off. When on, it answers in turn whoever calls you after your CQ. Options: ☰ › Automation › Multi Answer options….</source>
+        <translation>Вимкнено. Коли ввімкнено, по черзі відповідає тим, хто кличе вас після вашого CQ. Параметри: ☰ › Автоматизація › Параметри Multi Answer….</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6260"/>
+        <source>One command row instead of the top bar and pills, Band Activity full height and a narrow right column: two NBMODES side by side on one screen</source>
+        <translation>Один рядок команд замість верхньої панелі й кнопок, «Активність на діапазоні» на всю висоту і вузька права колонка: два NBMODES поруч на одному екрані</translation>
+    </message>
+    <message>
+        <source>Automation</source>
+        <translation>Автоматизація</translation>
+    </message>
+    <message>
+        <source>☰ Menu</source>
+        <translation>☰ Меню</translation>
+    </message>
+    <message>
+        <source>JTDX view, two columns</source>
+        <translation>Вигляд JTDX, дві колонки</translation>
+    </message>
+    <message>
+        <source>Layout as in JTDX: Band Activity and RX frequency side by side at full width, the commands in a strip below. If the window is too small the usual JTDX view is used</source>
+        <translation>Компонування як у JTDX: «Активність на діапазоні» і «Частота прийому» поруч на всю ширину, команди у смузі нижче. Якщо вікно замале, використовується звичайний вигляд JTDX</translation>
+    </message>
+    <message>
+        <source>Highlight the decodes with these callsigns (italic capitals, in the colour chosen with Colour). Separate with commas or spaces; * = any characters, e.g. 3Y*, */P</source>
+        <translation>Виділяти декодування з цими позивними (курсивні великі літери, кольором, вибраним кнопкою «Колір»). Розділяйте комами або пробілами; * = будь-які символи, напр. 3Y*, */P</translation>
+    </message>
+    <message>
+        <source>Highlight the decodes with these grids in the message (italic capitals, in the colour chosen with Colour), e.g. JN*, KN05</source>
+        <translation>Виділяти декодування з цими локаторами в повідомленні (курсивні великі літери, кольором, вибраним кнопкою «Колір»), напр. JN*, KN05</translation>
+    </message>
+    <message>
+        <source>Highlight the decodes from these countries (italic capitals, in the colour chosen with Colour). Names as in the DXCC list or prefixes, separated by commas, e.g. Italy, OH, HB9</source>
+        <translation>Виділяти декодування з цих країн (курсивні великі літери, кольором, вибраним кнопкою «Колір»). Назви як у списку DXCC або префікси, через кому, напр. Italy, OH, HB9</translation>
+    </message>
+    <message>
+        <source>Hide the callsigns, grids and countries rows above RX Frequency to give more room to the decodes. The highlighting keeps working; untick to edit them again</source>
+        <translation>Приховати рядки позивних, локаторів і країн над «Частота прийому», щоб дати більше місця декодуванням. Виділення продовжує працювати; зніміть позначку, щоб знову їх редагувати</translation>
+    </message>
+    <message>
+        <source>Colour</source>
+        <translation>Колір</translation>
+    </message>
+    <message>
+        <source>Colour of the decodes highlighted by the callsigns, grids and countries rows</source>
+        <translation>Колір декодувань, виділених рядками позивних, локаторів і країн</translation>
+    </message>
+    <message>
+        <source>Colour of the highlighted decodes</source>
+        <translation>Колір виділених декодувань</translation>
+    </message>
+    <message>
+        <source>Highlight callsigns, grids, countries…</source>
+        <translation>Виділити позивні, локатори, країни…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2295"/>
+        <source>Bypass: the display filters no longer hide anything. Turning it on switches off Filters and CQ/73; turning one of them on switches Bypass off.</source>
+        <translation>Обхід: фільтри відображення більше нічого не приховують. Увімкнення вимикає «Фільтри» і CQ/73; увімкнення будь-якого з них вимикає «Обхід».</translation>
+    </message>
+    <message>
+        <source>Remove correction</source>
+        <translation>Скасувати корекцію</translation>
+    </message>
+    <message>
+        <source>The correction goes on in small steps, one per period, up to %1 s.</source>
+        <translation>Корекція вводиться малими кроками, по одному на період, до %1 с.</translation>
+    </message>
+    <message>
+        <source>Clock correction removed</source>
+        <translation>Корекцію годинника скасовано</translation>
+    </message>
+    <message>
+        <source>NBMODES uses the PC time as it is. Automatic correction is off: turn it on again below or with a right click on the NTP offset.</source>
+        <translation>NBMODES використовує час ПК як є. Автоматична корекція вимкнена: увімкніть її знову нижче або клацанням правою кнопкою на зсуві NTP.</translation>
+    </message>
+    <message>
+        <source>NBMODES uses the PC time as it is.</source>
+        <translation>NBMODES використовує час ПК як є.</translation>
+    </message>
+    <message>
+        <source>Clock correction %1 s</source>
+        <translation>Корекція годинника %1 с</translation>
+    </message>
+    <message>
+        <source>It starts at the beginning of the next period (never while transmitting).</source>
+        <translation>Почнеться на початку наступного періоду (ніколи під час передачі).</translation>
+    </message>
+    <message>
+        <source>Clock correction removed at the beginning of the next period</source>
+        <translation>Корекцію годинника скасовано з початку наступного періоду</translation>
+    </message>
+    <message>
+        <source>Automatic correction is off: turn it on again below or with a right click on the NTP offset.</source>
+        <translation>Автоматична корекція вимкнена: увімкніть її знову нижче або клацанням правою кнопкою на зсуві NTP.</translation>
+    </message>
+    <message>
+        <source>⚠ PC clock ahead %1 s: NBMODES corrects 3 s, the most it can</source>
+        <translation>⚠ Годинник ПК поспішає на %1 с: NBMODES коригує 3 с, максимум можливого</translation>
+    </message>
+    <message>
+        <source>⚠ PC clock behind %1 s: NBMODES corrects 3 s, the most it can</source>
+        <translation>⚠ Годинник ПК відстає на %1 с: NBMODES коригує 3 с, максимум можливого</translation>
+    </message>
+    <message>
+        <source>NBMODES corrects at most ±3 s.</source>
+        <translation>NBMODES коригує щонайбільше ±3 с.</translation>
+    </message>
+    <message>
+        <source>Fix the Windows time: Settings › Date &amp; time › Sync now (on Windows 7: Date and Time › Internet Time › Update now).</source>
+        <translation>Виправте час Windows: Параметри › Час і мова › Синхронізувати зараз (у Windows 7: Дата й час › Час Інтернету › Оновити зараз).</translation>
+    </message>
+    <message>
+        <source>PC clock ahead %1 s: corrected %2 s</source>
+        <translation>Годинник ПК поспішає на %1 с: скориговано %2 с</translation>
+    </message>
+    <message>
+        <source>PC clock behind %1 s: corrected %2 s</source>
+        <translation>Годинник ПК відстає на %1 с: скориговано %2 с</translation>
+    </message>
+    <message>
+        <source>Close: it comes back only if the measure changes</source>
+        <translation>Закрити: з'явиться знову, лише якщо вимір зміниться</translation>
+    </message>
+    <message>
+        <source>Apply the correction by itself: from NTP when a server answers, otherwise from the average DT of the FT8/FT4 decodes</source>
+        <translation>Застосовувати корекцію самостійно: за NTP, коли сервер відповідає, інакше за середнім DT декодувань FT8/FT4</translation>
+    </message>
+    <message>
+        <source>Measured with the NTP server %1.</source>
+        <translation>Виміряно за сервером NTP %1.</translation>
+    </message>
+    <message>
+        <source>Measured with the average DT of the FT8/FT4 decodes (the NTP server says the PC clock is right).</source>
+        <translation>Виміряно за середнім DT декодувань FT8/FT4 (сервер NTP каже, що годинник ПК точний).</translation>
+    </message>
+    <message>
+        <source>No NTP server answers: measured with the average DT of the FT8/FT4 decodes.</source>
+        <translation>Жоден сервер NTP не відповідає: виміряно за середнім DT декодувань FT8/FT4.</translation>
+    </message>
+    <message>
+        <source>The NTP server says the PC clock is right: the delay is probably in the audio (sound card or radio). Correcting from the decodes also moves your transmissions.</source>
+        <translation>Сервер NTP каже, що годинник ПК точний: затримка, ймовірно, в аудіо (звукова карта або трансивер). Корекція за декодуваннями зсуває також ваші передачі.</translation>
+    </message>
+    <message>
+        <source>FT8 and FT4 need the clock within ±0.5 s.</source>
+        <translation>FT8 і FT4 потребують годинника з точністю ±0,5 с.</translation>
+    </message>
+    <message>
+        <source>From now on NBMODES uses PC time %1 s to receive, transmit and timestamp the decodes; the Windows clock is not changed.</source>
+        <translation>Відтепер NBMODES використовує час ПК %1 с для прийому, передачі й позначення часу декодувань; годинник Windows не змінюється.</translation>
+    </message>
+    <message>
+        <source>Remove correction (%1 s)</source>
+        <translation>Скасувати корекцію (%1 с)</translation>
+    </message>
+    <message>
+        <source>NTP server...</source>
+        <translation>Сервер NTP...</translation>
+    </message>
+    <message>
+        <source>UTC time of this PC and its offset from the NTP server (right click: clock correction and server)</source>
+        <translation>Час UTC цього ПК і його зсув від сервера NTP (права кнопка: корекція годинника і сервер)</translation>
+    </message>
+    <message>
+        <source>The correction shifts only the periods of NBMODES (receive, transmit, UTC time of the decodes); the Windows clock is not changed. Better still: keep Windows synchronized (e.g. Meinberg NTP).</source>
+        <translation>Корекція зсуває лише періоди NBMODES (прийом, передача, час UTC декодувань); годинник Windows не змінюється. Ще краще: тримайте Windows синхронізованою (напр. Meinberg NTP).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7481"/>
+        <source>Off. Turn it on here or from ☰ › Automation › Multi Answer: this card then shows the transmit slots and the queue of who calls you.</source>
+        <translation>Вимкнено. Увімкніть тут або з ☰ › Автоматизація › Multi Answer: тоді ця картка показує слоти передачі й чергу тих, хто вас кличе.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1879"/>
+        <source>These choices are for the replies to &lt;b&gt;your&lt;/b&gt; CQ. To call one station as soon as it is decoded (even unattended): write its call in &lt;b&gt;DX Call&lt;/b&gt; and &lt;b&gt;right-click Enable Tx&lt;/b&gt;. To keep waiting for the DX when it is not decoded: Settings › General, «then wait for the DX and call again when decoded».</source>
+        <translation>Ці параметри стосуються відповідей на &lt;b&gt;ваш&lt;/b&gt; CQ. Щоб покликати одну станцію, щойно її декодовано (навіть без нагляду): впишіть її позивний у &lt;b&gt;Позивний DX&lt;/b&gt; і &lt;b&gt;клацніть правою кнопкою на «Дозволити передачу»&lt;/b&gt;. Щоб і далі чекати на DX, коли його не декодовано: Налаштування › Загальні, «потім чекати на DX і кликати знову, коли його декодовано».</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_waitpounce.cpp" line="72"/>
+        <source>Choose it in ☰ › Automation › Answer to CQ (CQ:).</source>
+        <translation>Виберіть у ☰ › Автоматизація › Відповідь на CQ (CQ:).</translation>
+    </message>
+    <message>
+        <source>%1 not decoded: Tx off, waiting for %1 (Tx starts again as soon as it is decoded)</source>
+        <translation>%1 не декодовано: TX вимкнено, очікування %1 (TX знову почнеться, щойно його декодовано)</translation>
+    </message>
+    <message>
+        <source>No QSO with %1 after %2 calls: no longer waiting</source>
+        <translation>Немає QSO з %1 після %2 викликів: очікування завершено</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only)</source>
+        <translation>Прослуховування з ротацією діапазонів (лише RX)</translation>
+    </message>
+    <message>
+        <source>Changes band every N periods, by night, day and grey line at your locator. Transmission stays blocked while it is on.</source>
+        <translation>Змінює діапазон кожні N періодів, за ніччю, днем і сірою лінією у вашому локаторі. Передачу заблоковано, поки це ввімкнено.</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only)…</source>
+        <translation>Прослуховування з ротацією діапазонів (лише RX)…</translation>
+    </message>
+    <message>
+        <source>Band rotation listening</source>
+        <translation>Прослуховування з ротацією діапазонів</translation>
+    </message>
+    <message>
+        <source>Set your locator in Settings › General: it is needed for sunrise and sunset.</source>
+        <translation>Вкажіть свій локатор у Налаштування › Загальні: він потрібен для сходу й заходу сонця.</translation>
+    </message>
+    <message>
+        <source>Band rotation listening on: transmission blocked</source>
+        <translation>Прослуховування з ротацією діапазонів увімкнено: передачу заблоковано</translation>
+    </message>
+    <message>
+        <source>Band rotation listening off</source>
+        <translation>Прослуховування з ротацією діапазонів вимкнено</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only): transmission blocked</source>
+        <translation>Прослуховування з ротацією діапазонів (лише RX): передачу заблоковано</translation>
+    </message>
+    <message>
+        <source>Band rotation listening: %1</source>
+        <translation>Прослуховування з ротацією діапазонів: %1</translation>
+    </message>
+    <message>
+        <source>not confirmed on LoTW</source>
+        <translation>не підтверджено в LoTW</translation>
+    </message>
+    <message>
+        <source>Wavelog: QSO sent, %1 still queued</source>
+        <translation>Wavelog: QSO надіслано, ще %1 у черзі</translation>
+    </message>
+    <message>
+        <source>Wavelog: upload failed, %1 QSO queued — %2</source>
+        <translation>Wavelog: вивантаження не вдалося, %1 QSO у черзі — %2</translation>
+    </message>
+    <message>
+        <source>blocked: band rotation listening (RX only)</source>
+        <translation>заблоковано: прослуховування з ротацією діапазонів (лише RX)</translation>
+    </message>
+    <message>
+        <source>Q65 presets by use</source>
+        <translation>Передустановки Q65 за застосуванням</translation>
+    </message>
+    <message>
+        <source>Q65 %1 s, submode %2, F Tol %3 Hz, Max Drift %4, Tx %5 Hz%6. The radio frequency is not changed.</source>
+        <translation>Q65 %1 с, підрежим %2, F Tol %3 Гц, Max Drift %4, TX %5 Гц%6. Частота трансивера не змінюється.</translation>
+    </message>
+    <message>
+        <source>, Decode after EME delay</source>
+        <translation>, Декодувати після затримки EME</translation>
+    </message>
+    <message>
+        <source>Q65 preset: %1</source>
+        <translation>Передустановка Q65: %1</translation>
+    </message>
+    <message>
+        <source> · averaging needs &quot;Enable VHF and submode features&quot; in Settings &gt; General</source>
+        <translation> · для усереднення потрібно "Увімкнути можливості УКХ і підрежимів" в Налаштування &gt; Загальні</translation>
+    </message>
+    <message>
+        <source>Q65 preset not applied: mode locked or transmitting</source>
+        <translation>Передустановку Q65 не застосовано: режим заблоковано або йде передача</translation>
+    </message>
+    <message>
+        <source>Q65 for aircraft scatter (15B, Max Drift 50)</source>
+        <translation>Q65 для розсіювання на літаках (15B, Max Drift 50)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_station.cpp" line="1"/>
+        <source>Station check…</source>
+        <translation>Перевірка станції…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Read-only check: COM ports, sound cards, other radio programs, Windows clock, UDP to the log, and what changed since a session that worked</source>
+        <translation>Перевірка лише для читання: COM-порти, звукові карти, інші радіопрограми, годинник Windows, UDP до журналу, і що змінилося з сеансу, який працював</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx blocked: the instance “%1” of the lock group “%2” is transmitting. Tx starts when it ends, if still in time, otherwise in the next Tx period.</source>
+        <translation>TX заблоковано: екземпляр «%1» групи блокування «%2» передає. TX почнеться, коли він закінчить, якщо ще встигає, інакше в наступному періоді TX.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx stopped: another instance of the lock group “%1” took over while this one was stuck.</source>
+        <translation>TX зупинено: інший екземпляр групи блокування «%1» перейняв керування, поки цей завис.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock TX between instances</source>
+        <translation>Блокування TX між екземплярами</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>For two or more NBMODES instances (started with --rig-name) that share an antenna, an amplifier or a band: an instance never starts transmitting while another instance of the same lock group is transmitting. Turn it on in every instance that must take part. If an instance closes badly the lock is released at once; if it hangs, after %1 s. Only on this PC, no network.</source>
+        <translation>Для двох або більше екземплярів NBMODES (запущених з --rig-name), що ділять антену, підсилювач або діапазон: екземпляр ніколи не починає передачу, поки передає інший екземпляр тієї самої групи блокування. Увімкніть це в кожному екземплярі, що має брати участь. Якщо екземпляр закривається аварійно, блокування знімається одразу; якщо він зависає — через %1 с. Лише на цьому ПК, без мережі.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Block TX if another instance is transmitting</source>
+        <translation>Блокувати TX, якщо передає інший екземпляр</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Only the instances with the same group block each other (capitals and spaces at the ends do not count)</source>
+        <translation>Блокують один одного лише екземпляри з однаковою групою (великі літери й пробіли на кінцях не враховуються)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock group:</source>
+        <translation>Група блокування:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: the lock is not available on this PC.</source>
+        <translation>Зараз: блокування недоступне на цьому ПК.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: no instance of the group “%1” is transmitting.</source>
+        <translation>Зараз: жоден екземпляр групи «%1» не передає.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: this instance is transmitting (group “%1”).</source>
+        <translation>Зараз: цей екземпляр передає (група «%1»).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: “%1” is transmitting (group “%2”).</source>
+        <translation>Зараз: «%1» передає (група «%2»).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock TX between instances…</source>
+        <translation>Блокування TX між екземплярами…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Instances of NBMODES of the same lock group never transmit at the same time</source>
+        <translation>Екземпляри NBMODES однієї групи блокування ніколи не передають одночасно</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Warning: the Tx lock between instances is not available on this PC: this instance does not check the others.</source>
+        <translation>Увага: блокування TX між екземплярами недоступне на цьому ПК: цей екземпляр не перевіряє інші.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx waits: it is the turn of the instance %1 of the lock group “%2”, this one transmitted last.</source>
+        <translation>TX чекає: черга екземпляра %1 групи блокування «%2», цей передавав останнім.</translation>
+    </message>
+    <message>
+        <source>Hide messages with unknown callsign &lt;...&gt;</source>
+        <translation>Приховувати повідомлення з невідомим позивним &lt;...&gt;</translation>
+    </message>
+    <message>
+        <source>Hides messages with a callsign that could not be resolved (&lt;...&gt;): you cannot answer them. Messages with your callsign always stay visible.</source>
+        <translation>Приховує повідомлення з позивним, який не вдалося визначити (&lt;...&gt;): на них неможливо відповісти. Повідомлення з вашим позивним завжди залишаються видимими.</translation>
+    </message>
+    <message>
+        <source>Hide unknown DXCC</source>
+        <translation>Приховувати невідомі DXCC</translation>
+    </message>
+    <message>
+        <source>Hides messages from a callsign that is in no DXCC entity of cty.dat (often a false decode). Messages with your callsign and the DX in progress always stay visible.</source>
+        <translation>Приховує повідомлення від позивного, якого немає в жодній території DXCC з cty.dat (часто хибне декодування). Повідомлення з вашим позивним і поточним DX завжди залишаються видимими.</translation>
+    </message>
+    <message>
+        <source>Show only CQ, RR73 and 73</source>
+        <translation>Показувати лише CQ, RR73 і 73</translation>
+    </message>
+    <message>
+        <source>Shows only CQ/QRZ and the messages that end a QSO (RR73, 73): who is free now or in a moment. Messages with your callsign and the DX in progress always stay visible; «Bypass» shows everything.</source>
+        <translation>Показує лише CQ/QRZ і повідомлення, що завершують QSO (RR73, 73): хто вільний зараз або за мить. Повідомлення з вашим позивним і поточним DX завжди залишаються видимими; «Обхід» показує все.</translation>
+    </message>
+    <message>
+        <source>QSY message...</source>
+        <translation>Повідомлення QSY...</translation>
+    </message>
+    <message>
+        <source>Compose a free text QSY message (for example QSY 14080 FT4) and put it in Tx5.</source>
+        <translation>Скласти повідомлення QSY вільним текстом (наприклад QSY 14080 FT4) і помістити його в Tx5.</translation>
+    </message>
+    <message>
+        <source>QSY message</source>
+        <translation>Повідомлення QSY</translation>
+    </message>
+    <message>
+        <source> kHz</source>
+        <translation> кГц</translation>
+    </message>
+    <message>
+        <source>(too long)</source>
+        <translation>(задовге)</translation>
+    </message>
+    <message>
+        <source>New frequency:</source>
+        <translation>Нова частота:</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>Режим:</translation>
+    </message>
+    <message>
+        <source>FT8/FT4: decode only inside the radio RX filter</source>
+        <translation>FT8/FT4: декодувати лише в межах RX-фільтра трансивера</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 look for signals only inside the RX filter the radio reports (TCI radios: SunSDR, ExpertSDR...): no candidates where the radio lets nothing through, less CPU on slow PCs. Off by default: with a narrow filter the stations outside it are not decoded. Without a filter from the radio (Hamlib CAT gives only the width, not where it sits) it decodes as before.</source>
+        <translation>FT8/FT4 шукають сигнали лише в межах RX-фільтра, про який повідомляє трансивер (трансивери TCI: SunSDR, ExpertSDR...): жодних кандидатів там, де трансивер нічого не пропускає, менше навантаження на CPU на повільних ПК. Типово вимкнено: з вузьким фільтром станції поза ним не декодуються. Без фільтра від трансивера (Hamlib CAT дає лише ширину, а не положення) декодує як раніше.</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; calls</source>
+        <translation>позивні &lt;...&gt;</translation>
+    </message>
+    <message>
+        <source>unknown DXCC</source>
+        <translation>невідомі DXCC</translation>
+    </message>
+    <message>
+        <source>only CQ/RR73/73</source>
+        <translation>лише CQ/RR73/73</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="45"/>
+        <source>Calibrate ALC with Tune…</source>
+        <translation>Калібрувати ALC через «Налаштування тоном»…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="47"/>
+        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Extras. Needs a radio that reports the ALC via CAT.</source>
+        <translation>Передає несучу (Налаштування тоном) щонайбільше 25 с і змінює Vol TX, доки ALC трансивера не покаже ціль з Налаштування › Різне. Потрібен трансивер, що повідомляє ALC через CAT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="63"/>
+        <source>Decode history (ALL.TXT)…</source>
+        <translation>Історія декодувань (ALL.TXT)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="65"/>
+        <source>Search the decodes saved in ALL.TXT by callsign, band, mode and UTC dates</source>
+        <translation>Пошук декодувань, збережених в ALL.TXT, за позивним, діапазоном, режимом і датами UTC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="177"/>
+        <source>Sound card input saturated (%1 samples at full scale): lower the USB/AF level of the radio or the Windows recording level</source>
+        <translation>Вхід звукової карти перевантажено (%1 відліків на повній шкалі): зменште рівень USB/AF трансивера або рівень запису Windows</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="203"/>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="215"/>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="281"/>
+        <source>ALC calibration</source>
+        <translation>Калібрування ALC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="204"/>
+        <source>The radio is not connected via CAT.</source>
+        <translation>Трансивер не під'єднано через CAT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="207"/>
+        <source>Stop the transmission and turn off Enable Tx first.</source>
+        <translation>Спочатку зупиніть передачу і вимкніть «Дозволити передачу».</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="212"/>
+        <source>Not in WSPR, FST4W or Echo: choose FT8 (or another mode) first.</source>
+        <translation>Не в WSPR, FST4W або Echo: спочатку виберіть FT8 (або інший режим).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="216"/>
+        <source>NBMODES will transmit a carrier (Tune) on %1 Hz for at most 25 seconds and move Vol TX until the radio&apos;s ALC reads %2 %.
+
+The antenna or a dummy load must be connected. You can stop at any time with Tune or Halt Tx.
+
+The ALC is read only with Settings › Radio › Read and display PWR and SWR.
+
+Start?</source>
+        <translation>NBMODES передаватиме несучу (Налаштування тоном) на %1 Гц щонайбільше 25 секунд і змінюватиме Vol TX, доки ALC трансивера не покаже %2 %.
+
+Антена або еквівалент навантаження мають бути під'єднані. Зупинити можна будь-коли кнопкою «Налаштування тоном» або «Припинити передачу».
+
+ALC зчитується лише з Налаштування › Трансивер › Зчитувати й показувати PWR і SWR.
+
+Почати?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="226"/>
+        <source>Tune did not start.</source>
+        <translation>«Налаштування тоном» не запустилося.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="235"/>
+        <source>ALC calibration running: Tune on, Vol TX moves by itself</source>
+        <translation>Калібрування ALC триває: «Налаштування тоном» увімкнено, Vol TX змінюється сам</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="269"/>
+        <source>Done: ALC %1 % with Vol TX %2 dB.</source>
+        <translation>Готово: ALC %1 % з Vol TX %2 dB.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="270"/>
+        <source>Vol TX is at maximum but the ALC is still below the target: raise the USB/ACC input level of the radio, or lower the target.</source>
+        <translation>Vol TX на максимумі, але ALC досі нижче цілі: підвищте вхідний рівень USB/ACC трансивера або знизьте ціль.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="272"/>
+        <source>Vol TX is at minimum but the ALC is still above the target: lower the USB/ACC input level of the radio, or raise the target.</source>
+        <translation>Vol TX на мінімумі, але ALC досі вище цілі: знизьте вхідний рівень USB/ACC трансивера або підвищте ціль.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="274"/>
+        <source>Not finished within 25 seconds: Vol TX restored.</source>
+        <translation>Не завершено за 25 секунд: Vol TX відновлено.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="275"/>
+        <source>No ALC reading from the radio: check Settings › Radio › Read and display PWR and SWR and that the radio reports the ALC via CAT. Vol TX restored.</source>
+        <translation>Немає показань ALC від трансивера: перевірте Налаштування › Трансивер › Зчитувати й показувати PWR і SWR і чи повідомляє трансивер ALC через CAT. Vol TX відновлено.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="277"/>
+        <source>Stopped: Vol TX restored.</source>
+        <translation>Зупинено: Vol TX відновлено.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="270"/>
+        <source>ALC calibration is disabled with --test-mode: it would key the real radio.</source>
+        <translation>Калібрування ALC вимкнено з --test-mode: воно ввімкнуло б передачу справжнього трансивера.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="280"/>
+        <source>ALC calibration: %1</source>
+        <translation>Калібрування ALC: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="380"/>
+        <source>DXpedition calendar not updated: %1</source>
+        <translation>Календар DXpedition не оновлено: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="380"/>
+        <source>no events in the file</source>
+        <translation>у файлі немає подій</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="531"/>
+        <source>file larger than 2 MB</source>
+        <translation>файл більший за 2 MB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="388"/>
+        <source>DXpedition calendar: %1 operations, %2 callsigns active today</source>
+        <translation>Календар DXpedition: %1 операцій, %2 позивних активні сьогодні</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4526"/>
+        <source>DXpeditions active today (NG3K calendar, DXCAL)</source>
+        <translation>DXpedition, активні сьогодні (календар NG3K, DXCAL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4528"/>
+        <source>Add them to the DXpedition list</source>
+        <translation>Додати їх до списку DXpedition</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4530"/>
+        <source>Download the calendar once a day (about 12 KB)</source>
+        <translation>Завантажувати календар раз на день (близько 12 KB)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4533"/>
+        <source>Update now</source>
+        <translation>Оновити зараз</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4543"/>
+        <source>Never downloaded.</source>
+        <translation>Ще не завантажено.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4544"/>
+        <source>Updated %1 UTC. Active today: %2</source>
+        <translation>Оновлено %1 UTC. Активні сьогодні: %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4550"/>
+        <source>Downloading…</source>
+        <translation>Завантаження…</translation>
+    </message>
+    <message>
+        <source>PSK Reporter map</source>
+        <translation>Карта PSK Reporter</translation>
+    </message>
+    <message>
+        <source>Open the PSK Reporter map in the browser: who heard my callsign in the last 15 minutes, on the current band and mode.</source>
+        <translation>Відкрити карту PSK Reporter у браузері: хто чув мій позивний за останні 15 хвилин на поточному діапазоні й режимі.</translation>
+    </message>
+    <message>
+        <source>Enter your callsign in Settings first.</source>
+        <translation>Спочатку введіть свій позивний у Налаштуваннях.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>How far above the noise floor a pulse must be to be removed. Lower = more pulses removed, but also the peaks of strong signals; 14 dB is the default.</source>
+        <translation>Наскільки вище рівня шуму має бути імпульс, щоб його прибрати. Нижче = прибирається більше імпульсів, але й піки сильних сигналів; 14 dB — типово.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>threshold</source>
+        <translation>поріг</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Frequency error of the SDR crystal. Not used with QO-100 (the beacon corrects it), with IC-7610 and TCI (calibrate the radio) and with rtl_tcp when the address already has ppm=.</source>
+        <translation>Похибка частоти кварцу SDR. Не використовується з QO-100 (маяк її коригує), з IC-7610 і TCI (калібруйте трансивер) і з rtl_tcp, коли адреса вже має ppm=.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Calibrate…</source>
+        <translation>Калібрувати…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Computes the correction from a signal whose true audio frequency you know</source>
+        <translation>Обчислює корекцію за сигналом, справжню аудіочастоту якого ви знаєте</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Frequency correction</source>
+        <translation>Корекція частоти</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SDR frequency calibration</source>
+        <translation>Калібрування частоти SDR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Tune a signal whose frequency you know (a beacon, a carrier, a station heard on the radio at the same time).</source>
+        <translation>Налаштуйтеся на сигнал, частоту якого ви знаєте (маяк, несуча, станція, яку водночас чути на трансивері).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Audio frequency shown by the SDR</source>
+        <translation>Аудіочастота, показана SDR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>True audio frequency</source>
+        <translation>Справжня аудіочастота</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Pause the SDR channels on the radio band while transmitting</source>
+        <translation>Призупиняти канали SDR на діапазоні трансивера під час передачі</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With the antenna shared with the radio, during your own TX the SDR hears only your signal: those periods are not decoded (less CPU, no false lines). Only the wide channels and the second channel on the band of the radio pause; not with QO-100.</source>
+        <translation>Коли антена спільна з трансивером, під час вашої TX SDR чує лише ваш сигнал: ці періоди не декодуються (менше CPU, жодних хибних рядків). Призупиняються лише широкі канали й другий канал на діапазоні трансивера; не з QO-100.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Wanted %1 heard on %2 MHz %3 (HF wide listening)</source>
+        <translation>Wanted %1 почуто на %2 МГц %3 (широке прослуховування КХ)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With this source the correction is not used: calibrate the radio, or change ppm= in the rtl_tcp address.</source>
+        <translation>З цим джерелом корекція не використовується: калібруйте трансивер або змініть ppm= в адресі rtl_tcp.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>The result is %1 ppm, a lot for an SDR (%2 Hz at this frequency). Are «shown» and «true» perhaps swapped? Use it anyway?</source>
+        <translation>Результат %1 ppm, це багато для SDR (%2 Гц на цій частоті). Можливо, «показана» і «справжня» переплутані? Однаково використати?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>DX cluster server not started on port %1: %2</source>
+        <translation>Сервер DX-кластера не запущено на порту %1: %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Wide listening to UDP: set the UDP server in Settings › Reporting</source>
+        <translation>Широке прослуховування в UDP: налаштуйте сервер UDP у Налаштування › Звітування</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>I/Q output for QMAP/MAP65, centre (MHz)</source>
+        <translation>Вихід I/Q для QMAP/MAP65, центр (МГц)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Sends 96 kHz of I/Q around this frequency in the Linrad network format: in QMAP or MAP65 choose the network input (port 50004). For Q65 and JT65 in EME without Linrad. The SDR must cover the frequency (with a transverter set its offset in the field above, and leave the frequency offset of QMAP/MAP65 at 0; QMAP at 96000 Hz). At 192 kS/s the centre line of the SDR falls inside the output. CPU: a few percent at 2.4 MS/s, much more at 10 MS/s.</source>
+        <translation>Надсилає 96 кГц I/Q навколо цієї частоти в мережевому форматі Linrad: у QMAP або MAP65 виберіть мережевий вхід (порт 50004). Для Q65 і JT65 в EME без Linrad. SDR має покривати частоту (з трансвертером задайте його зсув у полі вище, а зсув частоти QMAP/MAP65 залиште 0; QMAP на 96000 Гц). На 192 kS/s центральна лінія SDR потрапляє у вихід. CPU: кілька відсотків на 2.4 MS/s, набагато більше на 10 MS/s.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>IP address of the computer running QMAP/MAP65 (127.0.0.1 = this one)</source>
+        <translation>IP-адреса комп'ютера, на якому працює QMAP/MAP65 (127.0.0.1 = цей)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Centre of the 96 kHz sent to QMAP/MAP65 (e.g. 144.125, or 1296.065 with a transverter)</source>
+        <translation>Центр 96 кГц, що надсилаються в QMAP/MAP65 (напр. 144.125 або 1296.065 з трансвертером)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Profiles</source>
+        <translation>Профілі</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Stop transmitting before changing profile</source>
+        <translation>Зупиніть передачу перед зміною профілю</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Profile: %1</source>
+        <translation>Профіль: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Turn off Enable Tx and Tune before changing profile</source>
+        <translation>Вимкніть «Дозволити передачу» і «Налаштування тоном» перед зміною профілю</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>A QSO is in progress: finish it or clear the DX call before changing profile</source>
+        <translation>Триває QSO: завершіть його або очистіть позивний DX перед зміною профілю</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Close the Log QSO window before changing profile</source>
+        <translation>Закрийте вікно «Записати QSO» перед зміною профілю</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Log the finished QSO before changing profile</source>
+        <translation>Запишіть завершене QSO перед зміною профілю</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Your changes were not saved.</source>
+        <translation>Ваші зміни не збережено.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>New profile</source>
+        <translation>Новий профіль</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Edit profile</source>
+        <translation>Редагувати профіль</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Grid locator</source>
+        <translation>Локатор</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Enter a name.</source>
+        <translation>Введіть назву.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>That name is already used.</source>
+        <translation>Ця назва вже використовується.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Enter a valid callsign.</source>
+        <translation>Введіть дійсний позивний.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Enter a grid locator like JN35 or JN35ab.</source>
+        <translation>Введіть локатор, наприклад JN35 або JN35ab.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Delete profile</source>
+        <translation>Видалити профіль</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Delete profile %1?</source>
+        <translation>Видалити профіль %1?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Edit…</source>
+        <translation>Редагувати…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Delete…</source>
+        <translation>Видалити…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>New profile: name, callsign and grid locator</source>
+        <translation>Новий профіль: назва, позивний і локатор</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>New profile…</source>
+        <translation>Новий профіль…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Edit this profile…</source>
+        <translation>Редагувати цей профіль…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Delete this profile…</source>
+        <translation>Видалити цей профіль…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Profile 1</source>
+        <translation>Профіль 1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Profile (callsign and grid locator); the decodes stay</source>
+        <translation>Профіль (позивний і локатор); декодування залишаються</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Text size</source>
+        <translation>Розмір тексту</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>This is how the decodes will look in Band Activity and Rx Frequency</source>
+        <translation>Так виглядатимуть декодування в «Активність на діапазоні» і «Частота прийому»</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Decodes: %1, %2 pt</source>
+        <translation>Декодування: %1, %2 pt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Windows and buttons: %1, %2 pt</source>
+        <translation>Вікна й кнопки: %1, %2 pt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Decoded text font</source>
+        <translation>Шрифт декодованого тексту</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Font of windows and buttons</source>
+        <translation>Шрифт вікон і кнопок</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Choose…</source>
+        <translation>Вибрати…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Smaller</source>
+        <translation>Менший</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Larger</source>
+        <translation>Більший</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>You can change them again later in Settings › General › Font.</source>
+        <translation>Ви можете змінити їх знову пізніше в Налаштування › Загальні › Шрифт.</translation>
+    </message>
+    <message>
+        <source>Create support package…</source>
+        <translation>Створити пакет для підтримки…</translation>
+    </message>
+    <message>
+        <source>A .zip for IC8TEM with the verbose log, the settings without passwords and a description of the PC. Nothing is sent.</source>
+        <translation>Файл .zip для IC8TEM з докладним журналом, налаштуваннями без паролів і описом ПК. Нічого не надсилається.</translation>
+    </message>
+    <message>
+        <source>Parks on the Air activators (api.pota.app), read every 90 s while this window is open</source>
+        <translation>Активатори Parks on the Air (api.pota.app), зчитуються кожні 90 с, поки це вікно відкрите</translation>
+    </message>
+    <message>
+        <source>POTA: %1 spots, %2 UTC</source>
+        <translation>POTA: %1 спотів, %2 UTC</translation>
+    </message>
+    <message>
+        <source>POTA: %1</source>
+        <translation>POTA: %1</translation>
+    </message>
+    <message>
+        <source>green rows = POTA</source>
+        <translation>зелені рядки = POTA</translation>
+    </message>
+    <message>
+        <source>POTA spot by %1</source>
+        <translation>спот POTA від %1</translation>
+    </message>
+    <message>
+        <source>Missed CQs: that CQ was heard in %1, now the mode is %2</source>
+        <translation>Пропущені CQ: цей CQ почуто в %1, зараз режим %2</translation>
+    </message>
+    <message>
+        <source>Missed CQs: that CQ was heard on %1, now the band is %2</source>
+        <translation>Пропущені CQ: цей CQ почуто на %1, зараз діапазон %2</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: not while transmitting</source>
+        <translation>TX у вільному проміжку: не під час передачі</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: only in FT8 and FT4 (not as Fox)</source>
+        <translation>TX у вільному проміжку: лише у FT8 і FT4 (не як Fox)</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: no decodes yet on this band</source>
+        <translation>TX у вільному проміжку: на цьому діапазоні ще немає декодувань</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: no free gap of at least %1 Hz, Tx stays at %2 Hz</source>
+        <translation>TX у вільному проміжку: немає вільного проміжку щонайменше %1 Гц, TX залишається на %2 Гц</translation>
+    </message>
+    <message>
+        <source>Tx %1 Hz: middle of the free gap %2-%3 Hz (decodes of the last %4 periods)</source>
+        <translation>TX %1 Гц: середина вільного проміжку %2-%3 Гц (декодування останніх %4 періодів)</translation>
+    </message>
+    <message>
+        <source>TX in the widest free gap</source>
+        <translation>TX у найширшому вільному проміжку</translation>
+    </message>
+    <message>
+        <source>Moves the Tx frequency to the middle of the widest free stretch between 250 and 2950 Hz, looking at the decodes of the last 4 periods (FT8, FT4). Only when you ask: never by itself.</source>
+        <translation>Переносить частоту TX на середину найширшої вільної ділянки між 250 і 2950 Гц, дивлячись на декодування останніх 4 періодів (FT8, FT4). Лише на ваш запит: ніколи самостійно.</translation>
+    </message>
+    <message>
+        <source>Tx in the widest free gap (Ctrl+Shift+T)</source>
+        <translation>TX у найширшому вільному проміжку (Ctrl+Shift+T)</translation>
+    </message>
+    <message>
+        <source>Tx in the widest free gap</source>
+        <translation>TX у найширшому вільному проміжку</translation>
+    </message>
+    <message>
+        <source>Missed CQs…</source>
+        <translation>Пропущені CQ…</translation>
+    </message>
+    <message>
+        <source>Who called CQ and is not in the log on that band: call, band, last SNR, times heard, how long ago. Collects only while the window is open.</source>
+        <translation>Хто кликав CQ і кого немає в журналі на цьому діапазоні: позивний, діапазон, останній SNR, скільки разів почуто, як давно. Збирає лише поки вікно відкрите.</translation>
+    </message>
+    <message>
+        <source>Hide fixed carriers (learned mask)</source>
+        <translation>Приховувати постійні несучі (вивчена маска)</translation>
+    </message>
+    <message>
+        <source>Learns the audio frequencies with a fixed carrier (it stays when you change the radio frequency) and draws them at the noise level in the waterfall. Only the drawing: the decoders get the audio unchanged. The mask turns off by itself when the carrier goes away and is kept between starts.</source>
+        <translation>Вивчає аудіочастоти з постійною несучою (вона залишається, коли ви змінюєте частоту трансивера) і малює їх на рівні шуму у водоспаді. Лише малювання: декодери отримують аудіо без змін. Маска вимикається сама, коли несуча зникає, і зберігається між запусками.</translation>
+    </message>
+    <message>
+        <source>JT65 stops after this many decodes in one period (as MSHV «Max decoded signals»): on slow computers the decoder finishes in time. All = no limit</source>
+        <translation>JT65 зупиняється після стількох декодувань за період (як «Max decoded signals» у MSHV): на повільних комп'ютерах декодер встигає вчасно. Усі = без обмеження</translation>
+    </message>
+    <message>
+        <source>Meteor scatter: line for periods without decodes</source>
+        <translation>Метеорне розсіювання: рядок для періодів без декодувань</translation>
+    </message>
+    <message>
+        <source>In Band Activity a dashed line «no decodes» marks each receive period with nothing decoded (as MSHV). Not for transmit periods or periods excluded from receive</source>
+        <translation>В «Активність на діапазоні» пунктирний рядок «немає декодувань» позначає кожен період прийому, у якому нічого не декодовано (як у MSHV). Не для періодів передачі або періодів, виключених з прийому</translation>
+    </message>
+    <message>
+        <source>Warn when calling a station already worked (band and mode)</source>
+        <translation>Попереджати під час виклику станції, з якою вже працювали (діапазон і режим)</translation>
+    </message>
+    <message>
+        <source>After a double click on a decode, the status bar says if the call is already in the log on this band and mode. Only a warning: the call goes on as usual</source>
+        <translation>Після подвійного клацання на декодуванні рядок стану повідомляє, чи позивний уже є в журналі на цьому діапазоні й режимі. Лише попередження: виклик триває як зазвичай</translation>
+    </message>
+    <message>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>Щоденна копія журналу (останні 14 днів)</translation>
+    </message>
+    <message>
+        <source>Every day, and then every hour, the ADIF log and wsjtx.log are copied to the folder log-copies (one folder per day, the last 14 are kept)</source>
+        <translation>Щодня, а потім щогодини журнал ADIF і wsjtx.log копіюються в теку log-copies (одна тека на день, зберігаються останні 14)</translation>
+    </message>
+    <message>
+        <source>Open the log copies folder</source>
+        <translation>Відкрити теку копій журналу</translation>
+    </message>
+    <message>
+        <source>Open the crash reports folder</source>
+        <translation>Відкрити теку звітів про збої</translation>
+    </message>
+    <message>
+        <source>Export NBMODES settings to a file…</source>
+        <translation>Експортувати налаштування NBMODES у файл…</translation>
+    </message>
+    <message>
+        <source>Writes all settings to an .ini file, without passwords and service keys</source>
+        <translation>Записує всі налаштування у файл .ini, без паролів і ключів сервісів</translation>
+    </message>
+    <message>
+        <source>Import NBMODES settings from a file…</source>
+        <translation>Імпортувати налаштування NBMODES з файлу…</translation>
+    </message>
+    <message>
+        <source>Reads a file made with «Export NBMODES settings»: the values apply at the next start</source>
+        <translation>Читає файл, створений через «Експортувати налаштування NBMODES»: значення застосовуються під час наступного запуску</translation>
+    </message>
+    <message>
+        <source>Warn if ALC stays over half scale</source>
+        <translation>Попереджати, якщо ALC тримається вище половини шкали</translation>
+    </message>
+    <message>
+        <source>During TX, if the radio ALC stays over 50% for 3 seconds the status bar warns once per transmission: lower Vol TX (digital modes should not use ALC). Needs power and SWR from CAT</source>
+        <translation>Якщо під час TX ALC трансивера 3 секунди тримається вище 50%, рядок стану попереджає один раз за передачу: знизьте Vol TX (цифрові режими не повинні використовувати ALC). Потрібні потужність і КСХ через CAT</translation>
+    </message>
+    <message>
+        <source>Warn if power drops under half</source>
+        <translation>Попереджати, якщо потужність падає нижче половини</translation>
+    </message>
+    <message>
+        <source>During TX, if the power read from the radio stays under half of the previous transmission on this band for 3 seconds, the status bar warns once: check antenna, amplifier and cables</source>
+        <translation>Якщо під час TX потужність, зчитана з трансивера, 3 секунди тримається нижче половини попередньої передачі на цьому діапазоні, рядок стану попереджає один раз: перевірте антену, підсилювач і кабелі</translation>
+    </message>
+    <message>
+        <source>Send 73 after RR73</source>
+        <translation>Надсилати 73 після RR73</translation>
+    </message>
+    <message>
+        <source>On (usual): after my R+report and the DX&apos;s RR73, one 73 is sent. Off (as MSHV): the QSO is logged at the RR73 and the transmission stops without the 73. FT8, FT4, FT2 and Q65; not with special activities or Multi Answer</source>
+        <translation>Увімкнено (звичайно): після мого R+рапорт і RR73 від DX надсилається одне 73. Вимкнено (як у MSHV): QSO записується на RR73, і передача зупиняється без 73. FT8, FT4, FT2 і Q65; не зі спеціальними активностями чи Multi Answer</translation>
+    </message>
+    <message>
+        <source>NBMODES closed by a crash last time: report saved (File › Log › Open the crash reports folder)</source>
+        <translation>Минулого разу NBMODES закрився через збій: звіт збережено (Файл › Журнал › Відкрити теку звітів про збої)</translation>
+    </message>
+    <message>
+        <source>no decodes</source>
+        <translation>немає декодувань</translation>
+    </message>
+    <message>
+        <source>Export NBMODES settings</source>
+        <translation>Експорт налаштувань NBMODES</translation>
+    </message>
+    <message>
+        <source>Settings (*.ini)</source>
+        <translation>Налаштування (*.ini)</translation>
+    </message>
+    <message>
+        <source>Could not write %1</source>
+        <translation>Не вдалося записати %1</translation>
+    </message>
+    <message>
+        <source>Settings exported: %1 values (passwords and keys left out)</source>
+        <translation>Налаштування експортовано: %1 значень (паролі й ключі пропущено)</translation>
+    </message>
+    <message>
+        <source>Import NBMODES settings</source>
+        <translation>Імпорт налаштувань NBMODES</translation>
+    </message>
+    <message>
+        <source>No settings found in %1</source>
+        <translation>У %1 не знайдено налаштувань</translation>
+    </message>
+    <message>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other configurations, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>%1 значень буде застосовано під час наступного запуску NBMODES (паролі, положення вікон, інші конфігурації, теки, порти трансивера, звукові карти, позивний і локатор не змінюються). Продовжити?</translation>
+    </message>
+    <message>
+        <source>Close and restart NBMODES to apply the settings.</source>
+        <translation>Закрийте й знову запустіть NBMODES, щоб застосувати налаштування.</translation>
+    </message>
+    <message>
+        <source>The spectrum and the decoding will start from %1 Hz (WideGraph/StartFreq in the file): change it with «Start» in the Spectrum window.</source>
+        <translation>Спектр і декодування почнуться з %1 Гц (WideGraph/StartFreq у файлі): змініть це полем «Початок» у вікні «Спектр».</translation>
+    </message>
+    <message>
+        <source>ALC at %1%: lower Vol TX</source>
+        <translation>ALC на %1%: знизьте Vol TX</translation>
+    </message>
+    <message>
+        <source>Power %1 W, under half of the last transmission (%2 W): check antenna and cables</source>
+        <translation>Потужність %1 Вт, нижче половини останньої передачі (%2 Вт): перевірте антену й кабелі</translation>
+    </message>
+    <message>
+        <source>%1 is already in the log on %2 %3</source>
+        <translation>%1 уже є в журналі на %2 %3</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>Free split: the rig is used only for PTT</source>
+        <translation>Вільне рознесення: трансивер використовується лише для PTT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>The program sends no TX frequency to the rig: choose Settings › Radio › Rig “None” with PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”, and tune the rig by hand. The frequency shown and logged is the one of the pair, e.g. QO-100: RX 10489.540, TX 2400.040 MHz (rig at 432.040 MHz with a 1968 MHz up-converter).</source>
+        <translation>Програма не надсилає трансиверу частоту TX: виберіть Налаштування › Трансивер › Трансивер «Немає» з PTT DTR або RTS на COM-порту трансивера (або VOX), Рознесення частот «Немає», і налаштуйте трансивер вручну. Показана й записана частота — це частота пари, напр. QO-100: RX 10489.540, TX 2400.040 МГц (трансивер на 432.040 МГц з конвертером 1968 МГц).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>Free split: the rig is only the PTT. Settings › Radio: Rig “None” and PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”. The program sends no TX frequency: tune the rig by hand so that it transmits on the uplink %1 MHz at the dial (rig dial = uplink minus the up-converter oscillator, e.g. 2400.040 − 1968 = 432.040 MHz). The frequency shown is the downlink: “OK and go to RX frequency” puts it on %2 MHz. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; transmission is refused only if the uplink falls outside the transponder.</source>
+        <translation>Вільне рознесення: трансивер — лише PTT. Налаштування › Трансивер: Трансивер «Немає» і PTT DTR або RTS на COM-порту трансивера (або VOX), Рознесення частот «Немає». Програма не надсилає частоту TX: налаштуйте трансивер вручну, щоб він передавав на uplink %1 МГц за шкалою (шкала трансивера = uplink мінус генератор конвертера, напр. 2400.040 − 1968 = 432.040 МГц). Показана частота — downlink: «OK і перейти на частоту RX» ставить її на %2 МГц. QSO записується на uplink (FREQ/BAND) з downlink у FREQ_RX/BAND_RX; передача відхиляється лише якщо uplink виходить за межі транспондера.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="230"/>
+        <source>Callsign sub-profiles</source>
+        <translation>Підпрофілі позивного</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="230"/>
+        <source>Configurations (radio, audio, everything)</source>
+        <translation>Конфігурації (трансивер, аудіо, усе)</translation>
+    </message>
+    <message>
+        <source>Hold Tx Freq  %1 Hz</source>
+        <translation>Утримувати частоту передачі  %1 Гц</translation>
+    </message>
+    <message>
+        <source>ALC at work: Vol TX lowered to %1 dB</source>
+        <translation>Працює ALC: Vol TX знижено до %1 dB</translation>
+    </message>
+    <message>
+        <source>ALC still at work with Vol TX 6 dB lower: reduce the drive or the power on the radio</source>
+        <translation>ALC досі працює з Vol TX на 6 dB нижче: зменште збудження або потужність на трансивері</translation>
+    </message>
+    <message>
+        <source>Log QSO: first confirm or cancel the open Log QSO window of %1</source>
+        <translation>Записати QSO: спершу підтвердьте або скасуйте відкрите вікно «Записати QSO» для %1</translation>
+    </message>
+    <message>
+        <source>Log QSO: this QSO is already being logged</source>
+        <translation>Записати QSO: це QSO вже записується</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 is empty.</source>
+        <translation>Tx%1 порожнє.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 «%2» comes from your macros and is out of format: it is sent as free text and Auto Seq does not recognize it.</source>
+        <translation>Tx%1 «%2» походить із ваших макросів і має неправильний формат: надсилається як вільний текст, і Автопосл. його не розпізнає.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 «%2» comes from your macros and is out of format: as free text only «%3» is sent and Auto Seq does not recognize it.</source>
+        <translation>Tx%1 «%2» походить із ваших макросів і має неправильний формат: як вільний текст надсилається лише «%3», і Автопосл. його не розпізнає.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 «%2» comes from your macros and is not the kind of message this line needs: Auto Seq does not recognize it here.</source>
+        <translation>Tx%1 «%2» походить із ваших макросів і не є тим типом повідомлення, який потрібен цьому рядку: Автопосл. його тут не розпізнає.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Message out of format</source>
+        <translation>Повідомлення неправильного формату</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Settings › Macro shows how to fix the macro.</source>
+        <translation>Налаштування › Макроси показують, як виправити макрос.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 from your macros is out of format: the standard message «%2» was sent (press Enable Tx to confirm yours)</source>
+        <translation>Tx%1 з ваших макросів має неправильний формат: надіслано стандартне повідомлення «%2» (натисніть «Дозволити передачу», щоб підтвердити своє)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>north</source>
+        <translation>північ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>east</source>
+        <translation>схід</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>south</source>
+        <translation>південь</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>west</source>
+        <translation>захід</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Rotator: HOT %1 %2° (direct %3°, %4 side; the DX points to HOT %5)</source>
+        <translation>Поворотний пристрій: HOT %1 %2° (прямо %3°, сторона %4; DX спрямований на HOT %5)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Meteor scatter HOT A/B for the rotator…</source>
+        <translation>HOT A/B метеорного розсіювання для поворотного пристрою…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>In MSK144, FSK441, JT6M, JTMS and ISCAT send the rotator to HOT A or HOT B instead of the direct bearing</source>
+        <translation>У MSK144, FSK441, JT6M, JTMS і ISCAT спрямовувати поворотний пристрій на HOT A або HOT B замість прямого азимута</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Meteor scatter HOT A/B</source>
+        <translation>HOT A/B метеорного розсіювання</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Send the rotator to HOT A or HOT B instead of the direct bearing</source>
+        <translation>Спрямовувати поворотний пристрій на HOT A або HOT B замість прямого азимута</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Only in MSK144, FSK441, JT6M, JTMS and ISCAT; other modes and aircraft scatter use the direct bearing.</source>
+        <translation>Лише в MSK144, FSK441, JT6M, JTMS і ISCAT; інші режими й розсіювання на літаках використовують прямий азимут.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Automatic (best side for sporadic meteors now)</source>
+        <translation>Автоматично (найкраща сторона зараз для спорадичних метеорів)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>HOT A (left of the path)</source>
+        <translation>HOT A (ліворуч від траси)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>HOT B (right of the path)</source>
+        <translation>HOT B (праворуч від траси)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Hot spot</source>
+        <translation>Гаряча точка</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>AMS Bulletin 203 table (as WSJT-X)</source>
+        <translation>Таблиця AMS Bulletin 203 (як у WSJT-X)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Geometric: distance from the path line</source>
+        <translation>Геометрично: відстань від лінії траси</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Distance of the hot spots from the middle of the path, at right angles (W8WN: 50–150 km)</source>
+        <translation>Відстань гарячих точок від середини траси, перпендикулярно (W8WN: 50–150 км)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Mean height of the meteor trails (E layer): it changes only the elevation shown, not the azimuth</source>
+        <translation>Середня висота метеорних слідів (шар E): змінює лише показаний кут місця, а не азимут</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Method</source>
+        <translation>Метод</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Distance from the path</source>
+        <translation>Відстань від траси</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Trail height</source>
+        <translation>Висота слідів</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Table: AMS Bulletin 203 (W8WN page). Side by local time: OZ1RH. To look at the same point your correspondent uses the other letter: your A is their B.</source>
+        <translation>Таблиця: AMS Bulletin 203 (сторінка W8WN). Сторона за місцевим часом: OZ1RH. Щоб дивитися на ту саму точку, ваш кореспондент використовує іншу літеру: ваша A — це його B.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Enter the DX call and locator to see the azimuth.</source>
+        <translation>Введіть позивний і локатор DX, щоб побачити азимут.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>%1 %2: %3 km, direct %4°
+HOT A %5° · HOT B %6° · offset %7° · elevation %8°
+Best now for sporadic meteors: %9 side = HOT %10. Sent to the rotator: %11°.</source>
+        <translation>%1 %2: %3 км, прямо %4°
+HOT A %5° · HOT B %6° · зсув %7° · кут місця %8°
+Найкраще зараз для спорадичних метеорів: сторона %9 = HOT %10. Надіслано поворотному пристрою: %11°.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Side fixed at the start of the sked: HOT %1 until the DX changes.</source>
+        <translation>Сторону зафіксовано на початку скеду: HOT %1, доки DX не зміниться.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>outside the antenna lobe (antenna %1°)</source>
+        <translation>поза пелюсткою антени (антена %1°)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Valid for the rotator driven by NBMODES (Tools › Rotator: rotctld or PstRotator UDP, also towards YA-ROT). YA-ROT 1.0.4 reads the HOT azimuth from nbmodes_status.txt; older versions get only the locator and compute HOT by themselves.</source>
+        <translation>Діє для поворотного пристрою, яким керує NBMODES (Інструменти › Поворотний пристрій: rotctld або PstRotator UDP, також до YA-ROT). YA-ROT 1.0.4 читає азимут HOT з nbmodes_status.txt; старіші версії отримують лише локатор і обчислюють HOT самі.</translation>
+    </message>
+    <message>
+        <source>%1 is in %2: the radio does not move in Fox/Hound mode</source>
+        <translation>%1 у %2: трансивер не перебудовується в режимі Fox/Hound</translation>
+    </message>
+    <message>
+        <source>%1 is in %2: only the frequency was set</source>
+        <translation>%1 у %2: встановлено лише частоту</translation>
+    </message>
+    <message>
+        <source>Commands</source>
+        <translation>Команди</translation>
+    </message>
+    <message>
+        <source>Tx ← Rx</source>
+        <translation>Tx ← Rx</translation>
+    </message>
+    <message>
+        <source>Rx ← Tx</source>
+        <translation>Rx ← Tx</translation>
+    </message>
+    <message>
+        <source>Generate messages</source>
+        <translation>Створити повідомлення</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio is not connected (NBMODES is reconnecting): %1 is selected and the radio will be moved there as soon as it answers.</source>
+        <translation>Трансивер не під'єднано (NBMODES знову під'єднується): вибрано %1, і трансивер перейде туди, щойно відповість.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio does not answer (its port is blocked): %1 is selected and the radio will be moved there as soon as it answers.</source>
+        <translation>Трансивер не відповідає (його порт заблоковано): вибрано %1, і трансивер перейде туди, щойно відповість.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio does not answer: the connection has been blocked inside the driver of its port for %1 s, so band and frequency changes cannot reach it. Unplug the radio&apos;s USB cable for a few seconds (or switch the radio off and on): NBMODES reconnects by itself.</source>
+        <translation>Трансивер не відповідає: з'єднання заблоковане всередині драйвера його порту вже %1 с, тож зміни діапазону й частоти не доходять до нього. Від'єднайте USB-кабель трансивера на кілька секунд (або вимкніть і ввімкніть трансивер): NBMODES під'єднається сам.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio answers again.</source>
+        <translation>Трансивер знову відповідає.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>TCI connection lost</source>
+        <translation>З'єднання TCI втрачено</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Another NBMODES is already controlling the radio «%1» (%2). This copy starts without CAT for this session: it only receives the audio, does not control the radio and does not transmit. Your settings are not changed: to control the radio from here, close the other NBMODES and restart this one.</source>
+        <translation>Інший NBMODES уже керує трансивером «%1» (%2). Ця копія запускається без CAT на цей сеанс: вона лише приймає аудіо, не керує трансивером і не передає. Ваші налаштування не змінено: щоб керувати трансивером звідси, закрийте інший NBMODES і перезапустіть цей.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>With the audio via TCI this copy receives no audio either.</source>
+        <translation>З аудіо через TCI ця копія також не отримує аудіо.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Radio already in use</source>
+        <translation>Трансивер уже використовується</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>blocked: the radio is controlled by another NBMODES (listen only)</source>
+        <translation>заблоковано: трансивером керує інший NBMODES (лише прослуховування)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Listen only: the radio is controlled by another NBMODES, no transmission.</source>
+        <translation>Лише прослуховування: трансивером керує інший NBMODES, передачі немає.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>This NBMODES controls the radio again.</source>
+        <translation>Цей NBMODES знову керує трансивером.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The SDR program (ExpertSDR, Thetis...) stopped answering with the TCI connection still open.</source>
+        <translation>Програма SDR (ExpertSDR, Thetis...) перестала відповідати, а з'єднання TCI досі відкрите.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The SDR program (ExpertSDR, Thetis...) closed the TCI connection.</source>
+        <translation>Програма SDR (ExpertSDR, Thetis...) закрила з'єднання TCI.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>NBMODES reconnects by itself every 5 s; nothing is transmitted until the connection is back.</source>
+        <translation>NBMODES під'єднується сам кожні 5 с; нічого не передається, доки з'єднання не відновиться.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>TCI: connected again to the SDR program after %1 s.</source>
+        <translation>TCI: знову під'єднано до програми SDR через %1 с.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>TCI: no connection with the SDR program for %1 s. NBMODES reconnects by itself every 5 s; no transmission until it is back.</source>
+        <translation>TCI: немає з'єднання з програмою SDR вже %1 с. NBMODES під'єднується сам кожні 5 с; передачі немає, доки з'єднання не відновиться.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>TX not started: the band you chose has not reached the radio yet. Wait for the radio to answer, or choose the band again.</source>
+        <translation>TX не запущено: вибраний діапазон ще не дійшов до трансивера. Зачекайте відповіді трансивера або виберіть діапазон знову.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Details</source>
+        <translation>Подробиці</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Hamlib gave no further details.</source>
+        <translation>Hamlib не надав інших подробиць.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Last messages from Hamlib (also in the verbose log):</source>
+        <translation>Останні повідомлення від Hamlib (також у докладному журналі):</translation>
+    </message>
+    <message>
+        <source>DXpedition (Fox/Hound)</source>
+        <translation>DXpedition (Fox/Hound)</translation>
+    </message>
+    <message>
+        <source>Off (normal FT8)</source>
+        <translation>Вимкнено (звичайний FT8)</translation>
+    </message>
+    <message>
+        <source>Normal FT8: no Fox and no Hound</source>
+        <translation>Звичайний FT8: без Fox і без Hound</translation>
+    </message>
+    <message>
+        <source>I call a DXpedition that uses Fox mode</source>
+        <translation>Я кличу DXpedition, що використовує режим Fox</translation>
+    </message>
+    <message>
+        <source>I call a DXpedition that uses the SuperFox waveform</source>
+        <translation>Я кличу DXpedition, що використовує сигнал SuperFox</translation>
+    </message>
+    <message>
+        <source>I am the DXpedition: I answer several Hounds at once</source>
+        <translation>Я DXpedition: відповідаю кільком Hound одночасно</translation>
+    </message>
+    <message>
+        <source>I am the DXpedition and transmit the SuperFox waveform</source>
+        <translation>Я DXpedition і передаю сигнал SuperFox</translation>
+    </message>
+    <message>
+        <source>Only in FT8 (switches to FT8). Turns Enable Tx off.</source>
+        <translation>Лише у FT8 (перемикає на FT8). Вимикає «Дозволити передачу».</translation>
+    </message>
+    <message>
+        <source>Fox and Hound: what is on now; click to choose</source>
+        <translation>Fox і Hound: що ввімкнено зараз; клацніть, щоб вибрати</translation>
+    </message>
+    <message>
+        <source>Fox and Hound cannot be changed while transmitting. Stop the transmission first.</source>
+        <translation>Fox і Hound не можна змінити під час передачі. Спочатку зупиніть передачу.</translation>
+    </message>
+    <message>
+        <source>Enable Tx is on or a QSO is in progress.</source>
+        <translation>«Дозволити передачу» ввімкнено або триває QSO.</translation>
+    </message>
+    <message>
+        <source>A QSO with %1 is in progress.</source>
+        <translation>Триває QSO з %1.</translation>
+    </message>
+    <message>
+        <source>Fox is the DXpedition station: you answer several Hounds at once, away from the normal FT8 frequency. Use it only if you are the DXpedition.</source>
+        <translation>Fox — це станція DXpedition: ви відповідаєте кільком Hound одночасно, осторонь звичайної частоти FT8. Використовуйте лише якщо ви — DXpedition.</translation>
+    </message>
+    <message>
+        <source>SuperFox is the DXpedition station with the SuperFox waveform: Hounds must use SuperHound. Use it only if you are the DXpedition, away from the normal FT8 frequency.</source>
+        <translation>SuperFox — це станція DXpedition із сигналом SuperFox: Hound мають використовувати SuperHound. Використовуйте лише якщо ви — DXpedition, осторонь звичайної частоти FT8.</translation>
+    </message>
+    <message>
+        <source>No verification key (OTP) is set in the settings: Hounds cannot verify your signal.</source>
+        <translation>У налаштуваннях не задано ключ перевірки (OTP): Hound не зможуть перевірити ваш сигнал.</translation>
+    </message>
+    <message>
+        <source>Enable Tx will be turned off. Continue?</source>
+        <translation>«Дозволити передачу» буде вимкнено. Продовжити?</translation>
+    </message>
+    <message>
+        <source>Fox and Hound off. Enable Tx is off.</source>
+        <translation>Fox і Hound вимкнено. «Дозволити передачу» вимкнено.</translation>
+    </message>
+    <message>
+        <source>%1 is only for FT8: off in %2. Enable Tx is off.</source>
+        <translation>%1 лише для FT8: вимкнено в %2. «Дозволити передачу» вимкнено.</translation>
+    </message>
+    <message>
+        <source>%1 on. Enable Tx is off.</source>
+        <translation>%1 увімкнено. «Дозволити передачу» вимкнено.</translation>
+    </message>
+    <message>
+        <source>Multi Answer does not work with Fox or SuperFox: it comes back on with normal FT8.</source>
+        <translation>Multi Answer не працює з Fox або SuperFox: увімкнеться знову зі звичайним FT8.</translation>
+    </message>
+    <message>
+        <source>Multi Answer off while Fox is on: it comes back on with normal FT8.</source>
+        <translation>Multi Answer вимкнено, поки ввімкнено Fox: увімкнеться знову зі звичайним FT8.</translation>
+    </message>
+    <message>
+        <source>Multi Answer back on (Fox off). Enable Tx is off.</source>
+        <translation>Multi Answer знову ввімкнено (Fox вимкнено). «Дозволити передачу» вимкнено.</translation>
+    </message>
+    <message>
+        <source>Active, not shown here: %1</source>
+        <translation>Активні, але не показані тут: %1</translation>
+    </message>
+    <message>
+        <source>F Tol %1</source>
+        <translation>F Tol %1</translation>
+    </message>
+    <message>
+        <source>T/R %1 s</source>
+        <translation>T/R %1 с</translation>
+    </message>
+    <message>
+        <source>Submode %1</source>
+        <translation>Підрежим %1</translation>
+    </message>
+    <message>
+        <source>These commands of the normal view are hidden in this view but still work with these values. Change them in the normal or MSHV view. Click to hide this note.</source>
+        <translation>Ці команди звичайного вигляду приховані в цьому вигляді, але й далі працюють із цими значеннями. Змінюйте їх у звичайному вигляді або вигляді MSHV. Клацніть, щоб приховати цю примітку.</translation>
+    </message>
+    <message>
+        <source>Multi Answer will be turned off while Fox is on; it comes back on with normal FT8.</source>
+        <translation>Multi Answer буде вимкнено, поки ввімкнено Fox; увімкнеться знову зі звичайним FT8.</translation>
+    </message>
+    <message>
+        <source>Show the Mode and Band rows</source>
+        <translation>Показати рядки «Режим» і «Діапазон»</translation>
+    </message>
+    <message>
+        <source>ZAP carriers (MSK144)</source>
+        <translation>ZAP несучих (MSK144)</translation>
+    </message>
+    <message>
+        <source>Fixed carriers (birdies, spurs) inside the audio band are found from the average spectrum and removed with narrow notches before the decoder (MSK144).</source>
+        <translation>Постійні несучі (биття, паразитні) в аудіосмузі знаходяться за середнім спектром і прибираються вузькими режекторами перед декодером (MSK144).</translation>
+    </message>
+    <message>
+        <source>NB2 that spares the pings (MSK144)</source>
+        <translation>NB2, що зберігає пінги (MSK144)</translation>
+    </message>
+    <message>
+        <source>Only short impulses (up to about 8 ms) far above the noise are blanked; a longer rise like a ping is left untouched (MSK144).</source>
+        <translation>Бланкуються лише короткі імпульси (до приблизно 8 мс) значно вище шуму; довше наростання, як у пінгу, не зачіпається (MSK144).</translation>
+    </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 2-й декодер (N)</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), optional, off by default</source>
+        <translation>Другий декодер FSK441 (N), необов'язковий, типово вимкнений</translation>
+    </message>
+    <message>
+        <source>No clicks (FSK441)</source>
+        <translation>Без клацань (FSK441)</translation>
+    </message>
+    <message>
+        <source>FSK441: pings shorter than about 25 ms with the same energy over the whole band and without the 4 FSK441 tones (wideband clicks, e.g. a thermostat) are discarded before decoding, in MSHV and in «N». A click with the mouse always decodes. Each one is written in the verbose log as IMPULSO SCARTATO</source>
+        <translation>FSK441: пінги, коротші приблизно за 25 мс, з однаковою енергією по всій смузі й без 4 тонів FSK441 (широкосмугові клацання, напр. термостат), відкидаються перед декодуванням, у MSHV і в «N». Клацання мишею завжди декодує. Кожен записується в докладний журнал як IMPULSO SCARTATO</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Утримувати слабкі непідтверджені AP-декодування</translation>
+    </message>
+    <message>
+        <source>The a-priori filter; statistics and held lines are in Tools › A-priori benchmark</source>
+        <translation>Фільтр апріорі; статистика й утримані рядки — в Інструменти › Тест апріорі</translation>
+    </message>
+    <message>
+        <source>CQ/73 (CQ only)</source>
+        <translation>CQ/73 (лише CQ)</translation>
+    </message>
+    <message>
+        <source>MSK144: short messages of others (SWL)</source>
+        <translation>MSK144: короткі повідомлення інших (SWL)</translation>
+    </message>
+    <message>
+        <source>Decoding depth</source>
+        <translation>Глибина декодування</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>Пізня фаза FT8/FT4</translation>
+    </message>
+    <message>
+        <source>AP lines</source>
+        <translation>рядки AP</translation>
+    </message>
+    <message>
+        <source>Only a-priori decodes weaker than this are held</source>
+        <translation>Утримуються лише апріорні декодування, слабші за це значення</translation>
+    </message>
+    <message>
+        <source>Drift recovery</source>
+        <translation>Відновлення дрейфу</translation>
+    </message>
+    <message>
+        <source>FT8, from 144 MHz</source>
+        <translation>FT8, від 144 МГц</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC</source>
+        <translation>Пристосувати декодер до ПК</translation>
+    </message>
+    <message>
+        <source>live</source>
+        <translation>наживо</translation>
+    </message>
+    <message>
+        <source>Candidate thinning (CL)</source>
+        <translation>Проріджування кандидатів (CL)</translation>
+    </message>
+    <message>
+        <source>2nd decoder (N)</source>
+        <translation>2-й декодер (N)</translation>
+    </message>
+    <message>
+        <source>Which MSK144 decoders run</source>
+        <translation>Які декодери MSK144 працюють</translation>
+    </message>
+    <message>
+        <source>SWL: short messages of others</source>
+        <translation>SWL: короткі повідомлення інших</translation>
+    </message>
+    <message>
+        <source>with SDR</source>
+        <translation>з SDR</translation>
+    </message>
+    <message>
+        <source>Only inside the radio RX filter</source>
+        <translation>Лише в межах RX-фільтра трансивера</translation>
+    </message>
+    <message>
+        <source>FT8, FT4, TCI</source>
+        <translation>FT8, FT4, TCI</translation>
+    </message>
+    <message>
+        <source>NB2 with and without</source>
+        <translation>NB2 з і без</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation</source>
+        <translation>AGCc, компенсація AGC</translation>
+    </message>
+    <message>
+        <source>NB2 that spares the pings</source>
+        <translation>NB2, що зберігає пінги</translation>
+    </message>
+    <message>
+        <source>ZAP carriers</source>
+        <translation>ZAP несучих</translation>
+    </message>
+    <message>
+        <source>No clicks</source>
+        <translation>Без клацань</translation>
+    </message>
+    <message>
+        <source>DXCC, grids, continents</source>
+        <translation>DXCC, локатори, континенти</translation>
+    </message>
+    <message>
+        <source>Only new</source>
+        <translation>Лише нові</translation>
+    </message>
+    <message>
+        <source>with Filters on</source>
+        <translation>з увімкненими «Фільтрами»</translation>
+    </message>
+    <message>
+        <source>switches Filters off</source>
+        <translation>вимикає «Фільтри»</translation>
+    </message>
+    <message>
+        <source>CQ/73</source>
+        <translation>CQ/73</translation>
+    </message>
+    <message>
+        <source>on this band</source>
+        <translation>на цьому діапазоні</translation>
+    </message>
+    <message>
+        <source>Worked = whole band group</source>
+        <translation>Зроблено = уся група діапазонів</translation>
+    </message>
+    <message>
+        <source>HF, VHF-up</source>
+        <translation>КХ, УКХ і вище</translation>
+    </message>
+    <message>
+        <source>Meteor scatter</source>
+        <translation>Метеорне розсіювання</translation>
+    </message>
+    <message>
+        <source>Signal cleaning</source>
+        <translation>Очищення сигналу</translation>
+    </message>
+    <message>
+        <source>Lines to show</source>
+        <translation>Рядки для показу</translation>
+    </message>
+    <message>
+        <source>Show the start screen again</source>
+        <translation>Знову показувати заставку</translation>
+    </message>
+    <message>
+        <source>The start screen will appear again at the next start of the program.</source>
+        <translation>Заставка знову з'явиться під час наступного запуску програми.</translation>
+    </message>
+    <message>
+        <source>The start screen is already on: it appears at every start of the program.</source>
+        <translation>Заставку вже ввімкнено: вона з'являється під час кожного запуску програми.</translation>
+    </message>
+    <message>
+        <source>Transmission stopped</source>
+        <translation>Передачу зупинено</translation>
+    </message>
+    <message>
+        <source>NBMODES did not respond for more than 15 s during the transmission: PTT and audio were released and Enable TX was switched off. Check the radio, then enable TX again by hand.</source>
+        <translation>NBMODES не відповідав понад 15 с під час передачі: PTT і звук знято, «Дозволити передачу» вимкнено. Перевірте трансивер, потім знову ввімкніть передачу вручну.</translation>
+    </message>
+    <message>
+        <source>Disk almost full (%1 MB free): %2 saved WAV files older than one day were deleted (%3 MB). The WAV files of the last day are kept.</source>
+        <translation>Диск майже заповнений (вільно %1 МБ): видалено %2 збережених WAV-файлів, старших за один день (%3 МБ). WAV-файли за останній день залишаються.</translation>
+    </message>
+    <message>
+        <source>Disk almost full (%1 MB free). There are no saved WAV files older than one day to delete: free some space on the disk.</source>
+        <translation>Диск майже заповнений (вільно %1 МБ). Немає збережених WAV-файлів, старших за один день, для видалення: звільніть трохи місця на диску.</translation>
+    </message>
+    <message>
+        <source>Transmission stopped: enable it again when the audio is back.</source>
+        <translation>Передачу зупинено: увімкніть її знову, коли звук повернеться.</translation>
+    </message>
+    <message>
+        <source>N1MM Logger+ broadcast</source>
+        <translation>Надсилання до N1MM Logger+</translation>
+    </message>
+    <message>
+        <source>UDP server, for JTAlert, GridTracker and the logging programs</source>
+        <translation>UDP-сервер для JTAlert, GridTracker і програм ведення журналу</translation>
+    </message>
+    <message>
+        <source>UDP port already in use</source>
+        <translation>UDP-порт уже використовується</translation>
+    </message>
+    <message>
+        <source>Port %1 (%2) is already used by another NBMODES open on this PC: «%3».
+
+Two copies on the same port mix their data in the program that receives them. NBMODES proposes port %4, which no other NBMODES is using. If you change it, set the same port in the program that receives the data.</source>
+        <translation>Порт %1 (%2) уже використовує інший NBMODES, відкритий на цьому ПК: «%3».
+
+Дві копії на одному порту змішують свої дані в програмі, яка їх приймає. NBMODES пропонує порт %4, який не використовує жоден інший NBMODES. Якщо ви його змінете, вкажіть той самий порт у програмі, яка приймає дані.</translation>
+    </message>
+    <message>
+        <source>Use port %1</source>
+        <translation>Використати порт %1</translation>
+    </message>
+    <message>
+        <source>Another port...</source>
+        <translation>Інший порт...</translation>
+    </message>
+    <message>
+        <source>Keep port %1</source>
+        <translation>Залишити порт %1</translation>
+    </message>
+    <message>
+        <source>New port for: %1</source>
+        <translation>Новий порт для: %1</translation>
+    </message>
+    <message>
+        <source>Decoder restarted</source>
+        <translation>Декодер перезапущено</translation>
+    </message>
+    <message>
+        <source>The decoder closed by itself %1 times in the last 10 minutes. NBMODES restarted it each time and decoding goes on.
+
+If it keeps happening, create the support package (Help menu) and send it to IC8TEM together with the WAV files &quot;NBMODES-decoder-...wav&quot; saved in the same folder.</source>
+        <translation>Декодер закрився сам %1 раз за останні 10 хвилин. NBMODES щоразу перезапускав його, і декодування триває.
+
+Якщо це повторюється, створіть пакет для підтримки (меню Довідка) і надішліть його IC8TEM разом із WAV-файлами «NBMODES-decoder-...wav», збереженими в тій самій теці.</translation>
+    </message>
+    <message>
+        <source>Decoder closed by itself: restarted</source>
+        <translation>Декодер закрився сам: перезапущено</translation>
+    </message>
+    <message>
+        <source>Log file locked: QSO with %1 kept in the reserve file, it goes into the log as soon as the file is free</source>
+        <translation>Файл журналу заблоковано: QSO з %1 збережено в резервному файлі, воно потрапить до журналу, щойно файл звільниться</translation>
+    </message>
+    <message>
+        <source>QSOs from the reserve file added to the log: %1</source>
+        <translation>QSO з резервного файлу додано до журналу: %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -17793,6 +20965,445 @@ At the end time (or when you close the program) you are asked whether you want t
         <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
         <translation>Інвертувальний транспондер: аплінк треба передавати в LSB (Налаштування › Радіо › Режим на «Немає» і VFO TX на трансивері в LSB/LSB-D), інакше тони FT8 прийдуть перевернутими.</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="243"/>
+        <source>QO-100 wide view</source>
+        <translation>Широкий вигляд QO-100</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="244"/>
+        <source>The wide view needs the reception from the SDR: tick «Use QO-100» and «Receive from the SDR» in Settings › QO-100.</source>
+        <translation>Широкому вигляду потрібен прийом з SDR: позначте «Використовувати QO-100» і «Приймати з SDR» у Налаштування › QO-100.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="261"/>
+        <source>split</source>
+        <translation>рознесення</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="261"/>
+        <source>split off</source>
+        <translation>рознесення вимкнено</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="289"/>
+        <source>Decoding:</source>
+        <translation>Декодування:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="292"/>
+        <source>FT8 + FT4</source>
+        <translation>FT8 + FT4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="292"/>
+        <source>FT8 only</source>
+        <translation>лише FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="292"/>
+        <source>FT4 only</source>
+        <translation>лише FT4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="316"/>
+        <source>TX engine:</source>
+        <translation>Рушій TX:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="439"/>
+        <source>15 s</source>
+        <translation>15 с</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="439"/>
+        <source>7,5 s</source>
+        <translation>7,5 с</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="441"/>
+        <source>TX here</source>
+        <translation>TX тут</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="442"/>
+        <source>listen only · double-click to transmit in %1</source>
+        <translation>лише прослуховування · подвійне клацання для передачі в %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="545"/>
+        <source>TX %1 · radio %2</source>
+        <translation>TX %1 · трансивер %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="547"/>
+        <source> · beacon %1</source>
+        <translation> · маяк %1</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only)</source>
+        <translation>Прослуховування з ротацією діапазонів (лише RX)</translation>
+    </message>
+    <message>
+        <source>Changes band every N periods, by night, day and grey line at your locator. Transmission stays blocked while it is on.</source>
+        <translation>Змінює діапазон кожні N періодів, за ніччю, днем і сірою лінією у вашому локаторі. Передачу заблоковано, поки це ввімкнено.</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only)…</source>
+        <translation>Прослуховування з ротацією діапазонів (лише RX)…</translation>
+    </message>
+    <message>
+        <source>Band rotation listening</source>
+        <translation>Прослуховування з ротацією діапазонів</translation>
+    </message>
+    <message>
+        <source>Set your locator in Settings › General: it is needed for sunrise and sunset.</source>
+        <translation>Вкажіть свій локатор у Налаштування › Загальні: він потрібен для сходу й заходу сонця.</translation>
+    </message>
+    <message>
+        <source>Band rotation listening on: transmission blocked</source>
+        <translation>Прослуховування з ротацією діапазонів увімкнено: передачу заблоковано</translation>
+    </message>
+    <message>
+        <source>Band rotation listening off</source>
+        <translation>Прослуховування з ротацією діапазонів вимкнено</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only): transmission blocked</source>
+        <translation>Прослуховування з ротацією діапазонів (лише RX): передачу заблоковано</translation>
+    </message>
+    <message>
+        <source>Band rotation listening: %1</source>
+        <translation>Прослуховування з ротацією діапазонів: %1</translation>
+    </message>
+    <message>
+        <source>not confirmed on LoTW</source>
+        <translation>не підтверджено в LoTW</translation>
+    </message>
+    <message>
+        <source>Wavelog: QSO sent, %1 still queued</source>
+        <translation>Wavelog: QSO надіслано, ще %1 у черзі</translation>
+    </message>
+    <message>
+        <source>Wavelog: upload failed, %1 QSO queued — %2</source>
+        <translation>Wavelog: вивантаження не вдалося, %1 QSO у черзі — %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_station.cpp" line="1"/>
+        <source>Station check…</source>
+        <translation>Перевірка станції…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Read-only check: COM ports, sound cards, other radio programs, Windows clock, UDP to the log, and what changed since a session that worked</source>
+        <translation>Перевірка лише для читання: COM-порти, звукові карти, інші радіопрограми, годинник Windows, UDP до журналу, і що змінилося з сеансу, який працював</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx blocked: the instance “%1” of the lock group “%2” is transmitting. Tx starts when it ends, if still in time, otherwise in the next Tx period.</source>
+        <translation>TX заблоковано: екземпляр «%1» групи блокування «%2» передає. TX почнеться, коли він закінчить, якщо ще встигає, інакше в наступному періоді TX.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx stopped: another instance of the lock group “%1” took over while this one was stuck.</source>
+        <translation>TX зупинено: інший екземпляр групи блокування «%1» перейняв керування, поки цей завис.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock TX between instances</source>
+        <translation>Блокування TX між екземплярами</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>For two or more NBMODES instances (started with --rig-name) that share an antenna, an amplifier or a band: an instance never starts transmitting while another instance of the same lock group is transmitting. Turn it on in every instance that must take part. If an instance closes badly the lock is released at once; if it hangs, after %1 s. Only on this PC, no network.</source>
+        <translation>Для двох або більше екземплярів NBMODES (запущених з --rig-name), що ділять антену, підсилювач або діапазон: екземпляр ніколи не починає передачу, поки передає інший екземпляр тієї самої групи блокування. Увімкніть це в кожному екземплярі, що має брати участь. Якщо екземпляр закривається аварійно, блокування знімається одразу; якщо він зависає — через %1 с. Лише на цьому ПК, без мережі.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Block TX if another instance is transmitting</source>
+        <translation>Блокувати TX, якщо передає інший екземпляр</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Only the instances with the same group block each other (capitals and spaces at the ends do not count)</source>
+        <translation>Блокують один одного лише екземпляри з однаковою групою (великі літери й пробіли на кінцях не враховуються)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock group:</source>
+        <translation>Група блокування:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: the lock is not available on this PC.</source>
+        <translation>Зараз: блокування недоступне на цьому ПК.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: no instance of the group “%1” is transmitting.</source>
+        <translation>Зараз: жоден екземпляр групи «%1» не передає.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: this instance is transmitting (group “%1”).</source>
+        <translation>Зараз: цей екземпляр передає (група «%1»).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: “%1” is transmitting (group “%2”).</source>
+        <translation>Зараз: «%1» передає (група «%2»).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock TX between instances…</source>
+        <translation>Блокування TX між екземплярами…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Instances of NBMODES of the same lock group never transmit at the same time</source>
+        <translation>Екземпляри NBMODES однієї групи блокування ніколи не передають одночасно</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Warning: the Tx lock between instances is not available on this PC: this instance does not check the others.</source>
+        <translation>Увага: блокування TX між екземплярами недоступне на цьому ПК: цей екземпляр не перевіряє інші.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx waits: it is the turn of the instance %1 of the lock group “%2”, this one transmitted last.</source>
+        <translation>TX чекає: черга екземпляра %1 групи блокування «%2», цей передавав останнім.</translation>
+    </message>
+    <message>
+        <source>Create support package…</source>
+        <translation>Створити пакет для підтримки…</translation>
+    </message>
+    <message>
+        <source>A .zip for IC8TEM with the verbose log, the settings without passwords and a description of the PC. Nothing is sent.</source>
+        <translation>Файл .zip для IC8TEM з докладним журналом, налаштуваннями без паролів і описом ПК. Нічого не надсилається.</translation>
+    </message>
+    <message>
+        <source>Parks on the Air activators (api.pota.app), read every 90 s while this window is open</source>
+        <translation>Активатори Parks on the Air (api.pota.app), зчитуються кожні 90 с, поки це вікно відкрите</translation>
+    </message>
+    <message>
+        <source>POTA: %1 spots, %2 UTC</source>
+        <translation>POTA: %1 спотів, %2 UTC</translation>
+    </message>
+    <message>
+        <source>POTA: %1</source>
+        <translation>POTA: %1</translation>
+    </message>
+    <message>
+        <source>green rows = POTA</source>
+        <translation>зелені рядки = POTA</translation>
+    </message>
+    <message>
+        <source>POTA spot by %1</source>
+        <translation>спот POTA від %1</translation>
+    </message>
+    <message>
+        <source>Missed CQs: that CQ was heard in %1, now the mode is %2</source>
+        <translation>Пропущені CQ: цей CQ почуто в %1, зараз режим %2</translation>
+    </message>
+    <message>
+        <source>Missed CQs: that CQ was heard on %1, now the band is %2</source>
+        <translation>Пропущені CQ: цей CQ почуто на %1, зараз діапазон %2</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: not while transmitting</source>
+        <translation>TX у вільному проміжку: не під час передачі</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: only in FT8 and FT4 (not as Fox)</source>
+        <translation>TX у вільному проміжку: лише у FT8 і FT4 (не як Fox)</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: no decodes yet on this band</source>
+        <translation>TX у вільному проміжку: на цьому діапазоні ще немає декодувань</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: no free gap of at least %1 Hz, Tx stays at %2 Hz</source>
+        <translation>TX у вільному проміжку: немає вільного проміжку щонайменше %1 Гц, TX залишається на %2 Гц</translation>
+    </message>
+    <message>
+        <source>Tx %1 Hz: middle of the free gap %2-%3 Hz (decodes of the last %4 periods)</source>
+        <translation>TX %1 Гц: середина вільного проміжку %2-%3 Гц (декодування останніх %4 періодів)</translation>
+    </message>
+    <message>
+        <source>TX in the widest free gap</source>
+        <translation>TX у найширшому вільному проміжку</translation>
+    </message>
+    <message>
+        <source>Moves the Tx frequency to the middle of the widest free stretch between 250 and 2950 Hz, looking at the decodes of the last 4 periods (FT8, FT4). Only when you ask: never by itself.</source>
+        <translation>Переносить частоту TX на середину найширшої вільної ділянки між 250 і 2950 Гц, дивлячись на декодування останніх 4 періодів (FT8, FT4). Лише на ваш запит: ніколи самостійно.</translation>
+    </message>
+    <message>
+        <source>Tx in the widest free gap (Ctrl+Shift+T)</source>
+        <translation>TX у найширшому вільному проміжку (Ctrl+Shift+T)</translation>
+    </message>
+    <message>
+        <source>Tx in the widest free gap</source>
+        <translation>TX у найширшому вільному проміжку</translation>
+    </message>
+    <message>
+        <source>Missed CQs…</source>
+        <translation>Пропущені CQ…</translation>
+    </message>
+    <message>
+        <source>Who called CQ and is not in the log on that band: call, band, last SNR, times heard, how long ago. Collects only while the window is open.</source>
+        <translation>Хто кликав CQ і кого немає в журналі на цьому діапазоні: позивний, діапазон, останній SNR, скільки разів почуто, як давно. Збирає лише поки вікно відкрите.</translation>
+    </message>
+    <message>
+        <source>Hide fixed carriers (learned mask)</source>
+        <translation>Приховувати постійні несучі (вивчена маска)</translation>
+    </message>
+    <message>
+        <source>Learns the audio frequencies with a fixed carrier (it stays when you change the radio frequency) and draws them at the noise level in the waterfall. Only the drawing: the decoders get the audio unchanged. The mask turns off by itself when the carrier goes away and is kept between starts.</source>
+        <translation>Вивчає аудіочастоти з постійною несучою (вона залишається, коли ви змінюєте частоту трансивера) і малює їх на рівні шуму у водоспаді. Лише малювання: декодери отримують аудіо без змін. Маска вимикається сама, коли несуча зникає, і зберігається між запусками.</translation>
+    </message>
+    <message>
+        <source>JT65 stops after this many decodes in one period (as MSHV «Max decoded signals»): on slow computers the decoder finishes in time. All = no limit</source>
+        <translation>JT65 зупиняється після стількох декодувань за період (як «Max decoded signals» у MSHV): на повільних комп'ютерах декодер встигає вчасно. Усі = без обмеження</translation>
+    </message>
+    <message>
+        <source>Meteor scatter: line for periods without decodes</source>
+        <translation>Метеорне розсіювання: рядок для періодів без декодувань</translation>
+    </message>
+    <message>
+        <source>In Band Activity a dashed line «no decodes» marks each receive period with nothing decoded (as MSHV). Not for transmit periods or periods excluded from receive</source>
+        <translation>В «Активність на діапазоні» пунктирний рядок «немає декодувань» позначає кожен період прийому, у якому нічого не декодовано (як у MSHV). Не для періодів передачі або періодів, виключених з прийому</translation>
+    </message>
+    <message>
+        <source>Warn when calling a station already worked (band and mode)</source>
+        <translation>Попереджати під час виклику станції, з якою вже працювали (діапазон і режим)</translation>
+    </message>
+    <message>
+        <source>After a double click on a decode, the status bar says if the call is already in the log on this band and mode. Only a warning: the call goes on as usual</source>
+        <translation>Після подвійного клацання на декодуванні рядок стану повідомляє, чи позивний уже є в журналі на цьому діапазоні й режимі. Лише попередження: виклик триває як зазвичай</translation>
+    </message>
+    <message>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>Щоденна копія журналу (останні 14 днів)</translation>
+    </message>
+    <message>
+        <source>Every day, and then every hour, the ADIF log and wsjtx.log are copied to the folder log-copies (one folder per day, the last 14 are kept)</source>
+        <translation>Щодня, а потім щогодини журнал ADIF і wsjtx.log копіюються в теку log-copies (одна тека на день, зберігаються останні 14)</translation>
+    </message>
+    <message>
+        <source>Open the log copies folder</source>
+        <translation>Відкрити теку копій журналу</translation>
+    </message>
+    <message>
+        <source>Open the crash reports folder</source>
+        <translation>Відкрити теку звітів про збої</translation>
+    </message>
+    <message>
+        <source>Export NBMODES settings to a file…</source>
+        <translation>Експортувати налаштування NBMODES у файл…</translation>
+    </message>
+    <message>
+        <source>Writes all settings to an .ini file, without passwords and service keys</source>
+        <translation>Записує всі налаштування у файл .ini, без паролів і ключів сервісів</translation>
+    </message>
+    <message>
+        <source>Import NBMODES settings from a file…</source>
+        <translation>Імпортувати налаштування NBMODES з файлу…</translation>
+    </message>
+    <message>
+        <source>Reads a file made with «Export NBMODES settings»: the values apply at the next start</source>
+        <translation>Читає файл, створений через «Експортувати налаштування NBMODES»: значення застосовуються під час наступного запуску</translation>
+    </message>
+    <message>
+        <source>Warn if ALC stays over half scale</source>
+        <translation>Попереджати, якщо ALC тримається вище половини шкали</translation>
+    </message>
+    <message>
+        <source>During TX, if the radio ALC stays over 50% for 3 seconds the status bar warns once per transmission: lower Vol TX (digital modes should not use ALC). Needs power and SWR from CAT</source>
+        <translation>Якщо під час TX ALC трансивера 3 секунди тримається вище 50%, рядок стану попереджає один раз за передачу: знизьте Vol TX (цифрові режими не повинні використовувати ALC). Потрібні потужність і КСХ через CAT</translation>
+    </message>
+    <message>
+        <source>Warn if power drops under half</source>
+        <translation>Попереджати, якщо потужність падає нижче половини</translation>
+    </message>
+    <message>
+        <source>During TX, if the power read from the radio stays under half of the previous transmission on this band for 3 seconds, the status bar warns once: check antenna, amplifier and cables</source>
+        <translation>Якщо під час TX потужність, зчитана з трансивера, 3 секунди тримається нижче половини попередньої передачі на цьому діапазоні, рядок стану попереджає один раз: перевірте антену, підсилювач і кабелі</translation>
+    </message>
+    <message>
+        <source>Send 73 after RR73</source>
+        <translation>Надсилати 73 після RR73</translation>
+    </message>
+    <message>
+        <source>On (usual): after my R+report and the DX&apos;s RR73, one 73 is sent. Off (as MSHV): the QSO is logged at the RR73 and the transmission stops without the 73. FT8, FT4, FT2 and Q65; not with special activities or Multi Answer</source>
+        <translation>Увімкнено (звичайно): після мого R+рапорт і RR73 від DX надсилається одне 73. Вимкнено (як у MSHV): QSO записується на RR73, і передача зупиняється без 73. FT8, FT4, FT2 і Q65; не зі спеціальними активностями чи Multi Answer</translation>
+    </message>
+    <message>
+        <source>NBMODES closed by a crash last time: report saved (File › Log › Open the crash reports folder)</source>
+        <translation>Минулого разу NBMODES закрився через збій: звіт збережено (Файл › Журнал › Відкрити теку звітів про збої)</translation>
+    </message>
+    <message>
+        <source>no decodes</source>
+        <translation>немає декодувань</translation>
+    </message>
+    <message>
+        <source>Export NBMODES settings</source>
+        <translation>Експорт налаштувань NBMODES</translation>
+    </message>
+    <message>
+        <source>Settings (*.ini)</source>
+        <translation>Налаштування (*.ini)</translation>
+    </message>
+    <message>
+        <source>Could not write %1</source>
+        <translation>Не вдалося записати %1</translation>
+    </message>
+    <message>
+        <source>Settings exported: %1 values (passwords and keys left out)</source>
+        <translation>Налаштування експортовано: %1 значень (паролі й ключі пропущено)</translation>
+    </message>
+    <message>
+        <source>Import NBMODES settings</source>
+        <translation>Імпорт налаштувань NBMODES</translation>
+    </message>
+    <message>
+        <source>No settings found in %1</source>
+        <translation>У %1 не знайдено налаштувань</translation>
+    </message>
+    <message>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other configurations, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>%1 значень буде застосовано під час наступного запуску NBMODES (паролі, положення вікон, інші конфігурації, теки, порти трансивера, звукові карти, позивний і локатор не змінюються). Продовжити?</translation>
+    </message>
+    <message>
+        <source>Close and restart NBMODES to apply the settings.</source>
+        <translation>Закрийте й знову запустіть NBMODES, щоб застосувати налаштування.</translation>
+    </message>
+    <message>
+        <source>ALC at %1%: lower Vol TX</source>
+        <translation>ALC на %1%: знизьте Vol TX</translation>
+    </message>
+    <message>
+        <source>Power %1 W, under half of the last transmission (%2 W): check antenna and cables</source>
+        <translation>Потужність %1 Вт, нижче половини останньої передачі (%2 Вт): перевірте антену й кабелі</translation>
+    </message>
+    <message>
+        <source>%1 is already in the log on %2 %3</source>
+        <translation>%1 уже є в журналі на %2 %3</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>Free split: the rig is used only for PTT</source>
+        <translation>Вільне рознесення: трансивер використовується лише для PTT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>The program sends no TX frequency to the rig: choose Settings › Radio › Rig “None” with PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”, and tune the rig by hand. The frequency shown and logged is the one of the pair, e.g. QO-100: RX 10489.540, TX 2400.040 MHz (rig at 432.040 MHz with a 1968 MHz up-converter).</source>
+        <translation>Програма не надсилає трансиверу частоту TX: виберіть Налаштування › Трансивер › Трансивер «Немає» з PTT DTR або RTS на COM-порту трансивера (або VOX), Рознесення частот «Немає», і налаштуйте трансивер вручну. Показана й записана частота — це частота пари, напр. QO-100: RX 10489.540, TX 2400.040 МГц (трансивер на 432.040 МГц з конвертером 1968 МГц).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>Free split: the rig is only the PTT. Settings › Radio: Rig “None” and PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”. The program sends no TX frequency: tune the rig by hand so that it transmits on the uplink %1 MHz at the dial (rig dial = uplink minus the up-converter oscillator, e.g. 2400.040 − 1968 = 432.040 MHz). The frequency shown is the downlink: “OK and go to RX frequency” puts it on %2 MHz. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; transmission is refused only if the uplink falls outside the transponder.</source>
+        <translation>Вільне рознесення: трансивер — лише PTT. Налаштування › Трансивер: Трансивер «Немає» і PTT DTR або RTS на COM-порту трансивера (або VOX), Рознесення частот «Немає». Програма не надсилає частоту TX: налаштуйте трансивер вручну, щоб він передавав на uplink %1 МГц за шкалою (шкала трансивера = uplink мінус генератор конвертера, напр. 2400.040 − 1968 = 432.040 МГц). Показана частота — downlink: «OK і перейти на частоту RX» ставить її на %2 МГц. QSO записується на uplink (FREQ/BAND) з downlink у FREQ_RX/BAND_RX; передача відхиляється лише якщо uplink виходить за межі транспондера.</translation>
+    </message>
 </context>
 <context>
     <name>NbmIc7300Checkup</name>
@@ -17800,6 +21411,326 @@ At the end time (or when you close the program) you are asked whether you want t
         <location filename="../widgets/NbmIc7300CheckupDialog.cpp" line="299"/>
         <source>Guided test of the IC-7300 (HF)…</source>
         <translation>Покрокова перевірка IC-7300 (HF)…</translation>
+    </message>
+    <message>
+        <source>CAT over USB</source>
+        <translation>CAT через USB</translation>
+    </message>
+    <message>
+        <source>Connect the IC-7300 with the USB cable. Settings › Radio: rig «Icom IC-7300» (Hamlib 3073), the COM port of the radio, 115200 baud; on the radio: Menu › Set › Connectors › CI-V USB Baud Rate 115200, CI-V USB Echo Back OFF. Press «Test CAT».</source>
+        <translation>Під'єднайте IC-7300 кабелем USB. Налаштування › Трансивер: трансивер «Icom IC-7300» (Hamlib 3073), COM-порт трансивера, 115200 бод; на трансивері: Menu › Set › Connectors › CI-V USB Baud Rate 115200, CI-V USB Echo Back OFF. Натисніть «Перевірити CAT».</translation>
+    </message>
+    <message>
+        <source>The «Test CAT» button turns green and the main window shows the frequency of the radio.</source>
+        <translation>Кнопка «Перевірити CAT» стає зеленою, а головне вікно показує частоту трансивера.</translation>
+    </message>
+    <message>
+        <source>Frequency read (20 m)</source>
+        <translation>Зчитування частоти (20 м)</translation>
+    </message>
+    <message>
+        <source>Turn the main dial of the radio to 14.074 MHz.</source>
+        <translation>Поверніть головну ручку трансивера на 14.074 МГц.</translation>
+    </message>
+    <message>
+        <source>The frequency in the main window follows the dial within about one second.</source>
+        <translation>Частота в головному вікні слідує за ручкою приблизно протягом секунди.</translation>
+    </message>
+    <message>
+        <source>Frequency write (40 m and 20 m)</source>
+        <translation>Запис частоти (40 м і 20 м)</translation>
+    </message>
+    <message>
+        <source>Choose 40 m in the band list of the main window, then 20 m.</source>
+        <translation>Виберіть 40 м у списку діапазонів головного вікна, потім 20 м.</translation>
+    </message>
+    <message>
+        <source>The radio moves to 7.074.00 and then to 14.074.00, with no error message.</source>
+        <translation>Трансивер переходить на 7.074.00, а потім на 14.074.00, без повідомлень про помилку.</translation>
+    </message>
+    <message>
+        <source>Mode USB-D (DATA)</source>
+        <translation>Режим USB-D (DATA)</translation>
+    </message>
+    <message>
+        <source>Settings › Radio › Mode: «Data/Pkt». Change band once so the mode is sent.</source>
+        <translation>Налаштування › Трансивер › Режим: «Data/Pkt». Змініть діапазон один раз, щоб режим було надіслано.</translation>
+    </message>
+    <message>
+        <source>The display of the radio shows USB-D (USB with the D of DATA), not plain USB.</source>
+        <translation>Дисплей трансивера показує USB-D (USB з D від DATA), а не просто USB.</translation>
+    </message>
+    <message>
+        <source>PTT over CAT</source>
+        <translation>PTT через CAT</translation>
+    </message>
+    <message>
+        <source>Connect a dummy load or a tuned antenna and set the RF power of the radio low (10 %). Settings › Radio › PTT method: CAT. Press «Test PTT» yourself, then press it again to stop.</source>
+        <translation>Під'єднайте еквівалент навантаження або налаштовану антену і встановіть низьку ВЧ-потужність трансивера (10 %). Налаштування › Трансивер › Метод PTT: CAT. Натисніть «Перевірити PTT» самі, потім натисніть знову, щоб зупинити.</translation>
+    </message>
+    <message>
+        <source>The radio goes to TX (red TX light) and comes back to RX when you press the button again.</source>
+        <translation>Трансивер переходить на TX (червоний індикатор TX) і повертається на RX, коли ви знову натискаєте кнопку.</translation>
+    </message>
+    <message>
+        <source>Test PTT</source>
+        <translation>Перевірити PTT</translation>
+    </message>
+    <message>
+        <source>RF power read and set</source>
+        <translation>Зчитування й встановлення ВЧ-потужності</translation>
+    </message>
+    <message>
+        <source>Look at the «Power» slider next to Vol TX (it appears only when the radio offers its RF power). Move it to 10 %.</source>
+        <translation>Подивіться на повзунок «Потужність» поруч із Vol TX (він з'являється лише тоді, коли трансивер надає свою ВЧ-потужність). Встановіть його на 10 %.</translation>
+    </message>
+    <message>
+        <source>The slider starts at the RF POWER value of the radio; after moving it the radio shows 10 % (no transmission is needed).</source>
+        <translation>Повзунок починає зі значення RF POWER трансивера; після переміщення трансивер показує 10 % (передача не потрібна).</translation>
+    </message>
+    <message>
+        <source>RX audio level</source>
+        <translation>Рівень аудіо RX</translation>
+    </message>
+    <message>
+        <source>Settings › Audio › Input: «USB Audio CODEC» of the radio. Listen to 14.074 MHz with the band open.</source>
+        <translation>Налаштування › Аудіо › Вхід: «USB Audio CODEC» трансивера. Слухайте 14.074 МГц при відкритому діапазоні.</translation>
+    </message>
+    <message>
+        <source>The level meter at the bottom left stays between 30 and 60 dB (green); the waterfall shows the FT8 signals.</source>
+        <translation>Індикатор рівня внизу ліворуч тримається між 30 і 60 dB (зелений); водоспад показує сигнали FT8.</translation>
+    </message>
+    <message>
+        <source>Tune at low power into a dummy load</source>
+        <translation>Налаштування тоном на малій потужності на еквівалент навантаження</translation>
+    </message>
+    <message>
+        <source>Dummy load connected, RF power 10 %. Press «Tune» yourself; press it again to stop.</source>
+        <translation>Еквівалент навантаження під'єднано, ВЧ-потужність 10 %. Натисніть «Налаштування тоном» самі; натисніть знову, щоб зупинити.</translation>
+    </message>
+    <message>
+        <source>The radio sends a carrier of about 10 W for the time chosen and then stops; SWR close to 1.</source>
+        <translation>Трансивер передає несучу близько 10 Вт протягом вибраного часу, а потім зупиняється; КСХ близько 1.</translation>
+    </message>
+    <message>
+        <source>Tune</source>
+        <translation>Налаштування тоном</translation>
+    </message>
+    <message>
+        <source>ALC at zero</source>
+        <translation>ALC на нулі</translation>
+    </message>
+    <message>
+        <source>During Tune, show the ALC meter on the radio (METER key). Lower Vol TX (or USB MOD Level of the radio) until the ALC bar disappears.</source>
+        <translation>Під час налаштування тоном покажіть вимірювач ALC на трансивері (клавіша METER). Знижуйте Vol TX (або USB MOD Level трансивера), доки смуга ALC не зникне.</translation>
+    </message>
+    <message>
+        <source>ALC at zero with the power still steady: the transmitted signal is clean.</source>
+        <translation>ALC на нулі, а потужність стабільна: переданий сигнал чистий.</translation>
+    </message>
+    <message>
+        <source>FT8 decodes on 14.074</source>
+        <translation>Декодування FT8 на 14.074</translation>
+    </message>
+    <message>
+        <source>Mode FT8, band 20 m (14.074 MHz), F Tol at the maximum. Wait two periods.</source>
+        <translation>Режим FT8, діапазон 20 м (14.074 МГц), F Tol на максимумі. Зачекайте два періоди.</translation>
+    </message>
+    <message>
+        <source>Lines appear in Band Activity within 30 seconds.</source>
+        <translation>Рядки з'являються в «Активність на діапазоні» протягом 30 секунд.</translation>
+    </message>
+    <message>
+        <source>DT of the decodes</source>
+        <translation>DT декодувань</translation>
+    </message>
+    <message>
+        <source>Look at the DT column of the decoded lines.</source>
+        <translation>Подивіться на стовпець DT декодованих рядків.</translation>
+    </message>
+    <message>
+        <source>Most stations are between -0.5 and +0.5 s; if not, synchronize the PC clock.</source>
+        <translation>Більшість станцій між -0.5 і +0.5 с; якщо ні, синхронізуйте годинник ПК.</translation>
+    </message>
+    <message>
+        <source>Complete FT8 QSO with Auto Seq</source>
+        <translation>Повне QSO FT8 з Автопосл.</translation>
+    </message>
+    <message>
+        <source>Auto Seq on. Double-click a CQ and press «Enable Tx» yourself; answer as usual.</source>
+        <translation>Автопосл. увімкнено. Двічі клацніть CQ і самі натисніть «Дозволити передачу»; відповідайте як зазвичай.</translation>
+    </message>
+    <message>
+        <source>The sequence reaches RR73/73 by itself and the Log QSO window opens.</source>
+        <translation>Послідовність сама доходить до RR73/73, і відкривається вікно «Записати QSO».</translation>
+    </message>
+    <message>
+        <source>Enable Tx</source>
+        <translation>Дозволити передачу</translation>
+    </message>
+    <message>
+        <source>TX watchdog</source>
+        <translation>Сторожовий таймер TX</translation>
+    </message>
+    <message>
+        <source>Settings › General › Tx watchdog: a short time for the test (e.g. 2 min). Call CQ with «Enable Tx» yourself and wait without touching anything.</source>
+        <translation>Налаштування › Загальні › Сторожовий таймер TX: короткий час для тесту (напр. 2 хв). Самі покличте CQ з «Дозволити передачу» і чекайте, нічого не торкаючись.</translation>
+    </message>
+    <message>
+        <source>When the time is over, TX stops by itself and the watchdog message is shown.</source>
+        <translation>Коли час мине, TX зупиняється сам і показується повідомлення сторожового таймера.</translation>
+    </message>
+    <message>
+        <source>Right click on Enable Tx (hold the call)</source>
+        <translation>Права кнопка на «Дозволити передачу» (утримання виклику)</translation>
+    </message>
+    <message>
+        <source>With a callsign in the DX Call box, right-click «Enable Tx».</source>
+        <translation>З позивним у полі «Позивний DX» клацніть правою кнопкою на «Дозволити передачу».</translation>
+    </message>
+    <message>
+        <source>The callsign is held: you call it for the watchdog time, then the program waits again without calling.</source>
+        <translation>Позивний утримується: ви кличете його протягом часу сторожового таймера, потім програма знову чекає, не кличучи.</translation>
+    </message>
+    <message>
+        <source>Split / Fake It</source>
+        <translation>Рознесення / Імітувати</translation>
+    </message>
+    <message>
+        <source>Settings › Radio › Split operation: «Rig», then «Fake It». Each time, transmit yourself with «Tune» with the TX frequency above 2000 Hz.</source>
+        <translation>Налаштування › Трансивер › Рознесення частот: «Трансивер», потім «Імітувати». Щоразу самі передавайте через «Налаштування тоном» з частотою TX вище 2000 Гц.</translation>
+    </message>
+    <message>
+        <source>«Rig»: the radio uses VFO B for TX. «Fake It»: the radio frequency moves during TX. In both cases the audio tone stays between 1500 and 2000 Hz.</source>
+        <translation>«Трансивер»: трансивер використовує VFO B для TX. «Імітувати»: частота трансивера зсувається під час TX. В обох випадках аудіотон залишається між 1500 і 2000 Гц.</translation>
+    </message>
+    <message>
+        <source>Frequency after a band change</source>
+        <translation>Частота після зміни діапазону</translation>
+    </message>
+    <message>
+        <source>Go to 40 m, then 20 m, then back to 40 m with the band list.</source>
+        <translation>Перейдіть на 40 м, потім на 20 м, потім знову на 40 м через список діапазонів.</translation>
+    </message>
+    <message>
+        <source>The radio comes back to 7.074.00 in USB-D every time; no wrong band, no wrong mode.</source>
+        <translation>Трансивер щоразу повертається на 7.074.00 в USB-D; жодного неправильного діапазону, жодного неправильного режиму.</translation>
+    </message>
+    <message>
+        <source>PASSED</source>
+        <translation>ПРОЙДЕНО</translation>
+    </message>
+    <message>
+        <source>FAILED</source>
+        <translation>НЕ ПРОЙДЕНО</translation>
+    </message>
+    <message>
+        <source>SKIPPED</source>
+        <translation>ПРОПУЩЕНО</translation>
+    </message>
+    <message>
+        <source>NOT DONE</source>
+        <translation>НЕ ВИКОНАНО</translation>
+    </message>
+    <message>
+        <source>NBMODES-IC8TEM guided test of the IC-7300 (HF)</source>
+        <translation>Покроковий тест IC-7300 (КХ) у NBMODES-IC8TEM</translation>
+    </message>
+    <message>
+        <source>Version: %1</source>
+        <translation>Версія: %1</translation>
+    </message>
+    <message>
+        <source>Date: %1 UTC</source>
+        <translation>Дата: %1 UTC</translation>
+    </message>
+    <message>
+        <source>Passed %1, failed %2, skipped %3, not done %4 (of %5)</source>
+        <translation>Пройдено %1, не пройдено %2, пропущено %3, не виконано %4 (з %5)</translation>
+    </message>
+    <message>
+        <source>The test never transmits by itself: every transmission was started by the operator.</source>
+        <translation>Тест ніколи не передає сам: кожну передачу запускав оператор.</translation>
+    </message>
+    <message>
+        <source>Expected: %1</source>
+        <translation>Очікується: %1</translation>
+    </message>
+    <message>
+        <source>Note: %1</source>
+        <translation>Примітка: %1</translation>
+    </message>
+    <message>
+        <source>Guided test of the IC-7300 (HF)</source>
+        <translation>Покроковий тест IC-7300 (КХ)</translation>
+    </message>
+    <message>
+        <source>The test does not control the radio and never transmits: every transmission is started by you with the button named in the step. Use a dummy load or a tuned antenna and low power.</source>
+        <translation>Тест не керує трансивером і ніколи не передає: кожну передачу запускаєте ви кнопкою, названою в кроці. Використовуйте еквівалент навантаження або налаштовану антену і малу потужність.</translation>
+    </message>
+    <message>
+        <source>What to do</source>
+        <translation>Що робити</translation>
+    </message>
+    <message>
+        <source>Expected result</source>
+        <translation>Очікуваний результат</translation>
+    </message>
+    <message>
+        <source>Note (optional)</source>
+        <translation>Примітка (необов'язково)</translation>
+    </message>
+    <message>
+        <source>What you saw: COM port, values read, messages…</source>
+        <translation>Що ви бачили: COM-порт, зчитані значення, повідомлення…</translation>
+    </message>
+    <message>
+        <source>Passed</source>
+        <translation>Пройдено</translation>
+    </message>
+    <message>
+        <source>Failed</source>
+        <translation>Не пройдено</translation>
+    </message>
+    <message>
+        <source>Skip</source>
+        <translation>Пропустити</translation>
+    </message>
+    <message>
+        <source>Save report</source>
+        <translation>Зберегти звіт</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Закрити</translation>
+    </message>
+    <message>
+        <source>The report could not be saved in %1</source>
+        <translation>Не вдалося зберегти звіт у %1</translation>
+    </message>
+    <message>
+        <source>Report saved: %1</source>
+        <translation>Звіт збережено: %1</translation>
+    </message>
+    <message>
+        <source>Step %1 of %2</source>
+        <translation>Крок %1 з %2</translation>
+    </message>
+    <message>
+        <source>This step needs a transmission. Start it yourself with «%1» in the main window and stop it yourself: the test never transmits.</source>
+        <translation>Цей крок потребує передачі. Запустіть її самі кнопкою «%1» у головному вікні й самі зупиніть: тест ніколи не передає.</translation>
+    </message>
+    <message>
+        <source>Depends on a step that did not pass: %1. You can do it anyway or skip it.</source>
+        <translation>Залежить від кроку, який не пройдено: %1. Можна однаково виконати його або пропустити.</translation>
+    </message>
+    <message>
+        <source>Passed %1 · failed %2 · skipped %3 · to do %4</source>
+        <translation>Пройдено %1 · не пройдено %2 · пропущено %3 · залишилось %4</translation>
+    </message>
+    <message>
+        <source>test complete</source>
+        <translation>тест завершено</translation>
     </message>
 </context>
 <context>
@@ -18297,6 +22228,106 @@ At the end time (or when you close the program) you are asked whether you want t
         <location filename="../widgets/NbmPingDisplay.cpp" line="229"/>
         <source>no previous period yet</source>
         <translation>попереднього періоду ще немає</translation>
+    </message>
+    <message>
+        <source>cannot write to %1: %2</source>
+        <translation>неможливо записати в %1: %2</translation>
+    </message>
+    <message>
+        <source>choose the serial port of the radio in Settings &gt; Radio</source>
+        <translation>виберіть послідовний порт трансивера в Налаштування &gt; Трансивер</translation>
+    </message>
+    <message>
+        <source>cannot open %1: %2</source>
+        <translation>неможливо відкрити %1: %2</translation>
+    </message>
+    <message>
+        <source>the serial port is closed</source>
+        <translation>послідовний порт закрито</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSpyServer.cpp" line="1"/>
+        <source>SpyServer: cannot read «%1» (example: 192.168.1.20:5555 rate=48000 gain=10 fmt=int16)</source>
+        <translation>SpyServer: неможливо прочитати «%1» (приклад: 192.168.1.20:5555 rate=48000 gain=10 fmt=int16)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSpyServer.cpp" line="1"/>
+        <source>SpyServer (Airspy, network)</source>
+        <translation>SpyServer (Airspy, мережа)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: cannot read «%1» (example: kiwi.example.org:8073 pwd=secret ritardo=0.8)</source>
+        <translation>KiwiSDR: неможливо прочитати «%1» (приклад: kiwi.example.org:8073 pwd=secret ritardo=0.8)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: write the address of the receiver in File or DLL (example: kiwi.example.org:8073)</source>
+        <translation>KiwiSDR: впишіть адресу приймача в поле «Файл або DLL» (приклад: kiwi.example.org:8073)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR I/Q</source>
+        <translation>KiwiSDR I/Q</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR audio</source>
+        <translation>KiwiSDR аудіо</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
+        <translation>KiwiSDR: забагато користувачів, усі канали зайняті; нова спроба через 30 с</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
+        <translation>KiwiSDR: пароль відхилено або немає вільного каналу без пароля (pwd= у полі «Файл або DLL»); нова спроба через 30 с</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
+        <translation>KiwiSDR: приймач вимкнено або він оновлюється; нова спроба через 30 с</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver sends to another address (%1): write it in File or DLL</source>
+        <translation>KiwiSDR: приймач надсилає на іншу адресу (%1): впишіть її в поле «Файл або DLL»</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
+        <translation>KiwiSDR: досягнуто ліміту часу приймача (%1); нова спроба через 30 с</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: delay %1 s is too much for FT8 (above 2 s)</source>
+        <translation>KiwiSDR: затримка %1 с завелика для FT8 (понад 2 с)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver sends no GPS time, DT not corrected (write ritardo= in File or DLL)</source>
+        <translation>KiwiSDR: приймач не надсилає час GPS, DT не скориговано (впишіть ritardo= у поле «Файл або DLL»)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: network delay %1 s is too much for FT8 (above 2 s)</source>
+        <translation>KiwiSDR: мережева затримка %1 с завелика для FT8 (понад 2 с)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: %1 MHz is outside the range of the receiver (0-30 MHz)</source>
+        <translation>KiwiSDR: %1 МГц поза діапазоном приймача (0-30 МГц)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmGpu.cpp"/>
+        <source>drawn by the CPU: with this graphics card the GPU waterfall kept taking more memory</source>
+        <translation>малюється процесором (CPU): з цією відеокартою водоспад на GPU забирав дедалі більше пам'яті</translation>
+    </message>
+    <message>
+        <source>DXCC not confirmed on LoTW</source>
+        <translation>DXCC не підтверджено в LoTW</translation>
     </message>
 </context>
 <context>
@@ -19134,6 +23165,11 @@ Error(%2): %3</source>
         <location filename="../widgets/SplashScreen.cpp" line="38"/>
         <source>NBMODES-IC8TEM startup information. Esc to close.</source>
         <translation>Інформація під час запуску NBMODES-IC8TEM. Esc — закрити.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/SplashScreen.cpp" line="20"/>
+        <source>Do not show this again</source>
+        <translation>Більше не показувати</translation>
     </message>
 </context>
 <context>
@@ -20088,6 +24124,18 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
         <location filename="../widgets/widegraph.cpp" line="653"/>
         <source>Read Palette</source>
         <translation>Прочитати палітру</translation>
+    </message>
+    <message>
+        <source>Controls</source>
+        <translation>Керування</translation>
+    </message>
+    <message>
+        <source>Scale</source>
+        <translation>Масштаб</translation>
+    </message>
+    <message>
+        <source>Scale spectrum by median value.</source>
+        <translation>Масштабувати спектр за медіанним значенням.</translation>
     </message>
 </context>
 <context>
@@ -23230,6 +27278,37 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
         <source>Worked-before matching follows &apos;Highlight by Mode&apos; and &apos;Include extra WAE entities&apos; on Colors.</source>
         <translation>Перевірка попередніх зв&apos;язків враховує параметри «Виділяти за режимом» і «Враховувати додаткові суб&apos;єкти WAE» на вкладці «Кольори».</translation>
     </message>
+    <message>
+        <source>Switch on the radio at startup</source>
+        <translation>Вмикати трансивер під час запуску</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;At the first CAT connection after NBMODES starts, switch on the radio via CAT. Hamlib (radios that support it), native Kenwood/Yaesu CAT and TCI. Many radios lose the USB port when switched off: then only a serial port or a network connection can switch them on. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Під час першого CAT-з'єднання після запуску NBMODES вмикати трансивер через CAT. Hamlib (трансивери, що це підтримують), власний CAT Kenwood/Yaesu і TCI. Багато трансиверів втрачають USB-порт, коли вимкнені: тоді ввімкнути їх може лише послідовний порт або мережеве з'єднання. Типово вимкнено.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Switch off the radio when closing</source>
+        <translation>Вимикати трансивер під час закриття</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching configuration or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Коли ви закриваєте NBMODES і підтверджуєте вихід, вимикати трансивер через CAT. Ніколи під час передачі або з дозволеною передачею, після помилки CAT або збою, під час перезапуску CAT, зміни конфігурації чи оновлення, або коли NBMODES ділить трансивер (сервер Rigctl або TCI). Hamlib і власний CAT на послідовному або USB-порту; не TCI і не мережеві трансивери. Типово вимкнено.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.ui" line="2860"/>
+        <source>Identify as WSJT-X over UDP</source>
+        <translation>Представлятися як WSJT-X через UDP</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.ui" line="2857"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send UDP messages with the client name WSJT-X instead of NBMODES-IC8TEM, for logging programs that accept messages only from WSJT-X (try it if the logging program receives nothing from this program). Do not use it while WSJT-X is sending to the same server: the two programs would look like one.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Надсилати повідомлення UDP з іменем клієнта WSJT-X замість NBMODES-IC8TEM, для програм журналу, що приймають повідомлення лише від WSJT-X (спробуйте, якщо програма журналу нічого не отримує від цієї програми). Не використовуйте, поки WSJT-X надсилає на той самий сервер: дві програми виглядатимуть як одна.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.ui" line="1"/>
+        <source>Free text phrases (as today, menu of the Tx lines)</source>
+        <translation>Фрази вільного тексту (як зараз, меню рядків Tx)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -23356,6 +27435,54 @@ Choose Retry after closing the other instance.</source>
         <translation>Якщо ви добросовісно використовуєте будь-яку частину WSJT-X, MAP65, QMAP або наших супутніх службових програм на умовах GNU General Public License, ви повинні помітно розмістити у своїй похідній роботі таке повідомлення про авторські права:
 
 &quot;The algorithms, source code, look-and-feel of WSJT-X, MAP65, QMAP, and related programs, and protocol specifications for the modes FSK441, FST4, FST4W, FT4, FT8, ISCAT, JT4, JT6M, JT9, JT65, JTMS, JTTY, MSK144, QRA64, Q65, and WSPR are Copyright (C) 2001-2026 by one or more of the following authors: Joseph Taylor, K1JT; Bill Somerville, G4WJS; Steven Franke, K9AN; Nico Palermo, IV3NWV; Greg Beam, KI7MT; Michael Black, W9MDB; Edson Pereira, PY2SDR; Philip Karn, KA9Q; Uwe Risse, DG2YCB; Brian Moran, N9ADG; Roger Rehr, W3SZ; John Nelson, G4KLA; Charlie Suckling, DL3WDG; Terrell Deppe, KJ5HST; David Christle, KD0BTO; and other members of the WSJT™ Development Team.&quot;</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>The previous %1 is still closing: waiting for it to finish...</source>
+        <translation>Попередній %1 ще закривається: чекаємо завершення...</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Don&apos;t wait</source>
+        <translation>Не чекати</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>%1 is already running, but that copy does not respond (it may have got stuck while closing).</source>
+        <translation>%1 уже запущено, але ця копія не відповідає (можливо, зависла під час закриття).</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>«Close the stuck copy and start normally» closes it as Task Manager would and starts with your usual settings.</source>
+        <translation>«Закрити завислу копію і запустити звичайно» закриває її, як це зробив би Диспетчер завдань, і запускає з вашими звичайними налаштуваннями.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Close the stuck copy and start normally</source>
+        <translation>Закрити завислу копію і запустити звичайно</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Second instance for another radio...</source>
+        <translation>Другий екземпляр для іншого трансивера...</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Windows cannot close the stuck copy (%1): it is held inside the driver of the radio&apos;s port.
+
+Unplug the radio&apos;s USB cable for a few seconds (or switch the radio off), plug it in again and start %2 again. If it is still stuck, restart Windows.</source>
+        <translation>Windows не може закрити завислу копію (%1): вона утримується всередині драйвера порту трансивера.
+
+Від'єднайте USB-кабель трансивера на кілька секунд (або вимкніть трансивер), під'єднайте знову й знову запустіть %2. Якщо вона досі зависла, перезапустіть Windows.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>%1 is already open.
+
+To use another radio at the same time, give this instance a name (e.g. IC9700). It starts with a copy of your settings, without the radio: choose its radio in Settings › Radio. Next time you can start it directly with  -r &lt;name&gt;.</source>
+        <translation>%1 уже відкрито.
+
+Щоб водночас використовувати інший трансивер, дайте цьому екземпляру назву (напр. IC9700). Він запускається з копією ваших налаштувань, без трансивера: виберіть його трансивер у Налаштування › Трансивер. Наступного разу можна запустити його одразу з  -r &lt;name&gt;.</translation>
     </message>
 </context>
 <context>
@@ -23774,6 +27901,100 @@ Choose Retry after closing the other instance.</source>
         <source>Remove access</source>
         <translation>Вилучити доступ</translation>
     </message>
+    <message>
+        <source>new</source>
+        <translation>новий</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>never worked</source>
+        <translation>ще не працювали</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>new on %1</source>
+        <translation>новий на %1</translation>
+    </message>
+    <message>
+        <source>DXCC</source>
+        <translation>DXCC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>not found in cty.dat</source>
+        <translation>не знайдено в cty.dat</translation>
+    </message>
+    <message>
+        <source>Continent</source>
+        <translation>Континент</translation>
+    </message>
+    <message>
+        <source>CQ zone</source>
+        <translation>Зона CQ</translation>
+    </message>
+    <message>
+        <source>ITU zone</source>
+        <translation>Зона ITU</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>Локатор</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Позивний</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Distance, azimuth</source>
+        <translation>Відстань, азимут</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>(from the DXCC centre)</source>
+        <translation>(від центру DXCC)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>QSOs in the log</source>
+        <translation>QSO в журналі</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Last QSO</source>
+        <translation>Останнє QSO</translation>
+    </message>
+    <message>
+        <source>Bands</source>
+        <translation>Діапазони</translation>
+    </message>
+    <message>
+        <source>Modes</source>
+        <translation>Режими</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Name (log)</source>
+        <translation>Ім'я (журнал)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Not found on QRZ.com</source>
+        <translation>Не знайдено на QRZ.com</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Ім'я</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Адреса</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>E-mail</source>
+        <translation>E-mail</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ClusterClient</name>
@@ -23824,6 +28045,18 @@ Choose Retry after closing the other instance.</source>
         <location filename="../widgets/NbmCluster.cpp" line="73"/>
         <source>no answer in %1 s</source>
         <translation>немає відповіді за %1 с</translation>
+    </message>
+    <message>
+        <source>(hidden)</source>
+        <translation>(приховано)</translation>
+    </message>
+    <message>
+        <source>(not sent: not connected)</source>
+        <translation>(не надіслано: немає з'єднання)</translation>
+    </message>
+    <message>
+        <source>(not sent: not logged in)</source>
+        <translation>(не надіслано: вхід не виконано)</translation>
     </message>
 </context>
 <context>
@@ -23943,32 +28176,36 @@ Choose Retry after closing the other instance.</source>
         <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
         <translation>Стовпці йдуть у тому порядку, в якому вступають декодери (1°, 2°…): багатопотоковий = BP+OSD (JTDX), потім superldpc (Decodium), якщо BP і OSD не впоралися, потім SD (MSHV), потім FT8S (JTDX, лише в QSO). У QSO SD і FT8S також спершу швидко перевіряють сигнал DX. Стовпці невикористовуваного декодера праворуч, з «—».</translation>
     </message>
+    <message>
+        <source>Lines of the sensitive engine («?») are counted in superldpc.</source>
+        <translation>Рядки чутливого рушія («?») враховуються в superldpc.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::DxccAlert</name>
     <message>
         <source>unknown DXCC</source>
-        <translation type="vanished">Невідомий DXCC</translation>
+        <translation>Невідомий DXCC</translation>
     </message>
     <message>
         <source>%1: never worked (ATNO)</source>
-        <translation type="vanished">%1: жодного разу не проведено (ATNO)</translation>
+        <translation>%1: жодного разу не проведено (ATNO)</translation>
     </message>
     <message>
         <source>%1: new on %2 (worked on %3, confirmed on LoTW)</source>
-        <translation type="vanished">%1: новий на %2 (проведено на %3, підтверджено в LoTW)</translation>
+        <translation>%1: новий на %2 (проведено на %3, підтверджено в LoTW)</translation>
     </message>
     <message>
         <source>%1: new on %2 (worked on %3, not confirmed)</source>
-        <translation type="vanished">%1: новий на %2 (проведено на %3, не підтверджено)</translation>
+        <translation>%1: новий на %2 (проведено на %3, не підтверджено)</translation>
     </message>
     <message>
         <source>%1: confirmed on LoTW on %2</source>
-        <translation type="vanished">%1: підтверджено в LoTW на %2</translation>
+        <translation>%1: підтверджено в LoTW на %2</translation>
     </message>
     <message>
         <source>%1: worked on %2, not confirmed</source>
-        <translation type="vanished">%1: проведено на %2, не підтверджено</translation>
+        <translation>%1: проведено на %2, не підтверджено</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDxccAlert.cpp" line="148"/>
@@ -23979,6 +28216,21 @@ Choose Retry after closing the other instance.</source>
         <location filename="../widgets/NbmDxccAlert.cpp" line="150"/>
         <source>NBMODES: new DXCC</source>
         <translation>NBMODES: новий DXCC</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="109"/>
+        <source>%1: new on %2 (worked on %3, confirmed on Club Log)</source>
+        <translation>%1: новий на %2 (працювали на %3, підтверджено в Club Log)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="114"/>
+        <source>%1: confirmed on %2 (Club Log)</source>
+        <translation>%1: підтверджено на %2 (Club Log)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccAlert.cpp" line="184"/>
+        <source>NBMODES — DXCC worked %1, confirmed %2 (Club Log)</source>
+        <translation>NBMODES — DXCC зроблено %1, підтверджено %2 (Club Log)</translation>
     </message>
 </context>
 <context>
@@ -24279,6 +28531,18 @@ Choose Retry after closing the other instance.</source>
     <message>
         <source>new on the band</source>
         <translation>новий на діапазоні</translation>
+    </message>
+    <message>
+        <source>Same score: first the path most open now (UTC time, band, distance, day/night at both ends)</source>
+        <translation>Однаковий рахунок: спочатку траса, найбільш відкрита зараз (час UTC, діапазон, відстань, день/ніч на обох кінцях)</translation>
+    </message>
+    <message>
+        <source>Only DXCC not confirmed on LoTW (confirmations read from the log or the LoTW report)</source>
+        <translation>Лише DXCC, не підтверджені в LoTW (підтвердження зчитуються з журналу або звіту LoTW)</translation>
+    </message>
+    <message>
+        <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
+        <translation>Невеликий бонус тим, хто посилюється, штраф тим, хто слабшає (тенденція SNR)</translation>
     </message>
 </context>
 <context>
@@ -24910,6 +29174,26 @@ PTT через CAT.</translation>
         <source>To: %1 ✕</source>
         <translation>Кому: %1 ✕</translation>
     </message>
+    <message>
+        <source>Sked request found in the last message of this station: one click sets DX call, frequency, mode, Tx period and starts the sked in NBMODES (nothing is sent in the chat)</source>
+        <translation>В останньому повідомленні цієї станції знайдено запит на скед: одне клацання встановлює позивний DX, частоту, режим, період TX і запускає скед у NBMODES (у чат нічого не надсилається)</translation>
+    </message>
+    <message>
+        <source>me 1st</source>
+        <translation>я 1-й</translation>
+    </message>
+    <message>
+        <source>me 2nd</source>
+        <translation>я 2-й</translation>
+    </message>
+    <message>
+        <source>Sked: %1</source>
+        <translation>Скед: %1</translation>
+    </message>
+    <message>
+        <source>Ready to send: press Send (or Enter) to send it, or clear it</source>
+        <translation>Готово до надсилання: натисніть «Надіслати» (або Enter), щоб надіслати, або очистіть</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogBatchUpload</name>
@@ -25031,6 +29315,41 @@ PTT через CAT.</translation>
         <location filename="../widgets/NbmLogUpload.cpp" line="79"/>
         <source>credentials missing</source>
         <translation>Немає облікових даних</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="280"/>
+        <source>%1 QSOs accepted (Club Log processes them within a minute)</source>
+        <translation>%1 QSO прийнято (Club Log обробляє їх протягом хвилини)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="291"/>
+        <source>QSO refused, set aside in uploads-rifiutati.adi: %1</source>
+        <translation>QSO відхилено, відкладено в uploads-rifiutati.adi: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="297"/>
+        <source>no answer (%1), the queue retries by itself</source>
+        <translation>немає відповіді (%1), черга повторить сама</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="300"/>
+        <source>credentials refused (HTTP %1: %2)</source>
+        <translation>облікові дані відхилено (HTTP %1: %2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="303"/>
+        <source>the service asked to stop (HTTP %1: %2)</source>
+        <translation>сервіс попросив зупинитися (HTTP %1: %2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="308"/>
+        <source>%1 QSOs refused in a row, check callsign and settings (last answer: %2)</source>
+        <translation>%1 QSO відхилено поспіль, перевірте позивний і налаштування (остання відповідь: %2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="1"/>
+        <source>Club Log refused the QSOs of %1: check that the callsign is in your account, or the credentials (HTTP %2: %3)</source>
+        <translation>Club Log відхилив QSO %1: перевірте, чи позивний є у вашому обліковому записі, або облікові дані (HTTP %2: %3)</translation>
     </message>
 </context>
 <context>
@@ -25408,6 +29727,81 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <translation>Дата UTC РРРРММДД, за бажанням із ггххсс; роздільники ігноруються.
 Червоним, якщо дата недійсна: тоді нічого не фільтрується</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Extract for one station (OQRS)…</source>
+        <translation>Виписка для однієї станції (OQRS)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Extract for OQRS</source>
+        <translation>Виписка для OQRS</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Callsign of the station (/P, /M and /QRP included; with another prefix or suffix only that callsign):</source>
+        <translation>Позивний станції (включно з /P, /M і /QRP; з іншим префіксом або суфіксом — лише цей позивний):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>No QSO with %1 in the log.</source>
+        <translation>Немає QSO з %1 у журналі.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>QSOs with %1 (for OQRS)</source>
+        <translation>QSO з %1 (для OQRS)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>%1 QSOs with %2. Copy the lines into the OQRS form of the station (or of its QSL manager), or save them in ADIF or CSV to upload them.</source>
+        <translation>%1 QSO з %2. Скопіюйте рядки у форму OQRS станції (або її QSL-менеджера) або збережіть їх в ADIF чи CSV для вивантаження.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Copy</source>
+        <translation>Копіювати</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Save ADIF…</source>
+        <translation>Зберегти ADIF…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Save CSV…</source>
+        <translation>Зберегти CSV…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Save ADIF</source>
+        <translation>Зберегти ADIF</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Save CSV</source>
+        <translation>Зберегти CSV</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>CSV (*.csv)</source>
+        <translation>CSV (*.csv)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>This is the log file itself: choose another file name.</source>
+        <translation>Це сам файл журналу: виберіть іншу назву файлу.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>The log is in use by another program: nothing has been changed, try again.</source>
+        <translation>Журнал використовується іншою програмою: нічого не змінено, спробуйте знову.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>The safety copy of the log could not be written (disk full?): the log has not been changed.</source>
+        <translation>Не вдалося записати резервну копію журналу (диск заповнений?): журнал не змінено.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -25582,6 +29976,22 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="94"/>
         <source>CQ in a free slot (like MSHV): with fewer QSOs than slots, one free slot calls CQ</source>
         <translation>CQ у вільному слоті (як у MSHV): якщо QSO менше, ніж слотів, вільний слот дає CQ</translation>
+    </message>
+    <message>
+        <source>Same score: first the path most open now (UTC time, band, distance, day/night at both ends)</source>
+        <translation>Однаковий рахунок: спочатку траса, найбільш відкрита зараз (час UTC, діапазон, відстань, день/ніч на обох кінцях)</translation>
+    </message>
+    <message>
+        <source>DXCC not confirmed on LoTW first (confirmations read from the log or the LoTW report)</source>
+        <translation>Спочатку DXCC, не підтверджені в LoTW (підтвердження зчитуються з журналу або звіту LoTW)</translation>
+    </message>
+    <message>
+        <source>In the queue, a small bonus to who is getting stronger and a malus to who is fading (SNR trend)</source>
+        <translation>У черзі невеликий бонус тим, хто посилюється, і штраф тим, хто слабшає (тенденція SNR)</translation>
+    </message>
+    <message>
+        <source>Last 4 passes of each station: +3 dB or more is rising, -3 dB or less is fading. Only inside the same group: «answer now» and QSOs half done still come first. Not with «order of arrival».</source>
+        <translation>Останні 4 проходи кожної станції: +3 dB або більше — посилюється, -3 dB або менше — слабшає. Лише в межах тієї самої групи: «відповісти зараз» і напівзавершені QSO і далі йдуть першими. Не з «порядком надходження».</translation>
     </message>
 </context>
 <context>
@@ -25925,6 +30335,10 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <source>server not found</source>
         <translation>сервер не знайдено</translation>
     </message>
+    <message>
+        <source>network error</source>
+        <translation>помилка мережі</translation>
+    </message>
 </context>
 <context>
     <name>nbm::PingDisplay</name>
@@ -26253,6 +30667,97 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1042"/>
         <source>Could not save: %1</source>
         <translation>Не вдалося зберегти: %1</translation>
+    </message>
+    <message>
+        <source>Sked</source>
+        <translation>Скед</translation>
+    </message>
+    <message>
+        <source>Sked %1&apos;</source>
+        <translation>Скед %1'</translation>
+    </message>
+    <message>
+        <source>Sked: the Tx period (1st/2nd) stays the one chosen now for the whole sked, and after the minutes on the right the sked ends by itself with Tx disabled. The give-up of random QSOs does not apply during a sked</source>
+        <translation>Скед: період TX (1-й/2-й) залишається вибраним зараз на весь скед, а після хвилин праворуч скед завершується сам із вимкненою передачею. Відмова від випадкових QSO під час скеду не діє</translation>
+    </message>
+    <message>
+        <source>Length of the sked: Tx is disabled when it ends</source>
+        <translation>Тривалість скеду: після завершення TX вимикається</translation>
+    </message>
+    <message>
+        <source>L</source>
+        <comment>long ping (burst, 1 s or more)</comment>
+        <translation>L</translation>
+    </message>
+    <message>
+        <source>S</source>
+        <comment>short ping (under 1 s)</comment>
+        <translation>S</translation>
+    </message>
+    <message>
+        <source>the Dec number matches the red line on the spectrum; the ms column is the ping length, S = short ping, L = long ping (1 s or more); — = ping not decoded</source>
+        <translation>номер Dec відповідає червоній лінії на спектрі; стовпець ms — тривалість пінгу, S = короткий пінг, L = довгий пінг (1 с або більше); — = пінг не декодовано</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="628"/>
+        <source>Also MSK144</source>
+        <translation>Також MSK144</translation>
+    </message>
+    <message>
+        <source>Also run the WSJT-X MSK144 decoder on the same audio while receiving this mode (MSK144 lines in Band Activity). Off: less CPU, only this mode is decoded. Saved for each mode; in JT6M it never runs</source>
+        <translation>Також запускати декодер MSK144 з WSJT-X на тому самому аудіо під час прийому цього режиму (рядки MSK144 в «Активність на діапазоні»). Вимкнено: менше CPU, декодується лише цей режим. Зберігається для кожного режиму; у JT6M не запускається ніколи</translation>
+    </message>
+    <message>
+        <source>2nd decoder (N)</source>
+        <translation>2-й декодер (N)</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Другий декодер FSK441 (N), необов'язковий, типово вимкнений. Працює після MSHV на тому самому аудіо і шукає пінги лише на 4 тонах, із шумом найтихішої секунди періоду; широкосмугові клацання відкидаються. CPU: близько 20 мс на період 30 с на сучасному ПК, у кілька разів більше на старому. Рядки, знайдені лише ним, позначаються (N): вони показуються й записуються в журнал, але не просувають автопослідовність і не вважаються почутим DX.</translation>
+    </message>
+    <message>
+        <source>No clicks</source>
+        <translation>Без клацань</translation>
+    </message>
+    <message>
+        <source>FSK441: pings shorter than about 25 ms with the same energy over the whole band and without the 4 FSK441 tones (wideband clicks, e.g. a thermostat) are discarded before decoding, in MSHV and in «N». A click with the mouse always decodes. Each one is written in the verbose log as IMPULSO SCARTATO</source>
+        <translation>FSK441: пінги, коротші приблизно за 25 мс, з однаковою енергією по всій смузі й без 4 тонів FSK441 (широкосмугові клацання, напр. термостат), відкидаються перед декодуванням, у MSHV і в «N». Клацання мишею завжди декодує. Кожен записується в докладний журнал як IMPULSO SCARTATO</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>Сині</translation>
+    </message>
+    <message>
+        <source>Grey</source>
+        <translation>Сірі</translation>
+    </message>
+    <message>
+        <source>Classic</source>
+        <translation>Класичні</translation>
+    </message>
+    <message>
+        <source>Colours of the meteor scatter display (drawing only, decoding does not change)</source>
+        <translation>Кольори дисплея метеорного розсіювання (лише малювання, декодування не змінюється)</translation>
+    </message>
+    <message>
+        <source>Rx</source>
+        <translation>Rx</translation>
+    </message>
+    <message>
+        <source>Green line of the Rx audio frequency (centre of the F Tol window) on the display</source>
+        <translation>Зелена лінія аудіочастоти Rx (центр вікна F Tol) на дисплеї</translation>
+    </message>
+    <message>
+        <source>Minimum ping strength for decoding in this mode (MSHV «S Limit»; ISCAT: «Sync»). Lower it for weak pings (more decodes and more false lines), raise it if noise gives too many lines. Saved separately for JTMS, ISCAT and JT6M</source>
+        <translation>Мінімальна сила пінгу для декодування в цьому режимі («S Limit» у MSHV; ISCAT: «Sync»). Знизьте для слабких пінгів (більше декодувань і більше хибних рядків), підвищте, якщо шум дає забагато рядків. Зберігається окремо для JTMS, ISCAT і JT6M</translation>
+    </message>
+    <message>
+        <source>Sync</source>
+        <translation>Sync</translation>
+    </message>
+    <message>
+        <source>S Limit</source>
+        <translation>S Limit</translation>
     </message>
 </context>
 <context>
@@ -26752,6 +31257,146 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../Audio/NbmSdrInput.cpp" line="430"/>
         <source>SDR source &quot;%1&quot;: %2</source>
         <translation>Джерело SDR &quot;%1&quot;: %2</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrInput.cpp" line="1"/>
+        <source>I/Q file not found: %1</source>
+        <translation>Файл I/Q не знайдено: %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrInput.cpp" line="1"/>
+        <source>the I/Q file is not a WAV file</source>
+        <translation>файл I/Q не є файлом WAV</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrInput.cpp" line="1"/>
+        <source>the I/Q file must be a 16-bit stereo WAV (I left, Q right)</source>
+        <translation>файл I/Q має бути 16-бітним стерео WAV (I ліворуч, Q праворуч)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrInput.cpp" line="1"/>
+        <source>the I/Q file is empty</source>
+        <translation>файл I/Q порожній</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrSoundIq.cpp" line="1"/>
+        <source>I/Q sound card &quot;%1&quot; not found</source>
+        <translation>Звукову карту I/Q "%1" не знайдено</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrSoundIq.cpp" line="1"/>
+        <source>the sound card &quot;%1&quot; does not accept 16-bit stereo at %2 Hz</source>
+        <translation>звукова карта "%1" не приймає 16-бітне стерео на %2 Гц</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrSoundIq.cpp" line="1"/>
+        <source>the I/Q sound card did not start</source>
+        <translation>звукова карта I/Q не запустилася</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrTci.cpp" line="1"/>
+        <source>invalid TCI address (e.g. localhost:40001 or localhost:40001#2)</source>
+        <translation>недійсна адреса TCI (напр. localhost:40001 або localhost:40001#2)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>this ExtIO DLL is 32-bit and NBMODES is 64-bit: it cannot be loaded (for the IC-7610 choose &quot;IC-7610 direct&quot;; a 32-bit bridge is planned for the others)</source>
+        <translation>ця DLL ExtIO 32-бітна, а NBMODES 64-бітний: її неможливо завантажити (для IC-7610 виберіть "IC-7610 direct"; для інших планується 32-бітний міст)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>this ExtIO DLL is 64-bit and this NBMODES is 32-bit: it cannot be loaded (use the 64-bit NBMODES)</source>
+        <translation>ця DLL ExtIO 64-бітна, а цей NBMODES 32-бітний: її неможливо завантажити (використовуйте 64-бітний NBMODES)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>this ExtIO DLL is for another processor (PE machine 0x%1): it cannot be loaded</source>
+        <translation>ця DLL ExtIO для іншого процесора (PE machine 0x%1): її неможливо завантажити</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>ExtIO DLL not loaded: %1</source>
+        <translation>DLL ExtIO не завантажено: %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the DLL is not a complete ExtIO (InitHW/OpenHW/StartHW/StopHW/CloseHW/SetCallback)</source>
+        <translation>DLL не є повною ExtIO (InitHW/OpenHW/StartHW/StopHW/CloseHW/SetCallback)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>InitHW: device not found</source>
+        <translation>InitHW: пристрій не знайдено</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>ExtIO I/Q format %1 not supported</source>
+        <translation>Формат I/Q ExtIO %1 не підтримується</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>OpenHW: opening failed</source>
+        <translation>OpenHW: не вдалося відкрити</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>StartHW: stream not started</source>
+        <translation>StartHW: потік не запущено</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
+        <source>FTDI D3XX driver not found (FTD3XX.dll / libftd3xx): install the Icom USB I/Q package</source>
+        <translation>Драйвер FTDI D3XX не знайдено (FTD3XX.dll / libftd3xx): встановіть пакет Icom USB I/Q</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
+        <source>no D3XX device: is the IC-7610 connected to the [USB 2] port with a USB 3 cable?</source>
+        <translation>немає пристрою D3XX: чи під'єднано IC-7610 до порту [USB 2] кабелем USB 3?</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
+        <source>the [USB 2] port could not be opened</source>
+        <translation>не вдалося відкрити порт [USB 2]</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
+        <source>the radio did not accept switching the I/Q on (1A 0B 01)</source>
+        <translation>трансивер не прийняв увімкнення I/Q (1A 0B 01)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>SDRplay API not found: install it from https://www.sdrplay.com/api/ (it is not included in NBMODES)</source>
+        <translation>SDRplay API не знайдено: встановіть його з https://www.sdrplay.com/api/ (він не входить до NBMODES)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>sdrplay_api_Open: the SDRplay service is not running</source>
+        <translation>sdrplay_api_Open: служба SDRplay не запущена</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>SDRplay API version %1 is too old (3.x needed)</source>
+        <translation>Версія SDRplay API %1 застаріла (потрібна 3.x)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>no RSP connected</source>
+        <translation>немає під'єднаного RSP</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>RSP busy with another program</source>
+        <translation>RSP зайнятий іншою програмою</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>sdrplay_api_GetDeviceParams failed</source>
+        <translation>sdrplay_api_GetDeviceParams не вдалося</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>sdrplay_api_Init: stream not started</source>
+        <translation>sdrplay_api_Init: потік не запущено</translation>
     </message>
 </context>
 <context>
@@ -27408,6 +32053,24 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
         <source>Macros, log uploads, passwords</source>
         <translation type="vanished">Макроси, вивантаження журналів, паролі</translation>
     </message>
+    <message>
+        <source>the spectrum and the decoding will start from %1 Hz: change it with «Start» in the Spectrum window</source>
+        <translation>спектр і декодування почнуться з %1 Гц: змініть це полем «Початок» у вікні «Спектр»</translation>
+    </message>
+    <message>
+        <source>same radio under another name in NBMODES: check the model, then tick it</source>
+        <translation>той самий трансивер під іншою назвою в NBMODES: перевірте модель, потім позначте</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="698"/>
+        <source>%1 colours of the other theme</source>
+        <translation>%1 кольорів іншої теми</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="722"/>
+        <source>Message filters</source>
+        <translation>Фільтри повідомлень</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>
@@ -27494,6 +32157,22 @@ File › Settings › Frequencies (click here to open it).</source>
         <location filename="../widgets/NbmStrips.cpp" line="333"/>
         <source>Choose modes and bands</source>
         <translation>Вибрати режими й діапазони</translation>
+    </message>
+    <message>
+        <source>Mode: choose it from the list (the Mode row is hidden; show it again in View › Show the Mode and Band rows)</source>
+        <translation>Режим: виберіть його зі списку (рядок «Режим» приховано; покажіть його знову у Вигляд › Показати рядки «Режим» і «Діапазон»)</translation>
+    </message>
+    <message>
+        <source>Band: choose it from the list (the Band row is hidden; show it again in View › Show the Mode and Band rows)</source>
+        <translation>Діапазон: виберіть його зі списку (рядок «Діапазон» приховано; покажіть його знову у Вигляд › Показати рядки «Режим» і «Діапазон»)</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Стан</translation>
+    </message>
+    <message>
+        <source>On a small window the Status, Queues and lists and Receive options cards are folded to leave room to the decodes: this button shows them again.</source>
+        <translation>У малому вікні картки «Стан», «Черги й списки» і «Параметри прийому» згорнуто, щоб звільнити місце для декодувань: ця кнопка знову їх показує.</translation>
     </message>
 </context>
 <context>
@@ -27677,6 +32356,183 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>not understood: %1</source>
         <translation>не розпізнано: %1</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="364"/>
+        <source>I/Q stream: not connected, reconnecting by itself…</source>
+        <translation>Потік I/Q: не під'єднано, під'єднується сам…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="365"/>
+        <source>I/Q stream: connected but no samples, restarting the stream…</source>
+        <translation>Потік I/Q: під'єднано, але відліків немає, перезапуск потоку…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="366"/>
+        <source>I/Q stream: the server sends receiver %1, not the chosen one</source>
+        <translation>Потік I/Q: сервер надсилає приймач %1, а не вибраний</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="367"/>
+        <source>I/Q stream: all samples are zero (is the SDR receiver on?)</source>
+        <translation>Потік I/Q: усі відліки нульові (чи ввімкнено приймач SDR?)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="368"/>
+        <source>I/Q stream stopped after several attempts: close and reopen this window, or the SDR receive source, to try again</source>
+        <translation>Потік I/Q зупинено після кількох спроб: закрийте й знову відкрийте це вікно або джерело прийому SDR, щоб спробувати знову</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideModes.hpp" line="184"/>
+        <source>channel %1 (%2 MHz)</source>
+        <translation>канал %1 (%2 МГц)</translation>
+    </message>
+    <message>
+        <source>and %1 more</source>
+        <translation>і ще %1</translation>
+    </message>
+    <message>
+        <source>Outside the SDR band (%1-%2 MHz), not decoded: %3.</source>
+        <translation>Поза смугою SDR (%1-%2 МГц), не декодуються: %3.</translation>
+    </message>
+    <message>
+        <source>Move the SDR centre or raise its sample rate, or remove them from the list.</source>
+        <translation>Перемістіть центр SDR або підвищте частоту дискретизації, або видаліть їх зі списку.</translation>
+    </message>
+    <message>
+        <source>With TCI the centre is the radio&apos;s DDS and NBMODES cannot move it: move the DDS on the radio or raise the TCI I/Q sample rate, or remove them from the list.</source>
+        <translation>З TCI центр — це DDS трансивера, і NBMODES не може його перемістити: перемістіть DDS на трансивері або підвищте частоту дискретизації TCI I/Q, або видаліть їх зі списку.</translation>
+    </message>
+    <message>
+        <source>TCI I/Q only offers 48000, 96000, 192000 and 384000 S/s: %1 S/s will be requested.</source>
+        <translation>TCI I/Q пропонує лише 48000, 96000, 192000 і 384000 S/s: буде запитано %1 S/s.</translation>
+    </message>
+    <message>
+        <source>With TCI the centre is the radio&apos;s DDS (NBMODES cannot move it): at %1 S/s only the channels with a dial frequency from %2 kHz below to %3 kHz above the DDS are received.</source>
+        <translation>З TCI центр — це DDS трансивера (NBMODES не може його перемістити): на %1 S/s приймаються лише канали з частотою шкали від %2 кГц нижче до %3 кГц вище DDS.</translation>
+    </message>
+    <message>
+        <source>With TCI the centre is the radio&apos;s DDS and NBMODES cannot move it: move the DDS on the radio, or remove them from the list.</source>
+        <translation>З TCI центр — це DDS трансивера, і NBMODES не може його перемістити: перемістіть DDS на трансивері або видаліть їх зі списку.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="56"/>
+        <source>Comma separated dial frequencies in MHz; all must fall inside the SDR band. A frequency can be followed by its modes, e.g. 14.074, 14.080 FT4, 14.090 FT8+FT4, 50.260 MSK144; without a mode it uses the mode chosen on the right</source>
+        <translation>Частоти шкали в МГц через кому; усі мають потрапляти в смугу SDR. Після частоти можна вказати її режими, напр. 14.074, 14.080 FT4, 14.090 FT8+FT4, 50.260 MSK144; без режиму використовується режим, вибраний праворуч</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster · red: a call to me, orange: Wanted, violet: new DXCC</source>
+        <translation>Подвійне клацання: налаштувати трансивер туди й вставити позивний у «Позивний DX» · права кнопка: спот у DX-кластер · червоний: виклик мене, помаранчевий: Wanted, фіолетовий: новий DXCC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Alerts</source>
+        <translation>Сповіщення</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Clear</source>
+        <translation>Очистити</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Empties both lists</source>
+        <translation>Очищає обидва списки</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>New DXCC (desktop and Telegram notifications, with the rules of Settings › Notifications: at most once every 10 minutes per country and band, together with Band Activity) and Wanted stations (status bar: once every 10 minutes per station and band) also from these channels</source>
+        <translation>Новий DXCC (сповіщення на робочому столі й у Telegram, за правилами Налаштування › Сповіщення: щонайбільше раз на 10 хвилин для кожної країни й діапазону, разом з «Активність на діапазоні») і станції Wanted (рядок стану: раз на 10 хвилин для кожної станції й діапазону) також з цих каналів</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Send to other programs:</source>
+        <translation>Надсилати іншим програмам:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>UDP</source>
+        <translation>UDP</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Sends these decodes to the UDP server of Settings › Reporting (WSJT-X format, for GridTracker and loggers), as a separate client «… - WIDE» with the channel frequency, so the radio frequency does not seem to change. The client appears with the first wide decode; the extra UDP destinations do not get these lines</source>
+        <translation>Надсилає ці декодування на сервер UDP з Налаштування › Звітування (формат WSJT-X, для GridTracker і програм журналу) як окремий клієнт «… - WIDE» з частотою каналу, щоб частота трансивера не здавалася зміненою. Клієнт з'являється з першим широким декодуванням; додаткові адресати UDP ці рядки не отримують</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>ALL_WIDE file</source>
+        <translation>Файл ALL_WIDE</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Writes these decodes to ALL_WIDE_yyyymmdd.TXT (one file per day) next to ALL.TXT. With many channels up to 100 MB a day: files older than 30 days are deleted</source>
+        <translation>Записує ці декодування в ALL_WIDE_yyyymmdd.TXT (один файл на день) поруч з ALL.TXT. З багатьма каналами до 100 MB на день: файли, старші за 30 днів, видаляються</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>DX cluster server, port</source>
+        <translation>Сервер DX-кластера, порт</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Telnet DX cluster server: «DX de» spots of the stations decoded here and by the radio, for N1MM+, DXLog, Log4OM… (connect the logger to 127.0.0.1 and this port). The same station on the same band is spotted at most every 5 minutes</source>
+        <translation>Сервер Telnet DX-кластера: споти «DX de» станцій, декодованих тут і трансивером, для N1MM+, DXLog, Log4OM… (під'єднайте програму журналу до 127.0.0.1 і цього порту). Та сама станція на тому самому діапазоні спотиться не частіше ніж раз на 5 хвилин</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>also from the network</source>
+        <translation>також з мережі</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Also other computers of the local network can connect (Windows may ask to allow it in the firewall)</source>
+        <translation>Під'єднуватися можуть також інші комп'ютери локальної мережі (Windows може попросити дозволити це в брандмауері)</translation>
+    </message>
+    <message>
+        <source>Why</source>
+        <translation>Чому</translation>
+    </message>
+    <message>
+        <source>Heard on</source>
+        <translation>Почуто на</translation>
+    </message>
+    <message>
+        <source>CQ</source>
+        <translation>CQ</translation>
+    </message>
+    <message>
+        <source>DX alerts</source>
+        <translation>DX-сповіщення</translation>
+    </message>
+    <message>
+        <source>Only the DX worth a QSO, one row per station with every band and mode it is heard on, the most important first: new DXCC, new band, new mode, DXpedition, Wanted. A row leaves after 15 minutes without hearing the station or when the QSO is logged · double click: tune the radio there, in its mode (FT8/FT4) · right click: spot it (always with the confirmation window)</source>
+        <translation>Лише DX, варті QSO, один рядок на станцію з усіма діапазонами й режимами, на яких її чути, найважливіші першими: новий DXCC, новий діапазон, новий режим, DXpedition, Wanted. Рядок зникає через 15 хвилин без прийому станції або коли QSO записано · подвійне клацання: налаштувати трансивер туди, у її режимі (FT8/FT4) · права кнопка: спот (завжди з вікном підтвердження)</translation>
+    </message>
+    <message>
+        <source>new DXCC</source>
+        <translation>новий DXCC</translation>
+    </message>
+    <message>
+        <source>new band</source>
+        <translation>новий діапазон</translation>
+    </message>
+    <message>
+        <source>new mode</source>
+        <translation>новий режим</translation>
+    </message>
+    <message>
+        <source>DXpedition</source>
+        <translation>DXpedition</translation>
+    </message>
+    <message>
+        <source>Wanted</source>
+        <translation>Wanted</translation>
+    </message>
+    <message>
+        <source>mode</source>
+        <translation>режим</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>
@@ -27689,6 +32545,4567 @@ File › Settings › Frequencies (click here to open it).</source>
         <location filename="../wf_palette_design_dialog.ui" line="23"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Подвійний клік на кольорі — редагувати його.&lt;/p&gt;&lt;p&gt;Клік правою кнопкою вставляє або видаляє кольори.&lt;/p&gt;&lt;p&gt;Кольори вгорі позначають слабкі сигнали,&lt;/p&gt;&lt;p&gt;а кольори внизу — сильні.&lt;/p&gt;&lt;p&gt;Можна використати до 256 кольорів.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>NbmNativeCatTransceiver</name>
+    <message>
+        <source>native CAT: PTT on RTS of the CAT port does not work with Handshake Hardware, choose None</source>
+        <translation>власний CAT: PTT на RTS порту CAT не працює з Handshake Hardware, виберіть «Немає»</translation>
+    </message>
+    <message>
+        <source>native CAT: the radio is not connected</source>
+        <translation>власний CAT: трансивер не під'єднано</translation>
+    </message>
+    <message>
+        <source>native CAT: split on the radio is not supported, choose Split Operation &quot;Fake It&quot;</source>
+        <translation>власний CAT: рознесення частот на трансивері не підтримується, виберіть для «Рознесення частот» "Імітувати"</translation>
+    </message>
+</context>
+<context>
+    <name>NbmMsMacrosDialog</name>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>MS macros (as MSHV)</source>
+        <translation>Макроси MS (як у MSHV)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Macros by region:</source>
+        <translation>Макроси за регіоном:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Region %1</source>
+        <translation>Регіон %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Macros option for JTMS, FSK441, ISCAT, JT6M:</source>
+        <translation>Параметр макросів для JTMS, FSK441, ISCAT, JT6M:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Report</source>
+        <translation>Рапорт</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Grid</source>
+        <translation>Локатор</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>RSQ and serial number</source>
+        <translation>RSQ і порядковий номер</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>My call = %M   His call = %T   Report (RST or RSQ) = %R
+4 character locator = %G4   6 character locator = %G6
+Random QRG = %QRG   Serial number = %N
+My suffix = %O   His suffix = %H
+Separating numeral + my suffix = %SO   Separating numeral + his suffix = %SH</source>
+        <translation>Мій позивний = %M   Його позивний = %T   Рапорт (RST або RSQ) = %R
+Локатор з 4 символів = %G4   Локатор з 6 символів = %G6
+Випадкова QRG = %QRG   Порядковий номер = %N
+Мій суфікс = %O   Його суфікс = %H
+Розділова цифра + мій суфікс = %SO   Розділова цифра + його суфікс = %SH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Set default macros</source>
+        <translation>Встановити типові макроси</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Macros for JTMS, FSK441, ISCAT, JT6M</source>
+        <translation>Макроси для JTMS, FSK441, ISCAT, JT6M</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Macros for MSKMS</source>
+        <translation>Макроси для MSKMS</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Values used by the macros</source>
+        <translation>Значення, що використовуються макросами</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>%R with &quot;RSQ and serial number&quot;: readability 1-5, strength and quality 1-9 (as MSHV, default 599).</source>
+        <translation>%R з "RSQ і порядковий номер": розбірливість 1-5, сила й якість 1-9 (як у MSHV, типово 599).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>TX RSQ:</source>
+        <translation>RSQ TX:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>%N, sent with 3 digits (001); it goes up by one at every logged QSO with &quot;RSQ and serial number&quot;.</source>
+        <translation>%N, надсилається 3 цифрами (001); збільшується на один із кожним записаним QSO з "RSQ і порядковий номер".</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Serial number:</source>
+        <translation>Порядковий номер:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>dial</source>
+        <translation>шкала</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>%QRG: the 3 kHz digits where you listen (e.g. 370 for 144.370). Empty: the kHz digits of the current frequency.</source>
+        <translation>%QRG: 3 цифри кГц, де ви слухаєте (напр. 370 для 144.370). Порожньо: цифри кГц поточної частоти.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>QRG (kHz):</source>
+        <translation>QRG (кГц):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>NBMODES has six Tx lines: Tx7 (CQ with the QRG, as in MSHV) is kept here; to call CQ with the QRG put that macro in Tx6. The automatic sequence of NBMODES follows the messages of these macros (report, RSQ or locator).</source>
+        <translation>NBMODES має шість рядків Tx: Tx7 (CQ з QRG, як у MSHV) зберігається тут; щоб кликати CQ з QRG, помістіть цей макрос у Tx6. Автоматична послідовність NBMODES слідує повідомленням цих макросів (рапорт, RSQ або локатор).</translation>
+    </message>
+</context>
+<context>
+    <name>NbmAddressCheck</name>
+    <message>
+        <source>This is not a valid computer name or IP address.</source>
+        <translation>Це не дійсне ім'я комп'ютера або IP-адреса.</translation>
+    </message>
+    <message>
+        <source>This IPv4 address is not valid: four numbers from 0 to 255 are needed, e.g. 192.168.1.10.</source>
+        <translation>Ця адреса IPv4 недійсна: потрібно чотири числа від 0 до 255, напр. 192.168.1.10.</translation>
+    </message>
+    <message>
+        <source>This IPv6 address is not valid.</source>
+        <translation>Ця адреса IPv6 недійсна.</translation>
+    </message>
+    <message>
+        <source>Write an IPv6 address in square brackets: [address]:port.</source>
+        <translation>Пишіть адресу IPv6 у квадратних дужках: [адреса]:порт.</translation>
+    </message>
+    <message>
+        <source>Write the address without square brackets.</source>
+        <translation>Пишіть адресу без квадратних дужок.</translation>
+    </message>
+    <message>
+        <source>The port must be a number from 1 to 65535.</source>
+        <translation>Порт має бути числом від 1 до 65535.</translation>
+    </message>
+    <message>
+        <source>Write only the address here; the port has its own field.</source>
+        <translation>Пишіть тут лише адресу; для порту є окреме поле.</translation>
+    </message>
+    <message>
+        <source>The server name or address is missing.</source>
+        <translation>Немає імені або адреси сервера.</translation>
+    </message>
+    <message>
+        <source>An IP address is needed here: names do not work (this computer: 127.0.0.1).</source>
+        <translation>Тут потрібна IP-адреса: імена не працюють (цей комп'ютер: 127.0.0.1).</translation>
+    </message>
+    <message>
+        <source>This is a multicast group: the address of one computer is needed here.</source>
+        <translation>Це група multicast: тут потрібна адреса одного комп'ютера.</translation>
+    </message>
+    <message>
+        <source>This multicast group is not supported (ambiguous Ethernet address). Choose another one, e.g. 239.255.0.1.</source>
+        <translation>Ця група multicast не підтримується (неоднозначна адреса Ethernet). Виберіть іншу, напр. 239.255.0.1.</translation>
+    </message>
+    <message>
+        <source>Nothing can be sent to this address.</source>
+        <translation>На цю адресу нічого не можна надіслати.</translation>
+    </message>
+    <message>
+        <source>After # write the receiver number, e.g. #2.</source>
+        <translation>Після # впишіть номер приймача, напр. #2.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::StationWindow</name>
+    <message>
+        <source>Station</source>
+        <translation>Станція</translation>
+    </message>
+    <message>
+        <source>Rotator</source>
+        <translation>Поворотний пристрій</translation>
+    </message>
+    <message>
+        <source>Now</source>
+        <translation>Зараз</translation>
+    </message>
+    <message>
+        <source>Azimuth</source>
+        <translation>Азимут</translation>
+    </message>
+    <message>
+        <source>Turn</source>
+        <translation>Повернути</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Стоп</translation>
+    </message>
+    <message>
+        <source>Power meter (from the radio)</source>
+        <translation>Вимірювач потужності (з трансивера)</translation>
+    </message>
+    <message>
+        <source>ALC</source>
+        <translation>ALC</translation>
+    </message>
+    <message>
+        <source>Power</source>
+        <translation>Потужність</translation>
+    </message>
+    <message>
+        <source>SWR</source>
+        <translation>КСХ</translation>
+    </message>
+    <message>
+        <source>Rotator off.</source>
+        <translation>Поворотний пристрій вимкнено.</translation>
+    </message>
+    <message>
+        <source>Rotator settings…</source>
+        <translation>Налаштування поворотного пристрою…</translation>
+    </message>
+    <message>
+        <source>Amplifier and antenna switch: in the next phase.</source>
+        <translation>Підсилювач і антенний комутатор: на наступному етапі.</translation>
+    </message>
+    <message>
+        <source>The rotator does not answer: %1</source>
+        <translation>Поворотний пристрій не відповідає: %1</translation>
+    </message>
+    <message>
+        <source>To DX (%1)</source>
+        <translation>На DX (%1)</translation>
+    </message>
+    <message>
+        <source>Long path (%1)</source>
+        <translation>Довгий шлях (%1)</translation>
+    </message>
+    <message>
+        <source>No DX selected</source>
+        <translation>DX не вибрано</translation>
+    </message>
+    <message>
+        <source>DX: %1, no locator</source>
+        <translation>DX: %1, без локатора</translation>
+    </message>
+    <message>
+        <source>DX: %1</source>
+        <translation>DX: %1</translation>
+    </message>
+    <message>
+        <source>Readings off: Settings › Radio › «Read and display PWR and SWR».</source>
+        <translation>Показання вимкнено: Налаштування › Трансивер › «Зчитувати й показувати PWR і SWR».</translation>
+    </message>
+    <message>
+        <source>Values only in TX. ALC if the radio sends it.</source>
+        <translation>Значення лише під час TX. ALC, якщо трансивер його надсилає.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::ClubLogDxccFetch</name>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="103"/>
+        <source>credentials refused by Club Log: check them</source>
+        <translation>Club Log відхилив облікові дані: перевірте їх</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="104"/>
+        <source>wait a few minutes before downloading again</source>
+        <translation>зачекайте кілька хвилин, перш ніж завантажувати знову</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="123"/>
+        <source>no server in test mode</source>
+        <translation>немає сервера в тестовому режимі</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="131"/>
+        <source>my call is not set</source>
+        <translation>мій позивний не задано</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="131"/>
+        <source>Club Log credentials missing</source>
+        <translation>Немає облікових даних Club Log</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="193"/>
+        <source>network error %1</source>
+        <translation>помилка мережі %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="194"/>
+        <source>reply not understood (%1)</source>
+        <translation>відповідь не розпізнано (%1)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="195"/>
+        <source>refused by Club Log (HTTP %1): check the credentials</source>
+        <translation>відхилено Club Log (HTTP %1): перевірте облікові дані</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="196"/>
+        <source>HTTP %1</source>
+        <translation>HTTP %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="213"/>
+        <source>Downloading…</source>
+        <translation>Завантаження…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="215"/>
+        <source>Last download: %1 UTC — %2 DXCC worked, %3 confirmed</source>
+        <translation>Останнє завантаження: %1 UTC — %2 DXCC зроблено, %3 підтверджено</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="218"/>
+        <source>Never downloaded</source>
+        <translation>Ще не завантажено</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="219"/>
+        <source>Last attempt: %1</source>
+        <translation>Остання спроба: %1</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::DxccOnlineDialog</name>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="68"/>
+        <source>(stored in the system keychain)</source>
+        <translation>(зберігається в системному сховищі ключів)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="173"/>
+        <source>Club Log DXCC status and Telegram alerts</source>
+        <translation>Стан DXCC з Club Log і сповіщення Telegram</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="173"/>
+        <source>Club Log DXCC status and Telegram alerts…</source>
+        <translation>Стан DXCC з Club Log і сповіщення Telegram…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="177"/>
+        <source>DXCC status from Club Log</source>
+        <translation>Стан DXCC з Club Log</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="179"/>
+        <source>Download the DXCC status from Club Log (at start-up and every 6 hours)</source>
+        <translation>Завантажувати стан DXCC з Club Log (під час запуску й кожні 6 годин)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="181"/>
+        <source>Worked and confirmed DXCC per band, paper QSLs and QSOs made with other programs included, joined to the local log for the ATNO and new band alerts. It uses the Club Log credentials of the log upload (e-mail, application password, API key) or a Club Log API token.</source>
+        <translation>Зроблені й підтверджені DXCC за діапазонами, включно з паперовими QSL і QSO з інших програм, поєднані з локальним журналом для сповіщень ATNO і нового діапазону. Використовує облікові дані Club Log для вивантаження журналу (e-mail, пароль застосунку, ключ API) або токен API Club Log.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="188"/>
+        <source>Download now</source>
+        <translation>Завантажити зараз</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="189"/>
+        <source>Club Log credentials…</source>
+        <translation>Облікові дані Club Log…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="201"/>
+        <source>Telegram alerts</source>
+        <translation>Сповіщення Telegram</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="203"/>
+        <source>Send the DXCC alerts to Telegram</source>
+        <translation>Надсилати сповіщення DXCC у Telegram</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="205"/>
+        <source>New DXCC (ATNO)</source>
+        <translation>Новий DXCC (ATNO)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="207"/>
+        <source>DXCC new on the band</source>
+        <translation>Новий DXCC на діапазоні</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="218"/>
+        <source>123456789:AA… (from @BotFather)</source>
+        <translation>123456789:AA… (від @BotFather)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="220"/>
+        <source>your user number, or @channel</source>
+        <translation>ваш номер користувача або @канал</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="221"/>
+        <source>Bot token:</source>
+        <translation>Токен бота:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="222"/>
+        <source>Chat ID:</source>
+        <translation>Chat ID:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="223"/>
+        <source>Create a bot with @BotFather and send it a message once; the chat ID is your Telegram user number. The token is kept only in the system keychain, never in the settings file or in the log.</source>
+        <translation>Створіть бота через @BotFather і надішліть йому одне повідомлення; chat ID — це ваш номер користувача Telegram. Токен зберігається лише в системному сховищі ключів, ніколи у файлі налаштувань чи в журналі.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="227"/>
+        <source>Test</source>
+        <translation>Перевірити</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="228"/>
+        <source>Forget token</source>
+        <translation>Забути токен</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="245"/>
+        <source>No system keychain: credentials last only for this session.</source>
+        <translation>Немає системного сховища ключів: облікові дані діють лише в цьому сеансі.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="277"/>
+        <source>Token removed from the keychain.</source>
+        <translation>Токен видалено зі сховища ключів.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="284"/>
+        <source>The bot token is not valid.</source>
+        <translation>Токен бота недійсний.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="285"/>
+        <source>The chat ID is not valid.</source>
+        <translation>Chat ID недійсний.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="287"/>
+        <source>No Telegram server in test mode.</source>
+        <translation>У тестовому режимі немає сервера Telegram.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="289"/>
+        <source>Sending…</source>
+        <translation>Надсилання…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="292"/>
+        <source>Test message: the DXCC alerts will arrive here.</source>
+        <translation>Тестове повідомлення: сповіщення DXCC надходитимуть сюди.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="295"/>
+        <source>Test: message sent.</source>
+        <translation>Тест: повідомлення надіслано.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="296"/>
+        <source>Test failed: %1</source>
+        <translation>Тест не вдався: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="312"/>
+        <source>Club Log credentials (system keychain)</source>
+        <translation>Облікові дані Club Log (системне сховище ключів)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="324"/>
+        <source>E-mail:</source>
+        <translation>E-mail:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="325"/>
+        <source>Application password:</source>
+        <translation>Пароль застосунку:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="326"/>
+        <source>Application API key:</source>
+        <translation>Ключ API застосунку:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="327"/>
+        <source>API token (cl_…, optional):</source>
+        <translation>Токен API (cl_…, необов'язково):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="328"/>
+        <source>The same credentials are used for the QSO upload to Club Log. Empty fields keep the stored value.</source>
+        <translation>Ті самі облікові дані використовуються для вивантаження QSO в Club Log. Порожні поля зберігають збережене значення.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="342"/>
+        <source>The system keychain did not accept the credentials.</source>
+        <translation>Системне сховище ключів не прийняло облікові дані.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="362"/>
+        <source>The system keychain did not accept the bot token.</source>
+        <translation>Системне сховище ключів не прийняло токен бота.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="371"/>
+        <source>Telegram alerts need a valid bot token and chat ID.</source>
+        <translation>Сповіщенням Telegram потрібні дійсні токен бота і chat ID.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::TelegramSender</name>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="58"/>
+        <source>invalid bot token or chat ID</source>
+        <translation>недійсний токен бота або chat ID</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="67"/>
+        <source>queue full, try again later</source>
+        <translation>черга заповнена, спробуйте пізніше</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="105"/>
+        <source>sent</source>
+        <translation>надіслано</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="107"/>
+        <source>network error %1</source>
+        <translation>помилка мережі %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="108"/>
+        <source>HTTP %1</source>
+        <translation>HTTP %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="87"/>
+        <source>no server in test mode</source>
+        <translation>немає сервера в тестовому режимі</translation>
+    </message>
+</context>
+<context>
+    <name>GuiWatch</name>
+    <message>
+        <source>Close</source>
+        <translation>Закрити</translation>
+    </message>
+    <message>
+        <source>Wait</source>
+        <translation>Зачекати</translation>
+    </message>
+    <message>
+        <source>NBMODES is not responding</source>
+        <translation>NBMODES не відповідає</translation>
+    </message>
+    <message>
+        <source>NBMODES has not responded for %1 s.</source>
+        <translation>NBMODES не відповідає вже %1 с.</translation>
+    </message>
+    <message>
+        <source>I prepared the support package in:
+%1
+Send it to IC8TEM with a few words on what you were doing.</source>
+        <translation>Я підготував пакет для підтримки в:
+%1
+Надішліть його IC8TEM з кількома словами про те, що ви робили.</translation>
+    </message>
+    <message>
+        <source>I could not prepare the support package (Help menu, when NBMODES works again).</source>
+        <translation>Не вдалося підготувати пакет для підтримки (меню «Довідка», коли NBMODES знову запрацює).</translation>
+    </message>
+    <message>
+        <source>WARNING: the radio was asked to transmit. Before closing, NBMODES tries to release the PTT; if the radio stays in transmission, switch it to receive by hand.</source>
+        <translation>УВАГА: трансиверу було дано команду передавати. Перед закриттям NBMODES намагається відпустити PTT; якщо трансивер залишається на передачі, перемкніть його на прийом вручну.</translation>
+    </message>
+    <message>
+        <source>Close the program?
+
+Close: NBMODES closes now (the latest changes to the window, band and mode may not be saved).
+Wait: give it more time; this message goes away by itself if NBMODES recovers.</source>
+        <translation>Закрити програму?
+
+Закрити: NBMODES закривається зараз (останні зміни вікна, діапазону й режиму можуть не зберегтися).
+Зачекати: дати їй більше часу; це повідомлення зникне само, якщо NBMODES відновиться.</translation>
+    </message>
+    <message>
+        <source>I could not confirm that the PTT was released: the radio may still be transmitting.
+
+Switch the radio to receive by hand (or turn it off) now.</source>
+        <translation>Не вдалося підтвердити, що PTT відпущено: трансивер, можливо, досі передає.
+
+Зараз перемкніть трансивер на прийом вручну (або вимкніть його).</translation>
+    </message>
+    <message>
+        <source>The transmission was stopped (PTT and audio released). It will not restart by itself: Enable TX is switched off when NBMODES recovers.</source>
+        <translation>Передачу зупинено (PTT і звук знято). Сама вона не відновиться: «Дозволити передачу» вимикається, коли NBMODES оговтується.</translation>
+    </message>
+    <message>
+        <source>WARNING: I tried to stop the transmission but the radio did not confirm it. Switch the radio to receive by hand now.</source>
+        <translation>УВАГА: я спробував зупинити передачу, але трансивер цього не підтвердив. Негайно перемкніть трансивер на прийом вручну.</translation>
+    </message>
+</context>
+<context>
+    <name>SupportBundle</name>
+    <message>
+        <source>Cannot write %1</source>
+        <translation>Неможливо записати %1</translation>
+    </message>
+    <message>
+        <source>settings, without passwords, API keys, tokens and e-mail addresses</source>
+        <translation>налаштування, без паролів, ключів API, токенів і адрес e-mail</translation>
+    </message>
+    <message>
+        <source>program version, Windows, RAM, CPU, screens, sound cards, radio and ports</source>
+        <translation>версія програми, Windows, RAM, CPU, екрани, звукові карти, трансивер і порти</translation>
+    </message>
+    <message>
+        <source>options of the verbose log</source>
+        <translation>параметри докладного журналу</translation>
+    </message>
+    <message>
+        <source>verbose log</source>
+        <translation>докладний журнал</translation>
+    </message>
+    <message>
+        <source> (%1, only the last %2)</source>
+        <translation> (%1, лише останні %2)</translation>
+    </message>
+    <message>
+        <source>Not included: ADIF log, WAV recordings, ALL.TXT, database, passwords and keys. Your Windows user folder is written as %USERPROFILE%. Nothing is sent: you send the file.</source>
+        <translation>Не включено: журнал ADIF, записи WAV, ALL.TXT, база даних, паролі й ключі. Ваша тека користувача Windows записується як %USERPROFILE%. Нічого не надсилається: файл надсилаєте ви.</translation>
+    </message>
+    <message>
+        <source>Support package</source>
+        <translation>Пакет для підтримки</translation>
+    </message>
+    <message>
+        <source>A .zip file to send to IC8TEM when something does not work. It will contain:</source>
+        <translation>Файл .zip для надсилання IC8TEM, коли щось не працює. Він міститиме:</translation>
+    </message>
+    <message>
+        <source>File: %1</source>
+        <translation>Файл: %1</translation>
+    </message>
+    <message>
+        <source>Change folder…</source>
+        <translation>Змінити теку…</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Скасувати</translation>
+    </message>
+    <message>
+        <source>Create package</source>
+        <translation>Створити пакет</translation>
+    </message>
+    <message>
+        <source>Folder for the support package</source>
+        <translation>Тека для пакета підтримки</translation>
+    </message>
+    <message>
+        <source>Ready. Send this file to IC8TEM (nothing has been sent):
+%1</source>
+        <translation>Готово. Надішліть цей файл IC8TEM (нічого не надіслано):
+%1</translation>
+    </message>
+    <message>
+        <source>Open folder</source>
+        <translation>Відкрити теку</translation>
+    </message>
+    <message>
+        <source>Preparing the support package…</source>
+        <translation>Підготовка пакета для підтримки…</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::PotaFeed</name>
+    <message>
+        <source>unreadable answer</source>
+        <translation>нечитабельна відповідь</translation>
+        <location filename="../widgets/NbmCall3.cpp" line="159"/>
+        <source>%1: download failed</source>
+        <translation>%1: non riuscito</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="161"/>
+        <source>%1: invalid file</source>
+        <translation>%1: недійсний файл</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="165"/>
+        <source>%1: %2 (%3 new)</source>
+        <translation>%1: %2 (%3 нових)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="176"/>
+        <source>NBMODES CALL3.TXT: %1 (%2 new)</source>
+        <translation>CALL3.TXT NBMODES: %1 (%2 нових)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="180"/>
+        <source>sources unreachable or too small: </source>
+        <translation>джерела недоступні або замалі: </translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="191"/>
+        <source>from the previous CALL3.TXT: %1 (+%2 with 6 characters)</source>
+        <translation>з попереднього CALL3.TXT: %1 (+%2 з 6 символами)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="210"/>
+        <source>locators learned on the air: %1</source>
+        <translation>локатори, вивчені в ефірі: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="224"/>
+        <source>fixed locators: %1</source>
+        <translation>фіксовані локатори: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="331"/>
+        <source>writing CALL3.TXT failed</source>
+        <translation>не вдалося записати CALL3.TXT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="332"/>
+        <source>%1 callsigns — %2. The previous one is in CALL3.bak.</source>
+        <translation>%1 позивних — %2. Попередній — у CALL3.bak.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::rxhop::Dialog</name>
+    <message>
+        <source>Band rotation listening (RX only)</source>
+        <translation>Прослуховування з ротацією діапазонів (лише RX)</translation>
+    </message>
+    <message>
+        <source>For unattended listening (for example at night, with spots on PSK Reporter): the band changes every N periods, chosen by night, day and grey line at your locator. Idea of BANDHOPPER by SQ5WBW.</source>
+        <translation>Для прослуховування без нагляду (наприклад уночі, зі спотами на PSK Reporter): діапазон змінюється кожні N періодів, вибраний за ніччю, днем і сірою лінією у вашому локаторі. Ідея BANDHOPPER від SQ5WBW.</translation>
+    </message>
+    <message>
+        <source>night</source>
+        <translation>ніч</translation>
+    </message>
+    <message>
+        <source>sunrise grey line</source>
+        <translation>сіра лінія світанку</translation>
+    </message>
+    <message>
+        <source>day</source>
+        <translation>день</translation>
+    </message>
+    <message>
+        <source>sunset grey line</source>
+        <translation>сіра лінія заходу</translation>
+    </message>
+    <message>
+        <source>Locator %1: the sun does not rise or set today. Now: %2.</source>
+        <translation>Локатор %1: сонце сьогодні не сходить і не заходить. Зараз: %2.</translation>
+    </message>
+    <message>
+        <source>Locator %1: sunrise %2 UTC, sunset %3 UTC. Now: %4.</source>
+        <translation>Локатор %1: схід %2 UTC, захід %3 UTC. Зараз: %4.</translation>
+    </message>
+    <message>
+        <source>Set your locator in Settings › General: it is needed for sunrise and sunset.</source>
+        <translation>Вкажіть свій локатор у Налаштування › Загальні: він потрібен для сходу й заходу сонця.</translation>
+    </message>
+    <message>
+        <source>Periods on each band</source>
+        <translation>Періодів на кожному діапазоні</translation>
+    </message>
+    <message>
+        <source>Grey line around sunrise and sunset</source>
+        <translation>Сіра лінія навколо сходу й заходу сонця</translation>
+    </message>
+    <message>
+        <source> min</source>
+        <translation> хв</translation>
+    </message>
+    <message>
+        <source>Night</source>
+        <translation>Ніч</translation>
+    </message>
+    <message>
+        <source>Sunrise</source>
+        <translation>Схід</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>День</translation>
+    </message>
+    <message>
+        <source>Sunset</source>
+        <translation>Захід</translation>
+    </message>
+    <message>
+        <source>While band rotation listening is on, transmission is blocked: Enable Tx, Tune and CQ are off. The band changes only after the last decode of the period, never while transmitting.</source>
+        <translation>Поки ввімкнено прослуховування з ротацією діапазонів, передачу заблоковано: «Дозволити передачу», «Налаштування тоном» і CQ вимкнені. Діапазон змінюється лише після останнього декодування періоду, ніколи під час передачі.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::wavelog::Queue</name>
+    <message>
+        <source>QSO discarded: %1</source>
+        <translation>QSO відкинуто: %1</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::MissedCqWindow</name>
+    <message>
+        <source>Missed CQs</source>
+        <translation>Пропущені CQ</translation>
+    </message>
+    <message>
+        <source>Who called CQ and is not in the log on that band (collected only while this window is open, at most %1). Double click: call it, like a double click on the decoded line.</source>
+        <translation>Хто кликав CQ і кого немає в журналі на цьому діапазоні (збирається лише поки це вікно відкрите, щонайбільше %1). Подвійне клацання: покликати, як подвійне клацання на декодованому рядку.</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>Позивний</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>Діапазон</translation>
+    </message>
+    <message>
+        <source>SNR</source>
+        <translation>SNR</translation>
+    </message>
+    <message>
+        <source>Heard</source>
+        <translation>Почуто</translation>
+    </message>
+    <message>
+        <source>Last heard</source>
+        <translation>Востаннє почуто</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Очистити</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n station(s)</source>
+        <translation>
+            <numerusform>%n станція</numerusform>
+            <numerusform>%n станції</numerusform>
+            <numerusform>%n станцій</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Modes</source>
+        <translation>Режими</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Name (log)</source>
+        <translation>Ім'я (журнал)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Not found on %1</source>
+        <translation>Не знайдено на %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Name</source>
+        <translation>Ім'я</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Address</source>
+        <translation>Адреса</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>E-mail</source>
+        <translation>E-mail</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>QRZ.com access…</source>
+        <translation>Доступ до QRZ.com…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of the QRZ.com XML subscription</source>
+        <translation>Користувач і пароль XML-підписки QRZ.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>QRZ.com access</source>
+        <translation>Доступ до QRZ.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from the QRZ.com XML service, which needs a QRZ.com XML subscription. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>Ім'я, адреса й локатор надходять від XML-сервісу QRZ.com, для якого потрібна XML-підписка QRZ.com. Пароль зберігається в системному сховищі ключів, ніколи у файлі налаштувань.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your callsign on QRZ.com</source>
+        <translation>ваш позивний на QRZ.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>saved – leave empty to keep it</source>
+        <translation>збережено – залиште порожнім, щоб зберегти</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>QRZ.com password</source>
+        <translation>пароль QRZ.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User:</source>
+        <translation>Користувач:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Password:</source>
+        <translation>Пароль:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the QRZ.com access is removed.</source>
+        <translation>Порожній користувач і «Зберегти»: доступ до QRZ.com видаляється.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>System keychain not available: the password cannot be saved.</source>
+        <translation>Системне сховище ключів недоступне: пароль неможливо зберегти.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Remove access</source>
+        <translation>Видалити доступ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>More in View › Callsign info</source>
+        <translation>Більше у Вигляд › Інформація про позивний</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access…</source>
+        <translation>Доступ до HamQTH…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of HamQTH.com (free), used when QRZ.com is not configured</source>
+        <translation>Користувач і пароль HamQTH.com (безкоштовно), використовуються, коли QRZ.com не налаштовано</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access</source>
+        <translation>Доступ до HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from HamQTH.com (free account), used when QRZ.com is not configured. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>Ім'я, адреса й локатор надходять з HamQTH.com (безкоштовний обліковий запис), використовуються, коли QRZ.com не налаштовано. Пароль зберігається в системному сховищі ключів, ніколи у файлі налаштувань.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your user name on HamQTH</source>
+        <translation>ваше ім'я користувача на HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH password</source>
+        <translation>пароль HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the HamQTH access is removed.</source>
+        <translation>Порожній користувач і «Зберегти»: доступ до HamQTH видаляється.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::callinfo::OnlineClient</name>
+    <message>
+        <location filename="../widgets/NbmCallInfoOnline.cpp" line="1"/>
+        <source>not configured</source>
+        <translation>не налаштовано</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoOnline.cpp" line="1"/>
+        <source>no answer</source>
+        <translation>немає відповіді</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoOnline.cpp" line="1"/>
+        <source>HamQTH access refused: %1</source>
+        <translation>Доступ до HamQTH відхилено: %1</translation>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="106"/>
+        <source>%1: new on %2 (worked on %3, confirmed on LoTW)</source>
+        <translation>%1: nuovo in %2 (lavorato in %3, confermato su LoTW)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="107"/>
+        <source>%1: new on %2 (worked on %3, not confirmed)</source>
+        <translation>%1: новий на %2 (працювали на %3, не підтверджено)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="109"/>
+        <source>%1: confirmed on LoTW on %2</source>
+        <translation>%1: підтверджено в LoTW на %2</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="110"/>
+        <source>%1: worked on %2, not confirmed</source>
+        <translation>%1: працювали на %2, не підтверджено</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccAlert.cpp" line="144"/>
+        <source>NBMODES — DXCC worked %1, confirmed on LoTW %2</source>
+        <translation>NBMODES — DXCC зроблено %1, підтверджено в LoTW %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccAlert.cpp" line="146"/>
+        <source>NBMODES: new DXCC</source>
+        <translation>NBMODES: новий DXCC</translation>
+    </message>
+</context>
+<context>
+    <name>NbmViewCfg</name>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Configuration paths</source>
+        <translation>Шляхи конфігурації</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>(not created yet)</source>
+        <translation>(ще не створено)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Instance: %1</source>
+        <translation>Екземпляр: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Configuration in use: %1</source>
+        <translation>Поточна конфігурація: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Configuration asked with --config: %1 (not applied by --view-cfg)</source>
+        <translation>Конфігурація, запитана через --config: %1 (не застосовується з --view-cfg)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Program folder: %1</source>
+        <translation>Тека програми: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Settings file (.ini): %1</source>
+        <translation>Файл налаштувань (.ini): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Data folder (ALL.TXT, cty.dat, database): %1</source>
+        <translation>Тека даних (ALL.TXT, cty.dat, база даних): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>ADIF log: %1</source>
+        <translation>Журнал ADIF: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Verbose log: %1</source>
+        <translation>Докладний журнал: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Daily copies of the verbose log: %1</source>
+        <translation>Щоденні копії докладного журналу: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Older copies of the verbose log: %1</source>
+        <translation>Старіші копії докладного журналу: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Error reports (crashes): %1</source>
+        <translation>Звіти про помилки (збої): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>CALL3.TXT: %1</source>
+        <translation>CALL3.TXT: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>WAV save folder: %1</source>
+        <translation>Тека збереження WAV: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Temporary folder (while running): %1</source>
+        <translation>Тимчасова тека (під час роботи): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Callsign: %1</source>
+        <translation>Позивний: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Locator: %1</source>
+        <translation>Локатор: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>not set</source>
+        <translation>не задано</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Radio (CAT): none, no CAT control</source>
+        <translation>Трансивер (CAT): немає, без керування CAT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Radio (CAT): %1</source>
+        <translation>Трансивер (CAT): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>TCI address: %1</source>
+        <translation>Адреса TCI: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>CAT serial port: %1</source>
+        <translation>Послідовний порт CAT: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>CAT network address: %1</source>
+        <translation>Мережева адреса CAT: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>First-run setup done: %1</source>
+        <translation>Початкове налаштування виконано: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>yes</source>
+        <translation>так</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>no</source>
+        <translation>ні</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Serial ports found: %1</source>
+        <translation>Знайдено послідовні порти: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>none</source>
+        <translation>немає</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>This instance has never been started: nothing has been created.</source>
+        <translation>Цей екземпляр ще ніколи не запускався: нічого не створено.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmStationCheck</name>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Configuration in use</source>
+        <translation>Поточна конфігурація</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio</source>
+        <translation>Трансивер</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT serial port</source>
+        <translation>Послідовний порт CAT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT speed (baud)</source>
+        <translation>Швидкість CAT (бод)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT data bits</source>
+        <translation>Біти даних CAT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT stop bits</source>
+        <translation>Стопові біти CAT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT handshake</source>
+        <translation>Квитування CAT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT force DTR</source>
+        <translation>CAT: примусовий DTR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT force RTS</source>
+        <translation>CAT: примусовий RTS</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT network address</source>
+        <translation>Мережева адреса CAT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT USB device</source>
+        <translation>USB-пристрій CAT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>TCI address</source>
+        <translation>Адреса TCI</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT method</source>
+        <translation>Метод PTT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT port</source>
+        <translation>Порт PTT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Split operation</source>
+        <translation>Рознесення частот</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>TX audio source</source>
+        <translation>Джерело аудіо TX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT polling interval</source>
+        <translation>Інтервал опитування CAT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Audio input</source>
+        <translation>Аудіовхід</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Audio input channel</source>
+        <translation>Канал аудіовходу</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Audio output</source>
+        <translation>Аудіовихід</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Audio output channel</source>
+        <translation>Канал аудіовиходу</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>TCI audio (RX)</source>
+        <translation>Аудіо TCI (RX)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>TCI audio (TX)</source>
+        <translation>Аудіо TCI (TX)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP server</source>
+        <translation>Сервер UDP</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP server port</source>
+        <translation>Порт сервера UDP</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP interfaces (multicast)</source>
+        <translation>Інтерфейси UDP (multicast)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP TTL (multicast)</source>
+        <translation>TTL UDP (multicast)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Accept UDP requests</source>
+        <translation>Приймати запити UDP</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>N1MM server</source>
+        <translation>Сервер N1MM</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>N1MM server port</source>
+        <translation>Порт сервера N1MM</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Send to N1MM</source>
+        <translation>Надсилати в N1MM</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>none</source>
+        <translation>немає</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>No radio set (CAT: None): frequency and PTT are not controlled.</source>
+        <translation>Трансивер не задано (CAT: Немає): частота й PTT не керуються.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>If you want CAT control: Settings › Radio.</source>
+        <translation>Якщо потрібне керування CAT: Налаштування › Трансивер.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio through OmniRig (%1): the COM port is opened by OmniRig.</source>
+        <translation>Трансивер через OmniRig (%1): COM-порт відкриває OmniRig.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Check the COM port in the OmniRig settings.</source>
+        <translation>Перевірте COM-порт у налаштуваннях OmniRig.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio through TCI (%1): no COM port is used.</source>
+        <translation>Трансивер через TCI (%1): COM-порт не використовується.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio through the network (%1, %2): no COM port is used.</source>
+        <translation>Трансивер через мережу (%1, %2): COM-порт не використовується.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio through USB (%1): no COM port is used.</source>
+        <translation>Трансивер через USB (%1): COM-порт не використовується.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio %1: no COM port chosen for CAT.</source>
+        <translation>Трансивер %1: для CAT не вибрано COM-порт.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Choose the serial port in Settings › Radio.</source>
+        <translation>Виберіть послідовний порт у Налаштування › Трансивер.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT port %1: the list of COM ports could not be read.</source>
+        <translation>Порт CAT %1: не вдалося прочитати список COM-портів.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT port %1 is present (radio %2).</source>
+        <translation>Порт CAT %1 наявний (трансивер %2).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT port %1 does not exist (ports present: %2).</source>
+        <translation>Порт CAT %1 не існує (наявні порти: %2).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Reconnect the USB cable and switch the radio on, or choose the right port in Settings › Radio: on another USB socket Windows may give a different number.</source>
+        <translation>Знову під'єднайте USB-кабель і ввімкніть трансивер або виберіть правильний порт у Налаштування › Трансивер: на іншому USB-роз'ємі Windows може дати інший номер.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT with VOX.</source>
+        <translation>PTT через VOX.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT via CAT but no radio is set.</source>
+        <translation>PTT через CAT, але трансивер не задано.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Choose the radio in Settings › Radio, or another PTT method.</source>
+        <translation>Виберіть трансивер у Налаштування › Трансивер або інший метод PTT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT via CAT.</source>
+        <translation>PTT через CAT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT with %1 on the CAT port.</source>
+        <translation>PTT з %1 на порту CAT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT port %1: the list of COM ports could not be read.</source>
+        <translation>Порт PTT %1: не вдалося прочитати список COM-портів.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT port %1 (%2) is present.</source>
+        <translation>Порт PTT %1 (%2) наявний.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT port %1 (%2) does not exist (ports present: %3).</source>
+        <translation>Порт PTT %1 (%2) не існує (наявні порти: %3).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Reconnect the PTT interface or choose the right port in Settings › Radio.</source>
+        <translation>Знову під'єднайте інтерфейс PTT або виберіть правильний порт у Налаштування › Трансивер.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1: TCI audio (through the network).</source>
+        <translation>%1: аудіо TCI (через мережу).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1: no sound card chosen.</source>
+        <translation>%1: звукову карту не вибрано.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Choose the sound card of the radio in Settings › Audio.</source>
+        <translation>Виберіть звукову карту трансивера в Налаштування › Аудіо.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 «%2»: the list of sound cards could not be read.</source>
+        <translation>%1 «%2»: не вдалося прочитати список звукових карт.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 «%2» is present.</source>
+        <translation>%1 «%2» наявна.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 «%2» is not there.</source>
+        <translation>%1 «%2» відсутня.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Reconnect the USB sound card (or switch the radio on), or choose it again in Settings › Audio. Present: %1.</source>
+        <translation>Знову під'єднайте звукову карту USB (або ввімкніть трансивер) чи виберіть її знову в Налаштування › Аудіо. Наявні: %1.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>This instance is already open: the check reads its saved settings.</source>
+        <translation>Цей екземпляр уже відкрито: перевірка читає його збережені налаштування.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>The NBMODES instance «%1» is open and uses the same port %2.</source>
+        <translation>Екземпляр NBMODES «%1» відкритий і використовує той самий порт %2.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>A COM port can be opened by one program only: give each instance its own radio and port, or close one.</source>
+        <translation>COM-порт може відкрити лише одна програма: дайте кожному екземпляру власний трансивер і порт або закрийте один.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>The NBMODES instance «%1» is open, with other ports.</source>
+        <translation>Екземпляр NBMODES «%1» відкритий, з іншими портами.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 is open: it is the CAT link chosen for the radio.</source>
+        <translation>%1 відкрито: це CAT-з'єднання, вибране для трансивера.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 is open: if it uses the same radio it keeps the COM port busy.</source>
+        <translation>%1 відкрито: якщо воно використовує той самий трансивер, то тримає COM-порт зайнятим.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Close it, or give it another radio/port (nothing is closed by this check).</source>
+        <translation>Закрийте його або дайте йому інший трансивер/порт (ця перевірка нічого не закриває).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>The list of running programs could not be read.</source>
+        <translation>Не вдалося прочитати список запущених програм.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>No other known radio program is open.</source>
+        <translation>Жодна інша відома радіопрограма не відкрита.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PC clock offset measured with NTP: %1 s.</source>
+        <translation>Зсув годинника ПК, виміряний за NTP: %1 с.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Synchronize the clock (Windows: Date and time › Internet time) or use a time synchronization program; FT8 wants it within half a second.</source>
+        <translation>Синхронізуйте годинник (Windows: Дата й час › Час Інтернету) або використовуйте програму синхронізації часу; FT8 потребує точності до пів секунди.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Windows time synchronization is switched off (NoSync).</source>
+        <translation>Синхронізацію часу Windows вимкнено (NoSync).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Switch on Internet time in Date and time, or use a time synchronization program.</source>
+        <translation>Увімкніть час Інтернету в «Дата й час» або використовуйте програму синхронізації часу.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Windows Time service is running.</source>
+        <translation>Служба часу Windows працює.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Windows Time service is stopped (on Windows 7 it starts by itself about once a week).</source>
+        <translation>Служба часу Windows зупинена (у Windows 7 вона запускається сама приблизно раз на тиждень).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>For FT8 better a program that synchronizes often, or set the service «Windows Time» to automatic (services.msc).</source>
+        <translation>Для FT8 краще програма, що часто синхронізує, або встановіть службу «Windows Time» на автоматичний запуск (services.msc).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>The state of the Windows Time service could not be read.</source>
+        <translation>Не вдалося прочитати стан служби часу Windows.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Last synchronization: Windows 7 does not show it without administrator rights; the clock offset is measured by NBMODES while it is open.</source>
+        <translation>Остання синхронізація: Windows 7 не показує її без прав адміністратора; зсув годинника вимірює NBMODES, поки він відкритий.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Sending to log programs by UDP is off.</source>
+        <translation>Надсилання програмам журналу через UDP вимкнено.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>To use JTAlert, GridTracker or Log4OM: Settings › Reporting › UDP server (usually 127.0.0.1, port 2237).</source>
+        <translation>Щоб використовувати JTAlert, GridTracker або Log4OM: Налаштування › Звітування › Сервер UDP (зазвичай 127.0.0.1, порт 2237).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP port «%1» is not valid.</source>
+        <translation>Порт UDP «%1» недійсний.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Use a number between 1024 and 65535 (usually 2237).</source>
+        <translation>Використовуйте число від 1024 до 65535 (зазвичай 2237).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP server «%1» is not a valid address.</source>
+        <translation>Сервер UDP «%1» не є дійсною адресою.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Write an address like 127.0.0.1 (this PC) or 224.0.0.1 (multicast).</source>
+        <translation>Впишіть адресу на кшталт 127.0.0.1 (цей ПК) або 224.0.0.1 (multicast).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP port %1 is a system port (below 1024).</source>
+        <translation>Порт UDP %1 — системний порт (нижче 1024).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Use the port of the log program, usually 2237.</source>
+        <translation>Використовуйте порт програми журналу, зазвичай 2237.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP to %1 (this PC).</source>
+        <translation>UDP до %1 (цей ПК).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP multicast to %1 without a network interface.</source>
+        <translation>UDP multicast до %1 без мережевого інтерфейсу.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Choose the interfaces (at least loopback) in Settings › Reporting.</source>
+        <translation>Виберіть інтерфейси (щонайменше loopback) у Налаштування › Звітування.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP multicast to %1: more programs can listen together.</source>
+        <translation>UDP multicast до %1: кілька програм можуть слухати разом.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP to another PC (%1).</source>
+        <translation>UDP до іншого ПК (%1).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Check that the firewall of that PC lets the port in.</source>
+        <translation>Перевірте, чи брандмауер того ПК пропускає порт.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>N1MM and the UDP server use the same address and port %1.</source>
+        <translation>N1MM і сервер UDP використовують ту саму адресу й порт %1.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Give N1MM its own port (usually 2333).</source>
+        <translation>Дайте N1MM власний порт (зазвичай 2333).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Settings not found: this instance has never been started.</source>
+        <translation>Налаштування не знайдено: цей екземпляр ще ніколи не запускався.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Start NBMODES once with the same --rig-name and fill in Settings.</source>
+        <translation>Запустіть NBMODES один раз з тим самим --rig-name і заповніть Налаштування.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>No reference saved yet: it is saved when NBMODES is closed normally the first time.</source>
+        <translation>Еталон ще не збережено: він зберігається, коли NBMODES уперше закривається звичайним чином.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Or press «Use the current settings as reference» when everything works.</source>
+        <translation>Або натисніть «Використати поточні налаштування як еталон», коли все працює.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>No difference from the reference of %1.</source>
+        <translation>Немає відмінностей від еталона від %1.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1: was «%2», now «%3» (reference of %4).</source>
+        <translation>%1: було «%2», тепер «%3» (еталон від %4).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>empty</source>
+        <translation>порожньо</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>If the station worked before, this change is the first suspect.</source>
+        <translation>Якщо станція раніше працювала, ця зміна — перший підозрюваний.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio and ports</source>
+        <translation>Трансивер і порти</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Sound cards</source>
+        <translation>Звукові карти</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Other radio programs</source>
+        <translation>Інші радіопрограми</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Clock</source>
+        <translation>Годинник</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP to the log programs</source>
+        <translation>UDP до програм журналу</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>What changed?</source>
+        <translation>Що змінилося?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Station check</source>
+        <translation>Перевірка станції</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Station check — %1</source>
+        <translation>Перевірка станції — %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>This check only reads: it changes no setting, opens no port, closes no program.</source>
+        <translation>Ця перевірка лише читає: вона не змінює налаштувань, не відкриває портів, не закриває програм.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Check again</source>
+        <translation>Перевірити знову</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Use the current settings as reference</source>
+        <translation>Використати поточні налаштування як еталон</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Saves radio, ports, audio and UDP settings (never passwords) as the reference for «What changed?»</source>
+        <translation>Зберігає налаштування трансивера, портів, аудіо й UDP (ніколи паролі) як еталон для «Що змінилося?»</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Copy the report</source>
+        <translation>Копіювати звіт</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 green, %2 yellow, %3 red.</source>
+        <translation>%1 зелених, %2 жовтих, %3 червоних.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio %1: the kind of connection (COM port or network) cannot be told from here.</source>
+        <translation>Трансивер %1: тип з'єднання (COM-порт чи мережа) звідси визначити неможливо.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Open the check from the program (Help menu) for the full check of the radio.</source>
+        <translation>Відкрийте перевірку з програми (меню «Довідка») для повної перевірки трансивера.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT with %1 through the radio program.</source>
+        <translation>PTT з %1 через програму трансивера.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT with %1: the port cannot be told from here.</source>
+        <translation>PTT з %1: порт звідси визначити неможливо.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT with %1 but there is no COM port for it.</source>
+        <translation>PTT з %1, але для нього немає COM-порту.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Choose the PTT port in Settings › Radio, or another PTT method.</source>
+        <translation>Виберіть порт PTT у Налаштування › Трансивер або інший метод PTT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Transmitting: the check waits for the end of the transmission. Press «Check again» then.</source>
+        <translation>Йде передача: перевірка чекає завершення передачі. Потім натисніть «Перевірити знову».</translation>
+    </message>
+</context>
+<context>
+    <name>NbmQ65Presets</name>
+    <message>
+        <source>6 m ionoscatter (30A)</source>
+        <translation>6 м іоносферне розсіювання (30A)</translation>
+    </message>
+    <message>
+        <source>6 m TEP (30C)</source>
+        <translation>6 м TEP (30C)</translation>
+    </message>
+    <message>
+        <source>6 m QRP ionoscatter (120E)</source>
+        <translation>6 м іоносферне розсіювання QRP (120E)</translation>
+    </message>
+    <message>
+        <source>2 m ionoscatter (60C)</source>
+        <translation>2 м іоносферне розсіювання (60C)</translation>
+    </message>
+    <message>
+        <source>EME 6 m and 2 m (60A)</source>
+        <translation>EME 6 м і 2 м (60A)</translation>
+    </message>
+    <message>
+        <source>EME 70 cm (60B)</source>
+        <translation>EME 70 см (60B)</translation>
+    </message>
+    <message>
+        <source>EME 23 cm (60C)</source>
+        <translation>EME 23 см (60C)</translation>
+    </message>
+    <message>
+        <source>EME 3 cm (60D)</source>
+        <translation>EME 3 см (60D)</translation>
+    </message>
+    <message>
+        <source>EME 1.25 cm (60E)</source>
+        <translation>EME 1,25 см (60E)</translation>
+    </message>
+    <message>
+        <source>10 GHz tropo and rain scatter (60D)</source>
+        <translation>10 ГГц тропо і розсіювання на дощі (60D)</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter (15B, Max Drift 50)</source>
+        <translation>Розсіювання на літаках (15B, Max Drift 50)</translation>
+    </message>
+    <message>
+        <source>TX signal reaches %1 Hz: above ~%2 Hz the radio&apos;s SSB filter cuts the upper tones, lower Tx Hz</source>
+        <translation>Сигнал TX сягає %1 Гц: вище ~%2 Гц SSB-фільтр трансивера обрізає верхні тони, знизьте Tx Hz</translation>
+    </message>
+    <message>
+        <source>Max Drift 0 with 15 s above 5 GHz: aircraft scatter Doppler needs Max Drift 50</source>
+        <translation>Max Drift 0 з 15 с вище 5 ГГц: доплер розсіювання на літаках потребує Max Drift 50</translation>
+    </message>
+    <message>
+        <source>15 s periods are not recommended on EME: use 60 s</source>
+        <translation>Періоди 15 с не рекомендовані для EME: використовуйте 60 с</translation>
+    </message>
+    <message>
+        <source>F Tol %1 Hz is wide for this PC: decoding takes longer, 100-200 Hz is usually enough</source>
+        <translation>F Tol %1 Гц завеликий для цього ПК: декодування триває довше, зазвичай достатньо 100-200 Гц</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::ExtrasPage</name>
+    <message>
+        <source>Main window</source>
+        <translation>Головне вікно</translation>
+    </message>
+    <message>
+        <source>Automatic (hidden below 1100 px of window width)</source>
+        <translation>Автоматично (приховано при ширині вікна менше 1100 px)</translation>
+    </message>
+    <message>
+        <source>Always shown</source>
+        <translation>Завжди показувати</translation>
+    </message>
+    <message>
+        <source>Always hidden</source>
+        <translation>Завжди приховувати</translation>
+    </message>
+    <message>
+        <source>Mode and Band rows:</source>
+        <translation>Рядки «Режим» і «Діапазон»:</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The Mode and Band rows under the blue bar at the top (normal view).&lt;/p&gt;&lt;p&gt;Hidden: the two rows go away, the decodes get the height, and the blue bar has the Mode and Band lists instead. Which modes and bands are offered is still chosen in View › Mode and band buttons.&lt;/p&gt;&lt;p&gt;Automatic: hidden when the window is narrower than 1100 px, shown when it is wider. A choice made here, or by hand in the View menu, holds at every width.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Рядки «Режим» і «Діапазон» під синьою смугою вгорі (звичайний вигляд).&lt;/p&gt;&lt;p&gt;Приховано: обидва рядки зникають, декодування отримують висоту, а синя смуга натомість має списки режимів і діапазонів. Які режими й діапазони пропонуються, і далі вибирається у Вигляд › Кнопки режимів і діапазонів.&lt;/p&gt;&lt;p&gt;Автоматично: приховано, коли вікно вужче за 1100 px, показано, коли ширше. Вибір, зроблений тут або вручну в меню «Вигляд», діє за будь-якої ширини.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="28"/>
+        <source>Slow PC</source>
+        <translation>Повільний ПК</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="30"/>
+        <source>Higher priority for NBMODES and its decoders</source>
+        <translation>Вищий пріоритет для NBMODES і його декодерів</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="32"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;NBMODES and the decoder run at «above normal» priority, the late decoding phase at «below normal». On an old PC an antivirus scan or a browser no longer makes the decodes arrive late.&lt;/p&gt;&lt;p&gt;Off: everything at normal priority, as before.&lt;/p&gt;&lt;p&gt;On a PC with 2 cores or fewer only NBMODES goes up: the decoders stay at normal priority, so the CAT programs do not starve.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;NBMODES і декодер працюють з пріоритетом «вище звичайного», пізня фаза декодування — «нижче звичайного». На старому ПК сканування антивірусом або браузер більше не змушують декодування запізнюватися.&lt;/p&gt;&lt;p&gt;Вимкнено: усе зі звичайним пріоритетом, як раніше.&lt;/p&gt;&lt;p&gt;На ПК з 2 ядрами або менше підвищується лише NBMODES: декодери залишаються зі звичайним пріоритетом, щоб програми CAT не голодували.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="42"/>
+        <source>Receive level</source>
+        <translation>Рівень прийому</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="44"/>
+        <source>Adjust Vol RX automatically (level meter near 30 dB)</source>
+        <translation>Автоматично регулювати Vol RX (індикатор рівня близько 30 dB)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="46"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Only while receiving: at most one 3 dB step of the Vol RX slider every two periods, when the average level stays outside 24-36 dB. Periods with transmission are ignored. Not with the TCI AGC option.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Лише під час прийому: щонайбільше один крок 3 dB повзунка Vol RX кожні два періоди, коли середній рівень залишається поза 24-36 dB. Періоди з передачею ігноруються. Не з параметром TCI AGC.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="50"/>
+        <source>Warn when the sound card input is saturated</source>
+        <translation>Попереджати, коли вхід звукової карти перевантажено</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="52"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;A message in the status bar (at most every 5 minutes) when many samples reach full scale before Vol RX. Vol RX cannot repair it: lower the USB/AF output of the radio or the Windows recording level.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Повідомлення в рядку стану (щонайбільше кожні 5 хвилин), коли багато відліків досягають повної шкали перед Vol RX. Vol RX цього не виправить: знизьте вихід USB/AF трансивера або рівень запису Windows.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="61"/>
+        <source>ALC calibration with Tune</source>
+        <translation>Калібрування ALC через «Налаштування тоном»</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="67"/>
+        <source>ALC reading wanted at the end of the calibration (Tools › Calibrate ALC with Tune). Stay below 30 %: above that NBMODES lowers Vol TX by itself during transmission.</source>
+        <translation>Бажане показання ALC наприкінці калібрування (Інструменти › Калібрувати ALC через «Налаштування тоном»). Тримайтеся нижче 30 %: вище цього NBMODES сам знижує Vol TX під час передачі.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="69"/>
+        <source>ALC target:</source>
+        <translation>Ціль ALC:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="70"/>
+        <source>Start it from Tools › Calibrate ALC with Tune: it transmits a carrier (Tune) for at most 25 s and moves Vol TX. It needs a radio that reports the ALC via CAT.</source>
+        <translation>Запустіть з Інструменти › Калібрувати ALC через «Налаштування тоном»: передає несучу (Налаштування тоном) щонайбільше 25 с і змінює Vol TX. Потрібен трансивер, що повідомляє ALC через CAT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="79"/>
+        <source>Extra UDP destinations</source>
+        <translation>Додаткові адресати UDP</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="84"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Up to 3 more programs that receive the same UDP messages as the UDP server of the Reporting tab (e.g. JTAlert, GridTracker and a logger together, without multicast). Numeric address or localhost, a colon and the port.&lt;/p&gt;&lt;p&gt;They are used only when the main UDP server is set.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;До 3 додаткових програм, що отримують ті самі повідомлення UDP, що й сервер UDP на вкладці «Звітування» (напр. JTAlert, GridTracker і програма журналу разом, без multicast). Числова адреса або localhost, двокрапка й порт.&lt;/p&gt;&lt;p&gt;Вони використовуються лише тоді, коли задано основний сервер UDP.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="98"/>
+        <source>Weak stations (FT8, FT4, FT2)</source>
+        <translation>Слабкі станції (FT8, FT4, FT2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="100"/>
+        <source>Repeat my RR73 when the other station is weak</source>
+        <translation>Повторювати моє RR73, коли інша станція слабка</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="102"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;After my first RR73 (or RRR) to a station I sent a report at or below the threshold, Enable Tx stays on and RR73 is sent again, so that a lost RR73 does not leave the QSO half done. It stops at once if the station sends 73 or RR73, calls someone else or calls CQ. Not with Multi Answer, Fox and Hound.&lt;/p&gt;&lt;p&gt;The QSO is logged only once, at the first RR73.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Після мого першого RR73 (або RRR) станції, якій я надіслав рапорт на рівні порогу або нижче, «Дозволити передачу» залишається ввімкненим і RR73 надсилається знову, щоб втрачене RR73 не залишило QSO незавершеним. Зупиняється одразу, якщо станція надсилає 73 або RR73, кличе когось іншого або кличе CQ. Не з Multi Answer, Fox і Hound.&lt;/p&gt;&lt;p&gt;QSO записується лише один раз, на першому RR73.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="109"/>
+        <source>Report sent at or below</source>
+        <translation>Надісланий рапорт на рівні або нижче</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="116"/>
+        <source>extra RR73:</source>
+        <translation>додаткових RR73:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="128"/>
+        <source>Ideas from Decodium 4.0 Core Shannon by IU8LMC (GPLv3).</source>
+        <translation>Ідеї з Decodium 4.0 Core Shannon від IU8LMC (GPLv3).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="174"/>
+        <source>None.</source>
+        <translation>Немає.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="175"/>
+        <source>Will be used: %1</source>
+        <translation>Буде використано: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="176"/>
+        <source>Will be used: %1 — ignored (not a numeric address:port, or more than 3): %2</source>
+        <translation>Буде використано: %1 — проігноровано (не числова адреса:порт або більше 3): %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="177"/>
+        <source>none</source>
+        <translation>немає</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::SettingsSearch</name>
+    <message>
+        <location filename="../widgets/NbmSettingsSearch.cpp" line="61"/>
+        <source>Search the settings (e.g. PTT, serial port, UDP)…</source>
+        <translation>Пошук у налаштуваннях (напр. PTT, послідовний порт, UDP)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsSearch.cpp" line="63"/>
+        <source>Type one or more words: the list shows the matching settings; choose one to open its tab and see the field flash.</source>
+        <translation>Введіть одне або кілька слів: список показує відповідні налаштування; виберіть одне, щоб відкрити його вкладку й побачити, як блимає поле.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsSearch.cpp" line="155"/>
+        <source>(nothing found)</source>
+        <translation>(нічого не знайдено)</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::DecodeHistoryDialog</name>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="40"/>
+        <source>Decode history (ALL.TXT)</source>
+        <translation>Історія декодувань (ALL.TXT)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="45"/>
+        <source>callsign (whole word) or words of the message</source>
+        <translation>позивний (ціле слово) або слова повідомлення</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="47"/>
+        <source>Callsign or text:</source>
+        <translation>Позивний або текст:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="50"/>
+        <source>All bands</source>
+        <translation>Усі діапазони</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="54"/>
+        <source>Band:</source>
+        <translation>Діапазон:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="61"/>
+        <source>Empty = all modes. «Q65» also finds Q65-60A, Q65-30B...</source>
+        <translation>Порожньо = усі режими. «Q65» знаходить також Q65-60A, Q65-30B...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="62"/>
+        <source>Mode:</source>
+        <translation>Режим:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="64"/>
+        <source>From (UTC):</source>
+        <translation>З (UTC):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="70"/>
+        <source>to:</source>
+        <translation>до:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="76"/>
+        <source>Only received lines</source>
+        <translation>Лише прийняті рядки</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="81"/>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="180"/>
+        <source>Search</source>
+        <translation>Шукати</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="83"/>
+        <source>Export CSV…</source>
+        <translation>Експорт CSV…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="85"/>
+        <source>Reads ALL.TXT only when you press Search.</source>
+        <translation>Читає ALL.TXT лише тоді, коли ви натискаєте «Шукати».</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>UTC</source>
+        <translation>UTC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>MHz</source>
+        <translation>МГц</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>Band</source>
+        <translation>Діапазон</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>Rx/Tx</source>
+        <translation>Rx/Tx</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>Mode</source>
+        <translation>Режим</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>dB</source>
+        <translation>dB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="94"/>
+        <source>Hz</source>
+        <translation>Гц</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="94"/>
+        <source>Message</source>
+        <translation>Повідомлення</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="144"/>
+        <source>No ALL.TXT in %1</source>
+        <translation>Немає ALL.TXT у %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="152"/>
+        <source>Stop</source>
+        <translation>Стоп</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="154"/>
+        <source>Searching…</source>
+        <translation>Пошук…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="216"/>
+        <source>%1 lines found in %2 file(s), %3 lines read</source>
+        <translation>Знайдено %1 рядків у %2 файлах, прочитано %3 рядків</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="217"/>
+        <source> — shown: the latest %1</source>
+        <translation> — показано: останні %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="220"/>
+        <source> — from %1 to %2</source>
+        <translation> — з %1 до %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="222"/>
+        <source> — best signal %1 dB</source>
+        <translation> — найкращий сигнал %1 dB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="224"/>
+        <source> (stopped)</source>
+        <translation> (зупинено)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="230"/>
+        <source>Export CSV</source>
+        <translation>Експорт CSV</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="233"/>
+        <source>CSV files (*.csv)</source>
+        <translation>Файли CSV (*.csv)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="238"/>
+        <source>Cannot write %1</source>
+        <translation>Неможливо записати %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="252"/>
+        <source>%1 lines written to %2</source>
+        <translation>%1 рядків записано в %2</translation>
+    </message>
+</context>
+<context>
+    <name>NbmFlexDax</name>
+    <message>
+        <source>DAX: the DAX channel that SmartSDR assigns to your slice must be the one of the &quot;DAX RX&quot; device, and a DAX device must not be the Windows default sound device.</source>
+        <translation>DAX: канал DAX, який SmartSDR призначає вашому слайсу, має бути каналом пристрою "DAX RX", а пристрій DAX не повинен бути типовим звуковим пристроєм Windows.</translation>
+    </message>
+    <message>
+        <source>SmartSDR DAX sound cards found: %1.</source>
+        <translation>Знайдено звукові карти DAX SmartSDR: %1.</translation>
+    </message>
+    <message>
+        <source>FlexRadio: DAX sound cards not found. Start SmartSDR and DAX, then press Refresh.</source>
+        <translation>FlexRadio: звукові карти DAX не знайдено. Запустіть SmartSDR і DAX, потім натисніть «Оновити».</translation>
+    </message>
+</context>
+<context>
+    <name>NbmTxMacrosPanel</name>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Distance unit</source>
+        <translation>Одиниця відстані</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Kilometres</source>
+        <translation>Кілометри</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Miles</source>
+        <translation>Милі</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>(the same box as General)</source>
+        <translation>(те саме поле, що й у «Загальні»)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros by region</source>
+        <translation>Макроси за регіоном</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Region %1</source>
+        <translation>Регіон %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros option for JTMS, FSK441, ISCAT, JT6M</source>
+        <translation>Параметр макросів для JTMS, FSK441, ISCAT, JT6M</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Report</source>
+        <translation>Рапорт</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Grid</source>
+        <translation>Локатор</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>RSQ and serial number</source>
+        <translation>RSQ і порядковий номер</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>TX RSQ</source>
+        <translation>RSQ TX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>RSQ sent with «RSQ and serial number» (%R), as MSHV: R 1-5, S and Q 1-9</source>
+        <translation>RSQ, що надсилається з «RSQ і порядковий номер» (%R), як у MSHV: R 1-5, S і Q 1-9</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Number</source>
+        <translation>Номер</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Serial number (%N); it goes up by one at every QSO logged with «RSQ and serial number»</source>
+        <translation>Порядковий номер (%N); збільшується на один із кожним QSO, записаним з «RSQ і порядковий номер»</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros option for MSK144, FT8, FT4, Q65, JT65</source>
+        <translation>Параметр макросів для MSK144, FT8, FT4, Q65, JT65</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Activity type</source>
+        <translation>Тип активності</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Standard</source>
+        <translation>Стандартний</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>NA VHF Contest</source>
+        <translation>NA VHF Contest</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>EU VHF Contest</source>
+        <translation>EU VHF Contest</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>ARRL Field Day</source>
+        <translation>ARRL Field Day</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>ARRL RTTY Roundup</source>
+        <translation>ARRL RTTY Roundup</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>WW Digi Contest</source>
+        <translation>WW Digi Contest</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>ARRL Digi Contest</source>
+        <translation>ARRL Digi Contest</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Q65 Pileup</source>
+        <translation>Q65 Pileup</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Field Day exchange</source>
+        <translation>Обмін Field Day</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Roundup exchange</source>
+        <translation>Обмін Roundup</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>The same choice as Advanced › Special operating activity (one setting, two places). Fox and Hound stay with the program.</source>
+        <translation>Той самий вибір, що й у Додатково › Спеціальна операторська активність (одне налаштування, два місця). Fox і Hound залишаються за програмою.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Placeholders</source>
+        <translation>Заповнювачі</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>My call = %M   His call = %T   Report (RST or RSQ) = %R   4 characters locator = %G4
+6 characters locator = %G6   Listening frequency (QRG) = %QRG   Serial number = %N
+My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separating numeral + his suffix = %SH</source>
+        <translation>Мій позивний = %M   Його позивний = %T   Рапорт (RST або RSQ) = %R   Локатор з 4 символів = %G4
+Локатор з 6 символів = %G6   Частота прослуховування (QRG) = %QRG   Порядковий номер = %N
+Мій суфікс = %O   Його суфікс = %H   Розділова цифра + мій суфікс = %SO   Розділова цифра + його суфікс = %SH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Generate the messages</source>
+        <translation>Створити повідомлення</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Shows again the messages of the macros with K1ABC as the other station</source>
+        <translation>Знову показує повідомлення макросів з K1ABC як іншою станцією</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros for JTMS, FSK441, ISCAT, JT6M</source>
+        <translation>Макроси для JTMS, FSK441, ISCAT, JT6M</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Set default macros</source>
+        <translation>Встановити типові макроси</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros for MSK144, FT8, FT4, Q65, JT65</source>
+        <translation>Макроси для MSK144, FT8, FT4, Q65, JT65</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>With Fox or Hound the messages are composed by the program.</source>
+        <translation>З Fox або Hound повідомлення складає програма.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>The line stays empty.</source>
+        <translation>Рядок залишається порожнім.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Some characters are not sent in FSK441, JT6M, JTMS or ISCAT.</source>
+        <translation>Деякі символи не надсилаються у FSK441, JT6M, JTMS або ISCAT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Tx%1 is empty: the line stays empty.</source>
+        <translation>Tx%1 порожнє: рядок залишається порожнім.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Tx%1 is out of format in FT8: it becomes free text and Auto Seq does not recognize it.</source>
+        <translation>Tx%1 має неправильний формат для FT8: стає вільним текстом, і Автопосл. його не розпізнає.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Tx%1 is out of format in FT8: it becomes free text of 13 characters («%2») and Auto Seq does not recognize it.</source>
+        <translation>Tx%1 має неправильний формат для FT8: стає вільним текстом з 13 символів («%2»), і Автопосл. його не розпізнає.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Tx%1 is a standard message but not of the kind this line needs (Tx2 a report, Tx3 R + report, Tx4 RRR or RR73, Tx5 73, Tx6 and Tx7 CQ): Auto Seq does not recognize it here.</source>
+        <translation>Tx%1 — стандартне повідомлення, але не того типу, який потрібен цьому рядку (Tx2 рапорт, Tx3 R + рапорт, Tx4 RRR або RR73, Tx5 73, Tx6 і Tx7 CQ): Автопосл. його тут не розпізнає.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>You can save it, but in the main window the Tx line stays outlined in red and a warning appears before transmitting it.</source>
+        <translation>Його можна зберегти, але в головному вікні рядок Tx залишається обведеним червоним, а перед передачею з'являється попередження.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::TelnetWindow</name>
+    <message>
+        <source>Telnet cluster</source>
+        <translation>Telnet-кластер</translation>
+    </message>
+    <message>
+        <source>Command:</source>
+        <translation>Команда:</translation>
+    </message>
+    <message>
+        <source>e.g. sh/dx 20, sh/wwv, sh/qrz</source>
+        <translation>напр. sh/dx 20, sh/wwv, sh/qrz</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>Надіслати</translation>
+    </message>
+    <message>
+        <source>Stop scrolling</source>
+        <translation>Зупинити прокручування</translation>
+    </message>
+    <message>
+        <source>Double click on a «DX de» line: QSY and DX call, never TX</source>
+        <translation>Подвійне клацання на рядку «DX de»: QSY і позивний DX, ніколи TX</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Копіювати</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Очистити</translation>
+    </message>
+    <message>
+        <source>(waiting for the connection)</source>
+        <translation>(очікування з'єднання)</translation>
+    </message>
+    <message>
+        <source>connected</source>
+        <translation>під'єднано</translation>
+    </message>
+    <message>
+        <source>disconnected</source>
+        <translation>від'єднано</translation>
+    </message>
+    <message>
+        <source>Disconnect</source>
+        <translation>Від'єднатися</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation>Під'єднатися</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::AirDataWindow</name>
+    <message>
+        <source>(hidden)</source>
+        <translation>(приховано)</translation>
+    </message>
+    <message>
+        <source>Aircraft data</source>
+        <translation>Дані літаків</translation>
+    </message>
+    <message>
+        <source>Aircraft data: exchange with airplanes.live, VHF e Superiori and OpenSky</source>
+        <translation>Дані літаків: обмін з airplanes.live, VHF e Superiori та OpenSky</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Сервіс</translation>
+    </message>
+    <message>
+        <source>Request</source>
+        <translation>Запит</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Час</translation>
+    </message>
+    <message>
+        <source>Bytes</source>
+        <translation>Байти</translation>
+    </message>
+    <message>
+        <source>Limit left</source>
+        <translation>Залишок ліміту</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Помилка</translation>
+    </message>
+    <message>
+        <source>Code</source>
+        <translation>Код</translation>
+    </message>
+    <message>
+        <source>Flight</source>
+        <translation>Рейс</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Тип</translation>
+    </message>
+    <message>
+        <source>Position</source>
+        <translation>Позиція</translation>
+    </message>
+    <message>
+        <source>Altitude ft</source>
+        <translation>Висота, ft</translation>
+    </message>
+    <message>
+        <source>Speed kt</source>
+        <translation>Швидкість, kt</translation>
+    </message>
+    <message>
+        <source>Track</source>
+        <translation>Курс</translation>
+    </message>
+    <message>
+        <source>Age</source>
+        <translation>Вік</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Результат</translation>
+    </message>
+    <message>
+        <source>Control table</source>
+        <translation>Контрольна таблиця</translation>
+    </message>
+    <message>
+        <source>Received text</source>
+        <translation>Отриманий текст</translation>
+    </message>
+    <message>
+        <source>airplanes.live and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
+        <translation>airplanes.live і OpenSky використовують HTTPS: дані передаються зашифрованими, але програма читає їх у відкритому вигляді (звичайний JSON). VHF e Superiori використовує HTTP: нічого не шифрується. Єдиний нечитабельний елемент — токен доступу OpenSky; токени, паролі й секрети тут завжди приховано.</translation>
+    </message>
+    <message>
+        <source>Only used</source>
+        <translation>Лише використані</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Стоп</translation>
+    </message>
+    <message>
+        <source>Keep what is shown; new exchanges are not added</source>
+        <translation>Зберегти показане; нові обміни не додаються</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Копіювати</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Очистити</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori (.feed)…</source>
+        <translation>VHF e Superiori (.feed)…</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Закрити</translation>
+    </message>
+    <message>
+        <source>Waiting for the next exchange (every 30 s while Aircraft scatter is on).</source>
+        <translation>Очікування наступного обміну (кожні 30 с, поки ввімкнено розсіювання на літаках).</translation>
+    </message>
+    <message>
+        <source>(empty answer)</source>
+        <translation>(порожня відповідь)</translation>
+    </message>
+    <message>
+        <source>… cut at 256 KB</source>
+        <translation>… обрізано на 256 KB</translation>
+    </message>
+    <message>
+        <source>used</source>
+        <translation>використано</translation>
+    </message>
+    <message>
+        <source>used: window at %1</source>
+        <translation>використано: вікно о %1</translation>
+    </message>
+    <message>
+        <source>discarded: no position</source>
+        <translation>відкинуто: немає позиції</translation>
+    </message>
+    <message>
+        <source>discarded: on the ground</source>
+        <translation>відкинуто: на землі</translation>
+    </message>
+    <message>
+        <source>discarded: no altitude</source>
+        <translation>відкинуто: немає висоти</translation>
+    </message>
+    <message>
+        <source>discarded: below 5000 ft</source>
+        <translation>відкинуто: нижче 5000 ft</translation>
+    </message>
+    <message>
+        <source>discarded: below 60 kt</source>
+        <translation>відкинуто: нижче 60 kt</translation>
+    </message>
+    <message>
+        <source>No aircraft: empty answer</source>
+        <translation>Немає літаків: порожня відповідь</translation>
+    </message>
+    <message>
+        <source>No aircraft: the answer cannot be read (%1)</source>
+        <translation>Немає літаків: відповідь неможливо прочитати (%1)</translation>
+    </message>
+    <message>
+        <source>%1 aircraft in the answer, %2 used for the windows%3</source>
+        <translation>%1 літаків у відповіді, %2 використано для вікон%3</translation>
+    </message>
+    <message>
+        <source> (first %1 shown)</source>
+        <translation> (показано перші %1)</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori: aircraft source</source>
+        <translation>VHF e Superiori: джерело літаків</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori: aircraft source (.feed file of AirScout)</source>
+        <translation>VHF e Superiori: джерело літаків (файл .feed з AirScout)</translation>
+    </message>
+    <message>
+        <source>Not imported.</source>
+        <translation>Не імпортовано.</translation>
+    </message>
+    <message>
+        <source>Imported: server %1, user %2, password %3.</source>
+        <translation>Імпортовано: сервер %1, користувач %2, пароль %3.</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>відсутній</translation>
+    </message>
+    <message>
+        <source>Used only as a reserve: when airplanes.live has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
+        <translation>Використовується лише як резерв: коли airplanes.live не відповідає 2 хвилини, потім OpenSky. Пароль зберігається лише в системному сховищі ключів, ніколи в налаштуваннях чи в журналі.&lt;br&gt;&lt;b&gt;Увага:&lt;/b&gt; цей сервер використовує HTTP без шифрування, тому пароль передається мережею у читабельному вигляді. Не використовуйте пароль, який ви використовуєте деінде.</translation>
+    </message>
+    <message>
+        <source>Import .feed file…</source>
+        <translation>Імпортувати файл .feed…</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Видалити</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori feed file</source>
+        <translation>Файл .feed VHF e Superiori</translation>
+    </message>
+    <message>
+        <source>AirScout feed (*.feed);;All files (*)</source>
+        <translation>Файли AirScout (*.feed);;Усі файли (*)</translation>
+    </message>
+    <message>
+        <source>The file cannot be read.</source>
+        <translation>Неможливо прочитати файл.</translation>
+    </message>
+    <message>
+        <source>This is not a valid .feed file of Virtual Radar Server (%1).</source>
+        <translation>Це не дійсний файл .feed Virtual Radar Server (%1).</translation>
+    </message>
+    <message>
+        <source>user missing</source>
+        <translation>немає користувача</translation>
+    </message>
+    <message>
+        <source>Imported. The .feed file is not needed any more by NBMODES; keep it private.</source>
+        <translation>Імпортовано. Файл .feed більше не потрібен NBMODES; зберігайте його приватно.</translation>
+    </message>
+    <message>
+        <source>Imported for this session only: there is no system keychain.</source>
+        <translation>Імпортовано лише на цей сеанс: немає системного сховища ключів.</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter is off (Accessories › Aircraft scatter): no exchange.</source>
+        <translation>Розсіювання на літаках вимкнено (Аксесуари › Розсіювання на літаках): обміну немає.</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter works from 50 MHz up: no exchange on this band.</source>
+        <translation>Розсіювання на літаках працює від 50 МГц і вище: на цьому діапазоні обміну немає.</translation>
+    </message>
+    <message>
+        <source>My locator is missing (Settings): no exchange.</source>
+        <translation>Немає мого локатора (Налаштування): обміну немає.</translation>
+    </message>
+    <message>
+        <source>DX locator missing: no exchange until a DX locator is entered.</source>
+        <translation>Немає локатора DX: обміну немає, доки не введено локатор DX.</translation>
+    </message>
+    <message>
+        <source>Exchange every 30 s. Order: airplanes.live, then VHF e Superiori, then OpenSky.</source>
+        <translation>Обмін кожні 30 с. Порядок: airplanes.live, потім VHF e Superiori, потім OpenSky.</translation>
+    </message>
+    <message>
+        <source>Exchange every 30 s. Order: airplanes.live, then OpenSky.</source>
+        <translation>Обмін кожні 30 с. Порядок: airplanes.live, потім OpenSky.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::HighlightDialog</name>
+    <message>
+        <source>Highlight callsigns, grids and countries</source>
+        <translation>Виділити позивні, локатори й країни</translation>
+    </message>
+    <message>
+        <source>The decodes that match are written in italic capitals, in the colour chosen below, in every view. The lines that call me stay red.</source>
+        <translation>Відповідні декодування пишуться курсивними великими літерами кольором, вибраним нижче, у кожному вигляді. Рядки, що кличуть мене, залишаються червоними.</translation>
+    </message>
+    <message>
+        <source>List switched on</source>
+        <translation>Список увімкнено</translation>
+    </message>
+    <message>
+        <source>Callsigns</source>
+        <translation>Позивні</translation>
+    </message>
+    <message>
+        <source>Separate with commas or spaces; * = any characters, e.g. 3Y*, */P. IC8TEM also matches IC8TEM/P and EA8/IC8TEM</source>
+        <translation>Розділяйте комами або пробілами; * = будь-які символи, напр. 3Y*, */P. IC8TEM також відповідає IC8TEM/P і EA8/IC8TEM</translation>
+    </message>
+    <message>
+        <source>Grids</source>
+        <translation>Локатори</translation>
+    </message>
+    <message>
+        <source>The grid written in the message, e.g. JN*, KN05. A 6-character grid also matches its 4-character square, because FT8 messages carry only 4 characters</source>
+        <translation>Локатор, записаний у повідомленні, напр. JN*, KN05. 6-символьний локатор також відповідає своєму 4-символьному квадрату, бо повідомлення FT8 несуть лише 4 символи</translation>
+    </message>
+    <message>
+        <source>Countries</source>
+        <translation>Країни</translation>
+    </message>
+    <message>
+        <source>Names as in the DXCC list or prefixes, separated by commas, e.g. Italy, OH, HB9</source>
+        <translation>Назви як у списку DXCC або префікси, через кому, напр. Italy, OH, HB9</translation>
+    </message>
+    <message>
+        <source>Colour…</source>
+        <translation>Колір…</translation>
+    </message>
+    <message>
+        <source>Colour of the highlighted decodes</source>
+        <translation>Колір виділених декодувань</translation>
+    </message>
+    <message>
+        <source>How a highlighted decode looks</source>
+        <translation>Як виглядає виділене декодування</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::listen::Block</name>
+    <message>
+        <source>Signal</source>
+        <translation>Сигнал</translation>
+    </message>
+    <message>
+        <source>Lines</source>
+        <translation>Рядки</translation>
+    </message>
+    <message>
+        <source>Filters</source>
+        <translation>Фільтри</translation>
+    </message>
+    <message>
+        <source>Bypass</source>
+        <translation>Обхід</translation>
+    </message>
+    <message>
+        <source>More…</source>
+        <translation>Більше…</translation>
+    </message>
+    <message>
+        <source>Depth</source>
+        <translation>Глибина</translation>
+    </message>
+    <message>
+        <source>Decoding depth</source>
+        <translation>Глибина декодування</translation>
+    </message>
+    <message>
+        <source>More (%1)</source>
+        <translation>Більше (%1)</translation>
+    </message>
+    <message>
+        <source>All the other reception options; the number says how many differ from the default</source>
+        <translation>Усі інші параметри прийому; число показує, скільки з них відрізняються від типових</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::listen::Panel</name>
+    <message>
+        <source>Reception options</source>
+        <translation>Параметри прийому</translation>
+    </message>
+    <message>
+        <source>Decoding</source>
+        <translation>Декодування</translation>
+    </message>
+    <message>
+        <source>how hard the decoder works</source>
+        <translation>наскільки інтенсивно працює декодер</translation>
+    </message>
+    <message>
+        <source>Signal cleaning</source>
+        <translation>Очищення сигналу</translation>
+    </message>
+    <message>
+        <source>changes the audio before the decoder</source>
+        <translation>змінює аудіо перед декодером</translation>
+    </message>
+    <message>
+        <source>Lines to show</source>
+        <translation>Рядки для показу</translation>
+    </message>
+    <message>
+        <source>touches neither audio nor decoder</source>
+        <translation>не змінює ні аудіо, ні декодер</translation>
+    </message>
+    <message>
+        <source>superldpc and SD decoder: always on</source>
+        <translation>superldpc і декодер SD: завжди ввімкнені</translation>
+    </message>
+</context>
+<context>
+    <name>NbmListen</name>
+    <message>
+        <source>No effect in %1: it works in %2.</source>
+        <translation>Не діє в %1: працює в %2.</translation>
+    </message>
+    <message>
+        <source>No effect in %1.</source>
+        <translation>Не діє в %1.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmMenuTips</name>
+    <message>
+        <source>Shows or hides the Mode and Band rows; hidden, the blue bar has the Mode and Band lists.</source>
+        <translation>Показує або приховує рядки «Режим» і «Діапазон»; коли приховано, синя смуга має списки режимів і діапазонів.</translation>
+    </message>
+    <message>
+        <source>Corrects the time used by NBMODES by itself: from NTP, or from the DT of the decodes when no NTP server answers. The Windows clock does not change.</source>
+        <translation>Самостійно коригує час, який використовує NBMODES: за NTP або за DT декодувань, коли жоден сервер NTP не відповідає. Годинник Windows не змінюється.</translation>
+    </message>
+    <message>
+        <source>Goes back to the PC time as it is and turns off the automatic correction.</source>
+        <translation>Повертається до часу ПК як є і вимикає автоматичну корекцію.</translation>
+    </message>
+    <message>
+        <source>The NTP server the PC clock is compared with. If it does not answer, public spare servers are tried.</source>
+        <translation>Сервер NTP, з яким порівнюється годинник ПК. Якщо він не відповідає, пробуються публічні резервні сервери.</translation>
+    </message>
+    <message>
+        <source>Recordings, logs, lists, import and Settings.</source>
+        <translation>Записи, журнали, списки, імпорт і Налаштування.</translation>
+    </message>
+    <message>
+        <source>What you see on screen: windows, arrangement, colours.</source>
+        <translation>Що ви бачите на екрані: вікна, розташування, кольори.</translation>
+    </message>
+    <message>
+        <source>Mode and receive: how deep to decode and which lines to show.</source>
+        <translation>Режим і прийом: наскільки глибоко декодувати й які рядки показувати.</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 helpers, EME, aircraft scatter, chat, cluster and separate windows.</source>
+        <translation>Помічники FT8/FT4, EME, розсіювання на літаках, чат, кластер і окремі вікна.</translation>
+    </message>
+    <message>
+        <source>Crossband, station control, transmit protections, servers, calibration and tests.</source>
+        <translation>Крос-діапазон, керування станцією, захист передачі, сервери, калібрування й тести.</translation>
+    </message>
+    <message>
+        <source>Manuals, shortcuts, updates and problem reports.</source>
+        <translation>Посібники, гарячі клавіші, оновлення й повідомлення про проблеми.</translation>
+    </message>
+    <message>
+        <source>Switch between saved sets of callsign, radio and settings.</source>
+        <translation>Перемикання між збереженими наборами позивного, трансивера й налаштувань.</translation>
+    </message>
+    <message>
+        <source>What the program may do by itself: answer, call and queue stations. Automatic sequences can transmit.</source>
+        <translation>Що програма може робити сама: відповідати, кликати й ставити станції в чергу. Автоматичні послідовності можуть передавати.</translation>
+    </message>
+    <message>
+        <source>Answers several stations calling you, one after another. Transmits.</source>
+        <translation>Відповідає кільком станціям, що вас кличуть, одній за одною. Передає.</translation>
+    </message>
+    <message>
+        <source>How many stations to follow together and how many times to repeat.</source>
+        <translation>Скільки станцій вести одночасно і скільки разів повторювати.</translation>
+    </message>
+    <message>
+        <source>Looks for the wanted stations and calls them by itself. Transmits.</source>
+        <translation>Шукає потрібні станції й кличе їх сама. Передає.</translation>
+    </message>
+    <message>
+        <source>What to hunt and how long to insist.</source>
+        <translation>На що полювати і як довго наполягати.</translation>
+    </message>
+    <message>
+        <source>Waits for a chosen station and calls it as soon as it is heard. Transmits.</source>
+        <translation>Чекає на вибрану станцію і кличе її, щойно її почуто. Передає.</translation>
+    </message>
+    <message>
+        <source>Which station to answer after your CQ, and which one Wait and Pounce calls. Transmits.</source>
+        <translation>Якій станції відповідати після вашого CQ і кого кличе «Wait and Pounce». Передає.</translation>
+    </message>
+    <message>
+        <source>After your CQ answers also stations already in the log. Transmits.</source>
+        <translation>Після вашого CQ відповідає також станціям, що вже є в журналі. Передає.</translation>
+    </message>
+    <message>
+        <source>Window with worked and missing locators and DXCC.</source>
+        <translation>Вікно із зробленими й відсутніми локаторами та DXCC.</translation>
+    </message>
+    <message>
+        <source>Work a DXpedition (Hound) or be the DXpedition (Fox).</source>
+        <translation>Працювати з DXpedition (Hound) або бути DXpedition (Fox).</translation>
+    </message>
+    <message>
+        <source>Normal FT8, without DXpedition mode.</source>
+        <translation>Звичайний FT8, без режиму DXpedition.</translation>
+    </message>
+    <message>
+        <source>You call the Fox of a DXpedition.</source>
+        <translation>Ви кличете Fox DXpedition.</translation>
+    </message>
+    <message>
+        <source>You call a Fox that uses SuperFox.</source>
+        <translation>Ви кличете Fox, що використовує SuperFox.</translation>
+    </message>
+    <message>
+        <source>You are the DXpedition and answer several stations together. Transmits.</source>
+        <translation>Ви — DXpedition і відповідаєте кільком станціям разом. Передає.</translation>
+    </message>
+    <message>
+        <source>You are the DXpedition with the SuperFox signal. Transmits.</source>
+        <translation>Ви — DXpedition із сигналом SuperFox. Передає.</translation>
+    </message>
+    <message>
+        <source>Turns Hound on by itself when a Fox is heard.</source>
+        <translation>Сам вмикає Hound, коли чути Fox.</translation>
+    </message>
+    <message>
+        <source>Also looks for a SuperFox signal while you are in normal FT8.</source>
+        <translation>Також шукає сигнал SuperFox, поки ви у звичайному FT8.</translation>
+    </message>
+    <message>
+        <source>Opens a recorded WAV file and decodes it in the current mode.</source>
+        <translation>Відкриває записаний файл WAV і декодує його в поточному режимі.</translation>
+    </message>
+    <message>
+        <source>Opens and decodes the WAV that follows the last one, in the same folder.</source>
+        <translation>Відкриває й декодує WAV, що йде після останнього, у тій самій теці.</translation>
+    </message>
+    <message>
+        <source>Decodes one after another all the WAV files left in the folder.</source>
+        <translation>Декодує один за одним усі файли WAV, що залишилися в теці.</translation>
+    </message>
+    <message>
+        <source>Which audio recordings and text files to keep on disk.</source>
+        <translation>Які аудіозаписи й текстові файли зберігати на диску.</translation>
+    </message>
+    <message>
+        <source>No recordings: less disk space. Decodes stay in ALL.TXT.</source>
+        <translation>Без записів: менше місця на диску. Декодування залишаються в ALL.TXT.</translation>
+    </message>
+    <message>
+        <source>Keeps the WAV only of periods where something was decoded.</source>
+        <translation>Зберігає WAV лише тих періодів, у яких щось було декодовано.</translation>
+    </message>
+    <message>
+        <source>Keeps the WAV of every period: good to study signals, but fills the disk quickly.</source>
+        <translation>Зберігає WAV кожного періоду: добре для вивчення сигналів, але швидко заповнює диск.</translation>
+    </message>
+    <message>
+        <source>At start deletes ALL files older than 30 days in the save folder, not only recordings.</source>
+        <translation>Під час запуску видаляє ВСІ файли, старші за 30 днів, у теці збереження, а не лише записи.</translation>
+    </message>
+    <message>
+        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
+        <translation>Через скільки днів видаляються збережені файли WAV. «Назавжди» зберігає їх, якщо не позначено пункт 30 днів.</translation>
+    </message>
+    <message>
+        <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
+        <translation>Видаляє всі записи в теці збереження. Їх неможливо відновити.</translation>
+    </message>
+    <message>
+        <source>How to keep ALL.TXT, the file with all decodes: one file, one per year or one per month.</source>
+        <translation>Як зберігати ALL.TXT, файл з усіма декодуваннями: один файл, по одному на рік або на місяць.</translation>
+    </message>
+    <message>
+        <source>A single ALL.TXT for everything: easy to search, but it keeps growing.</source>
+        <translation>Один ALL.TXT для всього: легко шукати, але він постійно росте.</translation>
+    </message>
+    <message>
+        <source>A new file starts every year.</source>
+        <translation>Щороку починається новий файл.</translation>
+    </message>
+    <message>
+        <source>A new file starts every month: advised if you decode a lot.</source>
+        <translation>Щомісяця починається новий файл: радимо, якщо ви багато декодуєте.</translation>
+    </message>
+    <message>
+        <source>Stops writing decodes to disk: new ones do not enter the decode history.</source>
+        <translation>Припиняє запис декодувань на диск: нові не потрапляють в історію декодувань.</translation>
+    </message>
+    <message>
+        <source>Deletes the ALL.TXT file in use. Files of earlier months or years stay.</source>
+        <translation>Видаляє поточний файл ALL.TXT. Файли попередніх місяців або років залишаються.</translation>
+    </message>
+    <message>
+        <source>How much to write in the program&apos;s internal log.</source>
+        <translation>Скільки писати у внутрішній журнал програми.</translation>
+    </message>
+    <message>
+        <source>Writes only the important events.</source>
+        <translation>Пише лише важливі події.</translation>
+    </message>
+    <message>
+        <source>Writes many more details: only to study a problem.</source>
+        <translation>Пише набагато більше подробиць: лише для вивчення проблеми.</translation>
+    </message>
+    <message>
+        <source>Does not write the program events.</source>
+        <translation>Не пише події програми.</translation>
+    </message>
+    <message>
+        <source>Receive from an SDR (also over the network) instead of the sound card.</source>
+        <translation>Прийом з SDR (також через мережу) замість звукової карти.</translation>
+    </message>
+    <message>
+        <source>Everything about the log: window, copies, import, upload, Cabrillo.</source>
+        <translation>Усе про журнал: вікно, копії, імпорт, вивантаження, Cabrillo.</translation>
+    </message>
+    <message>
+        <source>Window with the QSOs in the log: search, correct, send.</source>
+        <translation>Вікно з QSO в журналі: пошук, виправлення, надсилання.</translation>
+    </message>
+    <message>
+        <source>A warning when you call a station already worked on this band and mode.</source>
+        <translation>Попередження, коли ви кличете станцію, з якою вже працювали на цьому діапазоні й режимі.</translation>
+    </message>
+    <message>
+        <source>Once a day keeps a copy of the log, for the last 14 days.</source>
+        <translation>Раз на день зберігає копію журналу за останні 14 днів.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the daily copies of the log.</source>
+        <translation>Відкриває теку зі щоденними копіями журналу.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the reports written when the program closes by itself: useful to report the fault.</source>
+        <translation>Відкриває теку зі звітами, записаними, коли програма закривається сама: корисно, щоб повідомити про несправність.</translation>
+    </message>
+    <message>
+        <source>Opens the NBMODES data folder: wsjtx.log, ALL.TXT and the other files.</source>
+        <translation>Відкриває теку даних NBMODES: wsjtx.log, ALL.TXT та інші файли.</translation>
+    </message>
+    <message>
+        <source>Opens the folder that contains the ADIF log.</source>
+        <translation>Відкриває теку з журналом ADIF.</translation>
+    </message>
+    <message>
+        <source>Copies into the NBMODES log the QSOs made with another program.</source>
+        <translation>Копіює в журнал NBMODES QSO, проведені в іншій програмі.</translation>
+    </message>
+    <message>
+        <source>Sends each QSO to the online logs by itself. Needs the Internet.</source>
+        <translation>Сам надсилає кожне QSO в онлайн-журнали. Потрібен Інтернет.</translation>
+    </message>
+    <message>
+        <source>As soon as you save a QSO it is sent to QRZ.com. Needs the key of your Logbook.</source>
+        <translation>Щойно ви зберігаєте QSO, воно надсилається на QRZ.com. Потрібен ключ вашого Logbook.</translation>
+    </message>
+    <message>
+        <source>As soon as you save a QSO it is sent to Club Log. Needs your Club Log login.</source>
+        <translation>Щойно ви зберігаєте QSO, воно надсилається в Club Log. Потрібен ваш вхід до Club Log.</translation>
+    </message>
+    <message>
+        <source>Countries worked and confirmed according to Club Log, and Telegram alerts for the missing ones.</source>
+        <translation>Країни, з якими працювали й які підтверджено за Club Log, і сповіщення Telegram про відсутні.</translation>
+    </message>
+    <message>
+        <source>Writes the log of the current contest in Cabrillo format, to send to the organisers.</source>
+        <translation>Записує журнал поточного контесту у форматі Cabrillo для надсилання організаторам.</translation>
+    </message>
+    <message>
+        <source>Writes the Cabrillo log for the ARRL EME contest.</source>
+        <translation>Записує журнал Cabrillo для контесту ARRL EME.</translation>
+    </message>
+    <message>
+        <source>Empties the contest log and starts over. Export the Cabrillo first if you need it.</source>
+        <translation>Очищає журнал контесту й починає заново. Спочатку експортуйте Cabrillo, якщо він потрібен.</translation>
+    </message>
+    <message>
+        <source>Deletes the ADIF log: QSOs and worked-before colours disappear. Only the daily copies can bring it back.</source>
+        <translation>Видаляє журнал ADIF: QSO і кольори «вже зроблено» зникають. Повернути його можуть лише щоденні копії.</translation>
+    </message>
+    <message>
+        <source>Deletes wsjtx.log, the plain list of QSOs. The ADIF log does not change.</source>
+        <translation>Видаляє wsjtx.log, простий список QSO. Журнал ADIF не змінюється.</translation>
+    </message>
+    <message>
+        <source>Lists used by the program: ignored stations, locators, callers.</source>
+        <translation>Списки, які використовує програма: ігноровані станції, локатори, ті, хто кличе.</translation>
+    </message>
+    <message>
+        <source>Add or remove the callsigns you do not want to see or call.</source>
+        <translation>Додати або видалити позивні, які ви не хочете бачити чи кликати.</translation>
+    </message>
+    <message>
+        <source>Empties the list: ignored stations become visible again.</source>
+        <translation>Очищає список: ігноровані станції знову стають видимими.</translation>
+    </message>
+    <message>
+        <source>Downloads now the list of callsigns and locators used for distance and bearing. Needs the Internet.</source>
+        <translation>Завантажує зараз список позивних і локаторів, що використовуються для відстані й азимута. Потрібен Інтернет.</translation>
+    </message>
+    <message>
+        <source>Once a day downloads the locators and the list of LoTW users by itself.</source>
+        <translation>Раз на день сам завантажує локатори і список користувачів LoTW.</translation>
+    </message>
+    <message>
+        <source>Looks up with G7VRD the locators of the stations that do not send it.</source>
+        <translation>Шукає через G7VRD локатори станцій, які їх не надсилають.</translation>
+    </message>
+    <message>
+        <source>Deletes the stored compound callsigns: useful if WSPR or FST4W show a wrong callsign.</source>
+        <translation>Видаляє збережені складені позивні: корисно, якщо WSPR або FST4W показують неправильний позивний.</translation>
+    </message>
+    <message>
+        <source>Empties the list of recently heard Q65 stations.</source>
+        <translation>Очищає список нещодавно почутих станцій Q65.</translation>
+    </message>
+    <message>
+        <source>How much of the detailed log to keep, used to understand problems.</source>
+        <translation>Скільки зберігати з докладного журналу, що допомагає розібратися в проблемах.</translation>
+    </message>
+    <message>
+        <source>Days kept in the file in use: fewer days, lighter file.</source>
+        <translation>Дні, що зберігаються в поточному файлі: менше днів — легший файл.</translation>
+    </message>
+    <message>
+        <source>After how many days archived logs are deleted.</source>
+        <translation>Через скільки днів видаляються архівні журнали.</translation>
+    </message>
+    <message>
+        <source>Opens the folder where NBMODES-verbose.log is.</source>
+        <translation>Відкриває теку, де лежить NBMODES-verbose.log.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the logs of past days.</source>
+        <translation>Відкриває теку з журналами минулих днів.</translation>
+    </message>
+    <message>
+        <source>Copies callsign, locator, radio and audio from a program already installed on this PC.</source>
+        <translation>Копіює позивний, локатор, трансивер і аудіо з програми, вже встановленої на цьому ПК.</translation>
+    </message>
+    <message>
+        <source>Saves your NBMODES settings to a file, as a copy or for another PC.</source>
+        <translation>Зберігає ваші налаштування NBMODES у файл, як копію або для іншого ПК.</translation>
+    </message>
+    <message>
+        <source>Loads NBMODES settings saved before to a file.</source>
+        <translation>Завантажує налаштування NBMODES, раніше збережені у файл.</translation>
+    </message>
+    <message>
+        <source>Guides you step by step through callsign, radio and audio again.</source>
+        <translation>Знову крок за кроком проводить вас через позивний, трансивер і аудіо.</translation>
+    </message>
+    <message>
+        <source>Callsign, radio, audio, frequencies, colours and everything else.</source>
+        <translation>Позивний, трансивер, аудіо, частоти, кольори і все інше.</translation>
+    </message>
+    <message>
+        <source>Closes NBMODES. A transmission in progress stops.</source>
+        <translation>Закриває NBMODES. Поточна передача зупиняється.</translation>
+    </message>
+    <message>
+        <source>Search past decodes in ALL.TXT.</source>
+        <translation>Пошук минулих декодувань в ALL.TXT.</translation>
+    </message>
+    <message>
+        <source>Opens the large window with waterfall and spectrum.</source>
+        <translation>Відкриває велике вікно з водоспадом і спектром.</translation>
+    </message>
+    <message>
+        <source>Shows the pings of the meteor scatter modes (MSK144, FSK441…).</source>
+        <translation>Показує пінги режимів метеорного розсіювання (MSK144, FSK441…).</translation>
+    </message>
+    <message>
+        <source>A second meteor scatter display, for the second receive channel.</source>
+        <translation>Другий дисплей метеорного розсіювання для другого каналу прийому.</translation>
+    </message>
+    <message>
+        <source>Shows or hides the gain, zero and speed controls of the spectrum.</source>
+        <translation>Показує або приховує елементи підсилення, нуля й швидкості спектра.</translation>
+    </message>
+    <message>
+        <source>Panel with what is known about the chosen callsign.</source>
+        <translation>Панель з усім, що відомо про вибраний позивний.</translation>
+    </message>
+    <message>
+        <source>Messages to agree with the DX on another frequency.</source>
+        <translation>Повідомлення, щоб домовитися з DX про іншу частоту.</translation>
+    </message>
+    <message>
+        <source>Prepares a message asking the DX to move to another frequency or mode.</source>
+        <translation>Готує повідомлення з проханням до DX перейти на іншу частоту або режим.</translation>
+    </message>
+    <message>
+        <source>List of the QSY requests received.</source>
+        <translation>Список отриманих запитів QSY.</translation>
+    </message>
+    <message>
+        <source>Opens a notice when someone asks you to change frequency.</source>
+        <translation>Відкриває сповіщення, коли хтось просить вас змінити частоту.</translation>
+    </message>
+    <message>
+        <source>How the panels of the main window are laid out.</source>
+        <translation>Як розташовані панелі головного вікна.</translation>
+    </message>
+    <message>
+        <source>Chooses by itself the layout that fits the window best.</source>
+        <translation>Сам вибирає компонування, що найкраще підходить до вікна.</translation>
+    </message>
+    <message>
+        <source>The decode list takes the whole height: more lines are visible.</source>
+        <translation>Список декодувань займає всю висоту: видно більше рядків.</translation>
+    </message>
+    <message>
+        <source>The two lists above and the controls below, as in WSJT-X.</source>
+        <translation>Два списки вгорі й елементи керування внизу, як у WSJT-X.</translation>
+    </message>
+    <message>
+        <source>All panels, for a large window.</source>
+        <translation>Усі панелі, для великого вікна.</translation>
+    </message>
+    <message>
+        <source>Small window with the essentials.</source>
+        <translation>Мале вікно з найнеобхіднішим.</translation>
+    </message>
+    <message>
+        <source>Layout like MSHV, for meteor scatter.</source>
+        <translation>Компонування як у MSHV, для метеорного розсіювання.</translation>
+    </message>
+    <message>
+        <source>Layout like JTDX.</source>
+        <translation>Компонування як у JTDX.</translation>
+    </message>
+    <message>
+        <source>Layout like JTDX, with the two decode lists side by side.</source>
+        <translation>Компонування як у JTDX, з двома списками декодувань поруч.</translation>
+    </message>
+    <message>
+        <source>Moves band and mode buttons to the right side.</source>
+        <translation>Переносить кнопки діапазонів і режимів на правий бік.</translation>
+    </message>
+    <message>
+        <source>Moves the Status and receive options cards to a separate window.</source>
+        <translation>Переносить картки «Стан» і параметрів прийому в окреме вікно.</translation>
+    </message>
+    <message>
+        <source>A colour to tell this copy of the program from the others.</source>
+        <translation>Колір, щоб відрізняти цю копію програми від інших.</translation>
+    </message>
+    <message>
+        <source>Shows the buttons to change HF band with one click.</source>
+        <translation>Показує кнопки для зміни КХ-діапазону одним клацанням.</translation>
+    </message>
+    <message>
+        <source>Shows the buttons of the bands from 50 MHz up.</source>
+        <translation>Показує кнопки діапазонів від 50 МГц і вище.</translation>
+    </message>
+    <message>
+        <source>Choose which modes and bands to have as buttons.</source>
+        <translation>Виберіть, які режими й діапазони мати у вигляді кнопок.</translation>
+    </message>
+    <message>
+        <source>Shows under the TX box the stations that are calling you.</source>
+        <translation>Показує під полем TX станції, що вас кличуть.</translation>
+    </message>
+    <message>
+        <source>Themes, colours and waterfall drawing. Decoding does not change.</source>
+        <translation>Теми, кольори й малювання водоспаду. Декодування не змінюється.</translation>
+    </message>
+    <message>
+        <source>Colours of the whole program. Changes at once, without restart.</source>
+        <translation>Кольори всієї програми. Змінюються одразу, без перезапуску.</translation>
+    </message>
+    <message>
+        <source>Dark background: easier on the eyes at night.</source>
+        <translation>Темне тло: менше втомлює очі вночі.</translation>
+    </message>
+    <message>
+        <source>Colours of the decoded lines: CQ, new country, new grid, my callsign.</source>
+        <translation>Кольори декодованих рядків: CQ, нова країна, новий локатор, мій позивний.</translation>
+    </message>
+    <message>
+        <source>Who draws the waterfall: graphics card or processor. Change it only if the waterfall stutters.</source>
+        <translation>Хто малює водоспад: відеокарта чи процесор. Змінюйте лише якщо водоспад смикається.</translation>
+    </message>
+    <message>
+        <source>Hides the steady carriers that the program has learned.</source>
+        <translation>Приховує постійні несучі, які програма вивчила.</translation>
+    </message>
+    <message>
+        <source>How to mark stations already in the log and those that received you.</source>
+        <translation>Як позначати станції, що вже є в журналі, і ті, що вас прийняли.</translation>
+    </message>
+    <message>
+        <source>Colours also reports and greetings, not only CQ.</source>
+        <translation>Розфарбовує також рапорти й привітання, а не лише CQ.</translation>
+    </message>
+    <message>
+        <source>Green background on stations already worked.</source>
+        <translation>Зелене тло для станцій, з якими вже працювали.</translation>
+    </message>
+    <message>
+        <source>Struck-through line on stations already worked, as in JTDX. Excludes Underline.</source>
+        <translation>Закреслений рядок для станцій, з якими вже працювали, як у JTDX. Виключає підкреслення.</translation>
+    </message>
+    <message>
+        <source>Underlined line on stations already worked. Excludes Strikethrough.</source>
+        <translation>Підкреслений рядок для станцій, з якими вже працювали. Виключає закреслення.</translation>
+    </message>
+    <message>
+        <source>Marks in yellow who received your signal according to PSK Reporter. Needs the Internet.</source>
+        <translation>Позначає жовтим тих, хто прийняв ваш сигнал за PSK Reporter. Потрібен Інтернет.</translation>
+    </message>
+    <message>
+        <source>Shape of the “has copied me” mark: the least visible.</source>
+        <translation>Форма позначки «прийняв мене»: найменш помітна.</translation>
+    </message>
+    <message>
+        <source>Shape of the “has copied me” mark: visible from far away.</source>
+        <translation>Форма позначки «прийняв мене»: помітна здалеку.</translation>
+    </message>
+    <message>
+        <source>Shape of the “has copied me” mark: a diamond instead of the line.</source>
+        <translation>Форма позначки «прийняв мене»: ромб замість лінії.</translation>
+    </message>
+    <message>
+        <source>A mark at the end of the line for LoTW users: the QSO is more likely to be confirmed.</source>
+        <translation>Позначка в кінці рядка для користувачів LoTW: QSO, найімовірніше, буде підтверджено.</translation>
+    </message>
+    <message>
+        <source>Listening only: hides the lower controls to enlarge the decode windows.</source>
+        <translation>Лише прослуховування: приховує нижні елементи керування, щоб збільшити вікна декодувань.</translation>
+    </message>
+    <message>
+        <source>Draws text with less processor load. Applies from the next start.</source>
+        <translation>Малює текст із меншим навантаженням на процесор. Діє з наступного запуску.</translation>
+    </message>
+    <message>
+        <source>Changes the mode. The radio goes to the frequency of the new mode.</source>
+        <translation>Змінює режим. Трансивер переходить на частоту нового режиму.</translation>
+    </message>
+    <message>
+        <source>Very weak signals on long and medium waves: slow periods, from 15 seconds to half an hour.</source>
+        <translation>Дуже слабкі сигнали на ДХ і СХ: повільні періоди, від 15 секунд до пів години.</translation>
+    </message>
+    <message>
+        <source>Contests and quick QSOs: 7.5 second periods. Less sensitive than FT8.</source>
+        <translation>Контести й швидкі QSO: періоди 7,5 секунди. Менш чутливий, ніж FT8.</translation>
+    </message>
+    <message>
+        <source>The most used: 15 second periods, a QSO in about a minute.</source>
+        <translation>Найпоширеніший: періоди 15 секунд, QSO приблизно за хвилину.</translation>
+    </message>
+    <message>
+        <source>Weak signals on microwaves and EME: 60 second periods.</source>
+        <translation>Слабкі сигнали на НВЧ та EME: періоди 60 секунд.</translation>
+    </message>
+    <message>
+        <source>Weak signals on HF with very narrow bandwidth: 60 second periods.</source>
+        <translation>Слабкі сигнали на КХ з дуже вузькою смугою: періоди 60 секунд.</translation>
+    </message>
+    <message>
+        <source>EME and weak signals on VHF: 60 second periods. If locked, unlock it in Settings › General.</source>
+        <translation>EME і слабкі сигнали на УКХ: періоди 60 секунд. Якщо заблоковано, розблокуйте в Налаштування › Загальні.</translation>
+    </message>
+    <message>
+        <source>EME, tropo, ionoscatter and aircraft scatter: copes with weak unstable signals. If locked, unlock it in Settings › General.</source>
+        <translation>EME, тропо, іоносферне розсіювання й розсіювання на літаках: справляється зі слабкими нестабільними сигналами. Якщо заблоковано, розблокуйте в Налаштування › Загальні.</translation>
+    </message>
+    <message>
+        <source>Free typing from the keyboard, as in RTTY.</source>
+        <translation>Вільне введення з клавіатури, як у RTTY.</translation>
+    </message>
+    <message>
+        <source>Meteor scatter: catches pings lasting fractions of a second. From 28 MHz up.</source>
+        <translation>Метеорне розсіювання: ловить пінги тривалістю в частки секунди. Від 28 МГц і вище.</translation>
+    </message>
+    <message>
+        <source>Like WSPR but for long and medium waves: measures propagation, no QSOs. Can transmit by itself.</source>
+        <translation>Як WSPR, але для ДХ і СХ: вимірює проходження, без QSO. Може передавати сам.</translation>
+    </message>
+    <message>
+        <source>Measures propagation with low power, no QSOs. Can transmit by itself.</source>
+        <translation>Вимірює проходження з малою потужністю, без QSO. Може передавати сам.</translation>
+    </message>
+    <message>
+        <source>Listens to your echo from the Moon. Transmits at intervals when TX is enabled.</source>
+        <translation>Слухає вашу луну від Місяця. Передає з інтервалами, коли передачу дозволено.</translation>
+    </message>
+    <message>
+        <source>Only Q65 and JT65, aircraft scatter off; click again to go back.</source>
+        <translation>Лише Q65 і JT65, розсіювання на літаках вимкнено; клацніть знову, щоб повернутися.</translation>
+    </message>
+    <message>
+        <source>Measures the frequency error of the radio with reference stations. Does not transmit.</source>
+        <translation>Вимірює похибку частоти трансивера за опорними станціями. Не передає.</translation>
+    </message>
+    <message>
+        <source>The lightest: for slow PCs. Misses the weakest signals.</source>
+        <translation>Найлегший: для повільних ПК. Пропускає найслабші сигнали.</translation>
+    </message>
+    <message>
+        <source>A compromise between speed and weak signals.</source>
+        <translation>Компроміс між швидкістю і слабкими сигналами.</translation>
+    </message>
+    <message>
+        <source>Finds more weak signals, but keeps the processor busier.</source>
+        <translation>Знаходить більше слабких сигналів, але більше навантажує процесор.</translation>
+    </message>
+    <message>
+        <source>Trial decoder that looks for weaker signals: more work for the PC.</source>
+        <translation>Пробний декодер, що шукає слабші сигнали: більше роботи для ПК.</translation>
+    </message>
+    <message>
+        <source>Trial signal preparation taken from JTDX rc9.</source>
+        <translation>Пробна підготовка сигналу, взята з JTDX rc9.</translation>
+    </message>
+    <message>
+        <source>Also runs the WSJT-X b8 decoder: a few more stations, more work for the PC.</source>
+        <translation>Також запускає декодер WSJT-X b8: трохи більше станцій, більше роботи для ПК.</translation>
+    </message>
+    <message>
+        <source>A third, later decoding pass: finds some more stations, uses the processor more.</source>
+        <translation>Третій, пізніший прохід декодування: знаходить ще кілька станцій, більше використовує процесор.</translation>
+    </message>
+    <message>
+        <source>Drops unlikely FT8 decodes: fewer invented lines, some weak signals lost.</source>
+        <translation>Відкидає малоймовірні декодування FT8: менше вигаданих рядків, деякі слабкі сигнали втрачаються.</translation>
+    </message>
+    <message>
+        <source>Recovers signals that slide in frequency, from 144 MHz up.</source>
+        <translation>Відновлює сигнали, що зсуваються за частотою, від 144 МГц і вище.</translation>
+    </message>
+    <message>
+        <source>How far in frequency a signal may slide while it is searched.</source>
+        <translation>Наскільки далеко за частотою сигнал може зсунутися, поки його шукають.</translation>
+    </message>
+    <message>
+        <source>Turn on Drift recovery first.</source>
+        <translation>Спочатку ввімкніть «Відновлення дрейфу».</translation>
+    </message>
+    <message>
+        <source>Listens with the SDR and with the radio together: doubles the load on the PC.</source>
+        <translation>Слухає SDR і трансивером разом: подвоює навантаження на ПК.</translation>
+    </message>
+    <message>
+        <source>Decodes only what passes through the radio&apos;s receive filter.</source>
+        <translation>Декодує лише те, що проходить через фільтр прийому трансивера.</translation>
+    </message>
+    <message>
+        <source>Fine settings of the FT8 decoder. On a slow PC, PC power is enough.</source>
+        <translation>Тонкі налаштування декодера FT8. На повільному ПК достатньо «Потужність ПК».</translation>
+    </message>
+    <message>
+        <source>Uses several processor cores together: decodes sooner. Advised with 2 cores or more.</source>
+        <translation>Використовує кілька ядер процесора разом: декодує швидше. Радимо з 2 ядрами або більше.</translation>
+    </message>
+    <message>
+        <source>How many cores to use for FT8. Auto is almost always fine.</source>
+        <translation>Скільки ядер використовувати для FT8. «Авто» майже завжди підходить.</translation>
+    </message>
+    <message>
+        <source>How many times to go over the same period: more cycles, more signals and more work for the PC.</source>
+        <translation>Скільки разів проходити той самий період: більше циклів — більше сигналів і більше роботи для ПК.</translation>
+    </message>
+    <message>
+        <source>Cycles used with TX off: when only listening there is more time to decode.</source>
+        <translation>Цикли з вимкненою передачею: коли лише слухаєте, є більше часу на декодування.</translation>
+    </message>
+    <message>
+        <source>How much to insist near your RX frequency, where the DX answers.</source>
+        <translation>Наскільки наполегливо шукати поблизу вашої частоти RX, де відповідає DX.</translation>
+    </message>
+    <message>
+        <source>How weak the signals to look for: more sensitive finds more, but may err more.</source>
+        <translation>Наскільки слабкі сигнали шукати: чутливіший знаходить більше, але може більше помилятися.</translation>
+    </message>
+    <message>
+        <source>Looks only for safe signals: the fastest.</source>
+        <translation>Шукає лише надійні сигнали: найшвидший.</translation>
+    </message>
+    <message>
+        <source>Accepts weaker signals.</source>
+        <translation>Приймає слабші сигнали.</translation>
+    </message>
+    <message>
+        <source>Low thresholds and one more pass: the most sensitive and the slowest.</source>
+        <translation>Низькі пороги й ще один прохід: найчутливіший і найповільніший.</translation>
+    </message>
+    <message>
+        <source>When to start decoding. Early: more time to answer. Late: more signals.</source>
+        <translation>Коли починати декодування. Рано: більше часу на відповідь. Пізно: більше сигналів.</translation>
+    </message>
+    <message>
+        <source>Decodes twice: once early, once when the period is over.</source>
+        <translation>Декодує двічі: раз рано, раз після завершення періоду.</translation>
+    </message>
+    <message>
+        <source>Decodes three times while the period ends: first lines sooner, more work for the PC.</source>
+        <translation>Декодує тричі наприкінці періоду: перші рядки раніше, більше роботи для ПК.</translation>
+    </message>
+    <message>
+        <source>Starts before the end of the period: for slow PCs. May miss late stations.</source>
+        <translation>Починає до кінця періоду: для повільних ПК. Може пропустити пізні станції.</translation>
+    </message>
+    <message>
+        <source>Starts at the usual moment.</source>
+        <translation>Починає у звичний момент.</translation>
+    </message>
+    <message>
+        <source>Waits longer: hears also stations whose clock is late.</source>
+        <translation>Чекає довше: чує також станції, чий годинник відстає.</translation>
+    </message>
+    <message>
+        <source>Looks for the callsign in DX Call over the whole audio band, not only at the RX frequency.</source>
+        <translation>Шукає позивний з поля «Позивний DX» у всій звуковій смузі, а не лише на частоті RX.</translation>
+    </message>
+    <message>
+        <source>Help for weak signals: information already known (AP) and summing of several periods.</source>
+        <translation>Допомога для слабких сигналів: уже відома інформація (AP) і підсумовування кількох періодів.</translation>
+    </message>
+    <message>
+        <source>Uses the stations heard before to decode them again when weaker.</source>
+        <translation>Використовує раніше почуті станції, щоб знову декодувати їх, коли вони слабші.</translation>
+    </message>
+    <message>
+        <source>Shows a weak AP decode only when a second one confirms it: fewer false lines.</source>
+        <translation>Показує слабке AP-декодування лише тоді, коли його підтверджує друге: менше хибних рядків.</translation>
+    </message>
+    <message>
+        <source>Uses what is already known (your callsign, the DX) to decode weaker signals.</source>
+        <translation>Використовує вже відоме (ваш позивний, DX), щоб декодувати слабші сигнали.</translation>
+    </message>
+    <message>
+        <source>Uses what is already known (your callsign, the DX) to decode weaker JT65 signals.</source>
+        <translation>Використовує вже відоме (ваш позивний, DX), щоб декодувати слабші сигнали JT65.</translation>
+    </message>
+    <message>
+        <source>Looks on purpose for the callsign written in DX Call.</source>
+        <translation>Цілеспрямовано шукає позивний, записаний у полі «Позивний DX».</translation>
+    </message>
+    <message>
+        <source>Removes the a1, a2… marks at the end of lines decoded with AP help.</source>
+        <translation>Прибирає позначки a1, a2… в кінці рядків, декодованих за допомогою AP.</translation>
+    </message>
+    <message>
+        <source>Sums several periods of the same message to bring out very weak signals.</source>
+        <translation>Підсумовує кілька періодів того самого повідомлення, щоб виявити дуже слабкі сигнали.</translation>
+    </message>
+    <message>
+        <source>Compares the signal with known callsigns: helps in EME.</source>
+        <translation>Порівнює сигнал з відомими позивними: допомагає в EME.</translation>
+    </message>
+    <message>
+        <source>After a successful decode the sum of periods starts again from zero.</source>
+        <translation>Після успішного декодування сума періодів починається знову з нуля.</translation>
+    </message>
+    <message>
+        <source>Meteor scatter decoders and helps.</source>
+        <translation>Декодери й помічники для метеорного розсіювання.</translation>
+    </message>
+    <message>
+        <source>Which decoder to use for MSK144 pings.</source>
+        <translation>Який декодер використовувати для пінгів MSK144.</translation>
+    </message>
+    <message>
+        <source>Sums the frames of one ping: helps with weak pings.</source>
+        <translation>Підсумовує кадри одного пінгу: допомагає зі слабкими пінгами.</translation>
+    </message>
+    <message>
+        <source>Writes a line also for periods with no decodes, to see that reception goes on.</source>
+        <translation>Пише рядок також для періодів без декодувань, щоб було видно, що прийом триває.</translation>
+    </message>
+    <message>
+        <source>A second FSK441 decoder next to the first one.</source>
+        <translation>Другий декодер FSK441 поруч із першим.</translation>
+    </message>
+    <message>
+        <source>Also shows the short MSK144 messages between other stations.</source>
+        <translation>Також показує короткі повідомлення MSK144 між іншими станціями.</translation>
+    </message>
+    <message>
+        <source>For slow PCs: how to lighten the decoder.</source>
+        <translation>Для повільних ПК: як полегшити декодер.</translation>
+    </message>
+    <message>
+        <source>If the PC cannot finish in time it lowers the decoder effort by itself, and raises it again later.</source>
+        <translation>Якщо ПК не встигає вчасно, сам знижує зусилля декодера, а згодом знову підвищує.</translation>
+    </message>
+    <message>
+        <source>Examines fewer FT8 candidates, so a slow PC finishes in time.</source>
+        <translation>Розглядає менше кандидатів FT8, щоб повільний ПК встигав вчасно.</translation>
+    </message>
+    <message>
+        <source>Noise blanker and other cleaning of the received signal.</source>
+        <translation>Шумоподавлювач та інше очищення прийнятого сигналу.</translation>
+    </message>
+    <message>
+        <source>Removes impulse noise, decoding both with and without it.</source>
+        <translation>Прибирає імпульсні завади, декодуючи і з ним, і без нього.</translation>
+    </message>
+    <message>
+        <source>Removes impulse noise without cutting meteor pings.</source>
+        <translation>Прибирає імпульсні завади, не обрізаючи метеорні пінги.</translation>
+    </message>
+    <message>
+        <source>Removes steady carriers before decoding MSK144.</source>
+        <translation>Прибирає постійні несучі перед декодуванням MSK144.</translation>
+    </message>
+    <message>
+        <source>Compensates the gain changes caused by the radio&apos;s AGC.</source>
+        <translation>Компенсує зміни підсилення, спричинені AGC трансивера.</translation>
+    </message>
+    <message>
+        <source>Removes clicks before decoding FSK441.</source>
+        <translation>Прибирає клацання перед декодуванням FSK441.</translation>
+    </message>
+    <message>
+        <source>Filters on the decoded lines: they hide, they do not change decoding.</source>
+        <translation>Фільтри декодованих рядків: вони приховують, а не змінюють декодування.</translation>
+    </message>
+    <message>
+        <source>Turns the chosen filters on or off.</source>
+        <translation>Вмикає або вимикає вибрані фільтри.</translation>
+    </message>
+    <message>
+        <source>Choose which countries, grids and continents to see. They work with Filters on.</source>
+        <translation>Виберіть, які країни, локатори й континенти бачити. Працюють з увімкненими «Фільтрами».</translation>
+    </message>
+    <message>
+        <source>Callsigns, grids and countries to show in italic capitals, in a colour you choose. They hide nothing.</source>
+        <translation>Позивні, локатори й країни, що показуються курсивними великими літерами вибраним кольором. Нічого не приховують.</translation>
+    </message>
+    <message>
+        <source>Shows everything for a moment, without losing the filter choices.</source>
+        <translation>На мить показує все, не втрачаючи вибору фільтрів.</translation>
+    </message>
+    <message>
+        <source>Shows only CQ and 73 lines.</source>
+        <translation>Показує лише рядки CQ і 73.</translation>
+    </message>
+    <message>
+        <source>Shows only countries or grids new on this band.</source>
+        <translation>Показує лише країни або локатори, нові на цьому діапазоні.</translation>
+    </message>
+    <message>
+        <source>Hides the stations already in the log.</source>
+        <translation>Приховує станції, що вже є в журналі.</translation>
+    </message>
+    <message>
+        <source>Shows only the stations that use LoTW.</source>
+        <translation>Показує лише станції, що використовують LoTW.</translation>
+    </message>
+    <message>
+        <source>A station worked on one band counts as worked on the whole group (HF or VHF and up).</source>
+        <translation>Станція, з якою працювали на одному діапазоні, вважається зробленою для всієї групи (КХ або УКХ і вище).</translation>
+    </message>
+    <message>
+        <source>If the same message is decoded twice in a period, shows it only once.</source>
+        <translation>Якщо те саме повідомлення декодовано двічі за період, показує його лише раз.</translation>
+    </message>
+    <message>
+        <source>Message changed within 2 s of the start of a transmission: the line of the dropped message is replaced, as in JTDX.</source>
+        <translation>Повідомлення змінено протягом 2 с від початку передачі: рядок скасованого повідомлення замінюється, як у JTDX.</translation>
+    </message>
+    <message>
+        <source>Writes the country prefix before the country name on the decoded lines (IT9 Sicily).</source>
+        <translation>Пише префікс країни перед назвою країни в декодованих рядках (IT9 Sicily).</translation>
+    </message>
+    <message>
+        <source>A click on the waterfall no longer moves the RX and TX frequencies.</source>
+        <translation>Клацання на водоспаді більше не змінює частоти RX і TX.</translation>
+    </message>
+    <message>
+        <source>Keeps receiving while you transmit: for satellites or two antennas.</source>
+        <translation>Продовжує приймати під час передачі: для супутників або двох антен.</translation>
+    </message>
+    <message>
+        <source>For an EME DXpedition: queues the Q65 stations that call.</source>
+        <translation>Для EME DXpedition: ставить у чергу станції Q65, що кличуть.</translation>
+    </message>
+    <message>
+        <source>Sets Q65 with one click for each use: EME, ionoscatter, tropo, aircraft. The radio frequency does not change.</source>
+        <translation>Налаштовує Q65 одним клацанням для кожного застосування: EME, іоносферне розсіювання, тропо, літаки. Частота трансивера не змінюється.</translation>
+    </message>
+    <message>
+        <source>Largest number of JT65 stations per period: on slow PCs the decoder finishes in time.</source>
+        <translation>Найбільша кількість станцій JT65 за період: на повільних ПК декодер встигає вчасно.</translation>
+    </message>
+    <message>
+        <source>Activity, several answers, wanted stations and band schedule for FT8 and FT4.</source>
+        <translation>Активність, кілька відповідей, потрібні станції й розклад діапазонів для FT8 і FT4.</translation>
+    </message>
+    <message>
+        <source>Worked before only since the start of the evening, for the FT8 Activity.</source>
+        <translation>«Вже зроблено» лише від початку вечора, для FT8 Activity.</translation>
+    </message>
+    <message>
+        <source>Times, bands and rules of the score.</source>
+        <translation>Час, діапазони й правила підрахунку очок.</translation>
+    </message>
+    <message>
+        <source>The callsigns you are looking for: the program warns you when it hears them.</source>
+        <translation>Позивні, які ви шукаєте: програма попереджає, коли їх чує.</translation>
+    </message>
+    <message>
+        <source>At each UTC hour moves to the FT8 band chosen for it, never during a QSO.</source>
+        <translation>Щогодини UTC переходить на діапазон FT8, вибраний для цієї години, ніколи під час QSO.</translation>
+    </message>
+    <message>
+        <source>Choose the FT8 band for each hour of the day (UTC).</source>
+        <translation>Виберіть діапазон FT8 для кожної години доби (UTC).</translation>
+    </message>
+    <message>
+        <source>Changes band every few periods, listening only. Transmission stays blocked.</source>
+        <translation>Змінює діапазон кожні кілька періодів, лише прослуховування. Передачу заблоковано.</translation>
+    </message>
+    <message>
+        <source>Choose the bands and how many periods to stay on each.</source>
+        <translation>Виберіть діапазони і скільки періодів залишатися на кожному.</translation>
+    </message>
+    <message>
+        <source>After receiving RR73 sends a last 73. Transmits.</source>
+        <translation>Після прийому RR73 надсилає останнє 73. Передає.</translation>
+    </message>
+    <message>
+        <source>Tools for contacts via the Moon.</source>
+        <translation>Інструменти для зв'язків через Місяць.</translation>
+    </message>
+    <message>
+        <source>Moon position, Doppler and signal degradation.</source>
+        <translation>Положення Місяця, допплер і погіршення сигналу.</translation>
+    </message>
+    <message>
+        <source>Graph of the echo from the Moon in Echo mode.</source>
+        <translation>Графік луни від Місяця в режимі Echo.</translation>
+    </message>
+    <message>
+        <source>When the Moon is visible both to you and to the DX.</source>
+        <translation>Коли Місяць видно і вам, і DX.</translation>
+    </message>
+    <message>
+        <source>Opens the EME operators&apos; chat. Needs the Internet.</source>
+        <translation>Відкриває чат операторів EME. Потрібен Інтернет.</translation>
+    </message>
+    <message>
+        <source>Noise temperature of your receive system, band by band: used to compute Dgrd.</source>
+        <translation>Шумова температура вашої приймальної системи, по діапазонах: використовується для обчислення Dgrd.</translation>
+    </message>
+    <message>
+        <source>Reinstalls the Microsoft component needed by the EME chat.</source>
+        <translation>Перевстановлює компонент Microsoft, потрібний для чату EME.</translation>
+    </message>
+    <message>
+        <source>VHF and higher contacts by reflection on aircraft.</source>
+        <translation>Зв'язки на УКХ і вище з відбиттям від літаків.</translation>
+    </message>
+    <message>
+        <source>Shows when an aircraft will be halfway between you and the DX.</source>
+        <translation>Показує, коли літак буде посередині між вами і DX.</translation>
+    </message>
+    <message>
+        <source>Sets Q65-15B with Max Drift 50, suited to the fast reflections from aircraft.</source>
+        <translation>Встановлює Q65-15B з Max Drift 50, придатний для швидких відбиттів від літаків.</translation>
+    </message>
+    <message>
+        <source>Writes for the KST chat the times when an aircraft will be halfway: you paste and send it.</source>
+        <translation>Пише для чату KST час, коли літак буде посередині: ви вставляєте й надсилаєте.</translation>
+    </message>
+    <message>
+        <source>Distance, altitude and alerts for aircraft.</source>
+        <translation>Відстань, висота й сповіщення для літаків.</translation>
+    </message>
+    <message>
+        <source>Which services to get aircraft data from, and what to send them.</source>
+        <translation>З яких сервісів отримувати дані літаків і що їм надсилати.</translation>
+    </message>
+    <message>
+        <source>Loads a file that says where to read aircraft positions.</source>
+        <translation>Завантажує файл, який вказує, звідки читати позиції літаків.</translation>
+    </message>
+    <message>
+        <source>DX cluster and operators&apos; chat. Needs the Internet.</source>
+        <translation>DX-кластер і чат операторів. Потрібен Інтернет.</translation>
+    </message>
+    <message>
+        <source>DX spots in real time. Double click: the radio goes to the frequency.</source>
+        <translation>DX-споти в реальному часі. Подвійне клацання: трансивер переходить на частоту.</translation>
+    </message>
+    <message>
+        <source>Cluster address, login and filters.</source>
+        <translation>Адреса кластера, вхід і фільтри.</translation>
+    </message>
+    <message>
+        <source>The cluster as plain text, where you can type commands.</source>
+        <translation>Кластер у вигляді простого тексту, де можна вводити команди.</translation>
+    </message>
+    <message>
+        <source>ON4KST chat to arrange contacts on VHF, UHF, microwaves, 6 m and low bands.</source>
+        <translation>Чат ON4KST для домовленостей про зв'язки на УКХ, ДМХ, НВЧ, 6 м і низьких діапазонах.</translation>
+    </message>
+    <message>
+        <source>Callsign, password and room of the KST chat.</source>
+        <translation>Позивний, пароль і кімната чату KST.</translation>
+    </message>
+    <message>
+        <source>Separate windows with lists and graphs.</source>
+        <translation>Окремі вікна зі списками й графіками.</translation>
+    </message>
+    <message>
+        <source>List of the stations active now, with points and priority.</source>
+        <translation>Список станцій, активних зараз, з очками й пріоритетом.</translation>
+    </message>
+    <message>
+        <source>Which periods are being summed.</source>
+        <translation>Які періоди підсумовуються.</translation>
+    </message>
+    <message>
+        <source>Needs JT4 or JT65 mode with VHF features.</source>
+        <translation>Потрібен режим JT4 або JT65 з функціями УКХ.</translation>
+    </message>
+    <message>
+        <source>The QSOs made in the current contest.</source>
+        <translation>QSO, проведені в поточному контесті.</translation>
+    </message>
+    <message>
+        <source>The QSOs made when you are the Fox.</source>
+        <translation>QSO, проведені, коли ви — Fox.</translation>
+    </message>
+    <message>
+        <source>Who received your WSPR transmission, with distance and dB. Needs the Internet.</source>
+        <translation>Хто прийняв вашу передачу WSPR, з відстанню і dB. Потрібен Інтернет.</translation>
+    </message>
+    <message>
+        <source>Map and list of who is receiving you according to PSK Reporter. Needs the Internet.</source>
+        <translation>Карта і список тих, хто вас приймає, за PSK Reporter. Потрібен Інтернет.</translation>
+    </message>
+    <message>
+        <source>CQs heard while you were busy, to call them back.</source>
+        <translation>CQ, почуті, поки ви були зайняті, щоб покликати їх пізніше.</translation>
+    </message>
+    <message>
+        <source>Transmit on one band and receive on another: satellites and split.</source>
+        <translation>Передача на одному діапазоні й прийом на іншому: супутники та рознесення.</translation>
+    </message>
+    <message>
+        <source>With an SDR listens to FT8 and FT4 on several HF bands together. Receive only.</source>
+        <translation>З SDR слухає FT8 і FT4 на кількох КХ-діапазонах одночасно. Лише прийом.</translation>
+    </message>
+    <message>
+        <source>Rotator, power and SWR of your station in one window.</source>
+        <translation>Поворотний пристрій, потужність і КСХ вашої станції в одному вікні.</translation>
+    </message>
+    <message>
+        <source>Turns the antenna with PstRotator or rotctld: click a decode to point it there.</source>
+        <translation>Повертає антену через PstRotator або rotctld: клацніть декодування, щоб спрямувати її туди.</translation>
+    </message>
+    <message>
+        <source>Shows where to point the antenna for meteor scatter at this hour.</source>
+        <translation>Показує, куди спрямувати антену для метеорного розсіювання в цю годину.</translation>
+    </message>
+    <message>
+        <source>The ready messages for FSK441, JTMS, ISCAT and JT6M.</source>
+        <translation>Готові повідомлення для FSK441, JTMS, ISCAT і JT6M.</translation>
+    </message>
+    <message>
+        <source>Protections and warnings while you transmit.</source>
+        <translation>Захист і попередження під час передачі.</translation>
+    </message>
+    <message>
+        <source>Stops TX if the SWR stays above this value for a few seconds. Needs check SWR in Settings › Radio.</source>
+        <translation>Зупиняє TX, якщо КСХ кілька секунд тримається вище цього значення. Потрібна перевірка КСХ у Налаштування › Трансивер.</translation>
+    </message>
+    <message>
+        <source>If the radio&apos;s ALC works, lowers the TX volume by itself: cleaner signal.</source>
+        <translation>Якщо працює ALC трансивера, сам знижує гучність TX: чистіший сигнал.</translation>
+    </message>
+    <message>
+        <source>A warning if the ALC stays over half scale while transmitting.</source>
+        <translation>Попередження, якщо ALC під час передачі тримається вище половини шкали.</translation>
+    </message>
+    <message>
+        <source>A warning if the transmitted power drops under half.</source>
+        <translation>Попередження, якщо потужність передачі падає нижче половини.</translation>
+    </message>
+    <message>
+        <source>How long Tune stays on. Tune transmits a carrier.</source>
+        <translation>Як довго залишається ввімкненим «Налаштування тоном». Воно передає несучу.</translation>
+    </message>
+    <message>
+        <source>Lets the log and other programs use the radio together with NBMODES.</source>
+        <translation>Дозволяє журналу та іншим програмам використовувати трансивер разом із NBMODES.</translation>
+    </message>
+    <message>
+        <source>Lets other programs on this PC control the radio through NBMODES.</source>
+        <translation>Дозволяє іншим програмам на цьому ПК керувати трансивером через NBMODES.</translation>
+    </message>
+    <message>
+        <source>Lets programs that use TCI connect to NBMODES.</source>
+        <translation>Дозволяє програмам, що використовують TCI, під'єднуватися до NBMODES.</translation>
+    </message>
+    <message>
+        <source>Switch the radio on and off from the PC, if the model allows it.</source>
+        <translation>Вмикати й вимикати трансивер з ПК, якщо модель це дозволяє.</translation>
+    </message>
+    <message>
+        <source>Switches on the radio through the control cable.</source>
+        <translation>Вмикає трансивер через кабель керування.</translation>
+    </message>
+    <message>
+        <source>Switches off the radio, after a confirmation.</source>
+        <translation>Вимикає трансивер після підтвердження.</translation>
+    </message>
+    <message>
+        <source>Precision adjustments of reception: rarely needed.</source>
+        <translation>Точні налаштування прийому: потрібні рідко.</translation>
+    </message>
+    <message>
+        <source>Deletes the measurement and goes back to the uncorrected spectrum.</source>
+        <translation>Видаляє вимір і повертається до нескоригованого спектра.</translation>
+    </message>
+    <message>
+        <source>Measures the radio&apos;s filter on noise only: then the spectrum looks flat.</source>
+        <translation>Вимірює фільтр трансивера лише за шумом: потім спектр виглядає рівним.</translation>
+    </message>
+    <message>
+        <source>Measures the phase of the radio&apos;s filter: improves MSK144.</source>
+        <translation>Вимірює фазу фільтра трансивера: покращує MSK144.</translation>
+    </message>
+    <message>
+        <source>Shows and applies the measured phase correction.</source>
+        <translation>Показує й застосовує виміряну фазову корекцію.</translation>
+    </message>
+    <message>
+        <source>In FreqCal mode listens to the reference stations in turn and measures the radio error. Does not transmit.</source>
+        <translation>У режимі FreqCal по черзі слухає опорні станції й вимірює похибку трансивера. Не передає.</translation>
+    </message>
+    <message>
+        <source>Computes the correction from the measurements and, if you confirm, applies it.</source>
+        <translation>Обчислює корекцію з вимірів і, якщо ви підтвердите, застосовує її.</translation>
+    </message>
+    <message>
+        <source>Checks of the program and comparisons with other decoders.</source>
+        <translation>Перевірки програми й порівняння з іншими декодерами.</translation>
+    </message>
+    <message>
+        <source>Checks the program and the PC by itself and shows a summary. Changes nothing.</source>
+        <translation>Сама перевіряє програму й ПК і показує підсумок. Нічого не змінює.</translation>
+    </message>
+    <message>
+        <source>Runs JTDX on the same audio to compare the decodes.</source>
+        <translation>Запускає JTDX на тому самому аудіо, щоб порівняти декодування.</translation>
+    </message>
+    <message>
+        <source>Runs MSHV on the same audio to compare the decodes.</source>
+        <translation>Запускає MSHV на тому самому аудіо, щоб порівняти декодування.</translation>
+    </message>
+    <message>
+        <source>Runs a series of checks by itself and writes a report.</source>
+        <translation>Сама виконує серію перевірок і пише звіт.</translation>
+    </message>
+    <message>
+        <source>Measures what the a-priori information adds on sample signals.</source>
+        <translation>Вимірює, що додає апріорна інформація на зразкових сигналах.</translation>
+    </message>
+    <message>
+        <source>Guided test with an IC-7300 on HF, step by step. Some steps transmit.</source>
+        <translation>Покроковий тест з IC-7300 на КХ. Деякі кроки передають.</translation>
+    </message>
+    <message>
+        <source>Map of who receives you and whom you receive according to PSK Reporter.</source>
+        <translation>Карта тих, хто вас приймає і кого приймаєте ви, за PSK Reporter.</translation>
+    </message>
+    <message>
+        <source>Prepares a message to agree on another frequency.</source>
+        <translation>Готує повідомлення, щоб домовитися про іншу частоту.</translation>
+    </message>
+    <message>
+        <source>With several copies open, prevents them from transmitting together.</source>
+        <translation>Коли відкрито кілька копій, не дає їм передавати одночасно.</translation>
+    </message>
+    <message>
+        <source>Sets the audio level using Tune and the ALC of the radio. Transmits.</source>
+        <translation>Встановлює рівень аудіо за допомогою «Налаштування тоном» і ALC трансивера. Передає.</translation>
+    </message>
+    <message>
+        <source>Creates another profile, for example portable or a special callsign.</source>
+        <translation>Створює інший профіль, наприклад портативний або спеціальний позивний.</translation>
+    </message>
+    <message>
+        <source>Changes name and callsign of the profile in use.</source>
+        <translation>Змінює назву й позивний поточного профілю.</translation>
+    </message>
+    <message>
+        <source>Complete configurations are created in the Configurations menu.</source>
+        <translation>Повні конфігурації створюються в меню «Конфігурації».</translation>
+    </message>
+    <message>
+        <source>The NBMODES manual.</source>
+        <translation>Посібник NBMODES.</translation>
+    </message>
+    <message>
+        <source>The WSJT-X guide on the official site, in English. Needs the Internet.</source>
+        <translation>Посібник WSJT-X на офіційному сайті, англійською. Потрібен Інтернет.</translation>
+    </message>
+    <message>
+        <source>The WSJT-X guide installed on the PC: works without the Internet.</source>
+        <translation>Посібник WSJT-X, встановлений на ПК: працює без Інтернету.</translation>
+    </message>
+    <message>
+        <source>The WSJT-X release notes on the official site, in English. Needs the Internet.</source>
+        <translation>Примітки до випуску WSJT-X на офіційному сайті, англійською. Потрібен Інтернет.</translation>
+    </message>
+    <message>
+        <source>Short guides to single modes, in English.</source>
+        <translation>Короткі посібники з окремих режимів, англійською.</translation>
+    </message>
+    <message>
+        <source>How to work a DXpedition: Fox and Hound.</source>
+        <translation>Як працювати з DXpedition: Fox і Hound.</translation>
+    </message>
+    <message>
+        <source>How to work a DXpedition that uses SuperFox.</source>
+        <translation>Як працювати з DXpedition, що використовує SuperFox.</translation>
+    </message>
+    <message>
+        <source>Getting started with FST4 and FST4W.</source>
+        <translation>Початок роботи з FST4 і FST4W.</translation>
+    </message>
+    <message>
+        <source>Getting started with Q65.</source>
+        <translation>Початок роботи з Q65.</translation>
+    </message>
+    <message>
+        <source>For those who use MAP65 in EME with a wideband receiver.</source>
+        <translation>Для тих, хто використовує MAP65 в EME з широкосмуговим приймачем.</translation>
+    </message>
+    <message>
+        <source>For those who use QMAP to see the whole EME band.</source>
+        <translation>Для тих, хто використовує QMAP, щоб бачити весь діапазон EME.</translation>
+    </message>
+    <message>
+        <source>Useful files from the Internet.</source>
+        <translation>Корисні файли з Інтернету.</translation>
+    </message>
+    <message>
+        <source>Sample recordings to try the decoders without a radio.</source>
+        <translation>Зразкові записи, щоб випробувати декодери без трансивера.</translation>
+    </message>
+    <message>
+        <source>Good and bad days for EME during the year.</source>
+        <translation>Добрі й погані дні для EME протягом року.</translation>
+    </message>
+    <message>
+        <source>All the key combinations.</source>
+        <translation>Усі комбінації клавіш.</translation>
+    </message>
+    <message>
+        <source>What click, double click and right click do with Ctrl, Shift and Alt.</source>
+        <translation>Що роблять клацання, подвійне клацання і права кнопка з Ctrl, Shift і Alt.</translation>
+    </message>
+    <message>
+        <source>Prefixes and suffixes that fit in a normal JT65 message.</source>
+        <translation>Префікси й суфікси, що вміщуються у звичайне повідомлення JT65.</translation>
+    </message>
+    <message>
+        <source>Suggests the best settings for processor, memory and screen of this PC.</source>
+        <translation>Пропонує найкращі налаштування для процесора, пам'яті й екрана цього ПК.</translation>
+    </message>
+    <message>
+        <source>How much memory and processor NBMODES is using now.</source>
+        <translation>Скільки пам'яті й процесора NBMODES використовує зараз.</translation>
+    </message>
+    <message>
+        <source>Checks for a new version and lets you choose when to install it. Needs the Internet.</source>
+        <translation>Перевіряє наявність нової версії і дає вибрати, коли її встановити. Потрібен Інтернет.</translation>
+    </message>
+    <message>
+        <source>Writes to IC8TEM a fault or an idea.</source>
+        <translation>Написати IC8TEM про несправність або ідею.</translation>
+    </message>
+    <message>
+        <source>Collects logs and settings in one file to send for help, without passwords.</source>
+        <translation>Збирає журнали й налаштування в один файл для надсилання по допомогу, без паролів.</translation>
+    </message>
+    <message>
+        <source>Authors and licence of the program.</source>
+        <translation>Автори й ліцензія програми.</translation>
+    </message>
+    <message>
+        <source>Rules for using the WSJT-X name.</source>
+        <translation>Правила використання назви WSJT-X.</translation>
+    </message>
+    <message>
+        <source>Version, authors and thanks.</source>
+        <translation>Версія, автори й подяки.</translation>
+    </message>
+    <message>
+        <source>Deletes what the neural networks have learned from your signals.</source>
+        <translation>Видаляє те, чого нейронні мережі навчилися на ваших сигналах.</translation>
+    </message>
+    <message>
+        <source>Checks audio, radio, clock and settings and says what to fix.</source>
+        <translation>Перевіряє аудіо, трансивер, годинник і налаштування й каже, що виправити.</translation>
+    </message>
+    <message>
+        <source>Shows these explanations when the pointer rests on a menu entry.</source>
+        <translation>Показує ці пояснення, коли вказівник зупиняється на пункті меню.</translation>
+    </message>
+    <message>
+        <source>Recommended: today it uses both decoders.</source>
+        <translation>Рекомендовано: сьогодні використовує обидва декодери.</translation>
+    </message>
+    <message>
+        <source>Always uses both: more pings caught.</source>
+        <translation>Завжди використовує обидва: ловить більше пінгів.</translation>
+    </message>
+    <message>
+        <source>One decoder only: less work for the PC, a few pings fewer.</source>
+        <translation>Лише один декодер: менше роботи для ПК, на кілька пінгів менше.</translation>
+    </message>
+    <message>
+        <source>MSHV decoder only: less work for the PC, a few pings fewer.</source>
+        <translation>Лише декодер MSHV: менше роботи для ПК, на кілька пінгів менше.</translation>
+    </message>
+    <message>
+        <source>The choices apply from the next start of the program.</source>
+        <translation>Вибір діє з наступного запуску програми.</translation>
+    </message>
+    <message>
+        <source>The SWR stop does not work on bands with a transverter.</source>
+        <translation>Зупинка за КСХ не працює на діапазонах з трансвертером.</translation>
+    </message>
+    <message>
+        <source>Does not answer by itself: you choose with a double click.</source>
+        <translation>Не відповідає сама: ви вибираєте подвійним клацанням.</translation>
+    </message>
+    <message>
+        <source>Answers the first station decoded. Transmits.</source>
+        <translation>Відповідає першій декодованій станції. Передає.</translation>
+    </message>
+    <message>
+        <source>Answers the farthest station. Transmits.</source>
+        <translation>Відповідає найдальшій станції. Передає.</translation>
+    </message>
+    <message>
+        <source>Answers the strongest signal: a safer QSO. Transmits.</source>
+        <translation>Відповідає найсильнішому сигналу: надійніше QSO. Передає.</translation>
+    </message>
+    <message>
+        <source>Answers the weakest signal. Transmits.</source>
+        <translation>Відповідає найслабшому сигналу. Передає.</translation>
+    </message>
+    <message>
+        <source>Callers in random order.</source>
+        <translation>Ті, хто кличе, у випадковому порядку.</translation>
+    </message>
+    <message>
+        <source>Callers in callsign order.</source>
+        <translation>Ті, хто кличе, у порядку позивних.</translation>
+    </message>
+    <message>
+        <source>Callers in locator order.</source>
+        <translation>Ті, хто кличе, у порядку локаторів.</translation>
+    </message>
+    <message>
+        <source>Strongest signals first.</source>
+        <translation>Спочатку найсильніші сигнали.</translation>
+    </message>
+    <message>
+        <source>Farthest stations first.</source>
+        <translation>Спочатку найдальші станції.</translation>
+    </message>
+    <message>
+        <source>Most recently heard stations first.</source>
+        <translation>Спочатку станції, почуті найнещодавніше.</translation>
+    </message>
+    <message>
+        <source>Callers grouped by continent.</source>
+        <translation>Ті, хто кличе, згруповані за континентами.</translation>
+    </message>
+    <message>
+        <source>Highest score first.</source>
+        <translation>Спочатку найвищий рахунок.</translation>
+    </message>
+    <message>
+        <source>With a compound callsign, the full call goes in the first message.</source>
+        <translation>Зі складеним позивним повний позивний іде в першому повідомленні.</translation>
+    </message>
+    <message>
+        <source>The full call goes in the report message.</source>
+        <translation>Повний позивний іде в повідомленні з рапортом.</translation>
+    </message>
+    <message>
+        <source>The full call goes only in the final 73.</source>
+        <translation>Повний позивний іде лише в завершальному 73.</translation>
+    </message>
+    <message>
+        <source>Keeps the DTR line high: some interfaces need it to be powered.</source>
+        <translation>Тримає лінію DTR у високому стані: деяким інтерфейсам це потрібно для живлення.</translation>
+    </message>
+    <message>
+        <source>Keeps the DTR line low.</source>
+        <translation>Тримає лінію DTR у низькому стані.</translation>
+    </message>
+    <message>
+        <source>Keeps the RTS line high: some interfaces need it to be powered.</source>
+        <translation>Тримає лінію RTS у високому стані: деяким інтерфейсам це потрібно для живлення.</translation>
+    </message>
+    <message>
+        <source>Keeps the RTS line low.</source>
+        <translation>Тримає лінію RTS у низькому стані.</translation>
+    </message>
+    <message>
+        <source>Switches to this profile: callsign, locator and radio settings saved with it.</source>
+        <translation>Перемикає на цей профіль: позивний, локатор і налаштування трансивера, збережені з ним.</translation>
+    </message>
+    <message>
+        <source>Deletes the profile in use, after a confirmation.</source>
+        <translation>Видаляє поточний профіль після підтвердження.</translation>
+    </message>
+    <message>
+        <source>Opens the Configurations: create, copy, rename and delete them.</source>
+        <translation>Відкриває «Конфігурації»: створення, копіювання, перейменування й видалення.</translation>
+    </message>
+    <message>
+        <source>Restarts the program with this configuration: radio, audio and everything else.</source>
+        <translation>Перезапускає програму з цією конфігурацією: трансивер, аудіо і все інше.</translation>
+    </message>
+    <message>
+        <source>This is the one in use.</source>
+        <translation>Це та, що використовується.</translation>
+    </message>
+    <message>
+        <source>Changes name, callsign and locator of this profile.</source>
+        <translation>Змінює назву, позивний і локатор цього профілю.</translation>
+    </message>
+    <message>
+        <source>Deletes this profile, after a confirmation.</source>
+        <translation>Видаляє цей профіль після підтвердження.</translation>
+    </message>
+    <message>
+        <source>What you can do with this configuration.</source>
+        <translation>Що можна зробити з цією конфігурацією.</translation>
+    </message>
+    <message>
+        <source>Restarts the program with this configuration.</source>
+        <translation>Перезапускає програму з цією конфігурацією.</translation>
+    </message>
+    <message>
+        <source>Creates a copy of this configuration.</source>
+        <translation>Створює копію цієї конфігурації.</translation>
+    </message>
+    <message>
+        <source>Copies the settings of this configuration over another one.</source>
+        <translation>Копіює налаштування цієї конфігурації поверх іншої.</translation>
+    </message>
+    <message>
+        <source>Brings this configuration back to the factory settings.</source>
+        <translation>Повертає цю конфігурацію до заводських налаштувань.</translation>
+    </message>
+    <message>
+        <source>Changes the name of this configuration.</source>
+        <translation>Змінює назву цієї конфігурації.</translation>
+    </message>
+    <message>
+        <source>Deletes this configuration.</source>
+        <translation>Видаляє цю конфігурацію.</translation>
+    </message>
+    <message>
+        <source>Shows the raw text sent by the KST server.</source>
+        <translation>Показує необроблений текст, надісланий сервером KST.</translation>
+    </message>
+    <message>
+        <source>Asks the server again for the list of users.</source>
+        <translation>Знову запитує в сервера список користувачів.</translation>
+    </message>
+    <message>
+        <source>Starts an empty log, keeping a copy of the old one.</source>
+        <translation>Починає порожній журнал, зберігаючи копію старого.</translation>
+    </message>
+    <message>
+        <source>Saves a copy of the log next to it, with date and time.</source>
+        <translation>Зберігає копію журналу поруч із ним, з датою і часом.</translation>
+    </message>
+    <message>
+        <source>Adds the QSOs of an ADIF file, skipping those already there.</source>
+        <translation>Додає QSO з файлу ADIF, пропускаючи ті, що вже є.</translation>
+    </message>
+    <message>
+        <source>Adds the QSOs from the database of another logbook program.</source>
+        <translation>Додає QSO з бази даних іншої програми ведення журналу.</translation>
+    </message>
+    <message>
+        <source>Writes only the selected QSOs to an ADIF file.</source>
+        <translation>Записує у файл ADIF лише вибрані QSO.</translation>
+    </message>
+    <message>
+        <source>Writes the whole log to an ADIF file.</source>
+        <translation>Записує весь журнал у файл ADIF.</translation>
+    </message>
+    <message>
+        <source>Writes the log in Cabrillo format for a contest.</source>
+        <translation>Записує журнал у форматі Cabrillo для контесту.</translation>
+    </message>
+    <message>
+        <source>Writes the log in EDI format for VHF and UHF contests.</source>
+        <translation>Записує журнал у форматі EDI для контестів на УКХ і ДМХ.</translation>
+    </message>
+    <message>
+        <source>Extracts the QSOs with one station, to answer a QSL request.</source>
+        <translation>Виокремлює QSO з однією станцією, щоб відповісти на запит QSL.</translation>
+    </message>
+    <message>
+        <source>Sends the selected QSOs (or all, after a confirmation) to this service. Needs the Internet.</source>
+        <translation>Надсилає вибрані QSO (або всі, після підтвердження) до цього сервісу. Потрібен Інтернет.</translation>
+    </message>
+    <message>
+        <source>Decodes again only this ping, with a narrow window.</source>
+        <translation>Знову декодує лише цей пінг, з вузьким вікном.</translation>
+    </message>
+    <message>
+        <source>Decodes again this ping with a window twice as long.</source>
+        <translation>Знову декодує цей пінг з удвічі довшим вікном.</translation>
+    </message>
+    <message>
+        <source>Sends a spot of this station to the DX cluster: everybody sees it.</source>
+        <translation>Надсилає спот цієї станції в DX-кластер: його бачать усі.</translation>
+    </message>
+    <message>
+        <source>Sends a spot of this station to DXSummit: everybody sees it.</source>
+        <translation>Надсилає спот цієї станції на DXSummit: його бачать усі.</translation>
+    </message>
+    <message>
+        <source>Moves the radio to the frequency of this signal.</source>
+        <translation>Переводить трансивер на частоту цього сигналу.</translation>
+    </message>
+    <message>
+        <source>Empties this list of decodes. The saved log does not change.</source>
+        <translation>Очищає цей список декодувань. Збережений журнал не змінюється.</translation>
+    </message>
+    <message>
+        <source>Stops following this station.</source>
+        <translation>Припиняє стежити за цією станцією.</translation>
+    </message>
+    <message>
+        <source>Calls this station again, starting the tries from zero. Transmits.</source>
+        <translation>Знову кличе цю станцію, починаючи спроби з нуля. Передає.</translation>
+    </message>
+    <message>
+        <source>Puts this station back in the queue.</source>
+        <translation>Повертає цю станцію в чергу.</translation>
+    </message>
+    <message>
+        <source>Lets the program correct this value by itself.</source>
+        <translation>Дозволяє програмі самій коригувати це значення.</translation>
+    </message>
+    <message>
+        <source>To lower the Tune power move the Vol TX slider.</source>
+        <translation>Щоб знизити потужність «Налаштування тоном», пересуньте повзунок Vol TX.</translation>
+    </message>
+    <message>
+        <source>Opens the window with all the filters on the decoded lines.</source>
+        <translation>Відкриває вікно з усіма фільтрами декодованих рядків.</translation>
+    </message>
+    <message>
+        <source>Adds a frequency to the table.</source>
+        <translation>Додає частоту до таблиці.</translation>
+    </message>
+    <message>
+        <source>Removes the selected rows from the table.</source>
+        <translation>Видаляє вибрані рядки з таблиці.</translation>
+    </message>
+    <message>
+        <source>Adds the suggested frequencies that are missing.</source>
+        <translation>Додає відсутні рекомендовані частоти.</translation>
+    </message>
+    <message>
+        <source>Replaces the table with the one of a file.</source>
+        <translation>Замінює таблицю таблицею з файлу.</translation>
+    </message>
+    <message>
+        <source>Saves the table to a file.</source>
+        <translation>Зберігає таблицю у файл.</translation>
+    </message>
+    <message>
+        <source>Adds to the table the frequencies of a file.</source>
+        <translation>Додає до таблиці частоти з файлу.</translation>
+    </message>
+    <message>
+        <source>Brings the table back to the factory frequencies.</source>
+        <translation>Повертає таблицю до заводських частот.</translation>
+    </message>
+    <message>
+        <source>Adds a band to the station table.</source>
+        <translation>Додає діапазон до таблиці станції.</translation>
+    </message>
+    <message>
+        <source>Removes the selected rows.</source>
+        <translation>Видаляє вибрані рядки.</translation>
+    </message>
+    <message>
+        <source>Removes the selected messages.</source>
+        <translation>Видаляє вибрані повідомлення.</translation>
+    </message>
+    <message>
+        <source>Choose the text colour of this kind of line.</source>
+        <translation>Виберіть колір тексту для цього типу рядка.</translation>
+    </message>
+    <message>
+        <source>Leaves the normal text colour.</source>
+        <translation>Залишає звичайний колір тексту.</translation>
+    </message>
+    <message>
+        <source>Choose the background colour of this kind of line.</source>
+        <translation>Виберіть колір тла для цього типу рядка.</translation>
+    </message>
+    <message>
+        <source>Removes the background colour.</source>
+        <translation>Прибирає колір тла.</translation>
+    </message>
+    <message>
+        <source>Brings this item back to the Default 1 colours.</source>
+        <translation>Повертає цей пункт до кольорів Default 1.</translation>
+    </message>
+    <message>
+        <source>The original colours of WSJT-X.</source>
+        <translation>Оригінальні кольори WSJT-X.</translation>
+    </message>
+    <message>
+        <source>The second set of colours of WSJT-X.</source>
+        <translation>Другий набір кольорів WSJT-X.</translation>
+    </message>
+    <message>
+        <source>NBMODES colours suited to light themes.</source>
+        <translation>Кольори NBMODES для світлих тем.</translation>
+    </message>
+    <message>
+        <source>NBMODES colours suited to dark themes.</source>
+        <translation>Кольори NBMODES для темних тем.</translation>
+    </message>
+    <message>
+        <source>For those who confuse red and green.</source>
+        <translation>Для тих, хто плутає червоний і зелений.</translation>
+    </message>
+    <message>
+        <source>For those who confuse blue and yellow.</source>
+        <translation>Для тих, хто плутає синій і жовтий.</translation>
+    </message>
+    <message>
+        <source>Very strong colours, readable from far away.</source>
+        <translation>Дуже насичені кольори, читабельні здалеку.</translation>
+    </message>
+    <message>
+        <source>Soft colours for a dim room.</source>
+        <translation>М'які кольори для затемненої кімнати.</translation>
+    </message>
+    <message>
+        <source>The Solarized palette.</source>
+        <translation>Палітра Solarized.</translation>
+    </message>
+    <message>
+        <source>No colours, only shades of grey.</source>
+        <translation>Без кольорів, лише відтінки сірого.</translation>
+    </message>
+    <message>
+        <source>Goes back to the Default 1 colours. Your choices are lost.</source>
+        <translation>Повертається до кольорів Default 1. Ваші зміни буде втрачено.</translation>
+    </message>
+    <message>
+        <source>Goes back to the Default 2 colours. Your choices are lost.</source>
+        <translation>Повертається до кольорів Default 2. Ваші зміни буде втрачено.</translation>
+    </message>
+    <message>
+        <source>Menu tooltips</source>
+        <translation>Підказки в меню</translation>
+    </message>
+    <message>
+        <source>The start screen, switched off with &quot;Do not show this again&quot;, appears again at the next start.</source>
+        <translation>Заставка, вимкнена прапорцем «Більше не показувати», знову з'явиться під час наступного запуску.</translation>
     </message>
 </context>
 </TS>
