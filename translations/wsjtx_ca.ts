@@ -21249,6 +21249,91 @@ Mentre el fitxer no torni, la descodificació no arrenca.</translation>
         <source>Decoding is stopped until the file is back. The message window explains which file is missing and what to do.</source>
         <translation>La descodificació està aturada fins que el fitxer torni. La finestra del missatge explica quin fitxer falta i què cal fer.</translation>
     </message>
+    <message>
+        <source>farthest first</source>
+        <translation>llunyanes</translation>
+    </message>
+    <message>
+        <source>latest first</source>
+        <translation>recents</translation>
+    </message>
+    <message>
+        <source>No recent data: PSK Reporter last answered at %1 UTC.</source>
+        <translation>Sense dades recents: PSK Reporter va respondre per última vegada a les %1 UTC.</translation>
+    </message>
+    <message>
+        <source>Who receives me</source>
+        <translation>Qui em rep</translation>
+    </message>
+    <message>
+        <source>Order: latest first or farthest first (click to change)</source>
+        <translation>Ordre: primer les més recents o primer les més llunyanes (clic per canviar)</translation>
+    </message>
+    <message>
+        <source>Open the full list in a separate window</source>
+        <translation>Obre la llista completa en una finestra a part</translation>
+    </message>
+    <message>
+        <source>Who receives me · %1</source>
+        <translation>Qui em rep · %1</translation>
+    </message>
+    <message>
+        <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
+Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+        <translation>Estacions que t&apos;han rebut a %1 en els darrers %2 minuts, segons PSK Reporter (actualitzat a les %3 UTC).
+Indicatiu, SNR en dB, distància o país, minuts enrere. ⧉ obre la llista completa.</translation>
+    </message>
+    <message>
+        <source>PSK Reporter is not read: the yellow underline «has copied me» is off.</source>
+        <translation>PSK Reporter no es llegeix: el subratllat groc «m&apos;ha rebut» està desactivat.</translation>
+    </message>
+    <message>
+        <source>No PSK Reporter data in test mode.</source>
+        <translation>Sense dades de PSK Reporter en mode de prova.</translation>
+    </message>
+    <message>
+        <source>Waiting for PSK Reporter (read every 10 minutes)…</source>
+        <translation>Esperant PSK Reporter (es llegeix cada 10 minuts)…</translation>
+    </message>
+    <message>
+        <source>No station has received you yet on %1 in the last %2 minutes.</source>
+        <translation>Cap estació t&apos;ha rebut encara a %1 en els darrers %2 minuts.</translation>
+    </message>
+    <message>
+        <source>Stations receiving me (PSK Reporter)</source>
+        <translation>Estacions que em reben (PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>Stations receiving me (PSK Reporter)…</source>
+        <translation>Estacions que em reben (PSK Reporter)…</translation>
+    </message>
+    <message>
+        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
+        <translation>Totes les estacions que t&apos;han rebut en els darrers 30 minuts: indicatiu, banda, dB, distància, país, minuts enrere. Llegeix PSK Reporter.</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>Banda</translation>
+    </message>
+    <message>
+        <source>Minutes ago</source>
+        <translation>Minuts enrere</translation>
+    </message>
+    <message>
+        <source>No station has received you in the last %1 minutes.</source>
+        <translation>Cap estació t&apos;ha rebut en els darrers %1 minuts.</translation>
+    </message>
+    <message>
+        <source>The yellow underline «has copied me» is off: the list is read from PSK Reporter only while this window is open, every 5 minutes.</source>
+        <translation>El subratllat groc «m&apos;ha rebut» està desactivat: la llista es llegeix de PSK Reporter només mentre aquesta finestra és oberta, cada 5 minuts.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n station(s) in the last 30 minutes · updated %1 UTC</source>
+        <translation>
+            <numerusform>%n estació en els darrers 30 minuts · actualitzat a les %1 UTC</numerusform>
+            <numerusform>%n estacions en els darrers 30 minuts · actualitzat a les %1 UTC</numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37816,6 +37901,10 @@ El meu sufix = %O   El seu sufix = %H   Numeral separador + el meu sufix = %SO  
     <message>
         <source>The start screen, switched off with &quot;Do not show this again&quot;, appears again at the next start.</source>
         <translation>La pantalla d'inici, desactivada amb «No ho tornis a mostrar», torna a aparèixer en el proper inici.</translation>
+    </message>
+    <message>
+        <source>Every station that received you in the last 30 minutes, with dB and distance, according to PSK Reporter. Needs the Internet.</source>
+        <translation>Totes les estacions que t&apos;han rebut en els darrers 30 minuts, amb dB i distància, segons PSK Reporter. Necessita Internet.</translation>
     </message>
 </context>
 <context>

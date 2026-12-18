@@ -20746,6 +20746,92 @@ Kamēr fails nav atpakaļ, dekodēšana nesākas.</translation>
         <source>Decoding is stopped until the file is back. The message window explains which file is missing and what to do.</source>
         <translation>Dekodēšana ir apturēta, līdz fails atgriežas. Ziņojuma logā paskaidrots, kurš fails trūkst un kas jādara.</translation>
     </message>
+    <message>
+        <source>farthest first</source>
+        <translation>tālākās</translation>
+    </message>
+    <message>
+        <source>latest first</source>
+        <translation>jaunākās</translation>
+    </message>
+    <message>
+        <source>No recent data: PSK Reporter last answered at %1 UTC.</source>
+        <translation>Nav svaigu datu: PSK Reporter pēdējo reizi atbildēja plkst. %1 UTC.</translation>
+    </message>
+    <message>
+        <source>Who receives me</source>
+        <translation>Kas mani uztver</translation>
+    </message>
+    <message>
+        <source>Order: latest first or farthest first (click to change)</source>
+        <translation>Secība: vispirms jaunākās vai vispirms tālākās (noklikšķiniet, lai mainītu)</translation>
+    </message>
+    <message>
+        <source>Open the full list in a separate window</source>
+        <translation>Atvērt pilno sarakstu atsevišķā logā</translation>
+    </message>
+    <message>
+        <source>Who receives me · %1</source>
+        <translation>Kas mani uztver · %1</translation>
+    </message>
+    <message>
+        <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
+Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+        <translation>Stacijas, kas jūs uztvēra joslā %1 pēdējo %2 minūšu laikā, pēc PSK Reporter datiem (atjaunots plkst. %3 UTC).
+Zvana signāls, SNR dB, attālums vai valsts, minūtes atpakaļ. ⧉ atver pilno sarakstu.</translation>
+    </message>
+    <message>
+        <source>PSK Reporter is not read: the yellow underline «has copied me» is off.</source>
+        <translation>PSK Reporter netiek lasīts: dzeltenā pasvītra „mani ir uztvēris“ ir izslēgta.</translation>
+    </message>
+    <message>
+        <source>No PSK Reporter data in test mode.</source>
+        <translation>Testa režīmā PSK Reporter datu nav.</translation>
+    </message>
+    <message>
+        <source>Waiting for PSK Reporter (read every 10 minutes)…</source>
+        <translation>Gaida PSK Reporter (lasa ik pēc 10 minūtēm)…</translation>
+    </message>
+    <message>
+        <source>No station has received you yet on %1 in the last %2 minutes.</source>
+        <translation>Neviena stacija vēl nav jūs uztvērusi joslā %1 pēdējo %2 minūšu laikā.</translation>
+    </message>
+    <message>
+        <source>Stations receiving me (PSK Reporter)</source>
+        <translation>Stacijas, kas mani uztver (PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>Stations receiving me (PSK Reporter)…</source>
+        <translation>Stacijas, kas mani uztver (PSK Reporter)…</translation>
+    </message>
+    <message>
+        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
+        <translation>Katra stacija, kas jūs uztvēra pēdējo 30 minūšu laikā: zvana signāls, josla, dB, attālums, valsts, minūtes atpakaļ. Lasa PSK Reporter.</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>Josla</translation>
+    </message>
+    <message>
+        <source>Minutes ago</source>
+        <translation>Minūtes atpakaļ</translation>
+    </message>
+    <message>
+        <source>No station has received you in the last %1 minutes.</source>
+        <translation>Neviena stacija nav jūs uztvērusi pēdējo %1 minūšu laikā.</translation>
+    </message>
+    <message>
+        <source>The yellow underline «has copied me» is off: the list is read from PSK Reporter only while this window is open, every 5 minutes.</source>
+        <translation>Dzeltenā pasvītra „mani ir uztvēris“ ir izslēgta: saraksts no PSK Reporter tiek lasīts tikai tad, kad šis logs ir atvērts, ik pēc 5 minūtēm.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n station(s) in the last 30 minutes · updated %1 UTC</source>
+        <translation>
+            <numerusform>%n stacija pēdējo 30 minūšu laikā · atjaunots plkst. %1 UTC</numerusform>
+            <numerusform>%n stacijas pēdējo 30 minūšu laikā · atjaunots plkst. %1 UTC</numerusform>
+            <numerusform>%n staciju pēdējo 30 minūšu laikā · atjaunots plkst. %1 UTC</numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37091,6 +37177,10 @@ Mans sufikss = %O   Viņa sufikss = %H   Atdalošais cipars + mans sufikss = %SO
     <message>
         <source>The start screen, switched off with &quot;Do not show this again&quot;, appears again at the next start.</source>
         <translation>Sākuma ekrāns, kas izslēgts ar “Vairs nerādīt”, atkal parādās nākamajā palaišanas reizē.</translation>
+    </message>
+    <message>
+        <source>Every station that received you in the last 30 minutes, with dB and distance, according to PSK Reporter. Needs the Internet.</source>
+        <translation>Katra stacija, kas jūs uztvēra pēdējo 30 minūšu laikā, ar dB un attālumu, pēc PSK Reporter datiem. Nepieciešams internets.</translation>
     </message>
 </context>
 <context>

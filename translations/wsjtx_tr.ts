@@ -20867,6 +20867,90 @@ Dosya geri gelene kadar çözme başlamaz.</translation>
         <source>Decoding is stopped until the file is back. The message window explains which file is missing and what to do.</source>
         <translation>Dosya geri gelene kadar çözme durmuştur. İleti penceresi hangi dosyanın eksik olduğunu ve ne yapılacağını açıklar.</translation>
     </message>
+    <message>
+        <source>farthest first</source>
+        <translation>en uzak</translation>
+    </message>
+    <message>
+        <source>latest first</source>
+        <translation>en yeni</translation>
+    </message>
+    <message>
+        <source>No recent data: PSK Reporter last answered at %1 UTC.</source>
+        <translation>Güncel veri yok: PSK Reporter en son %1 UTC&apos;de yanıt verdi.</translation>
+    </message>
+    <message>
+        <source>Who receives me</source>
+        <translation>Beni kim alıyor</translation>
+    </message>
+    <message>
+        <source>Order: latest first or farthest first (click to change)</source>
+        <translation>Sıra: önce en yeni veya önce en uzak (değiştirmek için tıklayın)</translation>
+    </message>
+    <message>
+        <source>Open the full list in a separate window</source>
+        <translation>Tam listeyi ayrı bir pencerede aç</translation>
+    </message>
+    <message>
+        <source>Who receives me · %1</source>
+        <translation>Beni kim alıyor · %1</translation>
+    </message>
+    <message>
+        <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
+Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+        <translation>Sizi %1 bandında son %2 dakikada alan istasyonlar, PSK Reporter&apos;a göre (%3 UTC&apos;de güncellendi).
+Çağrı işareti, dB cinsinden SNR, mesafe veya ülke, kaç dakika önce. ⧉ tam listeyi açar.</translation>
+    </message>
+    <message>
+        <source>PSK Reporter is not read: the yellow underline «has copied me» is off.</source>
+        <translation>PSK Reporter okunmuyor: sarı alt çizgi “beni aldı” kapalı.</translation>
+    </message>
+    <message>
+        <source>No PSK Reporter data in test mode.</source>
+        <translation>Test kipinde PSK Reporter verisi yok.</translation>
+    </message>
+    <message>
+        <source>Waiting for PSK Reporter (read every 10 minutes)…</source>
+        <translation>PSK Reporter bekleniyor (10 dakikada bir okunur)…</translation>
+    </message>
+    <message>
+        <source>No station has received you yet on %1 in the last %2 minutes.</source>
+        <translation>Henüz hiçbir istasyon sizi %1 bandında son %2 dakikada almadı.</translation>
+    </message>
+    <message>
+        <source>Stations receiving me (PSK Reporter)</source>
+        <translation>Beni alan istasyonlar (PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>Stations receiving me (PSK Reporter)…</source>
+        <translation>Beni alan istasyonlar (PSK Reporter)…</translation>
+    </message>
+    <message>
+        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
+        <translation>Sizi son 30 dakikada alan her istasyon: çağrı işareti, bant, dB, mesafe, ülke, kaç dakika önce. PSK Reporter&apos;ı okur.</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>Bant</translation>
+    </message>
+    <message>
+        <source>Minutes ago</source>
+        <translation>Dakika önce</translation>
+    </message>
+    <message>
+        <source>No station has received you in the last %1 minutes.</source>
+        <translation>Hiçbir istasyon sizi son %1 dakikada almadı.</translation>
+    </message>
+    <message>
+        <source>The yellow underline «has copied me» is off: the list is read from PSK Reporter only while this window is open, every 5 minutes.</source>
+        <translation>Sarı alt çizgi “beni aldı” kapalı: liste PSK Reporter&apos;dan yalnızca bu pencere açıkken, 5 dakikada bir okunur.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n station(s) in the last 30 minutes · updated %1 UTC</source>
+        <translation>
+            <numerusform>Son 30 dakikada %n istasyon · %1 UTC&apos;de güncellendi</numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37366,6 +37450,10 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
     <message>
         <source>The start screen, switched off with &quot;Do not show this again&quot;, appears again at the next start.</source>
         <translation>“Bunu bir daha gösterme” ile kapatılan açılış ekranı bir sonraki başlatmada yeniden görünür.</translation>
+    </message>
+    <message>
+        <source>Every station that received you in the last 30 minutes, with dB and distance, according to PSK Reporter. Needs the Internet.</source>
+        <translation>Sizi son 30 dakikada alan her istasyon, dB ve mesafeyle, PSK Reporter&apos;a göre. İnternet gerekir.</translation>
     </message>
 </context>
 <context>

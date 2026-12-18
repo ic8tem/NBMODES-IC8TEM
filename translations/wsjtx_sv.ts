@@ -20858,6 +20858,91 @@ Tills filen är tillbaka startar inte avkodningen.</translation>
         <source>Decoding is stopped until the file is back. The message window explains which file is missing and what to do.</source>
         <translation>Avkodningen är stoppad tills filen är tillbaka. Meddelandefönstret förklarar vilken fil som saknas och vad du ska göra.</translation>
     </message>
+    <message>
+        <source>farthest first</source>
+        <translation>längst bort</translation>
+    </message>
+    <message>
+        <source>latest first</source>
+        <translation>senaste</translation>
+    </message>
+    <message>
+        <source>No recent data: PSK Reporter last answered at %1 UTC.</source>
+        <translation>Inga nya data: PSK Reporter svarade senast kl. %1 UTC.</translation>
+    </message>
+    <message>
+        <source>Who receives me</source>
+        <translation>Vem tar emot mig</translation>
+    </message>
+    <message>
+        <source>Order: latest first or farthest first (click to change)</source>
+        <translation>Ordning: senaste först eller längst bort först (klicka för att ändra)</translation>
+    </message>
+    <message>
+        <source>Open the full list in a separate window</source>
+        <translation>Öppna hela listan i ett separat fönster</translation>
+    </message>
+    <message>
+        <source>Who receives me · %1</source>
+        <translation>Vem tar emot mig · %1</translation>
+    </message>
+    <message>
+        <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
+Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+        <translation>Stationer som tog emot dig på %1 de senaste %2 minuterna, enligt PSK Reporter (uppdaterad kl. %3 UTC).
+Anropssignal, SNR i dB, avstånd eller land, minuter sedan. ⧉ öppnar hela listan.</translation>
+    </message>
+    <message>
+        <source>PSK Reporter is not read: the yellow underline «has copied me» is off.</source>
+        <translation>PSK Reporter läses inte: den gula understrykningen ”har tagit emot mig” är avstängd.</translation>
+    </message>
+    <message>
+        <source>No PSK Reporter data in test mode.</source>
+        <translation>Inga PSK Reporter-data i testläge.</translation>
+    </message>
+    <message>
+        <source>Waiting for PSK Reporter (read every 10 minutes)…</source>
+        <translation>Väntar på PSK Reporter (läses var 10:e minut)…</translation>
+    </message>
+    <message>
+        <source>No station has received you yet on %1 in the last %2 minutes.</source>
+        <translation>Ingen station har ännu tagit emot dig på %1 de senaste %2 minuterna.</translation>
+    </message>
+    <message>
+        <source>Stations receiving me (PSK Reporter)</source>
+        <translation>Stationer som tar emot mig (PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>Stations receiving me (PSK Reporter)…</source>
+        <translation>Stationer som tar emot mig (PSK Reporter)…</translation>
+    </message>
+    <message>
+        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
+        <translation>Varje station som tog emot dig de senaste 30 minuterna: anropssignal, band, dB, avstånd, land, minuter sedan. Läser PSK Reporter.</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>Band</translation>
+    </message>
+    <message>
+        <source>Minutes ago</source>
+        <translation>Minuter sedan</translation>
+    </message>
+    <message>
+        <source>No station has received you in the last %1 minutes.</source>
+        <translation>Ingen station har tagit emot dig de senaste %1 minuterna.</translation>
+    </message>
+    <message>
+        <source>The yellow underline «has copied me» is off: the list is read from PSK Reporter only while this window is open, every 5 minutes.</source>
+        <translation>Den gula understrykningen ”har tagit emot mig” är avstängd: listan läses från PSK Reporter bara medan det här fönstret är öppet, var 5:e minut.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n station(s) in the last 30 minutes · updated %1 UTC</source>
+        <translation>
+            <numerusform>%n station de senaste 30 minuterna · uppdaterad kl. %1 UTC</numerusform>
+            <numerusform>%n stationer de senaste 30 minuterna · uppdaterad kl. %1 UTC</numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37350,6 +37435,10 @@ Mitt suffix = %O   Hans suffix = %H   Skiljesiffra + mitt suffix = %SO   Skiljes
     <message>
         <source>The start screen, switched off with &quot;Do not show this again&quot;, appears again at the next start.</source>
         <translation>Startskärmen, avstängd med ”Visa inte detta igen”, visas igen vid nästa start.</translation>
+    </message>
+    <message>
+        <source>Every station that received you in the last 30 minutes, with dB and distance, according to PSK Reporter. Needs the Internet.</source>
+        <translation>Varje station som tog emot dig de senaste 30 minuterna, med dB och avstånd, enligt PSK Reporter. Kräver internet.</translation>
     </message>
 </context>
 <context>

@@ -20874,6 +20874,91 @@ Enquanto o arquivo não voltar, a decodificação não inicia.</translation>
         <source>Decoding is stopped until the file is back. The message window explains which file is missing and what to do.</source>
         <translation>A decodificação está parada até o arquivo voltar. A janela da mensagem explica qual arquivo falta e o que fazer.</translation>
     </message>
+    <message>
+        <source>farthest first</source>
+        <translation>distantes</translation>
+    </message>
+    <message>
+        <source>latest first</source>
+        <translation>recentes</translation>
+    </message>
+    <message>
+        <source>No recent data: PSK Reporter last answered at %1 UTC.</source>
+        <translation>Sem dados recentes: o PSK Reporter respondeu pela última vez às %1 UTC.</translation>
+    </message>
+    <message>
+        <source>Who receives me</source>
+        <translation>Quem me recebe</translation>
+    </message>
+    <message>
+        <source>Order: latest first or farthest first (click to change)</source>
+        <translation>Ordem: primeiro as mais recentes ou primeiro as mais distantes (clique para mudar)</translation>
+    </message>
+    <message>
+        <source>Open the full list in a separate window</source>
+        <translation>Abrir a lista completa em uma janela separada</translation>
+    </message>
+    <message>
+        <source>Who receives me · %1</source>
+        <translation>Quem me recebe · %1</translation>
+    </message>
+    <message>
+        <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
+Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+        <translation>Estações que receberam você em %1 nos últimos %2 minutos, segundo o PSK Reporter (atualizado às %3 UTC).
+Indicativo, SNR em dB, distância ou país, minutos atrás. ⧉ abre a lista completa.</translation>
+    </message>
+    <message>
+        <source>PSK Reporter is not read: the yellow underline «has copied me» is off.</source>
+        <translation>O PSK Reporter não é lido: o sublinhado amarelo “copiou-me” está desligado.</translation>
+    </message>
+    <message>
+        <source>No PSK Reporter data in test mode.</source>
+        <translation>Sem dados do PSK Reporter no modo de teste.</translation>
+    </message>
+    <message>
+        <source>Waiting for PSK Reporter (read every 10 minutes)…</source>
+        <translation>Aguardando o PSK Reporter (lido a cada 10 minutos)…</translation>
+    </message>
+    <message>
+        <source>No station has received you yet on %1 in the last %2 minutes.</source>
+        <translation>Nenhuma estação recebeu você ainda em %1 nos últimos %2 minutos.</translation>
+    </message>
+    <message>
+        <source>Stations receiving me (PSK Reporter)</source>
+        <translation>Estações que me recebem (PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>Stations receiving me (PSK Reporter)…</source>
+        <translation>Estações que me recebem (PSK Reporter)…</translation>
+    </message>
+    <message>
+        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
+        <translation>Todas as estações que receberam você nos últimos 30 minutos: indicativo, banda, dB, distância, país, minutos atrás. Lê o PSK Reporter.</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>Banda</translation>
+    </message>
+    <message>
+        <source>Minutes ago</source>
+        <translation>Minutos atrás</translation>
+    </message>
+    <message>
+        <source>No station has received you in the last %1 minutes.</source>
+        <translation>Nenhuma estação recebeu você nos últimos %1 minutos.</translation>
+    </message>
+    <message>
+        <source>The yellow underline «has copied me» is off: the list is read from PSK Reporter only while this window is open, every 5 minutes.</source>
+        <translation>O sublinhado amarelo “copiou-me” está desligado: a lista só é lida do PSK Reporter enquanto esta janela estiver aberta, a cada 5 minutos.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n station(s) in the last 30 minutes · updated %1 UTC</source>
+        <translation>
+            <numerusform>%n estação nos últimos 30 minutos · atualizado às %1 UTC</numerusform>
+            <numerusform>%n estações nos últimos 30 minutos · atualizado às %1 UTC</numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37418,6 +37503,10 @@ Meu sufixo = %O   Sufixo dele = %H   Numeral separador + meu sufixo = %SO   Nume
     <message>
         <source>The start screen, switched off with &quot;Do not show this again&quot;, appears again at the next start.</source>
         <translation>A tela inicial, desativada com “Não mostrar novamente”, volta a aparecer na próxima inicialização.</translation>
+    </message>
+    <message>
+        <source>Every station that received you in the last 30 minutes, with dB and distance, according to PSK Reporter. Needs the Internet.</source>
+        <translation>Todas as estações que receberam você nos últimos 30 minutos, com dB e distância, segundo o PSK Reporter. Precisa de Internet.</translation>
     </message>
 </context>
 <context>

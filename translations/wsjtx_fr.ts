@@ -20865,6 +20865,91 @@ Tant que le fichier n'est pas revenu, le décodage ne démarre pas.</translation
         <source>Decoding is stopped until the file is back. The message window explains which file is missing and what to do.</source>
         <translation>Le décodage est arrêté tant que le fichier n&apos;est pas revenu. La fenêtre de message explique quel fichier manque et quoi faire.</translation>
     </message>
+    <message>
+        <source>farthest first</source>
+        <translation>lointaines</translation>
+    </message>
+    <message>
+        <source>latest first</source>
+        <translation>récentes</translation>
+    </message>
+    <message>
+        <source>No recent data: PSK Reporter last answered at %1 UTC.</source>
+        <translation>Pas de données récentes : PSK Reporter a répondu pour la dernière fois à %1 UTC.</translation>
+    </message>
+    <message>
+        <source>Who receives me</source>
+        <translation>Qui me reçoit</translation>
+    </message>
+    <message>
+        <source>Order: latest first or farthest first (click to change)</source>
+        <translation>Ordre : les plus récentes d&apos;abord ou les plus lointaines d&apos;abord (cliquez pour changer)</translation>
+    </message>
+    <message>
+        <source>Open the full list in a separate window</source>
+        <translation>Ouvrir la liste complète dans une fenêtre séparée</translation>
+    </message>
+    <message>
+        <source>Who receives me · %1</source>
+        <translation>Qui me reçoit · %1</translation>
+    </message>
+    <message>
+        <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
+Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+        <translation>Stations qui vous ont reçu sur %1 ces %2 dernières minutes, d&apos;après PSK Reporter (mis à jour à %3 UTC).
+Indicatif, SNR en dB, distance ou pays, minutes écoulées. ⧉ ouvre la liste complète.</translation>
+    </message>
+    <message>
+        <source>PSK Reporter is not read: the yellow underline «has copied me» is off.</source>
+        <translation>PSK Reporter n&apos;est pas lu : le souligné jaune « m&apos;a reçu » est désactivé.</translation>
+    </message>
+    <message>
+        <source>No PSK Reporter data in test mode.</source>
+        <translation>Pas de données PSK Reporter en mode test.</translation>
+    </message>
+    <message>
+        <source>Waiting for PSK Reporter (read every 10 minutes)…</source>
+        <translation>En attente de PSK Reporter (lu toutes les 10 minutes)…</translation>
+    </message>
+    <message>
+        <source>No station has received you yet on %1 in the last %2 minutes.</source>
+        <translation>Aucune station ne vous a encore reçu sur %1 ces %2 dernières minutes.</translation>
+    </message>
+    <message>
+        <source>Stations receiving me (PSK Reporter)</source>
+        <translation>Stations qui me reçoivent (PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>Stations receiving me (PSK Reporter)…</source>
+        <translation>Stations qui me reçoivent (PSK Reporter)…</translation>
+    </message>
+    <message>
+        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
+        <translation>Toutes les stations qui vous ont reçu ces 30 dernières minutes : indicatif, bande, dB, distance, pays, minutes écoulées. Lit PSK Reporter.</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>Bande</translation>
+    </message>
+    <message>
+        <source>Minutes ago</source>
+        <translation>Minutes écoulées</translation>
+    </message>
+    <message>
+        <source>No station has received you in the last %1 minutes.</source>
+        <translation>Aucune station ne vous a reçu ces %1 dernières minutes.</translation>
+    </message>
+    <message>
+        <source>The yellow underline «has copied me» is off: the list is read from PSK Reporter only while this window is open, every 5 minutes.</source>
+        <translation>Le souligné jaune « m&apos;a reçu » est désactivé : la liste n&apos;est lue sur PSK Reporter que tant que cette fenêtre est ouverte, toutes les 5 minutes.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n station(s) in the last 30 minutes · updated %1 UTC</source>
+        <translation>
+            <numerusform>%n station ces 30 dernières minutes · mis à jour à %1 UTC</numerusform>
+            <numerusform>%n stations ces 30 dernières minutes · mis à jour à %1 UTC</numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37386,6 +37471,10 @@ Mon suffixe = %O   Son suffixe = %H   Chiffre séparateur + mon suffixe = %SO   
     <message>
         <source>The start screen, switched off with &quot;Do not show this again&quot;, appears again at the next start.</source>
         <translation>L'écran de démarrage, désactivé avec « Ne plus afficher », réapparaît au prochain lancement.</translation>
+    </message>
+    <message>
+        <source>Every station that received you in the last 30 minutes, with dB and distance, according to PSK Reporter. Needs the Internet.</source>
+        <translation>Toutes les stations qui vous ont reçu ces 30 dernières minutes, avec dB et distance, d&apos;après PSK Reporter. Nécessite Internet.</translation>
     </message>
 </context>
 <context>

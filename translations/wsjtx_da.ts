@@ -22035,6 +22035,91 @@ Indtil filen er tilbage, starter afkodningen ikke.</translation>
         <source>Decoding is stopped until the file is back. The message window explains which file is missing and what to do.</source>
         <translation>Afkodningen er stoppet, indtil filen er tilbage. Meddelelsesvinduet forklarer, hvilken fil der mangler, og hvad du skal gøre.</translation>
     </message>
+    <message>
+        <source>farthest first</source>
+        <translation>fjerneste</translation>
+    </message>
+    <message>
+        <source>latest first</source>
+        <translation>seneste</translation>
+    </message>
+    <message>
+        <source>No recent data: PSK Reporter last answered at %1 UTC.</source>
+        <translation>Ingen nye data: PSK Reporter svarede sidst kl. %1 UTC.</translation>
+    </message>
+    <message>
+        <source>Who receives me</source>
+        <translation>Hvem hører mig</translation>
+    </message>
+    <message>
+        <source>Order: latest first or farthest first (click to change)</source>
+        <translation>Rækkefølge: seneste først eller fjerneste først (klik for at skifte)</translation>
+    </message>
+    <message>
+        <source>Open the full list in a separate window</source>
+        <translation>Åbn den fulde liste i et separat vindue</translation>
+    </message>
+    <message>
+        <source>Who receives me · %1</source>
+        <translation>Hvem hører mig · %1</translation>
+    </message>
+    <message>
+        <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
+Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+        <translation>Stationer, der har hørt dig på %1 inden for de seneste %2 minutter, ifølge PSK Reporter (opdateret kl. %3 UTC).
+Callsign, SNR i dB, afstand eller land, minutter siden. ⧉ åbner den fulde liste.</translation>
+    </message>
+    <message>
+        <source>PSK Reporter is not read: the yellow underline «has copied me» is off.</source>
+        <translation>PSK Reporter læses ikke: den gule understregning “har hørt mig” er slået fra.</translation>
+    </message>
+    <message>
+        <source>No PSK Reporter data in test mode.</source>
+        <translation>Ingen PSK Reporter-data i testtilstand.</translation>
+    </message>
+    <message>
+        <source>Waiting for PSK Reporter (read every 10 minutes)…</source>
+        <translation>Venter på PSK Reporter (læses hvert 10. minut)…</translation>
+    </message>
+    <message>
+        <source>No station has received you yet on %1 in the last %2 minutes.</source>
+        <translation>Ingen station har endnu hørt dig på %1 inden for de seneste %2 minutter.</translation>
+    </message>
+    <message>
+        <source>Stations receiving me (PSK Reporter)</source>
+        <translation>Stationer, der hører mig (PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>Stations receiving me (PSK Reporter)…</source>
+        <translation>Stationer, der hører mig (PSK Reporter)…</translation>
+    </message>
+    <message>
+        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
+        <translation>Hver station, der har hørt dig inden for de seneste 30 minutter: callsign, bånd, dB, afstand, land, minutter siden. Læser PSK Reporter.</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>Bånd</translation>
+    </message>
+    <message>
+        <source>Minutes ago</source>
+        <translation>Minutter siden</translation>
+    </message>
+    <message>
+        <source>No station has received you in the last %1 minutes.</source>
+        <translation>Ingen station har hørt dig inden for de seneste %1 minutter.</translation>
+    </message>
+    <message>
+        <source>The yellow underline «has copied me» is off: the list is read from PSK Reporter only while this window is open, every 5 minutes.</source>
+        <translation>Den gule understregning “har hørt mig” er slået fra: listen læses kun fra PSK Reporter, mens dette vindue er åbent, hvert 5. minut.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n station(s) in the last 30 minutes · updated %1 UTC</source>
+        <translation>
+            <numerusform>%n station inden for de seneste 30 minutter · opdateret kl. %1 UTC</numerusform>
+            <numerusform>%n stationer inden for de seneste 30 minutter · opdateret kl. %1 UTC</numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -38666,6 +38751,10 @@ Mit suffiks = %O   Hans suffiks = %H   Adskillende tal + mit suffiks = %SO   Ads
     <message>
         <source>The start screen, switched off with &quot;Do not show this again&quot;, appears again at the next start.</source>
         <translation>Startskærmen, der er slået fra med »Vis ikke dette igen«, vises igen ved næste start.</translation>
+    </message>
+    <message>
+        <source>Every station that received you in the last 30 minutes, with dB and distance, according to PSK Reporter. Needs the Internet.</source>
+        <translation>Hver station, der har hørt dig inden for de seneste 30 minutter, med dB og afstand, ifølge PSK Reporter. Kræver internet.</translation>
     </message>
 </context>
 <context>
