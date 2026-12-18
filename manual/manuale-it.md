@@ -4511,7 +4511,7 @@ dopo l'avvio o con una finestra di dialogo aperta, 10 minuti durante le operazio
 l'import di un ADIF):
 
 1. prepara da solo il pacchetto per l'assistenza e lo salva sul **Desktop** (o in Documenti) con un nome come
-   `NBMODES-assistenza-AAAAMMGG-hhmmssZ.zip`;
+   `NBMODES-support-AAAAMMGG-hhmmssZ.zip`;
 2. apre una finestra di Windows **«NBMODES non risponde»**: «NBMODES non risponde da … s.» e dove ha messo il pacchetto,
    da mandare a IC8TEM «con due parole su cosa stavi facendo». Se alla radio era stato chiesto di trasmettere, la
    finestra lo dice con un **ATTENZIONE**;

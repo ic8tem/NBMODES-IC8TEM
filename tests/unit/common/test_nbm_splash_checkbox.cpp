@@ -15,6 +15,7 @@
 
 #include "widgets/SplashScreen.hpp"
 #include "widgets/NbmSplashRule.hpp"
+#include "widgets/NbmNewsRule.hpp"
 
 class TestNbmSplashCheckbox final
   : public QObject
@@ -102,6 +103,55 @@ private Q_SLOTS:
     // revisione: con «/» la chiave diventerebbe un sottogruppo di [MultiSettings], cioe' una configurazione «finta»
     QVERIFY (!offForVersionKey ().contains (QLatin1Char {'/'}));
     QCOMPARE (legacyKey (), QStringLiteral ("Splash_v1.7"));
+  }
+
+  // IC8TEM-Claude (18/12, voce 491): Aiuto › «Show the start screen again» toglie le chiavi di keysToShowAgain ();
+  // senza di loro la schermata torna al prossimo avvio
+  void showAgainFromHelpMenu ()
+  {
+    using namespace nbm::splash;
+    auto const keys = keysToShowAgain ();
+    QVERIFY (keys.contains (offForVersionKey ()));
+    QVERIFY (keys.contains (legacyKey ()));
+    for (auto const& k : keys) QVERIFY (!k.contains (QLatin1Char {'/'}));
+    // spenta per questa versione, con la chiave nuova o con quella vecchia (per la 1.10.0)
+    QVERIFY (isOffNow ("1.11.0", false, false, "1.11.0"));
+    QVERIFY (isOffNow (QString {}, true, false, "1.10.0"));
+    // gia' accesa: mai spenta, oppure spenta per un'altra versione (al prossimo avvio si mostra comunque)
+    QVERIFY (!isOffNow (QString {}, false, false, "1.11.0"));
+    QVERIFY (!isOffNow ("1.10.0", false, false, "1.11.0"));
+    QVERIFY (!isOffNow (QString {}, true, true, "1.11.0"));
+    // dopo la voce del menu (chiavi tolte = vuote e assenti) la schermata si mostra
+    QVERIFY (!isOffNow (QString {}, false, false, "1.11.0"));
+    QVERIFY (shouldShow (migratedOffVersion (QString {}, false, false), "1.11.0"));
+  }
+
+  // IC8TEM-Claude (18/12, voce 491 punto 6, IC8TEM: «Sì, una volta»): novità della versione al primo avvio, poi basta
+  void newsShownOncePerVersion ()
+  {
+    using namespace nbm::news;
+    Start const normal {false, false, false};
+    QCOMPARE (newsVersion (), QStringLiteral ("1.11.0"));
+    QVERIFY (shouldShow (QString {}, "1.11.0", normal));                 // mai vista: si mostra
+    QVERIFY (!shouldShow ("1.11.0", "1.11.0", normal));                  // gia' vista: basta
+    QVERIFY (!shouldShow (" 1.11.0 ", "1.11.0", normal));
+    QVERIFY (shouldShow ("1.10.0", "1.11.0", normal));                   // vista con la versione di prima
+    QVERIFY (shouldShow (QString {}, "1.11.0-v491", normal));            // stessi X.Y: build di prova
+    QVERIFY (shouldShow ("1.11.0", "1.11.1", normal));                   // correttiva: una volta anche lei
+    QVERIFY (!shouldShow (QString {}, "1.12.0", normal));                // testi vecchi: mai spacciati per nuovi
+    QVERIFY (!shouldShow (QString {}, QString {}, normal));
+    QVERIFY (!shouldShow (QString {}, "1.11.0", {true, false, false}));  // --test-mode delle prove automatiche
+    QVERIFY (!shouldShow (QString {}, "1.11.0", {false, true, false}));  // --force-setup
+    QVERIFY (!shouldShow (QString {}, "1.11.0", {false, false, true}));  // con la finestra del primo avvio: dopo
+    QCOMPARE (majorMinor ("1.11.0"), QStringLiteral ("1.11"));
+    QCOMPARE (majorMinor ("x"), QString {});
+    QVERIFY (!seenForVersionKey ().contains (QLatin1Char {'/'}));         // non un sottogruppo di [MultiSettings]
+    auto const list = items ();
+    QCOMPARE (list.size (), 10);
+    for (auto const& t : list) QVERIFY (!t.trimmed ().isEmpty ());
+    QVERIFY (text ().startsWith (QStringLiteral ("1. Simpler window")));
+    QVERIFY (text ().contains (QStringLiteral ("\n10. Updated manual")));
+    QVERIFY (!text ().contains (QLatin1Char {'<'}));                      // testo semplice, niente HTML
   }
 
   void checkboxTextGoesThroughTranslation ()
