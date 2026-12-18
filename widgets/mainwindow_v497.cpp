@@ -2,7 +2,8 @@
 // IC8TEM-Claude (18/12, voce 497): comportamenti anomali, terzo giro (decisioni di IC8TEM in docs/REQUISITI-IC8TEM.md,
 // «Comportamenti anomali, terzo giro del 18/12 mattina»). Le decisioni sono in funzioni pure:
 //  - memoria della versione a 32 bit, «Libera e avvisa»: widgets/NbmMemGuard.hpp (test_nbm_mem_guard);
-//  - modo sbagliato della radio, «Rimetto io il modo giusto»: widgets/NbmRigModeFix.hpp (test_nbm_rig_mode_fix).
+//  - modo sbagliato della radio, «Rimetto io il modo giusto»: widgets/NbmRigModeFix.hpp (test_nbm_rig_mode_fix);
+//  - ALL.TXT, «Un file al mese»: widgets/NbmAllTxtFiles.hpp (test_nbm_alltxt_files).
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 
@@ -24,6 +25,7 @@
 #include "widgets/NbmMemGuard.hpp"
 #include "widgets/NbmPanelLines.hpp"  // nbm::kBuild32Bit
 #include "widgets/NbmRigModeFix.hpp"
+#include "widgets/NbmAllTxtFiles.hpp"
 #include "widgets/displaytext.h"
 
 extern qint32 g_iptt;
@@ -199,4 +201,33 @@ void MainWindow::nbmRigModeRestoreAfterTx (int tries)
             << "; Abilita TX resta spento");
   if (sent) nbmV497Tip (tr ("The radio was in a mode not suited to digital modes: transmission stopped and the radio "
                             "put back in its digital mode. Press Enable Tx to go on."));
+}
+
+// IC8TEM-Claude (18/12, voce 497, IC8TEM: «Un file al mese»): da write_all, solo con «ALL.TXT unico». Una volta al mese
+// (e alla prima riga dopo l'avvio) si guarda se ALL.TXT e' di un mese passato e lo si rinomina ALL-AAAA-MM.TXT; dopo un
+// rifiuto si riprova al minuto dopo e intanto si continua a scrivere in ALL.TXT
+void MainWindow::nbmAllTxtMonthly ()
+{
+  auto const now = QDateTime::currentDateTimeUtc ();
+  int const month = now.date ().year () * 12 + now.date ().month ();
+  if (month == m_nbmAllTxtMonth) return;
+  qint64 const ms = now.toMSecsSinceEpoch ();
+  if (m_nbmAllTxtRetryMs && ms - m_nbmAllTxtRetryMs < 60000) return;
+  m_nbmAllTxtRetryMs = ms;
+  auto const dir = m_config.writeable_data_dir ();
+  // il nostro ALL.TXT aperto (raffica del periodo) si chiude prima: Windows non rinomina un file aperto
+  if (m_allTxtFile.isOpen ()
+      && QFileInfo {m_allTxtFile.fileName ()}.fileName ().compare (QStringLiteral ("ALL.TXT"), Qt::CaseInsensitive) == 0)
+    m_allTxtFile.close ();
+  auto const r = nbm::alltxt::rotate (dir, now);
+  using R = nbm::alltxt::Rotation::Result;
+  if (r.result == R::Done)
+    LOG_INFO ("ALL.TXT: mese nuovo (UTC), il file vecchio ora e' " << r.target.toStdString () << ", si riparte da vuoto");
+  if (r.result == R::Busy || r.result == R::Failed)
+    {
+      LOG_WARN ("ALL.TXT: non rinominato a inizio mese (" << r.error.toStdString () << "), riprovo fra un minuto");
+      return;
+    }
+  m_nbmAllTxtMonth = month;
+  m_nbmAllTxtRetryMs = 0;
 }

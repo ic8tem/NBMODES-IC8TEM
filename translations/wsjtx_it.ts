@@ -37706,8 +37706,8 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
         <translation>Come tenere ALL.TXT, il file con tutte le decodifiche: un file solo, uno all&apos;anno o uno al mese.</translation>
     </message>
     <message>
-        <source>A single ALL.TXT for everything: easy to search, but it keeps growing.</source>
-        <translation>Un solo ALL.TXT per tutto: comodo da cercare, ma cresce sempre.</translation>
+        <source>A single ALL.TXT: at the start of every month (UTC) the old one becomes ALL-yyyy-mm.TXT and a new one starts. Nothing is deleted.</source>
+        <translation>Un solo ALL.TXT: a inizio mese (UTC) il vecchio diventa ALL-aaaa-mm.TXT e se ne comincia uno nuovo. Non si cancella niente.</translation>
     </message>
     <message>
         <source>A new file starts every year.</source>

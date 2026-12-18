@@ -46,7 +46,7 @@ namespace nbm
         {"nbmMenuKeepWav", QT_TRANSLATE_NOOP ("NbmMenuTips", "After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked."), nullptr, true, false},
         {"actionDelete_all_wav_files_in_SaveDir", QT_TRANSLATE_NOOP ("NbmMenuTips", "Deletes all the recordings of the save folder. They cannot be recovered."), nullptr, false, false},
         {"nbmMenuAllTxt", QT_TRANSLATE_NOOP ("NbmMenuTips", "How to keep ALL.TXT, the file with all decodes: one file, one per year or one per month."), nullptr, false, false},
-        {"actionDon_t_split_ALL_TXT", QT_TRANSLATE_NOOP ("NbmMenuTips", "A single ALL.TXT for everything: easy to search, but it keeps growing."), nullptr, false, false},
+        {"actionDon_t_split_ALL_TXT", QT_TRANSLATE_NOOP ("NbmMenuTips", "A single ALL.TXT: at the start of every month (UTC) the old one becomes ALL-yyyy-mm.TXT and a new one starts. Nothing is deleted."), nullptr, false, false},
         {"actionSplit_ALL_TXT_yearly", QT_TRANSLATE_NOOP ("NbmMenuTips", "A new file starts every year."), nullptr, false, false},
         {"actionSplit_ALL_TXT_monthly", QT_TRANSLATE_NOOP ("NbmMenuTips", "A new file starts every month: advised if you decode a lot."), nullptr, false, false},
         {"actionDisable_writing_of_ALL_TXT", QT_TRANSLATE_NOOP ("NbmMenuTips", "Stops writing decodes to disk: new ones do not enter the decode history."), nullptr, false, false},
