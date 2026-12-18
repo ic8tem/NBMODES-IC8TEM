@@ -304,6 +304,7 @@
 #include "widgets/NbmBandVisibility.hpp"   // IC8TEM-Claude (9/12, voce 18)
 #include "NbmAddressCheck.hpp"           // IC8TEM-Claude (9/12, voce 105)
 #include "widgets/NbmAudioDeviceCombo.hpp"   // IC8TEM-Claude (16/12, voce 449, IW1ACL): tendine delle schede audio
+#include "widgets/NbmTestNoNet.hpp"   // voce 492 terzo punto: niente download in prova
 #include "ui_Configuration.h"
 #include "moc_Configuration.cpp"
 
@@ -7828,8 +7829,18 @@ void Configuration::impl::on_history_sources_push_button_clicked (bool /*clicked
     }
 }
 
+// IC8TEM-Claude (18/12, voce 492 terzo punto, IC8TEM: «niente download in prova»): in --test-mode i pulsanti di
+// scaricamento (cty.dat, CALL3, CALL3 EME, libhamlib) non toccano internet ne' i file: solo una riga nel registro
+static bool nbm_test_no_download (char const* what)
+{
+  if (nbm::testnet::fileDownload (QStandardPaths::isTestModeEnabled ()) != nbm::testnet::Net::Blocked) return false;
+  LOG_INFO (what << ": --test-mode, niente scaricamento (prove senza internet)");
+  return true;
+}
+
 void Configuration::impl::on_CTY_download_button_clicked (bool /*clicked*/)
 {
+  if (nbm_test_no_download ("cty.dat")) return;
   ui_->CTY_download_button->setEnabled (false); // disable button until download is complete
   QDir dataPath {QStandardPaths::writableLocation (QStandardPaths::DataLocation)};
   cty_download_.configure(network_manager_,
@@ -7864,6 +7875,7 @@ void Configuration::impl::after_CTY_downloaded ()
 
 void Configuration::impl::on_CALL3_download_button_clicked (bool /*clicked*/)
 {
+  if (nbm_test_no_download ("CALL3.TXT (WSJT-X Improved)")) return;   // prima di spostare CALL3.TXT in CALL3_backup
   ui_->CALL3_download_button->setEnabled (false); // disable button until download is complete
   QDir dataPath {QStandardPaths::writableLocation (QStandardPaths::DataLocation)};
   QFile g {dataPath.absolutePath() + "/" + "CALL3_backup.TXT"};
@@ -7883,6 +7895,7 @@ void Configuration::impl::on_CALL3_download_button_clicked (bool /*clicked*/)
 
 void Configuration::impl::on_CALL3_EME_download_button_clicked (bool /*clicked*/)
 {
+  if (nbm_test_no_download ("CALL3_EME.TXT (WSJT-X Improved)")) return;
   ui_->CALL3_EME_download_button->setEnabled (false); // disable button until download is complete
   QDir dataPath {QStandardPaths::writableLocation (QStandardPaths::DataLocation)};
   QFile g {dataPath.absolutePath() + "/" + "CALL3_backup.TXT"};
@@ -7971,6 +7984,7 @@ void Configuration::impl::on_decoded_text_font_push_button_clicked ()
 void Configuration::impl::on_hamlib_download_button_clicked (bool /*clicked*/)
 {
 #ifdef WIN32
+  if (nbm_test_no_download ("libhamlib-4.dll")) return;   // revisione: fuori da Windows resta l'avviso di prima
   extern char* hamlib_version2;
   QString hamlib = QString(QLatin1String(hamlib_version2));
   SettingsGroup g {settings_, "Configuration"};

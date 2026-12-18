@@ -517,6 +517,13 @@ private Q_SLOTS:
     QCOMPARE (programUpdate (false, true), Net::Allowed);   // fuori dalle prove la variabile non conta
     QCOMPARE (programUpdate (true, false), Net::Blocked);
     QCOMPARE (programUpdate (true, true), Net::FakeList);
+    // voce 492 terzo punto: pulsanti di scaricamento della parte WSJT-X (CALL3, CALL3 EME, cty.dat, libhamlib) e LoTW
+    QCOMPARE (fileDownload (false), Net::Allowed);
+    QCOMPARE (fileDownload (true), Net::Blocked);
+    QVERIFY (lotwFetch (true, false));
+    QVERIFY (!lotwFetch (true, true));    // in prova mai, neanche se il file manca
+    QVERIFY (!lotwFetch (false, false));  // fuori dalle prove si scarica solo quando serve, come prima
+    QVERIFY (!lotwFetch (false, true));
   }
 
   // IC8TEM-Claude (18/12, voce 492, IC8TEM: «File a parte»): le regole di CALL3-in-attesa.txt, senza file
