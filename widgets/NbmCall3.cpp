@@ -265,9 +265,15 @@ namespace nbm
   {
   }
 
+  void Call3Updater::stopDownloads ()
+  {
+    stopped_ = true;
+    if (reply_) reply_->abort ();   // finished arriva subito: si ferma li' (busy_ falso), senza riscrittura
+  }
+
   void Call3Updater::start ()
   {
-    if (busy_) return;
+    if (busy_ || stopped_) return;
     busy_ = true;
     index_ = 0;
     data_.clear ();
@@ -282,13 +288,15 @@ namespace nbm
     req.setAttribute (QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::NoLessSafeRedirectPolicy);
     req.setRawHeader ("User-Agent", "NBMODES-IC8TEM (+https://github.com/ic8tem/NBMODES-IC8TEM)");
     auto * reply = nam_->get (req);
+    reply_ = reply;
     auto * timer = new QTimer {reply};
     timer->setSingleShot (true);
     connect (timer, &QTimer::timeout, reply, &QNetworkReply::abort);
     timer->start (300000);   // IC8TEM-Claude (8/12, «allunga i tempi di timeout»): 5 minuti per fonte, come LIVETROPOVHF
     connect (reply, &QNetworkReply::finished, this, [this, reply] {
-        data_ << (reply->error () == QNetworkReply::NoError ? reply->readAll () : QByteArray {});
         reply->deleteLater ();
+        if (stopped_) {data_.clear (); busy_ = false; return;}   // voce 486: chiusura
+        data_ << (reply->error () == QNetworkReply::NoError ? reply->readAll () : QByteArray {});
         ++index_;
         next ();
       });
@@ -306,6 +314,7 @@ namespace nbm
         auto const r = watcher->result ();
         watcher->deleteLater ();
         busy_ = false;
+        write_ = {};
         Q_EMIT finished (r.first, r.second);
       });
     watcher->setFuture (QtConcurrent::run ([path, installed, data] () -> QPair<bool, QString> {
@@ -353,5 +362,6 @@ namespace nbm
           return {false, QCoreApplication::translate ("nbm::Call3Updater", "writing CALL3.TXT failed")};
         return {true, QCoreApplication::translate ("nbm::Call3Updater", "%1 callsigns — %2. The previous one is in CALL3.bak.").arg (num (r.count), r.summary)};
       }));
+    write_ = QFuture<void> {watcher->future ()};   // voce 486: per la chiusura (G7Locator::flushAtClose)
   }
 }

@@ -123,7 +123,13 @@ namespace nbm
     void request (QString const& call);
     void flush ();                // scrive in CALL3.TXT i locatori trovati (in un thread a parte)
     void flushNow ();             // scrive subito, nel thread di chi chiama
-    void flushAtClose ();         // voce 487: alla chiusura, scrittura in sottofondo (la finestra non resta ferma)
+    // voce 487: alla chiusura, scrittura in sottofondo (la finestra non resta ferma). voce 486 (sessione generale, IC8TEM
+    // vuole tutto nella 1.11.0): 'update' e' la riscrittura dell'aggiornamento quotidiano di CALL3.TXT in corso (vuoto se
+    // non c'e'): la chiusura la aspetta nel suo thread e scrive il suo lotto subito dopo, invece di saltare
+    void flushAtClose (QFuture<void> update = {});
+    // il thread di flushAtClose: aspetta 'waitFor' (salvataggio orario, aggiornamento quotidiano) e poi scrive 'learned'
+    static QFuture<void> writeAfter (QString const& path, QHash<QString, QString> const& learned,
+                                     QList<QFuture<void>> const& waitFor);
     // voce 487 (revisione): aspetta al massimo ms la scrittura di flushAtClose. Prima di togliere il blocco dell'istanza
     // (main.cpp), nell'uscita forzata (beforeForcedExit) e nel G7Locator della finestra nuova (cambio di configurazione)
     static bool waitCloseWrite (int ms);   // vero = scrittura finita (o nessuna)

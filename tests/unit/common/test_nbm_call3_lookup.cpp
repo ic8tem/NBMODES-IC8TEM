@@ -18,6 +18,9 @@
 #include <QHash>
 #include <QRegularExpression>
 #include <QSet>
+#include <QSaveFile>                      // voce 486: closeWaitsForUpdate
+#include <QSemaphore>
+#include <QtConcurrent/QtConcurrentRun>
 
 using nbm::Call3Index;
 
@@ -313,6 +316,45 @@ private Q_SLOTS:
     QCOMPARE (spy.at (0).at (0).toBool (), true);
     QCOMPARE (spy.at (1).at (0).toBool (), false);
     QVERIFY (g7.call3Known ("ik0pet"));
+  }
+
+  // IC8TEM-Claude (18/12, voce 486, sessione generale: «se alla chiusura è in corso lo scaricamento quotidiano di CALL3,
+  // flushAtClose non deve saltare»): la scrittura di chiusura aspetta la riscrittura dell'aggiornamento e poi aggiunge i
+  // suoi locatori al file nuovo (prima si saltava: i locatori dell'ultima ora andavano persi)
+  void closeWaitsForUpdate ()
+  {
+    QTemporaryDir d;
+    QVERIFY (d.isValid ());
+    auto const path = d.filePath ("CALL3.TXT");
+    {
+      QFile f {path};
+      QVERIFY (f.open (QIODevice::WriteOnly));
+      f.write ("// prima\nIK0PET,JN61,,,\n");
+    }
+    QSemaphore go;
+    QFuture<void> update = QtConcurrent::run ([path, &go] {
+        go.acquire ();   // l'aggiornamento finisce solo quando lo dice il test
+        QSaveFile out {path};
+        if (out.open (QIODevice::WriteOnly)) {out.write ("// aggiornato\nIK0PET,JN61,,,\nOH2BH,KP20,,,\n"); out.commit ();}
+      });
+    QHash<QString, QString> learned;
+    learned.insert ("YU1ABC", "KN04");
+    auto close = nbm::G7Locator::writeAfter (path, learned, {QFuture<void> {}, update});
+    QThread::msleep (300);
+    QVERIFY (!close.isFinished ());   // aspetta l'aggiornamento
+    {
+      QFile f {path};
+      QVERIFY (f.open (QIODevice::ReadOnly));
+      QVERIFY (!f.readAll ().contains ("YU1ABC"));
+    }
+    go.release ();
+    close.waitForFinished ();
+    QFile f {path};
+    QVERIFY (f.open (QIODevice::ReadOnly));
+    auto const text = f.readAll ();
+    QVERIFY2 (text.contains ("OH2BH,KP20"), text.constData ());    // il file dell'aggiornamento resta
+    QVERIFY2 (text.contains ("YU1ABC,KN04"), text.constData ());   // e il locatore della chiusura c'e'
+    QVERIFY (text.contains ("IK0PET,JN61"));
   }
 
   // IC8TEM-Claude (18/12, voce 486, sessione generale): lettura dell'indice non riuscita -> la fase tardiva legge
