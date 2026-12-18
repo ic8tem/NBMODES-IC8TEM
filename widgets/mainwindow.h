@@ -3279,6 +3279,12 @@ private:
   int m_nbmDecStartRetries {0};
   nbm::decrestart::State m_nbmDecExit;
   QElapsedTimer m_nbmDecExitClock;
+  // IC8TEM-Claude (18/12, voce 496, IC8TEM: «File di riserva e riprova»): log ADIF bloccato (logbook/NbmAdifReserve.hpp)
+  int nbmAdifLog (QString const& call, QString const& grid, QString const& band, QString const& mode,
+                  QByteArray const& adif);
+  bool nbmAdifReserveFlush (QString const& why);
+  void nbmAdifReserveTimer ();
+  QTimer * m_nbmAdifReserveTimer {nullptr};
   bool is77BitMode () const;
   void cease_auto_Tx_after_QSO ();
   Q_SLOT void ARRL_Digi_Display();

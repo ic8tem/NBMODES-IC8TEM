@@ -18544,6 +18544,16 @@ Se succede ancora, crea il pacchetto per l&apos;assistenza (menu Aiuto) e mandal
         <translation>Il decoder si è chiuso da solo: riavviato</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Log file locked: QSO with %1 kept in the reserve file, it goes into the log as soon as the file is free</source>
+        <translation>Log bloccato: QSO con %1 nel file di riserva, va nel log appena il file si libera</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>QSOs from the reserve file added to the log: %1</source>
+        <translation>QSO del file di riserva aggiunti al log: %1</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>sound card input saturated: lower the radio or Windows recording level, not Vol RX</source>
         <translation>ingresso della scheda audio saturo: abbassa il livello della radio o di registrazione di Windows, non il Vol RX</translation>

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // IC8TEM-Claude (18/12, voce 496): comportamenti anomali, secondo giro (decisioni di IC8TEM del 18/12 mattina).
-//  1. decoder che si chiude da solo: «Riavvio da solo» (regola in widgets/NbmDecoderRestart.hpp).
+//  1. decoder che si chiude da solo: «Riavvio da solo» (regola in widgets/NbmDecoderRestart.hpp);
+//  2. log ADIF bloccato da un altro programma: «File di riserva e riprova» (logbook/NbmAdifReserve.hpp).
 // Le decisioni sono funzioni pure con i loro test; qui solo i collegamenti con la finestra.
 #include "mainwindow.h"
 #include "Configuration.hpp"
@@ -8,9 +9,13 @@
 #include "Logger.hpp"
 #include "Audio/WavFile.hpp"
 #include "NbmDecoderRestart.hpp"
+#include "NbmLogWindow.hpp"
+#include "logbook/NbmAdifReserve.hpp"
+#include "NbmWideWatch.hpp"
 #include "NbmSupportBundle.hpp"
 #include <QDateTime>
 #include <QDir>
+#include <QFileInfo>
 #include <QMessageBox>
 #include <QPointer>
 #include <QStandardPaths>
@@ -152,6 +157,79 @@ void MainWindow::nbmDecoderExitWav ()
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
+// 2. Log ADIF bloccato da un altro programma
+// IC8TEM-Claude (18/12, voce 496, IC8TEM: «File di riserva e riprova»): regole e file in logbook/NbmAdifReserve.hpp.
+// Qui: prima i QSO di riserva (nell'ordine), poi il QSO nuovo; se il log non si scrive, il QSO va in riserva, con un
+// avviso leggero nella barra di stato (rossa per 8 s) e una riga nel registro. Ogni minuto si riprova.
+// Risultato: 0 = nel log, 1 = nel file di riserva, 2 = non scritto da nessuna parte (messaggio di prima).
+int MainWindow::nbmAdifLog (QString const& call, QString const& grid, QString const& band, QString const& mode,
+                            QByteArray const& adif)
+{
+  if (nbmAdifReserveFlush (QStringLiteral ("QSO nuovo")) && m_logBook.add (call, grid, band, mode, adif)) return 0;
+  auto const reserve = nbm::adifreserve::reservePath (m_logBook.path ());
+  QString error;
+  qint64 dropped = 0;
+  if (!nbm::adifreserve::append (reserve, {call, grid, band, mode, adif}, &error, &dropped))
+    {
+      LOG_WARN ("LOG QSO " << call.toStdString () << ": non scritto ne' nel log ne' nel file di riserva \""
+                << QDir::toNativeSeparators (reserve).toStdString () << "\" (" << error.toStdString () << ")");
+      return 2;
+    }
+  if (dropped > 0)
+    LOG_WARN ("LOG QSO: nel file di riserva c'era un pezzo di QSO senza fine (" << dropped
+              << " byte, scrittura interrotta), tolto");
+  LOG_WARN ("LOG QSO " << call.toStdString () << ": log ADIF \"" << QDir::toNativeSeparators (m_logBook.path ()).toStdString ()
+            << "\" non scrivibile (bloccato da un altro programma?), QSO nel file di riserva \""
+            << QDir::toNativeSeparators (reserve).toStdString () << "\": va nel log appena si libera");
+  showStatusWarning (tr ("Log file locked: QSO with %1 kept in the reserve file, it goes into the log as soon as the file is free")
+                       .arg (call));
+  nbmAdifReserveTimer ();
+  return 1;
+}
+
+// QSO di riserva nel log. Vero se il file di riserva non c'e' (piu'): allora il log si puo' usare direttamente
+bool MainWindow::nbmAdifReserveFlush (QString const& why)
+{
+  auto const reserve = nbm::adifreserve::reservePath (m_logBook.path ());
+  if (!QFileInfo::exists (reserve)) return true;
+  auto const r = nbm::adifreserve::flush (reserve, m_logBook.path (), [this] (nbm::adifreserve::Entry const& e) {
+      return m_logBook.add (e.call, e.grid, e.band, e.mode, e.record);
+    });
+  if (r.dropped > 0)
+    LOG_WARN ("LOG QSO: nel file di riserva c'era un pezzo di QSO senza fine (" << r.dropped
+              << " byte, scrittura interrotta), non aggiunto al log");
+  if (r.added > 0 || r.skipped > 0)
+    {
+      LOG_INFO ("LOG QSO: file di riserva (" << why.toStdString () << "): " << r.added << " QSO aggiunti al log"
+                << (r.skipped ? ", " + std::to_string (r.skipped) + " erano gia' nel log" : std::string {})
+                << (r.left ? ", " + std::to_string (r.left) + " ancora in riserva" : std::string {}));
+      if (r.added > 0)
+        {
+          showStatusMessage (tr ("QSOs from the reserve file added to the log: %1").arg (r.added));
+          if (m_nbmLogWindow) QTimer::singleShot (4000, m_nbmLogWindow.data (), [w = m_nbmLogWindow] {if (w) w->refreshIfIdle ();});
+          // revisione: ora i QSO sono nell'indice dei lavorati, la scheda Segnalazioni DX li ricontrolla
+          if (m_nbmWide) m_nbmWide->reclassifyDx ();
+        }
+    }
+  if (!r.error.isEmpty ())
+    LOG_WARN ("LOG QSO: file di riserva: " << r.error.toStdString ());
+  if (r.done && m_nbmAdifReserveTimer) m_nbmAdifReserveTimer->stop ();
+  return r.done;
+}
+
+// controllo di ogni minuto, acceso solo finche' c'e' un file di riserva (niente lavoro a vuoto sui PC lenti)
+void MainWindow::nbmAdifReserveTimer ()
+{
+  if (!m_nbmAdifReserveTimer)
+    {
+      m_nbmAdifReserveTimer = new QTimer {this};
+      m_nbmAdifReserveTimer->setInterval (60000);
+      connect (m_nbmAdifReserveTimer, &QTimer::timeout, this, [this] {nbmAdifReserveFlush (QStringLiteral ("controllo di ogni minuto"));});
+    }
+  if (!m_nbmAdifReserveTimer->isActive ()) m_nbmAdifReserveTimer->start ();
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
 // all'avvio (fine del costruttore)
 void MainWindow::nbmV496Setup ()
 {
@@ -161,4 +239,15 @@ void MainWindow::nbmV496Setup ()
       m_nbmDecExitPending = false;
       m_nbmDecStartRetries = 0;
     });
+  // QSO rimasti in riserva dalla sessione prima (log bloccato fino alla chiusura, o crash): si aggiungono al log 15 s
+  // dopo l'avvio, fuori dal momento piu' carico, e poi ogni minuto finche' il file c'e'
+  if (QFileInfo::exists (nbm::adifreserve::reservePath (m_logBook.path ())))
+    {
+      LOG_INFO ("LOG QSO: all'avvio c'e' il file di riserva \""
+                << QDir::toNativeSeparators (nbm::adifreserve::reservePath (m_logBook.path ())).toStdString ()
+                << "\": i suoi QSO vanno nel log appena si puo'");
+      QTimer::singleShot (15000, this, [this] {
+          if (!nbmAdifReserveFlush (QStringLiteral ("avvio"))) nbmAdifReserveTimer ();
+        });
+    }
 }
