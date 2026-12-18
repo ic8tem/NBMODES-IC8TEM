@@ -17,6 +17,9 @@
 #include "NbmFsk441Seq.hpp"   // IC8TEM-Claude (11/12, voce 178): CW ID e QSY FSK441
 #include "NbmG7.hpp"
 #include "NbmGuiWatch.hpp"   // IC8TEM-Claude (17/12, voce 487): cane da guardia della finestra
+#include "NbmHousekeeping.hpp"   // IC8TEM-Claude (18/12, voce 494 punto 3): disco quasi pieno, WAV vecchi
+#include <QFutureWatcher>
+#include <QStorageInfo>
 #include "NbmMaLogic.hpp"
 #include "NbmLogGuard.hpp"   // IC8TEM-Claude (9/12, voce 5 + V11): log all'RR73 e niente doppio log
 #include "NbmGpu.hpp"
@@ -2114,6 +2117,59 @@ MainWindow::MainWindow(QDir const& temp_directory,
             done ();
           }, Qt::QueuedConnection);
       });
+  }
+  {
+    // IC8TEM-Claude (18/12, voce 494 punto 3, IC8TEM: con meno di 500 MB liberi «cancella i wav più vecchi e mantiene
+    // quelli a 1 giorno»): ogni minuto, in sottofondo, spazio libero del disco della cartella «save» (QStorageInfo:
+    // GetDiskFreeSpaceEx, anche su Windows 7) e, sotto i 500 MB, via i WAV salvati oltre 24 ore dal piu' vecchio
+    // finche' si torna alla soglia (nbm::housekeeping::freeDiskFromWavs). Il lavoro in sottofondo tocca solo file
+    // e registro, mai la finestra: il risultato torna qui con il QFutureWatcher (figlio della finestra). Uno alla volta
+    using LowDisk = nbm::housekeeping::LowDisk;
+    auto * const low_disk_watcher = new QFutureWatcher<LowDisk> {this};
+    connect (low_disk_watcher, &QFutureWatcher<LowDisk>::finished, this, [this, low_disk_watcher] {
+        auto const d = low_disk_watcher->result ();
+        auto const mb = [] (qint64 b) {return QString::number (b / (1024.0 * 1024.0), 'f', 0);};
+        if (!d.low)
+          {
+            m_nbmLowDiskNoted = false;
+            return;
+          }
+        if (d.removed.files || d.removed.failed)
+          {
+            LOG_WARN ("Disco quasi pieno (" << mb (d.freeBefore).toStdString () << " MB liberi, soglia 500 MB): tolti "
+                      << d.removed.files << " WAV salvati oltre 24 ore, " << mb (d.removed.bytes).toStdString () << " MB"
+                      << (d.removed.failed ? ", alcuni non tolti" : "") << "; restano i " << d.recentKept
+                      << " WAV dell'ultimo giorno");
+            QString const text = tr ("Disk almost full (%1 MB free): %2 saved WAV files older than one day were deleted"
+                                     " (%3 MB). The WAV files of the last day are kept.")
+              .arg (mb (d.freeBefore)).arg (d.removed.files).arg (mb (d.removed.bytes));
+            statusBar ()->showMessage (text, 15000);
+            QToolTip::showText (mapToGlobal (QPoint {width () / 4, height () / 3}), text, this, {}, 10000);
+            m_nbmLowDiskNoted = false;
+          }
+        else if (!m_nbmLowDiskNoted)   // niente da togliere: una riga e un avviso, non uno al minuto
+          {
+            m_nbmLowDiskNoted = true;
+            LOG_WARN ("Disco quasi pieno (" << mb (d.freeBefore).toStdString () << " MB liberi, soglia 500 MB): nessun WAV"
+                      " salvato oltre 24 ore da togliere (" << d.recentKept << " dell'ultimo giorno restano)");
+            QString const text = tr ("Disk almost full (%1 MB free). There are no saved WAV files older than one day to"
+                                     " delete: free some space on the disk.").arg (mb (d.freeBefore));
+            statusBar ()->showMessage (text, 15000);
+            QToolTip::showText (mapToGlobal (QPoint {width () / 4, height () / 3}), text, this, {}, 10000);
+          }
+      });
+    auto * const low_disk_timer = new QTimer {this};
+    connect (low_disk_timer, &QTimer::timeout, this, [this, low_disk_watcher] {
+        if (low_disk_watcher->isRunning ()) return;
+        QString const save_dir = m_config.save_directory ().absolutePath ();
+        QString const in_use = m_fnameWE.isEmpty () ? QString {} : m_fnameWE + QStringLiteral (".wav");
+        low_disk_watcher->setFuture (QtConcurrent::run ([save_dir, in_use] {
+            QStorageInfo const disk {save_dir};
+            qint64 const free_bytes = disk.isValid () && disk.isReady () ? disk.bytesAvailable () : -1;
+            return nbm::housekeeping::freeDiskFromWavs (save_dir, free_bytes, QDateTime::currentDateTime (), in_use);
+          }));
+      });
+    low_disk_timer->start (60000);
   }
 
   {

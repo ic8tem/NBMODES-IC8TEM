@@ -13,6 +13,8 @@
 //    verbosi (il file in uso piu' le copie di verbose-archive e verbose-logs) superano 200 MB in tutto, si tolgono le
 //    copie piu' vecchie finche' si torna sotto. Il file in uso conta nel totale ma non si tocca mai. Ogni avvio e non
 //    una volta al giorno: costa solo l'elenco di due cartelle, e un giorno con il CAT in dettaglio puo' scrivere molto.
+//  - IC8TEM-Claude (18/12, voce 494 punto 3): disco con meno di 500 MB liberi, WAV salvati oltre 24 ore tolti dal piu'
+//    vecchio finche' si torna alla soglia (freeDiskFromWavs; la finestra lo controlla ogni minuto, in sottofondo).
 #ifndef NBM_HOUSEKEEPING_HPP
 #define NBM_HOUSEKEEPING_HPP
 
@@ -190,6 +192,95 @@ namespace nbm
           for (auto const& c : copies) *totalAfter += c.size;
         }
       return r;
+    }
+
+    // ---- disco quasi pieno: WAV salvati vecchi (voce 494, punto 3) ----
+    // IC8TEM-Claude (18/12, voce 494, IC8TEM: con meno di 500 MB liberi «cancella i wav più vecchi e mantiene quelli a 1
+    // giorno»): sotto i 500 MB liberi sul disco della cartella «save» si tolgono i WAV salvati piu' vecchi di 24 ore,
+    // dal piu' vecchio, solo finche' lo spazio libero torna alla soglia. I WAV dell'ultimo giorno restano sempre, il file
+    // in scrittura mai (e' comunque recente), niente fuori da «save» (niente sottocartelle: solo i WAV con i nomi di NBMODES li' dentro)
+    static constexpr qint64 kMinFreeBytes = qint64 {500} * 1024 * 1024;
+    static constexpr qint64 kKeepWavSecs = 24 * 3600;
+
+    struct WavFile
+    {
+      QString path;
+      QDateTime modified;
+      qint64 size {0};
+    };
+
+    // funzione pura: quali WAV togliere (indici in files, dal piu' vecchio). freeBytes < 0 (spazio non letto) o
+    // minFree <= 0: niente. Solo WAV con l'ultima modifica oltre keepSecs prima di now, mai inUse
+    inline QVector<int> lowDiskWavVictims (QVector<WavFile> const& files, qint64 freeBytes, qint64 minFree,
+                                           QDateTime const& now, QString const& inUse = {},
+                                           qint64 keepSecs = kKeepWavSecs)
+    {
+      QVector<int> victims;
+      if (freeBytes < 0 || minFree <= 0 || freeBytes >= minFree || !now.isValid ()) return victims;
+      QVector<int> order;
+      for (int i = 0; i < files.size (); ++i)
+        {
+          auto const& f = files[i];
+          if (!f.modified.isValid () || f.modified.secsTo (now) <= keepSecs) continue;
+          if (!inUse.isEmpty () && QFileInfo {f.path}.absoluteFilePath ().compare (QFileInfo {inUse}.absoluteFilePath (), Qt::CaseInsensitive) == 0)
+            continue;
+          order << i;
+        }
+      std::sort (order.begin (), order.end (), [&files] (int a, int b) {
+          if (files[a].modified != files[b].modified) return files[a].modified < files[b].modified;
+          return files[a].path < files[b].path;
+        });
+      qint64 freed = 0;
+      for (int i : order)
+        {
+          if (freeBytes + freed >= minFree) break;
+          victims << i;
+          freed += qMax<qint64> (0, files[i].size);
+        }
+      return victims;
+    }
+
+    struct LowDisk
+    {
+      bool low {false};        // sotto la soglia prima della pulizia
+      qint64 freeBefore {-1};
+      Removed removed;
+      int recentKept {0};      // WAV dell'ultimo giorno lasciati
+    };
+
+    // solo i nomi che scrive NBMODES nella cartella «save»: yyMMdd_hhmm[ss][...].wav (periodi, spezzoni dei ping, _S della
+    // seconda scheda, WAV del QSO). La cartella la sceglie l'operatore: se ci tiene anche WAV suoi, quelli restano
+    inline bool savedWavName (QString const& name)
+    {
+      if (name.size () < 15 || !name.endsWith (QStringLiteral (".wav"), Qt::CaseInsensitive) || name[6] != QLatin1Char ('_'))
+        return false;
+      for (int i : {0, 1, 2, 3, 4, 5, 7, 8, 9, 10}) if (!name[i].isDigit ()) return false;
+      return true;
+    }
+
+    // nel thread di sottofondo: freeBytes letto da chi chiama (QStorageInfo), cosi' le prove lo danno finto
+    inline LowDisk freeDiskFromWavs (QString const& saveDir, qint64 freeBytes, QDateTime const& now,
+                                     QString const& inUse = {}, qint64 minFree = kMinFreeBytes)
+    {
+      LowDisk d;
+      d.freeBefore = freeBytes;
+      d.low = freeBytes >= 0 && minFree > 0 && freeBytes < minFree;
+      if (!d.low) return d;
+      QFileInfo const dirInfo {saveDir};
+      if (!plainDir (dirInfo)) return d;
+      QDir const dir {dirInfo.absoluteFilePath ()};
+      QVector<WavFile> files;
+      QVector<QFileInfo> infos;
+      for (auto const& fi : dir.entryInfoList ({QStringLiteral ("*.wav")}, QDir::Files | QDir::NoSymLinks | QDir::Hidden))
+        {
+          if (!plainFile (fi)) continue;
+          if (!savedWavName (fi.fileName ())) continue;   // revisione: mai WAV con altri nomi
+          files << WavFile {fi.absoluteFilePath (), fi.lastModified (), fi.size ()};
+          infos << fi;
+          if (fi.lastModified ().secsTo (now) <= kKeepWavSecs) ++d.recentKept;
+        }
+      for (int i : lowDiskWavVictims (files, freeBytes, minFree, now, inUse)) removeIf (infos[i], d.removed);
+      return d;
     }
 
     // ---- avanzo della voce 484 ----

@@ -179,6 +179,73 @@ private slots:
     QCOMPARE (hk::kVerboseCapBytes, qint64 {200} * 1024 * 1024);
   }
 
+  // IC8TEM-Claude (18/12, voce 494 punto 3, IC8TEM: «cancella i wav più vecchi e mantiene quelli a 1 giorno»): sotto la
+  // soglia di spazio libero, i WAV oltre 24 ore dal piu' vecchio, solo finche' si torna alla soglia
+  void discoPienoScelta ()
+  {
+    QDateTime const now {QDate {2026, 12, 18}, QTime {12, 0}};
+    QVector<hk::WavFile> f {
+      {"a.wav", now.addDays (-3), 100},
+      {"b.wav", now.addDays (-2), 100},
+      {"c.wav", now.addSecs (-25 * 3600), 100},
+      {"d.wav", now.addSecs (-23 * 3600), 100},     // ultimo giorno: resta sempre
+      {"e.wav", now.addSecs (-24 * 3600), 100},     // esattamente 24 ore: resta
+      {"f.wav", now.addDays (-5), 100},             // il file in scrittura: mai (anche se fosse vecchio)
+      {"g.wav", QDateTime {}, 100},                 // data non letta: mai
+    };
+    QCOMPARE (hk::kMinFreeBytes, qint64 {500} * 1024 * 1024);
+    QVERIFY (hk::lowDiskWavVictims (f, 1000, 1000, now, "f.wav").isEmpty ());              // alla soglia: niente
+    QCOMPARE (hk::lowDiskWavVictims (f, 999, 1000, now, "f.wav"), (QVector<int> {0}));    // basta il piu' vecchio
+    QCOMPARE (hk::lowDiskWavVictims (f, 850, 1000, now, "f.wav"), (QVector<int> {0, 1}));
+    QCOMPARE (hk::lowDiskWavVictims (f, 0, 1000, now, "f.wav"), (QVector<int> {0, 1, 2}));   // non basta: solo i vecchi
+    QCOMPARE (hk::lowDiskWavVictims (f, 0, 1000, now), (QVector<int> {5, 0, 1, 2}));        // senza file in uso
+    QVERIFY (hk::lowDiskWavVictims (f, -1, 1000, now).isEmpty ());                          // spazio non letto
+    QVERIFY (hk::lowDiskWavVictims (f, 0, 0, now).isEmpty ());
+    QVERIFY (hk::lowDiskWavVictims (f, 0, 1000, {}).isEmpty ());
+    QVERIFY (hk::savedWavName ("251218_104500.wav") && hk::savedWavName ("251218_1045.WAV") && hk::savedWavName ("251218_104500_S.wav"));
+    QVERIFY (!hk::savedWavName ("mio.wav") && !hk::savedWavName ("251218-104500.wav") && !hk::savedWavName ("251218_104500.txt"));
+  }
+
+  void discoPienoSuDisco ()
+  {
+    QTemporaryDir tmp;
+    QDir const root {tmp.path ()};
+    QVERIFY (root.mkpath ("save/sotto"));
+    QString const save = root.absoluteFilePath ("save");
+    QDateTime const now = QDateTime::currentDateTime ();
+    touch (save + "/251210_120000.wav", QByteArray (100, 'w'), now.addDays (-4));
+    touch (save + "/251211_1200_S.wav", QByteArray (100, 'w'), now.addDays (-3));
+    touch (save + "/251218_0800.wav", QByteArray (100, 'w'), now.addSecs (-2 * 3600));
+    touch (save + "/nota.txt", "t", now.addDays (-9));                       // non e' un WAV
+    touch (save + "/mio_qso.wav", "w", now.addDays (-9));       // nome non di NBMODES: mai
+    touch (save + "/251201.wav", "w", now.addDays (-9));                   // nome corto: mai
+    touch (save + "/sotto/251201_120000.wav", "w", now.addDays (-9));               // sottocartella: mai
+    touch (root.absoluteFilePath ("251201_120000.wav"), "w", now.addDays (-9));      // fuori da save: mai
+    // spazio sopra la soglia: niente
+    auto d = hk::freeDiskFromWavs (save, 1000, now, {}, 1000);
+    QVERIFY (!d.low);
+    QCOMPARE (d.removed.files, 0);
+    // sotto di 50 byte: via solo il piu' vecchio
+    d = hk::freeDiskFromWavs (save, 950, now, save + "/251218_0800.wav", 1000);
+    QVERIFY (d.low);
+    QCOMPARE (d.removed.files, 1);
+    QCOMPARE (d.removed.bytes, qint64 {100});
+    QCOMPARE (d.recentKept, 1);
+    QVERIFY (!QFile::exists (save + "/251210_120000.wav"));
+    QVERIFY (QFile::exists (save + "/251211_1200_S.wav"));
+    // molto sotto: via tutti i vecchi, l'ultimo giorno resta, il resto non si tocca
+    d = hk::freeDiskFromWavs (save, 0, now, {}, 1000);
+    QCOMPARE (d.removed.files, 1);
+    QVERIFY (!QFile::exists (save + "/251211_1200_S.wav"));
+    QVERIFY (QFile::exists (save + "/251218_0800.wav"));
+    QVERIFY (QFile::exists (save + "/nota.txt"));
+    QVERIFY (QFile::exists (save + "/mio_qso.wav"));
+    QVERIFY (QFile::exists (save + "/251201.wav"));
+    QVERIFY (QFile::exists (save + "/sotto/251201_120000.wav"));
+    QVERIFY (QFile::exists (root.absoluteFilePath ("251201_120000.wav")));
+    QCOMPARE (hk::freeDiskFromWavs (root.absoluteFilePath ("nessuna"), 0, now, {}, 1000).removed.files, 0);
+  }
+
   // su disco: oltre 200 MB si tolgono le copie piu' vecchie delle due cartelle, mai il file in uso (che conta nel
   // totale), mai un file che non e' una copia, e la copia piu' recente resta sempre
   void tettoSuDisco ()

@@ -37274,6 +37274,14 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Disk almost full (%1 MB free): %2 saved WAV files older than one day were deleted (%3 MB). The WAV files of the last day are kept.</source>
+        <translation>Disco quasi pieno (%1 MB liberi): tolti %2 WAV salvati più vecchi di un giorno (%3 MB). I WAV dell&apos;ultimo giorno restano.</translation>
+    </message>
+    <message>
+        <source>Disk almost full (%1 MB free). There are no saved WAV files older than one day to delete: free some space on the disk.</source>
+        <translation>Disco quasi pieno (%1 MB liberi). Non ci sono WAV salvati più vecchi di un giorno da togliere: libera un po&apos; di spazio sul disco.</translation>
+    </message>
+    <message>
         <source>Transmission stopped</source>
         <translation>Trasmissione fermata</translation>
     </message>
