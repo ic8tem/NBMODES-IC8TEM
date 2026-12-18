@@ -10614,7 +10614,9 @@ void MainWindow::nbmRefreshCompactMa ()
 
   // slot: #, nominativo, Hz, passo, prove (barretta verde alla prima, arancio dopo)
   {
-    struct Row {QString call; int hz; QString step; int tries; QString key;};
+    // IC8TEM-Claude (18/12, voce 499): max = limite di prove dello slot (3 per chi non mi ha mai risposto,
+    // l'impostazione per chi e' a meta' QSO: nbm::ma::triesLimit), come il waterfall e l'elenco MA
+    struct Row {QString call; int hz; QString step; int tries; QString key; int max;};
     QList<Row> rows;
     int const txHz = ui->TxFreqSpinBox->value ();
     if (!m_nbmMaSlots.isEmpty ())
@@ -10633,13 +10635,15 @@ void MainWindow::nbmRefreshCompactMa ()
               }
             QString const step = sl.state == 0 ? (sl.tx1 ? QStringLiteral ("Tx1") : tr ("report"))
               : sl.state == 1 ? (sl.rcvd.isEmpty () ? QStringLiteral ("RR73") : sl.rcvd + QStringLiteral (" → RR73")) : tr ("closing");
-            rows << Row {sl.call, hz, step, sl.tries, QStringLiteral ("slot:") + sl.call};
+            rows << Row {sl.call, hz, step, sl.tries, QStringLiteral ("slot:") + sl.call,
+                         nbm::ma::triesLimit (m_nbmMa.tries, nbm::ma::slotAnswered (sl))};
           }
       }
     else if (!m_nbmMaTarget.isEmpty ())
-      rows << Row {m_nbmMaTarget, txHz, tr ("report"), m_nbmMaTries, QStringLiteral ("slot:") + m_nbmMaTarget};
+      rows << Row {m_nbmMaTarget, txHz, tr ("report"), m_nbmMaTries, QStringLiteral ("slot:") + m_nbmMaTarget,
+                   nbm::ma::triesLimit (m_nbmMa.tries, m_nbmMaTargetAnswered)};
     QStringList sig;
-    for (auto const& r : rows) sig << QStringLiteral ("%1|%2|%3|%4").arg (r.call).arg (r.hz).arg (r.step).arg (r.tries);
+    for (auto const& r : rows) sig << QStringLiteral ("%1|%2|%3|%4|%5").arg (r.call).arg (r.hz).arg (r.step).arg (r.tries).arg (r.max);
     auto * t = mk.maSlots.data ();
     if (t->property ("nbmSig").toStringList () != sig)
       {
@@ -10656,7 +10660,7 @@ void MainWindow::nbmRefreshCompactMa ()
             it->setText (1, r.call);
             it->setText (2, QString::number (r.hz));
             it->setText (3, r.step);
-            int const max = std::max (1, m_nbmMa.tries);
+            int const max = std::max (1, r.max);
             int const done = std::min (r.tries + 1, max);
             it->setText (4, QString (done, QChar (0x2501)) + QString (max - done, QChar (0x2500)) + QStringLiteral (" %1/%2").arg (r.tries + 1).arg (max));
             it->setForeground (4, r.tries > 0 ? QColor {0xd9, 0x8a, 0x00} : QColor {0x13, 0x96, 0x50});
