@@ -65,7 +65,7 @@ namespace nbm
     QList<Item> plan (Inputs const&);
     QString screensText ();                     // solo nel thread dell'interfaccia
     QString systemInfo (Inputs const&, QList<Item> const&, QStringList const& removed);
-    QString fileName (QDateTime const& utc);    // NBMODES-assistenza-20261210-2230Z.zip
+    QString fileName (QDateTime const& utc);    // NBMODES-support-20261210-223005Z.zip (voce 491: «support» per tutti)
     QString defaultFolder ();                   // Desktop (o Documenti)
     // scrive lo zip; false con il motivo in error
     bool create (QString const& zipPath, Inputs const&, QList<Item> const&, QString * error);

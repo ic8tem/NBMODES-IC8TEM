@@ -4243,7 +4243,7 @@ after start or with a dialog window open, 10 minutes during long operations such
 ADIF):
 
 1. it prepares the support package by itself and saves it on the **Desktop** (or in Documents) with a name such as
-   `NBMODES-assistenza-YYYYMMDD-hhmmssZ.zip`;
+   `NBMODES-support-YYYYMMDD-hhmmssZ.zip`;
 2. it opens a Windows window **«NBMODES is not responding»**: «NBMODES has not responded for … s.» and where it put the
    package, to send to IC8TEM «with a few words on what you were doing». If the radio had been asked to transmit, the
    window says so with a **WARNING**;
