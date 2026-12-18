@@ -1782,6 +1782,25 @@ QString Configuration::opCall() const {return m_->opCall_;}
 void Configuration::opCall (QString const& call) {m_->opCall_ = call;}
 QString Configuration::udp_server_name () const {return m_->udp_server_name_;}
 auto Configuration::udp_server_port () const -> port_type {return m_->udp_server_port_;}
+// IC8TEM-Claude (18/12, voce 495, IC8TEM: «popup con richiesta nuove porte o ricerca altre»): la porta scelta nel popup
+// all'avvio vale subito e si salva nel gruppo Configuration, dove la legge read_settings (come set_watchdog)
+void Configuration::set_udp_server_port (port_type port)
+{
+  if (!port || port == m_->udp_server_port_) return;
+  m_->udp_server_port_ = port;
+  m_->ui_->udp_server_port_spin_box->setValue (port);
+  SettingsGroup g {m_->settings_, "Configuration"};
+  m_->settings_->setValue ("UDPServerPort", port);
+  Q_EMIT udp_server_port_changed (port);
+}
+void Configuration::set_n1mm_server_port (port_type port)
+{
+  if (!port || port == m_->n1mm_server_port_) return;
+  m_->n1mm_server_port_ = port;
+  m_->ui_->n1mm_server_port_spin_box->setValue (port);
+  SettingsGroup g {m_->settings_, "Configuration"};
+  m_->settings_->setValue ("N1MMServerPort", port);
+}
 QStringList Configuration::udp_interface_names () const {return m_->udp_interface_names_;}
 int Configuration::udp_TTL () const {return m_->udp_TTL_;}
 bool Configuration::accept_udp_requests () const {return m_->accept_udp_requests_;}

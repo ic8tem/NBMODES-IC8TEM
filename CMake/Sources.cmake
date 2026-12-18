@@ -320,6 +320,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmFalseDecode.cpp
   widgets/NbmNetLearn.cpp
   widgets/NbmResizeBorder.cpp
+  widgets/NbmPowerEvents.cpp
   widgets/NbmHunt.cpp
   widgets/NbmMultiAnswer.cpp
   widgets/NbmMissedCqWindow.cpp
@@ -378,6 +379,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmImport.cpp
   widgets/NbmSettingsImport.cpp
   widgets/mainwindow_show_messages.cpp
+  widgets/mainwindow_anomalie.cpp
   widgets/mainwindow_arrl_digi.cpp
   widgets/mainwindow_bandhopping.cpp
   widgets/mainwindow_rxhop.cpp

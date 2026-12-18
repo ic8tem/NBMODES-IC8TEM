@@ -14415,6 +14415,55 @@ Il comando CAT automatico arriva nella rc4 completa.</translation>
         <translation>NBMODES riavvia da solo la scheda audio ogni 5 s.</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="22"/>
+        <source>Transmission stopped: enable it again when the audio is back.</source>
+        <translation>Trasmissione fermata: riattivala quando l'audio è tornato.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>N1MM Logger+ broadcast</source>
+        <translation>invio a N1MM Logger+</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>UDP server, for JTAlert, GridTracker and the logging programs</source>
+        <translation>server UDP, per JTAlert, GridTracker e i programmi di log</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>UDP port already in use</source>
+        <translation>Porta UDP già in uso</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Port %1 (%2) is already used by another NBMODES open on this PC: «%3».
+
+Two copies on the same port mix their data in the program that receives them. NBMODES proposes port %4, which no other NBMODES is using. If you change it, set the same port in the program that receives the data.</source>
+        <translation>La porta %1 (%2) è già usata da un altro NBMODES aperto su questo PC: «%3».
+
+Due copie sulla stessa porta mescolano i loro dati nel programma che li riceve. NBMODES propone la porta %4, che nessun altro NBMODES sta usando. Se la cambi, imposta la stessa porta nel programma che riceve i dati.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Use port %1</source>
+        <translation>Usa la porta %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Another port...</source>
+        <translation>Un'altra porta...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Keep port %1</source>
+        <translation>Tieni la porta %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>New port for: %1</source>
+        <translation>Nuova porta per: %1</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5452"/>
         <source>NBMODES reconnects by itself every 5 s; transmission stays off until you enable it again.</source>
         <translation>NBMODES si ricollega da solo ogni 5 s; la trasmissione resta spenta finché non la riabiliti.</translation>
