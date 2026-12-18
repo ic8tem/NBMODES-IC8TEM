@@ -6376,6 +6376,13 @@ void MainWindow::handleRadioModeControl (bool yielded, bool ready)
             << ", pronto " << ready);
   if (yielded)
     {
+      // IC8TEM-Claude (18/12, voce 497, IC8TEM: «Rimetto io il modo giusto»): radio in AM/FM/CW... con Abilita TX acceso
+      // e Mode gestito dal CAT: in ricezione si rimanda il modo impostato e Abilita TX resta acceso
+      if (nbmRigModeFix ())
+        {
+          updateRadioModeStatus ();
+          return;
+        }
       m_jttyLiveEntryArmed = false;
       m_jttyAutoAdvanceIdleTimer.stop ();
       requestTxStop (TxEvidence::TxStopReason::Error);

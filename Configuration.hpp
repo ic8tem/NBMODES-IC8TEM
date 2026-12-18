@@ -523,6 +523,10 @@ public:
   // IC8TEM-Claude (5/12, B2): Impostazioni › Radio › Modo diverso da «Nessuno» (la radio riceve il modo via CAT,
   // anche sul VFO di TX dello split: per la salita in LSB del trasponder invertente serve «Nessuno»)
   bool rig_mode_controlled () const;
+  // IC8TEM-Claude (18/12, voce 497): ultimo modo letto dal CAT (UNK se non noto o non disponibile), per «Rimetto io il
+  // modo giusto» (MainWindow::nbmRigModeFix)
+  Transceiver::MODE radio_mode_observed () const;
+  Transceiver::MODE radio_mode_configured () const;   // USB, DIG_U (DATA) o UNK (Mode = None)
   Q_SIGNAL void radio_mode_control_changed (bool yielded, bool ready) const;
 
   // Set transceiver mode.

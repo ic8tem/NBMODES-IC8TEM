@@ -3165,6 +3165,9 @@ private:
   void nbmV497Tip (QString const& text, QWidget * near = nullptr); // avviso leggero: barra e fumetto
   void nbmMemGuardCheck ();                                        // x86 oltre 1,5 GB: «Libera e avvisa»
   nbm::memguard::Guard m_nbmMemGuard;
+  bool nbmRigModeFix ();                                           // modo sbagliato: «Rimetto io il modo giusto»
+  void nbmRigModeRestoreAfterTx (int tries);                       // modo rimandato a PTT abbassato
+  QVector<qint64> m_nbmRigModeAttempts;                            // tentativi (ms), al massimo 2 in 10 minuti
   void add_child_to_event_filter (QObject *);
   void remove_child_from_event_filter (QObject *);
   void setup_status_bar (bool vhf);

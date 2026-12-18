@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // IC8TEM-Claude (18/12, voce 497): comportamenti anomali, terzo giro (decisioni di IC8TEM in docs/REQUISITI-IC8TEM.md,
 // «Comportamenti anomali, terzo giro del 18/12 mattina»). Le decisioni sono in funzioni pure:
-//  - memoria della versione a 32 bit, «Libera e avvisa»: widgets/NbmMemGuard.hpp (test_nbm_mem_guard).
+//  - memoria della versione a 32 bit, «Libera e avvisa»: widgets/NbmMemGuard.hpp (test_nbm_mem_guard);
+//  - modo sbagliato della radio, «Rimetto io il modo giusto»: widgets/NbmRigModeFix.hpp (test_nbm_rig_mode_fix).
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 
@@ -10,6 +11,7 @@
 #include <QTextBlock>
 #include <QTextCursor>
 #include <QTextDocument>
+#include <QTimer>
 #include <QToolTip>
 
 #include <cstdlib>
@@ -21,10 +23,33 @@
 #include "NbmResources.hpp"          // nbm::ownCommitMB
 #include "widgets/NbmMemGuard.hpp"
 #include "widgets/NbmPanelLines.hpp"  // nbm::kBuild32Bit
+#include "widgets/NbmRigModeFix.hpp"
 #include "widgets/displaytext.h"
+
+extern qint32 g_iptt;
 
 namespace
 {
+  nbm::rigmode::Mode rigMode (Transceiver::MODE m)
+  {
+    using M = nbm::rigmode::Mode;
+    switch (m)
+      {
+      case Transceiver::USB: return M::Usb;
+      case Transceiver::DIG_U: return M::Data;
+      case Transceiver::LSB: return M::Lsb;
+      case Transceiver::DIG_L: return M::DataLsb;
+      case Transceiver::CW: return M::Cw;
+      case Transceiver::CW_R: return M::CwR;
+      case Transceiver::FSK: return M::Fsk;
+      case Transceiver::FSK_R: return M::FskR;
+      case Transceiver::AM: return M::Am;
+      case Transceiver::FM: return M::Fm;
+      case Transceiver::DIG_FM: return M::DataFm;
+      default: return M::Unknown;
+      }
+  }
+
   // soglia per le prove (--test-mode, anche nella x64): NBM_MEMGUARD_LIMIT_MB=<MB>; 0 o assente = guardia normale
   qint64 testLimitMB ()
   {
@@ -111,4 +136,67 @@ void MainWindow::nbmMemGuardCheck ()
             << m_nbmMemGuard.times << ")");
   nbmV497Tip (tr ("NBMODES was using a lot of memory (%1 MB): older lines of the decode panels and the late decoding "
                   "cache were cleared. Everything keeps working.").arg (qint64 (used)));
+}
+
+// IC8TEM-Claude (18/12, voce 497, IC8TEM: «Rimetto io il modo giusto»): chiamata quando il controllo del modo della radio
+// viene ceduto (il CAT legge un modo diverso da quello impostato). true = gestito qui (modo rimandato in ricezione,
+// Abilita TX resta acceso); false = si fa come prima (TX fermata, Abilita TX spento). Decisione in nbm::rigmode::decide
+bool MainWindow::nbmRigModeFix ()
+{
+  using namespace nbm::rigmode;
+  Situation s;
+  s.catControlsMode = m_config.rig_mode_controlled ();
+  s.enableTx = m_auto;
+  s.transmitting = m_transmitting || g_iptt == 1 || m_tune || m_jttyTxLifecycle.active ();
+  s.observed = rigMode (m_config.radio_mode_observed ());
+  qint64 const now = QDateTime::currentMSecsSinceEpoch ();
+  auto const action = decide (s, m_nbmRigModeAttempts, now);
+  if (action == Action::None) return false;
+  QString const wanted = name (rigMode (m_config.radio_mode_configured ()));
+  if (action == Action::GiveUp)
+    {
+      LOG_WARN ("MODO RADIO: la radio e' ancora in " << name (s.observed).toStdString () << " dopo " << kMaxAttempts
+                << " tentativi in 10 minuti di riportarla in " << wanted.toStdString ()
+                << ": niente altri tentativi, TX fermata e Abilita TX spento");
+      nbmV497Tip (tr ("The radio stays in %1 and does not accept %2: transmission stopped. Check the mode on the radio, "
+                      "then press Enable Tx.").arg (name (s.observed), wanted));
+      return false;
+    }
+  noteAttempt (m_nbmRigModeAttempts, now);
+  int const attempt = recentAttempts (m_nbmRigModeAttempts, now);
+  if (action == Action::StopThenRestore)
+    {
+      // mai un cambio di modo durante una TX: prima si ferma (lo fa il chiamante, come prima), poi a PTT abbassato
+      LOG_WARN ("MODO RADIO: la radio e' in " << name (s.observed).toStdString () << " durante una TX: fermo la TX e poi la "
+                << "riporto in " << wanted.toStdString () << " (tentativo " << attempt << " di " << kMaxAttempts << ")");
+      QTimer::singleShot (1000, this, [this] {nbmRigModeRestoreAfterTx (0);});
+      return false;
+    }
+  LOG_WARN ("MODO RADIO: la radio e' in " << name (s.observed).toStdString () << " con Abilita TX acceso: la riporto in "
+            << wanted.toStdString () << " via CAT (tentativo " << attempt << " di " << kMaxAttempts
+            << "); la TX parte solo a modo confermato");
+  if (!m_config.prepare_radio_mode ())
+    {
+      LOG_WARN ("MODO RADIO: comando del modo non inviato (radio non pronta): TX fermata come prima");
+      return false;
+    }
+  nbmV497Tip (tr ("The radio was in %1: NBMODES put it back in %2.").arg (name (s.observed), wanted));
+  return true;
+}
+
+// modo rimandato dopo una TX fermata: si aspetta il PTT abbassato (al massimo 10 s), poi un solo invio
+void MainWindow::nbmRigModeRestoreAfterTx (int tries)
+{
+  if (!m_config.radio_mode_yielded ()) return;   // gia' a posto (l'operatore o la radio)
+  if (m_transmitting || g_iptt == 1 || m_tune || m_jttyTxLifecycle.active ())
+    {
+      if (tries < 10) QTimer::singleShot (1000, this, [this, tries] {nbmRigModeRestoreAfterTx (tries + 1);});
+      else LOG_WARN ("MODO RADIO: PTT ancora alzato dopo 10 s, il modo non si cambia");
+      return;
+    }
+  bool const sent = m_config.prepare_radio_mode ();
+  LOG_WARN ("MODO RADIO: TX ferma, modo impostato " << (sent ? "rimandato alla radio" : "non inviato (radio non pronta)")
+            << "; Abilita TX resta spento");
+  if (sent) nbmV497Tip (tr ("The radio was in a mode not suited to digital modes: transmission stopped and the radio "
+                            "put back in its digital mode. Press Enable Tx to go on."));
 }
