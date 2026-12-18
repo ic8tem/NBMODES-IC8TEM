@@ -19,12 +19,14 @@
 //    Serve sui PC con poca RAM libera, dove il cane da guardia arriva prima della crescita, e per le perdite piu' lente
 //    di 25 MB al minuto, che la crescita non vede: quelle si fermano solo quando la RAM libera del PC scende sotto 500 MB.
 //    Limite: un lavoro grosso del programma che finisce nei 40 s dopo lo spegnimento (import di un log molto grande)
-//    sembrerebbe una perdita; costa al piu' la cascata alla CPU per la sessione e, in «Auto», per 30 giorni.
+//    sembrerebbe una perdita; costa al piu' la cascata alla CPU per la sessione e, in «Auto», per 7 giorni.
 // Con la perdita di IK0LYL scatta dopo 230 s, con +400 MB invece di +5 GB. Prova: test_nbm_gpu_leak_guard;
 // in --test-mode NBM_TEST_GPU_LEAK simula la perdita (MainWindow::nbmRamWatchdog).
 #ifndef NBM_GPU_LEAK_GUARD_HPP
 #define NBM_GPU_LEAK_GUARD_HPP
 
+#include <QDate>
+#include <QString>
 #include <QtGlobal>
 #include <deque>
 #include <utility>
@@ -100,6 +102,20 @@ namespace nbm
     double grownMB_ {0.};
     bool released_ {false};
   };
+
+  // IC8TEM-Claude (18/12, voce 481, IC8TEM: la scheda resta sul processore per 7 giorni, non 30): ricordo della scheda
+  // che perdeva memoria, in «Auto». Valore di NBM/GpuLeakCard: «scheda|aaaa-mm-gg». Dopo 7 giorni si riprova la GPU
+  // (un driver nuovo puo' averla corretta); un'altra scheda o una data rotta non contano.
+  constexpr int kLeakMemoDays = 7;
+  inline bool gpuLeakMemoActive (QString const& memo, QString const& card, QDate const& today)
+  {
+    auto const bar = memo.lastIndexOf ('|');
+    if (bar <= 0 || memo.left (bar) != card) return false;
+    auto const day = QDate::fromString (memo.mid (bar + 1), Qt::ISODate);
+    if (!day.isValid ()) return false;
+    auto const age = day.daysTo (today);
+    return age >= 0 && age < kLeakMemoDays;
+  }
 }
 
 #endif

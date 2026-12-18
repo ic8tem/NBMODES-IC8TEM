@@ -28,6 +28,22 @@ class TestNbmGpuLeakGuard : public QObject
 {
   Q_OBJECT
 private slots:
+  // IC8TEM (18/12): in «Auto» la scheda resta sul processore per 7 giorni, non 30
+  void leakMemoSevenDays ()
+  {
+    QString const card {"Intel(R) UHD Graphics"};
+    QDate const d {2026, 12, 18};
+    QString const memo = card + "|2026-12-18";
+    QVERIFY (nbm::gpuLeakMemoActive (memo, card, d));
+    QVERIFY (nbm::gpuLeakMemoActive (memo, card, d.addDays (6)));
+    QVERIFY (!nbm::gpuLeakMemoActive (memo, card, d.addDays (7)));
+    QVERIFY (!nbm::gpuLeakMemoActive (memo, card, d.addDays (30)));
+    QVERIFY (!nbm::gpuLeakMemoActive (memo, card, d.addDays (-1)));   // data nel futuro (orologio spostato)
+    QVERIFY (!nbm::gpuLeakMemoActive (memo, "NVIDIA GeForce GTX 1050", d));
+    QVERIFY (!nbm::gpuLeakMemoActive (card + "|rotta", card, d));
+    QVERIFY (!nbm::gpuLeakMemoActive ({}, card, d));
+    QVERIFY (nbm::gpuLeakMemoActive ("A|B|2026-12-18", "A|B", d));   // nome con «|»: vale l'ultimo
+  }
   // la perdita del registro di IK0LYL: circa 35 MB a periodo di 15 s, senza fermarsi
   void ik0lylLeak ()
   {
