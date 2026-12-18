@@ -18525,6 +18525,25 @@ Controlla l&apos;antenna</translation>
         <translation>QSO con %1 registrato (%2 %3)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Decoder restarted</source>
+        <translation>Decoder riavviato</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>The decoder closed by itself %1 times in the last 10 minutes. NBMODES restarted it each time and decoding goes on.
+
+If it keeps happening, create the support package (Help menu) and send it to IC8TEM together with the WAV files &quot;NBMODES-decoder-...wav&quot; saved in the same folder.</source>
+        <translation>Il decoder si è chiuso da solo %1 volte negli ultimi 10 minuti. NBMODES lo ha riavviato ogni volta e la decodifica continua.
+
+Se succede ancora, crea il pacchetto per l&apos;assistenza (menu Aiuto) e mandalo a IC8TEM insieme ai file WAV &quot;NBMODES-decoder-...wav&quot; salvati nella stessa cartella.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Decoder closed by itself: restarted</source>
+        <translation>Il decoder si è chiuso da solo: riavviato</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>sound card input saturated: lower the radio or Windows recording level, not Vol RX</source>
         <translation>ingresso della scheda audio saturo: abbassa il livello della radio o di registrazione di Windows, non il Vol RX</translation>

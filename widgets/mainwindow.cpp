@@ -2836,6 +2836,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
     m_nbmDaily->start (60 * 60 * 1000);
     QTimer::singleShot (20000, this, &MainWindow::nbmDailyUpdates);
   }
+  nbmV496Setup ();   // IC8TEM-Claude (18/12, voce 496): collegamenti all'avvio (widgets/mainwindow_v496.cpp)
 
 // this must be the last statement of constructor
   runtime_initialize.finish ();
@@ -8331,6 +8332,9 @@ void MainWindow::handleDecoderFailure (DecoderBackend::Failure const& failure)
 {
   m_bestSP.failRequest ();
   using Kind = DecoderBackend::Failure::Kind;
+  // IC8TEM-Claude (18/12, voce 496, revisione): il decoder rilanciato dopo un'uscita da solo che non parte si riprova
+  // (5, 15, 60 s) invece di chiudere il programma (widgets/mainwindow_v496.cpp)
+  if (nbmDecoderReplacementFailed (failure)) return;
   switch (failure.kind)
     {
     case Kind::StartError:
@@ -8365,6 +8369,14 @@ void MainWindow::handleDecoderFailure (DecoderBackend::Failure const& failure)
     case Kind::Exit:
       {
         if (m_closing || !m_valid) return;
+        // IC8TEM-Claude (18/12, voce 496, IC8TEM: «Riavvio da solo»): il decoder uscito dopo l'avvio si riavvia,
+        // niente piu' messaggio e chiusura del programma (widgets/mainwindow_v496.cpp). Il codice sotto resta per le
+        // prove automatiche, che vogliono vedere l'errore
+        if (!m_automated_test)
+          {
+            nbmDecoderExited (failure);
+            return;
+          }
         auto const failed = subProcessFailed (
           failure.program, failure.arguments, failure.code,
           failure.crashed ? QProcess::CrashExit : QProcess::NormalExit,

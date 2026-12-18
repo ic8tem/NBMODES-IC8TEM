@@ -250,6 +250,7 @@ class MMTTYIF;
 #include "NbmAlcGuard.hpp"   // voce 405
 #include "NbmGpuLeakGuard.hpp"   // voce 481
 #include "Transceiver/NbmTciLink.hpp"   // voce 485: nbm::TciLinkStatus
+#include "widgets/NbmDecoderRestart.hpp"   // voce 496: decoder che si chiude da solo
 
 class MainWindow
   : public MultiGeometryWidget<3, QMainWindow>
@@ -3268,6 +3269,16 @@ private:
   void logDecoderAbnormalClear(QString const& reason);
   void finishDecoderDiagnostic();
   void clearHungDecoderStatus(QString const& reason);
+  void nbmV496Setup ();   // IC8TEM-Claude (18/12, voce 496): collegamenti all'avvio (widgets/mainwindow_v496.cpp)
+  // IC8TEM-Claude (18/12, voce 496, IC8TEM: «Riavvio da solo»): decoder uscito da solo (widgets/mainwindow_v496.cpp)
+  void nbmDecoderExited (DecoderBackend::Failure const& failure);
+  void nbmDecoderExitRestart (int tries);
+  void nbmDecoderExitWav ();
+  bool nbmDecoderReplacementFailed (DecoderBackend::Failure const& failure);
+  bool m_nbmDecExitPending {false};
+  int m_nbmDecStartRetries {0};
+  nbm::decrestart::State m_nbmDecExit;
+  QElapsedTimer m_nbmDecExitClock;
   bool is77BitMode () const;
   void cease_auto_Tx_after_QSO ();
   Q_SLOT void ARRL_Digi_Display();
