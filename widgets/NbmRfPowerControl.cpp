@@ -12,6 +12,7 @@
 
 #include "Configuration.hpp"
 #include "Logger.hpp"
+#include "Transceiver/NbmRfPowerLevel.hpp"   // voce 504: scritta se la radio non accetta la potenza via CAT
 #include "widgets/NbmVolumeWatch.hpp"   // IC8TEM-Claude (16/12, voce 446): rotella solo dopo un clic, causa nel registro
 
 namespace
@@ -43,6 +44,24 @@ QWidget * nbm::addRfPowerControl (QBoxLayout * row, QWidget * parent, Configurat
   lay->addWidget (label);
   lay->addWidget (slider);
   lay->addWidget (value);
+  // IC8TEM-Claude (18/12, voce 504, IU8MHG: col suo FT-847 il cursore Potenza non c'era e non si capiva perche'):
+  // radio collegata via CAT che non accetta la potenza (Hamlib senza RIG_LEVEL_RFPOWER) = scritta breve al posto
+  // del cursore. Nessun comando alla radio da qui.
+  auto * fixed = new QLabel {tr_ ("Power: set on the radio"), box};
+  fixed->setObjectName ("nbmMuted");
+  fixed->setToolTip (tr_ ("This radio does not accept the RF power via CAT: set it on the radio. "
+                          "With \"Read and display PWR and SWR\" ticked in Settings > Radio, NBMODES shows "
+                          "the output power while transmitting, if the radio sends it."));
+  fixed->hide ();
+  lay->addWidget (fixed);
+  auto const showView = [box, label, slider, value, fixed] (nbm::rfpower::View view) {
+      bool const asSlider = nbm::rfpower::View::Slider == view;
+      label->setVisible (asSlider);
+      slider->setVisible (asSlider);
+      value->setVisible (asSlider);
+      fixed->setVisible (nbm::rfpower::View::FixedNote == view);
+      box->setVisible (nbm::rfpower::View::Hidden != view);
+    };
   box->hide ();   // finche' la radio non dice di offrirla
   row->addWidget (box);
 
@@ -73,6 +92,11 @@ QWidget * nbm::addRfPowerControl (QBoxLayout * row, QWidget * parent, Configurat
   // solo per le catture a vista (NBM_GRAB, --test-mode): mostra il cursore senza radio, nulla parte verso la radio
   if (qEnvironmentVariableIsSet ("NBM_RFPOWER_DEMO"))
     {
+      if (qEnvironmentVariableIntValue ("NBM_RFPOWER_DEMO") < 0)   // voce 504: -1 = la scritta «sulla radio»
+        {
+          showView (nbm::rfpower::viewFor (false, nbm::rfpower::kRfPowerFixedOnRig));
+          return box;
+        }
       QSignalBlocker b {slider};
       slider->setValue (qEnvironmentVariableIntValue ("NBM_RFPOWER_DEMO"));
       value->setText (QStringLiteral ("%1%").arg (slider->value ()));
@@ -82,12 +106,12 @@ QWidget * nbm::addRfPowerControl (QBoxLayout * row, QWidget * parent, Configurat
 
   // lettura dalla radio: aggiorna il cursore senza rimandare nulla alla radio
   QObject::connect (config, &Configuration::transceiver_rf_power_level, box,
-    [box, slider, value, send, log] (bool available, int percent) {
+    [slider, value, send, log, showView] (bool available, int percent) {
       if (!available)
         {
           send->stop ();
           log->reset ();   // voce 446: il gruppo di cambi non partito non vale per la radio riaperta
-          box->hide ();
+          showView (nbm::rfpower::viewFor (available, percent));   // voce 504: nascosto o scritta
           return;
         }
       if (!slider->isSliderDown () && !send->isActive ())
@@ -97,7 +121,7 @@ QWidget * nbm::addRfPowerControl (QBoxLayout * row, QWidget * parent, Configurat
           value->setText (QStringLiteral ("%1%").arg (percent));
           log->baseline (percent);
         }
-      box->show ();
+      showView (nbm::rfpower::View::Slider);
     });
   return box;
 }
