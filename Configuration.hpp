@@ -290,6 +290,9 @@ public:
   void opCall (QString const&);
   QString udp_server_name () const;
   port_type udp_server_port () const;
+  // IC8TEM-Claude (18/12, voce 495): porta cambiata dal popup «porta UDP gia' usata da un altro NBMODES» (salvata subito)
+  void set_udp_server_port (port_type);
+  void set_n1mm_server_port (port_type);
   QStringList udp_interface_names () const;
   int udp_TTL () const;
   QString n1mm_server_name () const;

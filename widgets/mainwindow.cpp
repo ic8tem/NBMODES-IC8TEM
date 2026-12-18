@@ -5284,6 +5284,8 @@ void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settin
     // IC8TEM-Claude (11/12, voce 270): caselle «Abilita Q65/JT65 (sperimentale)» in Generale: lucchetti e fumetti
     // rifatti; se l'operatore ha rimesso il blocco sul modo in uso si torna a FT8
     nbmExpRefresh (true);
+    // IC8TEM-Claude (18/12, voce 495): porte UDP e N1MM aggiornate nel file comune, per le copie che partono dopo
+    if (m_nbmUdpPortsLock) nbmUdpPortsRegister ();
 
     inSettings = false;
     LOG_INFO (QString {"Impostazioni: applicate in %1 ms"}.arg (settings_timer.elapsed ()));

@@ -1,13 +1,22 @@
 // NBMODES-IC8TEM - comportamenti anomali (GPLv3)
 // IC8TEM-Claude (18/12, voce 495): decisioni di IC8TEM del 18/12 mattina per la 1.11.0 (docs/REQUISITI-IC8TEM.md,
 // «Comportamenti anomali»). Le decisioni stanno in funzioni pure: NbmAudioStall.hpp (test_nbm_audio_stall),
-// NbmResume.hpp (test_nbm_resume).
+// NbmResume.hpp (test_nbm_resume), NbmUdpPorts.hpp (test_nbm_udp_ports).
 #include "Logger.hpp"
 #include "mainwindow.h"
 #include "NbmPowerEvents.hpp"
 #include "Audio/NbmSdrInput.hpp"
 
+#include <QApplication>
 #include <QDateTime>
+#include <QDir>
+#include <QFile>
+#include <QInputDialog>
+#include <QLockFile>
+#include <QMessageBox>
+#include <QPushButton>
+#include <QSaveFile>
+#include <QStandardPaths>
 #include <QMetaObject>
 #include <QPointer>
 #include <QString>
@@ -63,6 +72,9 @@ void MainWindow::nbmAnomalySetup ()
         nbmPcResumed ("buco nell'orologio di oltre 60 s");
     });
   t->start (1000);
+  // porte UDP: dopo l'apertura della finestra (il popup non deve stare dietro lo splash). Dopo l'OK delle
+  // Impostazioni il file si riscrive (on_actionSettings_triggered), per le copie che partono dopo
+  QTimer::singleShot (4000, this, [this] {nbmUdpPortsCheck ();});
 }
 
 void MainWindow::nbmPcSuspending ()
@@ -132,4 +144,175 @@ void MainWindow::nbmReopenAfterResume ()
                                          : std::string {"radio non riaperta (nessuna radio o Impostazioni aperte)"})
             << ", audio RX " << (rxCard ? "riaperto" : m_tci_audio ? "dal TCI" : sdr ? "SDR, non riaperto" : "nessuna scheda")
             << ", audio TX " << (txCard ? "riaperto" : m_tci_tx_audio ? "dal TCI" : "nessuna scheda"));
+}
+
+// IC8TEM-Claude (18/12, voce 495, IC8TEM: «popup con richiesta nuove porte o ricerca altre»): due NBMODES aperti sullo
+// stesso PC (seconda istanza con -r, copia in solo ascolto della 485, ognuna con la sua configurazione) che mandano
+// allo stesso destinatario e alla stessa porta UDP mescolano i loro dati nel programma che li riceve. Ogni copia scrive
+// le sue porte in <temp>/NBMODES-IC8TEM-udp/<nome>.ports e tiene <nome>.lock finche' e' aperta (QLockFile: quello di
+// una copia chiusa o morta si libera da solo e il suo file non conta). Le regole sono in nbm::udpports.
+namespace
+{
+  QString udpPortsDir ()
+  {
+    return QDir {QStandardPaths::writableLocation (QStandardPaths::TempLocation)}
+      .absoluteFilePath (QStringLiteral ("NBMODES-IC8TEM-udp"));
+  }
+
+  QString udpRoleText (nbm::udpports::Role role)
+  {
+    return role == nbm::udpports::Role::N1mm
+      ? MainWindow::tr ("N1MM Logger+ broadcast")
+      : MainWindow::tr ("UDP server, for JTAlert, GridTracker and the logging programs");
+  }
+}
+
+QList<nbm::udpports::Use> MainWindow::nbmUdpPortsMine () const
+{
+  using namespace nbm::udpports;
+  QList<Use> mine;
+  // revisione: server vuoto = invio spento (Impostazioni: «lascia vuoto per disattivare»), niente da proteggere
+  if (!m_config.udp_server_name ().trimmed ().isEmpty ())
+    mine << Use {Role::Server, m_config.udp_server_name (), quint16 (m_config.udp_server_port ())};
+  if (m_config.broadcast_to_n1mm () && !m_config.n1mm_server_name ().trimmed ().isEmpty ())
+    mine << Use {Role::N1mm, m_config.n1mm_server_name (), quint16 (m_config.n1mm_server_port ())};
+  return mine;
+}
+
+void MainWindow::nbmUdpPortsRegister ()
+{
+  QDir const dir {udpPortsDir ()};
+  if (!dir.exists () && !QDir {}.mkpath (dir.absolutePath ())) return;
+  if (!m_nbmUdpPortsLock)
+    {
+      auto key = nbm::udpports::fileKey (QApplication::applicationName ());
+      QSharedPointer<QLockFile> lock {new QLockFile {dir.absoluteFilePath (key + QStringLiteral (".lock"))}};
+      lock->setStaleLockTime (0);
+      if (!lock->tryLock (200))
+        {
+          // nome uguale dopo la pulizia dei caratteri (caso raro): un file a parte per questa copia
+          key += QStringLiteral ("_%1").arg (QCoreApplication::applicationPid ());
+          lock.reset (new QLockFile {dir.absoluteFilePath (key + QStringLiteral (".lock"))});
+          lock->setStaleLockTime (0);
+          if (!lock->tryLock (200)) return;
+        }
+      m_nbmUdpPortsLock = lock;
+      m_nbmUdpPortsKey = key;
+    }
+  QSaveFile f {dir.absoluteFilePath (m_nbmUdpPortsKey + QStringLiteral (".ports"))};
+  if (f.open (QIODevice::WriteOnly | QIODevice::Text))
+    {
+      f.write (nbm::udpports::serialize (QApplication::applicationName (), nbmUdpPortsMine ()).toUtf8 ());
+      f.commit ();
+    }
+}
+
+QList<nbm::udpports::Use> MainWindow::nbmUdpPortsOthers (QStringList * names) const
+{
+  QList<nbm::udpports::Use> out;
+  QDir const dir {udpPortsDir ()};
+  for (auto const& file : dir.entryList ({QStringLiteral ("*.ports")}, QDir::Files))
+    {
+      QString const key = file.left (file.size () - 6);
+      if (key == m_nbmUdpPortsKey) continue;
+      QLockFile lock {dir.absoluteFilePath (key + QStringLiteral (".lock"))};
+      lock.setStaleLockTime (0);
+      if (lock.tryLock (0))
+        {
+          // nessuno la tiene: copia chiusa o morta, il suo file non conta piu'
+          lock.unlock ();
+          QFile::remove (dir.absoluteFilePath (file));
+          continue;
+        }
+      if (lock.error () != QLockFile::LockFailedError) continue;   // non si sa: meglio nessun popup
+      QFile f {dir.absoluteFilePath (file)};
+      if (!f.open (QIODevice::ReadOnly | QIODevice::Text)) continue;
+      QString name;
+      auto const uses = nbm::udpports::parse (QString::fromUtf8 (f.readAll ()), &name);
+      for (auto const& u : uses)
+        {
+          out << u;
+          if (names) *names << name;
+        }
+    }
+  return out;
+}
+
+void MainWindow::nbmUdpPortsCheck ()
+{
+  using namespace nbm::udpports;
+  if (m_closing || m_automated_test) return;
+  // revisione: niente popup modale nelle prove (--test-mode, foto NBM_TEST_GUI): sessioni diverse ne avviano piu'
+  // insieme sulla stessa porta e la finestra bloccherebbe clic e foto. NBM_UDP_PORTS_TEST=1 la prova apposta
+  if ((QStandardPaths::isTestModeEnabled () || qEnvironmentVariableIsSet ("NBM_TEST_GUI"))
+      && !qEnvironmentVariableIsSet ("NBM_UDP_PORTS_TEST"))
+    return;
+  nbmUdpPortsRegister ();
+  if (!m_nbmUdpPortsLock) return;
+  QStringList names;
+  auto const others = nbmUdpPortsOthers (&names);
+  if (others.isEmpty ()) return;
+  auto mine = nbmUdpPortsMine ();
+  for (int i = 0; i < mine.size (); ++i)
+    {
+      Use use = mine.at (i);
+      quint16 const was = use.port;
+      // al piu' qualche giro: porta scritta a mano ma anche quella gia' usata
+      for (int round = 0; round < 5; ++round)
+        {
+          int const at = firstClash (use, others);
+          if (at < 0) break;
+          QList<quint16> taken;
+          for (int j = 0; j < mine.size (); ++j)
+            if (j != i) taken << mine.at (j).port;
+          quint16 const proposed = suggest (use, others, taken);
+          LOG_WARN ("Porte UDP: la porta " << use.port << " (" << (use.role == Role::N1mm ? "N1MM" : "server UDP")
+                    << " verso " << use.host.toStdString () << ") e' gia' usata da un altro NBMODES aperto: \""
+                    << names.value (at).toStdString () << "\"; proposta la " << proposed);
+          QMessageBox box {QMessageBox::Warning, tr ("UDP port already in use"),
+                           tr ("Port %1 (%2) is already used by another NBMODES open on this PC: «%3».\n\n"
+                               "Two copies on the same port mix their data in the program that receives them. "
+                               "NBMODES proposes port %4, which no other NBMODES is using. If you change it, set the same "
+                               "port in the program that receives the data.")
+                           .arg (use.port).arg (udpRoleText (use.role)).arg (names.value (at)).arg (proposed),
+                           QMessageBox::NoButton, this};
+          QPushButton * take = proposed ? box.addButton (tr ("Use port %1").arg (proposed), QMessageBox::AcceptRole) : nullptr;
+          QPushButton * other = box.addButton (tr ("Another port..."), QMessageBox::ActionRole);
+          QPushButton * keep = box.addButton (tr ("Keep port %1").arg (use.port), QMessageBox::RejectRole);
+          box.setDefaultButton (take ? take : keep);
+          box.setEscapeButton (keep);
+          box.exec ();
+          if (m_closing) return;
+          if (take && box.clickedButton () == take)
+            use.port = proposed;
+          else if (box.clickedButton () == other)
+            {
+              bool ok = false;
+              int const p = QInputDialog::getInt (this, tr ("UDP port already in use"),
+                                                  tr ("New port for: %1").arg (udpRoleText (use.role)),
+                                                  proposed ? proposed : use.port, 1024, 65535, 1, &ok);
+              if (!ok) break;
+              use.port = quint16 (p);
+              continue;   // si ricontrolla la porta scritta
+            }
+          else break;   // tiene la porta: niente salvato
+        }
+      // revisione: due copie partite insieme possono aver proposto la stessa porta: prima di salvare si rileggono le
+      // altre copie (chi ha confermato per primo ha gia' riscritto il suo file)
+      if (use.port != was && firstClash (use, nbmUdpPortsOthers (nullptr)) < 0)
+        {
+          LOG_INFO ("Porte UDP: " << (use.role == Role::N1mm ? "N1MM" : "server UDP") << " dalla porta " << was
+                    << " alla " << use.port << " (confermata dall'operatore, salvata)");
+          if (use.role == Role::N1mm) m_config.set_n1mm_server_port (use.port);
+          else m_config.set_udp_server_port (use.port);
+          mine[i] = use;
+          nbmUdpPortsRegister ();   // subito, per l'altra copia che sta per salvare
+        }
+      else if (use.port != was)
+        LOG_INFO ("Porte UDP: la porta " << use.port << " scritta dall'operatore e' ancora usata da un'altra copia: "
+                  "niente salvato, resta la " << was);
+      else
+        LOG_INFO ("Porte UDP: l'operatore tiene la porta " << was);
+    }
+  nbmUdpPortsRegister ();
 }
