@@ -34,7 +34,8 @@ namespace
   char const * const kManual  = "// [LIVETROPOVHF-MANUALI]";
   char const * const kCluster = "// [LIVETROPOVHF-CLUSTER]";
   char const * const kBody    = "// [LIVETROPOVHF-FONTI]";
-  char const * const kApi     = "https://api.g7vrd.co.uk/v1/locators/by-callsign/";
+  char const * const kFixed   = "// [NBMODES-FISSI]";   // voce 492 (seguito): blocco dei locatori fissi (NbmCall3.cpp)
+  char const * const kApi    = "https://api.g7vrd.co.uk/v1/locators/by-callsign/";
 
   bool valid_grid (QString const& g)
   {
@@ -51,6 +52,41 @@ namespace
     call = p[0].trimmed ().toUpper ();
     grid = p[1].trimmed ().toUpper ();
     return !call.isEmpty () && valid_grid (grid);
+  }
+
+  // IC8TEM-Claude (18/12, voce 492 seguito, sessione generale: «correggilo»; trovato nella prova in --test-mode della 492):
+  // segnaposto dei blocchi di CALL3.TXT nella riga gia' senza spazi ai lati. Il CALL3.TXT di serie e quello riscritto
+  // dall'aggiornamento quotidiano hanno una spiegazione dopo il segnaposto («// [LIVETROPOVHF-MANUALI] voci inserite a
+  // mano: ...») e il blocco // [NBMODES-FISSI]: il confronto esatto non li riconosceva, tutto il file finiva in testa e
+  // in fondo si aggiungevano tre blocchi vuoti con le voci imparate (sotto le voci di prima: la prima vince, quindi le
+  // stazioni spostate restavano col locatore vecchio). Stessa regola di Call3Updater::merge (startsWith).
+  // 0 = riga qualsiasi, 1 a mano, 2 fissi, 3 cluster, 4 fonti
+  int block_marker (QString const& t)
+  {
+    if (!t.startsWith (QLatin1String {"// ["})) return 0;
+    if (t.startsWith (kManual)) return 1;
+    if (t.startsWith (kFixed)) return 2;
+    if (t.startsWith (kCluster)) return 3;
+    if (t.startsWith (kBody)) return 4;
+    return 0;
+  }
+
+  // voce 492 seguito (revisione avversaria): riga del blocco FONTI senza locatore valido ma con un nominativo pulito,
+  // come le 56.737 del CALL3.TXT di serie con 8 o 10 caratteri («2E0AJS,IO91WM57,,,»). Call3Index le conta come
+  // nominativi conosciuti (fase tardiva, voce 486): si tengono com'erano, al loro posto in ordine; se si impara un
+  // locatore per quel nominativo, la riga nuova la sostituisce
+  bool bare_line (QString const& t, QString * call)
+  {
+    if (t.startsWith (QLatin1String {"//"}) || t.startsWith (QLatin1String {"ZZZZ"})) return false;
+    int const comma = t.indexOf (',');
+    if (comma < 3) return false;
+    for (int i = 0; i < comma; ++i)
+      {
+        auto const ch = t[i];
+        if (!((ch >= 'A' && ch <= 'Z') || (ch >= '0' && ch <= '9') || ch == '/')) return false;
+      }
+    *call = t.left (comma);
+    return true;
   }
 
   // IC8TEM-Claude (17/12, voce 486, IC8TEM: «stanotte»): lettura veloce di CALL3.TXT per Call3Index::load. Il caricamento
@@ -135,7 +171,7 @@ namespace
   }
 
   // IC8TEM-Claude T1 (4/12): via veloce. Restituisce -2 se 'data' non e' esattamente quello che la via vecchia
-  // riscriverebbe senza voci imparate (testa, marcatori esatti, righe gia' pulite, blocco FONTI in ordine di QMap
+  // riscriverebbe senza voci imparate (testa, marcatori in ordine e una volta sola: voce 492 seguito, righe gia' pulite, blocco FONTI in ordine di QMap
   // senza doppioni ne' nominativi a mano/cluster, nessun \r, ultima riga chiusa da \n): solo allora l'uscita della
   // via vecchia e' il file stesso con le voci imparate inserite o cambiate al loro posto, ed e' quello che si scrive qui.
   int apply_fast (QByteArray const& data, QHash<QString, QString> const& learned, QByteArray& out, FlushResult& fr)
@@ -174,7 +210,9 @@ namespace
             change (k, QString {}, v.startsWith ('!') ? v.mid (1) : v);
           }
       };
-    int where = 0;                                 // 0 testa, 1 a mano, 2 cluster, 3 fonti
+    // voce 492 seguito: 0 testa, 1 a mano, 2 fissi (facoltativo, come lo scrive l'aggiornamento quotidiano), 3 cluster,
+    // 4 fonti; i segnaposto con la spiegazione dopo valgono e restano come sono
+    int where = 0;
     QString prev, call, grid;
     int pos = 0;
     while (pos < data.size ())
@@ -183,10 +221,11 @@ namespace
         QString const raw = QString::fromLatin1 (data.constData () + pos, nl - pos);
         pos = nl + 1;
         QString const t = raw.trimmed ();
-        int const m = t == kManual ? 1 : t == kCluster ? 2 : t == kBody ? 3 : 0;
+        int const m = block_marker (t);
         if (m)
           {
-            if (m != where + 1 || raw != t) return slow ("marcatori fuori ordine o con spazi");
+            // ognuno una volta sola e in ordine (un blocco doppio in fondo, file di prima della correzione: via completa)
+            if (!(m == where + 1 || (m == 3 && where == 1)) || raw != t) return slow ("marcatori fuori ordine, doppi o con spazi");
             where = m;
             put (raw);
             continue;
@@ -199,8 +238,22 @@ namespace
             put (raw);
             continue;
           }
-        if (!split_line (raw, call, grid)) return slow ("riga non valida dopo i marcatori");
-        if (where != 3)
+        if (!split_line (raw, call, grid))
+          {
+            // voce 492 seguito: riga del blocco FONTI senza locatore valido (bare_line), tenuta come la via completa
+            if (where != 4 || raw != t || !bare_line (t, &call)) return slow ("riga non valida dopo i marcatori");
+            if (pinned.contains (call) || (!prev.isEmpty () && !(prev < call))) return slow ("blocco FONTI non ordinato o doppione");
+            prev = call;
+            insertBefore (&call);
+            if (ki < keys.size () && keys[ki] == call)
+              {
+                QString const v = learned.value (keys[ki++]);
+                change (call, QString {}, v.startsWith ('!') ? v.mid (1) : v);   // locatore imparato al posto della riga
+              }
+            else put (raw);
+            continue;
+          }
+        if (where != 4)
           {
             if (raw != t) return slow ("riga a mano o cluster con spazi");
             pinned << call;
@@ -219,7 +272,7 @@ namespace
           }
         else put (raw);
       }
-    if (where != 3) return slow ("manca il blocco FONTI");
+    if (where != 4) return slow ("manca il blocco FONTI");
     insertBefore (nullptr);
     fr.patchable = patchable;
     fr.changes = std::move (changes);
@@ -298,30 +351,55 @@ namespace
           return n;
         }
     }
-    // via vecchia (file non nella forma attesa), invariata
+    // via vecchia (file non nella forma attesa); dal 18/12 legge i segnaposto come Call3Updater::merge (voce 492 seguito)
     auto const text = QString::fromLatin1 (data);
     data = QByteArray {};
-    QStringList head, manual, cluster;
+    // voce 492 seguito: blocchi riconosciuti anche col testo dopo il segnaposto (block_marker), blocco dei locatori fissi
+    // tenuto al suo posto, segnaposto riscritti come erano. Un file gia' sporcato dalla via di prima (tutto in testa e in
+    // fondo i tre segnaposto nudi con le voci imparate) si ripulisce: i blocchi doppi spariscono e le voci del blocco FONTI
+    // ripetuto, che sono i locatori imparati scritti allora, valgono sopra quelle di prima (le voci fisse, a mano e del
+    // cluster restano sopra tutto, come sempre). Nessun nominativo si perde
+    QStringList head, manual, fixed, cluster;
     QMap<QString, QString> body;          // ordinato come in LIVETROPOVHF
+    QMap<QString, QString> bare;          // voce 492 seguito: nominativo -> riga senza locatore valido (bare_line)
     QSet<QString> pinned;
     bool const marked = text.contains (kManual) || text.contains (kBody);
-    enum {Head, Manual, Cluster, Body} where = marked ? Head : Body;
+    enum {Head, Manual, Fixed, Cluster, Body} where = marked ? Head : Body;
+    QString mark[5] {QString {}, kManual, QString {}, kCluster, kBody};   // segnaposto come erano nel file
+    bool seen[5] {};
+    bool bodyAgain = false;               // blocco FONTI ripetuto: file sporcato dalla via di prima
     QString call, grid;
     for (auto raw : text.split ('\n'))
       {
         if (raw.endsWith ('\r')) raw.chop (1);
         auto const t = raw.trimmed ();
-        if (t == kManual) {where = Manual; continue;}
-        if (t == kCluster) {where = Cluster; continue;}
-        if (t == kBody) {where = Body; continue;}
+        if (int const m = block_marker (t))
+          {
+            if (!seen[m]) {seen[m] = true; mark[m] = t;}
+            else if (m == Body) bodyAgain = true;
+            where = static_cast<decltype (where)> (m);
+            continue;
+          }
         if (where == Head) {if (!t.isEmpty ()) head << raw; continue;}
-        if (!split_line (raw, call, grid)) continue;
+        if (!split_line (raw, call, grid))
+          {
+            // voce 492 seguito (revisione avversaria): riga del blocco FONTI senza locatore valido, tenuta (bare_line)
+            if (where == Body && bare_line (t, &call) && !pinned.contains (call) && (bodyAgain || !bare.contains (call)))
+              bare.insert (call, t);
+            continue;
+          }
         if (where == Manual) {manual << t; pinned << call;}
+        else if (where == Fixed) {fixed << t; pinned << call;}
         else if (where == Cluster) {cluster << t; pinned << call;}
-        else if (!body.contains (call) && !pinned.contains (call)) body.insert (call, grid);
+        else if (!pinned.contains (call) && (bodyAgain || !body.contains (call))) body.insert (call, grid);
       }
+    // voce 492 seguito (revisione avversaria): un nominativo fissato (a mano, fisso, cluster) non resta anche fra le fonti,
+    // neanche se il suo blocco veniva dopo (blocco aggiunto in fondo): come Call3Updater::merge
+    for (auto const& c : pinned) {body.remove (c); bare.remove (c);}
     if (!marked)
       head = QStringList {"// CALL3.TXT di NBMODES-IC8TEM (stesso formato e stesse regole di LIVETROPOVHF)", "//"};
+    // un file sporcato si ripulisce alla prima scrittura con qualcosa di nuovo (o all'aggiornamento quotidiano, che lo
+    // rilegge con le stesse regole): con 0 voci cambiate il file resta com'e', come sempre
     int n = 0;
     for (auto it = learned.cbegin (); it != learned.cend (); ++it)
       {
@@ -341,12 +419,25 @@ namespace
     out.reserve (body.size () * 16 + 4096);
     auto line = [&out] (QString const& s) {out += s.toLatin1 (); out += '\n';};
     for (auto const& h : head) line (h);
-    line (kManual);
+    line (mark[Manual]);
     for (auto const& l : manual) line (l);
-    line (kCluster);
+    if (seen[Fixed])   // voce 492 seguito: solo se il file l'aveva (come lo scrive l'aggiornamento quotidiano)
+      {
+        line (mark[Fixed]);
+        for (auto const& l : fixed) line (l);
+      }
+    line (mark[Cluster]);
     for (auto const& l : cluster) line (l);
-    line (kBody);
-    for (auto it = body.cbegin (); it != body.cend (); ++it) line (it.key () + ',' + it.value () + ",,,");
+    line (mark[Body]);
+    // voce 492 seguito: voci e righe senza locatore valido insieme, in ordine di nominativo; la voce vince sulla riga
+    auto b = bare.cbegin ();
+    for (auto it = body.cbegin (); it != body.cend (); ++it)
+      {
+        for (; b != bare.cend () && b.key () < it.key (); ++b) line (b.value ());
+        if (b != bare.cend () && b.key () == it.key ()) ++b;
+        line (it.key () + ',' + it.value () + ",,,");
+      }
+    for (; b != bare.cend (); ++b) line (b.value ());
     if (!save_call3 (path, out)) return -1;
     return n;
   }
