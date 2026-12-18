@@ -6,7 +6,8 @@
 // Al massimo 40 nominativi al minuto, ogni nominativo una volta ogni 24 ore (servizio hobbistico, senza garanzie).
 // Il locatore trovato entra in CALL3.TXT (blocco // [LIVETROPOVHF-FONTI]) se il nominativo non c'è o ha
 // solo 4 caratteri dello stesso quadrato; non cambia mai una voce a 6 caratteri, le voci a mano né quelle
-// del cluster. Nessun file a parte: CALL3.TXT si riscrive al massimo ogni 10 minuti e alla chiusura.
+// del cluster. CALL3.TXT si riscrive al massimo una volta l'ora e alla chiusura (voce 486); quelli che alla chiusura
+// non fanno in tempo restano in CALL3-in-attesa.txt ed entrano al prossimo avvio (voce 492, NbmCall3Pending.hpp).
 #include <QObject>
 #include <QDateTime>
 #include <QElapsedTimer>   // voce 486
@@ -71,6 +72,12 @@ namespace nbm
   {
     return pending && msSinceLastSave >= kCall3SaveMs - kCall3SaveSlackMs;
   }
+  // IC8TEM-Claude (18/12, voce 492, IC8TEM: «File a parte»): i locatori ripresi all'avvio da CALL3-in-attesa.txt si
+  // scrivono appena si puo', senza aspettare l'ora (il file si cancella solo dopo)
+  inline bool call3SaveDue (bool pending, qint64 msSinceLastSave, bool leftovers)
+  {
+    return pending && (leftovers || call3SaveDue (pending, msSinceLastSave));
+  }
 
   // IC8TEM-Claude (5/12, C15): il neurone dei locatori cambiati che si addestra da solo sugli esiti veri.
   // Ogni caso (cambio fatto o prove scartate) resta «in attesa»; l'esito arriva da una decodifica successiva
@@ -134,6 +141,15 @@ namespace nbm
     // (main.cpp), nell'uscita forzata (beforeForcedExit) e nel G7Locator della finestra nuova (cambio di configurazione)
     static bool waitCloseWrite (int ms);   // vero = scrittura finita (o nessuna)
     static QFuture<void>& closeWrite ();   // la scrittura di chiusura in corso (una per processo)
+    // IC8TEM-Claude (18/12, voce 492, IC8TEM: «File a parte»): CALL3-in-attesa.txt accanto a 'call3Path'. savePending
+    // aggiunge il lotto a quello che il file ha gia' (subito, alla chiusura); settlePending, dopo una scrittura riuscita
+    // di CALL3.TXT, toglie dal file i nominativi scritti e lo cancella se non resta niente (se non si legge, non lo tocca);
+    // loadPending lo legge all'avvio. Tutti e tre uno alla volta nel processo
+    static bool savePending (QString const& call3Path, QHash<QString, QString> const& batch);
+    static void settlePending (QString const& call3Path, QHash<QString, QString> const& written,
+                               QHash<QString, QString> const& resumed = {});
+    static QHash<QString, QString> loadPending (QString const& call3Path);
+    bool leftovers () const {return leftovers_;}   // voce 492: locatori ripresi all'avvio non ancora in CALL3.TXT
     bool writing () const {return writing_;}
     QString lastStatus () const {return status_;}
     std::function<bool ()> canWrite;   // falso mentre l'aggiornamento quotidiano riscrive CALL3.TXT
@@ -213,6 +229,11 @@ namespace nbm
     QHash<QString, QString> learnedFile_;
     QTimer * learnedTimer_ {nullptr};
     void writeLearnedFile ();
+    // voce 492: locatori ripresi da CALL3-in-attesa.txt (stanno in learned_) finche' un salvataggio non li scrive
+    bool leftovers_ {false};
+    QHash<QString, QString> resumed_;   // voce 492 (revisione): i locatori come erano nel file all'avvio
+    QTimer * leftoversTimer_ {nullptr};
+    void applyLeftovers ();
     QString status_;
   };
 }
