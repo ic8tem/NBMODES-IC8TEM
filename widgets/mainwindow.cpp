@@ -2978,6 +2978,7 @@ void MainWindow::on_the_minute ()
     tx_watchdog (false);
   }
   update_foxLogWindow_rate(); // update the rate on the window
+  nbmV497Minute ();   // IC8TEM-Claude (18/12, voce 497): memoria della x86
   updateHoundVerificationStyle ();
   m_houndVerified = false;
   if(!m_transmitting && m_mode=="FT8" && (QDateTime::currentMSecsSinceEpoch()-m_mslastTX) > 120000) m_lapmyc=0;
@@ -6466,6 +6467,13 @@ void MainWindow::handleRadioModeControl (bool yielded, bool ready)
             << ", pronto " << ready);
   if (yielded)
     {
+      // IC8TEM-Claude (18/12, voce 497, IC8TEM: «Rimetto io il modo giusto»): radio in AM/FM/CW... con Abilita TX acceso
+      // e Mode gestito dal CAT: in ricezione si rimanda il modo impostato e Abilita TX resta acceso
+      if (nbmRigModeFix ())
+        {
+          updateRadioModeStatus ();
+          return;
+        }
       m_jttyLiveEntryArmed = false;
       m_jttyAutoAdvanceIdleTimer.stop ();
       requestTxStop (TxEvidence::TxStopReason::Error);
@@ -14181,6 +14189,9 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
   nbmMissedCqLogged (call, m_config.bands ()->find (dial_freq));   // IC8TEM-Claude (10/12, voce 183): non piu' «perso»
   auto const request = m_openLogQso;
   if (request) request->context->logState = QsoCompletion::LogState::Accepted;
+  // IC8TEM-Claude (18/12, voce 497, IC8TEM: «Lo registra e avvisa»): stesso nominativo, banda e modo gia' nel log da
+  // meno di 10 minuti: il QSO va nel log come sempre, con «doppio» nel registro e un fumetto. Prima di noteLogged
+  nbmQsoDuplicateCheck (call, m_config.bands ()->find (dial_freq), request ? request->data.mode : mode);
   // IC8TEM-Claude (9/12, V11): ogni QSO nel log (a mano o in automatico) blocca per 10 minuti le registrazioni
   // automatiche dello stesso nominativo, banda e modo (vedi scheduleLogQso)
   nbm::logguard::noteLogged (m_nbmLogGuard, call, m_config.bands ()->find (dial_freq),
@@ -19653,6 +19664,8 @@ void MainWindow::write_all(QString txRx, QString message,
     if (ui->actionSplit_ALL_TXT_yearly->isChecked()) file_name=(time.toString("yyyy") + "-" + "ALL.TXT");
     if (ui->actionSplit_ALL_TXT_monthly->isChecked()) file_name=(time.toString("yyyy-MM") + "-" + "ALL.TXT");
     if (mode=="WSPR") file_name="ALL_WSPR.TXT";
+    // IC8TEM-Claude (18/12, voce 497, IC8TEM: «Un file al mese»): ALL.TXT unico diviso a inizio mese (UTC)
+    if (file_name == QLatin1String ("ALL.TXT")) nbmAllTxtMonthly (time);
   } else {
     file_name="all_echo.txt";
     line=message;

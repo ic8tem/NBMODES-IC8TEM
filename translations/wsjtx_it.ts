@@ -6797,6 +6797,31 @@ Errore (%2):%3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
+        <source>Duplicate: %1 is already in the log on %2 %3 (%4 min ago). The QSO was logged anyway.</source>
+        <translation>Doppio: %1 è già nel log in %2 %3 (%4 min fa). Il QSO è stato registrato lo stesso.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
+        <source>The radio stays in %1 and does not accept %2: transmission stopped. Check the mode on the radio, then press Enable Tx.</source>
+        <translation>La radio resta in %1 e non accetta %2: trasmissione fermata. Controlla il modo sulla radio, poi premi Abilita TX.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
+        <source>The radio was in %1: NBMODES put it back in %2.</source>
+        <translation>La radio era in %1: NBMODES l&apos;ha riportata in %2.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
+        <source>The radio was in a mode not suited to digital modes: transmission stopped and the radio put back in its digital mode. Press Enable Tx to go on.</source>
+        <translation>La radio era in un modo non adatto ai modi digitali: trasmissione fermata e radio riportata nel suo modo digitale. Premi Abilita TX per continuare.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
+        <source>NBMODES was using a lot of memory (%1 MB): older lines of the decode panels and the late decoding cache were cleared. Everything keeps working.</source>
+        <translation>NBMODES stava usando molta memoria (%1 MB): ho svuotato le righe più vecchie dei pannelli delle decodifiche e la cache della fase tardiva. Tutto continua a funzionare.</translation>
+    </message>
+    <message>
         <source>Preparing the callsign list…</source>
         <translation>Elenco nominativi…</translation>
     </message>
@@ -38022,8 +38047,8 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
         <translation>Come tenere ALL.TXT, il file con tutte le decodifiche: un file solo, uno all&apos;anno o uno al mese.</translation>
     </message>
     <message>
-        <source>A single ALL.TXT for everything: easy to search, but it keeps growing.</source>
-        <translation>Un solo ALL.TXT per tutto: comodo da cercare, ma cresce sempre.</translation>
+        <source>A single ALL.TXT: at the start of every month (UTC) the old one becomes ALL-yyyy-mm.TXT and a new one starts. Nothing is deleted.</source>
+        <translation>Un solo ALL.TXT: a inizio mese (UTC) il vecchio diventa ALL-aaaa-mm.TXT e se ne comincia uno nuovo. Non si cancella niente.</translation>
     </message>
     <message>
         <source>A new file starts every year.</source>

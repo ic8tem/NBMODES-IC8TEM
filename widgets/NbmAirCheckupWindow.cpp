@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // NBMODES-IC8TEM, voce 135: finestra del collaudo in aria RX/TX guidato. Vedi NbmAirCheckupWindow.hpp.
 #include "NbmAirCheckupWindow.hpp"
+#include "NbmAllTxtFiles.hpp"   // voce 497: anche ALL-AAAA-MM.TXT
 
 #include <QApplication>
 #include <QAudioDeviceInfo>
@@ -646,8 +647,11 @@ namespace
           // 2) ALL.TXT della sessione (letto a righe: anche file di anni non pesano in RAM)
           QByteArray all;
           if (h_.logDir)
-            for (auto const& fi : QDir {h_.logDir ()}.entryInfoList ({QStringLiteral ("*ALL.TXT")}, QDir::Files, QDir::Name))
+            // IC8TEM-Claude (18/12, voce 497): anche il mese appena chiuso (ALL-AAAA-MM.TXT), se il collaudo e'
+            // passato per la mezzanotte di fine mese
+            for (auto const& path : nbm::alltxt::historyFiles (QDir {h_.logDir ()}))
               {
+                QFileInfo const fi {path};
                 if (fi.lastModified ().toUTC () < start_) continue;
                 QFile f {fi.absoluteFilePath ()};
                 if (!f.open (QIODevice::ReadOnly)) continue;

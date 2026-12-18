@@ -24,6 +24,7 @@
 #include <deque>
 
 #include "Logger.hpp"
+#include "widgets/NbmAllTxtFiles.hpp"   // voce 497: anche i file mensili ALL-AAAA-MM.TXT
 
 namespace nbm
 {
@@ -133,12 +134,10 @@ namespace nbm
         f.to = to_->date ();
       }
     f.rxOnly = rxOnly_->isChecked ();
-    // ALL.TXT e i file divisi per anno («2026-ALL.TXT») o per mese («2026-12-ALL.TXT»), in ordine di nome
+    // ALL.TXT e i file divisi per anno («2026-ALL.TXT») o per mese («2026-12-ALL.TXT»), in ordine di tempo.
+    // IC8TEM-Claude (18/12, voce 497, IC8TEM: «Un file al mese»): anche i mesi passati di ALL.TXT (ALL-2026-11.TXT)
     QDir dir {dataDir_};
-    QStringList files;
-    for (auto const& n : dir.entryList ({QStringLiteral ("*ALL.TXT")}, QDir::Files, QDir::Name))
-      if (n.compare (QStringLiteral ("ALL.TXT"), Qt::CaseInsensitive) != 0) files << dir.absoluteFilePath (n);
-    if (dir.exists (QStringLiteral ("ALL.TXT"))) files << dir.absoluteFilePath (QStringLiteral ("ALL.TXT"));
+    QStringList const files = nbm::alltxt::historyFiles (dir);
     if (files.isEmpty ())
       {
         summary_->setText (tr ("No ALL.TXT in %1").arg (QDir::toNativeSeparators (dataDir_)));

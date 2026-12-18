@@ -1189,6 +1189,7 @@ private:
   StationList next_stations_;
   FrequencyAdapter frequency_adapter_;
   RadioModePolicy radio_mode_policy_;
+  MODE observed_mode_ = Transceiver::UNK;   // IC8TEM-Claude (18/12, voce 497): ultimo modo letto dal CAT
   TestPttState test_ptt_state_ = TestPttState::Idle;
   Frequency observed_rx_frequency_ = 0;
   bool deferred_frequency_retry_scheduled_ = false;
@@ -2212,6 +2213,16 @@ bool Configuration::rig_mode_controlled () const
 bool Configuration::radio_mode_yielded () const
 {
   return m_->configured_mode () != Transceiver::UNK && m_->radio_mode_policy_.yielded ();
+}
+
+auto Configuration::radio_mode_observed () const -> MODE
+{
+  return m_->observed_mode_;
+}
+
+auto Configuration::radio_mode_configured () const -> MODE
+{
+  return m_->configured_mode ();
 }
 
 void Configuration::transceiver_mode (MODE mode)
@@ -10102,6 +10113,11 @@ void Configuration::impl::handle_mode_status (Transceiver::ModeStatus const& sta
   auto const previous = radio_mode_policy_.state ();
   radio_mode_policy_.configure (configured_mode ());
   radio_mode_policy_.observe (status, sequence);
+  // IC8TEM-Claude (18/12, voce 497): il modo letto (o applicato) resta per MainWindow::nbmRigModeFix; non disponibile = UNK
+  if (status.kind == Transceiver::ModeStatusKind::Observed || status.kind == Transceiver::ModeStatusKind::Applied)
+    observed_mode_ = status.mode;
+  else if (status.kind == Transceiver::ModeStatusKind::Unavailable)
+    observed_mode_ = Transceiver::UNK;
   LOG_INFO ("Modo della radio: stato " << int (status.kind) << " (0 preparo, 1 non disponibile, 2 applicato, 3 letto)"
             << " modo " << int (status.mode) << " atteso " << int (configured_mode ())
             << " -> controllo " << int (radio_mode_policy_.state ()) << " (0 gestito, 1 preparo, 2 ceduto) seq " << sequence);
