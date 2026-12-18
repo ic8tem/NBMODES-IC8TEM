@@ -18,6 +18,9 @@
 #include "NbmFsk441Seq.hpp"   // IC8TEM-Claude (11/12, voce 178): CW ID e QSY FSK441
 #include "NbmG7.hpp"
 #include "NbmGuiWatch.hpp"   // IC8TEM-Claude (17/12, voce 487): cane da guardia della finestra
+#include "NbmHousekeeping.hpp"   // IC8TEM-Claude (18/12, voce 494 punto 3): disco quasi pieno, WAV vecchi
+#include <QFutureWatcher>
+#include <QStorageInfo>
 #include "NbmMaLogic.hpp"
 #include "NbmLogGuard.hpp"   // IC8TEM-Claude (9/12, voce 5 + V11): log all'RR73 e niente doppio log
 #include "NbmGpu.hpp"
@@ -1408,6 +1411,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
   auto resetFt8Backpressure = [this] (QAction *) {
       cancelPendingFt8Decode ("decoder setting changed");
       m_nbmLoad.reset ();   // NBMODES-IC8TEM: nuove impostazioni dell'utente, si riparte da livello 0
+      nbmBandGuardReset ("impostazioni del decoder cambiate");   // voce 490
     };
   connect (DepthGroup, &QActionGroup::triggered, this, resetFt8Backpressure);
   connect (FT8CyclesGroup, &QActionGroup::triggered, this, resetFt8Backpressure);
@@ -2100,6 +2104,75 @@ MainWindow::MainWindow(QDir const& temp_directory,
              cancelBestSPForCQSelection ();
            });
   m_audioThread.start (m_audioThreadPriority);
+  {
+    // IC8TEM-Claude (18/12, voce 494, IC8TEM: «Ferma la TX dopo 15 s»): il cane da guardia ferma l'audio di TX con la
+    // finestra ferma. Modulatore e flusso JTTY vivono nel thread dell'audio, vivo anche quando la finestra e' ferma:
+    // la funzione (chiamata dal thread di guardia) accoda solo due lavori a quel thread, che li esegue lui. I puntatori
+    // restano validi: il distruttore toglie la funzione (con il mutex del cane da guardia) prima di fermare il thread
+    // dell'audio, che e' quello che cancella gli oggetti
+    auto * const modulator = m_modulator;
+    auto * const jtty = m_jttyTxStream;
+    nbm::guiwatch::setAudioStop ([modulator, jtty] (std::function<void ()> done) {
+        QMetaObject::invokeMethod (jtty, [jtty] {if (jtty->isActive ()) jtty->stop ();}, Qt::QueuedConnection);
+        QMetaObject::invokeMethod (modulator, [modulator, done] {
+            if (modulator->isActive () || modulator->isTuning ()) modulator->tune (false);   // tune (false) = stop rapido
+            done ();
+          }, Qt::QueuedConnection);
+      });
+  }
+  {
+    // IC8TEM-Claude (18/12, voce 494 punto 3, IC8TEM: con meno di 500 MB liberi «cancella i wav più vecchi e mantiene
+    // quelli a 1 giorno»): ogni minuto, in sottofondo, spazio libero del disco della cartella «save» (QStorageInfo:
+    // GetDiskFreeSpaceEx, anche su Windows 7) e, sotto i 500 MB, via i WAV salvati oltre 24 ore dal piu' vecchio
+    // finche' si torna alla soglia (nbm::housekeeping::freeDiskFromWavs). Il lavoro in sottofondo tocca solo file
+    // e registro, mai la finestra: il risultato torna qui con il QFutureWatcher (figlio della finestra). Uno alla volta
+    using LowDisk = nbm::housekeeping::LowDisk;
+    auto * const low_disk_watcher = new QFutureWatcher<LowDisk> {this};
+    connect (low_disk_watcher, &QFutureWatcher<LowDisk>::finished, this, [this, low_disk_watcher] {
+        auto const d = low_disk_watcher->result ();
+        auto const mb = [] (qint64 b) {return QString::number (b / (1024.0 * 1024.0), 'f', 0);};
+        if (!d.low)
+          {
+            m_nbmLowDiskNoted = false;
+            return;
+          }
+        if (d.removed.files || d.removed.failed)
+          {
+            LOG_WARN ("Disco quasi pieno (" << mb (d.freeBefore).toStdString () << " MB liberi, soglia 500 MB): tolti "
+                      << d.removed.files << " WAV salvati oltre 24 ore, " << mb (d.removed.bytes).toStdString () << " MB"
+                      << (d.removed.failed ? ", alcuni non tolti" : "") << "; restano i " << d.recentKept
+                      << " WAV dell'ultimo giorno");
+            QString const text = tr ("Disk almost full (%1 MB free): %2 saved WAV files older than one day were deleted"
+                                     " (%3 MB). The WAV files of the last day are kept.")
+              .arg (mb (d.freeBefore)).arg (d.removed.files).arg (mb (d.removed.bytes));
+            statusBar ()->showMessage (text, 15000);
+            QToolTip::showText (mapToGlobal (QPoint {width () / 4, height () / 3}), text, this, {}, 10000);
+            m_nbmLowDiskNoted = false;
+          }
+        else if (!m_nbmLowDiskNoted)   // niente da togliere: una riga e un avviso, non uno al minuto
+          {
+            m_nbmLowDiskNoted = true;
+            LOG_WARN ("Disco quasi pieno (" << mb (d.freeBefore).toStdString () << " MB liberi, soglia 500 MB): nessun WAV"
+                      " salvato oltre 24 ore da togliere (" << d.recentKept << " dell'ultimo giorno restano)");
+            QString const text = tr ("Disk almost full (%1 MB free). There are no saved WAV files older than one day to"
+                                     " delete: free some space on the disk.").arg (mb (d.freeBefore));
+            statusBar ()->showMessage (text, 15000);
+            QToolTip::showText (mapToGlobal (QPoint {width () / 4, height () / 3}), text, this, {}, 10000);
+          }
+      });
+    auto * const low_disk_timer = new QTimer {this};
+    connect (low_disk_timer, &QTimer::timeout, this, [this, low_disk_watcher] {
+        if (low_disk_watcher->isRunning ()) return;
+        QString const save_dir = m_config.save_directory ().absolutePath ();
+        QString const in_use = m_fnameWE.isEmpty () ? QString {} : m_fnameWE + QStringLiteral (".wav");
+        low_disk_watcher->setFuture (QtConcurrent::run ([save_dir, in_use] {
+            QStorageInfo const disk {save_dir};
+            qint64 const free_bytes = disk.isValid () && disk.isReady () ? disk.bytesAvailable () : -1;
+            return nbm::housekeeping::freeDiskFromWavs (save_dir, free_bytes, QDateTime::currentDateTime (), in_use);
+          }));
+      });
+    low_disk_timer->start (60000);
+  }
 
   {
     //delete any .quit file that might have been left lying around
@@ -2452,6 +2525,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
     connect (m_nbmAdaptLoad, &QAction::toggled, this, [this] (bool on) {
         m_settings->setValue ("NBM/AdaptDecodeLoad", on);
         m_nbmLoad.reset ();
+        nbmBandGuardReset (on ? "adattamento al PC acceso" : "adattamento al PC spento");   // voce 490
         showStatusMessage (on ? tr ("Decoder adaptation to the PC on") : tr ("Decoder adaptation to the PC off: your settings apply"));
       });
     if (auto * m = menu_of (ui->actionDeepestDecode)) {m->addSeparator (); m->addAction (m_nbmAdaptLoad);}
@@ -2510,6 +2584,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
                 // IC8TEM-Claude (5/12, D11): cambiano i gradini del regolatore, si riparte da livello 0 (come gli altri menu del decoder)
                 cancelPendingFt8Decode ("decoder setting changed");
                 m_nbmLoad.reset ();
+                nbmBandGuardReset ("riduzione dei candidati cambiata");   // voce 490
                 LOG_INFO ("OPZIONE riduzione dei candidati FT8: " << a->text ().toStdString ());
               });
           }
@@ -2723,6 +2798,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
         t->start (500);
       }
     QTimer::singleShot (0, this, &MainWindow::nbmProfSetup);   // IC8TEM-Claude (12/12): sottoprofili per nominativo
+    nbmAnomalySetup ();        // IC8TEM-Claude (18/12, voce 495): standby e risveglio del PC
     nbmBandScheduleSetup ();   // IC8TEM-Claude (4/12, JTDX-2): voci «Bande programmate FT8» (menù FT8/FT4)
     nbmRxHopSetup ();          // IC8TEM-Claude (10/12, voce 202): ascolto a rotazione delle bande, solo RX
     {
@@ -2837,6 +2913,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
     m_nbmDaily->start (60 * 60 * 1000);
     QTimer::singleShot (20000, this, &MainWindow::nbmDailyUpdates);
   }
+  nbmV496Setup ();   // IC8TEM-Claude (18/12, voce 496): collegamenti all'avvio (widgets/mainwindow_v496.cpp)
 
 // this must be the last statement of constructor
   runtime_initialize.finish ();
@@ -2923,6 +3000,7 @@ MainWindow::~MainWindow()
     auto fname {QDir::toNativeSeparators(m_config.writeable_data_dir ().absoluteFilePath ("wsjtx_wisdom.dat"))};
     fftwf_export_wisdom_to_filename (fname.toLocal8Bit ());
   }
+  nbm::guiwatch::setAudioStop ({});   // voce 494: prima che il thread dell'audio cancelli il modulatore
   {
     PerformanceTrace::Phase audio_shutdown {"audio_thread.shutdown"};
     m_audioThread.quit ();
@@ -3776,7 +3854,7 @@ void MainWindow::dataSink(qint64 frames)
 // Get power, spectrum, and ihsym
   dec_data.params.nfa=m_wideGraph->nStartFreq();
   // voce 483 (seguito), IC8TEM: «Decodifica sempre fino a 4000 Hz»: almeno 4000 Hz anche con lo spettro 0-3000 Hz
-  dec_data.params.nfb=nbm::decodeband::highHz (m_wideGraph->Fmax());
+  dec_data.params.nfb=nbmDecodeHighHz ();
   if(m_mode=="FST4") {
     dec_data.params.nfa=ui->sbF_Low->value();
     dec_data.params.nfb=ui->sbF_High->value();
@@ -5284,6 +5362,8 @@ void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settin
     // IC8TEM-Claude (11/12, voce 270): caselle «Abilita Q65/JT65 (sperimentale)» in Generale: lucchetti e fumetti
     // rifatti; se l'operatore ha rimesso il blocco sul modo in uso si torna a FT8
     nbmExpRefresh (true);
+    // IC8TEM-Claude (18/12, voce 495): porte UDP e N1MM aggiornate nel file comune, per le copie che partono dopo
+    if (m_nbmUdpPortsLock) nbmUdpPortsRegister ();
 
     inSettings = false;
     LOG_INFO (QString {"Impostazioni: applicate in %1 ms"}.arg (settings_timer.elapsed ()));
@@ -7574,7 +7654,10 @@ void MainWindow::decode (Ft8MtdDecodeCoordinator::Stage ft8Stage,
   qint32 depth {m_ndepth};
   // IC8TEM-Claude (11/12, voce 191): il livello misurato in un altro modo non vale qui, si riparte da 0
   if (m_nbmLoad.follow_mode (m_mode + '/' + QString::number (m_TRperiod)))
-    LOG_INFO ("NBM decode load: nuovo modo " << m_mode.toStdString () << " " << m_TRperiod << " s, livello 0");
+    {
+      LOG_INFO ("NBM decode load: nuovo modo " << m_mode.toStdString () << " " << m_TRperiod << " s, livello 0");
+      nbmBandGuardReset ("nuovo modo");   // voce 490: la misura di un altro modo non vale qui
+    }
   // NBMODES-IC8TEM: profondità ridotta se il PC non ce la fa (FT4, FT8 a un solo thread e, dalla voce 191, Q65)
   if (nbmAdaptActive () && nbm::adapt_by_depth (m_mode, nbmUsesFt8Mtd ()))
     depth = (depth & ~7) | nbm::depth_at (depth & 7, m_nbmLoad.level ());
@@ -7595,7 +7678,7 @@ void MainWindow::decode (Ft8MtdDecodeCoordinator::Stage ft8Stage,
   if(dec_data.params.nfSplit==8) dec_data.params.nfSplit=1;
 
   // voce 483 (seguito), IC8TEM: «Decodifica sempre fino a 4000 Hz»: almeno 4000 Hz anche con lo spettro 0-3000 Hz
-  dec_data.params.nfb=nbm::decodeband::highHz (m_wideGraph->Fmax());
+  dec_data.params.nfb=nbmDecodeHighHz ();
   // e lo stesso limite per il decoder di MSHV del secondo canale SDR (di serie si ferma a 3200 Hz)
   if (m_nbmMshv2) m_nbmMshv2->setDecodeHighHz (dec_data.params.nfb);
   if(m_mode=="FT8" and SpecOp::HOUND==m_specOp and !ui->cbRxAll->isChecked() and
@@ -7766,7 +7849,7 @@ void MainWindow::decode (Ft8MtdDecodeCoordinator::Stage ft8Stage,
     if(m_specOp==SpecOp::HOUND && !m_config.superFox() && !ui->cbRxAll->isChecked()) {
       dec_data.params.nfb=1000;
     } else {
-      dec_data.params.nfb=nbm::decodeband::highHz (m_wideGraph->Fmax());   // voce 483 (seguito): almeno 4000 Hz
+      dec_data.params.nfb=nbmDecodeHighHz ();   // voce 483 (seguito): almeno 4000 Hz
     }
     dec_data.params.ntol=50; // this value is not being used
     dec_data.params.ntrperiod=int(m_TRperiod);
@@ -8332,6 +8415,11 @@ void MainWindow::handleDecoderFailure (DecoderBackend::Failure const& failure)
 {
   m_bestSP.failRequest ();
   using Kind = DecoderBackend::Failure::Kind;
+  // IC8TEM-Claude (18/12, voce 496, revisione): il decoder rilanciato dopo un'uscita da solo che non parte si riprova
+  // (5, 15, 60 s) invece di chiudere il programma (widgets/mainwindow_v496.cpp)
+  // voce 496 pezzo 4 (IC8TEM: «Spiego cosa fare»): decoder o sua DLL mancante (antivirus): popup, niente riprove
+  if (nbmDecoderFileMissing (failure)) return;
+  if (nbmDecoderReplacementFailed (failure)) return;
   switch (failure.kind)
     {
     case Kind::StartError:
@@ -8366,6 +8454,14 @@ void MainWindow::handleDecoderFailure (DecoderBackend::Failure const& failure)
     case Kind::Exit:
       {
         if (m_closing || !m_valid) return;
+        // IC8TEM-Claude (18/12, voce 496, IC8TEM: «Riavvio da solo»): il decoder uscito dopo l'avvio si riavvia,
+        // niente piu' messaggio e chiusura del programma (widgets/mainwindow_v496.cpp). Il codice sotto resta per le
+        // prove automatiche, che vogliono vedere l'errore
+        if (!m_automated_test)
+          {
+            nbmDecoderExited (failure);
+            return;
+          }
         auto const failed = subProcessFailed (
           failure.program, failure.arguments, failure.code,
           failure.crashed ? QProcess::CrashExit : QProcess::NormalExit,
@@ -8425,7 +8521,10 @@ DecodeOperatingContext MainWindow::currentDecodeOperatingContext () const
   context.ft8Sensitivity = m_ft8Sensitivity;
   context.ft8RxFrequencySensitivity = m_nFT8RXfSens;
   context.decodeLowFrequency = m_wideGraph->nStartFreq ();
-  context.decodeHighFrequency = nbm::decodeband::highHz (m_wideGraph->Fmax ());   // voce 483 (seguito), come nfb
+  // voce 483 (seguito), come nfb. Voce 490 (revisione): qui il limite PIENO, non quello ridotto da BandGuard. E' parte
+  // dell'identita' della finale FT8 in coda (hasSameFt8PendingIdentity): con il valore ridotto, la riduzione decisa a
+  // fine decodifica faceva scartare come «obsoleta» proprio la finale in coda del PC in ritardo, e il periodo andava perso
+  context.decodeHighFrequency = nbm::decodeband::highHz (m_wideGraph->Fmax (), false);
   context.ft8WideDxCallSearch = m_FT8WideDxCallSearch;
   context.hideFt8DuplicateMessages = ui->actionHide_FT8_dupe_messages->isChecked ();
   context.ft8ApEnabled = ui->actionEnable_AP_FT8->isChecked ();
@@ -10215,8 +10314,37 @@ static void nbmSetStyleSheet (QWidget & w, QString const& css)
   if (w.styleSheet () != css) w.setStyleSheet (css);
 }
 
+// IC8TEM-Claude (18/12, voce 494, IC8TEM: «Ferma la TX dopo 15 s»): mentre la finestra era ferma il cane da guardia
+// ha tolto audio e PTT (NbmGuiWatch.cpp). La finestra, appena riparte, non deve riprendere la TX da sola: Halt come
+// dal pulsante (Abilita TX spento, Tune spento, TX ferma, Caccia e MA non la riaccendono), stato della radio riportato
+// in ricezione, una riga nel registro e il riquadro rosso. Chiamata in testa a guiUpdate (ogni 100 ms) e in startTx2
+// prima dell'avvio dell'audio, cosi' un avvio rimasto in coda durante il blocco non passa
+bool MainWindow::nbmGuiWatchTxHeld ()
+{
+  if (!nbm::guiwatch::txHeld ()) return false;
+  static bool halting = false;   // solo thread della finestra
+  if (halting) return true;
+  // revisione avversaria: tolto anche se qualcosa qui lanciasse, se no guiUpdate tornerebbe subito per sempre
+  struct Halting {Halting () {halting = true;} ~Halting () {halting = false;}};
+  {
+    Halting const scope;
+    LOG_WARN ("Cane da guardia (voce 494): la finestra riparte dopo un blocco durante la TX; TX gia' fermata (PTT e"
+              " audio tolti), ora «Abilita TX» spento e Halt: la TX non riparte da sola");
+    requestTxStop (TxEvidence::TxStopReason::Error);
+    if (m_auto) auto_tx_mode (false);
+    m_config.transceiver_ptt (false);   // con txHeld ancora vero: alla radio PTT, Tune e audio TCI spenti
+    nbm::guiwatch::setTxRequested (false);   // anche senza radio aperta (transceiver_ptt allora non arriva)
+    nbm::guiwatch::takeTxHeld ();
+  }
+  nbmShowError (tr ("Transmission stopped"),
+                tr ("NBMODES did not respond for more than 15 s during the transmission: PTT and audio were released"
+                    " and Enable TX was switched off. Check the radio, then enable TX again by hand."));
+  return true;
+}
+
 void MainWindow::guiUpdate()
 {
+  if (nbmGuiWatchTxHeld ()) return;   // voce 494
   if (jttyDrainInProgress()) return;
   nbmTxLockTick ();   // IC8TEM-Claude (10/12, voce 212): battito del blocco TX fra istanze (niente se spento)
   static char message[38];
@@ -11545,6 +11673,8 @@ bool MainWindow::startTx2()
     }
   // IC8TEM-Claude (17/12, voce 485): anche l'avvio diretto (JTTY, PTT a VOX) con la radio di un altro NBMODES
   if (nbmListenOnlyBlocksTx ()) return false;
+  // IC8TEM-Claude (18/12, voce 494): anche un avvio dell'audio rimasto in coda durante un blocco della finestra in TX
+  if (nbmGuiWatchTxHeld ()) return false;
   // IC8TEM-Claude (5/12, B2): avvio diretto senza guiUpdate (JTTY da MMTTY/N1MM, PTT a VOX):
   // anche qui niente TX con la coppia crossband se la radio non e' sul dial TX calcolato
   if (g_iptt == 0 && m_nbmXbandOn && !nbmCrossbandTxOk (true)) return false;
@@ -11916,7 +12046,29 @@ void MainWindow::startSoundcardInputStream ()
 {
   m_rx_audio_buffer_frames_active = rxAudioBufferFrames ();
   m_rx_audio_buffer_restart_pending = false;
-  Q_EMIT startAudioInputStream (m_config.audio_input_device ()
+  // IC8TEM-Claude (18/12, voce 495, IC8TEM: «Avviso dopo 5 s e riprova»): la stessa scheda, cercata per nome fra quelle
+  // presenti adesso. Dopo un cavo USB staccato e riattaccato (o dopo lo standby) Windows le da' spesso un altro numero:
+  // con quella salvata all'avvio il riavvio automatico ogni 5 s non la riapriva piu'.
+  QAudioDeviceInfo device = m_config.audio_input_device ();
+  if (!device.isNull ())
+    {
+      auto const devices = QAudioDeviceInfo::availableDevices (QAudio::AudioInput);
+      QStringList names;
+      int exact = -1;
+      for (int i = 0; i < devices.size (); ++i)
+        {
+          names << devices.at (i).deviceName ();
+          if (exact < 0 && devices.at (i) == device) exact = i;
+        }
+      int const at = nbm::audiostall::pickByName (names, device.deviceName (), exact);
+      if (at >= 0 && at != exact)
+        {
+          LOG_INFO ("Scheda audio: \"" << device.deviceName ().toStdString ()
+                    << "\" ritrovata per nome fra le schede presenti (numero cambiato), riapro quella");
+          device = devices.at (at);
+        }
+    }
+  Q_EMIT startAudioInputStream (device
                                 , m_rx_audio_buffer_frames_active
                                 , m_detector, m_downSampleFactor
                                 , m_config.audio_input_channel ());
@@ -14020,7 +14172,12 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
                              request ? request->data.mode : mode, QDateTime::currentMSecsSinceEpoch ());
   QString date = QSO_date_on.toString("yyyyMMdd");
   m_lastloggedcall=call; //ft8md
-  if (!m_logBook.add (call, grid, m_config.bands()->find(dial_freq), mode, ADIF))
+  // IC8TEM-Claude (18/12, voce 496, IC8TEM: «File di riserva e riprova»): con il log bloccato da un altro programma il
+  // QSO va nel file di riserva accanto al log (avviso leggero nella barra) e nel log appena si libera
+  // (widgets/mainwindow_v496.cpp); il messaggio di prima solo se non si scrive neanche la riserva. Un QSO in riserva
+  // e' al sicuro: esce dai Ricercati come uno nel log (revisione)
+  auto const nbmAdif = nbmAdifLog (call, grid, m_config.bands()->find(dial_freq), mode, ADIF);
+  if (nbmAdif == 2)
     {
       // IC8TEM-Claude (4/12, log IK0NHT): traccia nel log verboso anche l'errore di scrittura
       LOG_WARN ("LOG QSO " << call.toStdString () << ": impossibile scrivere nel registro \""
@@ -14036,7 +14193,9 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
       // IC8TEM-Claude (16/12, voce 452, IC8TEM: «Messaggio nella barra»): col Log automatico il pulsante Log QSO
       // registra senza finestra e senza segni, e IK3BNO l'ha premuto sette volte (D2UY 8 volte nel log). Ora ogni
       // registrazione riuscita, automatica o a mano, lo dice nella barra di stato
-      showStatusMessage (tr ("QSO with %1 logged (%2 %3)").arg (call, m_config.bands ()->find (dial_freq), mode));
+      // voce 496: col QSO in riserva resta l'avviso rosso di nbmAdifLog
+      if (nbmAdif == 0)
+        showStatusMessage (tr ("QSO with %1 logged (%2 %3)").arg (call, m_config.bands ()->find (dial_freq), mode));
       // voce 405: la finestra Log aperta mostra subito il QSO
       // IC8TEM-Claude (16/12, voce 447 A1, IC8TEM: «Sì, tutte e sei»): 4 s dopo e non subito. Il log arriva dopo RR73/73,
       // a fine periodo e vicino all'inizio della TX e delle passate tardive, che partono da timer del thread grafico: con
@@ -21790,6 +21949,22 @@ bool MainWindow::nbmAdaptActive () const
   return m_nbmAdaptLoad && m_nbmAdaptLoad->isChecked () && !m_diskData;
 }
 
+// IC8TEM-Claude (18/12, voce 490, IC8TEM: «Ridurre solo se non ce la fa»): limite alto della decodifica (nfb) del
+// decoder principale, della fase tardiva e del secondo canale SDR. Ridotto a 3000 Hz solo con l'adattamento al PC
+// acceso (menu del decoder, di serie acceso) e solo dopo che il decoder non ce l'ha fatta (BandGuard)
+int MainWindow::nbmDecodeHighHz () const
+{
+  return nbm::decodeband::highHz (m_wideGraph->Fmax (), nbmAdaptActive () && m_nbmBandGuard.reduced ());
+}
+
+void MainWindow::nbmBandGuardReset (char const * why)
+{
+  bool const was = m_nbmBandGuard.reduced ();
+  m_nbmBandGuard.reset ();
+  if (was && nbm::decodeband::highHz (m_wideGraph->Fmax (), true) != nbmDecodeHighHz ())
+    LOG_INFO ("DECODIFICA: banda di nuovo fino a " << nbmDecodeHighHz () << " Hz (" << why << ")");
+}
+
 bool MainWindow::nbmUsesFt8Mtd () const
 {
   return "FT8" == m_mode && m_multithreadFT8;
@@ -21812,6 +21987,38 @@ void MainWindow::nbmObserveDecodeTime (QString const& mode, qint64 elapsedMs, do
                      : q65 ? nbm::q65_max_level (m_ndepth & 7, nbmQ65Eme ())
                            : nbm::depth_max_level (m_ndepth & 7);
   auto const budget = q65 ? nbm::q65_budget_ms (trPeriod) : nbm::decode_budget_ms (trPeriod);
+  // IC8TEM-Claude (18/12, voce 490, IC8TEM: «Ridurre solo se non ce la fa»): la stessa misura decide la banda. Due
+  // decodifiche su tre oltre il tempo (dopo le prime due): fino a 3000 Hz invece di 4000 (dalla decodifica dopo); di nuovo 4000 dopo una
+  // serie di decodifiche veloci. Solo nel registro verboso
+  // revisione: in Hound senza «Rx All Freqs» la decodifica si ferma a 1000 Hz e non dice niente dei 4000
+  bool const houndNarrow = m_specOp == SpecOp::HOUND && !m_config.superFox () && !ui->cbRxAll->isChecked ();
+  auto const fullHz = nbm::decodeband::highHz (m_wideGraph->Fmax (), false);
+  auto const reducedHz = nbm::decodeband::highHz (m_wideGraph->Fmax (), true);
+  switch (houndNarrow ? nbm::decodeband::BandGuard::Change::None : m_nbmBandGuard.observe (elapsedMs, budget))
+    {
+    case nbm::decodeband::BandGuard::Change::Reduced:
+      if (reducedHz == fullHz)   // revisione: spettro scelto oltre 4000 Hz, la riduzione non cambia niente
+        {
+          LOG_INFO ("DECODIFICA: il decoder non finisce in tempo (" << elapsedMs << " ms su " << budget << " utili, "
+                    << mode.toStdString () << "), ma lo spettro va fino a " << fullHz << " Hz: banda lasciata com'e'");
+          break;
+        }
+      LOG_INFO ("DECODIFICA: banda ridotta, limite alto " << reducedHz << " Hz invece di " << fullHz
+                << " Hz: il decoder non finisce in tempo (" << elapsedMs << " ms su " << budget << " utili, "
+                << nbm::decodeband::BandGuard::kLateToReduce << " decodifiche su " << nbm::decodeband::BandGuard::kWindow
+                << " oltre il tempo, " << mode.toStdString () << "); si torna a " << fullHz << " Hz dopo "
+                << m_nbmBandGuard.need () << " decodifiche di fila sotto il " << nbm::decodeband::BandGuard::kFastPct
+                << "% del tempo");
+      break;
+    case nbm::decodeband::BandGuard::Change::Restored:
+      if (reducedHz != fullHz)
+        LOG_INFO ("DECODIFICA: banda di nuovo fino a " << fullHz << " Hz (" << m_nbmBandGuard.need ()
+                << " decodifiche di fila sotto il " << nbm::decodeband::BandGuard::kFastPct << "% del tempo, "
+                << mode.toStdString () << ")");
+      break;
+    default:
+      break;
+    }
   int const before = m_nbmLoad.level ();
   if (!m_nbmLoad.observe (elapsedMs, budget, maxLevel, mtd ? thinSteps : 0)) return;
   int const level = m_nbmLoad.level ();

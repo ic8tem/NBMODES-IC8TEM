@@ -84,6 +84,7 @@ public:
   void set (TransceiverState const&,
             unsigned sequence_number) noexcept override final;
   void stop () noexcept override final;
+  void release_ptt () noexcept override final;   // voce 494
 
   //
   // Query operations
@@ -197,6 +198,9 @@ private:
 
   TransceiverState requested_;
   TransceiverState actual_;
+  // voce 494: release_ptt arrivato dentro un set (il TCI puo' far girare un ciclo di eventi annidato): si fa all'uscita
+  bool in_set_ = false;
+  bool release_after_set_ = false;
   TransceiverState last_;
   unsigned last_sequence_number_;    // from set state operation
   RigFrequency::Request active_frequency_[2];

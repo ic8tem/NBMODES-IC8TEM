@@ -263,7 +263,7 @@ LiveAudioTestController::LiveAudioTestController (
                  && sampleCount == DecoderIpc::Ft8SampleCount
                  && lowFrequency == MainWindow::liveAudioTestDecodeLowFrequency ()
                  // voce 483 (seguito): lo spettro va fino a 3000 Hz, la decodifica almeno fino a 4000
-                 && highFrequency == nbm::decodeband::highHz (MainWindow::liveAudioTestDecodeHighFrequency ()))
+                 && nbm::decodeband::isHighHz (highFrequency, MainWindow::liveAudioTestDecodeHighFrequency ()))   // voce 490: anche ridotta
                {
                  m_sawConfiguredMultithreadedDecode = true;
                }
@@ -540,7 +540,7 @@ void LiveAudioTestController::observeFt8SchedulingRequest (
     && !params.lft8subpass && !params.lft8lowth
     && params.ndecoderstart == expectedFt8Stages () - 2
     && params.nfa == MainWindow::liveAudioTestDecodeLowFrequency ()
-    && params.nfb == nbm::decodeband::highHz (MainWindow::liveAudioTestDecodeHighFrequency ());   // voce 483 (seguito)
+    && nbm::decodeband::isHighHz (params.nfb, MainWindow::liveAudioTestDecodeHighFrequency ());   // voce 483 (seguito); voce 490: anche ridotta a 3000 Hz
   auto const atTrigger = !point->captured;
   bool const schedulingMatches = !point->published
     && (pending ? final && !point->available && atTrigger

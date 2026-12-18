@@ -320,6 +320,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmFalseDecode.cpp
   widgets/NbmNetLearn.cpp
   widgets/NbmResizeBorder.cpp
+  widgets/NbmPowerEvents.cpp
   widgets/NbmHunt.cpp
   widgets/NbmMultiAnswer.cpp
   widgets/NbmMissedCqWindow.cpp
@@ -358,6 +359,7 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_dxped.cpp   # IC8TEM-Claude (16/12, voce 402)
   widgets/mainwindow_v448.cpp   # IC8TEM-Claude (16/12, voce 448, IU1MJS): QRG senza CAT
   widgets/mainwindow_v450.cpp   # IC8TEM-Claude (16/12, voce 450, IV3DXW): doppio ascolto misurabile, freno dei ricevitori lontani
+  widgets/mainwindow_v496.cpp   # IC8TEM-Claude (18/12, voce 496): decoder riavviato da solo, ADIF di riserva, finestre sullo schermo
   widgets/mainwindow_late.cpp
   widgets/mainwindow_profili.cpp
   widgets/mainwindow_nbmrows.cpp   # IC8TEM-Claude (17/12, voce 478): righe Modo e Banda mostrate o nascoste, tendine nella barra blu
@@ -378,6 +380,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmImport.cpp
   widgets/NbmSettingsImport.cpp
   widgets/mainwindow_show_messages.cpp
+  widgets/mainwindow_anomalie.cpp
   widgets/mainwindow_arrl_digi.cpp
   widgets/mainwindow_bandhopping.cpp
   widgets/mainwindow_rxhop.cpp

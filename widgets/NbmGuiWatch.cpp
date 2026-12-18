@@ -269,6 +269,69 @@ namespace nbm
         std::_Exit (3);
       }
 
+      // IC8TEM-Claude (18/12, voce 494, IC8TEM: «Ferma la TX dopo 15 s»): finestra ferma in TX. Dal thread di guardia,
+      // senza la finestra:
+      //   1) txHeld: da qui la configurazione (thread della finestra, quando riparte) rifiuta PTT, Tune e audio TCI e
+      //      la finestra spegne «Abilita TX» (MainWindow::nbmGuiWatchTxHeld). Prima di tutto il resto, cosi' anche se
+      //      la finestra riparte a meta' la TX non torna;
+      //   2) l'audio di TX: Modulator (e flusso JTTY) fermati in coda al thread dell'audio, vivo anche a finestra ferma.
+      //      Con il VOX e' questo che toglie la TX;
+      //   3) il PTT: Transceiver::release_ptt in coda al thread della radio (CAT, DTR/RTS, TCI, OmniRig, DX Lab, HRD
+      //      passano tutti da li'); toglie anche il Tune e l'audio TCI. La radio resta collegata.
+      // Le funzioni le registrano la finestra (audio) e la configurazione (radio) e le tolgono, con lo stesso mutex,
+      // prima di distruggere gli oggetti: chiamarle tenendo il mutex non tocca mai oggetti gia' distrutti (come rigStop).
+      // Si aspetta al massimo 3 s la conferma dei due thread. Non coperto: un thread della radio fermo esso stesso
+      // (voce 479, «thread della radio fermo» nel registro): allora il PTT CAT/DTR/RTS non si puo' togliere da qui e il
+      // messaggio a 60 s chiede di mettere la radio in ricezione a mano. Un PTT dato da un programma esterno (MMTTY in
+      // JTTY) non passa da NBMODES. Dalla revisione avversaria, non coperti nemmeno: (a) JTTY avviato da MMTTY con il
+      // VOX (g_iptt 0): l'audio e' di NBMODES ma nessun PTT e' chiesto, quindi txRequested resta falso e qui non si
+      // ferma nulla; (b) se questo thread sta preparando il pacchetto per l'assistenza (fino a 60 s, dopo un blocco
+      // senza TX) l'arresto di un nuovo blocco in TX arriva solo dopo; (c) un release arrivato nel ciclo annidato di
+      // start o di un poll del TCI (non di set) si fa subito, raro perche' la chiusura della radio azzera txRequested;
+      // (d) un Reply UDP (JTAlert, GridTracker) o un testo JTTY arrivati durante il blocco e letti dopo che la finestra
+      // ha gia' spento «Abilita TX» possono riavviare la TX: e' una richiesta esterna, come a finestra viva
+      TxStop stopTx (qint64 stallMs)
+      {
+        board ().txHeld.store (true);
+        board ().rigReleaseResult.store (0);
+        auto const audioDone = std::make_shared<std::atomic<bool>> (false);
+        auto const rigDelivered = std::make_shared<std::atomic<bool>> (false);
+        bool haveAudio = false, haveRig = false;
+        for (int i = 0; i < 10; ++i)   // al massimo 0,5 s: chi registra le funzioni tiene il mutex solo per un istante
+          {
+            std::unique_lock<std::mutex> lock {board ().mutex, std::try_to_lock};
+            if (lock.owns_lock ())
+              {
+                if (board ().audioStop) {haveAudio = true; board ().audioStop ([audioDone] {audioDone->store (true);});}
+                if (board ().rigRelease) {haveRig = true; board ().rigRelease ([rigDelivered] {rigDelivered->store (true);});}
+                break;
+              }
+            QThread::msleep (50);
+          }
+        logLimited (2, "FINESTRA FERMA da " + std::to_string (stallMs / 1000) + " s durante la trasmissione: il cane da"
+                    " guardia ferma la TX (voce 494): audio di TX " + (haveAudio ? "fermato" : "non raggiungibile")
+                    + ", PTT e Tune " + (haveRig ? "tolti" : "non raggiungibili (nessuna radio)")
+                    + "; «Abilita TX» si spegne quando la finestra riparte");
+        // revisione avversaria: il PTT conta come tolto solo con l'esito vero di release_ptt (rigReleaseResult), non
+        // con il segno di fine in coda: un release rimandato alla fine di un set in corso, o finito con un errore della
+        // porta, non e' un PTT giu'
+        auto const rigResult = [] {return board ().rigReleaseResult.load ();};
+        QElapsedTimer t;
+        t.start ();
+        while (((haveAudio && !audioDone->load ()) || (haveRig && rigResult () == 0)) && t.elapsed () < 3000)
+          QThread::msleep (50);
+        int const rig = rigResult ();
+        auto const outcome = txStopOutcome (haveRig, rig == 1, haveAudio, audioDone->load ());
+        logLimited (outcome == TxStop::Done ? 1 : 2, std::string {"Cane da guardia, arresto della TX: "}
+                    + "audio " + (!haveAudio ? "-" : audioDone->load () ? "fermo (thread dell'audio)" : "NON confermato entro 3 s")
+                    + ", PTT " + (!haveRig ? "-" : rig == 1 ? "tolto (thread della radio)"
+                                  : rig == -2 ? "NON confermato: la radio dice ancora PTT acceso (comando ignorato, radio non pronta)"
+                                  : rig < 0 ? "NON confermato: errore della porta (radio fuori linea, la chiusura riprova il PTT giu')"
+                                  : rigDelivered->load () ? "NON confermato entro 3 s (la radio era a meta' di un comando)"
+                                  : "NON confermato entro 3 s (thread della radio fermo o occupato: radio in ricezione a mano)"));
+        return outcome;
+      }
+
       class WatchThread : public QThread
       {
       public:
@@ -281,10 +344,12 @@ namespace nbm
           bool zipDone = false;
           QString zipPath;
           bool zipOk = false;
+          TxStop txStop = TxStop::None;   // voce 494: TX fermata in questo blocco (per il messaggio a 60 s)
+          quint64 txStopBeat = 0;
           while (!isInterruptionRequested ())
             {
               QThread::msleep (1000);
-              if (g_reset.exchange (false)) {tracker = Tracker {}; zipDone = false; startedAt = clock.elapsed ();}
+              if (g_reset.exchange (false)) {tracker = Tracker {}; zipDone = false; startedAt = clock.elapsed (); txStop = TxStop::None;}
               if (!g_armed.load ()) {tracker = Tracker {}; continue;}
               qint64 threshold;
               {
@@ -292,10 +357,23 @@ namespace nbm
                 if (!lock.try_lock_for (std::chrono::milliseconds (500))) continue;
                 threshold = g_threshold;
               }
+              qint64 const baseThreshold = threshold;
               if (!g_explicit.load ())
                 threshold = effectiveThresholdMs (threshold, clock.elapsed () - startedAt,
                                                   board ().paused.load () > 0, g_modal.load ());
               auto const v = tracker.step (clock.elapsed (), g_beat.load (), threshold);
+              // voce 494: la finestra si e' mossa dopo l'arresto: il prossimo blocco e' un altro
+              if (txStop != TxStop::None && g_beat.load () != txStopBeat) txStop = TxStop::None;
+              if (v != Verdict::Idle && v != Verdict::Suspended
+                  && shouldStopTx (tracker.txStalledMs (clock.elapsed ()), board ().txRequested.load (), board ().txHeld.load (),
+                                   txStopAfterMs (baseThreshold)))
+                {
+                  txStopBeat = g_beat.load ();
+                  qint64 const stall = tracker.txStalledMs (clock.elapsed ());
+                  txStop = stopTx (stall);   // revisione avversaria: prima l'arresto, poi le righe del registro
+                  logLimited (2, statusText (stall).toStdString ());
+                  tracker.resumed (clock.elapsed (), threshold);   // fermo apposta fino a 3,5 s: non e' una sospensione
+                }
               switch (v)
                 {
                 case Verdict::Suspended:
@@ -338,7 +416,7 @@ namespace nbm
                         tracker.resumed (clock.elapsed (), threshold);
                         break;
                       }
-                    bool const close = ask (messageTexts (stall / 1000, QDir::toNativeSeparators (zipPath), zipOk, tx), &recovered);
+                    bool const close = ask (messageTexts (stall / 1000, QDir::toNativeSeparators (zipPath), zipOk, tx, txStop), &recovered);
                     tracker.resumed (clock.elapsed (), threshold);
                     if (close) forcedExit (tracker.stallMs (), board ().txRequested.load ());
                     if (!recovered) logLimited (1, "Cane da guardia: l'utente ha scelto di aspettare ancora");
@@ -357,7 +435,7 @@ namespace nbm
       Probe * g_probe = nullptr;
     }
 
-    Texts messageTexts (qint64 stallSeconds, QString const& zipPath, bool zipOk, bool pttRequested)
+    Texts messageTexts (qint64 stallSeconds, QString const& zipPath, bool zipOk, bool pttRequested, TxStop txStop)
     {
       Texts t;
       t.title = tr ("NBMODES is not responding");
@@ -367,7 +445,14 @@ namespace nbm
       else
         t.body += tr ("I could not prepare the support package (Help menu, when NBMODES works again).");
       t.body += QStringLiteral ("\n\n");
-      if (pttRequested)
+      // voce 494: la TX e' gia' stata fermata dopo 15 s
+      if (txStop == TxStop::Done)
+        t.body += tr ("The transmission was stopped (PTT and audio released). It will not restart by itself:"
+                      " Enable TX is switched off when NBMODES recovers.") + QStringLiteral ("\n\n");
+      else if (txStop == TxStop::Unconfirmed)
+        t.body += tr ("WARNING: I tried to stop the transmission but the radio did not confirm it."
+                      " Switch the radio to receive by hand now.") + QStringLiteral ("\n\n");
+      else if (pttRequested)
         t.body += tr ("WARNING: the radio was asked to transmit. Before closing, NBMODES tries to release the PTT;"
                       " if the radio stays in transmission, switch it to receive by hand.") + QStringLiteral ("\n\n");
       t.body += tr ("Close the program?\n\n"
@@ -417,8 +502,16 @@ namespace nbm
       LOG_INFO ("Cane da guardia della finestra: attivo, soglia " << threshold / 1000 << " s");
       // prova (solo --test-mode): NBM_TEST_GUI_HANG=<s> ferma la finestra per <s> secondi 15 s dopo l'avvio
       int const hang = testMode ? qEnvironmentVariableIntValue ("NBM_TEST_GUI_HANG") : 0;
+      // voce 494: con NBM_TEST_GUI_HANG_TX=1 il blocco avviene «in TX»: si accende solo il segnale «PTT chiesto» del
+      // cane da guardia (niente PTT, niente audio veri), per provare l'arresto a 15 s e la ripresa senza TX
+      bool const hangTx = hang > 0 && qEnvironmentVariableIntValue ("NBM_TEST_GUI_HANG_TX") == 1;
       if (hang > 0)
-        QTimer::singleShot (15000, g_probe, [hang] {
+        QTimer::singleShot (15000, g_probe, [hang, hangTx] {
+            if (hangTx)
+              {
+                setTxRequested (true);
+                LOG_WARN ("PROVA NBM_TEST_GUI_HANG_TX: segnale «PTT chiesto» acceso (simulato, niente TX vera)");
+              }
             LOG_WARN ("PROVA NBM_TEST_GUI_HANG: la finestra si ferma per " << hang << " s");
             QThread::sleep (static_cast<unsigned long> (hang));
             LOG_WARN ("PROVA NBM_TEST_GUI_HANG: la finestra riparte");

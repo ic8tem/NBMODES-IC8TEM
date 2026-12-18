@@ -14415,6 +14415,55 @@ Il comando CAT automatico arriva nella rc4 completa.</translation>
         <translation>NBMODES riavvia da solo la scheda audio ogni 5 s.</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="22"/>
+        <source>Transmission stopped: enable it again when the audio is back.</source>
+        <translation>Trasmissione fermata: riattivala quando l'audio è tornato.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>N1MM Logger+ broadcast</source>
+        <translation>invio a N1MM Logger+</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>UDP server, for JTAlert, GridTracker and the logging programs</source>
+        <translation>server UDP, per JTAlert, GridTracker e i programmi di log</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>UDP port already in use</source>
+        <translation>Porta UDP già in uso</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Port %1 (%2) is already used by another NBMODES open on this PC: «%3».
+
+Two copies on the same port mix their data in the program that receives them. NBMODES proposes port %4, which no other NBMODES is using. If you change it, set the same port in the program that receives the data.</source>
+        <translation>La porta %1 (%2) è già usata da un altro NBMODES aperto su questo PC: «%3».
+
+Due copie sulla stessa porta mescolano i loro dati nel programma che li riceve. NBMODES propone la porta %4, che nessun altro NBMODES sta usando. Se la cambi, imposta la stessa porta nel programma che riceve i dati.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Use port %1</source>
+        <translation>Usa la porta %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Another port...</source>
+        <translation>Un'altra porta...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Keep port %1</source>
+        <translation>Tieni la porta %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>New port for: %1</source>
+        <translation>Nuova porta per: %1</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5452"/>
         <source>NBMODES reconnects by itself every 5 s; transmission stays off until you enable it again.</source>
         <translation>NBMODES si ricollega da solo ogni 5 s; la trasmissione resta spenta finché non la riabiliti.</translation>
@@ -18523,6 +18572,72 @@ Controlla l&apos;antenna</translation>
         <location filename="../widgets/mainwindow.cpp" line="1"/>
         <source>QSO with %1 logged (%2 %3)</source>
         <translation>QSO con %1 registrato (%2 %3)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Decoder restarted</source>
+        <translation>Decoder riavviato</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>The decoder closed by itself %1 times in the last 10 minutes. NBMODES restarted it each time and decoding goes on.
+
+If it keeps happening, create the support package (Help menu) and send it to IC8TEM together with the WAV files &quot;NBMODES-decoder-...wav&quot; saved in the same folder.</source>
+        <translation>Il decoder si è chiuso da solo %1 volte negli ultimi 10 minuti. NBMODES lo ha riavviato ogni volta e la decodifica continua.
+
+Se succede ancora, crea il pacchetto per l&apos;assistenza (menu Aiuto) e mandalo a IC8TEM insieme ai file WAV &quot;NBMODES-decoder-...wav&quot; salvati nella stessa cartella.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Decoder closed by itself: restarted</source>
+        <translation>Il decoder si è chiuso da solo: riavviato</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Log file locked: QSO with %1 kept in the reserve file, it goes into the log as soon as the file is free</source>
+        <translation>Log bloccato: QSO con %1 nel file di riserva, va nel log appena il file si libera</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>QSOs from the reserve file added to the log: %1</source>
+        <translation>QSO del file di riserva aggiunti al log: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>a DLL needed by %1 (Windows code %2). On Windows 7 the Windows update KB2999226 (Universal C Runtime) may be missing.</source>
+        <translation>una DLL che serve a %1 (codice di Windows %2). Su Windows 7 potrebbe mancare l&apos;aggiornamento di Windows KB2999226 (Universal C Runtime).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Decoder file missing</source>
+        <translation>Manca un file del decoder</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Often the antivirus has moved it to quarantine. Open the antivirus, look in the quarantine (or protection history), restore the file and allow it, for example by adding the NBMODES folder to the exclusions. Otherwise reinstall NBMODES.
+
+Until the file is back, decoding does not start.</source>
+        <translation>NBMODES non riesce ad avviare il decoder perché questo file manca o è bloccato:
+
+%1
+
+Spesso è l&apos;antivirus che l&apos;ha messo in quarantena. Apri l&apos;antivirus, guarda nella quarantena (o nella cronologia della protezione), ripristina il file e consentilo, per esempio aggiungendo la cartella di NBMODES alle esclusioni. Altrimenti reinstalla NBMODES.
+
+Finché il file non torna, la decodifica non parte.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Retry</source>
+        <translation>Riprova</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>NBMODES will now close.</source>
+        <translation>Ora NBMODES si chiude.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
@@ -34905,6 +35020,14 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
         <translation>NBMODES non risponde</translation>
     </message>
     <message>
+        <source>The transmission was stopped (PTT and audio released). It will not restart by itself: Enable TX is switched off when NBMODES recovers.</source>
+        <translation>La trasmissione è stata fermata (PTT e audio tolti). Non riparte da sola: «Abilita TX» si spegne quando NBMODES si riprende.</translation>
+    </message>
+    <message>
+        <source>WARNING: I tried to stop the transmission but the radio did not confirm it. Switch the radio to receive by hand now.</source>
+        <translation>ATTENZIONE: ho provato a fermare la trasmissione ma la radio non l&apos;ha confermato. Metti subito la radio in ricezione a mano.</translation>
+    </message>
+    <message>
         <source>NBMODES has not responded for %1 s.</source>
         <translation>NBMODES non risponde da %1 s.</translation>
     </message>
@@ -37265,6 +37388,22 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>Disk almost full (%1 MB free): %2 saved WAV files older than one day were deleted (%3 MB). The WAV files of the last day are kept.</source>
+        <translation>Disco quasi pieno (%1 MB liberi): tolti %2 WAV salvati più vecchi di un giorno (%3 MB). I WAV dell&apos;ultimo giorno restano.</translation>
+    </message>
+    <message>
+        <source>Disk almost full (%1 MB free). There are no saved WAV files older than one day to delete: free some space on the disk.</source>
+        <translation>Disco quasi pieno (%1 MB liberi). Non ci sono WAV salvati più vecchi di un giorno da togliere: libera un po&apos; di spazio sul disco.</translation>
+    </message>
+    <message>
+        <source>Transmission stopped</source>
+        <translation>Trasmissione fermata</translation>
+    </message>
+    <message>
+        <source>NBMODES did not respond for more than 15 s during the transmission: PTT and audio were released and Enable TX was switched off. Check the radio, then enable TX again by hand.</source>
+        <translation>NBMODES non ha risposto per più di 15 s durante la trasmissione: PTT e audio sono stati tolti e «Abilita TX» è stato spento. Controlla la radio, poi riaccendi la TX a mano.</translation>
+    </message>
     <message>
         <source>Show the Mode and Band rows</source>
         <translation>Mostra le righe Modo e Banda</translation>
