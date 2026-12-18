@@ -1466,6 +1466,7 @@ private:
     bool qso {false};  // 6/12: mi ha mandato R+rapporto o RRR (QSO a meta'): passa davanti nella coda
     int path {0};      // 10/12 (voce 200): tratta aperta 0-100 (nbm::ma::pathScore), solo spareggio; 0 = spento
     int trendAdj {0};  // IC8TEM-Claude (10/12, voce 182): bonus/malus dell'andamento dell'SNR (nbm::ma::SnrTrend)
+    bool answered {false};  // 18/12 (voce 499): rimesso in coda dalla tacca dopo avermi gia' risposto
   };
   // IC8TEM-Claude (9/12, voce 7): Hound automatico con la coda del Fox (mainwindow_houndauto.cpp)
   void nbmHoundAutoSetup ();
@@ -1671,6 +1672,8 @@ private:
   QString m_nbmMaPeriod;
   QString m_nbmMaTarget;
   int m_nbmMaTries {0};
+  QString m_nbmMaTargetSince;          // 18/12 (voce 499): periodo in cui il bersaglio seriale e' stato preso
+  bool m_nbmMaTargetAnswered {false};  // 18/12 (voce 499): il bersaglio seriale mi ha risposto (se no lo lascio dopo 3)
   QString m_nbmMaTriedPeriod;
   QString m_nbmMaTxTo;                       // IC8TEM-Claude (4/12, log IK0NHT): bersaglio dell'ultima TX partita, prova non ancora contata
   qint64 m_nbmMaTxFirstMs {0};               // prima TX verso m_nbmMaTxTo non ancora contata
@@ -1715,6 +1718,8 @@ private:
     QString rr73At;    // 4/12: periodo in cui e' stato messo l'RR73 (le passate successive lo rimettono nell'onda)
     bool rFirst {false};   // 4/12: mi ha chiamato col rapporto (senza locatore): rispondo R+rapporto
     bool tx1 {false};      // 6/12 (IC8TEM): cliccato dall'operatore, mando il Tx1 (nominativo e locatore) finche' risponde
+    QString since;         // 18/12 (voce 499): periodo in cui l'ho preso dalla coda
+    bool answered {false}; // 18/12 (voce 499): mi ha risposto almeno una volta (se no lo lascio dopo 3 prove)
   };
   QList<NbmMaSlot> m_nbmMaSlots;
   bool m_nbmMaCqAfterQso {false};   // 4/12 collaudo passo 4: QSO seriale chiuso dalla MA, a coda vuota si torna in CQ con la TX

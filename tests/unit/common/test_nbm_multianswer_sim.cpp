@@ -30,6 +30,7 @@ namespace
     bool qso {false};
     int path {0};
     int trendAdj {0};
+    bool answered {false};
   };
 
   struct Slot
@@ -44,6 +45,8 @@ namespace
     QString rr73At;
     bool rFirst {false};
     bool tx1 {false};
+    QString since;
+    bool answered {false};
   };
 
   Entry entry (QString const& call, int score, qint64 ms, int first = -1)
@@ -109,6 +112,8 @@ namespace
           sl.rFirst = e.rFirst;
           sl.rcvd = e.rcvd;
           sl.tx1 = e.tx1;
+          sl.since = period;
+          sl.answered = e.answered;
           if (nbm::ma::slotStart (sl, rx.value (sl.call), nbm::ma::recentlyLogged (logged, sl.call, now))
               == nbm::ma::SlotStart::SkipClosedLogged)
             {
@@ -762,6 +767,116 @@ private slots:
     QVERIFY (m.slots_.isEmpty ());
     QCOMPARE (m.noAnswer, QStringList {"3A2LF"});
     QVERIFY (m.logBook.isEmpty ());
+  }
+
+  // --- 18/12, voce 499 (IC8TEM: «3 solo se non ha mai risposto») ----------------------------------
+
+  void silentTriesLimit ()
+  {
+    QCOMPARE (nbm::ma::triesLimit (4, false), 3);    // mai risposto: 3
+    QCOMPARE (nbm::ma::triesLimit (4, true), 4);     // a meta' QSO: l'impostazione
+    QCOMPARE (nbm::ma::triesLimit (7, false), 3);
+    QCOMPARE (nbm::ma::triesLimit (7, true), 7);
+    QCOMPARE (nbm::ma::triesLimit (2, false), 2);    // impostazione sotto 3: vale per tutti
+    QCOMPARE (nbm::ma::triesLimit (0, true), 1);
+    // risposta: solo in un periodo dopo quello della partenza; al rapporto contano rapporto, R+rapporto, RRR;
+    // il locatore (chiamata ripetuta, non mi ha copiato) e RR73/73 (QSO vecchio) no; al Tx1 anche il locatore
+    QVERIFY (!nbm::ma::answeredNow (QString {"-12"}, 0, false, "120000", "120000"));
+    QVERIFY (!nbm::ma::answeredNow (QString {}, 0, false, "120030", "120000"));
+    QVERIFY (!nbm::ma::answeredNow (QString {"RR73"}, 0, false, "120030", "120000"));
+    QVERIFY (!nbm::ma::answeredNow (QString {"73"}, 0, false, "120030", "120000"));
+    QVERIFY (!nbm::ma::answeredNow (QString {"RR73"}, 0, true, "120030", "120000"));
+    QVERIFY (!nbm::ma::answeredNow (QString {"FN42"}, 0, false, "120030", "120000"));
+    QVERIFY (nbm::ma::answeredNow (QString {"FN42"}, 0, true, "120030", "120000"));
+    QVERIFY (nbm::ma::answeredNow (QString {"RR73"}, 2, false, "120030", "120000"));
+    QVERIFY (nbm::ma::answeredNow (QString {"-12"}, 0, false, "120030", "120000"));
+    QVERIFY (nbm::ma::answeredNow (QString {"R-12"}, 0, false, "120030", "120000"));
+    QVERIFY (nbm::ma::answeredNow (QString {"RRR"}, 0, false, "120030", "120000"));
+    // seriale: la risposta della fase tardiva del periodo dopo conta, la chiamata di partenza no
+    QVERIFY (!nbm::ma::answeredNow (QString {"-15"}, 0, false, "120000", "120000"));
+    QVERIFY (nbm::ma::answeredNow (QString {"-15"}, 0, false, "120030", "120000"));
+  }
+
+  void neverAnsweredLeavesAfterThree ()
+  {
+    MapSim m;                                              // impostazione 4
+    m.queue << entry ("3A2LF", 10, kT0);
+    m.step ("120000", {{"3A2LF", "JN33"}});                // la sua chiamata: slot nuovo, nessuna prova
+    m.step ("120000", {{"3A2LF", "JN33"}}, false, true);   // ridecodificata nella passata finale: non e' una risposta
+    QVERIFY (!m.slots_[0].answered);
+    m.step ("120030", {});                                 // prova 1
+    m.step ("120100", {});                                 // prova 2
+    QCOMPARE (m.slots_.size (), 1);
+    m.step ("120130", {}, true, false);                    // prova 3, prima passata: resta fino alla finale
+    QCOMPARE (m.slots_.size (), 1);
+    m.step ("120130", {}, false, true);                    // passata finale: slot libero dopo 3
+    QVERIFY (m.slots_.isEmpty ());
+    QCOMPARE (m.noAnswer, QStringList {"3A2LF"});
+    // mi richiama: torna in coda e riparte da capo (di nuovo «mai risposto», prove da zero)
+    m.queue << entry ("3A2LF", 10, kT0 + 200000);
+    m.step ("120300", {{"3A2LF", "JN33"}});
+    QCOMPARE (m.slots_.size (), 1);
+    QCOMPARE (m.slots_[0].tries, 0);
+    QVERIFY (!m.slots_[0].answered);
+  }
+
+  void answeredOnceKeepsTheSetting ()
+  {
+    MapSim m;                                              // impostazione 4
+    m.queue << entry ("JA1AAA", 10, kT0);
+    m.step ("120000", {{"JA1AAA", "PM95"}});
+    m.step ("120030", {{"JA1AAA", "-12"}});                // mi risponde (non copia il mio R): prova 1
+    QVERIFY (m.slots_[0].answered);
+    m.step ("120100", {});                                 // 2
+    m.step ("120130", {});                                 // 3: con 4 di impostazione resta
+    QCOMPARE (m.slots_.size (), 1);
+    QVERIFY (m.noAnswer.isEmpty ());
+    m.step ("120200", {});                                 // 4: slot libero
+    QCOMPARE (m.noAnswer, QStringList {"JA1AAA"});
+  }
+
+  void neverAnsweredRr73DoesNotCount ()
+  {
+    // un RR73 di un QSO vecchio mentre gli mando il rapporto non lo fa contare come «ha risposto»
+    MapSim m;
+    m.queue << entry ("K1AAA", 10, kT0);
+    m.step ("120000", {});
+    m.step ("120030", {{"K1AAA", "RR73"}});
+    QVERIFY (!m.slots_[0].answered);
+    // e nemmeno la sua chiamata ripetuta col locatore (non mi ha copiato): lasciato dopo 3
+    m.step ("120100", {{"K1AAA", "FN42"}});
+    QVERIFY (!m.slots_[0].answered);
+    m.step ("120130", {});
+    QCOMPARE (m.noAnswer, QStringList {"K1AAA"});
+  }
+
+  void lateLineAnswerCounts ()
+  {
+    // la risposta trovata solo dalla fase tardiva (L) conta, la sua chiamata di partenza ritrovata tardi no
+    Slot sl; sl.call = "WB3BBG"; sl.sent = "-08"; sl.since = "124800";
+    QCOMPARE (nbm::ma::lateLine (sl, QString {"FN20"}, QString {"124800"}, false), nbm::ma::LateStep::None);
+    QVERIFY (!sl.answered);
+    QCOMPARE (nbm::ma::lateLine (sl, QString {"-04"}, QString {"124830"}, false), nbm::ma::LateStep::None);
+    QVERIFY (sl.answered);
+    // da qui vale l'impostazione: alla terza prova senza risposta resta
+    sl.tries = 2;
+    QCOMPARE (nbm::ma::slotStep (sl, QString {}, true, true, QString {"124900"}, 4, false), nbm::ma::SlotStep::Keep);
+    QCOMPARE (sl.tries, 3);
+  }
+
+  void backToQueueRemembersAnswer ()
+  {
+    // rimesso in coda dalla tacca dopo avermi risposto: nello slot nuovo vale ancora l'impostazione
+    MapSim m;
+    auto a = entry ("DL5EAG", 10, kT0);
+    a.sent = "-07"; a.answered = true;
+    m.queue << a;
+    m.step ("120000", {});
+    QVERIFY (m.slots_[0].answered);
+    m.step ("120030", {}); m.step ("120100", {}); m.step ("120130", {});
+    QCOMPARE (m.slots_.size (), 1);
+    m.step ("120200", {});
+    QCOMPARE (m.noAnswer, QStringList {"DL5EAG"});
   }
 
   void weakRogerInLaterPass ()

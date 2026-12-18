@@ -349,6 +349,37 @@ namespace nbm
       q.prepend (e);
     }
 
+    // IC8TEM-Claude (18/12, voce 499, IC8TEM: «3 solo se non ha mai risposto»): chi ho preso dalla coda e non mi ha
+    // mai risposto si lascia dopo 3 chiamate; chi mi ha risposto almeno una volta (a meta' QSO) segue l'impostazione
+    // «prove per slot» (4 o piu', regola del 4/12). Un'impostazione sotto 3 vale per tutti. Stesso contatore di prima
+    // (m_nbmMaTries in seriale, sl.tries negli slot): cambia solo il limite.
+    int constexpr kSilentTries = 3;
+
+    inline int triesLimit (int setting, bool answered)
+    {
+      int const s = std::max (1, setting);
+      return answered ? s : std::min (s, kSilentTries);
+    }
+
+    // conta come risposta solo cio' che arriva in un periodo dopo quello in cui l'ho preso dalla coda (since): la sua
+    // chiamata di partenza, anche ridecodificata in una passata successiva o dalla fase tardiva (L), non lo e'.
+    // state 0 (gli mando il rapporto): conta un rapporto, R+rapporto o RRR; il locatore e' la sua chiamata ripetuta
+    // (non mi ha copiato) e un RR73/73 e' di un QSO vecchio o d'altri. tx1 (gli mando il Tx1): conta anche il locatore.
+    // state 1/2 (RR73): mi ha gia' mandato R+rapporto, e' a meta' QSO.
+    // Seriale: state 1 da ROGER_REPORT in poi, tx1 = REPLYING (Tx1 in aria).
+    inline bool afterStart (QString const& period, QString const& since) {return period != since;}
+
+    inline bool answeredNow (QString const& w, int state, bool tx1, QString const& period, QString const& since)
+    {
+      if (w.isEmpty () || !afterStart (period, since)) return false;
+      if (state != 0) return true;
+      if (w == QLatin1String ("RR73") || w == QLatin1String ("73")) return false;
+      return tx1 || isReport (w) || w == QLatin1String ("RRR");
+    }
+
+    template <class Slot>
+    bool slotAnswered (Slot const& sl) {return sl.answered || sl.state != 0;}   // state 1/2: mi ha mandato R+rapporto
+
     // passo di uno slot con la terza parola che la stazione mi ha mandato nel periodo (w, vuota se niente)
     enum class SlotStep
     {
@@ -382,6 +413,7 @@ namespace nbm
     SlotStep slotStep (Slot& sl, QString const& w, bool firstRun, bool finalPass, QString const& period, int maxTries,
                        bool recentlyLoggedCall)
     {
+      if (answeredNow (w, sl.state, sl.tx1, period, sl.since)) sl.answered = true;   // voce 499
       if (tx1Answered (sl, w)) return SlotStep::Keep;
       bool const roger = isRoger (w, sl.rFirst, sl.state);
       bool const hasReport = rogerHasReport (w);
@@ -404,7 +436,7 @@ namespace nbm
               return SlotStep::RogerLaterPass;
             }
           if (isReport (w)) sl.rcvd = w;
-          return sl.tries >= maxTries && finalPass ? SlotStep::NoAnswer : SlotStep::Keep;
+          return sl.tries >= triesLimit (maxTries, slotAnswered (sl)) && finalPass ? SlotStep::NoAnswer : SlotStep::Keep;
         }
       if (sl.state == 2)
         {
@@ -420,7 +452,7 @@ namespace nbm
           return SlotStep::Keep;
         }
       if (sl.state == 0 && isReport (w)) sl.rcvd = w;   // ha mandato il rapporto: il prossimo resta il mio
-      return ++sl.tries >= maxTries && finalPass ? SlotStep::NoAnswer : SlotStep::Keep;
+      return ++sl.tries >= triesLimit (maxTries, slotAnswered (sl)) && finalPass ? SlotStep::NoAnswer : SlotStep::Keep;
     }
 
     // riga della fase tardiva (trovata dopo l'inizio della mia TX) per una stazione in uno slot
@@ -429,6 +461,7 @@ namespace nbm
     template <class Slot>
     LateStep lateLine (Slot& sl, QString const& w2, QString const& period, bool recentlyLoggedCall)
     {
+      if (answeredNow (w2, sl.state, sl.tx1, period, sl.since)) sl.answered = true;   // voce 499: anche dalla fase tardiva
       if (tx1Answered (sl, w2)) return LateStep::None;   // 6/12: risposta al Tx1, al prossimo periodo il passo giusto
       bool const roger = isRoger (w2, sl.rFirst, sl.state);
       if (roger && (sl.state == 0 || (sl.state == 2 && sl.rr73At != period)))
