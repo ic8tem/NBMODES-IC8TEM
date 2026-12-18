@@ -822,7 +822,7 @@ I file degli altri programmi vengono prima copiati e poi letti dalla copia: non 
 - i **paesi Wanted** di JTDX: ogni prefisso diventa il nome del paese dal cty.dat, anche le entità WAE (IS0 Sardegna,
   IT9 Sicilia); i prefissi con l'asterisco («*IT9», «*TA1») ora si riconoscono;
 - i filtri di JTDX che **nascondono** nominativi o paesi, ma solo se in JTDX erano accesi: i nominativi vanno
-  nell'elenco degli ignorati (con **Nascondi › elenco ignorati** acceso), i paesi in **Filtri › DXCC no**; le entità
+  nell'**elenco esclusi** (con **Nascondi le stazioni dell'elenco esclusi** acceso), i paesi nella riga **nascondi** del **DXCC** nella finestra Filtri; le entità
   che sono solo WAE si scartano e il riepilogo lo dice;
 - «nascondi i messaggi trasmessi» di JTDX, che accende **Nascondi le TX interrotte**;
 - il numero di passate FT8 (da 1 a 3): vale `NFT8Passes` di JTDX (da rc8), oppure `NFT8Cycles` nei file delle versioni
