@@ -21341,6 +21341,46 @@ HOT A %5° · HOT B %6° · 偏移 %7° · 仰角 %8°
         <source>Disk almost full (%1 MB free). There are no saved WAV files older than one day to delete: free some space on the disk.</source>
         <translation>磁碟快滿了（剩餘 %1 MB）。沒有超過一天的已儲存 WAV 檔案可刪除：請釋放一些磁碟空間。</translation>
     </message>
+    <message>
+        <source>Transmission stopped: enable it again when the audio is back.</source>
+        <translation>發送已停止：音訊恢復後請重新啟用。</translation>
+    </message>
+    <message>
+        <source>N1MM Logger+ broadcast</source>
+        <translation>傳送至 N1MM Logger+</translation>
+    </message>
+    <message>
+        <source>UDP server, for JTAlert, GridTracker and the logging programs</source>
+        <translation>UDP 伺服器，供 JTAlert、GridTracker 和日誌程式使用</translation>
+    </message>
+    <message>
+        <source>UDP port already in use</source>
+        <translation>UDP 連接埠已被使用</translation>
+    </message>
+    <message>
+        <source>Port %1 (%2) is already used by another NBMODES open on this PC: «%3».
+
+Two copies on the same port mix their data in the program that receives them. NBMODES proposes port %4, which no other NBMODES is using. If you change it, set the same port in the program that receives the data.</source>
+        <translation>連接埠 %1（%2）已被此電腦上開啟的另一個 NBMODES 使用：「%3」。
+
+兩個副本使用同一連接埠，會在接收資料的程式中混合各自的資料。NBMODES 建議使用沒有其他 NBMODES 使用的連接埠 %4。如果您變更它，請在接收資料的程式中設定相同的連接埠。</translation>
+    </message>
+    <message>
+        <source>Use port %1</source>
+        <translation>使用連接埠 %1</translation>
+    </message>
+    <message>
+        <source>Another port...</source>
+        <translation>其他連接埠...</translation>
+    </message>
+    <message>
+        <source>Keep port %1</source>
+        <translation>保留連接埠 %1</translation>
+    </message>
+    <message>
+        <source>New port for: %1</source>
+        <translation>新連接埠：%1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

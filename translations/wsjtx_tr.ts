@@ -20703,6 +20703,46 @@ HOT A %5° · HOT B %6° · ofset %7° · yükseliş %8°
         <source>Disk almost full (%1 MB free). There are no saved WAV files older than one day to delete: free some space on the disk.</source>
         <translation>Disk neredeyse dolu (%1 MB boş). Silinecek, bir günden eski kayıtlı WAV dosyası yok: diskte biraz yer açın.</translation>
     </message>
+    <message>
+        <source>Transmission stopped: enable it again when the audio is back.</source>
+        <translation>Yayın durduruldu: ses geri geldiğinde yeniden etkinleştirin.</translation>
+    </message>
+    <message>
+        <source>N1MM Logger+ broadcast</source>
+        <translation>N1MM Logger+'a gönderim</translation>
+    </message>
+    <message>
+        <source>UDP server, for JTAlert, GridTracker and the logging programs</source>
+        <translation>JTAlert, GridTracker ve kayıt programları için UDP sunucusu</translation>
+    </message>
+    <message>
+        <source>UDP port already in use</source>
+        <translation>UDP bağlantı noktası zaten kullanımda</translation>
+    </message>
+    <message>
+        <source>Port %1 (%2) is already used by another NBMODES open on this PC: «%3».
+
+Two copies on the same port mix their data in the program that receives them. NBMODES proposes port %4, which no other NBMODES is using. If you change it, set the same port in the program that receives the data.</source>
+        <translation>%1 bağlantı noktası (%2) bu bilgisayarda açık olan başka bir NBMODES tarafından zaten kullanılıyor: “%3”.
+
+Aynı bağlantı noktasındaki iki kopya, verileri alan programda verilerini karıştırır. NBMODES, başka hiçbir NBMODES'un kullanmadığı %4 bağlantı noktasını öneriyor. Değiştirirseniz, verileri alan programda da aynı bağlantı noktasını ayarlayın.</translation>
+    </message>
+    <message>
+        <source>Use port %1</source>
+        <translation>%1 bağlantı noktasını kullan</translation>
+    </message>
+    <message>
+        <source>Another port...</source>
+        <translation>Başka bir bağlantı noktası...</translation>
+    </message>
+    <message>
+        <source>Keep port %1</source>
+        <translation>%1 bağlantı noktasını koru</translation>
+    </message>
+    <message>
+        <source>New port for: %1</source>
+        <translation>Yeni bağlantı noktası: %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

@@ -20701,6 +20701,46 @@ Meilleur maintenant pour les météores sporadiques : côté %9 = HOT %10. Envoy
         <source>Disk almost full (%1 MB free). There are no saved WAV files older than one day to delete: free some space on the disk.</source>
         <translation>Disque presque plein (%1 Mo libres). Il n'y a pas de fichiers WAV enregistrés de plus d'un jour à supprimer : libérez de l'espace sur le disque.</translation>
     </message>
+    <message>
+        <source>Transmission stopped: enable it again when the audio is back.</source>
+        <translation>Émission arrêtée : réactivez-la quand l'audio sera revenu.</translation>
+    </message>
+    <message>
+        <source>N1MM Logger+ broadcast</source>
+        <translation>Envoi vers N1MM Logger+</translation>
+    </message>
+    <message>
+        <source>UDP server, for JTAlert, GridTracker and the logging programs</source>
+        <translation>Serveur UDP, pour JTAlert, GridTracker et les programmes de log</translation>
+    </message>
+    <message>
+        <source>UDP port already in use</source>
+        <translation>Port UDP déjà utilisé</translation>
+    </message>
+    <message>
+        <source>Port %1 (%2) is already used by another NBMODES open on this PC: «%3».
+
+Two copies on the same port mix their data in the program that receives them. NBMODES proposes port %4, which no other NBMODES is using. If you change it, set the same port in the program that receives the data.</source>
+        <translation>Le port %1 (%2) est déjà utilisé par un autre NBMODES ouvert sur ce PC : « %3 ».
+
+Deux copies sur le même port mélangent leurs données dans le programme qui les reçoit. NBMODES propose le port %4, qu'aucun autre NBMODES n'utilise. Si vous le changez, réglez le même port dans le programme qui reçoit les données.</translation>
+    </message>
+    <message>
+        <source>Use port %1</source>
+        <translation>Utiliser le port %1</translation>
+    </message>
+    <message>
+        <source>Another port...</source>
+        <translation>Un autre port...</translation>
+    </message>
+    <message>
+        <source>Keep port %1</source>
+        <translation>Garder le port %1</translation>
+    </message>
+    <message>
+        <source>New port for: %1</source>
+        <translation>Nouveau port pour : %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

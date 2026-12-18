@@ -20582,6 +20582,46 @@ Labākais tagad sporādiskajiem meteoriem: %9 puse = HOT %10. Nosūtīts rotator
         <source>Disk almost full (%1 MB free). There are no saved WAV files older than one day to delete: free some space on the disk.</source>
         <translation>Disks ir gandrīz pilns (%1 MB brīvi). Nav saglabātu WAV failu, kas vecāki par vienu dienu un ko varētu dzēst: atbrīvojiet nedaudz vietas diskā.</translation>
     </message>
+    <message>
+        <source>Transmission stopped: enable it again when the audio is back.</source>
+        <translation>Raidīšana apturēta: iespējojiet to atkal, kad audio būs atpakaļ.</translation>
+    </message>
+    <message>
+        <source>N1MM Logger+ broadcast</source>
+        <translation>Sūtīšana uz N1MM Logger+</translation>
+    </message>
+    <message>
+        <source>UDP server, for JTAlert, GridTracker and the logging programs</source>
+        <translation>UDP serveris JTAlert, GridTracker un žurnālu programmām</translation>
+    </message>
+    <message>
+        <source>UDP port already in use</source>
+        <translation>UDP ports jau tiek izmantots</translation>
+    </message>
+    <message>
+        <source>Port %1 (%2) is already used by another NBMODES open on this PC: «%3».
+
+Two copies on the same port mix their data in the program that receives them. NBMODES proposes port %4, which no other NBMODES is using. If you change it, set the same port in the program that receives the data.</source>
+        <translation>Portu %1 (%2) jau izmanto cits šajā datorā atvērts NBMODES: “%3”.
+
+Divas kopijas vienā portā sajauc savus datus programmā, kas tos saņem. NBMODES iesaka portu %4, ko neizmanto neviens cits NBMODES. Ja to mainīsiet, iestatiet to pašu portu programmā, kas saņem datus.</translation>
+    </message>
+    <message>
+        <source>Use port %1</source>
+        <translation>Izmantot portu %1</translation>
+    </message>
+    <message>
+        <source>Another port...</source>
+        <translation>Cits ports...</translation>
+    </message>
+    <message>
+        <source>Keep port %1</source>
+        <translation>Paturēt portu %1</translation>
+    </message>
+    <message>
+        <source>New port for: %1</source>
+        <translation>Jauns ports: %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

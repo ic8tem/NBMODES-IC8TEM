@@ -21745,6 +21745,46 @@ HOT A %5° · HOT B %6° · オフセット %7° · 仰角 %8°
         <source>Disk almost full (%1 MB free). There are no saved WAV files older than one day to delete: free some space on the disk.</source>
         <translation>ディスクの空きがほとんどありません（空き %1 MB）。削除できる 1 日より古い保存済み WAV ファイルはありません：ディスクの空き容量を増やしてください。</translation>
     </message>
+    <message>
+        <source>Transmission stopped: enable it again when the audio is back.</source>
+        <translation>送信を停止しました：音声が戻ったら、もう一度有効にしてください。</translation>
+    </message>
+    <message>
+        <source>N1MM Logger+ broadcast</source>
+        <translation>N1MM Logger+ への送信</translation>
+    </message>
+    <message>
+        <source>UDP server, for JTAlert, GridTracker and the logging programs</source>
+        <translation>JTAlert、GridTracker、ログ用プログラムのための UDP サーバー</translation>
+    </message>
+    <message>
+        <source>UDP port already in use</source>
+        <translation>UDP ポートはすでに使用中です</translation>
+    </message>
+    <message>
+        <source>Port %1 (%2) is already used by another NBMODES open on this PC: «%3».
+
+Two copies on the same port mix their data in the program that receives them. NBMODES proposes port %4, which no other NBMODES is using. If you change it, set the same port in the program that receives the data.</source>
+        <translation>ポート %1（%2）は、この PC で開いている別の NBMODES がすでに使用しています：「%3」。
+
+同じポートに 2 つのコピーがあると、受信するプログラムでデータが混ざります。NBMODES は、ほかの NBMODES が使っていないポート %4 を提案します。変更した場合は、データを受信するプログラムにも同じポートを設定してください。</translation>
+    </message>
+    <message>
+        <source>Use port %1</source>
+        <translation>ポート %1 を使う</translation>
+    </message>
+    <message>
+        <source>Another port...</source>
+        <translation>別のポート...</translation>
+    </message>
+    <message>
+        <source>Keep port %1</source>
+        <translation>ポート %1 のままにする</translation>
+    </message>
+    <message>
+        <source>New port for: %1</source>
+        <translation>新しいポート：%1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

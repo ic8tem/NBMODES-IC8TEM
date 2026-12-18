@@ -20903,6 +20903,46 @@ A sporadikus meteorokhoz most legjobb: %9 oldal = HOT %10. A rotornak küldve: %
         <source>Disk almost full (%1 MB free). There are no saved WAV files older than one day to delete: free some space on the disk.</source>
         <translation>A lemez majdnem megtelt (%1 MB szabad). Nincs törölhető, egy napnál régebbi mentett WAV-fájl: szabadítson fel helyet a lemezen.</translation>
     </message>
+    <message>
+        <source>Transmission stopped: enable it again when the audio is back.</source>
+        <translation>Az adás leállt: kapcsolja be újra, amikor a hang visszatért.</translation>
+    </message>
+    <message>
+        <source>N1MM Logger+ broadcast</source>
+        <translation>Küldés az N1MM Logger+ felé</translation>
+    </message>
+    <message>
+        <source>UDP server, for JTAlert, GridTracker and the logging programs</source>
+        <translation>UDP-kiszolgáló a JTAlert, a GridTracker és a naplózó programok számára</translation>
+    </message>
+    <message>
+        <source>UDP port already in use</source>
+        <translation>Az UDP-port már használatban van</translation>
+    </message>
+    <message>
+        <source>Port %1 (%2) is already used by another NBMODES open on this PC: «%3».
+
+Two copies on the same port mix their data in the program that receives them. NBMODES proposes port %4, which no other NBMODES is using. If you change it, set the same port in the program that receives the data.</source>
+        <translation>A(z) %1 portot (%2) már használja egy másik, ezen a számítógépen megnyitott NBMODES: „%3”.
+
+Két példány ugyanazon a porton összekeveri az adatait az őket fogadó programban. Az NBMODES a(z) %4 portot javasolja, amelyet egyetlen másik NBMODES sem használ. Ha módosítja, állítsa be ugyanazt a portot az adatokat fogadó programban.</translation>
+    </message>
+    <message>
+        <source>Use port %1</source>
+        <translation>A(z) %1 port használata</translation>
+    </message>
+    <message>
+        <source>Another port...</source>
+        <translation>Másik port...</translation>
+    </message>
+    <message>
+        <source>Keep port %1</source>
+        <translation>A(z) %1 port megtartása</translation>
+    </message>
+    <message>
+        <source>New port for: %1</source>
+        <translation>Új port ehhez: %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
