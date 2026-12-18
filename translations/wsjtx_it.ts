@@ -6789,6 +6789,11 @@ Errore (%2):%3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
+        <source>NBMODES was using a lot of memory (%1 MB): older lines of the decode panels and the late decoding cache were cleared. Everything keeps working.</source>
+        <translation>NBMODES stava usando molta memoria (%1 MB): ho svuotato le righe più vecchie dei pannelli delle decodifiche e la cache della fase tardiva. Tutto continua a funzionare.</translation>
+    </message>
+    <message>
         <source>Preparing the callsign list…</source>
         <translation>Elenco nominativi…</translation>
     </message>

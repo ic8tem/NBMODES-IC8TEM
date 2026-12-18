@@ -2890,6 +2890,7 @@ void MainWindow::on_the_minute ()
     tx_watchdog (false);
   }
   update_foxLogWindow_rate(); // update the rate on the window
+  nbmV497Minute ();   // IC8TEM-Claude (18/12, voce 497): memoria della x86
   updateHoundVerificationStyle ();
   m_houndVerified = false;
   if(!m_transmitting && m_mode=="FT8" && (QDateTime::currentMSecsSinceEpoch()-m_mslastTX) > 120000) m_lapmyc=0;
