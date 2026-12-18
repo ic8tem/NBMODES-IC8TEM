@@ -20792,6 +20792,22 @@ Kui see kordub, looge tugipakett (menüü Abi) ja saatke see IC8TEM-ile koos sam
         <source>Duplicate: %1 is already in the log on %2 %3 (%4 min ago). The QSO was logged anyway.</source>
         <translation>Duplikaat: %1 on juba logis (%2 %3, %4 min tagasi). QSO logiti sellest hoolimata.</translation>
     </message>
+    <message>
+        <source>What's new in NBMODES-IC8TEM %1</source>
+        <translation>NBMODES-IC8TEM %1 uuendused</translation>
+    </message>
+    <message>
+        <source>The 10 news of version %1:</source>
+        <translation>Versiooni %1 10 uuendust:</translation>
+    </message>
+    <message>
+        <source>Everything is explained in the manual: Help › NBMODES manual.</source>
+        <translation>Kõik on käsiraamatus selgitatud: Abi › NBMODES-i juhend.</translation>
+    </message>
+    <message>
+        <source>Open the manual</source>
+        <translation>Ava käsiraamat</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37255,6 +37271,49 @@ Minu sufiks = %O   Tema sufiks = %H   Eraldav number + minu sufiks = %SO   Erald
     <message>
         <source>The start screen, switched off with &quot;Do not show this again&quot;, appears again at the next start.</source>
         <translation>Valikuga „Ära näita seda enam” välja lülitatud avakuva ilmub järgmisel käivitamisel uuesti.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmNews</name>
+    <message>
+        <source>Simpler window: a single ☰ menu, profile and Mode/Band drop-downs in the blue bar, JTDX view in columns.</source>
+        <translation>Lihtsam aken: üks ☰ menüü, profiil ning Tööliik/Sagedusala rippmenüüd sinises ribas, JTDX vaade veergudes.</translation>
+    </message>
+    <message>
+        <source>0-3000 Hz spectrum by default on new installations, but decoding always reaches at least 4000 Hz, also with the MSHV decoders.</source>
+        <translation>Spekter 0-3000 Hz uutes paigaldustes vaikimisi, kuid dekodeerimine ulatub alati vähemalt 4000 Hz-ni, ka MSHV dekoodritega.</translation>
+    </message>
+    <message>
+        <source>TX on the same frequency as the DX: now allowed (box on for everybody, can be turned off in Settings). With W&amp;P+ Hunt and Multi Answer the stop stays.</source>
+        <translation>TX samal sagedusel DX-iga: nüüd lubatud (ruut kõigile sisse lülitatud, Seadetes välja lülitatav). W&amp;P+ Hunt ja Multi Answer korral peatamine jääb.</translation>
+    </message>
+    <message>
+        <source>No more freezes with the radio: stuck CAT detected with a warning after 45 s, TCI (ExpertSDR, SunSDR) reconnecting by itself, program closing without waits.</source>
+        <translation>Enam pole raadioga külmumisi: kinni jäänud CAT tuvastatakse hoiatusega 45 s pärast, TCI (ExpertSDR, SunSDR) ühendub ise uuesti, programm sulgub ootamata.</translation>
+    </message>
+    <message>
+        <source>If NBMODES does not respond for 60 s a warning appears with the support zip ready. The program never closes by itself.</source>
+        <translation>Kui NBMODES ei vasta 60 s, ilmub hoiatus valmis tugi-ZIP-iga. Programm ei sulgu kunagi ise.</translation>
+    </message>
+    <message>
+        <source>A second NBMODES on the same radio starts in listen-only mode: no conflicts and no transmission.</source>
+        <translation>Teine NBMODES samal raadiol käivitub ainult kuulamisrežiimis: ei mingeid konflikte ega saadet.</translation>
+    </message>
+    <message>
+        <source>Less RAM: about 80 MB less, panel history at 2000 lines on 4 GB PCs and in the 32-bit version, GPU waterfall moved to the CPU if the driver leaks memory.</source>
+        <translation>Vähem RAM-i: umbes 80 MB vähem, paneelide ajalugu 2000 rida 4 GB arvutites ja 32-bitises versioonis, GPU koskjas viiakse CPU-le, kui draiver lekitab mälu.</translation>
+    </message>
+    <message>
+        <source>Fast CALL3: the callsign list loads in under half a second instead of 7 and is saved every hour. Late &quot;(L)&quot; decodes from two open NBMODES no longer mix.</source>
+        <translation>Kiire CALL3: kutsungite loend laaditakse alla poole sekundiga 7 asemel ja salvestatakse iga tunni järel. Kahe avatud NBMODES-i hilised „(L)“ dekodeeringud enam ei segune.</translation>
+    </message>
+    <message>
+        <source>Better JTDX import: light and dark colours, Wanted lists, sound alerts and filters.</source>
+        <translation>Parem JTDX-i import: heledad ja tumedad värvid, Wanted-loendid, helihoiatused ja filtrid.</translation>
+    </message>
+    <message>
+        <source>Updated manual in Italian, English and 19 more languages.</source>
+        <translation>Uuendatud käsiraamat itaalia, inglise ja veel 19 keeles.</translation>
     </message>
 </context>
 </TS>

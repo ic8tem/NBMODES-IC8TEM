@@ -20666,6 +20666,22 @@ Ja tas turpinās, izveidojiet atbalsta pakotni (izvēlne Palīdzība) un nosūti
         <source>Duplicate: %1 is already in the log on %2 %3 (%4 min ago). The QSO was logged anyway.</source>
         <translation>Dublikāts: %1 jau ir žurnālā %2 %3 (pirms %4 min). QSO tomēr tika ierakstīts.</translation>
     </message>
+    <message>
+        <source>What's new in NBMODES-IC8TEM %1</source>
+        <translation>Jaunumi NBMODES-IC8TEM %1</translation>
+    </message>
+    <message>
+        <source>The 10 news of version %1:</source>
+        <translation>Versijas %1 10 jaunumi:</translation>
+    </message>
+    <message>
+        <source>Everything is explained in the manual: Help › NBMODES manual.</source>
+        <translation>Viss ir izskaidrots rokasgrāmatā: Palīdzība › NBMODES rokasgrāmata.</translation>
+    </message>
+    <message>
+        <source>Open the manual</source>
+        <translation>Atvērt rokasgrāmatu</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36945,6 +36961,49 @@ Mans sufikss = %O   Viņa sufikss = %H   Atdalošais cipars + mans sufikss = %SO
     <message>
         <source>The start screen, switched off with &quot;Do not show this again&quot;, appears again at the next start.</source>
         <translation>Sākuma ekrāns, kas izslēgts ar “Vairs nerādīt”, atkal parādās nākamajā palaišanas reizē.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmNews</name>
+    <message>
+        <source>Simpler window: a single ☰ menu, profile and Mode/Band drop-downs in the blue bar, JTDX view in columns.</source>
+        <translation>Vienkāršāks logs: viena ☰ izvēlne, profils un Režīms/Josla nolaižamie saraksti zilajā joslā, JTDX skats kolonnās.</translation>
+    </message>
+    <message>
+        <source>0-3000 Hz spectrum by default on new installations, but decoding always reaches at least 4000 Hz, also with the MSHV decoders.</source>
+        <translation>Spektrs 0-3000 Hz pēc noklusējuma jaunās instalācijās, bet dekodēšana vienmēr sasniedz vismaz 4000 Hz, arī ar MSHV dekodētājiem.</translation>
+    </message>
+    <message>
+        <source>TX on the same frequency as the DX: now allowed (box on for everybody, can be turned off in Settings). With W&amp;P+ Hunt and Multi Answer the stop stays.</source>
+        <translation>TX tajā pašā frekvencē, kurā DX: tagad atļauts (rūtiņa visiem ieslēgta, Iestatījumos izslēdzama). Ar W&amp;P+ Hunt un Multi Answer apturēšana paliek.</translation>
+    </message>
+    <message>
+        <source>No more freezes with the radio: stuck CAT detected with a warning after 45 s, TCI (ExpertSDR, SunSDR) reconnecting by itself, program closing without waits.</source>
+        <translation>Vairs nav iesalšanas ar radio: iestrēdzis CAT tiek atklāts ar brīdinājumu pēc 45 s, TCI (ExpertSDR, SunSDR) pats atkal izveido savienojumu, programma aizveras bez gaidīšanas.</translation>
+    </message>
+    <message>
+        <source>If NBMODES does not respond for 60 s a warning appears with the support zip ready. The program never closes by itself.</source>
+        <translation>Ja NBMODES neatbild 60 s, parādās brīdinājums ar gatavu atbalsta ZIP. Programma nekad neaizveras pati.</translation>
+    </message>
+    <message>
+        <source>A second NBMODES on the same radio starts in listen-only mode: no conflicts and no transmission.</source>
+        <translation>Otrs NBMODES uz tā paša radio startē tikai klausīšanās režīmā: nav konfliktu un nav raidīšanas.</translation>
+    </message>
+    <message>
+        <source>Less RAM: about 80 MB less, panel history at 2000 lines on 4 GB PCs and in the 32-bit version, GPU waterfall moved to the CPU if the driver leaks memory.</source>
+        <translation>Mazāk RAM: apmēram par 80 MB mazāk, paneļu vēsture 2000 rindu datoros ar 4 GB un 32 bitu versijā, GPU ūdenskritums tiek pārnests uz CPU, ja draiveris zaudē atmiņu.</translation>
+    </message>
+    <message>
+        <source>Fast CALL3: the callsign list loads in under half a second instead of 7 and is saved every hour. Late &quot;(L)&quot; decodes from two open NBMODES no longer mix.</source>
+        <translation>Ātrs CALL3: zvanu zīmju saraksts ielādējas mazāk nekā pusotrā sekundē, nevis 7, un tiek saglabāts katru stundu. Divu atvērtu NBMODES vēlīnās “(L)” dekodēšanas vairs nesajaucas.</translation>
+    </message>
+    <message>
+        <source>Better JTDX import: light and dark colours, Wanted lists, sound alerts and filters.</source>
+        <translation>Labāks JTDX imports: gaišās un tumšās krāsas, Wanted saraksti, skaņas brīdinājumi un filtri.</translation>
+    </message>
+    <message>
+        <source>Updated manual in Italian, English and 19 more languages.</source>
+        <translation>Atjaunināta rokasgrāmata itāliešu, angļu un vēl 19 valodās.</translation>
     </message>
 </context>
 </TS>

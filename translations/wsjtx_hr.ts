@@ -20794,6 +20794,22 @@ Ako se to nastavi događati, izradite paket za podršku (izbornik Pomoć) i poš
         <source>Duplicate: %1 is already in the log on %2 %3 (%4 min ago). The QSO was logged anyway.</source>
         <translation>Duplikat: %1 je već u dnevniku na %2 %3 (prije %4 min). QSO je ipak zapisan.</translation>
     </message>
+    <message>
+        <source>What's new in NBMODES-IC8TEM %1</source>
+        <translation>Novosti u NBMODES-IC8TEM %1</translation>
+    </message>
+    <message>
+        <source>The 10 news of version %1:</source>
+        <translation>10 novosti verzije %1:</translation>
+    </message>
+    <message>
+        <source>Everything is explained in the manual: Help › NBMODES manual.</source>
+        <translation>Sve je objašnjeno u priručniku: Pomoć › Priručnik NBMODES.</translation>
+    </message>
+    <message>
+        <source>Open the manual</source>
+        <translation>Otvori priručnik</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37248,6 +37264,49 @@ Moj sufiks = %O   Njegov sufiks = %H   Razdjelni broj + moj sufiks = %SO   Razdj
     <message>
         <source>The start screen, switched off with &quot;Do not show this again&quot;, appears again at the next start.</source>
         <translation>Početni zaslon, isključen s „Ne prikazuj ovo ponovno”, ponovno se pojavljuje pri sljedećem pokretanju.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmNews</name>
+    <message>
+        <source>Simpler window: a single ☰ menu, profile and Mode/Band drop-downs in the blue bar, JTDX view in columns.</source>
+        <translation>Jednostavniji prozor: jedan jedini izbornik ☰, profil i padajući popisi Vrsta rada/Opseg u plavoj traci, JTDX prikaz u stupcima.</translation>
+    </message>
+    <message>
+        <source>0-3000 Hz spectrum by default on new installations, but decoding always reaches at least 4000 Hz, also with the MSHV decoders.</source>
+        <translation>Spektar 0-3000 Hz prema zadanim postavkama kod novih instalacija, ali dekodiranje uvijek seže barem do 4000 Hz, i s MSHV dekoderima.</translation>
+    </message>
+    <message>
+        <source>TX on the same frequency as the DX: now allowed (box on for everybody, can be turned off in Settings). With W&amp;P+ Hunt and Multi Answer the stop stays.</source>
+        <translation>TX na istoj frekvenciji kao DX: sada je dopušten (okvir uključen za sve, može se isključiti u Postavkama). Uz W&amp;P+ Hunt i Multi Answer zaustavljanje ostaje.</translation>
+    </message>
+    <message>
+        <source>No more freezes with the radio: stuck CAT detected with a warning after 45 s, TCI (ExpertSDR, SunSDR) reconnecting by itself, program closing without waits.</source>
+        <translation>Nema više zastoja s radiom: zaglavljeni CAT otkriva se upozorenjem nakon 45 s, TCI (ExpertSDR, SunSDR) se sam ponovno spaja, program se zatvara bez čekanja.</translation>
+    </message>
+    <message>
+        <source>If NBMODES does not respond for 60 s a warning appears with the support zip ready. The program never closes by itself.</source>
+        <translation>Ako NBMODES ne odgovara 60 s, pojavljuje se upozorenje s pripremljenim ZIP-om za podršku. Program se nikad ne zatvara sam.</translation>
+    </message>
+    <message>
+        <source>A second NBMODES on the same radio starts in listen-only mode: no conflicts and no transmission.</source>
+        <translation>Drugi NBMODES na istom radiju pokreće se samo u načinu slušanja: bez sukoba i bez odašiljanja.</translation>
+    </message>
+    <message>
+        <source>Less RAM: about 80 MB less, panel history at 2000 lines on 4 GB PCs and in the 32-bit version, GPU waterfall moved to the CPU if the driver leaks memory.</source>
+        <translation>Manje RAM-a: oko 80 MB manje, povijest ploča od 2000 redaka na računalima s 4 GB i u 32-bitnoj verziji, GPU slap prebačen na CPU ako upravljački program curi memoriju.</translation>
+    </message>
+    <message>
+        <source>Fast CALL3: the callsign list loads in under half a second instead of 7 and is saved every hour. Late &quot;(L)&quot; decodes from two open NBMODES no longer mix.</source>
+        <translation>Brzi CALL3: popis pozivnih znakova učitava se za manje od pola sekunde umjesto za 7 i sprema se svakog sata. Kasna „(L)” dekodiranja iz dva otvorena NBMODES-a više se ne miješaju.</translation>
+    </message>
+    <message>
+        <source>Better JTDX import: light and dark colours, Wanted lists, sound alerts and filters.</source>
+        <translation>Bolji uvoz iz JTDX-a: svijetle i tamne boje, Wanted popisi, zvučna upozorenja i filtri.</translation>
+    </message>
+    <message>
+        <source>Updated manual in Italian, English and 19 more languages.</source>
+        <translation>Ažuriran priručnik na talijanskom, engleskom i još 19 jezika.</translation>
     </message>
 </context>
 </TS>

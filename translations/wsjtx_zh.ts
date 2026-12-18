@@ -21735,6 +21735,22 @@ If it keeps happening, create the support package (Help menu) and send it to IC8
         <source>Duplicate: %1 is already in the log on %2 %3 (%4 min ago). The QSO was logged anyway.</source>
         <translation>重复：%1 已在日志中，%2 %3（%4 分钟前）。该 QSO 仍已记录。</translation>
     </message>
+    <message>
+        <source>What's new in NBMODES-IC8TEM %1</source>
+        <translation>NBMODES-IC8TEM %1 新功能</translation>
+    </message>
+    <message>
+        <source>The 10 news of version %1:</source>
+        <translation>版本 %1 的 10 项新功能：</translation>
+    </message>
+    <message>
+        <source>Everything is explained in the manual: Help › NBMODES manual.</source>
+        <translation>一切都在手册中说明：帮助 › NBMODES 手册。</translation>
+    </message>
+    <message>
+        <source>Open the manual</source>
+        <translation>打开手册</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -38247,6 +38263,49 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>The start screen, switched off with &quot;Do not show this again&quot;, appears again at the next start.</source>
         <translation>用“不再显示”关闭的启动画面将在下次启动时重新出现。</translation>
+    </message>
+</context>
+<context>
+    <name>NbmNews</name>
+    <message>
+        <source>Simpler window: a single ☰ menu, profile and Mode/Band drop-downs in the blue bar, JTDX view in columns.</source>
+        <translation>更简洁的窗口：只有一个 ☰ 菜单，蓝色栏中有配置文件和模式/波段下拉列表，JTDX 视图为分栏。</translation>
+    </message>
+    <message>
+        <source>0-3000 Hz spectrum by default on new installations, but decoding always reaches at least 4000 Hz, also with the MSHV decoders.</source>
+        <translation>新安装默认频谱为 0-3000 Hz，但解码始终至少达到 4000 Hz，使用 MSHV 解码器时也是如此。</translation>
+    </message>
+    <message>
+        <source>TX on the same frequency as the DX: now allowed (box on for everybody, can be turned off in Settings). With W&amp;P+ Hunt and Multi Answer the stop stays.</source>
+        <translation>与 DX 同频发射：现已允许（复选框对所有人默认开启，可在设置中关闭）。使用 W&amp;P+ Hunt 和 Multi Answer 时仍会停止。</translation>
+    </message>
+    <message>
+        <source>No more freezes with the radio: stuck CAT detected with a warning after 45 s, TCI (ExpertSDR, SunSDR) reconnecting by itself, program closing without waits.</source>
+        <translation>电台不再卡死：CAT 卡住时 45 s 后会发出警告，TCI（ExpertSDR、SunSDR）会自动重新连接，程序关闭时无需等待。</translation>
+    </message>
+    <message>
+        <source>If NBMODES does not respond for 60 s a warning appears with the support zip ready. The program never closes by itself.</source>
+        <translation>如果 NBMODES 60 s 没有响应，会出现警告，并备好支持用 ZIP。程序绝不会自行关闭。</translation>
+    </message>
+    <message>
+        <source>A second NBMODES on the same radio starts in listen-only mode: no conflicts and no transmission.</source>
+        <translation>同一电台上的第二个 NBMODES 以仅监听模式启动：没有冲突，也不会发射。</translation>
+    </message>
+    <message>
+        <source>Less RAM: about 80 MB less, panel history at 2000 lines on 4 GB PCs and in the 32-bit version, GPU waterfall moved to the CPU if the driver leaks memory.</source>
+        <translation>更少内存：约减少 80 MB，4 GB 电脑和 32 位版本中面板历史为 2000 行，驱动程序泄漏内存时 GPU 瀑布图切换到 CPU。</translation>
+    </message>
+    <message>
+        <source>Fast CALL3: the callsign list loads in under half a second instead of 7 and is saved every hour. Late &quot;(L)&quot; decodes from two open NBMODES no longer mix.</source>
+        <translation>快速 CALL3：呼号列表加载时间不到半秒，而不是 7 秒，并且每小时保存一次。两个已打开的 NBMODES 的延迟“(L)”解码不再混在一起。</translation>
+    </message>
+    <message>
+        <source>Better JTDX import: light and dark colours, Wanted lists, sound alerts and filters.</source>
+        <translation>更好的 JTDX 导入：浅色和深色、Wanted 列表、声音警报和过滤器。</translation>
+    </message>
+    <message>
+        <source>Updated manual in Italian, English and 19 more languages.</source>
+        <translation>手册已更新，提供意大利语、英语和另外 19 种语言。</translation>
     </message>
 </context>
 </TS>

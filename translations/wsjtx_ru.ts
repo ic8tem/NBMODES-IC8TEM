@@ -21006,6 +21006,22 @@ If it keeps happening, create the support package (Help menu) and send it to IC8
         <source>Duplicate: %1 is already in the log on %2 %3 (%4 min ago). The QSO was logged anyway.</source>
         <translation>Дубликат: %1 уже есть в журнале на %2 %3 (%4 мин назад). QSO всё равно записано.</translation>
     </message>
+    <message>
+        <source>What's new in NBMODES-IC8TEM %1</source>
+        <translation>Что нового в NBMODES-IC8TEM %1</translation>
+    </message>
+    <message>
+        <source>The 10 news of version %1:</source>
+        <translation>10 новинок версии %1:</translation>
+    </message>
+    <message>
+        <source>Everything is explained in the manual: Help › NBMODES manual.</source>
+        <translation>Всё объяснено в руководстве: Справка › Руководство NBMODES.</translation>
+    </message>
+    <message>
+        <source>Open the manual</source>
+        <translation>Открыть руководство</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37432,6 +37448,49 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>The start screen, switched off with &quot;Do not show this again&quot;, appears again at the next start.</source>
         <translation>Заставка, отключённая флажком «Больше не показывать», снова появится при следующем запуске.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmNews</name>
+    <message>
+        <source>Simpler window: a single ☰ menu, profile and Mode/Band drop-downs in the blue bar, JTDX view in columns.</source>
+        <translation>Более простое окно: одно меню ☰, профиль и выпадающие списки Режим/Диапазон в синей панели, вид JTDX в колонках.</translation>
+    </message>
+    <message>
+        <source>0-3000 Hz spectrum by default on new installations, but decoding always reaches at least 4000 Hz, also with the MSHV decoders.</source>
+        <translation>Спектр 0-3000 Гц по умолчанию в новых установках, но декодирование всегда доходит минимум до 4000 Гц, в том числе с декодерами MSHV.</translation>
+    </message>
+    <message>
+        <source>TX on the same frequency as the DX: now allowed (box on for everybody, can be turned off in Settings). With W&amp;P+ Hunt and Multi Answer the stop stays.</source>
+        <translation>TX на той же частоте, что и DX: теперь разрешено (флажок включён у всех, отключается в Настройках). С W&amp;P+ Hunt и Multi Answer остановка сохраняется.</translation>
+    </message>
+    <message>
+        <source>No more freezes with the radio: stuck CAT detected with a warning after 45 s, TCI (ExpertSDR, SunSDR) reconnecting by itself, program closing without waits.</source>
+        <translation>Больше никаких зависаний с радио: зависший CAT обнаруживается с предупреждением через 45 с, TCI (ExpertSDR, SunSDR) переподключается сам, программа закрывается без ожиданий.</translation>
+    </message>
+    <message>
+        <source>If NBMODES does not respond for 60 s a warning appears with the support zip ready. The program never closes by itself.</source>
+        <translation>Если NBMODES не отвечает 60 с, появляется предупреждение с готовым ZIP для поддержки. Программа никогда не закрывается сама.</translation>
+    </message>
+    <message>
+        <source>A second NBMODES on the same radio starts in listen-only mode: no conflicts and no transmission.</source>
+        <translation>Вторая копия NBMODES на том же радио запускается только на приём: без конфликтов и без передачи.</translation>
+    </message>
+    <message>
+        <source>Less RAM: about 80 MB less, panel history at 2000 lines on 4 GB PCs and in the 32-bit version, GPU waterfall moved to the CPU if the driver leaks memory.</source>
+        <translation>Меньше RAM: примерно на 80 МБ меньше, история панелей 2000 строк на ПК с 4 ГБ и в 32-битной версии, водопад на GPU переносится на CPU, если драйвер теряет память.</translation>
+    </message>
+    <message>
+        <source>Fast CALL3: the callsign list loads in under half a second instead of 7 and is saved every hour. Late &quot;(L)&quot; decodes from two open NBMODES no longer mix.</source>
+        <translation>Быстрый CALL3: список позывных загружается меньше чем за полсекунды вместо 7 и сохраняется каждый час. Поздние декодирования «(L)» от двух открытых NBMODES больше не смешиваются.</translation>
+    </message>
+    <message>
+        <source>Better JTDX import: light and dark colours, Wanted lists, sound alerts and filters.</source>
+        <translation>Лучший импорт из JTDX: светлые и тёмные цвета, списки Wanted, звуковые сигналы и фильтры.</translation>
+    </message>
+    <message>
+        <source>Updated manual in Italian, English and 19 more languages.</source>
+        <translation>Обновлённое руководство на итальянском, английском и ещё 19 языках.</translation>
     </message>
 </context>
 </TS>
