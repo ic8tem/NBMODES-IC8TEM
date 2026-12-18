@@ -21178,8 +21178,8 @@ Si continua passant, crea el paquet de suport (menú Ajuda) i envia'l a IC8TEM j
         <translation>Les 10 novetats de la versió %1:</translation>
     </message>
     <message>
-        <source>Everything is explained in the manual: Help › NBMODES manual.</source>
-        <translation>Tot està explicat al manual: Ajuda › Manual de NBMODES.</translation>
+        <source>Everything is explained in the manual: ☰ › Help › NBMODES manual.</source>
+        <translation>Tot està explicat al manual: ☰ › Ajuda › Manual de NBMODES.</translation>
     </message>
     <message>
         <source>Open the manual</source>

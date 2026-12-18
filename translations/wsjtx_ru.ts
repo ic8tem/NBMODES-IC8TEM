@@ -21015,8 +21015,8 @@ If it keeps happening, create the support package (Help menu) and send it to IC8
         <translation>10 новинок версии %1:</translation>
     </message>
     <message>
-        <source>Everything is explained in the manual: Help › NBMODES manual.</source>
-        <translation>Всё объяснено в руководстве: Справка › Руководство NBMODES.</translation>
+        <source>Everything is explained in the manual: ☰ › Help › NBMODES manual.</source>
+        <translation>Всё объяснено в руководстве: ☰ › Справка › Руководство NBMODES.</translation>
     </message>
     <message>
         <source>Open the manual</source>

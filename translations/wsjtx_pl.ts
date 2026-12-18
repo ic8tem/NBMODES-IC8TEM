@@ -21331,8 +21331,8 @@ Jeśli to się powtarza, utwórz pakiet wsparcia (menu Pomoc) i wyślij go do IC
         <translation>10 nowości wersji %1:</translation>
     </message>
     <message>
-        <source>Everything is explained in the manual: Help › NBMODES manual.</source>
-        <translation>Wszystko jest wyjaśnione w podręczniku: Pomoc › Podręcznik NBMODES.</translation>
+        <source>Everything is explained in the manual: ☰ › Help › NBMODES manual.</source>
+        <translation>Wszystko jest wyjaśnione w podręczniku: ☰ › Pomoc › Podręcznik NBMODES.</translation>
     </message>
     <message>
         <source>Open the manual</source>

@@ -20748,8 +20748,8 @@ If it keeps happening, create the support package (Help menu) and send it to IC8
         <translation>10 новинок версії %1:</translation>
     </message>
     <message>
-        <source>Everything is explained in the manual: Help › NBMODES manual.</source>
-        <translation>Усе пояснено в посібнику: Довідка › Посібник NBMODES.</translation>
+        <source>Everything is explained in the manual: ☰ › Help › NBMODES manual.</source>
+        <translation>Усе пояснено в посібнику: ☰ › Довідка › Посібник NBMODES.</translation>
     </message>
     <message>
         <source>Open the manual</source>

@@ -21236,8 +21236,8 @@ Wenn es weiterhin passiert, erstellen Sie das Support-Paket (Menü Hilfe) und se
         <translation>Die 10 Neuheiten der Version %1:</translation>
     </message>
     <message>
-        <source>Everything is explained in the manual: Help › NBMODES manual.</source>
-        <translation>Alles ist im Handbuch erklärt: Hilfe › NBMODES-Handbuch.</translation>
+        <source>Everything is explained in the manual: ☰ › Help › NBMODES manual.</source>
+        <translation>Alles ist im Handbuch erklärt: ☰ › Hilfe › NBMODES-Handbuch.</translation>
     </message>
     <message>
         <source>Open the manual</source>

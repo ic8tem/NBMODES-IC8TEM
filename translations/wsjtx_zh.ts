@@ -21744,8 +21744,8 @@ If it keeps happening, create the support package (Help menu) and send it to IC8
         <translation>版本 %1 的 10 项新功能：</translation>
     </message>
     <message>
-        <source>Everything is explained in the manual: Help › NBMODES manual.</source>
-        <translation>一切都在手册中说明：帮助 › NBMODES 手册。</translation>
+        <source>Everything is explained in the manual: ☰ › Help › NBMODES manual.</source>
+        <translation>一切都在手册中说明：☰ › 帮助 › NBMODES 手册。</translation>
     </message>
     <message>
         <source>Open the manual</source>

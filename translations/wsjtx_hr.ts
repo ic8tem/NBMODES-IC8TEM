@@ -20803,8 +20803,8 @@ Ako se to nastavi događati, izradite paket za podršku (izbornik Pomoć) i poš
         <translation>10 novosti verzije %1:</translation>
     </message>
     <message>
-        <source>Everything is explained in the manual: Help › NBMODES manual.</source>
-        <translation>Sve je objašnjeno u priručniku: Pomoć › Priručnik NBMODES.</translation>
+        <source>Everything is explained in the manual: ☰ › Help › NBMODES manual.</source>
+        <translation>Sve je objašnjeno u priručniku: ☰ › Pomoć › Priručnik NBMODES.</translation>
     </message>
     <message>
         <source>Open the manual</source>

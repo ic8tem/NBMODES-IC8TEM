@@ -20794,8 +20794,8 @@ Si cela se reproduit, créez le paquet d'assistance (menu Aide) et envoyez-le à
         <translation>Les 10 nouveautés de la version %1 :</translation>
     </message>
     <message>
-        <source>Everything is explained in the manual: Help › NBMODES manual.</source>
-        <translation>Tout est expliqué dans le manuel : Aide › Manuel de NBMODES.</translation>
+        <source>Everything is explained in the manual: ☰ › Help › NBMODES manual.</source>
+        <translation>Tout est expliqué dans le manuel : ☰ › Aide › Manuel de NBMODES.</translation>
     </message>
     <message>
         <source>Open the manual</source>

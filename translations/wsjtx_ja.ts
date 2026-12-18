@@ -21838,8 +21838,8 @@ If it keeps happening, create the support package (Help menu) and send it to IC8
         <translation>バージョン %1 の 10 の新機能：</translation>
     </message>
     <message>
-        <source>Everything is explained in the manual: Help › NBMODES manual.</source>
-        <translation>すべてマニュアルで説明されています：ヘルプ › NBMODES マニュアル。</translation>
+        <source>Everything is explained in the manual: ☰ › Help › NBMODES manual.</source>
+        <translation>すべてマニュアルで説明されています：☰ › ヘルプ › NBMODES マニュアル。</translation>
     </message>
     <message>
         <source>Open the manual</source>

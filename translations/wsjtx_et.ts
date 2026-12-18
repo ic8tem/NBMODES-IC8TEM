@@ -20801,8 +20801,8 @@ Kui see kordub, looge tugipakett (menüü Abi) ja saatke see IC8TEM-ile koos sam
         <translation>Versiooni %1 10 uuendust:</translation>
     </message>
     <message>
-        <source>Everything is explained in the manual: Help › NBMODES manual.</source>
-        <translation>Kõik on käsiraamatus selgitatud: Abi › NBMODES-i juhend.</translation>
+        <source>Everything is explained in the manual: ☰ › Help › NBMODES manual.</source>
+        <translation>Kõik on käsiraamatus selgitatud: ☰ › Abi › NBMODES-i juhend.</translation>
     </message>
     <message>
         <source>Open the manual</source>

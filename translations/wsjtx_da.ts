@@ -21964,8 +21964,8 @@ Hvis det bliver ved, så opret supportpakken (menuen Hjælp) og send den til IC8
         <translation>De 10 nyheder i version %1:</translation>
     </message>
     <message>
-        <source>Everything is explained in the manual: Help › NBMODES manual.</source>
-        <translation>Alt er forklaret i manualen: Hjælp › NBMODES-manual.</translation>
+        <source>Everything is explained in the manual: ☰ › Help › NBMODES manual.</source>
+        <translation>Alt er forklaret i manualen: ☰ › Hjælp › NBMODES-manual.</translation>
     </message>
     <message>
         <source>Open the manual</source>

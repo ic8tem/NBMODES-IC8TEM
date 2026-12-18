@@ -20996,8 +20996,8 @@ Ha továbbra is előfordul, készítse el a támogatási csomagot (Súgó menü)
         <translation>A(z) %1 verzió 10 újdonsága:</translation>
     </message>
     <message>
-        <source>Everything is explained in the manual: Help › NBMODES manual.</source>
-        <translation>Minden el van magyarázva a kézikönyvben: Súgó › NBMODES kézikönyv.</translation>
+        <source>Everything is explained in the manual: ☰ › Help › NBMODES manual.</source>
+        <translation>Minden el van magyarázva a kézikönyvben: ☰ › Súgó › NBMODES kézikönyv.</translation>
     </message>
     <message>
         <source>Open the manual</source>

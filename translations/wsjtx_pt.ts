@@ -20797,8 +20797,8 @@ Se continuar a acontecer, crie o pacote de suporte (menu Ajuda) e envie-o ao IC8
         <translation>As 10 novidades da versão %1:</translation>
     </message>
     <message>
-        <source>Everything is explained in the manual: Help › NBMODES manual.</source>
-        <translation>Tudo está explicado no manual: Ajuda › Manual do NBMODES.</translation>
+        <source>Everything is explained in the manual: ☰ › Help › NBMODES manual.</source>
+        <translation>Tudo está explicado no manual: ☰ › Ajuda › Manual do NBMODES.</translation>
     </message>
     <message>
         <source>Open the manual</source>

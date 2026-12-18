@@ -20675,8 +20675,8 @@ Ja tas turpinās, izveidojiet atbalsta pakotni (izvēlne Palīdzība) un nosūti
         <translation>Versijas %1 10 jaunumi:</translation>
     </message>
     <message>
-        <source>Everything is explained in the manual: Help › NBMODES manual.</source>
-        <translation>Viss ir izskaidrots rokasgrāmatā: Palīdzība › NBMODES rokasgrāmata.</translation>
+        <source>Everything is explained in the manual: ☰ › Help › NBMODES manual.</source>
+        <translation>Viss ir izskaidrots rokasgrāmatā: ☰ › Palīdzība › NBMODES rokasgrāmata.</translation>
     </message>
     <message>
         <source>Open the manual</source>

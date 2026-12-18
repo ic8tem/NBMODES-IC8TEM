@@ -20787,8 +20787,8 @@ Om det fortsätter, skapa supportpaketet (menyn Hjälp) och skicka det till IC8T
         <translation>De 10 nyheterna i version %1:</translation>
     </message>
     <message>
-        <source>Everything is explained in the manual: Help › NBMODES manual.</source>
-        <translation>Allt förklaras i handboken: Hjälp › NBMODES-handbok.</translation>
+        <source>Everything is explained in the manual: ☰ › Help › NBMODES manual.</source>
+        <translation>Allt förklaras i handboken: ☰ › Hjälp › NBMODES-handbok.</translation>
     </message>
     <message>
         <source>Open the manual</source>

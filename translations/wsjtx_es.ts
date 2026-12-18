@@ -21972,8 +21972,8 @@ Si sigue ocurriendo, crea el paquete de soporte (menú Ayuda) y envíalo a IC8TE
         <translation>Las 10 novedades de la versión %1:</translation>
     </message>
     <message>
-        <source>Everything is explained in the manual: Help › NBMODES manual.</source>
-        <translation>Todo está explicado en el manual: Ayuda › Manual de NBMODES.</translation>
+        <source>Everything is explained in the manual: ☰ › Help › NBMODES manual.</source>
+        <translation>Todo está explicado en el manual: ☰ › Ayuda › Manual de NBMODES.</translation>
     </message>
     <message>
         <source>Open the manual</source>

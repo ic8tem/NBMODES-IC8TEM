@@ -20796,8 +20796,8 @@ Bu tekrar ederse destek paketini oluşturun (Yardım menüsü) ve aynı klasörd
         <translation>%1 sürümünün 10 yeniliği:</translation>
     </message>
     <message>
-        <source>Everything is explained in the manual: Help › NBMODES manual.</source>
-        <translation>Her şey kılavuzda açıklanmıştır: Yardım › NBMODES kılavuzu.</translation>
+        <source>Everything is explained in the manual: ☰ › Help › NBMODES manual.</source>
+        <translation>Her şey kılavuzda açıklanmıştır: ☰ › Yardım › NBMODES kılavuzu.</translation>
     </message>
     <message>
         <source>Open the manual</source>
